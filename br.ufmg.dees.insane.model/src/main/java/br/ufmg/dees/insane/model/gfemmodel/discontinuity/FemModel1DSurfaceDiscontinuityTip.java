@@ -33,58 +33,6 @@ public class FemModel1DSurfaceDiscontinuityTip {
    * @param tipEdges the list of ordered edges located at the tip of the surface discontinuity
    * @param tipVertices the list of ordered vertices located at the tip of the surface discontinuity
    */
-  /*public void init(List<FacetEdge> tipEdges, List<Vertex> tipVertices) { 
-    int nodeCounter = 0;
-    ListIterator<Vertex> orderedVerticesIterator = tipVertices.listIterator();
-    //ListIterator<Vertex> orderedVerticesIterator = orderedVertices.listIterator();
-    while (orderedVerticesIterator.hasNext()) {
-      Vertex orderedVertex = orderedVerticesIterator.next();
-      if (!orderedVertex.isOutsideBoundaries()) {
-        FemModel1DNode node = new FemModel1DNode();
-        node.setLabel(nodeCounter);
-        node.setVertex(orderedVertex);
-        if (!this.nodes.contains(node)) {
-          this.nodes.add(node);
-          nodeCounter++;
-        }
-      }
-    }
-    int elmCounter = 0;
-    ListIterator<FacetEdge> orderedEdgesIterator = tipEdges.listIterator();
-    while (orderedEdgesIterator.hasNext()) {
-      FacetEdge orderedEdge = orderedEdgesIterator.next();
-      int numberOfValidVertices = 0;
-      ListIterator<Vertex> myVertices = orderedEdge.getMyVertices().listIterator();
-      while (myVertices.hasNext()) {
-        Vertex myVtx = myVertices.next();
-        if (myVtx.isInsideBoundaries() || myVtx.isOnBoundary()) {
-          numberOfValidVertices++;
-        }
-      }
-      if (numberOfValidVertices > 1) {
-        FemModel1DElement element = new FemModel1DElement();
-        element.setLabel(elmCounter);
-        element.setMyEdge(orderedEdge);
-        this.elements.add(element);
-        elmCounter++;
-      }
-    }
-    ListIterator<FemModel1DElement> elms = this.elements.listIterator();
-    while (elms.hasNext()) {
-      FemModel1DElement elm = elms.next();
-      ListIterator<FemModel1DNode> nodes = this.nodes.listIterator();
-      while (nodes.hasNext()) {
-        FemModel1DNode node = nodes.next();
-        ListIterator<Vertex> vertices = elm.getMyEdge().getMyVertices().listIterator();
-        while (vertices.hasNext()) {
-          Vertex vtx = vertices.next();
-          if (node.getVertex().equals(vtx)) {
-            elm.addNode(node);
-          }
-        } 
-      }
-    }
-  }*/
   public void init(List<FacetEdge> tipEdges, List<Vertex> tipVertices) { 
     int nodeCounter = 0;
     ListIterator<Vertex> orderedVerticesIterator = tipVertices.listIterator();

@@ -53,7 +53,6 @@ import org.apache.commons.math3.analysis.differentiation.UnivariateDifferentiabl
 import org.apache.commons.math3.analysis.solvers.BrentSolver;
 import org.apache.commons.math3.exception.DimensionMismatchException;
 
-import CGAL.AABB_tree.AABB_tree_Polyhedron_3_Facet_handle;
 import CGAL.Advancing_front_surface_reconstruction.CGAL_Advancing_front_surface_reconstruction;
 import CGAL.Kernel.CGAL_Kernel;
 import CGAL.Kernel.Line_3;
@@ -65,9 +64,7 @@ import CGAL.Kernel.Vector_3;
 import CGAL.Polyhedron_3.Polyhedron_3;
 import CGAL.Polyhedron_3.Polyhedron_3_Facet_handle;
 import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_around_facet_circulator;
-import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle;
 import CGAL.Polyhedron_3.Polyhedron_3_Vertex_handle;
-import CGAL.Polyhedron_3.Polyhedron_3_Vertex_iterator;
 import br.ufmg.dees.insane.geometry.surface3d.Facet;
 import br.ufmg.dees.insane.geometry.surface3d.FacetEdge;
 import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
@@ -252,12 +249,12 @@ public class SurfaceDiscontinuityByGfem {
    * The map that associates a layer number to each surface tip point.
    */
   private Map<String, Integer> surfaceTipLayersMap;
-  
+
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
    */
   public SurfaceDiscontinuityByGfem() {
-    
+
   }
   
   /**
@@ -751,7 +748,7 @@ public class SurfaceDiscontinuityByGfem {
           Line_3 tipBorderLine = new Line_3(pointA, pointB);
           Object intersection = CGAL.Kernel.CGAL_Kernel.intersection(tipBorderLine, elmBorderTriangle);
           if (intersection.is_Point_3()) {
-            Point_3 intersectionPoint = (Point_3) intersection.get_Point_3();
+            Point_3 intersectionPoint = intersection.get_Point_3();
             Vertex boundaryVertex = new Vertex();
             boundaryVertex.setLabel(9999900 + borderVertexCounter); 
             boundaryVertex.setCoords(new IPoint3d(intersectionPoint.x(), intersectionPoint.y(), intersectionPoint.z()));
@@ -2428,7 +2425,6 @@ public class SurfaceDiscontinuityByGfem {
         double ft = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
         if (verifiesPropagationCriterion(ft)) {
           // Computation of SIFs
-          //List<Double[]> sIFsAtVertices = this.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
           List<Double[]> sIFsAtVertices = computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
           this.writeSifsFile(sIFsAtVertices);
           // Crack propagation
@@ -4460,34 +4456,6 @@ public class SurfaceDiscontinuityByGfem {
   /**
    * Computes the advance vector dj for each vertex at the tip of this surface discontinuity.
    */
-  /*private void computeAdvanceVectors() {
-    ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
-    while (currentTipVertices.hasNext()) {
-      Vertex currentTipVertex = currentTipVertices.next();
-      if (!currentTipVertex.isOutsideBoundaries()) {
-        double deltaAj = currentTipVertex.getPrescribedCrackFrontAdvance();
-        double wj = currentTipVertex.getVerticalDisplacementW();
-        double phij = currentTipVertex.getCrackDeflectionAnglePhi();
-        double dj1 = (deltaAj * Math.cos(phij)) -  (wj * Math.sin(phij));
-        double dj2 = (deltaAj * Math.sin(phij)) +  (wj * Math.cos(phij));
-        double dj3 = 0;
-        IVector djLocal = new IVector(3);
-        djLocal.setElement(0, dj1);
-        djLocal.setElement(1, dj2);
-        djLocal.setElement(2, dj3);
-        IMatrix rotation = new IMatrix(3, 3);
-        rotation.setColumn(0, currentTipVertex.getConormalVector());
-        rotation.setColumn(1, currentTipVertex.getNormalVector());
-        rotation.setColumn(2, currentTipVertex.getTangentVector());
-        IVector djGlobal = rotation.mul(djLocal);
-        currentTipVertex.setAdvanceVectorDj(djGlobal);
-        System.out.println("Vertex " + currentTipVertex.getLabel() + " ==> " + "phi = " + currentTipVertex.getCrackDeflectionAnglePhi() +
-            ", psi = " + currentTipVertex.getCrackDeflectionAnglePsi() + ", w = " + currentTipVertex.getVerticalDisplacementW() +
-            ", dj = " + djGlobal.toString());
-      }
-    }
-    System.out.println();
-  }*/
   private void computeAdvanceVectors() {
     ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
     while (currentTipVertices.hasNext()) {
