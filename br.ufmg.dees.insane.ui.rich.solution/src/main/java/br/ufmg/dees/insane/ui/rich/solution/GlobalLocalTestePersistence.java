@@ -8,14 +8,29 @@ import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemPhysicallyNonLinearNotNestedIntegration;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearSimulationManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.io.File;
 import java.io.FilenameFilter;
@@ -23,8 +38,9 @@ import java.util.ArrayList;
 
 public class GlobalLocalTestePersistence {
   // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
-  static String glsmType = "GlobalLocalPhyssicallyNonLinearTesteLarissa2";
+  static String glsmType = "GlobalLocalPhysicallyNonLinearSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem2";
+  
   static String localSetUpType = "LocalSetuperGfem2";
   static final String ROOT_PATH = "D:\\usuarios\\Larissa\\Desktop\\ModelosGL";
   static final String SUB_PATH = File.separator + "";
@@ -34,6 +50,7 @@ public class GlobalLocalTestePersistence {
   GlobalLocalSimulationManager simulationManager;
   Model global;
   static PersistenceAsXml p = new PersistenceAsXml();
+
   // # END TEST CLASS ATTRIBUTES #
   // ----------------------------------------------------------------------
 
@@ -53,7 +70,7 @@ public class GlobalLocalTestePersistence {
     GlobalLocalTestePersistence smTest = new GlobalLocalTestePersistence();
     smTest.prepareTest();
     smTest.simulationManager.addObserver(p);
-    
+
     // Configuring persistence
     String path = System.getProperty("user.home") + File.separator + "InsaneSimulations";
     p.setPath(path);
@@ -81,9 +98,9 @@ public class GlobalLocalTestePersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(375.0, 250.0, 0.0)); // enrich n2
-    simulationManager.setLocalProblemHeight(4);
-    simulationManager.setLocalProblemWidth(252);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(1000.0, 50.0, 0.0)); // enrich n2
+    simulationManager.setLocalProblemHeight(110);
+    simulationManager.setLocalProblemWidth(730);
     simulationManager.setDivisionsNumber(1);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(4);
@@ -103,32 +120,41 @@ public class GlobalLocalTestePersistence {
 
     // ConstitutiveModel
     ConstitutiveModel cm = ConstitutiveModel.createInstance("MLFOCM_SCM_FD", am.getLabel());
+    //ConstitutiveModel cm = ConstitutiveModel.createInstance("SLFICM_SIDamage_Mazars", am.getLabel());
     simulationManager.setLocalConstitutiveModel(cm);
-
-    // Materials
-    Material mat = Material.createInstance("FmbmCarreira");
-    mat.setLabel("mat");
-    mat.setMaterialValues(Material.POISSON, 0.18);
-    mat.setMaterialValues(Concrete.F_C, 31.0);
-    mat.setMaterialValues(Concrete.F_T, 2.7);
-    mat.setMaterialValues(Concrete.E_C, 0.0022);
-    mat.setMaterialValues(Concrete.E_T, 0.0001925);
-    mat.setMaterialValues(Concrete.E0, 25850);
-    mat.setMaterialValues(FractureMechanicsBasedMaterials.BTH, 0.00);
-    simulationManager.setLocalMaterial(mat); 
+    
+    //Pega o material do global
+    Material mat = this.global.getMaterialsList().get(0);
 
     // Degenerations
     GlobalLocalDegeneration deg = new GlobalLocalDegeneration();
-    deg.setThickness(100);
+    deg.setThickness(50.0);
     deg.setMaterial(mat);
     deg.setOriginalLabel("dMatrix");
     simulationManager.setLocalDegeneration(deg);
-
-    // Enrichment
-    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    simulationManager.setLocalEnrichmentsList(enrichList);
     
- // SimilationManager - GlobalLocalLinearNotNestedIntegration
+ // Enrichment
+    PolynomialEnrichment enrich = new PolynomialEnrichment();
+    enrich.setLabel("poly");
+    ArrayList<Integer> parX = new ArrayList<Integer>();
+    parX.add(1);
+    parX.add(0);
+    ArrayList<Integer> parY = new ArrayList<Integer>();
+    parY.add(0);
+    parY.add(1);
+    ArrayList<Integer> parZ = new ArrayList<Integer>();
+    parZ.add(0);
+    parZ.add(0);
+    enrich.setEnrichmentParameters(parX, parY, parZ);
+    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+    enrichList.add(enrich);
+    simulationManager.setLocalEnrichmentsList(enrichList);
+
+//    // Enrichment
+//    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+//    simulationManager.setLocalEnrichmentsList(enrichList);
+
+    // SimilationManager - GlobalLocalLinearNotNestedIntegration
     simulationManager.setGlobalSolverType(1);
     simulationManager.setLocalSolverType(1);
 
