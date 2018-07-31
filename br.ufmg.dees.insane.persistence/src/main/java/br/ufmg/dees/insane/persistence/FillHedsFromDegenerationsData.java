@@ -97,6 +97,8 @@ public class FillHedsFromDegenerationsData {
               heModel.setValue("Degeneration" + "-" + label, "Thickness");
             } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
               heModel.setValue("Degeneration" + "-" + label, "XFEMPrescribedDegeneration");
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("GlobalLocalDegeneration")) {
+              heModel.setValue("Degeneration" + "-" + label, "GlobalLocalDegeneration");
             } else {
               throw new Exception("Invalid Degeneration Class");
             }
