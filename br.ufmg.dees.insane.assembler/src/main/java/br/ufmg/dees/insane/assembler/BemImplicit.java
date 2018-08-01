@@ -806,62 +806,70 @@ public class BemImplicit extends BemAssembler {
               .getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
           IVector nodalE = new IVector((IVector) bn.getDgn()
               .getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
-          IVector nodalS =  new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE));
+          
+          // ------------------
+          ArrayList<BemElement> nodeElements = model.getNodeElements(bn); // modified 01-08-2018
+          
+          ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).updateBandwidthFromInelasticLaw(); // modified 01-08-2018
+          ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).updateDisplacementJump(nodalE); // modified 01-08-2018
+          ((BemDegenerationForCsda) bn.getDgn()).setDisplacementJumpVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+              .getDisplacementJumpVector()); // modified 01-08-2018
+          // ------------------
+          
+          IVector nodalS =  new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE)); 
 
           // ------------------
 
-          ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
+          //ArrayList<BemElement> nodeElements = model.getNodeElements(bn); // modified 01-08-2018
 
           if (nodeElements.size() == 1 
               && nodeElements.get(0) instanceof BemElementWithEmbeddedDiscont 
-              && !((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
+              && !((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getDiscontActiveStatus()) { // modified 01-08-2018
 
-            ((BemDegenerationForCsda) bn.getDgn()).checkAndActivateDiscontinuity();
+            ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).checkAndActivateDiscontinuity(); // modified 01-08-2018
 
-            if (((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus()) {
+            if (((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getDiscontActiveStatus()) { // modified 01-08-2018
               
               System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " 
                   + nodeElements.get(0).getLabel() + " ***");
+     
+              ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(); // modified 01-08-2018
               
-              ((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-                  .trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn())
-                    .getDiscontinuityNormalVector());
+              ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector(); // modified 01-08-2018
               
-              ((BemDegenerationForCsda) bn.getDgn())
-                  .setGeometricGradientVectorList(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-                    .getGradPhiVector());
+              //((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+                  //.trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn())
+                   // .getDiscontinuityNormalVector());
               
-              //---------------------------------------------------------------------------------------------------------
-              
-              ((BemDegenerationForCsda) bn.getDgn())
-              .setRepresentationList(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-                .getRepresentationList());
-              
-              ((BemDegenerationForCsda) bn.getDgn())
-                  .setCollPointsListNatCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-                  .getCollPointsListNatCoord()); // inserted by Tiago (27-05-2018)
-              
-              ((BemDegenerationForCsda) bn.getDgn())
-              .setCollPointsListCartCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-               .getCollPointsListCartCoord()); // inserted by Tiago (27-05-2018)
-              
-              ((BemDegenerationForCsda) bn.getDgn())
-              .setIniFinDiscPointsCartCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-               .getIniFinDiscPointsCartCoord()); // inserted by Tiago (27-05-2018)
-              
-              ((BemDegenerationForCsda) bn.getDgn())
-              .setMfunctionValues(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-               .getMfunctionValues()); // inserted by Tiago (27-05-2018)
-              
-              ((BemDegenerationForCsda) bn.getDgn())
-              .setMatrixNodalCartCoords(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-               .getCartesianNodalCoordsMatrix()); // inserted by Tiago (27-05-2018)
+              //((BemDegenerationForCsda) bn.getDgn())
+                //  .setGeometricGradientVectorList(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+                 //   .getGradPhiVector());
               
               //---------------------------------------------------------------------------------------------------------
-              ((BemDegenerationForCsda) bn.getDgn())
-              .setFourCollocPointsNatCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-              .getFourCollocPointsNatCoord()); // inserted by Tiago (27-05-2018)
-              //---------------------------------------------------------------------------------------------------------
+              
+             // ((BemDegenerationForCsda) bn.getDgn())
+             // .setRepresentationList(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+             //   .getRepresentationList());
+              
+             // ((BemDegenerationForCsda) bn.getDgn())
+             //     .setCollPointsListNatCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+             //     .getCollPointsListNatCoord()); // inserted by Tiago (27-05-2018)
+              
+             // ((BemDegenerationForCsda) bn.getDgn())
+             // .setCollPointsListCartCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+             //  .getCollPointsListCartCoord()); // inserted by Tiago (27-05-2018)
+              
+              //((BemDegenerationForCsda) bn.getDgn())
+             // .setIniFinDiscPointsCartCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+              //// .getIniFinDiscPointsCartCoord()); // inserted by Tiago (27-05-2018)
+              
+              //((BemDegenerationForCsda) bn.getDgn())
+              //.setMfunctionValues(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+              // .getMfunctionValues()); // inserted by Tiago (27-05-2018)
+              
+             // ((BemDegenerationForCsda) bn.getDgn())
+             // .setMatrixNodalCartCoords(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+             //  .getCartesianNodalCoordsMatrix()); // inserted by Tiago (27-05-2018)
               
             //---------------------------------------------------------------------------------------------------------
               

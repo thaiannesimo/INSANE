@@ -807,19 +807,15 @@ public class CompactOutput {
           }
 
           out.write("\n  Discontinuity activated = "
-              + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDiscontActiveStatus()
-              + "\n");
+              + ((BemElementWithEmbeddedDiscont) elem).getDiscontActiveStatus()
+              + "\n"); // modified 01-08-2018
 
           out.write("\n  Discontinuity bandwidth = "
-              + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDiscontinuityBandwidth());
+              + ((BemElementWithEmbeddedDiscont) elem).getDiscontinuityBandwidth()); // modified 01-08-2018
 
           out.write("\n\n  Discontinuity normal dir = "
-              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDiscontinuityNormalVector().getElement(0))
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getDiscontinuityNormalVector().getElement(1)));
+              + fmt.format(((BemElementWithEmbeddedDiscont) elem).getDiscontinuityNormalVector().getElement(0))
+              + " \t" + fmt.format(((BemElementWithEmbeddedDiscont) elem).getDiscontinuityNormalVector().getElement(1))); // modified 01-08-2018
 
           out.write("\n\n  Initial discont. edge =");
           for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().size(); j++) {
@@ -842,10 +838,8 @@ public class CompactOutput {
           }
 
           out.write("\n\n  Geometric Grad vector = "
-              + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getGeometricGradientVector().getElement(0)) // Modified by Tiago (28-05-2018)
-              + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getGeometricGradientVector().getElement(1))); // Modified by Tiago (28-05-2018)
+              + fmt.format(((BemElementWithEmbeddedDiscont) elem).getGeometricGradientVector().getElement(0)) // Modified by Tiago (28-05-2018)
+              + " \t" + fmt.format(((BemElementWithEmbeddedDiscont) elem).getGeometricGradientVector().getElement(1))); // Modified by Tiago (28-05-2018)
 
           out.write("\n\n  Displacement jump vector = "
               + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
