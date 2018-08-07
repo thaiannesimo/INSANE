@@ -134,14 +134,13 @@ public class DiagramDraw extends Draw {
       float y = (float) (p1Global.getY());
       float z = (float) (p1Global.getZ());
 
-      NumberFormat numberFormat = new DecimalFormat("0.######");
-//      numberFormat.setMaximumFractionDigits(3);
-      
       double delta = ((IView) this.getView()).getViewState().getGeneralVisualizable().getDrawUnit() / 200.0;
 
       float[] colors = new float[3];
       this.valuesColour.getRGBColorComponents(colors);
       gl.glColor3f(colors[0], colors[1], colors[2]);
+
+      NumberFormat numberFormat = new DecimalFormat("0.######");
       
       gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
       glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "" + numberFormat.format(p1.getY()));
@@ -397,6 +396,7 @@ public class DiagramDraw extends Draw {
   }
 
   /**
+   * isValuesOnOff.
    * @return the valuesOnOff
    */
   public boolean isValuesOnOff() {
@@ -404,6 +404,7 @@ public class DiagramDraw extends Draw {
   }
 
   /**
+   * setValuesOnOff.
    * @param valuesOnOff the valuesOnOff to set
    */
   public void setValuesOnOff(boolean valuesOnOff) {
@@ -411,6 +412,7 @@ public class DiagramDraw extends Draw {
   }
 
   /**
+   * Returns the labelColour.
    * @return the labelColour
    */
   public Color getValuesColour() {
@@ -418,6 +420,7 @@ public class DiagramDraw extends Draw {
   }
 
   /**
+   * Sets the labelColour.
    * @param labelColour the labelColour to set
    */
   public void setValuesColour(Color labelColour) {
