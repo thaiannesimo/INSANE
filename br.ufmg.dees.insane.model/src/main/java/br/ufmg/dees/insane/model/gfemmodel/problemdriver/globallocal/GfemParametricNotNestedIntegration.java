@@ -48,7 +48,7 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
 
   @Override
   public String getLabel() {
-    return "GFemParametricNotNestedIntegration";
+    return "GfemParametricNotNestedIntegration";
   }
 
   @Override
