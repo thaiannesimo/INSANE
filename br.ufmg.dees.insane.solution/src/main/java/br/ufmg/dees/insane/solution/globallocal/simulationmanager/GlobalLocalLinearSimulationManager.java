@@ -123,7 +123,7 @@ public class GlobalLocalLinearSimulationManager extends GlobalLocalSimulationMan
 
     System.out.println("\nSolving Enriched Global Problem");
 
-    this.setUpEnrichedGlobalProblem();
+    this.setUpEnrichedGlobalProblem();   
 
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
