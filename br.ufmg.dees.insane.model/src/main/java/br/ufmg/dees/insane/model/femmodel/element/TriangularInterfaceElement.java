@@ -25,10 +25,8 @@ public class TriangularInterfaceElement extends Triangular {
    *         element.
    */
   public IVector getPointInternalVariables(Degeneration dg) {
-
     // Strategy to order the nodes of the given triangle, according to the larger side of the triangle, 
     // and the clockwise.
-    
     double dist1 = ((ElementNode) this.getNode(0)).getNode().getPoint().distance(((ElementNode) this.getNode(1)).getNode().getPoint());
     double dist2 = ((ElementNode) this.getNode(1)).getNode().getPoint().distance(((ElementNode) this.getNode(2)).getNode().getPoint());
     double dist3 = ((ElementNode) this.getNode(0)).getNode().getPoint().distance(((ElementNode) this.getNode(2)).getNode().getPoint());
@@ -38,7 +36,6 @@ public class TriangularInterfaceElement extends Triangular {
     Node n3 = new Node();
     double b = 0;
 
-    
     if (dist1 >= dist2 && dist1 >= dist3) {
       n1 = ((ElementNode) this.getNode(2)).getNode();
       n2 = ((ElementNode) this.getNode(0)).getNode();
@@ -58,12 +55,10 @@ public class TriangularInterfaceElement extends Triangular {
     
     //Obtaining the rotating characteristics of the triangle relative 
     //to the new local coordinate system s and n.
-    
     double cosTeta = (n3.getX() - n2.getX()) / b;
     double senTeta = (n3.getY() - n2.getY()) / b;
 
     IMatrix trans = new IMatrix(6, 6);
-
     trans.setElement(0, 0, cosTeta);
     trans.setElement(0, 1, senTeta);
     trans.setElement(1, 0, -senTeta);
@@ -91,7 +86,7 @@ public class TriangularInterfaceElement extends Triangular {
     IVector epsilonTilde = new IVector(3);
     double ets = (us3 - us2) / b;
     double etn = 0.0;
-    double etns = (un3 - un2) / (b);
+    double etns = (un3 - un2) / b;
     epsilonTilde.setElement(0, ets);
     epsilonTilde.setElement(1, etn);
     epsilonTilde.setElement(2, etns);
@@ -108,17 +103,15 @@ public class TriangularInterfaceElement extends Triangular {
     IVector epsilonHat = new IVector(3);
     double ehs = 0.0;
     double ehn = (un1 - un1proj) / h;
-    double ehns = (us1 - us1proj) / (h);
+    double ehns = (us1 - us1proj) / h;
     epsilonHat.setElement(0, ehs);
     epsilonHat.setElement(1, ehn);
     epsilonHat.setElement(2, ehns);
-
     
     IVector epsilonLocal = epsilonTilde.add2(epsilonHat);
 
-    IMatrix aux = new IMatrix(3, 3);
-    
     //Tepsilon inversa
+    IMatrix aux = new IMatrix(3, 3);
     aux.setElement(0, 0, Math.pow(cosTeta, 2.0));
     aux.setElement(0, 1, Math.pow(senTeta, 2.0));
     aux.setElement(0, 2,  -senTeta * cosTeta);
@@ -130,8 +123,7 @@ public class TriangularInterfaceElement extends Triangular {
     aux.setElement(2, 2, (Math.pow(cosTeta, 2.0) - Math.pow(senTeta, 2.0)));
 
     IVector epsilonGlobal = aux.mul(epsilonLocal);
-    //epsilonGlobal.setElement(2, epsilonGlobal.getElement(2)*2.0);
-
+   
     return epsilonGlobal;
   }
 
