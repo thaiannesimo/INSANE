@@ -42,11 +42,11 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * A class to compute Interaction integral, I, aiming to calculate mode i & ii SIF.
+ * A class to compute Interaction integral, I, aiming to calculate mode i & ii SIF.<br>
+ * see An extended finite element library, Bordas et al., Int. J. Numer. Meth. Engng, 2006; n.2, pp. 1-33<br>
+ * see Also, An Object-Oriented approach to the XFEM with Applications to Fracture Mechanics, Nguyen Vinh Phu, 2005
  * @author Mohammad Malekan, Felicio Barros
  * @since June 2016
- * @see An extended finite element library, Bordas et al., Int. J. Numer. Meth. Engng, 2006; n.2, pp. 1-33
- * @see Also, An Object-Oriented approach to the XFEM with Applications to Fracture Mechanics, Nguyen Vinh Phu, 2005
  */
 public class ComputeInteractionIntegral {
   private Model model;

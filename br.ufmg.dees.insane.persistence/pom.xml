@@ -60,11 +60,6 @@
    <!-- Axis 2 dependencies -->
     <dependency>
       <groupId>org.apache.axis2</groupId>
-      <artifactId>axis2</artifactId>
-      <version>1.6.1</version>
-    </dependency>
-    <dependency>
-      <groupId>org.apache.axis2</groupId>
       <artifactId>axis2-adb</artifactId>
       <version>1.6.1</version>
     </dependency>
@@ -105,14 +100,12 @@
       <artifactId>stax-utils</artifactId>
       <version>20060502</version>
     </dependency>
-	
+
     <!-- https://mvnrepository.com/artifact/com.itextpdf/itextpdf -->
     <dependency>
       <groupId>com.itextpdf</groupId>
       <artifactId>itextpdf</artifactId>
-      <version>5.0.6</version>
     </dependency>
-
 
   </dependencies>
 

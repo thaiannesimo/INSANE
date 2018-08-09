@@ -178,6 +178,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
+   * setWeightFunction.
    * @param weightFunction the weight function to set.
    */
   public void setWeightFunction(WeightFunction weightFunction) {
@@ -185,6 +186,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
+   * getWeightFunction.
    * @return The weight function.
    */
   public WeightFunction getWeightFunction() {
@@ -391,6 +393,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
+   * getNodeWeight.
    * @param x The point x.
    * @return The weight function value for this node.
    */
@@ -399,6 +402,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
+   * getNodeWeightFirstDerivative.
    * @param x The point x.
    * @return the nodeWeight first derivative w.r.t. (x,y,z)
    */
@@ -573,6 +577,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
+   * getNodalIntegrationCell.
    * @return The integration domain of this node.
    */
   public Element getNodalIntegrationCell() {
@@ -580,6 +585,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
+   * setMatrixesB.
    * @param b The set of matrixes b of this node availed at this node. The matrixes are in support domain order.
    */
   public void setMatrixesB(IMatrix b) {
@@ -587,6 +593,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
   }
 
   /**
+   * getMatrixesB.
    * @return The matrixes B of this node availed at this node. The matrixes are in support domain order.
    */
   public IMatrix getMatrixesB() {

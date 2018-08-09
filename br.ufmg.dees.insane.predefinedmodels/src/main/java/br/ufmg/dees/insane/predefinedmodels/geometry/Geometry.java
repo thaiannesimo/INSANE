@@ -53,6 +53,7 @@ public abstract class Geometry {
   private ArrayList<Element> elementsList;
 
   /**
+   * getElementType.
    * @return The elementType.
    **/
   public String getElementType() {
@@ -60,6 +61,7 @@ public abstract class Geometry {
   }
 
   /**
+   * getElementGeometry.
    * @return The elementGeometry.
    **/
   public String getElementGeometry() {
@@ -67,6 +69,7 @@ public abstract class Geometry {
   }
 
   /**
+   * getFactorlessNumberOfLinearElements.
    * @return The nunFactorlessElements.
    **/
   public int getFactorlessNumberOfLinearElements() {
@@ -74,6 +77,7 @@ public abstract class Geometry {
   }
 
   /**
+   * displacementPrescribed.
    * @return The bpv.
    **/
   public BooleanPointValues displacementPrescribed() {
@@ -81,6 +85,7 @@ public abstract class Geometry {
   }
 
   /**
+   * isInternal.
    * @return If is a internal.
    **/
   public boolean isInternal() {
@@ -88,6 +93,7 @@ public abstract class Geometry {
   }
 
   /**
+   * getLabel.
    * @return The label.
    **/
   public String getLabel() {
@@ -95,6 +101,7 @@ public abstract class Geometry {
   }
 
   /**
+   * getNodesList.
    * @return The nodesList.
    **/
   public ArrayList<Node> getNodesList() {
@@ -102,6 +109,7 @@ public abstract class Geometry {
   }
 
   /**
+   * getElementsList.
    * @return The elementsList.
    **/
   public ArrayList<Element> getElementsList() {
@@ -109,6 +117,7 @@ public abstract class Geometry {
   }
 
   /**
+   * setElementType.
    * @param elementType The elementType to be set.
    **/
   public void setElementType(String elementType) {
@@ -116,6 +125,7 @@ public abstract class Geometry {
   }
 
   /**
+   * setElementGeometry.
    * @param elementGeometry The elementGeometry to be set.
    **/
   public void setElementGeometry(String elementGeometry) {
@@ -123,6 +133,7 @@ public abstract class Geometry {
   }
 
   /**
+   * setNunOfFactorlessElements.
    * @param nunFactorlessElements The nunFactorlessElements to be set.
    **/
   public void setNunOfFactorlessElements(int nunFactorlessElements) {
@@ -130,6 +141,7 @@ public abstract class Geometry {
   }
 
   /**
+   * setPrescribedDisplacement.
    * @param bpv The bpv to be set.
    **/
   public void setPrescribedDisplacement(BooleanPointValues bpv) {
@@ -137,6 +149,7 @@ public abstract class Geometry {
   }
 
   /**
+   * setInternal.
    * @param internal The internal status.
    **/
   public void setInternal(boolean internal) {
@@ -144,6 +157,7 @@ public abstract class Geometry {
   }
 
   /**
+   * setLabel.
    * @param label The label to be set.
    **/
   public void setLabel(String label) {
@@ -151,6 +165,7 @@ public abstract class Geometry {
   }
 
   /**
+   * setNodesList.
    * @param nodesList The nodesList to be set.
    **/
   public void setNodesList(ArrayList<Node> nodesList) {
@@ -158,6 +173,7 @@ public abstract class Geometry {
   }
 
   /**
+   * setElementsList.
    * @param elementsList The elementsList to be set.
    **/
   public void setElementsList(ArrayList<Element> elementsList) {
@@ -165,6 +181,7 @@ public abstract class Geometry {
   }
 
   /**
+   * add.
    * @param a A BemNode to be added.
    **/
   public void add(Node a) {
@@ -172,6 +189,7 @@ public abstract class Geometry {
   }
 
   /**
+   * add.
    * @param a A BemElement to be added.
    **/
   public void add(Element a) {
@@ -179,6 +197,7 @@ public abstract class Geometry {
   }
 
   /**
+   * getGeometryCorner.
    * @param label A String.
    * @param array An ArrayList of GeometryCorner.
    * @return A GeometryCorner.
@@ -193,6 +212,7 @@ public abstract class Geometry {
   }
 
   /**
+   * getGeometryEdge.
    * @param label A String.
    * @param array An ArrayList of GeometryEdge.
    * @return A GeometryEdge.
@@ -207,6 +227,7 @@ public abstract class Geometry {
   }
 
   /**
+   * getGeometryEdgesByCorner.
    * @param c A GeometryCorner.
    * @param edges An ArrayList of GeometryElement.
    * @return A GeometryEdge[].
@@ -232,6 +253,7 @@ public abstract class Geometry {
   }
 
   /**
+   * getGeometrySurface.
    * @param label A String.
    * @param array An ArrayList of GeometrySurface.
    * @return A GeometrySurface.

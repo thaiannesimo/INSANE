@@ -473,6 +473,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * getInfluenceLineViewState.
    * @return influenceline vieew state.
    */
   public InfluenceLineVisualizable getInfluenceLineViewState() {
@@ -480,6 +481,7 @@ public class PostpViewState extends ViewState implements Serializable {
   }
 
   /**
+   * setInfluenceLineViewState.
    * @param influenceLineViewState state.
    */
   public void setInfluenceLineViewState(InfluenceLineVisualizable influenceLineViewState) {

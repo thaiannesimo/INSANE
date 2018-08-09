@@ -138,6 +138,7 @@ public abstract class AnalysisSelector {
   }
 
   /**
+   * changeModelDueToChosenSolution.
    * @param model A BemModel.
    * @param progressiveCellActivation A boolean.
    */

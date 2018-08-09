@@ -299,7 +299,9 @@ public class FacesComposer implements Composable {
           Curve curve = edge.getEdge().getShapeCurve();
 
           double[] center = center(f);
-          gl.glColor3i(255, 255, 255);
+          float[] colors = new float[3];
+          this.getVisualizable().getLabelColor().getRGBColorComponents(colors);
+          gl.glColor3f(colors[0], colors[1], colors[2]);
 
           if (curve instanceof Circle) {
             gl.glRasterPos3f((float) ((((Circle) curve).getCenter().getX() + ((Circle) curve).getRadius() + delta / 4)),
@@ -387,7 +389,9 @@ public class FacesComposer implements Composable {
         // drawing the faces labels
         if (this.faceVisualizable.isLabelOn()) {
           double[] center = center(f);
-          gl.glColor3i(255, 255, 255);
+          float[] colors = new float[3];
+          this.getVisualizable().getLabelColor().getRGBColorComponents(colors);
+          gl.glColor3f(colors[0], colors[1], colors[2]);
           gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
           gl.glEnable(GL2.GL_DEPTH_TEST);
           glut.glutBitmapString(faceVisualizable.getFontOpenGl(), f.getId());

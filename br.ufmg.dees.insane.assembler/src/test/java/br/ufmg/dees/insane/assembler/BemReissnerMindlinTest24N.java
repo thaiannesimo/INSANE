@@ -396,6 +396,7 @@ public class BemReissnerMindlinTest24N extends TestCase {
   }
 
   /**
+   * getBoundarySolutionReference.
    * @return A vector.
    */
   private IVector getBoundarySolutionReference() {

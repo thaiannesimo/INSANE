@@ -93,7 +93,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
     color = new Color(143, 143, 143);
     openFaceColor = Color.CYAN;
     label = "";
-    labelColor = Color.RED;
+    labelColor = Color.white;
     labelFontType = "Arial";
     labelSize = 10;
     labelStyle = Font.PLAIN;

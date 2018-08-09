@@ -103,6 +103,7 @@ public class BemProblemDriver extends ProblemDriver {
   }
 
   /**
+   * setFirstBie.
    * @param firstBie A String which defines the first BIE to be used.
    * @param boundaryFormulation A String which defines which formulation to use for boundary nodes.
    * @param domainFormulation A String which defines which formulation to use for domain nodes.
@@ -124,6 +125,7 @@ public class BemProblemDriver extends ProblemDriver {
   }
 
   /**
+   * setSecondBie.
    * @param secondBie An String which defines the second BIE to be used.
    * @param boundaryFormulation A String which defines which formulation to use for boundary nodes.
    * @param domainFormulation A String which defines which formulation to use for domain nodes.
@@ -254,6 +256,7 @@ public class BemProblemDriver extends ProblemDriver {
   }
 
   /**
+   * getFirstBieFormulationKey.
    * @param n A BemNode.
    * @return The problemdriver's firstBIEFormulationKey
    */
@@ -306,6 +309,7 @@ public class BemProblemDriver extends ProblemDriver {
   }
 
   /**
+   * getSecondBieFormulationKey.
    * @param n A BemNode.
    * @return The problemdriver's secondBIEFormulationKey
    */

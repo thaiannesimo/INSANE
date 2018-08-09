@@ -34,6 +34,7 @@ import java.util.LinkedList;
 import java.util.Locale;
 
 /**
+ * ContourCalculator.
  * @author Penna, S.S. Pitangueira, Roque
  * @since 28/10/2006
  */

@@ -123,6 +123,7 @@ public class HedsPersistence implements Serializable {
   }
 
   /**
+   * getDataStructure.
    * @return The dataStructure of this application.
    */
 
@@ -131,6 +132,7 @@ public class HedsPersistence implements Serializable {
   }
 
   /**
+   * setOriginalHeds.
    * @param oheds The original dataStructure of this application before applied the mesh command.
    */
 
@@ -507,6 +509,7 @@ public class HedsPersistence implements Serializable {
   }
 
   /**
+   * fillInsaneFromFile.
    * @param newdirPath file which contains the dataStructure.
    * @return Returns the HalfEdgeDataStructure
    */

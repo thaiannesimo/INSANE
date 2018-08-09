@@ -97,6 +97,7 @@ public class ArcBall {
   }
 
   /**
+   * setBounds.
    * @param newWidth width.
    * @param newHeight height.
    */
@@ -110,6 +111,7 @@ public class ArcBall {
 
   // Mouse down
   /**
+   * click.
    * @param newPt new point.
    */
   public void click(Point newPt) {
@@ -119,6 +121,7 @@ public class ArcBall {
 
   // Mouse drag, calculate rotation
   /**
+   * drag.
    * @param newPt new point.
    * @param newRot new rotation.
    */

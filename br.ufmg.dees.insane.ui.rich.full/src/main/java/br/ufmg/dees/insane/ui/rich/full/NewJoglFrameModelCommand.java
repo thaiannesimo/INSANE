@@ -99,7 +99,7 @@ public class NewJoglFrameModelCommand implements Command {
       if (optionButton == JFileChooser.APPROVE_OPTION) {
         File file = fileChooser.getSelectedFile();
         if (file.exists() && file.isFile() && file.canRead()) {
-          JOptionPane.showMessageDialog(parent, bundle.getString("dlgModelName_msg7"), bundle.getString("dlgErrorMsg"),
+          JOptionPane.showMessageDialog(parent, bundle.getString("dlgModelName_msg3"), bundle.getString("dlgErrorMsg"),
               JOptionPane.ERROR_MESSAGE);
         } else {
           String modelName = fileChooser.getSelectedFile().getName();

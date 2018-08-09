@@ -3743,6 +3743,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * fillMomentCurvatureLaw.
    * @param ns name space.
    * @param xmlElement omeElemet
    * @param mat material.
@@ -4309,6 +4310,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * getBondLaw.
    * @param ns name space.
    * @param xmlElement omeElement.
    * @return damage law.
@@ -4340,6 +4342,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * fillBondLaw.
    * @param ns name space.
    * @param xmlElement omeElemet
    * @param mat material.
@@ -6186,6 +6189,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * addMovingLoading.
    * @param e Element which belongs to loading path.
    * @param pL loading coordinates.
    * @param cont inner cont.
@@ -9115,6 +9119,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * fillFileFromInelasticDamageLaw.
    * @param elmTagILaw Tags for inelastic law.
    * @param material material
    * @param inelasticLaw inelastic law.
@@ -9336,6 +9341,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * fillFileFromBondLaw.
    * @param elmTagBondLaw omelement.
    * @param bondLaw damage law
    */

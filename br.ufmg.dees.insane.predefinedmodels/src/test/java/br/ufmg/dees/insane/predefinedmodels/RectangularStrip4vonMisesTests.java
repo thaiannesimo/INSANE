@@ -215,6 +215,7 @@ public class RectangularStrip4vonMisesTests extends TestCase {
   }
 
   /**
+   * assembleUniformVector.
    * @param v A IVector.
    * @param n A int.
    * @return A vector.

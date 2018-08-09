@@ -1294,9 +1294,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
     showElementLoads = elementLoadVisualizable.isOn();
   }
 
-  /**
-   * @param e the ActionEvent e.
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
   }
 

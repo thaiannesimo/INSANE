@@ -1100,6 +1100,7 @@ public class VariableDistanceBoundary {
   }
 
   /**
+   * getDistanceToReferenceLine.
    * @param candidate The candidate.
    * @return the distance to the reference line
    */

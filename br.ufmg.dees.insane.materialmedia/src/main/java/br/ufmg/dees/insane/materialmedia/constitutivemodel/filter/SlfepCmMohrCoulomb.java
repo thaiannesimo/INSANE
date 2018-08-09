@@ -131,6 +131,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
   }
 
   /**
+   * getI1.
    * @param cv cv.
    * @return I1.
    */
@@ -141,6 +142,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
   }
 
   /**
+   * getDfdI1.
    * @param cv cv.
    * @return dfdi1.
    */
@@ -168,6 +170,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
   }
 
   /**
+   * getJ2.
    * @param cv cv.
    * @return j2.
    */
@@ -185,6 +188,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
   }
 
   /**
+   * getDfdJ2.
    * @param cv cv.
    * @return dfdj2.
    */
@@ -218,6 +222,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
   }
 
   /**
+   * getJ3.
    * @param cv cv.
    * @return j3.
    */
@@ -235,6 +240,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
   }
 
   /**
+   * getDJ3ds.
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -258,6 +264,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
   }
 
   /**
+   * getTheta.
    * @param cv cv.
    * @return Theta.
    */
@@ -281,6 +288,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
   }
 
   /**
+   * getDfdTheta.
    * @param cv cv.
    * @return dfdtheta.
    */
