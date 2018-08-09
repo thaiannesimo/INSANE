@@ -82,10 +82,10 @@ public class GlobalLocalLinearTestePersistenceOriginal {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(2.0, 1.0, 0.0)); // enrich n2
-    simulationManager.setLocalProblemHeight(0.5);
-    simulationManager.setLocalProblemWidth(0.5);
-    simulationManager.setDivisionsNumber(1);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(1000.0, 100.0, 0.0)); // enrich n2
+    simulationManager.setLocalProblemHeight(120);
+    simulationManager.setLocalProblemWidth(200);
+    simulationManager.setDivisionsNumber(2);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setKappaParameter(1E4);
     simulationManager.setPenaltyParameter(3E10);
@@ -110,27 +110,31 @@ public class GlobalLocalLinearTestePersistenceOriginal {
 
     // Degenerations
     PrescribedDegeneration deg = new PrescribedDegeneration();
-    deg.setThickness(1.0);
+    deg.setThickness(50.0);
     deg.setMaterial(mat);
     deg.setOriginalLabel("dMatrix");
     simulationManager.setLocalDegeneration(deg);
 
-    // Enrichment
-    PolynomialEnrichment enrich = new PolynomialEnrichment();
-    enrich.setLabel("poly");
-    ArrayList<Integer> parX = new ArrayList<Integer>();
-    parX.add(1);
-    parX.add(0);
-    ArrayList<Integer> parY = new ArrayList<Integer>();
-    parY.add(0);
-    parY.add(1);
-    ArrayList<Integer> parZ = new ArrayList<Integer>();
-    parZ.add(0);
-    parZ.add(0);
-    enrich.setEnrichmentParameters(parX, parY, parZ);
-    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    enrichList.add(enrich);
-    simulationManager.setLocalEnrichmentsList(enrichList);
+//    // Enrichment
+//    PolynomialEnrichment enrich = new PolynomialEnrichment();
+//    enrich.setLabel("poly");
+//    ArrayList<Integer> parX = new ArrayList<Integer>();
+//    parX.add(1);
+//    parX.add(0);
+//    ArrayList<Integer> parY = new ArrayList<Integer>();
+//    parY.add(0);
+//    parY.add(1);
+//    ArrayList<Integer> parZ = new ArrayList<Integer>();
+//    parZ.add(0);
+//    parZ.add(0);
+//    enrich.setEnrichmentParameters(parX, parY, parZ);
+//    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+//    enrichList.add(enrich);
+//    simulationManager.setLocalEnrichmentsList(enrichList);
+    
+//  // Enrichment
+  ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+  simulationManager.setLocalEnrichmentsList(enrichList);
 
     // SimilationManager - GlobalLocalLinearNotNestedIntegration
     simulationManager.setGlobalSolverType(1);

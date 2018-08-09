@@ -98,10 +98,10 @@ public class GlobalLocalTestePersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(1000.0, 50.0, 0.0)); // enrich n2
-    simulationManager.setLocalProblemHeight(110);
-    simulationManager.setLocalProblemWidth(730);
-    simulationManager.setDivisionsNumber(1);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(312.25, 281.25, 0.0)); // enrich n2
+    simulationManager.setLocalProblemHeight(260);
+    simulationManager.setLocalProblemWidth(320);
+    simulationManager.setDivisionsNumber(2);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(4);
     simulationManager.setKappaParameter(1E4);
@@ -121,6 +121,7 @@ public class GlobalLocalTestePersistence {
     // ConstitutiveModel
     ConstitutiveModel cm = ConstitutiveModel.createInstance("MLFOCM_SCM_FD", am.getLabel());
     //ConstitutiveModel cm = ConstitutiveModel.createInstance("SLFICM_SIDamage_Mazars", am.getLabel());
+    //ConstitutiveModel cm = ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel());
     simulationManager.setLocalConstitutiveModel(cm);
     
     //Pega o material do global
@@ -128,31 +129,31 @@ public class GlobalLocalTestePersistence {
 
     // Degenerations
     GlobalLocalDegeneration deg = new GlobalLocalDegeneration();
-    deg.setThickness(50.0);
+    deg.setThickness(100.0);
     deg.setMaterial(mat);
     deg.setOriginalLabel("dMatrix");
     simulationManager.setLocalDegeneration(deg);
     
  // Enrichment
-    PolynomialEnrichment enrich = new PolynomialEnrichment();
-    enrich.setLabel("poly");
-    ArrayList<Integer> parX = new ArrayList<Integer>();
-    parX.add(1);
-    parX.add(0);
-    ArrayList<Integer> parY = new ArrayList<Integer>();
-    parY.add(0);
-    parY.add(1);
-    ArrayList<Integer> parZ = new ArrayList<Integer>();
-    parZ.add(0);
-    parZ.add(0);
-    enrich.setEnrichmentParameters(parX, parY, parZ);
-    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    enrichList.add(enrich);
-    simulationManager.setLocalEnrichmentsList(enrichList);
+//    PolynomialEnrichment enrich = new PolynomialEnrichment();
+//    enrich.setLabel("poly");
+//    ArrayList<Integer> parX = new ArrayList<Integer>();
+//    parX.add(1);
+//    parX.add(0);
+//    ArrayList<Integer> parY = new ArrayList<Integer>();
+//    parY.add(0);
+//    parY.add(1);
+//    ArrayList<Integer> parZ = new ArrayList<Integer>();
+//    parZ.add(0);
+//    parZ.add(0);
+//    enrich.setEnrichmentParameters(parX, parY, parZ);
+//    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+//    enrichList.add(enrich);
+//    simulationManager.setLocalEnrichmentsList(enrichList);
 
 //    // Enrichment
-//    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-//    simulationManager.setLocalEnrichmentsList(enrichList);
+    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+    simulationManager.setLocalEnrichmentsList(enrichList);
 
     // SimilationManager - GlobalLocalLinearNotNestedIntegration
     simulationManager.setGlobalSolverType(1);
