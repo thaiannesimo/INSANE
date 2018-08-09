@@ -49,8 +49,8 @@ public class LatticeModelTreatTypeSetuperTest {
     // lmttTest.testMeshConform();
     // lmttTest.testMesh();
     lmttTest.prepareTest();
-    lmttTest.testSetUp();
-    // lmttTest.testModelGeneration();
+    //lmttTest.testSetUp();
+     lmttTest.testModelGeneration();
   }
 
   private void testSetUp() throws Exception {
@@ -283,12 +283,12 @@ public class LatticeModelTreatTypeSetuperTest {
     // Set particle parameters
     pdm = new ParticleDataManager();
     pdm.setParticleType("SphericalParticle");
-    pdm.setParticleFraction(0.4); // need to change min and max particle number
-    pdm.setDistributionFactor(0.3);
+    pdm.setParticleFraction(0.9); // need to change min and max particle number
+    pdm.setDistributionFactor(0.02);
     pdm.setDistributionType("Continuous");
     pdm.setFullerExp(0.5);
-    pdm.setMaxSieveSize(50.0); // need to change min and max particle number
-    pdm.setMinSieveSize(25.0); // need to change min and max particle number
+    pdm.setMaxSieveSize(25.0); // need to change min and max particle number
+    pdm.setMinSieveSize(0.30); // need to change min and max particle number
     pdm.setHalfEdgeDataStructure(heds);
     pdm.setModel(model);
     ArrayList<String> degLabels = new ArrayList<String>();
@@ -299,9 +299,9 @@ public class LatticeModelTreatTypeSetuperTest {
     pdm.setDegenerationLabels(degLabels);
 
     // # INIT DATA MANAGER #
-    // pdm.init();
-    pdm.getParticleList().add(new SphericalParticle(new IPoint3d(150, 50, 0), 21.0));
-    pdm.getParticleList().add(new SphericalParticle(new IPoint3d(25, 50, 0), 9.5));
+    pdm.init();
+    //pdm.getParticleList().add(new SphericalParticle(new IPoint3d(150, 50, 0), 21.0));
+    //pdm.getParticleList().add(new SphericalParticle(new IPoint3d(25, 50, 0), 9.5));
     // lmtt.setUp(model, pdm);
   }
 

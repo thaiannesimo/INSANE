@@ -707,7 +707,7 @@ public class NewStressIntensityFactors {
    */
   public IVector getdQ(Element element, Degeneration deg) {
 
-    double[] q = new double[4];
+    ArrayList<Double> q = new ArrayList<Double>();
 
     for (int i = 0; i < element.getIncidence().size(); i++) {
 
@@ -720,14 +720,18 @@ public class NewStressIntensityFactors {
           .sqrt(Math.pow((this.crackTipPoint.getX() - xp), 2) + Math.pow((this.crackTipPoint.getY() - yp), 2));
 
       if (rad <= this.getRadius()) {
-        q[i] = 1.0;
+        q.add(1.0);
 
       } else {
-        q[i] = 0.0;
+        q.add(0.0);
       }
     }
 
-    IVector qNodalVector = new IVector(q);
+    IVector qNodalVector = new IVector(q.size());
+    for (int i = 0; i < q.size(); i++) {
+      qNodalVector.setElement(i, q.get(i));
+
+    }
 
     double[] naturalCoords = deg.getRepresentation().getNaturalcoords().toDouble();
 

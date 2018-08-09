@@ -138,7 +138,7 @@ public class RandomParticleDistributionModel extends Model {
       
     } // end else  
     
-    //System.out.println(heds.getSummary());
+  //  System.out.println(heds.getSummary());
     
     return heds;
   }

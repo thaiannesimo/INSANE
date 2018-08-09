@@ -1,22 +1,24 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2007 Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
- * Engenharia de Estruturas
+ * Copyright (C) 2003-2007 Universidade Federal de Minas Gerais Escola de
+ * Engenharia Departamento de Engenharia de Estruturas
  * 
- * Author's email : insane@dees.ufmg.br Author's website : http://www.insane.dees.ufmg.br
+ * Author's email : insane@dees.ufmg.br Author's website :
+ * http://www.insane.dees.ufmg.br
  * 
- * This program is free software; you can redistribute it and/or modify it under the terms of the
- * GNU General Public License as published by the Free Software Foundation; either version 2 of the
- * License, or any later version.
+ * This program is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License as published by the Free Software
+ * Foundation; either version 2 of the License, or any later version.
  * 
- * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
- * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+ * details.
  * 
- * You should have received a copy of the GNU General Public License along with this program; if
- * not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
- * 02111-1307, USA.
+ * You should have received a copy of the GNU General Public License along with
+ * this program; if not, write to the Free Software Foundation, Inc., 59 Temple
+ * Place - Suite 330, Boston, MA 02111-1307, USA.
  */
 
 package br.ufmg.dees.insane.persistence;
@@ -397,12 +399,12 @@ import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
- * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to
- * handle xml files. The Class ValidateSAXStream, validates the xml file against the Insane XML
- * Schema
+ * A class representing PersistenceAiosXML using XML Schema for validation and
+ * Axiom (Axis2) to handle xml files. The Class ValidateSAXStream, validates the
+ * xml file against the Insane XML Schema
  * 
- * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel
- *         Penna, Luciana Camara, Anderson Wolenski
+ * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca,
+ *         Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
  * @since September 2003.
  * @version 14/11/2012, last modified May 2014
  */
@@ -455,8 +457,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private static HashMap<String, HalfEdgeDataStructure> crossSectionData;
 
   /**
-   * Variable used to determine whether the data to be written in the XML document relate to the
-   * input data.
+   * Variable used to determine whether the data to be written in the XML
+   * document relate to the input data.
    */
   private boolean inputData = false;
 
@@ -494,8 +496,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is used to handle the
-   * reading of the xml
+   * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is
+   * used to handle the reading of the xml
    * 
    * @param fileName The output file name
    * @throws Exception An Exception can be thrown
@@ -578,8 +580,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Fills the nodal distribution mode: True: Automatic Nodal Distribution; False: Manual Nodal
-   * Distribution.
+   * Fills the nodal distribution mode: True: Automatic Nodal Distribution;
+   * False: Manual Nodal Distribution.
    * 
    * @param fileName the with data.
    */
@@ -600,8 +602,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Fills the external domain limits vertices. If nodal distribution type is manual, also
-   * identifies and fills the external nodes, which is necessary when creating the Voronoi cells.
+   * Fills the external domain limits vertices. If nodal distribution type is
+   * manual, also identifies and fills the external nodes, which is necessary
+   * when creating the Voronoi cells.
    * 
    * @param fileName the with data.
    */
@@ -696,9 +699,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Fills the necessary information to create the automatic node distribution. Finally creates
-   * instances of the first Node, first mFreeNode and first Element at its respectively lists. So
-   * the original lists are cleaned and filled with the new created objects.
+   * Fills the necessary information to create the automatic node distribution.
+   * Finally creates instances of the first Node, first mFreeNode and first
+   * Element at its respectively lists. So the original lists are cleaned and
+   * filled with the new created objects.
    * 
    * @param fileName the with data.
    */
@@ -871,8 +875,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method calculates the Voronoi vertices for each node. This method is originated wrote for
-   * MeshFree Methods with SCNI (Stabilized Conforming Nodal Integration) by Breno Faria, 2013.
+   * This method calculates the Voronoi vertices for each node. This method is
+   * originated wrote for MeshFree Methods with SCNI (Stabilized Conforming
+   * Nodal Integration) by Breno Faria, 2013.
    * 
    * @param fileName the with data.
    * @throws Exception The exception.
@@ -920,9 +925,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method computes and fills a list of T3 triangle elements based on a set of nodes. This
-   * method is only necessary when using MFree with SCNI scheme. So it is possible to the INSANE
-   * Post Processor drawing the smoothed results.
+   * This method computes and fills a list of T3 triangle elements based on a
+   * set of nodes. This method is only necessary when using MFree with SCNI
+   * scheme. So it is possible to the INSANE Post Processor drawing the smoothed
+   * results.
    * 
    * @param elements the list to create the list of triangles elements
    */
@@ -974,8 +980,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method fills a String that identifies the constraint imposition method of the model, like
-   * Lagrange Multipliers or Penalty Method, if any is used.
+   * This method fills a String that identifies the constraint imposition method
+   * of the model, like Lagrange Multipliers or Penalty Method, if any is used.
    * 
    * @param fileName the with data.
    * @throws Exception The exception.
@@ -1146,7 +1152,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else {
         printSteps = 1;
       }
-
 
       // Read "<Step ...>"
       OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));
@@ -1947,12 +1952,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
                 // Read "<MasterDOFs ...>"
                 /*
-                 * String for the assignment of master-slave relation between degrees of freedom.
-                 * The number of input values is the same of the restraints. A false value means
-                 * that no master-slave relation exists for the considered DOF. Otherwise, the name
-                 * of the master node related to this one must be informed. Ex: <MasterDOFs>false
-                 * 3</MasterDOFs> indicates that the first dof has no master-slave relation, while
-                 * the second dof is related to the same of the node "3". Works only for linear and
+                 * String for the assignment of master-slave relation between
+                 * degrees of freedom. The number of input values is the same of
+                 * the restraints. A false value means that no master-slave
+                 * relation exists for the considered DOF. Otherwise, the name
+                 * of the master node related to this one must be informed. Ex:
+                 * <MasterDOFs>false 3</MasterDOFs> indicates that the first dof
+                 * has no master-slave relation, while the second dof is related
+                 * to the same of the node "3". Works only for linear and
                  * omogeneous relations, with no multiple slave relations.
                  */
                 // TODO eventually generalize the approach
@@ -3504,7 +3511,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               fillInelasticLaw(ns, xmlElement, mat, dl);
               ((MazarsMaterial) mat).setDamageLaw(dl);
             }
-            // Read "<MazarsMicropolarDamageLaw ...>" used in materials DamageLaw
+            // Read "<MazarsMicropolarDamageLaw ...>" used in materials
+            // DamageLaw
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsMicropolarDamageLaw"));
             if (!(xmlElement == null)) {
               InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
@@ -3652,8 +3660,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(ThermalIsotropicMaterial.EMISSIVITY, Double.parseDouble(text));
             }
-            
-         // Read "<FractureToughness ...>"
+
+            // Read "<FractureToughness ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureToughness"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
@@ -5155,7 +5163,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             elm.setShape(model.getShape(shapeId));
             elm.setMyProblemDriver(model.getProblemDriver());
             if (elmId.equals("ParametricElement.Bar")) {
-              // Read "<IntegrationPointType>" para Elements do tipo "ParametricElement.Bar"
+              // Read "<IntegrationPointType>" para Elements do tipo
+              // "ParametricElement.Bar"
               xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationPointType"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
@@ -5172,7 +5181,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elm = new GFemElement();
               elm.setParametricElm(oldElm);
             }
-            //Larissa
+            // Larissa
             if (this.getModel().getProblemDriver() instanceof GfemParametricNotNestedIntegration
                 || this.getModel().getProblemDriver() instanceof GfemPhysicallyNonLinearNotNestedIntegration) {
               Element oldElm = elm;
@@ -7558,10 +7567,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 crackIncrement = Double.parseDouble(text);
               }
 
-              ((GFemModel) model).getDiscontinuitiesNewLefmCrack()
-                  .add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint, label, model, firstTheta0, lastTheta0,
-                      fracModes, integRadiusMult, singleOrDoubleCrackTip, crackIncrement));
-              ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
+              // ((GFemModel) model).getDiscontinuitiesNewLefmCrack()
+              // .add(new NewLefmCrackGrowthByGfem(firstPoint, secondPoint,
+              // label, model, firstTheta0, lastTheta0,
+              // fracModes, integRadiusMult, singleOrDoubleCrackTip,
+              // crackIncrement));
+              // ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
             }
           }
         }
@@ -7801,11 +7812,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method reads the parameters to handle the material mesostructure, i.e., the data to
-   * generate a random particle distribution (stored in the Particle Data Manager).
+   * This method reads the parameters to handle the material mesostructure,
+   * i.e., the data to generate a random particle distribution (stored in the
+   * Particle Data Manager).
    * 
    * @param fileName The data file.
-   * @throws Exception An exception corresponding to a problem in reading the data.
+   * @throws Exception An exception corresponding to a problem in reading the
+   *         data.
    */
   public void fillRandomParticleParametersFromFile(String fileName) {
 
@@ -7813,7 +7826,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     ParticleDataManager dataManager = new ParticleDataManager();
     ((RandomParticleDistributionModel) this.getModel()).setDataManager(dataManager);
 
-    // TODO CREATE IF-ELSE [if generate particles in processing -> all the code beneath
+    // TODO CREATE IF-ELSE [if generate particles in processing -> all the code
+    // beneath
     // else -> read a particle list]
 
     try {
@@ -7829,9 +7843,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       OMElement ppElement = modelElement.getFirstChildWithName(new QName(ns, MesoModelTags.PARTICLE_PARAMETERS));
 
       /*
-       * Read "<NumericalModel...>" (if you want to use the random particle generator with your
-       * numerical method, insert here another conditional and instantiate the numericalModel and
-       * the setuper attributes of MesostructureModel using the (numerical) model you want.)
+       * Read "<NumericalModel...>" (if you want to use the random particle
+       * generator with your numerical method, insert here another conditional
+       * and instantiate the numericalModel and the setuper attributes of
+       * MesostructureModel using the (numerical) model you want.)
        */
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.NUMERICAL_MODEL));
       if (!(xmlElement == null)) {
@@ -7852,8 +7867,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
 
       /*
-       * Read "<NumericalTreatType...>" (how to treat the particle information - conform mesh, non
-       * conform mesh etc.)
+       * Read "<NumericalTreatType...>" (how to treat the particle information -
+       * conform mesh, non conform mesh etc.)
        */
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.NUMERICAL_TREAT_TYPE));
       if (!(xmlElement == null)) {
@@ -7917,7 +7932,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         } // end 'Continuous'
 
         if (distText.equals(MesoModelTags.PRESCRIBED)) {
-          // Read "<Sizes...>" (sieves sizes of some prescribed granulometric test (#))
+          // Read "<Sizes...>" (sieves sizes of some prescribed granulometric
+          // test (#))
           xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.PRESCRIBED_SIEZES));
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
@@ -7930,9 +7946,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
 
           /*
-           * Read "<Percentage...>" (the passing percentage (%) of each sieve size. In the same
-           * order as the <Sizes> array. The 1st % is equivalent to the quantity passing to the 1st
-           * #, the 2nd % corresponds to the 2nd #, and so on.)
+           * Read "<Percentage...>" (the passing percentage (%) of each sieve
+           * size. In the same order as the <Sizes> array. The 1st % is
+           * equivalent to the quantity passing to the 1st #, the 2nd %
+           * corresponds to the 2nd #, and so on.)
            */
           xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.PRESCRIBED_PERCENTAGES));
           if (!(xmlElement == null)) {
@@ -7970,8 +7987,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
 
       /*
-       * Read "<MaterialLabelsList...>" (the order indicates which material is matrix and which one
-       * is aggregate)
+       * Read "<MaterialLabelsList...>" (the order indicates which material is
+       * matrix and which one is aggregate)
        */
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.MATERIAL_LABELS));
       if (!(xmlElement == null)) {
@@ -7985,8 +8002,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
 
       /*
-       * Read "<DegenerationLabelsList...>" (the order indicates which dgn is matrix and which one
-       * is aggregate)
+       * Read "<DegenerationLabelsList...>" (the order indicates which dgn is
+       * matrix and which one is aggregate)
        */
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.DEGENERATION_LABELS));
       if (!(xmlElement == null)) {
@@ -8000,7 +8017,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
 
       /*
-       * Read "<IrregularityParameters...>" (angular and radial deviation for irregular particles)
+       * Read "<IrregularityParameters...>" (angular and radial deviation for
+       * irregular particles)
        */
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.IRREGULAR_PARAMETERS));
       if (!(xmlElement == null)) {
@@ -8014,8 +8032,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
 
       /*
-       * Read "<PrescribedMesoRegion...>" (list with node labels that represent the corners of the
-       * region in which the particles will be generated)
+       * Read "<PrescribedMesoRegion...>" (list with node labels that represent
+       * the corners of the region in which the particles will be generated)
        */
       xmlElement = ppElement.getFirstChildWithName(new QName(ns, MesoModelTags.PRESCRIBED_MESO_REGION));
       if (!(xmlElement == null)) {
@@ -8038,10 +8056,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Fill the RandomDegenerationModel (Pitangueira 1998) with the necessary input information
+   * Fill the RandomDegenerationModel (Pitangueira 1998) with the necessary
+   * input information
    * 
    * @param fileName The data file.
-   * @throws Exception An exception corresponding to a problem in reading the data.
+   * @throws Exception An exception corresponding to a problem in reading the
+   *         data.
    */
   public void fillRandomDegenerationModelParametersFromFile(String fileName) {
     try {
@@ -8077,8 +8097,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
 
       /*
-       * Read "<MaterialLabelsList...>" (the order indicates which material is matrix, which one is
-       * aggregate and which one is interface)
+       * Read "<MaterialLabelsList...>" (the order indicates which material is
+       * matrix, which one is aggregate and which one is interface)
        */
       xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelTags.MATERIAL_LABELS));
       if (!(xmlElement == null)) {
@@ -8092,8 +8112,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
 
       /*
-       * Read "<DegenerationLabelsList...>" (the order indicates which dgn is matrix and which one
-       * is aggregate)
+       * Read "<DegenerationLabelsList...>" (the order indicates which dgn is
+       * matrix and which one is aggregate)
        */
       xmlElement = rdElement.getFirstChildWithName(new QName(ns, MesoModelTags.DEGENERATION_LABELS));
       if (!(xmlElement == null)) {
@@ -8124,8 +8144,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   // ***********************************************************************************************************
 
   /**
-   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the
-   * creation of the xml.
+   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is
+   * used to handle the creation of the xml.
    */
   public void fillFileFromModelInputData() {
     inputData = true;
@@ -8169,8 +8189,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the
-   * creation of the xml.
+   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is
+   * used to handle the creation of the xml.
    */
   public void fillFileFromModelOutputData() {
     fillFileFromSolution();
@@ -11133,7 +11153,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmModel.addChild(elmDiscontinuityList);
 
         // Creating DOM elements "Discontinuity"
-        ListIterator<NewLefmCrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuitiesNewLefmCrack().listIterator();
+        ListIterator<NewLefmCrackGrowthByGfem> discontinuities = ((GFemModel) model).getDiscontinuitiesNewLefmCrack()
+            .listIterator();
         ArrayList<IPoint3d> allPoints;
         while (discontinuities.hasNext()) {
           discontinuity = discontinuities.next();
@@ -11768,7 +11789,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             int numberOfNodes = auxElement.getIncidence().size();
             int problemDimension = auxElement.getNode(0).getDofLables().getSize();
-            // Attention: Taking problem dimension from number of dof labels in the first node from
+            // Attention: Taking problem dimension from number of dof labels in
+            // the first node from
             // element.
             IMatrix cN = new IMatrix(numberOfNodes, problemDimension);
             for (int i = 0; i < numberOfNodes; i++) {
@@ -12870,7 +12892,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             // Creating element "ElmDegenerations"
             OMElement elmElmDegenerations = fac.createOMElement("ElmDegenerations", "http://www.dees.ufmg.br", null);
             if (isRandomParticleModel || model instanceof RandomDegenerationModel) {
-              // If MesostructureModel it's possible to have different dgn inside an element - HM
+              // If MesostructureModel it's possible to have different dgn
+              // inside an element - HM
               ListIterator<Degeneration> elmDgnIter = elm.getDegenerations().listIterator();
               while (elmDgnIter.hasNext()) {
                 String dgnOrigLabel = elmDgnIter.next().getOriginalLabel().concat(" ");
@@ -13735,7 +13758,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 layerInternalValues.addChild(elmLayerDualIntVarLabels);
 
                 elmNodeValues = fac.createOMElement("ElementLayerNodeValues", "http://www.dees.ufmg.br", null);
-                // Computing elements internal variables, dual internal variables and the nodes
+                // Computing elements internal variables, dual internal
+                // variables and the nodes
                 // naturals coords.
 
                 enIter = layer.getIncidence().iterator();
@@ -14506,7 +14530,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Fills the output file with the input paramaters of the RandomDegenerationModel.
+   * Fills the output file with the input paramaters of the
+   * RandomDegenerationModel.
    */
   public void fillFileFromRandomDegenerationModelParametersInputData() {
     try {
@@ -14558,7 +14583,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   // TODO CHECK IF THE FOLLOWING METHODS (RandomParticleDistModel...) ARE FINE.
   /**
-   * This method fills a xml file with nodes "input" data for RandomParticleDistributionModel.
+   * This method fills a xml file with nodes "input" data for
+   * RandomParticleDistributionModel.
    */
   public void fillFileFromRandomParticleDistModelNodesInputData() {
     Model model = ((RandomParticleDistributionModel) this.model).getNumericalModel();
@@ -14762,7 +14788,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method fills a xml file with nodes output data for RandomParticleDistributionModel.
+   * This method fills a xml file with nodes output data for
+   * RandomParticleDistributionModel.
    */
   public void fillFileFromRandomParticleDistModelNodesOutputData() {
     Model model = ((RandomParticleDistributionModel) this.model).getNumericalModel();
@@ -14964,7 +14991,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             int numberOfNodes = auxElement.getIncidence().size();
             int problemDimension = auxElement.getNode(0).getDofLables().getSize();
-            // Attention: Taking problem dimension from number of dof labels in the first node from
+            // Attention: Taking problem dimension from number of dof labels in
+            // the first node from
             // element.
             IMatrix cN = new IMatrix(numberOfNodes, problemDimension);
             for (int i = 0; i < numberOfNodes; i++) {
@@ -15104,7 +15132,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method fills a xml file with elements "input" data for RandomParticleDistributionModel.
+   * This method fills a xml file with elements "input" data for
+   * RandomParticleDistributionModel.
    */
   public void fillFileFromRandomParticleDistModelElementsInputData() {
     Model model = ((RandomParticleDistributionModel) this.model).getNumericalModel();
@@ -15300,7 +15329,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method fills a xml file with elements output data for RandomParticleDistributionModel.
+   * This method fills a xml file with elements output data for
+   * RandomParticleDistributionModel.
    */
   public void fillFileFromRandomParticleDistModelElementsOutputData() {
     Model model = ((RandomParticleDistributionModel) this.model).getNumericalModel();
@@ -15608,7 +15638,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             // Creating element "ElmDegenerations"
             OMElement elmElmDegenerations = fac.createOMElement("ElmDegenerations", "http://www.dees.ufmg.br", null);
             if (isRandomParticleModel || model instanceof RandomDegenerationModel) {
-              // If MesostructureModel it's possible to have different dgn inside an element - HM
+              // If MesostructureModel it's possible to have different dgn
+              // inside an element - HM
               ListIterator<Degeneration> elmDgnIter = elm.getDegenerations().listIterator();
               while (elmDgnIter.hasNext()) {
                 String dgnOrigLabel = elmDgnIter.next().getOriginalLabel().concat(" ");
@@ -16452,7 +16483,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 layerInternalValues.addChild(elmLayerDualIntVarLabels);
 
                 elmNodeValues = fac.createOMElement("ElementLayerNodeValues", "http://www.dees.ufmg.br", null);
-                // Computing elements internal variables, dual internal variables and the nodes
+                // Computing elements internal variables, dual internal
+                // variables and the nodes
                 // naturals coords.
 
                 enIter = layer.getIncidence().iterator();
@@ -16721,8 +16753,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   } // end of serializeTreeIntoXMLDocument
 
   /**
-   * This method is actioned by Observable class when any insane parameters changes. The "newdir"
-   * indicates the full path to the result file.
+   * This method is actioned by Observable class when any insane parameters
+   * changes. The "newdir" indicates the full path to the result file.
    * 
    * @param o observable
    * @param arg object

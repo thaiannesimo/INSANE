@@ -5,6 +5,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -67,6 +68,8 @@ public class NewLefmCrackGrowthByGfem {
 
   /** The Model. */
   private Model model;
+
+  private Model globalModel;
 
   /** Model's Elements list. */
   private ArrayList<Element> elements;
@@ -174,7 +177,7 @@ public class NewLefmCrackGrowthByGfem {
    * @param singleOrDoubleCrackTip Integer to define one or two crack tips
    * @param crackInc The crack increment for propagation
    */
-  public NewLefmCrackGrowthByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model,
+  public NewLefmCrackGrowthByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model, 
       double firstTheta0, double lastTheta0, int fracModes, double integRadiusMult, int singleOrDoubleCrackTip,
       double crackInc) {
 
@@ -182,6 +185,7 @@ public class NewLefmCrackGrowthByGfem {
     this.lastPoint = lastPoint;
     this.label = label;
     this.model = model;
+//    this.globalModel = globalModel;
     this.elements = model.getElementsList();
     this.firstTheta0 = firstTheta0;
     this.lastTheta0 = lastTheta0;
@@ -788,6 +792,17 @@ public class NewLefmCrackGrowthByGfem {
       this.enrichedNodesByCrackEnrFirstPoint = nodesToBeEnrichedWithCrackEnrichmentFirstPoint;
     }
 
+    for (Element element : this.elemDiscontinuity) {
+      if (element.getIncidence().size() == 4) {
+        int[] integrationOrder = { 10, 10, 0 };
+        ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+      } else if (element.getIncidence().size() == 3) {
+        int[] integrationOrder = { 9, 0, 0 };
+        ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+      }
+
+    }
+
     // Enriching the nodes.
     this.enrichingNodes2(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint,
         nodesToBeEnrichedWithCrackEnrichmentLastPoint);
@@ -1306,6 +1321,17 @@ public class NewLefmCrackGrowthByGfem {
               }
             }
 
+            for (Element element : this.elemDiscontinuity) {
+              if (element.getIncidence().size() == 4) {
+                int[] integrationOrder = { 10, 10, 0 };
+                ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+              } else if (element.getIncidence().size() == 3) {
+                int[] integrationOrder = { 9, 0, 0 };
+                ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+              }
+
+            }
+            
             // Enriching the nodes
 
             this.enrichingNodes2(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByCrackEnrFirstPoint,
@@ -1730,6 +1756,16 @@ public class NewLefmCrackGrowthByGfem {
             }
           }
 
+          for (Element element : this.elemDiscontinuity) {
+            if (element.getIncidence().size() == 4) {
+              int[] integrationOrder = { 10, 10, 0 };
+              ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+            } else if (element.getIncidence().size() == 3) {
+              int[] integrationOrder = { 9, 0, 0 };
+              ((ParametricElement) element).setIntegrationOrder(integrationOrder);
+            }
+
+          }
           // Enriching the nodes
 
           this.enrichingNodes2(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByCrackEnrFirstPoint,
@@ -2241,6 +2277,9 @@ public class NewLefmCrackGrowthByGfem {
       ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentFirstPoint,
       ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentLastPoint) {
 
+//    nodesToBeEnrichedWithCrackEnrichmentFirstPoint.clear();
+//    nodesToBeEnrichedWithCrackEnrichmentLastPoint.clear();
+
     // Prints the enriched nodes:
 
     System.out.println("\nNodes enriched with Heaviside function:");
@@ -2267,17 +2306,17 @@ public class NewLefmCrackGrowthByGfem {
 
     for (int i = 0; i < nodesToBeEnrichedWithHeaviside.size(); i++) {
       // Assigns Heaviside enrichment.
-      
+
       if (nodesToBeEnrichedWithHeaviside.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
-        
-        ArrayList<EnrichmentType>  newEnrichment = new  ArrayList<EnrichmentType>();
+
+        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
 
         ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithHeaviside.get(i)
             .getNodeValues().get(Node.ENRICHMENT_TYPE);
-        
+
         for (EnrichmentType enrichmentType : previousEnrichment) {
           newEnrichment.add(enrichmentType);
-          
+
         }
         newEnrichment.add(enrichmentDiscontinuous);
 
@@ -2392,14 +2431,14 @@ public class NewLefmCrackGrowthByGfem {
 
       if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
 
-        ArrayList<EnrichmentType>  newEnrichment = new  ArrayList<EnrichmentType>();
+        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
 
-        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i)
-            .getNodeValues().get(Node.ENRICHMENT_TYPE);
-        
+        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentFirstPoint
+            .get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
+
         for (EnrichmentType enrichmentType : previousEnrichment) {
           newEnrichment.add(enrichmentType);
-          
+
         }
         newEnrichment.add(enrichmentCrackIFirstPoint);
 
@@ -2519,14 +2558,14 @@ public class NewLefmCrackGrowthByGfem {
 
       if (nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
 
-        ArrayList<EnrichmentType>  newEnrichment = new  ArrayList<EnrichmentType>();
+        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
 
-        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentFirstPoint.get(i)
-            .getNodeValues().get(Node.ENRICHMENT_TYPE);
-        
+        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentFirstPoint
+            .get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
+
         for (EnrichmentType enrichmentType : previousEnrichment) {
           newEnrichment.add(enrichmentType);
-          
+
         }
         newEnrichment.add(enrichmentCrackIIFirstPoint);
 
@@ -2645,14 +2684,14 @@ public class NewLefmCrackGrowthByGfem {
 
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
 
-        ArrayList<EnrichmentType>  newEnrichment = new  ArrayList<EnrichmentType>();
+        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
 
-        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i)
-            .getNodeValues().get(Node.ENRICHMENT_TYPE);
-        
+        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentLastPoint
+            .get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
+
         for (EnrichmentType enrichmentType : previousEnrichment) {
           newEnrichment.add(enrichmentType);
-          
+
         }
         newEnrichment.add(enrichmentCrackILastPoint);
         nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
@@ -2771,14 +2810,14 @@ public class NewLefmCrackGrowthByGfem {
 
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
 
-        ArrayList<EnrichmentType>  newEnrichment = new  ArrayList<EnrichmentType>();
+        ArrayList<EnrichmentType> newEnrichment = new ArrayList<EnrichmentType>();
 
-        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i)
-            .getNodeValues().get(Node.ENRICHMENT_TYPE);
-        
+        ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithCrackEnrichmentLastPoint
+            .get(i).getNodeValues().get(Node.ENRICHMENT_TYPE);
+
         for (EnrichmentType enrichmentType : previousEnrichment) {
           newEnrichment.add(enrichmentType);
-          
+
         }
         newEnrichment.add(enrichmentCrackIILastPoint);
         nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichment);
@@ -3085,6 +3124,14 @@ public class NewLefmCrackGrowthByGfem {
 
   public void setCrackIncrement(double crackIncrement) {
     this.crackIncrement = crackIncrement;
+  }
+
+  public Model getGlobalModel() {
+    return globalModel;
+  }
+
+  public void setGlobalModel(Model globalModel) {
+    this.globalModel = globalModel;
   }
 
   // ## END GETTERS AND SETTERS #

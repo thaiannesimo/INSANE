@@ -17,6 +17,8 @@ import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.FrameElement;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -37,6 +39,7 @@ import br.ufmg.dees.insane.util.geometry.IPolygon;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -48,8 +51,10 @@ import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
+import java.util.Set;
 
 public class LatticeModelTreatTypeSetuper implements Setuper {
 
@@ -754,6 +759,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
    * @param numericalModel The original model.
    * @param dataManager The Particle Data Manager.
    */
+  @SuppressWarnings("null")
   public void translateMeshToModelPlaneTrussParametric(HalfEdgeDataStructure mesh, Model numericalModel,
       ModelDataManager dataManager) {
     // Creating new informations of analysis to make a plan be a frame
@@ -903,41 +909,113 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
       elementList.add(element);
 
     }
-
-    numericalModel.getNodesList().clear();
-    numericalModel.getElementsList().clear();
-
-    numericalModel.getNodesList().addAll(nodeList);
-    numericalModel.getElementsList().addAll(elementList);
     // Restraints
     // Loadings
-    FemLoading load = new FemLoading();
-    load.setLabel("load");
-    DoublePointValues dpv = new DoublePointValues();
-    dpv.addPointValue(1000.0);
-    dpv.addPointValue(0.0);
-    int numb = numericalModel.getNodesList().size() - 1;
-    load.setNodalValues(numericalModel.getNodesList().get(4), dpv);
+    // Treat existing nodal loadings
+    // Around load cobinations
+    //Fazer laod Combination
+    //Iterator<LoadCombination> iteratorLoadingCombinations = numericalModel.getLoadCombinationsList().iterator();
 
-    ScalarFunction sf = new ConstantFunction();
-    sf.setLabel("sf");
-    sf.setAmplitude(1.0);
-
-    LoadCase lcase = new LoadCase();
-    lcase.setLabel(load.getLabel());
-    lcase.setScalarFunction(sf);
-    lcase.setIsIncremental(false);
-
+    // for each loading combination
+    int count = 0;
     LoadCombination lcomb = new LoadCombination();
-    lcomb.setLabel("lcomb");
-    lcomb.add(lcase);
 
-    numericalModel.getLoadingList().add(load);
-    numericalModel.getLoadCombinationsList().add(lcomb);
+    // Auxiliary Variables
+  
+    Iterator<ElementNode> incidenceInterator;
+    ElementLoad elementLoad = null;
+    FemLoading femLoading = null;
+    FemLoading currentFemLoad = null;
+    ArrayList<FemLoading> newLoadingList = new ArrayList<FemLoading>();
+    Iterator<Element> elementListIterator = numericalModel.getElementsList().iterator();
+    // percorrendo a lsita de carregamentos
 
-    System.out.println(" Gerou modelo :");
-    System.out.println("Numero de nós = " + numericalModel.getNodesList().size());
-    System.out.println(" elemento tipo " + numericalModel.getElementsList().size());
+    for (int count1 = 0; count1 < numericalModel.getLoadingList().size(); count1++) {
+      FemLoading currentLoading = numericalModel.getLoadingList().get(count1);
+
+      // Pegando o line load
+      Set<Element> elmentLoaded = currentLoading.getElmLineLoads().keySet();
+
+      for (Element currentElement : elmentLoaded) {
+        // Pegando a ccoordenada de cada um dos point load
+        ArrayList<PointLoad> pointLaods = currentLoading.getElmLineLoads().get(currentElement).get(0)
+            .getPointLoadsList();
+        IPoint3d loadPoint1 = pointLaods.get(0).getCoord();
+        IPoint3d loadPoint2 = pointLaods.get(1).getCoord();
+
+        // Incidencia do elemento iniciail
+
+        // Perocorre a lista de elementos criados na malha
+        for (int elementNew = 0; elementNew < elementList.size(); elementNew++) {
+          incidenceInterator = elementList.get(elementNew).getIncidence().iterator();
+          ArrayList<ElementNode> incidence = elementList.get(elementNew).getIncidence();
+          for (int i = 0; i < incidence.size(); i++) {
+            int nextIndex = i + 1;
+            IPoint3d initialPoint1 = incidence.get(i);
+            IPoint3d finalPoint1 = incidence.get((nextIndex % incidence.size()));
+
+            boolean iniPtOnLine = ComputationalGeometry.isPointOnStraightLine(initialPoint1, loadPoint1, loadPoint2);
+            boolean finPtOnLine = ComputationalGeometry.isPointOnStraightLine(finalPoint1, loadPoint1, loadPoint2);
+            if (iniPtOnLine && finPtOnLine) {
+              elementLoad = new ElementLineLoad();
+              femLoading.setLabel(currentLoading.getLabel());
+
+              PointLoad pLInicial = new PointLoad();
+              PointLoad pLFinal = new PointLoad();
+              pLInicial.setCoord(initialPoint1);
+              pLFinal.setCoord(finalPoint1);
+              DoublePointValues dpv = new DoublePointValues();
+              // PointValues nodeValues =
+              // node.getNodeValues(ElementNode.STATE_VARIABLE);
+              dpv.set(currentLoading.getElmLineLoad(currentElement).get(0).getPointLoadsList().get(0).getLoads());
+              dpv.setPoint(incidenceInterator.next().getPoint());
+              pLInicial.setLoad(dpv);
+              pLFinal.setLoad(dpv);
+              elementLoad.add(pLInicial);
+              elementLoad.add(pLFinal);
+              femLoading.addLineLoad(elementList.get(elementNew), elementLoad);
+              newLoadingList.add(femLoading);
+              elementLoad.initShape();
+             // elementLoad.setShape(currentLoading.getElmLineLoad(currentElement).get(0).getShape());
+
+              System.out.println(" Novo carregamento no " + numericalModel.getLoadingList().get(count));
+            }
+          }
+        }
+        count++;
+      }
+
+      ArrayList<LoadCombination> loadsComb = new ArrayList<LoadCombination>();
+
+      for (int combinations = 0; combinations < numericalModel.getLoadCombinationsList().size(); combinations++) {
+        lcomb = new LoadCombination();
+        lcomb.setLabel(numericalModel.getLoadCombinationsList().get(combinations).getLabel());
+        LoadCase lc = new LoadCase();
+        lc.setLabel("Carregamento 1");
+        lcomb.add(lc);
+        loadsComb.add(lcomb);
+      }
+
+      numericalModel.getNodesList().clear();
+      numericalModel.getElementsList().clear();
+
+      numericalModel.getNodesList().addAll(nodeList);
+      numericalModel.getElementsList().addAll(elementList);
+      numericalModel.getLoadCombinationsList().clear();
+      for (int y = 0; y < loadsComb.size(); y++) {
+        numericalModel.add(loadsComb.get(y));
+      }
+
+      numericalModel.getLoadingList().clear();
+
+      for (int k = 0; k < newLoadingList.size(); k++) {
+        numericalModel.add(newLoadingList.get(k));
+      }
+
+      System.out.println(" Gerou modelo :");
+      System.out.println("Numero de nós = " + numericalModel.getNodesList().size());
+      System.out.println(" elemento tipo " + numericalModel.getElementsList().size());
+    }
   }
 
   /**
@@ -1294,7 +1372,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
           // The elm dgns will be changed, so...
           // The full body lenght
           double[] coordElementNode = new double[3];
-          //double lenght = ((FrameElement) element).getLength();
+          // double lenght = ((FrameElement) element).getLength();
           double x1 = ((FrameElement) element).getNode(0).getCoords()[0];
           double x2 = ((FrameElement) element).getNode(1).getCoords()[0];
           double y1 = ((FrameElement) element).getNode(0).getCoords()[1];
@@ -1303,7 +1381,7 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
           double b = y1 - x1 * a;
           // PAssando por nó
           coordElementNode = ((FrameElement) element).getNode(i).getCoords();
-          //double[] coorAlternative = barycentre.getCoords();
+          // double[] coorAlternative = barycentre.getCoords();
           if ((coordElementNode[0] - barycentre.getX()) < 0.001 & (coordElementNode[1] - barycentre.getY() < 0.001)) {
             Node newNode = new Node();
             newNode.setNodeValues(
@@ -1534,7 +1612,8 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
   }
 
   /**
-   * TO DO. 
+   * TO DO.
+   * 
    * @param model inputed to get load.
    */
   public void transferLoadToPointLoad(Model model) {
@@ -1613,6 +1692,8 @@ public class LatticeModelTreatTypeSetuper implements Setuper {
     // } // end for each element
     // }
     //
+
+    // Formatter
   } // fim do for de musdança de degeneracao
 
 }
