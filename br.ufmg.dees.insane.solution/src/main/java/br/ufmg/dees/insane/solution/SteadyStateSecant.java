@@ -139,6 +139,10 @@ public class SteadyStateSecant extends Solution {
 //      System.out.println("No 11: = " + xuEn.getElement(20) + xuEn.getElement(21));
 //      System.out.println("No 13: = " + xuEn.getElement(24) + xuEn.getElement(25));
 //      System.out.println("No 14: = " + xuEn.getElement(26) + xuEn.getElement(27));
+      
+      // Painel 48 elm polinomial 
+//    System.out.println("No 12: = " + xuEn.getElement(66) + xuEn.getElement(67));
+//    System.out.println("No 13: = " + xuEn.getElement(72) + xuEn.getElement(73));
 
 //      sel.setAMatrix(assembler.getTotalCpu());
 //      sel.setXVector(assembler.getXu());

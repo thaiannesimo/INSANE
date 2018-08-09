@@ -181,7 +181,7 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
             + this.loadFactorTotal + "\n");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
-        System.out.println("Displacements: \n" + this.initialX);
+//        System.out.println("Displacements: \n" + this.initialX);
 //        System.out.println("No 6: = " + this.initialX.getElement(8) + this.initialX.getElement(9));
 //        System.out.println("No 7: = " + this.initialX.getElement(10) + this.initialX.getElement(11));
 //        System.out.println("No 153: = " + this.initialX.getElement(245) + this.initialX.getElement(246));
@@ -194,6 +194,9 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
 //        System.out.println("No 110: = " + this.initialX.getElement(159) + this.initialX.getElement(160));
 //        System.out.println("No 111: = " + this.initialX.getElement(161) + this.initialX.getElement(162));
 //        System.out.println("No 112: = " + this.initialX.getElement(163) + this.initialX.getElement(164));
+        //Painel 48 elm
+//      System.out.println("No 25: = " + this.initialX.getElement(48) + this.initialX.getElement(49));
+//      System.out.println("No 26: = " + this.initialX.getElement(50) + this.initialX.getElement(51));
         // Resolver o problema local
         localSolver.execute();
         
