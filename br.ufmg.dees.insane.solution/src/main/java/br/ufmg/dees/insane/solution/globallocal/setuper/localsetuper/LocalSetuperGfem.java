@@ -167,7 +167,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     HalfEdgeDataStructure localProblemHeds = tfm.getNewDataStructure();
 
-    // System.out.println(localProblemHeds.getSummary());
+     //System.out.println(localProblemHeds.getSummary());
 
     return localProblemHeds;
 
@@ -338,40 +338,6 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     }
 
-  }
-
-  /**
-   * Fills the "LOCAL_ELEMENT" and "GLOBAL_ELEMENT" fields in the GlobalLocalDegeneration.
-   * 
-   * 
-   * @author Larissa Novelli
-   */
-  public void setLocalandGlobalElementInTheDegenerationLocal() {
-
-    for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
-      for (Element localElement : localModel.getElementsList()) {
-        for (Degeneration globalLocaldegeneration : localElement.getDegenerations()) {
-          IVector nCgC = localElement
-              .getCartesianPointCoords(globalLocaldegeneration.getRepresentation().getNaturalcoords().toDouble());
-          IPoint3d point = new IPoint3d();
-          double x = nCgC.getElement(0);
-          double y = nCgC.getElement(1);
-          double z = nCgC.getElement(2);
-          point.setX(x);
-          point.setY(y);
-          point.setZ(z);
-          ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager()
-              .getGlobalElementsOfPoint3D(point);
-          if (globalElements.size() != 0) {
-            Element globalElement = globalElements.get(0);
-            ((GlobalLocalDegeneration) globalLocaldegeneration)
-                .setDegenerationElements(GlobalLocalDegeneration.GLOBAL_ELEMENT, globalElement);
-          }
-          ((GlobalLocalDegeneration) globalLocaldegeneration)
-              .setDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT, localElement);
-        }
-      }
-    }
   }
 
   /**
