@@ -268,13 +268,21 @@ public class MfreeAssembler extends FemAssembler {
     this.getModel().init();
     this.numberEquations();
     this.initLoading();
+
     // Init Nitsche setup
+
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
       this.lookupNodeWithRestraints();
       this.setMfreeEquations();
       this.resetNodeRestraints();
     }
-  }
+  
+    if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
+      this.lookupNodeWithRestraints();
+      this.setMfreeEquations();
+      this.resetNodeRestraints();
+    }
+}
 
   /**
    * Numbers the equations of an Element.
