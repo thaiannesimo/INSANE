@@ -73,7 +73,7 @@ public class MzcKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
   @Override
   public String getLabel() {
-    return "MZCKirchhoffPlate";
+    return "MzcKirchhoffPlate";
   }
 
   @Override
