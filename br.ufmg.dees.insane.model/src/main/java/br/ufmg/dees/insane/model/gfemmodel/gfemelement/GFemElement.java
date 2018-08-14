@@ -1349,5 +1349,15 @@ public class GFemElement extends ParametricElement {
     return additionalDegenerations;
   }
   
+  public boolean simplifiedIsStep3() {
+    boolean isStep3 = false;
+    if (this.elm.getElementValues().containsKey(this.STEP_GL)) {
+      int stepGl = (int) this.elm.getElementValues(this.STEP_GL);
+      if (stepGl == 3) {
+        isStep3 = true;
+      }
+    }
+    return isStep3;
+  }
 
 }
