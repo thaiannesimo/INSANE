@@ -640,6 +640,8 @@ public class NewStressIntensityFactors {
         ((EnrichedShape) elm.getShape()).getDerivedShapeFunction(naturalCoords, elm),
         elm.getCartesianNodalCoordsMatrix());
 
+    // DG matrix (considering enrichment)
+    
     IMatrix dG = ((EnrichedShape) elm.getShape()).getDerivedShapeFunction(naturalCoords, elm);
 
     int nGl = dG.getNumCol();
@@ -744,29 +746,25 @@ public class NewStressIntensityFactors {
 
     IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
 
-    // // Local Derivatives - DL Matrix
-    // IMatrix puLocalDerivedShapeFunction =
-    // shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cN);
-    //
-    // // Jacobian Matrix
-    // IMatrix jacobian = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN.getNumCol());
-    // jacobian.mul(puLocalDerivedShapeFunction, cN);
-    //
-    // // Inverse of Jacobian
-    // IMatrix j1 = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN.getNumCol());
-    // j1.setElement(0, 0, jacobian.getElement(1, 1));
-    // j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
-    // j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
-    // j1.setElement(1, 1, jacobian.getElement(0, 0));
-    // j1.transpose();
-    // j1.setScale(1.0 / jacobian.determinantLu());
-    //
-    // // Global Derivatives - DG Matrix
-    // IMatrix puGlobalDerivedShapeFunc = new IMatrix(cN.getNumCol(),
-    // puLocalDerivedShapeFunction.getNumCol());
-    // puGlobalDerivedShapeFunc.mul(j1, puLocalDerivedShapeFunction);
-    IMatrix puGlobalDerivedShapeFunc = ((EnrichedShape) element.getShape()).getDerivedShapeFunction(naturalCoords,
-        element);
+    // Local Derivatives - DL Matrix
+    IMatrix puLocalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cN);
+
+    // Jacobian Matrix
+    IMatrix jacobian = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN.getNumCol());
+    jacobian.mul(puLocalDerivedShapeFunction, cN);
+
+    // Inverse of Jacobian
+    IMatrix j1 = new IMatrix(puLocalDerivedShapeFunction.getNumRow(), cN.getNumCol());
+    j1.setElement(0, 0, jacobian.getElement(1, 1));
+    j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
+    j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
+    j1.setElement(1, 1, jacobian.getElement(0, 0));
+    j1.transpose();
+    j1.setScale(1.0 / jacobian.determinantLu());
+
+    // Global Derivatives - DG Matrix
+    IMatrix puGlobalDerivedShapeFunc = new IMatrix(cN.getNumCol(), puLocalDerivedShapeFunction.getNumCol());
+    puGlobalDerivedShapeFunc.mul(j1, puLocalDerivedShapeFunction);
 
     // Weight function derivatives
     IVector dq = puGlobalDerivedShapeFunc.mul(qNodalVector);
