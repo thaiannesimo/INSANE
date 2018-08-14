@@ -79,7 +79,7 @@ public class NewStressIntensityFactors {
 
     double[] interactionIntegralAux = { 0, 0 };
 
-    double radius = this.integRadius * this.getRadius();
+    double radius = this.getRadius();
 
     ArrayList<Element> integrationElements = this.getIntegrationElements(radius);
 
