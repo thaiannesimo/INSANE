@@ -80,8 +80,109 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   private ArrayList<IPoint3d> fourCollocPointsNatCoord; 
   
   private ArrayList<Representation> representationList;
+  
+  private boolean discontActive = false;
+  
+  IMatrix dFdU;
+  
+  IMatrix mMatrixCentroid;
+  
+  IMatrix mGradMatrixCentroid;
+  
+  IMatrix natCoordGradMatrixCentroid;
+  
+  IVector gradPhiVectorCentroid;
+  
+  double mFunctionCentroid;
+  
+  private IVector discontNormal = new IVector(2);
 
   // --------------------------------------------------------------------
+  
+  /** Set the normal vector to the discontinuity surface.
+   *  @param normal An IVector. */
+  public void setDiscontinuityNormalVector(IVector normal) {
+    discontNormal.setSize(normal.getSize());
+    discontNormal.set(normal);
+  }
+
+  /** Get the normal vector to the discontinuity surface.
+   *  @return discontNormal An IVector. */
+  public IVector getDiscontinuityNormalVector() {
+    return discontNormal;
+  }
+  
+  public void setMfunctionCentroid(double mFunctionCentroid) {
+    this.mFunctionCentroid = mFunctionCentroid;
+  }
+
+  public double getMfunctionCentroid() {
+    return mFunctionCentroid;
+  }
+  
+  public void setGradPhiVectorCentroid(IVector gradPhiVectorCentroid) {
+    this.gradPhiVectorCentroid = gradPhiVectorCentroid;
+  }
+
+  public IVector getGradPhiVectorCentroid() {
+    return gradPhiVectorCentroid;
+  }
+  
+  public void setMmatrixCentroid(IMatrix mMatrixCentroid) {
+    this.mMatrixCentroid = mMatrixCentroid;
+  }
+
+  public IMatrix getMmatrixCentroid() {
+    return mMatrixCentroid;
+  }
+  
+  public void setMgradMatrixCentroid(IMatrix mGradMatrixCentroid) {
+    this.mGradMatrixCentroid = mGradMatrixCentroid;
+  }
+
+  public IMatrix getMgradMatrixCentroid() {
+    return mGradMatrixCentroid;
+  }
+  
+  public void setNatCoordGradMatrixCentroid(IMatrix natCoordGradMatrixCentroid) {
+    this.natCoordGradMatrixCentroid = natCoordGradMatrixCentroid;
+  }
+
+  public IMatrix getNatCoordGradMatrixCentroid() {
+    return natCoordGradMatrixCentroid;
+  }
+  
+  /**
+   * Set the dFdU matrix.
+   * @param dFdU A matrix.
+   */
+  public void setDfDu(IMatrix dFdU) {
+    this.dFdU = dFdU;
+  }
+
+  /**
+   * Get the dFdU matrix.
+   * @return dFdU A matrix.
+   */
+  public IMatrix getDfDu() {
+    return dFdU;
+  }
+  
+  /**
+   * Set the discontActive status.
+   * @param active A boolean.
+   */
+  public void setDiscontActiveStatus(boolean active) {
+    discontActive = active;
+  }
+
+  /**
+   * Get the discontActive status.
+   * @return discontActive A boolean.
+   */
+  public boolean getDiscontActiveStatus() {
+    return discontActive;
+  }
 
   /** Set the displacement jump vector.
    *  @param ujump An IVector. */
@@ -389,34 +490,20 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
     } else {
 
-      updateBandwidthFromInelasticLaw(); 
-      //this.updateDiplacementJump(strain); 
       IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs()); 
       
       //-----------------------------------------------------------------------------------------------------
       
-      IVector centroidGradPhiVector = this.geometricGradient.get(4);
-      
-      IPoint3d centroidCollocPoint = this.collPointsListNatCoord.get(4);
-      
-      double centroidMfunctionValue = this.mFunctionValues.get(4);
-      
       IMatrix mdPhi = ((BemAnalysisModel) am)
-          .getSymmetricPartOfAGradientVectorAsMatrix(centroidGradPhiVector); 
-   
-      IMatrix mMatrix = this.calcMmatrix(centroidCollocPoint); 
-      
-      IMatrix mGradMatrix = this.calcMgradMatrix(centroidCollocPoint);
-      
-      IMatrix natCoordGradMatrix = this.calcNatCoordGradMatrix(centroidCollocPoint);
+          .getSymmetricPartOfAGradientVectorAsMatrix(gradPhiVectorCentroid); 
       
       //-----------------------------------------------------------------------------------------------------
       
-      IMatrix phiStrainAux = mdPhi.mul2(mMatrix);
+      IMatrix phiStrainAux = mdPhi.mul2(mMatrixCentroid);
       
-      phiStrainAux.add((natCoordGradMatrix.mul2(mGradMatrix)).scale2(-centroidMfunctionValue));
+      phiStrainAux.add((natCoordGradMatrixCentroid.mul2(mGradMatrixCentroid)).scale2(-mFunctionCentroid));
       
-      IVector phiStrain = phiStrainAux.mul(this.displJump);
+      IVector phiStrain = phiStrainAux.mul(displJump);
       
       //-----------------------------------------------------------------------------------------------------
       
@@ -438,7 +525,6 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     }
 
   }
-
 
   @Override
   public IMatrix mountCt() throws Exception { // Verified in 19/06/2018
@@ -506,7 +592,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
     IMatrix mEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
 
-    if (this.getDiscontActiveStatus()) {
+    if (this.discontActive) {
       
       IMatrix mbNctTotal = new IMatrix(8,12);
 
@@ -514,18 +600,10 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       IMatrix mbNcTmEoTotal = new IMatrix(8,3);
       
-      IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
+      IMatrix dfdu = this.dFdU;
       IMatrix dfduInv = dfdu.inverse();
       
-      IPoint3d centroidCollocPoint = this.collPointsListNatCoord.get(4);
-      IVector centroidGradPhiVector = this.geometricGradient.get(4);
-      double centroidMfunctionValue = this.mFunctionValues.get(4);
-      
-      IMatrix mMatrix = this.calcMmatrix(centroidCollocPoint);
-      IMatrix natCoordGradMatrix = this.calcNatCoordGradMatrix(centroidCollocPoint);
-      IMatrix mGradMatrix = this.calcMgradMatrix(centroidCollocPoint);
-      
-      IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(centroidGradPhiVector); 
+      IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(this.gradPhiVectorCentroid); 
       IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal); 
       mbNcT.transpose();
       
@@ -536,9 +614,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       //-----------------------------------------------------------------------------------------------------
       
-      IMatrix dEdU = mDPhi.mul2(mMatrix);
+      IMatrix dEdU = mDPhi.mul2(this.mMatrixCentroid);
       
-      dEdU.add((natCoordGradMatrix.mul2(mGradMatrix)).scale2(-centroidMfunctionValue));
+      dEdU.add((this.natCoordGradMatrixCentroid.mul2(this.mGradMatrixCentroid)).scale2(-this.mFunctionCentroid));
 
       //-----------------------------------------------------------------------------------------------------
       

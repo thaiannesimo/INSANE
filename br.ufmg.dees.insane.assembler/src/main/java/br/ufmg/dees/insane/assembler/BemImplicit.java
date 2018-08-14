@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -807,14 +808,16 @@ public class BemImplicit extends BemAssembler {
           IVector nodalE = new IVector((IVector) bn.getDgn()
               .getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
           
-          // ------------------
+          // ------------------------------------------------------------------------------------------------------------------------
           ArrayList<BemElement> nodeElements = model.getNodeElements(bn); // modified 01-08-2018
           
-          ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).updateBandwidthFromInelasticLaw(); // modified 01-08-2018
-          ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).updateDisplacementJump(nodalE); // modified 01-08-2018
-          ((BemDegenerationForCsda) bn.getDgn()).setDisplacementJumpVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-              .getDisplacementJumpVector()); // modified 01-08-2018
-          // ------------------
+          if(((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getDiscontActiveStatus()){
+            ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).updateBandwidthFromInelasticLaw(); // modified 01-08-2018
+            ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).updateDisplacementJump(nodalE); // modified 01-08-2018
+            ((BemDegenerationForCsda) bn.getDgn()).setDisplacementJumpVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+                .getDisplacementJumpVector()); // modified 01-08-2018
+          }
+         // ------------------------------------------------------------------------------------------------------------------------
           
           IVector nodalS =  new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE)); 
 
@@ -832,10 +835,42 @@ public class BemImplicit extends BemAssembler {
               
               System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " 
                   + nodeElements.get(0).getLabel() + " ***");
-     
-              ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(); // modified 01-08-2018
               
-              ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getGradPhiVector(); // modified 01-08-2018
+              ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(); // modified 01-08-2018 
+              
+              ((BemDegenerationForCsda) bn.getDgn())
+              .setDiscontinuityNormalVector(((BemElementWithEmbeddedDiscont) model.getNodeElements(bn).get(0))
+              .getDiscontinuityNormalVector());  //inserted variable Tiago (08/08/2018)
+              
+              //--------------------------------------------------------------------------------------------------------------------------
+              ((BemDegenerationForCsda) bn.getDgn())
+                .setDiscontActiveStatus(((BemElementWithEmbeddedDiscont) model.getNodeElements(bn).get(0))
+                .getDiscontActiveStatus());  //inserted variable Tiago (08/08/2018)
+              
+              ((BemDegenerationForCsda) bn.getDgn())
+                .setMmatrixCentroid(((BemElementWithEmbeddedDiscont) model.getNodeElements(bn).get(0))
+                .calcMmatrix(new IPoint3d(0.0,0.0)));  //inserted variable Tiago (14/08/2018)
+              
+              ((BemDegenerationForCsda) bn.getDgn())
+                .setMgradMatrixCentroid(((BemElementWithEmbeddedDiscont) model.getNodeElements(bn).get(0))
+                .calcMgradMatrix(new IPoint3d(0.0,0.0)));  //inserted variable Tiago (14/08/2018)
+              
+              ((BemDegenerationForCsda) bn.getDgn())
+                .setNatCoordGradMatrixCentroid(((BemElementWithEmbeddedDiscont) model.getNodeElements(bn).get(0))
+                .calcNatCoordGradMatrix(new IPoint3d(0.0,0.0)));  //inserted variable Tiago (14/08/2018)
+              
+              ((BemDegenerationForCsda) bn.getDgn())
+                .setGradPhiVectorCentroid(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+                .getGradPhiVector(new IPoint3d(0.0,0.0)));  //inserted variable Tiago (14/08/2018)
+              
+              ((BemDegenerationForCsda) bn.getDgn())
+                .setMfunctionCentroid(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+                .calcMfunction(new IPoint3d(0.0,0.0)));  //inserted variable Tiago (14/08/2018)
+               
+              //((BemDegenerationForCsda) bn.getDgn())
+              //  .setDfDu(((BemElementWithEmbeddedDiscont) model.getNodeElements(bn).get(0))
+              //  .getTangOpForInterfaceEquilibriumEqEvaluation());  //inserted variable Tiago (08/08/2018)
+              //--------------------------------------------------------------------------------------------------------------------------
               
               //((BemElementWithEmbeddedDiscont) nodeElements.get(0))
                   //.trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn())

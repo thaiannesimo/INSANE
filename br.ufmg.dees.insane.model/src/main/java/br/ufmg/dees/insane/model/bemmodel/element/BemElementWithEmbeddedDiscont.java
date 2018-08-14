@@ -104,13 +104,9 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   private ArrayList<IPoint3d> collPointsListNatCoord = new ArrayList<>(); // inserted variable (Tiago 27-05-2018)
   
   //Five values: 1 in centroide an 4 in collocation points
-  private ArrayList<Double> mFunctionValues = new ArrayList<>();
+  private ArrayList<Double> mFunctionValues = new ArrayList<Double>();
   
-  private ArrayList<BemNodeForCsdaLinearDisplacements> bemNodeList = new ArrayList<BemNodeForCsdaLinearDisplacements>();
-  
-  private ArrayList<Representation> representationList = new ArrayList<>();
-  
-  private ArrayList<IVector> geometricGradient = new ArrayList<>();
+  private ArrayList<IVector> gradPhiVectorList = new ArrayList<IVector>();
   
   private IVector geometricGradientVector = new IVector(2);
   
@@ -135,6 +131,20 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
   private IVector prevDiscontNormal = new IVector(2);
   
   // --------------------------------------------------------------------
+  
+  /** Set the list of nodes for displacement jump evaluation.
+   *  @param jumpEvaluationIncidences A arrayList of ElementNodes. */
+  public void setJumpEvaluationIncidences(ArrayList<ElementNode> jumpEvaluationIncidences) {
+    this.jumpEvaluationIncidences = jumpEvaluationIncidences;
+  }
+
+  /** Get the list of nodes for displacement jump evaluation.
+   *  @return jumpEvaluationIncidences A arrayList of ElementNodes. */
+  public ArrayList<ElementNode> getJumpEvaluationIncidences() {
+    return this.jumpEvaluationIncidences;
+  }
+  
+  
   
   /** Set the convergence status for displacement jump evaluation.
    *  @param convergence A boolean. */
@@ -563,6 +573,9 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
 
     setFinalDiscontPos(getEdgePoint1DCoord(geomIncOfDiscontFinalEdge, pfinal));
     
+    this.iniFinDiscPointsCartCoord.add(pinit);
+    this.iniFinDiscPointsCartCoord.add(pfinal);
+    
     fillJumpEvaluationIncidences(pinit, pfinal);
 
   }
@@ -575,9 +588,18 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     for(int i=0; i<this.getGeometricIncidences().size(); i++){
       
      IPoint3d  p = new IPoint3d(dx*(i+1) + pinit.getX(), dy*(i+1) + pinit.getY()); 
+     
+     //---------------------------------------------------------------------------------------------------------
+     this.setShape(new BQ4());
+     this.gradPhiVectorList.add(this.getGradPhiVector(this.getNaturalCoords(p)));
+     this.mFunctionValues.add(this.calcMfunction(this.getNaturalCoords(p)));
+     this.setShape(new BQ1());
+     //---------------------------------------------------------------------------------------------------------
+     
      BemNode node = new BemNode(p);
      ElementNode elemNode = new ElementNode(node);
-      this.jumpEvaluationIncidences.add(elemNode);
+     this.jumpEvaluationIncidences.add(elemNode);
+     
     }
     
     initJumpEvaluationIncidences();
@@ -599,7 +621,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
       
       if ((((BemNode) e.getNode()).getDgn()) == null) {
         
-        Material mat = Material.createInstance(((BemNode) e.getNode()).getDgn().getMaterial().getLabel());
+        Material mat = Material.createInstance(((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial().getLabel());
         mat.setMaterialValues(mat.getMaterialValues());
         double gf = ((DamageLawExponentialForCsda) mat.getDamageLaw()).getGf();
         double ro = ((DamageLawExponentialForCsda) mat.getDamageLaw()).getRo();
@@ -613,11 +635,10 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
         dgn.setOriginalLabel("BEMDegenerationForCSDA");
         Representation rep = new Representation(cm, am);
         dgn.setMaterial(mat);
-        rep.setCartesianCoords(this.getIncidence().get(0).getNode().getPoint());
+        rep.setCartesianCoords(e.getNode().getPoint());
         dgn.setRepresentation(rep); 
-        dgn.init(this.getInitialLocBandwidth());
-
-        ((BemNode) this.getIncidence().get(0).getNode()).setDgn(dgn);
+        ((PrescribedDegeneration) dgn).init(); // modified 01-08-2018
+        ((BemNode) e.getNode()).setDgn(dgn);
         
       }
       
@@ -671,8 +692,6 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
        }
      }
    } while (!conv);
-   
-   //System.out.println("Convergência Saltos! ....................................");
 
  }
  
@@ -813,23 +832,6 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
    IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal); 
    
    mbNcT.transpose();
-   
-   Representation rp1 = this.representationList.get(0);
-   
-   //---------------------------------------------------------------------------------------------
-   
-   IMatrix matrixInterfaceEt1 = this.representationList.get(0).getCm()
-       .mountCt(am, ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial(), this.representationList.get(0).getConstitutiveVariables()); 
-   
-   matrixInterfaceEt1 = am
-       .modifyDualInternalVariablesOperator(matrixInterfaceEt1, ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getGeometricProperties());
-   
-   IMatrix matrixInterfaceEt2 = this.representationList.get(1).getCm()
-       .mountCt(am, ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial(), this.representationList.get(1).getConstitutiveVariables()); 
-   
-   matrixInterfaceEt2 = am
-       .modifyDualInternalVariablesOperator(matrixInterfaceEt2, ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getGeometricProperties()); 
-   
    
  //---------------------------------------------------------------------------------------------
    
@@ -1325,51 +1327,39 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
    
  }
 
-  /**
-   * A method to get the gradient of function Phi,
-   * which limits the jump displacements effects inside this element.
-   * @return gradPhi the IVector with gradient components.
-   */
-  public ArrayList<IVector> getGradPhiVector() {
-    
-    this.setBemNodes();
-    
-    ArrayList<IVector> gradPhiList = new ArrayList<IVector>(); // Ok
+ /**
+  * A method to get the gradient of function Phi,
+  * which limits the jump displacements effects inside this element.
+  * @return gradPhi the IVector with gradient components.
+  */
+ public IVector getGradPhiVector(IPoint3d pNatCoord) {
 
-    IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix(); // Ok
-    
-    for (IPoint3d collPointNatCoord : this.collPointsListNatCoord) {
-      
-      IVector gradPhi = new IVector(this.getAnalysisModel().getDominion()); // Ok
+   IVector gradPhi = new IVector(this.getAnalysisModel().getDominion());
 
-      IMatrix matrixDerivShape = this.getGeometricShape()
-          .getDerivedShapeFunction(new double[] {collPointNatCoord.getX(), collPointNatCoord.getY(), 0.0}, matrixNodalCartCoords);
-      
-      IMatrix matrixDxDeta = new IMatrix(matrixDerivShape.getNumRow(),
-          matrixNodalCartCoords.getNumCol()); // Ok
-      matrixDxDeta.mul(matrixDerivShape, matrixNodalCartCoords);  // Ok
+   IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
+   IMatrix matrixDerivShape = this.getGeometricShape()
+       .getDerivedShapeFunction(new double[] {pNatCoord.getX(), pNatCoord.getY(), 0.0}, matrixNodalCartCoords);
+   IMatrix matrixDxDeta = new IMatrix(matrixDerivShape.getNumRow(),
+       matrixNodalCartCoords.getNumCol());
+   matrixDxDeta.mul(matrixDerivShape, matrixNodalCartCoords);
 
-      IVector vectorDphiDeta = new IVector(this.getAnalysisModel().getDominion()); // Ok
-      for (int i = 0; i < this.getGeometricIncidences().size(); i++) {
-        for (int j = 0; j < geomIncAffectedByDispJump.size(); j++) {
-          if (((BemNode) this.getGeometricIncidences().get(i).getNode())
-              .coincides((BemNode) geomIncAffectedByDispJump.get(j).getNode())) {
-            vectorDphiDeta.add(matrixDerivShape.getColumn(i));
-          }
-        }
-      } 
-      
-      IMatrix matrixInvDxDeta = new IMatrix(matrixDxDeta.inverse());
+   IVector vectorDphiDeta = new IVector(this.getAnalysisModel().getDominion());
+   for (int i = 0; i < this.getGeometricIncidences().size(); i++) {
+     for (int j = 0; j < geomIncAffectedByDispJump.size(); j++) {
+       if (((BemNode) this.getGeometricIncidences().get(i).getNode())
+           .coincides((BemNode) geomIncAffectedByDispJump.get(j).getNode())) {
+         vectorDphiDeta.add(matrixDerivShape.getColumn(i));
+       }
+     }
+   } 
 
-      gradPhi.set(matrixInvDxDeta.mul(vectorDphiDeta));
-      
-      gradPhiList.add(gradPhi);
-      
-    }
-   
-    return gradPhiList;
+   IMatrix matrixInvDxDeta = new IMatrix(matrixDxDeta.inverse());
 
-  }
+   gradPhi.set(matrixInvDxDeta.mul(vectorDphiDeta));
+
+   return gradPhi;
+
+ }
   
   // inserted method (Tiago 24-05-2018)
   
@@ -1401,22 +1391,6 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     //this.collPointsListCartCoordAux.add(finalCollPoint);
     
  // } 
-  
- 
-  
-  public void setBemNodes(){
-    
-    BemNodeForCsdaLinearDisplacements collocPoint1 = new BemNodeForCsdaLinearDisplacements(this.collPointsListCartCoord.get(0));
-    BemNodeForCsdaLinearDisplacements collocPoint2 = new BemNodeForCsdaLinearDisplacements(this.collPointsListCartCoord.get(1));
-    BemNodeForCsdaLinearDisplacements collocPoint3 = new BemNodeForCsdaLinearDisplacements(this.collPointsListCartCoord.get(2));
-    BemNodeForCsdaLinearDisplacements collocPoint4 = new BemNodeForCsdaLinearDisplacements(this.collPointsListCartCoord.get(3));
-    
-    this.bemNodeList.add(collocPoint1);
-    this.bemNodeList.add(collocPoint2);
-    this.bemNodeList.add(collocPoint3);
-    this.bemNodeList.add(collocPoint4);
-    
-  }
   
   public void calcCollPointsNaturalCoordinates(){
     
@@ -1927,14 +1901,11 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
      
   }
   
-  
   public double calcMfunction(IPoint3d pNatCoord){
     
     IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
-    
-    IPoint3d cartCoordPoint = this.calcCartesianCoord(pNatCoord);
 
-    double x, y, xdi, ydi, xdf, ydf, xd, yd;
+    double xdi, ydi, xdf, ydf, xd, yd;
     double mFunction = 0;
 
     xdi = this.iniFinDiscPointsCartCoord.get(0).getX();
@@ -1943,12 +1914,8 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     xdf = this.iniFinDiscPointsCartCoord.get(1).getX();
     ydf = this.iniFinDiscPointsCartCoord.get(1).getY();
     
-    x = cartCoordPoint.getX() - xdi; 
-    y = cartCoordPoint.getY() - ydi;
     xd = xdf - xdi;
     yd = ydf - ydi;
-
-    double verifyPoinPosition = (x*yd) - (y*xd);
     
     double xNodalCartCoord, yNodalCartCoord, dAux;
     
@@ -1975,13 +1942,67 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
      
     }
     
-    if(verifyPoinPosition > 0){
-      mFunction = mFunction - 1; 
-    }
-    
+    mFunction = 0.5 - mFunction; 
+
     return mFunction;
     
   }
+  
+  
+  //public double calcMfunction(IPoint3d pNatCoord){
+    
+   // IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
+    
+   // IPoint3d cartCoordPoint = this.calcCartesianCoord(pNatCoord);
+
+    //double x, y, xdi, ydi, xdf, ydf, xd, yd;
+    //double mFunction = 0;
+
+   // xdi = this.iniFinDiscPointsCartCoord.get(0).getX();
+   // ydi = this.iniFinDiscPointsCartCoord.get(0).getY();
+    
+   // xdf = this.iniFinDiscPointsCartCoord.get(1).getX();
+   // ydf = this.iniFinDiscPointsCartCoord.get(1).getY();
+    
+   // x = cartCoordPoint.getX() - xdi; 
+   // y = cartCoordPoint.getY() - ydi;
+   // xd = xdf - xdi;
+   // yd = ydf - ydi;
+
+   // double verifyPoinPosition = (x*yd) - (y*xd);
+    
+   // double xNodalCartCoord, yNodalCartCoord, dAux;
+    
+   // for(int i=0; i<4; i++){
+      
+     // xNodalCartCoord = matrixNodalCartCoords.getElement(i, 0) - xdi;
+     // yNodalCartCoord = matrixNodalCartCoords.getElement(i, 1) - ydi;
+       
+     //dAux = (xNodalCartCoord*yd) - (yNodalCartCoord*xd);
+     
+    // if(dAux > 0){
+       
+      // if(i == 0){
+      //   mFunction = mFunction + (0.25*(1-pNatCoord.getX())*(1-pNatCoord.getY()));
+      // }else if(i == 1){
+      //   mFunction = mFunction + (0.25*(1+pNatCoord.getX())*(1-pNatCoord.getY()));
+      // }else if(i == 2){
+      //   mFunction = mFunction + (0.25*(1+pNatCoord.getX())*(1+pNatCoord.getY()));
+       //}else if(i == 3){
+       //  mFunction = mFunction + (0.25*(1-pNatCoord.getX())*(1+pNatCoord.getY()));
+       //}
+       
+   //  }
+     
+   // }
+    
+   // if(verifyPoinPosition > 0){
+   //   mFunction = mFunction - 1; 
+   // }
+    
+   // return mFunction;
+    
+ // }
   
   
  // public void calcNatCoordDiscontPoints(){
