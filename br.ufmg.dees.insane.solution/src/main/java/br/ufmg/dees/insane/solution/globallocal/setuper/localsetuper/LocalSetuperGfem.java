@@ -7,17 +7,23 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 import br.ufmg.dees.insane.model.mesh.nodegeneration.LineBasedMesh;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ListIterator;
 
 /**
  * This class prepares (sets-up) a GFEM Model, known as local model, in the so-called Global-Local
@@ -45,6 +51,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   @Override
   public void buildLocalProblem() {
 
+    System.out.println("Building Local Problem..." + "\n");
+
     HalfEdgeDataStructure localProblemHeds = new HalfEdgeDataStructure();
 
     if (simulationManager.getMeshRefinementType().equals("PointBasedMesh")) {
@@ -64,6 +72,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
     simulationManager.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
+    System.out.println("\nNumber of local elements:  " + localModel.getElementsList().size());
 
   }
 
@@ -126,8 +135,16 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
 
-    ArrayList<IPoint3d> polygonVertices = this.getLocalProblemPolygon();
+    ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
 
+    if (simulationManager.getClass().getSimpleName()
+        .equals(GlobalLocalCrackPropagationSimulationManager.class.getSimpleName())) {
+
+      polygonVertices = this.getLocalProblemPolygonCrackPropagation();
+
+    } else {
+      polygonVertices = this.getLocalProblemPolygon();
+    }
     ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
 
     for (Element globalElement : globalElements) {
@@ -161,6 +178,7 @@ public class LocalSetuperGfem extends LocalSetuper {
   public HalfEdgeDataStructure getLocalModelTfmHeds() {
 
     ArrayList<Element> globalElements = this.getGlobalElementsForLocalModel();
+
     HalfEdgeDataStructure globalElementsHeds = simulationManager.getGlobalLocalDataManager()
         .getElementsListHalfEdgeDataStructure(globalElements);
 
@@ -421,26 +439,27 @@ public class LocalSetuperGfem extends LocalSetuper {
   public void addDiscontinuity() {
 
     GFemModel localModel = (GFemModel) simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
-    Model globalModel = simulationManager.getGlobalLocalDataManager().getGlobalModel();
 
     NewLefmCrackGrowthByGfem crack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(),
-        simulationManager.getInitialSecondPoint(), simulationManager.getDiscontinuityLabel(), localModel, 
+        simulationManager.getInitialSecondPoint(), simulationManager.getDiscontinuityLabel(), localModel,
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(),
         simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
 
-   
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(crack);
     ((GFemModel) localModel).setDiscontinuityType(simulationManager.getDiscontinuityType());
-    // ((GFemModel) localModel).setWithCrackPropagation(true);
     ((GFemModel) localModel).setOnlyOneCrack(true);
+
+    crack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
+    crack.setEvaluationModel(simulationManager.getEvaluationModel());
+    crack.setAdaptiveLocalModel(true);
   }
 
   /**
    * Returns a Half Edge Data Structure (HEDS) of the adaptive local problem, after mesh refinement
    * using Point Based Mesh (PBM).
    * 
-   * <p> The point used is the last crack tip point - GlobalLocalCrackPropagationSimulationManager.
+   * <p>This method is not finished - GMF.
    * 
    * @author Gabriela Fonseca
    * 
@@ -460,10 +479,10 @@ public class LocalSetuperGfem extends LocalSetuper {
     list.add(point);
 
     // Point based mesh parameters
-    double range = 0.5;
-    double size = 1.0;
+    double range = 1;
+    double size = 0.4;
     double rate = 0.2;
-    double smoothLevel = 1.4;
+    double smoothLevel = 1.0;
 
     LineBasedMesh lbm = new LineBasedMesh(globalElementsHeds, list, range, size, rate, smoothLevel);
 
@@ -476,6 +495,195 @@ public class LocalSetuperGfem extends LocalSetuper {
 
   }
 
+  /**
+   * This method removes the cloned degenerations from the local elements.
+   * 
+   * @author Gabriela Fonseca
+   */
+  public void removeDegenerations() {
+    Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+
+    for (Element localElement : localModel.getElementsList()) {
+
+      ArrayList<Degeneration> degList = localElement.getDegenerations();
+      Degeneration deg = degList.get(0);
+      degList.clear();
+      // The list will contain only one degeneration - to be cloned later in the
+      // "init()" method of
+      // GfemElement class.
+      degList.add(deg);
+
+    }
+  }
+
+  /**
+   * Returns the length of the global element that contains the crack tip point, measured in x
+   * direction.
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @return The length of the global element.
+   */
+  public double getGlobalElementsLengthX() {
+
+    GFemElement globalElement = (GFemElement) this.getCrackTipElement();
+
+    ArrayList<IPoint3d> vertices = globalElement.getVertices2();
+
+    double l = Math.abs(vertices.get(0).getX() - vertices.get(2).getX());
+
+    return l;
+  }
+
+  /**
+   * Returns the length of the global elements (considering a regular global mesh).
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @return The length of the global elements, measured in y direction.
+   */
+  public double getGlobalElementsLengthY() {
+
+    GFemElement globalElement = (GFemElement) this.getCrackTipElement();
+
+    ArrayList<IPoint3d> vertices = globalElement.getVertices2();
+
+    double l = Math.abs(vertices.get(0).getY() - vertices.get(2).getY());
+
+    return l;
+  }
+
+  /**
+   * Return the vertices of the adaptive local problem polygon, based on the height, width and
+   * center point. These properties are calculated from the crack tip point.
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @return A list with the boundary vertices of the local problem polygon.
+   * 
+   */
+  public ArrayList<IPoint3d> getLocalProblemPolygonCrackPropagation() {
+
+    double height = 0.0;
+    double width = 0.0;
+    IPoint3d centerPoint = new IPoint3d();
+
+    if (simulationManager.getSingleOrDoubleCrackTip() == 1) {
+
+      // Crack in x direction
+      if ((simulationManager.getInitialSecondPoint().getY()
+          - simulationManager.getInitialFirstPoint().getY()) < (simulationManager.getInitialSecondPoint().getX()
+              - simulationManager.getInitialFirstPoint().getX())) {
+
+        height = (2 * this.getGlobalElementsLengthY());
+        width = (simulationManager.getInitialSecondPoint().getX() + this.getGlobalElementsLengthX());
+        centerPoint = new IPoint3d((width / 2), simulationManager.getInitialSecondPoint().getY(), 0.0);
+
+        // Crack in y direction
+      } else if ((simulationManager.getInitialSecondPoint().getX()
+          - simulationManager.getInitialFirstPoint().getX()) < (simulationManager.getInitialSecondPoint().getY()
+              - simulationManager.getInitialFirstPoint().getY())) {
+        height = simulationManager.getInitialSecondPoint().getY() + this.getGlobalElementsLengthY();
+        width = 2 * this.getGlobalElementsLengthX();
+        centerPoint = new IPoint3d(simulationManager.getInitialSecondPoint().getX(), (height / 2), 0.0);
+
+      }
+
+    } else if (simulationManager.getSingleOrDoubleCrackTip() == 2) {
+
+      double xFirstTip = simulationManager.getInitialFirstPoint().getX();
+      double yFirstTip = simulationManager.getInitialFirstPoint().getY();
+      double xSecondTip = simulationManager.getInitialSecondPoint().getX();
+      double ySecondTip = simulationManager.getInitialSecondPoint().getY();
+
+      double x1;
+      double x2;
+      double y1;
+      double y2;
+
+      // x1 é o menor x, x2 é o maior x
+
+      if (xFirstTip > xSecondTip) {
+        x2 = xFirstTip;
+        x1 = xSecondTip;
+      } else {
+        x2 = xSecondTip;
+        x1 = xFirstTip;
+      }
+
+      if (yFirstTip > ySecondTip) {
+        y2 = yFirstTip;
+        y1 = ySecondTip;
+      } else {
+        y2 = ySecondTip;
+        y1 = yFirstTip;
+      }
+
+      height = (y2 + this.getGlobalElementsLengthY()) - (y1 - this.getGlobalElementsLengthY());
+      width = (x2 + this.getGlobalElementsLengthX()) - (x1 - this.getGlobalElementsLengthX());
+      centerPoint = new IPoint3d((x1 + x2) / 2, (y1 + y2) / 2, 0.0);
+
+    }
+
+    simulationManager.setLocalProblemCenterPoint(centerPoint);
+    simulationManager.setLocalProblemHeight(height);
+    simulationManager.setLocalProblemWidth(width);
+
+    ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
+
+    IPoint3d v1 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
+        simulationManager.getLocalProblemCenterPoint().getY() - simulationManager.getLocalProblemHeight() / 2.0, 0.0);
+    IPoint3d v2 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
+        simulationManager.getLocalProblemCenterPoint().getY() - simulationManager.getLocalProblemHeight() / 2.0, 0.0);
+    IPoint3d v3 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() + simulationManager.getLocalProblemWidth() / 2.0,
+        simulationManager.getLocalProblemCenterPoint().getY() + simulationManager.getLocalProblemHeight() / 2.0, 0.0);
+    IPoint3d v4 = new IPoint3d(
+        simulationManager.getLocalProblemCenterPoint().getX() - simulationManager.getLocalProblemWidth() / 2.0,
+        simulationManager.getLocalProblemCenterPoint().getY() + simulationManager.getLocalProblemHeight() / 2.0, 0.0);
+
+    polygonVertices.add(v1);
+    polygonVertices.add(v2);
+    polygonVertices.add(v3);
+    polygonVertices.add(v4);
+
+    return polygonVertices;
+
+  }
+
+  /**
+   * Returns the global element that contains the crack tip point. <NOTE>: This method uses the
+   * second crack tip only.
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @return The crack tip element.
+   */
+  public Element getCrackTipElement() {
+
+    Element lastCrackTipElement = null;
+
+    IPoint3d lastCrackTip = simulationManager.getInitialSecondPoint();
+
+    ListIterator<Element> elements = simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()
+        .listIterator();
+
+    while (elements.hasNext()) {
+      Element globalElement = elements.next();
+
+      // First crack tip
+      if (ComputationalGeometry.isPointInOrOnPolygon(new IPoint3d(lastCrackTip.getX(), lastCrackTip.getY()),
+          globalElement.getVertices())) {
+        lastCrackTipElement = globalElement;
+        break;
+      }
+
+    }
+    return lastCrackTipElement;
+  }
+
   // # END LOCAL SETUPER METHODS #
 
-} // end class
+}// end class
