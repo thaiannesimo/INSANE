@@ -1,24 +1,22 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2007 Universidade Federal de Minas Gerais Escola de
- * Engenharia Departamento de Engenharia de Estruturas
+ * Copyright (C) 2003-2007 Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
+ * Engenharia de Estruturas
  * 
- * Author's email : insane@dees.ufmg.br Author's website :
- * http://www.insane.dees.ufmg.br
+ * Author's email : insane@dees.ufmg.br Author's website : http://www.insane.dees.ufmg.br
  * 
- * This program is free software; you can redistribute it and/or modify it under
- * the terms of the GNU General Public License as published by the Free Software
- * Foundation; either version 2 of the License, or any later version.
+ * This program is free software; you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation; either version 2 of the
+ * License, or any later version.
  * 
- * This program is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
- * details.
+ * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+ * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
  * 
- * You should have received a copy of the GNU General Public License along with
- * this program; if not, write to the Free Software Foundation, Inc., 59 Temple
- * Place - Suite 330, Boston, MA 02111-1307, USA.
+ * You should have received a copy of the GNU General Public License along with this program; if
+ * not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+ * 02111-1307, USA.
  */
 
 package br.ufmg.dees.insane.solution;
@@ -74,8 +72,7 @@ import java.util.Observer;
 /**
  * A class representing a Linear Solver.
  * 
- * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix,
- *         Alexandre Lopes
+ * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix, Alexandre Lopes
  * @since July 2005, last modified August 2010
  */
 public class SteadyState extends Solution implements Observer, Serializable {
@@ -205,7 +202,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
         sel.croutSolver(cuu, sel.getBVector());
         solverName = "Default (Crout)";
       }
-      System.out.println("\nSolver type: " +  solverName);
+      System.out.println("\nSolver type: " + solverName);
       sel.setAMatrix(cuu);
 
       IVector xuEn = sel.getXVector();
@@ -264,12 +261,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
   /**
    * Returns the Cup*Xp of this Assembler FemModel.
    * 
-   * <p>The data is stored in the same order of equations.<br> Ex.: CupXp[0] is
-   * related to equation -1.
+   * <p>The data is stored in the same order of equations.<br> Ex.: CupXp[0] is related to equation
+   * -1.
    * 
    * @return The Cup*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *         execution when runned by web Service - substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+   *         by web Service - substitution of system.exit)
    */
   private IVector getCupXp() throws Exception {
     IMatrix cup = assembler.getCup();
@@ -282,12 +279,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
   /**
    * Returns the Cpp*Xp of this Assembler FemModel.
    * 
-   * <p>The data is stored in the same order of equations.<br> Ex.: CppXp[0] is
-   * related to equation -1.
+   * <p>The data is stored in the same order of equations.<br> Ex.: CppXp[0] is related to equation
+   * -1.
    * 
    * @return The Cpp*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *         execution when runned by web Service - substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+   *         by web Service - substitution of system.exit)
    */
   private IVector getCppXp() throws Exception {
     IMatrix cpp = assembler.getCpp();
