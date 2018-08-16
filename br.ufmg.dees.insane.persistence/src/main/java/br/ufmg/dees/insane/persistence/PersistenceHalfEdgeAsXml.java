@@ -37,6 +37,8 @@ import java.util.HashMap;
 import java.util.Observable;
 import java.util.Observer;
 
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
+
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -50,8 +52,6 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
-
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * PersistenceHalfEdgeAsXml class.
