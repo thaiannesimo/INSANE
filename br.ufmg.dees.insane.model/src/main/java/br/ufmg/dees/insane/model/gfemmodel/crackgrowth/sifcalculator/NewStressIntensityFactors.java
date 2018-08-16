@@ -554,11 +554,14 @@ public class NewStressIntensityFactors {
   }
 
   /**
-   * Returns the diameter of the element, defined as the square root of the area.
+   * Returns the radius used to select the elements for the Interaction Integral.
    * 
-   * @author Gabriela Fonseca
+   * <p>The radius is defined as the diameter of the crack tip element (square root of the area)
+   * multiplied by the "Interaction Integral radius multiplier" (factor defined by the user).
    * 
-   * @return The diameter of the element.
+   * @author Mohammad Malekan - modified by Gabriela Fonseca
+   * 
+   * @return The radius for the Interaction Integral.
    */
   public double getRadius() {
 
@@ -641,7 +644,7 @@ public class NewStressIntensityFactors {
         elm.getCartesianNodalCoordsMatrix());
 
     // DG matrix (considering enrichment)
-    
+
     IMatrix dG = ((EnrichedShape) elm.getShape()).getDerivedShapeFunction(naturalCoords, elm);
 
     int nGl = dG.getNumCol();
