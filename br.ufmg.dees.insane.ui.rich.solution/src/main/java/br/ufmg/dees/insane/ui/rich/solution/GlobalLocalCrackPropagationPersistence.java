@@ -82,7 +82,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
-    simulationManager.setGlobalLocalCycles(3);
+    simulationManager.setGlobalLocalCycles(2);
     simulationManager.setEvaluationModel("Local");
 
     // Label
@@ -143,13 +143,13 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 9.75, 0.0);
+    IPoint3d firstPoint = new IPoint3d(-0.5, 0.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 0.0;
+    double firstTheta = 3.141593;
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(1.25, 9.75, 0.0);
+    IPoint3d secondPoint = new IPoint3d(0.5, 0.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
     double secondTheta = 0.0;
@@ -161,13 +161,13 @@ public class GlobalLocalCrackPropagationPersistence {
     double interactIntegRadiusMultiplier = 2.0;
     this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
-    int singleOrDoubleCrackTip = 1;
+    int singleOrDoubleCrackTip = 2;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
     double crackIncrement = 0.375;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 3;
+    int crackPropagationSteps = 1;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp
