@@ -641,7 +641,7 @@ public class HpCloudModel extends MfreeModel {
     }
     
     
-    System.out.println(mfnode.getLabel() + " " + (2*maxDist+0.05));
+    System.out.println(mfnode.getLabel() + " " + maxDist);
   
 //    //Print Cloud to debug 
 //    System.out.print("[");

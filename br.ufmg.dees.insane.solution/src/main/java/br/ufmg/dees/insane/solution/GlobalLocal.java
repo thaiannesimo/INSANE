@@ -499,12 +499,24 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           IVector desl = localAssembler.getXu();
           System.out.println("globalocal: desl: " + desl);
+          
+          
           // Internal forces
           IVector forc = localAssembler.getFp();
           System.out.println("globalocal: forc: " + forc);
           double strainEnergy = (desl.dot(forc)) / 2;
           System.out.println("\n Strain Energy, 2nd step Xu*Fp= " + strainEnergy);
           
+          
+          IVector desl2 = localAssembler.getX();
+          System.out.println("globalocal: desl: " + desl2);
+          // Internal forces
+          IVector forc2 = localAssembler.getE();
+          forc2.add(localAssembler.getN());
+          
+          System.out.println("globalocal: forc: " + forc2);
+          double strainEnergy2 = (desl2.dot(forc2)) / 2;
+          System.out.println("\n Strain Energy, 2nd step X*(E*N)= " + strainEnergy2);
                
 //          interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2 * integralRadiusMultiplier, fracModes, localAssembler.getModel());
 //          KI = interacIntegral.getInteractionIntegral().get(0);
