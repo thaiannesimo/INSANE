@@ -123,7 +123,7 @@ public class TriangularInterfaceElement extends Triangular {
     aux.setElement(2, 2, (Math.pow(cosTeta, 2.0) - Math.pow(senTeta, 2.0)));
 
     IVector epsilonGlobal = aux.mul(epsilonLocal);
-   
+    
     return epsilonGlobal;
   }
 
