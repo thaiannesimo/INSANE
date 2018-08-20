@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -1387,7 +1387,7 @@ public class GFemElement extends ParametricElement {
 //    if (discontinuityType.equals("DiscontinuityByGFEM")) {
 //      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
 //      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
-//    } else if (discontinuityType.equals("LEFMcrackGrowthByGFEM")) {
+//    } else if (discontinuityType.equals("LefmCrackGrowthByGfem")) {
 //      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);
 //      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + crackGrowthByGFEM.ELM_SECOND_POINT);
 //    }
@@ -1460,9 +1460,9 @@ public class GFemElement extends ParametricElement {
       pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
       pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
 
-    } else if (discontinuityType.equals(LEFMcrackGrowthByGfem.class.getSimpleName())) {
-      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT);
-      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT);
+    } else if (discontinuityType.equals(LefmCrackGrowthByGfem.class.getSimpleName())) {
+      pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + LefmCrackGrowthByGfem.ELM_FIRST_POINT);
+      pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + LefmCrackGrowthByGfem.ELM_SECOND_POINT);
     }
 
     IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));

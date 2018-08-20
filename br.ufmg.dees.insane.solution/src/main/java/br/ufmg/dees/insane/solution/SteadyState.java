@@ -66,6 +66,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -295,43 +296,20 @@ public class SteadyState extends Solution implements Observer, Serializable {
         System.out.println("Degrees of freedom = " + nGL);
         
         // SIF by JIntegral
-//        double thetaCrack = 3.141592653589793; //0.0;
-//        IPoint3d crackTipPoint = new IPoint3d();
-//        crackTipPoint.setX(3.5);
-//        crackTipPoint.setY(8.0);
-//        crackTipPoint.setZ(0.0);
-//        double integRadius = 4.0;
-//        int [] fracModes = {1};
-//        StressIntensityFactors sif = new StressIntensityFactors(crackTipPoint, thetaCrack, integRadius, fracModes, this.assembler.getModel());
-//        System.out.println("mode I SIF = " + sif.getInteractionIntegral().get(0));
-//        System.out.println("mode II SIF = " + sif.getInteractionIntegral().get(1));
-////        System.out.println("mode III SIF = " + interacIntegral.getInteractionIntegralPlate().get(2));
-//        
-//        //SIF by Stress Method
-//        StressMethod stressMet = new StressMethod();
-//        ArrayList<Element> crackEl = new ArrayList<Element>();
-//        crackEl.add(this.assembler.getModel().getElement("E27"));
-//        crackEl.add(this.assembler.getModel().getElement("E33"));
-//        double radiusMult = 0.20;
-//        double deltaTheta = 0.5235987755982988730;
-//        stressMet = new StressMethod(crackTipPoint, thetaCrack, crackEl, this.assembler.getModel(), radiusMult, deltaTheta);
-//        System.out.println("Mode I SIF = " + stressMet.getK1());
-//        System.out.println("Mode II SIF = " + stressMet.getK2());
-//        
-//        System.out.println("\n\nGlobal stresses\n================");
-//        GFemElement eGlobal = ((GFemElement) assembler.getModel().getElement("E1"));
-//        double[] b = {0, 0.3, 0};
-//        double[] a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//        IVector abc = eGlobal.getPointDualInternalVariables(a);
-//        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
-//        
-//        eGlobal = ((GFemElement) assembler.getModel().getElement("E2"));
-//        b[1] = 0.9;
-//        a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-//        abc = eGlobal.getPointDualInternalVariables(a);
-//        System.out.println("Stress, y = " + b[1] + " is:---> " + abc);
+        double thetaCrack = 3.141592653589793; //0.0;
+        IPoint3d crackTipPoint = new IPoint3d();
+        crackTipPoint.setX(3.5);
+        crackTipPoint.setY(0.0);
+        crackTipPoint.setZ(0.0);
+        double integRadius = 2.0;
+        LefmCrackGrowthByGfem sif = new LefmCrackGrowthByGfem();
+        sif.setFractureMode(4);
+        sif.setIntegralRadiusMultiplier(integRadius);
+        sif.setModel(this.assembler.getModel());
+        sif.getCrackPropagationStatus(crackTipPoint, thetaCrack, 2);
+
     
-        //To be erased:
+        //Alternative to computation of strain energy (by internal variables):
         
         double strainEnergy2 = 0.0;
         IMatrix originalDerivedShapeFunction = new IMatrix();

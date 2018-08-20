@@ -26,17 +26,17 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.model;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.values.ValueCombination;
-
-import java.util.ArrayList;
-import java.util.ListIterator;
 
 /**
  * Class representing a GFEM model.
@@ -65,7 +65,7 @@ public class GFemModel extends FemModel {
 
   /** This FemModel's discontinuity by GFEM list. */
   private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
-  private final ArrayList<LEFMcrackGrowthByGfem> discontinuitiesLEFMcrack = new ArrayList<LEFMcrackGrowthByGfem>();
+  private final ArrayList<LefmCrackGrowthByGfem> discontinuitiesLefmCrack = new ArrayList<LefmCrackGrowthByGfem>();
 
   /** DiscontinuityType */
   private String discontinuityType;
@@ -136,7 +136,7 @@ public class GFemModel extends FemModel {
         } else if (this.discontinuities.size() == 0) {
           this.evaluateCracksNucleation();
         }
-      } else if (this.getDiscontinuityType().equals(LEFMcrackGrowthByGfem.class.getSimpleName())) {
+      } else if (this.getDiscontinuityType().equals(LefmCrackGrowthByGfem.class.getSimpleName())) {
         this.evaluateCracksPropagationLEFM();
       }
     }
@@ -363,8 +363,8 @@ public class GFemModel extends FemModel {
   /**
    * @return the discontinuities
    */
-  public ArrayList<LEFMcrackGrowthByGfem> getDiscontinuitiesLEFMcrack() {
-    return discontinuitiesLEFMcrack;
+  public ArrayList<LefmCrackGrowthByGfem> getDiscontinuitiesLefmCrack() {
+    return discontinuitiesLefmCrack;
   }
 
   /**
@@ -439,8 +439,8 @@ public class GFemModel extends FemModel {
    * Method responsible for evaluating the cracks propagation for LEFMcrackGrowthByGfem
    */
   private void evaluateCracksPropagationLEFM() throws Exception {
-    for (int i = 0; i < discontinuitiesLEFMcrack.size(); i++) {
-      discontinuitiesLEFMcrack.get(i).update();
+    for (int i = 0; i < discontinuitiesLefmCrack.size(); i++) {
+      discontinuitiesLefmCrack.get(i).update();
     }
   }
 

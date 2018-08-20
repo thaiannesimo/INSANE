@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityBySGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
@@ -57,7 +57,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
   private String label;
 
   /** The discontinuity represented by this discontinuous enrichment. */
-  private LEFMcrackGrowthByGfem discontinuityCrack;
+  private LefmCrackGrowthByGfem discontinuityCrack;
   private DiscontinuityByGfem discontinuity;
   private String discontinuityType;
 
@@ -117,21 +117,21 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
       if (abxac < 0) { // On the right of the vector ab.
         multipliers.add(1.0);
         multipliers.add((x - xI) / h);
-//        multipliers.add((y - yI) / h);
+        multipliers.add((y - yI) / h);
       } else { // On the left or on the vector ab.
         multipliers.add(0.0);
         multipliers.add(0.0);
-//        multipliers.add(0.0);
+        multipliers.add(0.0);
       }
     } else {
       if (abxac <= 0) { // On the right of the vector ab.
         multipliers.add(1.0);
         multipliers.add((x - xI) / h);
-//        multipliers.add((y - yI) / h);
+        multipliers.add((y - yI) / h);
       } else { // On the left or on the vector ab.
         multipliers.add(0.0);
         multipliers.add(0.0);
-//        multipliers.add(0.0);
+        multipliers.add(0.0);
       }
     }
 
@@ -192,21 +192,21 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
       if (abxac < 0) { // On the right of the vector ab.
         xDerivedMult.add(0.0);
         xDerivedMult.add(1 / h);
-//        xDerivedMult.add(0.0);
+        xDerivedMult.add(0.0);
       } else { // On the left or on the vector ab.
         xDerivedMult.add(0.0);
         xDerivedMult.add(0.0);
-//        xDerivedMult.add(0.0);
+        xDerivedMult.add(0.0);
       }
     } else {
       if (abxac <= 0) { // On the right of the vector ab.
         xDerivedMult.add(0.0);
         xDerivedMult.add(1 / h);
-//        xDerivedMult.add(0.0);
+        xDerivedMult.add(0.0);
       } else { // On the left or on the vector ab.
         xDerivedMult.add(0.0);
         xDerivedMult.add(0.0);
-//        xDerivedMult.add(0.0);
+        xDerivedMult.add(0.0);
       }
     }
 
@@ -266,21 +266,21 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
       if (abxac < 0) { // On the right of the vector ab.
         yDerivedMult.add(0.0);
         yDerivedMult.add(0.0);
-//        yDerivedMult.add(1 / h);
+        yDerivedMult.add(1 / h);
       } else { // On the left or on the vector ab.
         yDerivedMult.add(0.0);
         yDerivedMult.add(0.0);
-//        yDerivedMult.add(0.0);
+        yDerivedMult.add(0.0);
       }
     } else {
       if (abxac <= 0) { // On the right of the vector ab.
         yDerivedMult.add(0.0);
         yDerivedMult.add(0.0);
-//        yDerivedMult.add(1 / h);
+        yDerivedMult.add(1 / h);
       } else { // On the left or on the vector ab.
         yDerivedMult.add(0.0);
         yDerivedMult.add(0.0);
-//        yDerivedMult.add(0.0);
+        yDerivedMult.add(0.0);
       }
     }
 
@@ -304,7 +304,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
     zDerivedMult.add(0.0);
     zDerivedMult.add(0.0);
-//    zDerivedMult.add(0.0);
+    zDerivedMult.add(0.0);
 
     // all nodal dofs have the same multiplier, then:
 
@@ -465,7 +465,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
    * @param discontinuity
    *          the discontinuity to set
    */
-  public void setDiscontinuity(LEFMcrackGrowthByGfem discontinuity) {
+  public void setDiscontinuity(LefmCrackGrowthByGfem discontinuity) {
     this.discontinuityCrack = discontinuity;
     this.discontinuityType = "crackgrowthByGFEM";
 
@@ -507,7 +507,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
   @Override
   public int getAddedDofs() {
-    return 4;
+    return 6;
   }
 
 }

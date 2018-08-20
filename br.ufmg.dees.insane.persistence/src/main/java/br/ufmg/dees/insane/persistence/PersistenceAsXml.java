@@ -240,7 +240,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Q8QP1;
 import br.ufmg.dees.insane.model.femmodel.shape.Q8QP2;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T6QP;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityBySGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
@@ -8150,7 +8150,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     if (model instanceof GFemModel) {
       if (((GFemModel) model).getDiscontinuities().size() != 0
-          || ((GFemModel) model).getDiscontinuitiesLEFMcrack().size() != 0) {
+          || ((GFemModel) model).getDiscontinuitiesLefmCrack().size() != 0) {
         fillFileFromDiscontinuitiesByGFEMInputData();
       }
 
@@ -8187,7 +8187,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     if (model instanceof GFemModel) {
       if (((GFemModel) model).getDiscontinuities().size() != 0
-          || ((GFemModel) model).getDiscontinuitiesLEFMcrack().size() != 0) {
+          || ((GFemModel) model).getDiscontinuitiesLefmCrack().size() != 0) {
         fillFileFromDiscontinuitiesByGFEMOutputData();
       }
       if (((GFemModel) model).isWithCrackPropagation()) {
