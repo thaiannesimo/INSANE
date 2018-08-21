@@ -812,12 +812,13 @@ public class BemImplicit extends BemAssembler {
           ArrayList<BemElement> nodeElements = model.getNodeElements(bn); // modified 01-08-2018
           
           if(((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getDiscontActiveStatus()){
-            ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).updateBandwidthFromInelasticLaw(); // modified 01-08-2018
-            ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).updateDisplacementJump(nodalE); // modified 01-08-2018
-            ((BemDegenerationForCsda) bn.getDgn()).setDisplacementJumpVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-                .getDisplacementJumpVector()); // modified 01-08-2018
+             ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).updateBandwidthFromInelasticLaw(); // modified 01-08-2018
+             ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).updateDisplacementJump(nodalE); // modified 01-08-2018
+             ((BemDegenerationForCsda) bn.getDgn()).setDisplacementJumpVector(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
+                 .getDisplacementJumpVector()); // modified 01-08-2018
+             ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).updateDualInternalVariable(nodalE);
           }
-         // ------------------------------------------------------------------------------------------------------------------------
+          // ------------------------------------------------------------------------------------------------------------------------
           
           IVector nodalS =  new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE)); 
 
@@ -839,13 +840,14 @@ public class BemImplicit extends BemAssembler {
               ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(); // modified 01-08-2018 
               
               ((BemDegenerationForCsda) bn.getDgn())
-              .setDiscontinuityNormalVector(((BemElementWithEmbeddedDiscont) model.getNodeElements(bn).get(0))
-              .getDiscontinuityNormalVector());  //inserted variable Tiago (08/08/2018)
-              
-              //--------------------------------------------------------------------------------------------------------------------------
-              ((BemDegenerationForCsda) bn.getDgn())
                 .setDiscontActiveStatus(((BemElementWithEmbeddedDiscont) model.getNodeElements(bn).get(0))
                 .getDiscontActiveStatus());  //inserted variable Tiago (08/08/2018)
+              
+              ((BemDegenerationForCsda) bn.getDgn())
+                .setDiscontinuityNormalVector(((BemElementWithEmbeddedDiscont) model.getNodeElements(bn).get(0))
+                .getDiscontinuityNormalVector());  //inserted variable Tiago (08/08/2018)
+              
+              //--------------------------------------------------------------------------------------------------------------------------
               
               ((BemDegenerationForCsda) bn.getDgn())
                 .setMmatrixCentroid(((BemElementWithEmbeddedDiscont) model.getNodeElements(bn).get(0))
@@ -946,6 +948,37 @@ public class BemImplicit extends BemAssembler {
 
           IMatrix initialElastic = getModel().getGlobalAnalysisModel()
               .getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
+          
+          //-------------------------------------------------------------------------------------------------------------------------
+          
+          ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
+          
+          if(((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getDiscontActiveStatus()){
+            
+            ArrayList<ElementNode> jumpEvaluationIncidences = ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getJumpEvaluationIncidences();
+            ArrayList<IMatrix> mInterfaceEtList = new ArrayList<IMatrix>();
+            
+            for(ElementNode elementNode : jumpEvaluationIncidences){
+              IMatrix mInterfaceEt = ((BemNode) elementNode.getNode()).getDgn().getRepresentation().getCm().
+                  mountCt(((BemNode) elementNode.getNode()).getDgn().getRepresentation().getAnalysisModel(), 
+                      ((BemNode) elementNode.getNode()).getDgn().getMaterial(), 
+                      ((BemNode) elementNode.getNode()).getDgn().getRepresentation().getConstitutiveVariables());
+              mInterfaceEt = ((BemNode) elementNode.getNode()).getDgn().getRepresentation().getAnalysisModel().
+                  modifyDualInternalVariablesOperator(mInterfaceEt, ((BemNode) elementNode.getNode()).getDgn().getGeometricProperties());
+              mInterfaceEtList.add(mInterfaceEt);
+            }
+            
+            ((BemDegenerationForCsda) bn.getDgn())
+            .setMinterfaceEtList(mInterfaceEtList);  //inserted variable Tiago (08/08/2018)
+            
+            ((BemDegenerationForCsda) bn.getDgn())
+            .setDfDu(((BemElementWithEmbeddedDiscont) model.getNodeElements(bn).get(0))
+            .getTangOpForInterfaceEquilibriumEqEvaluation());  //inserted variable Tiago (08/08/2018)
+
+          }
+          
+        //-------------------------------------------------------------------------------------------------------------------------
+          
           IMatrix nodaldSde = bn.getDgn().mountCt();
           mCdSde.add(initialElastic.sub2(nodaldSde), 
               bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, 

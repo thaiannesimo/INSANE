@@ -114,7 +114,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
       
       // ---------- Cells generation interruption: needs improvement ----------
 
-      if (node.getPoint().getY() > 25.0) {
+      if (node.getPoint().getY() > 55.0) {
         //node.getPoint().getX() > 45.0 || node.getPoint().getY() > 45.0 LinearDisp1
         //node.getPoint().getY() > 55.0 LinearDisp2
         //node.getPoint().getX() > 52.0 || node.getPoint().getX() < 8.0 Shi2000
@@ -277,8 +277,9 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 
     IVector prevNormal = ((BemDegenerationForCsda) ((BemNode) refElem
         .getIncidence().get(0).getNode()).getDgn()).getDiscontinuityNormalVector();
-    ((BemDegenerationForCsda) ((BemNode) newElem
-        .getIncidence().get(0).getNode()).getDgn()).setPrevDiscontinuityNormalVector(prevNormal);
+    newElem.setPrevDiscontinuityNormalVector(prevNormal); // modified variable
+    //((BemDegenerationForCsda) ((BemNode) newElem
+        //.getIncidence().get(0).getNode()).getDgn()).setPrevDiscontinuityNormalVector(prevNormal);
     
     ArrayList<BemElement> aiiElems = new ArrayList<BemElement>();
 
