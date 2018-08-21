@@ -48,6 +48,26 @@
       <artifactId>commons-math3</artifactId>
       <version>3.6.1</version>
     </dependency>
+    <dependency>
+      <groupId>jeigen</groupId>
+      <artifactId>Jeigen-onefat</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>jeigen</groupId>
+      <artifactId>jna</artifactId>
+      <version>4.1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>vtk</groupId>
+      <artifactId>vtk</artifactId>
+      <version>7.0.0</version>
+    </dependency>
+    <dependency>
+      <groupId>cgal</groupId>
+      <artifactId>cgal</artifactId>
+      <version>4.11.1</version>
+    </dependency>
 
   </dependencies>
   
