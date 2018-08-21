@@ -4680,20 +4680,22 @@ public class SurfaceDiscontinuityByGfem {
           double x = resultX.get(key);
           double y = resultY.get(key);
           double z = resultZ.get(key);
-          Point_3 newPoint = new Point_3(x, y, z);
-          newCrackFrontAll.add(newPoint);
-          double[] point = new double[3];
-          point[0] = x;
-          point[1] = y;
-          point[2] = z;
-          points.add(point);
-          ///
-          int layer = new Integer(this.nStep);
-          String k = Double.toString(x) + " " + Double.toString(y) + " " + Double.toString(z);
-          if (!this.surfaceTipLayersMap.containsKey(k)) {
-            this.surfaceTipLayersMap.put(k, layer);
+          if (!Double.isNaN(x) && !Double.isNaN(y) && !Double.isNaN(z)) {
+            Point_3 newPoint = new Point_3(x, y, z);
+            newCrackFrontAll.add(newPoint);
+            double[] point = new double[3];
+            point[0] = x;
+            point[1] = y;
+            point[2] = z;
+            points.add(point);
+            ///
+            int layer = new Integer(this.nStep);
+            String k = Double.toString(x) + " " + Double.toString(y) + " " + Double.toString(z);
+            if (!this.surfaceTipLayersMap.containsKey(k)) {
+              this.surfaceTipLayersMap.put(k, layer);
+            }
+            ///
           }
-          ///
         }
         this.writeUpdatedCrackTipPointsAll(points);
         this.surfaceTipPointsAll.addAll(newCrackFrontAll);
@@ -4837,9 +4839,13 @@ public class SurfaceDiscontinuityByGfem {
         outsideVertices1.add(tipVtx);
         surfaceTipVertices.remove(tipVtx);
       } else if (tipVtx.isOnBoundary() || tipVtx.isInsideBoundaries()) {
-        nearBoundaryVertex1 = tipVtx;
+        if (tipVtx.getCrackDeflectionAnglePhi() != 0 && tipVtx.getCrackDeflectionAnglePsi() != 0) {
+          nearBoundaryVertex1 = tipVtx;
+          stop = true;
+        } else {
+          outsideVertices1.add(tipVtx);
+        }
         surfaceTipVertices.remove(tipVtx);
-        stop = true;
       }
     }
     
@@ -4850,14 +4856,13 @@ public class SurfaceDiscontinuityByGfem {
     tipVertices = surfaceTipVertices.listIterator();
     while (tipVertices.hasNext() && !stop) {
       Vertex tipVtx = tipVertices.next();
-      if (tipVtx.isInsideBoundaries()) {
+      if (tipVtx.isInsideBoundaries() || tipVtx.isOnBoundary()) {
         outsideVertices2.remove(tipVtx);
-      } else if (tipVtx.isOnBoundary() || tipVtx.isOutsideBoundaries()) {
-        if (tipVtx.isOnBoundary()) {
-          nearBoundaryVertex2 = tipVtx;
-          outsideVertices2.remove(tipVtx);
-        } else {
+      } else if (tipVtx.isOutsideBoundaries()) {
+        nearBoundaryVertex2 = tipVertices.previous();
+        if (nearBoundaryVertex2.getCrackDeflectionAnglePhi() == 0 && nearBoundaryVertex2.getCrackDeflectionAnglePsi() == 0) {
           nearBoundaryVertex2 = tipVertices.previous();
+          outsideVertices2.add(nearBoundaryVertex2);
         }
         stop = true;
       }
@@ -4866,7 +4871,7 @@ public class SurfaceDiscontinuityByGfem {
     tipVertices = outsideVertices1.listIterator();
     while (tipVertices.hasNext()) {
       Vertex tipVtx = tipVertices.next();
-      if (tipVtx.isOutsideBoundaries() && nearBoundaryVertex1 != null) {
+      if (nearBoundaryVertex1 != null) {
         tipVtx.setNormalVector(nearBoundaryVertex1.getNormalVector());
         tipVtx.setTangentVector(nearBoundaryVertex1.getTangentVector());
         tipVtx.setConormalVector(nearBoundaryVertex1.getConormalVector());
@@ -4878,7 +4883,7 @@ public class SurfaceDiscontinuityByGfem {
     tipVertices = outsideVertices2.listIterator();
     while (tipVertices.hasNext()) {
       Vertex tipVtx = tipVertices.next();
-      if (tipVtx.isOutsideBoundaries() && nearBoundaryVertex2 != null) {
+      if (nearBoundaryVertex2 != null) {
         tipVtx.setNormalVector(nearBoundaryVertex2.getNormalVector());
         tipVtx.setTangentVector(nearBoundaryVertex2.getTangentVector());
         tipVtx.setConormalVector(nearBoundaryVertex2.getConormalVector());
