@@ -244,7 +244,7 @@ public class Mzc extends NcsQuadrilateral implements Serializable {
 
   @Override
   public String getType() {
-    return "MZC";
+    return "Mzc";
   }
 
   /**
