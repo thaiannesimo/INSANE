@@ -34,8 +34,8 @@
 
     <!-- JOGL dependencies -->
     <dependency>
-      <groupId>org.jogamp.jogl</groupId>
-      <artifactId>jogl-all</artifactId>
+      <groupId>org.jogamp</groupId>
+      <artifactId>jogamp-fat</artifactId>
     </dependency>
 
   </dependencies>
