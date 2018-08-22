@@ -158,7 +158,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
         step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);
         //Larissa
-        summary += "\n" + step.getX().getElement(7) + "," + step.getLoadFactorTotal() + ";" ;
+        summary += "\n" + step.getX().getElement(16) + "," + step.getLoadFactorTotal() + ";" ;
       }
     } while (this.getCurrentStep() <= this.getNumMaxSteps());
     
