@@ -151,7 +151,7 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
   public void setUpLocalProblem() {
     localSetuper.buildLocalProblem();
     localSetuper.setUpLocalProblem();
-    //---
+    //--- Teste
     Material mat2 = Material.createInstance("LinearElasticIsotropic");
     mat2.setLabel("aggr");
     mat2.setMaterialValues(Material.ELASTICITY, 20000);
