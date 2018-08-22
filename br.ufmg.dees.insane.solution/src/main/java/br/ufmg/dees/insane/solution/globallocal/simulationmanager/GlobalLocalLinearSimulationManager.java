@@ -1,8 +1,12 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.ArrayList;
 
 /**
  * This class runs a Linear Global-Local analysis.
