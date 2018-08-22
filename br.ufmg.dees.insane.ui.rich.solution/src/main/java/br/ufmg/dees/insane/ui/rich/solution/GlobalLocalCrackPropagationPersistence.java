@@ -10,6 +10,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
@@ -26,6 +27,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
   static final String ROOT_PATH = "C:\\Users\\Gabriela\\Documents\\ArquivosEntrada";
+
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
   // # TEST CLASS ATTRIBUTES #
@@ -56,7 +58,7 @@ public class GlobalLocalCrackPropagationPersistence {
     smTest.testGlobalLocal();
   }
 
-  // # TEST CLASS METHODS #
+  // # TEST CLASS METHODS #this.removeDegenerationsLocal();
 
   /**
    * Sets up the Insane models for tests.
@@ -70,16 +72,18 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(1.75, 9.75, 0.0));
-    simulationManager.setLocalProblemHeight(2);
-    simulationManager.setLocalProblemWidth(2);
+    // simulationManager.setLocalProblemCenterPoint(new IPoint3d(4.20, 9.75, 0.0));
+    // simulationManager.setLocalProblemHeight(3);
+    // simulationManager.setLocalProblemWidth(3);
     simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
-    simulationManager.setLocalSolverType(4);
+    simulationManager.setLocalSolverType(1);
+    simulationManager.setGlobalSolverType(1);
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setGlobalLocalCycles(3);
+    simulationManager.setEvaluationModel("Local");
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
@@ -96,13 +100,8 @@ public class GlobalLocalCrackPropagationPersistence {
     ConstitutiveModel cm = new LinearElasticConstModel();
     simulationManager.setLocalConstitutiveModel(cm);
 
-    // Materials
     // Material
-    Material mat = Material.createInstance("LinearElasticIsotropic");
-    mat.setLabel("mat");
-    mat.setMaterialValues(Material.ELASTICITY, 1);
-    mat.setMaterialValues(Material.POISSON, 0.3);
-    mat.setMaterialValues(Material.FRACTURE_TOUGHNESS, 0.001);
+    Material mat = global.getMaterialsList().get(0);
     simulationManager.setLocalMaterial(mat);
 
     // Degenerations
@@ -115,6 +114,25 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Enrichment
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+    EnrichmentType enrich = new PolynomialEnrichment();
+    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+    enrichmentParametersX.add(1);
+    enrichmentParametersX.add(0);
+
+    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+    enrichmentParametersY.add(0);
+    enrichmentParametersY.add(1);
+
+    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+    enrichmentParametersZ.add(0);
+    enrichmentParametersZ.add(0);
+
+    enrich.setEnrichmentParameterX(enrichmentParametersX);
+    enrich.setEnrichmentParameterY(enrichmentParametersY);
+    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+
+    enrichList.add(enrich);
+
     simulationManager.setLocalEnrichmentsList(enrichList);
 
     // Crack Propagation
@@ -125,13 +143,13 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0, 9.75, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 9.75, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
     double firstTheta = 0.0;
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(1.75, 9.75, 0.0);
+    IPoint3d secondPoint = new IPoint3d(1.25, 9.75, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
     double secondTheta = 0.0;
@@ -146,7 +164,7 @@ public class GlobalLocalCrackPropagationPersistence {
     int singleOrDoubleCrackTip = 1;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 0.4;
+    double crackIncrement = 0.375;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
     int crackPropagationSteps = 3;

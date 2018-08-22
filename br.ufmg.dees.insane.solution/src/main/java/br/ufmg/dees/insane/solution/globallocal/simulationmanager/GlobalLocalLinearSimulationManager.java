@@ -124,13 +124,29 @@ public class GlobalLocalLinearSimulationManager extends GlobalLocalSimulationMan
     System.out.println("\nSolving Enriched Global Problem");
 
     this.setUpEnrichedGlobalProblem();   
+    //this.setUpEnrichedGlobalProblem();
+    
+    ((GlobalSetuperGfem) globalSetuper).setLocalElementsStage3();
+    ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
+    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("21"));
+    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("22"));
+    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("23"));
+    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("24"));
+    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("25"));
+    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("26"));
+    this.setGlobalEnrichedNodes(globalEnrichedNodes);
+    ((GlobalSetuperGfem) globalSetuper).createGlDofs();
+    ((GlobalSetuperGfem) globalSetuper).setGlobalLocalEnrichment();
+    ((GlobalSetuperGfem) globalSetuper).setStep3();
+    ((GlobalSetuperGfem) globalSetuper).removeDegenerations();
 
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
-    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    //globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setLoadCombination(globalModel.getLoadCombinationsList().get(0));
     globalSolution.setSolverType(this.getGlobalSolverType());
 
     try {
@@ -139,6 +155,7 @@ public class GlobalLocalLinearSimulationManager extends GlobalLocalSimulationMan
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
+      System.out.println("No 104: = " + displacements.getElement(215) + displacements.getElement(216));
 
     } catch (Exception e) {
       e.printStackTrace();
