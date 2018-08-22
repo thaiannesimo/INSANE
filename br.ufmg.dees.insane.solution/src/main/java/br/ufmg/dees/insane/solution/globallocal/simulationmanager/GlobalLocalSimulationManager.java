@@ -309,7 +309,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setGlobalProblemSetuper(globalSetuper);
       glSimulationManager.setLocalProblemSetuper(localSetuper);
       glSimulationManager.setGlobalLocalDataManager(glDataManager);
-      Solution solutionGlobal = new StaticEquilibriumPathGlobalLocal();
+      Solution solutionGlobal = new StaticEquilibriumPath();
       Solution solutionLocal = new SteadyStateSecant();
       glSimulationManager.setGlobalSolution(solutionGlobal);
       glSimulationManager.setLocalSolution(solutionLocal);

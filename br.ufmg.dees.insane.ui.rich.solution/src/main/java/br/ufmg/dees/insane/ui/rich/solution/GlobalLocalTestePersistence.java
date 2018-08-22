@@ -121,10 +121,10 @@ public class GlobalLocalTestePersistence {
     simulationManager.setLocalProblemDriver(pd);
 
     // ConstitutiveModel
-    //ConstitutiveModel cm = ConstitutiveModel.createInstance("MLFOCM_SCM_FD", am.getLabel());
+    ConstitutiveModel cm = ConstitutiveModel.createInstance("MLFOCM_SCM_FD", am.getLabel());
     //ConstitutiveModel cm = ConstitutiveModel.createInstance("SLFICM_SIDamage_Mazars", am.getLabel());
     //ConstitutiveModel cm = ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel());
-    ConstitutiveModel cm = ConstitutiveModel.createInstance("MLFICM_Volumetric_DamageModel", am.getLabel());
+    //ConstitutiveModel cm = ConstitutiveModel.createInstance("MLFICM_Volumetric_DamageModel", am.getLabel());
     simulationManager.setLocalConstitutiveModel(cm);
     
     //Pega o material do global
