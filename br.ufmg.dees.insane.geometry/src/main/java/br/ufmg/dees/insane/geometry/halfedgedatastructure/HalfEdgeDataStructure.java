@@ -148,7 +148,6 @@ public class HalfEdgeDataStructure implements Serializable {
     }
     Face face = new Face(faceId, loop);
     loop.setFace(face);
-   // this.getFacesList().add(new Face(faceId, loop));
     this.facesList.add(face);
   }
 
