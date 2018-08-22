@@ -206,6 +206,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
         if (globalNode.getLabel().equals(globalEnrichedNode.getLabel())) {
 
+          // DOF labels
+
           StringPointValues newDofLabel = new StringPointValues();
 
           for (int i = 0; i < globalNode.getNodeValues(Node.DOF_LABELS).getSize(); i++) {
@@ -219,6 +221,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
           newDofLabel.addPointValue(gl2);
           globalNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
 
+          // Restraints
           BooleanPointValues newRestraints = new BooleanPointValues();
 
           for (int j = 0; j < globalNode.getNodeValues(Node.RESTRAINTS).getSize(); j++) {
@@ -230,6 +233,45 @@ public class GlobalSetuperGfem extends GlobalSetuper {
           newRestraints.addPointValue(false);
           globalNode.setNodeValues(Node.RESTRAINTS, newRestraints);
 
+          // Stiffness (Coefficient C)
+
+          if (globalNode.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+            DoublePointValues newStiffness = new DoublePointValues();
+            for (int j = 0; j < globalNode.getNodeValues(Node.COEFFICIENTS_C).getSize(); j++) {
+              Double s = globalNode.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue().get(j);
+              newStiffness.addPointValue(s);
+            }
+
+            newStiffness.addPointValue(0.0);
+            newStiffness.addPointValue(0.0);
+            globalNode.setNodeValues(Node.COEFFICIENTS_C, newStiffness);
+
+          }
+
+          // Pre-displacements
+
+          if (globalNode.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+            DoublePointValues newPreDip = new DoublePointValues();
+            for (int j = 0; j < globalNode.getNodeValues(Node.PRE_STATE_VARIABLE).getSize(); j++) {
+              Double pD = globalNode.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue().get(j);
+              newPreDip.addPointValue(pD);
+            }
+
+            newPreDip.addPointValue(0.0);
+            newPreDip.addPointValue(0.0);
+            globalNode.setNodeValues(Node.PRE_STATE_VARIABLE, newPreDip);
+          }
+
+          // Nodal Loads
+          for (int j = 0; j < simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList()
+              .size(); j++) {
+            if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().get(j).getNodalValues().containsKey(globalNode)) {
+              for (int k = 0; k < 2; k++) {
+                simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().get(j).getNodalValues().get(globalNode)
+                    .addPointValue(0.0);
+              }
+            }
+          }
         }
       }
 

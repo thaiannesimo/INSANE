@@ -20,6 +20,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.globallocal.GfemPhysicallyNonLinearNotNestedIntegration;
+import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearSimulationManager;
@@ -98,14 +99,15 @@ public class GlobalLocalTestePersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(312.25, 281.25, 0.0)); // enrich n2
-    simulationManager.setLocalProblemHeight(260);
-    simulationManager.setLocalProblemWidth(320);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(1000, 100, 0.0)); // enrich n2
+    simulationManager.setLocalProblemHeight(160);
+    simulationManager.setLocalProblemWidth(160);
     simulationManager.setDivisionsNumber(2);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(4);
     simulationManager.setKappaParameter(1E4);
     simulationManager.setPenaltyParameter(3E10);
+    simulationManager.setMeshRefinementType(TransfiniteMapping.class.getSimpleName());
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
@@ -119,9 +121,10 @@ public class GlobalLocalTestePersistence {
     simulationManager.setLocalProblemDriver(pd);
 
     // ConstitutiveModel
-    ConstitutiveModel cm = ConstitutiveModel.createInstance("MLFOCM_SCM_FD", am.getLabel());
+    //ConstitutiveModel cm = ConstitutiveModel.createInstance("MLFOCM_SCM_FD", am.getLabel());
     //ConstitutiveModel cm = ConstitutiveModel.createInstance("SLFICM_SIDamage_Mazars", am.getLabel());
     //ConstitutiveModel cm = ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel());
+    ConstitutiveModel cm = ConstitutiveModel.createInstance("MLFICM_Volumetric_DamageModel", am.getLabel());
     simulationManager.setLocalConstitutiveModel(cm);
     
     //Pega o material do global
@@ -129,7 +132,7 @@ public class GlobalLocalTestePersistence {
 
     // Degenerations
     GlobalLocalDegeneration deg = new GlobalLocalDegeneration();
-    deg.setThickness(100.0);
+    deg.setThickness(50.0);
     deg.setMaterial(mat);
     deg.setOriginalLabel("dMatrix");
     simulationManager.setLocalDegeneration(deg);
