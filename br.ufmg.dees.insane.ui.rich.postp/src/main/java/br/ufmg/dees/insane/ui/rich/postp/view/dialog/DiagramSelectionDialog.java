@@ -87,6 +87,7 @@ public class DiagramSelectionDialog extends JDialog {
   private JScrollPane selectedValuesListScrollPane;
   private JSlider diagramSizeSlider;
   private JCheckBox fillOnOffJCheckBox;
+  private JCheckBox valuesOnOffJCheckBox;
   private JCheckBox lineOnOffJCheckBox;
   private JCheckBox openNewWindowJCheckBox;
   // End of variables declaration
@@ -174,6 +175,7 @@ public class DiagramSelectionDialog extends JDialog {
     diagramSizePanel = new JPanel();
     diagramSizeSlider = new JSlider();
     fillOnOffJCheckBox = new JCheckBox();
+    valuesOnOffJCheckBox = new JCheckBox();
     lineOnOffJCheckBox = new JCheckBox();
     openNewWindowJCheckBox = new JCheckBox();
 
@@ -316,6 +318,12 @@ public class DiagramSelectionDialog extends JDialog {
     mainPanel.add(fillOnOfLabel);
     mainPanel.add(fillOnOffJCheckBox);
     fillOnOffJCheckBox.setBounds(10, 270, 20, 25);
+    
+    JLabel valuesOnOfLabel = new JLabel("Values On/Off");
+    valuesOnOfLabel.setBounds(30, 300, 70, 25);
+    mainPanel.add(valuesOnOfLabel);
+    mainPanel.add(valuesOnOffJCheckBox);
+    valuesOnOffJCheckBox.setBounds(10, 300, 20, 25);
 
     JLabel lineOnOfLabel = new JLabel("Line On/Off");
     lineOnOfLabel.setBounds(125, 270, 70, 25);
@@ -429,6 +437,7 @@ public class DiagramSelectionDialog extends JDialog {
       visualizable.setDiagramOnOff(true);
       visualizable.setLineOn(this.lineOnOffJCheckBox.isSelected());
       visualizable.setFillOn(this.fillOnOffJCheckBox.isSelected());
+      visualizable.setValuesOn(this.valuesOnOffJCheckBox.isSelected());
       ((IView) intFrame.getView()).getDrawingArea().recompose();
     } else {
       this.state = (PostpViewState) ((IView) intFrame.getView()).getViewState();
@@ -443,6 +452,7 @@ public class DiagramSelectionDialog extends JDialog {
       visualizable.setDiagramOnOff(true);
       visualizable.setLineOn(this.lineOnOffJCheckBox.isSelected());
       visualizable.setFillOn(this.fillOnOffJCheckBox.isSelected());
+      visualizable.setValuesOn(this.valuesOnOffJCheckBox.isSelected());
       ((IView) intFrame.getView()).getDrawingArea().recompose();
     }
   }
@@ -457,6 +467,7 @@ public class DiagramSelectionDialog extends JDialog {
     diagramSizeSlider.setValue(pixelSize);
     this.lineOnOffJCheckBox.setSelected(visualizable.isLineOn());
     this.fillOnOffJCheckBox.setSelected(visualizable.isFillOn());
+    this.valuesOnOffJCheckBox.setSelected(visualizable.isValuesOn());
     if (visualizable.getKeyValues().size() != 0) {
       this.listModel = new InnerListModel();
       listModel.setStrings(listModel.toArray(visualizable.getKeyValues()));

@@ -282,6 +282,7 @@ public class MfreeAssembler extends FemAssembler {
       this.setMfreeEquations();
       this.resetNodeRestraints();
     }
+
   }
 
   /**
