@@ -62,24 +62,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   private boolean limitNormal = false;
   
-  // Two collocation points
-  private ArrayList<IPoint3d> collPointsListNatCoord;
-  
-  //Two collocation points
-  private ArrayList<IPoint3d> collPointsListCartCoord;
-  
-  //Initial and final discontinuities points
-  private ArrayList<IPoint3d> iniFinDiscPointsCartCoord; // inserted variable (Tiago 28-05-2018)
-  
-  //m function values in 5 colocation points
-  private ArrayList<Double> mFunctionValues;
-  
   IMatrix matrixNodalCartCoords;
-  
-  //private ArrayList<IPoint3d>
-  private ArrayList<IPoint3d> fourCollocPointsNatCoord; 
-  
-  private ArrayList<Representation> representationList;
   
   private boolean discontActive = false;
   
@@ -598,7 +581,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
     IMatrix mEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
 
-    if (this.discontActive) {
+    if (discontActive) {
       
       IMatrix mbNctTotal = new IMatrix(8,12);
 
@@ -606,9 +589,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       IMatrix mbNcTmEoTotal = new IMatrix(8,3);
       
-      IMatrix dfduInv = dFdU.inverse();
+      IMatrix dfduInv = dFdU.inverse(); // Ok
       
-      IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(this.gradPhiVectorCentroid); 
+      IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(gradPhiVectorCentroid); 
       IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal); 
       mbNcT.transpose();
       
@@ -619,14 +602,15 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       //-----------------------------------------------------------------------------------------------------
       
-      IMatrix dEdU = mDPhi.mul2(this.mMatrixCentroid);
+      IMatrix dEdU = mDPhi.mul2(mMatrixCentroid);
       
-      dEdU.add((this.natCoordGradMatrixCentroid.mul2(this.mGradMatrixCentroid)).scale2(-this.mFunctionCentroid));
+      dEdU.add((natCoordGradMatrixCentroid.mul2(mGradMatrixCentroid)).scale2(-mFunctionCentroid));
 
       //-----------------------------------------------------------------------------------------------------
       
       for(int i=0; i<4; i++){
-        IMatrix mInterfaceEt = this.mInterfaceEtList.get(i);
+        IMatrix mInterfaceEt = mInterfaceEtList.get(i);
+        
         mbNctTotal.setElement(2*i,      3*i,    mbNcT.getElement(0, 0));
         mbNctTotal.setElement(2*i,     (3*i)+1, mbNcT.getElement(0, 1));
         mbNctTotal.setElement(2*i,     (3*i)+2, mbNcT.getElement(0, 2));

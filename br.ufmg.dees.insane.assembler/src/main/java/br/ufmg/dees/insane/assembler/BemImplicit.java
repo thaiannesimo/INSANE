@@ -839,6 +839,8 @@ public class BemImplicit extends BemAssembler {
               
               ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).trackDiscontinuity(); // modified 01-08-2018 
               
+              ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).initJumpEvaluationIncidences(model);
+              
               ((BemDegenerationForCsda) bn.getDgn())
                 .setDiscontActiveStatus(((BemElementWithEmbeddedDiscont) model.getNodeElements(bn).get(0))
                 .getDiscontActiveStatus());  //inserted variable Tiago (08/08/2018)
@@ -868,46 +870,7 @@ public class BemImplicit extends BemAssembler {
               ((BemDegenerationForCsda) bn.getDgn())
                 .setMfunctionCentroid(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
                 .calcMfunction(new IPoint3d(0.0,0.0)));  //inserted variable Tiago (14/08/2018)
-               
-              //((BemDegenerationForCsda) bn.getDgn())
-              //  .setDfDu(((BemElementWithEmbeddedDiscont) model.getNodeElements(bn).get(0))
-              //  .getTangOpForInterfaceEquilibriumEqEvaluation());  //inserted variable Tiago (08/08/2018)
-              //--------------------------------------------------------------------------------------------------------------------------
-              
-              //((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-                  //.trackDiscontinuity(((BemDegenerationForCsda) bn.getDgn())
-                   // .getDiscontinuityNormalVector());
-              
-              //((BemDegenerationForCsda) bn.getDgn())
-                //  .setGeometricGradientVectorList(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-                 //   .getGradPhiVector());
-              
-              //---------------------------------------------------------------------------------------------------------
-              
-             // ((BemDegenerationForCsda) bn.getDgn())
-             // .setRepresentationList(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-             //   .getRepresentationList());
-              
-             // ((BemDegenerationForCsda) bn.getDgn())
-             //     .setCollPointsListNatCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-             //     .getCollPointsListNatCoord()); // inserted by Tiago (27-05-2018)
-              
-             // ((BemDegenerationForCsda) bn.getDgn())
-             // .setCollPointsListCartCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-             //  .getCollPointsListCartCoord()); // inserted by Tiago (27-05-2018)
-              
-              //((BemDegenerationForCsda) bn.getDgn())
-             // .setIniFinDiscPointsCartCoord(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-              //// .getIniFinDiscPointsCartCoord()); // inserted by Tiago (27-05-2018)
-              
-              //((BemDegenerationForCsda) bn.getDgn())
-              //.setMfunctionValues(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-              // .getMfunctionValues()); // inserted by Tiago (27-05-2018)
-              
-             // ((BemDegenerationForCsda) bn.getDgn())
-             // .setMatrixNodalCartCoords(((BemElementWithEmbeddedDiscont) nodeElements.get(0))
-             //  .getCartesianNodalCoordsMatrix()); // inserted by Tiago (27-05-2018)
-              
+
             //---------------------------------------------------------------------------------------------------------
               
             }
@@ -961,8 +924,8 @@ public class BemImplicit extends BemAssembler {
             for(ElementNode elementNode : jumpEvaluationIncidences){
               IMatrix mInterfaceEt = ((BemNode) elementNode.getNode()).getDgn().getRepresentation().getCm().
                   mountCt(((BemNode) elementNode.getNode()).getDgn().getRepresentation().getAnalysisModel(), 
-                      ((BemNode) elementNode.getNode()).getDgn().getMaterial(), 
-                      ((BemNode) elementNode.getNode()).getDgn().getRepresentation().getConstitutiveVariables());
+                          ((BemNode) elementNode.getNode()).getDgn().getMaterial(), 
+                          ((BemNode) elementNode.getNode()).getDgn().getRepresentation().getConstitutiveVariables());
               mInterfaceEt = ((BemNode) elementNode.getNode()).getDgn().getRepresentation().getAnalysisModel().
                   modifyDualInternalVariablesOperator(mInterfaceEt, ((BemNode) elementNode.getNode()).getDgn().getGeometricProperties());
               mInterfaceEtList.add(mInterfaceEt);
