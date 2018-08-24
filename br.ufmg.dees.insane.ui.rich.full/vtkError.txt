@@ -1,8 +1,0 @@
-ERROR: In c:\vtk\src\io\legacy\vtkdatareader.cxx, line 436
-vtkUnstructuredGridReader (000000001BF71880): Unable to open file: C:\Users\Kelson\Desktop\INSANE\Beam\SOLID3D.vtk
-
-
-ERROR: In c:\vtk\src\io\legacy\vtkdatareader.cxx, line 436
-vtkUnstructuredGridReader (000000001BF72720): Unable to open file: C:\Users\Kelson\Desktop\INSANE\Beam\CRACK2D-2.vtk
-
-
