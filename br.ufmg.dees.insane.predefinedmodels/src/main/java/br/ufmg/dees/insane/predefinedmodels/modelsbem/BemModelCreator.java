@@ -158,6 +158,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_SHI2000)) {
       modI = new BemCsdaShi2000();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_DOUBLE_CANTILEVER_BEAM)) {
+      modI = new BemCsdaDoubleCantileverBeam();
+    }
 
     // ----------------------------------------------------------------
 
