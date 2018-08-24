@@ -7,12 +7,12 @@ import java.util.ListIterator;
 
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
-import org.jfree.chart.ChartUtilities;
+import org.jfree.chart.ChartUtils;
 import org.jfree.chart.JFreeChart;
 import org.jfree.chart.plot.PlotOrientation;
 import org.jfree.data.xy.XYSeries;
 import org.jfree.data.xy.XYSeriesCollection;
-import org.jfree.ui.ApplicationFrame;
+import org.jfree.chart.ui.ApplicationFrame;
 import org.jfree.ui.RefineryUtilities;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -71,7 +71,7 @@ public class XYSeriesApplication extends ApplicationFrame {
     
     File file = new File(fileName);
     try {
-      ChartUtilities.saveChartAsPNG(file, chart, 1000, 540);
+      ChartUtils.saveChartAsPNG(file, chart, 1000, 540);
     } catch (IOException e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
