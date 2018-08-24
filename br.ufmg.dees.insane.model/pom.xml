@@ -61,7 +61,7 @@
     <dependency>
       <groupId>vtk</groupId>
       <artifactId>vtk</artifactId>
-      <version>7.0.0</version>
+      <version>8.1.1</version>
     </dependency>
     <dependency>
       <groupId>cgal</groupId>
