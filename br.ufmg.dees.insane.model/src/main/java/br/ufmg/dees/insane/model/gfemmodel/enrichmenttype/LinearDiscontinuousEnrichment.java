@@ -117,21 +117,21 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
       if (abxac < 0) { // On the right of the vector ab.
         multipliers.add(1.0);
         multipliers.add((x - xI) / h);
-        multipliers.add((y - yI) / h);
+//        multipliers.add((y - yI) / h);
       } else { // On the left or on the vector ab.
         multipliers.add(0.0);
         multipliers.add(0.0);
-        multipliers.add(0.0);
+//        multipliers.add(0.0);
       }
     } else {
       if (abxac <= 0) { // On the right of the vector ab.
         multipliers.add(1.0);
         multipliers.add((x - xI) / h);
-        multipliers.add((y - yI) / h);
+//        multipliers.add((y - yI) / h);
       } else { // On the left or on the vector ab.
         multipliers.add(0.0);
         multipliers.add(0.0);
-        multipliers.add(0.0);
+//        multipliers.add(0.0);
       }
     }
 
@@ -192,21 +192,21 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
       if (abxac < 0) { // On the right of the vector ab.
         xDerivedMult.add(0.0);
         xDerivedMult.add(1 / h);
-        xDerivedMult.add(0.0);
+//        xDerivedMult.add(0.0);
       } else { // On the left or on the vector ab.
         xDerivedMult.add(0.0);
         xDerivedMult.add(0.0);
-        xDerivedMult.add(0.0);
+//        xDerivedMult.add(0.0);
       }
     } else {
       if (abxac <= 0) { // On the right of the vector ab.
         xDerivedMult.add(0.0);
         xDerivedMult.add(1 / h);
-        xDerivedMult.add(0.0);
+//        xDerivedMult.add(0.0);
       } else { // On the left or on the vector ab.
         xDerivedMult.add(0.0);
         xDerivedMult.add(0.0);
-        xDerivedMult.add(0.0);
+//        xDerivedMult.add(0.0);
       }
     }
 
@@ -266,21 +266,21 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
       if (abxac < 0) { // On the right of the vector ab.
         yDerivedMult.add(0.0);
         yDerivedMult.add(0.0);
-        yDerivedMult.add(1 / h);
+//        yDerivedMult.add(1 / h);
       } else { // On the left or on the vector ab.
         yDerivedMult.add(0.0);
         yDerivedMult.add(0.0);
-        yDerivedMult.add(0.0);
+//        yDerivedMult.add(0.0);
       }
     } else {
       if (abxac <= 0) { // On the right of the vector ab.
         yDerivedMult.add(0.0);
         yDerivedMult.add(0.0);
-        yDerivedMult.add(1 / h);
+//        yDerivedMult.add(1 / h);
       } else { // On the left or on the vector ab.
         yDerivedMult.add(0.0);
         yDerivedMult.add(0.0);
-        yDerivedMult.add(0.0);
+//        yDerivedMult.add(0.0);
       }
     }
 
@@ -304,7 +304,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
     zDerivedMult.add(0.0);
     zDerivedMult.add(0.0);
-    zDerivedMult.add(0.0);
+//    zDerivedMult.add(0.0);
 
     // all nodal dofs have the same multiplier, then:
 
@@ -507,7 +507,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
   @Override
   public int getAddedDofs() {
-    return 6;
+    return 4;
   }
 
 }
