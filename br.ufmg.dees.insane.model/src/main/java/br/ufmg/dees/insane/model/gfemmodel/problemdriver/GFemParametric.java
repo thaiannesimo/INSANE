@@ -104,6 +104,7 @@ public class GFemParametric extends SolidMech {
     
       cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
       
+      System.out.println("GfemParametric e " + e.getLabel());
       
 		//	if(aux instanceof GFemElement){
 			
