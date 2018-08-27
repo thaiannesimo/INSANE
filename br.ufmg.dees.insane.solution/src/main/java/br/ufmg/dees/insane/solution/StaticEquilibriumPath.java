@@ -132,6 +132,8 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     
     // Larissa
     String summary = "m = [0, 0;";
+    
+    int ntotalite = 0;
 
     do {
       if (step.getAssembler() instanceof XFemAssembler) {
@@ -158,7 +160,9 @@ public class StaticEquilibriumPath extends EquilibriumPath {
         step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);
         //Larissa
-        summary += "\n" + step.getX().getElement(16) + "," + step.getLoadFactorTotal() + ";" ;
+        summary += "\n" + step.getX().getElement(68) + "," + step.getLoadFactorTotal() + ";" ;
+        ntotalite += step.getCurrentIteration();
+        System.out.println(ntotalite);
       }
     } while (this.getCurrentStep() <= this.getNumMaxSteps());
     

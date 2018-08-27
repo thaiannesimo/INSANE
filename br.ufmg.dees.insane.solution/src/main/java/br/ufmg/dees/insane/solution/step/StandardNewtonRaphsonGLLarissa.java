@@ -220,28 +220,28 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
         // Resolver o problema local
 
         // Creating the load for the local model
-        FemLoading load = new FemLoading();
-        load.setLabel("L1");
-        DoublePointValues dpv1 = new DoublePointValues();
-        dpv1.addPointValue(0.0);
-        dpv1.addPointValue(-400 * (this.loadFactorTotal));
-        // Setar no nó correto
-        load.setNodalValues(this.localSolver.getAssembler().getModel().getNode("61"), dpv1);
-        load.setNodalValues(this.localSolver.getAssembler().getModel().getNode("78"), dpv1);
-        //load.setNodalValues(this.localSolver.getAssembler().getModel().getNode("27"), dpv1);
-        this.localSolver.getAssembler().getModel().add(load);
-        ScalarFunction sf = new ConstantFunction();
-        sf.setLabel("sf");
-        sf.setAmplitude(1.0);
-        LoadCase lcase = new LoadCase();
-        lcase.setLabel(load.getLabel());
-        lcase.setScalarFunction(sf);
-        lcase.setIsIncremental(false);
-        LoadCombination lcomb = new LoadCombination();
-        lcomb.setLabel("lcomb");
-        lcomb.add(lcase);
-        this.localSolver.getAssembler().getModel().add(load);
-        this.localSolver.getAssembler().getModel().add(lcomb);
+//        FemLoading load = new FemLoading();
+//        load.setLabel("L1");
+//        DoublePointValues dpv1 = new DoublePointValues();
+//        dpv1.addPointValue(0.0);
+//        dpv1.addPointValue(-1 * (this.loadFactorTotal));
+//        // Setar no nó correto
+//        //load.setNodalValues(this.localSolver.getAssembler().getModel().getNode("61"), dpv1);
+//        //load.setNodalValues(this.localSolver.getAssembler().getModel().getNode("78"), dpv1);
+//        load.setNodalValues(this.localSolver.getAssembler().getModel().getNode("27"), dpv1);
+//        this.localSolver.getAssembler().getModel().add(load);
+//        ScalarFunction sf = new ConstantFunction();
+//        sf.setLabel("sf");
+//        sf.setAmplitude(1.0);
+//        LoadCase lcase = new LoadCase();
+//        lcase.setLabel(load.getLabel());
+//        lcase.setScalarFunction(sf);
+//        lcase.setIsIncremental(false);
+//        LoadCombination lcomb = new LoadCombination();
+//        lcomb.setLabel("lcomb");
+//        lcomb.add(lcase);
+//        this.localSolver.getAssembler().getModel().add(load);
+//        this.localSolver.getAssembler().getModel().add(lcomb);
 
         localSolver.execute();
 
