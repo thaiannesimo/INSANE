@@ -1,0 +1,370 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 8589934592 bytes for committing reserved memory.
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   The process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_linux.cpp:2706), pid=14017, tid=14022
+#
+# JRE version:  (10.0.2+13) (build )
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (10.0.2+13, mixed mode, aot, tiered, compressed oops, g1 gc, linux-amd64)
+# Core dump will be written. Default location: Core dumps may be processed with "/usr/share/apport/apport %p %s %c %d %P" (or dumping to /home/lapo/git/insane/br.ufmg.dees.insane.ui.rich.full/core.14017)
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Xms8G -Dfile.encoding=UTF-8 br.ufmg.dees.insane.ui.rich.full.Insane
+
+Host: Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz, 8 cores, 11G, Ubuntu 18.04.1 LTS
+Time: Tue Aug 28 17:34:13 2018 -03 elapsed time: 0 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007ff154012800):  JavaThread "Unknown thread" [_thread_in_vm, id=14022, stack(0x00007ff15aca6000,0x00007ff15ada7000)]
+
+Stack: [0x00007ff15aca6000,0x00007ff15ada7000],  sp=0x00007ff15ada5250,  free space=1020k
+Native frames: (J=compiled Java code, A=aot compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [libjvm.so+0xdf5452]  VMError::report_and_die(int, char const*, char const*, __va_list_tag*, Thread*, unsigned char*, void*, void*, char const*, int, unsigned long)+0x162
+V  [libjvm.so+0xdf60fb]  VMError::report_and_die(Thread*, char const*, int, unsigned long, VMErrorType, char const*, __va_list_tag*)+0x2b
+V  [libjvm.so+0x6a7c28]  report_vm_out_of_memory(char const*, int, unsigned long, VMErrorType, char const*, ...)+0xd8
+V  [libjvm.so+0xbff759]  os::pd_commit_memory_or_exit(char*, unsigned long, unsigned long, bool, char const*)+0xe9
+V  [libjvm.so+0xbf7e1d]  os::commit_memory_or_exit(char*, unsigned long, unsigned long, bool, char const*)+0x1d
+V  [libjvm.so+0x7ceab2]  G1PageBasedVirtualSpace::commit_preferred_pages(unsigned long, unsigned long)+0x62
+V  [libjvm.so+0x7ced9e]  G1PageBasedVirtualSpace::commit(unsigned long, unsigned long)+0x11e
+V  [libjvm.so+0x7d1ed6]  G1RegionsLargerThanCommitSizeMapper::commit_regions(unsigned int, unsigned long, WorkGang*)+0x46
+V  [libjvm.so+0x86453c]  HeapRegionManager::commit_regions(unsigned int, unsigned long, WorkGang*)+0x7c
+V  [libjvm.so+0x8650b4]  HeapRegionManager::make_regions_available(unsigned int, unsigned int, WorkGang*)+0x34
+V  [libjvm.so+0x8655d1]  HeapRegionManager::expand_by(unsigned int, WorkGang*)+0x71
+V  [libjvm.so+0x781f77]  G1CollectedHeap::expand(unsigned long, WorkGang*, double*)+0xd7
+V  [libjvm.so+0x786de7]  G1CollectedHeap::initialize()+0x667
+V  [libjvm.so+0xdb32c2]  Universe::initialize_heap()+0x32
+V  [libjvm.so+0xdb35a4]  universe_init()+0x44
+V  [libjvm.so+0x87c127]  init_globals()+0x57
+V  [libjvm.so+0xd92b60]  Threads::create_vm(JavaVMInitArgs*, bool*)+0x2e0
+V  [libjvm.so+0x931996]  JNI_CreateJavaVM+0x56
+C  [libjli.so+0x3a71]  JavaMain+0x81
+C  [libpthread.so.0+0x76db]  start_thread+0xdb
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x0000000000b3deb0, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+
+Other Threads:
+  0x00007ff15402b800 GCTaskThread "GC Thread#0" [stack: 0x00007ff138dd9000,0x00007ff138ed9000] [id=14023]
+  0x00007ff15402d000 GCTaskThread "GC Thread#1" [stack: 0x00007ff138cd7000,0x00007ff138dd7000] [id=14024]
+  0x00007ff15402f000 GCTaskThread "GC Thread#2" [stack: 0x00007ff138bd5000,0x00007ff138cd5000] [id=14025]
+  0x00007ff154030800 GCTaskThread "GC Thread#3" [stack: 0x00007ff138ad3000,0x00007ff138bd3000] [id=14026]
+  0x00007ff154032800 GCTaskThread "GC Thread#4" [stack: 0x00007ff1389d1000,0x00007ff138ad1000] [id=14027]
+  0x00007ff154034000 GCTaskThread "GC Thread#5" [stack: 0x00007ff1388cf000,0x00007ff1389cf000] [id=14028]
+  0x00007ff154036000 GCTaskThread "GC Thread#6" [stack: 0x00007ff1387cd000,0x00007ff1388cd000] [id=14029]
+  0x00007ff154037800 GCTaskThread "GC Thread#7" [stack: 0x00007ff1386cb000,0x00007ff1387cb000] [id=14030]
+  0x00007ff154051000 ConcurrentGCThread "G1 Main Marker" [stack: 0x00007ff118afe000,0x00007ff118bfe000] [id=14031]
+  0x00007ff154053000 ConcurrentGCThread "G1 Conc#0" [stack: 0x00007ff1189fc000,0x00007ff118afc000] [id=14032]
+  0x00007ff154054800 ConcurrentGCThread "G1 Conc#1" [stack: 0x00007ff1188fa000,0x00007ff1189fa000] [id=14033]
+
+[error occurred during error reporting (printing all threads), id 0xe0000002]
+
+VM state:not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007ff15400f5b0] Heap_lock - owner thread: 0x00007ff154012800
+
+Heap address: 0x00000005c0000000, size: 8192 MB, Compressed Oops mode: Non-zero based: 0x00000005c0000000
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+00400000-00401000 r-xp 00000000 08:01 102368718                          /usr/lib/jvm/java-10-oracle/bin/java
+00600000-00601000 rw-p 00000000 08:01 102368718                          /usr/lib/jvm/java-10-oracle/bin/java
+00b39000-00b5a000 rw-p 00000000 00:00 0                                  [heap]
+7ff0f5c8c000-7ff0f8000000 rw-p 00000000 00:00 0 
+7ff0f8000000-7ff0f8021000 rw-p 00000000 00:00 0 
+7ff0f8021000-7ff0fc000000 ---p 00000000 00:00 0 
+7ff0fc000000-7ff0fc021000 rw-p 00000000 00:00 0 
+7ff0fc021000-7ff100000000 ---p 00000000 00:00 0 
+7ff100000000-7ff100021000 rw-p 00000000 00:00 0 
+7ff100021000-7ff114000000 ---p 00000000 00:00 0 
+7ff114000000-7ff114021000 rw-p 00000000 00:00 0 
+7ff114021000-7ff118000000 ---p 00000000 00:00 0 
+7ff1180f0000-7ff1188f8000 rw-p 00000000 00:00 0 
+7ff1188f8000-7ff1188f9000 ---p 00000000 00:00 0 
+7ff1188f9000-7ff1189fa000 rw-p 00000000 00:00 0 
+7ff1189fa000-7ff1189fb000 ---p 00000000 00:00 0 
+7ff1189fb000-7ff118afc000 rw-p 00000000 00:00 0 
+7ff118afc000-7ff118afd000 ---p 00000000 00:00 0 
+7ff118afd000-7ff118dfe000 rw-p 00000000 00:00 0 
+7ff118dfe000-7ff11bdfe000 ---p 00000000 00:00 0 
+7ff11bdfe000-7ff11c000000 rw-p 00000000 00:00 0 
+7ff11c000000-7ff11c021000 rw-p 00000000 00:00 0 
+7ff11c021000-7ff120000000 ---p 00000000 00:00 0 
+7ff120000000-7ff120021000 rw-p 00000000 00:00 0 
+7ff120021000-7ff124000000 ---p 00000000 00:00 0 
+7ff124000000-7ff124021000 rw-p 00000000 00:00 0 
+7ff124021000-7ff128000000 ---p 00000000 00:00 0 
+7ff128000000-7ff128021000 rw-p 00000000 00:00 0 
+7ff128021000-7ff12c000000 ---p 00000000 00:00 0 
+7ff12c000000-7ff12c021000 rw-p 00000000 00:00 0 
+7ff12c021000-7ff130000000 ---p 00000000 00:00 0 
+7ff130000000-7ff130021000 rw-p 00000000 00:00 0 
+7ff130021000-7ff134000000 ---p 00000000 00:00 0 
+7ff134000000-7ff134021000 rw-p 00000000 00:00 0 
+7ff134021000-7ff138000000 ---p 00000000 00:00 0 
+7ff1380c3000-7ff1386c9000 rw-p 00000000 00:00 0 
+7ff1386c9000-7ff1386ca000 ---p 00000000 00:00 0 
+7ff1386ca000-7ff1387cb000 rw-p 00000000 00:00 0 
+7ff1387cb000-7ff1387cc000 ---p 00000000 00:00 0 
+7ff1387cc000-7ff1388cd000 rw-p 00000000 00:00 0 
+7ff1388cd000-7ff1388ce000 ---p 00000000 00:00 0 
+7ff1388ce000-7ff1389cf000 rw-p 00000000 00:00 0 
+7ff1389cf000-7ff1389d0000 ---p 00000000 00:00 0 
+7ff1389d0000-7ff138ad1000 rw-p 00000000 00:00 0 
+7ff138ad1000-7ff138ad2000 ---p 00000000 00:00 0 
+7ff138ad2000-7ff138bd3000 rw-p 00000000 00:00 0 
+7ff138bd3000-7ff138bd4000 ---p 00000000 00:00 0 
+7ff138bd4000-7ff138cd5000 rw-p 00000000 00:00 0 
+7ff138cd5000-7ff138cd6000 ---p 00000000 00:00 0 
+7ff138cd6000-7ff138dd7000 rw-p 00000000 00:00 0 
+7ff138dd7000-7ff138dd8000 ---p 00000000 00:00 0 
+7ff138dd8000-7ff138ede000 rw-p 00000000 00:00 0 
+7ff138ede000-7ff138fc4000 ---p 00000000 00:00 0 
+7ff138fc4000-7ff139234000 rwxp 00000000 00:00 0 
+7ff139234000-7ff139555000 ---p 00000000 00:00 0 
+7ff139555000-7ff1397c5000 rwxp 00000000 00:00 0 
+7ff1397c5000-7ff140a8c000 ---p 00000000 00:00 0 
+7ff140a8c000-7ff140cfc000 rwxp 00000000 00:00 0 
+7ff140cfc000-7ff147fc4000 ---p 00000000 00:00 0 
+7ff147fc4000-7ff15338a000 r--s 00000000 08:01 102368755                  /usr/lib/jvm/java-10-oracle/lib/modules
+7ff15338a000-7ff1533a4000 r-xp 00000000 08:01 102368753                  /usr/lib/jvm/java-10-oracle/lib/libjimage.so
+7ff1533a4000-7ff1535a3000 ---p 0001a000 08:01 102368753                  /usr/lib/jvm/java-10-oracle/lib/libjimage.so
+7ff1535a3000-7ff1535a5000 rw-p 00019000 08:01 102368753                  /usr/lib/jvm/java-10-oracle/lib/libjimage.so
+7ff1535a5000-7ff1535b7000 rw-p 00000000 00:00 0 
+7ff1535b7000-7ff1535be000 r-xp 00000000 08:01 102368773                  /usr/lib/jvm/java-10-oracle/lib/libzip.so
+7ff1535be000-7ff1537bd000 ---p 00007000 08:01 102368773                  /usr/lib/jvm/java-10-oracle/lib/libzip.so
+7ff1537bd000-7ff1537be000 rw-p 00006000 08:01 102368773                  /usr/lib/jvm/java-10-oracle/lib/libzip.so
+7ff1537be000-7ff1537c9000 r-xp 00000000 08:01 27792078                   /lib/x86_64-linux-gnu/libnss_files-2.27.so
+7ff1537c9000-7ff1539c8000 ---p 0000b000 08:01 27792078                   /lib/x86_64-linux-gnu/libnss_files-2.27.so
+7ff1539c8000-7ff1539c9000 r--p 0000a000 08:01 27792078                   /lib/x86_64-linux-gnu/libnss_files-2.27.so
+7ff1539c9000-7ff1539ca000 rw-p 0000b000 08:01 27792078                   /lib/x86_64-linux-gnu/libnss_files-2.27.so
+7ff1539ca000-7ff1539d0000 rw-p 00000000 00:00 0 
+7ff1539d0000-7ff1539e7000 r-xp 00000000 08:01 27792072                   /lib/x86_64-linux-gnu/libnsl-2.27.so
+7ff1539e7000-7ff153be6000 ---p 00017000 08:01 27792072                   /lib/x86_64-linux-gnu/libnsl-2.27.so
+7ff153be6000-7ff153be7000 r--p 00016000 08:01 27792072                   /lib/x86_64-linux-gnu/libnsl-2.27.so
+7ff153be7000-7ff153be8000 rw-p 00017000 08:01 27792072                   /lib/x86_64-linux-gnu/libnsl-2.27.so
+7ff153be8000-7ff153bea000 rw-p 00000000 00:00 0 
+7ff153bea000-7ff153bf5000 r-xp 00000000 08:01 27792089                   /lib/x86_64-linux-gnu/libnss_nis-2.27.so
+7ff153bf5000-7ff153df4000 ---p 0000b000 08:01 27792089                   /lib/x86_64-linux-gnu/libnss_nis-2.27.so
+7ff153df4000-7ff153df5000 r--p 0000a000 08:01 27792089                   /lib/x86_64-linux-gnu/libnss_nis-2.27.so
+7ff153df5000-7ff153df6000 rw-p 0000b000 08:01 27792089                   /lib/x86_64-linux-gnu/libnss_nis-2.27.so
+7ff153df6000-7ff153dfe000 r-xp 00000000 08:01 27792074                   /lib/x86_64-linux-gnu/libnss_compat-2.27.so
+7ff153dfe000-7ff153ffe000 ---p 00008000 08:01 27792074                   /lib/x86_64-linux-gnu/libnss_compat-2.27.so
+7ff153ffe000-7ff153fff000 r--p 00008000 08:01 27792074                   /lib/x86_64-linux-gnu/libnss_compat-2.27.so
+7ff153fff000-7ff154000000 rw-p 00009000 08:01 27792074                   /lib/x86_64-linux-gnu/libnss_compat-2.27.so
+7ff154000000-7ff15406f000 rw-p 00000000 00:00 0 
+7ff15406f000-7ff158000000 ---p 00000000 00:00 0 
+7ff158023000-7ff158028000 rw-p 00000000 00:00 0 
+7ff158028000-7ff15810e000 ---p 00000000 00:00 0 
+7ff15810e000-7ff158138000 r-xp 00000000 08:01 102368740                  /usr/lib/jvm/java-10-oracle/lib/libjava.so
+7ff158138000-7ff158338000 ---p 0002a000 08:01 102368740                  /usr/lib/jvm/java-10-oracle/lib/libjava.so
+7ff158338000-7ff15833a000 rw-p 0002a000 08:01 102368740                  /usr/lib/jvm/java-10-oracle/lib/libjava.so
+7ff15833a000-7ff158347000 r-xp 00000000 08:01 102368761                  /usr/lib/jvm/java-10-oracle/lib/libverify.so
+7ff158347000-7ff158546000 ---p 0000d000 08:01 102368761                  /usr/lib/jvm/java-10-oracle/lib/libverify.so
+7ff158546000-7ff158548000 rw-p 0000c000 08:01 102368761                  /usr/lib/jvm/java-10-oracle/lib/libverify.so
+7ff158548000-7ff15854f000 r-xp 00000000 08:01 27792129                   /lib/x86_64-linux-gnu/librt-2.27.so
+7ff15854f000-7ff15874e000 ---p 00007000 08:01 27792129                   /lib/x86_64-linux-gnu/librt-2.27.so
+7ff15874e000-7ff15874f000 r--p 00006000 08:01 27792129                   /lib/x86_64-linux-gnu/librt-2.27.so
+7ff15874f000-7ff158750000 rw-p 00007000 08:01 27792129                   /lib/x86_64-linux-gnu/librt-2.27.so
+7ff158750000-7ff1588ed000 r-xp 00000000 08:01 27792051                   /lib/x86_64-linux-gnu/libm-2.27.so
+7ff1588ed000-7ff158aec000 ---p 0019d000 08:01 27792051                   /lib/x86_64-linux-gnu/libm-2.27.so
+7ff158aec000-7ff158aed000 r--p 0019c000 08:01 27792051                   /lib/x86_64-linux-gnu/libm-2.27.so
+7ff158aed000-7ff158aee000 rw-p 0019d000 08:01 27792051                   /lib/x86_64-linux-gnu/libm-2.27.so
+7ff158aee000-7ff159bd9000 r-xp 00000000 08:01 102499802                  /usr/lib/jvm/java-10-oracle/lib/server/libjvm.so
+7ff159bd9000-7ff159dd8000 ---p 010eb000 08:01 102499802                  /usr/lib/jvm/java-10-oracle/lib/server/libjvm.so
+7ff159dd8000-7ff159eb8000 r--p 010ea000 08:01 102499802                  /usr/lib/jvm/java-10-oracle/lib/server/libjvm.so
+7ff159eb8000-7ff159ef2000 rw-p 011ca000 08:01 102499802                  /usr/lib/jvm/java-10-oracle/lib/server/libjvm.so
+7ff159ef2000-7ff159f5c000 rw-p 00000000 00:00 0 
+7ff159f5c000-7ff15a143000 r-xp 00000000 08:01 27791988                   /lib/x86_64-linux-gnu/libc-2.27.so
+7ff15a143000-7ff15a343000 ---p 001e7000 08:01 27791988                   /lib/x86_64-linux-gnu/libc-2.27.so
+7ff15a343000-7ff15a347000 r--p 001e7000 08:01 27791988                   /lib/x86_64-linux-gnu/libc-2.27.so
+7ff15a347000-7ff15a349000 rw-p 001eb000 08:01 27791988                   /lib/x86_64-linux-gnu/libc-2.27.so
+7ff15a349000-7ff15a34d000 rw-p 00000000 00:00 0 
+7ff15a34d000-7ff15a350000 r-xp 00000000 08:01 27792011                   /lib/x86_64-linux-gnu/libdl-2.27.so
+7ff15a350000-7ff15a54f000 ---p 00003000 08:01 27792011                   /lib/x86_64-linux-gnu/libdl-2.27.so
+7ff15a54f000-7ff15a550000 r--p 00002000 08:01 27792011                   /lib/x86_64-linux-gnu/libdl-2.27.so
+7ff15a550000-7ff15a551000 rw-p 00003000 08:01 27792011                   /lib/x86_64-linux-gnu/libdl-2.27.so
+7ff15a551000-7ff15a55f000 r-xp 00000000 08:01 103548763                  /usr/lib/jvm/java-10-oracle/lib/jli/libjli.so
+7ff15a55f000-7ff15a75f000 ---p 0000e000 08:01 103548763                  /usr/lib/jvm/java-10-oracle/lib/jli/libjli.so
+7ff15a75f000-7ff15a760000 rw-p 0000e000 08:01 103548763                  /usr/lib/jvm/java-10-oracle/lib/jli/libjli.so
+7ff15a760000-7ff15a77a000 r-xp 00000000 08:01 27792121                   /lib/x86_64-linux-gnu/libpthread-2.27.so
+7ff15a77a000-7ff15a979000 ---p 0001a000 08:01 27792121                   /lib/x86_64-linux-gnu/libpthread-2.27.so
+7ff15a979000-7ff15a97a000 r--p 00019000 08:01 27792121                   /lib/x86_64-linux-gnu/libpthread-2.27.so
+7ff15a97a000-7ff15a97b000 rw-p 0001a000 08:01 27792121                   /lib/x86_64-linux-gnu/libpthread-2.27.so
+7ff15a97b000-7ff15a97f000 rw-p 00000000 00:00 0 
+7ff15a97f000-7ff15a99b000 r-xp 00000000 08:01 27792160                   /lib/x86_64-linux-gnu/libz.so.1.2.11
+7ff15a99b000-7ff15ab9a000 ---p 0001c000 08:01 27792160                   /lib/x86_64-linux-gnu/libz.so.1.2.11
+7ff15ab9a000-7ff15ab9b000 r--p 0001b000 08:01 27792160                   /lib/x86_64-linux-gnu/libz.so.1.2.11
+7ff15ab9b000-7ff15ab9c000 rw-p 0001c000 08:01 27792160                   /lib/x86_64-linux-gnu/libz.so.1.2.11
+7ff15ab9c000-7ff15abc3000 r-xp 00000000 08:01 27791960                   /lib/x86_64-linux-gnu/ld-2.27.so
+7ff15ac20000-7ff15aca6000 rw-p 00000000 00:00 0 
+7ff15aca6000-7ff15acaa000 ---p 00000000 00:00 0 
+7ff15acaa000-7ff15adab000 rw-p 00000000 00:00 0 
+7ff15adac000-7ff15adb2000 rw-p 00000000 00:00 0 
+7ff15adb2000-7ff15adb9000 ---p 00000000 00:00 0 
+7ff15adb9000-7ff15adc1000 rw-s 00000000 08:01 109314182                  /tmp/hsperfdata_lapo/14017
+7ff15adc1000-7ff15adc2000 ---p 00000000 00:00 0 
+7ff15adc2000-7ff15adc3000 r--p 00000000 00:00 0 
+7ff15adc3000-7ff15adc4000 r--p 00027000 08:01 27791960                   /lib/x86_64-linux-gnu/ld-2.27.so
+7ff15adc4000-7ff15adc5000 rw-p 00028000 08:01 27791960                   /lib/x86_64-linux-gnu/ld-2.27.so
+7ff15adc5000-7ff15adc6000 rw-p 00000000 00:00 0 
+7ffd096c6000-7ffd096e8000 rw-p 00000000 00:00 0                          [stack]
+7ffd097d7000-7ffd097da000 r--p 00000000 00:00 0                          [vvar]
+7ffd097da000-7ffd097dc000 r-xp 00000000 00:00 0                          [vdso]
+ffffffffff600000-ffffffffff601000 r-xp 00000000 00:00 0                  [vsyscall]
+
+
+VM Arguments:
+jvm_args: -Xms8G -Dfile.encoding=UTF-8 
+java_command: br.ufmg.dees.insane.ui.rich.full.Insane
+java_class_path (initial): /home/lapo/git/insane/br.ufmg.dees.insane.ui.rich.full/target/classes:/home/lapo/.m2/repository/javax/servlet/servlet-api/2.3/servlet-api-2.3.jar:/home/lapo/.m2/repository/javax/ws/rs/jsr311-api/1.1.1/jsr311-api-1.1.1.jar:/home/lapo/.m2/repository/javax/activation/activation/1.1.1/activation-1.1.1.jar:/home/lapo/.m2/repository/javax/xml/bind/jsr173_api/1.0/jsr173_api-1.0.jar:/home/lapo/.m2/repository/javax/xml/jsr173/1.0/jsr173-1.0.jar:/home/lapo/git/insane/br.ufmg.dees.insane.analysismodel/target/test-classes:/home/lapo/git/insane/br.ufmg.dees.insane.analysismodel/target/classes:/home/lapo/git/insane/br.ufmg.dees.insane.util/target/test-classes:/home/lapo/git/insane/br.ufmg.dees.insane.util/target/classes:/home/lapo/git/insane/br.ufmg.dees.insane.images/target/classes:/home/lapo/git/insane/br.ufmg.dees.insane.assembler/target/test-classes:/home/lapo/git/insane/br.ufmg.dees.insane.assembler/target/classes:/home/lapo/git/insane/br.ufmg.dees.insane.materialmedia/target/test-classes:/home/lapo/git/insane/br.ufmg.dees.insane.materialmedia/target/classes:/home/lapo/git/insane/br.ufmg.dees.insane.continuouspointmodel/target/test-classes:/home/lapo/git/insane/br.ufmg.dees.insane.continuouspointmodel/target/classes:/home/lapo/git/insane/br.ufmg.dees.insane.model/target/test-classes:/home/lapo/git/insane/br.ufmg.dees.insane.model/target/classes:/home/lapo/git/insane/br.ufmg.dees.insane.geometry/target/classes:/home/lapo/git/insane/br.ufmg.dees.insane.commons/target/classes:/home/lapo/git/insane/br.ufmg.dees.insane.parser/target/classes:/home/lapo/git/insane/br.ufmg.dees.insane.solution/target/classes:/home/lapo/git/insane/br.ufmg.dees.insane.persistence/target/classes:/home/lapo/.m2/repository/org/apache/axis2/axis2-adb/1.7.8/axis2-adb-1.7.8.jar:/home/lapo/.m2/repository/org/apache/axis2/axis2-kernel/1.7.8/axis2-kernel-1.7.8.jar:/home/lapo/.m2/repository/org/apache/ws/commons/axiom/axiom-api/1.2.20/axiom-api-1.2.20.jar:/home/lapo/.m2/repository/o
+Launcher Type: SUN_STANDARD
+
+Logging:
+Log output configuration:
+#0: stdout all=warning uptime,level,tags
+#1: stderr all=off uptime,level,tags
+
+Environment Variables:
+JAVA_HOME=/usr/lib/jvm/java-10-oracle
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/usr/lib/jvm/java-10-oracle/bin:/usr/lib/jvm/java-10-oracle/db/bin
+USERNAME=lapo
+SHELL=/bin/bash
+DISPLAY=:0
+
+Signal Handlers:
+SIGSEGV: [libjvm.so+0xdf6210], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGBUS: [libjvm.so+0xdf6210], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGFPE: [libjvm.so+0xdf6210], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGPIPE: [libjvm.so+0xbfbe70], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGXFSZ: [libjvm.so+0xbfbe70], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGILL: [libjvm.so+0xdf6210], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGUSR2: [libjvm.so+0xbfc200], sa_mask[0]=00100000000000000000000000000000, sa_flags=SA_RESTART|SA_SIGINFO
+SIGHUP: SIG_DFL, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+SIGINT: SIG_DFL, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+SIGTERM: SIG_DFL, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+SIGQUIT: SIG_DFL, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+
+
+---------------  S Y S T E M  ---------------
+
+OS:DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=18.04
+DISTRIB_CODENAME=bionic
+DISTRIB_DESCRIPTION="Ubuntu 18.04.1 LTS"
+uname:Linux 4.15.0-33-generic #36-Ubuntu SMP Wed Aug 15 16:00:05 UTC 2018 x86_64
+libc:glibc 2.27 NPTL 2.27 
+rlimit: STACK 8192k, CORE 0k, NPROC 47642, NOFILE 4096, AS infinity, DATA infinity, FSIZE infinity
+load average:0.50 0.85 0.96
+
+/proc/meminfo:
+MemTotal:       12256936 kB
+MemFree:          704208 kB
+MemAvailable:    7231944 kB
+Buffers:          283124 kB
+Cached:          4786028 kB
+SwapCached:            0 kB
+Active:          5940044 kB
+Inactive:        4564372 kB
+Active(anon):    3913004 kB
+Inactive(anon):   474604 kB
+Active(file):    2027040 kB
+Inactive(file):  4089768 kB
+Unevictable:          32 kB
+Mlocked:              32 kB
+SwapTotal:       2097148 kB
+SwapFree:        2097148 kB
+Dirty:               692 kB
+Writeback:             0 kB
+AnonPages:       5435352 kB
+Mapped:           915428 kB
+Shmem:            203956 kB
+Slab:             799836 kB
+SReclaimable:     730980 kB
+SUnreclaim:        68856 kB
+KernelStack:       16784 kB
+PageTables:        72708 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     8225616 kB
+Committed_AS:   12065632 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:           0 kB
+VmallocChunk:          0 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+CmaTotal:              0 kB
+CmaFree:               0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+DirectMap4k:      302424 kB
+DirectMap2M:    12240896 kB
+
+container (cgroup) information:
+container_type: cgroupv1
+cpu_cpuset_cpus: 0-7
+cpu_memory_nodes: 0
+active_processor_count: 8
+cpu_quota: -1
+cpu_period: 100000
+cpu_shares: -1
+memory_limit_in_bytes: -1
+memory_and_swap_limit_in_bytes: -2
+memory_soft_limit_in_bytes: -1
+memory_usage_in_bytes: 10756984832
+memory_max_usage_in_bytes: 153001984
+
+
+CPU:total 8 (initial active 8) (4 cores per cpu, 2 threads per core) family 6 model 58 stepping 9, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, aes, clmul, erms, ht, tsc, tscinvbit, tscinv
+CPU Model and flags from /proc/cpuinfo:
+model name	: Intel(R) Core(TM) i7-3770 CPU @ 3.40GHz
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm cpuid_fault epb pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid fsgsbase smep erms xsaveopt dtherm ida arat pln pts flush_l1d
+
+Memory: 4k page, physical 12256936k(704208k free), swap 2097148k(2097148k free)
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (10.0.2+13) for linux-amd64 JRE (10.0.2+13), built on Jun 27 2018 17:51:35 by "mach5one" with gcc 4.9.2
+
+END.

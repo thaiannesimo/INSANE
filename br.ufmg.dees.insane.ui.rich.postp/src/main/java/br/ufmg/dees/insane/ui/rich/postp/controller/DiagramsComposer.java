@@ -131,8 +131,11 @@ public class DiagramsComposer implements Composable {
 
           draw.setWidth(diagramVisualizable.getWidth());
           draw.setColor(color);
+          draw.setLabelColor(diagramVisualizable.getLabelColor());
           draw.setLineOnOff(diagramVisualizable.isLineOn());
           draw.setFillOnOff(diagramVisualizable.isFillOn());
+          draw.setValuesOnOff(diagramVisualizable.isValuesOn());
+          draw.setValuesColour(diagramVisualizable.getValuesColor());
           draw.setPixelSize(diagramVisualizable.getDiagramSize());
           draw.setRepresents(diagram);
           draw.setFactor(maxAbsValue);

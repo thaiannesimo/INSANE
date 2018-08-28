@@ -613,7 +613,7 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("PhysicallyNonLinear")) {
       return new PhysicallyNonLinear();
     }
-    if (s.equals("GFEMPhysicallyNonLinear")) {
+    if (s.equals("GFemPhysicallyNonLinear")) {
       return new GFemPhysicallyNonLinear();
     }
     if (s.equals("ReissnerMindlinThinPlate")) {
