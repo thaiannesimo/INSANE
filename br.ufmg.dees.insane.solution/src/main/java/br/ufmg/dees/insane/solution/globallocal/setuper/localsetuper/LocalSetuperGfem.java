@@ -432,27 +432,41 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Adds the initial notch to the local model of a LEFM Crack Propagation analysis.
+   * Adds a list of cracks to the local adaptive model.
+   *
+   * @param listOfCracks A list with NewLefmCrackGrowthByGfem cracks
    * 
    * @author Gabriela Fonseca
    */
-  public void addDiscontinuity() {
+  public void addListOfCracks(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
 
     GFemModel localModel = (GFemModel) simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
 
-    NewLefmCrackGrowthByGfem crack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(),
-        simulationManager.getInitialSecondPoint(), simulationManager.getDiscontinuityLabel(), localModel,
-        simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(),
-        simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
-        simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
+    for (int i = 0; i < listOfCracks.size(); i++) {
 
-    ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(crack);
-    ((GFemModel) localModel).setDiscontinuityType(simulationManager.getDiscontinuityType());
-    ((GFemModel) localModel).setOnlyOneCrack(true);
+      NewLefmCrackGrowthByGfem crack = listOfCracks.get(i);
+      ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(crack);
+      ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+      crack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
+      crack.setEvaluationModel(simulationManager.getEvaluationModel());
+      crack.setAdaptiveLocalModel(true);
 
-    crack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
-    crack.setEvaluationModel(simulationManager.getEvaluationModel());
-    crack.setAdaptiveLocalModel(true);
+      // Sets the key to enable the crack enrichment functions (only for the last crack of the
+      // list):
+
+      if (((GlobalLocalCrackPropagationSimulationManager) simulationManager).getSingleOrDoubleCrackTip() == 1) {
+        if (i == listOfCracks.size() - 1) {
+
+          crack.setLastCrack(true);
+        }
+      } else if (((GlobalLocalCrackPropagationSimulationManager) simulationManager).getSingleOrDoubleCrackTip() == 2) {
+        if (i == listOfCracks.size() - 1 || i == listOfCracks.size() - 2) {
+          crack.setLastCrack(true);
+        }
+      }
+
+      crack.buildNotch();
+    }
   }
 
   /**
@@ -555,7 +569,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
   /**
    * Return the vertices of the adaptive local problem polygon, based on the height, width and
-   * center point. These properties are calculated from the crack tip point.
+   * center point. These properties are calculated from the crack tip(s) point(s).
    * 
    * @author Gabriela Fonseca
    * 
@@ -576,32 +590,39 @@ public class LocalSetuperGfem extends LocalSetuper {
               - simulationManager.getInitialFirstPoint().getX())) {
 
         height = (2 * this.getGlobalElementsLengthY());
-        width = (simulationManager.getInitialSecondPoint().getX() + this.getGlobalElementsLengthX());
-        centerPoint = new IPoint3d((width / 2), simulationManager.getInitialSecondPoint().getY(), 0.0);
+        width = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getCurrentSecondCrackTip().getX()
+            + this.getGlobalElementsLengthX();
+        centerPoint = new IPoint3d((width / 2),
+            ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getCurrentSecondCrackTip().getY(), 0.0);
 
         // Crack in y direction
       } else if ((simulationManager.getInitialSecondPoint().getX()
           - simulationManager.getInitialFirstPoint().getX()) < (simulationManager.getInitialSecondPoint().getY()
               - simulationManager.getInitialFirstPoint().getY())) {
-        height = simulationManager.getInitialSecondPoint().getY() + this.getGlobalElementsLengthY();
+        height = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getCurrentSecondCrackTip().getY()
+            + this.getGlobalElementsLengthY();
         width = 2 * this.getGlobalElementsLengthX();
-        centerPoint = new IPoint3d(simulationManager.getInitialSecondPoint().getX(), (height / 2), 0.0);
+        centerPoint = new IPoint3d(
+            ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getCurrentSecondCrackTip().getX(),
+            (height / 2), 0.0);
 
       }
 
     } else if (simulationManager.getSingleOrDoubleCrackTip() == 2) {
 
-      double xFirstTip = simulationManager.getInitialFirstPoint().getX();
-      double yFirstTip = simulationManager.getInitialFirstPoint().getY();
-      double xSecondTip = simulationManager.getInitialSecondPoint().getX();
-      double ySecondTip = simulationManager.getInitialSecondPoint().getY();
+      double xFirstTip = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getCurrentFirstCrackTip()
+          .getX();
+      double yFirstTip = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getCurrentFirstCrackTip()
+          .getY();
+      double xSecondTip = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getCurrentSecondCrackTip()
+          .getX();
+      double ySecondTip = ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getCurrentSecondCrackTip()
+          .getY();
 
       double x1;
       double x2;
       double y1;
       double y2;
-
-      // x1 é o menor x, x2 é o maior x
 
       if (xFirstTip > xSecondTip) {
         x2 = xFirstTip;
@@ -654,8 +675,8 @@ public class LocalSetuperGfem extends LocalSetuper {
   }
 
   /**
-   * Returns the global element that contains the crack tip point. <NOTE>: This method uses the
-   * second crack tip only.
+   * Returns the global element that contains the crack tip point. This method uses the second crack
+   * tip only.
    * 
    * @author Gabriela Fonseca
    * 
@@ -682,6 +703,34 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     }
     return lastCrackTipElement;
+  }
+
+  /**
+   * Adds the initial notch of a LEFM Crack Propagation analysis.
+   *
+   * @author Gabriela Fonseca
+   */
+  public void addInitialNotch() {
+
+    Model localModel = simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0);
+    NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(),
+        simulationManager.getInitialSecondPoint(), "D0", localModel, simulationManager.getInitialFirstTheta(),
+        simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(),
+        simulationManager.getInteractIntegRadiusMultiplier(), simulationManager.getSingleOrDoubleCrackTip(),
+        simulationManager.getCrackIncrement());
+
+    ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
+    ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+    firstCrack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
+    firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
+    firstCrack.setAdaptiveLocalModel(true);
+
+    // Só assim vai, de fato, percorrer o método update.
+    firstCrack.setLastCrack(true);
+    firstCrack.setInitialNotch(true);
+
+    firstCrack.buildNotch();
+
   }
 
   // # END LOCAL SETUPER METHODS #

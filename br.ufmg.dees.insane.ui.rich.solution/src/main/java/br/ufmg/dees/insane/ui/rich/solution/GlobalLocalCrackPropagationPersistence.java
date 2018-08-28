@@ -54,8 +54,23 @@ public class GlobalLocalCrackPropagationPersistence {
     GlobalLocalCrackPropagationPersistence smTest = new GlobalLocalCrackPropagationPersistence();
     smTest.prepareTest();
     smTest.simulationManager.addObserver(p);
+
+    // -------------
+//    // Configuring persistence
+//    String path = System.getProperty("user.home") + File.separator + "InsaneSimulations";
+//    p.setPath(path);
+//    p.setModel(smTest.simulationManager.getGlobalLocalDataManager().getGlobalModel());
+//    p.getModel().addObserver(p);
+//    p.setSolution(smTest.simulationManager.getGlobalSolution());
+//
+//    // Setei o datamanager na persistencia
+//    p.setGlobalLocaldataManager(smTest.simulationManager.getGlobalLocalDataManager());
+
+    // -------------
+
     // Running tests
     smTest.testGlobalLocal();
+
   }
 
   // # TEST CLASS METHODS #this.removeDegenerationsLocal();
@@ -82,7 +97,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
-    simulationManager.setGlobalLocalCycles(2);
+    simulationManager.setGlobalLocalCycles(3);
     simulationManager.setEvaluationModel("Local");
 
     // Label
@@ -143,31 +158,32 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(-0.5, 0.0, 0.0);
+    IPoint3d firstPoint = new IPoint3d(4.567, 9.75, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
-
-    double firstTheta = 3.141593;
+    
+    double firstTheta = 3.665191;
+    
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(0.5, 0.0, 0.0);
+    IPoint3d secondPoint = new IPoint3d(5.433, 10.25, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 0.0;
+    double secondTheta = 0.523599;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
     int fracModes = 4;
     this.simulationManager.setFracModes(fracModes);
 
-    double interactIntegRadiusMultiplier = 2.0;
+    double interactIntegRadiusMultiplier = 2;
     this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
     int singleOrDoubleCrackTip = 2;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 0.375;
+    double crackIncrement = 0.370;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 1;
+    int crackPropagationSteps = 4;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp

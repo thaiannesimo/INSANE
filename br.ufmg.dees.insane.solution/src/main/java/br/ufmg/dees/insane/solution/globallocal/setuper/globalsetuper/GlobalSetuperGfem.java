@@ -13,6 +13,7 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -140,8 +141,18 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
 
-    ArrayList<IPoint3d> polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper())
-        .getLocalProblemPolygon();
+    ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
+
+    if (simulationManager.getClass().getSimpleName()
+        .equals(GlobalLocalCrackPropagationSimulationManager.class.getSimpleName())) {
+      
+      polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper())
+          .getLocalProblemPolygonCrackPropagation();
+      
+    } else {
+
+      polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
+    }
 
     ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper())
         .getGlobalElementsForLocalModel();
@@ -268,10 +279,11 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
           for (int j = 0; j < simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList()
               .size(); j++) {
-            if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().get(j).getNodalValues().containsKey(globalNode)) {
+            if (simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().get(j).getNodalValues()
+                .containsKey(globalNode)) {
               for (int k = 0; k < globalNode.getNodeValues(Node.DOF_LABELS).getSize(); k++) {
-                simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().get(j).getNodalValues().get(globalNode)
-                    .addPointValue(0.0);
+                simulationManager.getGlobalLocalDataManager().getGlobalModel().getLoadingList().get(j).getNodalValues()
+                    .get(globalNode).addPointValue(0.0);
               }
             }
           }
