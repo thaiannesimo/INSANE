@@ -776,14 +776,14 @@ public class GFemAssembler extends FemAssembler {
         // int dof = node.getNumberOfDegreesOfFreedom();
         DoublePointValues dpv = new DoublePointValues((DoublePointValues) lmap.get(node));
         dpv.scale(lcase.getValue(time));
-        // DoublePointValues dpvEnrich = new DoublePointValues();
-        // for (int j = 0; j < dpv.getSize(); j++) {
-        // dpvEnrich.setPointValueAsDouble(j,
-        // dpv.getDoublePointValue(j));
-        // }
-        // for (int i = dpv.getSize(); i < dof; i++) {
-        // dpvEnrich.setPointValueAsDouble(i, 0.0);
-        // }
+//         DoublePointValues dpvEnrich = new DoublePointValues();
+//         for (int j = 0; j < dpv.getSize(); j++) {
+//         dpvEnrich.setPointValueAsDouble(j,
+//         dpv.getDoublePointValue(j));
+//         }
+//         for (int i = dpv.getSize(); i < dof; i++) {
+//         dpvEnrich.setPointValueAsDouble(i, 0.0);
+//         }
         node.addNodeValues(Node.DUAL_VARIABLE, dpv);
       }
 

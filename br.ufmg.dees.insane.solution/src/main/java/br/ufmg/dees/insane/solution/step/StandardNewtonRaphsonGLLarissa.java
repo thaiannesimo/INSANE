@@ -1,15 +1,21 @@
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
-import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
+import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem2;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.io.Serializable;
 import java.util.Observable;
@@ -97,8 +103,8 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
     dxGfem = new IVector(xGfem.getSize());
     dxpGfem = new IVector(xGfem.getSize());
     dxqGfem = new IVector(xGfem.getSize());
-    
-    x = ((GlobalSetuperGfem) globalSetuper).getPhysicalVector(xGfem);
+
+    x = ((GlobalSetuperGfem2) globalSetuper).getPhysicalVector(xGfem);
     initialX = x;
     dx = new IVector(x.getSize());
 
@@ -135,8 +141,8 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
 
       this.getXp();
       this.getXq();
-      dxp = new IVector(((GlobalSetuperGfem) globalSetuper).getPhysicalVector(dxpGfem)); 
-      dxq = new IVector(((GlobalSetuperGfem) globalSetuper).getPhysicalVector(dxqGfem)); 
+      dxp = new IVector(((GlobalSetuperGfem2) globalSetuper).getPhysicalVector(dxpGfem));
+      dxq = new IVector(((GlobalSetuperGfem2) globalSetuper).getPhysicalVector(dxqGfem));
 
       double lf;
       if (currentIteration == 1) {
@@ -156,12 +162,12 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
       q.sub(r, this.f);
       // this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.q);
 
-      //System.out.println("Iteracao" + currentIteration + "\n");
-      //System.out.println("Fator de carga" + loadFactorTotal + "\n");
-      //System.out.println("Displacements global xGfem: \n" + this.xGfem + "\n");
-      //System.out.println("Displacements global x: \n" + this.x + "\n");
+      // System.out.println("Iteracao" + currentIteration + "\n");
+      // System.out.println("Fator de carga" + loadFactorTotal + "\n");
+      // System.out.println("Displacements global xGfem: \n" + this.xGfem + "\n");
+      // System.out.println("Displacements global x: \n" + this.x + "\n");
       // Resolver o problema local
-      //localSolver.execute();
+      // localSolver.execute();
 
       setConvergence();
       this.hasChanged();
@@ -181,13 +187,68 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
             + this.loadFactorTotal + "\n");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
-        System.out.println("Displacements: \n" + this.initialX);
+        // System.out.println("Displacements: \n" + this.initialX);
+        // System.out.println("No 6: = " + this.initialX.getElement(8) +
+        // this.initialX.getElement(9));
+        // System.out.println("No 7: = " + this.initialX.getElement(10) +
+        // this.initialX.getElement(11));
+        // System.out.println("No 153: = " + this.initialX.getElement(245) +
+        // this.initialX.getElement(246));
+        // System.out.println("No 154: = " + this.initialX.getElement(247) +
+        // this.initialX.getElement(248));
+        // System.out.println("No 155: = " + this.initialX.getElement(249) +
+        // this.initialX.getElement(250));
+        // System.out.println("No 156: = " + this.initialX.getElement(251) +
+        // this.initialX.getElement(252));
+        // System.out.println("No 101: = " + this.initialX.getElement(141) +
+        // this.initialX.getElement(142));
+        // System.out.println("No 102: = " + this.initialX.getElement(143) +
+        // this.initialX.getElement(144));
+        // System.out.println("No 103: = " + this.initialX.getElement(145) +
+        // this.initialX.getElement(146));
+        // System.out.println("No 110: = " + this.initialX.getElement(159) +
+        // this.initialX.getElement(160));
+        // System.out.println("No 111: = " + this.initialX.getElement(161) +
+        // this.initialX.getElement(162));
+        // System.out.println("No 112: = " + this.initialX.getElement(163) +
+        // this.initialX.getElement(164));
+        // Painel 48 elm
+        // System.out.println("No 25: = " + this.initialX.getElement(48) +
+        // this.initialX.getElement(49));
+        // System.out.println("No 26: = " + this.initialX.getElement(50) +
+        // this.initialX.getElement(51));
         // Resolver o problema local
+
+        // Creating the load for the local model
+        FemLoading load = new FemLoading();
+        load.setLabel("L1");
+        DoublePointValues dpv1 = new DoublePointValues();
+        dpv1.addPointValue(0.0);
+        dpv1.addPointValue(-400 * (this.loadFactorTotal));
+        // Setar no nó correto
+        load.setNodalValues(this.localSolver.getAssembler().getModel().getNode("61"), dpv1);
+        load.setNodalValues(this.localSolver.getAssembler().getModel().getNode("78"), dpv1);
+        //load.setNodalValues(this.localSolver.getAssembler().getModel().getNode("27"), dpv1);
+        this.localSolver.getAssembler().getModel().add(load);
+        ScalarFunction sf = new ConstantFunction();
+        sf.setLabel("sf");
+        sf.setAmplitude(1.0);
+        LoadCase lcase = new LoadCase();
+        lcase.setLabel(load.getLabel());
+        lcase.setScalarFunction(sf);
+        lcase.setIsIncremental(false);
+        LoadCombination lcomb = new LoadCombination();
+        lcomb.setLabel("lcomb");
+        lcomb.add(lcase);
+        this.localSolver.getAssembler().getModel().add(load);
+        this.localSolver.getAssembler().getModel().add(lcomb);
+
         localSolver.execute();
+
         return;
       }
     }
-    
+
   }
 
   public IVector getXp() {
@@ -206,11 +267,11 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
     xGfem.add(dxGfem);
     r.add(p.scale2(lambda));
     // Nao posso chamar esse metodo
-    //rPhysical = new IVector(((GlobalSetuperGfem) globalSetuper).getPhysicalVector(r)); 
+    // rPhysical = new IVector(((GlobalSetuperGfem) globalSetuper).getPhysicalVector(r));
     dx.add(dxp.scale2(lambda), dxq);
     x.add(dx);
-    IVector dx2 = new IVector(((GlobalSetuperGfem) globalSetuper).getPhysicalVector(dxGfem)); 
-    IVector x2 = new IVector(((GlobalSetuperGfem) globalSetuper).getPhysicalVector(xGfem)); 
+    IVector dx2 = new IVector(((GlobalSetuperGfem2) globalSetuper).getPhysicalVector(dxGfem));
+    IVector x2 = new IVector(((GlobalSetuperGfem2) globalSetuper).getPhysicalVector(xGfem));
     assembler.setXu(xGfem);
     loadFactorTotal += lambda;
   }
@@ -532,7 +593,7 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
 
   @Override
   public void setAssembler(Assembler assembler) {
-    //assembler.init();
+    // assembler.init();
     this.assembler = assembler;
   }
 
@@ -694,6 +755,5 @@ public class StandardNewtonRaphsonGLLarissa extends Observable implements Step, 
   public void setLocalSolver(Solution localSolver) {
     this.localSolver = localSolver;
   }
-  
 
 }

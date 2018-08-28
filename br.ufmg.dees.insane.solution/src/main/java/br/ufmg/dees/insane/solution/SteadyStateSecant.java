@@ -126,6 +126,23 @@ public class SteadyStateSecant extends Solution {
       assembler.setXu(sel.getXVector());
       
       System.out.println("Displacements local: = " + xuEn);
+//      System.out.println("No 7: = " + xuEn.getElement(12) + xuEn.getElement(13));
+//      System.out.println("No 20: = " + xuEn.getElement(38) + xuEn.getElement(39));
+//      System.out.println("No 6: = " + xuEn.getElement(10) + xuEn.getElement(11));
+//      System.out.println("No 17: = " + xuEn.getElement(32) + xuEn.getElement(33));
+//      System.out.println("No 3: = " + xuEn.getElement(4) + xuEn.getElement(5));
+//      System.out.println("No 16: = " + xuEn.getElement(30) + xuEn.getElement(31));
+      
+//      System.out.println("No 1: = " + xuEn.getElement(0) + xuEn.getElement(1));
+//      System.out.println("No 5: = " + xuEn.getElement(8) + xuEn.getElement(9));
+//      System.out.println("No 7: = " + xuEn.getElement(12) + xuEn.getElement(13));
+//      System.out.println("No 11: = " + xuEn.getElement(20) + xuEn.getElement(21));
+//      System.out.println("No 13: = " + xuEn.getElement(24) + xuEn.getElement(25));
+//      System.out.println("No 14: = " + xuEn.getElement(26) + xuEn.getElement(27));
+      
+      // Painel 48 elm polinomial 
+//    System.out.println("No 12: = " + xuEn.getElement(66) + xuEn.getElement(67));
+//    System.out.println("No 13: = " + xuEn.getElement(72) + xuEn.getElement(73));
 
 //      sel.setAMatrix(assembler.getTotalCpu());
 //      sel.setXVector(assembler.getXu());

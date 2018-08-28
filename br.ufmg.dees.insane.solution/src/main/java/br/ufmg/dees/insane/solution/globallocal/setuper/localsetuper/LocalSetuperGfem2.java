@@ -20,7 +20,6 @@ public class LocalSetuperGfem2 extends LocalSetuperGfem {
     this.setGlobalElement();
     this.setBoundaryInformation();
     this.setLocalElementsStage2();
-    //this.setLocalandGlobalElementInTheDegenerationLocal();
   }
 
 

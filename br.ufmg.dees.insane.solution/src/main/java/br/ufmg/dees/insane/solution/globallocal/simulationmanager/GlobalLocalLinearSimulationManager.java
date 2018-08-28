@@ -64,8 +64,7 @@ public class GlobalLocalLinearSimulationManager extends GlobalLocalSimulationMan
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
-    //globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
-    globalSolution.setLoadCombination(globalModel.getLoadCombinationsList().get(0));
+    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
     globalSolution.setSolverType(this.getGlobalSolverType());
 
     try {
@@ -74,7 +73,6 @@ public class GlobalLocalLinearSimulationManager extends GlobalLocalSimulationMan
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
-      System.out.println("No 104: = " + displacements.getElement(203) + displacements.getElement(204));
 
     } catch (Exception e) {
       e.printStackTrace();
@@ -129,6 +127,7 @@ public class GlobalLocalLinearSimulationManager extends GlobalLocalSimulationMan
 
     System.out.println("\nSolving Enriched Global Problem");
 
+    this.setUpEnrichedGlobalProblem();   
     //this.setUpEnrichedGlobalProblem();
     
     ((GlobalSetuperGfem) globalSetuper).setLocalElementsStage3();
