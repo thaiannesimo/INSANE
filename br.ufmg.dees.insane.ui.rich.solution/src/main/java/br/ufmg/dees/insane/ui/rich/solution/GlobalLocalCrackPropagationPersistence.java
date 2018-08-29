@@ -158,23 +158,23 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(4.567, 9.75, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.43301270, 0.25, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
     
-    double firstTheta = 3.665191;
+    double firstTheta = 0.52359878;
     
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(5.433, 10.25, 0.0);
+    IPoint3d secondPoint = new IPoint3d(-0.43301270, -0.25, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 0.523599;
+    double secondTheta = 3.66519143;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
     int fracModes = 4;
     this.simulationManager.setFracModes(fracModes);
 
-    double interactIntegRadiusMultiplier = 2;
+    double interactIntegRadiusMultiplier = 2.0;
     this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
     int singleOrDoubleCrackTip = 2;
@@ -183,7 +183,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double crackIncrement = 0.370;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 4;
+    int crackPropagationSteps = 13;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp

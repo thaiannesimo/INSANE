@@ -161,6 +161,26 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       System.out.println("\nTotal time (s) = " + (endTime - startTime) / 1000);
 
     }
+
+    System.out.println("\nX - FirstPoints");
+    for (IPoint3d fPoint : this.listOfFirstPoints) {
+      System.out.println("\n" + fPoint.getX());
+    }
+
+    System.out.println("\nY - FirstPoints");
+    for (IPoint3d fPoint : this.listOfFirstPoints) {
+      System.out.println("\n" + fPoint.getY());
+    }
+    
+    System.out.println("\nX - LastPoints");
+    for (IPoint3d fPoint : this.listOfLastPoints) {
+      System.out.println("\n" + fPoint.getX());
+    }
+
+    System.out.println("\nY - LastPoints");
+    for (IPoint3d fPoint : this.listOfLastPoints) {
+      System.out.println("\n" + fPoint.getY());
+    }
   }
 
   /**
@@ -383,7 +403,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.setCurrentSecondCrackTip(lastCrack.getNextLastPoint());
 
     } else if (stepNumber > 0) {
-      
+
       // Get the last two cracks:
       penultimateCrack = listOfCracksFromLocalModel.get(numberOfCracks - 2);
 
