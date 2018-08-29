@@ -207,7 +207,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
         sel.croutSolver(cuu, sel.getBVector());
         solverName = "Default (Crout)";
       }
-      System.out.printf("\nSolver type: ", solverName);
+      System.out.println("\nSolver type: " + solverName);
       sel.setAMatrix(cuu);
       
       IVector xuEn = sel.getXVector();
@@ -220,6 +220,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
       sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
       sel.subFromBVector(assembler.getNu());
+      
+      //Printing the condition number
+//      System.out.println("-----------------------------------------------");
+//      System.out.println("Conditioning number of the stiffness matrix");
+//      System.out.println("K_UMFPACK  = " + ((SparseMatrix) cuu).getConditionNumber());
+//      System.out.println("K  = " + cuu.cond2norm());
+//      System.out.println("-----------------------------------------------");
 
       assembler.setNu(sel.getBVector());
       assembler.setXp();
