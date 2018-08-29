@@ -717,7 +717,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           //It is necessary to transform coordinates.
           
           Node n = globalAssembler.getModel().getNode(bcElem.getIncidence().get(i).getX(), bcElem.getIncidence().get(i).getY());
-      //    System.out.println("bcElem node: " + bcElem.getIncidence().get(i).getX() + " " + bcElem.getIncidence().get(i).getY() + "**************************************");
+           // System.out.println("bcElem node: " + bcElem.getIncidence().get(i).getX() + " " + bcElem.getIncidence().get(i).getY() + "**************************************");
           
           //if the local node is not also a global node
           if (n == (null)){
@@ -2129,13 +2129,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       double tol = 0.0001;
       
       ArrayList<ElementNode> localIncidence = e1.getIncidence();
-      System.out.println("naturalCoordsInGlobalCoords: " + b[0] + " " + b[1]);      
+    //  System.out.println("naturalCoordsInGlobalCoords: " + naturalCoordsInGlobalCoords.toString());      
       
       for(int i = 0; i< localIncidence.size();i++){
       
         IPoint3d nodeCoords = localIncidence.get(i).getPoint();
       
-        System.out.println("n:" + localIncidence.get(i).getLabel() +  " nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
+       // System.out.println("nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
         
         if (Math.abs(nodeCoords.getX() - b[0]) < tol &&
             (nodeCoords.getX()/b[0]) >= 0.0 && 
