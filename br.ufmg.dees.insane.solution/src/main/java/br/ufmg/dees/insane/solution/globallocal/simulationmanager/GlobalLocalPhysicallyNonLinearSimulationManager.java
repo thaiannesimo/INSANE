@@ -7,7 +7,7 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem2;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem2;
-import br.ufmg.dees.insane.solution.iterativestrategy.GeneralizedDisplacementControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControlGlobalLocal;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonGLLarissa;
@@ -39,7 +39,7 @@ public class GlobalLocalPhysicallyNonLinearSimulationManager extends GlobalLocal
 
     System.out.println("\n \nSolving Initial Global Problem");
 
-    //ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
+    ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
 //     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("25"));
 //     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("26"));
 //     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("28"));
@@ -75,7 +75,7 @@ public class GlobalLocalPhysicallyNonLinearSimulationManager extends GlobalLocal
 //    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("21"));
 //    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("14"));
 //    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("22"));
-//    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("18"));
+    //globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("18"));
 
 //     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("6"));
 //     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("7"));
@@ -97,8 +97,8 @@ public class GlobalLocalPhysicallyNonLinearSimulationManager extends GlobalLocal
 //     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("158"));
 //     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("46"));
 //     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("49"));
-//    // globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("10"));
-//    // globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("11"));
+//     //globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("10"));
+//     //globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("11"));
 //     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("48"));
 //     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("53"));
 //     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("2"));
@@ -209,13 +209,19 @@ public class GlobalLocalPhysicallyNonLinearSimulationManager extends GlobalLocal
     // globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("69"));
     // globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("70"));
     // globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("71"));
+    
+    // Viga com localizacao induzida
+    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("6"));
+    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("8"));
+    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("5"));
+    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("7"));
 
-//    this.setGlobalEnrichedNodes(globalEnrichedNodes);
-//
-//    ((GlobalSetuperGfem) globalSetuper).createGlDofs();
-//    // Atenção: o método setGlobalLocalEnrichment1() é referente ao enriquecimento
-//    // GlobalLocalEnrichmentNotNestedIntegration
-//    ((GlobalSetuperGfem2) globalSetuper).setGlobalLocalEnrichment();
+    this.setGlobalEnrichedNodes(globalEnrichedNodes);
+
+    ((GlobalSetuperGfem) globalSetuper).createGlDofs();
+    // Atenção: o método setGlobalLocalEnrichment1() é referente ao enriquecimento
+    // GlobalLocalEnrichmentNotNestedIntegration
+    ((GlobalSetuperGfem2) globalSetuper).setGlobalLocalEnrichment();
 
     Model globalModel = globalLocalDataManager.getGlobalModel();
 
@@ -225,7 +231,7 @@ public class GlobalLocalPhysicallyNonLinearSimulationManager extends GlobalLocal
     this.setUpLocalProblem();
     ((GlobalSetuperGfem2) globalSetuper).setLocalandGlobalElementInTheDegenerationGlobal();
 
-    ((EquilibriumPath) globalSolution).setNumMaxSteps(200);
+    ((EquilibriumPath) globalSolution).setNumMaxSteps(100);
     // Step step = new StandardNewtonRaphsonTeste();
     Step step = new StandardNewtonRaphsonGLLarissa();
 
@@ -236,24 +242,24 @@ public class GlobalLocalPhysicallyNonLinearSimulationManager extends GlobalLocal
     // ((StandardNewtonRaphsonTeste) step).setLocalSolver(localSolution);
 
     step.setSolverAdapter(new GfemSolverAdapter());
-    step.setNumMaxIterations(200);
+    step.setNumMaxIterations(50);
     step.setTolerance(0.0001);
     step.setConvType((byte) 2);
     step.setEquilibriumType((byte) 2);
     ((StaticEquilibriumPath) globalSolution).setStep(step);
     ArrayList<IterativeStrategy> isList = new ArrayList<IterativeStrategy>();
     // IterativeStrategy is = new LoadControl();
-    IterativeStrategy is = new GeneralizedDisplacementControl();
-    //IterativeStrategy is = new DisplacementControlGlobalLocal();
+    //IterativeStrategy is = new GeneralizedDisplacementControl();
+    IterativeStrategy is = new DisplacementControlGlobalLocal();
     // IterativeStrategy is = new DisplacementControl();
-    // IterativeStrategy is = new CilindricalArcLengthControl();
+    //IterativeStrategy is = new CilindricalArcLengthControl();
     //IterativeStrategy is = new InitialOrthogonalArcLengthControl();
     // ((DisplacementControl) is).setNodeControl("1");
     // ((DisplacementControl) is).setDirectionControl(2);
-    //((DisplacementControlGlobalLocal) is).setNodeControl("10");
-    //((DisplacementControlGlobalLocal) is).setDirectionControl(2);
-    //is.setLoadFactor(-0.005);
-    is.setLoadFactor(0.02);
+    ((DisplacementControlGlobalLocal) is).setNodeControl("10");
+    ((DisplacementControlGlobalLocal) is).setDirectionControl(1);
+    is.setLoadFactor(0.00001);
+    //is.setLoadFactor(250);
     isList.add(is);
     IterativeStrategy[] isVector = new IterativeStrategy[isList.size()];
     for (int i = 0; i < isList.size(); i++) {
@@ -266,8 +272,8 @@ public class GlobalLocalPhysicallyNonLinearSimulationManager extends GlobalLocal
     globalSolution.setSolverType(this.getGlobalSolverType());
 
     // teste para calculo da equacao de controle
-    //int numberEq = ((GlobalSetuperGfem2) globalSetuper).getEquationControl(2, "10");
-    //((DisplacementControlGlobalLocal) is).setEqCtrl(numberEq);
+    int numberEq = ((GlobalSetuperGfem2) globalSetuper).getEquationControl(1, "10");
+    ((DisplacementControlGlobalLocal) is).setEqCtrl(numberEq);
 
     Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
 
