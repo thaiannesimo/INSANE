@@ -2135,7 +2135,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       
         IPoint3d nodeCoords = localIncidence.get(i).getPoint();
       
-       // System.out.println("nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
+        System.out.println("n:" + localIncidence.get(i).getLabel() +  " nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
         
         if (Math.abs(nodeCoords.getX() - b[0]) < tol &&
             (nodeCoords.getX()/b[0]) >= 0.0 && 

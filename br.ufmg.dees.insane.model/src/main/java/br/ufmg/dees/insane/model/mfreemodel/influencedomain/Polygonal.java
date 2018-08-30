@@ -524,7 +524,7 @@ public class Polygonal extends Geometry implements InfluenceDomain {
    //  System.out.println(" *** produto: " + produto);
     // System.out.println(" ****************** wCk: " + wfCk);
     
-    System.out.println(" Node: " + nodeAlfa.getLabel() + " X: " + coordX + "  Y: " + coordY + " **** wCk: " + wfCk);
+ //   System.out.println(" Node: " + nodeAlfa.getLabel() + " X: " + coordX + "  Y: " + coordY + " **** wCk: " + wfCk);
     
     if (Double.isNaN(wfCk)) {
 
