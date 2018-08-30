@@ -270,6 +270,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       
       IVector desl = assembler.getX();
       IVector forc = assembler.getE();
+          forc.add(assembler.getN());
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("Strain Energy = " + strainEnergy);
    
