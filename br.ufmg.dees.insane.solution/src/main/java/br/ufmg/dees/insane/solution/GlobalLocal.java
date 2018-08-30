@@ -785,7 +785,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 }
                 
                 bcElem.getIncidence().get(i).setNodeValues(Node.PRE_STATE_VARIABLE, displacement);
-                System.out.println("displ: " + functionDisplacement.toString()); 
+             //   System.out.println("displ: " + functionDisplacement.toString()); 
               } 
                         
             }

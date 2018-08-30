@@ -1350,8 +1350,8 @@ public class MfreeParametric extends SolidMech {
       }
     }
 
-    System.out.println("Bountary Element:  " + e.getLabel() + " *********************************************************");
-    System.out.println("prescribedX:  " + prescribedX.toString());
+ //   System.out.println("Bountary Element:  " + e.getLabel() + " *********************************************************");
+ //   System.out.println("prescribedX:  " + prescribedX.toString());
     
     
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
