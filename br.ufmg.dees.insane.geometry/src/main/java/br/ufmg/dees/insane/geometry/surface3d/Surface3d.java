@@ -26,6 +26,10 @@
 
 package br.ufmg.dees.insane.geometry.surface3d;
 
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -34,10 +38,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
-
-import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class that defines a 3D surface geometry. A 3D surface is defined by a set of planar facets. 
@@ -336,7 +336,7 @@ public class Surface3d {
       double wi = connectFacet.getMyArea();
       IVector ni = connectFacet.getNormalVector();
       double di = -1.0 ;
-      IVector aux = ni.scale2(wi*di);
+      IVector aux = ni.scale2(wi * di);
       vectorB.add(aux); 
     }
     return vectorB;
@@ -350,11 +350,11 @@ public class Surface3d {
     IMatrix eigenValuesOfMatrixA = eigenValues.getD();
     IMatrix eigenVectorsOfMatrixA = eigenValues.getV();
     for (int i = 0; i < eigenValuesOfMatrixA.getNumRow(); i++) {
-        double lambdai = eigenValuesOfMatrixA.getElement(i, i);
-        eValues.add(lambdai);
-        IVector ei = eigenVectorsOfMatrixA.getColumn(i);
-        eVectors.add(ei);
-        eigen.put(lambdai, ei);
+      double lambdai = eigenValuesOfMatrixA.getElement(i, i);
+      eValues.add(lambdai);
+      IVector ei = eigenVectorsOfMatrixA.getColumn(i);
+      eVectors.add(ei);
+      eigen.put(lambdai, ei);
     }
     
     double maxVal = Double.MIN_VALUE;

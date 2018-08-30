@@ -1,5 +1,7 @@
 package br.ufmg.dees.insane.util.plotmodel;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
@@ -10,18 +12,16 @@ import org.jfree.chart.ChartPanel;
 import org.jfree.chart.ChartUtils;
 import org.jfree.chart.JFreeChart;
 import org.jfree.chart.plot.PlotOrientation;
+import org.jfree.chart.ui.ApplicationFrame;
 import org.jfree.data.xy.XYSeries;
 import org.jfree.data.xy.XYSeriesCollection;
-import org.jfree.chart.ui.ApplicationFrame;
 import org.jfree.ui.RefineryUtilities;
 
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
-public class XYSeriesApplication extends ApplicationFrame {
+public class XySeriesApplication extends ApplicationFrame {
 
   private static final long serialVersionUID = 1L;
 
-  public XYSeriesApplication(final String title) {
+  public XySeriesApplication(final String title) {
     super(title);
     // TODO Auto-generated constructor stub
   }
@@ -80,7 +80,7 @@ public class XYSeriesApplication extends ApplicationFrame {
 
   public static void main(final String[] args, List<IPoint3d> dataPoints, String fileName) {
 
-    final XYSeriesApplication demo = new XYSeriesApplication("DCM Series Test");
+    final XySeriesApplication demo = new XySeriesApplication("DCM Series Test");
     demo.loadData("DCM", "DCM data", dataPoints);
     demo.pack();
     RefineryUtilities.centerFrameOnScreen(demo);

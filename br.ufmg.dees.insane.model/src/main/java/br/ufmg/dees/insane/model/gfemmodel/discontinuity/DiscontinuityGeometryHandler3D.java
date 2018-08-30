@@ -26,15 +26,6 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Map;
-import java.util.Vector;
-
 import CGAL.AABB_tree.AABB_tree_Segment_3_soup;
 import CGAL.AABB_tree.AABB_tree_Triangle_3_soup;
 import CGAL.AABB_tree.Object;
@@ -51,6 +42,16 @@ import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
 import br.ufmg.dees.insane.geometry.surface3d.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Map;
+import java.util.Vector;
+
 import vtk.vtkCellArray;
 import vtk.vtkIdList;
 import vtk.vtkNativeLibrary;
@@ -68,13 +69,12 @@ import vtk.vtkUnstructuredGridWriter;
  * is composed by plane triangular elements.
  * @author Kelson Wolff & Roque Pitangueira
  * @since April, 2017
- * @see http://journals.ub.uni-heidelberg.de/index.php/emcl-pp/article/view/17635
- * @see http://nbn-resolving.de/urn:nbn:de:bsz:16-emclpp-176351
+ * @see "http://journals.ub.uni-heidelberg.de/index.php/emcl-pp/article/view/17635"
+ * @see "http://nbn-resolving.de/urn:nbn:de:bsz:16-emclpp-176351"
  *
  */
 public class DiscontinuityGeometryHandler3D {
 
-  private Point_3 Point_t;
   private Vector<Integer> ConnectTetrahedron_t;
   private Vector<Point_3> m_objectPoints;
   private Vector<Vector<Integer>> m_objectConnectTetrahedra;
@@ -167,7 +167,7 @@ public class DiscontinuityGeometryHandler3D {
     int numberOfCells = myGrid.GetNumberOfCells();
     int[][] objectConnectTetrahedra = new int[numberOfCells][numberOfNodesTetrahedron];
     int numberOfObjectPoints = myGrid.GetNumberOfPoints();
-    this.getTetConnectFromVtkCellArray(myArray, numberOfNodesTetrahedron, objectConnectTetrahedra, numberOfCells, numberOfObjectPoints);
+    getTetConnectFromVtkCellArray(myArray, numberOfNodesTetrahedron, objectConnectTetrahedra, numberOfCells, numberOfObjectPoints);
     int numberOfObjectTetrahedra = numberOfCells;
 
     // receive the points of the tetrahedra grid
@@ -186,7 +186,14 @@ public class DiscontinuityGeometryHandler3D {
     getConnectTriangleOfConnectTet(numberOfObjectTetrahedra, objectConnectTetrahedra, nodesOnTetrahedronFaces, objectConnectTriangle);
     getConnectSegmentOfConnectTet(numberOfObjectTetrahedra, objectConnectTetrahedra, nodesOnTetrahedronEdges, objectConnectSegment);
 
-    m_objectConnectTetrahedra = new Vector<Vector<Integer>>();
+    if (m_objectConnectTetrahedra == null) {
+      m_objectConnectTetrahedra = new Vector<Vector<Integer>>();
+    } else {
+      if (!m_objectConnectTetrahedra.isEmpty()) {
+        m_objectConnectTetrahedra.clear();
+      }
+    }
+    
     for (int objectTetrahedronId = 0; objectTetrahedronId < numberOfObjectTetrahedra; objectTetrahedronId++) {
       ConnectTetrahedron_t = new Vector<Integer>();
       ConnectTetrahedron_t.add(objectConnectTetrahedra[objectTetrahedronId][0]);
@@ -199,7 +206,11 @@ public class DiscontinuityGeometryHandler3D {
     // check which faces have neighbours
     Vector<Vector<Integer>> allSortedFaces = new Vector<Vector<Integer>>();
     allSortedFaces.setSize(numberOfObjectTetrahedra * 4);
-    m_globalFaceIdHasNeighbourWithglobalFaceId = new Vector<Integer>();
+    if (m_globalFaceIdHasNeighbourWithglobalFaceId == null) {
+      m_globalFaceIdHasNeighbourWithglobalFaceId = new Vector<Integer>();
+    } else {
+      m_globalFaceIdHasNeighbourWithglobalFaceId.clear();
+    }
     m_globalFaceIdHasNeighbourWithglobalFaceId.setSize(numberOfObjectTetrahedra * 4);
     for (int globalFaceId = 0; globalFaceId < numberOfObjectTetrahedra * 4; globalFaceId++) {
       Vector<Integer> currentFace = new Vector<Integer>(3);
@@ -230,7 +241,12 @@ public class DiscontinuityGeometryHandler3D {
     Vector<Segment_3> objectSegments = new Vector<Segment_3>();
     getTrianglesFromConnectTriangleAndPointsDouble(numberOfObjectTetrahedra * 4, objectConnectTriangle, objectPointsDouble, objectTriangles);
     getSegmentsFromConnectSegmentAndPointsDouble(numberOfObjectTetrahedra * 6, objectConnectSegment, objectPointsDouble, objectSegments);
-    this.m_objectTriangles = objectTriangles;
+    if (m_objectTriangles == null) {
+      m_objectTriangles = new Vector<Triangle_3>();
+    } else {
+      m_objectTriangles.clear();
+    }
+    this.m_objectTriangles.addAll(objectTriangles);
 
     // constructs AABB tree
     AABB_tree_Triangle_3_soup objectAaBbTree = new AABB_tree_Triangle_3_soup(objectTriangles.iterator());
@@ -265,8 +281,14 @@ public class DiscontinuityGeometryHandler3D {
     getConnectSegmentOfConnectTriangle(numberOfCutTriangles, cutConnectTriangle, cutConnectSegment);
     
     // creates a surface3d geometry for computation of crack (cut) tip normal, conormal and tangent vectors at vertices of crack (cut) surface.
-    this.surface3d = new Surface3d();
-    this.surface3d.setLabel("crack surface");
+    if (this.getSurface3d() == null) {
+      this.surface3d = new Surface3d();
+      this.surface3d.setLabel("crack surface");
+    } else {
+      this.surface3d.setMyFacets(new ArrayList<Facet>());
+      this.surface3d.setMyVertices(new ArrayList<Vertex>());
+      this.surface3d.setMyTip(new ArrayList<FacetEdge>());
+    }
     for (int i = 0; i < numberOfCutPoints; i++) {
       double x = cutGridPoints[i][0];
       double y = cutGridPoints[i][1];
@@ -277,7 +299,7 @@ public class DiscontinuityGeometryHandler3D {
       this.surface3d.addVertex(vertex); 
     }
     
-    for(int i = 0; i < numberOfCutTriangles; i++) {
+    for (int i = 0; i < numberOfCutTriangles; i++) {
       Facet facet = new Facet();
       facet.setLabel(i);
       Vertex a = this.surface3d.getMyVertices().get(cutConnectTriangle[i][0]);
@@ -286,18 +308,18 @@ public class DiscontinuityGeometryHandler3D {
       facet.addVertex(a);
       facet.addVertex(b);
       facet.addVertex(c);
-      FacetEdge edge_ab = new FacetEdge();
-      edge_ab.addVertex(a);
-      edge_ab.addVertex(b);
-      FacetEdge edge_bc = new FacetEdge();
-      edge_bc.addVertex(b);
-      edge_bc.addVertex(c);
-      FacetEdge edge_ca = new FacetEdge();
-      edge_ca.addVertex(c);
-      edge_ca.addVertex(a);
-      facet.addEdge(edge_ab);
-      facet.addEdge(edge_bc);
-      facet.addEdge(edge_ca);
+      FacetEdge edgeAb = new FacetEdge();
+      edgeAb.addVertex(a);
+      edgeAb.addVertex(b);
+      FacetEdge edgeBc = new FacetEdge();
+      edgeBc.addVertex(b);
+      edgeBc.addVertex(c);
+      FacetEdge edgeCa = new FacetEdge();
+      edgeCa.addVertex(c);
+      edgeCa.addVertex(a);
+      facet.addEdge(edgeAb);
+      facet.addEdge(edgeBc);
+      facet.addEdge(edgeCa);
       this.surface3d.addFacet(facet); 
       if (!a.getFacetsIbelongTo().contains(facet)) {
         a.addFacetIbelongTo(facet); 
@@ -315,7 +337,12 @@ public class DiscontinuityGeometryHandler3D {
     Vector<Segment_3> cutSegments = new Vector<Segment_3>();
     getTrianglesFromConnectTriangleAndPointsDouble(numberOfCutTriangles, cutConnectTriangle, cutGridPoints, cutTriangles);
     getSegmentsFromConnectSegmentAndPointsDouble(numberOfCutTriangles * 3, cutConnectSegment, cutGridPoints, cutSegments);
-    this.m_cutTriangles = cutTriangles;
+    if (m_cutTriangles == null) {
+      m_cutTriangles = new Vector<Triangle_3>();
+    } else {
+      m_cutTriangles.clear();
+    }
+    m_cutTriangles.addAll(cutTriangles);
 
     // get the neighbours of the cut cells
     int[][] cutNeighbours = new int[numberOfCutTriangles][3];
@@ -344,7 +371,11 @@ public class DiscontinuityGeometryHandler3D {
 
     /*CHECK WHICH NODES ARE ABOVE*/
     int[] pointsAbove = new int[numberOfObjectPoints];
-    this.m_pointIdsAbove = new Vector<Integer>();
+    if (m_pointIdsAbove == null) {
+      m_pointIdsAbove = new Vector<Integer>();
+    } else {
+      m_pointIdsAbove.clear();
+    }
     isPointAbove(this.m_objectPoints, cutAaBbTree, cutTriangles, pointsAbove, this.m_pointIdsAbove);
     for (int nodeId = 0; nodeId < numberOfObjectPoints; nodeId++) {
       if (pointsAbove[nodeId] == -1) {
@@ -353,9 +384,21 @@ public class DiscontinuityGeometryHandler3D {
     }
 
     /*CHECK WHICH CELLS ARE CUT AND HOW THEY ARE CUT*/
-    m_objectSplitSegmentIds = new Vector<Integer>();
-    m_objectTriangleIdsThatIntersectWithCut = new Vector<Integer>();
-    m_objectTetrahedraIdsThatIntersectWithCut = new Vector<Integer>();
+    if (m_objectSplitSegmentIds == null) {
+      m_objectSplitSegmentIds = new Vector<Integer>();
+    } else {
+      m_objectSplitSegmentIds.clear();
+    }
+    if (m_objectTriangleIdsThatIntersectWithCut == null) {
+      m_objectTriangleIdsThatIntersectWithCut = new Vector<Integer>();
+    } else {
+      m_objectTriangleIdsThatIntersectWithCut.clear();
+    }
+    if (m_objectTetrahedraIdsThatIntersectWithCut == null) {
+      m_objectTetrahedraIdsThatIntersectWithCut = new Vector<Integer>();
+    } else {
+      m_objectTetrahedraIdsThatIntersectWithCut.clear();
+    }
     
     final int[][] edgesOnTetrahedronFaces = {{1, 5, 3}, {4, 5, 2}, {0, 3, 4}, {2, 1, 0}};
 
@@ -371,26 +414,26 @@ public class DiscontinuityGeometryHandler3D {
         objectTetrahedronIsSeparated, objectTetrahedronPartiallySeparated, this.m_objectTetrahedraIdsThatIntersectWithCut);
     
     /*Get the object tetrahedron neighbors for each object tetrahedron*/
-    List<List<Integer>> m_objectPointsTetrahedraIBelongToList = new ArrayList<List<Integer>>();
+    List<List<Integer>> mObjectPointsTetrahedraIBelongToList = new ArrayList<List<Integer>>();
     for (int k = 0; k < m_objectPoints.size(); k++) {
-      List<Integer> m_objectTetrahedraIBelongTo = new ArrayList<Integer>();
+      List<Integer> mObjectTetrahedraIBelongTo = new ArrayList<Integer>();
       for (int i = 0; i < m_objectConnectTetrahedra.size(); i++) {
-        Vector<Integer> m_objectConnectTetrahedron = m_objectConnectTetrahedra.get(i);
-        for (int j = 0; j < m_objectConnectTetrahedron.size(); j++) {
-          if (!m_objectTetrahedraIBelongTo.contains(i) && m_objectConnectTetrahedron.get(j) == k) {
-            m_objectTetrahedraIBelongTo.add(i);
+        Vector<Integer> mObjectConnectTetrahedron = m_objectConnectTetrahedra.get(i);
+        for (int j = 0; j < mObjectConnectTetrahedron.size(); j++) {
+          if (!mObjectTetrahedraIBelongTo.contains(i) && mObjectConnectTetrahedron.get(j) == k) {
+            mObjectTetrahedraIBelongTo.add(i);
           }
         }
       }
-      m_objectPointsTetrahedraIBelongToList.add(m_objectTetrahedraIBelongTo);
+      mObjectPointsTetrahedraIBelongToList.add(mObjectTetrahedraIBelongTo);
     }
-    List<List<Integer>> m_objectTetrahedraNeighbors1 = new ArrayList<List<Integer>>();
+    List<List<Integer>> mObjectTetrahedraNeighbors1 = new ArrayList<List<Integer>>();
     for (int i = 0; i < numberOfObjectTetrahedra; i++) {
       List<Integer> neighbors = new ArrayList<Integer>();
-      Vector<Integer> m_objectConnectTetrahedron = m_objectConnectTetrahedra.get(i);
-      for (int j = 0; j < m_objectConnectTetrahedron.size(); j++) {
-        int tetrahedronPointId = m_objectConnectTetrahedron.get(j);
-        ListIterator<Integer> tetrahedraList = m_objectPointsTetrahedraIBelongToList.get(tetrahedronPointId).listIterator();
+      Vector<Integer> mObjectConnectTetrahedron = m_objectConnectTetrahedra.get(i);
+      for (int j = 0; j < mObjectConnectTetrahedron.size(); j++) {
+        int tetrahedronPointId = mObjectConnectTetrahedron.get(j);
+        ListIterator<Integer> tetrahedraList = mObjectPointsTetrahedraIBelongToList.get(tetrahedronPointId).listIterator();
         while (tetrahedraList.hasNext()) {
           int neighborId = tetrahedraList.next();
           if (!neighbors.contains(neighborId)) {
@@ -401,19 +444,19 @@ public class DiscontinuityGeometryHandler3D {
       if (neighbors.contains(i)) {
         neighbors.remove((Integer)i);
       }
-      m_objectTetrahedraNeighbors1.add(neighbors);
+      mObjectTetrahedraNeighbors1.add(neighbors);
     }
     /////////////////////////////////////////////////////////////////////////////////// 13/01/2018
-    List<List<Integer>> m_objectTetrahedraNeighbors2 = new ArrayList<List<Integer>>();
+    List<List<Integer>> mObjectTetrahedraNeighbors2 = new ArrayList<List<Integer>>();
     for (int i = 0; i < numberOfObjectTetrahedra; i++) {
       List<Integer> neighbors = new ArrayList<Integer>();
-      ListIterator<Integer> layer1NeighborsIds = m_objectTetrahedraNeighbors1.get(i).listIterator();
+      ListIterator<Integer> layer1NeighborsIds = mObjectTetrahedraNeighbors1.get(i).listIterator();
       while (layer1NeighborsIds.hasNext()) {
         int layer1NeighborId = layer1NeighborsIds.next();
-        Vector<Integer> m_objectConnectTetrahedron = m_objectConnectTetrahedra.get(layer1NeighborId);
-        for (int j = 0; j < m_objectConnectTetrahedron.size(); j++) {
-          int tetrahedronPointId = m_objectConnectTetrahedron.get(j);
-          ListIterator<Integer> tetrahedraList = m_objectPointsTetrahedraIBelongToList.get(tetrahedronPointId).listIterator();
+        Vector<Integer> mObjectConnectTetrahedron = m_objectConnectTetrahedra.get(layer1NeighborId);
+        for (int j = 0; j < mObjectConnectTetrahedron.size(); j++) {
+          int tetrahedronPointId = mObjectConnectTetrahedron.get(j);
+          ListIterator<Integer> tetrahedraList = mObjectPointsTetrahedraIBelongToList.get(tetrahedronPointId).listIterator();
           while (tetrahedraList.hasNext()) {
             int neighborId = tetrahedraList.next();
             if (!neighbors.contains(neighborId)) {
@@ -425,19 +468,19 @@ public class DiscontinuityGeometryHandler3D {
           neighbors.remove((Integer)i);
         }
       }
-      m_objectTetrahedraNeighbors2.add(neighbors);
+      mObjectTetrahedraNeighbors2.add(neighbors);
     }
     
-    List<List<Integer>> m_objectTetrahedraNeighbors3 = new ArrayList<List<Integer>>();
+    List<List<Integer>> mObjectTetrahedraNeighbors3 = new ArrayList<List<Integer>>();
     for (int i = 0; i < numberOfObjectTetrahedra; i++) {
       List<Integer> neighbors = new ArrayList<Integer>();
-      ListIterator<Integer> layer2NeighborsIds = m_objectTetrahedraNeighbors2.get(i).listIterator();
+      ListIterator<Integer> layer2NeighborsIds = mObjectTetrahedraNeighbors2.get(i).listIterator();
       while (layer2NeighborsIds.hasNext()) {
         int layer2NeighborId = layer2NeighborsIds.next();
-        Vector<Integer> m_objectConnectTetrahedron = m_objectConnectTetrahedra.get(layer2NeighborId);
-        for (int j = 0; j < m_objectConnectTetrahedron.size(); j++) {
-          int tetrahedronPointId = m_objectConnectTetrahedron.get(j);
-          ListIterator<Integer> tetrahedraList = m_objectPointsTetrahedraIBelongToList.get(tetrahedronPointId).listIterator();
+        Vector<Integer> mObjectConnectTetrahedron = m_objectConnectTetrahedra.get(layer2NeighborId);
+        for (int j = 0; j < mObjectConnectTetrahedron.size(); j++) {
+          int tetrahedronPointId = mObjectConnectTetrahedron.get(j);
+          ListIterator<Integer> tetrahedraList = mObjectPointsTetrahedraIBelongToList.get(tetrahedronPointId).listIterator();
           while (tetrahedraList.hasNext()) {
             int neighborId = tetrahedraList.next();
             if (!neighbors.contains(neighborId)) {
@@ -449,19 +492,19 @@ public class DiscontinuityGeometryHandler3D {
           neighbors.remove((Integer)i);
         }
       }
-      m_objectTetrahedraNeighbors3.add(neighbors);
+      mObjectTetrahedraNeighbors3.add(neighbors);
     }
     
-    List<List<Integer>> m_objectTetrahedraNeighbors4 = new ArrayList<List<Integer>>();
+    List<List<Integer>> mObjectTetrahedraNeighbors4 = new ArrayList<List<Integer>>();
     for (int i = 0; i < numberOfObjectTetrahedra; i++) {
       List<Integer> neighbors = new ArrayList<Integer>();
-      ListIterator<Integer> layer3NeighborsIds = m_objectTetrahedraNeighbors3.get(i).listIterator();
+      ListIterator<Integer> layer3NeighborsIds = mObjectTetrahedraNeighbors3.get(i).listIterator();
       while (layer3NeighborsIds.hasNext()) {
         int layer3NeighborId = layer3NeighborsIds.next();
-        Vector<Integer> m_objectConnectTetrahedron = m_objectConnectTetrahedra.get(layer3NeighborId);
-        for (int j = 0; j < m_objectConnectTetrahedron.size(); j++) {
-          int tetrahedronPointId = m_objectConnectTetrahedron.get(j);
-          ListIterator<Integer> tetrahedraList = m_objectPointsTetrahedraIBelongToList.get(tetrahedronPointId).listIterator();
+        Vector<Integer> mObjectConnectTetrahedron = m_objectConnectTetrahedra.get(layer3NeighborId);
+        for (int j = 0; j < mObjectConnectTetrahedron.size(); j++) {
+          int tetrahedronPointId = mObjectConnectTetrahedron.get(j);
+          ListIterator<Integer> tetrahedraList = mObjectPointsTetrahedraIBelongToList.get(tetrahedronPointId).listIterator();
           while (tetrahedraList.hasNext()) {
             int neighborId = tetrahedraList.next();
             if (!neighbors.contains(neighborId)) {
@@ -473,16 +516,29 @@ public class DiscontinuityGeometryHandler3D {
           neighbors.remove((Integer)i);
         }
       }
-      m_objectTetrahedraNeighbors4.add(neighbors);
+      mObjectTetrahedraNeighbors4.add(neighbors);
     }
     /////////////////////////////////////////////////////////////////////////////////// 13/01/2018
     /*CHECK HOW THE OBJECT POINTS ARE ENRICHED*/
     Boolean[] objectPointIsSignEnriched = new Boolean[numberOfObjectPoints];
     Boolean[] objectPointIsBranchEnriched = new Boolean[numberOfObjectPoints];
     Boolean[] objectPointIsBlendBranchEnriched = new Boolean[numberOfObjectPoints];
-    m_branchEnrichedObjectPoints = new Vector<Integer>();
-    m_signEnrichedObjectPoints = new Vector<Integer>();
-    m_blendBranchEnrichedObjectPoints = new Vector<Integer>();
+    if (m_branchEnrichedObjectPoints == null) {
+      m_branchEnrichedObjectPoints = new Vector<Integer>();
+    } else {
+      m_branchEnrichedObjectPoints.clear();
+    }
+    if (m_signEnrichedObjectPoints == null) {
+      m_signEnrichedObjectPoints = new Vector<Integer>();
+    } else {
+      m_signEnrichedObjectPoints.clear();
+    }
+    if (m_blendBranchEnrichedObjectPoints == null) {
+      m_blendBranchEnrichedObjectPoints = new Vector<Integer>();
+    } else {
+      m_blendBranchEnrichedObjectPoints.clear();
+    }
+     
     for (int objectTetrahedronId = 0; objectTetrahedronId < numberOfObjectTetrahedra; objectTetrahedronId++) {
       for (int pointId = 0; pointId < 4; pointId++) {
         objectPointIsSignEnriched[objectConnectTetrahedra[objectTetrahedronId][pointId]] = false;
@@ -502,16 +558,16 @@ public class DiscontinuityGeometryHandler3D {
         /* Applies up to 4 new layers of branch enrichment to objectPointIsBranchEnriched */
         ListIterator<Integer> neighbors = null;
         switch (this.numAddBranchEnrLayers) {
-        case 1: neighbors = m_objectTetrahedraNeighbors1.get(objectTetrahedronId).listIterator();
-        break;
-        case 2: neighbors = m_objectTetrahedraNeighbors2.get(objectTetrahedronId).listIterator();
-        break;
-        case 3: neighbors = m_objectTetrahedraNeighbors3.get(objectTetrahedronId).listIterator();
-        break;
-        case 4: neighbors = m_objectTetrahedraNeighbors4.get(objectTetrahedronId).listIterator();
-        break;
-        default: 
+          case 1: neighbors = mObjectTetrahedraNeighbors1.get(objectTetrahedronId).listIterator();
           break;
+          case 2: neighbors = mObjectTetrahedraNeighbors2.get(objectTetrahedronId).listIterator();
+          break;
+          case 3: neighbors = mObjectTetrahedraNeighbors3.get(objectTetrahedronId).listIterator();
+          break;
+          case 4: neighbors = mObjectTetrahedraNeighbors4.get(objectTetrahedronId).listIterator();
+          break;
+          default: 
+            break;
         }
         if (neighbors != null) {
           while (neighbors.hasNext()) {
@@ -543,7 +599,7 @@ public class DiscontinuityGeometryHandler3D {
     ListIterator<Integer> branchEnrichedPoints = allBranchEnrichedObjectPoints.listIterator();
     while (branchEnrichedPoints.hasNext()) {
       int branchEnrichedPointId = branchEnrichedPoints.next();
-      ListIterator<Integer> tetrahedronsIBelongTo = m_objectPointsTetrahedraIBelongToList.get(branchEnrichedPointId).listIterator();
+      ListIterator<Integer> tetrahedronsIBelongTo = mObjectPointsTetrahedraIBelongToList.get(branchEnrichedPointId).listIterator();
       while (tetrahedronsIBelongTo.hasNext()) {
         int branchEnrichedTetrahedronId = tetrahedronsIBelongTo.next();
         Vector<Integer> branchEnrichedTetrahedronPoints = m_objectConnectTetrahedra.get(branchEnrichedTetrahedronId);
@@ -566,7 +622,11 @@ public class DiscontinuityGeometryHandler3D {
     m_numberOfBlendBranchEnrichedNodes = 4 * m_blendBranchEnrichedObjectPoints.size();
 
     /* GET THE CONNECT WITH THE ENRICHED NODES*/
-    m_objectConnectTetrahedraWithEnrichedNodes = new Vector<Vector<Integer>>();
+    if (m_objectConnectTetrahedraWithEnrichedNodes == null) {
+      m_objectConnectTetrahedraWithEnrichedNodes = new Vector<Vector<Integer>>();
+    } else {
+      m_objectConnectTetrahedraWithEnrichedNodes.clear();
+    }
     for (int objectTetrahedronId = 0; objectTetrahedronId < numberOfObjectTetrahedra; objectTetrahedronId++) {
       Vector<Integer> currentConnect = new Vector<Integer>();
       for (int nodeId = 0; nodeId < numberOfNodesTetrahedron; nodeId++) {
@@ -599,13 +659,41 @@ public class DiscontinuityGeometryHandler3D {
     Vector<Integer> objectTetrahedronIdOfCutSegmentIdsThatIntersectWithObject = new Vector<Integer>();
 
     // put the vertexes of the object tetrahedra into the intersection points, such that we can use them for the triangulation later
-    m_intersectionPoints = new Vector<Point_3>();
-    m_intersectionPointInObjectTetrahedronId = new Vector<Integer>();
-    m_intersectionPointInObjectTriangleId = new Vector<Integer>();
-    m_intersectionPointInObjectSegmentId = new Vector<Integer>();
-    m_intersectionPointInCutTriangleId = new Vector<Integer>();
-    m_intersectionPointInCutSegmentId = new Vector<Integer>();
-    m_intersectionPointAbove = new Vector<Integer>(); 
+    if (m_intersectionPoints == null) {
+      m_intersectionPoints = new Vector<Point_3>();
+    } else {
+      m_intersectionPoints.clear();
+    }
+    if (m_intersectionPointInObjectTetrahedronId == null) {
+      m_intersectionPointInObjectTetrahedronId = new Vector<Integer>();
+    } else {
+      m_intersectionPointInObjectTetrahedronId.clear();
+    }
+    if (m_intersectionPointInObjectTriangleId == null) {
+      m_intersectionPointInObjectTriangleId = new Vector<Integer>();
+    } else {
+      m_intersectionPointInObjectTriangleId.clear();
+    }
+    if (m_intersectionPointInObjectSegmentId == null) {
+      m_intersectionPointInObjectSegmentId = new Vector<Integer>();
+    } else {
+      m_intersectionPointInObjectSegmentId.clear();
+    }
+    if (m_intersectionPointInCutTriangleId == null) {
+      m_intersectionPointInCutTriangleId = new Vector<Integer>();
+    } else {
+      m_intersectionPointInCutTriangleId.clear();
+    }
+    if (m_intersectionPointInCutSegmentId == null) {
+      m_intersectionPointInCutSegmentId = new Vector<Integer>();
+    } else {
+      m_intersectionPointInCutSegmentId.clear();
+    }
+    if (m_intersectionPointAbove == null) {
+      m_intersectionPointAbove = new Vector<Integer>();
+    } else {
+      m_intersectionPointAbove.clear();
+    }
     for (int objectPointId = 0; objectPointId < numberOfObjectPoints; objectPointId++) {
       this.m_intersectionPoints.add(this.m_objectPoints.get(objectPointId));
 
@@ -755,10 +843,26 @@ public class DiscontinuityGeometryHandler3D {
 
     /*GET THE PART OF THE CUT BOUNDARY WHICH IS IN THE CURRENT TETRAHEDRON*/
 
-    m_cutBoundaryTransformationMatrices = new Vector<IMatrix>();
-    m_cutBoundary = new Vector<Segment_3>();
-    m_cutBoundaryTriangles = new Vector<Triangle_3>();
-    m_cutBoundaryInObjectTetrahedronId = new Vector<Integer>();
+    if (m_cutBoundaryTransformationMatrices == null) {
+      m_cutBoundaryTransformationMatrices = new Vector<IMatrix>();
+    } else {
+      m_cutBoundaryTransformationMatrices.clear();
+    }
+    if (m_cutBoundary == null) {
+      m_cutBoundary = new Vector<Segment_3>();
+    } else {
+      m_cutBoundary.clear();
+    }
+    if (m_cutBoundaryTriangles == null) {
+      m_cutBoundaryTriangles = new Vector<Triangle_3>();
+    } else {
+      m_cutBoundaryTriangles.clear();
+    }
+    if (m_cutBoundaryInObjectTetrahedronId == null) {
+      m_cutBoundaryInObjectTetrahedronId = new Vector<Integer>();
+    } else {
+      m_cutBoundaryInObjectTetrahedronId.clear();
+    }
     ListIterator<Integer> iterObjectTetrahedraIds = this.m_objectTetrahedraIdsThatIntersectWithCut.listIterator();
     int internalId = 0;
     while (iterObjectTetrahedraIds.hasNext()) {
@@ -800,10 +904,26 @@ public class DiscontinuityGeometryHandler3D {
 
     /* TRIANGULATION OF THE PARTS OF THE CUT THAT LIE IN EACH ELEMENT SEPARATELY
      * Inner triangulation - the triangles that lie in the cut - NEARLY DONE, has to be added to the element above and below */
-    m_triangulationOfCutObjectTetrahedronFacesConnectTriangle = new Vector<Vector<Integer>>();
-    m_TriangleOfTriangulationAbove = new Vector<Integer>();
-    m_TriangleOfTriangulationInObjectTriangleId = new Vector<Integer>();
-    m_TriangleOfTriangulationInObjectTetrahedronId = new Vector<Integer>();
+    if (m_triangulationOfCutObjectTetrahedronFacesConnectTriangle == null) {
+      m_triangulationOfCutObjectTetrahedronFacesConnectTriangle = new Vector<Vector<Integer>>();
+    } else {
+      m_triangulationOfCutObjectTetrahedronFacesConnectTriangle.clear();
+    }
+    if (m_TriangleOfTriangulationAbove == null) {
+      m_TriangleOfTriangulationAbove = new Vector<Integer>();
+    } else {
+      m_TriangleOfTriangulationAbove.clear();
+    }
+    if (m_TriangleOfTriangulationInObjectTriangleId == null) {
+      m_TriangleOfTriangulationInObjectTriangleId = new Vector<Integer>();
+    } else {
+      m_TriangleOfTriangulationInObjectTriangleId.clear();
+    }
+    if (m_TriangleOfTriangulationInObjectTetrahedronId == null) {
+      m_TriangleOfTriangulationInObjectTetrahedronId = new Vector<Integer>();
+    } else {
+      m_TriangleOfTriangulationInObjectTetrahedronId.clear();
+    }
     ListIterator<Integer> objectTetrahedraIdsThatIntersectWithCutIterator = this.m_objectTetrahedraIdsThatIntersectWithCut.listIterator();
     while (objectTetrahedraIdsThatIntersectWithCutIterator.hasNext()) {
       int objectTetrahedronId = objectTetrahedraIdsThatIntersectWithCutIterator.next();
@@ -1513,7 +1633,7 @@ public class DiscontinuityGeometryHandler3D {
     this.m_objectPoints = objectPoints;
   }
 
-  private void getTetConnectFromVtkCellArray(vtkCellArray myArray, int numberOfCellNodes, int[][] objectConnectTetrahedra, int numberOfCells, int numberOfObjectNodes) {
+  private static void getTetConnectFromVtkCellArray(vtkCellArray myArray, int numberOfCellNodes, int[][] objectConnectTetrahedra, int numberOfCells, int numberOfObjectNodes) {
     vtkIdList currentElement = new vtkIdList(); 
     numberOfObjectNodes = 0;
     for (int elementId = 0; elementId < (numberOfCells * (numberOfCellNodes + 1)); elementId += (numberOfCellNodes + 1)) {
@@ -1528,7 +1648,12 @@ public class DiscontinuityGeometryHandler3D {
   }
 
   private void getPointsFromVtkCellArray(int numberOfPoints, vtkPoints myPoints, double factor, double [][] pointsDouble) {
-    m_objectPoints = new Vector<Point_3>();
+    if (m_objectPoints == null) {
+      m_objectPoints = new Vector<Point_3>();
+    } else {
+      m_objectPoints.clear();
+    }
+    Point_3 pointT = null;
     double[] currentPointDouble = new double [3];
     for (int nodeId = 0; nodeId < numberOfPoints; nodeId++) {
       myPoints.GetPoint(nodeId, currentPointDouble);
@@ -1536,13 +1661,13 @@ public class DiscontinuityGeometryHandler3D {
         currentPointDouble[i] = currentPointDouble[i] * factor; // this helps to visualize the points later as 3D glyphs in paraview
         pointsDouble[nodeId][i] = currentPointDouble[i];
       }
-      Point_t = new Point_3();
-      Point_t.set_coordinates(currentPointDouble[0], currentPointDouble[1], currentPointDouble[2]);
-      m_objectPoints.add(Point_t);
+      pointT = new Point_3();
+      pointT.set_coordinates(currentPointDouble[0], currentPointDouble[1], currentPointDouble[2]);
+      m_objectPoints.add(pointT);
     }
   }
   
-  private void getPointsFromVtkCellArray(int numberOfPoints, vtkPoints myPoints, double factor, double[][] cutGridPoints, Vector<Point_3> cutPoints) {
+  private static void getPointsFromVtkCellArray(int numberOfPoints, vtkPoints myPoints, double factor, double[][] cutGridPoints, Vector<Point_3> cutPoints) {
     double[] currentPointDouble = new double[3];
     for (int nodeId = 0; nodeId < numberOfPoints; nodeId++) {
       myPoints.GetPoint(nodeId, currentPointDouble);
@@ -1555,7 +1680,7 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
-  private void getConnectTriangleOfConnectTet(int numberOfCells, int[][] connectTetrahedra, int[][] nodesOnTetrahedronFaces, int[][] objectConnectTriangle) {
+  private static void getConnectTriangleOfConnectTet(int numberOfCells, int[][] connectTetrahedra, int[][] nodesOnTetrahedronFaces, int[][] objectConnectTriangle) {
     for (int elementId = 0; elementId < numberOfCells; elementId++) {
       for (int faceId = 0; faceId < 4; faceId++) {
         for (int pointId = 0; pointId < 3; pointId++) {
@@ -1565,7 +1690,7 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
-  private void getConnectSegmentOfConnectTet(int numberOfCells, int[][] connectTetrahedra, int[][] nodesOnTetrahedronEdges, int[][] objectConnectSegment) {
+  private static void getConnectSegmentOfConnectTet(int numberOfCells, int[][] connectTetrahedra, int[][] nodesOnTetrahedronEdges, int[][] objectConnectSegment) {
     int numberOfEdgeNodes = 2;
     int numberOfEdges = 6;
     for (int elementId = 0; elementId < numberOfCells; elementId++) {
@@ -1577,7 +1702,7 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
-  private void getTrianglesFromConnectTriangleAndPointsDouble(int numberOfCells, int[][] ConnectTriangle, double[][] pointsDouble, Vector<Triangle_3> objectTriangles) {
+  private static void getTrianglesFromConnectTriangleAndPointsDouble(int numberOfCells, int[][] ConnectTriangle, double[][] pointsDouble, Vector<Triangle_3> objectTriangles) {
     double [][] currentPointsDouble = new double[3][3];
     for (int cellId = 0; cellId < numberOfCells; cellId++) {
       for (int j = 0; j < 3; j++) {
@@ -1596,7 +1721,7 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
-  private void getSegmentsFromConnectSegmentAndPointsDouble(int numberOfCells, int[][] ConnectSegment, double[][] pointsDouble, Vector<Segment_3> objectSegments) {
+  private static void getSegmentsFromConnectSegmentAndPointsDouble(int numberOfCells, int[][] ConnectSegment, double[][] pointsDouble, Vector<Segment_3> objectSegments) {
     double[][] currentPointsDouble = new double[3][2];
     for (int cellId = 0; cellId < numberOfCells; cellId++) {
       for (int j = 0; j < 2; j++) {
@@ -1611,7 +1736,7 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
-  private int getTriangleConnectFromVtkCellArray(vtkCellArray myArray, int numberOfCellNodes, int[][] cutConnectTriangle, int numberOfCells, int numberOfCutPoints) {
+  private static int getTriangleConnectFromVtkCellArray(vtkCellArray myArray, int numberOfCellNodes, int[][] cutConnectTriangle, int numberOfCells, int numberOfCutPoints) {
     vtkIdList currentElement = new vtkIdList();  
     for (int elementId = 0; elementId < numberOfCells * (numberOfCellNodes + 1); elementId += (numberOfCellNodes + 1)) {
       myArray.GetCell(elementId, currentElement);
@@ -1625,7 +1750,7 @@ public class DiscontinuityGeometryHandler3D {
     return numberOfCutPoints;
   }
 
-  private void getConnectSegmentOfConnectTriangle(int numberOfCells, int[][] ConnectTriangle, int[][] cutConnectSegment) {
+  private static void getConnectSegmentOfConnectTriangle(int numberOfCells, int[][] ConnectTriangle, int[][] cutConnectSegment) {
     int numberOfEdgeNodes = 2;
     int numberOfEdges = 3;
     int[][] nodesOnTriangleEdges = new int[3][2];
@@ -1644,7 +1769,7 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
-  private void isPointAbove(Vector<Point_3> points, AABB_tree_Triangle_3_soup cutAaBbTree, Vector<Triangle_3> cutTriangles, 
+  private static void isPointAbove(Vector<Point_3> points, AABB_tree_Triangle_3_soup cutAaBbTree, Vector<Triangle_3> cutTriangles, 
       int[] pointsAbove, Vector<Integer> pointIdsAbove) {
     ListIterator<Point_3> pointsIterator = points.listIterator();
     int objectPointId = 0;
@@ -1674,15 +1799,18 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
-  private void calculateNormalOfTriangle(Triangle_3 triangle, Vector_3 normalOfTriangle) {
-    Vector_3 vectorPoint0ToPoint1 = new Vector_3(triangle.vertex(0), triangle.vertex(1));
+  private static void calculateNormalOfTriangle(Triangle_3 triangle, Vector_3 normalOfTriangle) {
+    /*Vector_3 vectorPoint0ToPoint1 = new Vector_3(triangle.vertex(0), triangle.vertex(1));
     Vector_3 vectorPoint1ToPoint2 = new Vector_3(triangle.vertex(1), triangle.vertex(2));
 
     Vector_3 aux = CGAL_Kernel.cross_product(vectorPoint0ToPoint1, vectorPoint1ToPoint2);
+    normalOfTriangle.set_coordinates(aux.x(), aux.y(), aux.z());*/
+
+    Vector_3 aux = CGAL_Kernel.cross_product(new Vector_3(triangle.vertex(0), triangle.vertex(1)), new Vector_3(triangle.vertex(1), triangle.vertex(2)));
     normalOfTriangle.set_coordinates(aux.x(), aux.y(), aux.z());
   }
 
-  private void getInformationAboutPartialAndCompleteCut(Vector<Segment_3> segments, AABB_tree_Triangle_3_soup cutAaBbTree, int[][] edgesOnTetrahedronFaces,
+  private static void getInformationAboutPartialAndCompleteCut(Vector<Segment_3> segments, AABB_tree_Triangle_3_soup cutAaBbTree, int[][] edgesOnTetrahedronFaces,
       int[][] objectSegmentIsSplit, Vector<Integer> objectSplitSegmentIds, int[][] objectTriangleIsSeparated, int[][] objectTrianglePartiallySeparated,
       Vector<Integer> objectTriangleIdsThatIntersectWithCut,
       int[] objectTetrahedronIsSeparated, int[] objectTetrahedronPartiallySeparated,
@@ -1776,24 +1904,28 @@ public class DiscontinuityGeometryHandler3D {
     return id;
   }
 
-  private int getTetrahedronThatSurroundsPoint(Vector<Triangle_3> objectTriangles, Point_3 point) {
+  private static int getTetrahedronThatSurroundsPoint(Vector<Triangle_3> objectTriangles, Point_3 point) {
+    int helper;
     Triangle_3 objectCurrentTriangle;
-
+    Vector_3 normalOfCurrentFace;
+    Point_3 pointVertex;
+    Vector_3 connectionVectorCutCurrentPointAndObjectCurrentTriangleVertex;
+    double test;
+    
     int pointIsInObjectTetrahedronId = -1;
-
     int numberOfObjectTriangles = objectTriangles.size();
     int numberOfObjectTetrahedra = numberOfObjectTriangles / 4;
     for (int objectTetrahedronId = 0; objectTetrahedronId < numberOfObjectTetrahedra; objectTetrahedronId++) {
-      int helper = 0;
+      helper = 0;
       for (int faceId = 0; faceId < 4; faceId++) {
         objectCurrentTriangle = objectTriangles.get(objectTetrahedronId * 4 + faceId);
-        Vector_3 normalOfCurrentFace = new Vector_3();
+        normalOfCurrentFace = new Vector_3();
         calculateNormalOfTriangle(objectCurrentTriangle, normalOfCurrentFace);
 
-        Point_3 pointVertex = objectTriangles.get(objectTetrahedronId * 4 + faceId).vertex(0);
-        Vector_3 connectionVectorCutCurrentPointAndObjectCurrentTriangleVertex = point.minus(pointVertex);
+        pointVertex = objectTriangles.get(objectTetrahedronId * 4 + faceId).vertex(0);
+        connectionVectorCutCurrentPointAndObjectCurrentTriangleVertex = point.minus(pointVertex);
 
-        double test = normalOfCurrentFace.times(connectionVectorCutCurrentPointAndObjectCurrentTriangleVertex);
+        test = normalOfCurrentFace.times(connectionVectorCutCurrentPointAndObjectCurrentTriangleVertex);
         if (test <= 0) {
           helper += 1;
         }
@@ -2040,7 +2172,7 @@ public class DiscontinuityGeometryHandler3D {
     return (result);
   }
 
-  private void deleteMultipleInts(Vector<Integer> ids) {
+  private static void deleteMultipleInts(Vector<Integer> ids) {
     Collections.sort(ids);
 
     Vector<Integer> temporaryIds = new Vector<Integer>();
@@ -2059,7 +2191,7 @@ public class DiscontinuityGeometryHandler3D {
     ids.addAll(temporaryIds);
   }
 
-  private void getTransformationMatrixForOneElementOfCutboundary(int[] cutBoundarySegmentNodeIdsOfCutBoundaryTriangle, 
+  private static void getTransformationMatrixForOneElementOfCutboundary(int[] cutBoundarySegmentNodeIdsOfCutBoundaryTriangle, 
       Triangle_3 cutBoundaryTriangle, IMatrix transformationMatrix) {
     // compare to the matlab code of Christoph Paulus, in which the coordinate system is mostly called a,b,c
     Vector_3 b = new Vector_3();
@@ -2098,7 +2230,7 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
-  private void getVectorIdsOf6IntEntriesIn6Vectors(int Entry0, int Entry1, int Entry2, int Entry3, int Entry4, int Entry5,
+  private static void getVectorIdsOf6IntEntriesIn6Vectors(int Entry0, int Entry1, int Entry2, int Entry3, int Entry4, int Entry5,
       Vector<Integer> Vector0, Vector<Integer> Vector1, Vector<Integer> Vector2, Vector<Integer> Vector3, Vector<Integer> Vector4, 
       Vector<Integer> Vector5, Vector<Integer> ids) {
     int maxId = Vector0.size();
@@ -2124,7 +2256,7 @@ public class DiscontinuityGeometryHandler3D {
     return (doubleL < doubleR);
   }
 
-  private void secureThatTriangleNormalOfConnectTriangleTypeGoesInSameDirectionLikeTheNormalOfTriangle(Triangle_3 triangle1, 
+  private static void secureThatTriangleNormalOfConnectTriangleTypeGoesInSameDirectionLikeTheNormalOfTriangle(Triangle_3 triangle1, 
       Vector<Point_3> points, Vector<Integer> currentConnectTriangle) {
     Vector_3 normalOfTriangle1 = new Vector_3();
     calculateNormalOfTriangle(triangle1, normalOfTriangle1);
@@ -2146,7 +2278,7 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
-  private void outputFromVtkContainersToVtkFile(vtkPoints pointContainerTopoDebug, vtkCellArray cellContainerTopoDebug, int numberOfCellNodes, String filenameTopoDebug) {
+  private static void outputFromVtkContainersToVtkFile(vtkPoints pointContainerTopoDebug, vtkCellArray cellContainerTopoDebug, int numberOfCellNodes, String filenameTopoDebug) {
     vtkUnstructuredGrid myGridTopoDebug = new vtkUnstructuredGrid();
     myGridTopoDebug.SetPoints(pointContainerTopoDebug);
     if (numberOfCellNodes == 3) {
@@ -2167,7 +2299,7 @@ public class DiscontinuityGeometryHandler3D {
     writerTopoDebug.Delete();
   }
 
-  private void outputFromTrianglesToVtkFile(Vector<Triangle_3> triangles, String filename) {
+  private static void outputFromTrianglesToVtkFile(Vector<Triangle_3> triangles, String filename) {
     int numberOfCellNodes = 3;
     int numberOfCells = triangles.size();
     Vector<Point_3> points = new Vector<Point_3>();
@@ -2180,7 +2312,7 @@ public class DiscontinuityGeometryHandler3D {
     outputFromVtkContainersToVtkFile(pointContainerVtk, triangleContainerVtk, numberOfCellNodes, filename);
   }
 
-  private void trianglesToPoints(Vector<Triangle_3> triangles, Vector<Point_3> points) {
+  private static void trianglesToPoints(Vector<Triangle_3> triangles, Vector<Point_3> points) {
     ListIterator<Triangle_3> triangleIterator = triangles.listIterator();
     while (triangleIterator.hasNext()) {
       Triangle_3 currentTriangle = triangleIterator.next();
@@ -2191,7 +2323,7 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
-  private void pointsToVtkPointContainer(Vector<Point_3> points, vtkPoints pointContainerVtk) {
+  private static void pointsToVtkPointContainer(Vector<Point_3> points, vtkPoints pointContainerVtk) {
     ListIterator<Point_3> pointIterator = points.listIterator();
     while (pointIterator.hasNext()) {
       Point_3 currentPoint = pointIterator.next();
@@ -2204,7 +2336,7 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
-  private void cellsToVtkCellContainer(int numberOfCells, int numberOfCellNodes, vtkCellArray cellContainerVtk) {
+  private static void cellsToVtkCellContainer(int numberOfCells, int numberOfCellNodes, vtkCellArray cellContainerVtk) {
     vtkIdList currentCell = new vtkIdList();
     currentCell.SetNumberOfIds(numberOfCellNodes);
     for (int cellId = 0; cellId < numberOfCells; cellId++) {
@@ -2216,7 +2348,7 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
-  private void outputFromSegmentsToVtkFile(Vector<Segment_3> segments, String filename) {
+  private static void outputFromSegmentsToVtkFile(Vector<Segment_3> segments, String filename) {
     int numberOfCellNodes = 2;
     int numberOfCells = segments.size();
     Vector<Point_3> points = new Vector<Point_3>();
@@ -2229,7 +2361,7 @@ public class DiscontinuityGeometryHandler3D {
     outputFromVtkContainersToVtkFile(pointContainerVtk, lineContainerVtk, numberOfCellNodes, filename);
   }
 
-  private void segmentsToPoints(Vector<Segment_3> segments, Vector<Point_3> points) {
+  private static void segmentsToPoints(Vector<Segment_3> segments, Vector<Point_3> points) {
     ListIterator<Segment_3> segmentIterator = segments.listIterator();
     while (segmentIterator.hasNext()) {
       Segment_3 currentSegment = segmentIterator.next();
@@ -2240,7 +2372,7 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
-  private void outputFromPointsToVtkFile(Vector<Point_3> points, String filenameTopoDebug) {
+  private static void outputFromPointsToVtkFile(Vector<Point_3> points, String filenameTopoDebug) {
     vtkPoints pointContainerVtk = new vtkPoints();
     pointsToVtkPointContainer(points, pointContainerVtk);
 
@@ -2258,7 +2390,7 @@ public class DiscontinuityGeometryHandler3D {
     writerTopoDebug.Delete();
   }
 
-  private void writeSubTetrahedronsToVtkFile(Vector<Point_3> pointsX, String filename) {
+  private static void writeSubTetrahedronsToVtkFile(Vector<Point_3> pointsX, String filename) {
     vtkPoints points = new vtkPoints();
     points.SetNumberOfPoints(5);
     points.InsertPoint(0, 1.0, 0.0, 0.0);
@@ -2432,7 +2564,7 @@ public class DiscontinuityGeometryHandler3D {
   }
 
   // in order to check the convergence, this function need to be called
-  public void pointsInObjectTetrahedronNumber(String refGridFilename, Vector<Integer> pointsReferenceSolutionInObjectTetrahedronId, 
+  private void pointsInObjectTetrahedronNumber(String refGridFilename, Vector<Integer> pointsReferenceSolutionInObjectTetrahedronId, 
       Vector<Integer> pointsReferenceSolutionAbove, Vector<Double> pointsReferenceSolutionR, 
       Vector<Double> pointsReferenceSolutionPhi) {
 
@@ -2516,6 +2648,8 @@ public class DiscontinuityGeometryHandler3D {
   }
 
   /**
+   * Returns the m_cutBoundary tool for geometric computations of the
+   * Surface Discontinuity.
    * @return the m_cutBoundary
    */
   public Vector<Segment_3> getM_cutBoundary() {
@@ -2523,6 +2657,8 @@ public class DiscontinuityGeometryHandler3D {
   }
 
   /**
+   * Returns the m_cutBoundaryTransformationMatrices tool for geometric computations of the
+   * Surface Discontinuity.
    * @return the m_cutBoundaryTransformationMatrices
    */
   public Vector<IMatrix> getM_cutBoundaryTransformationMatrices() {
@@ -2583,7 +2719,7 @@ public class DiscontinuityGeometryHandler3D {
       this.surface3d.addVertex(vertex); 
     }
     
-    for(int i = 0; i < numberOfCutTriangles; i++) {
+    for (int i = 0; i < numberOfCutTriangles; i++) {
       Facet facet = new Facet();
       facet.setLabel(i);
       Vertex a = this.surface3d.getMyVertices().get(cutConnectTriangle[i][0]);
@@ -2592,18 +2728,18 @@ public class DiscontinuityGeometryHandler3D {
       facet.addVertex(a);
       facet.addVertex(b);
       facet.addVertex(c);
-      FacetEdge edge_ab = new FacetEdge();
-      edge_ab.addVertex(a);
-      edge_ab.addVertex(b);
-      FacetEdge edge_bc = new FacetEdge();
-      edge_bc.addVertex(b);
-      edge_bc.addVertex(c);
-      FacetEdge edge_ca = new FacetEdge();
-      edge_ca.addVertex(c);
-      edge_ca.addVertex(a);
-      facet.addEdge(edge_ab);
-      facet.addEdge(edge_bc);
-      facet.addEdge(edge_ca);
+      FacetEdge edgeAb = new FacetEdge();
+      edgeAb.addVertex(a);
+      edgeAb.addVertex(b);
+      FacetEdge edgeBc = new FacetEdge();
+      edgeBc.addVertex(b);
+      edgeBc.addVertex(c);
+      FacetEdge edgeCa = new FacetEdge();
+      edgeCa.addVertex(c);
+      edgeCa.addVertex(a);
+      facet.addEdge(edgeAb);
+      facet.addEdge(edgeBc);
+      facet.addEdge(edgeCa);
       facet.computeNormalVector();
       this.surface3d.addFacet(facet); 
       if (!a.getFacetsIbelongTo().contains(facet)) {
@@ -2637,6 +2773,8 @@ public class DiscontinuityGeometryHandler3D {
   }
 
   /**
+   * Returns the m_objectTriangles tool for geometric computations of the
+   * Surface Discontinuity.
    * @return the m_objectTriangles
    */
   public Vector<Triangle_3> getM_objectTriangles() {

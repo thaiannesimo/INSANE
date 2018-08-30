@@ -28,31 +28,6 @@ package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
 import static jeigen.Shortcuts.eye;
 
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Map;
-import java.util.Set;
-import java.util.Vector;
-
-import org.apache.commons.math3.analysis.UnivariateFunction;
-import org.apache.commons.math3.analysis.differentiation.DerivativeStructure;
-import org.apache.commons.math3.analysis.differentiation.UnivariateDifferentiableFunction;
-import org.apache.commons.math3.analysis.solvers.BrentSolver;
-import org.apache.commons.math3.exception.DimensionMismatchException;
-
 import CGAL.Advancing_front_surface_reconstruction.CGAL_Advancing_front_surface_reconstruction;
 import CGAL.Kernel.CGAL_Kernel;
 import CGAL.Kernel.Line_3;
@@ -65,6 +40,7 @@ import CGAL.Polyhedron_3.Polyhedron_3;
 import CGAL.Polyhedron_3.Polyhedron_3_Facet_handle;
 import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_around_facet_circulator;
 import CGAL.Polyhedron_3.Polyhedron_3_Vertex_handle;
+
 import br.ufmg.dees.insane.geometry.surface3d.Facet;
 import br.ufmg.dees.insane.geometry.surface3d.FacetEdge;
 import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
@@ -99,12 +75,39 @@ import br.ufmg.dees.insane.util.movingleastsquaresmethod.CubicSplineWeightingFun
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.MovingLeastSquaresApproximation;
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.PolynomialsBasisFunction1D;
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.WeightingFunction;
-import br.ufmg.dees.insane.util.plotmodel.XYSeriesApplication;
+import br.ufmg.dees.insane.util.plotmodel.XySeriesApplication;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Map;
+import java.util.Set;
+import java.util.Vector;
+
 import jeigen.DenseMatrix;
+
+import org.apache.commons.math3.analysis.UnivariateFunction;
+import org.apache.commons.math3.analysis.differentiation.DerivativeStructure;
+import org.apache.commons.math3.analysis.differentiation.UnivariateDifferentiableFunction;
+import org.apache.commons.math3.analysis.solvers.BrentSolver;
+import org.apache.commons.math3.exception.DimensionMismatchException;
+
 import vtk.vtkActor;
 import vtk.vtkAppendPolyData;
 import vtk.vtkArrowSource;
@@ -128,8 +131,7 @@ import vtk.vtkUnstructuredGridWriter;
  * A class that allows a surface discontinuity formed by triangles to cut a solid 3D mesh.
  * @author Kelson Wolff
  * @since April, 2017
- * @see http://journals.ub.uni-heidelberg.de/index.php/emcl-pp/article/view/17635
- * @see http://nbn-resolving.de/urn:nbn:de:bsz:16-emclpp-176351
+ * @see "http://journals.ub.uni-heidelberg.de/index.php/emcl-pp/article/view/17635"
  * @see Insane GitLab GFEM_3D branch
  */
 public class SurfaceDiscontinuityByGfem {
@@ -4057,7 +4059,7 @@ public class SurfaceDiscontinuityByGfem {
       completeFilename.append(vtx.getLabel());
       completeFilename.append(".png");
       
-      XYSeriesApplication demo = new XYSeriesApplication("DCM Plot");
+      XySeriesApplication demo = new XySeriesApplication("DCM Plot");
       demo.saveChartAsPNG(completeFilename.toString(), "Vertex-" + vtx.getLabel(), "DCM data", dataPoints);
   }
   
