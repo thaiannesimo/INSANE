@@ -97,11 +97,12 @@ public class DiscontinuousEnrichment extends EnrichmentType {
       if (this.newDiscontinuityLEFM.getElemDiscontinuity().contains(element)) {
         if (element.getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT) != null) {
           firstPoint = (IPoint3d) element.getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
-        } else if (element
-            .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL) != null) {
-          firstPoint = (IPoint3d) element
-              .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL);
-        }
+        } 
+//          else if (element
+//            .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL) != null) {
+//          firstPoint = (IPoint3d) element
+//              .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL);
+//        }
 
         // if there is ELM_SECOND_POINT, get and use this point. If not, use an extension of the
         // ELM_SECOND_POINT_INTERNAL that connects
@@ -109,11 +110,12 @@ public class DiscontinuousEnrichment extends EnrichmentType {
         if (element.getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT) != null) {
           secondPoint = (IPoint3d) element
               .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
-        } else if (element
-            .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL) != null) {
-          secondPoint = (IPoint3d) element
-              .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL);
-        }
+        } 
+//          else if (element
+//            .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL) != null) {
+//          secondPoint = (IPoint3d) element
+//              .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL);
+//        }
 
         analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
       } else {
@@ -123,21 +125,23 @@ public class DiscontinuousEnrichment extends EnrichmentType {
                 .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT) != null) {
               firstPoint = (IPoint3d) this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
                   .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
-            } else if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
-                .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL) != null) {
-              firstPoint = (IPoint3d) this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
-                  .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL);
-            }
+            } 
+//            else if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
+//                .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL) != null) {
+//              firstPoint = (IPoint3d) this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
+//                  .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL);
+//            }
 
             if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
                 .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT) != null) {
               secondPoint = (IPoint3d) this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
                   .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
-            } else if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
-                .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL) != null) {
-              secondPoint = (IPoint3d) this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
-                  .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL);
-            }
+            } 
+//            else if (this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
+//                .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL) != null) {
+//              secondPoint = (IPoint3d) this.newDiscontinuityLEFM.getElemDiscontinuity().get(i)
+//                  .getElementValues(elemLabel + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL);
+//            }
             break;
           }
         }
