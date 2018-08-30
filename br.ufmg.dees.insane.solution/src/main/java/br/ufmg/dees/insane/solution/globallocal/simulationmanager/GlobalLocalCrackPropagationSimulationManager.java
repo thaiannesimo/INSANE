@@ -7,6 +7,7 @@ import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetu
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.notifications.OutputEvent;
 
 import java.util.ArrayList;
 
@@ -87,6 +88,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       if (stepNumber == 0) {
 
         this.solveGlobalProblem();
+        sendMessage();
 
       }
 
@@ -137,9 +139,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
         // Solves the local problem:
         this.solveLocalProblem();
+        sendMessage();
 
         // Solves the enriched global problem:
         this.solveEnrichedGlobalProblem();
+        sendMessage();
 
         // After solving the last cycle, adds the new crack points:
         if (this.getGlobalLocalCycles() > 1 && (cycleNumber + 1) == this.getGlobalLocalCycles()) {
@@ -171,7 +175,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     for (IPoint3d fPoint : this.listOfFirstPoints) {
       System.out.println("\n" + fPoint.getY());
     }
-    
+
     System.out.println("\nX - LastPoints");
     for (IPoint3d fPoint : this.listOfLastPoints) {
       System.out.println("\n" + fPoint.getX());
@@ -206,7 +210,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     try {
 
       globalSolution.execute();
-      // globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("\nDisplacements: \n" + displacements);
@@ -241,7 +245,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     try {
 
       localSolution.execute();
-      // localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
+      localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = localAssembler.getXu();
       System.out.println("\nDisplacements: \n" + displacements);
@@ -278,7 +282,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     try {
 
       globalSolution.execute();
-      // globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("\nDisplacements: \n" + displacements);
@@ -357,6 +361,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // Adds all the cracks to the local model:
     ((LocalSetuperGfem) localSetuper).addListOfCracks(listOfCracks);
+    
+    //ArrayList<NewLefmCrackGrowthByGfem> used for the output file:
+    ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0)).setDiscontinuitiesNewLefmCrack(listOfCracks);
   }
 
   /**
@@ -429,11 +436,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   @Override
   public void setUpGlobalProblem() {
     globalSetuper.setUpGlobalProblem();
+    manageGlobalListening();
   }
 
   @Override
   public void setUpLocalProblem() {
     localSetuper.setUpLocalProblem();
+    manageLocalListening();
   }
 
   @Override
