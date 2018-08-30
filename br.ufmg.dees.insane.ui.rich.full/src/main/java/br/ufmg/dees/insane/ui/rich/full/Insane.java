@@ -229,7 +229,6 @@ public class Insane {
     // setting system properties
     System.setProperty("sun.java2d.noddraw", "true");
     System.setProperty("sun.java2d.ddforcevram", "false");
-    System.setProperty("jogamp.gluegen.UseTempJarCache", "false");
 
     new Insane(currentLocale);
   }
