@@ -89,7 +89,8 @@ public class GFemParametric extends SolidMech {
 	/** {@inheritDoc} */
 	@SuppressWarnings("unchecked")
 	public IMatrix getC(Element e) throws Exception {
-		ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
+		
+	  ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		while (le.hasNext()) {
@@ -102,6 +103,8 @@ public class GFemParametric extends SolidMech {
       gns = aux.getDegenerations().listIterator();
     
       cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
+      
+ //     System.out.println("GfemParametric e " + e.getLabel());
       
 		//	if(aux instanceof GFemElement){
 			

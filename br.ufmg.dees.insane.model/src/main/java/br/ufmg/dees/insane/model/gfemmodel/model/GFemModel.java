@@ -118,6 +118,7 @@ public class GFemModel extends FemModel {
 			Element elem = j.next();
 			elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
 			elem.init();
+			//System.out.println("elem: " + elem.getLabel());
 		}
 		
 	}

@@ -534,7 +534,7 @@ public class HpCloudModel extends MfreeModel {
     for (int i=0; i<this.getMfreeNodesList().size();i++){
       
       MfreeNode mfnode = this.getMfreeNodesList().get(i);
-      //    System.out.println("HpCloudModel: mfnode Label " + mfnode.getLabel() + " ******************************");
+
       ArrayList<ParametricElement> nodesElemList = this.getElementsSharingNode(mfnode);
     
       HashMap<String, Object> cloud = new  HashMap<String, Object>();
@@ -618,6 +618,7 @@ public class HpCloudModel extends MfreeModel {
       mfreeNodeCloudAux.add(mfreeNodeCloud.get(is)); 
     }
         
+
     if(mfnode.getLabel().equals("253")){
       mfreeNodeCloudAux = new ArrayList<MfreeNode>();
       mfreeNodeCloudAux.add(this.getMfreeNode("243"));
@@ -630,6 +631,38 @@ public class HpCloudModel extends MfreeModel {
       mfreeNodeCloudAux.add(this.getMfreeNode("244"));
       mfreeNodeCloudAux.add(this.getMfreeNode("243"));
     }
+
+//    if(mfnode.getLabel().equals("186")){
+//      mfreeNodeCloudAux = new ArrayList<MfreeNode>();
+//      mfreeNodeCloudAux.add(this.getMfreeNode("218"));
+//      mfreeNodeCloudAux.add(this.getMfreeNode("219"));
+//      mfreeNodeCloudAux.add(this.getMfreeNode("185"));
+//      mfreeNodeCloudAux.add(this.getMfreeNode("250"));
+//      mfreeNodeCloudAux.add(this.getMfreeNode("249"));
+//      mfreeNodeCloudAux.add(this.getMfreeNode("248"));
+//      mfreeNodeCloudAux.add(this.getMfreeNode("187"));
+//      mfreeNodeCloudAux.add(this.getMfreeNode("217"));
+//      mfreeNodeCloudAux.add(this.getMfreeNode("218"));
+//    }
+    
+    
+if(mfnode.getLabel().equals("253")){
+  mfreeNodeCloudAux = new ArrayList<MfreeNode>();
+  mfreeNodeCloudAux.add(this.getMfreeNode("243"));
+  mfreeNodeCloudAux.add(this.getMfreeNode("242"));
+  mfreeNodeCloudAux.add(this.getMfreeNode("254"));
+  mfreeNodeCloudAux.add(this.getMfreeNode("226"));
+  mfreeNodeCloudAux.add(this.getMfreeNode("227"));
+  mfreeNodeCloudAux.add(this.getMfreeNode("228"));
+  mfreeNodeCloudAux.add(this.getMfreeNode("252"));
+  mfreeNodeCloudAux.add(this.getMfreeNode("244"));
+  mfreeNodeCloudAux.add(this.getMfreeNode("243"));
+}
+    
+    //HpCloudModel: mfnode Label 253 ******************************
+    //[244 243 242 254 226 227 228 252 244 ]
+        
+
     mfnode.setNodeValues(Node.CLOUD, mfreeNodeCloudAux);
     
     double maxDist = 0.0;
@@ -641,15 +674,17 @@ public class HpCloudModel extends MfreeModel {
     }
     
     
+
     System.out.println(mfnode.getLabel() + " " + maxDist);
+
   
-//    //Print Cloud to debug 
-//    System.out.print("[");
-//    for (int is = 0; is < mfreeNodeCloudAux.size(); is++) {
-//      System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
-//    }
-//    System.out.println("]");
-//   // end debug    
+    //Print Cloud to debug 
+    System.out.print("[");
+    for (int is = 0; is < mfreeNodeCloudAux.size(); is++) {
+      System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
+    }
+    System.out.println("]");
+   // end debug    
     }
     
    

@@ -213,7 +213,16 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           // variables and add to a vector
 
           ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) degList.get(i).getMeshFreeValues().get("SUPPORT_DOMAIN");
-          IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
+          
+          int size = 0;
+          
+          for (int j = 0; j < sd.size(); j++) {
+            size = size + sd.get(j).getNodeValues("STATE_VARIABLE").getSize();
+            
+          }
+          
+          
+          IVector nodesDisplacements = new IVector(size);
           
 
           int count = 0;
@@ -284,7 +293,16 @@ public class GlobalLocalEnrichment extends EnrichmentType {
             // variables and add to a vector
 
             ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) n.getSupportDomain();
-            IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
+            
+            int size = 0;
+            
+            for (int j = 0; j < sd.size(); j++) {
+              size = size + sd.get(j).getNodeValues("STATE_VARIABLE").getSize();
+              
+            }
+            
+            
+            IVector nodesDisplacements = new IVector(size);
             
 
             int count = 0;
@@ -500,7 +518,16 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           // variables and add to a vector
 
           ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) degList.get(i).getMeshFreeValues().get("SUPPORT_DOMAIN");
-          IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
+           
+          int size = 0;
+          
+          for (int j = 0; j < sd.size(); j++) {
+            size = size + sd.get(j).getNodeValues("STATE_VARIABLE").getSize();
+            
+          }
+          
+          
+          IVector nodesDisplacements = new IVector(size);
 
           int count = 0;
           for (int j = 0; j < sd.size(); j++) {
@@ -611,7 +638,17 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           // variables and add to a vector
 
           ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) n.getSupportDomain();
-          IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
+        
+          
+          int size = 0;
+          
+          for (int j = 0; j < sd.size(); j++) {
+            size = size + sd.get(j).getNodeValues("STATE_VARIABLE").getSize();
+            
+          }
+          
+          
+          IVector nodesDisplacements = new IVector(size);
           
 
           int count = 0;
@@ -829,7 +866,16 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           // variables and add to a vector
 
           ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) degList.get(i).getMeshFreeValues().get("SUPPORT_DOMAIN");
-          IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
+          
+          int size = 0;
+          
+          for (int j = 0; j < sd.size(); j++) {
+            size = size + sd.get(j).getNodeValues("STATE_VARIABLE").getSize();
+            
+          }
+          
+          
+          IVector nodesDisplacements = new IVector(size);
 
           int count = 0;
           for (int j = 0; j < sd.size(); j++) {
@@ -933,7 +979,16 @@ public class GlobalLocalEnrichment extends EnrichmentType {
           // variables and add to a vector
 
           ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) n.getSupportDomain();
-          IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
+          
+          int size = 0;
+          
+          for (int j = 0; j < sd.size(); j++) {
+            size = size + sd.get(j).getNodeValues("STATE_VARIABLE").getSize();
+            
+          }
+          
+          
+          IVector nodesDisplacements = new IVector(size);
           
 
           int count = 0;
