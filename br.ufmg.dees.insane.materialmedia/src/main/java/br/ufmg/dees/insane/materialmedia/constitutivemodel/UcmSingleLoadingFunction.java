@@ -140,6 +140,27 @@ public class UcmSingleLoadingFunction extends UnifiedConstitutiveModel implement
     Tensor tangentOperator = new Tensor(secantOperator.ijkladdijkl(deltaL));
     return tangentOperator;
   }
+  
+  public Tensor mountCtTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor secantOperator = this.getFilter().getSecantTensor(am, mat, cv);
+    Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
+    Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
+    double hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);
+    Tensor delta = new Tensor(damageGrad.ijveckl(loadingGrad));
+    Tensor tangentOperator;
+    if (this.getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
+      if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) == 0.0) {
+        tangentOperator = new Tensor(secantOperator);
+      } else {
+        Tensor aux = delta.scale2(hardSoft);
+        Tensor aux1 = secantOperator.add2(aux);
+        tangentOperator = new Tensor(aux1);
+      }
+    } else {
+      tangentOperator = new Tensor(secantOperator.add2(delta.scale2(hardSoft)));
+    }
+    return tangentOperator;
+  }
 
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {

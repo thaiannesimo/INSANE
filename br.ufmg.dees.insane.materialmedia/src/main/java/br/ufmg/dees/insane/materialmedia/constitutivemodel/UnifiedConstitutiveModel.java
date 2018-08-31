@@ -161,6 +161,10 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
   public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
+  
+  public Tensor mountCtTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
 
   @Override
   public Tensor mountCtTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
