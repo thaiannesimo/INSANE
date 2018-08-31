@@ -66,26 +66,37 @@ public class BemCsdaDoubleCantileverBeam extends BemModelInstance {
   private static double dNu = 0.18;
 
   private static double ft = 3.0;
-  private static double gf = 0.3;
+  private static double gf = 0.003;
 
-  private static double l1 = 40.0;
-  private static double l2 = 20.0;
-  private static double h = 0.7;
+  private static double l1 = 400.0;
+  private static double l2 = 200.0;
+  private static double h = 7.0;
   private static double l3 = (l2/2)-h;
-  private static double a = 12.0;
+  private static double l = (2*h)/2;
+  private static double s = h-(l/2);
+  private static double a = 120.0;
   private static double w = 1.0;
-  private static double t = 100.0;
-
-  private static int neL01 = 10;
-  private static int neL02 = 5;
-  private static int neL03 = 5;
-  private static int neA = 3;
+  private static double t = 1000.0;
+  
+  private static int neL01 = 20;
+  private static int neL02 = 10;
+  private static int neL03 = 20;
+  private static int neA = 80;
   private static int neW= 1;
   private static int neH= 1;
+  private static int neS = 4;
+
+  //private static int neL01 = 2;
+  //private static int neL02 = 2;
+  //private static int neL03 = 2;
+  //private static int neA = 2;
+  //private static int neW= 2;
+ // private static int neH= 1;
+  //private static int neS = 2;
 
   private static double p = 1000.0;
 
-  private static Double[] dispCtrlParameters = new Double[] { 5., 2., +0.2 };
+  private static Double[] dispCtrlParameters = new Double[] { 6., 2., +0.2 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -103,99 +114,126 @@ public class BemCsdaDoubleCantileverBeam extends BemModelInstance {
         new IPoint3d(0.0, 0.0));
     cornersGeometryI.add(c01);
     
-    GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FF, 
-        new IPoint3d(l1, 0.0)); 
+    GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_TT, 
+        new IPoint3d(w, 0.0)); 
     cornersGeometryI.add(c02);
 
-    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FF, 
-        new IPoint3d(l1, l2)); 
+    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_TT, 
+        new IPoint3d(l1, 0.0)); 
     cornersGeometryI.add(c03);
 
     GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_FF, 
-        new IPoint3d(w, l2)); 
+        new IPoint3d(l1, l2)); 
     cornersGeometryI.add(c04);
 
     GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, 
-        new IPoint3d(0.0, l2)); 
+        new IPoint3d(w, l2)); 
     cornersGeometryI.add(c05);
 
     GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, 
-        new IPoint3d(0.0, l3+(2*h))); 
+        new IPoint3d(0.0, l2)); 
     cornersGeometryI.add(c06);
     
     GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, 
-        new IPoint3d(a, l3+(2*h))); 
+        new IPoint3d(0.0, l3+(2*h))); 
     cornersGeometryI.add(c07);
     
     GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_FF, 
-        new IPoint3d(a, l3)); 
+        new IPoint3d(a-s, l3 + (2*h))); 
     cornersGeometryI.add(c08);
 
-    GeometryCorner c09 = new GeometryCorner("c09", new IPoint3d(a+(2*h),l3)); 
+    GeometryCorner c09 = new GeometryCorner("c09", Mesh.BPV_FF, 
+        new IPoint3d(a, l3+s+l)); 
     cornersGeometryI.add(c09);
     
-    GeometryCorner c10 = new GeometryCorner("c10", new IPoint3d(a+(2*h),l3+(2*h))); 
+    GeometryCorner c10 = new GeometryCorner("c10", Mesh.BPV_FF, 
+        new IPoint3d(a, l3+s)); 
     cornersGeometryI.add(c10);
-
+    
     GeometryCorner c11 = new GeometryCorner("c11", Mesh.BPV_FF, 
-        new IPoint3d(0.0, l3)); 
+        new IPoint3d(a-s, l3)); 
     cornersGeometryI.add(c11);
+    
+    GeometryCorner c12 = new GeometryCorner("c12", Mesh.BPV_FF, 
+        new IPoint3d(0.0, l3)); 
+    cornersGeometryI.add(c12);
+    
+    
+    
+    GeometryCorner c13 = new GeometryCorner("c13", new IPoint3d(a+l, l3+s)); 
+    cornersGeometryI.add(c13);
+    
+    GeometryCorner c14 = new GeometryCorner("c14", new IPoint3d(a+l, l3+s+l)); 
+    cornersGeometryI.add(c14);
 
     // Instantiating geometry edges:
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-    GeometryEdge edgeC01C02 = new GeometryLine("edgeC01C02", Mesh.BPV_FF, c01, c02, neL01, 
+    GeometryEdge edgeC01C02 = new GeometryLine("edgeC01C02", Mesh.BPV_TT, c01, c02, neW, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC01C02);
     
-    GeometryEdge edgeC02C03 = new GeometryLine("edgeC02C03", Mesh.BPV_FF, c02, c03, neL02, 
+    GeometryEdge edgeC02C03 = new GeometryLine("edgeC02C03", Mesh.BPV_TT, c02, c03, neL01, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC02C03);
     
-    GeometryEdge edgeC03C04 = new GeometryLine("edgeC03C04", Mesh.BPV_FF, c03, c04, neL01, 
+    GeometryEdge edgeC03C04 = new GeometryLine("edgeC03C04", Mesh.BPV_FF, c03, c04, neL02, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC03C04);
     
-    GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_FF, c04, c05, neW, 
+    GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_TT, c04, c05, neL01, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC04C05);
     
-    GeometryEdge edgeC05C06 = new GeometryLine("edgeC05C06", Mesh.BPV_FF, c05, c06, neL03, 
+    GeometryEdge edgeC05C06 = new GeometryLine("edgeC05C06", Mesh.BPV_TT, c05, c06, neW, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC05C06);
     
-    GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, neA, 
+    GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, neL03, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC06C07);
     
-    GeometryEdge edgeC07C08 = new GeometryLine("edgeC07C08", Mesh.BPV_FF, c07, c08, neH, 
+    GeometryEdge edgeC07C08 = new GeometryLine("edgeC07C08", Mesh.BPV_FF, c07, c08, neA, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC07C08);
     
-    GeometryEdge edgeC08C09 = new GeometryLine("edgeC08C09", c08, c09, neH, Shapes.LINEAR); 
+    GeometryEdge edgeC08C09 = new GeometryLine("edgeC08C09", Mesh.BPV_FF, c08, c09, neS, 
+        Shapes.LINEAR); 
     edgesGeometryI.add(edgeC08C09);
     
-    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", c09, c10, neH, Shapes.LINEAR); 
+    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", Mesh.BPV_FF, c09, c10, 1, 
+        Shapes.LINEAR); 
     edgesGeometryI.add(edgeC09C10);
     
-    GeometryEdge edgeC10C07 = new GeometryLine("edgeC10C07", c10, c07, neH, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC10C07);
-
-    GeometryEdge edgeC08C11 = new GeometryLine("edgeC08C11", Mesh.BPV_FF, c08, c11, neA, 
+    GeometryEdge edgeC10C11 = new GeometryLine("edgeC10C11", Mesh.BPV_FF, c10, c11, neS, 
         Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC08C11);
+    edgesGeometryI.add(edgeC10C11);
     
-    GeometryEdge edgeC11C01 = new GeometryLine("edgeC11C01", Mesh.BPV_FF, c11, c01, neL03, 
+    GeometryEdge edgeC11C12 = new GeometryLine("edgeC11C12", Mesh.BPV_FF, c11, c12, neA, 
         Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC11C01);
+    edgesGeometryI.add(edgeC11C12);
+    
+    GeometryEdge edgeC12C01 = new GeometryLine("edgeC12C01", Mesh.BPV_FF, c12, c01, neL03, 
+        Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC12C01);
+    
+    
+    GeometryEdge edgeC10C13 = new GeometryLine("edgeC10C13", c10, c13, 1, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC10C13);
+    
+    GeometryEdge edgeC13C14 = new GeometryLine("edgeC13C14", c13, c14, 1, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC13C14);
+    
+    GeometryEdge edgeC14C09 = new GeometryLine("edgeC14C09", c14, c09, 1, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC14C09);
 
     // Instantiating geometry surfaces:
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
     GeometrySurface surfA = new GeometrySurface("sA", 
-        edgeC07C08, edgeC08C09, edgeC09C10, edgeC10C07, +1, +1, +1, +1); 
+        edgeC14C09, edgeC09C10, edgeC10C13, edgeC13C14, +1, +1, +1, +1); 
     surfacesGeometryI.add(surfA);
 
     // Instantiating geometry to mesh:
@@ -212,7 +250,22 @@ public class BemCsdaDoubleCantileverBeam extends BemModelInstance {
     BemModel model = mesh.get(0).getModel();
     
     BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, 
-        new IPoint3d(0.0, 0.0), Mesh.BPV_TT);
+       new IPoint3d(0.0, 0.0), Mesh.BPV_TT);
+    
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, 
+        new IPoint3d(w, 0.0), Mesh.BPV_TT);
+    
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, 
+        new IPoint3d(l1, 0.0), Mesh.BPV_TT);
+    
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, 
+        new IPoint3d(l1, l2), Mesh.BPV_TT);
+    
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, 
+        new IPoint3d(w, l2), Mesh.BPV_TT);
+    
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, 
+        new IPoint3d(0.0, l2), Mesh.BPV_TT);
 
   }
 
@@ -221,10 +274,18 @@ public class BemCsdaDoubleCantileverBeam extends BemModelInstance {
 
     BemModel model = mesh.get(0).getModel();
 
-    double q1 = (1.0) * (p / (w * t));
-    double[] dload1 = new double[] {0.0, +1.0 * q1};
-    BemLoadings.applyConstantLoad(dload1, Geometry.getGeometryEdge("edgeC04C05", 
-        mesh.get(0).getEdgesGeometry()), model);
+   // double q1 = (1.0) * (p / (w * t));
+   // double[] dload1 = new double[] {0.0, +1.0 * q1};
+//
+  //  BemLoadings.applyConstantLoad(dload1, Geometry.getGeometryEdge("edgeC05C06", 
+     //   mesh.get(0).getEdgesGeometry()), model);
+    
+    //BemLoadings.applyConstantLoad(dload1, Geometry.getGeometryEdge("edgeC04C05", 
+     //   mesh.get(0).getEdgesGeometry()), model);
+    
+    double[] dDisp1 = new double[] { 0.0, 0.05 };
+    BemLoadings.applyConstantDisp(dDisp1, Geometry.getGeometryEdge("edgeC05C06", mesh.get(0).getEdgesGeometry()), model);
+    BemLoadings.applyConstantDisp(dDisp1, Geometry.getGeometryEdge("edgeC04C05", mesh.get(0).getEdgesGeometry()), model);
 
   }
 
@@ -235,8 +296,8 @@ public class BemCsdaDoubleCantileverBeam extends BemModelInstance {
 
     double x1 = a - tol;
     double x2 = a + tol;
-    double y1 = l3 - tol;
-    double y2 = l3 + (2*h) + tol;
+    double y1 = l3 + s - tol;
+    double y2 = l3 + s +l + tol;
 
 
     for (int i = 0; i < model.getElementsList().size(); i++) {

@@ -763,7 +763,12 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     IVector normal = new IVector(am.getDominion());
     normal.setElement(0, n1);
     normal.setElement(1, n2);
-
+    
+    //-----------------------------------------------------
+    //normal.setElement(0, 0.0); // modified variable
+    //normal.setElement(1, 1.0); // modified variable
+    ///-----------------------------------------------------
+    
     normal.scale(1.0 / normal.norm());
 
     this.setDiscontinuityNormalVector(normal);
