@@ -29,6 +29,15 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.persistence.HedsPersistence;
+import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
+
+import com.github.grlapo.gmshtoinsane.GmshToInsane;
+
+import java.io.File;
 
 import javax.swing.JFileChooser;
 
@@ -44,22 +53,29 @@ public class ImportGmshMeshFileCommand implements Command {
   private InsaneInterface owner;
   private JFileChooser fileChooser = new JFileChooser();
   private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "msh" }, "Gmsh mesh file");
-  private boolean validFile;
+  private HalfEdgeDataStructure heds;
+  private InsaneInternalInterface parent;
   
   public ImportGmshMeshFileCommand(InsaneInterface parent) {
     this.owner = parent;
     fileChooser.setFileFilter(filter);
   }
 
-  public ImportGmshMeshFileCommand(InsaneInterface parent, String path, String modelName) {
-    this.owner = parent;
-    this.fileChooser.setFileFilter(filter);
-  }
-
 
   @Override
   public void execute() {
-    System.out.println("PROVA");
+    fileChooser.showOpenDialog(owner);
+    File meshFile = GmshToInsane.convertGmshMesh(fileChooser.getSelectedFile());
+    
+    HedsPersistence hedsP = new HedsPersistence();
+    heds = hedsP.fillInsaneFromFile(meshFile);
+
+    this.parent = new InternalInterfacePlaneMesh();
+    this.owner.addInternalFrame(parent);
+    (((IView) parent.getView()).getController()).setModel(heds);
+    (((IView) parent.getView()).getController()).fit();
+    ((IView) parent.getView()).getDrawingArea().recompose();
+    ((IView) parent.getView()).getDrawingArea().display();
 
   }
 
