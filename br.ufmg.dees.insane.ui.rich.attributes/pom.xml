@@ -68,6 +68,11 @@
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
+      <artifactId>ui.rich.mesh</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
       <artifactId>util</artifactId>
       <version>${project.version}</version>
     </dependency>
@@ -76,6 +81,14 @@
     <dependency>
       <groupId>org.jogamp</groupId>
       <artifactId>jogamp-fat</artifactId>
+    </dependency>
+    
+    <dependency>
+      <groupId>com.github.grlapo.gmshtoinsane</groupId>
+      <artifactId>GmshToInsane</artifactId>
+      <version>0.0.1-SNAPSHOT</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/src/main/resources/GmshToInsane.jar</systemPath>
     </dependency>
 
   </dependencies>
