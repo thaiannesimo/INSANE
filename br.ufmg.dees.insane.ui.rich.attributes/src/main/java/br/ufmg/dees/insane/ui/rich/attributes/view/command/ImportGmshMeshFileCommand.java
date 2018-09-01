@@ -72,6 +72,8 @@ public class ImportGmshMeshFileCommand implements Command {
 
     this.parent = new InternalInterfacePlaneMesh();
     this.owner.addInternalFrame(parent);
+    this.parent.setPath(meshFile.getParent());
+    this.parent.setModelName(meshFile.getName().replaceFirst(".imesh", ""));
     (((IView) parent.getView()).getController()).setModel(heds);
     (((IView) parent.getView()).getController()).fit();
     ((IView) parent.getView()).getDrawingArea().recompose();
