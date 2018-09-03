@@ -49,7 +49,6 @@ import javax.swing.JFileChooser;
  *
  */
 public class ImportGmshMeshFileCommand implements Command {
-  
   private InsaneInterface owner;
   private JFileChooser fileChooser = new JFileChooser();
   private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "msh" }, "Gmsh mesh file");
