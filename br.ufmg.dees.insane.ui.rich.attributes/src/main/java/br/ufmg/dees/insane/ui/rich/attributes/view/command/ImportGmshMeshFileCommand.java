@@ -42,8 +42,8 @@ import java.io.File;
 import javax.swing.JFileChooser;
 
 /**
- * This class import a Gmsh mesh file. It creates a .imesh file and opens it in the 
- * Insane attributes windows.
+ * This class imports a Gmsh mesh file. It creates a .imesh file and opens it in the 
+ * Insane "mesh" windows.
  * @author Lapo Gori
  * @since august 2018
  *
@@ -59,7 +59,6 @@ public class ImportGmshMeshFileCommand implements Command {
     this.owner = parent;
     fileChooser.setFileFilter(filter);
   }
-
 
   @Override
   public void execute() {
