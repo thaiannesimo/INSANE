@@ -26,6 +26,12 @@ public class XySeriesApplication extends ApplicationFrame {
     // TODO Auto-generated constructor stub
   }
   
+  /**
+   * Loads provided data points into this XySeriesApplication class and creates a chart.
+   * @param title the title of the XySeriesApplication
+   * @param dataSerieTitle the title of the data series
+   * @param dataPoints the provided data points
+   */
   public void loadData(String title, String dataSerieTitle, List<IPoint3d> dataPoints) {
     final XYSeries series = new XYSeries(dataSerieTitle);
     ListIterator<IPoint3d> dataIterator = dataPoints.listIterator();
@@ -34,15 +40,15 @@ public class XySeriesApplication extends ApplicationFrame {
       series.add(dataPoint.getX(), dataPoint.getY());
     }
     final XYSeriesCollection data = new XYSeriesCollection(series);
-    final JFreeChart chart = ChartFactory.createScatterPlot( //ChartFactory.createXYLineChart(
-    "DISPLACEMENT CORRELATION METHOD",
-    "POSITION RELATIVE TO CRACK TIP VERTEX", 
-    "K_I PARAMETERS", 
-    data,
-    PlotOrientation.VERTICAL,
-    true,
-    true,
-    false
+    final JFreeChart chart = ChartFactory.createScatterPlot(//ChartFactory.createXYLineChart(
+        "DISPLACEMENT CORRELATION METHOD",
+        "POSITION RELATIVE TO CRACK TIP VERTEX", 
+        "K_I PARAMETERS", 
+        data,
+        PlotOrientation.VERTICAL,
+        true,
+        true,
+        false
     );
 
     final ChartPanel chartPanel = new ChartPanel(chart);
@@ -50,7 +56,14 @@ public class XySeriesApplication extends ApplicationFrame {
     setContentPane(chartPanel);
   }
   
-  public void saveChartAsPNG(String fileName, String title, String dataSerieTitle, List<IPoint3d> dataPoints) {
+  /**
+   * Plots the provided data points into an image (png) file.
+   * @param fileName the png file name 
+   * @param title the title of the chart
+   * @param dataSerieTitle the data series title
+   * @param dataPoints the provided data points
+   */
+  public void saveChartAsPng(String fileName, String title, String dataSerieTitle, List<IPoint3d> dataPoints) {
     final XYSeries series = new XYSeries(dataSerieTitle);
     ListIterator<IPoint3d> dataIterator = dataPoints.listIterator();
     while (dataIterator.hasNext()) {
@@ -58,15 +71,15 @@ public class XySeriesApplication extends ApplicationFrame {
       series.add(dataPoint.getX(), dataPoint.getY());
     }
     final XYSeriesCollection data = new XYSeriesCollection(series);
-    final JFreeChart chart = ChartFactory.createScatterPlot( //ChartFactory.createXYLineChart(
-    title,
-    "POSITION RELATIVE TO CRACK TIP VERTEX", 
-    "K_I PARAMETERS", 
-    data,
-    PlotOrientation.VERTICAL,
-    true,
-    true,
-    false
+    final JFreeChart chart = ChartFactory.createScatterPlot(//ChartFactory.createXYLineChart(
+        title,
+        "POSITION RELATIVE TO CRACK TIP VERTEX", 
+        "K_I PARAMETERS", 
+        data,
+        PlotOrientation.VERTICAL,
+        true,
+        true,
+        false
     );
     
     File file = new File(fileName);
@@ -78,6 +91,12 @@ public class XySeriesApplication extends ApplicationFrame {
     }
   }
 
+  /**
+   * The main method for the class XySeriesApplication. This class plots a chart into an image (png) chart
+   * @param args the provided arguments
+   * @param dataPoints the provided data points
+   * @param fileName the provided file name
+   */
   public static void main(final String[] args, List<IPoint3d> dataPoints, String fileName) {
 
     final XySeriesApplication demo = new XySeriesApplication("DCM Series Test");

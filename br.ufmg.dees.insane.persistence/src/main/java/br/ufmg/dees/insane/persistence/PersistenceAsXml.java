@@ -53,8 +53,6 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Voronoi;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.geometry.surface3d.Facet;
-import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelLeukartSimo;
@@ -215,8 +213,6 @@ import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.CrackData;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityGeometryHandler3D;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -356,8 +352,6 @@ import br.ufmg.dees.insane.util.weightfunction.RFunction;
 import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
-import br.ufmg.dees.insane.util.xfem.NodeDisplacement;
-import br.ufmg.dees.insane.util.xfem.NodeDof;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
 import java.io.File;
@@ -377,9 +371,6 @@ import java.util.Observable;
 import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
-import java.util.Vector;
-
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
@@ -395,11 +386,7 @@ import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
 
-import vtk.vtkCellArray;
-import vtk.vtkIdList;
-import vtk.vtkPoints;
-import vtk.vtkUnstructuredGrid;
-import vtk.vtkUnstructuredGridWriter;
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to handle xml files. The
@@ -438,21 +425,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private String subPath = null;
 
   /** creating the axiom factory. */
-  private static OMFactory fac;
+  protected static OMFactory fac;
 
   /** creating a namespace. */
-  private static OMNamespace omNs;
+  protected static OMNamespace omNs;
 
   /** Creating root element "Insane". */
-  private static OMElement root;
+  protected static OMElement root;
 
   /** Creating root element "Model". */
-  private static OMElement elmModel;
+  protected static OMElement elmModel;
 
   /** The OMElement (root xml element=insane) which will be serialized. */
-  private static OMElement docOutput;
+  protected static OMElement docOutput;
 
-  private static HashMap<String, HalfEdgeDataStructure> crossSectionData;
+  protected static HashMap<String, HalfEdgeDataStructure> crossSectionData;
 
   /**
    * Variable used to determine whether the data to be written in the XML document relate to the input data.
@@ -550,7 +537,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof GFemModel) {
       fillDiscontinuityByGfemListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
-      fillSurfaceDiscontinuityByGfemListFromFile(fileName);
     }
   }
 
@@ -7412,131 +7398,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
   }
-
-  /**
-   * This method fill the surface discontinuity by GFEM list.
-   * 
-   * @param fileName the with data.
-   * @throws Exception The exception.
-   */
-  @SuppressWarnings("unchecked")
-  public void fillSurfaceDiscontinuityByGfemListFromFile(String fileName) throws Exception {
-    try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
-      String text;
-
-      // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-      OMElement xmlElement;
-
-      // Read "<DiscontinuityList ...>"
-      OMElement discontinuityListElement = modelElement.getFirstChildWithName(new QName(ns, "DiscontinuityList"));
-      if (!(discontinuityListElement == null)) {
-        Iterator<OMElement> discontinuityListIter = discontinuityListElement.getChildElements();
-        while (discontinuityListIter.hasNext()) {
-          OMElement discontinuityNode = discontinuityListIter.next();
-          if (!(discontinuityNode == null) && (discontinuityNode.getLocalName().trim().equals("Discontinuity"))) {
-            if (discontinuityNode.getAttributeValue(new QName(null, "class")).trim().equals("SurfaceDiscontinuityByGfem")) {
-              DiscontinuityType = discontinuityNode.getAttributeValue(new QName(null, "class")).trim();
-              String label = "";
-              String solid = "";
-              String surface = "";
-              int[] crackTipVertices = null;
-              int numIntPoints = 100;
-              int numAddBranchEnrLayers = 0;
-              boolean discardBranchEnrichedElementsOnDCMComputations = false;
-              boolean treatBlendingElements = false;
-
-              // Read "<label ...>"
-              label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
-
-              // Read "<SolidFileName ...>"
-              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "SolidFileName"));
-              if (!(xmlElement == null)) {
-                solid = xmlElement.getText().trim();
-              } // end of Read "<SolidFileName ...>"
-              
-              // Read "<NumberOfIntegrationPoints ...>"
-              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "NumberOfIntegrationPoints"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-                numIntPoints = Integer.parseInt(stk.nextToken());
-              } // end of Read "<NumberOfIntegrationPoints ...>"
-
-              // Read "<SurfaceDiscontinuityFileName ...>"
-              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "SurfaceDiscontinuityFileName"));
-              if (!(xmlElement == null)) {
-                surface = xmlElement.getText().trim();
-              } // end of Read "<SurfaceDiscontinuityFileName ...>"
-              
-              // Read "<CrackTipVertices ...>"
-              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "CrackTipVertices"));
-              if (!(xmlElement == null)) {
-                String ctv = xmlElement.getText().trim();
-                StringTokenizer stk = new StringTokenizer(ctv, " ");
-                crackTipVertices = new int[stk.countTokens()];
-                int i = 0;
-                while (stk.hasMoreTokens()) {
-                  crackTipVertices[i] = Integer.parseInt(stk.nextToken());
-                  i++;
-                } 
-              } // end of Read "<CrackTipVertices ...>"
-              
-              // Read "<NumberOfAdditionalBranchEnrichedLayers ...>"
-              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "NumberOfAdditionalBranchEnrichedLayers"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-                numAddBranchEnrLayers = Integer.parseInt(stk.nextToken());
-              } // end of Read "<NumberOfAdditionalBranchEnrichedLayers ...>"
-              
-              // Read "<DiscardBranchEnrichedElementsOnDCMComputations ...>"
-              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "DiscardBranchEnrichedElementsOnDCMComputations"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-                discardBranchEnrichedElementsOnDCMComputations = Boolean.parseBoolean(stk.nextToken());
-              } // end of Read "<DiscardBranchEnrichedElementsOnDCMComputations ...>"
-              
-              // Read "<TreatBlendingElements ...>"
-              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "TreatBlendingElements"));
-              if (!(xmlElement == null)) {
-                text = xmlElement.getText().trim();
-                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-                treatBlendingElements = Boolean.parseBoolean(stk.nextToken());
-              } // end of Read "<TreatBlendingElements ...>"
-
-              if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
-                if (crackTipVertices == null) {
-                  ((GFemModel) model).getDiscontinuities2()
-                  .add(new SurfaceDiscontinuityByGfem(label, solid, surface, model, numIntPoints, numAddBranchEnrLayers, 
-                      discardBranchEnrichedElementsOnDCMComputations, treatBlendingElements));
-                } else {
-                  ((GFemModel) model).getDiscontinuities2()
-                  .add(new SurfaceDiscontinuityByGfem(label, solid, surface, model, numIntPoints, crackTipVertices, 
-                      numAddBranchEnrLayers, discardBranchEnrichedElementsOnDCMComputations, treatBlendingElements));
-                }
-                
-                ((GFemModel) model).setDiscontinuityType(DiscontinuityType);
-                ListIterator<Element> elms = ((GFemModel) model).getElementsList().listIterator();
-                while (elms.hasNext()) {
-                  Element elm = elms.next();
-                  ((GFemElement) elm).setDiscontinuityType(DiscontinuityType);
-                  elm.getElementValues().put("SurfaceDiscontinuityByGfem", true);
-                }
-              } 
-            }
-          }
-        }
-      }
-    } catch (Exception e) {
-      System.out.println("Error fill surface discontinuity by GFEM List!");
-      System.out.println(e.getLocalizedMessage());
-      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
-    }
-  }
   
   /**
    * This method fill the Crack Growth Direction Law to XFEM Model.
@@ -7781,18 +7642,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fillFileFromElementsOutputData();
 
     if (model instanceof GFemModel) {
-      if (((GFemModel) model).getDiscontinuities().size() != 0 || ((GFemModel) model).getDiscontinuities2().size() != 0) {
+      if (((GFemModel) model).getDiscontinuities().size() != 0) {
         fillFileFromDiscontinuitiesByGfemOutputData();
       }
       if (((GFemModel) model).isWithCrackPropagation()) {
         fillFileFromIsWithCrackPropagation();
       }
-      fillVtkFilesFromDisplacedMesh();
-      fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity();
-      fillVtkEnrichedNodesFileFromSurfaceDiscontinuity();
-      fillVtkNormalVectorsFileFromSurfaceDiscontinuity();
-      fillVtkSurfaceFrontFileFromSurfaceDiscontinuity();
-      fillVtkSurfaceFileFromSurfaceDiscontinuity();
     }
 
     fillFileFromLoadings();
@@ -10433,28 +10288,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
 
         } // End of creating elements "Discontinuity"
-      } else if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
-        // All the objects which will be serializes are referenced here
-        SurfaceDiscontinuityByGfem discontinuity;
-
-        // ***DISCONTINUITIES TREE***
-
-        // Creating element "DiscontinuityList"
-        OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", "http://www.dees.ufmg.br", null);
-        elmModel.addChild(elmDiscontinuityList);
-
-        // Creating DOM elements "Discontinuity"
-        ListIterator<SurfaceDiscontinuityByGfem> discontinuities = ((GFemModel) model).getDiscontinuities2().listIterator();
-        while (discontinuities.hasNext()) {
-          discontinuity = discontinuities.next();
-          // Creating element "Discontinuity"
-          OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", "http://www.dees.ufmg.br", null);
-          elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
-          elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
-          elmDiscontinuityList.addChild(elmDiscontinuity);
-        } // End of creating elements "Discontinuity"
       }
-
       docOutput = root;
 
     } catch (Exception e) {
@@ -10598,29 +10432,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
 
         } // End of creating elements "Discontinuity"
-      } else if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
-        // All the objects which will be serializes are referenced here
-        SurfaceDiscontinuityByGfem discontinuity;
-
-        // ***DISCONTINUITIES TREE***
-
-        // Creating element "DiscontinuityList"
-        OMElement elmDiscontinuityList = fac.createOMElement("DiscontinuityList", "http://www.dees.ufmg.br", null);
-        elmModel.addChild(elmDiscontinuityList);
-
-        // Creating DOM elements "Discontinuity"
-        ListIterator<SurfaceDiscontinuityByGfem> discontinuities = ((GFemModel) model).getDiscontinuities2().listIterator();
-        while (discontinuities.hasNext()) {
-          discontinuity = discontinuities.next();
-          // Creating element "Discontinuity"
-          OMElement elmDiscontinuity = fac.createOMElement("Discontinuity", "http://www.dees.ufmg.br", null);
-          elmDiscontinuity.addAttribute("class", "" + discontinuity.getClass().getSimpleName(), null);
-          elmDiscontinuity.addAttribute("label", "" + discontinuity.getLabel(), null);
-          elmDiscontinuityList.addChild(elmDiscontinuity);
-
-        } // End of creating elements "Discontinuity"
       }
-
       docOutput = root;
 
     } catch (Exception e) {
@@ -13562,617 +13374,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   // END OF FILLFILEFROMMODEL
-  
-  
-  /**
-   * Creates VTK files containing the displaced mesh.
-   */
-  @SuppressWarnings("unchecked")
-  public void fillVtkFilesFromDisplacedMesh() {
-    if (((GFemModel) model).getDiscontinuities2().size() != 0 
-        && ((SurfaceDiscontinuityByGfem)((GFemModel) model).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
-      ListIterator<Element> elms = ((GFemModel) model).getElementsList().listIterator();
-      while (elms.hasNext()) {
-        Element elm = elms.next();
-        double[] elmDisp = elm.getStateVariables();
-        double[] elementDisplacements = elmDisp;
-        if ((boolean) elm.getElementValues("IS_ENRICHED")) {
-          ArrayList<NodeDisplacement> elmNodeDispList = new ArrayList<NodeDisplacement>();
-          ListIterator<ElementNode> nodes = elm.getIncidence().listIterator();
-          while (nodes.hasNext()) {
-            Node node = nodes.next().getNode();
-            PointValues aux = node.getNodeValues(Node.DOF_LABELS);
-            NodeDisplacement nodeDisp = new NodeDisplacement();
-            nodeDisp.setLabel("Node " + node.getLabel() + " - Displacements");
-            nodeDisp.setPoint(node.getPoint());
-            ListIterator<String> dofLabels = aux.getStringPointValue().listIterator();
-            int dof = 0;
-            while (dofLabels.hasNext()) {
-              String dofLabel = dofLabels.next();
-              NodeDof nodeDof = new NodeDof();
-              nodeDof.setLabel(dofLabel);
-              if (dofLabel.startsWith("D")) {
-                nodeDof.setEnriched(false);
-                nodeDof.setEnrichmentType(null);
-              } else {
-                if (dofLabel.startsWith("Branch")) {
-                  nodeDof.setEnriched(true);
-                  nodeDof.setEnrichmentType("BranchEnrichment3D");
-                  nodeDof.setEnrichmentTypePurpose("Branch");
-                }
-                if (dofLabel.startsWith("Sign")) {
-                  nodeDof.setEnriched(true);
-                  nodeDof.setEnrichmentType("SignEnrichment3D");
-                  nodeDof.setEnrichmentTypePurpose("Sign");
-                }
-                if (dofLabel.startsWith("Blend")) {
-                  nodeDof.setEnriched(true);
-                  nodeDof.setEnrichmentType("BranchEnrichment3D");
-                  nodeDof.setEnrichmentTypePurpose("Blend");
-                }
-              }
-              nodeDof.setValue(node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(dof));
-              nodeDisp.addNodeDof(nodeDof);
-              dof++;
-            }
-            elmNodeDispList.add(nodeDisp);
-          }
-          
-          /*Vector<String> elementEnrichmentLabels = (Vector<String>) elm.getElementValues("ENRICHMENT_LABELS");
-          ArrayList<Double> elmDisplacementsTrimSign = new ArrayList<Double>();
-          ListIterator<String> elementEnrichmentLabelsList = elementEnrichmentLabels.listIterator();
-          int y = 0;
-          int countRemoves = 0;
-          while (elementEnrichmentLabelsList.hasNext()) {
-            String elementEnrichmentLabel = elementEnrichmentLabelsList.next();
-            if ((Integer) elm.getElementValues("mTetrahedronIsSeparated") == 0 && elementEnrichmentLabel == "Sign") {
-              ((Vector<Boolean>) elm.getElementValues("ENRICHMENT_EQUATIONS")).remove(y);
-              countRemoves++;
-            } else {
-              elmDisplacementsTrimSign.add(elmDisp[y + countRemoves]);
-              y++;
-            }
-          }*/
-          
-          // Applies standard XFEM partitioning to elmDisplacements matrix and replace displacements ordering the sign enrichment displacements first.
-          //////////////////////////////////////////////////////////////////////////////////////////////////////////
-          Vector<Boolean> elementEnrichmentEquations = (Vector<Boolean>) elm.getElementValues("ENRICHMENT_EQUATIONS");
-          int nStdCols = elm.getAnalysisModel().getNumberOfDof(elm.getIncidence().size());
-          double[] elmDisplacements = new double[elmDisp.length];//new double[elmDisplacementsTrimSign.size()];
-          ListIterator<Boolean> enrEqs = elementEnrichmentEquations.listIterator();
-          int stdCol = 0;
-          int enrCol = 0;
-          while (enrEqs.hasNext()) {
-            boolean positionOfDofIsEnriched = enrEqs.next(); 
-            int i = enrEqs.previousIndex();
-            if (!positionOfDofIsEnriched) {
-              elmDisplacements[stdCol] = elmDisp[i];//elmDisplacementsTrimSign.get(i);
-              stdCol++;
-            } else {
-              elmDisplacements[nStdCols + enrCol] = elmDisp[i];//elmDisplacementsTrimSign.get(i);
-              enrCol++;
-            }
-          }
-          
-          int sizeOfDisplacementsArray = elmDisplacements.length;//((Integer)elm.getElementValues("mNumberOfElementNodes")) * 3;
-          elementDisplacements = new double[sizeOfDisplacementsArray];
-          for (int i = 0; i < nStdCols; i++) {
-            elementDisplacements[i] = elmDisplacements[i];
-          }
-          int z = nStdCols;
-          ListIterator<NodeDisplacement> nodeDispListIterator = elmNodeDispList.listIterator();
-          while (nodeDispListIterator.hasNext()) {
-            NodeDisplacement nodeDisp = nodeDispListIterator.next();
-            ListIterator<NodeDof> nodeDofListIterator = nodeDisp.getNodeDofs().listIterator();
-            while (nodeDofListIterator.hasNext()) {
-              NodeDof nodeDof = nodeDofListIterator.next();
-              if (nodeDof.isEnriched() && nodeDof.getEnrichmentTypePurpose().equals("Sign")) {
-                elementDisplacements[z] = nodeDof.getValue();
-                z++; 
-              }
-            }
-          }
-          nodeDispListIterator = elmNodeDispList.listIterator();
-          while (nodeDispListIterator.hasNext()) {
-            NodeDisplacement nodeDisp = nodeDispListIterator.next();
-            ListIterator<NodeDof> nodeDofListIterator = nodeDisp.getNodeDofs().listIterator();
-            while (nodeDofListIterator.hasNext()) {
-              NodeDof nodeDof = nodeDofListIterator.next();
-              if (nodeDof.isEnriched() && !nodeDof.getEnrichmentTypePurpose().equals("Sign")) {
-                elementDisplacements[z] = nodeDof.getValue();
-                z++;
-              }
-            }
-          }
-          /*nodeDispListIterator = elmNodeDispList.listIterator();
-          while (nodeDispListIterator.hasNext()) {
-            NodeDisplacement nodeDisp = nodeDispListIterator.next();
-            ListIterator<NodeDof> nodeDofListIterator = nodeDisp.getNodeDofs().listIterator();
-            while (nodeDofListIterator.hasNext()) {
-              NodeDof nodeDof = nodeDofListIterator.next();
-              if (nodeDof.isEnriched() && nodeDof.getEnrichmentTypePurpose().equals("Blend")) {
-                elementDisplacements[z] = nodeDof.getValue();
-                z++;
-              }
-            }
-          }*/
-          //////////////////////////////////////////////////////////////////////////////////////////////////////////
-        }
-        
-        int numberOfPoints = (int) elementDisplacements.length / 3;//(int) elm.getElementValues("mNumberOfElementNodes");
-        Vector<IMatrix> currentDisplacements = new Vector<IMatrix>();
-        int m = 0;
-        for (int i = 0; i < numberOfPoints; i++) {
-          IMatrix currentDisp = new IMatrix(3, 1);
-          currentDisp.setElement(0, 0, elementDisplacements[m + 0]);
-          currentDisp.setElement(1, 0, elementDisplacements[m + 1]);
-          currentDisp.setElement(2, 0, elementDisplacements[m + 2]);
-          currentDisplacements.add(currentDisp);
-          m = m + 3;
-        }
-        
-        elm.setElementValues("mDisplacement", currentDisplacements);
-        Vector<Vector<Double>> sFs = ((Vector<Vector<Double>>) elm.getElementValues("mShapeFunctions"));
-        //Vector<Vector<Double>> sFs = ((Vector<Vector<Double>>) elm.getElementValues("mShapeFunctionsOriginal"));
-        int shpFcts = sFs.size();
-        for (int i = 0; i < shpFcts; i++) {
-          IMatrix initialPosition = ((Vector<IMatrix>)elm.getElementValues("mPoints")).get(i);
-          IMatrix xDisplaced = new IMatrix(initialPosition.getNumRow(), initialPosition.getNumCol());
-          xDisplaced.set(initialPosition);
-          Vector<Double> sF = sFs.get(i);
-          for (int j = 0; j < 3; j++) {
-            for (int k = 0; k < numberOfPoints/*(int) elm.getElementValues("mNumberOfElementNodes")*/; k++) {
-              xDisplaced.setElement(j, 0, xDisplaced.getElement(j, 0) + sF.get(k) * (currentDisplacements.get(k)).getElement(j, 0));
-            }
-          }
-          ((Vector<IMatrix>)elm.getElementValues("mPointsDisplaced")).set(i, xDisplaced);
-        } 
-      }
-
-      // WRITE THE ELEMENTS INTO FILES
-      //write output for displaced object
-      vtkPoints pointContainerVtk = new vtkPoints();
-      vtkCellArray triangleContainerVtk = new vtkCellArray();
-      vtkPoints pointContainerVtkuncut = new vtkPoints();
-      vtkCellArray triangleContainerVtkuncut = new vtkCellArray();
-      vtkPoints pointContainerVtkcompleteCutBelow = new vtkPoints();
-      vtkCellArray triangleContainerVtkcompleteCutBelow = new vtkCellArray();
-      vtkPoints pointContainerVtkcompleteCutAbove = new vtkPoints();
-      vtkCellArray triangleContainerVtkcompleteCutAbove = new vtkCellArray();
-      vtkPoints pointContainerVtkpartialCutBelow = new vtkPoints();
-      vtkCellArray triangleContainerVtkpartialCutBelow = new vtkCellArray();
-      vtkPoints pointContainerVtkpartialCutAbove = new vtkPoints();
-      vtkCellArray triangleContainerVtkpartialCutAbove = new vtkCellArray();
-
-
-      int numberOfAlreadyExistingPoints = 0;
-      int numberOfAlreadyExistingPointsuncut = 0;
-      int numberOfAlreadyExistingPointsccb = 0;
-      int numberOfAlreadyExistingPointscca = 0;
-      int numberOfAlreadyExistingPointspcb = 0;
-      int numberOfAlreadyExistingPointspca = 0;
-      int plotdisplaced = 1;
-      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) model).getDiscontinuities2().get(0);
-      elms = ((GFemModel) model).getElementsList().listIterator();
-      while (elms.hasNext()) {
-        GFemElement elm = (GFemElement) elms.next();
-        Vector<Integer> mTriangleAbove = (Vector<Integer>) elm.getElementValues("mTriangleAbove");
-        Vector<IMatrix> mConnectTriangle = (Vector<IMatrix>) elm.getElementValues("mConnectTriangle");
-        Vector<IMatrix> mPoints = (Vector<IMatrix>) elm.getElementValues("mPoints");
-        Vector<IMatrix> mPointsDisplaced = (Vector<IMatrix>) elm.getElementValues("mPointsDisplaced");
-        Vector<Integer> mTriangleInFaceId = (Vector<Integer>) elm.getElementValues("mTriangleInFaceId");
-        int[][] mNeighboursOfFaces = (int[][]) elm.getElementValues("mNeighboursOfFaces");
-        if ((int)elm.getElementValues("mTetrahedronIsSeparated") == 0 && (int)elm.getElementValues("mTetrahedronIsPartiallySeparated") == 0) {
-          Vector<Integer> cellIds = new Vector<Integer>();
-          surfaceDiscontinuity.getCellIdsForVtkOutput(-1, cellIds, mTriangleAbove, mConnectTriangle);
-          numberOfAlreadyExistingPointsuncut = tetrahedronToVtkContainer(plotdisplaced, cellIds, numberOfAlreadyExistingPointsuncut,
-              pointContainerVtkuncut, triangleContainerVtkuncut, mPoints, mPointsDisplaced, mTriangleInFaceId, mNeighboursOfFaces, mConnectTriangle);
-          numberOfAlreadyExistingPoints = tetrahedronToVtkContainer(plotdisplaced, cellIds, numberOfAlreadyExistingPoints, 
-              pointContainerVtk, triangleContainerVtk, mPoints, mPointsDisplaced, mTriangleInFaceId, mNeighboursOfFaces, mConnectTriangle);
-        } else if ((int)elm.getElementValues("mTetrahedronIsSeparated") == 1) {
-          Vector<Integer> cellIdsb = new Vector<Integer>();
-          surfaceDiscontinuity.getCellIdsForVtkOutput(0, cellIdsb, mTriangleAbove, mConnectTriangle);
-          numberOfAlreadyExistingPointsccb = tetrahedronToVtkContainer(plotdisplaced, cellIdsb, numberOfAlreadyExistingPointsccb,
-              pointContainerVtkcompleteCutBelow, triangleContainerVtkcompleteCutBelow, mPoints, mPointsDisplaced, mTriangleInFaceId, mNeighboursOfFaces, mConnectTriangle);
-          numberOfAlreadyExistingPoints = tetrahedronToVtkContainer(plotdisplaced, cellIdsb, numberOfAlreadyExistingPoints, 
-              pointContainerVtk, triangleContainerVtk, mPoints, mPointsDisplaced, mTriangleInFaceId, mNeighboursOfFaces, mConnectTriangle);
-          Vector<Integer> cellIdsa = new Vector<Integer>();
-          surfaceDiscontinuity.getCellIdsForVtkOutput(1, cellIdsa, mTriangleAbove, mConnectTriangle);
-          numberOfAlreadyExistingPointscca = tetrahedronToVtkContainer(plotdisplaced, cellIdsa, numberOfAlreadyExistingPointscca,
-              pointContainerVtkcompleteCutAbove, triangleContainerVtkcompleteCutAbove, mPoints, mPointsDisplaced, mTriangleInFaceId, mNeighboursOfFaces, mConnectTriangle);
-          numberOfAlreadyExistingPoints = tetrahedronToVtkContainer(plotdisplaced, cellIdsa, numberOfAlreadyExistingPoints, 
-              pointContainerVtk, triangleContainerVtk, mPoints, mPointsDisplaced, mTriangleInFaceId, mNeighboursOfFaces, mConnectTriangle);
-        } else if ((int)elm.getElementValues("mTetrahedronIsPartiallySeparated") == 1) {
-          Vector<Integer> cellIdsb = new Vector<Integer>();
-          surfaceDiscontinuity.getCellIdsForVtkOutput(0, cellIdsb, mTriangleAbove, mConnectTriangle);
-          numberOfAlreadyExistingPointspcb = tetrahedronToVtkContainer(plotdisplaced, cellIdsb, numberOfAlreadyExistingPointspcb,
-              pointContainerVtkpartialCutBelow, triangleContainerVtkpartialCutBelow, mPoints, mPointsDisplaced, mTriangleInFaceId, mNeighboursOfFaces, mConnectTriangle);
-          numberOfAlreadyExistingPoints = tetrahedronToVtkContainer(plotdisplaced, cellIdsb, numberOfAlreadyExistingPoints, 
-              pointContainerVtk, triangleContainerVtk, mPoints, mPointsDisplaced, mTriangleInFaceId, mNeighboursOfFaces, mConnectTriangle);
-          Vector<Integer> cellIdsa = new Vector<Integer>();
-          surfaceDiscontinuity.getCellIdsForVtkOutput(1, cellIdsa, mTriangleAbove, mConnectTriangle);
-          numberOfAlreadyExistingPointspca = tetrahedronToVtkContainer(plotdisplaced, cellIdsa, numberOfAlreadyExistingPointspca,
-              pointContainerVtkpartialCutAbove, triangleContainerVtkpartialCutAbove, mPoints, mPointsDisplaced, mTriangleInFaceId, mNeighboursOfFaces, mConnectTriangle);
-          numberOfAlreadyExistingPoints = tetrahedronToVtkContainer(plotdisplaced, cellIdsa, numberOfAlreadyExistingPoints, 
-              pointContainerVtk, triangleContainerVtk, mPoints, mPointsDisplaced, mTriangleInFaceId, mNeighboursOfFaces, mConnectTriangle);
-        }
-      }
-
-      // define output filename
-      StringBuilder sbBaseFileName = new StringBuilder();
-      sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("DISPLACED_MESH").append(File.separator);
-      File directory = new File(String.valueOf(sbBaseFileName));
-      if (!directory.exists()) {
-        directory.mkdir();
-      }
-
-      // all elements
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
-      StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
-      if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
-      }
-      completeFilename.append("-GXFEM_Visualization");
-      completeFilename.append(".vtk"); 
-      vtkUnstructuredGrid myGridTopoDebug = new vtkUnstructuredGrid();
-      myGridTopoDebug.SetPoints(pointContainerVtk);
-      myGridTopoDebug.SetCells(vtk.CellType.TRIANGLE.GetId(), triangleContainerVtk);
-      vtkUnstructuredGridWriter writerTopoDebug = new vtkUnstructuredGridWriter();
-      writerTopoDebug.SetInputData(myGridTopoDebug);
-      writerTopoDebug.SetFileName(completeFilename.toString());
-      writerTopoDebug.Update();
-      writerTopoDebug.Write();
-      // uncut elements
-      StringBuilder completeFilenameuncut = new StringBuilder(sbBaseFileName);
-      completeFilenameuncut.append("-GXFEM_Visualization_Uncut_Elements");
-      completeFilenameuncut.append(".vtk");
-      myGridTopoDebug.SetPoints(pointContainerVtkuncut);
-      myGridTopoDebug.SetCells(vtk.CellType.TRIANGLE.GetId(), triangleContainerVtkuncut);
-      writerTopoDebug.SetInputData(myGridTopoDebug);
-      writerTopoDebug.SetFileName(completeFilenameuncut.toString());
-      writerTopoDebug.Update();
-      writerTopoDebug.Write();
-      // completely cut elements below the cut
-      StringBuilder completeFilenameccb = new StringBuilder(sbBaseFileName);
-      completeFilenameccb.append("-GXFEM_Visualization_Completely_Cut_Below");
-      completeFilenameccb.append(".vtk");
-      myGridTopoDebug.SetPoints(pointContainerVtkcompleteCutBelow);
-      myGridTopoDebug.SetCells(vtk.CellType.TRIANGLE.GetId(), triangleContainerVtkcompleteCutBelow);
-      writerTopoDebug.SetInputData(myGridTopoDebug);
-      writerTopoDebug.SetFileName(completeFilenameccb.toString());
-      writerTopoDebug.Update();
-      writerTopoDebug.Write();
-      // completely cut elements above the cut
-      StringBuilder completeFilenamecca = new StringBuilder(sbBaseFileName);
-      completeFilenamecca.append("-GXFEM_Visualization_Completely_Cut_Above");
-      completeFilenamecca.append(".vtk");
-      myGridTopoDebug.SetPoints(pointContainerVtkcompleteCutAbove);
-      myGridTopoDebug.SetCells(vtk.CellType.TRIANGLE.GetId(), triangleContainerVtkcompleteCutAbove);
-      writerTopoDebug.SetInputData(myGridTopoDebug);
-      writerTopoDebug.SetFileName(completeFilenamecca.toString());
-      writerTopoDebug.Update();
-      writerTopoDebug.Write();
-      // partially cut elements below the cut
-      StringBuilder completeFilenamepcb = new StringBuilder(sbBaseFileName);
-      completeFilenamepcb.append("-GXFEM_Visualization_Partially_Cut_Below");
-      completeFilenamepcb.append(".vtk");
-      myGridTopoDebug.SetPoints(pointContainerVtkpartialCutBelow);
-      myGridTopoDebug.SetCells(vtk.CellType.TRIANGLE.GetId(), triangleContainerVtkpartialCutBelow);
-      writerTopoDebug.SetInputData(myGridTopoDebug);
-      writerTopoDebug.SetFileName(completeFilenamepcb.toString());
-      writerTopoDebug.Update();
-      writerTopoDebug.Write();
-      // partially cut elements above the cut
-      StringBuilder completeFilenamepca = new StringBuilder(sbBaseFileName);
-      completeFilenamepca.append("-GXFEM_Visualization_Partially_Cut_Above");
-      completeFilenamepca.append(".vtk");
-      myGridTopoDebug.SetPoints(pointContainerVtkpartialCutAbove);
-      myGridTopoDebug.SetCells(vtk.CellType.TRIANGLE.GetId(), triangleContainerVtkpartialCutAbove);
-      writerTopoDebug.SetInputData(myGridTopoDebug);
-      writerTopoDebug.SetFileName(completeFilenamepca.toString());
-      writerTopoDebug.Update();
-      writerTopoDebug.Write();
-
-      pointContainerVtkuncut.Delete();
-      triangleContainerVtkuncut.Delete();
-      myGridTopoDebug.Delete();
-      writerTopoDebug.Delete();
-    }
-  }
-  
-  public int tetrahedronToVtkContainer(int plotDisplaced, Vector<Integer> cellIds, int numberOfAlreadyExistingPoints,
-      vtkPoints pointContainerVTK, vtkCellArray cellContainerVTK, Vector<IMatrix> mPoints, Vector<IMatrix> mPointsDisplaced,
-      Vector<Integer> mTriangleInFaceId, int[][] mNeighboursOfFaces, Vector<IMatrix> mConnectTriangle) {
-    Vector<IMatrix> points = new Vector<IMatrix>();
-    if (plotDisplaced == 1) {
-      points = mPointsDisplaced;
-    } else {
-      points = mPoints;
-    }
-
-    Integer currentNumberOfPoints = 0;
-    currentNumberOfPoints = PointsToVtkPointContainer(points, pointContainerVTK, currentNumberOfPoints);
-    cellsToVtkCellContainer(cellIds, numberOfAlreadyExistingPoints, cellContainerVTK, mTriangleInFaceId, mNeighboursOfFaces, mConnectTriangle);
-
-    numberOfAlreadyExistingPoints += currentNumberOfPoints;
-    return numberOfAlreadyExistingPoints;
-  }
-  
-  public int PointsToVtkPointContainer(Vector<IMatrix> points, vtkPoints pointContainerVTK, int numberOfPoints) {
-    numberOfPoints = points.size();
-    double[] currentPointDouble = new double[3];
-
-    ListIterator<IMatrix> pointIterator = points.listIterator();
-    while (pointIterator.hasNext()) {
-      IMatrix currentPoint = pointIterator.next();
-      for (int i = 0; i < 3; i++) {
-        currentPointDouble[i] = currentPoint.getElement(i, 0);
-      }
-      pointContainerVTK.InsertNextPoint(currentPointDouble);
-    }
-    return numberOfPoints;
-  }
-  
-  public void cellsToVtkCellContainer(Vector<Integer> cellIds, int numberOfAlreadyExistingPoints, vtkCellArray cellContainerVTK,
-      Vector<Integer> mTriangleInFaceId, int[][] mNeighboursOfFaces, Vector<IMatrix> mConnectTriangle) {
-    int numberOfCellNodes = 3; // this can also be provided as an input and throught that
-    vtkIdList currentCell = new vtkIdList();
-    ListIterator<Integer> cellIter = cellIds.listIterator();
-    while (cellIter.hasNext()) {
-      int cellId = cellIter.next();
-      if ((mTriangleInFaceId.get(cellId) == -1) || (mNeighboursOfFaces[mTriangleInFaceId.get(cellId)][0] == -1)) {
-        IMatrix currentConnectCell = mConnectTriangle.get(cellId);
-        for (int nodeId = 0; nodeId < numberOfCellNodes; nodeId++) {
-          //currentCell[nodeId] = currentConnectCell[nodeId]+numberOfAlreadyExistingPoints;
-          int aux = (int) (currentConnectCell.getElement(nodeId, 0) + numberOfAlreadyExistingPoints);
-          currentCell.InsertNextId(aux);
-        }
-        cellContainerVTK.InsertNextCell(currentCell);
-      }
-      currentCell.Initialize();
-    }
-  }
-  
-  public void fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity() {
-    if (((GFemModel) model).getDiscontinuities2().size() != 0
-        && ((SurfaceDiscontinuityByGfem)((GFemModel) model).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
-      // define output filename
-      StringBuilder sbBaseFileName = new StringBuilder();
-      sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
-      File directory = new File(String.valueOf(sbBaseFileName));
-      if (!directory.exists()) {
-        directory.mkdir();
-      }
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
-      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
-      if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename1.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
-      }
-      completeFilename1.append("-Tip_Normal_Vectors");
-      completeFilename1.append(".vtk");
-      
-      StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
-      if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename2.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
-      }
-      completeFilename2.append("-Tip_Tangent_Vectors");
-      completeFilename2.append(".vtk");
-      
-      StringBuilder completeFilename3 = new StringBuilder(sbBaseFileName);
-      if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename3.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
-      }
-      completeFilename3.append("-Tip_Conormal_Vectors");
-      completeFilename3.append(".vtk");
-      
-      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) model).getDiscontinuities2().get(0);
-      Facet facet = surfaceDiscontinuity.getSurfaceGeometry().getMyFacets().get(0);
-      double sizeOfFacet = Math.sqrt(facet.getMyArea());
-      double scale = 0.5 * sizeOfFacet;
-      surfaceDiscontinuity.writeVertexTipNormalVectorsToVtkFile(completeFilename1.toString(), scale); 
-      surfaceDiscontinuity.writeVertexTipTangentVectorsToVtkFile(completeFilename2.toString(), scale);
-      surfaceDiscontinuity.writeVertexTipConormalVectorsToVtkFile(completeFilename3.toString(), scale);
-    }
-  }
-  
-  public void fillVtkNormalVectorsFileFromSurfaceDiscontinuity() {
-    if (((GFemModel) model).getDiscontinuities2().size() != 0
-        && ((SurfaceDiscontinuityByGfem)((GFemModel) model).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
-      SurfaceDiscontinuityByGfem sd = ((GFemModel) model).getDiscontinuities2().get(0);
-      DiscontinuityGeometryHandler3D geoHand = sd.getGeometryHandler(); 
-      Surface3d surfaceGeometry = geoHand.getSurface3d();
-      
-      List<br.ufmg.dees.insane.geometry.surface3d.Vertex> vertices = surfaceGeometry.getMyVertices();
-      List<br.ufmg.dees.insane.geometry.surface3d.Vertex> nonTipVertices = new ArrayList<br.ufmg.dees.insane.geometry.surface3d.Vertex>();
-      nonTipVertices.addAll(vertices);
-      List<br.ufmg.dees.insane.geometry.surface3d.Vertex> tipVertices = sd.getSurfaceTip();
-      if (!tipVertices.isEmpty()) {
-        nonTipVertices.removeAll(tipVertices);
-      }
-      ListIterator<br.ufmg.dees.insane.geometry.surface3d.Vertex> vts = nonTipVertices.listIterator();
-      while (vts.hasNext()) {
-        br.ufmg.dees.insane.geometry.surface3d.Vertex vt = vts.next();
-        vt.setTipVertex(true);
-      }
-      
-      surfaceGeometry.computeOffsetQuadricNormalVectors(nonTipVertices); 
-      // computes tangent vector at vertices belonging to the surface tip
-      surfaceGeometry.computeTangentVectors(nonTipVertices);
-      // computes conormal vector at vertices belonging to the surface tip
-      surfaceGeometry.computeConormalVectors(nonTipVertices);
-      
-      vts = nonTipVertices.listIterator();
-      while (vts.hasNext()) {
-        br.ufmg.dees.insane.geometry.surface3d.Vertex vt = vts.next();
-        vt.setTipVertex(false);
-      }
-      
-      // define output filename
-      StringBuilder sbBaseFileName = new StringBuilder();
-      sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
-      File directory = new File(String.valueOf(sbBaseFileName));
-      if (!directory.exists()) {
-        directory.mkdir();
-      }
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
-      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
-      if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename1.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
-      }
-      completeFilename1.append("-Surface_Normal_Vectors");
-      completeFilename1.append(".vtk");
-      
-      StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
-      if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename2.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
-      }
-      completeFilename2.append("-Facets_Normal_Vectors");
-      completeFilename2.append(".vtk");
-      
-      Facet facet = surfaceGeometry.getMyFacets().get(0);
-      double sizeOfFacet = Math.sqrt(facet.getMyArea());
-      double scale = 0.5 * sizeOfFacet;
-      sd.writeVertexNormalVectorsToVtkFile(completeFilename1.toString(), scale);
-      sd.writeFacetsNormalVectorsToVtkFile(completeFilename2.toString(), scale);
-    }
-  }
-  
-  public void fillVtkEnrichedNodesFileFromSurfaceDiscontinuity() {
-    if (((GFemModel) model).getDiscontinuities2().size() != 0
-        && ((SurfaceDiscontinuityByGfem)((GFemModel) model).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
-      // define output filename
-      StringBuilder sbBaseFileName = new StringBuilder();
-      sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
-      File directory = new File(String.valueOf(sbBaseFileName));
-      if (!directory.exists()) {
-        directory.mkdir();
-      }
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
-      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
-      if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename1.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
-      }
-      completeFilename1.append("-Branch_Enriched_Nodes");
-      completeFilename1.append(".vtk");
-      
-      StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
-      if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename2.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
-      }
-      completeFilename2.append("-Sign_Enriched_Nodes");
-      completeFilename2.append(".vtk");
-      
-      StringBuilder completeFilename3 = new StringBuilder(sbBaseFileName);
-      if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename3.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
-      }
-      completeFilename3.append("-Blend_Branch_Enriched_Nodes");
-      completeFilename3.append(".vtk");
-      
-      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) model).getDiscontinuities2().get(0);
-      
-      List<double[]> branchNodesCoords = new ArrayList<double[]>();
-      ListIterator<Node> branchFunctionEnrichedNodes = surfaceDiscontinuity.getBranchFunctionEnrichedNodes().listIterator();
-      while (branchFunctionEnrichedNodes.hasNext()) {
-        Node branchEnrichedNode = branchFunctionEnrichedNodes.next();
-        double[] nodeCoords = new double[3];
-        nodeCoords[0] = branchEnrichedNode.getX();
-        nodeCoords[1] = branchEnrichedNode.getY();
-        nodeCoords[2] = branchEnrichedNode.getZ();
-        branchNodesCoords.add(nodeCoords);
-      }
-      
-      List<double[]> signNodesCoords = new ArrayList<double[]>();
-      ListIterator<Node> signFunctionEnrichedNodes = surfaceDiscontinuity.getSignFunctionEnrichedNodes().listIterator();
-      while (signFunctionEnrichedNodes.hasNext()) {
-        Node signEnrichedNode = signFunctionEnrichedNodes.next();
-        double[] nodeCoords = new double[3];
-        nodeCoords[0] = signEnrichedNode.getX();
-        nodeCoords[1] = signEnrichedNode.getY();
-        nodeCoords[2] = signEnrichedNode.getZ();
-        signNodesCoords.add(nodeCoords);
-      }
-      
-      List<double[]> blendBranchNodesCoords = new ArrayList<double[]>();
-      ListIterator<Node> blendBranchFunctionEnrichedNodes = surfaceDiscontinuity.getBlendBranchFunctionEnrichedNodes().listIterator();
-      while (blendBranchFunctionEnrichedNodes.hasNext()) {
-        Node blendBranchEnrichedNode = blendBranchFunctionEnrichedNodes.next();
-        double[] nodeCoords = new double[3];
-        nodeCoords[0] = blendBranchEnrichedNode.getX();
-        nodeCoords[1] = blendBranchEnrichedNode.getY();
-        nodeCoords[2] = blendBranchEnrichedNode.getZ();
-        blendBranchNodesCoords.add(nodeCoords);
-      }
-      
-      surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename1.toString(), branchNodesCoords);
-      surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename2.toString(), signNodesCoords);
-      surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename3.toString(), blendBranchNodesCoords);
-    }
-  }
-  
-  public void fillVtkSurfaceFrontFileFromSurfaceDiscontinuity() {
-    if (((GFemModel) model).getDiscontinuities2().size() != 0
-        && ((SurfaceDiscontinuityByGfem)((GFemModel) model).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
-      // define output filename
-      StringBuilder sbBaseFileName = new StringBuilder();
-      sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
-      File directory = new File(String.valueOf(sbBaseFileName));
-      if (!directory.exists()) {
-        directory.mkdir();
-      }
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
-      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
-      StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
-      if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename1.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
-        completeFilename2.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()));
-      }
-      completeFilename1.append("-Crack_2D_Front_Inside_Boundaries");
-      completeFilename1.append(".vtk");
-      completeFilename2.append("-Crack_2D_Front_Outside_Boundaries");
-      completeFilename2.append(".vtk");
-      
-      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) model).getDiscontinuities2().get(0);
-      
-      surfaceDiscontinuity.setPartialSurfaceFrontInsideBoundaries(completeFilename1.toString());
-      surfaceDiscontinuity.setPartialSurfaceFrontOutsideBoundaries(completeFilename2.toString());
-    }
-  }
-  
-  public void fillVtkSurfaceFileFromSurfaceDiscontinuity() {
-    if (((GFemModel) model).getDiscontinuities2().size() != 0
-        && ((SurfaceDiscontinuityByGfem)((GFemModel) model).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
-      // define output filename
-      StringBuilder sbBaseFileName = new StringBuilder();
-      sbBaseFileName.append(path).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
-      File directory = new File(String.valueOf(sbBaseFileName));
-      if (!directory.exists()) {
-        directory.mkdir();
-      }
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
-      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
-      StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
-      if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename1.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel())); 
-        completeFilename2.append("STEP-").append(fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()));
-      }
-      completeFilename1.append("-Crack_2D_Inside_Boundaries");
-      completeFilename1.append(".vtk");
-      completeFilename2.append("-Crack_2D_Outside_Boundaries");
-      completeFilename2.append(".vtk");
-      
-      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) model).getDiscontinuities2().get(0);
-      
-      surfaceDiscontinuity.setTotalUpdatedSurfaceInsideBoundaries(completeFilename1.toString());
-      surfaceDiscontinuity.setTotalUpdatedSurfaceOutsideBoundaries(completeFilename2.toString());
-    }
-  }
 
   /**
    * Serializes the root OMElement into a XML file.

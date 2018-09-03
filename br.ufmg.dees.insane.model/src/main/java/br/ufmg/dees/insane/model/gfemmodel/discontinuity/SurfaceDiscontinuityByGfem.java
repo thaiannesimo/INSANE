@@ -3897,7 +3897,7 @@ public class SurfaceDiscontinuityByGfem {
               insideFacetPoints.add(intersectionPoint);
               double ra = p1.distance(intersectionPoint);
               if (ra > tolerance) {
-                Double rA = new Double(ra); 
+                Double rA = Double.valueOf(ra); 
                 raList.add(rA);
                 map.put(rA, intersectionPoint);
               }
@@ -3910,7 +3910,7 @@ public class SurfaceDiscontinuityByGfem {
         raList.clear();
         raList.addAll(hs2);
         Collections.sort(raList);
-        if (raList.contains(new Double(0))) {
+        if (raList.contains(Double.valueOf(0))) {
           raList.remove(0);
         }
         
@@ -4042,25 +4042,25 @@ public class SurfaceDiscontinuityByGfem {
   }
   
   private void writeDcmTipVertices(Vertex vtx, List<IPoint3d> dataPoints) {
-      // define output filename
-      StringBuilder sbBaseFileName = new StringBuilder();
-      String initialPath = this.solid.substring(0, this.solid.length() - 11);
-      sbBaseFileName.append(initialPath).append(File.separator).append("RESULTS").append(File.separator).append("DCM").append(File.separator);
-      File directory = new File(String.valueOf(sbBaseFileName));
-      if (!directory.exists()) {
-        directory.mkdir();
-      }
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
-      StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
-      completeFilename.append("STEP-").append(fmt.format(this.nStep)); 
-      
-      completeFilename.append("-Vertex-");
-      completeFilename.append(vtx.getLabel());
-      completeFilename.append(".png");
-      
-      XySeriesApplication demo = new XySeriesApplication("DCM Plot");
-      demo.saveChartAsPNG(completeFilename.toString(), "Vertex-" + vtx.getLabel(), "DCM data", dataPoints);
+    // define output filename
+    StringBuilder sbBaseFileName = new StringBuilder();
+    String initialPath = this.solid.substring(0, this.solid.length() - 11);
+    sbBaseFileName.append(initialPath).append(File.separator).append("RESULTS").append(File.separator).append("DCM").append(File.separator);
+    File directory = new File(String.valueOf(sbBaseFileName));
+    if (!directory.exists()) {
+      directory.mkdir();
+    }
+    DecimalFormat fmt = new DecimalFormat();
+    fmt.applyPattern("000");
+    StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
+    completeFilename.append("STEP-").append(fmt.format(this.nStep)); 
+
+    completeFilename.append("-Vertex-");
+    completeFilename.append(vtx.getLabel());
+    completeFilename.append(".png");
+
+    XySeriesApplication demo = new XySeriesApplication("DCM Plot");
+    demo.saveChartAsPng(completeFilename.toString(), "Vertex-" + vtx.getLabel(), "DCM data", dataPoints);
   }
   
   private void writeDcmPoints(List<double[]> points) { 
@@ -4132,7 +4132,7 @@ public class SurfaceDiscontinuityByGfem {
    * @param n2 The normal of the provided plane 2
    * @param p0 The provided point which is desired to be as near as possible of the resultant point.
    * @return The resultant point located on the intersection of two provided planes and near of the provided point p0.
-   * @see http://tbirdal.blogspot.com.br/
+   * @see "http://tbirdal.blogspot.com.br/"
    */
   public IPoint3d pointOnIntersectionOfTwoPlanes(IPoint3d p1, IVector n1, IPoint3d p2, IVector n2, IPoint3d p0) {
     //Test if the planes are parallel or coincident
@@ -4254,32 +4254,6 @@ public class SurfaceDiscontinuityByGfem {
 
     try {
       
-      ThreePointBending sifCalc1 = new ThreePointBending();
-      double a1 = 0.4;
-      double W1 = 1.0;
-      double P = 2000.0;
-      double L = 4.0;
-      double b = 0.6;
-      double sigma1 = (3.0 * P * L) / (2.0 * b * Math.pow(W1, 2.0));
-      double analyticalKI1a = sifCalc1.getKIGuinea1998(a1, W1, P, L, b);
-      double analyticalKI1b = sifCalc1.getKI(a1, W1, sigma1);
-      
-      SingleEdgeNotchedTension sifCalc2 = new SingleEdgeNotchedTension();
-      double a2 = 0.4;
-      double W2 = 1.0;
-      double sigma2 = 100.0;
-      double analyticalKI2a = sifCalc2.getKI(a2, W2, sigma2);
-      double analyticalKI2b = sifCalc2.getKI2(a2, W2, sigma2);
-      
-      CompactTensionSpecimen sifCalc3 = new CompactTensionSpecimen();
-      double a3 = 10.0;
-      double W3 = 20.0;
-      double load = 2000.0;
-      double thickness = 4.0;
-      double sigma3 = load / (thickness * W3);
-      double analyticalKI3a = sifCalc3.getKI(a3, W3, sigma3);
-      double analyticalKI3b = sifCalc3.getKI(a3, W3, load, thickness);
-
       StringBuilder content = new StringBuilder();
       content.append("SIF's at surface discontinuity vertices:\r\n");
       DecimalFormat fmt1 = new DecimalFormat();
@@ -4290,6 +4264,33 @@ public class SurfaceDiscontinuityByGfem {
         content.append("K_I = " + fmt1.format(sIFs[0]) + " K_II = " + fmt1.format(sIFs[1]) + " K_III = " + fmt1.format(sIFs[2]));
         content.append("\r\n");
       }
+      
+      double a1 = 0.4;
+      double w1 = 1.0;
+      double p = 2000.0;
+      double l = 4.0;
+      double b = 0.6;
+      double sigma1 = (3.0 * p * l) / (2.0 * b * Math.pow(w1, 2.0));
+      ThreePointBending sifCalc1 = new ThreePointBending();
+      double analyticalKI1a = sifCalc1.getKIGuinea1998(a1, w1, p, l, b);
+      double analyticalKI1b = sifCalc1.getKI(a1, w1, sigma1);
+      
+      double a2 = 0.4;
+      double w2 = 1.0;
+      double sigma2 = 100.0;
+      SingleEdgeNotchedTension sifCalc2 = new SingleEdgeNotchedTension();
+      double analyticalKI2a = sifCalc2.getKI(a2, w2, sigma2);
+      double analyticalKI2b = sifCalc2.getKI2(a2, w2, sigma2);
+      
+      double a3 = 10.0;
+      double w3 = 20.0;
+      double load = 2000.0;
+      double thickness = 4.0;
+      double sigma3 = load / (thickness * w3);
+      CompactTensionSpecimen sifCalc3 = new CompactTensionSpecimen();
+      double analyticalKI3a = sifCalc3.getKI(a3, w3, sigma3);
+      double analyticalKI3b = sifCalc3.getKI(a3, w3, load, thickness);
+
       content.append("\r\n");
       content.append("K_I analítico TPB1 = " + analyticalKI1a + "\r\n");
       content.append("K_I analítico TPB2 = " + analyticalKI1b + "\r\n");
@@ -4311,13 +4312,13 @@ public class SurfaceDiscontinuityByGfem {
     } finally {
 
       try {
-
-        if (bw != null)
+        if (bw != null) {
           bw.close();
+        } 
 
-        if (fw != null)
+        if (fw != null) {
           fw.close();
-
+        }
       } catch (IOException ex) {
 
         ex.printStackTrace();
@@ -4336,7 +4337,7 @@ public class SurfaceDiscontinuityByGfem {
     HashMap<String, Integer> vIndex = new HashMap<String, Integer>();
 
     Iterator<Polyhedron_3_Vertex_handle> itVtx = poly.vertices().iterator();
-    Integer j = new Integer(0);
+    Integer j = Integer.valueOf(0);
     while (itVtx.hasNext()) {
       Polyhedron_3_Vertex_handle vtx = itVtx.next();
       double x = vtx.point().x();
@@ -4355,15 +4356,12 @@ public class SurfaceDiscontinuityByGfem {
         Polyhedron_3_Halfedge_around_facet_circulator halfEdges = facet.facet_begin();
         Point_3 vtx0 = halfEdges.next().vertex().point();
         String vtx0Coords = vtx0.toString();
-        String vtx0String = Double.toString(vtx0.x()) + " " + Double.toString(vtx0.y()) + " " + Double.toString(vtx0.z());
         int vtx0Number = vIndex.get(vtx0Coords);
         Point_3 vtx1 = halfEdges.next().vertex().point();
         String vtx1Coords = vtx1.toString();
-        String vtx1String = Double.toString(vtx1.x()) + " " + Double.toString(vtx1.y()) + " " + Double.toString(vtx1.z());
         int vtx1Number = vIndex.get(vtx1Coords);
         Point_3 vtx2 = halfEdges.next().vertex().point();
         String vtx2Coords = vtx2.toString();
-        String vtx2String = Double.toString(vtx2.x()) + " " + Double.toString(vtx2.y()) + " " + Double.toString(vtx2.z());
         int vtx2Number = vIndex.get(vtx2Coords);
         // Sets the id vtk triangles CCW 
         vtkTriangle tri = new vtkTriangle();
@@ -4379,6 +4377,9 @@ public class SurfaceDiscontinuityByGfem {
         double area = 0.5 * Math.sqrt(crossProduct.squared_length());
         double shapeQuality = 4.0 * Math.sqrt(3) * area / (Math.pow(l0, 2.0) + Math.pow(l1, 2.0) + Math.pow(l2, 2.0));
         boolean includeFacet = true;
+        String vtx0String = Double.toString(vtx0.x()) + " " + Double.toString(vtx0.y()) + " " + Double.toString(vtx0.z());
+        String vtx1String = Double.toString(vtx1.x()) + " " + Double.toString(vtx1.y()) + " " + Double.toString(vtx1.z());
+        String vtx2String = Double.toString(vtx2.x()) + " " + Double.toString(vtx2.y()) + " " + Double.toString(vtx2.z());
         if (this.surfaceTipLayersMap.containsKey(vtx0String) 
             && this.surfaceTipLayersMap.containsKey(vtx1String)
             && this.surfaceTipLayersMap.containsKey(vtx2String)) {
@@ -4417,8 +4418,8 @@ public class SurfaceDiscontinuityByGfem {
     return poly;
   }
   
-  private double getCrackDeflectionAnglePhi(double kI, double kII, double kIII) {
-    UnivariateFunction fct = new SchollmannFunction(kI, kII, kIII);
+  private double getCrackDeflectionAnglePhi(double k1, double k2, double k3) {
+    UnivariateFunction fct = new SchollmannFunction(k1, k2, k3);
     BrentSolver solver = new BrentSolver(1.0e-16);
     double phi = solver.solve(100, fct, -Math.PI / 2, Math.PI / 2);
     return phi;
@@ -4430,29 +4431,29 @@ public class SurfaceDiscontinuityByGfem {
    * @see MATTHIAS SCHÖLLMANN, HANS A. RICHARD, GUNTER KULLMER and MARKUS FULLAND, A new criterion for the prediction of crack development in multiaxially loaded structures, International Journal of Fracture 117: 129–141, 2002.
    */
   private static class SchollmannFunction implements UnivariateFunction {
-    private double kI;
-    private double kII;
-    private double kIII;
+    private double k1;
+    private double k2;
+    private double k3;
 
-    public SchollmannFunction(double kI, double kII, double kIII) {
-        this.kI = kI;
-        this.kII = kII;
-        this.kIII = kIII;
+    public SchollmannFunction(double k1, double k2, double k3) {
+      this.k1 = k1;
+      this.k2 = k2;
+      this.k3 = k3;
     }
     
     public double value(double phi) {
-      return -6.0 * kI * Math.tan(phi / 2.0) - kII * (6.0 - 12.0 * Math.pow(Math.tan(phi / 2.0), 2.0)) +
-          ((4.0 * kI - 12.0 * kII * Math.tan(phi / 2.0)) * (-6.0 * kI * Math.tan(phi / 2.0) - kII * (6.0 - 12.0 * Math.pow(Math.tan(phi / 2.0), 2.0))) -
-              32.0 * Math.pow(kIII, 2.0) * Math.tan(phi / 2.0) * Math.pow(1.0 + Math.pow(Math.tan(phi / 2.0), 2.0), 2.0)) * 
-          (Math.pow(Math.pow(4.0 * kI - 12.0 * kII * Math.tan(phi / 2.0), 2.0) + 64.0 * Math.pow(kIII, 2.0) * Math.pow(1.0 + Math.pow(Math.tan(phi / 2.0), 2.0), 2.0), -0.5));
+      return -6.0 * k1 * Math.tan(phi / 2.0) - k2 * (6.0 - 12.0 * Math.pow(Math.tan(phi / 2.0), 2.0))
+          + ((4.0 * k1 - 12.0 * k2 * Math.tan(phi / 2.0)) * (-6.0 * k1 * Math.tan(phi / 2.0) - k2 * (6.0 - 12.0 * Math.pow(Math.tan(phi / 2.0), 2.0)))
+              - 32.0 * Math.pow(k3, 2.0) * Math.tan(phi / 2.0) * Math.pow(1.0 + Math.pow(Math.tan(phi / 2.0), 2.0), 2.0)) 
+          * (Math.pow(Math.pow(4.0 * k1 - 12.0 * k2 * Math.tan(phi / 2.0), 2.0) + 64.0 * Math.pow(k3, 2.0) * Math.pow(1.0 + Math.pow(Math.tan(phi / 2.0), 2.0), 2.0), -0.5));
     }
     
   }
   
-  private double getCrackDeflectionAnglePsi(double phi, double kI, double kII, double kIII, double nu) {
-    return (1.0 / 2.0) * Math.atan((8.0 * kIII * Math.cos(phi / 2.0)) / 
-        (kI * ((3.0 - 8.0 * nu) * Math.cos(phi / 2.0) + Math.cos(3.0 * phi / 2.0))  -  
-            kII * ((3.0 - 8.0 * nu) * Math.sin(phi / 2.0) + 3.0 * Math.sin(3.0 * phi / 2.0))));
+  private double getCrackDeflectionAnglePsi(double phi, double k1, double k2, double k3, double nu) {
+    return (1.0 / 2.0) * Math.atan((8.0 * k3 * Math.cos(phi / 2.0))
+        / (k1 * ((3.0 - 8.0 * nu) * Math.cos(phi / 2.0) + Math.cos(3.0 * phi / 2.0)) 
+            - k2 * ((3.0 - 8.0 * nu) * Math.sin(phi / 2.0) + 3.0 * Math.sin(3.0 * phi / 2.0))));
   }
   
   /**
@@ -4501,8 +4502,8 @@ public class SurfaceDiscontinuityByGfem {
         Vertex vtxAhead = nodes.get(i + 1).getVertex();
         vertex.setTipVertexBehind(vtxBehind);
         vertex.setTipVertexAhead(vtxAhead);
-        System.out.println("Vertex " + vertex.getLabel() + " ==> " + "behind = " + vertex.getTipVertexBehind().getLabel() +
-            " ahead = " + vertex.getTipVertexAhead().getLabel());
+        System.out.println("Vertex " + vertex.getLabel() + " ==> " + "behind = " + vertex.getTipVertexBehind().getLabel()
+            + " ahead = " + vertex.getTipVertexAhead().getLabel());
         allIipFacets.addAll(vertex.getFacetsIbelongTo());
       }
     }
@@ -4563,9 +4564,9 @@ public class SurfaceDiscontinuityByGfem {
     private double a2;
 
     public QuadraticDifferentiableFunction(double a0, double a1, double a2) {
-        this.a0 = a0;
-        this.a1 = a1;
-        this.a2 = a2;
+      this.a0 = a0;
+      this.a1 = a1;
+      this.a2 = a2;
     }
     
     public double value(double beta) {
@@ -4584,9 +4585,9 @@ public class SurfaceDiscontinuityByGfem {
     private double a2;
 
     public QuadraticFunction(double a0, double a1, double a2) {
-        this.a0 = a0;
-        this.a1 = a1;
-        this.a2 = a2;
+      this.a0 = a0;
+      this.a1 = a1;
+      this.a2 = a2;
     }
     
     public double value(double beta) {
@@ -4618,7 +4619,7 @@ public class SurfaceDiscontinuityByGfem {
     vtxAndS.put(newVertices.get(0), 0.0);
     currentS.add(0.0);
     for (int i = 1; i < newVertices.size(); i++) {
-      IPoint3d backVertex = newVertices.get(i-1);
+      IPoint3d backVertex = newVertices.get(i - 1);
       IPoint3d currentVertex = newVertices.get(i);
       s = s + currentVertex.distance(backVertex);
       vtxAndS.put(currentVertex, s);
@@ -4691,7 +4692,7 @@ public class SurfaceDiscontinuityByGfem {
             point[2] = z;
             points.add(point);
             ///
-            int layer = new Integer(this.nStep);
+            int layer = Integer.valueOf(this.nStep);
             String k = Double.toString(x) + " " + Double.toString(y) + " " + Double.toString(z);
             if (!this.surfaceTipLayersMap.containsKey(k)) {
               this.surfaceTipLayersMap.put(k, layer);
@@ -4715,7 +4716,7 @@ public class SurfaceDiscontinuityByGfem {
    * criterion isn't reached.
    * @param ft the tensile strength of the material
    * @return true if the propagation criterion is reached and false if it isn't.
-   * @throws Exception 
+   * @throws Exception throws the exception
    */
   private boolean verifiesPropagationCriterion(double ft) throws Exception {
     double tensileStrength = ft;
@@ -4994,17 +4995,20 @@ public class SurfaceDiscontinuityByGfem {
     double lowerFence = q1 - 1.5 * iqr;
     double upperFence = q3 + 1.5 * iqr;
     for (int i = 0; i < input.size(); i++) {
-      if (input.get(i) < lowerFence || input.get(i) > upperFence)
+      if (input.get(i) < lowerFence || input.get(i) > upperFence) {
         output.add(input.get(i));
+      }
     }
     return output;
   }
 
   private static double getMedian(List<Double> data) {
-    if (data.size() % 2 == 0)
+    if (data.size() % 2 == 0) {
       return (data.get(data.size() / 2) + data.get(data.size() / 2 - 1)) / 2;
-    else
+    } else {
       return data.get(data.size() / 2);
+    }
+
   }
   
   private static void removeOutliers(List<Point_3> newCrackTipPoints) {

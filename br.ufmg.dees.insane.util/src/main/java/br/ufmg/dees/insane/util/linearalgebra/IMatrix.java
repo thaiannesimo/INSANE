@@ -1624,7 +1624,7 @@ public class IMatrix implements Serializable, Cloneable {
    * Returns the inverse of any square matrix using Jeigen.
    * 
    * @return The inverse matrix of this matrix using Jeigen.
-   * @see https://github.com/hughperkins/jeigen
+   * @see "https://github.com/hughperkins/jeigen"
    */
   public final IMatrix inverseJeigen() {
     if (this.numRow != this.numCol) {

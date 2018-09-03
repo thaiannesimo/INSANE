@@ -264,11 +264,11 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
         w = ((SparseMatrix) cuu).sparseSolver(q.getVector(), w);
       }
       dxq = new IVector(w);
-    } else if (this.getAssembler().getModel() instanceof GFemModel && 
-        !((GFemModel) this.getAssembler().getModel()).getDiscontinuities2().isEmpty()) {
-        IMatrix cuuInv = cuu.inverseJeigen();
-        dxp = cuuInv.mul(p);
-        dxq = cuuInv.mul(q);
+    } else if (this.getAssembler().getModel() instanceof GFemModel 
+        && !((GFemModel) this.getAssembler().getModel()).getDiscontinuities2().isEmpty()) {
+      IMatrix cuuInv = cuu.inverseJeigen();
+      dxp = cuuInv.mul(p);
+      dxq = cuuInv.mul(q);
     } else { // LU with pivoting : the LU decomposition overwrites cuu
       IVector permutation = new IVector(this.cuu.getNumRow());
       this.cuu.ludOwr(permutation);
