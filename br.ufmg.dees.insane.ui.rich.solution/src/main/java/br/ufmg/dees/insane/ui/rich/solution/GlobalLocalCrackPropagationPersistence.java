@@ -171,7 +171,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double crackIncrement = 0.370;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 10;
+    int crackPropagationSteps = 11;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp
