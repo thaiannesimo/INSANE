@@ -619,19 +619,6 @@ public class HpCloudModel extends MfreeModel {
     }
         
 
-    if(mfnode.getLabel().equals("253")){
-      mfreeNodeCloudAux = new ArrayList<MfreeNode>();
-      mfreeNodeCloudAux.add(this.getMfreeNode("243"));
-      mfreeNodeCloudAux.add(this.getMfreeNode("242"));
-      mfreeNodeCloudAux.add(this.getMfreeNode("254"));
-      mfreeNodeCloudAux.add(this.getMfreeNode("226"));
-      mfreeNodeCloudAux.add(this.getMfreeNode("227"));
-      mfreeNodeCloudAux.add(this.getMfreeNode("228"));
-      mfreeNodeCloudAux.add(this.getMfreeNode("252"));
-      mfreeNodeCloudAux.add(this.getMfreeNode("244"));
-      mfreeNodeCloudAux.add(this.getMfreeNode("243"));
-    }
-
 //    if(mfnode.getLabel().equals("186")){
 //      mfreeNodeCloudAux = new ArrayList<MfreeNode>();
 //      mfreeNodeCloudAux.add(this.getMfreeNode("218"));
@@ -646,18 +633,18 @@ public class HpCloudModel extends MfreeModel {
 //    }
     
     
-if(mfnode.getLabel().equals("253")){
-  mfreeNodeCloudAux = new ArrayList<MfreeNode>();
-  mfreeNodeCloudAux.add(this.getMfreeNode("243"));
-  mfreeNodeCloudAux.add(this.getMfreeNode("242"));
-  mfreeNodeCloudAux.add(this.getMfreeNode("254"));
-  mfreeNodeCloudAux.add(this.getMfreeNode("226"));
-  mfreeNodeCloudAux.add(this.getMfreeNode("227"));
-  mfreeNodeCloudAux.add(this.getMfreeNode("228"));
-  mfreeNodeCloudAux.add(this.getMfreeNode("252"));
-  mfreeNodeCloudAux.add(this.getMfreeNode("244"));
-  mfreeNodeCloudAux.add(this.getMfreeNode("243"));
-}
+//if(mfnode.getLabel().equals("253")){
+//  mfreeNodeCloudAux = new ArrayList<MfreeNode>();
+//  mfreeNodeCloudAux.add(this.getMfreeNode("243"));
+//  mfreeNodeCloudAux.add(this.getMfreeNode("242"));
+//  mfreeNodeCloudAux.add(this.getMfreeNode("254"));
+//  mfreeNodeCloudAux.add(this.getMfreeNode("226"));
+//  mfreeNodeCloudAux.add(this.getMfreeNode("227"));
+//  mfreeNodeCloudAux.add(this.getMfreeNode("228"));
+//  mfreeNodeCloudAux.add(this.getMfreeNode("252"));
+//  mfreeNodeCloudAux.add(this.getMfreeNode("244"));
+//  mfreeNodeCloudAux.add(this.getMfreeNode("243"));
+//}
     
     //HpCloudModel: mfnode Label 253 ******************************
     //[244 243 242 254 226 227 228 252 244 ]

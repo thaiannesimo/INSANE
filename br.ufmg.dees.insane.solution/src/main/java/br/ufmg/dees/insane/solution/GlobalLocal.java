@@ -2151,9 +2151,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
        // System.out.println("nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
         
         if (Math.abs(nodeCoords.getX() - b[0]) < tol &&
-            (nodeCoords.getX()/b[0]) > 0.0 && 
+            (nodeCoords.getX()/b[0]) >= 0.0 && 
            (Math.abs(nodeCoords.getY() - b[1]) < tol &&
-            (nodeCoords.getY()/b[1]) > 0.0)) {
+            (nodeCoords.getY()/b[1]) >= 0.0)) {
 
          //   System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
           
@@ -2191,16 +2191,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         }
         
       }
-//      EnrichedShape shape = (EnrichedShape) e2.getShape();
-//      analysisModel = e2.getAnalysisModel(); 
-//      
-//      IMatrix  shapeFunction = shape.getShapeFunction(g, e1);
-//      IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
-//      IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
-//      shapeFunc = analysisModel.getStateVariablesOperator(localDerivates, shapeFunction, cN);
-//      problemDimension = cN.getNumCol();
-      
-     
+    
     }
     
  
