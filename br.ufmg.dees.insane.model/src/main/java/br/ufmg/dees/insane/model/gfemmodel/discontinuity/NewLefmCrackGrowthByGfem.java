@@ -14,6 +14,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -64,6 +65,8 @@ public class NewLefmCrackGrowthByGfem {
   /** The crack enrichments for first crack tip point. */
   private CrackEnrichmentMode1 enrichmentCrack1FirstPoint = new CrackEnrichmentMode1();
   private CrackEnrichmentMode2 enrichmentCrack2FirstPoint = new CrackEnrichmentMode2();
+
+  private ArrayList<Node> enrichedNodesByHeaviside;
 
   /** The Model. */
   private Model model;
@@ -183,6 +186,7 @@ public class NewLefmCrackGrowthByGfem {
 
     this.enrichmentDiscontinuous.setLabel(label + "-discEnr");
     this.enrichmentDiscontinuous.setDiscontinuity(this);
+    this.enrichmentDiscontinuous.setModel(this.model);
 
     if (this.SingleOrDoubleCrackTip == 1) {
 
@@ -791,6 +795,13 @@ public class NewLefmCrackGrowthByGfem {
     // Enriching the nodes.
     this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint,
         nodesToBeEnrichedWithCrackEnrichmentLastPoint);
+
+    for (Element element : this.elemDiscontinuity) {
+      ((GFemElement) element).getListOfCracks().add(this);
+
+    }
+
+    this.enrichedNodesByHeaviside = nodesToBeEnrichedWithHeaviside;
 
   }
 
@@ -2227,6 +2238,14 @@ public class NewLefmCrackGrowthByGfem {
 
   public void setDoubleCrackTipAnalysis(boolean isDoubleCrackTipAnalysis) {
     this.doubleCrackTipAnalysis = isDoubleCrackTipAnalysis;
+  }
+
+  public ArrayList<Node> getEnrichedNodesByHeaviside() {
+    return enrichedNodesByHeaviside;
+  }
+
+  public void setEnrichedNodesByHeaviside(ArrayList<Node> enrichedNodesByHeaviside) {
+    this.enrichedNodesByHeaviside = enrichedNodesByHeaviside;
   }
 
   // ## END GETTERS AND SETTERS #

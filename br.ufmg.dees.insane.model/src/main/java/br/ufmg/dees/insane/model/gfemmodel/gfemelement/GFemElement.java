@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
@@ -114,6 +115,13 @@ public class GFemElement extends ParametricElement {
 
   /** The Degeneration list of this Element. */
   private final ArrayList<Degeneration> additionalDegenerations = new ArrayList<Degeneration>();
+  
+  //GMF
+  
+  /**
+   * A list of all the cracks that interacts with this element.
+   */
+  private ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = new ArrayList<NewLefmCrackGrowthByGfem>();
 
   /**
    * Return the Internal Variables in a provided point.
@@ -1457,6 +1465,14 @@ public class GFemElement extends ParametricElement {
       }
     }
     return isStep3;
+  }
+
+  public ArrayList<NewLefmCrackGrowthByGfem> getListOfCracks() {
+    return listOfCracks;
+  }
+
+  public void setListOfCracks(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
+    this.listOfCracks = listOfCracks;
   }
 
 }
