@@ -161,7 +161,7 @@ public class StandaloneSolver2 {
             // RandomParticleDistributionModel
             if (p.getModel() instanceof RandomParticleDistributionModel) {
               System.out.println("\nSetuping numerical model with particles info...");
-              // testParticleListFixed(p, dir);
+              testParticleListFixed(p, dir);
 
               ((RandomParticleDistributionModel) p.getModel()).setUpNumericalModel();
               // printParticlesListInFile(dir, file.getName().replace(".xml",
@@ -177,10 +177,10 @@ public class StandaloneSolver2 {
 
             // Setting loads
             System.out.println("\nSetting loads...");
-            // Iterator<LoadCombination> it =
-            // p.getModel().getLoadCombinationsList().iterator();
-            Iterator<LoadCombination> it = ((RandomParticleDistributionModel) p.getModel()).getLoadCombinationsList()
-                .iterator();
+            Iterator<LoadCombination> it =
+             p.getModel().getLoadCombinationsList().iterator();
+           // Iterator<LoadCombination> it = ((RandomParticleDistributionModel) p.getModel()).getLoadCombinationsList()
+               // .iterator();
             while (it.hasNext()) {
               LoadCombination loadCombination = it.next();
               p.getSolution().setLoadCombination(loadCombination);
