@@ -505,6 +505,12 @@ public abstract class ConstitutiveModel {
       SlfiCmMazarsLemaitre filter = new SlfiCmMazarsLemaitre();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFICM_MazarsDruckerPrager")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MazarsDruckerPrager");
+      SlfiCmMazarsLemaitre filter = new SlfiCmMazarsLemaitre();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
     if (constModel.equals("SLFICM_NonLocal_MazarsLemaitre")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_MazarsLemaitre");

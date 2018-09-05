@@ -490,6 +490,9 @@ public abstract class Material implements Serializable, Documentable {
     if (JuMaterial.class.getSimpleName().equals(mat)) {
       material = new JuMaterial();
     }
+    if (MazarsMisesDruckerPragerMaterial.class.getSimpleName().equals(mat)) {
+      material = new MazarsMisesDruckerPragerMaterial();
+    }
     if (JuMicropolarMaterial.class.getSimpleName().equals(mat)) {
       material = new JuMicropolarMaterial();
     }
