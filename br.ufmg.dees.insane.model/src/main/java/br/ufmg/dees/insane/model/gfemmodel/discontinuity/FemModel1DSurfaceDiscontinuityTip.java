@@ -1,13 +1,13 @@
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.geometry.surface3d.FacetEdge;
 import br.ufmg.dees.insane.geometry.surface3d.Vertex;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ListIterator;
 
 /**
  * A class representing a one dimensional finite element model for surface discontinuity crack tip computations.
@@ -21,6 +21,10 @@ public class FemModel1DSurfaceDiscontinuityTip {
   private List<FemModel1DNode> nodes;
   private double initialBeta;
   
+  /**
+   * The constructor with parameters of this FemModel1DSurfaceDiscontinuityTip class.
+   * @param initialBeta the inital beta parameter
+   */
   public FemModel1DSurfaceDiscontinuityTip(double initialBeta) {
     super();
     this.elements = new ArrayList<FemModel1DElement>();
@@ -29,7 +33,7 @@ public class FemModel1DSurfaceDiscontinuityTip {
   }
   
   /**
-   * Initializes the parameters of the class FemModel1DSurfaceDiscontinuityTip
+   * Initializes the parameters of the class FemModel1DSurfaceDiscontinuityTip.
    * @param tipEdges the list of ordered edges located at the tip of the surface discontinuity
    * @param tipVertices the list of ordered vertices located at the tip of the surface discontinuity
    */
@@ -121,8 +125,8 @@ public class FemModel1DSurfaceDiscontinuityTip {
       int initialPosition = element.getMyNodes().get(0).getLabel();
       int finalPosition = element.getMyNodes().get(1).getLabel();
       for (int i = initialPosition; i <= finalPosition; i++) {
-          double aux = globalF.getElement(i);
-          globalF.setElement(i, aux + localF.getElement(i - initialPosition));
+        double aux = globalF.getElement(i);
+        globalF.setElement(i, aux + localF.getElement(i - initialPosition));
       }
     }
     return globalF;

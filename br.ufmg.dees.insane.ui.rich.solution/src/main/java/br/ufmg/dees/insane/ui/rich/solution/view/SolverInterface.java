@@ -185,7 +185,17 @@ public class SolverInterface extends JFrame {
             retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFile"));
             break;
             
+          case "Carregar arquivo (padrão)":
+            persistence = new PersistenceAsXml();
+            retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFile"));
+            break;
+            
           case "Load file (VTK)":
+            persistence = new PersistenceAsVtk();
+            retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFileVtk"));
+            break;
+            
+          case "Carregar arquivo (VTK)":
             persistence = new PersistenceAsVtk();
             retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFileVtk"));
             break;

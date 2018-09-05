@@ -1545,6 +1545,7 @@ public class DiscontinuityGeometryHandler3D {
   }
 
   /**
+   * Returns the m_blendBranchEnrichedObjectPoints.
    * @return the m_blendBranchEnrichedObjectPoints
    */
   public Vector<Integer> getM_blendBranchEnrichedObjectPoints() {
@@ -1552,10 +1553,11 @@ public class DiscontinuityGeometryHandler3D {
   }
 
   /**
-   * @param m_blendBranchEnrichedObjectPoints the m_blendBranchEnrichedObjectPoints to set
+   * Sets the m_blendBranchEnrichedObjectPoints.
+   * @param mBlendBranchEnrichedObjectPoints the m_blendBranchEnrichedObjectPoints to set
    */
-  public void setM_blendBranchEnrichedObjectPoints(Vector<Integer> m_blendBranchEnrichedObjectPoints) {
-    this.m_blendBranchEnrichedObjectPoints = m_blendBranchEnrichedObjectPoints;
+  public void setM_blendBranchEnrichedObjectPoints(Vector<Integer> mBlendBranchEnrichedObjectPoints) {
+    this.m_blendBranchEnrichedObjectPoints = mBlendBranchEnrichedObjectPoints;
   }
 
   public Vector<Integer> getM_intersectionPointInObjectTetrahedronId() {
@@ -1952,6 +1954,11 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
+  /**
+   * Sets the points located above the surface discontinuity in vector pointsAbove.
+   * @param points all points
+   * @param pointsAbove the points above surface discontinuity to set
+   */
   public void pointsAbove(Vector<Point_3> points, Vector<Integer> pointsAbove) {
     AABB_tree_Triangle_3_soup cutAaBbTree = new AABB_tree_Triangle_3_soup(m_cutTriangles.listIterator());
 
@@ -1983,6 +1990,15 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
+  /**
+   * Sets the R_Phi_XAndYOfPointsDependentOnCutFront.
+   * @param points the provided points
+   * @param r the provided radius
+   * @param phi the provided angle
+   * @param x the provided x
+   * @param y the provided y
+   * @param idClosestCutBoundarySegment the idClosestCutBoundarySegment
+   */
   public void getR_Phi_XAndYOfPointsDependentOnCutFront(Vector<Point_3> points, Vector<Double> r, Vector<Double> phi, 
       Vector<Double> x, Vector<Double> y, Vector<Integer> idClosestCutBoundarySegment) {
 
@@ -2063,6 +2079,13 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
 
+  /**
+   * Returns the RAndPhiOfPointDependentOnCutFront.
+   * @param point the provided point
+   * @param r the provided radius
+   * @param phi the provided angle
+   * @return the RAndPhiOfPointDependentOnCutFront
+   */
   public HashMap<String, Double> getRAndPhiOfPointDependentOnCutFront(Point_3 point, double r, double phi) {
     // we could also choose to check the distance to the tree that derives from the cut direction - maybe we even have
     // to build a triangle tree of all the triangles involved in the element
@@ -2136,6 +2159,11 @@ public class DiscontinuityGeometryHandler3D {
     return rAndPhi;
   }
 
+  /**
+   * Returns the radius of provided point.
+   * @param point the provided point
+   * @return the radius of provided point
+   */
   public double getROfPoint(Point_3 point) {
     // we could also choose to check the distance to the tree that derives from the cut direction - maybe we even have
     // to build a triangle tree of all the triangles involved in the element
@@ -2149,6 +2177,11 @@ public class DiscontinuityGeometryHandler3D {
     return r;
   }
 
+  /**
+   * Returns 1 if the provided point is above the surface discontinuity and 0 if it isn't.
+   * @param point the provided point
+   * @return 1 if the provided point is above the surface discontinuity and 0 if it isn't
+   */
   public int pointAbove(Point_3 point) {
     AABB_tree_Triangle_3_soup cutAaBbTree = new AABB_tree_Triangle_3_soup(m_cutTriangles.listIterator());
 

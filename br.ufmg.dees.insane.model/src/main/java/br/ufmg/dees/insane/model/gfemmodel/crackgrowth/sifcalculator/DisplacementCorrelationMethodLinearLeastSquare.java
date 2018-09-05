@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * A class that defines the Displacement Correlation Method (DCM) for Stress Intensity Factors (SIFs)
@@ -71,17 +71,17 @@ public class DisplacementCorrelationMethodLinearLeastSquare extends Displacement
   /**
    * The Stress Intensity Factor K_I.
    */
-  private double K_I;
+  private double k1;
   
   /**
    * The Stress Intensity Factor K_II.
    */
-  private double K_II;
+  private double k2;
   
   /**
    * The Stress Intensity Factor K_III.
    */
-  private double K_III;
+  private double k3;
 
   /**
    * The default constructor of this class.
@@ -111,7 +111,7 @@ public class DisplacementCorrelationMethodLinearLeastSquare extends Displacement
   
   /**
    * Adds the provided displacement jump component in the x2 direction to the list.
-   * @param u1r The provided displacement jump component in the x2 direction.
+   * @param u2r The provided displacement jump component in the x2 direction.
    */
   public void addU2r(double u2r) {
     this.u2r.add(u2r);
@@ -119,7 +119,7 @@ public class DisplacementCorrelationMethodLinearLeastSquare extends Displacement
   
   /**
    * Adds the provided displacement jump component in the x3 direction to the list.
-   * @param u1r The provided displacement jump component in the 3 direction.
+   * @param u3r The provided displacement jump component in the x3 direction.
    */
   public void addU3r(double u3r) {
     this.u3r.add(u3r);
@@ -131,68 +131,68 @@ public class DisplacementCorrelationMethodLinearLeastSquare extends Displacement
    * Square Extrapolation is used for computations.
    */
   public void computeSiFs() {
-    IVector yI = new IVector(this.r.size());
-    IVector yII = new IVector(this.r.size());
-    IVector yIII = new IVector(this.r.size());
-    IMatrix xI = new IMatrix(this.r.size(), 2);
-    IMatrix xII = new IMatrix(this.r.size(), 2);
-    IMatrix xIII = new IMatrix(this.r.size(), 2);
+    IVector y1 = new IVector(this.r.size());
+    IVector y2 = new IVector(this.r.size());
+    IVector y3 = new IVector(this.r.size());
     IVector unit = new IVector(this.r.size());
     unit.setAllElements(1.0);
-    xI.setColumn(0, unit);
-    xII.setColumn(0, unit);
-    xIII.setColumn(0, unit);
+    IMatrix x1 = new IMatrix(this.r.size(), 2);
+    IMatrix x2 = new IMatrix(this.r.size(), 2);
+    IMatrix x3 = new IMatrix(this.r.size(), 2);
+    x1.setColumn(0, unit);
+    x2.setColumn(0, unit);
+    x3.setColumn(0, unit);
     for (int i = 0; i < this.r.size(); i++) {
-      double kIr = Math.sqrt((2.0 * Math.PI) / this.r.get(i)) * ((this.G) / (this.kapa + 1.0)) * this.u2r.get(i);
-      double kIIr = Math.sqrt((2.0 * Math.PI) / this.r.get(i)) * ((this.G) / (this.kapa + 1.0)) * this.u1r.get(i);
-      double kIIIr = Math.sqrt((2.0 * Math.PI) / this.r.get(i)) * ((this.G) / (4.0)) * this.u3r.get(i);
-      yI.setElement(i, kIr);
-      yII.setElement(i, kIIr);
-      yIII.setElement(i, kIIIr);
-      xI.setElement(i, 1, this.r.get(i));
-      xII.setElement(i, 1, this.r.get(i));
-      xIII.setElement(i, 1, this.r.get(i));
+      double k1r = Math.sqrt((2.0 * Math.PI) / this.r.get(i)) * ((this.G) / (this.kapa + 1.0)) * this.u2r.get(i);
+      double k2r = Math.sqrt((2.0 * Math.PI) / this.r.get(i)) * ((this.G) / (this.kapa + 1.0)) * this.u1r.get(i);
+      double k3r = Math.sqrt((2.0 * Math.PI) / this.r.get(i)) * ((this.G) / (4.0)) * this.u3r.get(i);
+      y1.setElement(i, k1r);
+      y2.setElement(i, k2r);
+      y3.setElement(i, k3r);
+      x1.setElement(i, 1, this.r.get(i));
+      x2.setElement(i, 1, this.r.get(i));
+      x3.setElement(i, 1, this.r.get(i));
     }
     
-    IMatrix A_I = (xI.transpose3()).mul2(xI);
-    IMatrix A_II = (xII.transpose3()).mul2(xII);
-    IMatrix A_III = (xIII.transpose3()).mul2(xIII);
+    IMatrix matrixA1 = (x1.transpose3()).mul2(x1);
+    IMatrix matrixA2 = (x2.transpose3()).mul2(x2);
+    IMatrix matrixA3 = (x3.transpose3()).mul2(x3);
     
-    IVector y_I = (xI.transpose3()).mul(yI);
-    IVector y_II = (xII.transpose3()).mul(yII);
-    IVector y_III = (xIII.transpose3()).mul(yIII);
+    IVector vectorY1 = (x1.transpose3()).mul(y1);
+    IVector vectorY2 = (x2.transpose3()).mul(y2);
+    IVector vectorY3 = (x3.transpose3()).mul(y3);
     
-    IVector c_I = (A_I.inverseJeigen()).mul(y_I);
-    IVector c_II = (A_II.inverseJeigen()).mul(y_II);
-    IVector c_III = (A_III.inverseJeigen()).mul(y_III);
+    IVector vectorC1 = (matrixA1.inverseJeigen()).mul(vectorY1);
+    IVector vectorC2 = (matrixA2.inverseJeigen()).mul(vectorY2);
+    IVector vectorC3 = (matrixA3.inverseJeigen()).mul(vectorY3);
     
-    this.K_I = c_I.getElement(0);
-    this.K_II = c_II.getElement(0);
-    this.K_III = c_III.getElement(0);
+    this.k1 = vectorC1.getElement(0);
+    this.k2 = vectorC2.getElement(0);
+    this.k3 = vectorC3.getElement(0);
   }
 
   /**
    * Returns the Stress Intensity Factor K_I at a vertex tip.
    * @return the Stress Intensity Factor K_I.
    */
-  public double getK_I() {
-    return K_I;
+  public double getK1() {
+    return k1;
   }
 
   /**
    * Returns the Stress Intensity Factor K_II at a vertex tip.
    * @return the Stress Intensity Factor K_II.
    */
-  public double getK_II() {
-    return K_II;
+  public double getK2() {
+    return k2;
   }
 
   /**
    * Returns the Stress Intensity Factor K_III at a vertex tip.
    * @return the Stress Intensity Factor K_III.
    */
-  public double getK_III() {
-    return K_III;
+  public double getK3() {
+    return k3;
   }
 
 }

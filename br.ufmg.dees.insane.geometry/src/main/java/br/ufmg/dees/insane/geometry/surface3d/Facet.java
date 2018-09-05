@@ -26,14 +26,14 @@
 
 package br.ufmg.dees.insane.geometry.surface3d;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.ListIterator;
-
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class that defines a planar facet for a 3D surface geometry.
@@ -237,7 +237,7 @@ public class Facet {
       y = y + vertex.getCoords().getY();
       z = z + vertex.getCoords().getZ();
     }
-    IPoint3d centroid = new IPoint3d(x/n, y/n, z/n);
+    IPoint3d centroid = new IPoint3d(x / n, y / n, z / n);
     
     return centroid;
   }
@@ -252,7 +252,7 @@ public class Facet {
       IVector v = this.getSecondVector();
       IVector crossProduct = u.cross(v);
       double norm = crossProduct.norm();
-      IVector normal = crossProduct.scaleVector(1.0/norm);
+      IVector normal = crossProduct.scaleVector(1.0 / norm);
       this.setNormalVector(normal);
     } else {
       System.out.println("The facet has to be a triangle");
@@ -306,8 +306,8 @@ public class Facet {
    */
   public boolean pointLiesInsideMe(double[] point) {
     
-    IVector query_point = new IVector(3);
-    query_point.set(point);
+    IVector queryPoint = new IVector(3);
+    queryPoint.set(point);
     
     // u=P2−P1
     IVector u = this.getMyVertices().get(1).getCoords().toVector().sub2(this.getMyVertices().get(0).getCoords().toVector());
@@ -316,7 +316,7 @@ public class Facet {
     // n=u×v
     IVector n = u.cross(v);
     // w=P−P1
-    IVector w = query_point.sub2(this.getMyVertices().get(0).getCoords().toVector());
+    IVector w = queryPoint.sub2(this.getMyVertices().get(0).getCoords().toVector());
     // Barycentric coordinates of the projection P′of P onto T:
     // γ=[(u×w)⋅n]/n²
     IVector uCrossW = u.cross(w);
@@ -326,25 +326,25 @@ public class Facet {
     double beta = wCrossv.dot(n) / n.dot(n);
     double alpha = 1 - gamma - beta;
     
-    float Alpha = (float) alpha;
-    float Beta = (float) beta;
-    float Gamma = (float) gamma;
+    float alphA = (float) alpha;
+    float betA = (float) beta;
+    float gammA = (float) gamma;
     // The point P′ lies inside T if:
-    boolean inFacet = ((0 <= Alpha) && (Alpha <= 1) &&
-                       (0 <= Beta)  && (Beta  <= 1) &&
-                       (0 <= Gamma) && (Gamma <= 1));
+    boolean inFacet = ((0 <= alphA) && (alphA <= 1) 
+        && (0 <= betA)  && (betA  <= 1) 
+        && (0 <= gammA) && (gammA <= 1));
     
     double tolerance = 1.0e-04;
     
     //Verifies if the point is on facet plane
-    IVector A = new IVector(3);
-    A.set(point);
+    IVector vectorA = new IVector(3);
+    vectorA.set(point);
     
-    IVector B = this.getMyCentroid().toVector();
-    IVector C = this.getNormalVector();
+    IVector vectorB = this.getMyCentroid().toVector();
+    IVector vectorC = this.getNormalVector();
     
-    IVector AB = A.sub2(B);
-    double dotProduct = AB.dot(C);
+    IVector vectorAb = vectorA.sub2(vectorB);
+    double dotProduct = vectorAb.dot(vectorC);
     boolean pointIsOnPlane = Math.abs(dotProduct) <= tolerance;
 
     boolean result = false;

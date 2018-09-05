@@ -4,8 +4,8 @@ import java.util.Comparator;
 import java.util.Map;
 
 /**
- * A Comparator class used for sorting a list of Maps inside DiscontinuityGeometryHandler3D class
- * @author Kelson
+ * A Comparator class used for sorting a list of Maps inside DiscontinuityGeometryHandler3D class.
+ * @author Kelson Wolff
  * @since February 2016
  * @see DiscontinuityGeometryHandler3D
  * 

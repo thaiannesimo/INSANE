@@ -10,6 +10,10 @@ public abstract class BasisFunction {
     this.basisFct = new double[3];
   }
   
+  /**
+   * The constructor with parameters.
+   * @param numberOfTerms the number of terms
+   */
   public BasisFunction(int numberOfTerms) {
     super();
     this.numberOfTerms = numberOfTerms;

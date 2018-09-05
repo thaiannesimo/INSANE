@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.enrichmenttype;
 
+import static jeigen.Shortcuts.eye;
+
 import CGAL.AABB_tree.AABB_tree_Segment_3_soup;
 import CGAL.AABB_tree.Point_and_Integer;
 import CGAL.Kernel.Point_3;
@@ -45,8 +47,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Vector;
 import jeigen.DenseMatrix;
-
-import static jeigen.Shortcuts.eye;
 
 /**
  * A class representing a branch enrichment.
@@ -112,6 +112,41 @@ public class BranchEnrichment3D extends EnrichmentType {
     // TODO Auto-generated method stub
     return null;
   }
+  
+  /* (non-Javadoc)
+   * @see br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType#getEnrichmentMultipliers
+   * (br.ufmg.dees.insane.util.linearalgebra.IVector, br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode)
+   */
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+  
+  /* (non-Javadoc)
+   * @see br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType#getEnrichmentMultipliers
+   * (br.ufmg.dees.insane.util.linearalgebra.IVector, br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode, 
+   * br.ufmg.dees.insane.model.femmodel.element.Element, br.ufmg.dees.insane.model.femmodel.element.ParametricElement, 
+   * br.ufmg.dees.insane.analysismodel.AnalysisModel)
+   */
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode,
+      Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+  
+  /* (non-Javadoc)
+   * @see br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType#getEnrichmentMultipliers
+   * (br.ufmg.dees.insane.util.linearalgebra.IVector, double[], br.ufmg.dees.insane.model.femmodel.node.ElementNode, 
+   * br.ufmg.dees.insane.model.femmodel.element.Element)
+   */
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType#getEnrichmentMultipliers
@@ -162,6 +197,13 @@ public class BranchEnrichment3D extends EnrichmentType {
     return multipliers;
   }
   
+  /**
+   * Returns the enrichment multipliers shifted.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param element the element
+   * @return the enrichment multipliers shifted
+   */
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliersShifted(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element) {
     // TODO Auto-generated method stub
@@ -214,41 +256,14 @@ public class BranchEnrichment3D extends EnrichmentType {
     return multipliers;
   }
   
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType#getEnrichmentMultipliers
-   * (br.ufmg.dees.insane.util.linearalgebra.IVector, br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode)
+  /**
+   * Returns the enrichment multipliers blended.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param g the provided g
+   * @param currentNode the currentNode
+   * @param element the element
+   * @return the enrichment multipliers blended
    */
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-  
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType#getEnrichmentMultipliers
-   * (br.ufmg.dees.insane.util.linearalgebra.IVector, br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode, 
-   * br.ufmg.dees.insane.model.femmodel.element.Element, br.ufmg.dees.insane.model.femmodel.element.ParametricElement, 
-   * br.ufmg.dees.insane.analysismodel.AnalysisModel)
-   */
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode currentMfreeNode,
-      Element element, ParametricElement parametricElement, AnalysisModel analysisModel) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-  
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType#getEnrichmentMultipliers
-   * (br.ufmg.dees.insane.util.linearalgebra.IVector, double[], br.ufmg.dees.insane.model.femmodel.node.ElementNode, 
-   * br.ufmg.dees.insane.model.femmodel.element.Element)
-   */
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
-      ElementNode currentNode, Element element) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-  
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliersBlended(IVector naturalCoordsInGlobalCoords, double[] g,
       ElementNode currentNode, Element element) {
     // TODO Auto-generated method stub
@@ -297,6 +312,14 @@ public class BranchEnrichment3D extends EnrichmentType {
     return multipliers;
   }
   
+  /**
+   * Returns the enrichment multipliers blended and shifted.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param g the provided g
+   * @param currentNode the currentNode
+   * @param element the element
+   * @return the enrichment multipliers blended and shifted
+   */
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords, double[] g,
       ElementNode currentNode, Element element) {
     // TODO Auto-generated method stub
@@ -420,6 +443,15 @@ public class BranchEnrichment3D extends EnrichmentType {
   }
   
   
+  /**
+   * Returns the x derived enrichment multipliers.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the x derived enrichment multipliers
+   */
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
@@ -467,6 +499,15 @@ public class BranchEnrichment3D extends EnrichmentType {
     return xDerivedMult;
   }
   
+  /**
+   * Returns the x derived enrichment multipliers blended.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the x derived enrichment multipliers blended
+   */
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliersBlended(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
@@ -506,11 +547,11 @@ public class BranchEnrichment3D extends EnrichmentType {
     double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
     double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
     
-    IVector aCTFs = new IVector(4);
-    aCTFs.setElement(0, b1);
-    aCTFs.setElement(1, b2);
-    aCTFs.setElement(2, b3);
-    aCTFs.setElement(3, b4);
+    IVector aCtFs = new IVector(4);
+    aCtFs.setElement(0, b1);
+    aCtFs.setElement(1, b2);
+    aCtFs.setElement(2, b3);
+    aCtFs.setElement(3, b4);
     ////
 
     ArrayList<Double> multipliersD1 = new ArrayList<Double>();
@@ -519,7 +560,7 @@ public class BranchEnrichment3D extends EnrichmentType {
       if (currentShapeFunctionLocalIp.getElement(i) != 0) {
         correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
       }
-      multipliersD1.add((dActFs.get(i).getElement(0, 0) * correctionFactor * rampFunction + aCTFs.getElement(i) * derivedRampFunction));
+      multipliersD1.add((dActFs.get(i).getElement(0, 0) * correctionFactor * rampFunction + aCtFs.getElement(i) * derivedRampFunction));
     }
     
     ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
@@ -530,6 +571,15 @@ public class BranchEnrichment3D extends EnrichmentType {
     return xDerivedMult;
   }
   
+  /**
+   * Returns the x derived enrichment multipliers shifted.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the x derived enrichment multipliers shifted
+   */
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliersShifted(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
@@ -586,6 +636,15 @@ public class BranchEnrichment3D extends EnrichmentType {
     return xDerivedMult;
   }
   
+  /**
+   * Returns the x derived enrichment multipliers shifted and blended.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the x derived enrichment multipliers shifted and blended
+   */
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
@@ -633,22 +692,22 @@ public class BranchEnrichment3D extends EnrichmentType {
     double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
     double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
     
-    IVector aCTFs = new IVector(4);
-    aCTFs.setElement(0, b1);
-    aCTFs.setElement(1, b2);
-    aCTFs.setElement(2, b3);
-    aCTFs.setElement(3, b4);
+    IVector aCtFs = new IVector(4);
+    aCtFs.setElement(0, b1);
+    aCtFs.setElement(1, b2);
+    aCtFs.setElement(2, b3);
+    aCtFs.setElement(3, b4);
     
     double b1Node = Math.sqrt(rNode) * Math.sin(phiNode / 2);
     double b2Node = Math.sqrt(rNode) * Math.cos(phiNode / 2);
     double b3Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.sin(phiNode / 2);
     double b4Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.cos(phiNode / 2);
     
-    IVector aCTFsNode = new IVector(4);
-    aCTFsNode.setElement(0, b1Node);
-    aCTFsNode.setElement(1, b2Node);
-    aCTFsNode.setElement(2, b3Node);
-    aCTFsNode.setElement(3, b4Node);
+    IVector aCtFsNode = new IVector(4);
+    aCtFsNode.setElement(0, b1Node);
+    aCtFsNode.setElement(1, b2Node);
+    aCtFsNode.setElement(2, b3Node);
+    aCtFsNode.setElement(3, b4Node);
 
     ArrayList<Double> multipliersD1 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
@@ -657,8 +716,8 @@ public class BranchEnrichment3D extends EnrichmentType {
         correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
       }
       double correctionFactorNode = 1.0;
-      multipliersD1.add(((dActFs.get(i).getElement(0, 0) * correctionFactor) - (dActFsNode.get(i).getElement(0, 0) * correctionFactorNode))  * rampFunction +
-          (aCTFs.getElement(i) - aCTFsNode.getElement(i)) * derivedRampFunction);
+      multipliersD1.add(((dActFs.get(i).getElement(0, 0) * correctionFactor) - (dActFsNode.get(i).getElement(0, 0) * correctionFactorNode))  * rampFunction 
+          + (aCtFs.getElement(i) - aCtFsNode.getElement(i)) * derivedRampFunction);
     }
     
     ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
@@ -734,6 +793,62 @@ public class BranchEnrichment3D extends EnrichmentType {
     // TODO Auto-generated method stub
     return null;
   }
+  
+  /**
+   * Returns the y derived enrichment multipliers.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the y derived enrichment multipliers
+   */
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
+
+    IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
+    for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
+      xGlobalIp.setElement(i, 0, naturalCoordsInGlobalCoords.getElement(i));
+    }
+    Vector<Double> currentShapeFunctionGiP = new Vector<Double>();
+    Vector<IMatrix> mPoints = (Vector<IMatrix>)localElement.getElementValues("mPoints");
+    IMatrix mGlobalToLocal = (IMatrix)localElement.getElementValues("mGlobalToLocal");
+    this.discontinuity.getShapeFunction(xGlobalIp, currentShapeFunctionGiP, mPoints, mGlobalToLocal);
+
+    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
+
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
+    
+    double r = (double) rAndPhiAndXAndY.get("r");
+    double phi = (double) rAndPhiAndXAndY.get("phi");
+    double x = (double) rAndPhiAndXAndY.get("x");  
+    double y = (double) rAndPhiAndXAndY.get("y");
+    int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
+    
+    Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
+
+    ArrayList<Double> multipliersD2 = new ArrayList<Double>();
+    for (int i = 0; i < 4; i++) {
+      double correctionFactor = 1.0;
+      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
+        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      }
+      multipliersD2.add((dActFs.get(i).getElement(1, 0)) * correctionFactor);
+    }
+
+    ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
+    yDerivedMult.add(multipliersD2);
+    yDerivedMult.add(multipliersD2);
+    yDerivedMult.add(multipliersD2);
+
+    return yDerivedMult;
+  }
 
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType#getZDerivedEnrichmentMultipliers
@@ -800,6 +915,62 @@ public class BranchEnrichment3D extends EnrichmentType {
     // TODO Auto-generated method stub
     return null;
   }
+  
+  /**
+   * Returns the z derived enrichment multipliers.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the z derived enrichment multipliers
+   */
+  @SuppressWarnings("unchecked")
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
+
+    IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
+    for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
+      xGlobalIp.setElement(i, 0, naturalCoordsInGlobalCoords.getElement(i));
+    }
+    Vector<Double> currentShapeFunctionGiP = new Vector<Double>();
+    Vector<IMatrix> mPoints = (Vector<IMatrix>)localElement.getElementValues("mPoints");
+    IMatrix mGlobalToLocal = (IMatrix)localElement.getElementValues("mGlobalToLocal");
+    this.discontinuity.getShapeFunction(xGlobalIp, currentShapeFunctionGiP, mPoints, mGlobalToLocal);
+
+    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
+    IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
+
+    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
+    
+    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
+    
+    HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
+    
+    double r = (double) rAndPhiAndXAndY.get("r");
+    double phi = (double) rAndPhiAndXAndY.get("phi");
+    double x = (double) rAndPhiAndXAndY.get("x");  
+    double y = (double) rAndPhiAndXAndY.get("y");
+    int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
+    
+    Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
+
+    ArrayList<Double> multipliersD3 = new ArrayList<Double>();
+    for (int i = 0; i < 4; i++) {
+      double correctionFactor = 1.0;
+      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
+        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
+      }
+      multipliersD3.add((dActFs.get(i).getElement(2, 0)) * correctionFactor);
+    }
+
+    ArrayList<ArrayList<Double>> zDerivedMult = new ArrayList<ArrayList<Double>>();
+    zDerivedMult.add(multipliersD3);
+    zDerivedMult.add(multipliersD3);
+    zDerivedMult.add(multipliersD3);
+
+    return zDerivedMult;
+  }
 
   /* (non-Javadoc)
    * @see br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType#setLabel(java.lang.String)
@@ -854,55 +1025,15 @@ public class BranchEnrichment3D extends EnrichmentType {
     this.discontinuity = discontinuity;
   }
   
-  
-
-  @SuppressWarnings("unchecked")
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
-
-    IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
-    for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
-      xGlobalIp.setElement(i, 0, naturalCoordsInGlobalCoords.getElement(i));
-    }
-    Vector<Double> currentShapeFunctionGiP = new Vector<Double>();
-    Vector<IMatrix> mPoints = (Vector<IMatrix>)localElement.getElementValues("mPoints");
-    IMatrix mGlobalToLocal = (IMatrix)localElement.getElementValues("mGlobalToLocal");
-    this.discontinuity.getShapeFunction(xGlobalIp, currentShapeFunctionGiP, mPoints, mGlobalToLocal);
-
-    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
-    IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
-
-    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
-    
-    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
-    
-    HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
-    
-    double r = (double) rAndPhiAndXAndY.get("r");
-    double phi = (double) rAndPhiAndXAndY.get("phi");
-    double x = (double) rAndPhiAndXAndY.get("x");  
-    double y = (double) rAndPhiAndXAndY.get("y");
-    int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
-    
-    Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
-
-    ArrayList<Double> multipliersD2 = new ArrayList<Double>();
-    for (int i = 0; i < 4; i++) {
-      double correctionFactor = 1.0;
-      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
-        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
-      }
-      multipliersD2.add((dActFs.get(i).getElement(1, 0)) * correctionFactor);
-    }
-
-    ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
-    yDerivedMult.add(multipliersD2);
-    yDerivedMult.add(multipliersD2);
-    yDerivedMult.add(multipliersD2);
-
-    return yDerivedMult;
-  }
-  
+  /**
+   * Returns the y derived enrichment multipliers blended.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the y derived enrichment multipliers blended
+   */
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliersBlended(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
@@ -942,11 +1073,11 @@ public class BranchEnrichment3D extends EnrichmentType {
     double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
     double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
     
-    IVector aCTFs = new IVector(4);
-    aCTFs.setElement(0, b1);
-    aCTFs.setElement(1, b2);
-    aCTFs.setElement(2, b3);
-    aCTFs.setElement(3, b4);
+    IVector aCtFs = new IVector(4);
+    aCtFs.setElement(0, b1);
+    aCtFs.setElement(1, b2);
+    aCtFs.setElement(2, b3);
+    aCtFs.setElement(3, b4);
     ////
 
     ArrayList<Double> multipliersD2 = new ArrayList<Double>();
@@ -955,7 +1086,7 @@ public class BranchEnrichment3D extends EnrichmentType {
       if (currentShapeFunctionLocalIp.getElement(i) != 0) {
         correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
       }
-      multipliersD2.add((dActFs.get(i).getElement(1, 0) * correctionFactor * rampFunction + aCTFs.getElement(i) * derivedRampFunction));
+      multipliersD2.add((dActFs.get(i).getElement(1, 0) * correctionFactor * rampFunction + aCtFs.getElement(i) * derivedRampFunction));
     }
 
     ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
@@ -966,6 +1097,15 @@ public class BranchEnrichment3D extends EnrichmentType {
     return yDerivedMult;
   }
   
+  /**
+   * Returns the y derived enrichment multipliers shifted.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the y derived enrichment multipliers shifted
+   */
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliersShifted(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
@@ -1022,6 +1162,15 @@ public class BranchEnrichment3D extends EnrichmentType {
     return yDerivedMult;
   }
   
+  /**
+   * Returns the y derived enrichment multipliers shifted and blended.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the y derived enrichment multipliers shifted and blended
+   */
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
@@ -1069,22 +1218,22 @@ public class BranchEnrichment3D extends EnrichmentType {
     double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
     double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
     
-    IVector aCTFs = new IVector(4);
-    aCTFs.setElement(0, b1);
-    aCTFs.setElement(1, b2);
-    aCTFs.setElement(2, b3);
-    aCTFs.setElement(3, b4);
+    IVector aCtFs = new IVector(4);
+    aCtFs.setElement(0, b1);
+    aCtFs.setElement(1, b2);
+    aCtFs.setElement(2, b3);
+    aCtFs.setElement(3, b4);
     
     double b1Node = Math.sqrt(rNode) * Math.sin(phiNode / 2);
     double b2Node = Math.sqrt(rNode) * Math.cos(phiNode / 2);
     double b3Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.sin(phiNode / 2);
     double b4Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.cos(phiNode / 2);
     
-    IVector aCTFsNode = new IVector(4);
-    aCTFsNode.setElement(0, b1Node);
-    aCTFsNode.setElement(1, b2Node);
-    aCTFsNode.setElement(2, b3Node);
-    aCTFsNode.setElement(3, b4Node);
+    IVector aCtFsNode = new IVector(4);
+    aCtFsNode.setElement(0, b1Node);
+    aCtFsNode.setElement(1, b2Node);
+    aCtFsNode.setElement(2, b3Node);
+    aCtFsNode.setElement(3, b4Node);
 
     ArrayList<Double> multipliersD1 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
@@ -1093,8 +1242,8 @@ public class BranchEnrichment3D extends EnrichmentType {
         correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
       }
       double correctionFactorNode = 1.0;
-      multipliersD1.add(((dActFs.get(i).getElement(1, 0) * correctionFactor) - (dActFsNode.get(i).getElement(1, 0) * correctionFactorNode))  * rampFunction +
-          (aCTFs.getElement(i) - aCTFsNode.getElement(i)) * derivedRampFunction);
+      multipliersD1.add(((dActFs.get(i).getElement(1, 0) * correctionFactor) - (dActFsNode.get(i).getElement(1, 0) * correctionFactorNode))  * rampFunction 
+          + (aCtFs.getElement(i) - aCtFsNode.getElement(i)) * derivedRampFunction);
     }
     
     ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
@@ -1105,53 +1254,15 @@ public class BranchEnrichment3D extends EnrichmentType {
     return yDerivedMult;
   }
 
-  @SuppressWarnings("unchecked")
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
-
-    IMatrix xGlobalIp = new IMatrix(naturalCoordsInGlobalCoords.getSize(), 1);
-    for (int i = 0; i < naturalCoordsInGlobalCoords.getSize(); i++) {
-      xGlobalIp.setElement(i, 0, naturalCoordsInGlobalCoords.getElement(i));
-    }
-    Vector<Double> currentShapeFunctionGiP = new Vector<Double>();
-    Vector<IMatrix> mPoints = (Vector<IMatrix>)localElement.getElementValues("mPoints");
-    IMatrix mGlobalToLocal = (IMatrix)localElement.getElementValues("mGlobalToLocal");
-    this.discontinuity.getShapeFunction(xGlobalIp, currentShapeFunctionGiP, mPoints, mGlobalToLocal);
-
-    IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
-    IVector currentShapeFunctionLocalIp = localElement.getShape().getOriginalShape().getShapeFunction(lIp, cN);
-
-    IPoint3d analysisPoint = new IPoint3d(naturalCoordsInGlobalCoords.getVector());
-    
-    Point_3 point = new Point_3(analysisPoint.getX(), analysisPoint.getY(), analysisPoint.getZ());
-    
-    HashMap<String, Object> rAndPhiAndXAndY = this.getRAndPhiAndXAndY(point);
-    
-    double r = (double) rAndPhiAndXAndY.get("r");
-    double phi = (double) rAndPhiAndXAndY.get("phi");
-    double x = (double) rAndPhiAndXAndY.get("x");  
-    double y = (double) rAndPhiAndXAndY.get("y");
-    int idClosest = (int) rAndPhiAndXAndY.get("idClosest");
-    
-    Vector<IMatrix> dActFs = getDerivativeActFs(r, phi, x, y, idClosest);
-
-    ArrayList<Double> multipliersD3 = new ArrayList<Double>();
-    for (int i = 0; i < 4; i++) {
-      double correctionFactor = 1.0;
-      if (currentShapeFunctionLocalIp.getElement(i) != 0) {
-        correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
-      }
-      multipliersD3.add((dActFs.get(i).getElement(2, 0)) * correctionFactor);
-    }
-
-    ArrayList<ArrayList<Double>> zDerivedMult = new ArrayList<ArrayList<Double>>();
-    zDerivedMult.add(multipliersD3);
-    zDerivedMult.add(multipliersD3);
-    zDerivedMult.add(multipliersD3);
-
-    return zDerivedMult;
-  }
-  
+  /**
+   * Returns the z derived enrichment multipliers blended.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the z derived enrichment multipliers blended
+   */
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliersBlended(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
@@ -1191,11 +1302,11 @@ public class BranchEnrichment3D extends EnrichmentType {
     double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
     double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
     
-    IVector aCTFs = new IVector(4);
-    aCTFs.setElement(0, b1);
-    aCTFs.setElement(1, b2);
-    aCTFs.setElement(2, b3);
-    aCTFs.setElement(3, b4);
+    IVector aCtFs = new IVector(4);
+    aCtFs.setElement(0, b1);
+    aCtFs.setElement(1, b2);
+    aCtFs.setElement(2, b3);
+    aCtFs.setElement(3, b4);
     ////
 
     ArrayList<Double> multipliersD3 = new ArrayList<Double>();
@@ -1204,7 +1315,7 @@ public class BranchEnrichment3D extends EnrichmentType {
       if (currentShapeFunctionLocalIp.getElement(i) != 0) {
         correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
       }
-      multipliersD3.add((dActFs.get(i).getElement(2, 0) * correctionFactor * rampFunction + aCTFs.getElement(i) * derivedRampFunction));
+      multipliersD3.add((dActFs.get(i).getElement(2, 0) * correctionFactor * rampFunction + aCtFs.getElement(i) * derivedRampFunction));
     }
 
     ArrayList<ArrayList<Double>> zDerivedMult = new ArrayList<ArrayList<Double>>();
@@ -1215,6 +1326,15 @@ public class BranchEnrichment3D extends EnrichmentType {
     return zDerivedMult;
   }
   
+  /**
+   * Returns the z derived enrichment multipliers shifted.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the z derived enrichment multipliers shifted
+   */
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliersShifted(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
@@ -1271,6 +1391,15 @@ public class BranchEnrichment3D extends EnrichmentType {
     return zDerivedMult;
   }
   
+  /**
+   * Returns the z derived enrichment multipliers shifted and blended.
+   * @param naturalCoordsInGlobalCoords the naturalCoordsInGlobalCoords
+   * @param currentNode the currentNode
+   * @param localElement the localElement
+   * @param nodeCounter the nodeCounter
+   * @param lIp the lIp
+   * @return the z derived enrichment multipliers shifted and blended
+   */
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliersBlendedShifted(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element localElement, int nodeCounter, double[] lIp) {
@@ -1318,22 +1447,22 @@ public class BranchEnrichment3D extends EnrichmentType {
     double b3 = Math.sqrt(r) * Math.sin(phi) * Math.sin(phi / 2);
     double b4 = Math.sqrt(r) * Math.sin(phi) * Math.cos(phi / 2);
     
-    IVector aCTFs = new IVector(4);
-    aCTFs.setElement(0, b1);
-    aCTFs.setElement(1, b2);
-    aCTFs.setElement(2, b3);
-    aCTFs.setElement(3, b4);
+    IVector aCtFs = new IVector(4);
+    aCtFs.setElement(0, b1);
+    aCtFs.setElement(1, b2);
+    aCtFs.setElement(2, b3);
+    aCtFs.setElement(3, b4);
     
     double b1Node = Math.sqrt(rNode) * Math.sin(phiNode / 2);
     double b2Node = Math.sqrt(rNode) * Math.cos(phiNode / 2);
     double b3Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.sin(phiNode / 2);
     double b4Node = Math.sqrt(rNode) * Math.sin(phiNode) * Math.cos(phiNode / 2);
     
-    IVector aCTFsNode = new IVector(4);
-    aCTFsNode.setElement(0, b1Node);
-    aCTFsNode.setElement(1, b2Node);
-    aCTFsNode.setElement(2, b3Node);
-    aCTFsNode.setElement(3, b4Node);
+    IVector aCtFsNode = new IVector(4);
+    aCtFsNode.setElement(0, b1Node);
+    aCtFsNode.setElement(1, b2Node);
+    aCtFsNode.setElement(2, b3Node);
+    aCtFsNode.setElement(3, b4Node);
 
     ArrayList<Double> multipliersD1 = new ArrayList<Double>();
     for (int i = 0; i < 4; i++) {
@@ -1342,8 +1471,8 @@ public class BranchEnrichment3D extends EnrichmentType {
         correctionFactor = currentShapeFunctionGiP.get(i) / currentShapeFunctionLocalIp.getElement(i);
       }
       double correctionFactorNode = 1.0;
-      multipliersD1.add(((dActFs.get(i).getElement(2, 0) * correctionFactor) - (dActFsNode.get(i).getElement(2, 0) * correctionFactorNode))  * rampFunction +
-          (aCTFs.getElement(i) - aCTFsNode.getElement(i)) * derivedRampFunction);
+      multipliersD1.add(((dActFs.get(i).getElement(2, 0) * correctionFactor) - (dActFsNode.get(i).getElement(2, 0) * correctionFactorNode))  * rampFunction 
+          + (aCtFs.getElement(i) - aCtFsNode.getElement(i)) * derivedRampFunction);
     }
     
     ArrayList<ArrayList<Double>> zDerivedMult = new ArrayList<ArrayList<Double>>();

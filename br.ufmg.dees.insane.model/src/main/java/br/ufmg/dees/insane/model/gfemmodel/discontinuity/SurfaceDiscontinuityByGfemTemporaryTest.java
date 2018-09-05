@@ -1,12 +1,8 @@
 /**
  * 
  */
-package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.ListIterator;
+package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemSolid;
@@ -32,9 +28,16 @@ import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ListIterator;
+
 import vtk.vtkNativeLibrary;
 
 /**
+ * Temporary test.
  * @author Kelson Wolff
  * @since October, 2017
  *
@@ -196,9 +199,9 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
   private static void testIsInsideTetrahedron() {
     Element elm = getTetrahedron();
     SurfaceDiscontinuityByGfem sd = new SurfaceDiscontinuityByGfem();
-    double[] pt1 = {0.5, 0.5, 0.5};
-    double[] pt2 = {1.0, 1.0, 1.0};
-    double[] pt3 = {1.5, 1.5, 1.5};
+    final double[] pt1 = {0.5, 0.5, 0.5};
+    final double[] pt2 = {1.0, 1.0, 1.0};
+    final double[] pt3 = {1.5, 1.5, 1.5};
     sd.isInsideTetrahedron(pt1, elm);
 
     // define output filename 
@@ -224,9 +227,9 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
   }
   
   private static void testPointLiesInsideMe() {
-    IPoint3d vCoords1 = new IPoint3d(0.0, 0.0, 0.0);
-    IPoint3d vCoords2 = new IPoint3d(1.0, 0.0, 0.0);
-    IPoint3d vCoords3 = new IPoint3d(0.0, 1.0, 0.0);
+    final IPoint3d vCoords1 = new IPoint3d(0.0, 0.0, 0.0);
+    final IPoint3d vCoords2 = new IPoint3d(1.0, 0.0, 0.0);
+    final IPoint3d vCoords3 = new IPoint3d(0.0, 1.0, 0.0);
     
     Vertex vtx1 = new Vertex();
     vtx1.setLabel(0);
@@ -243,18 +246,18 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     facet1.addVertex(vtx1);
     facet1.addVertex(vtx2);
     facet1.addVertex(vtx3);
-    FacetEdge edge_12 = new FacetEdge();
-    edge_12.addVertex(vtx1);
-    edge_12.addVertex(vtx2);
-    FacetEdge edge_23 = new FacetEdge();
-    edge_23.addVertex(vtx2);
-    edge_23.addVertex(vtx3);
-    FacetEdge edge_31 = new FacetEdge();
-    edge_31.addVertex(vtx3);
-    edge_31.addVertex(vtx1);
-    facet1.addEdge(edge_12);
-    facet1.addEdge(edge_23);
-    facet1.addEdge(edge_31);
+    FacetEdge edge12 = new FacetEdge();
+    edge12.addVertex(vtx1);
+    edge12.addVertex(vtx2);
+    FacetEdge edge23 = new FacetEdge();
+    edge23.addVertex(vtx2);
+    edge23.addVertex(vtx3);
+    FacetEdge edge31 = new FacetEdge();
+    edge31.addVertex(vtx3);
+    edge31.addVertex(vtx1);
+    facet1.addEdge(edge12);
+    facet1.addEdge(edge23);
+    facet1.addEdge(edge31);
     
     double[] point1 = {0.50001, 0.50001, 0.0};
     double[] point2 = {0.4999, 0.4999, 0.0};
@@ -271,7 +274,8 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
   }
 
   /**
-   * @param args
+   * The main method of this class.
+   * @param args the arguments
    */
   public static void main(String[] args) {
     // TODO Auto-generated method stub

@@ -1,13 +1,13 @@
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.geometry.surface3d.FacetEdge;
 import br.ufmg.dees.insane.geometry.surface3d.Vertex;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ListIterator;
 
 /**
  * A class representing a one dimensional finite element for surface discontinuity crack tip computations.
@@ -82,7 +82,7 @@ public class FemModel1DElement {
   }
 
   /**
-   * Sets the facet edge containing the geometric information of this element
+   * Sets the facet edge containing the geometric information of this element.
    * @param myEdge the myEdge to set
    */
   public void setMyEdge(FacetEdge myEdge) {
@@ -127,6 +127,10 @@ public class FemModel1DElement {
     return k;
   }
   
+  /**
+   * Returns the force vector.
+   * @return the force vector
+   */
   public IVector getMyForceVector() {
     IVector f = new IVector(2);
     double ld = Double.MIN_VALUE;

@@ -229,7 +229,7 @@ public class SurfaceDiscontinuityByGfem {
    * Option for using or discarding the elements enriched with branch functions on
    * DCM (Displacement Correlation Method) computations. The default value is false.
    */
-  private boolean discardBranchEnrichedElementsOnDCMComputations;
+  private boolean discardBranchEnrichedElementsOnDcmComputations;
   
   /**
    * Option for applying blending elements treatment or not. True if the blending 
@@ -266,12 +266,11 @@ public class SurfaceDiscontinuityByGfem {
    * @param surface The path of the vtk file containing the surface discontinuity
    * @param crackTipVertices Provided vertices at surface discontinuity tip
    * @param numAddBranchEnrLayers Number of additional  branch enriched layers to be applied on branch enrichment
-   * @param discardBranchEnrichedElementsOnDCMComputations option for using or discarding the elements enriched with branch functions on
-   * DCM computations
+   * @param discardBranchEnrichedElementsOnDcmComputations option for using or discarding the elements enriched with branch functions on DCM computations
    * @param treatBlendingElements option for applying blending elements treatment or not
    */
   public SurfaceDiscontinuityByGfem(String label, String solid, String surface, Model model, int numIntPoint, 
-      int[] crackTipVertices, int numAddBranchEnrLayers, boolean discardBranchEnrichedElementsOnDCMComputations,
+      int[] crackTipVertices, int numAddBranchEnrLayers, boolean discardBranchEnrichedElementsOnDcmComputations,
       boolean treatBlendingElements) {
     this.label = label;
     this.solid = solid;
@@ -287,7 +286,7 @@ public class SurfaceDiscontinuityByGfem {
     this.signEnrichment.setDiscontinuity(this);
     this.branchEnrichment.setDiscontinuity(this);
     this.verticesDisplacementCorrelationMethodPoints = new ArrayList<double[]>();
-    this.discardBranchEnrichedElementsOnDCMComputations = discardBranchEnrichedElementsOnDCMComputations;
+    this.discardBranchEnrichedElementsOnDcmComputations = discardBranchEnrichedElementsOnDcmComputations;
     this.treatBlendingElements = treatBlendingElements;
     this.surfaceTipPointsInsideBoundaries = new ArrayList<Point_3>();
     this.surfaceTipLayersMap = new HashMap<String, Integer>();
@@ -302,12 +301,11 @@ public class SurfaceDiscontinuityByGfem {
    * @param solid The path of the vtk file containing the solid
    * @param surface The path of the vtk file containing the surface discontinuity
    * @param numAddBranchEnrLayers Number of additional  branch enriched layers to be applied on branch enrichment
-   * @param discardBranchEnrichedElementsOnDCMComputations option for using or discarding the elements enriched with branch functions on
-   * DCM computations
+   * @param discardBranchEnrichedElementsOnDcmComputations option for using or discarding the elements enriched with branch functions on DCM computations
    * @param treatBlendingElements option for applying blending elements treatment or not
    */
   public SurfaceDiscontinuityByGfem(String label, String solid, String surface, Model model, int numIntPoint, 
-      int numAddBranchEnrLayers, boolean discardBranchEnrichedElementsOnDCMComputations, boolean treatBlendingElements) {
+      int numAddBranchEnrLayers, boolean discardBranchEnrichedElementsOnDcmComputations, boolean treatBlendingElements) {
     this.label = label;
     this.solid = solid;
     this.initialSurface = surface;
@@ -322,7 +320,7 @@ public class SurfaceDiscontinuityByGfem {
     this.signEnrichment.setDiscontinuity(this);
     this.branchEnrichment.setDiscontinuity(this);
     this.verticesDisplacementCorrelationMethodPoints = new ArrayList<double[]>();
-    this.discardBranchEnrichedElementsOnDCMComputations = discardBranchEnrichedElementsOnDCMComputations;
+    this.discardBranchEnrichedElementsOnDcmComputations = discardBranchEnrichedElementsOnDcmComputations;
     this.treatBlendingElements = treatBlendingElements;
     this.surfaceTipPointsInsideBoundaries = new ArrayList<Point_3>();
     this.surfaceTipLayersMap = new HashMap<String, Integer>();
@@ -370,7 +368,7 @@ public class SurfaceDiscontinuityByGfem {
         nodeFromGfemModel.getNodeValues().put("ORIGINAL_COEFFICIENTS_C", o);
       }
       if (nodeFromGfemModel.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-        DoublePointValues o = new DoublePointValues ();
+        DoublePointValues o = new DoublePointValues();
         o.setPointValueAsDouble(((DoublePointValues) nodeFromGfemModel.getNodeValues().get(Node.PRE_STATE_VARIABLE)).getDoublePointValue());
         nodeFromGfemModel.getNodeValues().put("ORIGINAL_PRE_STATE_VARIABLE", o);
       }
@@ -519,9 +517,9 @@ public class SurfaceDiscontinuityByGfem {
         }
       }
       boolean isEnriched = false;
-      if (elementEnrichmentLabels.contains("Sign") || 
-          elementEnrichmentLabels.contains("Branch") || 
-          elementEnrichmentLabels.contains("Blend")) {
+      if (elementEnrichmentLabels.contains("Sign") 
+          || elementEnrichmentLabels.contains("Branch") 
+          || elementEnrichmentLabels.contains("Blend")) {
         isEnriched = true;
       }
       elm.getElementValues().put("ENRICHMENT_EQUATIONS", elementEnrichmentEquations);
@@ -563,8 +561,8 @@ public class SurfaceDiscontinuityByGfem {
   private void buildSurfaceDiscontinuityTip(int[] crackTipVertices) {
     this.surfaceTip = new ArrayList<Vertex>();
     if (crackTipVertices == null || crackTipVertices.length == 0) {
-      Vector<Segment_3> m_cutBoundary = this.geometryHandler.getM_cutBoundary();
-      Iterator<Segment_3> tipSegments = m_cutBoundary.iterator();
+      Vector<Segment_3> mCutBoundary = this.geometryHandler.getM_cutBoundary();
+      Iterator<Segment_3> tipSegments = mCutBoundary.iterator();
       while (tipSegments.hasNext()) {
         Segment_3 segment = tipSegments.next();
         double x0 = segment.vertex(0).x();
@@ -605,7 +603,7 @@ public class SurfaceDiscontinuityByGfem {
     
     // for each vertex on surface discontinuity tip verifies if vertex is on, inside or outside the solid boundaries
     ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
-    while(tipVertices.hasNext()) {
+    while (tipVertices.hasNext()) {
       Vertex tipVertex = tipVertices.next();
       double[] point = tipVertex.getCoords().getCoords();
       boolean inside = false;
@@ -776,12 +774,12 @@ public class SurfaceDiscontinuityByGfem {
             boundaryVertex.setConormalVector(conormal);
             List<Facet> facetsA = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).getFacetsIbelongTo();
             List<Facet> facetsB = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1).getFacetsIbelongTo();
-            List<Facet> facetsAB = new ArrayList<Facet>();
-            facetsAB.addAll(facetsA);
-            facetsAB.addAll(facetsB);
+            List<Facet> facetsAb = new ArrayList<Facet>();
+            facetsAb.addAll(facetsA);
+            facetsAb.addAll(facetsB);
             final Set<Facet> setToReturn = new HashSet<Facet>();
             final Set<Facet> set1 = new HashSet<Facet>();
-            for (Facet currentFacet : facetsAB) {
+            for (Facet currentFacet : facetsAb) {
               if (!set1.add(currentFacet)) {
                 setToReturn.add(currentFacet);
               }
@@ -1418,11 +1416,16 @@ public class SurfaceDiscontinuityByGfem {
     x.set(aux);
   }
   
-  public void getShapeFunctionDependentOnLocalCoords(IMatrix xi, Vector<Double> ShapeFunction) {
-    ShapeFunction.add(xi.getElement(0, 0));
-    ShapeFunction.add(xi.getElement(1, 0));
-    ShapeFunction.add(1 - xi.getElement(0, 0) - xi.getElement(1, 0) - xi.getElement(2, 0));
-    ShapeFunction.add(xi.getElement(2, 0));
+  /**
+   * Sets the shape function in provided vector shapeFunction.
+   * @param xi the xi
+   * @param shapeFunction the provided vector shapeFunction
+   */
+  public void getShapeFunctionDependentOnLocalCoords(IMatrix xi, Vector<Double> shapeFunction) {
+    shapeFunction.add(xi.getElement(0, 0));
+    shapeFunction.add(xi.getElement(1, 0));
+    shapeFunction.add(1 - xi.getElement(0, 0) - xi.getElement(1, 0) - xi.getElement(2, 0));
+    shapeFunction.add(xi.getElement(2, 0));
     
   }
   
@@ -1476,10 +1479,17 @@ public class SurfaceDiscontinuityByGfem {
     }
   }
   
-  public void getShapeFunction(IMatrix x, Vector<Double> ShapeFunction, Vector<IMatrix> mPoints, IMatrix mGlobalToLocal) {
+  /**
+   * Sets the shape function in the provided shapeFunction parameter.
+   * @param x the provided matrix x
+   * @param shapeFunction the provided shapeFunction parameter 
+   * @param mPoints the provided vector mPoints
+   * @param mGlobalToLocal the provided matrix mGlobalToLocal
+   */
+  public void getShapeFunction(IMatrix x, Vector<Double> shapeFunction, Vector<IMatrix> mPoints, IMatrix mGlobalToLocal) {
     IMatrix xi = new IMatrix(3, 1);
     transformGlobalToLocalCoordinatesByUsingLinearShapeFunctions(x, xi, mPoints, mGlobalToLocal);
-    getShapeFunctionDependentOnLocalCoords(xi, ShapeFunction);
+    getShapeFunctionDependentOnLocalCoords(xi, shapeFunction);
   }
   
   private void transformGlobalToLocalCoordinatesByUsingLinearShapeFunctions(IMatrix x, IMatrix xi, Vector<IMatrix> mPoints, IMatrix mGlobalToLocal) {
@@ -2415,7 +2425,7 @@ public class SurfaceDiscontinuityByGfem {
   
   /**
    * Updates the representation of this discontinuity due to the propagation.
-   * @throws Exception 
+   * @throws Exception the exception
    */
   public void update() throws Exception {
     if (this.nStep != 0) {
@@ -2580,12 +2590,20 @@ public class SurfaceDiscontinuityByGfem {
   }
 
   /**
+   * Returns the label.
    * @return the label.
    */
   public String getLabel() {
     return label;
   }
   
+  /**
+   * Sets the CellIdsForVtkOutput.
+   * @param above the points above
+   * @param cellIds the cell Ids to set
+   * @param mTriangleAbove the mTriangleAbove
+   * @param mConnectTriangle the mConnectTriangle
+   */
   public void getCellIdsForVtkOutput(int above, Vector<Integer> cellIds, Vector<Integer> mTriangleAbove, Vector<IMatrix> mConnectTriangle) {
     if (above == -1) {
       this.getCellIdsForVtkOutput(cellIds, mConnectTriangle);
@@ -2594,6 +2612,11 @@ public class SurfaceDiscontinuityByGfem {
     }
   }
   
+  /**
+   * Sets the CellIdsForVtkOutput.
+   * @param cellIds the cell Ids to set
+   * @param mConnectTriangle the mConnectTriangle
+   */
   public void getCellIdsForVtkOutput(Vector<Integer> cellIds, Vector<IMatrix> mConnectTriangle) {
     int numberOfElements = mConnectTriangle.size();
     for (int cellId = 0; cellId < numberOfElements; cellId++) {
@@ -2601,6 +2624,11 @@ public class SurfaceDiscontinuityByGfem {
     }
   }
   
+  /**
+   * Writes the vertex normal vectors to VTK file.
+   * @param filename the VTK file name
+   * @param scale the scale to be applied
+   */
   public void writeVertexNormalVectorsToVtkFile(String filename, double scale) {
     
     vtkAppendPolyData appender = new vtkAppendPolyData();
@@ -2613,67 +2641,72 @@ public class SurfaceDiscontinuityByGfem {
     vtkRenderWindowInteractor renderWindowInteractor  = new vtkRenderWindowInteractor();
     
     ListIterator<Vertex> vertices = this.surfaceGeometry.getMyVertices().listIterator();
-    while(vertices.hasNext()) {
+    while (vertices.hasNext()) {
       Vertex vertex = vertices.next();
       double[] p = vertex.getCoords().toVector().toDoubleArray();
       double[] n = vertex.getNormalVector().toDoubleArray();
       double[] t = vertex.getTangentVector().toDoubleArray();
       double[] c = vertex.getConormalVector().toDoubleArray();
-      
+
+      // Generate a start point
+      double[] startPoint = p;
+
+      // Compute a basis
+      double[] normalizedX = n;
+      double[] normalizedY = t;
+      double[] normalizedZ = c;
+
+      // Create the direction cosine matrix
+      vtkMatrix4x4 matrix = new vtkMatrix4x4();
+      matrix.Identity();
+      for (int i = 0; i < 3; i++) {
+        matrix.SetElement(i, 0, normalizedX[i]);
+        matrix.SetElement(i, 1, normalizedY[i]);
+        matrix.SetElement(i, 2, normalizedZ[i]);
+      }
+
+      // Apply the transforms
+      vtkTransform transform = new vtkTransform();
+      transform.Translate(startPoint);
+      transform.Concatenate(matrix);
+      transform.Scale(scale, scale, scale);
+
       //Create an arrow.
-        vtkArrowSource normalVector = new vtkArrowSource();
-        
-        // Generate a start point
-        double[] startPoint = p;
-        
-        // Compute a basis
-        double[] normalizedX = n;
-        double[] normalizedY = t;
-        double[] normalizedZ = c;
-        
-        // Create the direction cosine matrix
-        vtkMatrix4x4 matrix = new vtkMatrix4x4();
-        matrix.Identity();
-        for (int i = 0; i < 3; i++) {
-          matrix.SetElement(i, 0, normalizedX[i]);
-          matrix.SetElement(i, 1, normalizedY[i]);
-          matrix.SetElement(i, 2, normalizedZ[i]);
-        }
-        
-        // Apply the transforms
-        vtkTransform transform = new vtkTransform();
-        transform.Translate(startPoint);
-        transform.Concatenate(matrix);
-        transform.Scale(scale, scale, scale);
-        
-        // Transform the polydata
-        vtkTransformPolyDataFilter transformPD = new vtkTransformPolyDataFilter();
-        transformPD.SetTransform(transform);
-        transformPD.SetInputConnection(normalVector.GetOutputPort());
-        transformPD.Update();
-        
-        //Create a mapper and actor for the arrow
-        vtkPolyDataMapper mapper = new vtkPolyDataMapper();
-        mapper.SetInputData(transformPD.GetOutput());
-        vtkActor actor = new vtkActor();
-        actor.SetMapper(mapper); 
-        
-        // Adds actor to renderer, render window, and interactor
-        renderer.AddActor(actor);
-        renderWindow.AddRenderer(renderer);
-        renderWindowInteractor.SetRenderWindow(renderWindow);
-        
-        // Join actors  
-        appender.AddInputData(transformPD.GetOutput());
-        appender.Update();
-        
-        // Add the actors to the scene
-        writer.SetInputData(appender.GetOutput());
-        writer.Update();
-        writer.Write();
+      vtkArrowSource normalVector = new vtkArrowSource();
+      
+      // Transform the polydata
+      vtkTransformPolyDataFilter transformPd = new vtkTransformPolyDataFilter();
+      transformPd.SetTransform(transform);
+      transformPd.SetInputConnection(normalVector.GetOutputPort());
+      transformPd.Update();
+
+      //Create a mapper and actor for the arrow
+      vtkPolyDataMapper mapper = new vtkPolyDataMapper();
+      mapper.SetInputData(transformPd.GetOutput());
+      vtkActor actor = new vtkActor();
+      actor.SetMapper(mapper); 
+
+      // Adds actor to renderer, render window, and interactor
+      renderer.AddActor(actor);
+      renderWindow.AddRenderer(renderer);
+      renderWindowInteractor.SetRenderWindow(renderWindow);
+
+      // Join actors  
+      appender.AddInputData(transformPd.GetOutput());
+      appender.Update();
+
+      // Add the actors to the scene
+      writer.SetInputData(appender.GetOutput());
+      writer.Update();
+      writer.Write();
     }
   }
   
+  /**
+   * Writes the vertex tip normal vectors to VTK file.
+   * @param filename the VTK file name
+   * @param scale the scale to be applied
+   */
   public void writeVertexTipNormalVectorsToVtkFile(String filename, double scale) {
     
     vtkAppendPolyData appender = new vtkAppendPolyData();
@@ -2686,69 +2719,76 @@ public class SurfaceDiscontinuityByGfem {
     vtkRenderWindowInteractor renderWindowInteractor  = new vtkRenderWindowInteractor();
     
     ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
-    while(tipVertices.hasNext()) {
+    while (tipVertices.hasNext()) {
       Vertex tipVertex = tipVertices.next();
       if (!tipVertex.isOutsideBoundaries()) {
         double[] p = tipVertex.getCoords().toVector().toDoubleArray();
         double[] n = tipVertex.getNormalVector().toDoubleArray();
         double[] t = tipVertex.getTangentVector().toDoubleArray();
         double[] c = tipVertex.getConormalVector().toDoubleArray();
+
         
+
+        // Generate a start point
+        double[] startPoint = p;
+
+        // Compute a basis
+        double[] normalizedX = n;
+        double[] normalizedY = t;
+        double[] normalizedZ = c;
+
+        // Create the direction cosine matrix
+        vtkMatrix4x4 matrix = new vtkMatrix4x4();
+        matrix.Identity();
+        for (int i = 0; i < 3; i++) {
+          matrix.SetElement(i, 0, normalizedX[i]);
+          matrix.SetElement(i, 1, normalizedY[i]);
+          matrix.SetElement(i, 2, normalizedZ[i]);
+        }
+
+        // Apply the transforms
+        vtkTransform transform = new vtkTransform();
+        transform.Translate(startPoint);
+        transform.Concatenate(matrix);
+        transform.Scale(scale, scale, scale);
+
         //Create an arrow.
-          vtkArrowSource normalVector = new vtkArrowSource();
-          
-          // Generate a start point
-          double[] startPoint = p;
-          
-          // Compute a basis
-          double[] normalizedX = n;
-          double[] normalizedY = t;
-          double[] normalizedZ = c;
-          
-          // Create the direction cosine matrix
-          vtkMatrix4x4 matrix = new vtkMatrix4x4();
-          matrix.Identity();
-          for (int i = 0; i < 3; i++) {
-            matrix.SetElement(i, 0, normalizedX[i]);
-            matrix.SetElement(i, 1, normalizedY[i]);
-            matrix.SetElement(i, 2, normalizedZ[i]);
-          }
-          
-          // Apply the transforms
-          vtkTransform transform = new vtkTransform();
-          transform.Translate(startPoint);
-          transform.Concatenate(matrix);
-          transform.Scale(scale, scale, scale);
-          
-          // Transform the polydata
-          vtkTransformPolyDataFilter transformPD = new vtkTransformPolyDataFilter();
-          transformPD.SetTransform(transform);
-          transformPD.SetInputConnection(normalVector.GetOutputPort());
-          transformPD.Update();
-          
-          //Create a mapper and actor for the arrow
-          vtkPolyDataMapper mapper = new vtkPolyDataMapper();
-          mapper.SetInputData(transformPD.GetOutput());
-          vtkActor actor = new vtkActor();
-          actor.SetMapper(mapper); 
-          
-          // Adds actor to renderer, render window, and interactor
-          renderer.AddActor(actor);
-          renderWindow.AddRenderer(renderer);
-          renderWindowInteractor.SetRenderWindow(renderWindow);
-          
-          // Join actors  
-          appender.AddInputData(transformPD.GetOutput());
-          appender.Update();
-          
-          // Add the actors to the scene
-          writer.SetInputData(appender.GetOutput());
-          writer.Update();
-          writer.Write();
+        vtkArrowSource normalVector = new vtkArrowSource();
+        
+        // Transform the polydata
+        vtkTransformPolyDataFilter transformPd = new vtkTransformPolyDataFilter();
+        transformPd.SetTransform(transform);
+        transformPd.SetInputConnection(normalVector.GetOutputPort());
+        transformPd.Update();
+
+        //Create a mapper and actor for the arrow
+        vtkPolyDataMapper mapper = new vtkPolyDataMapper();
+        mapper.SetInputData(transformPd.GetOutput());
+        vtkActor actor = new vtkActor();
+        actor.SetMapper(mapper); 
+
+        // Adds actor to renderer, render window, and interactor
+        renderer.AddActor(actor);
+        renderWindow.AddRenderer(renderer);
+        renderWindowInteractor.SetRenderWindow(renderWindow);
+
+        // Join actors  
+        appender.AddInputData(transformPd.GetOutput());
+        appender.Update();
+
+        // Add the actors to the scene
+        writer.SetInputData(appender.GetOutput());
+        writer.Update();
+        writer.Write();
       }
     }
   }
   
+  /**
+   * Writes the vertex tip tangent vectors to VTK file.
+   * @param filename the VTK file name
+   * @param scale the scale to be applied
+   */
   public void writeVertexTipTangentVectorsToVtkFile(String filename, double scale) {
 
     vtkAppendPolyData appender = new vtkAppendPolyData();
@@ -2761,16 +2801,13 @@ public class SurfaceDiscontinuityByGfem {
     vtkRenderWindowInteractor renderWindowInteractor  = new vtkRenderWindowInteractor();
 
     ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
-    while(tipVertices.hasNext()) {
+    while (tipVertices.hasNext()) {
       Vertex tipVertex = tipVertices.next();
       if (!tipVertex.isOutsideBoundaries()) {
         double[] p = tipVertex.getCoords().toVector().toDoubleArray();
         double[] n = tipVertex.getNormalVector().toDoubleArray();
         double[] t = tipVertex.getTangentVector().toDoubleArray();
         double[] c = tipVertex.getConormalVector().toDoubleArray();
-
-        //Create an arrow.
-        vtkArrowSource normalVector = new vtkArrowSource();
 
         // Generate a start point
         double[] startPoint = p;
@@ -2795,15 +2832,18 @@ public class SurfaceDiscontinuityByGfem {
         transform.Concatenate(matrix);
         transform.Scale(scale, scale, scale);
 
+        //Create an arrow.
+        vtkArrowSource normalVector = new vtkArrowSource();
+        
         // Transform the polydata
-        vtkTransformPolyDataFilter transformPD = new vtkTransformPolyDataFilter();
-        transformPD.SetTransform(transform);
-        transformPD.SetInputConnection(normalVector.GetOutputPort());
-        transformPD.Update();
+        vtkTransformPolyDataFilter transformPd = new vtkTransformPolyDataFilter();
+        transformPd.SetTransform(transform);
+        transformPd.SetInputConnection(normalVector.GetOutputPort());
+        transformPd.Update();
 
         //Create a mapper and actor for the arrow
         vtkPolyDataMapper mapper = new vtkPolyDataMapper();
-        mapper.SetInputData(transformPD.GetOutput());
+        mapper.SetInputData(transformPd.GetOutput());
         vtkActor actor = new vtkActor();
         actor.SetMapper(mapper); 
 
@@ -2813,7 +2853,7 @@ public class SurfaceDiscontinuityByGfem {
         renderWindowInteractor.SetRenderWindow(renderWindow);
 
         // Join actors  
-        appender.AddInputData(transformPD.GetOutput());
+        appender.AddInputData(transformPd.GetOutput());
         appender.Update();
 
         // Add the actors to the scene
@@ -2824,6 +2864,11 @@ public class SurfaceDiscontinuityByGfem {
     }
   }
   
+  /**
+   * Writes the vertex tip conormal vectors to VTK file.
+   * @param filename the VTK file name
+   * @param scale the scale to be applied
+   */
   public void writeVertexTipConormalVectorsToVtkFile(String filename, double scale) {
 
     vtkAppendPolyData appender = new vtkAppendPolyData();
@@ -2836,16 +2881,13 @@ public class SurfaceDiscontinuityByGfem {
     vtkRenderWindowInteractor renderWindowInteractor  = new vtkRenderWindowInteractor();
 
     ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
-    while(tipVertices.hasNext()) {
+    while (tipVertices.hasNext()) {
       Vertex tipVertex = tipVertices.next();
       if (!tipVertex.isOutsideBoundaries()) {
         double[] p = tipVertex.getCoords().toVector().toDoubleArray();
         double[] n = tipVertex.getNormalVector().toDoubleArray();
         double[] t = tipVertex.getTangentVector().toDoubleArray();
         double[] c = tipVertex.getConormalVector().toDoubleArray();
-
-        //Create an arrow.
-        vtkArrowSource normalVector = new vtkArrowSource();
 
         // Generate a start point
         double[] startPoint = p;
@@ -2870,15 +2912,18 @@ public class SurfaceDiscontinuityByGfem {
         transform.Concatenate(matrix);
         transform.Scale(scale, scale, scale);
 
+        // Create an arrow.
+        vtkArrowSource normalVector = new vtkArrowSource();
+        
         // Transform the polydata
-        vtkTransformPolyDataFilter transformPD = new vtkTransformPolyDataFilter();
-        transformPD.SetTransform(transform);
-        transformPD.SetInputConnection(normalVector.GetOutputPort());
-        transformPD.Update();
+        vtkTransformPolyDataFilter transformPd = new vtkTransformPolyDataFilter();
+        transformPd.SetTransform(transform);
+        transformPd.SetInputConnection(normalVector.GetOutputPort());
+        transformPd.Update();
 
         //Create a mapper and actor for the arrow
         vtkPolyDataMapper mapper = new vtkPolyDataMapper();
-        mapper.SetInputData(transformPD.GetOutput());
+        mapper.SetInputData(transformPd.GetOutput());
         vtkActor actor = new vtkActor();
         actor.SetMapper(mapper); 
 
@@ -2888,7 +2933,7 @@ public class SurfaceDiscontinuityByGfem {
         renderWindowInteractor.SetRenderWindow(renderWindow);
 
         // Join actors  
-        appender.AddInputData(transformPD.GetOutput());
+        appender.AddInputData(transformPd.GetOutput());
         appender.Update();
 
         // Add the actors to the scene
@@ -2899,6 +2944,11 @@ public class SurfaceDiscontinuityByGfem {
     }
   }
   
+  /**
+   * Writes the vertex normal vectors to VTK file.
+   * @param filename the VTK file name
+   * @param scale the scale to be applied
+   */
   public void writeVertexNormalVectorsToVtkFile2(String filename, double scale) {
 
     vtkAppendPolyData appender = new vtkAppendPolyData();
@@ -2911,32 +2961,24 @@ public class SurfaceDiscontinuityByGfem {
     vtkRenderWindowInteractor renderWindowInteractor  = new vtkRenderWindowInteractor();
 
     ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
-    while(tipVertices.hasNext()) {
-      Vertex tipVertex = tipVertices.next();
-      double[] p = tipVertex.getCoords().toVector().toDoubleArray();
-      double[] n = tipVertex.getNormalVector().toDoubleArray();
-
-      //Create an arrow.
-      vtkArrowSource normalVector = new vtkArrowSource();
-
-      // Generate a start point
-      double[] startPoint = p;
-
+    while (tipVertices.hasNext()) { 
       // Compute a basis
-      double[] normalizedX = n;
-      double[] normalizedY = new double[3];
-      double[] normalizedZ = new double[3];
-      
       // The Z axis is an arbitrary vector cross X
       vtkMath math = new vtkMath();
       double[] arbitrary = new double[3];
       arbitrary[0] = math.Random(-10,10);
       arbitrary[1] = math.Random(-10,10);
       arbitrary[2] = math.Random(-10,10);
+      
+      Vertex tipVertex = tipVertices.next();
+      double[] n = tipVertex.getNormalVector().toDoubleArray();
+      double[] normalizedX = n;
+      double[] normalizedZ = new double[3];
       math.Cross(normalizedX, arbitrary, normalizedZ);
       math.Normalize(normalizedZ);
       
       // The Y axis is Z cross X
+      double[] normalizedY = new double[3];
       math.Cross(normalizedZ, normalizedX, normalizedY);
 
       // Create the direction cosine matrix
@@ -2947,22 +2989,29 @@ public class SurfaceDiscontinuityByGfem {
         matrix.SetElement(i, 1, normalizedY[i]);
         matrix.SetElement(i, 2, normalizedZ[i]);
       }
+      
+      // Generate a start point
+      double[] p = tipVertex.getCoords().toVector().toDoubleArray();
+      double[] startPoint = p;
 
       // Apply the transforms
       vtkTransform transform = new vtkTransform();
       transform.Translate(startPoint);
       transform.Concatenate(matrix);
       transform.Scale(scale, scale, scale);
+      
+      // Create an arrow.
+      vtkArrowSource normalVector = new vtkArrowSource();
 
       // Transform the polydata
-      vtkTransformPolyDataFilter transformPD = new vtkTransformPolyDataFilter();
-      transformPD.SetTransform(transform);
-      transformPD.SetInputConnection(normalVector.GetOutputPort());
-      transformPD.Update();
+      vtkTransformPolyDataFilter transformPd = new vtkTransformPolyDataFilter();
+      transformPd.SetTransform(transform);
+      transformPd.SetInputConnection(normalVector.GetOutputPort());
+      transformPd.Update();
 
       //Create a mapper and actor for the arrow
       vtkPolyDataMapper mapper = new vtkPolyDataMapper();
-      mapper.SetInputData(transformPD.GetOutput());
+      mapper.SetInputData(transformPd.GetOutput());
       vtkActor actor = new vtkActor();
       actor.SetMapper(mapper); 
 
@@ -2972,7 +3021,7 @@ public class SurfaceDiscontinuityByGfem {
       renderWindowInteractor.SetRenderWindow(renderWindow);
 
       // Join actors  
-      appender.AddInputData(transformPD.GetOutput());
+      appender.AddInputData(transformPd.GetOutput());
       appender.Update();
 
       // Add the actors to the scene
@@ -2982,6 +3031,11 @@ public class SurfaceDiscontinuityByGfem {
     }
   }
   
+  /**
+   * Writes the facets normal vectors to VTK file.
+   * @param filename the VTK file name
+   * @param scale the scale to be applied
+   */
   public void writeFacetsNormalVectorsToVtkFile(String filename, double scale) {
 
     vtkAppendPolyData appender = new vtkAppendPolyData();
@@ -2994,32 +3048,23 @@ public class SurfaceDiscontinuityByGfem {
     vtkRenderWindowInteractor renderWindowInteractor  = new vtkRenderWindowInteractor();
 
     ListIterator<Facet> facets = this.getSurfaceGeometry().getMyFacets().listIterator();
-    while(facets.hasNext()) {
-      Facet facet = facets.next();
-      double[] p = facet.getMyCentroid().getCoords();
-      double[] n = facet.getNormalVector().getVector();
-
-      //Create an arrow.
-      vtkArrowSource normalVector = new vtkArrowSource();
-
-      // Generate a start point
-      double[] startPoint = p;
-
+    while (facets.hasNext()) {
       // Compute a basis
-      double[] normalizedX = n;
-      double[] normalizedY = new double[3];
-      double[] normalizedZ = new double[3];
-      
       // The Z axis is an arbitrary vector cross X
       vtkMath math = new vtkMath();
       double[] arbitrary = new double[3];
       arbitrary[0] = math.Random(-10,10);
       arbitrary[1] = math.Random(-10,10);
       arbitrary[2] = math.Random(-10,10);
+      Facet facet = facets.next();
+      double[] n = facet.getNormalVector().getVector();
+      double[] normalizedX = n;
+      double[] normalizedZ = new double[3];
       math.Cross(normalizedX, arbitrary, normalizedZ);
       math.Normalize(normalizedZ);
       
       // The Y axis is Z cross X
+      double[] normalizedY = new double[3];
       math.Cross(normalizedZ, normalizedX, normalizedY);
 
       // Create the direction cosine matrix
@@ -3030,22 +3075,29 @@ public class SurfaceDiscontinuityByGfem {
         matrix.SetElement(i, 1, normalizedY[i]);
         matrix.SetElement(i, 2, normalizedZ[i]);
       }
+      
+      // Generate a start point
+      double[] p = facet.getMyCentroid().getCoords();
+      double[] startPoint = p;
 
       // Apply the transforms
       vtkTransform transform = new vtkTransform();
       transform.Translate(startPoint);
       transform.Concatenate(matrix);
       transform.Scale(scale, scale, scale);
+      
+      // Create an arrow.
+      vtkArrowSource normalVector = new vtkArrowSource();
 
       // Transform the polydata
-      vtkTransformPolyDataFilter transformPD = new vtkTransformPolyDataFilter();
-      transformPD.SetTransform(transform);
-      transformPD.SetInputConnection(normalVector.GetOutputPort());
-      transformPD.Update();
+      vtkTransformPolyDataFilter transformPd = new vtkTransformPolyDataFilter();
+      transformPd.SetTransform(transform);
+      transformPd.SetInputConnection(normalVector.GetOutputPort());
+      transformPd.Update();
 
       //Create a mapper and actor for the arrow
       vtkPolyDataMapper mapper = new vtkPolyDataMapper();
-      mapper.SetInputData(transformPD.GetOutput());
+      mapper.SetInputData(transformPd.GetOutput());
       vtkActor actor = new vtkActor();
       actor.SetMapper(mapper); 
 
@@ -3055,7 +3107,7 @@ public class SurfaceDiscontinuityByGfem {
       renderWindowInteractor.SetRenderWindow(renderWindow);
 
       // Join actors  
-      appender.AddInputData(transformPD.GetOutput());
+      appender.AddInputData(transformPd.GetOutput());
       appender.Update();
 
       // Add the actors to the scene
@@ -3065,6 +3117,11 @@ public class SurfaceDiscontinuityByGfem {
     }
   }
   
+  /**
+   * Writes the vertex normal, tangent and conormal vectors to VTK file.
+   * @param filename the VTK file name
+   * @param scale the scale to be applied
+   */
   public void writeVertexNormal3VectorsToVtkFile(String filename, double scale) {
 
     vtkAppendPolyData appender = new vtkAppendPolyData();
@@ -3077,20 +3134,11 @@ public class SurfaceDiscontinuityByGfem {
     vtkRenderWindowInteractor renderWindowInteractor  = new vtkRenderWindowInteractor();
 
     ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
-    while(tipVertices.hasNext()) {
+    while (tipVertices.hasNext()) {
       Vertex tipVertex = tipVertices.next();
-      double[] p = tipVertex.getCoords().toVector().toDoubleArray();
       double[] n = tipVertex.getNormalVector().toDoubleArray();
       double[] t = tipVertex.getTangentVector().toDoubleArray();
       double[] c = tipVertex.getConormalVector().toDoubleArray();
-
-      //Create 3 arrows.
-      vtkArrowSource normalVector = new vtkArrowSource();
-      vtkArrowSource tangentVector = new vtkArrowSource();
-      vtkArrowSource conormalVector = new vtkArrowSource();
-
-      // Generate a start point
-      double[] startPoint = p;
 
       // Compute a basis
       double[] normalizedX = n;
@@ -3119,6 +3167,10 @@ public class SurfaceDiscontinuityByGfem {
         matrix3.SetElement(i, 1, normalizedX[i]);
         matrix3.SetElement(i, 2, normalizedY[i]);
       }
+      
+      // Generate a start point
+      double[] p = tipVertex.getCoords().toVector().toDoubleArray();
+      double[] startPoint = p;
 
       // Apply the transforms
       vtkTransform transform1 = new vtkTransform();
@@ -3133,16 +3185,20 @@ public class SurfaceDiscontinuityByGfem {
       transform3.Translate(startPoint);
       transform3.Concatenate(matrix3);
       transform3.Scale(scale, scale, scale);
-
+      
+      // Create 3 arrows.
       // Transform the polydata
+      vtkArrowSource normalVector = new vtkArrowSource();
       vtkTransformPolyDataFilter transformPD1 = new vtkTransformPolyDataFilter();
       transformPD1.SetTransform(transform1);
       transformPD1.SetInputConnection(normalVector.GetOutputPort());
       transformPD1.Update();
+      vtkArrowSource tangentVector = new vtkArrowSource();
       vtkTransformPolyDataFilter transformPD2 = new vtkTransformPolyDataFilter();
       transformPD2.SetTransform(transform2);
       transformPD2.SetInputConnection(tangentVector.GetOutputPort());
       transformPD2.Update();
+      vtkArrowSource conormalVector = new vtkArrowSource();
       vtkTransformPolyDataFilter transformPD3 = new vtkTransformPolyDataFilter();
       transformPD3.SetTransform(transform3);
       transformPD3.SetInputConnection(conormalVector.GetOutputPort());
@@ -3182,13 +3238,18 @@ public class SurfaceDiscontinuityByGfem {
     }
   }
   
+  /**
+   * Writes the provided vertex points list to VTK file.
+   * @param filename the VTK file name
+   * @param pointsList the provided vertex points list
+   */
   public void writeVertexPointToVtkFile(String filename, List<double[]> pointsList) {
 
     vtkPoints points = new vtkPoints();
     vtkCellArray vertices = new vtkCellArray();
     
     ListIterator<double[]> pointsIt = pointsList.listIterator();
-    while(pointsIt.hasNext()) {
+    while (pointsIt.hasNext()) {
       // Generate a start point
       double[] startPoint = pointsIt.next();
       // Insert a point
@@ -3242,8 +3303,7 @@ public class SurfaceDiscontinuityByGfem {
   /**
    * Returns the provided List of the points used for DCM (Displacement Correlation Method) computations for 
    * each vertex located at the tip of this surface discontinuity.
-   * @return the provided List of the points used for DCM (Displacement Correlation Method) computations for 
-   * each vertex located at the tip of this surface discontinuity.
+   * @return the provided List of the points used for DCM (Displacement Correlation Method) computations for each vertex located at the tip of this surface discontinuity.
    */
   public List<double[]> getVerticesDisplacementCorrelationMethodPoints() {
     return verticesDisplacementCorrelationMethodPoints;
@@ -3272,17 +3332,17 @@ public class SurfaceDiscontinuityByGfem {
    * DCM (Displacement Correlation Method) computations.
    * @return the discardBranchEnrichedElementsOnDCMComputations
    */
-  public boolean isDiscardBranchEnrichedElementsOnDCMComputations() {
-    return discardBranchEnrichedElementsOnDCMComputations;
+  public boolean isDiscardBranchEnrichedElementsOnDcmComputations() {
+    return discardBranchEnrichedElementsOnDcmComputations;
   }
 
   /**
    * Option for using or discarding the elements enriched with branch functions on
    * DCM (Displacement Correlation Method) computations. The default value is false.
-   * @param discardBranchEnrichedElementsOnDCMComputations the discardBranchEnrichedElementsOnDCMComputations to set
+   * @param discardBranchEnrichedElementsOnDcmComputations the discardBranchEnrichedElementsOnDCMComputations to set
    */
-  public void setDiscardBranchEnrichedElementsOnDCMComputations(boolean discardBranchEnrichedElementsOnDCMComputations) {
-    this.discardBranchEnrichedElementsOnDCMComputations = discardBranchEnrichedElementsOnDCMComputations;
+  public void setDiscardBranchEnrichedElementsOnDcmComputations(boolean discardBranchEnrichedElementsOnDcmComputations) {
+    this.discardBranchEnrichedElementsOnDcmComputations = discardBranchEnrichedElementsOnDcmComputations;
   }
 
   /**
@@ -3302,7 +3362,7 @@ public class SurfaceDiscontinuityByGfem {
   }
 
   /**
-   * Returns the path of the vtk file containing the initial surface discontinuity
+   * Returns the path of the vtk file containing the initial surface discontinuity.
    * @return the initial surface discontinuity input file name
    */
   public String getInitialSurface() {
@@ -3310,7 +3370,7 @@ public class SurfaceDiscontinuityByGfem {
   }
   
   /**
-   * Sets the path of the vtk file containing the initial surface discontinuity
+   * Sets the path of the vtk file containing the initial surface discontinuity.
    * @param initialSurface the initialSurface to set
    */
   public void setInitialSurface(String initialSurface) {
@@ -3465,7 +3525,7 @@ public class SurfaceDiscontinuityByGfem {
   public List<Element> getNeighborsOf(Element elm) {
     List<Element> neighbors = new ArrayList<Element>();
     ListIterator<ElementNode> nodes = elm.getIncidence().listIterator();
-    while(nodes.hasNext()) {
+    while (nodes.hasNext()) {
       Node node = nodes.next().getNode();
       @SuppressWarnings("unchecked")
       List<Element> elmsList = ((List<Element>) node.getNodeValues().get("ELEMENTS_I_BELONG_TO"));
@@ -3589,7 +3649,7 @@ public class SurfaceDiscontinuityByGfem {
     
     boolean isInside = false;
     
-    if ((a >=0 && a <= 1) && (b >=0 && b <= 1) && (c >=0 && c <= 1) && (d >=0 && d <= 1)) {
+    if ((a >= 0 && a <= 1) && (b >= 0 && b <= 1) && (c >= 0 && c <= 1) && (d >= 0 && d <= 1)) {
       isInside = true;
     }
     
@@ -3603,20 +3663,23 @@ public class SurfaceDiscontinuityByGfem {
    * @return True if the provided point is on the provided tetrahedron boundaries and false if it isn't.
    */
   public boolean isOnTetrahedronBoundaries(double[] point, Element tetrahedron) {
-    IPoint3d vCoords1 = tetrahedron.getIncidence().get(0).getNode().getPoint();
-    IPoint3d vCoords2 = tetrahedron.getIncidence().get(1).getNode().getPoint();
-    IPoint3d vCoords3 = tetrahedron.getIncidence().get(2).getNode().getPoint();
-    IPoint3d vCoords4 = tetrahedron.getIncidence().get(3).getNode().getPoint();
     
+    IPoint3d vCoords1 = tetrahedron.getIncidence().get(0).getNode().getPoint();
     Vertex vtx1 = new Vertex();
     vtx1.setLabel(0);
     vtx1.setCoords(vCoords1);
+    
+    IPoint3d vCoords2 = tetrahedron.getIncidence().get(1).getNode().getPoint();
     Vertex vtx2 = new Vertex();
     vtx2.setLabel(1);
     vtx2.setCoords(vCoords2);
+    
+    IPoint3d vCoords3 = tetrahedron.getIncidence().get(2).getNode().getPoint();
     Vertex vtx3 = new Vertex();
     vtx3.setLabel(2);
     vtx3.setCoords(vCoords3);
+    
+    IPoint3d vCoords4 = tetrahedron.getIncidence().get(3).getNode().getPoint();
     Vertex vtx4 = new Vertex();
     vtx4.setLabel(3);
     vtx4.setCoords(vCoords4);
@@ -3626,63 +3689,63 @@ public class SurfaceDiscontinuityByGfem {
     facet1.addVertex(vtx1);
     facet1.addVertex(vtx2);
     facet1.addVertex(vtx3);
-    FacetEdge edge_12 = new FacetEdge();
-    edge_12.addVertex(vtx1);
-    edge_12.addVertex(vtx2);
-    FacetEdge edge_23 = new FacetEdge();
-    edge_23.addVertex(vtx2);
-    edge_23.addVertex(vtx3);
-    FacetEdge edge_31 = new FacetEdge();
-    edge_31.addVertex(vtx3);
-    edge_31.addVertex(vtx1);
-    facet1.addEdge(edge_12);
-    facet1.addEdge(edge_23);
-    facet1.addEdge(edge_31);
+    FacetEdge edge12 = new FacetEdge();
+    edge12.addVertex(vtx1);
+    edge12.addVertex(vtx2);
+    FacetEdge edge23 = new FacetEdge();
+    edge23.addVertex(vtx2);
+    edge23.addVertex(vtx3);
+    FacetEdge edge31 = new FacetEdge();
+    edge31.addVertex(vtx3);
+    edge31.addVertex(vtx1);
+    facet1.addEdge(edge12);
+    facet1.addEdge(edge23);
+    facet1.addEdge(edge31);
     
     Facet facet2 = new Facet();
     facet2.setLabel(1);
     facet2.addVertex(vtx3);
     facet2.addVertex(vtx1);
     facet2.addVertex(vtx4);
-    FacetEdge edge_14 = new FacetEdge();
-    edge_14.addVertex(vtx1);
-    edge_14.addVertex(vtx4);
-    FacetEdge edge_43 = new FacetEdge();
-    edge_43.addVertex(vtx4);
-    edge_43.addVertex(vtx3);
-    facet2.addEdge(edge_31);
-    facet2.addEdge(edge_14);
-    facet2.addEdge(edge_43);
+    FacetEdge edge14 = new FacetEdge();
+    edge14.addVertex(vtx1);
+    edge14.addVertex(vtx4);
+    FacetEdge edge43 = new FacetEdge();
+    edge43.addVertex(vtx4);
+    edge43.addVertex(vtx3);
+    facet2.addEdge(edge31);
+    facet2.addEdge(edge14);
+    facet2.addEdge(edge43);
     
     Facet facet3 = new Facet();
     facet3.setLabel(2);
     facet3.addVertex(vtx1);
     facet3.addVertex(vtx2);
     facet3.addVertex(vtx4);
-    FacetEdge edge_24 = new FacetEdge();
-    edge_24.addVertex(vtx2);
-    edge_24.addVertex(vtx4);
-    FacetEdge edge_41 = new FacetEdge();
-    edge_41.addVertex(vtx4);
-    edge_41.addVertex(vtx1);
-    facet3.addEdge(edge_12);
-    facet3.addEdge(edge_24);
-    facet3.addEdge(edge_41);
+    FacetEdge edge24 = new FacetEdge();
+    edge24.addVertex(vtx2);
+    edge24.addVertex(vtx4);
+    FacetEdge edge41 = new FacetEdge();
+    edge41.addVertex(vtx4);
+    edge41.addVertex(vtx1);
+    facet3.addEdge(edge12);
+    facet3.addEdge(edge24);
+    facet3.addEdge(edge41);
     
     Facet facet4 = new Facet();
     facet4.setLabel(3);
     facet4.addVertex(vtx2);
     facet4.addVertex(vtx3);
     facet4.addVertex(vtx4);
-    FacetEdge edge_34 = new FacetEdge();
-    edge_34.addVertex(vtx3);
-    edge_34.addVertex(vtx4);
-    FacetEdge edge_42 = new FacetEdge();
-    edge_42.addVertex(vtx4);
-    edge_42.addVertex(vtx2);
-    facet4.addEdge(edge_23);
-    facet4.addEdge(edge_34);
-    facet4.addEdge(edge_42);
+    FacetEdge edge34 = new FacetEdge();
+    edge34.addVertex(vtx3);
+    edge34.addVertex(vtx4);
+    FacetEdge edge42 = new FacetEdge();
+    edge42.addVertex(vtx4);
+    edge42.addVertex(vtx2);
+    facet4.addEdge(edge23);
+    facet4.addEdge(edge34);
+    facet4.addEdge(edge42);
     
     boolean result = false;
     if (facet1.pointLiesInsideMe(point) || facet2.pointLiesInsideMe(point) 
@@ -3781,14 +3844,18 @@ public class SurfaceDiscontinuityByGfem {
     return result;
   }
   
+  /**
+   * Computes the Stress Intensity Factors at the tip of this Surface Discontinuity.
+   * @return the Stress Intensity Factors computed at the tip of this Surface Discontinuity
+   */
   public List<Double[]> computeSiFsAtSurfaceTip() {
     List<Double[]> sIFsAtVertices = new ArrayList<Double[]>();
     DisplacementCorrelationMethod dcm = new DisplacementCorrelationMethod();
     double nu = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.POISSON);
-    double E = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.ELASTICITY);
+    double longitudinalElasticityModulus = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.ELASTICITY);
     double kapa = 3.0 - (4.0 * nu);
-    double G = (E) / (2.0 * (1.0 + nu));
-    dcm.setG(G);
+    double transverseElasticityModulus = (longitudinalElasticityModulus) / (2.0 * (1.0 + nu));
+    dcm.setG(transverseElasticityModulus);
     dcm.setKapa(kapa);
     ListIterator<Vertex> vertices = this.getSurfaceTip().listIterator();
     while (vertices.hasNext()) {
@@ -3828,14 +3895,14 @@ public class SurfaceDiscontinuityByGfem {
       dcm.setU2rb(localDispJumpRb.getElement(1));
       dcm.setU3rb(localDispJumpRb.getElement(2));
       
-      double K_I = dcm.getK_I();
-      double K_II = dcm.getK_II();
-      double K_III = dcm.getK_III();
+      double k1 = dcm.getK1();
+      double k2 = dcm.getK2();
+      double k3 = dcm.getK3();
       
       Double[] sIFs = new Double[3];
-      sIFs[0] = K_I;
-      sIFs[1] = K_II;
-      sIFs[2] = K_III;
+      sIFs[0] = k1;
+      sIFs[1] = k2;
+      sIFs[2] = k3;
       sIFsAtVertices.add(sIFs);
     }
     return sIFsAtVertices;
@@ -3844,15 +3911,15 @@ public class SurfaceDiscontinuityByGfem {
   private List<Double[]> computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip() {
     List<Double[]> sIFsAtVertices = new ArrayList<Double[]>();
     double nu = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.POISSON);
-    double E = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.ELASTICITY);
+    double longitudinalElasticityModulus = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(Material.ELASTICITY);
     double kapa = 3.0 - (4.0 * nu);
-    double G = (E) / (2.0 * (1.0 + nu));
+    double transverseElasticityModulus = (longitudinalElasticityModulus) / (2.0 * (1.0 + nu));
     ListIterator<Vertex> vertices = this.getSurfaceTip().listIterator();
     while (vertices.hasNext()) {
       List<IPoint3d> dataPoints = new ArrayList<IPoint3d>();
       Vertex vertex = vertices.next();
       DisplacementCorrelationMethodLinearLeastSquare dcm = new DisplacementCorrelationMethodLinearLeastSquare();
-      dcm.setG(G);
+      dcm.setG(transverseElasticityModulus);
       dcm.setKapa(kapa);
       if (!vertex.isOutsideBoundaries()) { 
         List<Double> raList = new ArrayList<Double>();
@@ -3923,11 +3990,11 @@ public class SurfaceDiscontinuityByGfem {
             Element currentElmThatHasPga = this.getElementThatOwnsPoint(pga);
             boolean elmIsOnlySignEnriched = (Boolean) currentElmThatHasPga.getElementValues().get("ONLY_SIGN_ENRICHED");
             boolean computeDcm = true;
-            if (this.isDiscardBranchEnrichedElementsOnDCMComputations() && elmIsOnlySignEnriched) {
+            if (this.isDiscardBranchEnrichedElementsOnDcmComputations() && elmIsOnlySignEnriched) {
               computeDcm = true;
-            } else if (this.isDiscardBranchEnrichedElementsOnDCMComputations() && !elmIsOnlySignEnriched) {
+            } else if (this.isDiscardBranchEnrichedElementsOnDcmComputations() && !elmIsOnlySignEnriched) {
               computeDcm = false;
-            } else if (!this.isDiscardBranchEnrichedElementsOnDCMComputations()) {
+            } else if (!this.isDiscardBranchEnrichedElementsOnDcmComputations()) {
               computeDcm = true;
             }
             if (computeDcm) {
@@ -3960,7 +4027,7 @@ public class SurfaceDiscontinuityByGfem {
               dcm.addU2r(localDispJumpRa.getElement(1));
               dcm.addU3r(localDispJumpRa.getElement(2));
 
-              double y = Math.sqrt((2.0 * Math.PI) / ra) * ((G) / (kapa + 1.0)) * localDispJumpRa.getElement(1);
+              double y = Math.sqrt((2.0 * Math.PI) / ra) * ((transverseElasticityModulus) / (kapa + 1.0)) * localDispJumpRa.getElement(1);
               double x = ra;
               IPoint3d dataPoint = new IPoint3d();
               dataPoint.setX(x);
@@ -3976,14 +4043,14 @@ public class SurfaceDiscontinuityByGfem {
        
         dcm.computeSiFs();
         
-        double K_I = dcm.getK_I();
-        double K_II = dcm.getK_II();
-        double K_III = dcm.getK_III();
+        double k1 = dcm.getK1();
+        double k2 = dcm.getK2();
+        double k3 = dcm.getK3();
         
         Double[] sIFs = new Double[3];
-        sIFs[0] = K_I;
-        sIFs[1] = K_II;
-        sIFs[2] = K_III;
+        sIFs[0] = k1;
+        sIFs[1] = k2;
+        sIFs[2] = k3;
         sIFsAtVertices.add(sIFs);
       }
     }
@@ -4272,15 +4339,15 @@ public class SurfaceDiscontinuityByGfem {
       double b = 0.6;
       double sigma1 = (3.0 * p * l) / (2.0 * b * Math.pow(w1, 2.0));
       ThreePointBending sifCalc1 = new ThreePointBending();
-      double analyticalKI1a = sifCalc1.getKIGuinea1998(a1, w1, p, l, b);
-      double analyticalKI1b = sifCalc1.getKI(a1, w1, sigma1);
+      double analyticalKI1a = sifCalc1.getK1Guinea1998(a1, w1, p, l, b);
+      double analyticalKI1b = sifCalc1.getK1(a1, w1, sigma1);
       
       double a2 = 0.4;
       double w2 = 1.0;
       double sigma2 = 100.0;
       SingleEdgeNotchedTension sifCalc2 = new SingleEdgeNotchedTension();
-      double analyticalKI2a = sifCalc2.getKI(a2, w2, sigma2);
-      double analyticalKI2b = sifCalc2.getKI2(a2, w2, sigma2);
+      double analyticalKI2a = sifCalc2.getK1(a2, w2, sigma2);
+      double analyticalKI2b = sifCalc2.getK1a(a2, w2, sigma2);
       
       double a3 = 10.0;
       double w3 = 20.0;
@@ -4288,8 +4355,8 @@ public class SurfaceDiscontinuityByGfem {
       double thickness = 4.0;
       double sigma3 = load / (thickness * w3);
       CompactTensionSpecimen sifCalc3 = new CompactTensionSpecimen();
-      double analyticalKI3a = sifCalc3.getKI(a3, w3, sigma3);
-      double analyticalKI3b = sifCalc3.getKI(a3, w3, load, thickness);
+      double analyticalKI3a = sifCalc3.getK1(a3, w3, sigma3);
+      double analyticalKI3b = sifCalc3.getK1(a3, w3, load, thickness);
 
       content.append("\r\n");
       content.append("K_I analítico TPB1 = " + analyticalKI1a + "\r\n");

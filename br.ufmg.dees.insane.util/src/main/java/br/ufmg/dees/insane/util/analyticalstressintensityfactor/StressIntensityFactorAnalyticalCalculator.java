@@ -38,66 +38,66 @@ public abstract class StressIntensityFactorAnalyticalCalculator {
   /**
    * The mode I stress intensity factor KI.
    */
-  private double KI;
+  private double k1;
   
   /**
    * The mode II stress intensity factor KII.
    */
-  private double KII;
+  private double k2;
   
   /**
    * The mode III stress intensity factor KIII.
    */
-  private double KIII;
+  private double k3;
 
   /**
    * Returns the stress intensity factor KI.
    * @return the kI
    */
-  public double getKI() {
-    return KI;
+  public double getK1() {
+    return k1;
   }
+  
+  public abstract double getK1(double a, double w, double sigma);
 
   /**
    * Sets the stress intensity factor KI.
-   * @param kI the kI to set
+   * @param k1 the k1 to set
    */
-  public void setKI(double kI) {
-    KI = kI;
+  public void setK1(double k1) {
+    this.k1 = k1;
   }
 
   /**
    * Returns the stress intensity factor KII.
-   * @return the kII
+   * @return the k2
    */
-  public double getKII() {
-    return KII;
+  public double getK2() {
+    return k2;
   }
 
   /**
    * Sets the stress intensity factor KII.
-   * @param kII the kII to set
+   * @param k2 the k2 to set
    */
-  public void setKII(double kII) {
-    KII = kII;
+  public void setK2(double k2) {
+    this.k2 = k2;
   }
 
   /**
    * Returns the stress intensity factor KIII.
-   * @return the kIII
+   * @return the k3
    */
-  public double getKIII() {
-    return KIII;
+  public double getK3() {
+    return k3;
   }
 
   /**
    * Sets the stress intensity factor KIII.
-   * @param kIII the kIII to set
+   * @param k3 the k3 to set
    */
-  public void setKIII(double kIII) {
-    KIII = kIII;
+  public void setK3(double k3) {
+    this.k3 = k3;
   }
   
-  public abstract double getKI(double a, double W, double sigma);
-
 }

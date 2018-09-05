@@ -372,6 +372,8 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
+
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -385,8 +387,6 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
-
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to handle xml files. The
@@ -9020,10 +9020,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.D_0_II)) {
           // Creating element "D_0_II"
-          OMElement elmD0II = fac.createOMElement("D_0_II", "http://www.dees.ufmg.br", null);
-          elmD0II.addChild(
+          OMElement elmD02 = fac.createOMElement("D_0_II", "http://www.dees.ufmg.br", null);
+          elmD02.addChild(
               fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.D_0_II))));
-          elmMaterial.addChild(elmD0II);
+          elmMaterial.addChild(elmD02);
         }
 
         if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.T_U)) {

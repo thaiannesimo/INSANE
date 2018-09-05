@@ -26,12 +26,12 @@
 
 package br.ufmg.dees.insane.geometry.surface3d;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
-
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class that defines a Vertex for a 3D surface geometry.

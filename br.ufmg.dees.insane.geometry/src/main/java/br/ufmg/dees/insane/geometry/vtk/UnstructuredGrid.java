@@ -32,7 +32,7 @@ import java.util.ArrayList;
  * Class that represents the data set of type unstructured grid for VTK file format.
  * @author Kelson Wolff & Roque Pitangueira
  * @since July 2017
- * @see http://www.vtk.org/
+ * @see "http://www.vtk.org/"
  */
 public class UnstructuredGrid extends VtkTopology {
   

@@ -275,9 +275,7 @@ public class Tetra4 extends NcsTetrahedral implements Serializable {
    * @return The local coordinates for provided point that belongs to a linear tetrahedral element.
    */
   public double[] cartesianCoordsToNaturalCoords(double[] cartesianPoint, IMatrix nodesCoords) {
-    double x = cartesianPoint[0];
-    double y = cartesianPoint[1];
-    double z = cartesianPoint[2];
+    
     
     double x1 = nodesCoords.getElement(0, 0);
     double y1 = nodesCoords.getElement(0, 1);
@@ -297,9 +295,9 @@ public class Tetra4 extends NcsTetrahedral implements Serializable {
     double v03 = (x1 * ((y2 * z4) - (y4 * z2)) + x2 * ((y4 * z1) - (y1 * z4)) + (x4 * ((y1 * z2) - (y2 * z1))));
     double v04 = (x1 * ((y3 * z2) - (y2 * z3)) + x2 * ((y1 * z3) - (y3 * z1)) + (x3 * ((y2 * z1) - (y1 * z2))));
     
-    double v = (x2 - x1) * ((y2 - y3) * (z3 - z4) - (y3 - y4) * (z2 - z3)) + 
-        (x3 - x2) * ((y3 - y4) * (z1 - z2) - (y1 - y2) * (z3 - z4)) +
-        (x4 - x3) * ((y1 - y2) * (z2 - z3) - (y2 - y3) * (z1 - z2));
+    double v = (x2 - x1) * ((y2 - y3) * (z3 - z4) - (y3 - y4) * (z2 - z3)) 
+        + (x3 - x2) * ((y3 - y4) * (z1 - z2) - (y1 - y2) * (z3 - z4)) 
+        + (x4 - x3) * ((y1 - y2) * (z2 - z3) - (y2 - y3) * (z1 - z2));
     
     IMatrix m = new IMatrix(4, 4);
     m.setZero();
@@ -324,6 +322,10 @@ public class Tetra4 extends NcsTetrahedral implements Serializable {
     m.setElement(3, 3, ((x1 - x3) * (y2 - y1)) - ((x1 - x2) * (y3 - y1)));
     
     m.scale(1.0 / v);
+    
+    double x = cartesianPoint[0];
+    double y = cartesianPoint[1];
+    double z = cartesianPoint[2];
     
     IVector p = new IVector(4);
     p.zero();

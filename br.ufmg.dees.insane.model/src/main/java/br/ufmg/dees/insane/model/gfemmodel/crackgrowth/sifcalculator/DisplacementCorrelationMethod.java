@@ -87,7 +87,7 @@ public class DisplacementCorrelationMethod {
   
   
   /**
-   * The shear modulus of the material;
+   * The shear modulus of the material.
    */
   protected double G;
   
@@ -104,9 +104,8 @@ public class DisplacementCorrelationMethod {
 
   /**
    * Sets the arbitrary distance behind the crack front and in the crack front
-   * coordinate system (x1, x2, x3)
-   * @param ra The arbitrary distance behind the crack front and in the crack front
-   * coordinate system (x1, x2, x3)
+   * coordinate system (x1, x2, x3).
+   * @param ra The arbitrary distance behind the crack front and in the crack front coordinate system (x1, x2, x3)
    */
   public void setRa(double ra) {
     this.ra = ra;
@@ -114,9 +113,8 @@ public class DisplacementCorrelationMethod {
 
   /**
    * Sets the arbitrary distance behind the crack front and in the crack front
-   * coordinate system (x1, x2, x3)
-   * @param rb The arbitrary distance behind the crack front and in the crack front
-   * coordinate system (x1, x2, x3)
+   * coordinate system (x1, x2, x3).
+   * @param rb The arbitrary distance behind the crack front and in the crack front coordinate system (x1, x2, x3)
    */
   public void setRb(double rb) {
     this.rb = rb;
@@ -125,8 +123,7 @@ public class DisplacementCorrelationMethod {
   /**
    * Sets the displacement jump component in the x1 direction, related to the crack front
    * coordinate system (x1, x2, x3) and measured at distance ra from crack tip vertex.
-   * @param u1ra The displacement jump component in the x1 direction, related to the crack front
-   * coordinate system (x1, x2, x3) and measured at distance ra from crack tip vertex.
+   * @param u1ra The displacement jump component in the x1 direction, related to the crack front coordinate system (x1, x2, x3) and measured at distance ra from crack tip vertex.
    */
   public void setU1ra(double u1ra) {
     this.u1ra = u1ra;
@@ -135,8 +132,7 @@ public class DisplacementCorrelationMethod {
   /**
    * Sets the displacement jump component in the x1 direction, related to the crack front
    * coordinate system (x1, x2, x3) and measured at distance rb from crack tip vertex.
-   * @param u1rb The displacement jump component in the x1 direction, related to the crack front
-   * coordinate system (x1, x2, x3) and measured at distance rb from crack tip vertex.
+   * @param u1rb The displacement jump component in the x1 direction, related to the crack front coordinate system (x1, x2, x3) and measured at distance rb from crack tip vertex.
    */
   public void setU1rb(double u1rb) {
     this.u1rb = u1rb;
@@ -145,8 +141,7 @@ public class DisplacementCorrelationMethod {
   /**
    * Sets the displacement jump component in the x2 direction, related to the crack front
    * coordinate system (x1, x2, x3) and measured at distance ra from crack tip vertex.
-   * @param u2ra The displacement jump component in the x2 direction, related to the crack front
-   * coordinate system (x1, x2, x3) and measured at distance ra from crack tip vertex.
+   * @param u2ra The displacement jump component in the x2 direction, related to the crack front coordinate system (x1, x2, x3) and measured at distance ra from crack tip vertex.
    */
   public void setU2ra(double u2ra) {
     this.u2ra = u2ra;
@@ -155,8 +150,7 @@ public class DisplacementCorrelationMethod {
   /**
    * Sets the displacement jump component in the x2 direction, related to the crack front
    * coordinate system (x1, x2, x3) and measured at distance rb from crack tip vertex.
-   * @param u2rb The displacement jump component in the x2 direction, related to the crack front
-   * coordinate system (x1, x2, x3) and measured at distance rb from crack tip vertex.
+   * @param u2rb The displacement jump component in the x2 direction, related to the crack front coordinate system (x1, x2, x3) and measured at distance rb from crack tip vertex.
    */
   public void setU2rb(double u2rb) {
     this.u2rb = u2rb;
@@ -165,8 +159,7 @@ public class DisplacementCorrelationMethod {
   /**
    * The displacement jump component in the x3 direction, related to the crack front
    * coordinate system (x1, x2, x3) and measured at distance ra from crack tip vertex.
-   * @param u3ra The displacement jump component in the x3 direction, related to the crack front
-   * coordinate system (x1, x2, x3) and measured at distance ra from crack tip vertex.
+   * @param u3ra The displacement jump component in the x3 direction, related to the crack front coordinate system (x1, x2, x3) and measured at distance ra from crack tip vertex.
    */
   public void setU3ra(double u3ra) {
     this.u3ra = u3ra;
@@ -175,8 +168,7 @@ public class DisplacementCorrelationMethod {
   /**
    * The displacement jump component in the x3 direction, related to the crack front
    * coordinate system (x1, x2, x3) and measured at distance rb from crack tip vertex.
-   * @param u3rb The displacement jump component in the x3 direction, related to the crack front
-   * coordinate system (x1, x2, x3) and measured at distance rb from crack tip vertex.
+   * @param u3rb The displacement jump component in the x3 direction, related to the crack front coordinate system (x1, x2, x3) and measured at distance rb from crack tip vertex.
    */
   public void setU3rb(double u3rb) {
     this.u3rb = u3rb;
@@ -218,21 +210,21 @@ public class DisplacementCorrelationMethod {
     return kIIrb;
   }
   
-  private double getK_III_ra() {
-    double kIIIra = Math.sqrt((2.0 * Math.PI) / this.ra) * ((this.G) / (4.0)) * this.u3ra;
-    return kIIIra;
+  private double getK3ra() {
+    double k3ra = Math.sqrt((2.0 * Math.PI) / this.ra) * ((this.G) / (4.0)) * this.u3ra;
+    return k3ra;
   }
   
-  private double getK_III_rb() {
-    double kIIIrb = Math.sqrt((2.0 * Math.PI) / this.rb) * ((this.G) / (4.0)) * this.u3rb;
-    return kIIIrb;
+  private double getK3rb() {
+    double k3rb = Math.sqrt((2.0 * Math.PI) / this.rb) * ((this.G) / (4.0)) * this.u3rb;
+    return k3rb;
   }
   
   /**
    * Returns the Stress Intensity Factor K_I.
    * @return the Stress Intensity Factor K_I.
    */
-  public double getK_I() {
+  public double getK1() {
     double kI = ((this.rb) / (this.rb - this.ra)) * ((this.getK_I_ra()) - ((this.ra / this.rb) * (this.getK_I_rb())));
     return kI;
   }
@@ -241,17 +233,17 @@ public class DisplacementCorrelationMethod {
    * Returns the Stress Intensity Factor K_II.
    * @return the Stress Intensity Factor K_II.
    */
-  public double getK_II() {
-    double kII = ((this.rb) / (this.rb - this.ra)) * ((this.getK_II_ra()) - ((this.ra / this.rb) * (this.getK_II_rb())));
-    return kII;
+  public double getK2() {
+    double k2 = ((this.rb) / (this.rb - this.ra)) * ((this.getK_II_ra()) - ((this.ra / this.rb) * (this.getK_II_rb())));
+    return k2;
   }
   
   /**
    * Returns the Stress Intensity Factor K_III.
    * @return the Stress Intensity Factor K_III.
    */
-  public double getK_III() {
-    double kIII = ((this.rb) / (this.rb - this.ra)) * ((this.getK_III_ra()) - ((this.ra / this.rb) * (this.getK_III_rb())));
-    return kIII;
+  public double getK3() {
+    double k3 = ((this.rb) / (this.rb - this.ra)) * ((this.getK3ra()) - ((this.ra / this.rb) * (this.getK3rb())));
+    return k3;
   }
 }

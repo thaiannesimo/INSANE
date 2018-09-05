@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.geometry.surface3d;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * A class that defines a straight facet edge for a 3D surface geometry.
@@ -191,17 +191,17 @@ public class FacetEdge {
    * @return True if the provided point lies inside this facet's edge line and false otherwise.
    */
   public boolean pointLiesInsideMe(double[] point) {
-    IVector A = this.getMyVertices().get(0).getCoords().toVector();
-    IVector B = this.getMyVertices().get(1).getCoords().toVector();
-    IVector C = new IVector(3);
-    C.set(point);
+    IVector vectorA = this.getMyVertices().get(0).getCoords().toVector();
+    IVector vectorB = this.getMyVertices().get(1).getCoords().toVector();
+    IVector vectorC = new IVector(3);
+    vectorC.set(point);
     
-    IVector AB = B.sub2(A);
-    IVector AC = C.sub2(A);
+    IVector vectorAb = vectorB.sub2(vectorA);
+    IVector vectorAc = vectorC.sub2(vectorA);
     
     double tolerance = 1.0e-4;
     
-    IVector crossProduct = AB.cross(AC);
+    IVector crossProduct = vectorAb.cross(vectorAc);
     boolean result = Math.abs(crossProduct.norm()) <= tolerance; 
     
     return result;

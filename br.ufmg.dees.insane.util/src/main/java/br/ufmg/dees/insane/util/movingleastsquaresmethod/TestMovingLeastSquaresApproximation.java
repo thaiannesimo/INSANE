@@ -7,6 +7,10 @@ import java.util.Map;
 
 public class TestMovingLeastSquaresApproximation {
 
+  /**
+   * The main method of this TestMovingLeastSquaresApproximation class.
+   * @param args the arguments
+   */
   public static void main(String[] args) {
     // TODO Auto-generated method stub
     MovingLeastSquaresApproximation approx = new MovingLeastSquaresApproximation();

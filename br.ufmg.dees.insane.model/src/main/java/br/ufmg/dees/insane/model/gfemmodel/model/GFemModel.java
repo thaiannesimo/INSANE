@@ -343,6 +343,7 @@ public class GFemModel extends FemModel {
   }
   
   /**
+   * Returns the surface discontinuities.
    * @return the discontinuities2 (surface discontinuities)
    */
   public ArrayList<SurfaceDiscontinuityByGfem> getDiscontinuities2() {
@@ -383,7 +384,7 @@ public class GFemModel extends FemModel {
 
   /**
    * Method responsible for evaluating the cracks propagation.
-   * @throws Exception 
+   * @throws Exception the exception
    */
   private void evaluateCracksPropagation() throws Exception {
     for (int i = 0; i < discontinuities.size(); i++) {
