@@ -66,7 +66,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     IPoint3d analysisPoint = null;
     double[] allAbxAc = new double[2];
     double finalAbxAc = 0.0;
-    
 
     // Percorro as trincas do elemento
     ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = ((GFemElement) element).getListOfCracks();
@@ -170,30 +169,41 @@ public class DiscontinuousEnrichment extends EnrichmentType {
           }
         }
 
+        // Sinais diferentes
         else {
 
-          double x1FirstCrack = listOfFirstPoints.get(0).getX();
-          double y1FirstCrack = listOfFirstPoints.get(0).getY();
-          double x2FirstCrack = listOfLastPoints.get(0).getX();
-          double y2FirstCrack = listOfLastPoints.get(0).getY();
-
-          double x1SecondCrack = listOfFirstPoints.get(1).getX();
-          double y1SecondCrack = listOfFirstPoints.get(1).getY();
-          double x2SecondCrack = listOfLastPoints.get(1).getX();
-          double y2SecondCrack = listOfLastPoints.get(1).getY();
-
-          double xGaussPoint = analysisPoint.getX();
-          double yGaussPoint = analysisPoint.getY();
-
-          if ((xGaussPoint > x1FirstCrack && xGaussPoint < x2FirstCrack)
-              || (yGaussPoint > y1FirstCrack && yGaussPoint < y2FirstCrack)) {
+          // Projeção do PG na primeira trinca:
+          IPoint3d projectionOnFirstCrackSegment = ComputationalGeometry.getProjectionPoint(listOfFirstPoints.get(0),
+              listOfLastPoints.get(0), analysisPoint);
+          
+          if(ComputationalGeometry.isPointOnStraightLine(projectionOnFirstCrackSegment, listOfFirstPoints.get(0), listOfLastPoints.get(0))) {
             finalAbxAc = allAbxAc[0]; // Ganha a primeira trinca
-
-          } else if ((xGaussPoint > x1SecondCrack && xGaussPoint < x2SecondCrack)
-              || (yGaussPoint > y1SecondCrack && yGaussPoint < y2SecondCrack)) {
-            finalAbxAc = allAbxAc[1]; // Ganha a segunda trinca
-
+          } else {
+            finalAbxAc = allAbxAc[1];
           }
+
+          // double x1FirstCrack = listOfFirstPoints.get(0).getX();
+          // double y1FirstCrack = listOfFirstPoints.get(0).getY();
+          // double x2FirstCrack = listOfLastPoints.get(0).getX();
+          // double y2FirstCrack = listOfLastPoints.get(0).getY();
+          //
+          // double x1SecondCrack = listOfFirstPoints.get(1).getX();
+          // double y1SecondCrack = listOfFirstPoints.get(1).getY();
+          // double x2SecondCrack = listOfLastPoints.get(1).getX();
+          // double y2SecondCrack = listOfLastPoints.get(1).getY();
+          //
+          // double xGaussPoint = analysisPoint.getX();
+          // double yGaussPoint = analysisPoint.getY();
+          //
+          // if ((xGaussPoint > x1FirstCrack && xGaussPoint < x2FirstCrack)
+          // || (yGaussPoint > y1FirstCrack && yGaussPoint < y2FirstCrack)) {
+          // finalAbxAc = allAbxAc[0]; // Ganha a primeira trinca
+          //
+          // } else if ((xGaussPoint > x1SecondCrack && xGaussPoint < x2SecondCrack)
+          // || (yGaussPoint > y1SecondCrack && yGaussPoint < y2SecondCrack)) {
+          // finalAbxAc = allAbxAc[1]; // Ganha a segunda trinca
+          //
+          // }
 
           if (finalAbxAc < 0) { // On the right of the vector ab.
             multipliers.add(1.0);
@@ -205,7 +215,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
       }
     } else if (listOfCracks.isEmpty()) {
       // O elemento não é cortado por trinca, mas possui um nó enriquecido com Heaviside
-      
+
       analysisPoint = currentNode.getPoint();
 
       Element crackElement = new GFemElement();
@@ -243,7 +253,6 @@ public class DiscontinuousEnrichment extends EnrichmentType {
       firstPoint = (IPoint3d) crackElement.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
 
       secondPoint = (IPoint3d) crackElement.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-     
 
       IPoint3d realFirstPoint = new IPoint3d();
       IPoint3d realSecondPoint = new IPoint3d();
@@ -293,7 +302,7 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     // + naturalCoordsInGlobalCoords.getElement(0) + ", " +
     // naturalCoordsInGlobalCoords.getElement(1) + "mult = "
     // + multipliers.get(0));
-    
+
     listOfFirstPoints.clear();
     listOfLastPoints.clear();
 
