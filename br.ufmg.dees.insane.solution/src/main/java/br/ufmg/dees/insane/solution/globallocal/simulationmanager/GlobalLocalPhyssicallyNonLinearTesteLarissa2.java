@@ -42,11 +42,16 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa2 extends GlobalLocalSim
     System.out.println("\n \nSolving Initial Global Problem");
 
     ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
+//    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("11"));
+//    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("16"));
+//    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("21"));
+//    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("38"));
+//    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("39"));
     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("25"));
     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("26"));
-    //globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("28"));
-    //globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("30"));
-    //globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("32"));
+//    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("28"));
+//    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("30"));
+//    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("32"));
     this.setGlobalEnrichedNodes(globalEnrichedNodes);
 
     ((GlobalSetuperGfem) globalSetuper).createGlDofs();
@@ -61,7 +66,7 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa2 extends GlobalLocalSim
     this.setUpLocalProblem();
     ((GlobalSetuperGfem) globalSetuper).setLocalandGlobalElementInTheDegenerationGlobal();
 
-    ((EquilibriumPath) globalSolution).setNumMaxSteps(100);
+    ((EquilibriumPath) globalSolution).setNumMaxSteps(50);
     // Step step = new StandardNewtonRaphsonGlobalLocalNew();
     Step step = new StandardNewtonRaphsonGLLarissa();
 
@@ -83,7 +88,7 @@ public class GlobalLocalPhyssicallyNonLinearTesteLarissa2 extends GlobalLocalSim
     // IterativeStrategy is = new CilindricalArcLengthControl();
     ((DisplacementControlGlobalLocal) is).setNodeControl("1");
     ((DisplacementControlGlobalLocal) is).setDirectionControl(2);
-    is.setLoadFactor(0.01);
+    is.setLoadFactor(0.02);
     // is.setLoadFactor(0.25);
     isList.add(is);
     IterativeStrategy[] isVector = new IterativeStrategy[isList.size()];

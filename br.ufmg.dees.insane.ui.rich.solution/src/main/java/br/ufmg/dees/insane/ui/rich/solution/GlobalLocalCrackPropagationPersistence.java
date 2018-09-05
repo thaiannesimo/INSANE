@@ -125,7 +125,7 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0, 9.75, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 9.75, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
     double firstTheta = 0.0;

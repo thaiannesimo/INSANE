@@ -154,7 +154,7 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
     //---
     Material mat2 = Material.createInstance("LinearElasticIsotropic");
     mat2.setLabel("aggr");
-    mat2.setMaterialValues(Material.ELASTICITY, 20000);
+    mat2.setMaterialValues(Material.ELASTICITY, 30000);
     mat2.setMaterialValues(Material.POISSON, 0.3);
     PrescribedDegeneration deg2 = new PrescribedDegeneration();
     deg2.setThickness(1.0);
@@ -167,7 +167,7 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
 //    particleDataManager.setModel(localModel);
 //    particleDataManager.setHalfEdgeDataStructure(globalLocalDataManager.getModelHalfEdgeDataStructure(localModel));
 //    particleDataManager.init(); // TESTE!
-    Particle p = new SphericalParticle(new IPoint3d(0.0, 0.0), 10.0);
+    Particle p = new SphericalParticle(new IPoint3d(50.0, 50.0), 10.0);
     particleDataManager.getParticleList().add(p);
     
     heterogeneitySetuper.setUp(localModel, particleDataManager);

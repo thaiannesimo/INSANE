@@ -104,16 +104,18 @@ public class GlobalLocalLinearWithHeterogTest {
     simulationManager.setParticleDataManager(pdm);
     simulationManager.setHeterogeneitySetuper(heterogSetuper);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
+    p.setGlobalLocaldataManager(simulationManager.getGlobalLocalDataManager());
 
     // Local Model properties 
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(20.0, 0.0, 0.0)); // enrich n2
-    simulationManager.setLocalProblemHeight(4);
-    simulationManager.setLocalProblemWidth(42);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(50, 50, 0.0)); // enrich n2
+    simulationManager.setLocalProblemHeight(21);
+    simulationManager.setLocalProblemWidth(21);
     simulationManager.setDivisionsNumber(4);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(4);
     simulationManager.setKappaParameter(1E4);
     simulationManager.setPenaltyParameter(3E10);
+    simulationManager.setMeshRefinementType("TransfiniteMapping");
 
     // Label
     simulationManager.setLocalLabel(localSetUpType); 
@@ -134,7 +136,7 @@ public class GlobalLocalLinearWithHeterogTest {
     Material mat = Material.createInstance("LinearElasticIsotropic");
     mat.setLabel("matrix");
     mat.setMaterialValues(Material.ELASTICITY, 20000);
-    mat.setMaterialValues(Material.POISSON, 0.3);
+    mat.setMaterialValues(Material.POISSON, 0.2);
     simulationManager.setLocalMaterial(mat); 
 
     // Degenerations
@@ -145,20 +147,20 @@ public class GlobalLocalLinearWithHeterogTest {
     simulationManager.setLocalDegeneration(deg); 
 
     // Enrichment
-    PolynomialEnrichment enrich = new PolynomialEnrichment();
-    enrich.setLabel("poly");
-    ArrayList<Integer> parX = new ArrayList<Integer>();
-    parX.add(1);
-    parX.add(0);
-    ArrayList<Integer> parY = new ArrayList<Integer>();
-    parY.add(0);
-    parY.add(1);
-    ArrayList<Integer> parZ = new ArrayList<Integer>();
-    parZ.add(0);
-    parZ.add(0);
-    enrich.setEnrichmentParameters(parX, parY, parZ);
+//    PolynomialEnrichment enrich = new PolynomialEnrichment();
+//    enrich.setLabel("poly");
+//    ArrayList<Integer> parX = new ArrayList<Integer>();
+//    parX.add(1);
+//    parX.add(0);
+//    ArrayList<Integer> parY = new ArrayList<Integer>();
+//    parY.add(0);
+//    parY.add(1);
+//    ArrayList<Integer> parZ = new ArrayList<Integer>();
+//    parZ.add(0);
+//    parZ.add(0);
+//    enrich.setEnrichmentParameters(parX, parY, parZ);
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    enrichList.add(enrich);
+//    enrichList.add(enrich);
     simulationManager.setLocalEnrichmentsList(enrichList); 
   
   } // end setUp
