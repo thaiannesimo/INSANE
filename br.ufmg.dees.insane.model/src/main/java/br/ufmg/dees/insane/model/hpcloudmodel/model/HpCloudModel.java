@@ -666,11 +666,11 @@ public class HpCloudModel extends MfreeModel {
 
   
     //Print Cloud to debug 
-    System.out.print("[");
-    for (int is = 0; is < mfreeNodeCloudAux.size(); is++) {
-      System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
-    }
-    System.out.println("]");
+//    System.out.print("[");
+//    for (int is = 0; is < mfreeNodeCloudAux.size(); is++) {
+//      System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
+//    }
+//    System.out.println("]");
    // end debug    
     }
     
