@@ -70,9 +70,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // Defines the initial crack tip(s) used to build the first local problem:
 
     this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
+    // AQUI
+    this.listOfLastPoints.add(this.getInitialSecondPoint());
 
     if (this.getSingleOrDoubleCrackTip() == 2) {
       this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
+      // AQUI
+      this.listOfFirstPoints.add(this.getInitialFirstPoint());
     }
 
     // LOOP OVER CRACK PROPAGATION STEPS
@@ -361,8 +365,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // Adds all the cracks to the local model:
     ((LocalSetuperGfem) localSetuper).addListOfCracks(listOfCracks);
-    
-    //ArrayList<NewLefmCrackGrowthByGfem> used for the output file:
+
+    // ArrayList<NewLefmCrackGrowthByGfem> used for the output file:
     ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0)).setDiscontinuitiesNewLefmCrack(listOfCracks);
   }
 
@@ -386,10 +390,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // Get the initial notch (if step = 0)
     if (stepNumber == 0) {
 
-      listOfFirstPoints.add(lastCrack.getFirstPoint());
+      // listOfFirstPoints.add(lastCrack.getFirstPoint());
       listOfFirstAngles.add(lastCrack.getFirstTheta0());
 
-      listOfLastPoints.add(lastCrack.getLastPoint());
+      // listOfLastPoints.add(lastCrack.getLastPoint());
       listOfLastAngles.add(lastCrack.getLastTheta0());
 
       // Updating the first tip:

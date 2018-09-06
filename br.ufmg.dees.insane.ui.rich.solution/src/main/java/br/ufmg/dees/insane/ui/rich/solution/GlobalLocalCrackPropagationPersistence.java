@@ -88,6 +88,12 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setGlobalLocalCycles(2);
     simulationManager.setEvaluationModel("Local");
 
+    // IRREGULAR MESH
+    simulationManager.setIrregularMesh(false);
+
+    // STABLE GLOBAL LOCAL ENRICHMENT:
+    simulationManager.setStableGlobalLocalEnrichment(false);
+
     // Label
     simulationManager.setLocalLabel("GfemModel");
 
@@ -171,7 +177,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double crackIncrement = 0.370;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 11;
+    int crackPropagationSteps = 9;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp

@@ -141,6 +141,10 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   /** The type of mesh refinement of the local model - Transfinite Mapping or Point Based Mesh. */
   protected String meshRefinementType;
+  
+  protected boolean stableGlobalLocalEnrichment;
+  
+  protected boolean irregularMesh;
 
   // END GMF - Crack Propagation
 
@@ -703,6 +707,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setEvaluationModel(String evaluationModel) {
     this.evaluationModel = evaluationModel;
+  }
+
+  public boolean isStableGlobalLocalEnrichment() {
+    return stableGlobalLocalEnrichment;
+  }
+
+  public void setStableGlobalLocalEnrichment(boolean stableGlobalLocalEnrichment) {
+    this.stableGlobalLocalEnrichment = stableGlobalLocalEnrichment;
+  }
+
+  public boolean isIrregularMesh() {
+    return irregularMesh;
+  }
+
+  public void setIrregularMesh(boolean irregularMesh) {
+    this.irregularMesh = irregularMesh;
   }
 
 } // end class

@@ -4,14 +4,11 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
@@ -19,7 +16,6 @@ import br.ufmg.dees.insane.model.mesh.nodegeneration.LineBasedMesh;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -135,33 +131,39 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
 
-    ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
+    if (simulationManager.isIrregularMesh()) {
 
-    if (simulationManager.getClass().getSimpleName()
-        .equals(GlobalLocalCrackPropagationSimulationManager.class.getSimpleName())) {
-
-      polygonVertices = this.getLocalProblemPolygonCrackPropagation();
+      globalElementsForLocalModel = this.getGlobalElementsForLocalModelIrregularMesh();
 
     } else {
-      polygonVertices = this.getLocalProblemPolygon();
-    }
-    ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
 
-    for (Element globalElement : globalElements) {
+      ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
 
-      for (int i = 0; i < globalElement.getIncidence().size(); i++) {
+      if (simulationManager.getClass().getSimpleName()
+          .equals(GlobalLocalCrackPropagationSimulationManager.class.getSimpleName())) {
 
-        // If the element has at least one node inside the polygon, it is added
-        // to globalElementsForLocalModel.
+        polygonVertices = this.getLocalProblemPolygonCrackPropagation();
 
-        if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
-          globalElementsForLocalModel.add(globalElement);
-          break;
+      } else {
+        polygonVertices = this.getLocalProblemPolygon();
+      }
+      ArrayList<Element> globalElements = simulationManager.getGlobalLocalDataManager().getAllGlobalElements();
+
+      for (Element globalElement : globalElements) {
+
+        for (int i = 0; i < globalElement.getIncidence().size(); i++) {
+
+          // If the element has at least one node inside the polygon, it is added
+          // to globalElementsForLocalModel.
+
+          if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalElement.getNode(i))) {
+            globalElementsForLocalModel.add(globalElement);
+            break;
+          }
+
         }
-
       }
     }
-
     return globalElementsForLocalModel;
 
   }
@@ -195,7 +197,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     HalfEdgeDataStructure localProblemHeds = tfm.getNewDataStructure();
 
-     //System.out.println(localProblemHeds.getSummary());
+    // System.out.println(localProblemHeds.getSummary());
 
     return localProblemHeds;
 
@@ -318,7 +320,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     for (Model localModel : simulationManager.getGlobalLocalDataManager().getLocalModelsList()) {
       for (Element localElement : localModel.getElementsList()) {
 
-        for (Element globalElement : this.getGlobalElementsForLocalModel()) {
+        for (Element globalElement : this.getGlobalElementsForLocalModelIrregularMesh()) {
           int cont = 0;
 
           ArrayList<IPoint3d> globalElementVertices = globalElement.getVertices2();
@@ -696,6 +698,109 @@ public class LocalSetuperGfem extends LocalSetuper {
     firstCrack.setInitialNotch(true);
 
     firstCrack.buildNotch();
+
+  }
+
+  /**
+   * Returns the global elements that will form the adaptive local problem for
+   * GlobalLocalCrackPropagationSimulationManager, considering an irregular global mesh.
+   * 
+   * <p>(1) Find all the global elements that intersects a crack segment; (2) Mark the nodes of
+   * these elements as "crackNodes" (these are all the global nodes that will be enriched with the
+   * local solution); (3) The local domain is defined by the union of global elements sharing a
+   * "crackNode".
+   * 
+   * @see"A Two-Scale Approach for the Analysis of Propagating Three-Dimensional Fractures", J.P.A
+   *      Pereira, D.J. Kim, C.A. Duarte - 2012. 
+   * 
+   *      <p>NOTE: This method also sets the global enriched nodes.
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @return globalElementsForLocalModel A list with global elements that will form the local model.
+   */
+  public ArrayList<Element> getGlobalElementsForLocalModelIrregularMesh() {
+
+    ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
+
+    ArrayList<Node> globalCrackedNodes = new ArrayList<Node>();
+
+    ArrayList<Element> globalCrackedElements = new ArrayList<Element>();
+
+    ArrayList<IPoint3d> allFirstPoints = ((GlobalLocalCrackPropagationSimulationManager) simulationManager)
+        .getListOfFirstPoints();
+
+    ArrayList<IPoint3d> allLastPoints = ((GlobalLocalCrackPropagationSimulationManager) simulationManager)
+        .getListOfLastPoints();
+
+    for (int i = 0; i < allFirstPoints.size(); i++) {
+      IPoint3d auxFirstPoint = allFirstPoints.get(i);
+      IPoint3d auxLastPoint = allLastPoints.get(i);
+
+      for (Element globalElement : simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList()) {
+
+        boolean crackTipInsideElement = false;
+        boolean crackSegmentIntersectsElement = false;
+
+        ArrayList<IPoint3d> globalVertices = globalElement.getVertices2();
+
+        if (ComputationalGeometry.isPointInPolygonByRayCast2(globalVertices, auxFirstPoint)
+            || ComputationalGeometry.isPointInPolygonByRayCast2(globalVertices, auxLastPoint)) {
+          crackTipInsideElement = true;
+        }
+
+        if (!crackTipInsideElement) {
+          ArrayList<ElementNode> incidence = globalElement.getIncidence();
+
+          for (int j = 0; j < incidence.size(); j++) {
+            if (j != incidence.size() - 1) {
+
+              if (ComputationalGeometry.intersects2(auxFirstPoint, auxLastPoint, incidence.get(j),
+                  incidence.get(j + 1))) {
+                crackSegmentIntersectsElement = true;
+                break;
+              }
+            } else {
+              if (ComputationalGeometry.intersects2(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(0))) {
+                crackSegmentIntersectsElement = true;
+                break;
+              }
+            }
+          }
+        }
+
+        if (crackTipInsideElement || crackSegmentIntersectsElement) {
+          if (!globalCrackedElements.contains(globalElement)) {
+            globalCrackedElements.add(globalElement);
+
+          }
+
+          for (ElementNode auxElmNode : globalElement.getIncidence()) {
+            Node auxNode = auxElmNode.getNode();
+            if (!globalCrackedNodes.contains(auxNode)) {
+              globalCrackedNodes.add(auxNode);
+            }
+          }
+
+        }
+      }
+    }
+
+    for (Node node : globalCrackedNodes) {
+      ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(node);
+
+      for (Element auxElement : cloud) {
+        if (!globalElementsForLocalModel.contains(auxElement)) {
+          globalElementsForLocalModel.add(auxElement);
+
+        }
+
+      }
+
+    }
+    simulationManager.setGlobalEnrichedNodes(globalCrackedNodes);
+
+    return globalElementsForLocalModel;
 
   }
 

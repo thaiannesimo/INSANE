@@ -9,6 +9,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NewGlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
@@ -141,66 +142,66 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
 
-    ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
+    // The global enriched nodes for the case of irregular mesh are defined in
+    // getGlobalElementsForLocalModelIrregularMesh().
+    if (!simulationManager.isIrregularMesh()) {
 
-    if (simulationManager.getClass().getSimpleName()
-        .equals(GlobalLocalCrackPropagationSimulationManager.class.getSimpleName())) {
-      
-      polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper())
-          .getLocalProblemPolygonCrackPropagation();
-      
-    } else {
+      ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
 
-      polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
-    }
+      if (simulationManager.getClass().getSimpleName()
+          .equals(GlobalLocalCrackPropagationSimulationManager.class.getSimpleName())) {
 
-    ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper())
-        .getGlobalElementsForLocalModel();
+        polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper())
+            .getLocalProblemPolygonCrackPropagation();
 
-    for (Element globalElement : globalElementsForLocalModel) {
+      } else {
 
-      for (int i = 0; i < globalElement.getIncidence().size(); i++) {
+        polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
+      }
 
-        Node globalNode = globalElement.getIncidence().get(i).getNode();
+      ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper())
+          .getGlobalElementsForLocalModel();
 
-        // Select all nodes of globalElementsForGlobalModel located completely
-        // inside the polygon - clouds entirely within the local domain.
+      for (Element globalElement : globalElementsForLocalModel) {
 
-        if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalNode)) {
+        for (int i = 0; i < globalElement.getIncidence().size(); i++) {
 
-          if (!globalEnrichedNodes.contains(globalNode)) {
-            globalEnrichedNodes.add(globalNode);
+          Node globalNode = globalElement.getIncidence().get(i).getNode();
 
-          }
+          // Select all nodes of globalElementsForGlobalModel located completely
+          // inside the polygon - clouds entirely within the local domain.
 
-        }
-        // // Se a nuvem do nó global corrente é formada apenas por elementos globais
-        // pertencentes
-        // ao
-        // // conjunto globalElementsForLocalModel, este nó também pode ser enriquecido.
+          if (ComputationalGeometry.isPointInPolygonByRayCast2(polygonVertices, globalNode)) {
 
-        ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(globalNode);
-        int cont = 0;
-        for (Element cloudGlobalElement : cloud) {
-          if (!globalElementsForLocalModel.contains(cloudGlobalElement)) {
-            cont++;
-          }
-        }
-        if (cont == 0) {
-          if (!globalEnrichedNodes.contains(globalNode)) {
-            globalEnrichedNodes.add(globalNode);
+            if (!globalEnrichedNodes.contains(globalNode)) {
+              globalEnrichedNodes.add(globalNode);
+
+            }
 
           }
+
+          ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(globalNode);
+          int cont = 0;
+          for (Element cloudGlobalElement : cloud) {
+            if (!globalElementsForLocalModel.contains(cloudGlobalElement)) {
+              cont++;
+            }
+          }
+          if (cont == 0) {
+            if (!globalEnrichedNodes.contains(globalNode)) {
+              globalEnrichedNodes.add(globalNode);
+
+            }
+          }
+
         }
 
       }
 
+      simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
     }
 
-    simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
-
-    System.out.println("\nNumber of enriched global nodes: " + globalEnrichedNodes.size());
-
+    System.out.println("Number of global enriched nodes: " + simulationManager.getGlobalEnrichedNodes().size());
   }
 
   /**
@@ -743,10 +744,18 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
       for (EnrichmentType enrichmentType : enrichmentArray) {
         newEnrichmentArray.add(enrichmentType);
-
       }
 
-      newEnrichmentArray.add(enrichmentGl);
+      if (simulationManager.isStableGlobalLocalEnrichment()) {
+
+        StableEnrichmentType stableGl = new StableEnrichmentType(enrichmentGl);
+        newEnrichmentArray.add(stableGl);
+
+      } else {
+
+        newEnrichmentArray.add(enrichmentGl);
+      }
+
       globalNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
 
     }
