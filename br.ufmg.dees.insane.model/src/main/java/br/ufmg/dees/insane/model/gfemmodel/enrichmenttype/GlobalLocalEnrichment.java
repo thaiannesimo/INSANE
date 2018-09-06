@@ -59,7 +59,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
 
   @SuppressWarnings("unchecked")
   @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint,
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element localElement) {
 
     double a = naturalCoordsInGlobalCoords.getElement(0);
@@ -89,7 +89,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     double[] natCoord = localElement.getNaturalCoords(new IPoint3d(a, b, c)).getCoords();
     // --/--
 
-    //4x2 -GMF
+    // 4x2 -GMF
     IMatrix shapeFunction = ((EnrichedShape) localElement.getShape()).getShapeFunction(natCoord, localElement);
 
     ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).setElementValues("LOCAL_ELEMENTS", tempLocalElements);
@@ -106,7 +106,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     // Storing different dimensions in one multidimensional array
     ArrayList<ArrayList<Double>> multipliers = new ArrayList<ArrayList<Double>>();
     IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
-    //8x2 - GMF
+    // 8x2 - GMF
     IMatrix shapeFunc = localElement.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cN);
 
     // Storing functionDisplacement in two Arrays (one array for each dimension)
@@ -173,7 +173,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
   @SuppressWarnings("unchecked")
   @Override
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] integPoint, ElementNode currentNode, Element localElement) {
+      ElementNode currentNode, Element localElement) {
 
     ArrayList<ArrayList<Double>> xDerivedMult = new ArrayList<ArrayList<Double>>();
 
@@ -298,7 +298,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
   @SuppressWarnings("unchecked")
   @Override
   public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] integPoint, ElementNode currentNode, Element localElement) {
+      ElementNode currentNode, Element localElement) {
 
     ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
 
@@ -421,7 +421,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
   @SuppressWarnings("unused")
   @Override
   public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      double[] integPoint, ElementNode currentNode, Element localElement) {
+      ElementNode currentNode, Element localElement) {
 
     ArrayList<ArrayList<Double>> zDerivedMult = new ArrayList<ArrayList<Double>>();
 
@@ -621,33 +621,37 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     return null;
   }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element element) {
-    // TODO Auto-generated method stub
-    return null;
-  }
+  // @Override
+  // public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector
+  // naturalCoordsInGlobalCoords,
+  // ElementNode currentNode, Element element) {
+  // // TODO Auto-generated method stub
+  // return null;
+  // }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
+  // @Override
+  // public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector
+  // naturalCoordsInGlobalCoords,
+  // ElementNode currentNode, Element localElement) {
+  // // TODO Auto-generated method stub
+  // return null;
+  // }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
+  // @Override
+  // public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector
+  // naturalCoordsInGlobalCoords,
+  // ElementNode currentNode, Element localElement) {
+  // // TODO Auto-generated method stub
+  // return null;
+  // }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
+  // @Override
+  // public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector
+  // naturalCoordsInGlobalCoords,
+  // ElementNode currentNode, Element localElement) {
+  // // TODO Auto-generated method stub
+  // return null;
+  // }
 
   @Override
   public int getNumberOfParameters() {
@@ -703,6 +707,34 @@ public class GlobalLocalEnrichment extends EnrichmentType {
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element element) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element localElement) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] g,
+      ElementNode currentNode, Element localElement) {
     // TODO Auto-generated method stub
     return null;
   }

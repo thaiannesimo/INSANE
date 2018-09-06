@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
@@ -79,7 +80,7 @@ public class EnrichedShape extends Shape implements Serializable {
     }
 
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
-    IVector originalShapeFunction = originalShape.getShapeFunction(g, cN); 
+    IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
     IVector nCgC = e.getCartesianPointCoords(g);
 
     if (((GFemElement) elementSon).isStep3()) {
@@ -88,8 +89,11 @@ public class EnrichedShape extends Shape implements Serializable {
       // element --> to get the partition of unity
       double[] natCoordInGlobalElement = e
           .getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
-      
-      originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN); //aqui é do filho (T3)
+
+      originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN); // aqui é
+                                                                                           // do
+                                                                                           // filho
+                                                                                           // (T3)
     }
 
     int problemDimension = cN.getNumCol();
@@ -173,6 +177,14 @@ public class EnrichedShape extends Shape implements Serializable {
         } else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
               incidence.get(contNode), elementSon);
+        } else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
+          ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+          
+          //Adapted for Global-Local - GMF
+          ((StableEnrichmentType) enrichmentArray.get(contEnrich)).getEnrich().setOriginalShape(elementSon.getShape().getOriginalShape());
+              
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
         } else {
           // nodalParcialMultipliers =
           // enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
@@ -185,7 +197,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
           // - GMF if (localEnricher.equalsIgnoreCase("0")) {
           (enrichmentArray.get(contEnrich)).setOriginalShape(elementSon.getShape().getOriginalShape());
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, 
               incidence.get(contNode), elementSon);
           // -GMF
 
@@ -561,7 +573,21 @@ public class EnrichedShape extends Shape implements Serializable {
               incidence.get(contNode), elementSon);
           zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
               incidence.get(contNode), elementSon);
-        } else {
+        }
+
+        else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
+          ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode),
+              elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+        }
+
+        else {
           // multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
           // incidence.get(contNode),
           // elementSon);
@@ -579,11 +605,11 @@ public class EnrichedShape extends Shape implements Serializable {
 
           // -GMF if (localEnricher.equalsIgnoreCase("0")) {
           (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode),
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,  incidence.get(contNode),
               elementSon);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g,
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, 
               incidence.get(contNode), elementSon);
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g,
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, 
               incidence.get(contNode), elementSon);
 
           // -GMF

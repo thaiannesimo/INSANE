@@ -14,6 +14,8 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -140,6 +142,19 @@ public class NewLefmCrackGrowthByGfem {
   /** True if the propagation starts with a double crack tip. */
   private boolean doubleCrackTipAnalysis = false;
 
+  /** The discontinuous enrichment. */
+  private StableEnrichmentType stableEnrichmentDiscontinuous;
+
+  /** The crack enrichments for last crack tip point. */
+  private StableEnrichmentType stableEnrichmentCrack1LastPoint;
+  private StableEnrichmentType stableEnrichmentCrack2LastPoint;
+
+  /** The crack enrichments for first crack tip point. */
+  private StableEnrichmentType stableEnrichmentCrack1FirstPoint;
+  private StableEnrichmentType stableEnrichmentCrack2FirstPoint;
+
+  private boolean stableEnrichmentStrategy = false;
+
   // ## END ATTRIBUTES #
 
   /**
@@ -188,6 +203,10 @@ public class NewLefmCrackGrowthByGfem {
     this.enrichmentDiscontinuous.setDiscontinuity(this);
     this.enrichmentDiscontinuous.setModel(this.model);
 
+    // --
+    this.stableEnrichmentDiscontinuous = new StableEnrichmentType(this.enrichmentDiscontinuous);
+    // --
+
     if (this.SingleOrDoubleCrackTip == 1) {
 
       // For the last point:
@@ -196,6 +215,11 @@ public class NewLefmCrackGrowthByGfem {
 
       this.enrichmentCrack2LastPoint.setLabel(label + "-crackEnrModeIILastP");
       this.enrichmentCrack2LastPoint.setDiscontinuity(this, this.lastPoint, -1.0, 0.5, this.lastTheta0);
+
+      // --
+      this.stableEnrichmentCrack1LastPoint = new StableEnrichmentType(this.enrichmentCrack1LastPoint);
+      this.stableEnrichmentCrack2LastPoint = new StableEnrichmentType(this.enrichmentCrack2LastPoint);
+      // --
 
     } else if (this.SingleOrDoubleCrackTip == 2) {
 
@@ -206,12 +230,22 @@ public class NewLefmCrackGrowthByGfem {
       this.enrichmentCrack2FirstPoint.setLabel(label + "-crackEnrModeIIFirstP");
       this.enrichmentCrack2FirstPoint.setDiscontinuity(this, this.firstPoint, -1.0, 0.5, this.firstTheta0);
 
+      // --
+      this.stableEnrichmentCrack1FirstPoint = new StableEnrichmentType(this.enrichmentCrack1FirstPoint);
+      this.stableEnrichmentCrack2FirstPoint = new StableEnrichmentType(this.enrichmentCrack2FirstPoint);
+      // --
+
       // For the last point:
       this.enrichmentCrack1LastPoint.setLabel(label + "-crackEnrModeILastP");
       this.enrichmentCrack1LastPoint.setDiscontinuity(this, this.lastPoint, 0.3333333, 0.5, this.lastTheta0);
 
       this.enrichmentCrack2LastPoint.setLabel(label + "-crackEnrModeIILastP");
       this.enrichmentCrack2LastPoint.setDiscontinuity(this, this.lastPoint, -1.0, 0.5, this.lastTheta0);
+
+      // --
+      this.stableEnrichmentCrack1LastPoint = new StableEnrichmentType(this.enrichmentCrack1LastPoint);
+      this.stableEnrichmentCrack2LastPoint = new StableEnrichmentType(this.enrichmentCrack2LastPoint);
+      // --
 
     }
 
@@ -1372,6 +1406,28 @@ public class NewLefmCrackGrowthByGfem {
       }
     }
 
+    EnrichmentType enrichmentDiscontinuous = null;
+    EnrichmentType enrichmentCrack1FirstPoint = null;
+    EnrichmentType enrichmentCrack2FirstPoint = null;
+    EnrichmentType enrichmentCrack1LastPoint = null;
+    EnrichmentType enrichmentCrack2LastPoint = null;
+
+    if (this.stableEnrichmentStrategy) {
+      enrichmentDiscontinuous = this.stableEnrichmentDiscontinuous;
+      enrichmentCrack1FirstPoint = this.stableEnrichmentCrack1FirstPoint;
+      enrichmentCrack2FirstPoint = this.stableEnrichmentCrack2FirstPoint;
+      enrichmentCrack1LastPoint = this.stableEnrichmentCrack1LastPoint;
+      enrichmentCrack2LastPoint = this.stableEnrichmentCrack2LastPoint;
+
+    } else {
+      enrichmentDiscontinuous = this.enrichmentDiscontinuous;
+      enrichmentCrack1FirstPoint = this.enrichmentCrack1FirstPoint;
+      enrichmentCrack2FirstPoint = this.enrichmentCrack2FirstPoint;
+      enrichmentCrack1LastPoint = this.enrichmentCrack1LastPoint;
+      enrichmentCrack2LastPoint = this.enrichmentCrack2LastPoint;
+
+    }
+
     ArrayList<String> dofLabels = elements.get(0).getAnalysisModel().getDofLabels().getPointValue();
 
     // 1) For Heaviside Enrichment:
@@ -2246,6 +2302,14 @@ public class NewLefmCrackGrowthByGfem {
 
   public void setEnrichedNodesByHeaviside(ArrayList<Node> enrichedNodesByHeaviside) {
     this.enrichedNodesByHeaviside = enrichedNodesByHeaviside;
+  }
+
+  public boolean isStableEnrichmentStrategy() {
+    return stableEnrichmentStrategy;
+  }
+
+  public void setStableEnrichmentStrategy(boolean stableEnrichmentStrategy) {
+    this.stableEnrichmentStrategy = stableEnrichmentStrategy;
   }
 
   // ## END GETTERS AND SETTERS #

@@ -56,7 +56,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
   private Model model;
   private ArrayList<IPoint3d> listOfFirstPoints = new ArrayList<IPoint3d>();
   private ArrayList<IPoint3d> listOfLastPoints = new ArrayList<IPoint3d>();
-
+  
+@Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode, Element element) {
     ArrayList<Double> multipliers = new ArrayList<Double>();
@@ -567,26 +568,26 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     return 0;
   }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
+//  @Override
+//  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+//      ElementNode currentNode, Element localElement) {
+//    // TODO Auto-generated method stub
+//    return null;
+//  }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
+//  @Override
+//  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+//      ElementNode currentNode, Element localElement) {
+//    // TODO Auto-generated method stub
+//    return null;
+//  }
 
-  @Override
-  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
-      ElementNode currentNode, Element localElement) {
-    // TODO Auto-generated method stub
-    return null;
-  }
+//  @Override
+//  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+//      ElementNode currentNode, Element localElement) {
+//    // TODO Auto-generated method stub
+//    return null;
+//  }
 
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector coordsOfxq, MfreeNode mfreeNode) {
@@ -719,4 +720,64 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     this.model = model;
   }
 
+  @Override
+  public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement) {
+    ArrayList<Double> xDerivedMult = new ArrayList<Double>();
+
+    xDerivedMult.add(0.0);
+
+    // all nodal dofs have the same multiplier, then:
+
+    ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalXDerivedMult.add(xDerivedMult);
+    }
+
+    return generalXDerivedMult;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement) {
+    ArrayList<Double> yDerivedMult = new ArrayList<Double>();
+
+    yDerivedMult.add(0.0);
+
+    // all nodal dofs have the same multiplier, then:
+
+    ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalYDerivedMult.add(yDerivedMult);
+    }
+
+    return generalYDerivedMult;
+  }
+
+  @Override
+  public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode, Element localElement) {
+    ArrayList<Double> zDerivedMult = new ArrayList<Double>();
+
+    zDerivedMult.add(0.0);
+
+    // all nodal dofs have the same multiplier, then:
+
+    ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalZDerivedMult.add(zDerivedMult);
+    }
+
+    return generalZDerivedMult;
+  }
+  
 }
