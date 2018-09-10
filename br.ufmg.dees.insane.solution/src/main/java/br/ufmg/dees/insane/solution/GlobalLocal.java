@@ -2180,7 +2180,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           IMatrix shapeFunctionAux = (IMatrix) n.getShapeFunctions();
 
-          IMatrix shapeFunction = shapeFunctionAux.getMatrix(0, 0, 1, shapeFunctionAux.getNumCol());
+          //10-09-2018 - mudei 1 para 2 para funcionar com hp-cloud
+          IMatrix shapeFunction = shapeFunctionAux.getMatrix(0, 0, 2, shapeFunctionAux.getNumCol());
 
           shapeFunc = e1.getAnalysisModel().getStateVariablesOperator(shapeFunction, shapeFunction,
               shapeFunction);
