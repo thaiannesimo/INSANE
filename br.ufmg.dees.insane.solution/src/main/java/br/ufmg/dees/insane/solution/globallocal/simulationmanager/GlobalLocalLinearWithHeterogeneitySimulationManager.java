@@ -167,7 +167,7 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
 //    particleDataManager.setModel(localModel);
 //    particleDataManager.setHalfEdgeDataStructure(globalLocalDataManager.getModelHalfEdgeDataStructure(localModel));
 //    particleDataManager.init(); // TESTE!
-    Particle p = new SphericalParticle(new IPoint3d(0.0, 0.0), 10.0);
+    Particle p = new SphericalParticle(new IPoint3d(50.0, 50.0), 10.0);
     particleDataManager.getParticleList().add(p);
     
     heterogeneitySetuper.setUp(localModel, particleDataManager);
