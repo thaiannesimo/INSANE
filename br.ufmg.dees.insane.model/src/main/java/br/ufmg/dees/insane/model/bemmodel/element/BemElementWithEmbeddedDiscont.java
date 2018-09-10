@@ -33,6 +33,8 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ1;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -345,6 +347,8 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     IPoint3d pfinal = getEdgeInterceptionPoint(pinit, normal);
 
     setFinalDiscontPos(getEdgePoint1DCoord(geomIncOfDiscontFinalEdge, pfinal));
+    
+    
 
   }
 
@@ -358,8 +362,14 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     IVector gradPhi = new IVector(this.getAnalysisModel().getDominion());
 
     IMatrix matrixNodalCartCoords = this.getCartesianNodalCoordsMatrix();
+    //------------------------------------------------------------------------------------
+    this.setShape(new BQ4()); // inserted line - Tiago
+    IPoint3d p = this.getNaturalCoords(((BemNode) this.getIncidence().get(0).getNode()).getPoint());
+    this.setShape(new BQ1()); // inserted line - Tiago
+    //------------------------------------------------------------------------------------
     IMatrix matrixDerivShape = this.getGeometricShape()
-        .getDerivedShapeFunction(new double[] {0.0, 0.0, 0.0}, matrixNodalCartCoords);
+        .getDerivedShapeFunction(new double[] {p.getX(), p.getY(), 0.0}, matrixNodalCartCoords);
+
     IMatrix matrixDxDeta = new IMatrix(matrixDerivShape.getNumRow(),
         matrixNodalCartCoords.getNumCol());
     matrixDxDeta.mul(matrixDerivShape, matrixNodalCartCoords);

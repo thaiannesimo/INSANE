@@ -113,7 +113,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
       
       // ---------- Cells generation interruption: needs improvement ----------
 
-      if (node.getPoint().getY() > 190.0) {
+      if (node.getPoint().getY() > 110.0 || node.getPoint().getX() > 110.0) {
         return false;
       }
       
@@ -196,11 +196,20 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     }
     
     // -------------------------------------------------------------
+    
+    //double aux = 0.5;
+    
+    // -------------------------------------------------------------
 
     IPoint3d refPoint = refElem.getFinalDiscontPoint(refElem.getFinalDiscontPos());
     refPoint.setX(refPoint.getX() + refDirection.getElement(0));
     refPoint.setY(refPoint.getY() + refDirection.getElement(1));
-
+    
+    // -------------------------------------------------------------
+    //IPoint3d p1 = new IPoint3d(refPoint.getX() + aux * refDirection.getElement(1),
+    //    refPoint.getY() - aux * refDirection.getElement(0));
+    // -------------------------------------------------------------
+    
     IPoint3d p1 = new IPoint3d(refPoint.getX() + 0.5 * refDirection.getElement(1),
         refPoint.getY() - 0.5 * refDirection.getElement(0));
     BemNode n1 = new BemNode(p1);
@@ -209,9 +218,14 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     n1.setLabel("GN" + (model.getGeometricNodesList().size() + 1)); 
     model.getGeometricNodesList().add(n1);
     
+    // -------------------------------------------------------------
+    //IPoint3d p2 = new IPoint3d(refPoint.getX() - (1-aux) * refDirection.getElement(1),
+     //   refPoint.getY() + (1-aux) * refDirection.getElement(0));
+    // -------------------------------------------------------------
     
     IPoint3d p2 = new IPoint3d(refPoint.getX() - 0.5 * refDirection.getElement(1),
         refPoint.getY() + 0.5 * refDirection.getElement(0));
+
     BemNode n2 = new BemNode(p2);    
     n2.setInternal(true); 
     n2.setActive(true); 

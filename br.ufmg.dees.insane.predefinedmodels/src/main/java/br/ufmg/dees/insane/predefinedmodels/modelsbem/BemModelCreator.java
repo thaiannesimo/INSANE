@@ -164,6 +164,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_PETERSSON1981_COLLOC_POINT_POSITION)) {
       modI = new BemCsdaPetersson1981CollcPointPosition();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_SIMPLEAXIALTEST)) {
+      modI = new BemCsdaSimpleAxialTest();
+    }
 
     // ----------------------------------------------------------------
 

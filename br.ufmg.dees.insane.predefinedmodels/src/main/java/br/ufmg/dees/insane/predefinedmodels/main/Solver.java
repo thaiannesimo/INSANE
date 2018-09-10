@@ -55,7 +55,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981_COLLOC_POINT_POSITION;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLEAXIALTEST;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -135,7 +135,7 @@ public class Solver {
 
   private static boolean domainDiscretization = true;
 
-  private static boolean progressiveCellActivation = true;
+  private static boolean progressiveCellActivation = false;
 
   private static boolean allowStrayNodes = false;
 
@@ -1317,7 +1317,8 @@ public class Solver {
     BEM_CSDA_ARREAINGRAFFEA1982,
     BEM_CSDA_SHI2000,
     BEM_CSDA_DOUBLE_CANTILEVER_BEAM,
-    BEM_CSDA_PETERSSON1981_COLLOC_POINT_POSITION
+    BEM_CSDA_PETERSSON1981_COLLOC_POINT_POSITION,
+    BEM_CSDA_SIMPLEAXIALTEST
 
   }
 
