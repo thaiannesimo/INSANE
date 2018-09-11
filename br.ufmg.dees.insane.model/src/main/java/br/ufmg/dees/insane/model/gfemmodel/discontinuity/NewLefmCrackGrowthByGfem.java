@@ -155,6 +155,9 @@ public class NewLefmCrackGrowthByGfem {
 
   private boolean stableEnrichmentStrategy = false;
 
+  ArrayList<Double> sifsFirstCrackTip = new ArrayList<Double>();
+
+  ArrayList<Double> sifsSecondCrackTip = new ArrayList<Double>();
   // ## END ATTRIBUTES #
 
   /**
@@ -820,7 +823,7 @@ public class NewLefmCrackGrowthByGfem {
         int[] integrationOrder = { 10, 10, 0 };
         ((ParametricElement) element).setIntegrationOrder(integrationOrder);
       } else if (element.getIncidence().size() == 3) {
-        int[] integrationOrder = { 9, 0, 0 };
+        int[] integrationOrder = { 7, 0, 0 };
         ((ParametricElement) element).setIntegrationOrder(integrationOrder);
       }
 
@@ -844,9 +847,8 @@ public class NewLefmCrackGrowthByGfem {
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
-   * @throws Exception exception.
    */
-  public void update() throws Exception {
+  public void update() {
 
     // if (isLastCrack) {
 
@@ -855,7 +857,12 @@ public class NewLefmCrackGrowthByGfem {
     if (this.SingleOrDoubleCrackTip == 2) {
 
       // Check if the first point can propagate:
-      ArrayList<Double> firstPointCrackData = this.getCrackPropagationStatus(firstPoint, this.firstTheta0, 1);
+      ArrayList<Double> firstPointCrackData = new ArrayList<Double>();
+      try {
+        firstPointCrackData = this.getCrackPropagationStatus(firstPoint, this.firstTheta0, 1);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
 
       // If the propagation occurs, propagate the first point by the crackIncrement value:
       if (firstPointCrackData.get(0) == 1) {
@@ -1083,27 +1090,50 @@ public class NewLefmCrackGrowthByGfem {
    * @return ArrayList<Double> The first term represents the propagation status (1.0 for propagation
    *         occurrence and 0.0 otherwise) and the second term is the new direction angle.
    * 
-   * @throws Exception
    */
   public ArrayList<Double> getCrackPropagationStatus(IPoint3d crackTip, double theta0, int firstOrLastPoint)
-      throws Exception {
+       {
     // AQUI!
 
     ArrayList<Double> crackPropagationData = new ArrayList<Double>();
-    NewStressIntensityFactors interactionIntegral;
     double canPropagate = 0;
     double theta = 0;
-    double k_I = 0;
-    double k_II = 0;
+
+    double kI = 0.0;
+    double kII = 0.0;
+
+    // SIFs already calculated
+//    if (!this.sifsFirstCrackTip.isEmpty()) {
+
+      if (firstOrLastPoint == 1) {
+        kI = this.sifsFirstCrackTip.get(0);
+        kII = this.sifsFirstCrackTip.get(1);
+      } else {
+        if (firstOrLastPoint == 2) {
+          kI = this.sifsSecondCrackTip.get(0);
+          kII = this.sifsSecondCrackTip.get(1);
+
+        }
+
+      }
+
+//    } else {
+//      // SIFs to be calculated:
+//      this.calculateStressIntensityFactors();
+//      if (firstOrLastPoint == 1) {
+//        kI = this.sifsFirstCrackTip.get(0);
+//        kII = this.sifsFirstCrackTip.get(1);
+//      } else {
+//        if (firstOrLastPoint == 2) {
+//          kI = this.sifsSecondCrackTip.get(0);
+//          kII = this.sifsSecondCrackTip.get(1);
+//
+//        }
+//
+//      }
+//    }
+
     double kC = this.model.getMaterialsList().get(0).getMaterialValues(Material.FRACTURE_TOUGHNESS);
-    Model evaluationModel = new GFemModel();
-
-    if (this.evaluationModel.equals("Global")) {
-      evaluationModel = this.globalModel;
-
-    } else if (this.evaluationModel.equals("Local")) {
-      evaluationModel = this.model;
-    }
 
     // The change in direction angle is limited 15 degrees
     double deltaThetaLimit = Math.toRadians(15);
@@ -1120,19 +1150,12 @@ public class NewLefmCrackGrowthByGfem {
 
     if (this.fractureMode == 1 || this.fractureMode == 2 || this.fractureMode == 3) {
 
-      int[] fracModes = { this.fractureMode };
-
-      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
-          evaluationModel);
-
-      k_I = interactionIntegral.getInteractionIntegral().get(this.fractureMode - 1);
-
       System.out.println("\n \n ----- SIFs evaluated in the " + this.evaluationModel + " Model for discontinuity "
           + this.getLabel() + " -----");
 
-      System.out.println("Mode " + Integer.toString(this.fractureMode) + " SIF of the \"" + pointName + ":  " + k_I);
+      System.out.println("Mode " + Integer.toString(this.fractureMode) + " SIF of the \"" + pointName + ":  " + kI);
 
-      if (Math.abs(k_I) >= kC) {
+      if (Math.abs(kI) >= kC) {
         canPropagate = 1;
       }
 
@@ -1150,27 +1173,18 @@ public class NewLefmCrackGrowthByGfem {
     } else if (this.fractureMode == 4) {
       // Modes I and II
 
-      int[] fracModes = { 1, 2 };
-
-      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
-          evaluationModel);
-
-      k_I = interactionIntegral.getInteractionIntegral().get(0);
-
-      k_II = interactionIntegral.getInteractionIntegral().get(1);
-
       System.out.println("\n \n ----- SIFs evaluated in the " + this.evaluationModel + " Model for discontinuity "
           + this.getLabel() + " -----");
 
-      System.out.println("\nMode I SIF of the " + pointName + ":  " + k_I);
+      System.out.println("\nMode I SIF of the " + pointName + ":  " + kI);
 
-      System.out.println("Mode II SIF of the " + pointName + ":  " + k_II);
+      System.out.println("Mode II SIF of the " + pointName + ":  " + kII);
 
-      if ((Math.pow(k_I, 2) + Math.pow(k_II, 2)) >= Math.pow(kC, 2)) {
+      if ((Math.pow(kI, 2) + Math.pow(kII, 2)) >= Math.pow(kC, 2)) {
 
         canPropagate = 1;
 
-        double ratio = k_II / k_I;
+        double ratio = kII / kI;
         double a = -2.0 * (ratio);
         double b = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
 
@@ -2110,6 +2124,104 @@ public class NewLefmCrackGrowthByGfem {
     return allPoints;
   }
 
+  public void calculateStressIntensityFactors()  {
+
+    ArrayList<Double> sifsFirstTip = new ArrayList<Double>();
+    ArrayList<Double> sifsSecondTip = new ArrayList<Double>();
+
+    IPoint3d crackTip = new IPoint3d();
+    double theta0 = 0.0;
+
+    NewStressIntensityFactors interactionIntegral;
+
+    double kI = 0.0;
+    double kII = 0.0;
+
+    Model evaluationModel = new GFemModel();
+    if (this.evaluationModel.equals("Global")) {
+      evaluationModel = this.globalModel;
+
+    } else if (this.evaluationModel.equals("Local")) {
+      evaluationModel = this.model;
+    }
+
+    // Single Crack Tip:
+
+    crackTip = this.lastPoint;
+    theta0 = this.lastTheta0;
+
+    if (this.fractureMode == 1) {
+
+      int[] fracModes = { this.fractureMode };
+
+      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
+          evaluationModel);
+
+      kI = interactionIntegral.getInteractionIntegral().get(this.fractureMode - 1);
+      kII = 0.0;
+
+      sifsSecondTip.add(kI);
+      sifsSecondTip.add(kII);
+
+    } else if (this.fractureMode == 4) {
+      // Modes I and II
+
+      int[] fracModes = { 1, 2 };
+
+      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
+          evaluationModel);
+
+      kI = interactionIntegral.getInteractionIntegral().get(0);
+
+      kII = interactionIntegral.getInteractionIntegral().get(1);
+
+      sifsSecondTip.add(kI);
+      sifsSecondTip.add(kII);
+    }
+
+    this.sifsSecondCrackTip = sifsSecondTip;
+
+    // Double Crack tip:
+
+    if (this.SingleOrDoubleCrackTip == 2) {
+
+      crackTip = this.firstPoint;
+      theta0 = this.firstTheta0;
+
+      if (this.fractureMode == 1) {
+
+        int[] fracModes = { this.fractureMode };
+
+        interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
+            evaluationModel);
+
+        kI = interactionIntegral.getInteractionIntegral().get(this.fractureMode - 1);
+        kII = 0.0;
+
+        sifsFirstTip.add(kI);
+        sifsFirstTip.add(kII);
+
+      } else if (this.fractureMode == 4) {
+        // Modes I and II
+
+        int[] fracModes = { 1, 2 };
+
+        interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
+            evaluationModel);
+
+        kI = interactionIntegral.getInteractionIntegral().get(0);
+
+        kII = interactionIntegral.getInteractionIntegral().get(1);
+
+        sifsFirstTip.add(kI);
+        sifsFirstTip.add(kII);
+      }
+      this.sifsFirstCrackTip = sifsFirstTip;
+
+    }
+
+  }
+
   // ## BEGIN GETTERS AND SETTERS #
 
   public String getLabel() {
@@ -2310,6 +2422,22 @@ public class NewLefmCrackGrowthByGfem {
 
   public void setStableEnrichmentStrategy(boolean stableEnrichmentStrategy) {
     this.stableEnrichmentStrategy = stableEnrichmentStrategy;
+  }
+
+  public ArrayList<Double> getSifsFirstCrackTip() {
+    return sifsFirstCrackTip;
+  }
+
+  public void setSifsFirstCrackTip(ArrayList<Double> sifsFirstCrackTip) {
+    this.sifsFirstCrackTip = sifsFirstCrackTip;
+  }
+
+  public ArrayList<Double> getSifsSecondCrackTip() {
+    return sifsSecondCrackTip;
+  }
+
+  public void setSifsSecondCrackTip(ArrayList<Double> sifsSecondCrackTip) {
+    this.sifsSecondCrackTip = sifsSecondCrackTip;
   }
 
   // ## END GETTERS AND SETTERS #

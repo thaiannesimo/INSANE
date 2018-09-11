@@ -48,8 +48,9 @@ public class GlobalLocalCrackPropagationPersistence {
    * checking what needs to be checked.
    * 
    * @param args string
+   * @throws Exception
    */
-  public static void main(String[] args) {
+  public static void main(String[] args) throws Exception {
     // The class test
     GlobalLocalCrackPropagationPersistence smTest = new GlobalLocalCrackPropagationPersistence();
     smTest.prepareTest();
@@ -85,11 +86,12 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
-    simulationManager.setGlobalLocalCycles(2);
+    // simulationManager.setGlobalLocalCycles(3);
     simulationManager.setEvaluationModel("Local");
+    // simulationManager.setKappaParameter(1E7);
 
     // IRREGULAR MESH
-    simulationManager.setIrregularMesh(false);
+    simulationManager.setIrregularMesh(true);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
@@ -177,15 +179,17 @@ public class GlobalLocalCrackPropagationPersistence {
     double crackIncrement = 0.370;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 9;
+    int crackPropagationSteps = 8;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp
 
   /**
    * testGlobalLocalLinearWithHeterogeneity.
+   * 
+   * @throws Exception
    */
-  public void testGlobalLocal() {
+  public void testGlobalLocal() throws Exception {
     System.out.println("\n### testGlobalLocal");
     simulationManager.execute();
   }

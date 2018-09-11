@@ -53,8 +53,16 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   /** The second crack tip of the current propagation step. */
   private IPoint3d currentSecondCrackTip;
 
+  /** The current global-local cycle. */
+  private int cycleNumber;
+
+  /** The SIFs obtained after each Global-Local cycle. */
+  ArrayList<Double> allkI = new ArrayList<Double>();
+  ArrayList<Double> allkII = new ArrayList<Double>();
+
   // END ATTRIBUTES
 
+  
   // # BEGIN METHODS #
 
   /**
@@ -70,19 +78,16 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // Defines the initial crack tip(s) used to build the first local problem:
 
     this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
-    // AQUI
     this.listOfLastPoints.add(this.getInitialSecondPoint());
 
-    if (this.getSingleOrDoubleCrackTip() == 2) {
-      this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
-      // AQUI
-      this.listOfFirstPoints.add(this.getInitialFirstPoint());
-    }
+    this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
+    this.listOfFirstPoints.add(this.getInitialFirstPoint());
 
     // LOOP OVER CRACK PROPAGATION STEPS
 
     for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {
       this.stepNumber = stepNumber;
+      this.cycleNumber = 0;
 
       System.out.println("\n---------------------------------------------");
       System.out.println("----  Crack Propagation Step Number " + (stepNumber + 1) + "   ----");
@@ -96,73 +101,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       }
 
-      // LOOP OVER GLOBAL-LOCAL CYCLES
+      // Solves the Global-Local Cycles (until kI convergence):
+      this.solveGlobalLocalCycles();
 
-      for (int cycleNumber = 0; cycleNumber < this.getGlobalLocalCycles(); cycleNumber++) {
-
-        System.out.println(
-            "\n ----------------------  Global-Local Cycle Number " + (cycleNumber + 1) + "   ---------------------- ");
-
-        // Erases the additional degrees of freedom due to crack propagation or global-local
-        // cycles.
-        if (cycleNumber > 0 || stepNumber > 0) {
-
-          ((GlobalSetuperGfem) globalSetuper).setStep2();
-          ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
-          ((LocalSetuperGfem) localSetuper).removeDegenerations();
-
-        }
-
-        // Builds a new local model at the beginning of each global-local cycle:
-        if (cycleNumber == 0) {
-          localSetuper.buildLocalProblem();
-          this.setUpLocalProblem();
-
-          // Adds the initial notch for the first crack propagation step:
-          if (stepNumber == 0) {
-            ((LocalSetuperGfem) localSetuper).addInitialNotch();
-
-          } else if (stepNumber != 0) {
-            // Adds all the crack segments for the current propagation step.
-            this.addAllCracks();
-          }
-        }
-
-        // Crack propagation will only be evaluated in the last global-local cycle
-        if (this.getGlobalLocalCycles() > 1 && (cycleNumber + 1) < this.getGlobalLocalCycles()) {
-          ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0)).setWithCrackPropagation(false);
-        }
-
-        if (this.getGlobalLocalCycles() > 1 && (cycleNumber + 1) == this.getGlobalLocalCycles()) {
-          ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0)).setWithCrackPropagation(true);
-        }
-
-        if (this.getGlobalLocalCycles() == 1) {
-          ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0)).setWithCrackPropagation(true);
-        }
-
-        // Solves the local problem:
-        this.solveLocalProblem();
-        sendMessage();
-
-        // Solves the enriched global problem:
-        this.solveEnrichedGlobalProblem();
-        sendMessage();
-
-        // After solving the last cycle, adds the new crack points:
-        if (this.getGlobalLocalCycles() > 1 && (cycleNumber + 1) == this.getGlobalLocalCycles()) {
-
-          // Single crack tip
-          if (this.getSingleOrDoubleCrackTip() == 1) {
-            this.addNewCrackPointsSingleCrackTip();
-
-            // Double crack tip
-          } else if (this.getSingleOrDoubleCrackTip() == 2) {
-            this.addNewCrackPointsDoubleCrackTip();
-          }
-
-        }
-      }
+      // Prepares the solution for the next propagation step:
+      this.afterLastCycle();
 
       long endTime = System.currentTimeMillis();
 
@@ -170,27 +113,110 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     }
 
-    System.out.println("\nX - FirstPoints");
-    for (IPoint3d fPoint : this.listOfFirstPoints) {
-      System.out.println("\n" + fPoint.getX());
-    }
-
-    System.out.println("\nY - FirstPoints");
-    for (IPoint3d fPoint : this.listOfFirstPoints) {
-      System.out.println("\n" + fPoint.getY());
-    }
-
-    System.out.println("\nX - LastPoints");
-    for (IPoint3d fPoint : this.listOfLastPoints) {
-      System.out.println("\n" + fPoint.getX());
-    }
-
-    System.out.println("\nY - LastPoints");
-    for (IPoint3d fPoint : this.listOfLastPoints) {
-      System.out.println("\n" + fPoint.getY());
-    }
   }
 
+  /**
+   * Executes the solution of Global-Local Cycles - until the convergence of kI.
+   * 
+   * @author Gabriela Fonseca
+   * 
+   */
+  public void solveGlobalLocalCycles() {
+
+    // THE FIRST CYCLE
+
+    System.out.println("\n ----------------------  Global-Local Cycle Number 1" + "   ---------------------- ");
+
+    if (this.stepNumber > 0) {
+
+      ((GlobalSetuperGfem) globalSetuper).setStep2();
+      ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+      ((LocalSetuperGfem) localSetuper).removeDegenerations();
+
+    }
+
+    // Builds a new local model at the beginning of each global-local cycle:
+    localSetuper.buildLocalProblem();
+    this.setUpLocalProblem();
+
+    // Adds the initial notch for the first crack propagation step:
+    if (this.stepNumber == 0) {
+      ((LocalSetuperGfem) localSetuper).addInitialNotch();
+
+    } else if (this.stepNumber != 0) {
+      // Adds all the crack segments for the current propagation step:
+      this.addAllCracks();
+    }
+
+    // SOLVES THE LOCAL PROBLEM
+    this.solveLocalProblem();
+    sendMessage();
+
+    // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
+    ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
+    this.allkI.add(sifsFirstCycle.get(0));
+    this.allkII.add(sifsFirstCycle.get(1));
+    System.out.println(
+        "kI (Cycle Number 1) = " + sifsFirstCycle.get(0) + "\n" + "kII (Cycle Number 1) = " + sifsFirstCycle.get(0));
+
+    // SOLVES THE ENRICHED GLOBAL PROBLEM
+    this.solveEnrichedGlobalProblem();
+    sendMessage();
+
+    // Updates the cycle number:
+    this.cycleNumber = this.cycleNumber + 1;
+
+    // The tolerance for kI convergence (to be updated after solving the cycles)
+    double tolerance = 0.0;
+
+    // Solves extra Global-Local Cycles until the convergence of kI:
+
+    do {
+
+      System.out.println(
+          "\n ----------------------  Global-Local Cycle Number " + (cycleNumber + 1) + "   ---------------------- ");
+
+      // Erases the additional degrees of freedom due to crack propagation or global-local
+      // cycles.
+      if (cycleNumber > 0 || stepNumber > 0) {
+
+        ((GlobalSetuperGfem) globalSetuper).setStep2();
+        ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+        ((LocalSetuperGfem) localSetuper).removeDegenerations();
+
+      }
+
+      // SOLVES THE LOCAL PROBLEM
+      this.solveLocalProblem();
+      sendMessage();
+
+      // Calculates the Stress Intensity Factors for the current Global-Local Cycle
+      ArrayList<Double> sifs = this.getStressIntensityFactors();
+      this.allkI.add(sifs.get(0));
+      this.allkII.add(sifs.get(1));
+
+      // SOLVES THE ENRICHED GLOBAL PROBLEM
+      this.solveEnrichedGlobalProblem();
+      sendMessage();
+
+      // Updates the last values of kI (for convergence analysis):
+      double kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
+      double kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
+      tolerance = kICurrentCycle - kIPreviousCycle;
+
+      // Prints the current values of kI and kII
+      System.out.println("kI (Cycle Number " + (this.cycleNumber + 1) + ") = " + kICurrentCycle);
+      System.out
+          .println("kII (Cycle Number " + (this.cycleNumber + 1) + ") = " + this.allkII.get(this.allkI.size() - 1));
+
+      // Updates the cycle number:
+      this.cycleNumber = this.cycleNumber + 1;
+
+    } while (Math.abs(tolerance) > 0.01);
+
+  }
+  
+  
   /**
    * Runs the first stage of a Linear Global-Local analysis.
    * 
@@ -316,10 +342,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // Get the initial notch (if step = 0)
     if (stepNumber == 0) {
 
-      listOfFirstPoints.add(lastCrack.getFirstPoint());
+      // listOfFirstPoints.add(lastCrack.getFirstPoint());
       listOfFirstAngles.add(lastCrack.getFirstTheta0());
 
-      listOfLastPoints.add(lastCrack.getLastPoint());
+      // listOfLastPoints.add(lastCrack.getLastPoint());
       listOfLastAngles.add(lastCrack.getLastTheta0());
     }
     // Get the points for the new crack (next step). It goes from the lastPoint to the nextLastPoint
@@ -371,8 +397,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   }
 
   /**
-   * This method adds the new points to create the next crack segments. The new points and angles
-   * are added to the lists defined as attributes of this class.
+   * This method adds new points to create the next crack segments of crack propagation.
    * 
    * @author Gabriela Fonseca
    */
@@ -390,10 +415,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     // Get the initial notch (if step = 0)
     if (stepNumber == 0) {
 
-      // listOfFirstPoints.add(lastCrack.getFirstPoint());
       listOfFirstAngles.add(lastCrack.getFirstTheta0());
-
-      // listOfLastPoints.add(lastCrack.getLastPoint());
       listOfLastAngles.add(lastCrack.getLastTheta0());
 
       // Updating the first tip:
@@ -437,6 +459,79 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   }
 
+ 
+  /**
+   * Returns the SIFs of the last crack segment of the local model.
+   * 
+   * @author Gabriela Fonseca
+   * 
+   * @return ArrayList(Double)The first term is kI and the second is kII
+   */
+  public ArrayList<Double> getStressIntensityFactors() {
+
+    ArrayList<Double> sifs = new ArrayList<Double>();
+
+    GFemModel localModel = (GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0);
+    ArrayList<NewLefmCrackGrowthByGfem> allCracks = localModel.getDiscontinuitiesNewLefmCrack();
+
+    NewLefmCrackGrowthByGfem lastCrack = allCracks.get(allCracks.size() - 1);
+
+    lastCrack.calculateStressIntensityFactors();
+
+    // For simplicity, the sifs of the second crack tip will be used for the convergence analysis
+    // (even for double crack tip):
+    sifs = lastCrack.getSifsSecondCrackTip();
+
+    // If the crack has two tips - the SIFs of the penultimate crack segment needs to be calculated
+    if (this.stepNumber > 0 && this.singleOrDoubleCrackTip == 2) {
+      NewLefmCrackGrowthByGfem penultimateCrack = allCracks.get(allCracks.size() - 2);
+      penultimateCrack.calculateStressIntensityFactors();
+    }
+
+    return sifs;
+  }
+
+
+
+  /**
+   * This method prepares the solution for the next propagation step.
+   * 
+   * @author Gabriela Fonseca
+   * 
+   */
+  public void afterLastCycle() {
+
+    GFemModel localModel = (GFemModel) this.getGlobalLocalDataManager().getLocalModelsList().get(0);
+    ArrayList<NewLefmCrackGrowthByGfem> allCracks = localModel.getDiscontinuitiesNewLefmCrack();
+
+    NewLefmCrackGrowthByGfem lastCrack = allCracks.get(allCracks.size() - 1);
+
+    // Updates the last crack segment:
+    lastCrack.update();
+
+    // If the crack has two tips, updates the penultimate segment as well:
+
+    if (this.singleOrDoubleCrackTip == 2 && this.stepNumber > 0) {
+
+      NewLefmCrackGrowthByGfem penultimateCrack = allCracks.get(allCracks.size() - 2);
+      // ArrayList<Double> sifsPenultimateCrack =
+      // penultimateCrack.calculateStressIntensityFactors();
+      penultimateCrack.update();
+    }
+
+    // Adds the new crack points:
+
+    // Single crack tip
+    if (this.getSingleOrDoubleCrackTip() == 1) {
+      this.addNewCrackPointsSingleCrackTip();
+
+      // Double crack tip
+    } else if (this.getSingleOrDoubleCrackTip() == 2) {
+      this.addNewCrackPointsDoubleCrackTip();
+    }
+
+  }
+
   @Override
   public void setUpGlobalProblem() {
     globalSetuper.setUpGlobalProblem();
@@ -454,6 +549,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     globalSetuper.setUpEnrichedGlobalProblem();
   }
 
+  
   public int getStepNumber() {
     return stepNumber;
   }
@@ -519,5 +615,141 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   }
 
   // # END METHODS #
+
+  /// **
+  // * This method runs the 3 stages of a Global-Local analysis with LEFM crack propagation.
+  // *
+  // * @author Gabriela Fonseca and Humberto Monteiro
+  // */
+  // @Override
+  // public void execute() {
+  //
+  // long startTime = System.currentTimeMillis();
+  //
+  // // Defines the initial crack tip(s) used to build the first local problem:
+  //
+  // this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
+  // // AQUI
+  // this.listOfLastPoints.add(this.getInitialSecondPoint());
+  //
+  // // if (this.getSingleOrDoubleCrackTip() == 2) {
+  // this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
+  // // AQUI
+  // this.listOfFirstPoints.add(this.getInitialFirstPoint());
+  // // }
+  //
+  // // LOOP OVER CRACK PROPAGATION STEPS
+  //
+  // for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {
+  // this.stepNumber = stepNumber;
+  //
+  // System.out.println("\n---------------------------------------------");
+  // System.out.println("---- Crack Propagation Step Number " + (stepNumber + 1) + " ----");
+  // System.out.println("---------------------------------------------");
+  //
+  // // The initial global problem is solved only in the first step of crack propagation.
+  // if (stepNumber == 0) {
+  //
+  // this.solveGlobalProblem();
+  // sendMessage();
+  //
+  // }
+  //
+  // // LOOP OVER GLOBAL-LOCAL CYCLES
+  //
+  // for (int cycleNumber = 0; cycleNumber < this.getGlobalLocalCycles(); cycleNumber++) {
+  //
+  // System.out.println(
+  // "\n ---------------------- Global-Local Cycle Number " + (cycleNumber + 1) + "
+  // ---------------------- ");
+  //
+  // // Erases the additional degrees of freedom due to crack propagation or global-local
+  // // cycles.
+  // if (cycleNumber > 0 || stepNumber > 0) {
+  //
+  // ((GlobalSetuperGfem) globalSetuper).setStep2();
+  // ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
+  // ((LocalSetuperGfem) localSetuper).removeDegenerations();
+  //
+  // }
+  //
+  // // Builds a new local model at the beginning of each global-local cycle:
+  // if (cycleNumber == 0) {
+  // localSetuper.buildLocalProblem();
+  // this.setUpLocalProblem();
+  //
+  // // Adds the initial notch for the first crack propagation step:
+  // if (stepNumber == 0) {
+  // ((LocalSetuperGfem) localSetuper).addInitialNotch();
+  //
+  // } else if (stepNumber != 0) {
+  // // Adds all the crack segments for the current propagation step.
+  // this.addAllCracks();
+  // }
+  // }
+  //
+  // // Crack propagation will only be evaluated in the last global-local cycle
+  // if (this.getGlobalLocalCycles() > 1 && (cycleNumber + 1) < this.getGlobalLocalCycles()) {
+  // ((GFemModel)
+  // globalLocalDataManager.getLocalModelsList().get(0)).setWithCrackPropagation(false);
+  // }
+  //
+  // if (this.getGlobalLocalCycles() > 1 && (cycleNumber + 1) == this.getGlobalLocalCycles()) {
+  // ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0)).setWithCrackPropagation(true);
+  // }
+  //
+  // if (this.getGlobalLocalCycles() == 1) {
+  // ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0)).setWithCrackPropagation(true);
+  // }
+  //
+  // // Solves the local problem:
+  // this.solveLocalProblem();
+  // sendMessage();
+  //
+  // // Solves the enriched global problem:
+  // this.solveEnrichedGlobalProblem();
+  // sendMessage();
+  //
+  // // After solving the last cycle, adds the new crack points:
+  // if (this.getGlobalLocalCycles() > 1 && (cycleNumber + 1) == this.getGlobalLocalCycles()) {
+  //
+  // // Single crack tip
+  // if (this.getSingleOrDoubleCrackTip() == 1) {
+  // this.addNewCrackPointsSingleCrackTip();
+  //
+  // // Double crack tip
+  // } else if (this.getSingleOrDoubleCrackTip() == 2) {
+  // this.addNewCrackPointsDoubleCrackTip();
+  // }
+  //
+  // }
+  // }
+  //
+  // long endTime = System.currentTimeMillis();
+  //
+  // System.out.println("\nTotal time (s) = " + (endTime - startTime) / 1000);
+  //
+  // }
+  //
+  // System.out.println("\nX - FirstPoints");
+  // for (IPoint3d fPoint : this.listOfFirstPoints) {
+  // System.out.println("\n" + fPoint.getX());
+  // }
+  //
+  // System.out.println("\nY - FirstPoints");
+  // for (IPoint3d fPoint : this.listOfFirstPoints) {
+  // System.out.println("\n" + fPoint.getY());
+  // }
+  //
+  // System.out.println("\nX - LastPoints");
+  // for (IPoint3d fPoint : this.listOfLastPoints) {
+  // System.out.println("\n" + fPoint.getX());
+  // }
+  //
+  // System.out.println("\nY - LastPoints");
+  // for (IPoint3d fPoint : this.listOfLastPoints) {
+  // System.out.println("\n" + fPoint.getY());
+  // }
+  // }
 
 } // end class
