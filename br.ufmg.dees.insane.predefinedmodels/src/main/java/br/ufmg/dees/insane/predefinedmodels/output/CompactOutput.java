@@ -803,22 +803,34 @@ public class CompactOutput {
                 + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
                 + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ")\n");
           }
-
+          
+          //------------------------------------------------------------------------------------------------------------------ modified - Tiago
           out.write("\n  Discontinuity activated = "
               + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDiscontActiveStatus()
               + "\n");
-
+          //out.write("\n  Discontinuity activated = "
+          //    + ((BemElementWithEmbeddedDiscont) elem).getDiscontActiveStatus()
+          //    + "\n");
+          //------------------------------------------------------------------------------------------------------------------ modified - Tiago
+          //------------------------------------------------------------------------------------------------------------------ modified - Tiago
           out.write("\n  Discontinuity bandwidth = "
               + ((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDiscontinuityBandwidth());
-
+          //out.write("\n  Discontinuity bandwidth = "
+          //    + ((BemElementWithEmbeddedDiscont) elem).getDiscontinuityBandwidth());
+          //------------------------------------------------------------------------------------------------------------------ modified - Tiago
+          //------------------------------------------------------------------------------------------------------------------ modified - Tiago
           out.write("\n\n  Discontinuity normal dir = "
               + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDiscontinuityNormalVector().getElement(0))
               + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDiscontinuityNormalVector().getElement(1)));
-
+          
+          //out.write("\n\n  Discontinuity normal dir = "
+          //    + fmt.format(((BemElementWithEmbeddedDiscont) elem).getDiscontinuityNormalVector().getElement(0))
+          //    + " \t" + fmt.format(((BemElementWithEmbeddedDiscont) elem).getDiscontinuityNormalVector().getElement(1)));
+          //------------------------------------------------------------------------------------------------------------------ modified - Tiago
           out.write("\n\n  Initial discont. edge =");
           for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncOfDiscontInitialEdge().size(); j++) {
             out.write(
@@ -838,13 +850,17 @@ public class CompactOutput {
           for (int j = 0; j < ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().size(); j++) {
             out.write("   " + ((BemElementWithEmbeddedDiscont) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
           }
-
+          //------------------------------------------------------------------------------------------------------------------ modified - Tiago
           out.write("\n\n  Geometric Grad vector = "
               + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getGeometricGradientVector().getElement(0))
               + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
-                  .getGeometricGradientVector().getElement(1)));
-
+                 .getGeometricGradientVector().getElement(1)));
+          
+          //out.write("\n\n  Geometric Grad vector = "
+          //    + fmt.format(((BemElementWithEmbeddedDiscont) elem).getGeometricGradientVector().getElement(0))
+          //    + " \t" + fmt.format(((BemElementWithEmbeddedDiscont) elem).getGeometricGradientVector().getElement(1)));
+          //------------------------------------------------------------------------------------------------------------------ modified - Tiago
           out.write("\n\n  Displacement jump vector = "
               + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                   .getDisplacementJumpVector().getElement(0))

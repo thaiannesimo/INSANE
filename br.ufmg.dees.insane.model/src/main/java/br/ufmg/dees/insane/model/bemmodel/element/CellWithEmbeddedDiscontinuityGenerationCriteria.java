@@ -62,8 +62,10 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     ArrayList<BemNode> elemNodes = getEligibleNodesList(model);
 
     for (BemNode node : elemNodes) {
-
-      if (checkNode(node)) {
+//------------------------------------------------------------------------------------- modified - Tiago
+    //if (checkNode(model, node)) {
+      if (checkNode(model, node)) {
+//------------------------------------------------------------------------------------- modified - Tiago
         ArrayList<BemElement> aiie = createNewInternalElements(model, node);
         for (BemElement be : aiie) {
           if (!newbes.contains(be)) {
@@ -81,7 +83,10 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
   /** Checks if a given node is in the non-linear regime.
    * @param node A BemNode.
    * @return a boolean. */
-  private static boolean checkNode(BemNode node) {
+//------------------------------------------------------------------------------------- modified - Tiago
+ //private static boolean checkNode(BemModel model, BemNode node) {
+   private static boolean checkNode(BemModel model, BemNode node) {  
+//------------------------------------------------------------------------------------- modified - Tiago
 
     if ((node.getDgn().getRepresentation().getCm() instanceof UnifiedConstitutiveModel) 
         && !(node.getDgn() instanceof BemDegenerationForCsda)) {
@@ -119,8 +124,11 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
       
       // ----------------------------------------------------------------------
 
-      return ((BemDegenerationForCsda) node.getDgn()).getDiscontActiveStatus();
-      
+      // ---------------------------------------------------------------------- modified - Tiago
+      //return ((BemDegenerationForCsda) node.getDgn()).getDiscontActiveStatus();
+      ArrayList<BemElement> nodeElements = model.getNodeElements(node);
+      return ((BemElementWithEmbeddedDiscont) nodeElements.get(0)).getDiscontActiveStatus();
+      // ---------------------------------------------------------------------- modified - Tiago
       // *)
       
     }
@@ -285,10 +293,14 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     newElem.setGeomIncOfDiscontInitialEdge(iieInitialEdge);
     newElem.setInitDiscontPos(1.0 - refElem.getFinalDiscontPos());
 
-    IVector prevNormal = ((BemDegenerationForCsda) ((BemNode) refElem
-        .getIncidence().get(0).getNode()).getDgn()).getDiscontinuityNormalVector();
-    ((BemDegenerationForCsda) ((BemNode) newElem
-        .getIncidence().get(0).getNode()).getDgn()).setPrevDiscontinuityNormalVector(prevNormal);
+    //-------------------------------------------------------------------------------------------------------- modified - Tiago
+    //IVector prevNormal = ((BemDegenerationForCsda) ((BemNode) refElem
+     //   .getIncidence().get(0).getNode()).getDgn()).getDiscontinuityNormalVector();
+    //((BemDegenerationForCsda) ((BemNode) newElem
+    //    .getIncidence().get(0).getNode()).getDgn()).setPrevDiscontinuityNormalVector(prevNormal);
+    IVector prevNormal = refElem.getDiscontinuityNormalVector();
+    newElem.setPrevDiscontinuityNormalVector(prevNormal);
+    //-------------------------------------------------------------------------------------------------------- modified - Tiago
     
     ArrayList<BemElement> aiiElems = new ArrayList<BemElement>();
 
