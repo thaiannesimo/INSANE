@@ -3532,6 +3532,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               fillInelasticLaw(ns, xmlElement, mat, dl);
               ((LemaitreChabocheMaterial) mat).setDamageLaw(dl);
             }
+            
+            // Read "<MazarsMisesDruckerPragerDamageLaw ...>" used in materials
+            // DamageLaw
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsMisesDruckerPragerDamageLaw"));
+            if (!(xmlElement == null)) {
+              InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+              fillInelasticLaw(ns, xmlElement, mat, dl);
+              ((MazarsMisesDruckerPragerMaterial) mat).setDamageLaw(dl);
+            }
             // Read "<LemaitreChabocheMicropolarDamageLaw ...>" used in
             // materials DamageLaw
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LemaitreChabocheMicropolarDamageLaw"));
@@ -8831,7 +8840,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
         
         if (material.getMaterialValues().containsKey(MazarsMisesDruckerPragerMaterial.K)) {
-          OMElement elmMatPar = fac.createOMElement("Kr", omNs);
+          OMElement elmMatPar = fac.createOMElement("K", omNs);
           elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMisesDruckerPragerMaterial.K))));
           elmMaterial.addChild(elmMatPar);
         }
@@ -8970,6 +8979,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           InelasticLaw damLaw = ((LemaitreChabocheMaterial) material).getDamageLaw();
           fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
         }
+        
+        if (material instanceof MazarsMisesDruckerPragerMaterial) {
+            OMElement elmTagDamLaw = fac.createOMElement("MazarsMisesDruckerPragerDamageLaw", omNs);
+            elmTagDamLaw.addAttribute("class", "" + ((MazarsMisesDruckerPragerMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+            elmMaterial.addChild(elmTagDamLaw);
+
+            InelasticLaw damLaw = ((MazarsMisesDruckerPragerMaterial) material).getDamageLaw();
+            fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+          }
 
         if (material instanceof VolumetricMaterial || material instanceof VolumetricDeviatoricMaterial) {
           // Tension

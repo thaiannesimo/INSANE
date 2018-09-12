@@ -55,6 +55,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MazarsMisesDruckerPragerMaterial;
 import br.ufmg.dees.insane.materialmedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialmedia.material.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
@@ -170,6 +171,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   public static final String MLFICM_BD_DAMAGE_MODEL = "BiDissipative Damage - MLFICM_BD_DamageModel";
   public static final String MLFICM_VOLUMETRIC_DAMAGE_MODEL = "Volumetric Damage - MLFICM_Volumetric_DamageModel";
   public static final String MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL = "Volumetric Damage - MLFICM_Volumetric_Deviatoric_DamageModel";
+  
+  public static final String SLFICM_MAZARS_DRUCKER_PRAGER = "Isotropic Damage - SlfiCm_MazarsDruckerPrager";
 
   /**
    * Default constructor.
@@ -232,7 +235,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
   @Override
   public String[] getConstitutiveModelTypes() {
-    String[] types = new String[21];
+    String[] types = new String[22];
     types[0] = PlaneStaticAnalysis.LINEAR_ANALYSIS;
     types[1] = PlaneStaticAnalysis.FIXED_SMEARED_CRACKING;
     types[2] = PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING;
@@ -256,6 +259,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     // types[] = PlaneStaticAnalysis.MLFICM_BD_DAMAGE_MODEL;
     types[19] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DAMAGE_MODEL;
     types[20] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL;
+    types[21] = PlaneStaticAnalysis.SLFICM_MAZARS_DRUCKER_PRAGER;
     return types;
   }
 
@@ -549,7 +553,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       text = "MLFICM_Volumetric_DamageModel";
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL)) {
       text = "MLFICM_Volumetric_Deviatoric_DamageModel";
-    }
+    } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_MAZARS_DRUCKER_PRAGER)) {
+        text = "SLFICM_MazarsDruckerPrager";
+      }
 
     this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
@@ -1711,7 +1717,19 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-    }
+    }  else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_MAZARS_DRUCKER_PRAGER)) {
+        text = "SLFICM_MazarsDruckerPrager";
+
+        this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
+
+        // setting the default Material
+        this.addMaterial("Material", MazarsMisesDruckerPragerMaterial.class.getSimpleName(), this.getValidMaterialMap(MazarsMisesDruckerPragerMaterial.class.getSimpleName()));
+        this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION, InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
+
+        // setting the default Material at default Degeneration
+        this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
+
+      }
 
   }
 

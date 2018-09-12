@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.materialmedia.material;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmLemaitreChaboche;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsDruckerPrager;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -64,12 +64,13 @@ public class MazarsMisesDruckerPragerMaterial extends Material implements Damage
    * @param e0 e0
    * @param ni ni
    */
-  public MazarsMisesDruckerPragerMaterial(double e0, double ni) {
+  public MazarsMisesDruckerPragerMaterial(double e0, double ni, double k) {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(3));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);
+    this.setMaterialValues(MazarsMisesDruckerPragerMaterial.K, k);
   }
 
   @Override
@@ -182,7 +183,7 @@ public class MazarsMisesDruckerPragerMaterial extends Material implements Damage
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
     if (constModel instanceof UcmSingleLoadingFunction) {
-      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmLemaitreChaboche) {
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmMazarsDruckerPrager) {
         return true;
       }
     }

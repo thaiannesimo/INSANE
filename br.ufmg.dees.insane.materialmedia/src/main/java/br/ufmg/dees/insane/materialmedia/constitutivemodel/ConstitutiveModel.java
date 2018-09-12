@@ -63,6 +63,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmKPlateSi
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmLemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMaterialPointLemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsDruckerPrager;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsLemaitre;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarDeVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMicropolarJu;
@@ -508,7 +509,7 @@ public abstract class ConstitutiveModel {
     if (constModel.equals("SLFICM_MazarsDruckerPrager")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MazarsDruckerPrager");
-      SlfiCmMazarsLemaitre filter = new SlfiCmMazarsLemaitre();
+      SlfiCmMazarsDruckerPrager filter = new SlfiCmMazarsDruckerPrager();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_NonLocal_MazarsLemaitre")) {
