@@ -50,7 +50,8 @@ import org.apache.axiom.om.OMDocument;
 import org.apache.axiom.om.OMElement;
 import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.impl.builder.StAXOMBuilder;
+import org.apache.axiom.om.OMXMLBuilderFactory;
+import org.apache.axiom.om.OMXMLParserWrapper;
 
 /**
  * PersistenceHalfEdgeAsXml class.
@@ -235,13 +236,11 @@ public class PersistenceHalfEdgeAsXml implements Persistence, Observer, Serializ
       parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
 
       // create the builder
-      StAXOMBuilder builder = new StAXOMBuilder(parser);
+      OMXMLParserWrapper builder = OMXMLBuilderFactory.createStAXOMBuilder(parser);
       // todo: discover how to use schema with this parser
-      // load a W3C XML Schema Schema schema = schemaFac.newSchema(new
-      // File("myschema.xsd"));
+      // load a W3C XML Schema Schema schema = schemaFac.newSchema(new File("myschema.xsd"));
 
-      // create the document element to send to the webservice (read from
-      // the file)!
+      // create the document element to send to the webservice (read from the file)!
       OMElement elem = builder.getDocumentElement();
       // docElement=builder.getDocument();
       return elem;
