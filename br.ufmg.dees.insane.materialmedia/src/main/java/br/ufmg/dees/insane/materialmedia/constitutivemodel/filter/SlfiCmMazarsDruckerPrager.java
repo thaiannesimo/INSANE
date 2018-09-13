@@ -288,6 +288,7 @@ public class SlfiCmMazarsDruckerPrager extends IsotropicConstitutiveModelFilter 
     cv.put(SlfiCmMazarsDruckerPrager.EQUIVALENT_STRAIN, new Double(0.0));
     cv.put(SlfiCmMazarsDruckerPrager.SDAMAGE, new Double(0.0));
     cv.put(SlfiCmMazarsDruckerPrager.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmMazarsDruckerPrager.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmMazarsDruckerPrager.STRAIN_TENSOR, strcv);
     cv.put(SlfiCmMazarsDruckerPrager.STRAIN_EIGENVALUES, strcv);
