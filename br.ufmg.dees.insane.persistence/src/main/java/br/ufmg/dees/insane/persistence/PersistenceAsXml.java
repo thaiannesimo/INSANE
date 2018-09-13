@@ -8022,6 +8022,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       System.out.println("Error fill Random Degeneration Model Parameters");
     }
   }
+  
+  public void fillSetuperFromFile(String fileName) {
+    //TODO
+  }
 
   // ***********************************************************************************************************
 
