@@ -1528,6 +1528,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             }
           } while (le.hasNext() && !stop);
 
+        if (currentNode.getLabel().equals("155")){
+        System.out.println("!!!! GlobalLocal currentNode: " + currentNode.getLabel()); 
+      }
           IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElement);
           int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
           DoublePointValues stateVariable = new DoublePointValues();
@@ -1595,11 +1598,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
 
                 double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+               
+                System.out.println("GlobalLocal currentNode: " + currentNode.getLabel()); 
+                
                 // nodal enriched displacement
                 double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
                 double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
               
-                System.out.println("GlobalLocal currentNode: " + currentNode.getLabel()); 
+                
                 System.out.println("GlobalLocal stateVar x: " + stateVar); 
                 System.out.println("GlobalLocal glStateVariable x: " + glStateVariable); 
                 System.out.println("GlobalLocal finalNodalDisp x: " + finalNodalDisp); 
