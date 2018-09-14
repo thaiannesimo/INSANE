@@ -12183,7 +12183,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         // Creating elements
                         // "GeneralizedStrains"
                         OMElement elmSectionStrain = fac.createOMElement(this.getModel().getProblemDriver().getInternalVariableLabel(), omNs);
-                        fmt.applyPattern("0.000E00");
+                        fmt.applyPattern("0.000000000E00");
                         IVector intvar = elm.getPointInternalVariables(dg);
 
                         if (elm instanceof CompositeElement) {
@@ -12207,7 +12207,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         // Creating elements
                         // "GeneralizedStresses"
                         OMElement elmSectionStress = fac.createOMElement(this.getModel().getProblemDriver().getInternalDualVariableLabel(), omNs);
-                        fmt.applyPattern("0.000E00");
+                        fmt.applyPattern("0.000000000E00");
                         IVector dualIntVar = dg.mountDualInternalVariableVector(intvar);
                         if (elm instanceof CompositeElement) {
 
