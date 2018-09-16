@@ -1528,6 +1528,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             }
           } while (le.hasNext() && !stop);
 
+
+          if(currentNode.getLabel().equals("155")){
+            System.out.println("GlobalLocal currentNode"); 
+          }
+          
           IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElement);
           int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
           DoublePointValues stateVariable = new DoublePointValues();
@@ -2142,20 +2147,20 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       double tol = 0.0001;
       
       ArrayList<ElementNode> localIncidence = e1.getIncidence();
-    //  System.out.println("naturalCoordsInGlobalCoords: " + naturalCoordsInGlobalCoords.toString());      
+      System.out.println("coords b " + b.toString());      
       
       for(int i = 0; i< localIncidence.size();i++){
       
         IPoint3d nodeCoords = localIncidence.get(i).getPoint();
       
-       // System.out.println("nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
+        System.out.println("nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
         
         if (Math.abs(nodeCoords.getX() - b[0]) < tol &&
             (nodeCoords.getX()/b[0]) >= 0.0 && 
            (Math.abs(nodeCoords.getY() - b[1]) < tol &&
             (nodeCoords.getY()/b[1]) >= 0.0)) {
 
-         //   System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
+            System.out.println("In " + b.toString()); 
           
             MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
             
