@@ -59,7 +59,7 @@ import java.util.Set;
  * @author Humberto Monteiro
  *
  */
-public class ConformMeshTreatTypeSetuper implements Setuper {
+public class ConformMeshTreatTypeSetuper implements HeterogeneitySetuper {
 
   private double elementSize;
 

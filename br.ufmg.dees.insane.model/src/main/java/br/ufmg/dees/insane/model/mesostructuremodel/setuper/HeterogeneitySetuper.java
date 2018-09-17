@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
  * @author Humberto Monteiro
  *
  */
-public interface Setuper {
+public interface HeterogeneitySetuper {
   
   /**
    * This method sets-up the numerical model with some pre-process information 

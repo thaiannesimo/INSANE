@@ -69,7 +69,7 @@ import java.util.ListIterator;
  * @author Humberto Monteiro
  *
  */
-public class NonConformMeshSinglephaseElementTreatTypeSetuper implements Setuper {
+public class NonConformMeshSinglephaseElementTreatTypeSetuper implements HeterogeneitySetuper {
 
   /**
    * Checks whether the element barycentre is inside a particle or not; if it

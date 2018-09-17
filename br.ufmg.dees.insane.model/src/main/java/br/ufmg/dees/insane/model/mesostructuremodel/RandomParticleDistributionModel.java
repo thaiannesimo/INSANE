@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
-import br.ufmg.dees.insane.model.mesostructuremodel.setuper.Setuper;
+import br.ufmg.dees.insane.model.mesostructuremodel.setuper.HeterogeneitySetuper;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -51,7 +51,7 @@ public class RandomParticleDistributionModel extends Model {
   private Model numericalModel;
   
   /** The class responsible to setup numericalModel with the particle information. */
-  private Setuper setuper;
+  private HeterogeneitySetuper setuper;
     
   /** The data manager, the class who generates the particles. */
   private ParticleDataManager dataManager;
@@ -214,7 +214,7 @@ public class RandomParticleDistributionModel extends Model {
    * 
    * @return The setuper of this model.
    */
-  public Setuper getSetuper() {
+  public HeterogeneitySetuper getSetuper() {
     return setuper;
   }
   
@@ -223,7 +223,7 @@ public class RandomParticleDistributionModel extends Model {
    * 
    * @param setup A setuper to this model.
    */
-  public void setSetuper(Setuper setup) {
+  public void setSetuper(HeterogeneitySetuper setup) {
     this.setuper = setup;
   }
     
