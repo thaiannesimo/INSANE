@@ -820,7 +820,7 @@ public class NewLefmCrackGrowthByGfem {
 
     for (Element element : this.elemDiscontinuity) {
       if (element.getIncidence().size() == 4) {
-        int[] integrationOrder = { 10, 10, 0 };
+        int[] integrationOrder = { 8, 8, 0 };
         ((ParametricElement) element).setIntegrationOrder(integrationOrder);
       } else if (element.getIncidence().size() == 3) {
         int[] integrationOrder = { 7, 0, 0 };
@@ -1458,9 +1458,11 @@ public class NewLefmCrackGrowthByGfem {
 
         // Se o nó já tiver Heaviside, tiro para colocar um novo
         for (EnrichmentType enrichmentType : previousEnrichment) {
-          if (!EnrichmentType.getNameOfInstance(enrichmentType).equals(DiscontinuousEnrichment.class.getSimpleName())) {
-            newEnrichment.add(enrichmentType);
-          }
+          // if
+          // (!EnrichmentType.getNameOfInstance(enrichmentType).equals(DiscontinuousEnrichment.class.getSimpleName()))
+          // {
+          newEnrichment.add(enrichmentType);
+          // }
 
         }
         newEnrichment.add(enrichmentDiscontinuous);
