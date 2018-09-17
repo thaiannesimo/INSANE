@@ -59,7 +59,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    * Integer that identifies the type of boundary conditions to be transferred to the adaptive local
    * problem: 3 = Dirichlet, 5 = Cauchy, 0 = none.
    */
-  protected int boundaryInformationNumber;
+  protected int boundaryInformationNumber = 3;
 
   /** AnalysisModel of the local adaptive model . */
   protected AnalysisModel localAnalysisModel;
@@ -86,10 +86,10 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected ArrayList<EnrichmentType> localEnrichmentsList;
 
   /** Kappa parameter for transfer of boundary conditions from the global model. */
-  protected double kappaParameter;
+  protected double kappaParameter = 1E4;
 
   /** Penalty parameter for transfer of boundary conditions from the global model. */
-  protected double penaltyParameter;
+  protected double penaltyParameter = 3E10;
 
   /** SolverType for the local model. */
   protected int localSolverType;
