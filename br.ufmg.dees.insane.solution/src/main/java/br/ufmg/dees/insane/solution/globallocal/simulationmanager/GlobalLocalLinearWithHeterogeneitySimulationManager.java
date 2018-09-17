@@ -6,7 +6,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.Particle;
 import br.ufmg.dees.insane.model.mesostructuremodel.particles.SphericalParticle;
-import br.ufmg.dees.insane.model.mesostructuremodel.setuper.Setuper;
+import br.ufmg.dees.insane.model.mesostructuremodel.setuper.HeterogeneitySetuper;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -16,7 +16,7 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
 
   //# BEGIN ATTRIBUTES #
 
-  private Setuper heterogeneitySetuper;
+  private HeterogeneitySetuper heterogeneitySetuper;
 
   private ParticleDataManager particleDataManager;
 
@@ -183,11 +183,11 @@ public class GlobalLocalLinearWithHeterogeneitySimulationManager extends GlobalL
 
   // # BEGIN GETTERS AND SETTERS #
 
-  public Setuper getHeterogeneitySetuper() {
+  public HeterogeneitySetuper getHeterogeneitySetuper() {
     return heterogeneitySetuper;
   }
 
-  public void setHeterogeneitySetuper(Setuper heterogeneitySetuper) {
+  public void setHeterogeneitySetuper(HeterogeneitySetuper heterogeneitySetuper) {
     this.heterogeneitySetuper = heterogeneitySetuper;
   }
 

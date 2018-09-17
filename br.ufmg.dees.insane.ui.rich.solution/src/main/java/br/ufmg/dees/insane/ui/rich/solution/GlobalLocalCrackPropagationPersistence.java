@@ -57,7 +57,7 @@ public class GlobalLocalCrackPropagationPersistence {
     smTest.simulationManager.addObserver(p);
 
     // // Configuring persistence
-    p.setGlobalLocaldataManager(smTest.simulationManager.getGlobalLocalDataManager());
+    p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
     p.setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
 
     // Running tests

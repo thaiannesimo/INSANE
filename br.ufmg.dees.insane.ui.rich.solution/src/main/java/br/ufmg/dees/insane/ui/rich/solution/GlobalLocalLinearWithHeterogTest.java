@@ -12,7 +12,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.mesostructuremodel.setuper.NonConformMeshSinglephaseElementTreatTypeSetuper;
-import br.ufmg.dees.insane.model.mesostructuremodel.setuper.Setuper;
+import br.ufmg.dees.insane.model.mesostructuremodel.setuper.HeterogeneitySetuper;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
@@ -47,7 +47,7 @@ public class GlobalLocalLinearWithHeterogTest {
   GlobalLocalDataManager gldm = new GlobalLocalDataManager();
   GlobalLocalLinearWithHeterogeneitySimulationManager simulationManager;
   Model global;
-  Setuper heterogSetuper = new NonConformMeshSinglephaseElementTreatTypeSetuper();
+  HeterogeneitySetuper heterogSetuper = new NonConformMeshSinglephaseElementTreatTypeSetuper();
   ParticleDataManager pdm = new ParticleDataManager();
   static PersistenceAsXml p = new PersistenceAsXml();
   // # END TEST CLASS ATTRIBUTES #
@@ -101,7 +101,7 @@ public class GlobalLocalLinearWithHeterogTest {
     
     // SimulationManager
     simulationManager = (GlobalLocalLinearWithHeterogeneitySimulationManager) GlobalLocalLinearSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
-    p.setGlobalLocaldataManager(simulationManager.getGlobalLocalDataManager());
+    p.setDataManager(simulationManager.getGlobalLocalDataManager());
     simulationManager.setParticleDataManager(pdm);
     simulationManager.setHeterogeneitySetuper(heterogSetuper);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
