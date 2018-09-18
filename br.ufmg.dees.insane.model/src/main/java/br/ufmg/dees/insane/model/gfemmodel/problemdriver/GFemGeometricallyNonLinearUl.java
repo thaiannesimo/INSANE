@@ -169,6 +169,9 @@ public class GFemGeometricallyNonLinearUl extends GFemParametric {
     EnrichedShape shape = (EnrichedShape) e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
     IMatrix updatedCartesianNodalCoordsMatrix = e.getUpdatedCartesianNodalCoordsMatrix();
+    
+    System.out.println("deslocamento=" + e.getCartesianNodalDisplacementsMatrix());
+    
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
@@ -185,6 +188,11 @@ public class GFemGeometricallyNonLinearUl extends GFemParametric {
           shapeFunction, updatedCartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.transpose();
+      
+      IVector defor = ((ParametricElement) e).getPointAlmansiInternalVariables(degeneration);
+      if (degeneration.getLabel().equals("IP-16")) {
+      System.out.println("deformacao=" + defor);}
+      
       f.mul(matrixB, ((ParametricElement) e).getDegenerationCauchyDualInternalVariables(degeneration));
       double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, updatedCartesianNodalCoordsMatrix);
       double weight = degeneration.getRepresentation().getWeight();

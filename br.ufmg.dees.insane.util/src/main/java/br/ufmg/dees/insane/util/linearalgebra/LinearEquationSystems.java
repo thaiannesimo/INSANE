@@ -791,7 +791,7 @@ public class LinearEquationSystems implements Serializable {
     IVector ri = (IVector) r0.clone();
     IVector ui = (IVector) u0.clone();
     IVector ei = (IVector) e0.clone();
-    babuskaTol = 1e-9;
+    babuskaTol = 1e-10;
 
     double var = kn.mul(e0).dot(e0) / kn.mul(u0).dot(u0);
 
