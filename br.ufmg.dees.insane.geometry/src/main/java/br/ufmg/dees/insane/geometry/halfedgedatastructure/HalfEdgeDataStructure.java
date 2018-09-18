@@ -2122,7 +2122,73 @@ public class HalfEdgeDataStructure implements Serializable {
     return edge;
 
   }
+  
+//  public void replaceFace(LinkedList<Vertex> vertices, String faceId) {
+//    Face faceAntiga = this.getFace(faceId);
+//    int i;
+//    Edge edge;
+//    // a loop is created
+//    for (int j = 0; j < faceAntiga.getLoopList().size(); j++){
+//      Loop loop = faceAntiga.getLoopList().get(j);
+//      for (int k=0; k < loop.getHalfEdgeList().size(); k++){
+//        HalfEdge he = loop.getHalfEdgeList().get(k);
+//        if(he.getVertex().getId().equals(vertices.get(0).getId())){
+//          ;
+//        }
+//      }
+//    }
+//    
+//    // this for creates the edges and halfeEdges and add them to the model.
+//    for (i = 0; i < vertices.size(); i++) {
+//      // Check if the vertice was added. If it does, search the respective vertex and put it on the list.
+//      // If it doesn't just put it on the list.
+//      if (this.checkVertex(vertices.get(i), this.getVerticesList())) {
+//        Vertex v = (this.searchVertex(vertices.get(i), this.getVerticesList()));
+//        int cont = vertices.indexOf(vertices.get(i));
+//        vertices.remove(vertices.get(i));
+//        vertices.add(cont, v);
+//      } else {
+//        this.getVerticesList().add(vertices.get(i));
+//      }
+//      // Starts creeating the data structure
+//      if ((i + 1) == vertices.size()) {
+//        // A edge is create.
+//        edge = new Edge(vertices.get(i), vertices.getFirst());
+//        // Check if the edge exist. If it does, search the respective edge and put it on the list.
+//        // If it doesn't create the edge and put it on the list.
+//        if (this.checkEdge(edge, this.getEdgesList())) {
+//          edge = this.searchEdge(edge, this.getEdgesList());
+//          he = new HalfEdge(vertices.get(i), loop, edge);
+//          // The halfEdegs are created and add in the loop list of this face.
+//          loop.getHalfEdgeList().add(he);
+//        } else {
+//          he = new HalfEdge(vertices.get(i), loop, edge);
+//          loop.getHalfEdgeList().add(he);
+//          this.getEdgesList().add(edge);
+//          this.edgesList.add(edge);
+//        }
+//      } else {
+//        edge = new Edge(vertices.get(i), vertices.get(i + 1));
+//        if (this.checkEdge(edge, this.getEdgesList())) {
+//          edge = this.searchEdge(edge, this.getEdgesList());
+//          he = new HalfEdge(vertices.get(i), loop, edge);
+//          loop.getHalfEdgeList().add(he);
+//        } else {
+//          he = new HalfEdge(vertices.get(i), loop, edge);
+//          loop.getHalfEdgeList().add(he);
+//          this.getEdgesList().add(edge);
+//          this.edgesList.add(edge);
+//        }
+//      }
+//
+//    }
+//    Face face = new Face(faceId, loop);
+//    loop.setFace(face);
+//    this.facesList.add(face);
+//  }
+//}
 
+  
   /**
    * This method copies the face.
    * 

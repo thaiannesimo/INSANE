@@ -95,36 +95,44 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 						  
 						  Vertex s = edge.getVStart();
 						  String ids = model.getVerticesList().size()+1+"";
-						  Vertex si = new Vertex(ids,new IPoint3d(s.getCoords().getX()+0.001,s.getCoords().getY(),s.getCoords().getZ()));
-						  model.addVertex(si);
+						  Vertex si = new Vertex(ids,new IPoint3d(s.getCoords().getX()+0.1,s.getCoords().getY(),s.getCoords().getZ()));
+ 					    model.addVertex(si);
 						  
 						  Vertex e = edge.getVEnd();
 						  String ide = model.getVerticesList().size()+1+"";
-						  Vertex ei = new Vertex(ide,new IPoint3d(e.getCoords().getX()+0.001,e.getCoords().getY(),e.getCoords().getZ()));
-						  model.addVertex(ei);
+						  Vertex ei = new Vertex(ide,new IPoint3d(e.getCoords().getX()+0.1,e.getCoords().getY(),e.getCoords().getZ()));
+						  model.addVertex(ei);			  				  
 						  
 						  LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
-						  verticesAux.add(si);
 						  verticesAux.add(s);
-						  verticesAux.add(e);
-						  model.fillModelFromAFace(verticesAux, (model.getFacesList().size()+1)+"");
-						  model.getFacesList().getLast().getValues().put("Interface", true);
-						  
-						  verticesAux.add(ei);
 						  verticesAux.add(si);
 						  verticesAux.add(e);
 						  model.fillModelFromAFace(verticesAux, (model.getFacesList().size()+1)+"");
 						  model.getFacesList().getLast().getValues().put("Interface", true);
 						  
-					  }
-					  
-					  
-				  }
-				  
-				  
-				  
-				  
-				  
+              verticesAux = new LinkedList<Vertex>();						  
+						  verticesAux.add(si);
+						  verticesAux.add(ei);
+						  verticesAux.add(e);
+						  model.fillModelFromAFace(verticesAux, (model.getFacesList().size()+1)+"");
+						  model.getFacesList().getLast().getValues().put("Interface", true);
+						  
+//					  Edge nova = new Edge(si,ei);
+//            vizinha.replaceEdge(nova, edge);
+             
+//chamar redef face
+//comando que recebo novos vertices da face
+//pegar a face semelhante ao fillmodelfromface
+//tem uma face: trocar os dados a partir dos novos vertices
+            
+						  
+//						  LinkedList<Vertex> verticesViz = model.getVertices(vizinha);
+//              String idViz = vizinha.getId();
+//              model.removeFace(vizinha);
+//              model.fillModelFromAFace(verticesViz, idViz);
+						  
+					  }				  
+				  }  
 			  }
 			  
 			  

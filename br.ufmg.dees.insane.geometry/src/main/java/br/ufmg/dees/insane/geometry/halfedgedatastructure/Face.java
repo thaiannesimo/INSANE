@@ -203,6 +203,24 @@ public class Face implements Serializable {
     }
     return contains;
   }
+//  public void replaceEdge(Edge nova, Edge antiga){
+//    for (int i = 0; i < this.loopList.size(); i++) {
+//      for (int j = 0; j < this.loopList.get(i).getHalfEdgeList().size(); j++) {
+//        if(this.loopList.get(i).getHalfEdgeList().get(j).getVertex().getId().equals(antiga.getVStart().getId())){          
+//          this.loopList.get(i).getHalfEdgeList().set(j, nova.getLeftHalfEdge());   
+//        }
+//      }  
+//    }
+//    for (int i = 0; i < this.loopList.size(); i++) {
+//      for (int j = 0; j < this.loopList.get(i).getHalfEdgeList().size(); j++) {
+//        if(this.loopList.get(i).getHalfEdgeList().get(j).getVertex().equals(antiga.getVEnd().getId())){          
+//          this.loopList.get(i).getHalfEdgeList().set(j, nova.getRightHalfEdge());   
+//        }         
+//       }
+//      } 
+//  }
+  
+  
 
   /**
    * Returns the internalVertices.
