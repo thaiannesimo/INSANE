@@ -26,17 +26,19 @@
 
 package br.ufmg.dees.insane.materialmedia.material;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsMisesDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModifiedMazarsDruckerPrager;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
 
 /**
  * A class representing a Volumetric degrading material.
@@ -186,6 +188,12 @@ public class MazarsMisesDruckerPragerMaterial extends Material implements Damage
       if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmMazarsDruckerPrager) {
         return true;
       }
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmModifiedMazarsDruckerPrager) {
+          return true;
+        }
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmMazarsMisesDruckerPrager) {
+          return true;
+        }
     }
     return false;
   }
