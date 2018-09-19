@@ -104,8 +104,8 @@ public class Solver {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 70;
-  private static Integer numberOfStepsFinal = 70;
+  private static Integer numberOfStepsInitial = 200;
+  private static Integer numberOfStepsFinal = 200;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -1318,7 +1318,8 @@ public class Solver {
     BEM_CSDA_SHI2000,
     BEM_CSDA_DOUBLE_CANTILEVER_BEAM,
     BEM_CSDA_PETERSSON1981_COLLOC_POINT_POSITION,
-    BEM_CSDA_SIMPLEAXIALTEST
+    BEM_CSDA_SIMPLEAXIALTEST,
+    BEM_CSDA_SIMPLEAXIALTESTOTHER
 
   }
 

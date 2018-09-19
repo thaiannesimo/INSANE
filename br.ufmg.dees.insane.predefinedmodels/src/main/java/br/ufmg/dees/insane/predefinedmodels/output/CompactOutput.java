@@ -955,9 +955,9 @@ public class CompactOutput {
     disp += fmt.format(loadFactorTotal * displParam);
     disp += " \t";
 
-    System.out.println("\n Displacement = " + loadFactorTotal * displParam);
-    System.out.println(" Reaction - Rx = " + reaction[0]);
-    System.out.println(" Reaction - Ry = " + reaction[1] + "\n");
+//    System.out.println("\n Displacement = " + loadFactorTotal * displParam);
+//    System.out.println(" Reaction - Rx = " + reaction[0]);
+//    System.out.println(" Reaction - Ry = " + reaction[1] + "\n");
 
     try {
 

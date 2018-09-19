@@ -123,9 +123,9 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
 
       this.f = assembler.getFp();
 
-      //boolean updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);
+      boolean updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);
       //-----------------------------------------------------------------------------------------------
-      boolean updatedAssembler = false; //inserted line - Tiago
+      //boolean updatedAssembler = false; //inserted line - Tiago
       //-----------------------------------------------------------------------------------------------
       if (updatedAssembler) {
         this.setProportionalLoad(this.getAssembler().setProportionalLoad());

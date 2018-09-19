@@ -27,764 +27,562 @@
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.BemAnalysisModel;
-import br.ufmg.dees.insane.analysismodel.BemPlaneStrain;
-import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMOliver;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMSimoJu;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCsda;
-import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.util.geometricproperties.DomainDiscretizedGeometricProperties;
+import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
+import br.ufmg.dees.insane.util.geometricproperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.ListIterator;
 
 /**
- * A class representing a BemNode Degeneration for Continuum Strong Discontinuity Approach.
+ * Class representing Degeneration.
  * 
- * @author Rodrigo Peixoto
- * @since April 2015
+ * @author Roque Pitangueira, Marcos Fonseca, Anderson Renato Vobornik Wolenski
+ * @since Aug 2, 2005
+ * @version 25/09/2012, last modified September 2012
  */
-public class BemDegenerationForCsda extends PrescribedDegeneration {
+public abstract class Degeneration implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  private boolean discontActive = false;
+  /* The keys for the map */
 
-  private IVector displJump = new IVector(2);
+  public static final String IVAR = "IVAR";
 
-  private IVector geometricGradient = new IVector(2);
+  public static final String DIVAR = "DIVAR";
 
-  private double discontBandwidth;
+  public static final String EIGENVALUES_IVAR = "EIGENVALUES_IVAR";
 
-  private IVector prevDiscontNormal = new IVector(2);
+  public static final String EIGENVALUES_DIVAR = "EIGENVALUES_DIVAR";
 
-  private IVector discontNormal = new IVector(2);
+  public static final String CONSTITUTIVE_VARIABLES = "CONSTITUTIVE_VARIABLES";
 
-  private double tolerance = 0.0001;
+  public static final String DAMAGE_VALUES = "DAMAGE_VALUES";
 
-  private int maxIter = 1000;
+  public static final String DOMAIN = "DOMAIN";
 
-  private boolean conv = false;
+  public static final String ORIGIN = "ORIGIN";
 
-  private final double zero = 1e-10;
+  public static final String ALPHA = "ALPHA";
 
-  private boolean limitNormal = false;
+  public static final String W = "W";
 
-  // --------------------------------------------------------------------
+  public static final String J = "J";
 
-  /**
-   * Set the discontActive status.
-   * @param active A boolean.
-   */
-  public void setDiscontActiveStatus(boolean active) {
-    discontActive = active;
-  }
+  /* The keys for mesh free data */
 
-  /**
-   * Get the discontActive status.
-   * @return discontActive A boolean.
-   */
-  public boolean getDiscontActiveStatus() {
-    return discontActive;
-  }
+  public static final String SUPPORT_DOMAIN = "SUPPORT_DOMAIN";
 
-  /** Set the displacement jump vector.
-   *  @param ujump An IVector. */
-  public void setDisplacementJumpVector(IVector ujump) {
-    displJump.setSize(ujump.getSize());
-    displJump.set(ujump);
-  }
+  public static final String SHAPE_FUNCTIONS = "SHAPE_FUNCTIONS";
 
-  /** Get the displacement jump vector.
-   *  @return displJump An IVector. */
-  public IVector getDisplacementJumpVector() {
-    return displJump;
-  }
+  public static final String INTERNAL_VAR_OPERATOR = "INTERNAL_VAR_OPERATOR";
 
-  /** Set the geometric gradient vector.
-   *  @param dphi An IVector. */
-  public void setGeometricGradientVector(IVector dphi) {
-    geometricGradient.setSize(dphi.getSize());
-    geometricGradient.set(dphi);
-  }
+  public static final String COUPLING_ELEMENT = "COUPLING_ELEMENT";
 
-  /** Get the geometric gradient vector.
-   *  @return geometricGradient An IVector. */
-  public IVector getGeometricGradientVector() {
-    return geometricGradient;
-  }
+  public static final String SHOULD_PERSIST = "SHOULD_PERSIST";
 
-  /** Set the discontinuity bandwidth where the dissipative effects are distributed.
-   *  @param k A double. */
-  public void setDiscontinuityBandwidth(double k) {
-    discontBandwidth = k;
-  }
+  /** The area. */
+  public static final String AREA = "AREA";
 
-  /** Get the discontinuity bandwidth where the dissipative effects are distributed.
-   *  @return discontBandwidth A double. */
-  public double getDiscontinuityBandwidth() {
-    return discontBandwidth;
-  }
+  /** The inertia Ix. */
+  public static final String INERTIA_X = "INERTIA_X";
 
-  /** Set the previous normal vector to the discontinuity surface.
-   *  @param normal An IVector. */
-  public void setPrevDiscontinuityNormalVector(IVector normal) {
-    prevDiscontNormal.setSize(normal.getSize());
-    prevDiscontNormal.set(normal);
-  }
+  /** The inertia Iy. */
+  public static final String INERTIA_Y = "INERTIA_y";
 
-  /** Get the previous normal vector to the discontinuity surface.
-   *  @return prevDiscontNormal An IVector. */
-  public IVector getPrevDiscontinuityNormalVector() {
-    return prevDiscontNormal;
-  }
+  /** The inertia Iz. */
+  public static final String INERTIA_Z = "INERTIA_Z";
 
-  /** Set the normal vector to the discontinuity surface.
-   *  @param normal An IVector. */
-  public void setDiscontinuityNormalVector(IVector normal) {
-    discontNormal.setSize(normal.getSize());
-    discontNormal.set(normal);
-  }
+  /** The height. */
+  public static final String HEIGHT = "HEIGHT";
 
-  /** Get the normal vector to the discontinuity surface.
-   *  @return discontNormal An IVector. */
-  public IVector getDiscontinuityNormalVector() {
-    return discontNormal;
-  }
+  /** The thickness. */
+  public static final String THICKNESS = "THICKNESS";
 
-  /** Set the tolerance for displacement jump evaluation.
-   *  @param tol A double. */
-  public void setTolerance(double tol) {
-    tolerance = tol;
-  }
+  /** The form Factor in Y direction. */
+  public static final String FORM_FACTOR_Y = "FORM_FACTOR_Y";
 
-  /** Get the tolerance for displacement jump evaluation.
-   *  @return tolerance A double. */
-  public double getTolerance() {
-    return tolerance;
-  }
+  /** The form Factor in Y direction. */
+  public static final String FORM_FACTOR_Z = "FORM_FACTOR_Z";
 
-  /** Set the maximum number of iterations for displacement jump evaluation.
-   *  @param iter An integer. */
-  public void setMaximumNumberOfIterations(int iter) {
-    maxIter = iter;
-  }
+  /** The label of this Degeneration. */
+  private String label;
 
-  /** Get the maximum number of iterations for displacement jump evaluation.
-   *  @return maxIter An integer. */
-  public int getMaximumNumberOfIterations() {
-    return maxIter;
-  }
+  /** The original label of this Degeneration. */
+  private String originalLabel;
 
-  /** Set the convergence status for displacement jump evaluation.
-   *  @param convergence A boolean. */
-  public void setConvergence(boolean convergence) {
-    conv = convergence;
-  }
+  /** The point which represents this Degeneration. */
+  private Representation representation;
 
-  /** Get the convergence status for displacement jump evaluation.
-   *  @return conv A boolean. */
-  public boolean getConvergence() {
-    return conv;
-  }
-
-  /** Set the limit normal boolean.
-   *  @param ln A boolean. */
-  public void setLimitNormal(boolean ln) {
-    limitNormal = ln;
-  }
-
-  /** Get the limit normal boolean.
-   *  @return limitNormal A boolean. */
-  public boolean getLimitNormal() {
-    return limitNormal;
-  }
-
-  // --------------------------------------------------------------------
-
-  // (* Initialization methods. *)
-
-  /** 
-   * Initialization defining the parameters:
-   * 
-   * <p>uJump: displacement jump components,
-   * 
-   * <p>dPhi: Grad Phi components,
-   * 
-   * <p>k: localization bandwidth,
-   * 
-   * <p>normal: normal vector to the discontinuity direction.
-   * 
-   * @param uJump An IVector.
-   * @param dPhi An IVector.
-   * @param k a double.
-   * @param normal An IVector.
-   */
-  public void init(IVector uJump, IVector dPhi, double k, IVector normal) {
-    this.setDiscontActiveStatus(true);
-    this.setDisplacementJumpVector(uJump);
-    this.setGeometricGradientVector(dPhi);
-    this.setDiscontinuityBandwidth(k);
-    this.setDiscontinuityNormalVector(normal);
-    ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setL(k);
-    super.init();
-  }
-
-  /** 
-   * Initialization defining the parameters:
-   * 
-   * <p>dPhi: Grad Phi components,
-   * 
-   * <p>k: localization bandwidth,
-   * 
-   * @param dPhi An IVector.
-   * @param k a double.
-   */
-  public void init(IVector dPhi, double k) {
-    this.setGeometricGradientVector(dPhi);
-    this.setDiscontinuityBandwidth(k);
-    this.setDisplacementJumpVector(new IVector(
-        this.getRepresentation().getAnalysisModel().getDominion()));
-    this.setDiscontinuityNormalVector(new IVector(
-        this.getRepresentation().getAnalysisModel().getDominion()));
-    ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setL(k);
-    super.init();
-  }
-
-  /** 
-   * Initialization defining the parameter:
-   * 
-   * <p>k: localization bandwidth,
-   * 
-   * @param k a double.
-   */
-  public void init(double k) {
-    this.setGeometricGradientVector(new IVector(
-        this.getRepresentation().getAnalysisModel().getDominion()));
-    this.setDiscontinuityBandwidth(k);
-    this.setDisplacementJumpVector(new IVector(
-        this.getRepresentation().getAnalysisModel().getDominion()));
-    this.setDiscontinuityNormalVector(new IVector(
-        this.getRepresentation().getAnalysisModel().getDominion()));
-    ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setL(k);
-    super.init();
-  }
-
-  // --------------------------------------------------------------------
-
-  // (* Methods to evaluate the displacement jump. *)
+  /** The list of material points of this Degeneration. */
+  private ArrayList<MaterialPoint> materialPoints = new ArrayList<MaterialPoint>();
 
   /**
-   * A method to evaluates the displacement jump components using Newton's iterative method.
-   * @param e An IVector with the current regular part of strain.
-   * @throws Exception An exception can be thrown.
+   * Returns the label of this Degeneration.
+   * 
+   * @return The label of this Degeneration.
    */
-  public void updateDiplacementJump(IVector e) throws Exception {
-
-    int j = 0;
-    IVector duJump = new IVector(displJump.getSize());
-    this.setConvergence(false);
-
-    do {
-      j++;
-      if (j > maxIter) {
-        System.out.print("\n Non-convergence during displacement jump evaluation. \n\n");
-        break;
-      }
-
-      IVector f = this.getResidualDiscontEquilibriumVector(e);
-      f.scale(-1.0);
-      IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
-      duJump.set(new LinearEquationSystems().croutSolver(dfdu, f));
-      displJump.add(duJump);
-
-      if (displJump.norm() > zero) {
-        if ((duJump.norm() / displJump.norm()) < tolerance) {
-          this.setConvergence(true);
-        }
-      } else {
-        if ((duJump.norm() / zero) < tolerance) {
-          this.setConvergence(true);
-        }
-      }
-    } while (!conv);
-
+  public String getLabel() {
+    return this.label;
   }
 
   /**
-   * A method to evaluates the residual equilibrium vector in the discontinuity surface.
-   * @param regStrain An IVector with the regular and continuous part of the strain.
-   * @return resDiscontEqVector An IVector with the residual vector.
-   * @throws Exception An Exception can be thrown.
+   * Sets the label of this Degeneration.
+   * 
+   * @param a The label of this Degeneration.
    */
-  public IVector getResidualDiscontEquilibriumVector(IVector regStrain) throws Exception {
-
-    Representation repr = this.getRepresentation();
-    AnalysisModel am = repr.getAnalysisModel();
-
-    IMatrix mdPhi = ((BemAnalysisModel) am)
-        .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
-    
-    IMatrix matrixNc = ((BemAnalysisModel) am)
-        .getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
-    
-    IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
-    mbNcT.transpose();
-
-    IVector vdPhiJumpU = mdPhi.mul(displJump);
-
-    IVector interfaceStrain = new IVector(regStrain);
-    interfaceStrain.add(vdPhiJumpU.scale2(-1.0));
-    interfaceStrain.add((matrixNc.mul(displJump)).scale2(1.0 / discontBandwidth));
-
-    IVector interfaceStress = repr.getCm().mountDualInternalVariableVector(interfaceStrain, am,
-        this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
-    interfaceStress = am.modifyDualInternalVariablesVector(interfaceStress,
-        this.getGeometricProperties());
-
-    IVector resid = new IVector(interfaceStress.scale2(-1.0));
-    IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
-    resid.add(matrixEo.mul(regStrain));
-    resid.add((matrixEo.mul(vdPhiJumpU)).scale2(-1.0));
-
-    IVector resDiscontEqVector = mbNcT.mul(resid);
-
-    return resDiscontEqVector;
-
+  public void setLabel(String a) {
+    this.label = a;
   }
 
   /**
-   * A method to evaluates the tangential operator for linearization of the
-   * discontinuity surface equilibrium equation, used in Newton's method.
-   * @return An IMatrix.
-   * @throws Exception An Exception can be thrown.
+   * Returns the OriginalLabel of this Degeneration.
+   * 
+   * @return The OriginalLabel of this Degeneration.
    */
-  public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation() throws Exception {
-
-    Representation repr = this.getRepresentation();
-    AnalysisModel am = repr.getAnalysisModel();
-
-    IMatrix mdPhi = ((BemAnalysisModel) am)
-        .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
-    
-    IMatrix matrixNc = ((BemAnalysisModel) am)
-        .getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
-    
-    IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
-    mbNcT.transpose();
-
-    IMatrix matrixInterfaceEt = repr.getCm()
-        .mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
-    matrixInterfaceEt = am
-        .modifyDualInternalVariablesOperator(matrixInterfaceEt, this.getGeometricProperties());
-
-    IMatrix matrixAux1 = mdPhi.scale2(-1.0);
-    matrixAux1.add(matrixNc.scale2(1.0 / discontBandwidth));
-    IMatrix matrixAux2 = new IMatrix(matrixInterfaceEt.mul2(matrixAux1));
-    matrixAux2.scale(-1.0);
-    IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
-    IMatrix matrixAux3 = new IMatrix(matrixEo.mul2(mdPhi));
-    matrixAux3.scale(-1.0);
-    matrixAux3.add(matrixAux2);
-
-    return mbNcT.mul2(matrixAux3);
-
+  public String getOriginalLabel() {
+    return this.originalLabel;
   }
-
-  // --------------------------------------------------------------------
-
-  // (* Stresses and Tangent Operator. *)
-
-  @Override
-  public IVector mountDualInternalVariableVector(IVector strain) throws Exception {
-
-    Representation repr = this.getRepresentation();
-    AnalysisModel am = repr.getAnalysisModel();
-
-    if (!discontActive) {
-      
-      IVector stress = repr.getCm().mountDualInternalVariableVector(strain, am,
-          this.getMaterial(),repr.getConstitutiveVariables(), repr.getPreviousVariables());
-      stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
-      repr.getConstitutiveVariables().put(Degeneration.IVAR, strain);
-      repr.getConstitutiveVariables().put(Degeneration.DIVAR, stress);
-      
-      return stress;
-      
-    } else {
-      
-      updateBandwidthFromInelasticLaw();
-      this.updateDiplacementJump(strain);
-      IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
-      IVector regStrain = new IVector(strain);
-      IMatrix mdPhi = ((BemAnalysisModel) am)
-          .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
-      regStrain.add((mdPhi.mul(displJump)).scale2(-1.0));
-      IVector stress = matrixEo.mul(regStrain);
-      stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
-      repr.getConstitutiveVariables().put(Degeneration.IVAR, strain);
-      repr.getConstitutiveVariables().put(Degeneration.DIVAR, stress);
-
-      return stress;
-      
-    }
-
-  }
-
-  @Override
-  public IMatrix mountCt() throws Exception {
-    
-    // * October, 20th - 2016:
-    //    If this.getDiscontActiveStatus() = false, this method was returning
-    //    the linear elastic constitutive operator, which is valid only for
-    //    the "direct discontinuity case". For bifurcation analysis, it needs
-    //    to return the appropriate tangent operator. Modifications done. - R. Peixoto.    
-
-//    Representation repr = this.getRepresentation();
-//    AnalysisModel am = repr.getAnalysisModel();
-//    
-//    IMatrix et = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
-//    et = am.modifyDualInternalVariablesOperator(et, this.getGeometricProperties());
-//
-//    if (!this.getDiscontActiveStatus()) {
-//      
-//      return et;
-//      
-//    } else {
-//
-//      IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
-//      
-//      // -----
-//      
-//      double det = dfdu.determinantLU();
-//      
-//      if (Math.abs(det) < 1e-6) {
-//        System.out.print(
-//            "\n\n Singularity in matrix [dfdu] \n"
-//            + "Determinant = " + det + "\n\n");
-//        throw new UnsupportedOperationException();
-//      }
-//      
-//      // -----      
-//      
-//      IMatrix invDfDu = dfdu.inverse();
-//      
-//      IMatrix mdPhi = ((BemAnalysisModel) am)
-//          .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
-//      
-//      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
-//      mbNcT.transpose(); 
-//      
-//      IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
-//      
-//      et.scale(-1.0);
-//      
-//      IMatrix matrixAux1 = new IMatrix(matrixEo.add2(et));
-//      IMatrix matrixAux2 = new IMatrix(mbNcT.mul2(matrixAux1));
-//      IMatrix matrixAux3 = new IMatrix(invDfDu.mul2(matrixAux2));
-//      IMatrix matrixAux4 = new IMatrix(mdPhi.mul2(matrixAux3));
-//      matrixAux4.scale(-1.0);
-//      IMatrix matrixI = new IMatrix(matrixAux4.getNumRow(), matrixAux4.getNumCol());
-//      matrixI.setIdentity();
-//      matrixEo.mul(matrixI.add2(matrixAux4));
-//      
-//      return matrixEo;
-//
-//    }
-    
-    Representation repr = this.getRepresentation();
-    AnalysisModel am = repr.getAnalysisModel();
-
-    IMatrix mEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
-
-    if (this.getDiscontActiveStatus()) {
-
-      IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
-      IMatrix invDfDu = dfdu.inverse();
-      IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
-      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
-      mbNcT.transpose();
-      IMatrix mInterfaceEt = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
-      mInterfaceEt = am.modifyDualInternalVariablesOperator(mInterfaceEt, this.getGeometricProperties());
-
-      mInterfaceEt.scale(-1.0);
-      IMatrix mAux1 = new IMatrix(mEo.add2(mInterfaceEt));
-      IMatrix mAux2 = new IMatrix(mbNcT.mul2(mAux1));
-      IMatrix mAux3 = new IMatrix(invDfDu.mul2(mAux2));
-      IMatrix mAux4 = new IMatrix(mDPhi.mul2(mAux3));
-      mAux4.scale(-1.0);
-      IMatrix mI = new IMatrix(mAux4.getNumRow(), mAux4.getNumCol());
-      mI.setIdentity();
-      mEo.mul(mI.add2(mAux4));
-
-    }
-
-    return mEo;
-
-  }
-
-  // --------------------------------------------------------------------
 
   /**
-   * A method that verifies if the discontinuity initiation condition was achieved.
-   * If true, the discontinuity is activated.
-   * @throws Exception An Exception can be thrown.
+   * Sets the OriginalLabel of this Degeneration.
+   * 
+   * @param a The OriginalLabel of this Degeneration.
    */
-  public void checkAndActivateDiscontinuity() throws Exception {
+  public void setOriginalLabel(String a) {
+    this.originalLabel = a;
+  }
 
-    Representation repr = this.getRepresentation();
-    AnalysisModel am = repr.getAnalysisModel();
+  /**
+   * Returns the representation of this Degeneration.
+   * 
+   * @return Returns the representation of this Degeneration.
+   */
+  public Representation getRepresentation() {
+    return representation;
+  }
 
-    if (repr.getCm() instanceof UnifiedConstitutiveModel) {
-      if (((UnifiedConstitutiveModel) repr.getCm())
-          .getFilter() instanceof IsotropicConstitutiveModelFilter) {
+  /**
+   * Sets the representation of this Degeneration.
+   * 
+   * @param representation The representation to set.
+   */
+  public void setRepresentation(Representation representation) {
+    this.representation = representation;
+  }
 
-        double dam = (Double) repr
-            .getConstitutiveVariables(IsotropicConstitutiveModelFilter.SDAMAGE);
+  /**
+   * Adds a material point to the list of this Degeneration.
+   * 
+   * @param mp The material point to be added to the list of this Degeneration.
+   */
+  public void add(MaterialPoint mp) {
+    this.materialPoints.add(mp);
+  }
 
-        if (dam != 0.0) {
+  /**
+   * Removes a material point from the list of this Degeneration.
+   * 
+   * @param i The index of the material point to be removed from the list of
+   *          this Degeneration.
+   */
+  public void remove(int i) {
+    this.materialPoints.remove(i);
+  }
 
-          double ddamagedr = (Double) repr
-              .getConstitutiveVariables(IsotropicConstitutiveModelFilter.TDAMAGE);
-          
-          double r = (Double) repr.getConstitutiveVariables(IsotropicConstitutiveModelFilter.KAPPA);
-          IVector strain = (IVector) repr.getConstitutiveVariables().get(Degeneration.IVAR);
-          IVector stress = (IVector) repr.getConstitutiveVariables().get(Degeneration.DIVAR);
+  /**
+   * Returns the number of material points of this Degeneration.
+   * 
+   * @return The number of material points of this Degeneration.
+   */
+  public int getNumberOfPoints() {
+    return this.materialPoints.size();
+  }
 
-          if (((DamageLawExponentialForCsda) this.getMaterial()
-              .getDamageLaw()).getDirectStrongDiscontRegime()) {
+  /**
+   * Returns the materialPoints list.
+   * 
+   * @return Returns the materialPoints list.
+   */
+  public ArrayList<MaterialPoint> getMaterialPoints() {
+    return materialPoints;
+  }
 
-            IMatrix aux = am.getActiveDualInternalVariablesTensor(stress);
-            IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
-            IMatrix eigenvectors = new IMatrix(ievd.getV());
-            IMatrix eigenvalues = new IMatrix(ievd.getD());
-
-            int maxEingevaluePos = 0;
-            if (eigenvalues.getElement(0, 0) < eigenvalues.getElement(1, 1)) {
-              maxEingevaluePos = 1;
-            }
-
-            IVector firstPrincipalDir = new IVector(eigenvectors.getColumn(maxEingevaluePos));
-            firstPrincipalDir.setSize(am.getDominion());
-            firstPrincipalDir.scale(1.0 / firstPrincipalDir.norm());
-
-            this.setDiscontActiveStatus(true);
-            this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
-            this.updateBandwidthFromInelasticLaw();
-
-          } else {
-
-            if (((UnifiedConstitutiveModel) repr.getCm()).getFilter() instanceof SLFICMOliver) {
-
-              IMatrix aux = am.getActiveInternalVariablesTensor(strain);
-              IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
-              IMatrix eigenvalues = new IMatrix(ievd.getD());
-
-              // e1 > e2: principal strains.
-              int maxEingevaluePos = 0;
-              double e1 = 0.0;
-              double e2 = 0.0;
-              if (eigenvalues.getElement(0, 0) > eigenvalues.getElement(1, 1)) {
-                e1 = eigenvalues.getElement(0, 0);
-                e2 = eigenvalues.getElement(1, 1);
-              } else {
-                maxEingevaluePos = 1;
-                e1 = eigenvalues.getElement(1, 1);
-                e2 = eigenvalues.getElement(0, 0);
-              }
-
-              // e1p = <e1>, e2p = <e2>.
-              double e1p = 0.0;
-              if (e1 > 0.0) {
-                e1p = e1;
-              }
-              double e2p = 0.0;
-              if (e2 > 0.0) {
-                e2p = e2;
-              }
-              
-              IMatrix eigenvectors = new IMatrix(ievd.getV());
-
-              IVector firstPrincipalDir = new IVector(eigenvectors.getColumn(maxEingevaluePos));
-              firstPrincipalDir.setSize(am.getDominion());
-              firstPrincipalDir.scale(1.0 / firstPrincipalDir.norm());
-
-              double sin2Theta = -1.0 * ((e2 * (e1p - e2p)) 
-                  + (e2p * (e1 - e2))) / (2.0 * (e1 - e2) * (e1p - e2p));
-              double theta = 0.0;
-              if (sin2Theta > 1.0) {
-                theta = 1.0;
-              } else if (sin2Theta >= 0.0 && sin2Theta <= 1.0) {
-                double sinTheta = Math.sqrt(sin2Theta);
-                theta = Math.asin(sinTheta);
-                if (prevDiscontNormal.norm() > 1e-3) {
-                  double alpha = Math
-                      .atan2(prevDiscontNormal.getElement(1), prevDiscontNormal.getElement(0));
-                  if (alpha > 0.5 * Math.PI && alpha < Math.PI) {
-                    theta = Math.PI - theta;
-                  }
-                  if (alpha < 0.0 && alpha > -0.5 * Math.PI) {
-                    theta = -1.0 * theta;
-                  }
-                  if (alpha < -0.5 * Math.PI && alpha > -1.0 * Math.PI) {
-                    theta = theta - Math.PI;
-                  }
-                }
-              }
-
-              double ett = (e1 - e2) * Math.sin(theta) * Math.sin(theta) + e2;
-
-              double ettp = (e1p - e2p) * Math.sin(theta) * Math.sin(theta) + e2p;
-
-              double gamma = 0.0;
-              if (am instanceof BemPlaneStress) {
-                gamma = this.getMaterial().getMaterialValues(Material.ELASTICITY);
-              } else if (am instanceof BemPlaneStrain) {
-                double nu = this.getMaterial().getMaterialValues(Material.POISSON);
-                gamma = this.getMaterial().getMaterialValues(Material.ELASTICITY) / (1.0 - nu * nu);
-              }
-              
-              double h = 1.0 - dam - (r * ddamagedr);
-
-              double hcrit = (1.0 - dam) * (1.0 - (r * r / (r * r - gamma * ett * ettp)));
-
-              if (hcrit >= h) {
-                // Bifurcation condition achieved.
-                ((DamageLawExponentialForCsda) this.getMaterial()
-                    .getDamageLaw()).setBifurcation(hcrit, r);
-                this.setDiscontActiveStatus(true);
-                this.evaluateDiscontNormalOrientation(firstPrincipalDir, theta);
-                this.updateBandwidthFromInelasticLaw();
-              }
-
-            }
-
-            if (((UnifiedConstitutiveModel) repr.getCm()).getFilter() instanceof SLFICMSimoJu) {
-
-              IMatrix aux = am.getActiveInternalVariablesTensor(strain);
-              IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
-              IMatrix eigenvectors = new IMatrix(ievd.getV());
-              IMatrix eigenvalues = new IMatrix(ievd.getD());
-
-              int maxEingevaluePos = 0;
-              double e1 = 0.0;
-              double e2 = 0.0;
-              if (eigenvalues.getElement(0, 0) > eigenvalues.getElement(1, 1)) {
-                e1 = eigenvalues.getElement(0, 0);
-                e2 = eigenvalues.getElement(1, 1);
-              } else {
-                maxEingevaluePos = 1;
-                e1 = eigenvalues.getElement(1, 1);
-                e2 = eigenvalues.getElement(0, 0);
-              }
-
-              IVector firstPrincipalDir = new IVector(eigenvectors.getColumn(maxEingevaluePos));
-              firstPrincipalDir.setSize(am.getDominion());
-              firstPrincipalDir.scale(1.0 / firstPrincipalDir.norm());
-
-              double sin2Theta = -1.0 * e2 / (e1 - e2);
-              double theta = 0.0;
-              if (sin2Theta > 1.0) {
-                theta = 1.0;
-              } else if (sin2Theta >= 0.0 && sin2Theta <= 1.0) {
-                double sinTheta = Math.sqrt(sin2Theta);
-                theta = Math.asin(sinTheta);
-                if (prevDiscontNormal.norm() > 1e-3) {
-                  double alpha = Math
-                      .atan2(prevDiscontNormal.getElement(1), prevDiscontNormal.getElement(0));
-                  if (alpha > 0.5 * Math.PI && alpha < Math.PI) {
-                    theta = Math.PI - theta;
-                  }
-                  if (alpha < 0.0 && alpha > -0.5 * Math.PI) {
-                    theta = -1.0 * theta;
-                  }
-                  if (alpha < -0.5 * Math.PI && alpha > -1.0 * Math.PI) {
-                    theta = theta - Math.PI;
-                  }
-                }
-              }
-
-              double ett = (e1 - e2) * Math.sin(theta) * Math.sin(theta) + e2;
-
-              double gamma = 0.0;
-              if (am instanceof BemPlaneStress) {
-                gamma = this.getMaterial().getMaterialValues(Material.ELASTICITY);
-              } else if (am instanceof BemPlaneStrain) {
-                double nu = this.getMaterial().getMaterialValues(Material.POISSON);
-                gamma = this.getMaterial().getMaterialValues(Material.ELASTICITY) / (1.0 - nu * nu);
-              }
-              
-              double h = 1.0 - dam - (r * ddamagedr);
-
-              double hcrit = (1.0 - dam) * (1.0 - (r * r / (r * r - gamma * ett * ett)));
-
-              if (hcrit >= h) {
-                // Bifurcation condition achieved.
-                ((DamageLawExponentialForCsda) this.getMaterial()
-                    .getDamageLaw()).setBifurcation(hcrit, r);
-                this.setDiscontActiveStatus(true);
-                this.evaluateDiscontNormalOrientation(firstPrincipalDir, theta);
-                this.updateBandwidthFromInelasticLaw();
-              }
-
-            }
-
-          }
-
-        }
-
+  /**
+   * Returns the material point with the specified label.
+   * 
+   * @param label The specified label.
+   * @return The material point with the specified label.
+   */
+  public MaterialPoint getMaterialPoint(String label) {
+    ListIterator<MaterialPoint> materialPoints = this.getMaterialPoints().listIterator();
+    while (materialPoints.hasNext()) {
+      MaterialPoint mp = materialPoints.next();
+      if (mp.getLabel().equals(label)) {
+        return mp;
       }
     }
-
+    return null;
   }
 
   /**
-   * A method to evaluate the normal vector to the discontinuity surface.
-   * @param firstPrincipalStrainDir An IVector with the
-   *        first principal strain direction at the bifurcation time.
-   * @param theta A double with the angle (in rad) between the
-   *        first principal strain direction and the normal vector
+   * Returns a material point of this Degeneration.
+   * 
+   * @param i The index of the material point.
+   * @return A material point of this Degeneration.
    */
-  public void evaluateDiscontNormalOrientation(IVector firstPrincipalStrainDir, double theta) {
-
-    Representation repr = this.getRepresentation();
-    AnalysisModel am = repr.getAnalysisModel();
-
-    double n1 = (firstPrincipalStrainDir.getElement(0) * Math.cos(theta)) 
-        - (firstPrincipalStrainDir.getElement(1) * Math.sin(theta));
-    
-    double n2 = (firstPrincipalStrainDir.getElement(1) * Math.cos(theta)) 
-        + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
-    
-    IVector normal = new IVector(am.getDominion());
-    normal.setElement(0, n1);
-    normal.setElement(1, n2);
-
-    normal.scale(1.0 / normal.norm());
-
-    this.setDiscontinuityNormalVector(normal);
-
+  public MaterialPoint getMaterialPoint(int i) {
+    return this.materialPoints.get(i);
   }
 
-  // --------------------------------------------------------------------
+  /**
+   * Returns the material of first material point.
+   * 
+   * @return the material of first material point
+   */
+  public Material getMaterial() {
+    return this.getMaterialPoint(0).getMaterial();
+  }
 
   /**
-   * A method to update the bandwidth from the inelastic law.
+   * Returns the GeometricPoint of all materialPoints.
+   * 
+   * @return Returns the GeometricPoint of all materialPoints.
    */
-  public void updateBandwidthFromInelasticLaw() {
-
-    Material mat = this.getMaterial();
-
-    if (mat instanceof SimoJuMaterial
-        && mat.getDamageLaw() instanceof DamageLawExponentialForCsda) {
-      
-      this.setDiscontinuityBandwidth(((DamageLawExponentialForCsda) mat.getDamageLaw()).getH());
-      
+  public ArrayList<IGeometricPoint> getGeometricPoints() {
+    ArrayList<IGeometricPoint> aux = new ArrayList<IGeometricPoint>();
+    ListIterator<MaterialPoint> materialPoints = this.getMaterialPoints().listIterator();
+    while (materialPoints.hasNext()) {
+      MaterialPoint mp = materialPoints.next();
+      aux.add(mp.getGeometricPoint());
     }
+    return aux;
+  }
 
+  /**
+   * Mounts the constitutive matrix.
+   * 
+   * @return The constitutive matrix.
+   * @throws Exception An Exception can be thrown
+   */
+  public abstract IMatrix mountC() throws Exception;
+
+  /**
+   * Mounts the tangent constitutive matrix.
+   * 
+   * @return The tangent constitutive matrix.
+   * @throws Exception An Exception can be thrown
+   */
+  public abstract IMatrix mountCt() throws Exception;
+
+  /**
+   * Mounts the secant constitutive matrix.
+   * 
+   * @return The secant constitutive matrix.
+   * @throws Exception An Exception can be thrown
+   */
+  public IMatrix mountCs() throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * Mounts the DualInternalVariable Vector.
+   * 
+   * @param v The InternalVariable of this Degeneration.
+   * @return The DualInternalVariable Vector of this Degeneration.
+   * @throws Exception An Exception can be thrown
+   */
+  public abstract IVector mountDualInternalVariableVector(IVector v) throws Exception;
+
+  /**
+   * Modifies matrix of the Internal Variable Operator according to the material
+   * properties.
+   * 
+   * @param b The matrix representing the transformation between internal
+   *          variable and state variable (B).
+   * @return The matrix B modified.
+   */
+  public IMatrix internalVariableOperatorModifier(IMatrix b) {
+    return b;
+  }
+
+  /**
+   * Modifies matrix of the Non-Linear Internal Variable Operator according to
+   * the material properties.
+   * 
+   * @param b The matrix representing the transformation between internal
+   *          variable and state variable (B).
+   * @return The matrix B modified.
+   */
+  public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
+    return b;
+  }
+
+  /**
+   * Returns the Internal Variables in a provided material point.
+   * 
+   * @param mplabel The material point.
+   * @param dgintvar The degeneration internal variables vector.
+   * @return The IVector containing the InternalVariables in a provided material
+   *         point.
+   */
+  public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
+    MaterialPoint mp = this.getMaterialPoint(mplabel);
+    return this.getMPInternalVariables(mplabel, dgintvar, mp);
+  }
+
+  /**
+   * Returns the Internal Variables in a provided material point.
+   * 
+   * @param mplabel The material point.
+   * @param dgintvar The degeneration internal variables vector.
+   * @param mp material point.
+   * @return The IVector containing the InternalVariables in a provided material
+   *         point.
+   */
+  public IVector getMPInternalVariables(String mplabel, IVector dgintvar, MaterialPoint mp) {
+    IMatrix pointCoords = new IMatrix(3, 1);
+    pointCoords.setElement(0, 0, mp.getPoint().getX());
+    pointCoords.setElement(1, 0, mp.getPoint().getY());
+    pointCoords.setElement(2, 0, mp.getPoint().getZ());
+    IMatrix aux2 = mp.getContinuousPointModel().getInternalVariableOperator(null, null, null, pointCoords);
+    return aux2.mul(dgintvar);
+  }
+
+  /**
+   * Returns the Dual Internal Variables in a provided material point.
+   * 
+   * @param mplabel The material point.
+   * @param mpintvar The material point internal variables vector.
+   * @return The IVector containing the DualInternalVariables in a provided
+   *         material point.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service)
+   */
+  public IVector getMPDualInternalVariables(String mplabel, IVector mpintvar) throws Exception {
+    return this.getMaterialPoint(mplabel).getDualInternalVariables(mpintvar);
+  }
+
+  /**
+   * Updates this degeneration.
+   */
+  public void update() {
+  }
+
+  /**
+   * Inits this degeneration.
+   */
+  public void init() {
+    Representation repr = this.getRepresentation();
+    repr.init();
+    repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(),
+        this.getMaterial());
+  }
+
+  /**
+   * Returns the GeometricProperties of this Degeneration.
+   * 
+   * @return Returns the GeometricProperties of this Degeneration.
+   */
+  public GeometricProperties getGeometricProperties() {
+    GeometricProperties gp = new DomainDiscretizedGeometricProperties(this.getGeometricPoints());
+    return gp;
+  }
+
+  /**
+   * @param materialPoints the materialPoints to set
+   */
+  public void setMaterialPoints(ArrayList<MaterialPoint> materialPoints) {
+    this.materialPoints = materialPoints;
+  }
+
+  /**
+   * Tells the degeneration that the non-linear analysis iteration has ended.
+   * Then, the degeneration makes what it is supposed to do (default: does
+   * nothing).<br>
+   */
+  public void setIterationEnd() {
+  }
+
+  /**
+   * Checks if an given analysisModel is combinable with this constitutive
+   * model.
+   * 
+   * @param a The analysis model to be checked.
+   * @return Returns true if the analysis model is combinable with this
+   *         constitutive model.
+   */
+  public abstract boolean isCombinable(AnalysisModel a);
+
+  /**
+   * Checks if the table of microplanes is symmetrical or not.
+   * 
+   * @return Returns true if the table of microplanes is symmetrical.
+   */
+  public boolean isSymmetricMicroplanes() {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * Generates a list of the constitutive models that combine with a given
+   * analysis model.
+   * 
+   * @param am The given analysis model
+   * @return An array with the constitutive models that combine with the given
+   *         analysis model
+   */
+  public static ArrayList<Degeneration> getCombinables(AnalysisModel am) {
+    ArrayList<Degeneration> degenerationModelList = new ArrayList<Degeneration>();
+    ArrayList<Degeneration> all = Degeneration.getInstanciables();
+    for (int i = 0; i < all.size(); i++) {
+      Degeneration dg = all.get(i);
+      if (dg.isCombinable(am)) {
+        degenerationModelList.add(dg);
+      }
+    }
+    return degenerationModelList;
+  }
+
+  /**
+   * Returns a list with all instanciable constitutive models.
+   * 
+   * @return The list with all instanciable constitutive models.
+   */
+  public static ArrayList<Degeneration> getInstanciables() {
+    ArrayList<Degeneration> idgs = new ArrayList<Degeneration>();
+    idgs.add(new CrossSection());
+    idgs.add(new UnifiedMicroplaneDegeneration());
+    idgs.add(new MicroplaneDegenerationLeukartVree());
+    idgs.add(new MicroplaneDegenerationLeukartSimo());
+    idgs.add(new MicroplaneDegenerationOzbolt());
+    idgs.add(new PrescribedDegeneration());
+    idgs.add(new Solid());
+    idgs.add(new Thickness());
+    return idgs;
+  }
+
+  /**
+   * Creates a instance of ConstitutiveModel according with its label.
+   * 
+   * @param s The string label of the constitutive model to be created
+   * @return A instance of ConstitutiveModel according with its label
+   */
+  public static Degeneration createInstance(String s) {
+    ArrayList<Degeneration> all = Degeneration.getInstanciables();
+    for (int i = 0; i < all.size(); i++) {
+      Degeneration d = all.get(i);
+      if (d.getLabel().equals(s.trim())) {
+        return d;
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Returns the degeneration values.
+   * 
+   * @return The degeneration values.
+   */
+  public HashMap<String, Double> getDegenerationValues() {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * Returns the degeneration values applicable to a given analysis model.
+   * 
+   * @param am The analysis model.
+   * 
+   * @return The degeneration values.
+   */
+  public HashMap<String, Double> getDegenerationValues(AnalysisModel am) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * Stores a value into the degeneration map.
+   * 
+   * @param key The key of the map
+   * @param d The value to be stored
+   */
+  public void setDegenerationValues(String key, double d) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /** The mesh free values of this Degeneration. */
+  private HashMap<String, Object> meshFreeValues;
+
+  /** Constructs a Prescribed Degeneration. */
+  public Degeneration() {
+    // this.meshFreeValues = new HashMap<String, Object>(3);
+    // this.setDegenerationValues(Degeneration.COUPLING_ELEMENT, 0.0);
+    // this.setDegenerationValues(Degeneration.SHAPE_FUNCTIONS, 0.0);
+    // this.setDegenerationValues(Degeneration.SUPPORT_DOMAIN, 0.0);
+  }
+
+  /**
+   * Returns the degeneration values.
+   * 
+   * @return The degeneration values.
+   */
+  public HashMap<String, Object> getMeshFreeValues() {
+    return this.meshFreeValues;
+  }
+
+  /**
+   * Stores a value into the degeneration map.
+   * 
+   * @param key The key of the map
+   * @param o The value to be stored
+   */
+  public void setMeshFreeValues(String key, Object o) {
+    meshFreeValues.put(key, o);
+  }
+
+  /**
+   * @param map the map.
+   */
+  public void setMeshFreeValues(HashMap<String, Object> map) {
+    meshFreeValues = map;
+  }
+
+  /**
+   * Get the name of instance of the degeneration.
+   * 
+   * @param deg The degeneration whose instance is required.
+   * 
+   * @return The name of instance of the degeneration
+   */
+  public static String getNameOfInstance(Degeneration deg) {
+    if (deg instanceof CrossSection) {
+      return CrossSection.class.getSimpleName();
+    }
+    if (deg instanceof UnifiedMicroplaneDegeneration) {
+      return UnifiedMicroplaneDegeneration.class.getSimpleName();
+    }
+    if (deg instanceof MicroplaneDegenerationLeukartVree) {
+      return MicroplaneDegenerationLeukartVree.class.getSimpleName();
+    }
+    if (deg instanceof MicroplaneDegenerationLeukartSimo) {
+      return MicroplaneDegenerationLeukartSimo.class.getSimpleName();
+    }
+    if (deg instanceof MicroplaneDegenerationOzbolt) {
+      return MicroplaneDegenerationOzbolt.class.getSimpleName();
+    }
+    if (deg instanceof PrescribedDegeneration) {
+      return PrescribedDegeneration.class.getSimpleName();
+    }
+    if (deg instanceof Solid) {
+      return Solid.class.getSimpleName();
+    }
+    if (deg instanceof Thickness) {
+      return Thickness.class.getSimpleName();
+    }
+    return null;
   }
 }
