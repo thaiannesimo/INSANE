@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.PolarPlane;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.GlobalLocalDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukart;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartSimo;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartVree;
@@ -68,7 +69,13 @@ public class Triangular extends ParametricElement {
 
   @Override
   public void addDegeneration(Degeneration dg) {
-    if (dg instanceof PrescribedDegeneration) {
+    if (dg instanceof GlobalLocalDegeneration) {
+      try {
+        this.getDegenerations().add((GlobalLocalDegeneration) (((GlobalLocalDegeneration) dg).clone1()));
+      } catch (CloneNotSupportedException e) {
+        e.printStackTrace();
+      }
+    } else if (dg instanceof PrescribedDegeneration) {
       try {
         this.getDegenerations().add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
       } catch (CloneNotSupportedException e) {
