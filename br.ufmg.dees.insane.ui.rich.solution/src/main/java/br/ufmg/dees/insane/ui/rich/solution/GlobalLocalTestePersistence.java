@@ -99,13 +99,13 @@ public class GlobalLocalTestePersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(450, 180, 0.0)); // enrich n2
-    simulationManager.setLocalProblemHeight(300);
-    simulationManager.setLocalProblemWidth(250);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(1000.0, 100.0, 0.0)); // enrich n2
+    simulationManager.setLocalProblemHeight(210);
+    simulationManager.setLocalProblemWidth(200);
     simulationManager.setDivisionsNumber(2);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(4);
-    simulationManager.setKappaParameter(1E4);
+    simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(3E10);
     simulationManager.setMeshRefinementType(TransfiniteMapping.class.getSimpleName());
 
@@ -132,7 +132,7 @@ public class GlobalLocalTestePersistence {
 
     // Degenerations
     GlobalLocalDegeneration deg = new GlobalLocalDegeneration();
-    deg.setThickness(36.0);
+    deg.setThickness(50);
     deg.setMaterial(mat);
     deg.setOriginalLabel("dMatrix");
     simulationManager.setLocalDegeneration(deg);
