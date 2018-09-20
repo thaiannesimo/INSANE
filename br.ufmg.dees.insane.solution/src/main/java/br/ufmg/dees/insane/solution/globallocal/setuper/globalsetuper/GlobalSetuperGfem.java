@@ -26,12 +26,15 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * This class prepares (sets-up) a particularly GFEM model, known as global model, in the so-called
- * Global-Local Analysis.
+ * This class prepares (sets-up) a particularly GFEM model, known as global
+ * model, in the so-called Global-Local Analysis.
  * 
- * <p>Different methods are called for the first and third stages of Global-Local Analysis.
+ * <p>
+ * Different methods are called for the first and third stages of Global-Local
+ * Analysis.
  * 
- * <p>*NOTE*: Works only for two-dimensional problems.
+ * <p>
+ * *NOTE*: Works only for two-dimensional problems.
  *
  * @see GlobalSetuper
  * 
@@ -43,7 +46,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   // # BEGIN GLOBAL SETUPER METHODS #
 
   /**
-   * This method sets up the GFEM global model of the first stage of Global-Local Analysis.
+   * This method sets up the GFEM global model of the first stage of
+   * Global-Local Analysis.
    * 
    * @author Gabriela Fonseca
    */
@@ -55,7 +59,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * This method sets up the GFEM global model of the third stage of Global-Local Analysis.
+   * This method sets up the GFEM global model of the third stage of
+   * Global-Local Analysis.
    * 
    * @author Gabriela Fonseca
    */
@@ -71,8 +76,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the first stage of
-   * Global-Local analysis. Each global element is defined as his own local element.
+   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the
+   * first stage of Global-Local analysis. Each global element is defined as his
+   * own local element.
    * 
    * 
    * @author Gabriela Fonseca
@@ -90,11 +96,14 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the third stage of
-   * Global-Local analysis. If the global element has local elements associated with it, the global
-   * element is no longer defined as his own local element.
+   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the
+   * third stage of Global-Local analysis. If the global element has local
+   * elements associated with it, the global element is no longer defined as his
+   * own local element.
    * 
-   * <p> *NOTE*: This method does not consider the possibility of overlapping local problems.
+   * <p>
+   * *NOTE*: This method does not consider the possibility of overlapping local
+   * problems.
    * 
    * @author Gabriela Fonseca
    */
@@ -131,9 +140,11 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Returns the global nodes to be enriched with the Global-Local enrichement function.
+   * Returns the global nodes to be enriched with the Global-Local enrichement
+   * function.
    * 
-   * <p>*NOTE*: All nodes inside the adaptive local problem polygon are selected.
+   * <p>
+   * *NOTE*: All nodes inside the adaptive local problem polygon are selected.
    * 
    * @author Gabriela Fonseca
    * 
@@ -205,10 +216,11 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Creates two additional degrees of freedom for the global nodes enriched with the Global-Local
-   * enrichment function.
+   * Creates two additional degrees of freedom for the global nodes enriched
+   * with the Global-Local enrichment function.
    * 
-   * <p>*NOTE*: Works only for two-dimensional models.
+   * <p>
+   * *NOTE*: Works only for two-dimensional models.
    * 
    * @author Gabriela Fonseca
    */
@@ -295,9 +307,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Erases the additional degreees of freedom for the global nodes enriched with the Global-Local
-   * enrichment function. This method recalculates the nodal displacements - @see
-   * eraseGlobalLocalDofs().
+   * Erases the additional degreees of freedom for the global nodes enriched
+   * with the Global-Local enrichment function. This method recalculates the
+   * nodal displacements - @see eraseGlobalLocalDofs().
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
@@ -453,7 +465,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
             }
           } else {
             StringPointValues newDofLabel = new StringPointValues();
-            // there are other enrichment types along with global-local enrichment for this node
+            // there are other enrichment types along with global-local
+            // enrichment for this node
             if (problemDimension == 2) {
 
               String dof1 = currentNode.getNodeValues(Node.DOF_LABELS).getStringPointValue().get(0);
@@ -565,8 +578,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Returns a vector containing the displacements of the element "e" evaluated at the point of
-   * interest "b".
+   * Returns a vector containing the displacements of the element "e" evaluated
+   * at the point of interest "b".
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
@@ -612,10 +625,11 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Erases the additional degreees of freedom for the global nodes enriched with the Global-Local
-   * enrichment function.
+   * Erases the additional degreees of freedom for the global nodes enriched
+   * with the Global-Local enrichment function.
    * 
-   * <p>This method must be called before the start of a new Global-Local cycle.
+   * <p>
+   * This method must be called before the start of a new Global-Local cycle.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    */
@@ -749,6 +763,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       if (simulationManager.isStableGlobalLocalEnrichment()) {
 
         StableEnrichmentType stableGl = new StableEnrichmentType(enrichmentGl);
+        stableGl.setLocalModel(simulationManager.getGlobalLocalDataManager().getLocalModelsList().get(0));
         newEnrichmentArray.add(stableGl);
 
       } else {
@@ -763,8 +778,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Sets the value "3" in the key "STEP_GL" for the elements of the third stage of Global-Local
-   * analysis.
+   * Sets the value "3" in the key "STEP_GL" for the elements of the third stage
+   * of Global-Local analysis.
    * 
    * @author Gabriela Fonseca
    *
@@ -779,9 +794,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * This method removes the cloned degenerations from the global elements. This is necessary when
-   * the third stage of Global-Local analysis is started - GfemElement "init()" method will be
-   * called again.
+   * This method removes the cloned degenerations from the global elements. This
+   * is necessary when the third stage of Global-Local analysis is started -
+   * GfemElement "init()" method will be called again.
    * 
    * @author Gabriela Fonseca
    */
@@ -794,7 +809,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
       ArrayList<Degeneration> degList = globalElement.getDegenerations();
       Degeneration deg = degList.get(0);
       degList.clear();
-      // The list will contain only one degeneration - to be cloned later in the "init()" method of
+      // The list will contain only one degeneration - to be cloned later in the
+      // "init()" method of
       // GfemElement class.
       degList.add(deg);
 
@@ -803,8 +819,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Sets the value "2" in the key "STEP_GL" for the elements of the third stage of Global-Local
-   * analysis.
+   * Sets the value "2" in the key "STEP_GL" for the elements of the third stage
+   * of Global-Local analysis.
    * 
    * @author Gabriela Fonseca
    *
@@ -849,14 +865,16 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Returns a vector containing the displacements of the local element evaluated at the point of
-   * interest using not nested integration.
+   * Returns a vector containing the displacements of the local element
+   * evaluated at the point of interest using not nested integration.
    * 
    * @author Phillipe Alves - modified by Larissa Novelli
    * 
-   * @param coords Coordinates of the point where the displacements will be evaluated.
+   * @param coords Coordinates of the point where the displacements will be
+   *          evaluated.
    * 
-   * @param localElement The local element from with the displacementes are taken.
+   * @param localElement The local element from with the displacementes are
+   *          taken.
    * 
    * @return displacement A displacement vector.
    */
@@ -880,7 +898,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Returns a vector containing the displacements of local model of a global node.
+   * Returns a vector containing the displacements of local model of a global
+   * node.
    * 
    * @author Larissa Novelli
    * 
@@ -899,8 +918,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Returns the physical vector of a vector. This method refer the equation: u = N*d + N*L*b, where
-   * L is the local displacement.
+   * Returns the physical vector of a vector. This method refer the equation: u
+   * = N*d + N*L*b, where L is the local displacement.
    * 
    * @author Larissa Novelli
    * 
@@ -955,7 +974,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENT" and "GLOBAL_ELEMENT" fields in the GlobalLocalDegeneration.
+   * Fills the "LOCAL_ELEMENT" and "GLOBAL_ELEMENT" fields in the
+   * GlobalLocalDegeneration.
    * 
    * 
    * @author Larissa Novelli
@@ -988,8 +1008,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * This method removes the cloned degenerations when have a extra "init()" in the elements to set
-   * global and local elements in the degenerations. Method to GlobalLocalDegeneration and
+   * This method removes the cloned degenerations when have a extra "init()" in
+   * the elements to set global and local elements in the degenerations. Method
+   * to GlobalLocalDegeneration and
    * GlobalLocalPhysicallyNonlinearSimulationManager.
    * 
    * @author Larissa Novelli

@@ -62,7 +62,8 @@ public class EnrichedShape extends Shape implements Serializable {
   /**
    * Returns the GFEM shape function (classic GFEM and GFEMgl).
    * 
-   * @param g natural coordinate --> gauss point where will be calculated discrete values
+   * @param g natural coordinate --> gauss point where will be calculated
+   *          discrete values
    * @param e element
    * @return GFEM shape function
    **/
@@ -90,7 +91,8 @@ public class EnrichedShape extends Shape implements Serializable {
       double[] natCoordInGlobalElement = e
           .getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
 
-      originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN); // aqui é
+      originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN); // aqui
+                                                                                           // é
                                                                                            // do
                                                                                            // filho
                                                                                            // (T3)
@@ -108,7 +110,9 @@ public class EnrichedShape extends Shape implements Serializable {
     // looping nodes and storing multipliers --> multipliers will multiply
     // the PU
     int numberOfNodes = incidence.size();
-    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop number of nodes -->
+    for (int contNode = 0; contNode < numberOfNodes; contNode++) { // loop
+                                                                   // number of
+                                                                   // nodes -->
                                                                    // contNode=currentNode
 
       // 1 - Storing the partition of unity from the current node
@@ -140,8 +144,10 @@ public class EnrichedShape extends Shape implements Serializable {
       //
 
       // 4 - Looping in different types of enrichment
-      for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) { // loop in
-                                                                                     // types of
+      for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) { // loop
+                                                                                     // in
+                                                                                     // types
+                                                                                     // of
                                                                                      // enrichment
 
         // 4.1 - Get partial multipliers associated with current
@@ -179,10 +185,10 @@ public class EnrichedShape extends Shape implements Serializable {
               incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
           ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-          
-          //Adapted for Global-Local - GMF
-          ((StableEnrichmentType) enrichmentArray.get(contEnrich)).getEnrich().setOriginalShape(elementSon.getShape().getOriginalShape());
-              
+
+          // GMF
+          ((StableEnrichmentType) enrichmentArray.get(contEnrich)).getEnrich()
+              .setOriginalShape(elementSon.getShape().getOriginalShape());
           nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
               incidence.get(contNode), elementSon);
         } else {
@@ -197,7 +203,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
           // - GMF if (localEnricher.equalsIgnoreCase("0")) {
           (enrichmentArray.get(contEnrich)).setOriginalShape(elementSon.getShape().getOriginalShape());
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, 
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
               incidence.get(contNode), elementSon);
           // -GMF
 
@@ -209,7 +215,9 @@ public class EnrichedShape extends Shape implements Serializable {
           // for (int i = 0; i < twinElements.size(); i++) {
           // // Looking for the element that will be the local
           // // enricher
-          // if (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME"))) {
+          // if
+          // (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME")))
+          // {
           // Element elementEnricher = twinElements.get(i);
           // (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
           // nodalParcialMultipliers =
@@ -329,13 +337,14 @@ public class EnrichedShape extends Shape implements Serializable {
   }
 
   /**
-   * Returns the IMatrix containing the values of shape function derived and evalueted in provided
-   * points (considering enrichment).
+   * Returns the IMatrix containing the values of shape function derived and
+   * evalueted in provided points (considering enrichment).
    * 
    * @param e Element.
-   * @param g The array containing the natural coordinates in which the shape function will be
-   *        evaluated. The IMatrix containing the values of shape function derived in and evaluated
-   *        in provided points (considering enrichment).
+   * @param g The array containing the natural coordinates in which the shape
+   *          function will be evaluated. The IMatrix containing the values of
+   *          shape function derived in and evaluated in provided points
+   *          (considering enrichment).
    * @return IMatrix.
    */
   @SuppressWarnings("unchecked")
@@ -588,7 +597,8 @@ public class EnrichedShape extends Shape implements Serializable {
         }
 
         else {
-          // multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
+          // multipliers =
+          // enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
           // incidence.get(contNode),
           // elementSon);
           // xDevMultipliers =
@@ -605,31 +615,37 @@ public class EnrichedShape extends Shape implements Serializable {
 
           // -GMF if (localEnricher.equalsIgnoreCase("0")) {
           (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,  incidence.get(contNode),
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
               elementSon);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, 
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
               incidence.get(contNode), elementSon);
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, 
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
               incidence.get(contNode), elementSon);
 
           // -GMF
           // } else {
-          // // Getting twins from element son (if there are not twins the twin is the own element)
+          // // Getting twins from element son (if there are not twins the twin
+          // is the own element)
           // ArrayList<Element> twinElements = (ArrayList<Element>)
           // elementSon.getElementValues("LOCAL_TWINS");
           // for (int i = 0; i < twinElements.size(); i++) {
           // // Looking for the element that will be the local enricher
-          // if (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME"))) {
+          // if
+          // (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME")))
+          // {
           // Element elementEnricher = twinElements.get(i);
           // (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-          // multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
+          // multipliers =
+          // enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
           // incidence.get(contNode),
           // elementEnricher);
           // xDevMultipliers =
-          // enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g,
+          // enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
+          // g,
           // incidence.get(contNode), elementSon);
           // yDevMultipliers =
-          // enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g,
+          // enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
+          // g,
           // incidence.get(contNode), elementSon);
           // }
           // }
@@ -737,7 +753,8 @@ public class EnrichedShape extends Shape implements Serializable {
           double b = nodalTotalXDevMultipliers.get(0).get(countMultiplier); // u,x
           double c = puGlobalDerivedShapeFunction.getElement(0, contNode); // Nu,x
           double d = nodalTotalMultipliers.get(0).get(countMultiplier); // u
-          // double nextXDevShapeValue = (originalShapeFunction.getElement(contNode) *
+          // double nextXDevShapeValue =
+          // (originalShapeFunction.getElement(contNode) *
           // nodalTotalXDevMultipliers.get(0).get(countMultiplier)) +
           // (puGlobalDerivedShapeFunction.getElement(0,
           // contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
@@ -864,21 +881,22 @@ public class EnrichedShape extends Shape implements Serializable {
   }
 
   /**
-   * Returns the IMatrix containing the values of shape function derived and evalueted in provided
-   * points.
+   * Returns the IMatrix containing the values of shape function derived and
+   * evalueted in provided points.
    * 
-   * @param g The array containing the natural coordinates in which the shape function will be
-   *        evaluated.
+   * @param g The array containing the natural coordinates in which the shape
+   *          function will be evaluated.
    * @param cN The matrix containing nodal coordinates in cartesian system.
-   * @return The IMatrix containing the values of shape function derived in and evaluated in
-   *         provided points.
+   * @return The IMatrix containing the values of shape function derived in and
+   *         evaluated in provided points.
    */
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
     return this.originalShape.getDerivedShapeFunction(g, cN);
   }
 
   /**
-   * Return the IMatrix containing nodal coordinates of this shape in natural system.
+   * Return the IMatrix containing nodal coordinates of this shape in natural
+   * system.
    * 
    * @return The IMatrix with nodal coordinates of this shape in natural system.
    */
@@ -896,8 +914,9 @@ public class EnrichedShape extends Shape implements Serializable {
   }
 
   /**
-   * Returns the number of points in one direction to exact integration of PU shape function times
-   * itself (element with same iO in all coodinates is necessary).
+   * Returns the number of points in one direction to exact integration of PU
+   * shape function times itself (element with same iO in all coodinates is
+   * necessary).
    * 
    * @param element The current element.
    * @return The number of points to exact integration
@@ -908,8 +927,8 @@ public class EnrichedShape extends Shape implements Serializable {
   }
 
   /**
-   * Returns the number of points in one direction to exact integration of PU shape function times
-   * itself.
+   * Returns the number of points in one direction to exact integration of PU
+   * shape function times itself.
    * 
    * @return The number of points to exact integration
    */
@@ -918,8 +937,8 @@ public class EnrichedShape extends Shape implements Serializable {
   }
 
   /**
-   * Returns the integration order to exact integration of the derived of PU shape function times
-   * itself.
+   * Returns the integration order to exact integration of the derived of PU
+   * shape function times itself.
    * 
    * @return An array of 3 positions with the integration orders.
    */
