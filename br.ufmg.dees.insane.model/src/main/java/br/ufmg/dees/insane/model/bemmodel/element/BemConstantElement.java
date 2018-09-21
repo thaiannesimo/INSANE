@@ -114,10 +114,10 @@ public class BemConstantElement extends BemElement {
       
        //inserted line - Tiago
       nodeCoords[0] = this.getIncidence().get(0).getNode().getCoords()[0] + 
-          ((this.getIncidence().get(1).getNode().getCoords()[0] - this.getIncidence().get(0).getNode().getCoords()[0]) * 0.9);
+          ((this.getIncidence().get(1).getNode().getCoords()[0] - this.getIncidence().get(0).getNode().getCoords()[0]) * 0.25);
       
       nodeCoords[1] = this.getIncidence().get(0).getNode().getCoords()[1] + 
-          ((this.getIncidence().get(3).getNode().getCoords()[1] - this.getIncidence().get(0).getNode().getCoords()[1]) * 0.5);
+          ((this.getIncidence().get(3).getNode().getCoords()[1] - this.getIncidence().get(0).getNode().getCoords()[1]) * 0.45);
       // inserted line - Tiago
       
       node.setPoint(new IPoint3d(nodeCoords));

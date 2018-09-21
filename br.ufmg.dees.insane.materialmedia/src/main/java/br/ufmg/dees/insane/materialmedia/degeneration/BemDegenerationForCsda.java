@@ -765,8 +765,8 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     //normal.setElement(0, n1);
     //normal.setElement(1, n2);
     
-    normal.setElement(0, +1.000);
-    normal.setElement(1, 0.0);
+    normal.setElement(0, 0.8742);
+    normal.setElement(1, 0.4856);
     //-----------------------------------------------------------------------------------
     normal.scale(1.0 / normal.norm());
 
