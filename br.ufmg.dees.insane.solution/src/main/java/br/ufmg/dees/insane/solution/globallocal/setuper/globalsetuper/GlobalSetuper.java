@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper;
 
+import br.ufmg.dees.insane.solution.globallocal.setuper.Setuper;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 
 /**

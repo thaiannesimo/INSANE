@@ -60,7 +60,7 @@ public class GFemModel extends FemModel {
 
   /** This FemModel's discontinuity by GFEM list. */
   private final ArrayList<DiscontinuityByGfem> discontinuities = new ArrayList<DiscontinuityByGfem>();
-  private  ArrayList<NewLefmCrackGrowthByGfem> discontinuitiesNewLefmCrack = new ArrayList<NewLefmCrackGrowthByGfem>();
+  private ArrayList<NewLefmCrackGrowthByGfem> discontinuitiesNewLefmCrack = new ArrayList<NewLefmCrackGrowthByGfem>();
 
   /** DiscontinuityType. */
   private String discontinuityType;
@@ -77,8 +77,7 @@ public class GFemModel extends FemModel {
    * nucleated.
    */
   private boolean onlyOneCrack = false;
-  
-  
+
   private boolean enrichingNodes;
 
   /**
@@ -405,11 +404,24 @@ public class GFemModel extends FemModel {
   }
 
   /**
-   * Method responsible for evaluating the cracks propagation for LEFMcrackGrowthByGfem
+   * Method responsible for evaluating the cracks propagation for NewLefmCrackGrowthByGfem.
+   * 
+   * @author Gabriela Fonseca
    */
   private void evaluateCracksPropagationNewLefm() throws Exception {
     for (int i = 0; i < discontinuitiesNewLefmCrack.size(); i++) {
-      discontinuitiesNewLefmCrack.get(i).update();
+
+      NewLefmCrackGrowthByGfem crack = discontinuitiesNewLefmCrack.get(i);
+
+      if (!crack.isDoubleCrackTipAnalysis()) {
+        if (i == discontinuitiesNewLefmCrack.size() - 1) {
+          crack.update();
+        }
+      } else if (crack.isDoubleCrackTipAnalysis()) {
+        if (i == discontinuitiesNewLefmCrack.size() - 1 || i == discontinuitiesNewLefmCrack.size() - 2) {
+          crack.update();
+        }
+      }
     }
   }
 
@@ -452,6 +464,10 @@ public class GFemModel extends FemModel {
 
   public void setEnrichingNodes(boolean enrichingNodes) {
     this.enrichingNodes = enrichingNodes;
+  }
+
+  public void setDiscontinuitiesNewLefmCrack(ArrayList<NewLefmCrackGrowthByGfem> discontinuitiesNewLefmCrack) {
+    this.discontinuitiesNewLefmCrack = discontinuitiesNewLefmCrack;
   }
 
 }

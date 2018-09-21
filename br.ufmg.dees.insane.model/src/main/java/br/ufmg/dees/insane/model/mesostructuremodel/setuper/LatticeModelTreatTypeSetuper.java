@@ -56,7 +56,7 @@ import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.Set;
 
-public class LatticeModelTreatTypeSetuper implements Setuper {
+public class LatticeModelTreatTypeSetuper implements HeterogeneitySetuper {
 
   private double elementSize;
   private ArrayList<Vertex> particleVerticesList = new ArrayList<Vertex>();

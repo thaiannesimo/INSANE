@@ -73,9 +73,8 @@ public class NewStressIntensityFactors {
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
-   * @throws Exception exception.
    */
-  public ArrayList<Double> getInteractionIntegral() throws Exception {
+  public ArrayList<Double> getInteractionIntegral()  {
 
     double[] interactionIntegralAux = { 0, 0 };
 
@@ -218,7 +217,8 @@ public class NewStressIntensityFactors {
     double dtdx = -sinT / r;
     double dtdy = cosT / r;
 
-    double e = this.getElasticModule();
+    // double e = this.getElasticModule();
+    double e = this.getModel().getMaterialsList().get(0).getMaterialValues(Material.ELASTICITY);
 
     // The Kolosov coefficient
     double k = 0;
@@ -320,7 +320,8 @@ public class NewStressIntensityFactors {
     double dtdx = -sinT / r;
     double dtdy = cosT / r;
 
-    double e = this.getElasticModule();
+    // double e = this.getElasticModule();
+    double e = this.getModel().getMaterialsList().get(0).getMaterialValues(Material.ELASTICITY);
 
     // the Kolosov coefficient
     double k = 0;
@@ -789,13 +790,20 @@ public class NewStressIntensityFactors {
    *
    * @return IVector
    * 
-   * @throws Exception exception.
    */
-  public IVector getStressState1(Element element, Degeneration deg) throws Exception {
+  public IVector getStressState1(Element element, Degeneration deg)  {
 
     double[] naturalCoords = deg.getRepresentation().getNaturalcoords().toDouble();
 
-    IVector sigma = element.getPointDualInternalVariables(naturalCoords);
+    IVector sigma = null;;
+    
+    try {
+      sigma = element.getPointDualInternalVariables(naturalCoords);
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+    
     IVector sigmaCrackTipSystem = new IVector(3);
     double cos2T = Math.cos(2 * thetaCrack);
     double sin2T = Math.sin(2 * thetaCrack);

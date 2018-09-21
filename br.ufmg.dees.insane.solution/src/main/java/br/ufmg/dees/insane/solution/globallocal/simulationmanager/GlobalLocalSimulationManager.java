@@ -14,7 +14,6 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
-import br.ufmg.dees.insane.solution.StaticEquilibriumPathGlobalLocal;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.SteadyStateSecant;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuper;
@@ -60,7 +59,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    * Integer that identifies the type of boundary conditions to be transferred to the adaptive local
    * problem: 3 = Dirichlet, 5 = Cauchy, 0 = none.
    */
-  protected int boundaryInformationNumber;
+  protected int boundaryInformationNumber = 3;
 
   /** AnalysisModel of the local adaptive model . */
   protected AnalysisModel localAnalysisModel;
@@ -87,10 +86,10 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected ArrayList<EnrichmentType> localEnrichmentsList;
 
   /** Kappa parameter for transfer of boundary conditions from the global model. */
-  protected double kappaParameter;
+  protected double kappaParameter = 1E4;
 
   /** Penalty parameter for transfer of boundary conditions from the global model. */
-  protected double penaltyParameter;
+  protected double penaltyParameter = 3E10;
 
   /** SolverType for the local model. */
   protected int localSolverType;
@@ -142,6 +141,10 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   /** The type of mesh refinement of the local model - Transfinite Mapping or Point Based Mesh. */
   protected String meshRefinementType;
+  
+  protected boolean stableGlobalLocalEnrichment;
+  
+  protected boolean irregularMesh;
 
   // END GMF - Crack Propagation
 
@@ -704,6 +707,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setEvaluationModel(String evaluationModel) {
     this.evaluationModel = evaluationModel;
+  }
+
+  public boolean isStableGlobalLocalEnrichment() {
+    return stableGlobalLocalEnrichment;
+  }
+
+  public void setStableGlobalLocalEnrichment(boolean stableGlobalLocalEnrichment) {
+    this.stableGlobalLocalEnrichment = stableGlobalLocalEnrichment;
+  }
+
+  public boolean isIrregularMesh() {
+    return irregularMesh;
+  }
+
+  public void setIrregularMesh(boolean irregularMesh) {
+    this.irregularMesh = irregularMesh;
   }
 
 } // end class

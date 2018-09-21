@@ -14,6 +14,8 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -27,7 +29,7 @@ import java.util.ListIterator;
 
 /**
  * A class representing a crack propagation procedure by GFEM. It is written according to
- * DiscontinuityByGFEM class and works only for two-dimensional models (Plane Stress and Plane
+ * NewLefmCrackGrowthByGfem class and works only for two-dimensional models (Plane Stress and Plane
  * Strain).
  * 
  * <p>The propagation status is defined according to Linear Elastic Fracture Mechanics concepts
@@ -66,6 +68,8 @@ public class NewLefmCrackGrowthByGfem {
   private CrackEnrichmentMode1 enrichmentCrack1FirstPoint = new CrackEnrichmentMode1();
   private CrackEnrichmentMode2 enrichmentCrack2FirstPoint = new CrackEnrichmentMode2();
 
+  private ArrayList<Node> enrichedNodesByHeaviside;
+
   /** The Model. */
   private Model model;
 
@@ -77,22 +81,6 @@ public class NewLefmCrackGrowthByGfem {
   /** List of elements that interact with this discontinuity. */
   private ArrayList<Element> elemDiscontinuity = new ArrayList<Element>();
 
-  /**
-   * List of nodes to represent this discontinuity by enriching them with Heaviside enrichment
-   * function(Discontinuous enrichment).
-   */
-  private ArrayList<Node> enrichedNodesByHeaviside = new ArrayList<Node>();
-
-  /**
-   * List of nodes to be enriched with crack enrichment functions - first point.
-   */
-  private ArrayList<Node> enrichedNodesByCrackEnrFirstPoint = new ArrayList<Node>();
-
-  /**
-   * List of nodes to be enriched with crack enrichment functions - last point.
-   */
-  private ArrayList<Node> enrichedNodesByCrackEnrLastPoint = new ArrayList<Node>();
-
   /* The keys */
   /** The first point of discontinuity in the element. */
   public static final String ELM_FIRST_POINT = "ELM_FIRST_POINT";
@@ -100,28 +88,9 @@ public class NewLefmCrackGrowthByGfem {
   /** The second point of discontinuity in the element. */
   public static final String ELM_SECOND_POINT = "ELM_SECOND_POINT";
 
-  /** The first internal point of discontinuity in the element. */
-  public static final String ELM_FIRST_POINT_INTERNAL = "ELM_FIRST_POINT_INTERNAL_";
-
-  /** The second internal point of discontinuity in the element. */
-  public static final String ELM_SECOND_POINT_INTERNAL = "ELM_SECOND_POINT_INTERNAL_";
-
-  /** Some useful booleans. */
-  private boolean isFirstElemOnOuterBoundary = false;
-  ElementLine FirstElemOnOuterBoundEdges;
-  private boolean firstPointPropagateStatus = false;
-  private boolean isLastElemOnOuterBoundary = false;
-  ElementLine LastElemOnOuterBoundEdges;
-  private boolean lastPointPropagateStatus = false;
-
   /** Required parameters for CrackEnrichment classes. */
   private double firstTheta0;
   private double lastTheta0;
-
-  /** Arrays containing all first points/ last points. */
-  private ArrayList<IPoint3d> allFirstPoints = new ArrayList<IPoint3d>();
-  private ArrayList<IPoint3d> allLastPoints = new ArrayList<IPoint3d>();
-  private ArrayList<IPoint3d> allPoints = new ArrayList<IPoint3d>();
 
   /**
    * Defines the fracture mode(s): 1 = mode I; 2 = mode II; 3 = mode III; 4 = modes I & II; 5 =
@@ -152,6 +121,43 @@ public class NewLefmCrackGrowthByGfem {
    */
   private boolean isAdaptiveLocalModel = false;
 
+  /** true is this is the last crack segment added to the local model. */
+  private boolean isLastCrack = false;
+
+  /** The next point after propagation of the last point of this crack. */
+  private IPoint3d nextLastPoint;
+
+  /** The next angle after propagation of the last point of this crack. */
+  private double nextLastTheta;
+
+  /** The next point after propagation of the first point of this crack. */
+  private IPoint3d nextFirstPoint;
+
+  /** The next angle after propagation of the first point of this crack. */
+  private double nextFirstTheta;
+
+  /** True if this crack corresponds to the initial notch of the analysis. */
+  private boolean isInitialNotch;
+
+  /** True if the propagation starts with a double crack tip. */
+  private boolean doubleCrackTipAnalysis = false;
+
+  /** The discontinuous enrichment. */
+  private StableEnrichmentType stableEnrichmentDiscontinuous;
+
+  /** The crack enrichments for last crack tip point. */
+  private StableEnrichmentType stableEnrichmentCrack1LastPoint;
+  private StableEnrichmentType stableEnrichmentCrack2LastPoint;
+
+  /** The crack enrichments for first crack tip point. */
+  private StableEnrichmentType stableEnrichmentCrack1FirstPoint;
+  private StableEnrichmentType stableEnrichmentCrack2FirstPoint;
+
+  private boolean stableEnrichmentStrategy = false;
+
+  ArrayList<Double> sifsFirstCrackTip = new ArrayList<Double>();
+
+  ArrayList<Double> sifsSecondCrackTip = new ArrayList<Double>();
   // ## END ATTRIBUTES #
 
   /**
@@ -198,6 +204,11 @@ public class NewLefmCrackGrowthByGfem {
 
     this.enrichmentDiscontinuous.setLabel(label + "-discEnr");
     this.enrichmentDiscontinuous.setDiscontinuity(this);
+    this.enrichmentDiscontinuous.setModel(this.model);
+
+    // --
+    this.stableEnrichmentDiscontinuous = new StableEnrichmentType(this.enrichmentDiscontinuous);
+    // --
 
     if (this.SingleOrDoubleCrackTip == 1) {
 
@@ -208,6 +219,11 @@ public class NewLefmCrackGrowthByGfem {
       this.enrichmentCrack2LastPoint.setLabel(label + "-crackEnrModeIILastP");
       this.enrichmentCrack2LastPoint.setDiscontinuity(this, this.lastPoint, -1.0, 0.5, this.lastTheta0);
 
+      // --
+      this.stableEnrichmentCrack1LastPoint = new StableEnrichmentType(this.enrichmentCrack1LastPoint);
+      this.stableEnrichmentCrack2LastPoint = new StableEnrichmentType(this.enrichmentCrack2LastPoint);
+      // --
+
     } else if (this.SingleOrDoubleCrackTip == 2) {
 
       // For the first point:
@@ -217,6 +233,11 @@ public class NewLefmCrackGrowthByGfem {
       this.enrichmentCrack2FirstPoint.setLabel(label + "-crackEnrModeIIFirstP");
       this.enrichmentCrack2FirstPoint.setDiscontinuity(this, this.firstPoint, -1.0, 0.5, this.firstTheta0);
 
+      // --
+      this.stableEnrichmentCrack1FirstPoint = new StableEnrichmentType(this.enrichmentCrack1FirstPoint);
+      this.stableEnrichmentCrack2FirstPoint = new StableEnrichmentType(this.enrichmentCrack2FirstPoint);
+      // --
+
       // For the last point:
       this.enrichmentCrack1LastPoint.setLabel(label + "-crackEnrModeILastP");
       this.enrichmentCrack1LastPoint.setDiscontinuity(this, this.lastPoint, 0.3333333, 0.5, this.lastTheta0);
@@ -224,11 +245,16 @@ public class NewLefmCrackGrowthByGfem {
       this.enrichmentCrack2LastPoint.setLabel(label + "-crackEnrModeIILastP");
       this.enrichmentCrack2LastPoint.setDiscontinuity(this, this.lastPoint, -1.0, 0.5, this.lastTheta0);
 
+      // --
+      this.stableEnrichmentCrack1LastPoint = new StableEnrichmentType(this.enrichmentCrack1LastPoint);
+      this.stableEnrichmentCrack2LastPoint = new StableEnrichmentType(this.enrichmentCrack2LastPoint);
+      // --
+
     }
 
     // Triggers the initial notch construction:
 
-    this.buildNotch();
+    // this.buildNotch();
   }
 
   // ## BEGIN CLASS METHODS #
@@ -239,12 +265,12 @@ public class NewLefmCrackGrowthByGfem {
    * 
    * <p>If the crack tip falls inside an element, all the nodes of this element are enriched with
    * Crack Enrichment functions only. This is the only difference between this method and the one
-   * form "DiscontinuityByGfem" class.
+   * form "NewLefmCrackGrowthByGfem" class.
    * 
    * @author Leandro Lopes - modified by Gabriela Fonseca
    */
 
-  private void buildNotch() {
+  public void buildNotch() {
 
     boolean onlyOneElement = false;
     IPoint3d pIni;
@@ -356,11 +382,11 @@ public class NewLefmCrackGrowthByGfem {
     // Sets the first and the second point of interaction of this discontinuity
     // with each intercepted elements.
     if (onlyOneElement) {
-      elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT, firstPoint);
-      elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT, lastPoint);
+      elemDiscontinuity.get(0).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT, firstPoint);
+      elemDiscontinuity.get(0).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT, lastPoint);
     } else {
       // The first element.
-      elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT, firstPoint);
+      elemDiscontinuity.get(0).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT, firstPoint);
       for (int i = 0; i < elemDiscontinuity.get(0).getVertices().size(); i++) {
         pIni = elemDiscontinuity.get(0).getVertices().get(i);
         if ((i + 1) != elemDiscontinuity.get(0).getVertices().size()) {
@@ -369,7 +395,7 @@ public class NewLefmCrackGrowthByGfem {
           pFin = elemDiscontinuity.get(0).getVertices().get(0);
         }
         if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
-          elemDiscontinuity.get(0).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
+          elemDiscontinuity.get(0).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
               ComputationalGeometry.intersection(firstPoint, lastPoint, pIni, pFin));
           break;
         }
@@ -384,12 +410,12 @@ public class NewLefmCrackGrowthByGfem {
           pFin = elemDiscontinuity.get(1).getVertices().get(0);
         }
         if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
-          elemDiscontinuity.get(1).setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT,
+          elemDiscontinuity.get(1).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
               ComputationalGeometry.intersection(firstPoint, lastPoint, pIni, pFin));
           break;
         }
       }
-      elemDiscontinuity.get(1).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT, lastPoint);
+      elemDiscontinuity.get(1).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT, lastPoint);
 
       // The other elements.
       ArrayList<IPoint3d> intersection = new ArrayList<IPoint3d>(2);
@@ -406,14 +432,14 @@ public class NewLefmCrackGrowthByGfem {
             intersection.add(ComputationalGeometry.intersection(firstPoint, lastPoint, pIni, pFin));
             if (intersection.size() == 2) {
               if (firstPoint.distance(intersection.get(0)) < firstPoint.distance(intersection.get(1))) {
-                elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT,
+                elemDiscontinuity.get(i).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
                     intersection.get(0));
-                elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
+                elemDiscontinuity.get(i).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
                     intersection.get(1));
               } else {
-                elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT,
+                elemDiscontinuity.get(i).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
                     intersection.get(1));
-                elemDiscontinuity.get(i).setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
+                elemDiscontinuity.get(i).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
                     intersection.get(0));
               }
               break;
@@ -427,8 +453,10 @@ public class NewLefmCrackGrowthByGfem {
     // with each element.
     System.out.println("\nElements that contain the discontinuity " + label + ": \n");
     for (int i = 0; i < elemDiscontinuity.size(); i++) {
-      pIni = (IPoint3d) elemDiscontinuity.get(i).getElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
-      pFin = (IPoint3d) elemDiscontinuity.get(i).getElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+      pIni = (IPoint3d) elemDiscontinuity.get(i)
+          .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+      pFin = (IPoint3d) elemDiscontinuity.get(i)
+          .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
       System.out.println(elemDiscontinuity.get(i).getLabel() + ": FirstPoint: " + pIni.getX() + " " + pIni.getY() + " "
           + pIni.getZ() + " SecondPoint: " + pFin.getX() + " " + pFin.getY() + " " + pFin.getZ());
     }
@@ -749,8 +777,6 @@ public class NewLefmCrackGrowthByGfem {
       }
     }
 
-    this.enrichedNodesByHeaviside = nodesToBeEnrichedWithHeaviside;
-
     // Sets the nodes to be enriched with Crack Enrichment functions (if the
     // crack tip is inside one
     // element):
@@ -759,7 +785,7 @@ public class NewLefmCrackGrowthByGfem {
     ArrayList<Node> nodesToBeEnrichedWithCrackEnrichmentFirstPoint = new ArrayList<Node>();
 
     // Last crack tip point
-    if (isLastPointInsideElem) {
+    if (isLastPointInsideElem && isLastCrack) {
       for (int i = 0; i < lastElement.getIncidence().size(); i++) {
         if (!nodesToBeEnrichedWithCrackEnrichmentLastPoint.contains(lastElement.getIncidence().get(i).getNode())) {
           nodesToBeEnrichedWithCrackEnrichmentLastPoint.add(lastElement.getIncidence().get(i).getNode());
@@ -773,12 +799,10 @@ public class NewLefmCrackGrowthByGfem {
         }
 
       }
-      this.enrichedNodesByHeaviside = nodesToBeEnrichedWithHeaviside;
-      this.enrichedNodesByCrackEnrLastPoint = nodesToBeEnrichedWithCrackEnrichmentLastPoint;
     }
 
     // First crack tip point
-    if (isFirstPointInsideElem && this.SingleOrDoubleCrackTip == 2) {
+    if (isFirstPointInsideElem && this.SingleOrDoubleCrackTip == 2 && isInitialNotch) {
       for (int i = 0; i < firstElement.getIncidence().size(); i++) {
         if (!nodesToBeEnrichedWithCrackEnrichmentFirstPoint.contains(firstElement.getIncidence().get(i).getNode())) {
           nodesToBeEnrichedWithCrackEnrichmentFirstPoint.add(firstElement.getIncidence().get(i).getNode());
@@ -790,18 +814,16 @@ public class NewLefmCrackGrowthByGfem {
         if (nodesToBeEnrichedWithHeaviside.contains(node)) {
           nodesToBeEnrichedWithHeaviside.remove(node);
         }
-
       }
-      this.enrichedNodesByHeaviside = nodesToBeEnrichedWithHeaviside;
-      this.enrichedNodesByCrackEnrFirstPoint = nodesToBeEnrichedWithCrackEnrichmentFirstPoint;
+
     }
 
     for (Element element : this.elemDiscontinuity) {
       if (element.getIncidence().size() == 4) {
-        int[] integrationOrder = { 10, 10, 0 };
+        int[] integrationOrder = { 8, 8, 0 };
         ((ParametricElement) element).setIntegrationOrder(integrationOrder);
       } else if (element.getIncidence().size() == 3) {
-        int[] integrationOrder = { 9, 0, 0 };
+        int[] integrationOrder = { 7, 0, 0 };
         ((ParametricElement) element).setIntegrationOrder(integrationOrder);
       }
 
@@ -811,6 +833,13 @@ public class NewLefmCrackGrowthByGfem {
     this.enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedWithCrackEnrichmentFirstPoint,
         nodesToBeEnrichedWithCrackEnrichmentLastPoint);
 
+    for (Element element : this.elemDiscontinuity) {
+      ((GFemElement) element).getListOfCracks().add(this);
+
+    }
+
+    this.enrichedNodesByHeaviside = nodesToBeEnrichedWithHeaviside;
+
   }
 
   /**
@@ -818,983 +847,52 @@ public class NewLefmCrackGrowthByGfem {
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
-   * @throws Exception exception.
    */
-  public void update() throws Exception {
+  public void update() {
 
-    ArrayList<ElementLine> currentElementEdges;
-    IPoint3d pIni;
-    IPoint3d pFin;
-    ElementLine edgeDiscontinuityTip;
-    Element currentFirstPointElem;
-    Element currentLastPointElem;
-    boolean propagation;
-    boolean propagationFirstPoint = false;
-    boolean propagationLastPoint = false;
-    IPoint3d intersection;
-    IPoint3d firstElementPoint;
-    IPoint3d secondElementPoint;
-    boolean firstPointInsideElem = false;
-    boolean lastPointInsideElem = false;
+    // if (isLastCrack) {
 
-    boolean crackTipsOnOuterBoundEdge = false;
-    if (this.SingleOrDoubleCrackTip > 1) {
-      if (this.lastPointPropagateStatus && this.firstPointPropagateStatus) {
-        crackTipsOnOuterBoundEdge = true;
+    // UPDATE FIRST POINT
+
+    if (this.SingleOrDoubleCrackTip == 2) {
+
+      // Check if the first point can propagate:
+      ArrayList<Double> firstPointCrackData = new ArrayList<Double>();
+      try {
+        firstPointCrackData = this.getCrackPropagationStatus(firstPoint, this.firstTheta0, 1);
+      } catch (Exception e) {
+        e.printStackTrace();
       }
-    } else {
-      if (this.lastPointPropagateStatus) {
-        crackTipsOnOuterBoundEdge = true;
+
+      // If the propagation occurs, propagate the first point by the crackIncrement value:
+      if (firstPointCrackData.get(0) == 1) {
+
+        this.nextFirstPoint = new IPoint3d(
+            firstPoint.getX() + this.crackIncrement * Math.cos(firstPointCrackData.get(1)),
+            firstPoint.getY() + this.crackIncrement * Math.sin(firstPointCrackData.get(1)), 0);
+
+        System.out.println("New firstPoint: (" + this.nextFirstPoint.getX() + ", " + this.nextFirstPoint.getY() + ")");
+
       }
     }
 
-    propagation = true;
-    while (propagation && !crackTipsOnOuterBoundEdge) {
-      // Looking for currentFirstPointElem
-      currentFirstPointElem = null;
-      if (this.SingleOrDoubleCrackTip > 1) {
-        if (ComputationalGeometry.isPointInOrOnPolygon(firstPoint, firstElement.getVertices())) {
-          currentFirstPointElem = firstElement;
-          if (ComputationalGeometry.isPointInPolygon(firstPoint, firstElement.getVertices())) {
-            firstPointInsideElem = true;
-          }
-        } else {
-          for (int i = 0; i < elements.size(); i++) {
-            if (ComputationalGeometry.isPointInOrOnPolygon(firstPoint, elements.get(i).getVertices())) {
-              currentFirstPointElem = elements.get(i);
-              if (ComputationalGeometry.isPointInPolygon(firstPoint, currentFirstPointElem.getVertices())) {
-                firstPointInsideElem = true;
-              }
-              break;
-            }
-          }
-        }
-      }
+    // UPDATE LAST POINT
 
-      // Looking for currentLastPointElem
-      currentLastPointElem = null;
-      if (ComputationalGeometry.isPointInOrOnPolygon(lastPoint, lastElement.getVertices())) {
-        currentLastPointElem = lastElement;
-        if (ComputationalGeometry.isPointInPolygon(lastPoint, firstElement.getVertices())) {
-          lastPointInsideElem = true;
-        }
-      } else {
-        for (int i = 0; i < elements.size(); i++) {
-          if (ComputationalGeometry.isPointInOrOnPolygon(lastPoint, elements.get(i).getVertices())) {
-            currentLastPointElem = elements.get(i);
-            if (ComputationalGeometry.isPointInPolygon(lastPoint, currentLastPointElem.getVertices())) {
-              lastPointInsideElem = true;
-            }
-            break;
-          }
-        }
-      }
+    // Check if the last point can propagate:
+    ArrayList<Double> lastPointCrackData = this.getCrackPropagationStatus(lastPoint, this.getLastTheta0(), 2);
 
-      if (currentFirstPointElem == null && currentLastPointElem == null) {
-        propagation = false;
-      }
+    // If the propagation occurs, propagate the first point by the crackIncrement value:
+    if (lastPointCrackData.get(0) == 1) {
 
-      if (currentFirstPointElem != null) {
+      this.nextLastPoint = new IPoint3d(lastPoint.getX() + this.crackIncrement * Math.cos(lastPointCrackData.get(1)),
+          lastPoint.getY() + this.crackIncrement * Math.sin(lastPointCrackData.get(1)), 0);
 
-        // Update first point.
+      System.out.println("New secondPoint: (" + this.nextLastPoint.getX() + ", " + this.nextLastPoint.getY() + ")");
 
-        // Check if the first point can propagate, if so propagate by crackIncrement value
+    }
+    // }
 
-        ArrayList<Double> firstPointCrackData = this.getCrackPropagationStatus(firstPoint, this.firstTheta0, 1);
-        if (!this.firstPointPropagateStatus) {
-          if (firstPointCrackData.get(0) == 1) {
-            Element lastCurrentFirstPointElem = null;
-            propagationFirstPoint = true;
-            currentElementEdges = currentFirstPointElem.getShape().getLines(currentFirstPointElem.getIncidence());
-            // calculating new first point by having theta and delta
-            firstElementPoint = new IPoint3d(
-                firstPoint.getX() + this.crackIncrement * Math.cos(firstPointCrackData.get(1)),
-                firstPoint.getY() + this.crackIncrement * Math.sin(firstPointCrackData.get(1)), 0);
-            secondElementPoint = (IPoint3d) currentFirstPointElem
-                .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
-
-            System.out.println("New firstPoint: (" + firstElementPoint.getX() + ", " + firstElementPoint.getY() + ")");
-
-            // If current element is FirstElemOnOuterBoundary, so we have to stop the crack first
-            // point near to outer boundary of the problem
-            if (this.isFirstElemOnOuterBoundary) {
-              double distance = ComputationalGeometry.PointToLineDistance(
-                  this.FirstElemOnOuterBoundEdges.getNodes().get(0),
-                  this.FirstElemOnOuterBoundEdges.getNodes().get(this.FirstElemOnOuterBoundEdges.getNodes().size() - 1),
-                  firstElementPoint);
-              if (distance <= this.crackIncrement) {
-                propagationFirstPoint = false;
-                this.firstPointPropagateStatus = true;
-                if (distance <= (this.crackIncrement / 5)) {
-                  firstElementPoint = new IPoint3d(
-                      firstPoint.getX() + 0.8 * this.crackIncrement * Math.cos(firstPointCrackData.get(1)),
-                      firstPoint.getY() + 0.8 * this.crackIncrement * Math.sin(firstPointCrackData.get(1)), 0);
-                }
-              }
-            }
-            // end of "if current element is FirstElemOnOuterBoundary..."
-            firstPointInsideElem = false;
-            if (ComputationalGeometry.isPointInOrOnPolygon(firstElementPoint, currentFirstPointElem.getVertices())) {
-              if (ComputationalGeometry.isPointInPolygon(firstElementPoint, currentFirstPointElem.getVertices())) {
-                lastPointInsideElem = true;
-              } else {
-                currentLastPointElem.setSplit(true);
-                ((GFemElement) currentLastPointElem).setDiscontTypeLabel(label);
-              }
-
-              currentFirstPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
-                  firstElementPoint);
-              currentFirstPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL,
-                  firstPoint);
-
-              lastCurrentFirstPointElem = firstElement;
-              this.allFirstPoints.add((IPoint3d) currentFirstPointElem
-                  .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-
-              this.allPoints.add((IPoint3d) currentFirstPointElem
-                  .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-              this.allPoints.add((IPoint3d) currentFirstPointElem
-                  .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL));
-              if (!firstPointInsideElem) {
-              }
-            } else {
-              for (int i = 0; i < elements.size(); i++) {
-                if (ComputationalGeometry.isPointInOrOnPolygon(firstElementPoint, elements.get(i).getVertices())) {
-                  // if first point is inside of the element
-                  if (ComputationalGeometry.isPointInPolygon(firstElementPoint, elements.get(i).getVertices())) {
-                    firstPointInsideElem = true;
-                    //
-                    lastCurrentFirstPointElem = currentFirstPointElem;
-                    lastCurrentFirstPointElem.setSplit(true);
-                    ((GFemElement) lastCurrentFirstPointElem).setDiscontTypeLabel(label);
-                    elemDiscontinuity.add(elements.get(i));
-                    currentFirstPointElem = elements.get(i);
-                    currentFirstPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
-                        firstElementPoint);
-
-                    // finding currentFirstPointElem last point, i.e. the point
-                    // on its boundary
-                    currentElementEdges = currentFirstPointElem.getShape()
-                        .getLines(currentFirstPointElem.getIncidence());
-                    for (int j = 0; j < currentElementEdges.size(); j++) {
-                      pIni = currentElementEdges.get(j).getNodes().get(0);
-                      pFin = currentElementEdges.get(j).getNodes()
-                          .get(currentElementEdges.get(j).getNodes().size() - 1);
-                      if (ComputationalGeometry.isPointOnStraightLine(firstPoint, pIni, pFin)) {
-                        currentFirstPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
-                            firstPoint);
-                        lastCurrentFirstPointElem
-                            .setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT, firstPoint);
-                        break;
-                      } else {
-                        intersection = ComputationalGeometry.intersection(firstElementPoint, firstPoint, pIni, pFin);
-                        if (intersection != null) {
-                          currentFirstPointElem
-                              .setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT, intersection);
-                          lastCurrentFirstPointElem
-                              .setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT, intersection);
-                          break;
-                        }
-                      }
-                    } // end of "finding currentFirstPointElem last point..."
-                    this.firstElement = currentFirstPointElem;
-                    // adding first & last point to the arrays of points
-                    this.allFirstPoints.add((IPoint3d) lastCurrentFirstPointElem
-                        .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-                    this.allPoints.add((IPoint3d) lastCurrentFirstPointElem
-                        .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-
-                    this.allFirstPoints.add((IPoint3d) firstElement
-                        .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-
-                    this.allPoints.add((IPoint3d) firstElement
-                        .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-                    this.allPoints.add((IPoint3d) firstElement
-                        .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-                    // end of "adding first & last point..."
-
-                    break;
-                    // end of "if first point is inside of the element"
-                  } else {
-                    // if first point is on the boundary of the element
-                    boolean stop = false;
-                    for (int j = 0; j < elements.get(i).getVertices().size(); j++) {
-                      pIni = elements.get(i).getVertices().get(j);
-                      if ((j + 1) != elements.get(i).getVertices().size()) {
-                        pFin = elements.get(i).getVertices().get(j + 1);
-                      } else {
-                        pFin = elements.get(i).getVertices().get(0);
-                      }
-                      if (ComputationalGeometry.isPointOnStraightLine(firstPoint, pIni, pFin)) {
-                        lastCurrentFirstPointElem = currentFirstPointElem;
-                        lastCurrentFirstPointElem.setSplit(true);
-                        ((GFemElement) lastCurrentFirstPointElem).setDiscontTypeLabel(label);
-                        elemDiscontinuity.add(elements.get(i));
-                        currentFirstPointElem = elements.get(i);
-                        currentFirstPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
-                            firstElementPoint);
-                        currentFirstPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
-                            firstPoint);
-                        lastCurrentFirstPointElem
-                            .setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT, firstPoint);
-
-                        this.firstElement = currentFirstPointElem;
-                        // adding first & last point to the arrays of points
-                        this.allFirstPoints.add((IPoint3d) lastCurrentFirstPointElem
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-                        this.allPoints.add((IPoint3d) lastCurrentFirstPointElem
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-
-                        this.allFirstPoints.add((IPoint3d) firstElement
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-
-                        this.allPoints.add((IPoint3d) firstElement
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-                        this.allPoints.add((IPoint3d) firstElement
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-                        // end of "adding first & last point..."
-
-                        stop = true;
-                        break;
-
-                      } else if (ComputationalGeometry.intersects(firstElementPoint, firstPoint, pIni, pFin)) {
-                        lastCurrentFirstPointElem = currentFirstPointElem;
-                        lastCurrentFirstPointElem.setSplit(true);
-                        ((GFemElement) lastCurrentFirstPointElem).setDiscontTypeLabel(label);
-                        elemDiscontinuity.add(elements.get(i));
-                        currentFirstPointElem = elements.get(i);
-                        currentFirstPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
-                            firstElementPoint);
-
-                        // finding currentLastPointElem last point, i.e. the
-                        // point on its boundary
-                        currentElementEdges = currentFirstPointElem.getShape()
-                            .getLines(currentFirstPointElem.getIncidence());
-                        for (int l = 0; l < currentElementEdges.size(); j++) {
-                          pIni = currentElementEdges.get(l).getNodes().get(0);
-                          pFin = currentElementEdges.get(l).getNodes()
-                              .get(currentElementEdges.get(l).getNodes().size() - 1);
-                          intersection = ComputationalGeometry.intersection(firstElementPoint, firstPoint, pIni, pFin);
-                          if (intersection != null) {
-                            currentFirstPointElem.setElementValues(
-                                label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT, intersection);
-                            lastCurrentFirstPointElem
-                                .setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT, intersection);
-                            break;
-                          }
-                        } // end of "finding currentFirstPointElem first point..."
-
-                        this.firstElement = currentFirstPointElem;
-
-                        // adding first & last point to the arrays of points
-                        this.allFirstPoints.add((IPoint3d) lastCurrentFirstPointElem
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-                        this.allPoints.add((IPoint3d) lastCurrentFirstPointElem
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-
-                        this.allFirstPoints.add((IPoint3d) firstElement
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-
-                        this.allPoints.add((IPoint3d) firstElement
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-                        this.allPoints.add((IPoint3d) firstElement
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-                        // end of "adding first & last point..."
-
-                        stop = true;
-                        break;
-                      }
-                    }
-                    if (stop) {
-                      break;
-                    }
-                  } // end of "if last point is on the boundary of the element"
-                } else {
-                  ArrayList<ElementLine> currentElemEdges = elements.get(i).getShape()
-                      .getLines(elements.get(i).getIncidence());
-                  if (elemDiscontinuity.contains(elements.get(i))) {
-                    for (int j = 0; j < currentElemEdges.size(); j++) {
-                      pIni = currentElemEdges.get(j).getNodes().get(0);
-                      pFin = currentElemEdges.get(j).getNodes().get(currentElemEdges.get(j).getNodes().size() - 1);
-                      intersection = ComputationalGeometry.intersection(firstElementPoint, firstPoint, pIni, pFin);
-                      if (intersection != null) {
-                        elements.get(i).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
-                            intersection);
-                        elements.get(i).setSplit(true);
-                        ((GFemElement) elements.get(i)).setDiscontTypeLabel(label);
-                        break;
-                      }
-                    }
-                  } else {
-                    boolean mustAdd = false;
-                    IPoint3d firstPoint = null;
-                    IPoint3d secondPoint = null;
-                    for (int j = 0; j < currentElemEdges.size(); j++) {
-                      pIni = currentElemEdges.get(j).getNodes().get(0);
-                      pFin = currentElemEdges.get(j).getNodes().get(currentElemEdges.get(j).getNodes().size() - 1);
-                      intersection = ComputationalGeometry.intersection(firstElementPoint, this.firstPoint, pIni, pFin);
-                      if (intersection != null) {
-                        mustAdd = true;
-                        if (firstPoint == null) {
-                          firstPoint = intersection;
-                        } else {
-                          secondPoint = intersection;
-                        }
-                      }
-                    }
-                    if (firstPoint != null && secondPoint != null) {
-                      if (firstPoint.distance(firstElementPoint) >= secondPoint.distance(firstElementPoint)) {
-                        elements.get(i).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
-                            firstPoint);
-                        elements.get(i).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
-                            secondPoint);
-                      } else if (firstPoint.distance(firstElementPoint) < secondPoint.distance(firstElementPoint)) {
-                        elements.get(i).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
-                            firstPoint);
-                        elements.get(i).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
-                            secondPoint);
-                      }
-                    }
-                    if (mustAdd) {
-                      elemDiscontinuity.add(elements.get(i));
-                      elements.get(i).setSplit(true);
-                      ((GFemElement) elements.get(i)).setDiscontTypeLabel(label);
-                    }
-                  }
-                }
-              }
-
-              // Identifying if this first element is on the outer boundary of the problem or not.
-              // If so, we have to define outer edge of this element, to not cross by the first
-              // point.
-              IPoint3d pointOnEdge = null;
-              edgeDiscontinuityTip = new ElementLine();
-              boolean isOuterContourEdge = true;
-              currentElementEdges = this.firstElement.getShape().getLines(this.firstElement.getIncidence());
-              for (int l = 0; l < currentElementEdges.size(); l++) {
-                pIni = currentElementEdges.get(l).getNodes().get(0);
-                pFin = currentElementEdges.get(l).getNodes().get(currentElementEdges.get(l).getNodes().size() - 1);
-                pointOnEdge = ComputationalGeometry.intersectionIncludingExtension(firstElementPoint,
-                    (IPoint3d) this.firstElement
-                        .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT),
-                    pIni, pFin);
-                if (pointOnEdge != null
-                    && !pointOnEdge.isTheSame((IPoint3d) this.firstElement
-                        .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT))
-                    && ComputationalGeometry.isPointInOrOnPolygon(pointOnEdge, this.firstElement.getVertices())) {
-                  if (ComputationalGeometry.isPointOnStraightLine(pointOnEdge, pIni, pFin)) {
-                    edgeDiscontinuityTip = currentElementEdges.get(l);
-                    break;
-                  }
-                }
-              }
-              pIni = edgeDiscontinuityTip.getNodes().get(0);
-              pFin = edgeDiscontinuityTip.getNodes().get(edgeDiscontinuityTip.getNodes().size() - 1);
-              int cont = 0;
-              for (int l = 0; l < elements.size(); l++) {
-                if (elements.get(l).getIncidence().contains(pIni) && elements.get(l).getIncidence().contains(pFin)) {
-                  cont++;
-                  if (cont == 2) {
-                    isOuterContourEdge = false;
-                    break;
-                  }
-                }
-              }
-
-              if (isOuterContourEdge) {
-                this.isFirstElemOnOuterBoundary = true;
-                this.FirstElemOnOuterBoundEdges = edgeDiscontinuityTip;
-                propagationFirstPoint = false;
-              } // end of "identifying if this first element..."
-            }
-            this.firstPoint = firstElementPoint;
-
-            // Selects new nodes to be enriched:
-
-            if (!this.isAdaptiveLocalModel) {
-
-              // Nodes to be enriched with Heaviside function.
-              ArrayList<Node> nodesToBeEnrichedByHeaviside = new ArrayList<Node>();
-
-              // Nodes to be enriched with Crack Enrichment functions - first crack tip
-              ArrayList<Node> nodesToBeEnrichedByCrackEnrFirstPoint = new ArrayList<Node>();
-
-              // Nodes to be enriched with Crack Enrichment functions - last crack tip (will remain
-              // empty)
-              ArrayList<Node> nodesToBeEnrichedByCrackEnrLastPoint = new ArrayList<Node>();
-
-              if (this.enrichedNodesByCrackEnrFirstPoint.size() > 0) {
-                for (int i = 0; i < this.enrichedNodesByCrackEnrFirstPoint.size(); i++) {
-                  Node currentNode = this.enrichedNodesByCrackEnrFirstPoint.get(i);
-                  this.removeNodeFromList(currentNode, enrichmentCrack1FirstPoint.getLabel());
-                  this.removeNodeFromList(currentNode, enrichmentCrack2FirstPoint.getLabel());
-
-                }
-                this.enrichedNodesByCrackEnrFirstPoint.clear();
-              }
-
-              if (!this.firstElement.isSplit()) {
-                for (int i = 0; i < this.firstElement.getIncidence().size(); i++) {
-
-                  double xFirstPoint = firstPoint.getX();
-                  double yFirstPoint = firstPoint.getY();
-                  double zFirstPoint = firstPoint.getZ();
-
-                  ArrayList<Double> firstPointCoords = new ArrayList<Double>();
-                  firstPointCoords.add(xFirstPoint);
-                  firstPointCoords.add(yFirstPoint);
-                  firstPointCoords.add(zFirstPoint);
-
-                  this.enrichmentCrack1FirstPoint.setInitialPoint(firstPointCoords);
-                  this.enrichmentCrack2FirstPoint.setInitialPoint(firstPointCoords);
-
-                  this.enrichmentCrack1FirstPoint.setTheta0(this.firstTheta0);
-                  this.enrichmentCrack1FirstPoint.setTheta0(this.firstTheta0);
-
-                  if (!enrichedNodesByCrackEnrFirstPoint.contains(this.firstElement.getIncidence().get(i).getNode())) {
-                    nodesToBeEnrichedByCrackEnrFirstPoint.add(this.firstElement.getIncidence().get(i).getNode());
-                  }
-                }
-              } else {
-                ArrayList<Node> nodesNotToBeEnriched = new ArrayList<Node>();
-                currentElementEdges = this.firstElement.getShape().getLines(this.firstElement.getIncidence());
-                for (int l = 0; l < currentElementEdges.size(); l++) {
-                  pIni = currentElementEdges.get(l).getNodes().get(0);
-                  pFin = currentElementEdges.get(l).getNodes().get(currentElementEdges.get(l).getNodes().size() - 1);
-                  if (ComputationalGeometry.isPointOnStraightLine(firstPoint, pIni, pFin)) {
-                    nodesNotToBeEnriched.add(currentElementEdges.get(l).getNodes().get(0).getNode());
-                    nodesNotToBeEnriched.add(currentElementEdges.get(l).getNodes()
-                        .get(currentElementEdges.get(l).getNodes().size() - 1).getNode());
-                    break;
-                  }
-                }
-                for (int i = 0; i < this.firstElement.getIncidence().size(); i++) {
-                  if (!nodesNotToBeEnriched.contains(this.firstElement.getIncidence().get(i).getNode())
-                      && !enrichedNodesByHeaviside.contains(this.firstElement.getIncidence().get(i).getNode())
-                      && !enrichedNodesByCrackEnrFirstPoint
-                          .contains(this.firstElement.getIncidence().get(i).getNode())) {
-                    nodesToBeEnrichedByHeaviside.add(this.firstElement.getIncidence().get(i).getNode());
-                  }
-                }
-              }
-
-              if (lastCurrentFirstPointElem != null) {
-                for (int i = 0; i < lastCurrentFirstPointElem.getIncidence().size(); i++) {
-                  if (lastCurrentFirstPointElem.isSplit()
-                      && !enrichedNodesByHeaviside.contains(lastCurrentFirstPointElem.getIncidence().get(i).getNode())
-                      && !nodesToBeEnrichedByCrackEnrFirstPoint
-                          .contains(lastCurrentFirstPointElem.getIncidence().get(i).getNode())) {
-                    if (this.isEnrichableNode(lastCurrentFirstPointElem.getIncidence().get(i).getNode(),
-                        (IPoint3d) lastCurrentFirstPointElem
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT),
-                        (IPoint3d) lastCurrentFirstPointElem
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT))) {
-
-                      nodesToBeEnrichedByHeaviside.add(lastCurrentFirstPointElem.getIncidence().get(i).getNode());
-                      enrichedNodesByHeaviside.add(lastCurrentFirstPointElem.getIncidence().get(i).getNode());
-                    }
-                  }
-                }
-              }
-
-              for (int j = 0; j < elemDiscontinuity.size(); j++) {
-                for (int i = 0; i < elemDiscontinuity.get(j).getIncidence().size(); i++) {
-                  if (elemDiscontinuity.get(j).isSplit()
-                      && !enrichedNodesByHeaviside.contains(elemDiscontinuity.get(j).getIncidence().get(i).getNode())) {
-                    if (this.isEnrichableNode(elemDiscontinuity.get(j).getIncidence().get(i).getNode(),
-                        (IPoint3d) elemDiscontinuity.get(j)
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT),
-                        (IPoint3d) elemDiscontinuity.get(j)
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT))) {
-
-                      nodesToBeEnrichedByHeaviside.add(elemDiscontinuity.get(j).getIncidence().get(i).getNode());
-                      enrichedNodesByHeaviside.add(elemDiscontinuity.get(j).getIncidence().get(i).getNode());
-                    }
-                  }
-                }
-              }
-
-              if (!this.firstElement.isSplit()) {
-                for (ElementNode elemNode : this.firstElement.getIncidence()) {
-                  Node node = elemNode.getNode();
-                  if (nodesToBeEnrichedByHeaviside.contains(node)) {
-                    nodesToBeEnrichedByHeaviside.remove(node);
-                    enrichedNodesByHeaviside.remove(node);
-                  }
-                }
-              }
-
-              for (Element element : this.elemDiscontinuity) {
-                if (element.getIncidence().size() == 4) {
-                  int[] integrationOrder = { 10, 10, 0 };
-                  ((ParametricElement) element).setIntegrationOrder(integrationOrder);
-                } else if (element.getIncidence().size() == 3) {
-                  int[] integrationOrder = { 9, 0, 0 };
-                  ((ParametricElement) element).setIntegrationOrder(integrationOrder);
-                }
-
-              }
-
-              // Enriching the nodes
-
-              this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByCrackEnrFirstPoint,
-                  nodesToBeEnrichedByCrackEnrLastPoint);
-
-            } // end (!isAdaptiveLocalModel)
-
-            propagationFirstPoint = false;
-          } else {
-            propagationFirstPoint = false;
-          }
-        }
-      }
-
-      // Update last point.
-
-      // Check if the last point can propagate, if so propagate by crackIncrement value
-
-      ArrayList<Double> lastPointCrackData = this.getCrackPropagationStatus(lastPoint, this.getLastTheta0(), 2);
-      if (!this.lastPointPropagateStatus) {
-        if (lastPointCrackData.get(0) == 1) {
-          Element lastCurrentLastPointElem = null;
-          propagationLastPoint = true;
-          currentElementEdges = currentLastPointElem.getShape().getLines(currentLastPointElem.getIncidence());
-          firstElementPoint = (IPoint3d) currentLastPointElem
-              .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
-          secondElementPoint = new IPoint3d(
-              lastPoint.getX() + this.crackIncrement * Math.cos(lastPointCrackData.get(1)),
-              lastPoint.getY() + this.crackIncrement * Math.sin(lastPointCrackData.get(1)), 0);
-
-          System.out.println("New secondPoint: (" + secondElementPoint.getX() + ", " + secondElementPoint.getY() + ")");
-
-          // If current element is LastElemOnOuterBoundary, so we have to stop the crack last point
-          // near to outer boundary of the problem
-          if (this.isLastElemOnOuterBoundary) {
-            double distance = ComputationalGeometry.PointToLineDistance(
-                this.LastElemOnOuterBoundEdges.getNodes().get(0),
-                this.LastElemOnOuterBoundEdges.getNodes().get(this.LastElemOnOuterBoundEdges.getNodes().size() - 1),
-                secondElementPoint);
-            if (distance <= this.crackIncrement) {
-              propagationLastPoint = false;
-              this.lastPointPropagateStatus = true;
-              if (distance <= (this.crackIncrement / 5)) {
-                secondElementPoint = new IPoint3d(
-                    lastPoint.getX() + 0.8 * this.crackIncrement * Math.cos(lastPointCrackData.get(1)),
-                    lastPoint.getY() + 0.8 * this.crackIncrement * Math.sin(lastPointCrackData.get(1)), 0);
-              }
-            }
-          }
-          // end of "if current element is LastElemOnOuterBoundary..."
-          lastPointInsideElem = false;
-          if (ComputationalGeometry.isPointInOrOnPolygon(secondElementPoint, currentLastPointElem.getVertices())) {
-            if (ComputationalGeometry.isPointInPolygon(secondElementPoint, currentLastPointElem.getVertices())) {
-              lastPointInsideElem = true;
-            } else {
-              currentLastPointElem.setSplit(true);
-              ((GFemElement) currentLastPointElem).setDiscontTypeLabel(label);
-            }
-            currentLastPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
-                secondElementPoint);
-            currentLastPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL,
-                lastPoint);
-            this.allLastPoints.add((IPoint3d) currentLastPointElem
-                .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-
-            this.allPoints.add((IPoint3d) currentLastPointElem
-                .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL));
-            this.allPoints.add((IPoint3d) currentLastPointElem
-                .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-            if (!lastPointInsideElem) {
-            }
-          } else {
-            for (int i = 0; i < elements.size(); i++) {
-              if (ComputationalGeometry.isPointInOrOnPolygon(secondElementPoint, elements.get(i).getVertices())) {
-                // if last point is inside of the element
-                if (ComputationalGeometry.isPointInPolygon(secondElementPoint, elements.get(i).getVertices())) {
-                  lastPointInsideElem = true;
-                  lastCurrentLastPointElem = currentLastPointElem;
-                  lastCurrentLastPointElem.setSplit(true);
-                  ((GFemElement) lastCurrentLastPointElem).setDiscontTypeLabel(label);
-                  elemDiscontinuity.add(elements.get(i));
-                  currentLastPointElem = elements.get(i);
-                  currentLastPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
-                      secondElementPoint);
-
-                  // Finding currentLastPointElem first point, i.e. the point on its boundary
-                  currentElementEdges = currentLastPointElem.getShape().getLines(currentLastPointElem.getIncidence());
-                  for (int j = 0; j < currentElementEdges.size(); j++) {
-                    pIni = currentElementEdges.get(j).getNodes().get(0);
-                    pFin = currentElementEdges.get(j).getNodes().get(currentElementEdges.get(j).getNodes().size() - 1);
-                    if (ComputationalGeometry.isPointOnStraightLine(lastPoint, pIni, pFin)) {
-                      currentLastPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
-                          lastPoint);
-                      lastCurrentLastPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
-                          lastPoint);
-                      break;
-                    } else {
-                      intersection = ComputationalGeometry.intersection(secondElementPoint, lastPoint, pIni, pFin);
-                      if (intersection != null) {
-                        currentLastPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
-                            intersection);
-                        lastCurrentLastPointElem
-                            .setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT, intersection);
-                        break;
-                      }
-                    }
-                  } // end of "finding currentLastPointElem first point..."
-                  this.lastElement = currentLastPointElem;
-                  // adding first & last point to the arrays of points
-                  this.allLastPoints.add((IPoint3d) lastCurrentLastPointElem
-                      .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-                  this.allPoints.add((IPoint3d) lastCurrentLastPointElem
-                      .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-
-                  this.allLastPoints.add(
-                      (IPoint3d) lastElement.getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-
-                  this.allPoints.add(
-                      (IPoint3d) lastElement.getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-                  this.allPoints.add(
-                      (IPoint3d) lastElement.getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-                  // end of "adding first & last point..."
-                  break;
-                  // end of "if last point is inside of the element"
-                } else {
-                  // if last point is on the boundary of the element
-                  boolean stop = false;
-                  for (int j = 0; j < elements.get(i).getVertices().size(); j++) {
-                    pIni = elements.get(i).getVertices().get(j);
-                    if ((j + 1) != elements.get(i).getVertices().size()) {
-                      pFin = elements.get(i).getVertices().get(j + 1);
-                    } else {
-                      pFin = elements.get(i).getVertices().get(0);
-                    }
-                    if (ComputationalGeometry.isPointOnStraightLine(lastPoint, pIni, pFin)) {
-                      lastCurrentLastPointElem = currentLastPointElem;
-                      lastCurrentLastPointElem.setSplit(true);
-                      ((GFemElement) lastCurrentLastPointElem).setDiscontTypeLabel(label);
-                      elemDiscontinuity.add(elements.get(i));
-                      currentLastPointElem = elements.get(i);
-                      currentLastPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
-                          secondElementPoint);
-                      currentLastPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
-                          lastPoint);
-                      lastCurrentLastPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
-                          lastPoint);
-
-                      this.lastElement = currentLastPointElem;
-                      // adding first & last point to the arrays of points
-                      this.allLastPoints.add((IPoint3d) lastCurrentLastPointElem
-                          .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-                      this.allPoints.add((IPoint3d) lastCurrentLastPointElem
-                          .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-
-                      this.allLastPoints.add((IPoint3d) lastElement
-                          .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-
-                      this.allPoints.add((IPoint3d) lastElement
-                          .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-                      this.allPoints.add((IPoint3d) lastElement
-                          .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-                      // end of "adding first & last point..."
-
-                      stop = true;
-                      break;
-
-                    } else if (ComputationalGeometry.intersects(secondElementPoint, lastPoint, pIni, pFin)) {
-                      lastCurrentLastPointElem = currentLastPointElem;
-                      lastCurrentLastPointElem.setSplit(true);
-                      ((GFemElement) lastCurrentLastPointElem).setDiscontTypeLabel(label);
-                      elemDiscontinuity.add(elements.get(i));
-                      currentLastPointElem = elements.get(i);
-                      currentLastPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
-                          secondElementPoint);
-
-                      // Finding currentLastPointElem first point, i.e. the point on its boundary
-                      currentElementEdges = currentLastPointElem.getShape()
-                          .getLines(currentLastPointElem.getIncidence());
-                      for (int l = 0; l < currentElementEdges.size(); j++) {
-                        pIni = currentElementEdges.get(l).getNodes().get(0);
-                        pFin = currentElementEdges.get(l).getNodes()
-                            .get(currentElementEdges.get(l).getNodes().size() - 1);
-                        intersection = ComputationalGeometry.intersection(secondElementPoint, lastPoint, pIni, pFin);
-                        if (intersection != null) {
-                          currentLastPointElem.setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
-                              intersection);
-                          lastCurrentLastPointElem
-                              .setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT, intersection);
-                          break;
-                        }
-                      } // end of "finding currentLastPointElem first point..."
-                      this.lastElement = currentLastPointElem;
-                      // adding first & last point to the arrays of points
-                      this.allLastPoints.add((IPoint3d) lastCurrentLastPointElem
-                          .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-                      this.allPoints.add((IPoint3d) lastCurrentLastPointElem
-                          .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-
-                      this.allLastPoints.add((IPoint3d) lastElement
-                          .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-
-                      this.allPoints.add((IPoint3d) lastElement
-                          .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT));
-                      this.allPoints.add((IPoint3d) lastElement
-                          .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT));
-                      // end of "adding first & last point..."
-
-                      stop = true;
-                      break;
-                    }
-                  }
-                  if (stop) {
-                    break;
-                  }
-                } // end of "if last point is on the boundary of the element"
-              } else {
-                ArrayList<ElementLine> currentElemEdges = elements.get(i).getShape()
-                    .getLines(elements.get(i).getIncidence());
-                if (elemDiscontinuity.contains(elements.get(i))) {
-                  for (int j = 0; j < currentElemEdges.size(); j++) {
-                    pIni = currentElemEdges.get(j).getNodes().get(0);
-                    pFin = currentElemEdges.get(j).getNodes().get(currentElemEdges.get(j).getNodes().size() - 1);
-                    intersection = ComputationalGeometry.intersection(secondElementPoint, lastPoint, pIni, pFin);
-                    if (intersection != null) {
-                      elements.get(i).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
-                          intersection);
-                      elements.get(i).setSplit(true);
-                      ((GFemElement) elements.get(i)).setDiscontTypeLabel(label);
-                      break;
-                    }
-                  }
-                } else {
-                  boolean mustAdd = false;
-                  IPoint3d firstPoint = null;
-                  IPoint3d secondPoint = null;
-                  for (int j = 0; j < currentElemEdges.size(); j++) {
-                    pIni = currentElemEdges.get(j).getNodes().get(0);
-                    pFin = currentElemEdges.get(j).getNodes().get(currentElemEdges.get(j).getNodes().size() - 1);
-                    intersection = ComputationalGeometry.intersection(secondElementPoint, lastPoint, pIni, pFin);
-                    if (intersection != null) {
-                      mustAdd = true;
-                      if (firstPoint == null) {
-                        firstPoint = intersection;
-                      } else {
-                        secondPoint = intersection;
-                      }
-                    }
-                  }
-                  if (firstPoint != null && secondPoint != null) {
-                    if (firstPoint.distance(secondElementPoint) >= secondPoint.distance(secondElementPoint)) {
-                      elements.get(i).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
-                          firstPoint);
-                      elements.get(i).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
-                          secondPoint);
-                    } else if (firstPoint.distance(secondElementPoint) < secondPoint.distance(secondElementPoint)) {
-                      elements.get(i).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT,
-                          firstPoint);
-                      elements.get(i).setElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT,
-                          secondPoint);
-                    }
-                  }
-                  if (mustAdd) {
-                    elemDiscontinuity.add(elements.get(i));
-                    elements.get(i).setSplit(true);
-                    ((GFemElement) elements.get(i)).setDiscontTypeLabel(label);
-                  }
-                }
-              }
-            }
-            // Identifying if this last element is on the outer boundary of the problem or not.
-            // If so, we have to define outer edge of this element, to not cross by the last point.
-
-            IPoint3d pointOnEdge = null;
-            edgeDiscontinuityTip = new ElementLine();
-            boolean isOuterContourEdge = true;
-            currentElementEdges = this.lastElement.getShape().getLines(this.lastElement.getIncidence());
-            for (int l = 0; l < currentElementEdges.size(); l++) {
-              pIni = currentElementEdges.get(l).getNodes().get(0);
-              pFin = currentElementEdges.get(l).getNodes().get(currentElementEdges.get(l).getNodes().size() - 1);
-              pointOnEdge = ComputationalGeometry.intersectionIncludingExtension(secondElementPoint,
-                  (IPoint3d) this.lastElement.getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT),
-                  pIni, pFin);
-              if (pointOnEdge != null
-                  && !pointOnEdge.isTheSame((IPoint3d) this.lastElement
-                      .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT))
-                  && ComputationalGeometry.isPointInOrOnPolygon(pointOnEdge, this.lastElement.getVertices())) {
-                if (ComputationalGeometry.isPointOnStraightLine(pointOnEdge, pIni, pFin)) {
-                  edgeDiscontinuityTip = currentElementEdges.get(l);
-                  break;
-                }
-              }
-            }
-            pIni = edgeDiscontinuityTip.getNodes().get(0);
-            pFin = edgeDiscontinuityTip.getNodes().get(edgeDiscontinuityTip.getNodes().size() - 1);
-            int cont = 0;
-            for (int l = 0; l < elements.size(); l++) {
-              if (elements.get(l).getIncidence().contains(pIni) && elements.get(l).getIncidence().contains(pFin)) {
-                cont++;
-                if (cont == 2) {
-                  isOuterContourEdge = false;
-                  break;
-                }
-              }
-            }
-
-            if (isOuterContourEdge) {
-              this.isLastElemOnOuterBoundary = true;
-              this.LastElemOnOuterBoundEdges = edgeDiscontinuityTip;
-            }
-            // end of "identifying if this last element..."
-          }
-          this.lastPoint = secondElementPoint;
-
-          // Selects new nodes to be enriched
-
-          if (!isAdaptiveLocalModel) {
-
-            // Nodes to be enriched by Heaviside function.
-            ArrayList<Node> nodesToBeEnrichedByHeaviside = new ArrayList<Node>();
-
-            // Nodes to be enriched with Crack Enrichment functions - first crack tip (will remain
-            // empty).
-            ArrayList<Node> nodesToBeEnrichedByCrackEnrFirstPoint = new ArrayList<Node>();
-
-            // Nodes to be enriched with Crack Enrichment functions - last crack tip
-            ArrayList<Node> nodesToBeEnrichedByCrackEnrLastPoint = new ArrayList<Node>();
-
-            ArrayList<Node> nodesNotToBeEnriched = new ArrayList<Node>();
-
-            if (this.enrichedNodesByCrackEnrLastPoint.size() > 0) {
-              for (int i = 0; i < this.enrichedNodesByCrackEnrLastPoint.size(); i++) {
-                Node currentNode = this.enrichedNodesByCrackEnrLastPoint.get(i);
-                this.removeNodeFromList(currentNode, enrichmentCrack1LastPoint.getLabel());
-                this.removeNodeFromList(currentNode, enrichmentCrack2LastPoint.getLabel());
-              }
-              this.enrichedNodesByCrackEnrLastPoint.clear();
-            }
-
-            if (!this.lastElement.isSplit()) {
-              for (int i = 0; i < this.lastElement.getIncidence().size(); i++) {
-
-                double xLastPoint = lastPoint.getX();
-                double yLastPoint = lastPoint.getY();
-                double zLastPoint = lastPoint.getZ();
-
-                ArrayList<Double> lastPointCoords = new ArrayList<Double>();
-                lastPointCoords.add(xLastPoint);
-                lastPointCoords.add(yLastPoint);
-                lastPointCoords.add(zLastPoint);
-
-                this.enrichmentCrack1LastPoint.setInitialPoint(lastPointCoords);
-                this.enrichmentCrack2LastPoint.setInitialPoint(lastPointCoords);
-
-                this.enrichmentCrack1LastPoint.setTheta0(this.lastTheta0);
-                this.enrichmentCrack2LastPoint.setTheta0(this.lastTheta0);
-
-                if (!enrichedNodesByCrackEnrLastPoint.contains(this.lastElement.getIncidence().get(i).getNode())) {
-                  nodesToBeEnrichedByCrackEnrLastPoint.add(this.lastElement.getIncidence().get(i).getNode());
-                }
-              }
-            } else {
-
-              currentElementEdges = this.lastElement.getShape().getLines(this.lastElement.getIncidence());
-              for (int l = 0; l < currentElementEdges.size(); l++) {
-                pIni = currentElementEdges.get(l).getNodes().get(0);
-                pFin = currentElementEdges.get(l).getNodes().get(currentElementEdges.get(l).getNodes().size() - 1);
-                if (ComputationalGeometry.isPointOnStraightLine(lastPoint, pIni, pFin)) {
-                  nodesNotToBeEnriched.add(currentElementEdges.get(l).getNodes().get(0).getNode());
-                  nodesNotToBeEnriched.add(currentElementEdges.get(l).getNodes()
-                      .get(currentElementEdges.get(l).getNodes().size() - 1).getNode());
-                  break;
-                }
-              }
-              for (int i = 0; i < this.lastElement.getIncidence().size(); i++) {
-                if (!nodesNotToBeEnriched.contains(this.lastElement.getIncidence().get(i).getNode())
-                    && !enrichedNodesByCrackEnrLastPoint.contains(this.lastElement.getIncidence().get(i).getNode())
-                    && !enrichedNodesByHeaviside.contains(this.lastElement.getIncidence().get(i).getNode())) {
-                  nodesToBeEnrichedByHeaviside.add(this.lastElement.getIncidence().get(i).getNode());
-                  enrichedNodesByHeaviside.add(this.lastElement.getIncidence().get(i).getNode());
-                }
-              }
-            }
-
-            if (lastCurrentLastPointElem != null) {
-              if (lastCurrentLastPointElem.isSplit()) {
-                for (int i = 0; i < lastCurrentLastPointElem.getIncidence().size(); i++) {
-                  if (!enrichedNodesByHeaviside.contains(lastCurrentLastPointElem.getIncidence().get(i).getNode())
-                      && !enrichedNodesByCrackEnrLastPoint
-                          .contains(lastCurrentLastPointElem.getIncidence().get(i).getNode())) {
-                    if (this.isEnrichableNode(lastCurrentLastPointElem.getIncidence().get(i).getNode(),
-                        (IPoint3d) lastCurrentLastPointElem
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT),
-                        (IPoint3d) lastCurrentLastPointElem
-                            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT))) {
-
-                      nodesToBeEnrichedByHeaviside.add(lastCurrentLastPointElem.getIncidence().get(i).getNode());
-                      enrichedNodesByHeaviside.add(lastCurrentLastPointElem.getIncidence().get(i).getNode());
-                    }
-                  }
-                }
-              }
-            }
-
-            for (int j = 0; j < elemDiscontinuity.size(); j++) {
-              for (int i = 0; i < elemDiscontinuity.get(j).getIncidence().size(); i++) {
-                if (elemDiscontinuity.get(j).isSplit()
-                    && !enrichedNodesByHeaviside.contains(elemDiscontinuity.get(j).getIncidence().get(i).getNode())
-                    && !nodesNotToBeEnriched.contains(elemDiscontinuity.get(j).getIncidence().get(i).getNode())) {
-                  if (this.isEnrichableNode(elemDiscontinuity.get(j).getIncidence().get(i).getNode(),
-                      (IPoint3d) elemDiscontinuity.get(j)
-                          .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT),
-                      (IPoint3d) elemDiscontinuity.get(j)
-                          .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT))) {
-
-                    nodesToBeEnrichedByHeaviside.add(elemDiscontinuity.get(j).getIncidence().get(i).getNode());
-                    enrichedNodesByHeaviside.add(elemDiscontinuity.get(j).getIncidence().get(i).getNode());
-                  }
-                }
-              }
-            }
-
-            if (!this.lastElement.isSplit()) {
-              for (ElementNode elemNode : this.lastElement.getIncidence()) {
-                Node node = elemNode.getNode();
-                if (nodesToBeEnrichedByHeaviside.contains(node)) {
-                  nodesToBeEnrichedByHeaviside.remove(node);
-                  enrichedNodesByHeaviside.remove(node);
-                }
-              }
-            }
-
-            for (Element element : this.elemDiscontinuity) {
-              if (element.getIncidence().size() == 4) {
-                int[] integrationOrder = { 10, 10, 0 };
-                ((ParametricElement) element).setIntegrationOrder(integrationOrder);
-              } else if (element.getIncidence().size() == 3) {
-                int[] integrationOrder = { 9, 0, 0 };
-                ((ParametricElement) element).setIntegrationOrder(integrationOrder);
-              }
-
-            }
-            // Enriching the nodes
-
-            this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByCrackEnrFirstPoint,
-                nodesToBeEnrichedByCrackEnrLastPoint);
-
-          }
-
-          propagationLastPoint = false;
-        } else {
-          propagationLastPoint = false;
-        }
-        // end of "Update last point."
-      }
-
-      if (!propagationFirstPoint && !propagationLastPoint) {
-        propagation = false;
-      }
-    } // while propagation
-  } // end update
+  }
 
   /**
    * This method removes an enrichment, identified by its label, from a specific node.
@@ -1992,26 +1090,50 @@ public class NewLefmCrackGrowthByGfem {
    * @return ArrayList<Double> The first term represents the propagation status (1.0 for propagation
    *         occurrence and 0.0 otherwise) and the second term is the new direction angle.
    * 
-   * @throws Exception
    */
   public ArrayList<Double> getCrackPropagationStatus(IPoint3d crackTip, double theta0, int firstOrLastPoint)
-      throws Exception {
+       {
+    // AQUI!
 
     ArrayList<Double> crackPropagationData = new ArrayList<Double>();
-    NewStressIntensityFactors interactionIntegral;
     double canPropagate = 0;
     double theta = 0;
-    double k_I = 0;
-    double k_II = 0;
+
+    double kI = 0.0;
+    double kII = 0.0;
+
+    // SIFs already calculated
+//    if (!this.sifsFirstCrackTip.isEmpty()) {
+
+      if (firstOrLastPoint == 1) {
+        kI = this.sifsFirstCrackTip.get(0);
+        kII = this.sifsFirstCrackTip.get(1);
+      } else {
+        if (firstOrLastPoint == 2) {
+          kI = this.sifsSecondCrackTip.get(0);
+          kII = this.sifsSecondCrackTip.get(1);
+
+        }
+
+      }
+
+//    } else {
+//      // SIFs to be calculated:
+//      this.calculateStressIntensityFactors();
+//      if (firstOrLastPoint == 1) {
+//        kI = this.sifsFirstCrackTip.get(0);
+//        kII = this.sifsFirstCrackTip.get(1);
+//      } else {
+//        if (firstOrLastPoint == 2) {
+//          kI = this.sifsSecondCrackTip.get(0);
+//          kII = this.sifsSecondCrackTip.get(1);
+//
+//        }
+//
+//      }
+//    }
+
     double kC = this.model.getMaterialsList().get(0).getMaterialValues(Material.FRACTURE_TOUGHNESS);
-    Model evaluationModel = new GFemModel();
-
-    if (this.evaluationModel.equals("Global")) {
-      evaluationModel = this.globalModel;
-
-    } else if (this.evaluationModel.equals("Local")) {
-      evaluationModel = this.model;
-    }
 
     // The change in direction angle is limited 15 degrees
     double deltaThetaLimit = Math.toRadians(15);
@@ -2028,18 +1150,12 @@ public class NewLefmCrackGrowthByGfem {
 
     if (this.fractureMode == 1 || this.fractureMode == 2 || this.fractureMode == 3) {
 
-      int[] fracModes = { this.fractureMode };
+      System.out.println("\n \n ----- SIFs evaluated in the " + this.evaluationModel + " Model for discontinuity "
+          + this.getLabel() + " -----");
 
-      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
-          evaluationModel);
+      System.out.println("Mode " + Integer.toString(this.fractureMode) + " SIF of the \"" + pointName + ":  " + kI);
 
-      k_I = interactionIntegral.getInteractionIntegral().get(this.fractureMode - 1);
-
-      System.out.println("\n \n ----- SIFs evaluated in the " + this.evaluationModel + " Model -----");
-
-      System.out.println("Mode " + Integer.toString(this.fractureMode) + " SIF of the \"" + pointName + ":  " + k_I);
-
-      if (Math.abs(k_I) >= kC) {
+      if (Math.abs(kI) >= kC) {
         canPropagate = 1;
       }
 
@@ -2057,26 +1173,18 @@ public class NewLefmCrackGrowthByGfem {
     } else if (this.fractureMode == 4) {
       // Modes I and II
 
-      int[] fracModes = { 1, 2 };
+      System.out.println("\n \n ----- SIFs evaluated in the " + this.evaluationModel + " Model for discontinuity "
+          + this.getLabel() + " -----");
 
-      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
-          evaluationModel);
+      System.out.println("\nMode I SIF of the " + pointName + ":  " + kI);
 
-      k_I = interactionIntegral.getInteractionIntegral().get(0);
+      System.out.println("Mode II SIF of the " + pointName + ":  " + kII);
 
-      k_II = interactionIntegral.getInteractionIntegral().get(1);
-
-      System.out.println("\n \n ----- SIFs evaluated in the " + this.evaluationModel + " Model -----");
-
-      System.out.println("\nMode I SIF of the " + pointName + ":  " + k_I);
-
-      System.out.println("Mode II SIF of the " + pointName + ":  " + k_II);
-
-      if ((Math.pow(k_I, 2) + Math.pow(k_II, 2)) >= Math.pow(kC, 2)) {
+      if ((Math.pow(kI, 2) + Math.pow(kII, 2)) >= Math.pow(kC, 2)) {
 
         canPropagate = 1;
 
-        double ratio = k_II / k_I;
+        double ratio = kII / kI;
         double a = -2.0 * (ratio);
         double b = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
 
@@ -2148,9 +1256,9 @@ public class NewLefmCrackGrowthByGfem {
     // Updates the first and last crack tips of this class
 
     if (firstOrLastPoint == 1) {
-      this.firstTheta0 = theta;
+      this.nextFirstTheta = theta;
     } else if (firstOrLastPoint == 2) {
-      this.lastTheta0 = theta;
+      this.nextLastTheta = theta;
     }
 
     return crackPropagationData;
@@ -2312,6 +1420,28 @@ public class NewLefmCrackGrowthByGfem {
       }
     }
 
+    EnrichmentType enrichmentDiscontinuous = null;
+    EnrichmentType enrichmentCrack1FirstPoint = null;
+    EnrichmentType enrichmentCrack2FirstPoint = null;
+    EnrichmentType enrichmentCrack1LastPoint = null;
+    EnrichmentType enrichmentCrack2LastPoint = null;
+
+    if (this.stableEnrichmentStrategy) {
+      enrichmentDiscontinuous = this.stableEnrichmentDiscontinuous;
+      enrichmentCrack1FirstPoint = this.stableEnrichmentCrack1FirstPoint;
+      enrichmentCrack2FirstPoint = this.stableEnrichmentCrack2FirstPoint;
+      enrichmentCrack1LastPoint = this.stableEnrichmentCrack1LastPoint;
+      enrichmentCrack2LastPoint = this.stableEnrichmentCrack2LastPoint;
+
+    } else {
+      enrichmentDiscontinuous = this.enrichmentDiscontinuous;
+      enrichmentCrack1FirstPoint = this.enrichmentCrack1FirstPoint;
+      enrichmentCrack2FirstPoint = this.enrichmentCrack2FirstPoint;
+      enrichmentCrack1LastPoint = this.enrichmentCrack1LastPoint;
+      enrichmentCrack2LastPoint = this.enrichmentCrack2LastPoint;
+
+    }
+
     ArrayList<String> dofLabels = elements.get(0).getAnalysisModel().getDofLabels().getPointValue();
 
     // 1) For Heaviside Enrichment:
@@ -2326,8 +1456,13 @@ public class NewLefmCrackGrowthByGfem {
         ArrayList<EnrichmentType> previousEnrichment = (ArrayList<EnrichmentType>) nodesToBeEnrichedWithHeaviside.get(i)
             .getNodeValues().get(Node.ENRICHMENT_TYPE);
 
+        // Se o nó já tiver Heaviside, tiro para colocar um novo
         for (EnrichmentType enrichmentType : previousEnrichment) {
+          // if
+          // (!EnrichmentType.getNameOfInstance(enrichmentType).equals(DiscontinuousEnrichment.class.getSimpleName()))
+          // {
           newEnrichment.add(enrichmentType);
+          // }
 
         }
         newEnrichment.add(enrichmentDiscontinuous);
@@ -2923,7 +2058,7 @@ public class NewLefmCrackGrowthByGfem {
         }
       }
 
-      // Includes second derived state variable relating to Crack Enrichment  Mode II, if the node
+      // Includes second derived state variable relating to Crack Enrichment Mode II, if the node
       // requires this information.
       if (nodesToBeEnrichedWithCrackEnrichmentLastPoint.get(i)
           .nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
@@ -2958,6 +2093,137 @@ public class NewLefmCrackGrowthByGfem {
 
   }
 
+  /**
+   * 
+   * Returns all points of this discontinuity.
+   * 
+   * @author Leandro Lopes - modified by Gabriela Fonseca
+   * 
+   * @return All points, sequentially, defining this discontinuity (first point up to the last
+   *         point).
+   */
+  public ArrayList<IPoint3d> getAllPoints() {
+    ArrayList<IPoint3d> allPoints = new ArrayList<IPoint3d>();
+    IPoint3d currentPoint = firstPoint;
+    boolean isLastPoint = false;
+
+    do {
+      allPoints.add(currentPoint);
+      for (int i = 0; i < elemDiscontinuity.size(); i++) {
+        if (((IPoint3d) elemDiscontinuity.get(i)
+            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT)).isTheSame(currentPoint)) {
+          currentPoint = (IPoint3d) elemDiscontinuity.get(i)
+              .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+          if (currentPoint.isTheSame(lastPoint)) {
+            allPoints.add(currentPoint);
+            isLastPoint = true;
+          }
+          break;
+        }
+      }
+    } while (!isLastPoint);
+
+    return allPoints;
+  }
+
+  public void calculateStressIntensityFactors()  {
+
+    ArrayList<Double> sifsFirstTip = new ArrayList<Double>();
+    ArrayList<Double> sifsSecondTip = new ArrayList<Double>();
+
+    IPoint3d crackTip = new IPoint3d();
+    double theta0 = 0.0;
+
+    NewStressIntensityFactors interactionIntegral;
+
+    double kI = 0.0;
+    double kII = 0.0;
+
+    Model evaluationModel = new GFemModel();
+    if (this.evaluationModel.equals("Global")) {
+      evaluationModel = this.globalModel;
+
+    } else if (this.evaluationModel.equals("Local")) {
+      evaluationModel = this.model;
+    }
+
+    // Single Crack Tip:
+
+    crackTip = this.lastPoint;
+    theta0 = this.lastTheta0;
+
+    if (this.fractureMode == 1) {
+
+      int[] fracModes = { this.fractureMode };
+
+      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
+          evaluationModel);
+
+      kI = interactionIntegral.getInteractionIntegral().get(this.fractureMode - 1);
+      kII = 0.0;
+
+      sifsSecondTip.add(kI);
+      sifsSecondTip.add(kII);
+
+    } else if (this.fractureMode == 4) {
+      // Modes I and II
+
+      int[] fracModes = { 1, 2 };
+
+      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
+          evaluationModel);
+
+      kI = interactionIntegral.getInteractionIntegral().get(0);
+
+      kII = interactionIntegral.getInteractionIntegral().get(1);
+
+      sifsSecondTip.add(kI);
+      sifsSecondTip.add(kII);
+    }
+
+    this.sifsSecondCrackTip = sifsSecondTip;
+
+    // Double Crack tip:
+
+    if (this.SingleOrDoubleCrackTip == 2) {
+
+      crackTip = this.firstPoint;
+      theta0 = this.firstTheta0;
+
+      if (this.fractureMode == 1) {
+
+        int[] fracModes = { this.fractureMode };
+
+        interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
+            evaluationModel);
+
+        kI = interactionIntegral.getInteractionIntegral().get(this.fractureMode - 1);
+        kII = 0.0;
+
+        sifsFirstTip.add(kI);
+        sifsFirstTip.add(kII);
+
+      } else if (this.fractureMode == 4) {
+        // Modes I and II
+
+        int[] fracModes = { 1, 2 };
+
+        interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
+            evaluationModel);
+
+        kI = interactionIntegral.getInteractionIntegral().get(0);
+
+        kII = interactionIntegral.getInteractionIntegral().get(1);
+
+        sifsFirstTip.add(kI);
+        sifsFirstTip.add(kII);
+      }
+      this.sifsFirstCrackTip = sifsFirstTip;
+
+    }
+
+  }
+
   // ## BEGIN GETTERS AND SETTERS #
 
   public String getLabel() {
@@ -2984,91 +2250,6 @@ public class NewLefmCrackGrowthByGfem {
     this.lastPoint = lastPoint;
   }
 
-  /**
-   * Returns all points of this discontinuity.
-   * 
-   * NOTE: this method is never used - GMF
-   * 
-   * @author Mohammad Malekan
-   * 
-   * @return All points, sequentially, defining this discontinuity (first point up to the last
-   *         point).
-   */
-  public ArrayList<IPoint3d> getAllPoints() {
-    ArrayList<IPoint3d> allPoints = new ArrayList<IPoint3d>();
-    IPoint3d currentPoint = firstPoint;
-    boolean isLastPoint = false;
-    boolean isInitFirstPoint = false;
-
-    if (this.SingleOrDoubleCrackTip == 1) {
-      int counter = 0;
-      allPoints.add(currentPoint);
-      do {
-        if (!this.allLastPoints.get(counter).isTheSame(currentPoint)) {
-          currentPoint = this.allLastPoints.get(counter);
-          if (currentPoint.isTheSame(lastPoint)) {
-            allPoints.add(currentPoint);
-            isLastPoint = true;
-          }
-          if (!isLastPoint) {
-            allPoints.add(currentPoint);
-          }
-        }
-        counter++;
-      } while (!isLastPoint);
-
-    } else if (this.SingleOrDoubleCrackTip == 2) {
-      IPoint3d initFirstPoint = this.allFirstPoints.get(0);
-      int counter = this.allFirstPoints.size() - 1;
-      currentPoint = this.allFirstPoints.get(counter);
-      // allPoints.add(currentPoint);
-      // adding all first points, starting from last firstPoint to the initial
-      // fristPoint
-      if (this.allFirstPoints.size() > 1) {
-        do {
-          if (!this.allFirstPoints.get(counter).isTheSame(currentPoint)) {
-            currentPoint = this.allFirstPoints.get(counter);
-            if (currentPoint.isTheSame(initFirstPoint)) {
-              allPoints.add(currentPoint);
-              isInitFirstPoint = true;
-            }
-            if (!isInitFirstPoint) {
-              allPoints.add(currentPoint);
-            }
-          }
-          counter--;
-
-        } while (!isInitFirstPoint);
-      } else {
-        allPoints.add(currentPoint);
-      }
-
-      // adding all last point, starting from initial first point to the last
-      // lastPoint
-      counter = 0;
-      currentPoint = initFirstPoint;
-      if (this.allLastPoints.size() > 1) {
-        do {
-          if (!this.allLastPoints.get(counter).isTheSame(currentPoint)) {
-            currentPoint = this.allLastPoints.get(counter);
-            if (currentPoint.isTheSame(this.lastPoint)) {
-              allPoints.add(this.lastPoint);
-              isLastPoint = true;
-            }
-            if (!isLastPoint) {
-              allPoints.add(currentPoint);
-            }
-          }
-          counter++;
-
-        } while (!isLastPoint);
-      } else {
-        allPoints.add(this.lastPoint);
-      }
-    }
-    return allPoints;
-  }
-
   public DiscontinuousEnrichment getEnrichment() {
     return enrichmentDiscontinuous;
   }
@@ -3091,14 +2272,6 @@ public class NewLefmCrackGrowthByGfem {
 
   public void setElemDiscontinuity(ArrayList<Element> elemDiscontinuity) {
     this.elemDiscontinuity = elemDiscontinuity;
-  }
-
-  public ArrayList<Node> getEnrichedNodesByHeaviside() {
-    return enrichedNodesByHeaviside;
-  }
-
-  public void setEnrichedNodesByHeaviside(ArrayList<Node> enrichedNodesHeaviside) {
-    this.enrichedNodesByHeaviside = enrichedNodesHeaviside;
   }
 
   public NewStressIntensityFactors getInteracIntegral() {
@@ -3179,6 +2352,94 @@ public class NewLefmCrackGrowthByGfem {
 
   public void setAdaptiveLocalModel(boolean isAdaptiveLocalModel) {
     this.isAdaptiveLocalModel = isAdaptiveLocalModel;
+  }
+
+  public boolean isLastCrack() {
+    return isLastCrack;
+  }
+
+  public void setLastCrack(boolean isLastCrack) {
+    this.isLastCrack = isLastCrack;
+  }
+
+  public IPoint3d getNextLastPoint() {
+    return nextLastPoint;
+  }
+
+  public void setNextLastPoint(IPoint3d nextLastPoint) {
+    this.nextLastPoint = nextLastPoint;
+  }
+
+  public double getNextLastTheta() {
+    return nextLastTheta;
+  }
+
+  public void setNextLastTheta(double nextLastTheta) {
+    this.nextLastTheta = nextLastTheta;
+  }
+
+  public IPoint3d getNextFirstPoint() {
+    return nextFirstPoint;
+  }
+
+  public void setNextFirstPoint(IPoint3d nextFirstPoint) {
+    this.nextFirstPoint = nextFirstPoint;
+  }
+
+  public double getNextFirstTheta() {
+    return nextFirstTheta;
+  }
+
+  public void setNextFirstTheta(double nextFirstTheta) {
+    this.nextFirstTheta = nextFirstTheta;
+  }
+
+  public boolean isInitialNotch() {
+    return isInitialNotch;
+  }
+
+  public void setInitialNotch(boolean isInitialNotch) {
+    this.isInitialNotch = isInitialNotch;
+  }
+
+  public boolean isDoubleCrackTipAnalysis() {
+    return doubleCrackTipAnalysis;
+  }
+
+  public void setDoubleCrackTipAnalysis(boolean isDoubleCrackTipAnalysis) {
+    this.doubleCrackTipAnalysis = isDoubleCrackTipAnalysis;
+  }
+
+  public ArrayList<Node> getEnrichedNodesByHeaviside() {
+    return enrichedNodesByHeaviside;
+  }
+
+  public void setEnrichedNodesByHeaviside(ArrayList<Node> enrichedNodesByHeaviside) {
+    this.enrichedNodesByHeaviside = enrichedNodesByHeaviside;
+  }
+
+  public boolean isStableEnrichmentStrategy() {
+    return stableEnrichmentStrategy;
+  }
+
+  public void setStableEnrichmentStrategy(boolean stableEnrichmentStrategy) {
+    this.stableEnrichmentStrategy = stableEnrichmentStrategy;
+  }
+
+  public ArrayList<Double> getSifsFirstCrackTip() {
+    return sifsFirstCrackTip;
+  }
+
+  public void setSifsFirstCrackTip(ArrayList<Double> sifsFirstCrackTip) {
+    this.sifsFirstCrackTip = sifsFirstCrackTip;
+  }
+
+  public ArrayList<Double> getSifsSecondCrackTip() {
+    return sifsSecondCrackTip;
+  }
+
+  public void setSifsSecondCrackTip(ArrayList<Double> sifsSecondCrackTip) {
+    this.sifsSecondCrackTip = sifsSecondCrackTip;
   }
 
   // ## END GETTERS AND SETTERS #

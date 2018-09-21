@@ -33,7 +33,9 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -114,6 +116,13 @@ public class GFemElement extends ParametricElement {
 
   /** The Degeneration list of this Element. */
   private final ArrayList<Degeneration> additionalDegenerations = new ArrayList<Degeneration>();
+
+  // GMF
+
+  /**
+   * A list of all the cracks that interacts with this element.
+   */
+  private ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = new ArrayList<NewLefmCrackGrowthByGfem>();
 
   /**
    * Return the Internal Variables in a provided point.
@@ -1258,6 +1267,19 @@ public class GFemElement extends ParametricElement {
         if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE")
             .get(j) instanceof GlobalLocalEnrichment) {
           isEnriched = true;
+        } else {
+          
+          //GMF - Stable Global-Local Enrichment:
+          
+          if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE")
+              .get(j) instanceof StableEnrichmentType) {
+            StableEnrichmentType stableEnrich = (StableEnrichmentType) this.getIncidence().get(i).getNode()
+                .getArrayNodeValues("ENRICHMENT_TYPE").get(j);
+            if (stableEnrich.getEnrich() instanceof GlobalLocalEnrichment) {
+              isEnriched = true;
+            }
+
+          }
         }
       }
     }
@@ -1457,6 +1479,14 @@ public class GFemElement extends ParametricElement {
       }
     }
     return isStep3;
+  }
+
+  public ArrayList<NewLefmCrackGrowthByGfem> getListOfCracks() {
+    return listOfCracks;
+  }
+
+  public void setListOfCracks(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
+    this.listOfCracks = listOfCracks;
   }
 
 }

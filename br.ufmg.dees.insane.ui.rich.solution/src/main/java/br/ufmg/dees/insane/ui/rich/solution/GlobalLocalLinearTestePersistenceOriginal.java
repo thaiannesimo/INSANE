@@ -63,7 +63,7 @@ public class GlobalLocalLinearTestePersistenceOriginal {
     p.setSolution(smTest.simulationManager.getGlobalSolution());
 
     // Setei o datamanager na persistencia
-    p.setGlobalLocaldataManager(smTest.simulationManager.getGlobalLocalDataManager());
+    p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
     // Running tests
     smTest.testGlobalLocal();
   }

@@ -48,14 +48,21 @@ public class GlobalLocalCrackPropagationPersistence {
    * checking what needs to be checked.
    * 
    * @param args string
+   * @throws Exception
    */
-  public static void main(String[] args) {
+  public static void main(String[] args) throws Exception {
     // The class test
     GlobalLocalCrackPropagationPersistence smTest = new GlobalLocalCrackPropagationPersistence();
     smTest.prepareTest();
     smTest.simulationManager.addObserver(p);
+
+    // // Configuring persistence
+    p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
+    p.setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+
     // Running tests
     smTest.testGlobalLocal();
+
   }
 
   // # TEST CLASS METHODS #this.removeDegenerationsLocal();
@@ -72,9 +79,6 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    // simulationManager.setLocalProblemCenterPoint(new IPoint3d(4.20, 9.75, 0.0));
-    // simulationManager.setLocalProblemHeight(3);
-    // simulationManager.setLocalProblemWidth(3);
     simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(1);
@@ -82,8 +86,15 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
-    simulationManager.setGlobalLocalCycles(3);
+    // simulationManager.setGlobalLocalCycles(3);
     simulationManager.setEvaluationModel("Local");
+    // simulationManager.setKappaParameter(1E7);
+
+    // IRREGULAR MESH
+    simulationManager.setIrregularMesh(true);
+
+    // STABLE GLOBAL LOCAL ENRICHMENT:
+    simulationManager.setStableGlobalLocalEnrichment(false);
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
@@ -143,16 +154,17 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 9.75, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.43301270, 0.25, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 0.0;
+    double firstTheta = 0.52359878;
+
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(1.25, 9.75, 0.0);
+    IPoint3d secondPoint = new IPoint3d(-0.43301270, -0.25, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 0.0;
+    double secondTheta = 3.66519143;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
     int fracModes = 4;
@@ -161,21 +173,23 @@ public class GlobalLocalCrackPropagationPersistence {
     double interactIntegRadiusMultiplier = 2.0;
     this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
-    int singleOrDoubleCrackTip = 1;
+    int singleOrDoubleCrackTip = 2;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 0.375;
+    double crackIncrement = 0.370;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 3;
+    int crackPropagationSteps = 8;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp
 
   /**
    * testGlobalLocalLinearWithHeterogeneity.
+   * 
+   * @throws Exception
    */
-  public void testGlobalLocal() {
+  public void testGlobalLocal() throws Exception {
     System.out.println("\n### testGlobalLocal");
     simulationManager.execute();
   }

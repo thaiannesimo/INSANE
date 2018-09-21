@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.Random;
 
-public class RandomDegenerationTreatTypeSetuper implements Setuper {
+public class RandomDegenerationTreatTypeSetuper implements HeterogeneitySetuper {
    
   @Override
   public void setUp(Model numericalModel, ModelDataManager dataManager) {

@@ -70,7 +70,7 @@ import java.util.ListIterator;
  * @author Humberto Monteiro
  *
  */
-public class NonConformMeshMultiphaseElementTreatTypeSetuper implements Setuper {
+public class NonConformMeshMultiphaseElementTreatTypeSetuper implements HeterogeneitySetuper {
 
   /**
    * Checks whether a element integration point (degeneration) is inside a
