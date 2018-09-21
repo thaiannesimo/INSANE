@@ -39,7 +39,7 @@ public class GlobalLocalPhysicallyNonLinearSimulationManager extends GlobalLocal
 
     System.out.println("\n \nSolving Initial Global Problem");
 
-    ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
+   // ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
 //     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("25"));
 //     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("26"));
 //     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("28"));
@@ -77,36 +77,36 @@ public class GlobalLocalPhysicallyNonLinearSimulationManager extends GlobalLocal
 //    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("22"));
     //globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("18"));
 
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("6"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("7"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("153"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("154"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("155"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("156"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("51"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("52"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("38"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("39"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("44"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("45"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("54"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("55"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("47"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("40"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("157"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("158"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("46"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("49"));
-     //globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("10"));
-     //globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("11"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("48"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("53"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("2"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("4"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("3"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("5"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("50"));
-     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("56"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("6"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("7"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("153"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("154"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("155"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("156"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("51"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("52"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("38"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("39"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("44"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("45"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("54"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("55"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("47"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("40"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("157"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("158"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("46"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("49"));
+//     //globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("10"));
+//     //globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("11"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("48"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("53"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("2"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("4"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("3"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("5"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("50"));
+//     globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("56"));
 
     // Painel samuel
 
@@ -218,8 +218,9 @@ public class GlobalLocalPhysicallyNonLinearSimulationManager extends GlobalLocal
     
 //    globalEnrichedNodes.add(this.getGlobalLocalDataManager().getGlobalModel().getNode("4"));
 //
-    this.setGlobalEnrichedNodes(globalEnrichedNodes);
-
+//    this.setGlobalEnrichedNodes(globalEnrichedNodes);
+//
+    ((GlobalSetuperGfem) globalSetuper).getAllEnrichedGlobalNodes();
     ((GlobalSetuperGfem) globalSetuper).createGlDofs();
     // Atenção: o método setGlobalLocalEnrichment1() é referente ao enriquecimento
     // GlobalLocalEnrichmentNotNestedIntegration
@@ -233,7 +234,7 @@ public class GlobalLocalPhysicallyNonLinearSimulationManager extends GlobalLocal
     this.setUpLocalProblem();
     ((GlobalSetuperGfem2) globalSetuper).setLocalandGlobalElementInTheDegenerationGlobal();
 
-    ((EquilibriumPath) globalSolution).setNumMaxSteps(200);
+    ((EquilibriumPath) globalSolution).setNumMaxSteps(300);
     //Step step = new StandardNewtonRaphsonTeste();
     Step step = new StandardNewtonRaphsonGLLarissa();
 
@@ -244,7 +245,7 @@ public class GlobalLocalPhysicallyNonLinearSimulationManager extends GlobalLocal
     //((StandardNewtonRaphsonTeste) step).setLocalSolver(localSolution);
 
     step.setSolverAdapter(new GfemSolverAdapter());
-    step.setNumMaxIterations(50);
+    step.setNumMaxIterations(100);
     step.setTolerance(0.0001);
     step.setConvType((byte) 2);
     step.setEquilibriumType((byte) 2);

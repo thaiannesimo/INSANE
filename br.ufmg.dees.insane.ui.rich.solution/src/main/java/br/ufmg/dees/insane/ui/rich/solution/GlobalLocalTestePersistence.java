@@ -99,9 +99,9 @@ public class GlobalLocalTestePersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(1000.0, 100.0, 0.0)); // enrich n2
-    simulationManager.setLocalProblemHeight(210);
-    simulationManager.setLocalProblemWidth(200);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(312.5, 281.25, 0.0)); // enrich n2
+    simulationManager.setLocalProblemHeight(260);
+    simulationManager.setLocalProblemWidth(320);
     simulationManager.setDivisionsNumber(2);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(4);
@@ -121,10 +121,10 @@ public class GlobalLocalTestePersistence {
     simulationManager.setLocalProblemDriver(pd);
 
     // ConstitutiveModel
-    ConstitutiveModel cm = ConstitutiveModel.createInstance("MLFOCM_SCM_FD", am.getLabel());
+    //ConstitutiveModel cm = ConstitutiveModel.createInstance("MLFOCM_SCM_FD", am.getLabel());
     //ConstitutiveModel cm = ConstitutiveModel.createInstance("SLFICM_SIDamage_Mazars", am.getLabel());
     //ConstitutiveModel cm = ConstitutiveModel.createInstance("LinearElasticConstModel", am.getLabel());
-    //ConstitutiveModel cm = ConstitutiveModel.createInstance("MLFICM_Volumetric_DamageModel", am.getLabel());
+    ConstitutiveModel cm = ConstitutiveModel.createInstance("MLFICM_Volumetric_DamageModel", am.getLabel());
     simulationManager.setLocalConstitutiveModel(cm);
     
     //Pega o material do global
@@ -132,7 +132,7 @@ public class GlobalLocalTestePersistence {
 
     // Degenerations
     GlobalLocalDegeneration deg = new GlobalLocalDegeneration();
-    deg.setThickness(50);
+    deg.setThickness(100);
     deg.setMaterial(mat);
     deg.setOriginalLabel("dMatrix");
     simulationManager.setLocalDegeneration(deg);
