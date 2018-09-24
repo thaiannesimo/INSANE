@@ -118,6 +118,8 @@ public class InsaneInterface extends Interface {
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
   private static CmdMenu itemMeshlessnodes = new CmdMenu("Import nodes to meshless xml",
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
+  private static CmdMenu itemGmshToInsane = new CmdMenu("Import Gmsh mesh file",
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
   private static CmdMenu itemLoadPostpXMLFile = new CmdMenu("...  Postp Model XML Files");
   private final CmdMenu itemClose = new CmdMenu("Close");
   private final CmdMenu itemExit = new CmdMenu("Exit");
@@ -512,7 +514,7 @@ public class InsaneInterface extends Interface {
     itemSave.setText(bundle.getString("itmSave"));
     itemSaveAs.setText(bundle.getString("itmSaveAs"));
     itemAnsysToInsaneFiles.setText(bundle.getString("itemAnsysToInsaneFiles"));
-    itemAbaqusToInsaneFiles.setText(bundle.getString("itemAbaqusToInsaneFiles"));
+    //itemAbaqusToInsaneFiles.setText(bundle.getString("itemAbaqusToInsaneFiles"));
     itemVtkToInsaneFiles.setText(bundle.getString("itemVtkToInsaneFiles"));
     itemMeshlessnodes.setText(bundle.getString("itemMeshlessnodes"));
     itemLoadPostpXMLFile.setText(bundle.getString("itmLoadPostpXMLFiles"));
@@ -612,6 +614,10 @@ public class InsaneInterface extends Interface {
     menuImport.add(itemMeshlessnodes);
     itemMeshlessnodes.removeListeners();
     itemMeshlessnodes.addActionListener(this);
+    
+    menuImport.add(itemGmshToInsane);
+    itemGmshToInsane.removeListeners();
+    itemGmshToInsane.addActionListener(this);
 
     menuResults.add(itemLoadPostpXMLFile);
     itemLoadPostpXMLFile.removeListeners();
@@ -1198,6 +1204,10 @@ public class InsaneInterface extends Interface {
   public CmdMenu getItemVtkToInsaneFiles() {
     return itemVtkToInsaneFiles;
   }
+  
+  public CmdMenu getItemGmshToInsane() {
+    return itemGmshToInsane;
+  }
 
   /**
    * Returns ItemMeshlessnodes.
@@ -1239,6 +1249,10 @@ public class InsaneInterface extends Interface {
     InsaneInterface.itemVtkToInsaneFiles = itemVtkToInsaneFiles;
   }
 
+	public void setItemGmshToInsane(CmdMenu itemGmshToInsane) {
+    InsaneInterface.itemGmshToInsane = itemGmshToInsane;
+  }
+  
   /**
    * Returns itemShowConsoleCheckBox.
    * @return itemShowConsoleCheckBox
