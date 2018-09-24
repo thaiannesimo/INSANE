@@ -491,9 +491,17 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       //-----------------------------------------------------------------------------------------------------
       
-      IMatrix phiStrainAux = mdPhi.mul2(mMatrixCentroid);
+      IMatrix phiStrainAux1 = mdPhi.mul2(mMatrixCentroid);
       
-      phiStrainAux.add((natCoordGradMatrixCentroid.mul2(mGradMatrixCentroid)).scale2(-mFunctionCentroid));
+      IMatrix phiStrainAux21 = natCoordGradMatrixCentroid.mul2(mGradMatrixCentroid);
+      
+      IMatrix phiStrainAux22 = phiStrainAux21.scale2(mFunctionCentroid);
+      
+      IMatrix phiStrainAux2 = phiStrainAux22.scale2(-1.0);
+      
+      IMatrix phiStrainAux = new IMatrix(phiStrainAux1);
+      
+      phiStrainAux.add(phiStrainAux2);
       
       IVector phiStrain = phiStrainAux.mul(displJump);
       
@@ -501,7 +509,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       IVector regStrain = new IVector(strain); 
       
-      regStrain.add(phiStrain.scale2(-1.0));
+      IVector regStrainAux = phiStrain.scale2(-1.0);
+      
+      regStrain.add(regStrainAux);
    
       IVector stress = matrixEo.mul(regStrain);
       
@@ -582,12 +592,12 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     IMatrix mEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
 
     if (discontActive) {
+
+      IMatrix mbNcTmEoTotal = new IMatrix(8,3);
       
       IMatrix mbNctTotal = new IMatrix(8,12);
 
       IMatrix derivedStressTotal = new IMatrix(12,3);
-      
-      IMatrix mbNcTmEoTotal = new IMatrix(8,3);
       
       IMatrix dfduInv = dFdU.inverse(); // Ok
       
@@ -602,9 +612,17 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       //-----------------------------------------------------------------------------------------------------
       
-      IMatrix dEdU = mDPhi.mul2(mMatrixCentroid);
+      IMatrix dEdUaux1 = mDPhi.mul2(mMatrixCentroid);
       
-      dEdU.add((natCoordGradMatrixCentroid.mul2(mGradMatrixCentroid)).scale2(-mFunctionCentroid));
+      IMatrix dEdUaux21 = natCoordGradMatrixCentroid.mul2(mGradMatrixCentroid);
+      
+      IMatrix dEdUaux22 = dEdUaux21.scale2(mFunctionCentroid);
+      
+      IMatrix dEdUaux2 = dEdUaux22.scale2(-1.0);
+      
+      IMatrix dEdU = new IMatrix(dEdUaux1);
+      
+      dEdU.add(dEdUaux2);
 
       //-----------------------------------------------------------------------------------------------------
       
@@ -640,11 +658,20 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       IMatrix dFdE = new IMatrix(mbNcTmEoTotal);
       
-      dFdE.add((mbNctTotal.mul2(derivedStressTotal)).scale2(-1.0));
+      IMatrix dFdEAux11 = mbNctTotal.mul2(derivedStressTotal);
+      
+      IMatrix dFdEAux1 = dFdEAux11.scale2(-1.0);
+      
+      dFdE.add(dFdEAux1);
       
       //-----------------------------------------------------------------------------------------------------
       
-      IMatrix aux = ((dEdU.mul2(dfduInv)).mul2(dFdE)).scale2(-1.0);
+      IMatrix aux1 = dEdU.mul2(dfduInv);
+      
+      IMatrix aux2 = aux1.mul2(dFdE);
+      
+      IMatrix aux = aux2.scale2(-1.0);
+
       
       IMatrix mI = new IMatrix(3, 3);
       mI.setIdentity();

@@ -72,8 +72,8 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
   private static Double w = 1.0;
   private static Double t = 1.0;
   
-  private static int neA = 10; // original
-  private static int neH = 10; // original
+  private static int neA = 4; // original
+  private static int neH = 4; // original
   //private static int neA = 1;
   //private static int neH = 1;
   private static int neW = 1;
