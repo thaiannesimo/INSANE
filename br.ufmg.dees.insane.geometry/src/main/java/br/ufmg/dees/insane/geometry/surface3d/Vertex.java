@@ -146,6 +146,11 @@ public class Vertex {
   private String elementThatOwnsMe;
   
   /**
+   * The Displacement Correlation Method's list of points aligned with this Vertex.
+   */
+  private List<IPoint3d> dcmPoints;
+  
+  /**
    * The default constructor of the Vertex class.
    */
   public Vertex() {
@@ -158,6 +163,7 @@ public class Vertex {
     this.conormalVector = new IVector(3);
     this.advanceVectorDj = new IVector(3);
     this.advanceVectorDj.zero();
+    this.dcmPoints = new ArrayList<IPoint3d>();
   }
 
   /**
@@ -520,6 +526,32 @@ public class Vertex {
    */
   public void setElementThatOwnsMe(String elementThatOwnsMe) {
     this.elementThatOwnsMe = elementThatOwnsMe;
+  }
+
+  /**
+   * Returns the Displacement Correlation Method's list of points aligned with this Vertex.
+   * @return the Displacement Correlation Method's list of points aligned with this Vertex.
+   */
+  public List<IPoint3d> getDcmPoints() {
+    return dcmPoints;
+  }
+
+  /**
+   * Sets the Displacement Correlation Method's list of points aligned with this Vertex.
+   * @param dcmPoints the dcmPoints to set
+   */
+  public void setDcmPoints(List<IPoint3d> dcmPoints) {
+    this.dcmPoints = dcmPoints;
+  }
+  
+  /**
+   * Adds the provided point to the Displacement Correlation Method's list of points aligned with this Vertex.
+   * @param point the provided point to be added to Displacement Correlation Method's list
+   */
+  public void addDcmPoints(IPoint3d point) {
+    if (!this.dcmPoints.contains(point)) {
+      this.dcmPoints.add(point);
+    }
   }
 
 }

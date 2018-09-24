@@ -304,6 +304,45 @@ public class Facet {
    * @param point The provided point
    * @return True if the provided point lies inside this facet's plane triangle and false otherwise.
    */
+  public boolean pointLiesInsideMeOnPlane(double[] point) {
+    IVector p = new IVector(3);
+    p.set(point);
+    IVector a = this.getMyVertices().get(0).getCoords().toVector();
+    IVector b = this.getMyVertices().get(1).getCoords().toVector();
+    IVector c = this.getMyVertices().get(2).getCoords().toVector();
+    boolean result = false;
+    if (sameSideAndOnPlane(p,a,b,c) && sameSideAndOnPlane(p,b,a,c) && sameSideAndOnPlane(p,c,a,b)) {
+      result = true;
+    }
+    return result;
+  }
+  
+  private boolean sameSideAndOnPlane(IVector p1, IVector p2, IVector a, IVector b) {
+    IVector ba = b.sub2(a);
+    IVector p1a = p1.sub2(a);
+    IVector p2a = p2.sub2(a);
+    IVector cp1 = ba.cross(p1a);
+    IVector cp2 = ba.cross(p2a);
+    
+    double tolerance = 1.0e-04;
+    boolean result = false;
+    // same side test
+    if (cp1.dot(cp2) >= 0) {
+      IVector p1p2 = p1.sub2(p2);
+      double test = Math.abs(p1p2.dot(this.getNormalVector()));
+      // on plane test: test if the provided point is on the triangle's plane
+      if (test <= tolerance) {
+        result = true;
+      }
+    } 
+    return result;
+  }
+  
+  /**
+   * Returns true if the provided point lies inside this facet's plane triangle and false otherwise.
+   * @param point The provided point
+   * @return True if the provided point lies inside this facet's plane triangle and false otherwise.
+   */
   public boolean pointLiesInsideMe(double[] point) {
     
     IVector queryPoint = new IVector(3);
@@ -367,6 +406,141 @@ public class Facet {
   }
   
   
+  /**
+   * Returns the shorter distance between the provided point and this Facet.
+   * @param point the provided point
+   * @return the shorter distance between the provided point and this Facet
+   */
+  public double distanceFromMe(double[] point) {
+    IVector p = new IVector(point);
+    IVector q = new IVector(this.getMyCentroid().getCoords());
+    IVector pq = q.sub2(p);
+    IVector n = this.getNormalVector();
+    double distance = Math.abs(pq.dot(n)) / n.norm();
+    return distance;
+  }
   
+  /**
+   * Returns the major value of the x coordinate measured from the vertices of this facet.
+   * @return the major value of the x coordinate measured from the vertices of this facet.
+   */
+  public double getMyMaxCoordX() {
+    double xMax = Double.NEGATIVE_INFINITY;
+    ListIterator<Vertex> vertices = this.getMyVertices().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vertex = vertices.next();
+      if (vertex.getCoords().getX() > xMax) {
+        xMax = vertex.getCoords().getX();
+      }
+    }
+    return xMax;
+  }
+  
+  /**
+   * Returns the minor value of the x coordinate measured from the vertices of this facet.
+   * @return the minor value of the x coordinate measured from the vertices of this facet.
+   */
+  public double getMyMinCoordX() {
+    double xMin = Double.POSITIVE_INFINITY;
+    ListIterator<Vertex> vertices = this.getMyVertices().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vertex = vertices.next();
+      if (vertex.getCoords().getX() < xMin) {
+        xMin = vertex.getCoords().getX();
+      }
+    }
+    return xMin;
+  }
+  
+  /**
+   * Returns the major value of the y coordinate measured from the vertices of this facet.
+   * @return the major value of the y coordinate measured from the vertices of this facet.
+   */
+  public double getMyMaxCoordY() {
+    double yMax = Double.NEGATIVE_INFINITY;
+    ListIterator<Vertex> vertices = this.getMyVertices().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vertex = vertices.next();
+      if (vertex.getCoords().getY() > yMax) {
+        yMax = vertex.getCoords().getY();
+      }
+    }
+    return yMax;
+  }
+  
+  /**
+   * Returns the minor value of the y coordinate measured from the vertices of this facet.
+   * @return the minor value of the y coordinate measured from the vertices of this facet.
+   */
+  public double getMyMinCoordY() {
+    double yMin = Double.POSITIVE_INFINITY;
+    ListIterator<Vertex> vertices = this.getMyVertices().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vertex = vertices.next();
+      if (vertex.getCoords().getY() < yMin) {
+        yMin = vertex.getCoords().getY();
+      }
+    }
+    return yMin;
+  }
+  
+  /**
+   * Returns the major value of the z coordinate measured from the vertices of this facet.
+   * @return the major value of the z coordinate measured from the vertices of this facet.
+   */
+  public double getMyMaxCoordZ() {
+    double zMax = Double.NEGATIVE_INFINITY;
+    ListIterator<Vertex> vertices = this.getMyVertices().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vertex = vertices.next();
+      if (vertex.getCoords().getZ() > zMax) {
+        zMax = vertex.getCoords().getZ();
+      }
+    }
+    return zMax;
+  }
+  
+  /**
+   * Returns the minor value of the z coordinate measured from the vertices of this facet.
+   * @return the minor value of the z coordinate measured from the vertices of this facet.
+   */
+  public double getMyMinCoordZ() {
+    double zMin = Double.POSITIVE_INFINITY;
+    ListIterator<Vertex> vertices = this.getMyVertices().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vertex = vertices.next();
+      if (vertex.getCoords().getZ() < zMin) {
+        zMin = vertex.getCoords().getZ();
+      }
+    }
+    return zMin;
+  }
+  
+  /**
+   * Returns true if the provided point has coordinates between 
+   * the coordinates of the vertices that belongs to this facet and false if it hasn't.
+   * @param point The provided point
+   * @param tolerance the tolerance
+   * @return true if the provided point has coordinates between 
+   * the coordinates of the vertices that belongs to this facet and false if it hasn't.
+   */
+  public boolean pointHasCoordsBetweenMyCoords(double[] point, double tolerance) {
+    boolean result = false;
+    double xMin = this.getMyMinCoordX();
+    double xMax = this.getMyMaxCoordX();
+    double yMin = this.getMyMinCoordY();
+    double yMax = this.getMyMaxCoordY();
+    double zMin = this.getMyMinCoordZ();
+    double zMax = this.getMyMaxCoordZ();
+    double x = point[0];
+    double y = point[1];
+    double z = point[2];
+    if((xMin - tolerance) <= x && x <= (xMax + tolerance)
+        && (yMin - tolerance) <= y && y <= (yMax + tolerance)
+        && (zMin - tolerance) <= z && z <= (zMax + tolerance)) {
+      result = true;
+    }
+    return result;
+  }
 
 }

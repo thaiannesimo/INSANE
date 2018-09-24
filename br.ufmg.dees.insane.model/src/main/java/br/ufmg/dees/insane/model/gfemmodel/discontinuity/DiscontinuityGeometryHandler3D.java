@@ -285,9 +285,9 @@ public class DiscontinuityGeometryHandler3D {
       this.surface3d = new Surface3d();
       this.surface3d.setLabel("crack surface");
     } else {
-      this.surface3d.setMyFacets(new ArrayList<Facet>());
-      this.surface3d.setMyVertices(new ArrayList<Vertex>());
-      this.surface3d.setMyTip(new ArrayList<FacetEdge>());
+      this.surface3d.getMyFacets().clear();
+      this.surface3d.getMyVertices().clear();
+      this.surface3d.getMyTip().clear();
     }
     for (int i = 0; i < numberOfCutPoints; i++) {
       double x = cutGridPoints[i][0];
@@ -344,7 +344,7 @@ public class DiscontinuityGeometryHandler3D {
     }
     m_cutTriangles.addAll(cutTriangles);
 
-    // get the neighbours of the cut cells
+    // get the neighbors of the cut cells
     int[][] cutNeighbours = new int[numberOfCutTriangles][3];
     ListIterator<Segment_3> cutSegmentIterator1 = cutSegments.listIterator();
     int cutSegment1Id = 0;
