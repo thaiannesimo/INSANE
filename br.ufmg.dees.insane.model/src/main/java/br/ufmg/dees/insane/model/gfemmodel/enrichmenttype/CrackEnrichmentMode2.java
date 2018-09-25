@@ -273,11 +273,9 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     if (localElement.getAnalysisModel() instanceof GFemPlaneStress) {
       k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"))
           / (1 + localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
-    }
-    // else if(localElement.getAnalysisModel() instanceof GfemPlaneStrain){
-    // double k = 3 -
-    // 4*localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
-    // }
+    }     else if(localElement.getAnalysisModel() instanceof GFemPlaneStrain){
+     k = 3 - 4*localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+     }
 
     double sint = Math.sin(this.theta0);
     double cost = Math.cos(this.theta0);
