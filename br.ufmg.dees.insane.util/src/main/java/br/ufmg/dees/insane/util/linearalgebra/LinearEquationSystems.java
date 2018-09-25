@@ -588,9 +588,9 @@ public class LinearEquationSystems implements Serializable {
     IVector fn = new IVector(tij.getSize());
     fn = tij.vecDotVec(f);
 
-    ke.normPrincDiag(tij, k);
+    ke.normPrincDiag(tij, k); 
     kn.set(ke);
-//    System.out.println("Condition number is: " + kn.cond2norm());
+    System.out.println("Condition number is: " + kn.cond2norm());
     
     babuskaPerturb = 1e-10;
     ke.addPerturbDiag(babuskaPerturb);
