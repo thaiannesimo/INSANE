@@ -296,10 +296,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
         System.out.println("Degrees of freedom = " + nGL);
         
         // SIF by JIntegral
-        double thetaCrack = 3.141592653589793; //0.0;
+        double thetaCrack = 0.78539816300; //5.497787144; //3.141592653589793;
         IPoint3d crackTipPoint = new IPoint3d();
-        crackTipPoint.setX(3.5);
-        crackTipPoint.setY(0.0);
+        crackTipPoint.setX(1.0);
+        crackTipPoint.setY(5.0);
         crackTipPoint.setZ(0.0);
         double integRadius = 2.0;
         LefmCrackGrowthByGfem sif = new LefmCrackGrowthByGfem();
