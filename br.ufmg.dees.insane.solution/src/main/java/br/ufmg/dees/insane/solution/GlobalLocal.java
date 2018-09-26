@@ -174,33 +174,34 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
       IMatrix cuu = globalAssembler.getCuu();
       sel.setAMatrix(cuu);
+      sel.solveEquations();
       // solverType = 4;
-
-      // Choice of the solver:
-      if (this.getGlobalSolverType() == 1) { // Cholesky method
-        sel.choleskySolver(cuu, sel.getBVector());
-
-      } else if (this.getGlobalSolverType() == 2) { // Crout method
-        sel.croutSolver(cuu, sel.getBVector());
-
-      } else if (this.getGlobalSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-        sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
-
-      } else if (this.getGlobalSolverType() == 4) { // Babuska Method with PCCG
-        sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
-
-      } else if (this.getGlobalSolverType() == 200) { // SuiteSparse
-        double[] w = new double[sel.getBVector().getSize()];
-        w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
-        sel.setXVector(new IVector(w));
-
-      } else if (this.getGlobalSolverType() == 201) { // SuiteSparse
-        double[] w = new double[sel.getBVector().getSize()];
-        w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
-        sel.setXVector(new IVector(w));
-      } else {
-        sel.croutSolver();
-      }
+//
+//      // Choice of the solver:
+//      if (this.getGlobalSolverType() == 1) { // Cholesky method
+//        sel.choleskySolver(cuu, sel.getBVector());
+//
+//      } else if (this.getGlobalSolverType() == 2) { // Crout method
+//        sel.croutSolver(cuu, sel.getBVector());
+//
+//      } else if (this.getGlobalSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
+//        sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
+//
+//      } else if (this.getGlobalSolverType() == 4) { // Babuska Method with PCCG
+//        sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
+//
+//      } else if (this.getGlobalSolverType() == 200) { // SuiteSparse
+//        double[] w = new double[sel.getBVector().getSize()];
+//        w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
+//        sel.setXVector(new IVector(w));
+//
+//      } else if (this.getGlobalSolverType() == 201) { // SuiteSparse
+//        double[] w = new double[sel.getBVector().getSize()];
+//        w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
+//        sel.setXVector(new IVector(w));
+//      } else {
+//        sel.croutSolver();
+//      }
 
       globalAssembler.setXu(sel.getXVector());
       // System.out.println(" Displacement, 1st step: \n" + sel.getXVector());
@@ -306,33 +307,34 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           sel.addToBVector(localAssembler.getEp());
           IMatrix cuu = localAssembler.getCuu();
           sel.setAMatrix(cuu);
+          sel.solveEquations();
           // solverType = 4;
 
-          // Choice of the solver:
-          if (this.getLocalSolverType() == 1) { // Cholesky method
-            sel.choleskySolver(cuu, sel.getBVector());
-
-          } else if (this.getLocalSolverType() == 2) { // Crout method
-            sel.croutSolver(cuu, sel.getBVector());
-
-          } else if (this.getLocalSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-            sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
-
-          } else if (this.getLocalSolverType() == 4) { // Babuska Method with PCCG
-            sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
-
-          } else if (this.getLocalSolverType() == 200) { // SuiteSparse
-            double[] w = new double[sel.getBVector().getSize()];
-            w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
-            sel.setXVector(new IVector(w));
-
-          } else if (this.getLocalSolverType() == 201) { // SuiteSparse
-            double[] w = new double[sel.getBVector().getSize()];
-            w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
-            sel.setXVector(new IVector(w));
-          } else {
-            sel.croutSolver();
-          }
+//          // Choice of the solver:
+//          if (this.getLocalSolverType() == 1) { // Cholesky method
+//            sel.choleskySolver(cuu, sel.getBVector());
+//
+//          } else if (this.getLocalSolverType() == 2) { // Crout method
+//            sel.croutSolver(cuu, sel.getBVector());
+//
+//          } else if (this.getLocalSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
+//            sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
+//
+//          } else if (this.getLocalSolverType() == 4) { // Babuska Method with PCCG
+//            sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
+//
+//          } else if (this.getLocalSolverType() == 200) { // SuiteSparse
+//            double[] w = new double[sel.getBVector().getSize()];
+//            w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
+//            sel.setXVector(new IVector(w));
+//
+//          } else if (this.getLocalSolverType() == 201) { // SuiteSparse
+//            double[] w = new double[sel.getBVector().getSize()];
+//            w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
+//            sel.setXVector(new IVector(w));
+//          } else {
+//            sel.croutSolver();
+//          }
 
           localAssembler.setXu(sel.getXVector());
 
@@ -455,33 +457,34 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         sel.addToBVector(this.getCupXp());
         IMatrix cuu = globalAssembler.getCuu();
         sel.setAMatrix(cuu);
+        sel.solveEquations();
         // solverType = 201;
 
         // Choice of the solver:
-        if (this.getGlobalLocalSolverType() == 1) { // Cholesky method
-          sel.choleskySolver(cuu, sel.getBVector());
-
-        } else if (this.getGlobalLocalSolverType() == 2) { // Crout method
-          sel.croutSolver(cuu, sel.getBVector());
-
-        } else if (this.getGlobalLocalSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-          sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
-
-        } else if (this.getGlobalLocalSolverType() == 4) { // Babuska Method with PCCG
-          sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
-
-        } else if (this.getGlobalLocalSolverType() == 200) { // SuiteSparse
-          double[] w = new double[sel.getBVector().getSize()];
-          w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
-          sel.setXVector(new IVector(w));
-
-        } else if (this.getGlobalLocalSolverType() == 201) { // SuiteSparse
-          double[] w = new double[sel.getBVector().getSize()];
-          w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
-          sel.setXVector(new IVector(w));
-        } else {
-          sel.croutSolver();
-        }
+//        if (this.getGlobalLocalSolverType() == 1) { // Cholesky method
+//          sel.choleskySolver(cuu, sel.getBVector());
+//
+//        } else if (this.getGlobalLocalSolverType() == 2) { // Crout method
+//          sel.croutSolver(cuu, sel.getBVector());
+//
+//        } else if (this.getGlobalLocalSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
+//          sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
+//
+//        } else if (this.getGlobalLocalSolverType() == 4) { // Babuska Method with PCCG
+//          sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
+//
+//        } else if (this.getGlobalLocalSolverType() == 200) { // SuiteSparse
+//          double[] w = new double[sel.getBVector().getSize()];
+//          w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
+//          sel.setXVector(new IVector(w));
+//
+//        } else if (this.getGlobalLocalSolverType() == 201) { // SuiteSparse
+//          double[] w = new double[sel.getBVector().getSize()];
+//          w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
+//          sel.setXVector(new IVector(w));
+//        } else {
+//          sel.croutSolver();
+//        }
 
         System.out.println("Condition Number is = " + cuu.norm1() * cuu.inverse().norm1());
 

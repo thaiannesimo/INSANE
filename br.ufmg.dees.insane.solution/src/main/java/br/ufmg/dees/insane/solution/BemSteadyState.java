@@ -64,7 +64,7 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
       sel.setBVector(getCupXp().add2(assembler.getNu()));
       sel.setAMatrix(assembler.getCuu());
 
-      solve();
+      sel.solveEquations();
 
       assembler.setXu(sel.getXVector());
 
@@ -86,29 +86,29 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
     fed.mul(cup, assembler.getXp());
     return (fed);
   }
-
-  /** Solves linear system using the chosen solver. */
-  private void solve() {
-
-    switch (solverType) {
-      case 1:
-        sel.choleskySolver(sel.getAMatrix(), sel.getBVector());
-        break;
-      case 2:
-        sel.croutSolver(sel.getAMatrix(), sel.getBVector());
-        break;
-      case 3:
-        sel.preconditionedConjugateGradientsSolver(sel.getAMatrix(), sel.getBVector());
-        break;
-      case 4:
-        sel.babuskaSolverWithPccgDiag(sel.getAMatrix(), sel.getBVector());
-        break;
-      default:
-        sel.croutSolver();
-        break;
-    }
-
-  }
+//
+//  /** Solves linear system using the chosen solver. */
+//  private void solve() {
+//
+//    switch (solverType) {
+//      case 1:
+//        sel.choleskySolver(sel.getAMatrix(), sel.getBVector());
+//        break;
+//      case 2:
+//        sel.croutSolver(sel.getAMatrix(), sel.getBVector());
+//        break;
+//      case 3:
+//        sel.preconditionedConjugateGradientsSolver(sel.getAMatrix(), sel.getBVector());
+//        break;
+//      case 4:
+//        sel.babuskaSolverWithPccgDiag(sel.getAMatrix(), sel.getBVector());
+//        break;
+//      default:
+//        sel.croutSolver();
+//        break;
+//    }
+//
+//  }
 
   @Override
   public void setAssembler(Assembler asb) {
