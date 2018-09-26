@@ -69,14 +69,12 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
   public void execute() {
 
 	  
-	  HalfEdgeDataStructure model =  this.intFrame.getView().getController().getModel();
-	  
+	  HalfEdgeDataStructure model =  this.intFrame.getView().getController().getModel();	  
 	  LinkedList<Face> faces = model.getFacesList();
 	  for(int i = 0;i<faces.size();i++) {
 		  
 		  Face face = faces.get(i);
-		  if(!face.getValues().containsKey("Interface")) {
-			  
+		  if(!face.getValues().containsKey("Interface")) {			  
 			  
 			  LinkedList<Edge> edges = model.getEdges(face);
 			  
@@ -84,19 +82,18 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 				  
 				  Edge edge = edges.get(j);
 				  
-				  ArrayList aux = model.getFacesWithTheEdge(edge);
+				  ArrayList<Face> aux = model.getFacesWithTheEdge(edge);
 				  for(int k=0;k<aux.size();k++) {
 					  Face vizinha = (Face)aux.get(k);
 					  				  
-					  if(!vizinha.getId().equals(face.getId())&&!face.getValues().containsKey("Interface")) {
-						  
+					  if(!vizinha.getId().equals(face.getId())&&!vizinha.getValues().containsKey("Interface")) {
+					    
 						  System.out.println("Achou a face:"+vizinha.getId());
-						  
-						  
+						    
 						  Vertex s = edge.getVStart();
 						  String ids = model.getVerticesList().size()+1+"";
 						  Vertex si = new Vertex(ids,new IPoint3d(s.getCoords().getX()+0.1,s.getCoords().getY(),s.getCoords().getZ()));
- 					    model.addVertex(si);
+					    model.addVertex(si);
 						  
 						  Vertex e = edge.getVEnd();
 						  String ide = model.getVerticesList().size()+1+"";
@@ -117,31 +114,19 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 						  model.fillModelFromAFace(verticesAux, (model.getFacesList().size()+1)+"");
 						  model.getFacesList().getLast().getValues().put("Interface", true);
 						  
-//					  Edge nova = new Edge(si,ei);
-//            vizinha.replaceEdge(nova, edge);
-             
-//chamar redef face
-//comando que recebo novos vertices da face
-//pegar a face semelhante ao fillmodelfromface
-//tem uma face: trocar os dados a partir dos novos vertices
-            
 						  
-//						  LinkedList<Vertex> verticesViz = model.getVertices(vizinha);
-//              String idViz = vizinha.getId();
-//              model.removeFace(vizinha);
-//              model.fillModelFromAFace(verticesViz, idViz);
-						  
+						  model.relpaceEdge(vizinha, si, ei, s, e);
+              model.removeFace(vizinha);
+              
+						  LinkedList<Vertex> auxVerticesList = model.getVertices(vizinha);
+						  String idAux = vizinha.getId();
+
+
+						  model.fillModelFromAFace(auxVerticesList, idAux);
 					  }				  
 				  }  
-			  }
-			  
-			  
-		  }
-	
-		  
-		  
-		  
-		  
+			  }			  
+		  } 
 	  }
 	  
 	  this.intFrame.getView().getController().setModel(model);
