@@ -1,4 +1,7 @@
-package br.ufmg.dees.insane.util.linearalgebra;
+package br.ufmg.dees.insane.util.linearalgebra.solver;
+
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public class Crout extends Solver {
 

@@ -1,4 +1,8 @@
-package br.ufmg.dees.insane.util.linearalgebra;
+package br.ufmg.dees.insane.util.linearalgebra.solver;
+
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 
 public class BabuskaPcgDiag  extends Solver {
   private final double babuskaPerturb = 1e-10;

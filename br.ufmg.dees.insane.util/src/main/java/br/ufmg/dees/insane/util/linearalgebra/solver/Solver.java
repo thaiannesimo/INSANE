@@ -1,4 +1,7 @@
-package br.ufmg.dees.insane.util.linearalgebra;
+package br.ufmg.dees.insane.util.linearalgebra.solver;
+
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public abstract class Solver {
 
@@ -12,6 +15,9 @@ public abstract class Solver {
     
   }
 
+  /**Method for solving the linear equation system.
+   * @return systems' X vector containing 
+   */
   public abstract IVector solveX();
 
   public IMatrix getAMatrix() {
@@ -46,13 +52,14 @@ public abstract class Solver {
   public static Solver createInstance(int type) {
     switch (type) {  
       case 1:
-        
+        return new BabuskaPcgDiag();
       case 2:
-        return new Cholesky();
+        
       case 3:
         //return new
       case 4:
       case 5:
+        return new Cholesky();
       case 6:
       default:
         return new Crout(); 
