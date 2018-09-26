@@ -11,14 +11,17 @@ public class DenseColtVector extends IVector implements Serializable, Cloneable 
   private DenseDoubleMatrix1D vector;
 
   public DenseColtVector(double[] vector) {
+    super();
     this.vector = new DenseDoubleMatrix1D(vector);
   }
   
   public DenseColtVector(int length) {
+    super();
     this.vector = new DenseDoubleMatrix1D(length);
   }
   
   public DenseColtVector(IVector vector) {
+    super();
     this.vector = new DenseDoubleMatrix1D(vector.getVector());
   }
   
@@ -57,7 +60,7 @@ public class DenseColtVector extends IVector implements Serializable, Cloneable 
    * @param value to be added
    */
   public final void addElement(int index, double value) {
-    this.vector.set(index, this.vector.get(index)+value);
+    this.vector.set(index, this.vector.get(index) + value);
   }
   
   
