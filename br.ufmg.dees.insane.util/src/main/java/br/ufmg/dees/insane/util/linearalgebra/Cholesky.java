@@ -1,0 +1,14 @@
+package br.ufmg.dees.insane.util.linearalgebra;
+
+public class Cholesky extends Solver {
+
+  @Override
+  public IVector solveX() {
+    IVector x = new IVector(this.getAMatrix().getNumRow());
+    IMatrix cho = new IMatrix(this.getAMatrix().getNumRow(), this.getAMatrix().getNumCol());
+    this.getAMatrix().choleskyD(cho);
+    x.choleskyDBackSolve(cho, this.getVectorB());
+    return x;
+  }
+}
+
