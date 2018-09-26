@@ -135,7 +135,7 @@ public class HalfEdgeDataStructure implements Serializable {
           he = new HalfEdge(vertices.get(i), loop, edge);
           loop.getHalfEdgeList().add(he);
           this.getEdgesList().add(edge);
-          this.edgesList.add(edge);
+
         }
       } else {
         edge = new Edge(vertices.get(i), vertices.get(i + 1));
@@ -147,7 +147,6 @@ public class HalfEdgeDataStructure implements Serializable {
           he = new HalfEdge(vertices.get(i), loop, edge);
           loop.getHalfEdgeList().add(he);
           this.getEdgesList().add(edge);
-          this.edgesList.add(edge);
         }
       }
 
@@ -2441,17 +2440,14 @@ public class HalfEdgeDataStructure implements Serializable {
         if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
 
           halfEdge.setVertex(newVStart);
-          loop.getHalfEdgeList().add(halfEdge);
-          this.getEdgesList().add(edge);
-          this.edgesList.add(edge);
-
+     //     halfEdge.getEdge().setVStart(newVStart);
+          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId()+"-"+halfEdge.getEdge().getVEnd().getId());          
 
         } else { // LeftHalfEdge
-
+          
           halfEdge.setVertex(newVEnd);
-          loop.getHalfEdgeList().add(halfEdge);
-          this.getEdgesList().add(edge);
-          this.edgesList.add(edge);
+    //     halfEdge.getEdge().setVEnd(newVEnd);
+          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId()+"-"+halfEdge.getEdge().getVEnd().getId());          
 
         }
 
@@ -2460,18 +2456,15 @@ public class HalfEdgeDataStructure implements Serializable {
         if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
 
           halfEdge.setVertex(newVEnd);
-          loop.getHalfEdgeList().add(halfEdge);
-          this.getEdgesList().add(edge);
-          this.edgesList.add(edge);
-
+  //        halfEdge.getEdge().setVEnd(newVEnd);
+          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId()+"-"+halfEdge.getEdge().getVEnd().getId());          
           
         } else { // LeftHalfEdge
 
-          halfEdge.setVertex(newVStart);
-          loop.getHalfEdgeList().add(halfEdge);
-          this.getEdgesList().add(edge);
-          this.edgesList.add(edge);
-
+          halfEdge.setVertex(newVEnd);
+ //         halfEdge.getEdge().setVEnd(newVEnd);
+          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId()+"-"+halfEdge.getEdge().getVEnd().getId());          
+         
         }
 
       } else if (edge.getVStart().getId().equals(VStart.getId())) {
@@ -2479,22 +2472,21 @@ public class HalfEdgeDataStructure implements Serializable {
         if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
 
           halfEdge.setVertex(newVStart);
-          loop.getHalfEdgeList().add(halfEdge);
-          this.getEdgesList().add(edge);
-          this.edgesList.add(edge);
+          halfEdge.getEdge().setVStart(newVStart);
+          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId()+"-"+halfEdge.getEdge().getVEnd().getId());
 
         } else { // LeftHalfEdge
+          
 
         }
 
       } else if (edge.getVStart().getId().equals(VEnd.getId())) {
 
         if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
-
+          
           halfEdge.setVertex(newVEnd);
-          loop.getHalfEdgeList().add(halfEdge);
-          this.getEdgesList().add(edge);
-          this.edgesList.add(edge);
+          halfEdge.getEdge().setVStart(newVEnd);
+          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId()+"-"+halfEdge.getEdge().getVEnd().getId());            
 
         } else { // LeftHalfEdge
 
@@ -2502,27 +2494,29 @@ public class HalfEdgeDataStructure implements Serializable {
 
       } else if (edge.getVEnd().getId().equals(VEnd.getId())) {
 
-        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge 
 
         } else { // LeftHalfEdge
-
+          
           halfEdge.setVertex(newVEnd);
-          loop.getHalfEdgeList().add(halfEdge);
-          this.getEdgesList().add(edge);
-          this.edgesList.add(edge);
+          halfEdge.getEdge().setVEnd(newVEnd);
+          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId()+"-"+halfEdge.getEdge().getVEnd().getId());          
+
+          
 
         }
 
       } else if (edge.getVEnd().getId().equals(VStart.getId())) {
 
-        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge 
 
         } else { // LeftHalfEdge
-
+          
           halfEdge.setVertex(newVStart);
-          loop.getHalfEdgeList().add(halfEdge);
-          this.getEdgesList().add(edge);
-          this.edgesList.add(edge);
+          halfEdge.getEdge().setVEnd(newVStart);
+          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId()+"-"+halfEdge.getEdge().getVEnd().getId());          
+
+         
 
         }
       }

@@ -95,37 +95,32 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
               Vertex s = edge.getVStart();
               String ids = model.getVerticesList().size() + 1 + "";
-              Vertex si = new Vertex(ids,
-                  new IPoint3d(s.getCoords().getX() + 0.1, s.getCoords().getY(), s.getCoords().getZ()));
+              Vertex si = new Vertex(ids, new IPoint3d(s.getCoords().getX() + 0.1, s.getCoords().getY(), s.getCoords().getZ()));
               model.addVertex(si);
 
               Vertex e = edge.getVEnd();
               String ide = model.getVerticesList().size() + 1 + "";
-              Vertex ei = new Vertex(ide,
-                  new IPoint3d(e.getCoords().getX() + 0.001, e.getCoords().getY(), e.getCoords().getZ()));
+              Vertex ei = new Vertex(ide, new IPoint3d(e.getCoords().getX() + 0.1, e.getCoords().getY(), e.getCoords().getZ()));
               model.addVertex(ei);
 
               LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
               verticesAux.add(s);
               verticesAux.add(si);
-              verticesAux.add(ei);
+              verticesAux.add(e);
               model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
               model.getFacesList().getLast().getValues().put("Interface", true);
 
               verticesAux = new LinkedList<Vertex>();
               verticesAux.add(ei);
               verticesAux.add(e);
-              verticesAux.add(s);
+              verticesAux.add(si);
               model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
               model.getFacesList().getLast().getValues().put("Interface", true);
 
               model.relpaceEdge(vizinha, si, ei, s, e);
-              model.removeFace(vizinha);
 
-              LinkedList<Vertex> auxVerticesList = model.getVertices(vizinha);
-              String idAux = vizinha.getId();
-
-              model.fillModelFromAFace(auxVerticesList, idAux);
+//              LinkedList<Vertex> auxVerticesList = model.getVertices(vizinha);
+//              model.fillModelFromAFace(auxVerticesList, idAux);
 
             }
 
