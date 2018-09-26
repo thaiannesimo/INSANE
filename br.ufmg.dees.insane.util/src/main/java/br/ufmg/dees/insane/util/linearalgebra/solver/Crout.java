@@ -15,7 +15,7 @@ public class Crout extends Solver {
     IMatrix lu = new IMatrix(this.getAMatrix().getNumRow(), this.getAMatrix().getNumCol());
     IVector permutation = new IVector(this.getAMatrix().getNumRow());
     this.getAMatrix().lud(lu, permutation);
-    x.ludBackSolve(lu, this.getVectorB(), permutation);
+    x.ludBackSolve(lu, this.getBVector(), permutation);
     
     return x;
   }

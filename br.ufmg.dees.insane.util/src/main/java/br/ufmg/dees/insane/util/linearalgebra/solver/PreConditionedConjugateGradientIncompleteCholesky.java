@@ -3,14 +3,14 @@ package br.ufmg.dees.insane.util.linearalgebra.solver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-public class PreConditionedConjugateGradientIcp extends Solver {
+public class PreConditionedConjugateGradientIncompleteCholesky extends Solver {
 
   private final double  gradTol = 1e-12;
  
   @Override
   public IVector solveX() {
     IMatrix a = this.getAMatrix();
-    IVector b = this.getVectorB();
+    IVector b = this.getBVector();
     IVector x = new IVector(b);
 
     IMatrix m = new IMatrix(a.getNumCol(), a.getNumCol());

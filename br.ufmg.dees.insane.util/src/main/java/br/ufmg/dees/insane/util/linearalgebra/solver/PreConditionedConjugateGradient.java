@@ -12,7 +12,7 @@ public class PreConditionedConjugateGradient extends Solver {
     double beta = 0;
     int k = 0;
     IMatrix a = this.getAMatrix();
-    IVector b = this.getVectorB();
+    IVector b = this.getBVector();
     IVector x = new IVector(b);
     IVector x1 = new IVector(b.getSize());
     IVector r = (IVector) b.clone();

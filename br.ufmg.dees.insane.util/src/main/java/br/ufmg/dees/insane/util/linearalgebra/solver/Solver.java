@@ -24,23 +24,23 @@ public abstract class Solver {
     return a;
   }
 
-  public void setMatrixA(IMatrix a) {
+  public void setAMatrix(IMatrix a) {
     this.a = a;
   }
 
-  public IVector getVectorB() {
+  public IVector getBVector() {
     return b;
   }
 
-  public void setVectorB(IVector b) {
+  public void setBVector(IVector b) {
     this.b = b;
   }
 
-  public IVector getVectorX() {
+  public IVector getXVector() {
     return x;
   }
 
-  public void setVectorX(IVector x) {
+  public void setXVector(IVector x) {
     this.x = x;
   }
  
@@ -52,17 +52,31 @@ public abstract class Solver {
   public static Solver createInstance(int type) {
     switch (type) {  
       case 1:
-        return new BabuskaPcgDiag();
+        return new BabuskaPccgDiag();
       case 2:
-        
+        return new BabuskaCrout();
       case 3:
-        //return new
+        return new BabuskaCholesky();
       case 4:
+        return new BabuskaPccgIncompleteCholesky();
       case 5:
         return new Cholesky();
       case 6:
+        return new Crout();
+      case 7:
+        return new PreConditionedConjugateGradient();
+      case 8:
+        return new PreConditionedConjugateGradientIncompleteCholesky();
+      case 9:
+        return new SkylineLdl();
+      case 100:
+        return new Flame();
+      case 200:
+        return new SuitSparse();
+      case 201:
+        return new BabuskaSuitSparse();
       default:
-        return new Crout(); 
+        return new Crout();
     }
   }
 }  

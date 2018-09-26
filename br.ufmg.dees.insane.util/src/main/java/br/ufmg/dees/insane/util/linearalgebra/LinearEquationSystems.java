@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.util.linearalgebra;
 
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
+
 import java.io.Serializable;
 
 /**
@@ -47,18 +49,20 @@ public class LinearEquationSystems implements Serializable {
   /** The IVector B of <i>A*X=B</i>. */
   private IVector b;
 
-  /** Tolerance to be used on the Babuska procedure. */
-  private double gradTol;
-
-  /** Tolerance to be used on the Babuska procedure. */
-  private double babuskaTol;
-
-  /** Perturbation to be used on the Babuska procedure. */
-  private double babuskaPerturb;
-
-  /** Number of iterations on the iterative solvers. */
-  private int iterations;
-
+  private int solverType;
+  
+  private Solver solver;
+  
+  public LinearEquationSystems() {
+    
+  }
+  
+  public LinearEquationSystems(int solverType) {
+    this.setSolverType(solverType);
+    this.solver = Solver.createInstance(solverType);
+  }
+  
+  
   /**
    * Returns the A IMatrix of this Solution.
    * @return The A IMatrix of this Solution.
@@ -123,68 +127,12 @@ public class LinearEquationSystems implements Serializable {
     x = aux;
   }
 
-  /**
-   * getBabuskaTol.
-   * @return The tolerance used on the Babuska procedure.
-   */
-  public double getBabuskaTol() {
-    return babuskaTol;
+  public int getSolverType() {
+    return solverType;
   }
 
-  /**
-   * setBabuskaTol.
-   * @param tol Tolerance used on the Babuska procedure.
-   */
-  public void setBabuskaTol(double tol) {
-    this.babuskaTol = tol;
-  }
-
-  /**
-   * getBabuskaPerturb.
-   * @return The perturbation used on the Babuska procedure.
-   */
-  public double getBabuskaPerturb() {
-    return babuskaPerturb;
-  }
-
-  /**
-   * setBabuskaPerturb.
-   * @param perturb The perturbation used on the Babuska procedure.
-   */
-  public void setBabuskaPerturb(double perturb) {
-    this.babuskaPerturb = perturb;
-  }
-
-  /**
-   * getGradTol.
-   * @return The tolerance used on the Conjugated Gradients method.
-   */
-  public double getGradTol() {
-    return gradTol;
-  }
-
-  /**
-   * setGradTol.
-   * @param gradTol The tolerance used on the Conjugated Gradients method.
-   */
-  public void setGradTol(double gradTol) {
-    this.gradTol = gradTol;
-  }
-
-  /**
-   * Returns the iterations.
-   * @return the iterations
-   */
-  public int getIterations() {
-    return iterations;
-  }
-
-  /**
-   * Sets the iterations.
-   * @param iterations the iterations to set
-   */
-  public void setIterations(int iterations) {
-    this.iterations = iterations;
+  public void setSolverType(int solverType) {
+    this.solverType = solverType;
   }
 
   /**
@@ -200,17 +148,6 @@ public class LinearEquationSystems implements Serializable {
     x.ludBackSolve(cho, b, permutation);
   }
 
-  /**
-   * Solves the system for the variable X given the parameter lu.<br>
-   * Solves the linear equations system <i>A*X=B</i><br>
-   * A and B must have been previously set.
-   * @param lu Given matrix LU
-   */
-  public void croutSolver(IMatrix lu) {
-    x = new IVector(a.getNumRow());
-    IVector permutation = new IVector(a.getNumRow());
-    x.ludBackSolve(lu, b, permutation);
-  }
 
   /**
    * Solves the system for the variable X.<br>
@@ -252,16 +189,6 @@ public class LinearEquationSystems implements Serializable {
     IMatrix cho = new IMatrix(a.getNumRow(), a.getNumCol());
     this.getAMatrix().choleskyD(cho);
     x.choleskyDBackSolve(cho, this.getBVector());
-  }
-
-  /**
-   * Solves the system for the variable X Solves the linear equations system A*X=B by the Cholesky Method, given the L
-   * matrix A and B must have been previously set.
-   * @param l given matrix L
-   */
-  public void choleskySolver(IMatrix l) {
-    x = new IVector(a.getNumRow());
-    x.choleskyDBackSolve(l, this.getBVector());
   }
 
   /**
@@ -329,7 +256,8 @@ public class LinearEquationSystems implements Serializable {
    */
   public IVector preconditionedConjugateGradientsSolver(IMatrix a, IVector b) {
     IVector x = new IVector(b);
-
+    double gradTol;
+    double iterations;
     int k = 0;
     IVector x1 = new IVector(b.getSize());
     IVector r = new IVector(b.getSize());
@@ -402,7 +330,8 @@ public class LinearEquationSystems implements Serializable {
    */
   public IVector preconditionedConjugateGradientsSolverIcp(IMatrix a, IVector b) {
     IVector x = new IVector(b);
-
+    double gradTol;
+    double iterations;
     IMatrix m = new IMatrix(a.getNumCol(), a.getNumCol());
     m = a.incompleteCholeskyPreconditioner();
 
@@ -466,7 +395,8 @@ public class LinearEquationSystems implements Serializable {
    */
   public IVector preconditionedConjugateGradientsSolverIcp(IMatrix a, IVector b, IMatrix m) {
     IVector x = new IVector(b);
-
+    double gradTol;
+    double iterations;
     int k = 0;
     IVector x1 = new IVector(b.getSize());
     IVector r = new IVector(b.getSize());
@@ -522,7 +452,8 @@ public class LinearEquationSystems implements Serializable {
    * @return Vector U, the result
    */
   public IVector babuskaSolverWithPccgDiag(IMatrix k, IVector f) {
-
+    double babuskaPerturb;
+    double babuskaTol;
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
 
@@ -580,7 +511,7 @@ public class LinearEquationSystems implements Serializable {
    * @return Vector U, the result
    */
   public IVector babuskaSolverWithPccgCholInc(IMatrix k, IVector f) {
-
+    double babuskaTol;
     // Matrix Preconditioned
     IMatrix m = new IMatrix(k.getNumCol(), k.getNumCol());
     m = k.incompleteCholeskyPreconditioner();
@@ -636,7 +567,8 @@ public class LinearEquationSystems implements Serializable {
    * @return Vector U, the result
    */
   public IVector babuskaSolverWithCholesky(IMatrix k, IVector f) {
-
+    double babuskaPerturb;
+    double babuskaTol;
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
 
@@ -690,7 +622,8 @@ public class LinearEquationSystems implements Serializable {
    * @return Vector U, the result
    */
   public IVector babuskaSolverWithCrout(IMatrix k, IVector f) {
-
+    double babuskaPerturb;
+    double babuskaTol;
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
 
@@ -761,4 +694,14 @@ public class LinearEquationSystems implements Serializable {
     roots.setElement(2, y3 - a / 3.0);
     return roots;
   }
+  
+  public void solveEquations() {
+    this.solver.setAMatrix(this.a);
+    this.solver.setBVector(this.b);
+    this.solver.solveX();
+  }
+
+  
+
+  
 }
