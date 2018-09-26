@@ -43,7 +43,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * The command thar refines the mesh.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
+ *         Silva Penna
  * @since March, 2016.
  */
 public class BreakMeshInInterfaceElementsCommand implements Command {
@@ -54,7 +55,9 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
   /**
    * Constructor.
-   * @param parent parent InternalInterface
+   * 
+   * @param parent
+   *          parent InternalInterface
    */
   public BreakMeshInInterfaceElementsCommand(InternalInterfacePlaneMesh parent) {
     this.intFrame = parent;
@@ -68,109 +71,75 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
    */
   public void execute() {
 
-	  
-	  HalfEdgeDataStructure model =  this.intFrame.getView().getController().getModel();	  
-	  LinkedList<Face> faces = model.getFacesList();
-	  LinkedList<Edge> edgesAux = model.getEdgesList();
-	  for(int i = 0;i<faces.size();i++) {
-		  
-		  Face face = faces.get(i);
-		  if(!face.getValues().containsKey("Interface")) {			  
-			  
-			  LinkedList<Edge> edges = model.getEdges(face);
-			  
-			  for(int j=0;j<edges.size();j++) {
-				  
-				  Edge edge = edges.get(j);
-				  
-				  ArrayList<Face> aux = model.getFacesWithTheEdge(edge);
-				  for(int k=0;k<aux.size();k++) {
-					  Face vizinha = (Face)aux.get(k);
-					  				  
-					  if(!vizinha.getId().equals(face.getId())&&!vizinha.getValues().containsKey("Interface")) {
-					    
-						  System.out.println("Achou a face:"+vizinha.getId());
-						    
-						  Vertex s = edge.getVStart();
-						  String ids = model.getVerticesList().size()+1+"";
-						  Vertex si = new Vertex(ids,new IPoint3d(s.getCoords().getX()+0.1,s.getCoords().getY(),s.getCoords().getZ()));
-					    model.addVertex(si);
-						  
-						  Vertex e = edge.getVEnd();
-						  String ide = model.getVerticesList().size()+1+"";
-<<<<<<< HEAD
-						  Vertex ei = new Vertex(ide,new IPoint3d(e.getCoords().getX()+0.001,e.getCoords().getY(),e.getCoords().getZ()));
-						  model.addVertex(ei);
-              
-=======
-						  Vertex ei = new Vertex(ide,new IPoint3d(e.getCoords().getX()+0.1,e.getCoords().getY(),e.getCoords().getZ()));
-						  model.addVertex(ei);			  				  
-						  
->>>>>>> branch 'InterfaceElementWithHighAspectRatio' of https://git.insane.dees.ufmg.br/insane/insane.git
-						  LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
-						  verticesAux.add(s);
-						  verticesAux.add(si);
-<<<<<<< HEAD
-						  verticesAux.add(ei);
-						  model.fillModelFromAFace(verticesAux, (model.getFacesList().size()+1)+"");
-						  model.getFacesList().getLast().getValues().put("Interface", true);
-						  
-						  verticesAux.add(ei);
-=======
->>>>>>> branch 'InterfaceElementWithHighAspectRatio' of https://git.insane.dees.ufmg.br/insane/insane.git
-						  verticesAux.add(e);
-						  verticesAux.add(s);
-						  model.fillModelFromAFace(verticesAux, (model.getFacesList().size()+1)+"");
-						  model.getFacesList().getLast().getValues().put("Interface", true);
-						  
-<<<<<<< HEAD
-						  
-					  }
-					  
-					  
-				  }
-				  
-				  
-				  
-				  
-				  
-			  }
-			  
-			  
-		  }
-	
-		  
-		  
-		  
-		  
-=======
-              verticesAux = new LinkedList<Vertex>();						  
-						  verticesAux.add(si);
-						  verticesAux.add(ei);
-						  verticesAux.add(e);
-						  model.fillModelFromAFace(verticesAux, (model.getFacesList().size()+1)+"");
-						  model.getFacesList().getLast().getValues().put("Interface", true);
-						  
-						  
-						  model.relpaceEdge(vizinha, si, ei, s, e);
+    HalfEdgeDataStructure model = this.intFrame.getView().getController().getModel();
+    LinkedList<Face> faces = model.getFacesList();
+    LinkedList<Edge> edgesAux = model.getEdgesList();
+    for (int i = 0; i < faces.size(); i++) {
+
+      Face face = faces.get(i);
+      if (!face.getValues().containsKey("Interface")) {
+
+        LinkedList<Edge> edges = model.getEdges(face);
+
+        for (int j = 0; j < edges.size(); j++) {
+
+          Edge edge = edges.get(j);
+
+          ArrayList<Face> aux = model.getFacesWithTheEdge(edge);
+          for (int k = 0; k < aux.size(); k++) {
+            Face vizinha = (Face) aux.get(k);
+
+            if (!vizinha.getId().equals(face.getId()) && !vizinha.getValues().containsKey("Interface")) {
+
+              System.out.println("Achou a face:" + vizinha.getId());
+
+              Vertex s = edge.getVStart();
+              String ids = model.getVerticesList().size() + 1 + "";
+              Vertex si = new Vertex(ids,
+                  new IPoint3d(s.getCoords().getX() + 0.1, s.getCoords().getY(), s.getCoords().getZ()));
+              model.addVertex(si);
+
+              Vertex e = edge.getVEnd();
+              String ide = model.getVerticesList().size() + 1 + "";
+              Vertex ei = new Vertex(ide,
+                  new IPoint3d(e.getCoords().getX() + 0.001, e.getCoords().getY(), e.getCoords().getZ()));
+              model.addVertex(ei);
+
+              LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
+              verticesAux.add(s);
+              verticesAux.add(si);
+              verticesAux.add(ei);
+              model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
+              model.getFacesList().getLast().getValues().put("Interface", true);
+
+              verticesAux = new LinkedList<Vertex>();
+              verticesAux.add(ei);
+              verticesAux.add(e);
+              verticesAux.add(s);
+              model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
+              model.getFacesList().getLast().getValues().put("Interface", true);
+
+              model.relpaceEdge(vizinha, si, ei, s, e);
               model.removeFace(vizinha);
-              
-						  LinkedList<Vertex> auxVerticesList = model.getVertices(vizinha);
-						  String idAux = vizinha.getId();
 
+              LinkedList<Vertex> auxVerticesList = model.getVertices(vizinha);
+              String idAux = vizinha.getId();
 
-						  model.fillModelFromAFace(auxVerticesList, idAux);
-					  }				  
-				  }  
-			  }			  
-		  } 
->>>>>>> branch 'InterfaceElementWithHighAspectRatio' of https://git.insane.dees.ufmg.br/insane/insane.git
-	  }
-	  
-	  this.intFrame.getView().getController().setModel(model);
+              model.fillModelFromAFace(auxVerticesList, idAux);
+
+            }
+
+          }
+
+        }
+
+      }
+
+    }
+
+  this.intFrame.getView().getController().setModel(model);
 
   }
-
 
   /**
    * The undo method.
