@@ -45,6 +45,10 @@ public class IVector implements Serializable, Cloneable {
   private int size;
   private double[] vector;
 
+  public IVector() {
+    
+  }
+  
   /**
    * Constructs a new IVector from the specified array elements.
    * 
@@ -301,7 +305,7 @@ public class IVector implements Serializable, Cloneable {
    * @param index the index of the element to retrieve (zero indexed)
    * @return the value at the indexed element
    */
-  public final double getElement(int index) {
+  public double getElement(int index) {
     return this.vector[index];
   }
 
@@ -875,7 +879,7 @@ public class IVector implements Serializable, Cloneable {
    * @param index the index if the element to modify (zero indexed)
    * @param value the new vector element value
    */
-  public final void setElement(int index, double value) {
+  public void setElement(int index, double value) {
     this.vector[index] = value;
   }
 
@@ -885,7 +889,7 @@ public class IVector implements Serializable, Cloneable {
    * @param index the index if the element to modify (zero indexed)
    * @param value to be added
    */
-  public final void addElement(int index, double value) {
+  public void addElement(int index, double value) {
     this.vector[index] += value;
   }
 
