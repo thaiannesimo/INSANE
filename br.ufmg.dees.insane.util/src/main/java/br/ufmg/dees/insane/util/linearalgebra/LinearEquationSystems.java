@@ -698,7 +698,7 @@ public class LinearEquationSystems implements Serializable {
   public void solveEquations() {
     this.solver.setAMatrix(this.a);
     this.solver.setBVector(this.b);
-    this.solver.solveX();
+    this.x = this.solver.solveX();
   }
 
   

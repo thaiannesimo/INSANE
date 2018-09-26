@@ -68,7 +68,7 @@ public abstract class Solver {
       case 8:
         return new PreConditionedConjugateGradientIncompleteCholesky();
       case 9:
-        return new SkylineLdl();
+        return new SkylineLdlt();
       case 100:
         return new Flame();
       case 200:
