@@ -67,7 +67,7 @@ public class NewmarkBeta extends DirectIntegration {
   /**
    * A LinearEquationSystems instance to enable kinematicSolver() to use different methods.
    */
-  private final LinearEquationSystems sel = new LinearEquationSystems();
+  private LinearEquationSystems sel;
 
   /**
    * Initializes the solution from a map.
@@ -208,36 +208,40 @@ public class NewmarkBeta extends DirectIntegration {
     double deltaT = this.getTimeVector()[1] - this.getTimeVector()[0];
     this.qvector(deltaT); // initializes the Q vector
     this.rvector(deltaT); // initializes the R vector
-
+    
+    
     IMatrix kTilde = new IMatrix(this.ktilde(deltaT));
     IVector deltaFTilde = this.deltaFTilde(deltaF, deltaT);
+    sel = new LinearEquationSystems(this.getSolverType());
     sel.setAMatrix(kTilde);
     sel.setBVector(deltaFTilde);
-
-    // Calculating displacements
-    // Choice of the solver:
-    if (this.getSolverType() == 1) { // Cholesky method
-      sel.choleskySolver(kTilde, deltaFTilde);
-      deltaX = sel.getXVector();
-
-    } else if (this.getSolverType() == 2) { // Crout method
-      sel.croutSolver(kTilde, deltaFTilde);
-      deltaX = sel.getXVector();
-
-    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-      sel.preconditionedConjugateGradientsSolver(kTilde, deltaFTilde);
-      deltaX = sel.getXVector();
-
-    } else if (this.getSolverType() == 4) { // Babuska Method
-      sel.babuskaSolverWithPccgDiag(kTilde, deltaFTilde);
-      deltaX = sel.getXVector();
-
-    } else {
-      IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
-      IVector p = new IVector(kTilde.getNumRow());
-      kTilde.lud(lu, p);
-      deltaX.ludBackSolve(lu, deltaFTilde, p);
-    }
+    sel.solveEquations();
+    deltaX = sel.getXVector();
+    
+//    // Calculating displacements
+//    // Choice of the solver:
+//    if (this.getSolverType() == 1) { // Cholesky method
+//      sel.choleskySolver(kTilde, deltaFTilde);
+//      deltaX = sel.getXVector();
+//
+//    } else if (this.getSolverType() == 2) { // Crout method
+//      sel.croutSolver(kTilde, deltaFTilde);
+//      deltaX = sel.getXVector();
+//
+//    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
+//      sel.preconditionedConjugateGradientsSolver(kTilde, deltaFTilde);
+//      deltaX = sel.getXVector();
+//
+//    } else if (this.getSolverType() == 4) { // Babuska Method
+//      sel.babuskaSolverWithPccgDiag(kTilde, deltaFTilde);
+//      deltaX = sel.getXVector();
+//
+//    } else {
+//      IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
+//      IVector p = new IVector(kTilde.getNumRow());
+//      kTilde.lud(lu, p);
+//      deltaX.ludBackSolve(lu, deltaFTilde, p);
+//    }
 
     // IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
     // IVector p = new IVector(kTilde.getNumRow());
@@ -329,31 +333,34 @@ public class NewmarkBeta extends DirectIntegration {
     f.sub(aux);
     aux.mul(this.getAssembler().getCuu(), this.getX());
     f.sub(aux);
-
-    if (this.getSolverType() == 1) { // Cholesky method
-      sel.choleskySolver(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else if (this.getSolverType() == 2) { // Crout method
-      sel.croutSolver(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-      sel.preconditionedConjugateGradientsSolver(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else if (this.getSolverType() == 4) { // Babuska Method
-      // sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
-      sel.babuskaSolverWithPccgDiag(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else {
-      IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
-      IVector p = new IVector(this.getAuu().getNumRow());
-      this.getAuu().lud(lu, p);
-      aux.ludBackSolve(lu, f, p);
-      this.setSecondDerivedX(new IVector(aux));
-    }
+    sel = new LinearEquationSystems(this.getSolverType());
+    sel.setSystem(mm , f);
+    sel.solveEquations();
+    this.setSecondDerivedX(sel.getXVector());
+//    if (this.getSolverType() == 1) { // Cholesky method
+//      sel.choleskySolver(mm, f);
+//      this.setSecondDerivedX(sel.getXVector());
+//
+//    } else if (this.getSolverType() == 2) { // Crout method
+//      sel.croutSolver(mm, f);
+//      this.setSecondDerivedX(sel.getXVector());
+//
+//    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
+//      sel.preconditionedConjugateGradientsSolver(mm, f);
+//      this.setSecondDerivedX(sel.getXVector());
+//
+//    } else if (this.getSolverType() == 4) { // Babuska Method
+//      // sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
+//      sel.babuskaSolverWithPccgDiag(mm, f);
+//      this.setSecondDerivedX(sel.getXVector());
+//
+//    } else {
+//      IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
+//      IVector p = new IVector(this.getAuu().getNumRow());
+//      this.getAuu().lud(lu, p);
+//      aux.ludBackSolve(lu, f, p);
+//      this.setSecondDerivedX(new IVector(aux));
+//    }
 
     // IMatrix lu = new IMatrix(this.getAuu().getNumRow(),
     // this.getAuu().getNumCol());
@@ -479,12 +486,12 @@ public class NewmarkBeta extends DirectIntegration {
 
   }
 
-  /**
-   * Returns the sel.
-   * @return the sel
-   */
-  public LinearEquationSystems getSel() {
-    return sel;
-  }
+//  /**
+//   * Returns the sel.
+//   * @return the sel
+//   */
+//  public LinearEquationSystems getSel() {
+//    return sel;
+//  }
 
 }

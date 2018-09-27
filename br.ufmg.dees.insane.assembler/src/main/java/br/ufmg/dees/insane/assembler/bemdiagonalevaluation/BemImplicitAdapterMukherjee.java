@@ -46,22 +46,32 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
 
     int[] eqNumE = getElasticDivEqNum(assembler);
     int[] eqNumI = getInelasticDivEqNum(assembler);
-
+    LinearEquationSystems sel = new LinearEquationSystems(6); //crout solver
+    
     if (eqNumE.length == 0 || eqNumI.length == 0) {
-
-      return (new LinearEquationSystems()).croutSolver(c, p);
+      
+      sel.setSystem(c, p);
+      sel.solveEquations();
+      return sel.getXVector();
+      //return (new LinearEquationSystems()).croutSolver(c, p);
 
     } else {
-
+      
       IMatrix mDii = getD(c, eqNumI);
       IMatrix mDei = getDei(c, eqNumE, eqNumI);
       IVector[] decomposedP = getInelasticAndElasticVectorsOfDiv(p, eqNumE, eqNumI);
-      IVector epi = (new LinearEquationSystems()).croutSolver(mDii, decomposedP[0]);
+      sel.setSystem(mDii, decomposedP[0]);
+      sel.solveEquations();
+      IVector epi = sel.getXVector();
+      //IVector epi = (new LinearEquationSystems()).croutSolver(mDii, decomposedP[0]);
       IVector vDeiEpi = mDei.mul(epi);
       IVector epe = decomposedP[1].sub2(vDeiEpi);
       if (((BemProblemDriver) assembler.getModel().getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
         IMatrix mDee = getD(c, eqNumE);
-        IVector aux = (new LinearEquationSystems()).croutSolver(mDee, epe);
+        sel.setSystem(mDee, epe);
+        sel.solveEquations();
+        IVector aux = sel.getXVector();
+        //IVector aux = (new LinearEquationSystems()).croutSolver(mDee, epe);
         epe.set(aux);
       }
 
@@ -75,22 +85,32 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
 
     int[] eqNumE = getElasticDivEqNum(assembler);
     int[] eqNumI = getInelasticDivEqNum(assembler);
-
+    LinearEquationSystems sel = new LinearEquationSystems(6);
+    
     if (eqNumE.length == 0 || eqNumI.length == 0) {
-
-      return (new LinearEquationSystems()).croutSolver(c, q);
+      sel.setAMatrix(c);
+      sel.setBVector(q);
+      sel.solveEquations();
+      return sel.getXVector();
+      //return (new LinearEquationSystems()).croutSolver(c, q);
 
     } else {
 
       IMatrix mDii = getD(c, eqNumI);
       IMatrix mDei = getDei(c, eqNumE, eqNumI);
       IVector[] decomposedQ = getInelasticAndElasticVectorsOfDiv(q, eqNumE, eqNumI);
-      IVector deqi = (new LinearEquationSystems()).croutSolver(mDii, decomposedQ[0]);
+      sel.setSystem(mDii, decomposedQ[0]);
+      sel.solveEquations();
+      IVector deqi = sel.getXVector();
+      //IVector deqi = (new LinearEquationSystems()).croutSolver(mDii, decomposedQ[0]);
       IVector vDeidEqi = mDei.mul(deqi);
       IVector deqe = decomposedQ[1].sub2(vDeidEqi);
       if (((BemProblemDriver) assembler.getModel().getProblemDriver()).getSecondBieKey().equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE)) {
         IMatrix mDee = getD(c, eqNumE);
-        IVector aux = (new LinearEquationSystems()).croutSolver(mDee, deqe);
+        sel.setSystem(mDee, deqe);
+        sel.solveEquations();
+        IVector aux = sel.getXVector();
+        //IVector aux = (new LinearEquationSystems()).croutSolver(mDee, deqe);
         deqe.set(aux);
       }
       return getDivFromElasticAndInelasticParts(assembler, deqi, deqe, eqNumE, eqNumI);

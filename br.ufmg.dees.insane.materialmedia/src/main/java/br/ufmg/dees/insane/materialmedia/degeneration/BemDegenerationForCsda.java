@@ -302,7 +302,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     int j = 0;
     IVector duJump = new IVector(displJump.getSize());
     this.setConvergence(false);
-
+    LinearEquationSystems sel = new LinearEquationSystems(6);
     do {
       j++;
       if (j > maxIter) {
@@ -313,7 +313,10 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       IVector f = this.getResidualDiscontEquilibriumVector(e);
       f.scale(-1.0);
       IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
-      duJump.set(new LinearEquationSystems().croutSolver(dfdu, f));
+      sel.setSystem(dfdu, f);
+      sel.solveEquations();
+      duJump.set(sel.getXVector());
+      //duJump.set(new LinearEquationSystems().croutSolver(dfdu, f));
       displJump.add(duJump);
 
       if (displJump.norm() > zero) {

@@ -254,8 +254,10 @@ public class BemTestsAuxiliaryClass {
   public static IVector evaluateSolutionVector(BemExplicit eAssembler) {
     IVector fed = new IVector(eAssembler.getCup().getNumRow());
     fed.mul(eAssembler.getCup(), eAssembler.getXp());
-    LinearEquationSystems sel = new LinearEquationSystems();
-    sel.croutSolver(eAssembler.getCuu(), fed);
+    LinearEquationSystems sel = new LinearEquationSystems(6);
+    sel.setSystem(eAssembler.getCuu(), fed);
+    sel.solveEquations();
+    //sel.croutSolver(eAssembler.getCuu(), fed);
     return sel.getXVector();
   }
 

@@ -58,28 +58,29 @@ public class InverseIteration extends EigenvalueSolver implements java.io.Serial
       phii.set(this.getPhi().getColumn(i));
       while (Math.abs((dv2 - dv1) / dv2) > this.getPrecision()) {
         psl.mul(this.getDynamicMatrix(), phii);
-
+        this.getSel().setAMatrix(this.getA());
+        this.getSel().setBVector(psl);
         // Calculating phisa
         // Choice of the solver:
-        if (this.getSolverType() == 1) { // Cholesky method
-          this.getSel().choleskySolver(this.getA(), psl);
-          phisa = this.getSel().getXVector();
-
-        } else if (this.getSolverType() == 2) { // Crout method
-          this.getSel().croutSolver(this.getA(), psl);
-          phisa = this.getSel().getXVector();
-
-        } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-          this.getSel().preconditionedConjugateGradientsSolver(this.getA(), psl);
-          phisa = this.getSel().getXVector();
-
-        } else if (this.getSolverType() == 4) { // Babuska Method
-          this.getSel().babuskaSolverWithPccgDiag(this.getA(), psl);
-          phisa = this.getSel().getXVector();
-
-        } else {
-          phisa.ludBackSolve(lu, psl, p);
-        }
+//        if (this.getSolverType() == 1) { // Cholesky method
+//          this.getSel().choleskySolver(this.getA(), psl);
+//          phisa = this.getSel().getXVector();
+//
+//        } else if (this.getSolverType() == 2) { // Crout method
+//          this.getSel().croutSolver(this.getA(), psl);
+//          phisa = this.getSel().getXVector();
+//
+//        } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
+//          this.getSel().preconditionedConjugateGradientsSolver(this.getA(), psl);
+//          phisa = this.getSel().getXVector();
+//
+//        } else if (this.getSolverType() == 4) { // Babuska Method
+//          this.getSel().babuskaSolverWithPccgDiag(this.getA(), psl);
+//          phisa = this.getSel().getXVector();
+//
+//        } else {
+//          phisa.ludBackSolve(lu, psl, p);
+//        }
 
         dv1 = dv2;
         dv2 = rayleighRatio(phisa, phii);

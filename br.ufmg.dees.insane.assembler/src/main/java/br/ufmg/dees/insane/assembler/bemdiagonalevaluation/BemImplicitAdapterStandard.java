@@ -40,15 +40,21 @@ public class BemImplicitAdapterStandard extends BemImplicitAdapter {
 
   @Override
   public IVector evaluateStrainSolutionVectorDueToP(BemImplicit assembler, IMatrix c, IVector p) {
-
-    return (new LinearEquationSystems()).croutSolver(c, p);
+    LinearEquationSystems sel = new LinearEquationSystems(6);
+    sel.setSystem(c, p);
+    sel.solveEquations();
+    return sel.getXVector();
+    //return (new LinearEquationSystems()).croutSolver(c, p);
 
   }
 
   @Override
   public IVector evaluateStrainSolutionVectorDueToQ(BemImplicit assembler, IMatrix c, IVector q) {
-
-    return (new LinearEquationSystems()).croutSolver(c, q);
+    LinearEquationSystems sel = new LinearEquationSystems(6);
+    sel.setSystem(c, q);
+    sel.solveEquations();
+    return sel.getXVector();
+    //return (new LinearEquationSystems()).croutSolver(c, q);
 
   }
 

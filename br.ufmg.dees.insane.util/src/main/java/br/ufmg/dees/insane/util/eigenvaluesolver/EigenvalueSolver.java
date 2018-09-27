@@ -85,7 +85,7 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   private int solverType;
 
   /** A LinearEquationSystems instance. */
-  private final LinearEquationSystems sel = new LinearEquationSystems();
+  private final LinearEquationSystems sel = new LinearEquationSystems(solverType);
 
   /**
    * Obtains the solution of this modal problem.
