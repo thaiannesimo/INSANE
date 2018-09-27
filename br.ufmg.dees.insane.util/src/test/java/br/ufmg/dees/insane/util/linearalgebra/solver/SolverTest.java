@@ -1,0 +1,109 @@
+package br.ufmg.dees.insane.util.linearalgebra.solver;
+
+import static org.junit.Assert.assertArrayEquals;
+
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+
+import org.junit.Test;
+
+public class SolverTest {
+
+  private final double[][] matrix = {{2, -1, 0},{-1, 2, -1},{0, -1, 2}};
+  private final double[]   vector = {1, 0, 1};
+  private final double[]   answer = {1, 1, 1};
+  
+  private final IMatrix a = new IMatrix(matrix);
+  private final IVector b = new IVector(vector);
+  IVector x;
+  
+  @Test
+  public void babuskaPccgDiagTest() {
+    LinearEquationSystems sel = new LinearEquationSystems(1);
+    sel.setAMatrix(a);
+    sel.setBVector(b);
+    sel.solveEquations();
+    x = sel.getXVector();
+    
+    assertArrayEquals(answer, x.getVector(), 1e-5);
+  }
+  
+  @Test
+  public void babuskaCroutTest() {
+    LinearEquationSystems sel = new LinearEquationSystems(2);
+    sel.setAMatrix(a);
+    sel.setBVector(b);
+    sel.solveEquations();
+    x = sel.getXVector();
+    
+    assertArrayEquals(answer, x.getVector(), 1e-5);
+  }
+  
+  @Test
+  public void babuskaCholeskyTest() {
+    LinearEquationSystems sel = new LinearEquationSystems(3);
+    sel.setAMatrix(a);
+    sel.setBVector(b);
+    sel.solveEquations();
+    x = sel.getXVector();
+    
+    assertArrayEquals(answer, x.getVector(), 1e-5);
+  }
+  
+  @Test
+  public void babuskaPccgIncompleteCholeskyTest() {
+    LinearEquationSystems sel = new LinearEquationSystems(4);
+    sel.setAMatrix(a);
+    sel.setBVector(b);
+    sel.solveEquations();
+    x = sel.getXVector();
+    
+    assertArrayEquals(answer, x.getVector(), 1e-5);
+  }
+  
+  @Test
+  public void choleskyTest() {
+    LinearEquationSystems sel = new LinearEquationSystems(5);
+    sel.setAMatrix(a);
+    sel.setBVector(b);
+    sel.solveEquations();
+    x = sel.getXVector();
+    
+    assertArrayEquals(answer, x.getVector(), 1e-5);
+  }
+  
+  @Test
+  public void croutTest() {
+    LinearEquationSystems sel = new LinearEquationSystems(6);
+    sel.setAMatrix(a);
+    sel.setBVector(b);
+    sel.solveEquations();
+    x = sel.getXVector();
+    
+    assertArrayEquals(answer, x.getVector(), 1e-5);
+  }
+  
+  @Test
+  public void preConditionedConjugateGradientTest() {
+    LinearEquationSystems sel = new LinearEquationSystems(7);
+    sel.setAMatrix(a);
+    sel.setBVector(b);
+    sel.solveEquations();
+    x = sel.getXVector();
+    
+    assertArrayEquals(answer, x.getVector(), 1e-5);
+  }
+  
+  @Test
+  public void preConditionedConjugateGradientIncompleteCholeskyTest() {
+    LinearEquationSystems sel = new LinearEquationSystems(8);
+    sel.setAMatrix(a);
+    sel.setBVector(b);
+    sel.solveEquations();
+    x = sel.getXVector();
+    
+    assertArrayEquals(answer, x.getVector(), 1e-5);
+  }
+
+}
