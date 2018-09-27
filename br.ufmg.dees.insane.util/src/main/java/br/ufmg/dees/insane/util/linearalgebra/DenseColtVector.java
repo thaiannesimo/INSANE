@@ -33,33 +33,18 @@ public class DenseColtVector extends IVector implements Serializable, Cloneable 
     return this.vector.elements();
   }
   
-  /**
-   * Retrieves the value at the specified index value of this vector.
-   * 
-   * @param index the index of the element to retrieve (zero indexed)
-   * @return the value at the indexed element
-   */
+  @Override
   public double getElement(int index) {
     return this.vector.get(index);
   }
   
-  /**
-   * Modifies the value at the specified index of this vector.
-   * 
-   * @param index the index if the element to modify (zero indexed)
-   * @param value the new vector element value
-   */
+  @Override
   public void setElement(int index, double value) {
     this.vector.set(index, value);
   }
 
-  /**
-   * Adds the value at the specified index of this vector.
-   * 
-   * @param index the index if the element to modify (zero indexed)
-   * @param value to be added
-   */
-  public final void addElement(int index, double value) {
+  @Override
+  public void addElement(int index, double value) {
     this.vector.set(index, this.vector.get(index) + value);
   }
   

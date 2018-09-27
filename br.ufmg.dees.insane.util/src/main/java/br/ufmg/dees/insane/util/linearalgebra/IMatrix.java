@@ -122,7 +122,7 @@ public class IMatrix implements Serializable, Cloneable {
    * 
    * @param m1 the other matrix
    */
-  public final void add(IMatrix m1) {
+  public void add(IMatrix m1) {
     if (m1.getNumRow() != this.getNumRow() || m1.getNumCol() != this.getNumCol()) {
       throw (new MismatchedSizeException());
     }
@@ -140,7 +140,7 @@ public class IMatrix implements Serializable, Cloneable {
    * @param m1 the first matrix
    * @param m2 the second matrix
    */
-  public final void add(IMatrix m1, IMatrix m2) {
+  public void add(IMatrix m1, IMatrix m2) {
     if (m1.getNumRow() != this.numRow || m1.getNumCol() != this.numCol) {
       throw (new MismatchedSizeException());
     }
@@ -162,7 +162,7 @@ public class IMatrix implements Serializable, Cloneable {
    * @param row the row where the m2 will be add
    * @param col the column where the m2 will be add
    */
-  public final void add(IMatrix m, int row, int col) {
+  public void add(IMatrix m, int row, int col) {
     int a = 0;
     int b = 0;
     for (int i = row; i < row + m.getNumRow(); i++) {
@@ -183,7 +183,7 @@ public class IMatrix implements Serializable, Cloneable {
    * @param m2 the second given matrix.
    * @return The sum in a new matrix (new toReturn = this + m2).
    */
-  public final IMatrix add2(IMatrix m2) {
+  public IMatrix add2(IMatrix m2) {
     IMatrix toReturn = new IMatrix(this.getNumRow(), this.getNumCol());
     if (m2.getNumRow() != this.numRow || m2.getNumCol() != this.numCol) {
       throw (new MismatchedSizeException());
@@ -202,7 +202,7 @@ public class IMatrix implements Serializable, Cloneable {
    * 
    * @param e value to be added
    */
-  public final void addPerturbDiag(double e) {
+  public void addPerturbDiag(double e) {
     for (int i = 0; i < this.numRow; i++) {
       this.setElement(i, i, this.getElement(i, i) + e);
     }
