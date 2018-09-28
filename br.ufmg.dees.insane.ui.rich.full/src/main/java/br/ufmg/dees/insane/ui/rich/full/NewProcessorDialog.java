@@ -26,22 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.full;
 
-import br.ufmg.dees.insane.assembler.FemAssembler;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
-import br.ufmg.dees.insane.assembler.XFemAssembler;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
-import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
-import br.ufmg.dees.insane.solution.step.Step;
-import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
@@ -65,6 +49,24 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+
+import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
+import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerSparce;
+import br.ufmg.dees.insane.assembler.XFemAssembler;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
  * This class represents a dialog to set nodal load.
@@ -403,21 +405,33 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
         combinable.setSolutionMap(map);
 
         FemModel femModel = intFrame.getFemModel();
-
+        
+        solution = intFrame.getCombinable().getSolution();
+        solution.setSolverType(200);
         if (femModel instanceof XFemModel) {
+          solution.setSolverType(6);
           femAssembler = new XFemAssembler();
         } else if (femModel instanceof NonLocalFemModel) {
-          femAssembler = new NonLocalFemAssembler();
+        	if(solution.getSolverType()==200) {
+        		femAssembler = new NonLocalFemAssemblerSparce();
+        	} else {
+        		solution.setSolverType(6);
+        		femAssembler = new NonLocalFemAssembler();
+        	}
         } else if (femModel instanceof GFemModel) {
+        	solution.setSolverType(6);
           femAssembler = new GFemAssembler();
         } else {
-          femAssembler = new FemAssembler();
+        	if(solution.getSolverType()==200) {
+        		femAssembler = new FemAssemblerSparse();
+        	} else {
+        		solution.setSolverType(6);
+        		femAssembler = new FemAssembler();
+        	}
         }
         femAssembler.setModel(femModel);
-
-        solution = intFrame.getCombinable().getSolution();
+        
         solution.setAssembler(femAssembler);
-
         intFrame.setSolution(solution);
 
         this.ok = true;
