@@ -12,8 +12,8 @@ public class BabuskaCrout extends Solver {
   
   @Override
   public IVector solveX() {
-    IMatrix k = this.getAMatrix();
-    IVector f = this.getBVector();
+    IMatrix k = this.a;
+    IVector f = this.b;
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
 

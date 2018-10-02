@@ -4,6 +4,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public class PreConditionedConjugateGradient extends Solver {
+  
   private final double gradTol = 1e-12;
   
   @Override
@@ -11,23 +12,21 @@ public class PreConditionedConjugateGradient extends Solver {
     double alpha = 0;
     double beta = 0;
     int k = 0;
-    IMatrix a = this.getAMatrix();
-    IVector b = this.getBVector();
-    IVector x = new IVector(b);
-    IVector x1 = new IVector(b.getSize());
-    IVector r = (IVector) b.clone();
-    IVector r1 = new IVector(b.getSize());
+    this.x = new IVector(this.b);
+    IVector x1 = new IVector(this.b.getSize());
+    IVector r = (IVector) this.b.clone();
+    IVector r1 = new IVector(this.b.getSize());
     IVector r2 =  (IVector) r.clone();
-    IVector z0 = new IVector(b.getSize());
-    IVector z1 = new IVector(b.getSize());
-    IVector z2 = new IVector(b.getSize());
-    IVector p = new IVector(b.getSize());
-    IVector p1 = new IVector(b.getSize());
-    IVector vDiag = new IVector(a.getNumCol());
+    IVector z0 = new IVector(this.b.getSize());
+    IVector z1 = new IVector(this.b.getSize());
+    IVector z2 = new IVector(this.b.getSize());
+    IVector p = new IVector(this.b.getSize());
+    IVector p1 = new IVector(this.b.getSize());
+    IVector vDiag = new IVector(this.a.getNumCol());
     
     
     for (int i = 0; i < vDiag.getSize(); i++) {
-      vDiag.setElement(i, 1 / a.getMatrix()[i][i]);
+      vDiag.setElement(i, 1 / this.a.getMatrix()[i][i]);
     }
 
     
@@ -44,14 +43,14 @@ public class PreConditionedConjugateGradient extends Solver {
         r1 = (IVector) r.clone();
       } else {
         beta = (r1.dot(z1) / r2.dot(z2));
-        p = new IVector(b.getSize());
+        p = new IVector(this.b.getSize());
         p.add(z1, p1.scaleVector(beta));
       }
       alpha = r1.dot(z1) / p.dot(a.mul(p));
-      x.add(x1, p.scaleVector(alpha));
-      r.sub(r1, a.mul(p).scaleVector(alpha));
+      this.x.add(x1, p.scaleVector(alpha));
+      r.sub(r1, this.a.mul(p).scaleVector(alpha));
 
-      x1 = (IVector) x.clone();
+      x1 = (IVector) this.x.clone();
       r2 = (IVector) r1.clone();
       r1 = (IVector) r.clone();
       p1 = (IVector) p.clone();
@@ -59,7 +58,7 @@ public class PreConditionedConjugateGradient extends Solver {
     }
     System.out.println("Iterations in the Conjugate Gradients: " + k);
     
-    return x;
+    return this.x;
   }
 
 }

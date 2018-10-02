@@ -8,8 +8,8 @@ public class BabuskaSuitSparse extends Solver {
   @Override
   public IVector solveX() {
     double[] w = new double[this.getBVector().getSize()];
-    w = ((SparseMatrix) this.getAMatrix()).babuskaSparseSolver(this.getBVector().getVector(), w);
-    IVector x = new IVector(w);
+    w = ((SparseMatrix) this.a).babuskaSparseSolver(this.b.getVector(), w);
+    this.x = new IVector(w);
     return x;
   }
 

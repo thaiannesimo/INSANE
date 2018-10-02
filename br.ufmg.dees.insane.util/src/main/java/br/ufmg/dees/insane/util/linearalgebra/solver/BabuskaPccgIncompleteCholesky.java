@@ -12,8 +12,8 @@ public class BabuskaPccgIncompleteCholesky extends Solver {
   
   @Override
   public IVector solveX() {
-    IMatrix k = this.getAMatrix();
-    IVector f = this.getBVector();
+    IMatrix k = this.a;
+    IVector f = this.b;
     // Matrix Preconditioned
     IMatrix m = new IMatrix(k.getNumCol(), k.getNumCol());
     m = k.incompleteCholeskyPreconditioner();

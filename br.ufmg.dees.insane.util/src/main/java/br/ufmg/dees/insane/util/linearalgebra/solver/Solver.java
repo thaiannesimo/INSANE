@@ -5,11 +5,11 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public abstract class Solver {
 
-  private IMatrix a;
+  protected IMatrix a;
   
-  private IVector b;
+  protected IVector b;
   
-  private IVector x;
+  protected IVector x;
   
   public Solver() {
     

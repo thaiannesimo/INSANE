@@ -11,8 +11,8 @@ public class BabuskaPccgDiag  extends Solver {
   
   @Override
   public IVector solveX() { 
-    IMatrix k = this.getAMatrix();
-    IVector f = this.getBVector();
+    IMatrix k = this.a;
+    IVector f = this.b;
 
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
@@ -63,7 +63,7 @@ public class BabuskaPccgDiag  extends Solver {
     }
     System.out.println("Iterations for Babuska with GRADIENTES: " + (i - 1));
     System.out.println("Perturbations for Babuska: " + (babuskaPerturb) + " with Tolerance of " + babuskaTol);
-    IVector x = tij.vecDotVec(ui);
+    this.x = tij.vecDotVec(ui);
     return x;
   }
 }

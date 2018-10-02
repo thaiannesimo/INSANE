@@ -12,8 +12,8 @@ public class BabuskaCholesky extends Solver {
   
   @Override
   public IVector solveX() {
-    IMatrix k = this.getAMatrix();
-    IVector f = this.getBVector();
+    IMatrix k = this.a;
+    IVector f = this.b;
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
 
@@ -58,7 +58,7 @@ public class BabuskaCholesky extends Solver {
       ui.add(ei);
       var = (kn.mul(ei).dot(ei) / kn.mul(ui).dot(ui));
     }
-    IVector x = tij.vecDotVec(ui);
+    this.x = tij.vecDotVec(ui);
     return x;
   }
 

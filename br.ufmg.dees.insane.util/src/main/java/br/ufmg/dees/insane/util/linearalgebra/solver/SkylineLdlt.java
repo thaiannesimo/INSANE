@@ -7,7 +7,7 @@ public class SkylineLdlt extends Solver {
 
   @Override
   public IVector solveX() {
-    return ((SkylineMatrix) this.getAMatrix()).ldltSolver(this.getBVector(), 3);
+    return ((SkylineMatrix) this.a).ldltSolver(this.b, 3);
   }
 
 }

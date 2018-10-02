@@ -9,31 +9,30 @@ public class PreConditionedConjugateGradientIncompleteCholesky extends Solver {
  
   @Override
   public IVector solveX() {
-    IMatrix a = this.getAMatrix();
-    IVector b = this.getBVector();
-    IVector x = new IVector(b);
+    
+    this.x = new IVector(this.b);
 
-    IMatrix m = new IMatrix(a.getNumCol(), a.getNumCol());
-    m = a.incompleteCholeskyPreconditioner();
+    IMatrix m = new IMatrix(this.a.getNumCol(), this.a.getNumCol());
+    m = this.a.incompleteCholeskyPreconditioner();
 
     int k = 0;
-    IVector x1 = new IVector(b.getSize());
-    IVector r = new IVector(b.getSize());
-    IVector r1 = new IVector(b.getSize());
-    IVector r2 = new IVector(b.getSize());
-    IVector z1 = new IVector(b.getSize());
-    IVector z2 = new IVector(b.getSize());
-
-    r = (IVector) b.clone();
+    IVector x1 = new IVector(this.b.getSize());
+    IVector r = new IVector(this.b.getSize());
+    IVector r1 = new IVector(this.b.getSize());
+    IVector r2 = new IVector(this.b.getSize());
+    IVector z1 = new IVector(this.b.getSize());
+    IVector z2 = new IVector(this.b.getSize());
+    
     double alpha = 0;
     double beta = 0;
-    IVector p = new IVector(b.getSize());
-    IVector p1 = new IVector(b.getSize());
+    r = (IVector) this.b.clone();
+    IVector p = new IVector(this.b.getSize());
+    IVector p1 = new IVector(this.b.getSize());
     r2 = (IVector) r.clone();
 
     m.inverse();
 
-    IVector z0 = new IVector(b.getSize());
+    IVector z0 = new IVector(this.b.getSize());
     z0 = m.mul(r);
 
    
@@ -47,21 +46,21 @@ public class PreConditionedConjugateGradientIncompleteCholesky extends Solver {
         r1 = (IVector) r.clone();
       } else {
         beta = (r1.dot(z1) / r2.dot(z2));
-        p = new IVector(b.getSize());
+        p = new IVector(this.b.getSize());
         p.add(z1, p1.scaleVector(beta));
       }
-      alpha = r1.dot(z1) / p.dot(a.mul(p));
-      x.add(x1, p.scaleVector(alpha));
-      r.sub(r1, a.mul(p).scaleVector(alpha));
+      alpha = r1.dot(z1) / p.dot(this.a.mul(p));
+      this.x.add(x1, p.scaleVector(alpha));
+      r.sub(r1, this.a.mul(p).scaleVector(alpha));
 
-      x1 = (IVector) x.clone();
+      x1 = (IVector) this.x.clone();
       r2 = (IVector) r1.clone();
       r1 = (IVector) r.clone();
       p1 = (IVector) p.clone();
       z2 = (IVector) z1.clone();
     }
 
-    return x;
+    return this.x;
   }
 
 }
