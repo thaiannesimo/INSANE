@@ -51,7 +51,6 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
   private static final long serialVersionUID = 1L;
 
   private Assembler assembler;
-  private final LinearEquationSystems sel;
   private int numMaxIterations;
   private int currentIteration;
   private double currentError;
@@ -88,13 +87,13 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
   public static final byte BOTH = 3;
   private ToleranceControl toleranceControl = new ToleranceControl();
   private double loadFactorMultiplier;
+  private int solverType;
 
   /**
    * Constructor method.
    */
   public MfreeStandardNewtonRaphson() {
     this.loadFactorTotal = 0.0;
-    this.sel = new LinearEquationSystems();
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
   }
@@ -110,21 +109,25 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     this.tolerance = tolerance;
     this.convType = convType;
     this.loadFactorTotal = 0.0;
-    this.sel = new LinearEquationSystems();
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
   }
 
   @Override
   public IVector getXp() {
-    dxp = sel.croutSolver(this.cuu, p);
-    return dxp;
+    LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
+    sel.setSystem(this.cuu, this.p);
+    sel.solveEquations();
+    //dxp = sel.croutSolver(this.cuu, p);
+    return sel.getXVector();
   }
 
   @Override
   public IVector getXq() throws Exception {
-    dxq = sel.croutSolver(this.cuu, q);
-    return dxq;
+    LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
+    sel.setSystem(this.cuu, this.q);
+    //dxq = sel.croutSolver(this.cuu, q);
+    return sel.getXVector();
   }
 
   /**
@@ -136,7 +139,15 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       System.out.println("*** Error in setXpXq() at MfreeStandardNewtonRaphson. Operation not supported with Lagrange Multipliers.");
     }
-
+    LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
+    sel.setSystem(cuu, p);
+    sel.solveEquations();
+    dxp = sel.getXVector();
+    
+    sel.setBVector(q);
+    sel.solveEquations();
+    dxq = sel.getXVector();
+    
     // Cholesky
     // IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
     // this.cuu.choleskyD(lu);
@@ -146,13 +157,13 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     // dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
 
     // LU with pivoting
-    IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
-    IVector permutation = new IVector(this.cuu.getNumRow());
-    this.cuu.lud(lu, permutation);
-    dxpMfree = sel.croutSolver(this.cuu, p, lu, permutation);
-    dxp = ((MfreeAssembler) assembler).getXuFromMls(dxpMfree);
-    dxqMfree = sel.croutSolver(this.cuu, q, lu, permutation);
-    dxq = ((MfreeAssembler) assembler).getXuFromMls(dxqMfree);
+//    IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
+//    IVector permutation = new IVector(this.cuu.getNumRow());
+//    this.cuu.lud(lu, permutation);
+//    dxpMfree = sel.croutSolver(this.cuu, p, lu, permutation);
+//    dxp = ((MfreeAssembler) assembler).getXuFromMls(dxpMfree);
+//    dxqMfree = sel.croutSolver(this.cuu, q, lu, permutation);
+//    dxq = ((MfreeAssembler) assembler).getXuFromMls(dxqMfree);
 
     // Uses skyline storage, solver LDL^T
     // IVector x = new IVector(p);
@@ -603,13 +614,6 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     this.convResult = convResult;
   }
 
-  /**
-   * Returns the sel.
-   * @return the sel
-   */
-  public LinearEquationSystems getSel() {
-    return sel;
-  }
 
   /**
    * Sets CurrentIteration.
@@ -638,10 +642,6 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     return this.assembler;
   }
 
-  @Override
-  public LinearEquationSystems getLes() {
-    return this.sel;
-  }
 
   @Override
   public double getTolerance() {
@@ -876,6 +876,17 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
   @Override
   public void setLoadFactorMultiplier(double loadFactorMultiplier) {
     this.loadFactorMultiplier = loadFactorMultiplier;
+  }
+
+  @Override
+  public void setSolverType(int solverType) {
+    this.solverType = solverType;
+    
+  }
+
+  @Override
+  public int getSolverType() {
+    return this.solverType;
   }
 
 }

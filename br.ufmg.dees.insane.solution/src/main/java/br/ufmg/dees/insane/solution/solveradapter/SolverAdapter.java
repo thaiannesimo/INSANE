@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 public abstract class SolverAdapter {
 
   private Assembler assembler;
+  private int solverType;
 
   /**
    * Evaluates and returns the xp vector.
@@ -92,5 +93,13 @@ public abstract class SolverAdapter {
   public void setAssembler(Assembler assembler) {
     this.assembler = assembler;
   }
+  
+  public void setSolverType(int solverType) {
+    this.solverType = solverType;
+  }
 
+  public int getSolverType() {
+    return this.solverType;
+  }
+  
 }

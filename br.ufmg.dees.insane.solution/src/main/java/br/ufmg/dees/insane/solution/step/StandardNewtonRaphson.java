@@ -78,6 +78,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   protected byte convType;
   protected byte equilibriumType = 1;
   protected int label;
+  protected int solverType;
 
   protected ToleranceControl toleranceControl = new ToleranceControl();
   protected SolverAdapter solverAdapter;
@@ -127,6 +128,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     q = new IVector(r.getSize());
 
     solverAdapter.setAssembler(assembler);
+    solverAdapter.setSolverType(this.solverType);
     solverAdapter.initIterationSolverVariables();
 
     stepCount++;
@@ -550,12 +552,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   public Assembler getAssembler() {
     return this.assembler;
   }
-
-  @Override
-  public LinearEquationSystems getLes() {
-    return new LinearEquationSystems();
-  }
-
+  
   @Override
   public double getTolerance() {
     return tolerance;
@@ -687,6 +684,16 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   @Override
   public void setLoadFactorMultiplier(double loadFactorMultiplier) {
     this.loadFactorMultiplier = loadFactorMultiplier;
+  }
+
+  @Override
+  public void setSolverType(int solverType) {
+    this.solverType = solverType;
+  }
+
+  @Override
+  public int getSolverType() {
+    return this.solverType;
   }
 
 }
