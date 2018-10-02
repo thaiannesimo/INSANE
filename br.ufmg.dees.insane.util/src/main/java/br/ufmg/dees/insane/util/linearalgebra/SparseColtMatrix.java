@@ -7,7 +7,6 @@ import java.io.Serializable;
 
 public class SparseColtMatrix extends IMatrix implements Serializable, Cloneable {
 
-
   private static final long serialVersionUID = 1L;
 
   private SparseDoubleMatrix2D matrix;
@@ -17,20 +16,28 @@ public class SparseColtMatrix extends IMatrix implements Serializable, Cloneable
     this.matrix = new SparseDoubleMatrix2D(nRow, nCol);
   }
   
+  @Override
   public void setElement(int row, int column, double value) {
     this.matrix.setQuick(row, column, value);
   }
   
-  public double getElement(int row, int column, double value) {
+  @Override
+  public double getElement(int row, int column) {
     return this.matrix.get(row, column);
   }
   
+  @Override
   public int getNumCol() {
     return this.matrix.columns();
   }
   
+  @Override
   public int getNumRow() {
     return this.matrix.rows();
+  }
+  
+  public SparseDoubleMatrix2D getMatrixColt() {
+    return this.matrix;
   }
   
 }

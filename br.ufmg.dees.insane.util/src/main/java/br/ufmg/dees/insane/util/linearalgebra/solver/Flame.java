@@ -7,9 +7,9 @@ public class Flame extends Solver {
 
   @Override
   public IVector solveX() {
-    double[] w = new double[this.getBVector().getSize()];
-    w = ((FlameMatrix) this.getAMatrix()).flameSolve(this.getBVector().getVector(), w, this.getBVector().getSize(), 1);
-    IVector x = new IVector(w);
+    double[] w = new double[this.b.getSize()];
+    w = ((FlameMatrix) this.a).flameSolve(this.b.getVector(), w, this.b.getSize(), 1);
+    this.x = new IVector(w);
     return x;
   }
 

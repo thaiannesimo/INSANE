@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.util.linearalgebra;
 
+import cern.colt.matrix.tdouble.DoubleMatrix1D;
 import cern.colt.matrix.tdouble.impl.DenseDoubleMatrix1D;
 
 import java.io.Serializable;
@@ -20,12 +21,17 @@ public class DenseColtVector extends IVector implements Serializable, Cloneable 
     this.vector = new DenseDoubleMatrix1D(length);
   }
   
+  public DenseColtVector(DenseDoubleMatrix1D vector) {
+    super();
+    this.vector = vector;
+  }
+  
   public DenseColtVector(IVector vector) {
     super();
     this.vector = new DenseDoubleMatrix1D(vector.getVector());
   }
   
-  private DenseDoubleMatrix1D getVectorColt() {
+  public DenseDoubleMatrix1D getVectorColt() {
     return this.vector;
   }
   

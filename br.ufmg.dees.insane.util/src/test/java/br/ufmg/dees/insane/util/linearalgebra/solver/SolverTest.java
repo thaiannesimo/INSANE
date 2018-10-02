@@ -24,9 +24,8 @@ public class SolverTest {
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
-    x = sel.getXVector();
     
-    assertArrayEquals(answer, x.getVector(), 1e-5);
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
   }
   
   @Test
@@ -35,9 +34,8 @@ public class SolverTest {
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
-    x = sel.getXVector();
     
-    assertArrayEquals(answer, x.getVector(), 1e-5);
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
   }
   
   @Test
@@ -46,9 +44,8 @@ public class SolverTest {
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
-    x = sel.getXVector();
     
-    assertArrayEquals(answer, x.getVector(), 1e-5);
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
   }
   
   @Test
@@ -57,9 +54,8 @@ public class SolverTest {
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
-    x = sel.getXVector();
     
-    assertArrayEquals(answer, x.getVector(), 1e-5);
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
   }
   
   @Test
@@ -68,9 +64,8 @@ public class SolverTest {
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
-    x = sel.getXVector();
     
-    assertArrayEquals(answer, x.getVector(), 1e-5);
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
   }
   
   @Test
@@ -79,9 +74,15 @@ public class SolverTest {
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
-    x = sel.getXVector();
+
+    //Testando
+    sel.solveEquations();
+  
+    IMatrix newA = new IMatrix(matrix);
+    sel.setAMatrix(newA);
+    sel.solveEquations();
     
-    assertArrayEquals(answer, x.getVector(), 1e-5);
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
   }
   
   @Test
@@ -90,9 +91,8 @@ public class SolverTest {
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
-    x = sel.getXVector();
-    
-    assertArrayEquals(answer, x.getVector(), 1e-5);
+
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
   }
   
   @Test
@@ -101,9 +101,8 @@ public class SolverTest {
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
-    x = sel.getXVector();
-    
-    assertArrayEquals(answer, x.getVector(), 1e-5);
+
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
   }
 
 }
