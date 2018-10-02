@@ -29,38 +29,13 @@ package setuper;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.BemExplicit;
-import br.ufmg.dees.insane.assembler.BemImplicit;
-import br.ufmg.dees.insane.assembler.FemAssembler;
-import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
-import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
-import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.assembler.GFemAssemblerFlameMatrix;
-import br.ufmg.dees.insane.assembler.GFemAssemblerSkyline;
-import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
-import br.ufmg.dees.insane.assembler.HpCloudAssembler;
-import br.ufmg.dees.insane.assembler.MfreeAssembler;
-import br.ufmg.dees.insane.assembler.MfreeAssemblerFlameMatrix;
-import br.ufmg.dees.insane.assembler.MfreeAssemblerSkyline;
-import br.ufmg.dees.insane.assembler.MfreeAssemblerSparse;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerSparce;
-import br.ufmg.dees.insane.assembler.XFemAssembler;
-import br.ufmg.dees.insane.conditions.Conditions;
+import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
+import br.ufmg.dees.insane.initialconditions.NodalStateVariableInitialCondition;
+import br.ufmg.dees.insane.initialconditions.StateVariableInitialCondition;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.bemmodel.BemModel;
-import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
-import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
-import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.simulationmanager.FemSimulationManager;
 import br.ufmg.dees.insane.simulationmanager.SimulationManager;
-import br.ufmg.dees.insane.solution.BemSteadyState;
-import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCase;
@@ -69,6 +44,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * The FemSetuper is responsible for setting up the analysis parameters on FEM models.
@@ -76,8 +52,8 @@ import br.ufmg.dees.insane.util.pointvalues.PointValues;
  * @since June 2018
  */
 public class FemSetuper extends Setuper {
-  
-  
+
+
 
   @Override
   public void setUp(SimulationManager s) {
@@ -85,10 +61,10 @@ public class FemSetuper extends Setuper {
     Model model =  sm.getDataManager().getModel();    
     Solution solution = sm.getSolution();    
     initAssembler(model, solution);
-    
+
     //Init the assembler
     Assembler assembler = initAssembler(model, solution);
-    
+
     //Set the assembler on the Simulation Manager
     sm.getDataManager().setAssembler(assembler);
 
@@ -210,8 +186,28 @@ public class FemSetuper extends Setuper {
 
   @Override
   public void applyInitialCondition(SimulationManager sm, String initialCondId) {
-    // TODO Auto-generated method stub
-
+    //Get the current model
+    Model model = sm.getCurrentModel();
+    //Get the initial condition list
+    InitialConditionSet ics = sm.getCurrentConditions().getInitialConditionSet(initialCondId);
+    if (ics != null) {
+      //Iterate the list
+      Iterator<StateVariableInitialCondition> stateVarIcsIteraor = ics.getInitialConditions().iterator();
+      //Apply the initial condition on each entity into the list
+      while (stateVarIcsIteraor.hasNext()) {
+        //Get the curent initial condition object
+        NodalStateVariableInitialCondition initialCond = (NodalStateVariableInitialCondition)(stateVarIcsIteraor.next());
+        //Get the entities list: nodes that have the same initial values
+        StringPointValues entities = initialCond.getEntitiesList();
+        //Get the initial values for the state variable
+        DoublePointValues dpv = initialCond.getValues();
+        for (int i=0 ; i < entities.getSize() ; i++) {
+          //Get one of the entities into the list, in this case one node
+          Node node = model.getNode(entities.getStringPointValue(i));
+          //Set the initial values
+          node.setNodeValues(Node.STATE_VARIABLE, new DoublePointValues(dpv));
+        }
+      }
+    }
   }
-
 }

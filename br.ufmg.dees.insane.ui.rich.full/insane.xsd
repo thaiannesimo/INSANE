@@ -524,6 +524,10 @@
         <xs:element minOccurs="0" ref="Conductivity" />
         <xs:element minOccurs="0" ref="SpecificHeat" />
         <xs:element minOccurs="0" ref="Emissivity" />
+		<xs:element minOccurs="0" ref="ThermalMaterial" />
+		<xs:element minOccurs="0" ref="MechanicalMaterial" />
+		<xs:element minOccurs="0" ref="ReferenceMaterial" />
+		<xs:element minOccurs="0" ref="TemperatureDependentProperties" /> 
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
@@ -656,9 +660,11 @@
   <xs:element name="bthc" type="xs:double" />
   <xs:element name="CONSTANT_R" type="xs:double" />
   <xs:element name="CONSTANT_S" type="xs:double" />
-  <xs:element name="Conductivity" type="xs:string" />
+  <xs:element name="Conductivity" type="xs:double" />
   <xs:element name="SpecificHeat" type="xs:double" />
-  <xs:element name="Emissivity" type="xs:double" /> 
+  <xs:element name="Emissivity" type="xs:double" />
+  <xs:element name="ThermalMaterial" type="xs:string" />
+  <xs:element name="MechanicalMaterial" type="xs:string" />
 
   <xs:element name="ShearProperties">
     <xs:complexType>
@@ -2598,7 +2604,7 @@
 	    <xs:all>
 	      <xs:element minOccurs="0" ref="GlobaAnalysisModels" />
 		  <xs:element minOccurs="0" ref="ProblemDrivers" />		
-		  <xs:element minOccurs="1" ref="Solvers" />
+		  <xs:element minOccurs="0" ref="Solvers" />
 		  <xs:element minOccurs="1" ref="CombinationsList" />
 		  <xs:element minOccurs="0" ref="MultiphysicsCombinationsList" />	            
       </xs:all>	  
@@ -2751,6 +2757,46 @@
   <!-- MultiphysicsBcList end -->  
   
   <!-- Simulation Manager end -->
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for temperature dependent materials -->
+  <!-- ************************************************************************************************************************** -->    
+  <!-- Reference material begin -->  
+  <xs:element name="ReferenceMaterial">
+    <xs:complexType>
+      <xs:all>
+        <xs:element ref="Material" />
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+  <!-- Reference material end -->  
+    
+  <!-- Temperature dependent properties list begin -->  
+  <xs:element name="TemperatureDependentProperties">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" maxOccurs="unbounded" ref="TempDepProperty" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <!-- Temperature dependent properties list end -->  
+  
+  <!-- Temperature dependent property begin -->  
+  <xs:element name="TempDepProperty">
+    <xs:complexType>	    
+      <xs:all>
+        <xs:element ref="PolynomialCoefficients" />        
+      </xs:all>
+      <xs:attribute name="key" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="PolynomialCoefficients" type="xs:string" />
+  <!-- Temperature dependent property end -->   
+  
+  
+  
+  
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for PARTICLE_PARAMETERS -->

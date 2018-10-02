@@ -46,14 +46,14 @@ public class LinearThermoMechanicalConstModel extends ConstitutiveModel {
   
   //Inner references to both Constitutive Models
   private LinearElasticConstModel mechanicalCm;
-  private LinearHeatTransferConstitutiveModel thermalCm;  
+  private HeatTransferConstitutiveModel thermalCm;  
   
   /**
    * Constructs this Constitutive Model.
    */
   public LinearThermoMechanicalConstModel() {
     this.mechanicalCm = new LinearElasticConstModel();
-    this.thermalCm = new LinearHeatTransferConstitutiveModel();
+    this.thermalCm = new HeatTransferConstitutiveModel();
     this.activePhysics = THERMAL;
   }
   

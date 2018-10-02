@@ -6,16 +6,9 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
-import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
-import br.ufmg.dees.insane.analysismodel.Line;
-import br.ufmg.dees.insane.analysismodel.Plane;
-import br.ufmg.dees.insane.analysismodel.PolarPlane;
-import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
-import br.ufmg.dees.insane.analysismodel.Solid;
-import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.PolynomialTempDepMaterial;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -82,11 +75,12 @@ public class TempDepParametric extends Parametric {
       IVector nodalTemperatures = new IVector(incidence.size());
       for (int i = 0; i < incidence.size(); i++) {
         ElementNode en = e.getNode(i);
-        double temperature = en.getNodeValues(ElementNode.TEMPERATURE).getDoublePointValue(0);
+        double temperature = en.getElementNodeValues(ElementNode.TEMPERATURE).getDoublePointValue(0);
         nodalTemperatures.setElement(i, temperature);
       }
       double tempAtGaussPoint = shapeFunction.dot(nodalTemperatures);
-      degeneration.getRepresentation().getConstitutiveVariables().put("TEMPERATURE", tempAtGaussPoint);
+      ((PolynomialTempDepMaterial)(degeneration.getMaterial())).setTemperature(tempAtGaussPoint);
+      //degeneration.getRepresentation().getConstitutiveVariables().put("TEMPERATURE", tempAtGaussPoint);
       IMatrix matrixC = degeneration.mountC();
       IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
       k1.mulTransposeLeft(matrixB, matrixC);

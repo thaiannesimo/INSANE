@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
@@ -38,9 +41,6 @@ import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNon
 import br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.io.Serializable;
-import java.util.ArrayList;
 
 /**
  * A class defining a problem driver. AX" + BX' + CX = R - F
@@ -428,6 +428,9 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("Parametric")) {
       return new Parametric();
     }
+    if (s.equals("TempDepParametric")) {
+      return new TempDepParametric();
+    }    
     if (s.equals("PhysicallyNonLinear")) {
       return new PhysicallyNonLinear();
     }

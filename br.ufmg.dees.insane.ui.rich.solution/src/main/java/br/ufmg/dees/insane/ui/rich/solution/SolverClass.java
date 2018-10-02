@@ -81,6 +81,7 @@ public class SolverClass implements Runnable {
       sm.solve();
       
     } catch (Exception e) {
+      e.printStackTrace();
       Toolkit.getDefaultToolkit().beep();
       JOptionPane.showMessageDialog(null, bundle.getString("gmException") + "\n" + e.getClass(),
           bundle.getString("gmError"), JOptionPane.ERROR_MESSAGE);

@@ -386,11 +386,8 @@ public abstract class ConstitutiveModel {
     if (LinearElasticConstModel.class.getSimpleName().equals(constModel)) {
       cm = new LinearElasticConstModel();
     }
-    if (LinearHeatTransferConstitutiveModel.class.getSimpleName().equals(constModel)) {
-      cm = new LinearHeatTransferConstitutiveModel();
-    }
-    if (NonLinearHeatTransferCm.class.getSimpleName().equals(constModel)) {
-      cm = new NonLinearHeatTransferCm();
+    if (HeatTransferConstitutiveModel.class.getSimpleName().equals(constModel)) {
+      cm = new HeatTransferConstitutiveModel();
     }
     if (LinearThermoMechanicalConstModel.class.getSimpleName().equals(constModel)) {
       cm = new LinearThermoMechanicalConstModel();

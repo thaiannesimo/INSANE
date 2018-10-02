@@ -41,9 +41,7 @@ public class ThermoMechanicalDataManager extends GeneralDataManager {
       incidenceIterator = auxElement.getIncidence().iterator(); 
       while (incidenceIterator.hasNext()) {
         auxNode = incidenceIterator.next();
-        auxNode.addNodeValues(
-            ElementNode.TEMPERATURE,
-            (DoublePointValues)(auxNode.getNode().getNodeValues(ElementNode.STATE_VARIABLE)));
+        auxNode.getElementNodeValues().put(ElementNode.TEMPERATURE, (DoublePointValues)(auxNode.getNode().getNodeValues(ElementNode.STATE_VARIABLE)));
       }   
     }
   }
@@ -89,7 +87,7 @@ public class ThermoMechanicalDataManager extends GeneralDataManager {
         PointLoad ptLoad = new PointLoad();
         ptLoad.setCoord(auxNode.getPoint());
         DoublePointValues dpv = new DoublePointValues();        
-        PointValues nodeValues = node.getNodeValues(ElementNode.STATE_VARIABLE);
+        PointValues nodeValues = node.getNodeValues(ElementNode.STATE_VARIABLE);              
         double temperatureVariation = nodeValues.getDoublePointValue().get(0);
         dpv.addPointValue(temperatureVariation);
         dpv.setPoint(node.getPoint());

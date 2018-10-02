@@ -33,21 +33,23 @@ import br.ufmg.dees.insane.analysismodel.ThermoMechanicalAm;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.LinearThermoMechanicalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.PolynomialTempDepMaterial;
+import br.ufmg.dees.insane.materialmedia.material.PolynomialTempDepThermalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.ThermalIsotropicMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-public class LinearHeatTransferConstitutiveModel extends ThermalConstitutiveModels {
+public class HeatTransferConstitutiveModel extends ThermalConstitutiveModels {
 
   /**
    * Constructs this Constitutive Model.
    */
-  public LinearHeatTransferConstitutiveModel() {
+  public HeatTransferConstitutiveModel() {
   }
 
   @Override
   public String getLabel() {
-    return "LinearHeatTransferConstitutiveModel";
+    return "HeatTransferConstitutiveModel";
   }
 
   @Override
@@ -65,7 +67,7 @@ public class LinearHeatTransferConstitutiveModel extends ThermalConstitutiveMode
   @Override
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     this.check(am, mat);
-    return am.getDualInternalVariablesOperator(mat.getPs());
+    return am.getDualInternalVariablesOperator(mat.getPt());
   }
 
   /**
@@ -73,6 +75,8 @@ public class LinearHeatTransferConstitutiveModel extends ThermalConstitutiveMode
    */
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof ThermalIsotropicMaterial
+      || mat instanceof PolynomialTempDepMaterial
+      || mat instanceof PolynomialTempDepThermalIsotropicMaterial
       || mat instanceof LinearThermoMechanicalIsotropicMaterial)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }

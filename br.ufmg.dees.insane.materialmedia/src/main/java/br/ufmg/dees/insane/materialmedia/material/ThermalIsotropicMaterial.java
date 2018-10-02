@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.HeatTransfer;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearHeatTransferConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.HeatTransferConstitutiveModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.io.Serializable;
@@ -107,7 +107,7 @@ public class ThermalIsotropicMaterial extends Material implements Serializable {
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
-    al.add(new LinearHeatTransferConstitutiveModel());
+    al.add(new HeatTransferConstitutiveModel());
     return al;
   }
 
@@ -119,7 +119,7 @@ public class ThermalIsotropicMaterial extends Material implements Serializable {
   public boolean isCombinable(ConstitutiveModel a) {
     if (a instanceof LinearElasticConstModel) {
       return true;
-    } else if (a instanceof LinearHeatTransferConstitutiveModel) {
+    } else if (a instanceof HeatTransferConstitutiveModel) {
       return true;
     }
     return false;
@@ -129,7 +129,7 @@ public class ThermalIsotropicMaterial extends Material implements Serializable {
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
     if (constModel instanceof LinearElasticConstModel) {
       return true;
-    } else if (constModel instanceof LinearHeatTransferConstitutiveModel) {
+    } else if (constModel instanceof HeatTransferConstitutiveModel) {
       return true;
     }
     return false;

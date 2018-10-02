@@ -118,7 +118,10 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
       String mechanicalBcSetId = activeMultiphysicsBcSet.getMechanicalBcSetId();
 
       //Generate the temperature variation loads and get their label for further removal
-      String tempVarLoadCaseLabel = dataManager.generateTempVarLoads(mechanicalBcSetId);
+      //String tempVarLoadCaseLabel = dataManager.generateTempVarLoads(mechanicalBcSetId);
+      
+      //Fill the temperature into the element node maps
+      dataManager.fillTemperatureOnElementNodes();
 
       //Set physics key to mechanical
       this.activePhysics = MECHANICAL;
@@ -136,7 +139,7 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
       this.solveBcSet(mechanicalBcSetId, mechanicalSolution);            
 
       //Remove the automatically created temperature variation load
-      dataManager.removeTempVarLoadFromLoadComb(tempVarLoadCaseLabel, mechanicalBcSetId);
+      //dataManager.removeTempVarLoadFromLoadComb(tempVarLoadCaseLabel, mechanicalBcSetId);
     }
   }
 

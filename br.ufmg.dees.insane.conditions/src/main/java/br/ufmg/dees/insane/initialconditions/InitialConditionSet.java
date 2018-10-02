@@ -31,7 +31,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
 
 /**
- * A class representing a boundary condition set.
+ * A class representing a initial condition set.
  * @author Guilherme Botelho, Rodrigo Peixoto, Roque Pitangueira
  * @since November 2017
  */

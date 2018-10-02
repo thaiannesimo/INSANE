@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.materialmedia.material;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearHeatTransferConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.HeatTransferConstitutiveModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -110,7 +110,7 @@ public class LinearThermoMechanicalIsotropicMaterial extends MultiphysicsMateria
   public boolean isCombinable(ConstitutiveModel a) {
     if (a instanceof LinearElasticConstModel) {
       return true;
-    } else if (a instanceof LinearHeatTransferConstitutiveModel) {
+    } else if (a instanceof HeatTransferConstitutiveModel) {
       return true;
     }
     return false;

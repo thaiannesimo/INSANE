@@ -535,14 +535,17 @@ public abstract class Material implements Serializable, Documentable {
     if (ThermalIsotropicMaterial.class.getSimpleName().equals(mat)) {
       material = new ThermalIsotropicMaterial();
     }
-    if (NonLinearThermalIsotropicMaterial.class.getSimpleName().equals(mat)) {
-      material = new NonLinearThermalIsotropicMaterial();
-    }
     if (BondMaterial.class.getSimpleName().equals(mat)) {
       material = new BondMaterial();
     }
     if (MomentCurvatureMaterial.class.getSimpleName().equals(mat)) {
       material = new MomentCurvatureMaterial();
+    }
+    if (PolynomialTempDepMaterial.class.getSimpleName().equals(mat)) {
+      material = new PolynomialTempDepMaterial();
+    }
+    if (PolynomialTempDepThermalIsotropicMaterial.class.getSimpleName().equals(mat)) {
+      material = new PolynomialTempDepThermalIsotropicMaterial();
     }
     return material;
   }
@@ -948,5 +951,12 @@ public abstract class Material implements Serializable, Documentable {
     double poisson = this.getMaterialValues(Material.POISSON);
     return am.getBulkModulus(elasticity, poisson);
   }
-
+  
+  /**
+   * Activate the desired physics on this material
+   * @param activePhysics The physics to be activated
+   */
+  public void setActivePhysics(boolean activePhysics) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 }

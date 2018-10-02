@@ -83,11 +83,7 @@ public class ThermoMechanicalSetuper extends FemSetuper {
     Iterator<Material> materialListIerator = model.getMaterialsList().iterator();
     while (materialListIerator.hasNext()) {
       aux = materialListIerator.next();
-      if (aux instanceof LinearThermoMechanicalIsotropicMaterial) {
-        ((LinearThermoMechanicalIsotropicMaterial) aux)
-        .setActivePhysics(LinearThermoMechanicalIsotropicMaterial.MECHANICAL);
-
-      }
+      aux.setActivePhysics(LinearThermoMechanicalIsotropicMaterial.MECHANICAL);
     }
   }
 
