@@ -48,7 +48,7 @@ public class FemSolverAdapter extends SolverAdapter {
 
   @Override
   public IVector getXq(IMatrix c, IVector q) {
-    LinearEquationSystems sel = new LinearEquationSystems(6);
+    LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
     sel.setAMatrix(c);
     sel.setBVector(q);
     sel.solveEquations();

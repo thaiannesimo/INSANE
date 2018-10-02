@@ -84,7 +84,7 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
    */
   public ModifiedNewtonRaphson() {
     this.loadFactorTotal = 0.0;
-    this.sel = new LinearEquationSystems();
+    //this.sel = new LinearEquationSystems();
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
   }
@@ -100,7 +100,7 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
     this.tolerance = tolerance;
     this.convType = convType;
     this.loadFactorTotal = 0.0;
-    this.sel = new LinearEquationSystems();
+    //this.sel = new LinearEquationSystems();
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
   }

@@ -185,7 +185,7 @@ public class CentralDifference extends DirectIntegration {
   private void kinematicSolver() {
     IVector f = new IVector(getForces().getColumn(1));
     double deltaT = this.getTimeVector()[1] - this.getTimeVector()[0];
-    LinearEquationSystems sel = new LinearEquationSystems();
+    LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
 
     IMatrix kTilde = new IMatrix(this.ktilde(deltaT));
     IVector fTilde = this.ftilde(f, deltaT);
