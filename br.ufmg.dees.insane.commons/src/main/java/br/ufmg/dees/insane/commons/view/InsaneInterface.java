@@ -116,6 +116,8 @@ public class InsaneInterface extends Interface {
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
   private static CmdMenu itemMeshlessnodes = new CmdMenu("Import nodes to meshless xml",
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
+  private static CmdMenu itemGmshToInsane = new CmdMenu("Import Gmsh mesh file",
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
   private static CmdMenu itemLoadPostpXMLFile = new CmdMenu("...  Postp Model XML Files");
   private final CmdMenu itemClose = new CmdMenu("Close");
   private final CmdMenu itemExit = new CmdMenu("Exit");
@@ -604,6 +606,10 @@ public class InsaneInterface extends Interface {
     menuImport.add(itemMeshlessnodes);
     itemMeshlessnodes.removeListeners();
     itemMeshlessnodes.addActionListener(this);
+    
+    menuImport.add(itemGmshToInsane);
+    itemGmshToInsane.removeListeners();
+    itemGmshToInsane.addActionListener(this);
 
     menuResults.add(itemLoadPostpXMLFile);
     itemLoadPostpXMLFile.removeListeners();
@@ -1182,6 +1188,10 @@ public class InsaneInterface extends Interface {
   public CmdMenu getItemAbaqusToInsaneFiles() {
     return itemAbaqusToInsaneFiles;
   }
+  
+  public CmdMenu getItemGmshToInsane() {
+    return itemGmshToInsane;
+  }
 
   /**
    * Returns ItemMeshlessnodes.
@@ -1213,6 +1223,10 @@ public class InsaneInterface extends Interface {
    */
   public void setItemAbaqusToInsaneFiles(CmdMenu itemAbaqusToInsaneFiles) {
     InsaneInterface.itemAbaqusToInsaneFiles = itemAbaqusToInsaneFiles;
+  }
+  
+  public void setItemGmshToInsane(CmdMenu itemGmshToInsane) {
+    InsaneInterface.itemGmshToInsane = itemGmshToInsane;
   }
 
   /**

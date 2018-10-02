@@ -26,7 +26,25 @@
 
 package br.ufmg.dees.insane.parser.combinations;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
+import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.GFemAssemblerFlameMatrix;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSkyline;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
+import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerSparce;
+import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -35,6 +53,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.CcsUnidimensional;
 import br.ufmg.dees.insane.model.femmodel.shape.NcsHexahedral;
@@ -44,10 +63,14 @@ import br.ufmg.dees.insane.model.femmodel.shape.NcsTriangular;
 import br.ufmg.dees.insane.model.femmodel.shape.NcsUnidimensional;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
+import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -55,12 +78,6 @@ import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
-
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.ListIterator;
 
 /**
  * A class to represent a general combination between the classes of the fem model, analysis model, materials and
@@ -115,6 +132,17 @@ public abstract class Combinable implements Serializable {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
+  @SuppressWarnings("rawtypes")
+  protected ArrayList getValidSolverTypesFromInsane() {
+	  ArrayList<String> solverTypesId = new ArrayList<>();
+	  solverTypesId.add("Sparse");
+	  solverTypesId.add("Flame");
+	  solverTypesId.add("SkyLine");
+	  solverTypesId.add("Cholesky");
+	  solverTypesId.add("Crout");
+	  return solverTypesId;
+  }
+  
   /**
    * Returns the analysis type list.
    * @return the analysis type list
@@ -1009,6 +1037,102 @@ public abstract class Combinable implements Serializable {
     this.degenerationsDataStructureMap = degenerationsDataStructureMap;
   }
 
+  /**
+   * Returns a String array list with the equilibrium types possibilities.
+   * @return m the string array list
+   */
+  @SuppressWarnings("unchecked")
+  public ArrayList<String> getValidEquilibriumTypes() {
+    return EquilibriumPath.getValidEquilibriumTypesFromInsane();
+  }
+  
+  /**
+   * Returns a String array list with the specified equilibrium type.
+   * @return m the string array list
+   */
+  @SuppressWarnings("unchecked")
+  public int getEquilibriumType(String label) {
+    return EquilibriumPath.getEquilibriumType(label);
+  }
+  
+  /**
+   * Returns a String array list with the solver types possibilities.
+   * @return m the string array list
+   */
+  @SuppressWarnings("unchecked")
+  public ArrayList<String> getValidSolverTypes() {
+    return LinearEquationSystems.getValidSolverTypesFromInsane();
+  }
+  
+  /**
+   * Returns a String array list with the solver types possibilities.
+   * @return m the string array list
+   */
+  @SuppressWarnings("unchecked")
+  public int getSolverType(String label) {
+    return LinearEquationSystems.getSolverType(label);
+  }
+  
+  /**
+   * Returns a String array list with the solver types possibilities.
+   * @return m the string array list
+   */
+  @SuppressWarnings("unchecked")
+  public String getSolverType(int index) {
+    return LinearEquationSystems.getSolverTypeLabel(index);
+  }
+  
+  
+  /**
+   * Returns a String array list with the solver types possibilities.
+   * @return m the string array list
+   */
+  @SuppressWarnings("unchecked")
+  public FemAssembler initAssembler(FemModel femModel, String solverType) {
+	 FemAssembler femAssembler;
+      if (femModel instanceof XFemModel) {
+          femAssembler = new XFemAssembler();
+        } else if (femModel instanceof NonLocalFemModel) {
+        	if(solverType.equals("Sparse")) {
+        		femAssembler = new NonLocalFemAssemblerSparce();
+        	} else if(solverType.equals("Flame")) {
+        		femAssembler = new NonLocalFemAssemblerSparce();
+        	} else if(solverType.equals("Skyline")) {
+        		femAssembler = new NonLocalFemAssemblerSparce();
+        	} else {
+        		femAssembler = new NonLocalFemAssembler();
+        	}
+        } else if (femModel instanceof GFemModel) {
+        	if(solverType.equals("Sparse")) {
+        		femAssembler = new GFemAssemblerSparse();
+        	} else if(solverType.equals("Flame")) {
+        		femAssembler = new GFemAssemblerFlameMatrix();
+        	} else if(solverType.equals("Skyline")) {
+        		femAssembler = new GFemAssemblerSkyline();
+        	} else {
+        		femAssembler = new GFemAssembler();
+        	}
+          
+        } else if (femModel instanceof FemModel){
+        	if(solverType.equals("Sparse")) {
+        		femAssembler = new FemAssemblerSparse();
+        	} else if(solverType.equals("Flame")) {
+        		femAssembler = new FemAssemblerFlameMatrix();
+        	} else if(solverType.equals("Skyline")) {
+        		femAssembler = new FemAssemblerSkyline();
+        	} else {
+        		femAssembler = new FemAssembler();
+        	}
+          
+        } else {
+        	femAssembler = new FemAssembler();
+        }
+	  
+    return femAssembler;
+  }
+  
+  
+  
   /**
    * Returns a Hash Map with the existing materials values.
    * @param key the material's name

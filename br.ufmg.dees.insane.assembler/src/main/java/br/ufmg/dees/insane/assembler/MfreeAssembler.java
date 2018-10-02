@@ -51,16 +51,19 @@ import java.util.ListIterator;
 import java.util.TreeSet;
 
 /**
- * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>
- * 
- * <p>| Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
- * |-------|-------| |---| + |-------|-------| |---| + |-------|-------| |--| = |--| - |--| <br>
+ * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F
+ * partitioned in the form.<br>
+ * | Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
+ * |-------|-------| |---| + |-------|-------| |---| + |-------|-------| |--| =
+ * |--| - |--| <br>
  * | Apu | App | |X"p| | Bpu | Bpp | |X'p| | Cpu | Cpp | |Xp| |Ru| |Fu| <br>
  * 
- * <p>or, when using the Lagrange Multipliers Constraint Imposition Method: | Cuu | G | | Xu | |Rp | |Fp| <br>
- * 
- * <p>|-------|-------| |-------| = |---| - |--| <br>
+ * <p></p>
+ * or, when using the Lagrange Multipliers Constraint Imposition Method: <br>
+ * | Cuu | G | | Xu | |Rp | |Fp| <br>
+ * |-------|-------| |-------| = |---| - |--| <br>
  * | G^T | 0 | |Lambda | |Qlm| |0 | <br>
+ * 
  * @author Ramon Silva, Roque Pitangueira
  * @since September 2009, last modified October 2009
  */
@@ -184,11 +187,13 @@ public class MfreeAssembler extends FemAssembler {
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
         if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
           /*
-           * Check if the dof is slave. If so, it is not numbered. Its number is assigned outside the first loop over
-           * the nodes, when all the other dofs have already been defined.
+           * Check if the dof is slave. If so, it is not numbered. Its number is
+           * assigned outside the first loop over the nodes, when all the other
+           * dofs have already been defined.
            */
           // TODO slave dofs are assumed to be externally unconstrained
-          if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF) || node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i).equals("false")) { // No master-slave
+          if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF) || node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i).equals("false")) {
+            // No master-slave
             this.setSizeOfXu(this.getSizeOfXu() + 1);
             node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
             this.setSizeOfX(this.getSizeOfX() + 1);
@@ -203,7 +208,8 @@ public class MfreeAssembler extends FemAssembler {
     }
 
     /*
-     * Slave dofs numbering. To each slave dof, the number of the correspondent master dof is assigned
+     * Slave dofs numbering. To each slave dof, the number of the correspondent
+     * master dof is assigned
      */
     for (int k = 0; k < listNodes.size(); k++) {
       node = listNodes.get(k);
@@ -270,7 +276,7 @@ public class MfreeAssembler extends FemAssembler {
     this.initLoading();
 
     // Init Nitsche setup
-    
+
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
       this.lookupNodeWithRestraints();
       this.setMfreeEquations();
@@ -281,12 +287,13 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * Numbers the equations of an Element.
-   * 
-   * <p><b><i>Method numberEquations() must have been previously called.</i></b>
-   * 
-   * <p>Positive numbers are related to possible displacements.<br>
+   * <p>
+   * <b><i>Method numberEquations() must have been previously called.</i></b>
+   * </p>
+   * Positive numbers are related to possible displacements.<br>
    * Negative numbers are related to restraints to that displacement.<br>
    * Zero is related to invalid displacement to that type of AnalysisModel.
+   * 
    * @see #numberEquations
    * @param e The element
    * @return The element's equations
@@ -322,13 +329,16 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Numbers the FEM equations of a Boundary Element, only needed for Lagrange Multipliers.
-   * 
-   * <p><b><i>Method numberEquations() must have been previously called.</i></b>
-   * 
-   * <p>Positive numbers are related to possible displacements.<br>
-   * There is no negative numbers in Mesh Free Methods with Lagrange Multipliers.<br>
+   * Numbers the FEM equations of a Boundary Element, only needed for Lagrange
+   * Multipliers.
+   * <p>
+   * <b><i>Method numberEquations() must have been previously called.</i></b>
+   * </p>
+   * Positive numbers are related to possible displacements.<br>
+   * There is no negative numbers in Mesh Free Methods with Lagrange
+   * Multipliers.<br>
    * Zero is related to invalid displacement to that type of AnalysisModel.
+   * 
    * @param e The Boundary Element
    * @return The Boundary Element equations
    */
@@ -636,6 +646,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * TEMPORARY. It will be discarded after October 2016. // rps
+   * 
    * @param xu IVector
    */
   public void setXu1(IVector xu) {
@@ -681,6 +692,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * TEMPORARY. It will be discarded after October 2016. // rps
+   * 
    * @param xu IVector
    */
   public void setXu2(IVector xu) {
@@ -722,8 +734,8 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Temporary. Evaluates the error in displacement for the whole domain for the cantilever beam problem. It will be
-   * discarded after October 2016. -rps
+   * Temporary. Evaluates the error in displacement for the whole domain for the
+   * cantilever beam problem. It will be discarded after October 2016. -rps
    */
   public void setXuMd() {
     double p = 2.0;
@@ -760,8 +772,8 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Temporary. Evaluates the error in displacement of the boundary domain for the cantilever beam problem. It will be
-   * discarded after October 2016. - rps
+   * Temporary. Evaluates the error in displacement of the boundary domain for
+   * the cantilever beam problem. It will be discarded after October 2016. - rps
    */
   public void setXuMb() {
 
@@ -844,12 +856,16 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Evaluates the specified State Variables according to the mesh free approach.
-   * 
-   * <p>The data in input vector must be stored in the same order of equations.<br>
+   * <p>
+   * <b><i>Evaluates the specified State Variables according to the mesh free
+   * approach.</i></b>
+   * </p>
+   * The data in input vector must be stored in the same order of equations.<br>
    * Ex.: Xu[0] is related to equation 1.
+   * 
    * @param xu A IVector containing the nodal MLS parameters.
-   * @return u A IVector containing the state variables evaluated according to the mesh free approach.
+   * @return u A IVector containing the state variables evaluated according to
+   *         the mesh free approach.
    */
   public IVector getXuFromMls(IVector xu) {
     IVector mlsDisplacement = new IVector(xu.getSize());
@@ -977,6 +993,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * Gets the mesh free nodal parameters.
+   * 
    * @return the nodal mesh free parameters.
    */
   public IVector getMfreeXu() {
@@ -995,7 +1012,8 @@ public class MfreeAssembler extends FemAssembler {
             aux.setElement(k - 1, node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i));
           }
           // if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
-          // aux.setElement(j, node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i));
+          // aux.setElement(j,
+          // node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i));
           // j++;
         }
       }
@@ -1019,6 +1037,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * Sets the mesh free nodal parameters.
+   * 
    * @param xu IVector
    */
   public void setMfreeXu(IVector xu) {
@@ -1394,8 +1413,11 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Returns the matrix C from Penalty method. This matrix is not reduced because the length of Xu is the same length of
-   * X for Mesh Free Models with Penalty Factor. This method loop over the list of Essential Boundary Elements.
+   * Returns the matrix C from Penalty method. This matrix is not reduced
+   * because the length of Xu is the same length of X for Mesh Free Models with
+   * Penalty Factor. This method loop over the list of Essential Boundary
+   * Elements.
+   * 
    * @return The matrix C from Penalty method.
    * @throws Exception An exception can be thrown
    */
@@ -1426,9 +1448,11 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Returns the C matrix (beta Nt.N) from Nitsche's method. This matrix is not reduced because the length of Xu is the
-   * same length of X for Mesh Free Models with Nitsche Penalty Factor. This method loops over the list of Essential
-   * Boundary Elements.
+   * Returns the C matrix (beta Nt.N) from Nitsche's method. This matrix is not
+   * reduced because the length of Xu is the same length of X for Mesh Free
+   * Models with Nitsche Penalty Factor. This method loops over the list of
+   * Essential Boundary Elements.
+   * 
    * @return The C matrix (beta Nt.N) from Nitsche's method.
    * @throws Exception An exception can be thrown
    */
@@ -1461,9 +1485,11 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Returns the C matrix (Nt.(n.C.B)) from Nitsche's method. This matrix is not reduced because the length of Xu is the
-   * same length of X for Mesh Free Models with Nitsche Penalty Factor. This method loops over the list of Essential
-   * Boundary Elements.
+   * Returns the C matrix (Nt.(n.C.B)) from Nitsche's method. This matrix is not
+   * reduced because the length of Xu is the same length of X for Mesh Free
+   * Models with Nitsche Penalty Factor. This method loops over the list of
+   * Essential Boundary Elements.
+   * 
    * @return The C matrix (Nt.(n.C.B)) from Nitsche's method.
    * @throws Exception An exception can be thrown
    */
@@ -1493,9 +1519,11 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Returns the incremental form of the C matrix (Nt.(n.C.B)) from Nitsche's method. This matrix is not reduced because
-   * the length of Xu is the same length of X for Mesh Free Models with Nitsche Penalty Factor. This method loops over
-   * the list of Essential Boundary Elements.
+   * Returns the incremental form of the C matrix (Nt.(n.C.B)) from Nitsche's
+   * method. This matrix is not reduced because the length of Xu is the same
+   * length of X for Mesh Free Models with Nitsche Penalty Factor. This method
+   * loops over the list of Essential Boundary Elements.
+   * 
    * @return The C matrix (Nt.(n.C.B)) from Nitsche's method.
    * @throws Exception An exception can be thrown
    */
@@ -1524,9 +1552,11 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Returns the total form of the C matrix (Nt.(n.C.B)) from Nitsche's method. This matrix is not reduced because the
-   * length of Xu is the same length of X for Mesh Free Models with Nitsche Penalty Factor. This method loops over the
-   * list of Essential Boundary Elements.
+   * Returns the total form of the C matrix (Nt.(n.C.B)) from Nitsche's method.
+   * This matrix is not reduced because the length of Xu is the same length of X
+   * for Mesh Free Models with Nitsche Penalty Factor. This method loops over
+   * the list of Essential Boundary Elements.
+   * 
    * @return The C matrix (Nt.(n.C.B)) from Nitsche's method.
    * @throws Exception An exception can be thrown
    */
@@ -1555,9 +1585,11 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Returns the matrix G from Lagrange Multipliers method. This matrix is not reduced because the length of Xu is the
-   * same length of X for Mesh Free Models with Lagrange Multipliers. This method loop over the list of Essential
-   * Boundary Elements.
+   * Returns the matrix G from Lagrange Multipliers method. This matrix is not
+   * reduced because the length of Xu is the same length of X for Mesh Free
+   * Models with Lagrange Multipliers. This method loop over the list of
+   * Essential Boundary Elements.
+   * 
    * @return The matrix G from Lagrange Multipliers method.
    * @throws Exception An exception can be thrown
    */
@@ -1590,9 +1622,12 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Mounts the problem equation's vector Qlm (force vector Qlm from Lagrange Multipliers Method). In Mesh Free Methods
-   * this method must loop over Essential Boundary Elements List. This vector must be added to vector R.
-   * @return The force vector Qlm from Lagrange Multipliers Method, to be added to R.
+   * Mounts the problem equation's vector Qlm (force vector Qlm from Lagrange
+   * Multipliers Method). In Mesh Free Methods this method must loop over
+   * Essential Boundary Elements List. This vector must be added to vector R.
+   * 
+   * @return The force vector Qlm from Lagrange Multipliers Method, to be added
+   *         to R.
    * @throws Exception An exception can be trown.
    */
   public IVector getQlm() throws Exception {
@@ -1616,8 +1651,10 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Mounts the problem equation's vector Rpm (force vector Rpm from Penalty Method). In Mesh Free Methods this method
-   * must loop over Essential Boundary Elements List. This vector must be added to vector R.
+   * Mounts the problem equation's vector Rpm (force vector Rpm from Penalty
+   * Method). In Mesh Free Methods this method must loop over Essential Boundary
+   * Elements List. This vector must be added to vector R.
+   * 
    * @return The force vector Rpm from Penalty Method, to be added to R.
    * @throws Exception An exception can be trown.
    */
@@ -1643,8 +1680,10 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Mounts the problem equation's vector Rcm (force vector Rcm from Nitsche Method). In Mesh Free Methods this method
-   * must loop over Essential Boundary Elements List. This vector must be added to vector R.
+   * Mounts the problem equation's vector Rcm (force vector Rcm from Nitsche
+   * Method). In Mesh Free Methods this method must loop over Essential Boundary
+   * Elements List. This vector must be added to vector R.
+   * 
    * @return The force vector RNm from Nitsche Method, to be added to R.
    * @throws Exception An exception can be trown.
    */
@@ -1672,8 +1711,10 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Mounts the problem equation's vector Rcm (force vector Rcm from Nitsche Method). In Mesh Free Methods this method
-   * must loop over Essential Boundary Elements List. This vector must be added to vector R.
+   * Mounts the problem equation's vector Rcm (force vector Rcm from Nitsche
+   * Method). In Mesh Free Methods this method must loop over Essential Boundary
+   * Elements List. This vector must be added to vector R.
+   * 
    * @return The force vector RNm from Nitsche Method, to be added to R.
    * @throws Exception An exception can be trown.
    */
@@ -1699,8 +1740,11 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Mounts the problem equation's incremental form of the vector Rcm (force vector Rcm from Nitsche Method). In Mesh
-   * Free Methods this method must loop over Essential Boundary Elements List. This vector must be added to vector R.
+   * Mounts the problem equation's incremental form of the vector Rcm (force
+   * vector Rcm from Nitsche Method). In Mesh Free Methods this method must loop
+   * over Essential Boundary Elements List. This vector must be added to vector
+   * R.
+   * 
    * @return The force vector RNm from Nitsche Method, to be added to R.
    * @throws Exception An exception can be trown.
    */
@@ -1726,8 +1770,10 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Mounts the problem equation's total form of the vector Rcm (force vector Rcm from Nitsche Method). In Mesh Free
-   * Methods this method must loop over Essential Boundary Elements List. This vector must be added to vector R.
+   * Mounts the problem equation's total form of the vector Rcm (force vector
+   * Rcm from Nitsche Method). In Mesh Free Methods this method must loop over
+   * Essential Boundary Elements List. This vector must be added to vector R.
+   * 
    * @return The force vector RNm from Nitsche Method, to be added to R.
    * @throws Exception An exception can be trown.
    */
@@ -1754,6 +1800,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * getSizeOfLambdaVector.
+   * 
    * @return The size of the Lagrange Multipliers Vector (Lambda).
    */
   public int getSizeOfLambdaVector() {
@@ -1769,6 +1816,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * getSizeOfXuMinusLambda.
+   * 
    * @return The size of Xu minus Lambda.
    */
   public int getSizeOfXuMinusLambda() {
@@ -1776,11 +1824,15 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * When using the Lagrange Multiplier Constraint Imposition Method there are two parts of each system's vectors: one
-   * part that refers only to physical nodes and other part that refers to non-physical nodes. This method reduces the
-   * incoming complete vector (physical + non-physical terms) to a vetor that refers only to physical nodes. Originally
-   * writed for the error estimative in physically non-linear problens.
-   * @param v The incoming complete vector (physical + non-physical terms) to be reduced;
+   * When using the Lagrange Multiplier Constraint Imposition Method there are
+   * two parts of each system's vectors: one part that refers only to physical
+   * nodes and other part that refers to non-physical nodes. This method reduces
+   * the incoming complete vector (physical + non-physical terms) to a vetor
+   * that refers only to physical nodes. Originally writed for the error
+   * estimative in physically non-linear problens.
+   * 
+   * @param v The incoming complete vector (physical + non-physical terms) to be
+   *          reduced;
    * @return The part of the vector that refers only to physical nodes.
    */
   public IVector getPhysicalVector(IVector v) {
@@ -1813,11 +1865,15 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * When using the Lagrange Multiplier Constraint Imposition Method there are two parts of each system's vectors: one
-   * part that refers only to physical nodes and other part that refers to non-physical nodes. This method reduces the
-   * incoming complete vector (physical + non-physical terms) to a vector that refers only to non-physical nodes.
-   * Originally written for the error estimative in physically non-linear problems.
-   * @param v The incoming complete vector (physical + non-physical terms) to be reduced;
+   * When using the Lagrange Multiplier Constraint Imposition Method there are
+   * two parts of each system's vectors: one part that refers only to physical
+   * nodes and other part that refers to non-physical nodes. This method reduces
+   * the incoming complete vector (physical + non-physical terms) to a vector
+   * that refers only to non-physical nodes. Originally written for the error
+   * estimative in physically non-linear problems.
+   * 
+   * @param v The incoming complete vector (physical + non-physical terms) to be
+   *          reduced;
    * @return The part of the vector that refers only to non-physical nodes.
    */
   public IVector getNonPhysicalVector(IVector v) {
@@ -1837,11 +1893,15 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * When using the Lagrange Multiplier Constraint Imposition Method there are two parts of each system's vectors: one
-   * part that refers only to physical nodes and other part that refers to non-physical nodes. This method sets to zero
-   * the non-physical terms (lambdas) of the complete incoming vector. Originally writed for the error estimative in
-   * physically non-linear problens.
-   * @param v The incoming complete vector (physical + non-physical terms) to be modified;
+   * When using the Lagrange Multiplier Constraint Imposition Method there are
+   * two parts of each system's vectors: one part that refers only to physical
+   * nodes and other part that refers to non-physical nodes. This method sets to
+   * zero the non-physical terms (lambdas) of the complete incoming vector.
+   * Originally writed for the error estimative in physically non-linear
+   * problens.
+   * 
+   * @param v The incoming complete vector (physical + non-physical terms) to be
+   *          modified;
    */
   public void clearNonPhysicalFromPhysicalVector(IVector v) {
     if (this.getModel().getConstraintImpositionMethod().equalsIgnoreCase(MfreeModel.LAGRANGE_MULTIPLIERS)) {
@@ -1855,6 +1915,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * getCpenalty.
+   * 
    * @return The discrete "stiffness" penalty matrix beta Mt.M.
    */
   public IMatrix getCpenalty() {
@@ -1872,6 +1933,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * getConstraintMatrix.
+   * 
    * @param bn the list of restrained nodes.
    * @return M the constraint matrix.
    */
@@ -1903,7 +1965,8 @@ public class MfreeAssembler extends FemAssembler {
   }
 
   /**
-   * Lookup within the mesh free nodes those attached to boundary line restraints.
+   * Lookup within the mesh free nodes those attached to boundary line
+   * restraints.
    */
   protected void lookupNodeWithRestraints() {
 
@@ -2014,6 +2077,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * Returns the matrix M.
+   * 
    * @return the matrix M
    */
   public IMatrix getMatrixM() {
@@ -2022,6 +2086,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * Sets the matrix M.
+   * 
    * @param matM the matrix M to set
    */
   public void setMatrixM(IMatrix matM) {
@@ -2030,6 +2095,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * Returns the restrainedNodes.
+   * 
    * @return the restrainedNodes
    */
   public ArrayList<MfreeNode> getRestrainedNodes() {
@@ -2038,6 +2104,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * Sets the restrainedNodes.
+   * 
    * @param restrainedNodes the restrainedNodes to set
    */
   public void setRestrainedNodes(ArrayList<MfreeNode> restrainedNodes) {
@@ -2046,6 +2113,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * Returns the mfreeDof.
+   * 
    * @return the mfreeDof
    */
   public boolean[] getMfreeDof() {
@@ -2054,6 +2122,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * Sets the mfreeDof.
+   * 
    * @param mfreeDof the mfreeDof to set
    */
   public void setMfreeDof(boolean[] mfreeDof) {
@@ -2062,6 +2131,7 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * Returns the numNitscheDof.
+   * 
    * @return the numNitscheDof
    */
   public int getNumNitscheDof() {
@@ -2070,10 +2140,11 @@ public class MfreeAssembler extends FemAssembler {
 
   /**
    * Sets the numNitscheDof.
+   * 
    * @param numNitscheDof the numNitscheDof to set
    */
   public void setNumNitscheDof(int numNitscheDof) {
     this.numNitscheDof = numNitscheDof;
   }
-  
+
 }

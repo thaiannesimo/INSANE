@@ -52,13 +52,8 @@
     <dependencies>
       <!-- JOGL dependencies -->
       <dependency>
-        <groupId>org.jogamp.gluegen</groupId>
-        <artifactId>gluegen-rt</artifactId>
-        <version>2.3.2</version>
-      </dependency>
-      <dependency>
-        <groupId>org.jogamp.jogl</groupId>
-        <artifactId>jogl-all</artifactId>
+        <groupId>org.jogamp</groupId>
+        <artifactId>jogamp-fat</artifactId>
         <version>2.3.2</version>
       </dependency>
       <!-- itextpdf dependency -->
@@ -92,19 +87,24 @@
   <!-- Repositories -->
   <repositories>
     <repository>
-      <id>JogAmp-repo</id>
-      <name>JogAmp Deployment Repository</name>
-      <url>http://www.jogamp.org/deployment/maven/</url>
+      <id>central</id>
+      <name>Maven Repository Switchboard</name>
       <layout>default</layout>
+      <url>http://repo2.maven.org/maven2</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
     </repository>
+	
     <repository>
       <id>insane-repo</id>
       <name>Insane Maven2 Repository</name>
       <layout>default</layout>
-      <url>http://www.insane.dees.ufmg.br/maven-repo</url>
+      <!--<url>http://www.insane.dees.ufmg.br/nexus/repository/maven-public/</url>-->
+	  <url>http://www.insane.dees.ufmg.br/maven-repo</url>
     </repository>
   </repositories>
- 
+  
   <!-- Project information -->
   <name>Insane - Interactive Structural Analysis Environment</name>
   <description>The complete Insane, with all modules</description>
