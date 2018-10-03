@@ -1,0 +1,319 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x6ce6c293, pid=3952, tid=0x00000410
+#
+# JRE version: Java(TM) SE Runtime Environment (8.0_102-b14) (build 1.8.0_102-b14)
+# Java VM: Java HotSpot(TM) Client VM (25.102-b14 mixed mode windows-x86 )
+# Problematic frame:
+# V  [jvm.dll+0x15c293]
+#
+# Failed to write core dump. Minidumps are not enabled by default on client versions of Windows
+#
+# If you would like to submit a bug report, please visit:
+#   http://bugreport.java.com/bugreport/crash.jsp
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x144c3c00):  JavaThread "JDWP Transport Listener: dt_socket" daemon [_thread_in_vm, id=1040, stack(0x14660000,0x146b0000)]
+
+siginfo: ExceptionCode=0xc0000005, reading address 0x0000043c
+
+Registers:
+EAX=0x00000400, EBX=0x00000400, ECX=0x00000000, EDX=0x155e8cd8
+ESP=0x146af8b0, EBP=0x146af8cc, ESI=0x155e8cd8, EDI=0x00000001
+EIP=0x6ce6c293, EFLAGS=0x00010206
+
+Top of Stack: (sp=0x146af8b0)
+0x146af8b0:   00000000 155e8cd8 14f77c00 155e8cd8
+0x146af8c0:   00000000 00000001 00000400 146af8f8
+0x146af8d0:   6ce6c5f6 00000000 6ce21999 00000005
+0x146af8e0:   14f77c00 0000000a 6ce231fe 15437410
+0x146af8f0:   00c27140 144c3c00 146af924 6cf30f2f
+0x146af900:   15437410 146af968 00000000 146af968
+0x146af910:   144c3c00 00000000 00000000 00000000
+0x146af920:   144c3c00 146af96c 6e1c572a 00c27140 
+
+Instructions: (pc=0x6ce6c293)
+0x6ce6c273:   8b 06 a9 fe ff ff ff 74 43 a8 01 0f 84 2f ff ff
+0x6ce6c283:   ff 5b 5f 5e 8b e5 5d c2 04 00 83 e3 fe 89 5e 08
+0x6ce6c293:   8b 43 3c 89 46 08 89 5e 0c 39 3d 38 70 09 6d 75
+0x6ce6c2a3:   09 80 3d 51 68 09 6d 00 74 05 f0 83 04 24 00 8b 
+
+
+Register to memory mapping:
+
+EAX=0x00000400 is an unknown value
+EBX=0x00000400 is an unknown value
+ECX=0x00000000 is an unknown value
+EDX=0x155e8cd8 is an unknown value
+ESP=0x146af8b0 is pointing into the stack for thread: 0x144c3c00
+EBP=0x146af8cc is pointing into the stack for thread: 0x144c3c00
+ESI=0x155e8cd8 is an unknown value
+EDI=0x00000001 is an unknown value
+
+
+Stack: [0x14660000,0x146b0000],  sp=0x146af8b0,  free space=318k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x15c293]
+V  [jvm.dll+0x15c5f6]
+V  [jvm.dll+0x220f2f]
+C  [jdwp.dll+0x1572a]
+C  [jdwp.dll+0x6914]
+C  [jdwp.dll+0xbd3c]
+C  0x2f736565
+
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+  0x159ec000 JavaThread "Thread-745" [_thread_blocked, id=8044, stack(0x15cc0000,0x15d10000)]
+  0x144f5c00 JavaThread "Service Thread" daemon [_thread_blocked, id=2344, stack(0x14c00000,0x14c50000)]
+  0x144d5c00 JavaThread "C1 CompilerThread0" daemon [_thread_blocked, id=6364, stack(0x14b90000,0x14be0000)]
+  0x144ca400 JavaThread "JDWP Command Reader" daemon [_thread_in_native, id=6012, stack(0x14950000,0x149a0000)]
+  0x144c7c00 JavaThread "JDWP Event Helper Thread" daemon [_thread_blocked, id=3468, stack(0x14740000,0x14790000)]
+=>0x144c3c00 JavaThread "JDWP Transport Listener: dt_socket" daemon [_thread_in_vm, id=1040, stack(0x14660000,0x146b0000)]
+  0x144b6000 JavaThread "Attach Listener" daemon [_thread_blocked, id=4552, stack(0x146d0000,0x14720000)]
+  0x144b3000 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=3640, stack(0x03e80000,0x03ed0000)]
+  0x144a0800 JavaThread "Finalizer" daemon [_thread_blocked, id=6784, stack(0x03f90000,0x03fe0000)]
+  0x1447ac00 JavaThread "Reference Handler" daemon [_thread_blocked, id=5440, stack(0x03ed0000,0x03f20000)]
+  0x00b14000 JavaThread "main" [_thread_blocked, id=6000, stack(0x00d30000,0x00d80000)]
+
+Other Threads:
+  0x14472000 VMThread [stack: 0x00db0000,0x00e00000] [id=4616]
+  0x14509400 WatcherThread [stack: 0x14c50000,0x14ca0000] [id=7488]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap:
+ def new generation   total 4928K, used 4110K [0x04000000, 0x04550000, 0x09550000)
+  eden space 4416K,  84% used [0x04000000, 0x043a6360, 0x04450000)
+  from space 512K,  72% used [0x04450000, 0x044ad618, 0x044d0000)
+  to   space 512K,   0% used [0x044d0000, 0x044d0000, 0x04550000)
+ tenured generation   total 10944K, used 2837K [0x09550000, 0x0a000000, 0x14000000)
+   the space 10944K,  25% used [0x09550000, 0x09815588, 0x09815600, 0x0a000000)
+ Metaspace       used 8085K, capacity 8138K, committed 8192K, reserved 8576K
+
+Card table byte_map: [0x00c30000,0x00cc0000] byte_map_base: 0x00c10000
+
+Polling page: 0x00120000
+
+CodeCache: size=32768Kb used=2936Kb max_used=2936Kb free=29831Kb
+ bounds [0x01e70000, 0x02150000, 0x03e70000]
+ total_blobs=943 nmethods=784 adapters=99
+ compilation: enabled
+
+Compilation events (10 events):
+Event: 28.861 Thread 0x144d5c00  780             br.ufmg.dees.insane.model.femmodel.element.ParametricElement::getIntegrationOrder (5 bytes)
+Event: 28.861 Thread 0x144d5c00 nmethod 780 0x0214ce88 code [0x0214cf80, 0x0214d000]
+Event: 28.861 Thread 0x144d5c00  781             br.ufmg.dees.insane.persistence.PersistenceAsXml::getSolution (5 bytes)
+Event: 28.861 Thread 0x144d5c00 nmethod 781 0x0214d048 code [0x0214d140, 0x0214d1c0]
+Event: 28.864 Thread 0x144d5c00  782             br.ufmg.dees.insane.util.geometry.IPoint3d::hashCode (38 bytes)
+Event: 28.865 Thread 0x144d5c00 nmethod 782 0x0214d208 code [0x0214d340, 0x0214d4b4]
+Event: 29.290 Thread 0x144d5c00  784             java.nio.charset.Charset::atBugLevel (44 bytes)
+Event: 29.291 Thread 0x144d5c00 nmethod 784 0x0214d7c8 code [0x0214d8e0, 0x0214da68]
+Event: 29.312 Thread 0x144d5c00  785   !         java.nio.charset.Charset::defaultCharset (65 bytes)
+Event: 29.312 Thread 0x144d5c00 nmethod 785 0x0214db48 code [0x0214dca0, 0x0214e010]
+
+GC Heap History (10 events):
+Event: 26.745 GC heap before
+{Heap before GC invocations=163 (full 0):
+ def new generation   total 4928K, used 4476K [0x04000000, 0x04550000, 0x09550000)
+  eden space 4416K, 100% used [0x04000000, 0x04450000, 0x04450000)
+  from space 512K,  11% used [0x044d0000, 0x044df010, 0x04550000)
+  to   space 512K,   0% used [0x04450000, 0x04450000, 0x044d0000)
+ tenured generation   total 10944K, used 2833K [0x09550000, 0x0a000000, 0x14000000)
+   the space 10944K,  25% used [0x09550000, 0x09814608, 0x09814800, 0x0a000000)
+ Metaspace       used 8085K, capacity 8138K, committed 8192K, reserved 8576K
+Event: 26.748 GC heap after
+Heap after GC invocations=164 (full 0):
+ def new generation   total 4928K, used 378K [0x04000000, 0x04550000, 0x09550000)
+  eden space 4416K,   0% used [0x04000000, 0x04000000, 0x04450000)
+  from space 512K,  73% used [0x04450000, 0x044ae9f8, 0x044d0000)
+  to   space 512K,   0% used [0x044d0000, 0x044d0000, 0x04550000)
+ tenured generation   total 10944K, used 2833K [0x09550000, 0x0a000000, 0x14000000)
+   the space 10944K,  25% used [0x09550000, 0x09814608, 0x09814800, 0x0a000000)
+ Metaspace       used 8085K, capacity 8138K, committed 8192K, reserved 8576K
+}
+Event: 27.516 GC heap before
+{Heap before GC invocations=164 (full 0):
+ def new generation   total 4928K, used 4794K [0x04000000, 0x04550000, 0x09550000)
+  eden space 4416K, 100% used [0x04000000, 0x04450000, 0x04450000)
+  from space 512K,  73% used [0x04450000, 0x044ae9f8, 0x044d0000)
+  to   space 512K,   0% used [0x044d0000, 0x044d0000, 0x04550000)
+ tenured generation   total 10944K, used 2833K [0x09550000, 0x0a000000, 0x14000000)
+   the space 10944K,  25% used [0x09550000, 0x09814608, 0x09814800, 0x0a000000)
+ Metaspace       used 8085K, capacity 8138K, committed 8192K, reserved 8576K
+Event: 27.519 GC heap after
+Heap after GC invocations=165 (full 0):
+ def new generation   total 4928K, used 421K [0x04000000, 0x04550000, 0x09550000)
+  eden space 4416K,   0% used [0x04000000, 0x04000000, 0x04450000)
+  from space 512K,  82% used [0x044d0000, 0x04539788, 0x04550000)
+  to   space 512K,   0% used [0x04450000, 0x04450000, 0x044d0000)
+ tenured generation   total 10944K, used 2834K [0x09550000, 0x0a000000, 0x14000000)
+   the space 10944K,  25% used [0x09550000, 0x09814a38, 0x09814c00, 0x0a000000)
+ Metaspace       used 8085K, capacity 8138K, committed 8192K, reserved 8576K
+}
+Event: 27.943 GC heap before
+{Heap before GC invocations=165 (full 0):
+ def new generation   total 4928K, used 4836K [0x04000000, 0x04550000, 0x09550000)
+  eden space 4416K,  99% used [0x04000000, 0x0444fac0, 0x04450000)
+  from space 512K,  82% used [0x044d0000, 0x04539788, 0x04550000)
+  to   space 512K,   0% used [0x04450000, 0x04450000, 0x044d0000)
+ tenured generation   total 10944K, used 2834K [0x09550000, 0x0a000000, 0x14000000)
+   the space 10944K,  25% used [0x09550000, 0x09814a38, 0x09814c00, 0x0a000000)
+ Metaspace       used 8085K, capacity 8138K, committed 8192K, reserved 8576K
+Event: 27.946 GC heap after
+Heap after GC invocations=166 (full 0):
+ def new generation   total 4928K, used 388K [0x04000000, 0x04550000, 0x09550000)
+  eden space 4416K,   0% used [0x04000000, 0x04000000, 0x04450000)
+  from space 512K,  75% used [0x04450000, 0x044b1108, 0x044d0000)
+  to   space 512K,   0% used [0x044d0000, 0x044d0000, 0x04550000)
+ tenured generation   total 10944K, used 2835K [0x09550000, 0x0a000000, 0x14000000)
+   the space 10944K,  25% used [0x09550000, 0x09814e88, 0x09815000, 0x0a000000)
+ Metaspace       used 8085K, capacity 8138K, committed 8192K, reserved 8576K
+}
+Event: 28.415 GC heap before
+{Heap before GC invocations=166 (full 0):
+ def new generation   total 4928K, used 4804K [0x04000000, 0x04550000, 0x09550000)
+  eden space 4416K, 100% used [0x04000000, 0x04450000, 0x04450000)
+  from space 512K,  75% used [0x04450000, 0x044b1108, 0x044d0000)
+  to   space 512K,   0% used [0x044d0000, 0x044d0000, 0x04550000)
+ tenured generation   total 10944K, used 2835K [0x09550000, 0x0a000000, 0x14000000)
+   the space 10944K,  25% used [0x09550000, 0x09814e88, 0x09815000, 0x0a000000)
+ Metaspace       used 8085K, capacity 8138K, committed 8192K, reserved 8576K
+Event: 28.418 GC heap after
+Heap after GC invocations=167 (full 0):
+ def new generation   total 4928K, used 419K [0x04000000, 0x04550000, 0x09550000)
+  eden space 4416K,   0% used [0x04000000, 0x04000000, 0x04450000)
+  from space 512K,  81% used [0x044d0000, 0x04538e00, 0x04550000)
+  to   space 512K,   0% used [0x04450000, 0x04450000, 0x044d0000)
+ tenured generation   total 10944K, used 2836K [0x09550000, 0x0a000000, 0x14000000)
+   the space 10944K,  25% used [0x09550000, 0x09815220, 0x09815400, 0x0a000000)
+ Metaspace       used 8085K, capacity 8138K, committed 8192K, reserved 8576K
+}
+Event: 28.867 GC heap before
+{Heap before GC invocations=167 (full 0):
+ def new generation   total 4928K, used 4835K [0x04000000, 0x04550000, 0x09550000)
+  eden space 4416K, 100% used [0x04000000, 0x04450000, 0x04450000)
+  from space 512K,  81% used [0x044d0000, 0x04538e00, 0x04550000)
+  to   space 512K,   0% used [0x04450000, 0x04450000, 0x044d0000)
+ tenured generation   total 10944K, used 2836K [0x09550000, 0x0a000000, 0x14000000)
+   the space 10944K,  25% used [0x09550000, 0x09815220, 0x09815400, 0x0a000000)
+ Metaspace       used 8085K, capacity 8138K, committed 8192K, reserved 8576K
+Event: 28.870 GC heap after
+Heap after GC invocations=168 (full 0):
+ def new generation   total 4928K, used 373K [0x04000000, 0x04550000, 0x09550000)
+  eden space 4416K,   0% used [0x04000000, 0x04000000, 0x04450000)
+  from space 512K,  72% used [0x04450000, 0x044ad618, 0x044d0000)
+  to   space 512K,   0% used [0x044d0000, 0x044d0000, 0x04550000)
+ tenured generation   total 10944K, used 2837K [0x09550000, 0x0a000000, 0x14000000)
+   the space 10944K,  25% used [0x09550000, 0x09815588, 0x09815600, 0x0a000000)
+ Metaspace       used 8085K, capacity 8138K, committed 8192K, reserved 8576K
+}
+
+Deoptimization events (0 events):
+No events
+
+Internal exceptions (8 events):
+Event: 0.065 Thread 0x00b14000 Exception <a 'java/lang/NoSuchMethodError': Method sun.misc.Unsafe.defineClass(Ljava/lang/String;[BII)Ljava/lang/Class; name or signature does not match> (0x04006e68) thrown at [C:\re\workspace\8-2-build-windows-i586-cygwin\jdk8u102\7268\hotspot\src\share\cWµæŠ°?
+Event: 0.065 Thread 0x00b14000 Exception <a 'java/lang/NoSuchMethodError': Method sun.misc.Unsafe.prefetchRead(Ljava/lang/Object;J)V name or signature does not match> (0x04007138) thrown at [C:\re\workspace\8-2-build-windows-i586-cygwin\jdk8u102\7268\hotspot\src\share\vm\prims\jni.cpp, ë¼OPjÚ?
+Event: 0.413 Thread 0x00b14000 Exception <a 'java/security/PrivilegedActionException'> (0x04110520) thrown at [C:\re\workspace\8-2-build-windows-i586-cygwin\jdk8u102\7268\hotspot\src\share\vm\prims\jvm.cpp, line 1386]
+Event: 0.413 Thread 0x00b14000 Exception <a 'java/security/PrivilegedActionException'> (0x04110720) thrown at [C:\re\workspace\8-2-build-windows-i586-cygwin\jdk8u102\7268\hotspot\src\share\vm\prims\jvm.cpp, line 1386]
+Event: 3.712 Thread 0x00b14000 Exception <a 'java/security/PrivilegedActionException'> (0x042a9400) thrown at [C:\re\workspace\8-2-build-windows-i586-cygwin\jdk8u102\7268\hotspot\src\share\vm\prims\jvm.cpp, line 1386]
+Event: 3.712 Thread 0x00b14000 Exception <a 'java/security/PrivilegedActionException'> (0x042a97e0) thrown at [C:\re\workspace\8-2-build-windows-i586-cygwin\jdk8u102\7268\hotspot\src\share\vm\prims\jvm.cpp, line 1386]
+Event: 3.713 Thread 0x00b14000 Exception <a 'java/security/PrivilegedActionException'> (0x042ad648) thrown at [C:\re\workspace\8-2-build-windows-i586-cygwin\jdk8u102\7268\hotspot\src\share\vm\prims\jvm.cpp, line 1386]
+Event: 3.713 Thread 0x00b14000 Exception <a 'java/security/PrivilegedActionException'> (0x042ada28) thrown at [C:\re\workspace\8-2-build-windows-i586-cygwin\jdk8u102\7268\hotspot\src\share\vm\prims\jvm.cpp, line 1386]
+
+Events (10 events):
+Event: 29.707 Thread 0x14f77c00 Thread exited: 0x14f77c00
+Event: 29.708 Thread 0x14f77000 Thread exited: 0x14f77000
+Event: 29.708 Thread 0x159ec800 Thread exited: 0x159ec800
+Event: 29.709 Thread 0x14f77800 Thread exited: 0x14f77800
+Event: 29.711 Thread 0x14f77800 Thread added: 0x14f77800
+Event: 29.711 Thread 0x14f77000 Thread added: 0x14f77000
+Event: 29.711 Thread 0x14f77c00 Thread added: 0x14f77c00
+Event: 29.711 Thread 0x14f77000 Thread exited: 0x14f77000
+Event: 29.711 Thread 0x14f77800 Thread exited: 0x14f77800
+Event: 29.720 Thread 0x14f77c00 Thread exited: 0x14f77c00
+
+
+Dynamic libraries:
+0x00f60000 - 0x00f93000 	C:\Program Files\Java\jdk1.8.0_102\bin\javaw.exe
+0x77d10000 - 0x77e52000 	C:\Windows\SYSTEM32\ntdll.dll
+0x51a80000 - 0x51aaf000 	C:\Program Files\AVG\Antivirus\aswhookx.dll
+0x77b80000 - 0x77c55000 	C:\Windows\system32\kernel32.dll
+0x75cc0000 - 0x75d0b000 	C:\Windows\system32\KERNELBASE.dll
+0x77eb0000 - 0x77f51000 	C:\Windows\system32\ADVAPI32.dll
+0x77c60000 - 0x77d0c000 	C:\Windows\system32\msvcrt.dll
+0x76430000 - 0x76449000 	C:\Windows\SYSTEM32\sechost.dll
+0x76380000 - 0x76422000 	C:\Windows\system32\RPCRT4.dll
+0x77960000 - 0x77a29000 	C:\Windows\system32\USER32.dll
+0x76450000 - 0x7649e000 	C:\Windows\system32\GDI32.dll
+0x77550000 - 0x7755a000 	C:\Windows\system32\LPK.dll
+0x77860000 - 0x778fd000 	C:\Windows\system32\USP10.dll
+0x74b10000 - 0x74cae000 	C:\Windows\WinSxS\x86_microsoft.windows.common-controls_6595b64144ccf1df_6.0.7601.18837_none_41e855142bd5705d\COMCTL32.dll
+0x77900000 - 0x77957000 	C:\Windows\system32\SHLWAPI.dll
+0x77e90000 - 0x77eaf000 	C:\Windows\system32\IMM32.DLL
+0x77790000 - 0x7785d000 	C:\Windows\system32\MSCTF.dll
+0x6ca60000 - 0x6cb1f000 	C:\Program Files\Java\jdk1.8.0_102\jre\bin\msvcr100.dll
+0x6cd10000 - 0x6d0dd000 	C:\Program Files\Java\jdk1.8.0_102\jre\bin\client\jvm.dll
+0x71a00000 - 0x71a07000 	C:\Windows\system32\WSOCK32.dll
+0x764b0000 - 0x764e5000 	C:\Windows\system32\WS2_32.dll
+0x77780000 - 0x77786000 	C:\Windows\system32\NSI.dll
+0x73f30000 - 0x73f62000 	C:\Windows\system32\WINMM.dll
+0x750b0000 - 0x750b9000 	C:\Windows\system32\VERSION.dll
+0x765f0000 - 0x765f5000 	C:\Windows\system32\PSAPI.DLL
+0x73cf0000 - 0x73cfc000 	C:\Program Files\Java\jdk1.8.0_102\jre\bin\verify.dll
+0x73ba0000 - 0x73bc1000 	C:\Program Files\Java\jdk1.8.0_102\jre\bin\java.dll
+0x6e1b0000 - 0x6e1d9000 	C:\Program Files\Java\jdk1.8.0_102\jre\bin\jdwp.dll
+0x6e1a0000 - 0x6e1a7000 	C:\Program Files\Java\jdk1.8.0_102\jre\bin\npt.dll
+0x6e180000 - 0x6e193000 	C:\Program Files\Java\jdk1.8.0_102\jre\bin\zip.dll
+0x76900000 - 0x7754c000 	C:\Windows\system32\SHELL32.dll
+0x76190000 - 0x762ed000 	C:\Windows\system32\ole32.dll
+0x75c20000 - 0x75c2b000 	C:\Windows\system32\profapi.dll
+0x6e170000 - 0x6e178000 	C:\Program Files\Java\jdk1.8.0_102\jre\bin\dt_socket.dll
+0x740b0000 - 0x740c0000 	C:\Windows\system32\NLAapi.dll
+0x6e130000 - 0x6e140000 	C:\Windows\system32\napinsp.dll
+0x6e110000 - 0x6e122000 	C:\Windows\system32\pnrpnsp.dll
+0x755e0000 - 0x7561c000 	C:\Windows\System32\mswsock.dll
+0x754a0000 - 0x754e4000 	C:\Windows\system32\DNSAPI.dll
+0x6e100000 - 0x6e108000 	C:\Windows\System32\winrnr.dll
+0x73e00000 - 0x73e1c000 	C:\Windows\system32\IPHLPAPI.DLL
+0x73de0000 - 0x73de7000 	C:\Windows\system32\WINNSI.DLL
+0x73a90000 - 0x73ac8000 	C:\Windows\System32\fwpuclnt.dll
+0x6e0f0000 - 0x6e0f6000 	C:\Windows\system32\rasadhlp.dll
+0x75140000 - 0x75145000 	C:\Windows\System32\wshtcpip.dll
+0x712c0000 - 0x713ab000 	C:\Windows\system32\dbghelp.dll
+
+VM Arguments:
+jvm_args: -agentlib:jdwp=transport=dt_socket,suspend=y,address=localhost:49601 -Dfile.encoding=UTF-8 
+java_command: br.ufmg.dees.insane.predefinedmodels.main.Solver
+java_class_path (initial): C:\Users\Tiago\git\insane\br.ufmg.dees.insane.predefinedmodels\target\test-classes;C:\Users\Tiago\git\insane\br.ufmg.dees.insane.predefinedmodels\target\classes;C:\Users\Tiago\.m2\repository\javax\servlet\servlet-api\2.3\servlet-api-2.3.jar;C:\Users\Tiago\.m2\repository\javax\ws\rs\jsr311-api\1.0\jsr311-api-1.0.jar;C:\Users\Tiago\.m2\repository\javax\mail\mail\1.4\mail-1.4.jar;C:\Users\Tiago\.m2\repository\javax\activation\activation\1.1\activation-1.1.jar;C:\Users\Tiago\.m2\repository\javax\xml\bind\jsr173_api\1.0\jsr173_api-1.0.jar;C:\Users\Tiago\.m2\repository\javax\xml\jsr173\1.0\jsr173-1.0.jar;C:\Users\Tiago\.m2\repository\junit\junit\4.8.2\junit-4.8.2.jar;C:\Users\Tiago\git\insane\br.ufmg.dees.insane.commons\target\classes;C:\Users\Tiago\git\insane\br.ufmg.dees.insane.util\target\test-classes;C:\Users\Tiago\git\insane\br.ufmg.dees.insane.util\target\classes;C:\Users\Tiago\.m2\repository\com\googlecode\matrix-toolkits-java\mtj\1.0.2\mtj-1.0.2.jar;C:\Users\Tiago\.m2\repository\net\sourceforge\f2j\arpack_combined_all\0.1\arpack_combined_all-0.1.jar;C:\Users\Tiago\.m2\repository\com\github\fommil\netlib\core\1.1.2\core-1.1.2.jar;C:\Users\Tiago\.m2\repository\com\github\fommil\netlib\netlib-native_ref-osx-x86_64\1.1\netlib-native_ref-osx-x86_64-1.1-natives.jar;C:\Users\Tiago\.m2\repository\com\github\fommil\netlib\native_ref-java\1.1\native_ref-java-1.1.jar;C:\Users\Tiago\.m2\repository\com\github\fommil\jniloader\1.1\jniloader-1.1.jar;C:\Users\Tiago\.m2\repository\com\github\fommil\netlib\netlib-native_ref-linux-x86_64\1.1\netlib-native_ref-linux-x86_64-1.1-natives.jar;C:\Users\Tiago\.m2\repository\com\github\fommil\netlib\netlib-native_ref-linux-i686\1.1\netlib-native_ref-linux-i686-1.1-natives.jar;C:\Users\Tiago\.m2\repository\com\github\fommil\netlib\netlib-native_ref-win-x86_64\1.1\netlib-native_ref-win-x86_64-1.1-natives.jar;C:\Users\Tiago\.m2\repository\com\github\fommil\netlib\netlib-native_ref-win-i686\1.1\netlib-native_ref-win
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\Java\jdk1.8.0_102
+PATH=C:\Program Files\Java\jdk1.8.0_102\jre\bin;C:/Program Files/Java/jre1.8.0_171/bin/client;C:/Program Files/Java/jre1.8.0_171/bin;C:/Program Files/Java/jre1.8.0_171/lib/i386;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files\ImageMagick-7.0.6-Q16;C:\ProgramData\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Program Files\MATLAB\R2014a\runtime\win32;C:\Program Files\MATLAB\R2014a\bin;C:\Program Files\MATLAB\R2014a\polyspace\bin;C:\Program Files\Java\jdk1.8.0_102\bin;C:\Program Files\MiKTeX 2.9\miktex\bin;C:\Program Files\gs\gs9.20\lib;C:\Program Files\gs\gs9.20\bin;C:\Program Files\Ghostgum\pstoedit;C:\Program Files\gs\fonts\;C:\Users\Tiago\Desktop\eclipse_insane;
+USERNAME=Tiago
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=x86 Family 6 Model 23 Stepping 10, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 7 Build 7601 (6.1.7601.24000)
+
+CPU:total 2 (2 cores per cpu, 1 threads per core) family 6 model 23 stepping 10, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, tsc
+
+Memory: 4k page, physical 3105748k(887804k free), swap 9248048k(6924972k free)
+
+vm_info: Java HotSpot(TM) Client VM (25.102-b14) for windows-x86 JRE (1.8.0_102-b14), built on Jun 22 2016 13:13:29 by "java_re" with MS VC++ 10.0 (VS2010)
+
+time: Tue Sep 25 12:02:24 2018
+elapsed time: 29 seconds (0d 0h 0m 29s)
+

@@ -52,6 +52,7 @@ public class Shapes {
 
   public static final String EDGE = "EDGE";
   public static final String SURFACE = "SURFACE";
+  public static final String LINEAR_DISPLACEMENT_JUMP = "LINEAR_DISPLACEMENT_JUMP";
 
   /**
    * @param loc A String.
@@ -126,7 +127,7 @@ public class Shapes {
           return shape;
         }
       }
-      if (elemType.equals(Shapes.LINEAR)) {
+      if (elemType.equals(Shapes.LINEAR) || elemType.equals(Shapes.LINEAR_DISPLACEMENT_JUMP)) {
         if (elemGeometry.equals(Shapes.TRIANGULAR)) {
           shape = model.getShape(BT3.class.getSimpleName());
           if (shape == null) {
@@ -202,6 +203,9 @@ public class Shapes {
     }
     if (Solver.getShapeType2D().equals(Mesh.QUADRATIC)) {
       return QUADRATIC;
+    }
+    if (Solver.getShapeType2D().equals(Mesh.LINEAR_DISPLACEMENT_JUMP)) {
+      return LINEAR_DISPLACEMENT_JUMP;
     }
     if (Solver.getShapeType2D().equals(Mesh.CELL_WITH_EMBEDDED_DISCONT)) {
       return CELL_WITH_EMBEDDED_DISCONT;

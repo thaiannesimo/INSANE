@@ -42,6 +42,8 @@ public class Mesh {
   public static final String NONE = "";
 
   public static final String AS_DEFINED_BY_MODEL = "aDbM";
+  
+  public static final String LINEAR_DISPLACEMENT_JUMP = "ImLDisJump";
 
   // -------------------------------------------------------------------------
 
@@ -72,6 +74,7 @@ public class Mesh {
   public static final BooleanPointValues BPV_TFF = new BooleanPointValues();
   public static final BooleanPointValues BPV_FTF = new BooleanPointValues();
   public static final BooleanPointValues BPV_TFT = new BooleanPointValues();
+  
 
   // -------------------------------------------------------------------------
 

@@ -1360,7 +1360,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
    n = pNatCoord.getY();
    
    dM1dE = (0.25)*(-1+n);
-   dM1dN = (0.25)*(-1+e);   
+   dM1dN = (0.25)*(-1+e);
    
    dM2dE = (0.25)*(1-n);
    dM2dN = (0.25)*(-1-e);
@@ -2048,7 +2048,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
     
     mFunction = 0.5 - phiFunction;
 
-    return mFunction;
+    return 1.0;
     
   }
   

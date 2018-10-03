@@ -127,7 +127,7 @@ public abstract class AreaMeshing {
 
     int numberOfElements = 0;
     if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
-        || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+        || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) || elementType.equals(Shapes.LINEAR_DISPLACEMENT_JUMP)) {
       numberOfElements = previousRow.getNodesList().size() - 1;
     }
     if (elementType.equals(Shapes.QUADRATIC)) {
@@ -159,6 +159,13 @@ public abstract class AreaMeshing {
         e2 = new BemElementWithEmbeddedDiscont();
         e3 = new BemElementWithEmbeddedDiscont();
       }
+      
+      if (elementType.equals(Shapes.LINEAR_DISPLACEMENT_JUMP)) {
+        e = new BemElementWithEmbeddedDiscontLinearDisplacements();
+        e1 = new BemElementWithEmbeddedDiscontLinearDisplacements();
+        e2 = new BemElementWithEmbeddedDiscontLinearDisplacements();
+        e3 = new BemElementWithEmbeddedDiscontLinearDisplacements();
+      }
 
       if (model instanceof FemModel && elementGeometry.equals(Shapes.QUADRILATERAL)) {
         e = new Quadrilateral();
@@ -176,7 +183,7 @@ public abstract class AreaMeshing {
       if (j != numberOfElements) {
 
         if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
-            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) || elementType.equals(Shapes.LINEAR_DISPLACEMENT_JUMP)) {
           if (elementGeometry.equals(Shapes.TRIANGULAR)) {
 
             IPoint3d p1 = previousRow.getNodesList().get(j).getPoint();

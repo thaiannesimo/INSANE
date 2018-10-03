@@ -165,7 +165,7 @@ public class AreaMeshingType3 extends AreaMeshing {
       if (nodeIndex == 0) { // (* First node of a row. *)
 
         if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
-            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) || elementType.equals(Shapes.LINEAR_DISPLACEMENT_JUMP)) {
           index = numberOfRows - rowIndex;
         }
         if (elementType.equals(Shapes.QUADRATIC)) {
@@ -175,7 +175,7 @@ public class AreaMeshingType3 extends AreaMeshing {
 
       } else if (nodeIndex == numberOfNodes - 1) { // (* Last node of a row. *)
         if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
-            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) || elementType.equals(Shapes.LINEAR_DISPLACEMENT_JUMP)) {
           index = rowIndex;
         }
         if (elementType.equals(Shapes.QUADRATIC)) {

@@ -922,6 +922,7 @@ public class BemImplicit extends BemAssembler {
             ArrayList<IMatrix> mInterfaceEtList = new ArrayList<IMatrix>();
             
             for(ElementNode elementNode : jumpEvaluationIncidences){
+              
               IMatrix mInterfaceEt = ((BemNode) elementNode.getNode()).getDgn().getRepresentation().getCm().
                   mountCt(((BemNode) elementNode.getNode()).getDgn().getRepresentation().getAnalysisModel(), 
                           ((BemNode) elementNode.getNode()).getDgn().getMaterial(), 
@@ -929,6 +930,7 @@ public class BemImplicit extends BemAssembler {
               mInterfaceEt = ((BemNode) elementNode.getNode()).getDgn().getRepresentation().getAnalysisModel().
                   modifyDualInternalVariablesOperator(mInterfaceEt, ((BemNode) elementNode.getNode()).getDgn().getGeometricProperties());
               mInterfaceEtList.add(mInterfaceEt);
+              
             }
             
             ((BemDegenerationForCsda) bn.getDgn())
