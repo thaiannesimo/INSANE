@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.BemImplicit;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
+import br.ufmg.dees.insane.assembler.FemAssemblerParColt;
 import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
 import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
@@ -154,6 +155,8 @@ public class SolverClass implements Runnable {
           a = new FemAssemblerFlameMatrix();
         } else if (p.getSolution().getSolverType() == 200) {
           a = new FemAssemblerSparse();
+        } else if (p.getSolution().getSolverType() == 10) {
+          a = new FemAssemblerParColt();
         } else {
           a = new FemAssembler();
         }
