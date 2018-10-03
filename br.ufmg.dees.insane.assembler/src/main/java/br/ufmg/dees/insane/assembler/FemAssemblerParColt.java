@@ -74,7 +74,7 @@ import cern.colt.matrix.tdouble.impl.DenseDoubleMatrix2D;
  * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca, Jamile Fuina, Guilherme Botelho
  * @since July 2005, last modified June 2015
  */
-public class FemAssemblerParColt implements Assembler, Serializable {
+public class FemAssemblerParColt extends FemAssembler {
 
   private static final long serialVersionUID = 1L;
 
