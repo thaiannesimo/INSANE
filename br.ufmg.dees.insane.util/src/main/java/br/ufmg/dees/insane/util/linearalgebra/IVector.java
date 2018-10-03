@@ -172,12 +172,13 @@ public class IVector implements Serializable, Cloneable {
    */
   public final void add(IVector vector) {
 
-    if (this.size != vector.getSize()) {
+    if (this.getSize() != vector.getSize()) {
       throw (new MismatchedSizeException());
     }
 
     for (int i = 0; i < this.size; i++) {
-      this.vector[i] = this.vector[i] + vector.getElement(i);
+      double aux = this.getElement(i) +vector.getElement(i);
+      this.setElement(i, aux);
     }
   }
 
@@ -556,9 +557,10 @@ public class IVector implements Serializable, Cloneable {
   /**
    * Negates the value of this vector: this = -this.
    */
-  public final void negate() {
+  public void negate() {
     for (int i = 0; i < this.size; i++) {
-      this.vector[i] = this.vector[i] * -1;
+      Double aux = this.vector[i] * -1;
+      this.setElement(i, aux); 
     }
   }
 
@@ -936,13 +938,21 @@ public class IVector implements Serializable, Cloneable {
    */
   public final void sub(IVector vector) {
 
-    if (this.size != vector.getSize()) {
-      throw (new MismatchedSizeException("this vector size = " + this.size + " argument vector size = " + vector.size));
+    if (this.getSize() != vector.getSize()) {
+      throw (new MismatchedSizeException("this vector size = " + this.getSize() + " argument vector size = " + vector.getSize()));
     }
 
-    for (int i = 0; i < this.size; i++) {
-      this.vector[i] = this.vector[i] - vector.getElement(i);
+    for (int i = 0; i < this.getSize(); i++) {
+      this.setElement(i, this.getElement(i) - vector.getElement(i));
     }
+    
+//    if (this.size != vector.getSize()) {
+//      throw (new MismatchedSizeException("this vector size = " + this.size + " argument vector size = " + vector.size));
+//    }
+//
+//    for (int i = 0; i < this.size; i++) {
+//      this.vector[i] = this.vector[i] - vector.getElement(i);
+//    }
   }
 
   /**

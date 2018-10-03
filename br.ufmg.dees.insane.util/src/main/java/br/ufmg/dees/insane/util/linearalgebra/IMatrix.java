@@ -814,16 +814,26 @@ public class IMatrix implements Serializable, Cloneable {
    * @param v1 the given vector.
    * @return The result in a new IVector (new IVector toReturn = this * v1).
    */
-  public final IVector mul(IVector v1) {
-    if (this.numCol != v1.getSize()) {
+  public IVector mul(IVector v1) {
+    if (this.getNumCol() != v1.getSize()) {
       throw (new MismatchedSizeException());
     }
-    IVector aux = new IVector(this.numRow);
-    for (int i = 0; i < this.numRow; i++) {
-      for (int k = 0; k < this.numCol; k++) {
-        aux.setElement(i, aux.getElement(i) + this.matrix[i][k] * v1.getElement(k));
+    IVector aux = new IVector(this.getNumRow());
+    for (int i = 0; i < this.getNumRow(); i++) {
+      for (int k = 0; k < this.getNumCol(); k++) {
+        aux.setElement(i, aux.getElement(i) + this.getElement(i, k) * v1.getElement(k));
       }
     }
+    
+//    if (this.numCol != v1.getSize()) {
+//      throw (new MismatchedSizeException());
+//    }
+//    IVector aux = new IVector(this.numRow);
+//    for (int i = 0; i < this.numRow; i++) {
+//      for (int k = 0; k < this.numCol; k++) {
+//        aux.setElement(i, aux.getElement(i) + this.matrix[i][k] * v1.getElement(k));
+//      }
+//    }
     return aux;
   }
 
