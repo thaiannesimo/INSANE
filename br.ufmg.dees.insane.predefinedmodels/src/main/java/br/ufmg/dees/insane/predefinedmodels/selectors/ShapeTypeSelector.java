@@ -37,5 +37,6 @@ public class ShapeTypeSelector {
   public static final String CELL_WITH_EMBEDDED_DISCONT = Mesh.CELL_WITH_EMBEDDED_DISCONT;
   public static final String NONE = Mesh.NONE;
   public static final String AS_DEFINED_BY_MODEL = Mesh.AS_DEFINED_BY_MODEL;
+  public static final String LINEAR_DISPLACEMENT_JUMP = Mesh.LINEAR_DISPLACEMENT_JUMP;
 
 }
