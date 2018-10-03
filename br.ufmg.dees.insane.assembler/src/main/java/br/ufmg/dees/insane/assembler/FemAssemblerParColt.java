@@ -427,7 +427,7 @@ public class FemAssemblerParColt implements Assembler, Serializable {
       node = nodes.next();
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
         if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
-          node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).setPointValueAsDouble(i, ((DenseColtVector)ru).getElement((-node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)) - 1));
+          node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).setPointValueAsDouble(i, (ru.getElement((-node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)) - 1)));
         } else if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C) && node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i) != 0) {
           double force = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i) * node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i);
           node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).setPointValueAsDouble(i, -force);
