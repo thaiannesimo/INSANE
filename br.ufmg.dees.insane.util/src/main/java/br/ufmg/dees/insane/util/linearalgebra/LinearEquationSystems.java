@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-import org.hamcrest.core.IsNull;
 
 /**
  * A class representing a linear equation system.
@@ -215,43 +214,51 @@ public class LinearEquationSystems implements Serializable {
 	  return solverTypesId;
   }
   
+  /**Static method to return integer value for solver type.
+   * @param label string identification for solver type
+   * @return integer value corresponding solver type
+   */
   public static int getSolverType(String label) {
 	  int solverType = 200;
-	  if(label.equals("Sparse")) {
-		  solverType = 200;
-	  }
-	  if(label.equals("Flame")) {
-		  solverType = 100;
-	  }
-	  if(label.equals("Skyline")) {
-		  solverType = 9;
-	  }
-	  if(label.equals("Cholesky")) {
-		  solverType = 5;
-	  }
-	  if(label.equals("Crout")) {
-		  solverType = 6;
+	  switch (label) {
+	    case "Sparse":
+	      solverType = 200;
+	      break;
+	    case "Flame":
+	      solverType = 100;
+        break;
+	    case "Skyline":
+	      solverType = 9;
+        break;
+	    case "Cholesky":
+	      solverType = 5;
+        break;
+	    case "Crout":
+	      solverType = 6;
+        break;
 	  }
 	  return solverType;
   }
   
   public static String getSolverTypeLabel(int index) {
 	  String label = "Sparse";
-	  if(index==200) {
-		  label = "Sparse";
-	  }
-	  if(index==100) {
-		  label = "Flame";
-	  }
-	  if(index==9) {
-		  label = "Skyline";
-	  }
-	  if(index==5) {
-		  label = "Cholesky";
-	  }
-	  if(index==6) {
-		  label = "Crout";
-	  }
+	  switch (index) {
+      case 200:
+        label = "Sparse";
+        break;
+      case 100:
+        label = "Flame";
+        break;
+      case 9:
+        label = "Skyline";
+        break;
+      case 5:
+        label = "Cholesky";
+        break;
+      case 6:
+        label = "Crout";
+        break;
+    }
 	  return label;
   }
   
