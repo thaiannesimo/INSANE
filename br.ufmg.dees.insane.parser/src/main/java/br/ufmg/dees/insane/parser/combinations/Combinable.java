@@ -26,16 +26,10 @@
 
 package br.ufmg.dees.insane.parser.combinations;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
+import br.ufmg.dees.insane.assembler.FemAssemblerParColt;
 import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
 import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
@@ -78,6 +72,12 @@ import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
 /**
  * A class to represent a general combination between the classes of the fem model, analysis model, materials and
@@ -1120,6 +1120,8 @@ public abstract class Combinable implements Serializable {
         		femAssembler = new FemAssemblerFlameMatrix();
         	} else if(solverType.equals("Skyline")) {
         		femAssembler = new FemAssemblerSkyline();
+        	} else if(solverType.equals("Preconditioned BiConjugate Gradient")) {
+        	  femAssembler = new FemAssemblerParColt();
         	} else {
         		femAssembler = new FemAssembler();
         	}
