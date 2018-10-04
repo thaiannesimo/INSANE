@@ -70,7 +70,7 @@ public abstract class Solver {
       case 9:
         return new SkylineLdlt();
       case 10:
-        return new ColtPcBicg();
+        return new ColtBiConjugateGradient();
       case 100:
         return new Flame();
       case 200:
