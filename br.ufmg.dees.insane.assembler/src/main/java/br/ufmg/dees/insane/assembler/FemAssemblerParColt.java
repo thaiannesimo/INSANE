@@ -41,7 +41,6 @@ import br.ufmg.dees.insane.model.femmodel.load.ElementVolumeTemperatureVariation
 import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.util.linearalgebra.DenseColtVector;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.SparseColtMatrix;
@@ -58,12 +57,6 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Set;
-
-import cern.colt.matrix.tdouble.DoubleFactory1D;
-import cern.colt.matrix.tdouble.DoubleFactory2D;
-import cern.colt.matrix.tdouble.DoubleMatrix1D;
-import cern.colt.matrix.tdouble.DoubleMatrix2D;
-import cern.colt.matrix.tdouble.impl.DenseDoubleMatrix2D;
 
 /**
  * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>
@@ -299,14 +292,14 @@ public class FemAssemblerParColt extends FemAssembler {
 
   @Override
   public IVector getX() {
-    IVector aux = new DenseColtVector(this.getSizeOfX());
+    IVector aux = new IVector(this.getSizeOfX());
     int cont = 0;
-    DenseColtVector xu = (DenseColtVector) this.getXu();
+    IVector xu = (IVector) this.getXu();
     for (int i = 0; i < this.getSizeOfXu(); i++) {
       aux.setElement(cont, xu.getElement(i));
       cont++;
     }
-    DenseColtVector xp = (DenseColtVector) this.getXp();
+    IVector xp = (IVector) this.getXp();
     for (int i = 0; i < this.getSizeOfXp(); i++) {
       aux.setElement(cont, xp.getElement(i));
       cont++;
@@ -322,7 +315,7 @@ public class FemAssemblerParColt extends FemAssembler {
       node = nodes.next();
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
         if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
-          node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, ((DenseColtVector)xu).getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+          node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, (xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1)));
         }
       }
     }
@@ -330,7 +323,7 @@ public class FemAssemblerParColt extends FemAssembler {
 
   @Override
   public IVector getXu() {
-    IVector aux = new DenseColtVector(this.getSizeOfXu());
+    IVector aux = new IVector(this.getSizeOfXu());
     aux.zero();
     ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
     // int j = 0;
@@ -365,7 +358,7 @@ public class FemAssemblerParColt extends FemAssembler {
 
   @Override
   public IVector getXp() {
-    IVector pdv = new DenseColtVector(this.getSizeOfXp());
+    IVector pdv = new IVector(this.getSizeOfXp());
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
     while (nodes.hasNext()) {
       Node node = nodes.next();
@@ -387,12 +380,12 @@ public class FemAssemblerParColt extends FemAssembler {
 
   @Override
   public IVector getN() {
-    IVector n = new DenseColtVector(this.getSizeOfX());
-    IVector np = (DenseColtVector) this.getNp();
+    IVector n = new IVector(this.getSizeOfX());
+    IVector np = this.getNp();
     for (int i = 0; i < np.getSize(); i++) {
       n.setElement(i, np.getElement(i));
     }
-    IVector nu = (DenseColtVector) this.getNu();
+    IVector nu = this.getNu();
     int cont = 0;
     for (int i = np.getSize(); i < n.getSize(); i++) {
       n.setElement(i - 1, nu.getElement(cont));
@@ -403,7 +396,7 @@ public class FemAssemblerParColt extends FemAssembler {
 
   @Override
   public IVector getNp() {
-    IVector pr = new DenseColtVector(this.getSizeOfXu());
+    IVector pr = new IVector(this.getSizeOfXu());
     ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
     while (nodes.hasNext()) {
       Node node = nodes.next();
@@ -445,7 +438,7 @@ public class FemAssemblerParColt extends FemAssembler {
       pr0.zero();
       return pr0;
     }
-    IVector pr = new DenseColtVector(this.getSizeOfXp());
+    IVector pr = new IVector(this.getSizeOfXp());
     ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
     while (nodes.hasNext()) {
       Node node = nodes.next();
@@ -463,7 +456,7 @@ public class FemAssemblerParColt extends FemAssembler {
 
   @Override
   public IVector getE() {
-    IVector e = new DenseColtVector(this.getSizeOfX());
+    IVector e = new IVector(this.getSizeOfX());
     IVector ep = this.getEp();
     for (int i = 0; i < ep.getSize(); i++) {
       e.setElement(i, ep.getElement(i));
@@ -479,7 +472,7 @@ public class FemAssemblerParColt extends FemAssembler {
 
   @Override
   public IVector getEp() {
-    IVector efv = new DenseColtVector(this.getSizeOfXu());
+    IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
@@ -507,7 +500,7 @@ public class FemAssemblerParColt extends FemAssembler {
       refv0.zero();
       return refv0;
     }
-    IVector refv = new DenseColtVector(this.getSizeOfXp());
+    IVector refv = new IVector(this.getSizeOfXp());
     refv.zero();
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
@@ -527,7 +520,7 @@ public class FemAssemblerParColt extends FemAssembler {
 
   @Override
   public IVector getFp() throws Exception {
-    IVector efv = new DenseColtVector(this.getSizeOfXu());
+    IVector efv = new IVector(this.getSizeOfXu());
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
