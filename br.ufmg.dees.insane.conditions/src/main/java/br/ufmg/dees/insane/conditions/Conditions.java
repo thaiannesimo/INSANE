@@ -55,7 +55,7 @@ public class Conditions {
     combinationsSets = new ArrayList<CombinationSet>();
     boundaryConditionsSetsList = new HashMap<String,ArrayList>();
     boundaryConditionsSetsList.put(singlePhysicsBcs, new ArrayList<BoundaryConditionsSet>());
-    boundaryConditionsSetsList.put(multiphysicsBcs, new ArrayList<MultiphysicsBcSet>());
+    boundaryConditionsSetsList.put(multiphysicsBcs, new ArrayList<MultiphysicsSet>());
   }
   
 
@@ -115,7 +115,7 @@ public class Conditions {
    * - One reference to a combination of boundary conditions on the state variable;
    * - One reference to a combination of boundary conditions on the dual variable.
    */
-  public BoundaryConditionsSet getBoundaryconditionSet(String id) {
+  public BoundaryConditionsSet getBoundaryConditionSet(String id) {
     BoundaryConditionsSet aux;
     Iterator<BoundaryConditionsSet> iter = boundaryConditionsSetsList
         .get(singlePhysicsBcs).iterator();
@@ -161,7 +161,7 @@ public class Conditions {
    * - One reference to a thermal set of boundary conditions;
    * - One reference to a structural set of boundary conditions.
    */
-  public void addMultiphysicsBcSet(MultiphysicsBcSet multiphysicsBcSet) {
+  public void addMultiphysicsBcSet(MultiphysicsSet multiphysicsBcSet) {
     boundaryConditionsSetsList.get(multiphysicsBcs).add(multiphysicsBcSet);
   }
 
@@ -197,7 +197,7 @@ public class Conditions {
   /**
    * Get the combination set
    */
-  public CombinationSet getCombination(String id) {
+  public CombinationSet getCombinationSet(String id) {
     CombinationSet aux;
     Iterator<CombinationSet> iter = combinationsSets.iterator();
     while (iter.hasNext()) {

@@ -26,20 +26,20 @@
 
 package br.ufmg.dees.insane.conditions;
 
-public class MultiphysicsBcSet {
+public class MultiphysicsSet {
   String label;
-  String thermalBcSetId;
-  String mechanicalBcSetId;
+  String thermalSetId;
+  String mechanicalSetId;
   
   
-  public MultiphysicsBcSet(String label, String thermalBcSetId, String mechanicalBcSetId) {
+  public MultiphysicsSet(String label, String thermalBcSetId, String mechanicalBcSetId) {
     super();
     this.label = label;
-    this.thermalBcSetId = thermalBcSetId;
-    this.mechanicalBcSetId = mechanicalBcSetId;
+    this.thermalSetId = thermalBcSetId;
+    this.mechanicalSetId = mechanicalBcSetId;
   }
   
-  public MultiphysicsBcSet() {
+  public MultiphysicsSet() {
     super();
   }
 
@@ -51,20 +51,20 @@ public class MultiphysicsBcSet {
     this.label = label;
   }
 
-  public String getThermalBcSetId() {
-    return thermalBcSetId;
+  public String getThermalSetId() {
+    return thermalSetId;
   }
 
-  public void setThermalBcSetId(String thermalBcSetId) {
-    this.thermalBcSetId = thermalBcSetId;
+  public void setThermalSetId(String thermalBcSetId) {
+    this.thermalSetId = thermalBcSetId;
   }
 
-  public String getMechanicalBcSetId() {
-    return mechanicalBcSetId;
+  public String getMechanicalSetId() {
+    return mechanicalSetId;
   }
 
-  public void setMechanicalBcSetId(String mechanicalBcSetId) {
-    this.mechanicalBcSetId = mechanicalBcSetId;
+  public void setMechanicalSetId(String mechanicalBcSetId) {
+    this.mechanicalSetId = mechanicalBcSetId;
   }  
   
 }
