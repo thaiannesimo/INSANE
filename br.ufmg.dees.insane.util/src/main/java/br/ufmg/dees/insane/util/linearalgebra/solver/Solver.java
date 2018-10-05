@@ -3,6 +3,8 @@ package br.ufmg.dees.insane.util.linearalgebra.solver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+import java.util.ArrayList;
+
 public abstract class Solver {
 
   protected IMatrix a;
@@ -45,42 +47,130 @@ public abstract class Solver {
   }
  
   /**
+   * @param index
+   * @return
+   */
+  public static ArrayList<String> getValidSolverTypesFromInsane() {
+    ArrayList<String> solverTypesId = new ArrayList<String>(SolverType.values().length);
+    for (int i = 0; i < SolverType.values().length; i++) {
+      solverTypesId.add(SolverType.values()[i].label);
+    }  
+    return solverTypesId;
+  }
+  
+  /**
+   * @param label
+   * @return
+   */
+  public static int getSolverType(String label) {
+    SolverType sT = SolverType.getSolverTypeFromId(label);
+    return sT.index;
+  }
+  
+  public static String getSolverTypeLabel(int index) {
+    SolverType sT = SolverType.getSolverTypeFromNumber(index);
+    return sT.label;
+  }
+  
+  /**
    * The factory method to create a object Solver.
    * @param type integer value for Solver's type
    * @return a new instance 
    */
   public static Solver createInstance(int type) {
-    switch (type) {  
-      case 1:
+    SolverType sT = Solver.SolverType.getSolverTypeFromNumber(type);
+
+    switch (sT) {  
+      case BabuskaPccgDiag:
         return new BabuskaPccgDiag();
-      case 2:
+      case BabuskaCrout:
         return new BabuskaCrout();
-      case 3:
+      case BabuskaCholesky:
         return new BabuskaCholesky();
-      case 4:
+      case BabuskaPccgIncompleteCholesky:
         return new BabuskaPccgIncompleteCholesky();
-      case 5:
+      case Cholesky:
         return new Cholesky();
-      case 6:
+      case Crout:
         return new Crout();
-      case 7:
+      case PreConditionedConjugateGradient:
         return new PreConditionedConjugateGradient();
-      case 8:
+      case PreConditionedConjugateGradientIncompleteCholesky:
         return new PreConditionedConjugateGradientIncompleteCholesky();
-      case 9:
+      case SkylineLdlt:
         return new SkylineLdlt();
-      case 10:
+      case ColtBiConjugateGradient:
         return new ColtBiConjugateGradient();
-      case 11:
+      case ColtLuDecomposition:
         return new ColtLuDecomposition();
-      case 100:
+      case ColtCholeskyDecomposition:
+        return new ColtCholeskyDecomposition();
+      case ColtQrDecomposition:
+        return new ColtQrDecomposition();
+      case Flame:
         return new Flame();
-      case 200:
+      case SuitSparse:
         return new SuitSparse();
-      case 201:
+      case BabuskaSuitSparse:
         return new BabuskaSuitSparse();
       default:
         return new Crout();
+    }
+  }
+  
+  
+  private enum SolverType {
+    BabuskaPccgDiag(1,"Babuska Preconditioned Conjugate Gradient"),
+    BabuskaCrout(2, "Babuska with Crout"),
+    BabuskaCholesky(3, "Babuska with Cholesky"),
+    BabuskaPccgIncompleteCholesky(4, "Babuska Preconditioned Conjugate Gradient with Cholesky"),
+    Cholesky(5, "Cholesky"),
+    Crout(6, "Crout"),
+    PreConditionedConjugateGradient(7, "Preconditioned Conjugate Gradient"),
+    PreConditionedConjugateGradientIncompleteCholesky(8,"Preconditioned Conjugate Gradient with Incomplete Cholesky"),
+    SkylineLdlt(9, "LDL^T Decomposition with Skyline"),
+    ColtBiConjugateGradient(10, "Biconjugate Gradient"),
+    ColtLuDecomposition(11, "Parallel LU Decomposition"),
+    ColtCholeskyDecomposition(12, "Parallel Cholesky Decomposition"),
+    ColtQrDecomposition(13, "Parallel QR Decomposition"),
+    Flame(100, "Flame"),
+    SuitSparse(200, "SuitSparse"),
+    BabuskaSuitSparse(201, "Babuska SuitSparse")
+    ;
+    
+    private final int index;
+    private final String label;
+    
+    
+    private SolverType(int num, String name) {
+      this.index = num;
+      this.label = name;
+    }
+    
+    
+    /**
+     * @param index
+     * @return
+     */
+    public static SolverType getSolverTypeFromNumber(int index) {
+      
+      for (int i = 0; i < SolverType.values().length; i++) {
+        if (SolverType.values()[i].index == index) {
+          return SolverType.values()[i];
+        }
+      }
+      
+      return null;
+    }
+      
+    public static SolverType getSolverTypeFromId(String label) {
+      for (int i = 0; i < SolverType.values().length; i++) {
+        if (SolverType.values()[i].label.equals(label)) {
+          return SolverType.values()[i];
+        }
+      }
+
+      return null;
     }
   }
 }  
