@@ -27,7 +27,14 @@
 package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -740,4 +747,74 @@ public interface Assembler {
    * Tells that the non-linear analysis iteration has ended. Used in FrameElement non-linear analysis.
    */
   public abstract void setIterationEnd();
+  
+  public static class AssemblerFactory {
+    
+    public static Assembler createInstance(Model m, int solverType) {
+      String modelType =  m.getClass().getSimpleName();
+      
+      if (m instanceof XFemModel) {
+        return new XFemAssembler();
+      } else if (m instanceof NonLocalFemModel) {
+        if (solverType == 200) {
+          return new NonLocalFemAssemblerSparce();
+        } else {
+          return new NonLocalFemAssembler();
+        }
+      } else if (m instanceof GFemModel) {
+//        if (p.getSolution() instanceof br.ufmg.dees.insane.solution.GlobalLocal) {
+//          if (solverType == 200 || solverType == 201) {
+//            return new GFemAssemblerSparse();
+//          } else {
+//            return new GFemAssembler();
+//          }
+//        } else {
+          if (solverType == 100) {
+            return new GFemAssemblerFlameMatrix();
+          } else if (solverType == 9) {
+            return new GFemAssemblerSkyline();
+          } else if (solverType == 200 || solverType == 201) {
+            return new GFemAssemblerSparse();
+          } else {
+            return new GFemAssembler();
+          }
+//        }
+      } else if (m instanceof HpCloudModel) {
+        return new HpCloudAssembler();
+      } else if (m instanceof MfreeModel) {
+        if (solverType == 9) {
+          return new MfreeAssemblerSkyline();
+        } else if (solverType == 100) {
+          return new MfreeAssemblerFlameMatrix();
+        } else if (solverType == 200) {
+          return new MfreeAssemblerSparse();
+        } else {
+          return new MfreeAssembler();
+        }
+      } else if (m instanceof BemModel) {
+//        if (p.getSolution() instanceof BemSteadyState) {
+//          return new BemExplicit();
+//        } else {
+          return new BemImplicit();
+//        }
+      } else if (m instanceof FemModel) {
+        if (solverType == 9) {
+          return new FemAssemblerSkyline();
+        } else if (solverType == 100) {
+          return new FemAssemblerFlameMatrix();
+        } else if (solverType == 200) {
+          return new FemAssemblerSparse();
+        } else if (solverType == 10 || solverType == 11) {
+          return new FemAssemblerParColt();
+        } else {
+          return new FemAssembler();
+        }
+      }
+      
+      return null;
+    }
+    
+  }
+  
+  
 }
