@@ -8,10 +8,9 @@ import cern.colt.matrix.tdouble.DoubleMatrix1D;
 import cern.colt.matrix.tdouble.DoubleMatrix2D;
 import cern.colt.matrix.tdouble.algo.SparseDoubleAlgebra;
 import cern.colt.matrix.tdouble.algo.decomposition.SparseDoubleCholeskyDecomposition;
-import cern.colt.matrix.tdouble.algo.decomposition.SparseDoubleLUDecomposition;
 import cern.colt.matrix.tdouble.impl.DenseDoubleMatrix1D;
 
-public class ColtCholesky extends Solver {
+public class ColtCholeskyDecomposition extends Solver {
   private SparseDoubleCholeskyDecomposition cholesky;
   
   @Override
