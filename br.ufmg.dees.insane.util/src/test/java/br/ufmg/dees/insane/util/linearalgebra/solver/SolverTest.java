@@ -118,7 +118,45 @@ public class SolverTest {
     sel.solveEquations();
     assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
     
-  //Testando
+    //Testando aproveitamento da matriz LU já gerada
+    sel.solveEquations();
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
+    
+    IMatrix newA = new SparseColtMatrix(matrix);
+    sel.setAMatrix(newA);
+    sel.solveEquations();
+    
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
+  }
+  
+  @Test
+  public void coltCholeskyDecomposition() {
+    LinearEquationSystems sel = new LinearEquationSystems(11);
+    sel.setAMatrix(coltA);
+    sel.setBVector(b);
+    sel.solveEquations();
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
+    
+    //Testando aproveitamento da matriz Cholesky já gerada
+    sel.solveEquations();
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
+    
+    IMatrix newA = new SparseColtMatrix(matrix);
+    sel.setAMatrix(newA);
+    sel.solveEquations();
+    
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
+  }
+  
+  @Test
+  public void coltQrDecomposition() {
+    LinearEquationSystems sel = new LinearEquationSystems(11);
+    sel.setAMatrix(coltA);
+    sel.setBVector(b);
+    sel.solveEquations();
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
+    
+    //Testando aproveitamento da matriz QR já gerada
     sel.solveEquations();
     assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
     
