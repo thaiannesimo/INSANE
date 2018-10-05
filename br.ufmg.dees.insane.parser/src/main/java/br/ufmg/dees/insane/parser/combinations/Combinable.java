@@ -1089,47 +1089,47 @@ public abstract class Combinable implements Serializable {
    */
   @SuppressWarnings("unchecked")
   public FemAssembler initAssembler(FemModel femModel, String solverType) {
-	 FemAssembler femAssembler;
-      if (femModel instanceof XFemModel) {
-          femAssembler = new XFemAssembler();
-        } else if (femModel instanceof NonLocalFemModel) {
-        	if(solverType.equals("Sparse")) {
-        		femAssembler = new NonLocalFemAssemblerSparce();
-        	} else if(solverType.equals("Flame")) {
-        		femAssembler = new NonLocalFemAssemblerSparce();
-        	} else if(solverType.equals("Skyline")) {
-        		femAssembler = new NonLocalFemAssemblerSparce();
-        	} else {
-        		femAssembler = new NonLocalFemAssembler();
-        	}
-        } else if (femModel instanceof GFemModel) {
-        	if(solverType.equals("Sparse")) {
-        		femAssembler = new GFemAssemblerSparse();
-        	} else if(solverType.equals("Flame")) {
-        		femAssembler = new GFemAssemblerFlameMatrix();
-        	} else if(solverType.equals("Skyline")) {
-        		femAssembler = new GFemAssemblerSkyline();
-        	} else {
-        		femAssembler = new GFemAssembler();
-        	}
-          
-        } else if (femModel instanceof FemModel){
-        	if(solverType.equals("Sparse")) {
-        		femAssembler = new FemAssemblerSparse();
-        	} else if(solverType.equals("Flame")) {
-        		femAssembler = new FemAssemblerFlameMatrix();
-        	} else if(solverType.equals("Skyline")) {
-        		femAssembler = new FemAssemblerSkyline();
-        	} else if(solverType.equals("Preconditioned BiConjugate Gradient")) {
-        	  femAssembler = new FemAssemblerParColt();
-        	} else {
-        		femAssembler = new FemAssembler();
-        	}
-          
-        } else {
-        	femAssembler = new FemAssembler();
-        }
-	  
+    FemAssembler femAssembler;
+    if (femModel instanceof XFemModel) {
+      femAssembler = new XFemAssembler();
+    } else if (femModel instanceof NonLocalFemModel) {
+      switch (solverType) {
+        case "Sparse":
+          femAssembler = new NonLocalFemAssemblerSparce();
+          break;
+        case "Flame":
+          femAssembler = new NonLocalFemAssemblerSparce();
+          break;
+        case "Skyline":
+          femAssembler = new NonLocalFemAssemblerSparce();
+          break;
+        default:
+          femAssembler = new NonLocalFemAssembler();
+      }
+    } else if (femModel instanceof FemModel) {
+      switch (solverType) {
+        case "Sparse":
+          femAssembler = new FemAssemblerSparse();
+          break;
+        case "Flame":
+          femAssembler = new FemAssemblerFlameMatrix();
+          break;
+        case "Skyline":
+          femAssembler = new FemAssemblerSkyline();
+          break;
+        case "Preconditioned BiConjugate Gradient":
+          femAssembler = new FemAssemblerParColt();
+          break;
+        case "ColtLuDecompostition":  
+          femAssembler = new FemAssemblerParColt();
+          break;
+        default:
+          femAssembler = new FemAssembler();
+          break;
+      } 
+    } else {
+      femAssembler = new FemAssembler();
+    }
     return femAssembler;
   }
   
