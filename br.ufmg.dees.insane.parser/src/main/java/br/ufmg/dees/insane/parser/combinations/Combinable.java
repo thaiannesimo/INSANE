@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.parser.combinations;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
 import br.ufmg.dees.insane.assembler.FemAssemblerParColt;
@@ -65,6 +66,7 @@ import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -1061,7 +1063,7 @@ public abstract class Combinable implements Serializable {
    */
   @SuppressWarnings("unchecked")
   public ArrayList<String> getValidSolverTypes() {
-    return LinearEquationSystems.getValidSolverTypesFromInsane();
+    return Solver.getValidSolverTypesFromInsane();
   }
   
   /**
@@ -1070,7 +1072,7 @@ public abstract class Combinable implements Serializable {
    */
   @SuppressWarnings("unchecked")
   public int getSolverType(String label) {
-    return LinearEquationSystems.getSolverType(label);
+    return Solver.getSolverType(label);
   }
   
   /**
@@ -1079,7 +1081,7 @@ public abstract class Combinable implements Serializable {
    */
   @SuppressWarnings("unchecked")
   public String getSolverType(int index) {
-    return LinearEquationSystems.getSolverTypeLabel(index);
+    return Solver.getSolverTypeLabel(index);
   }
   
   
@@ -1089,47 +1091,48 @@ public abstract class Combinable implements Serializable {
    */
   @SuppressWarnings("unchecked")
   public FemAssembler initAssembler(FemModel femModel, String solverType) {
-    FemAssembler femAssembler;
-    if (femModel instanceof XFemModel) {
-      femAssembler = new XFemAssembler();
-    } else if (femModel instanceof NonLocalFemModel) {
-      switch (solverType) {
-        case "Sparse":
-          femAssembler = new NonLocalFemAssemblerSparce();
-          break;
-        case "Flame":
-          femAssembler = new NonLocalFemAssemblerSparce();
-          break;
-        case "Skyline":
-          femAssembler = new NonLocalFemAssemblerSparce();
-          break;
-        default:
-          femAssembler = new NonLocalFemAssembler();
-      }
-    } else if (femModel instanceof FemModel) {
-      switch (solverType) {
-        case "Sparse":
-          femAssembler = new FemAssemblerSparse();
-          break;
-        case "Flame":
-          femAssembler = new FemAssemblerFlameMatrix();
-          break;
-        case "Skyline":
-          femAssembler = new FemAssemblerSkyline();
-          break;
-        case "Preconditioned BiConjugate Gradient":
-          femAssembler = new FemAssemblerParColt();
-          break;
-        case "ColtLuDecompostition":  
-          femAssembler = new FemAssemblerParColt();
-          break;
-        default:
-          femAssembler = new FemAssembler();
-          break;
-      } 
-    } else {
-      femAssembler = new FemAssembler();
-    }
+    int index = Solver.getSolverType(solverType);
+    FemAssembler femAssembler = (FemAssembler) Assembler.AssemblerFactory.createInstance(femModel, index);
+//    if (femModel instanceof XFemModel) {
+//      femAssembler = new XFemAssembler();
+//    } else if (femModel instanceof NonLocalFemModel) {
+//      switch (solverType) {
+//        case "Sparse":
+//          femAssembler = new NonLocalFemAssemblerSparce();
+//          break;
+//        case "Flame":
+//          femAssembler = new NonLocalFemAssemblerSparce();
+//          break;
+//        case "Skyline":
+//          femAssembler = new NonLocalFemAssemblerSparce();
+//          break;
+//        default:
+//          femAssembler = new NonLocalFemAssembler();
+//      }
+//    } else if (femModel instanceof FemModel) {
+//      switch (solverType) {
+//        case "Sparse":
+//          femAssembler = new FemAssemblerSparse();
+//          break;
+//        case "Flame":
+//          femAssembler = new FemAssemblerFlameMatrix();
+//          break;
+//        case "Skyline":
+//          femAssembler = new FemAssemblerSkyline();
+//          break;
+//        case "Preconditioned BiConjugate Gradient":
+//          femAssembler = new FemAssemblerParColt();
+//          break;
+//        case "ColtLuDecompostition":  
+//          femAssembler = new FemAssemblerParColt();
+//          break;
+//        default:
+//          femAssembler = new FemAssembler();
+//          break;
+//      } 
+//    } else {
+//      femAssembler = new FemAssembler();
+//    }
     return femAssembler;
   }
   
