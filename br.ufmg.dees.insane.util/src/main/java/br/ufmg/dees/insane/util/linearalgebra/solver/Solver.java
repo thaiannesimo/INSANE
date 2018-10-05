@@ -71,6 +71,8 @@ public abstract class Solver {
         return new SkylineLdlt();
       case 10:
         return new ColtBiConjugateGradient();
+      case 11:
+        return new ColtLuDecomposition();
       case 100:
         return new Flame();
       case 200:
