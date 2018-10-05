@@ -25,17 +25,15 @@ public class ColtLuDecomposition extends Solver {
   
   @Override
   public IVector solveX() {
-    DoubleMatrix2D a = ((SparseColtMatrix) this.getAMatrix()).getMatrixColt().getRowCompressed(false);
-    DoubleMatrix1D aux = new DenseDoubleMatrix1D(this.getBVector().getVector());
     SparseDoubleAlgebra sda = new SparseDoubleAlgebra();
-    sda.solve(a, aux);
-    //Arguments:
-    //1st: Square matrix SparseDoubleMatrix2D
-    //2nd: ordering option: 0 = natural ordering; 1 = A+A'; 2 = S'*S; 3 = A'*A
-    //3rd: Check if matrix is single: true for check;
-    //this.lu = new CSparseDoubleLUDecomposition(a, 0, true);
-
-    //lu.solve(aux);
+    DoubleMatrix2D a = ((SparseColtMatrix) this.a).getMatrixColt().getRowCompressed(true);
+    DoubleMatrix1D aux = new DenseDoubleMatrix1D(this.b.getVector());
+    if (this.lu == null) {
+      this.lu = sda.lu(a, 0);
+      lu.solve(aux);
+    } else {
+      lu.solve(aux);
+    }
     
     IVector x = new IVector(aux.toArray());
     return x;

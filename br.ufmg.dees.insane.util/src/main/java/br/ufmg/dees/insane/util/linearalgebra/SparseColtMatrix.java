@@ -16,6 +16,11 @@ public class SparseColtMatrix extends IMatrix implements Serializable, Cloneable
     this.matrix = new SparseDoubleMatrix2D(nRow, nCol);
   }
   
+  public SparseColtMatrix(double[][]  a) {
+    super();
+    this.matrix = new SparseDoubleMatrix2D(a);
+  }
+  
   @Override
   public void setElement(int row, int column, double value) {
     this.matrix.setQuick(row, column, value);

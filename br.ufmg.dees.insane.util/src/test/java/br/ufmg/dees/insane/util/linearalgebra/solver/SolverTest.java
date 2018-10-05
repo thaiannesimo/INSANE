@@ -5,6 +5,7 @@ import static org.junit.Assert.assertArrayEquals;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.SparseColtMatrix;
 
 import org.junit.Test;
 
@@ -16,6 +17,8 @@ public class SolverTest {
   
   private final IMatrix a = new IMatrix(matrix);
   private final IVector b = new IVector(vector);
+  private final IMatrix coltA = new SparseColtMatrix(matrix);
+  
   IVector x;
   
   @Test
@@ -74,10 +77,12 @@ public class SolverTest {
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
-
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
+    
     //Testando
     sel.solveEquations();
-  
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
+    
     IMatrix newA = new IMatrix(matrix);
     sel.setAMatrix(newA);
     sel.solveEquations();
@@ -103,6 +108,25 @@ public class SolverTest {
     sel.solveEquations();
 
     assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
+  }
+  
+  @Test
+  public void coltLuDecomposition() {
+    LinearEquationSystems sel = new LinearEquationSystems(11);
+    sel.setAMatrix(coltA);
+    sel.setBVector(b);
+    sel.solveEquations();
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
+    
+  //Testando
+    sel.solveEquations();
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);
+    
+    IMatrix newA = new SparseColtMatrix(matrix);
+    sel.setAMatrix(newA);
+    sel.solveEquations();
+    
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
   }
 
 }

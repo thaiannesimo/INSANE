@@ -204,14 +204,20 @@ public class LinearEquationSystems implements Serializable {
   }
   
 
+  /**
+   * @return
+   */
   public static ArrayList<String> getValidSolverTypesFromInsane() {
-	  ArrayList<String> solverTypesId = new ArrayList<>();
-	  solverTypesId.add("Sparse");
-	  solverTypesId.add("Flame");
-	  solverTypesId.add("Skyline");
-	  solverTypesId.add("Cholesky");
-	  solverTypesId.add("Crout");
-	  return solverTypesId;
+    ArrayList<String> solverTypesId = new ArrayList<>();
+    solverTypesId.add("Sparse");
+    solverTypesId.add("Flame");
+    solverTypesId.add("Skyline");
+    solverTypesId.add("Cholesky");
+    solverTypesId.add("Crout");
+    solverTypesId.add("BiConjugate Gradient");
+    solverTypesId.add("Colt LU Decomposition");
+    
+    return solverTypesId;
   }
   
   /**Static method to return integer value for solver type.
@@ -236,6 +242,12 @@ public class LinearEquationSystems implements Serializable {
 	    case "Crout":
 	      solverType = 6;
         break;
+	    case "BiConjugate Gradient":
+        solverType = 10;
+        break;
+	    case "Colt LU Decomposition":
+	      solverType = 11;
+	      break;
 	  }
 	  return solverType;
   }
@@ -256,6 +268,9 @@ public class LinearEquationSystems implements Serializable {
         label = "Cholesky";
         break;
       case 6:
+        label = "Crout";
+        break;
+      default:
         label = "Crout";
         break;
     }
