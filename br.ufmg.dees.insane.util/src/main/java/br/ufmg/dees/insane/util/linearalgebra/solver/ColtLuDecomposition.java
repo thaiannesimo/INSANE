@@ -19,20 +19,20 @@ public class ColtLuDecomposition extends Solver {
   public void setAMatrix(IMatrix a) {
     if (this.a != a) {
       this.a = a;
-      lu = null;
+      this.lu = null;
     }
   }
   
   @Override
   public IVector solveX() {
     SparseDoubleAlgebra sda = new SparseDoubleAlgebra();
-    DoubleMatrix2D a = ((SparseColtMatrix) this.a).getMatrixColt().getRowCompressed(true);
+    DoubleMatrix2D a = ((SparseColtMatrix) this.a).getMatrixColt().getRowCompressed(false);
     DoubleMatrix1D aux = new DenseDoubleMatrix1D(this.b.getVector());
     if (this.lu == null) {
       this.lu = sda.lu(a, 0);
-      lu.solve(aux);
+      this.lu.solve(aux);
     } else {
-      lu.solve(aux);
+      this.lu.solve(aux);
     }
     
     IVector x = new IVector(aux.toArray());
