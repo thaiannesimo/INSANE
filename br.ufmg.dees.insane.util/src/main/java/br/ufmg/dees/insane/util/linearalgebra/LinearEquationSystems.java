@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 
 /**
