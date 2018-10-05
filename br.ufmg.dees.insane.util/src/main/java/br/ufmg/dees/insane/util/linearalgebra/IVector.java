@@ -177,7 +177,7 @@ public class IVector implements Serializable, Cloneable {
     }
 
     for (int i = 0; i < this.size; i++) {
-      double aux = this.getElement(i) +vector.getElement(i);
+      double aux = this.getElement(i) + vector.getElement(i);
       this.setElement(i, aux);
     }
   }
@@ -937,22 +937,14 @@ public class IVector implements Serializable, Cloneable {
    * @param vector the other vector
    */
   public final void sub(IVector vector) {
-
-    if (this.getSize() != vector.getSize()) {
-      throw (new MismatchedSizeException("this vector size = " + this.getSize() + " argument vector size = " + vector.getSize()));
-    }
-
-    for (int i = 0; i < this.getSize(); i++) {
-      this.setElement(i, this.getElement(i) - vector.getElement(i));
+    
+    if (this.size != vector.getSize()) {
+      throw (new MismatchedSizeException("this vector size = " + this.size + " argument vector size = " + vector.size));
     }
     
-//    if (this.size != vector.getSize()) {
-//      throw (new MismatchedSizeException("this vector size = " + this.size + " argument vector size = " + vector.size));
-//    }
-//
-//    for (int i = 0; i < this.size; i++) {
-//      this.vector[i] = this.vector[i] - vector.getElement(i);
-//    }
+    for (int i = 0; i < this.size; i++) {
+      this.vector[i] = this.vector[i] - vector.getElement(i);
+    }
   }
 
   /**
