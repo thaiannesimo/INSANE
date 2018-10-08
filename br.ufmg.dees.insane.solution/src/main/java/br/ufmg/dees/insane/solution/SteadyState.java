@@ -99,6 +99,11 @@ public class SteadyState extends Solution implements Observer, Serializable {
     this.assembler = asb;
     asb.init();
   }
+  
+  @Override
+  public void setAssemblerWithoutInit(Assembler asb) {
+    this.assembler = asb;
+  }
 
   /**
    * Returns keys.

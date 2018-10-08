@@ -344,6 +344,11 @@ public class NewtonIterative extends Observable implements Step, Cloneable, Seri
     assembler.init();
     this.assembler = assembler;
   }
+  
+  @Override
+  public void setAssemblerWithoutInit(Assembler assembler) {
+    this.assembler = assembler;
+  }
 
   @Override
   public Assembler getAssembler() {

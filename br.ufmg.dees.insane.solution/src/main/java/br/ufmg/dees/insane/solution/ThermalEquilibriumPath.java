@@ -93,6 +93,11 @@ public abstract class ThermalEquilibriumPath extends EquilibriumPath {
     assembler.init();
   }
 
+  @Override
+  public void setAssemblerWithoutInit(Assembler assembler) {
+    this.assembler = assembler;
+  }
+  
   /**
    * Returns the timeStepLength.
    * @return the timeStepLength

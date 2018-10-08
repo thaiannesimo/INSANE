@@ -181,6 +181,11 @@ public class NonIncrementalEqPath extends Solution implements Observer, Serializ
   public void setAssembler(Assembler assembler) {
     this.step.setAssembler(assembler);
   }
+  
+  @Override
+  public void setAssemblerWithoutInit(Assembler assembler) {
+    this.step.setAssemblerWithoutInit(assembler);
+  }
 
   @Override
   public LoadCombination getLoadCombination() {

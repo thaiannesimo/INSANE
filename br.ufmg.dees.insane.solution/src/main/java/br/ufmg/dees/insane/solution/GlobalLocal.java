@@ -123,10 +123,19 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     this.globalAssembler = asb;
     asb.init();
   }
+  
+  @Override
+  public void setAssemblerWithoutInit(Assembler asb) {
+    this.globalAssembler = asb;
+  }
 
   public void setLocalAssembler(Assembler asb) {
     this.localAssembler = asb;
     asb.init();
+  }
+  
+  public void setLocalAssemblerWithoutInit(Assembler asb) {
+    this.localAssembler = asb;
   }
 
   /**

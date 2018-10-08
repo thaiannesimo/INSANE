@@ -66,6 +66,13 @@ public abstract class Solution extends Observable {
    * @param assembler the assembler to set.
    */
   public abstract void setAssembler(Assembler assembler);
+  
+  /**
+   * Sets the assembler without passing through the whole init process.
+   * This method is intended to be used when there are more than one solution objects.
+   * @param assembler the assembler to set.
+   */
+  public abstract void setAssemblerWithoutInit(Assembler assembler);
 
   @Override
   public synchronized void addObserver(Observer arg0) {

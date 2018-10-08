@@ -156,6 +156,11 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
     this.assembler = asb;
     asb.init();
   }
+  
+  @Override
+  public void setAssemblerWithoutInit(Assembler asb) {
+    this.assembler = asb;
+  }
 
   @Override
   public EigenvalueSolver getModalSolver() {

@@ -632,6 +632,11 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     assembler.init();
     this.assembler = assembler;
   }
+  
+  @Override
+  public void setAssemblerWithoutInit(Assembler assembler) {
+    this.assembler = assembler;
+  }
 
   @Override
   public Assembler getAssembler() {

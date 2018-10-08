@@ -162,6 +162,11 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
     this.assembler = assembler;
     assembler.init();
   }
+  
+  @Override
+  public void setAssemblerWithoutInit(Assembler assembler) {
+    this.assembler = assembler;
+  }
 
   /**
    * Returns the timeStepLength.

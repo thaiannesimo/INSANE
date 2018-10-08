@@ -398,6 +398,11 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
     ass.init();
     this.assembler = ass;
   }
+  
+  @Override
+  public void setAssemblerWithoutInit(Assembler ass) {
+    this.assembler = ass;
+  }
 
   @Override
   public Assembler getAssembler() {

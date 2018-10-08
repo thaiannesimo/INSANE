@@ -532,6 +532,11 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
     assembler.init();
     this.assembler = assembler;
   }
+  
+  @Override
+  public void setAssemblerWithoutInit(Assembler assembler) {
+    this.assembler = assembler;
+  }
 
   @Override
   public Assembler getAssembler() {

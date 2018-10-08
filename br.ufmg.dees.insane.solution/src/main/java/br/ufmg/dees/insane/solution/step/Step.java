@@ -137,6 +137,13 @@ public interface Step {
    * @param ass assembler
    */
   public void setAssembler(Assembler ass);
+  
+  /**
+   * Sets assembler without passing through all the init process.
+   * This method is intended to be used when there are more than one solution objects
+   * @param ass assembler
+   */
+  public void setAssemblerWithoutInit(Assembler ass);
 
   /**
    * Returns assembler.

@@ -115,6 +115,11 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
     assembler = (BemAssembler) asb;
     asb.init();
   }
+  
+  @Override
+  public void setAssemblerWithoutInit(Assembler asb) {
+    assembler = (BemAssembler) asb;
+  }
 
   @Override
   public Assembler getAssembler() {
@@ -189,6 +194,8 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
     return ((this.getAssembler().getModel().getLoadCombinationsList()
         .indexOf(this.loadCombination)) + 1);
   }
+
+
   
 
 }

@@ -60,7 +60,7 @@ public class FemSetuper extends Setuper {
     FemSimulationManager sm = (FemSimulationManager)s;    
     Model model =  sm.getDataManager().getModel();    
     Solution solution = sm.getSolution();    
-    initAssembler(model, solution);
+    //initAssembler(model, solution);
 
     //Init the assembler
     Assembler assembler = initAssembler(model, solution);
@@ -185,11 +185,11 @@ public class FemSetuper extends Setuper {
   }
 
   @Override
-  public void applyInitialCondition(SimulationManager sm, String initialCondId) {
+  public void applyInitialCondition(SimulationManager sm, String initialCondSetId) {
     //Get the current model
     Model model = sm.getCurrentModel();
     //Get the initial condition list
-    InitialConditionSet ics = sm.getCurrentConditions().getInitialConditionSet(initialCondId);
+    InitialConditionSet ics = sm.getCurrentConditions().getInitialConditionSet(initialCondSetId);
     if (ics != null) {
       //Iterate the list
       Iterator<StateVariableInitialCondition> stateVarIcsIteraor = ics.getInitialConditions().iterator();
