@@ -172,46 +172,46 @@ public class MlfoCmFixedScSolidFilter extends MlfConstitutiveModelFilter impleme
         - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3));
     double den2 = den * den;
 
-    final double dE1111Dw1 = -((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi2 * nfi3))))
+    double dE1111Dw1 = -((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi2 * nfi3))))
         / den2;
-    final double dE1111Dw2 = -((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi2 * nfi3)))) / den2
+    double dE1111Dw2 = -((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi2 * nfi3)))) / den2
         - (1.0 / ((e0 * e0) * nfi2 * nfi2 * nfi3 * den));
-    final double dE1111Dw3 = -((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi2 * nfi3)))) / den2
+    double dE1111Dw3 = -((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi2 * nfi3)))) / den2
         - (1.0 / ((e0 * e0) * nfi2 * nfi3 * nfi3 * den));
 
-    final double dE1122Dw1 = ((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi3)))) / den2;
-    final double dE1122Dw2 = ((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi3)))) / den2;
-    final double dE1122Dw3 = ((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi3)))) / den2
+    double dE1122Dw1 = ((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi3)))) / den2;
+    double dE1122Dw2 = ((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi3)))) / den2;
+    double dE1122Dw3 = ((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi3)))) / den2
         + (v / ((e0 * e0) * nfi3 * nfi3 * den));
 
-    final double dE1133Dw1 = ((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi2)))) / den2;
-    final double dE1133Dw2 = ((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi2)))) / den2
+    double dE1133Dw1 = ((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi2)))) / den2;
+    double dE1133Dw2 = ((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi2)))) / den2
         + (v / ((e0 * e0) * nfi2 * nfi2 * den));
-    final double dE1133Dw3 = ((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi2)))) / den2;
+    double dE1133Dw3 = ((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi2)))) / den2;
 
-    final double dE2222Dw1 = -((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi3)))) / den2
+    double dE2222Dw1 = -((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi3)))) / den2
         - (1.0 / ((e0 * e0) * nfi1 * nfi1 * nfi3 * den));
-    final double dE2222Dw2 = -((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi3))))
+    double dE2222Dw2 = -((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi3))))
         / den2;
-    final double dE2222Dw3 = -((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi3)))) / den2
+    double dE2222Dw3 = -((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi3)))) / den2
         - (1.0 / ((e0 * e0) * nfi1 * nfi3 * nfi3 * den));
 
-    final double dE2211Dw1 = dE1122Dw1;
-    final double dE2211Dw2 = dE1122Dw2;
-    final double dE2211Dw3 = dE1122Dw3;
+    double dE2211Dw1 = dE1122Dw1;
+    double dE2211Dw2 = dE1122Dw2;
+    double dE2211Dw3 = dE1122Dw3;
 
-    final double dE2233Dw1 = ((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi1)))) / den2
+    double dE2233Dw1 = ((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi1)))) / den2
         + (v / ((e0 * e0) * nfi1 * nfi1 * den));
-    final double dE2233Dw2 = ((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi1)))) / den2;
-    final double dE2233Dw3 = ((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi1)))) / den2;
+    double dE2233Dw2 = ((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi1)))) / den2;
+    double dE2233Dw3 = ((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi1)))) / den2;
 
-    final double dE3311Dw1 = dE1133Dw1;
-    final double dE3311Dw2 = dE1133Dw2;
-    final double dE3311Dw3 = dE1133Dw3;
+    double dE3311Dw1 = dE1133Dw1;
+    double dE3311Dw2 = dE1133Dw2;
+    double dE3311Dw3 = dE1133Dw3;
 
-    final double dE3322Dw1 = dE2233Dw1;
-    final double dE3322Dw2 = dE2233Dw2;
-    final double dE3322Dw3 = dE2233Dw3;
+    double dE3322Dw1 = dE2233Dw1;
+    double dE3322Dw2 = dE2233Dw2;
+    double dE3322Dw3 = dE2233Dw3;
 
     final double dE3333Dw1 = -((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi2)))) / den2
         - (1.0 / ((e0 * e0) * nfi1 * nfi1 * nfi2 * den));
@@ -223,23 +223,23 @@ public class MlfoCmFixedScSolidFilter extends MlfConstitutiveModelFilter impleme
     double coef = (e0 * nfi1) + (e0 * nfi2) - (2.0 * (e0 * e0) * v * nfi1 * nfi2);
     double coef2 = coef * coef;
 
-    final double dE1212Dw1 = (((e0 * e0 * e0) * nfi1 * nfi2) * (e0 - 2.0 * (e0 * e0) * v * nfi2) / coef2) - ((e0 * e0 * e0 * nfi2) / coef);
-    final double dE1212Dw2 = (((e0 * e0 * e0) * nfi1 * nfi2) * (e0 - 2.0 * (e0 * e0) * v * nfi1) / coef2) - ((e0 * e0 * e0 * nfi1) / coef);
-    final double dE1212Dw3 = 0.0;
+    double dE1212Dw1 = (((e0 * e0 * e0) * nfi1 * nfi2) * (e0 - 2.0 * (e0 * e0) * v * nfi2) / coef2) - ((e0 * e0 * e0 * nfi2) / coef);
+    double dE1212Dw2 = (((e0 * e0 * e0) * nfi1 * nfi2) * (e0 - 2.0 * (e0 * e0) * v * nfi1) / coef2) - ((e0 * e0 * e0 * nfi1) / coef);
+    double dE1212Dw3 = 0.0;
 
     coef = (e0 * nfi1) + (e0 * nfi3) - (2.0 * (e0 * e0) * v * nfi1 * nfi3);
     coef2 = coef * coef;
 
-    final double dE1313Dw1 = (((e0 * e0 * e0) * nfi1 * nfi3) * (e0 - 2.0 * (e0 * e0) * v * nfi3) / coef2) - ((e0 * e0 * e0 * nfi3) / coef);
-    final double dE1313Dw2 = 0.0;
-    final double dE1313Dw3 = (((e0 * e0 * e0) * nfi1 * nfi3) * (e0 - 2.0 * (e0 * e0) * v * nfi1) / coef2) - ((e0 * e0 * e0 * nfi1) / coef);
+    double dE1313Dw1 = (((e0 * e0 * e0) * nfi1 * nfi3) * (e0 - 2.0 * (e0 * e0) * v * nfi3) / coef2) - ((e0 * e0 * e0 * nfi3) / coef);
+    double dE1313Dw2 = 0.0;
+    double dE1313Dw3 = (((e0 * e0 * e0) * nfi1 * nfi3) * (e0 - 2.0 * (e0 * e0) * v * nfi1) / coef2) - ((e0 * e0 * e0 * nfi1) / coef);
 
     coef = (e0 * nfi2) + (e0 * nfi3) - (2.0 * (e0 * e0) * v * nfi3 * nfi3);
     coef2 = coef * coef;
 
-    final double dE2323Dw1 = 0.0;
-    final double dE2323Dw2 = (((e0 * e0 * e0) * nfi2 * nfi3) * (e0 - 2.0 * (e0 * e0) * v * nfi3) / coef2) - ((e0 * e0 * e0 * nfi3) / coef);
-    final double dE2323Dw3 = (((e0 * e0 * e0) * nfi2 * nfi3) * (e0 - 2.0 * (e0 * e0) * v * nfi2) / coef2) - ((e0 * e0 * e0 * nfi2) / coef);
+    double dE2323Dw1 = 0.0;
+    double dE2323Dw2 = (((e0 * e0 * e0) * nfi2 * nfi3) * (e0 - 2.0 * (e0 * e0) * v * nfi3) / coef2) - ((e0 * e0 * e0 * nfi3) / coef);
+    double dE2323Dw3 = (((e0 * e0 * e0) * nfi2 * nfi3) * (e0 - 2.0 * (e0 * e0) * v * nfi2) / coef2) - ((e0 * e0 * e0 * nfi2) / coef);
 
     Tensor mnc = new Tensor(3);
     mnc.setElement(0, 0, 1.0);
