@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -748,11 +749,17 @@ public interface Assembler {
    */
   public abstract void setIterationEnd();
   
+  
+  
   public static class AssemblerFactory {
     
+    /**The factory method to create a object Assembler.
+     * @param m model of this analysis
+     * @param solverType integer value for Solver's type
+     * @return a new Assembler corresponding to the input parameters
+     */
     public static Assembler createInstance(Model m, int solverType) {
-      String modelType =  m.getClass().getSimpleName();
-      
+
       if (m instanceof XFemModel) {
         return new XFemAssembler();
       } else if (m instanceof NonLocalFemModel) {
@@ -804,8 +811,8 @@ public interface Assembler {
           return new FemAssemblerFlameMatrix();
         } else if (solverType == 200) {
           return new FemAssemblerSparse();
-        } else if (solverType == 10 || solverType == 11) {
-          return new FemAssemblerParColt();
+        } else if (solverType == 10 || solverType == 11 || solverType == 12 || solverType == 13) {
+          return new FemAssembler();
         } else {
           return new FemAssembler();
         }
@@ -816,5 +823,9 @@ public interface Assembler {
     
   }
   
+  
+  public void setSolverType(Solver.SolverType st);
+  
+  public Solver.SolverType getSolverType();
   
 }
