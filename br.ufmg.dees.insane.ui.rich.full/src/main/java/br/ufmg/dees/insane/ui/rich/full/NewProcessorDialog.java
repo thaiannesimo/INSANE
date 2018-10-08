@@ -459,10 +459,12 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 				solution.setSolverType(combinable.getSolverType(solverTypeLabel));
 				map.put("SOLVER_TYPE", solverTypeLabel);
 
-				String eqTypeLabel = equilibriumTypeComboBox.getSelectedItem() + "";
-				byte eqlType = (byte) combinable.getEquilibriumType(eqTypeLabel);
-				((Step) combinable.getSolutionMap().get(StaticEquilibriumPath.STEP)).setEquilibriumType(eqlType);
-				map.put("EQ_TYPE", eqTypeLabel);
+				if(combinable.getSolutionMap().containsKey(StaticEquilibriumPath.STEP)) {
+					String eqTypeLabel = equilibriumTypeComboBox.getSelectedItem() + "";
+					byte eqlType = (byte) combinable.getEquilibriumType(eqTypeLabel);
+					((Step) combinable.getSolutionMap().get(StaticEquilibriumPath.STEP)).setEquilibriumType(eqlType);
+					map.put("EQ_TYPE", eqTypeLabel);
+				}
 
 				femAssembler = combinable.initAssembler(femModel, solverTypeLabel);
 				femAssembler.setModel(femModel);
