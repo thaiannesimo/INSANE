@@ -67,8 +67,8 @@ public class FemSimulationManager extends SimulationManager {
    */
   public FemSimulationManager() {
     super();
-    initSetupers();
-    initDataManagers();
+    this.initSetupers();
+    this.initDataManagers();
   }
   
   protected void initSetupers() {
@@ -111,7 +111,7 @@ public class FemSimulationManager extends SimulationManager {
   protected void solveforBcsCombinationsSet(CombinationSet combSet) {
     String bcSetId = combSet.getBoundaryConditionSetId();
     String initialConditionId = combSet.getInitialConditionSetId();      
-    BoundaryConditionsSet bcSet = dataManager.getConditions().getBoundaryconditionSet(bcSetId);
+    BoundaryConditionsSet bcSet = dataManager.getConditions().getBoundaryConditionSet(bcSetId);
     String stateVarBcId = bcSet.getStateVarBcId();
     String dualVarBcId = bcSet.getDualVarBcId();
 
