@@ -9,7 +9,7 @@ import cern.colt.matrix.tdouble.algo.solver.DoubleBiCG;
 import cern.colt.matrix.tdouble.algo.solver.IterativeSolverDoubleNotConvergedException;
 import cern.colt.matrix.tdouble.impl.DenseDoubleMatrix1D;
 
-public class ColtBiConjugateGradient extends Solver {
+public class ColtSparseBiConjugateGradient extends Solver {
 
   @Override
   public IVector solveX() {
