@@ -6,7 +6,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
 import br.ufmg.dees.insane.conditions.Conditions;
-import br.ufmg.dees.insane.conditions.MultiphysicsBcSet;
+import br.ufmg.dees.insane.conditions.MultiphysicsSet;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.solution.Solution;
@@ -44,8 +44,6 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
 
   public ThermoMechanicalSimulationManager() {
     super();
-    initSetupers();
-    initDataManagers();    
   }
 
   public static String getClassName() {
@@ -60,10 +58,9 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
     if (thermalSolution.getSolverType() == mechanicalSolution.getSolverType()) {
       Model model = dataManager.getModel();    
       Assembler assembler = Setuper.initAssembler(model, thermalSolution);
-      assembler.setModel(model);
       thermalSolution.setAssembler(assembler);
       dataManager.setAssembler(assembler);
-      mechanicalSolution.setAssembler(assembler);
+      mechanicalSolution.setAssemblerWithoutInit(assembler);
     }
   }
 
@@ -90,9 +87,9 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
 
   protected void solveCombinations() {
 
-    MultiphysicsBcSet activeMultiphysicsBcSet;
+    MultiphysicsSet activeMultiphysicsBcSet;
 
-    Iterator<MultiphysicsBcSet> multiphysicsBcSetIterator = dataManager.getConditions()
+    Iterator<MultiphysicsSet> multiphysicsBcSetIterator = dataManager.getConditions()
         .getBoundaryConditionsSetsList(Conditions.multiphysicsBcs).iterator();        
 
     while (multiphysicsBcSetIterator.hasNext()) {
@@ -103,19 +100,22 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
       this.activePhysics = THERMAL;
 
       //Get the thermal boundary condition set from the multiphysics set
-      String thermalBcSetId = activeMultiphysicsBcSet.getThermalBcSetId();
+      String thermalSetId = activeMultiphysicsBcSet.getThermalSetId();   
 
       //Set the environment to thermal
       this.setUp(thermalSetuper);
 
       //Apply the thermal boundary conditions
-      this.applyBoundaryCondition(thermalSetuper, thermalBcSetId);
+      this.applyBoundaryCondition(thermalSetuper, thermalSetId);
+      
+      //Apply the thermal initial conditions
+      this.applyInitialCondition(thermalSetuper, thermalSetId);
 
       //Solve the thermal problem
-      this.solveBcSet(thermalBcSetId, thermalSolution);
+      this.solveBcSet(thermalSetId, thermalSolution);
 
       //Get the mechanical boundary condition set from the multiphysics set
-      String mechanicalBcSetId = activeMultiphysicsBcSet.getMechanicalBcSetId();
+      String mechanicalBcSetId = activeMultiphysicsBcSet.getMechanicalSetId();
 
       //Generate the temperature variation loads and get their label for further removal
       //String tempVarLoadCaseLabel = dataManager.generateTempVarLoads(mechanicalBcSetId);
@@ -142,10 +142,15 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
       //dataManager.removeTempVarLoadFromLoadComb(tempVarLoadCaseLabel, mechanicalBcSetId);
     }
   }
+  
+  private void applyInitialCondition(Setuper setuper, String thermalSetId) {
+    String initialConditionSetId = dataManager.getConditions().getCombinationSet(thermalSetId).getInitialConditionSetId();
+    setuper.applyInitialCondition(this, initialConditionSetId);
+  }
 
-  private void applyBoundaryCondition(Setuper setuper, String boundaryCondLabel) {
-    BoundaryConditionsSet activeBcSet = 
-        dataManager.getConditions().getBoundaryconditionSet(boundaryCondLabel);
+  private void applyBoundaryCondition(Setuper setuper, String thermalSetId) {
+    String boundaryConditionSetId = dataManager.getConditions().getCombinationSet(thermalSetId).getBoundaryConditionSetId();
+    BoundaryConditionsSet activeBcSet = dataManager.getConditions().getBoundaryConditionSet(boundaryConditionSetId);
     setuper.applyBoundaryConditions(
         this,
         activeBcSet.getStateVarBcId(),
@@ -158,7 +163,7 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
 
   private void solveBcSet(String boundaryConditionLabel, Solution solution) {    
     BoundaryConditionsSet boundaryCondSet = 
-        dataManager.getConditions().getBoundaryconditionSet(boundaryConditionLabel);
+        dataManager.getConditions().getBoundaryConditionSet(boundaryConditionLabel);
     LoadCombination lc = dataManager.getModel().getLoadCombination(boundaryCondSet.getDualVarBcId());
     solution.getAssembler().numberEquations();
     solution.setLoadCombination(lc);
