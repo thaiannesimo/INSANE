@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -47,6 +48,7 @@ public abstract class Solution extends Observable {
   private int LocalSolverType;
   private int GlobalLocalSolverType;
   private int GlobalLocalIterations;
+  private Solver.SolverType st;
 
   /**
    * Solves the discretized equation Ax" + Bx' + Cx = R - F.
@@ -232,6 +234,14 @@ public abstract class Solution extends Observable {
    */
   public void setGlobalLocalIterations(int globalLocalIterations) {
     GlobalLocalIterations = globalLocalIterations;
+  }
+  
+  public void setSolverType(Solver.SolverType st) {
+    this.st = st;
+  }
+  
+  public Solver.SolverType getSolverType2() {
+    return this.st;
   }
   
 }
