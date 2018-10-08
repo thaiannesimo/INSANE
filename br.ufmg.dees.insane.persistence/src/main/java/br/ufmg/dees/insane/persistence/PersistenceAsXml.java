@@ -1014,6 +1014,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         solution.setSolverType(Integer.parseInt(text));
+        solution.setSolverType(Solver.SolverType.getSolverTypeFromNumber(solution.getSolverType()));
       }
 
       // Information for Global-Local analysis
