@@ -321,4 +321,17 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
       }
     }
   }
+  
+  public static class FlameMatrixFactory implements MatrixFactory {
+
+    public FlameMatrixFactory() {
+      
+    }
+    
+    @Override
+    public IMatrix createMatrix(int nRow, int nCol) {
+      return new FlameMatrix(nRow, nCol);
+    }
+    
+  }
 }

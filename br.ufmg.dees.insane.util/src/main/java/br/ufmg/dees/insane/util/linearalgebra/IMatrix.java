@@ -2317,17 +2317,53 @@ public class IMatrix implements Serializable, Cloneable {
         cols[cont] = i + 1;
         cont++;
       }
-      
     }
-    
     int[] nullCols = new int[cont];
     
     for (int k = 0; k < cont; k++) {
       nullCols[k] = cols[k];
     }
-    
     return nullCols;
+  }
+  
+  public static class IMatrixFactory implements MatrixFactory {
+
+    public IMatrixFactory() {
+      
+    }
+    
+    @Override
+    public IMatrix createMatrix(int nRow, int nCol) {
+      return new IMatrix(nRow, nCol);
+    }
     
   }
+  
+  public enum MatrixType {
+    IMatrix, Sparse, Flame, Skyline, SparseColtMatrix
+  }
+
+  
+  public static class FactoryMaker {
+    
+    public static MatrixFactory makeFactory(MatrixType matrixType) {
+      switch (matrixType) {
+        case IMatrix:
+          return new IMatrix.IMatrixFactory();
+        case Sparse:
+        case Flame:
+          return new FlameMatrix.FlameMatrixFactory();
+        case Skyline:
+          return new SkylineMatrix.SkylineMatrixFactory();
+        case SparseColtMatrix:
+          return new SparseColtMatrix.SparseColtMatrixFactory();
+        default:
+          return new IMatrix.IMatrixFactory();
+      }
+     
+    } 
+  }
+  
+
   
 }

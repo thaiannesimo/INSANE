@@ -35,4 +35,17 @@ public class DenseColtMatrix extends IMatrix implements Serializable, Cloneable 
     return this.matrix.rows();
   }
   
+  public static class DenseColtMatrixFactory implements MatrixFactory {
+
+    public DenseColtMatrixFactory() {
+      
+    }
+    
+    @Override
+    public IMatrix createMatrix(int nRow, int nCol) {
+      return new DenseColtMatrix(nRow, nCol);
+    }
+    
+  }
+  
 }
