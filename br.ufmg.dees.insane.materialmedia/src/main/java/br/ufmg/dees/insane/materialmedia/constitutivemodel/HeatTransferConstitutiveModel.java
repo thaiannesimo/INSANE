@@ -31,11 +31,10 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.HeatTransfer;
 import br.ufmg.dees.insane.analysismodel.ThermoMechanicalAm;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.LinearThermoMechanicalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.PolynomialTempDepMaterial;
 import br.ufmg.dees.insane.materialmedia.material.PolynomialTempDepThermalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.ThermalIsotropicMaterial;
+import br.ufmg.dees.insane.materialmedia.material.ThermoMechanicalMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -75,9 +74,8 @@ public class HeatTransferConstitutiveModel extends ThermalConstitutiveModels {
    */
   public void check(Material mat) throws MaterialNotValid {
     if (!(mat instanceof ThermalIsotropicMaterial
-      || mat instanceof PolynomialTempDepMaterial
       || mat instanceof PolynomialTempDepThermalIsotropicMaterial
-      || mat instanceof LinearThermoMechanicalIsotropicMaterial)) {
+      || mat instanceof ThermoMechanicalMaterial)) {
       throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
     }
   }
