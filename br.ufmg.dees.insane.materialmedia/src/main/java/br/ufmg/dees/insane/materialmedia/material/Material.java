@@ -361,9 +361,9 @@ public abstract class Material implements Serializable, Documentable {
     if (LinearElasticIsotropic.class.getSimpleName().equals(mat)) {
       material = new LinearElasticIsotropic();
     }
-    if (LinearThermoMechanicalIsotropicMaterial.class.getSimpleName().equals(mat)) {
-      material = new LinearThermoMechanicalIsotropicMaterial();
-    }
+    if (ThermoMechanicalMaterial.class.getSimpleName().equals(mat)) {
+      material = new ThermoMechanicalMaterial();
+    } 
     if (PolarLinearElasticIsotropic.class.getSimpleName().equals(mat)) {
       material = new PolarLinearElasticIsotropic();
     }
@@ -561,9 +561,6 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (mat instanceof LinearElasticIsotropic) {
       return LinearElasticIsotropic.class.getSimpleName();
-    }
-    if (mat instanceof LinearThermoMechanicalIsotropicMaterial) {
-      return LinearThermoMechanicalIsotropicMaterial.class.getSimpleName();     
     }
     if (mat instanceof PolarLinearElasticIsotropic) {
       return PolarLinearElasticIsotropic.class.getSimpleName();
@@ -950,13 +947,5 @@ public abstract class Material implements Serializable, Documentable {
     double elasticity = this.getMaterialValues(Material.ELASTICITY);
     double poisson = this.getMaterialValues(Material.POISSON);
     return am.getBulkModulus(elasticity, poisson);
-  }
-  
-  /**
-   * Activate the desired physics on this material
-   * @param activePhysics The physics to be activated
-   */
-  public void setActivePhysics(boolean activePhysics) {
-    throw new UnsupportedOperationException("Operation not supported");
   }
 }

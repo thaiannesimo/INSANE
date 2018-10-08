@@ -72,7 +72,7 @@ import br.ufmg.dees.insane.analysismodel.ThermoMechanicalAm;
 import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
 import br.ufmg.dees.insane.conditions.CombinationSet;
 import br.ufmg.dees.insane.conditions.Conditions;
-import br.ufmg.dees.insane.conditions.MultiphysicsBcSet;
+import br.ufmg.dees.insane.conditions.MultiphysicsSet;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuouspointmodel.EulerPoint;
 import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlaneShellPoint;
@@ -175,6 +175,7 @@ import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialmedia.material.TempDependableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.ThermalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.ThermoForceMaterial;
+import br.ufmg.dees.insane.materialmedia.material.ThermoMechanicalMaterial;
 import br.ufmg.dees.insane.materialmedia.material.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.VolumetricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
@@ -791,7 +792,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   String label = xmlElement.getAttributeValue(new QName(null, "label")).trim();
                   String thermalBcSetId = xmlElement.getAttributeValue(new QName(null, "ThermalBcSetId")).trim();
                   String structuralBcSetId = xmlElement.getAttributeValue(new QName(null, "StructuralBcSetId")).trim();
-                  MultiphysicsBcSet multiBcSet = new MultiphysicsBcSet(
+                  MultiphysicsSet multiBcSet = new MultiphysicsSet(
                       label, thermalBcSetId, structuralBcSetId);
                   conditions.addMultiphysicsBcSet(multiBcSet);
                 } // end of Read each "<BoundaryConditionSet ...>"
@@ -4170,6 +4171,34 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
     }
     
+    //keys for thermo-mechanical materials:
+    
+    // Read "<ThermalMaterial ...>"
+    Material thermalMat = null;
+    OMElement thermalMatXmlElement = materialNode.getFirstChildWithName(new QName(ns, "ThermalMaterial"));
+    if (!(thermalMatXmlElement == null)) {
+      OMElement innerMatXmlElement = thermalMatXmlElement.getFirstChildWithName(new QName(ns, "Material"));
+      if (!(innerMatXmlElement == null)) {
+        //Read the property Material
+        thermalMat = getMaterialFromOMElement(innerMatXmlElement, ns);
+        ((ThermoMechanicalMaterial)mat).setThermalMaterial(thermalMat);
+      }
+    }
+    
+    // Read "<MechanicalMaterial ...>"
+    Material mecMat = null;
+    OMElement mechMatXmlElement = materialNode.getFirstChildWithName(new QName(ns, "MechanicalMaterial"));
+    if (!(mechMatXmlElement == null)) {
+      OMElement innerMatXmlElement = mechMatXmlElement.getFirstChildWithName(new QName(ns, "Material"));
+      if (!(innerMatXmlElement == null)) {
+        //Read the property Material
+        mecMat = getMaterialFromOMElement(innerMatXmlElement, ns);
+        ((ThermoMechanicalMaterial)mat).setMechanicalMaterial(mecMat);
+      }
+    }    
+    
+    //keys for temperature dependent materials:
+    
     // Read "<ReferenceMaterial ...>"
     Material innerMat = null;
     OMElement refMatXmlElement = materialNode.getFirstChildWithName(new QName(ns, "ReferenceMaterial"));
@@ -4204,8 +4233,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         } //end of xml node TempDepProperty
       } // end of each TempDepPropList element
     } // end of TempDepPropList
+    
     return mat;
   }
+  
+  
   
   
   private String getMaterialKey(Material mat, String key) {
