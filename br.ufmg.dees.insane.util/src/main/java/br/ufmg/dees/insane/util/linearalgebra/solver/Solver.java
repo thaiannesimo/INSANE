@@ -105,13 +105,13 @@ public abstract class Solver {
       case SkylineLdlt:
         return new SkylineLdlt();
       case ColtBiConjugateGradient:
-        return new ColtBiConjugateGradient();
+        return new ColtSparseBiConjugateGradient();
       case ColtLuDecomposition:
-        return new ColtLuDecomposition();
+        return new ColtSparseLuDecomposition();
       case ColtCholeskyDecomposition:
-        return new ColtCholeskyDecomposition();
+        return new ColtSparseCholeskyDecomposition();
       case ColtQrDecomposition:
-        return new ColtQrDecomposition();
+        return new ColtSparseQrDecomposition();
       case Flame:
         return new Flame();
       case SuitSparse:
