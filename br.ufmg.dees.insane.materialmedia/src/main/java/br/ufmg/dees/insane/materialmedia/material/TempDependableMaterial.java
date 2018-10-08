@@ -144,10 +144,4 @@ public abstract class TempDependableMaterial extends Material implements Tempera
   public void setMaterialValues(HashMap<String, Double> materialValues) {
     material.setMaterialValues(materialValues);
   } 
-  
-  public void setActivePhysics(boolean activePhysics) {
-    material.setActivePhysics(activePhysics);
-  } 
-  
-  
 }
