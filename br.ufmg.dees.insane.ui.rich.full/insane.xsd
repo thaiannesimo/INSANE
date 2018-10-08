@@ -663,8 +663,26 @@
   <xs:element name="Conductivity" type="xs:double" />
   <xs:element name="SpecificHeat" type="xs:double" />
   <xs:element name="Emissivity" type="xs:double" />
-  <xs:element name="ThermalMaterial" type="xs:string" />
-  <xs:element name="MechanicalMaterial" type="xs:string" />
+  
+  <!-- ThermalMaterial begin -->  
+  <xs:element name="ThermalMaterial">
+    <xs:complexType>
+      <xs:all>
+        <xs:element ref="Material" />
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+  <!-- ThermalMaterial end -->  
+
+  <!-- MechanicalMaterial begin -->  
+  <xs:element name="MechanicalMaterial">
+    <xs:complexType>
+      <xs:all>
+        <xs:element ref="Material" />
+      </xs:all>
+    </xs:complexType>
+  </xs:element>
+  <!-- MechanicalMaterial end -->    
 
   <xs:element name="ShearProperties">
     <xs:complexType>
