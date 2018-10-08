@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.util.linearalgebra.solver;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix.MatrixType;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
@@ -67,6 +68,10 @@ public abstract class Solver {
     return sT.index;
   }
   
+  public static SolverType getSolverType(int index) {
+    return Solver.SolverType.getSolverTypeFromNumber(index);
+  }
+  
   public static String getSolverTypeLabel(int index) {
     SolverType sT = SolverType.getSolverTypeFromNumber(index);
     return sT.label;
@@ -75,7 +80,7 @@ public abstract class Solver {
   /**
    * The factory method to create a object Solver.
    * @param type integer value for Solver's type
-   * @return a new instance 
+   * @return a new Solver corresponding to the input parameters
    */
   public static Solver createInstance(int type) {
     SolverType sT = Solver.SolverType.getSolverTypeFromNumber(type);
@@ -119,41 +124,49 @@ public abstract class Solver {
   }
   
   
-  private enum SolverType {
-    BabuskaPccgDiag(1,"Babuska Preconditioned Conjugate Gradient"),
-    BabuskaCrout(2, "Babuska with Crout"),
-    BabuskaCholesky(3, "Babuska with Cholesky"),
-    BabuskaPccgIncompleteCholesky(4, "Babuska Preconditioned Conjugate Gradient with Cholesky"),
-    Cholesky(5, "Cholesky"),
-    Crout(6, "Crout"),
-    PreConditionedConjugateGradient(7, "Preconditioned Conjugate Gradient"),
-    PreConditionedConjugateGradientIncompleteCholesky(8,"Preconditioned Conjugate Gradient with Incomplete Cholesky"),
-    SkylineLdlt(9, "LDL^T Decomposition with Skyline"),
-    ColtBiConjugateGradient(10, "Biconjugate Gradient"),
-    ColtLuDecomposition(11, "Parallel LU Decomposition"),
-    ColtCholeskyDecomposition(12, "Parallel Cholesky Decomposition"),
-    ColtQrDecomposition(13, "Parallel QR Decomposition"),
-    Flame(100, "Flame"),
-    SuitSparse(200, "SuitSparse"),
-    BabuskaSuitSparse(201, "Babuska SuitSparse")
+  /**
+   * Enumeration for the different types of Solvers, containing its number and label.
+   */
+  public enum SolverType {
+    BabuskaPccgDiag(1,"Babuska Preconditioned Conjugate Gradient", MatrixType.IMatrix),
+    BabuskaCrout(2, "Babuska with Crout", MatrixType.IMatrix),
+    BabuskaCholesky(3, "Babuska with Cholesky", MatrixType.IMatrix),
+    BabuskaPccgIncompleteCholesky(4, "Babuska Preconditioned Conjugate Gradient with Cholesky", MatrixType.IMatrix),
+    Cholesky(5, "Cholesky", MatrixType.IMatrix),
+    Crout(6, "Crout", MatrixType.IMatrix),
+    PreConditionedConjugateGradient(7, "Preconditioned Conjugate Gradient", MatrixType.IMatrix),
+    PreConditionedConjugateGradientIncompleteCholesky(8,"Preconditioned Conjugate Gradient with Incomplete Cholesky", MatrixType.IMatrix),
+    SkylineLdlt(9, "LDL^T Decomposition with Skyline", MatrixType.Skyline),
+    ColtBiConjugateGradient(10, "Biconjugate Gradient", MatrixType.SparseColtMatrix),
+    ColtLuDecomposition(11, "Parallel LU Decomposition", MatrixType.SparseColtMatrix),
+    ColtCholeskyDecomposition(12, "Parallel Cholesky Decomposition", MatrixType.SparseColtMatrix),
+    ColtQrDecomposition(13, "Parallel QR Decomposition", MatrixType.SparseColtMatrix),
+    Flame(100, "Flame", MatrixType.Flame),
+    SuitSparse(200, "SuitSparse", MatrixType.Sparse),
+    BabuskaSuitSparse(201, "Babuska SuitSparse", MatrixType.Sparse)
     ;
     
     private final int index;
     private final String label;
+    private final MatrixType matrixType;
     
     
-    private SolverType(int num, String name) {
+    private SolverType(int num, String name, MatrixType matrixType) {
       this.index = num;
       this.label = name;
+      this.matrixType = matrixType;
+    }
+    
+    public MatrixType getMatrixType(){
+      return this.matrixType;
     }
     
     
-    /**
-     * @param index
+    /**Method that returns a SolverType object represented by a integer value.
+     * @param index integer value that represents a unique SolverType
      * @return
      */
     public static SolverType getSolverTypeFromNumber(int index) {
-      
       for (int i = 0; i < SolverType.values().length; i++) {
         if (SolverType.values()[i].index == index) {
           return SolverType.values()[i];
@@ -163,6 +176,10 @@ public abstract class Solver {
       return null;
     }
       
+    /**Method that returns a SolverType object represented by a String.
+     * @param label string that represents a SolverType name
+     * @return
+     */
     public static SolverType getSolverTypeFromId(String label) {
       for (int i = 0; i < SolverType.values().length; i++) {
         if (SolverType.values()[i].label.equals(label)) {
