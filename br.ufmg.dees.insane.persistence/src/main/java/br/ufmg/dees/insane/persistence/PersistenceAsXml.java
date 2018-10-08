@@ -352,6 +352,7 @@ import br.ufmg.dees.insane.util.geometry.IVolume;
 import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -1028,6 +1029,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         solution.setLocalSolverType(Integer.parseInt(text));
+        solution.setSolverType(Solver.getSolverType(solution.getSolverType()));
       }
 
       // Read "<GlobalLocalSolverType ...>"
