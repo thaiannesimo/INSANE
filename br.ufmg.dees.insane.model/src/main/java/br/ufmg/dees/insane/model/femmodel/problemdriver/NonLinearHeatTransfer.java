@@ -32,8 +32,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.HeatTransfer;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.PolynomialTempDepMaterial;
-import br.ufmg.dees.insane.materialmedia.material.PolynomialTempDepThermalIsotropicMaterial;
+import br.ufmg.dees.insane.materialmedia.material.TemperatureDependable;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -73,8 +72,7 @@ public class NonLinearHeatTransfer extends HeatTransferPd {
       IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector stateVariables = new IVector(e.getStateVariables());
       double tempAtGaussPoint = shapeFunction.dot(stateVariables);
-      ((PolynomialTempDepThermalIsotropicMaterial)(degeneration.getMaterial())).setTemperature(tempAtGaussPoint);      
-      //degeneration.getRepresentation().getConstitutiveVariables().put("TEMPERATURE", tempAtGaussPoint);
+      ((TemperatureDependable)(degeneration.getMaterial())).setTemperature(tempAtGaussPoint);      
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix transformationMatrix;
       transformationMatrix = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -123,8 +121,7 @@ public class NonLinearHeatTransfer extends HeatTransferPd {
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector stateVariables = new IVector(e.getStateVariables());
       double tempAtGaussPoint = shapeFunction.dot(stateVariables);      
-      ((PolynomialTempDepThermalIsotropicMaterial)(degeneration.getMaterial())).setTemperature(tempAtGaussPoint);
-      //degeneration.getRepresentation().getConstitutiveVariables().put("TEMPERATURE", tempAtGaussPoint);      
+      ((TemperatureDependable)(degeneration.getMaterial())).setTemperature(tempAtGaussPoint); 
       IMatrix matrixT;
       if (analysisModel instanceof ContactPointPlane) {
         double angle = ((Bar) e).getOrientation();
@@ -132,7 +129,6 @@ public class NonLinearHeatTransfer extends HeatTransferPd {
       } else {
         matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       }
-
       IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.mul(matrixT);
@@ -165,8 +161,7 @@ public class NonLinearHeatTransfer extends HeatTransferPd {
       IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector stateVariables = new IVector(e.getStateVariables());
       double tempAtGaussPoint = shapeFunction.dot(stateVariables);
-      ((PolynomialTempDepMaterial)(degeneration.getMaterial())).setTemperature(tempAtGaussPoint);
-      //degeneration.getRepresentation().getConstitutiveVariables().put("TEMPERATURE", tempAtGaussPoint);
+      ((TemperatureDependable)(degeneration.getMaterial())).setTemperature(tempAtGaussPoint);
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix transformationMatrix;
       transformationMatrix = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -205,7 +200,7 @@ public class NonLinearHeatTransfer extends HeatTransferPd {
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector stateVariables = new IVector(e.getStateVariables());
       double tempAtGaussPoint = shapeFunction.dot(stateVariables);
-      ((PolynomialTempDepThermalIsotropicMaterial)(degeneration.getMaterial())).setTemperature(tempAtGaussPoint);
+      ((TemperatureDependable)(degeneration.getMaterial())).setTemperature(tempAtGaussPoint);
       IMatrix matrixT;
       if (analysisModel instanceof ContactPointPlane) {
         double angle = ((Bar) e).getOrientation();

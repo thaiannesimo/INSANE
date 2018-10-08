@@ -8,7 +8,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.PolynomialTempDepMaterial;
+import br.ufmg.dees.insane.materialmedia.material.TemperatureDependable;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -61,16 +61,6 @@ public class TempDepParametric extends Parametric {
       IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix matrixT;
-      if (analysisModel instanceof ContactPointPlane) {
-        double angle = ((Bar) e).getOrientation();
-        matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
-      } else {
-        matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      }
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-      matrixB = degeneration.internalVariableOperatorModifier(matrixB);
-      matrixB.mul(matrixT);
       ArrayList<ElementNode> incidence = e.getIncidence();      
       IVector nodalTemperatures = new IVector(incidence.size());
       for (int i = 0; i < incidence.size(); i++) {
@@ -79,8 +69,17 @@ public class TempDepParametric extends Parametric {
         nodalTemperatures.setElement(i, temperature);
       }
       double tempAtGaussPoint = shapeFunction.dot(nodalTemperatures);
-      ((PolynomialTempDepMaterial)(degeneration.getMaterial())).setTemperature(tempAtGaussPoint);
-      //degeneration.getRepresentation().getConstitutiveVariables().put("TEMPERATURE", tempAtGaussPoint);
+      ((TemperatureDependable)(degeneration.getMaterial())).setTemperature(tempAtGaussPoint);
+      IMatrix matrixT;
+      if (analysisModel instanceof ContactPointPlane) {
+        double angle = ((Bar) e).getOrientation();
+        matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
+      } else {
+        matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      }  
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+      matrixB.mul(matrixT);
       IMatrix matrixC = degeneration.mountC();
       IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
       k1.mulTransposeLeft(matrixB, matrixC);
