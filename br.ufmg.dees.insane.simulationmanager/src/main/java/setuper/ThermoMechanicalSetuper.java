@@ -4,22 +4,15 @@ import java.util.Iterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.ThermoMechanicalAm;
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearThermoMechanicalConstModel;
-import br.ufmg.dees.insane.materialmedia.material.LinearThermoMechanicalIsotropicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.ThermoMechanicalMaterial;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.simulationmanager.CompatibilitySimulationManager;
-import br.ufmg.dees.insane.simulationmanager.FemSimulationManager;
 import br.ufmg.dees.insane.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.simulationmanager.ThermoMechanicalSimulationManager;
-import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 public class ThermoMechanicalSetuper extends FemSetuper {
@@ -83,7 +76,9 @@ public class ThermoMechanicalSetuper extends FemSetuper {
     Iterator<Material> materialListIerator = model.getMaterialsList().iterator();
     while (materialListIerator.hasNext()) {
       aux = materialListIerator.next();
-      aux.setActivePhysics(LinearThermoMechanicalIsotropicMaterial.MECHANICAL);
+      if (aux instanceof ThermoMechanicalMaterial) {
+        ((ThermoMechanicalMaterial)aux).setActivePhysics(ThermoMechanicalMaterial.MECHANICAL);
+      }     
     }
   }
 
