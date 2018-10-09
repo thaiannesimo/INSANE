@@ -24,7 +24,7 @@ public class ColtSparseQrDecomposition extends Solver {
   @Override
   public IVector solveX() {
     SparseDoubleAlgebra sda = new SparseDoubleAlgebra();
-    DoubleMatrix2D a = ((SparseColtMatrix) this.a).getMatrixColt().getRowCompressed(true);
+    DoubleMatrix2D a = ((SparseColtMatrix) this.a).getMatrixColt().getRowCompressed(false);
     DoubleMatrix1D aux = new DenseDoubleMatrix1D(this.b.getVector());
     if (this.qr == null) {
       this.qr = sda.qr(a, 0);

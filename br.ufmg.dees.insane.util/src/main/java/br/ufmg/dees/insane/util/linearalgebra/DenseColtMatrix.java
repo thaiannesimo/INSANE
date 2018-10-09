@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.util.linearalgebra;
 import java.io.Serializable;
 
 import cern.colt.matrix.tdouble.impl.DenseDoubleMatrix2D;
+import cern.colt.matrix.tdouble.impl.SparseDoubleMatrix2D;
 
 public class DenseColtMatrix extends IMatrix implements Serializable, Cloneable {
   
@@ -15,6 +16,9 @@ public class DenseColtMatrix extends IMatrix implements Serializable, Cloneable 
     this.matrix = new DenseDoubleMatrix2D(nRow, nCol);
   }
   
+  public DenseDoubleMatrix2D getMatrixColt() {
+    return this.matrix;
+  }
   @Override
   public void setElement(int row, int column, double value) {
     this.matrix.setQuick(row, column, value);

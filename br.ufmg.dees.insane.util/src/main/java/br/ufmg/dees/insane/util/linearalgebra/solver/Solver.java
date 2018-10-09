@@ -104,14 +104,22 @@ public abstract class Solver {
         return new PreConditionedConjugateGradientIncompleteCholesky();
       case SkylineLdlt:
         return new SkylineLdlt();
-      case ColtBiConjugateGradient:
+      case SparseColtBiConjugateGradient:
         return new ColtSparseBiConjugateGradient();
-      case ColtLuDecomposition:
+      case SparseColtLuDecomposition:
         return new ColtSparseLuDecomposition();
-      case ColtCholeskyDecomposition:
+      case SparseColtCholeskyDecomposition:
         return new ColtSparseCholeskyDecomposition();
-      case ColtQrDecomposition:
+      case SparseColtQrDecomposition:
         return new ColtSparseQrDecomposition();
+      case DenseColtBiConjugateGradient:
+        return new ColtDenseBiConjugateGradient();
+      case DenseColtLuDecomposition:
+        return new ColtDenseLuDecomposition();
+      case DenseColtCholeskyDecomposition:
+        return new ColtDenseCholeskyDecomposition();
+      case DenseColtQrDecomposition:
+        return new ColtDenseQrDecomposition();
       case Flame:
         return new Flame();
       case SuitSparse:
@@ -137,10 +145,14 @@ public abstract class Solver {
     PreConditionedConjugateGradient(7, "Preconditioned Conjugate Gradient", MatrixType.IMatrix),
     PreConditionedConjugateGradientIncompleteCholesky(8,"Preconditioned Conjugate Gradient with Incomplete Cholesky", MatrixType.IMatrix),
     SkylineLdlt(9, "LDL^T Decomposition with Skyline", MatrixType.Skyline),
-    ColtBiConjugateGradient(10, "Biconjugate Gradient", MatrixType.SparseColtMatrix),
-    ColtLuDecomposition(11, "Parallel LU Decomposition", MatrixType.SparseColtMatrix),
-    ColtCholeskyDecomposition(12, "Parallel Cholesky Decomposition", MatrixType.SparseColtMatrix),
-    ColtQrDecomposition(13, "Parallel QR Decomposition", MatrixType.SparseColtMatrix),
+    SparseColtBiConjugateGradient(10, "Sparse Biconjugate Gradient", MatrixType.SparseColtMatrix),
+    SparseColtLuDecomposition(11, "Sparse LU Decomposition", MatrixType.SparseColtMatrix),
+    SparseColtCholeskyDecomposition(12, "Sparse Cholesky Decomposition", MatrixType.SparseColtMatrix),
+    SparseColtQrDecomposition(13, "Sparse QR Decomposition", MatrixType.SparseColtMatrix),
+    DenseColtBiConjugateGradient(14, "Dense Biconjugate Gradient", MatrixType.DenseColtMatrix),
+    DenseColtLuDecomposition(15, "Dense LU Decomposition", MatrixType.DenseColtMatrix),
+    DenseColtCholeskyDecomposition(16, "Dense Cholesky Decomposition", MatrixType.DenseColtMatrix),
+    DenseColtQrDecomposition(17, "Dense QR Decomposition", MatrixType.DenseColtMatrix),
     Flame(100, "Flame", MatrixType.Flame),
     SuitSparse(200, "SuitSparse", MatrixType.Sparse),
     BabuskaSuitSparse(201, "Babuska SuitSparse", MatrixType.Sparse)
