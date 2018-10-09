@@ -135,19 +135,24 @@ public class PolynomialTempDepMaterial extends TempDependableMaterial {
   }
   
   /**
-   * Returns the maximum degree of the polynomial used to describe the thermal conductivity.
+   * Returns the maximum degree of the polynomial used to describe the temperature dependence
    */
   public int getMaxPolinomialDegree() {
-    int maxPolyDegree = 1;
+    int maxPolyDegree = 0;
     Iterator<String> keysIterator = materialValuesPolyCoef.keySet().iterator();
     while (keysIterator.hasNext()) {
       String key = keysIterator.next();
-      int degree = materialValuesPolyCoef.get(key).length;
+      int degree = materialValuesPolyCoef.get(key).length - 1;
       if (degree > maxPolyDegree) {
         maxPolyDegree = degree;
       } 
     }        
     return maxPolyDegree;
+  }
+
+  @Override
+  public int getTemperatureDependenceIntegrationOrder() {
+    return this.getMaxPolinomialDegree();
   }
 
 }

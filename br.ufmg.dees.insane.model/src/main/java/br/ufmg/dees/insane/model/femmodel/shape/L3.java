@@ -138,5 +138,10 @@ public class L3 extends NcsUnidimensional implements Serializable {
     weigths.add(1.0 / 6.0 * l);
     return weigths;
   }
+  
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 2;
+  }
 
 }

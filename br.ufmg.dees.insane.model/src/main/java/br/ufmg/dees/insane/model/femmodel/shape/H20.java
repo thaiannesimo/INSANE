@@ -547,5 +547,10 @@ public class H20 extends NcsHexahedral implements Serializable {
     nodes.add(incidence.get(8));
     return nodes;
   }
+  
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 2;
+  }
 
 }

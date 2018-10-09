@@ -251,5 +251,10 @@ public class Q16 extends NcsQuadrilateral implements Serializable {
   public int getNumberOfNaturalCoords() {
     return 2;
   }
+  
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 3;
+  }
 
 }

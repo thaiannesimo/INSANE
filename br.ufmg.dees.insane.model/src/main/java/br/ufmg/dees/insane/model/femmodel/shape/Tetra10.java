@@ -411,5 +411,10 @@ public class Tetra10 extends NcsTetrahedral implements Serializable {
     nodes.add(incidence.get(7));
     return nodes;
   }
+  
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 2;
+  }
 
 }

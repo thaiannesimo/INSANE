@@ -63,5 +63,12 @@ public abstract class NaturalCoordsShape extends Shape {
    * @return The vector with the weights per column.
    */
   public abstract IVector getIntegrationPointsWeights(int integrationOrder);
+  
+  
+  /**
+   * Returns the maximum degree of the interpolating polynomials.
+   * @return The maximum degree of the interpolating polynomials.
+   */
+  public abstract int getMaxPolynomialOrder();
 
 }

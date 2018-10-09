@@ -186,5 +186,10 @@ public class Q9 extends NcsQuadrilateral implements Serializable {
   public int getNumberOfNodes() {
     return 9;
   }
+  
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 2;
+  }
 
 }

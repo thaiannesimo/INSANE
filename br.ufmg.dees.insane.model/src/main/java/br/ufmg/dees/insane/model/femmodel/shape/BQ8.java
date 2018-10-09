@@ -612,5 +612,10 @@ public class BQ8 extends NcsQuadrilateral implements SubElementable, Serializabl
     // TODO Auto-generated method stub
     return null;
   }
+  
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 2;
+  }
 
 }

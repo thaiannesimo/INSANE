@@ -157,5 +157,10 @@ public class HermiteL2 extends NcsUnidimensional implements Serializable {
   public int getNumberOfNodes() {
     return 2;
   }
+  
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 3;
+  }
 
 }

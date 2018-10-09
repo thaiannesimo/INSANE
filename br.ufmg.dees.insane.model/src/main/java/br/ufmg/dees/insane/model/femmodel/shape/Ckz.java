@@ -280,5 +280,10 @@ public class Ckz extends NcsTriangular implements Serializable {
   public int getNumberOfNodes() {
     return 3;
   }
+  
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 2;
+  }
 
 }

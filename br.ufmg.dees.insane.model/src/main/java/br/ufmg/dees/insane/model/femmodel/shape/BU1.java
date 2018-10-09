@@ -223,4 +223,9 @@ public class BU1 extends NaturalCoordsShape implements SubElementable, Serializa
     return null;
   }
 
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 0;
+  }
+  
 }

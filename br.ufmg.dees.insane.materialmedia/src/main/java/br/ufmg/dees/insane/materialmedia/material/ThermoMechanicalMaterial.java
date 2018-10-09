@@ -186,5 +186,18 @@ public class ThermoMechanicalMaterial extends MultiphysicsMaterial implements Te
     }
     return 0.0;
   }
+  
+  public int getTemperatureDependenceIntegrationOrder() {
+    if (activePhysics == THERMAL) {
+      if (thermalMaterial instanceof TemperatureDependable) {
+        return ((TemperatureDependable)thermalMaterial).getTemperatureDependenceIntegrationOrder();
+      }      
+    } else {
+      if (mechanicalMaterial instanceof TemperatureDependable) {
+        return ((TemperatureDependable)mechanicalMaterial).getTemperatureDependenceIntegrationOrder();
+      }
+    }
+    return 0;
+  }
 }
 

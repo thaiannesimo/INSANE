@@ -135,5 +135,10 @@ public class T3 extends NcsTriangular implements Serializable {
   public int getNumberOfNodes() {
     return 3;
   }
+  
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 1;
+  }
 
 }

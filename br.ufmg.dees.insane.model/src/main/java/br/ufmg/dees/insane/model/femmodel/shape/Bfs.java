@@ -349,5 +349,10 @@ public class Bfs extends NcsQuadrilateral implements Serializable {
   public int getNumberOfNodes() {
     return 4;
   }
+  
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 3;
+  }
 
 }

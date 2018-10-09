@@ -49,8 +49,12 @@ public interface TemperatureDependable {
   /**
    * Get the temperature at which the physical properties should be evaluated. 
    */
-  double getTemperature(); 
+  double getTemperature();
   
+  /**
+   * Get the maximum integration order of the functions that describes 
+   */
+  int getTemperatureDependenceIntegrationOrder();
 
   
 

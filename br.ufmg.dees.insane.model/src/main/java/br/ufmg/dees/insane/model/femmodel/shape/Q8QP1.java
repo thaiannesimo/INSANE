@@ -179,5 +179,10 @@ public class Q8QP1 extends NcsQuadrilateral implements Serializable {
   public int getNumberOfNodes() {
     return 8;
   }
+  
+  @Override
+  public int getMaxPolynomialOrder() {
+    return 2;
+  }
 
 }
