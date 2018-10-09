@@ -2340,7 +2340,7 @@ public class IMatrix implements Serializable, Cloneable {
   }
   
   public enum MatrixType {
-    IMatrix, Sparse, Flame, Skyline, SparseColtMatrix
+    IMatrix, Sparse, Flame, Skyline, SparseColtMatrix, DenseColtMatrix
   }
 
   
@@ -2357,6 +2357,8 @@ public class IMatrix implements Serializable, Cloneable {
           return new SkylineMatrix.SkylineMatrixFactory();
         case SparseColtMatrix:
           return new SparseColtMatrix.SparseColtMatrixFactory();
+        case DenseColtMatrix:
+          return new DenseColtMatrix.DenseColtMatrixFactory();
         default:
           return new IMatrix.IMatrixFactory();
       }
