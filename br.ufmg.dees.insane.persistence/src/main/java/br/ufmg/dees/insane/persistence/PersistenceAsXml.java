@@ -12200,9 +12200,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         
                         //BEGIN_CHANGE
                         // Creating elements "DiscontinuitySurface"
-                        OMElement elmSectionDiscontSurface = fac.createOMElement(dg.DISCONTINUITY_SURFACE, "http://www.dees.ufmg.br", null);
+                        OMElement elmSectionDiscontSurface = fac.createOMElement(Degeneration.DISCONTINUITY_SURFACE, "http://www.dees.ufmg.br", null);
                         fmt.applyPattern("0.000E00");
-                        IVector discontSurface = dg.getDiscontinuitySurface(dg.DISCONTINUITY_SURFACE);
+                        IVector discontSurface = dg.getDiscontinuitySurface(Degeneration.DISCONTINUITY_SURFACE);
                           for (int i = 0; i < discontSurface.getSize(); i++) {
                             elmSectionDiscontSurface.addChild(fac.createOMText(String.valueOf(fmt.format(discontSurface.getElement(i)))));
                             if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
