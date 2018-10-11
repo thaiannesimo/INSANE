@@ -33,7 +33,6 @@ import java.util.LinkedList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
 import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
@@ -1041,7 +1040,6 @@ public abstract class Combinable implements Serializable {
    * Returns a String array list with the equilibrium types possibilities.
    * @return m the string array list
    */
-  @SuppressWarnings("unchecked")
   public ArrayList<String> getValidEquilibriumTypes() {
     return EquilibriumPath.getValidEquilibriumTypesFromInsane();
   }
@@ -1050,7 +1048,6 @@ public abstract class Combinable implements Serializable {
    * Returns a String array list with the specified equilibrium type.
    * @return m the string array list
    */
-  @SuppressWarnings("unchecked")
   public int getEquilibriumType(String label) {
     return EquilibriumPath.getEquilibriumType(label);
   }
@@ -1059,7 +1056,6 @@ public abstract class Combinable implements Serializable {
    * Returns a String array list with the solver types possibilities.
    * @return m the string array list
    */
-  @SuppressWarnings("unchecked")
   public ArrayList<String> getValidSolverTypes() {
     return LinearEquationSystems.getValidSolverTypesFromInsane();
   }
@@ -1068,7 +1064,6 @@ public abstract class Combinable implements Serializable {
    * Returns a String array list with the solver types possibilities.
    * @return m the string array list
    */
-  @SuppressWarnings("unchecked")
   public int getSolverType(String label) {
     return LinearEquationSystems.getSolverType(label);
   }
@@ -1077,7 +1072,6 @@ public abstract class Combinable implements Serializable {
    * Returns a String array list with the solver types possibilities.
    * @return m the string array list
    */
-  @SuppressWarnings("unchecked")
   public String getSolverType(int index) {
     return LinearEquationSystems.getSolverTypeLabel(index);
   }
@@ -1087,7 +1081,6 @@ public abstract class Combinable implements Serializable {
    * Returns a String array list with the solver types possibilities.
    * @return m the string array list
    */
-  @SuppressWarnings("unchecked")
   public FemAssembler initAssembler(FemModel femModel, String solverType) {
 	 FemAssembler femAssembler;
       if (femModel instanceof XFemModel) {
