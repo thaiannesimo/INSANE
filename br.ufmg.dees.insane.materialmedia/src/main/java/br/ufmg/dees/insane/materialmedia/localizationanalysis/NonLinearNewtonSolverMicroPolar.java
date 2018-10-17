@@ -69,7 +69,7 @@ public class NonLinearNewtonSolverMicroPolar {
       
       sol = sol - prodInvHeissByGrad;      
       
-      if(grad < 1e-6) {
+      if(Math.abs(grad) < 1e-6) {
         //System.out.println("Mínimo da função: "+sol);
         return sol;
       }
