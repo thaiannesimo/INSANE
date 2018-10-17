@@ -26,55 +26,55 @@ public class NonLinearNewtonSolverMicroPolar {
     this.g = array[6];
   }
   
-  public IVector getGradient(double cos, double sen) {
-    IVector grad = new IVector(2);
-    grad.setElement(0, 6*a*Math.pow(cos, 5) + 5*b*Math.pow(cos, 4)*sen + 4*c*Math.pow(cos, 3)*Math.pow(sen, 2) + 3*d*Math.pow(cos, 2)*Math.pow(sen, 3) + 2*e*cos*Math.pow(sen, 4) + f*Math.pow(sen, 5));
-    grad.setElement(1, b*Math.pow(cos, 5) + 2*c*Math.pow(cos, 4)*sen + 3*d*Math.pow(cos, 3)*Math.pow(sen, 2) + 4*e*Math.pow(cos, 2)*Math.pow(sen, 3) + 5*f*cos*Math.pow(sen,4) + 6*g*Math.pow(sen, 5));
+  public double getGradient(double cos, double sen) {
+    double grad = b * Math.pow(cos, 6.0) - f * Math.pow(sen, 6.0) - 5.0 * b * Math.pow(cos, 4.0) * Math.pow(sen, 2.0) 
+        - 4.0 * c * Math.pow(cos, 3.0) * Math.pow(sen, 3.0) - 3.0 * d * Math.pow(cos, 2.0) * Math.pow(sen, 4.0) 
+        + 3.0 * d * Math.pow(cos, 4.0) * Math.pow(sen, 2.0) + 4.0 * e * Math.pow(cos, 3.0) * Math.pow(sen, 3.0) 
+        + 5.0 * f * Math.pow(cos, 2.0) * Math.pow(sen, 4.0) - 6.0 * a * Math.pow(cos, 5.0) * sen 
+        + 2.0 * c * Math.pow(cos, 5.0) * sen - 2.0 * e * cos * Math.pow(sen, 5.0) + 6.0 * g * cos * Math.pow(sen, 5.0);
     return grad;
   }
   
-  public IMatrix getHeissian(double cos, double sen) {
-    IMatrix heiss = new IMatrix(2,2);
-    heiss.setElement(0, 0, 30*a*Math.pow(cos, 4) + 20*b*Math.pow(cos, 3)*sen + 12*c*Math.pow(cos, 2)*Math.pow(sen, 2) + 6*d*cos*Math.pow(sen, 3) + 2*e*Math.pow(sen, 4));
-    heiss.setElement(0, 1, 5*b*Math.pow(cos, 4) + 8*c*Math.pow(cos, 3)*sen + 9*d*Math.pow(cos, 2)*Math.pow(sen, 2) + 8*e*cos*Math.pow(sen, 3) + 5*f*Math.pow(sen, 4));
-    heiss.setElement(1, 0, 5*b*Math.pow(cos, 4) + 8*c*Math.pow(cos, 3)*sen + 9*d*Math.pow(cos, 2)*Math.pow(sen, 2) + 8*e*cos*Math.pow(sen, 3) + 5*f*Math.pow(sen, 4));
-    heiss.setElement(1, 1, 2*c*Math.pow(cos, 4) + 6*d*Math.pow(cos, 3)*sen + 12*e*Math.pow(cos, 2)*Math.pow(sen, 2) + 20*f*cos*Math.pow(sen, 3) + 30*g*Math.pow(sen, 4));
+  public double getHeissian(double cos, double sen) {
+    double heiss = 2.0 * e * Math.pow(sen, 6.0) - 6.0 * g * Math.pow(sen, 6.0) - 6.0 * a * Math.pow(cos, 6.0) 
+        + 2.0 * c * Math.pow(cos, 6.0) + 30.0 * a * Math.pow(cos, 4.0) * Math.pow(sen, 2.0) + 20.0 * b * Math.pow(cos, 3.0) * Math.pow(sen, 3.0)
+        + 12.0 * c * Math.pow(cos, 2.0) * Math.pow(sen, 4.0) - 22.0 * c * Math.pow(cos, 4.0) * Math.pow(sen, 2.0)
+        - 24.0 * d * Math.pow(cos, 3.0) * Math.pow(sen, 3.0) - 22.0 * e * Math.pow(cos, 2.0) * Math.pow(sen, 4.0)
+        + 12.0 * e * Math.pow(cos, 4.0) * Math.pow(sen, 2.0) + 20.0 * f * Math.pow(cos, 3.0) * Math.pow(sen, 3.0)
+        + 30.0 * g * Math.pow(cos, 2.0) * Math.pow(sen, 4.0) - 16.0 * b * Math.pow(cos, 5.0) * sen
+        + 6.0 * d * cos * Math.pow(sen, 5.0) + 6.0 * d * Math.pow(cos, 5.0) * sen - 16.0 * f * cos * Math.pow(sen, 5.0);
     return heiss;
   }
   
-  public IVector execute() {
-    IVector sol = new IVector(2);
+  public double execute() {
+    double sol;
     
     Random r = new Random();
-    double rangeMin = -1;
-    double rangeMax = 1;
+    double rangeMin = 0;
+    double rangeMax = 2.0*Math.PI;
     
-    double x_guess = rangeMin + (rangeMax - rangeMin) * r.nextDouble();
-    double y_guess = rangeMin + (rangeMax - rangeMin) * r.nextDouble();
-    
-    sol.setElement(0, x_guess);
-    sol.setElement(1, y_guess);
+    double theta_guess = rangeMin + (rangeMax - rangeMin) * r.nextDouble();
+    sol = theta_guess;
     
     for(int i = 0; i < n_iterations; i++) {
-      double x_current = sol.getElement(0);
-      double y_current = sol.getElement(1);
+      double cos = Math.cos(sol);
+      double sen = Math.sin(sol);
       
-      IMatrix heiss = this.getHeissian(x_current, y_current);
-      IMatrix invHeiss = heiss.inverse();
+      double heiss = this.getHeissian(cos, sen);
+      double invHeiss = 1.0/heiss;
       
-      IVector grad = this.getGradient(x_current, y_current);
+      double grad = this.getGradient(cos, sen);
       
-      IVector prodInvHeissByGrad = invHeiss.mul(grad);
+      double prodInvHeissByGrad = invHeiss*grad;
       
-      sol = sol.sub2(prodInvHeissByGrad);      
+      sol = sol - prodInvHeissByGrad;      
       
-      double exitflag = grad.norm();
-      if(exitflag < 1e-6) {
+      if(grad < 1e-6) {
         //System.out.println("Mínimo da função: "+sol);
         return sol;
       }
     }
-    return new IVector(2);
+    return 0.0;
   }
 
 }

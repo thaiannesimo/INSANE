@@ -297,14 +297,11 @@ public boolean checkPlaneElementAdapted(Tensor ct) {
     
     double[] array = new double[]{a,b,c,d,e,f,g};
     NonLinearNewtonSolverMicroPolar solver = new NonLinearNewtonSolverMicroPolar(array);
-    auxDirection = solver.execute();
-    double cos = auxDirection.getElement(0);
-    double sen = auxDirection.getElement(1);
-    
-    //checking if minimum is within parametric space
-    if(cos < -1 || cos > 1 || sen < -1 || sen > 1) {
-      return false;
-    }
+    double theta = solver.execute();
+    double cos = Math.cos(theta);
+    double sen = Math.sin(theta);
+    auxDirection.setElement(0, cos);
+    auxDirection.setElement(1, sen);
     
     //evaluating the function at found minimum
     double evalFunction = a*Math.pow(cos, 6) + b*Math.pow(cos, 5)*sen + c*Math.pow(cos, 4)*Math.pow(sen, 2) + d*Math.pow(cos, 3)*Math.pow(sen, 3) + e*Math.pow(cos, 2)*Math.pow(sen, 4) + f*cos*Math.pow(sen, 5) + g*Math.pow(sen, 6);

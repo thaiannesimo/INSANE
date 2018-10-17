@@ -271,7 +271,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
             
             CartesianParametrization cp = new CartesianParametrization();
                         
-            boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator);
+//            boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator);
+            boolean incipientWeakDiscontinuity = cp.checkPlaneElementMicroPolar(tangentOperator);
             
             //boolean incipientWeakDiscontinuity = cp.checkPlaneElementOrtiz1987(tangentOperator);
             

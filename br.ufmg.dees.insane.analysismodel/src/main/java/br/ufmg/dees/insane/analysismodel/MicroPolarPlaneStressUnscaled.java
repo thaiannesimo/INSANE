@@ -315,8 +315,8 @@ public class MicroPolarPlaneStressUnscaled extends MicroPolarPlane {
     c.setValue(1, 2, 2, 1, -(g - a) / (4.0 * g * a));
     c.setValue(2, 1, 1, 2, -(g - a) / (4.0 * g * a));
     c.setValue(2, 1, 2, 1, (g + a) / (4.0 * g * a));
-    c.setValue(4, 6, 4, 6, 1.0 / (2.0 * g * lf));
-    c.setValue(5, 6, 5, 6, 1.0 / (2.0 * g * lf));
+    c.setValue(4, 6, 4, 6, 1.0 / (2.0 * g * lf * lf));
+    c.setValue(5, 6, 5, 6, 1.0 / (2.0 * g * lf * lf));
 
     // c.setValue(3, 3, 1, 1, -k * v); //???
     // c.setValue(3, 3, 2, 2, -k * v); //???
