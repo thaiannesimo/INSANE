@@ -20,20 +20,17 @@ public class ThermoMechanicalSetuper extends FemSetuper {
   @Override
   public void setUp(SimulationManager simulationManager) {
     ThermoMechanicalSimulationManager sm = (ThermoMechanicalSimulationManager)simulationManager;
+    
+    //Set the problemDriver and the globalAnalysisModel on the model
     Model model = sm.getDataManager().getModel();         
     model.setProblemDriver(sm.getMechanicalProblemDriver());
-    //Set information on elements:
-    Iterator<Element> elemIterator = model.getElementsList().iterator();
-    Element aux;
-    while (elemIterator.hasNext()) {
-      aux = elemIterator.next();
-      aux.setProblemDriver(sm.getMechanicalProblemDriver());      
-      aux.setGlobalAnalysisModel(sm.getMechanicalGlobalAnalysisModel());
-      this.setPhysicsOnAnalysisModels(model);
-      this.setPhysicsOnConstitutiveModels(model);
-      this.setPhysicsOnMaterials(model);
-      aux.resetDegenerationsList();
-    }
+    model.setGlobalAnalysisModel(sm.getMechanicalGlobalAnalysisModel());
+    
+    this.setPhysicsOnAnalysisModels(model);
+    this.setPhysicsOnConstitutiveModels(model);
+    this.setPhysicsOnMaterials(model);
+    
+    //Reset the model to the current physics
     model.init();
   }
 
