@@ -56,6 +56,7 @@ public class FemModel extends Model implements java.io.Serializable {
     while (j.hasNext()) {
       Element elem = j.next();
       elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
+      elem.setProblemDriver(this.getProblemDriver());
       elem.init();
     }
   }
