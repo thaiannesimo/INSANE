@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.materialmedia.material.TemperatureDependable;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -53,6 +54,44 @@ public class NonLinearHeatTransfer extends HeatTransferPd {
   public String getLabel() {
     return "NonLinearHeatTransfer";
   } 
+  
+  /**
+   * Verify the need to change the number of Gauss points and correct if necessary.
+   * @param e
+   * @param newIntegrationOrder
+   */
+  private void checkAndUpdateIntegrationOrder(ParametricElement e, int newIntegrationOrder) {
+    boolean needUpdate = false;
+    
+    // Get the integration order vector
+    int[] actualIntegrationOrder = e.getIntegrationOrder();
+    
+    // Modify the integration order vector
+    for (int i=0; i < actualIntegrationOrder.length ; i++) {
+      if(actualIntegrationOrder[i] != 0 && actualIntegrationOrder[i] < newIntegrationOrder){
+        actualIntegrationOrder[i] = newIntegrationOrder;
+        needUpdate = true;
+      }      
+    }
+    //Init the degenerations to its correct coordinates.
+    if(needUpdate == true) {
+      e.init();
+    }
+  }
+  
+  
+  /**
+   * Calculates the minimum number of points integrate the stiffness matrix exactly.
+   * @param e A parametric element.
+   * @return The minimum number of Gauss points.
+   */
+  private int calculateIntegrationOrder(Shape shape, TemperatureDependable material) {    
+    int shapeOrder = ((NaturalCoordsShape)shape).getMaxPolynomialOrder();    
+    int constitutiveVariableOrder = material.getTemperatureDependenceIntegrationOrder();
+    int integrandOrder = 2*shapeOrder + constitutiveVariableOrder * shapeOrder;
+    int numberOfGaussPoints = (int) Math.ceil((integrandOrder + 1.0) / 2.0);
+    return numberOfGaussPoints;
+  }
 
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
@@ -61,10 +100,13 @@ public class NonLinearHeatTransfer extends HeatTransferPd {
     IMatrix tangentStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     IMatrix finalSecantStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     IMatrix finalTangentStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     AnalysisModel analysisModel = e.getAnalysisModel();
     Shape shape = e.getShape();
-    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+    TemperatureDependable material = (TemperatureDependable)(e.getDegenerations().get(0).getMaterial());
+    int tempDepIntOrder = this.calculateIntegrationOrder(shape, material);
+    this.checkAndUpdateIntegrationOrder((ParametricElement)e, tempDepIntOrder);
+    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();    
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
