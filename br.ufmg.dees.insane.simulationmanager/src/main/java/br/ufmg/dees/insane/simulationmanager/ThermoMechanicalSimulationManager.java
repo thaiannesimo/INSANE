@@ -104,6 +104,9 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
 
       //Set the environment to thermal
       this.setUp(thermalSetuper);
+      
+      //Reset the model before applying boundary conditions
+      thermalSetuper.resetToDefaultValues(this);
 
       //Apply the thermal boundary conditions
       this.applyBoundaryCondition(thermalSetuper, thermalSetId);
@@ -118,7 +121,7 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
       String mechanicalBcSetId = activeMultiphysicsBcSet.getMechanicalSetId();
 
       //Generate the temperature variation loads and get their label for further removal
-      //String tempVarLoadCaseLabel = dataManager.generateTempVarLoads(mechanicalBcSetId);
+      String tempVarLoadCaseLabel = dataManager.generateTempVarLoads(mechanicalBcSetId);
       
       //Fill the temperature into the element node maps
       dataManager.fillTemperatureOnElementNodes();
@@ -139,7 +142,7 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
       this.solveBcSet(mechanicalBcSetId, mechanicalSolution);            
 
       //Remove the automatically created temperature variation load
-      //dataManager.removeTempVarLoadFromLoadComb(tempVarLoadCaseLabel, mechanicalBcSetId);
+      dataManager.removeTempVarLoadFromLoadComb(tempVarLoadCaseLabel, mechanicalBcSetId);
     }
   }
   
