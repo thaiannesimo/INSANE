@@ -13,8 +13,8 @@ import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.load.AreaEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femmodel.load.AreaInitialStrainEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femmodel.load.AreaTemperatureVariationEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femmodel.load.AreaTempDepIniStrainEquivNodalValue;
+import br.ufmg.dees.insane.model.femmodel.load.AreaTempDepTempVarEquivnodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaInitialStrainLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaTemperatureVariationLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLineInitialStrainLoad;
@@ -24,12 +24,12 @@ import br.ufmg.dees.insane.model.femmodel.load.ElementVolumeInitialStrainLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementVolumeTemperatureVariationLoad;
 import br.ufmg.dees.insane.model.femmodel.load.EquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.LineEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femmodel.load.LineInitialStrainEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femmodel.load.LineTemperatureVariationEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femmodel.load.LineTempDepIniStrainEquivNodalValue;
+import br.ufmg.dees.insane.model.femmodel.load.LineTempDepTempVarEquivnodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.PointEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.VolumeEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femmodel.load.VolumeInitialStrainEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femmodel.load.VolumeTemperatureVariationEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femmodel.load.VolumeTempDepIniStrainEquivNodalValue;
+import br.ufmg.dees.insane.model.femmodel.load.VolumeTempDepTempVarEquivnodalValue;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -41,9 +41,42 @@ public class TempDepParametric extends Parametric {
   
   private static final long serialVersionUID = 1L;
 
+  
+  private void checkAndUpdateIntegrationOrder(ParametricElement e, int newIntegrationOrder) {
+    boolean needUpdate = false;
+    
+    // Get the integration order vector
+    int[] actualIntegrationOrder = e.getIntegrationOrder();
+    
+    // Modify the integration order vector
+    for (int i=0; i < actualIntegrationOrder.length ; i++) {
+      if(actualIntegrationOrder[i] != 0 && actualIntegrationOrder[i] < newIntegrationOrder){
+        actualIntegrationOrder[i] = newIntegrationOrder;
+        needUpdate = true;
+      }      
+    }
+    //Update
+    if(needUpdate == true) {
+      e.init();
+    }
+  }
+
+  /**
+   * Calculates the minimum number of points integrate the stiffness matrix exactly.
+   * @param e A parametric element.
+   * @return The minimum number of Gauss points.
+   */
+  private int calculateIntegrationOrder(Shape shape, TemperatureDependable material) {    
+    int shapeOrder = ((NaturalCoordsShape)shape).getMaxPolynomialOrder();    
+    int constitutiveVariableOrder = material.getTemperatureDependenceIntegrationOrder();
+    int integrandOrder = 2*shapeOrder + constitutiveVariableOrder * shapeOrder;
+    int numberOfGaussPoints = (int) Math.ceil((integrandOrder + 1.0) / 2.0);
+    return numberOfGaussPoints;
+  }
+  
   @Override
   public String getLabel() {
-    return "Parametric";
+    return "TempDepParametric";
   }
   
   @Override
@@ -51,9 +84,13 @@ public class TempDepParametric extends Parametric {
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
     IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     AnalysisModel analysisModel = e.getAnalysisModel();
     Shape shape = e.getShape();
+    TemperatureDependable material = (TemperatureDependable)(e.getDegenerations().get(0).getMaterial());
+    int tempDepIntOrder = this.calculateIntegrationOrder(shape, material);
+    this.checkAndUpdateIntegrationOrder((ParametricElement)e, tempDepIntOrder);
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+    
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
@@ -125,7 +162,7 @@ public class TempDepParametric extends Parametric {
       Iterator<ElementLineInitialStrainLoad> it = initialVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        LineInitialStrainEquivalentNodalValue equivalenteNodalValues = new LineInitialStrainEquivalentNodalValue(e, el);
+        LineTempDepIniStrainEquivNodalValue equivalenteNodalValues = new LineTempDepIniStrainEquivNodalValue(e, el);
         e1.add(equivalenteNodalValues.getEquivalentNodalValues());
       }
     }
@@ -136,7 +173,7 @@ public class TempDepParametric extends Parametric {
       Iterator<ElementLineTemperatureVariationLoad> it = dualVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        LineTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new LineTemperatureVariationEquivalentNodalValue(e, el);
+        LineTempDepTempVarEquivnodalValue equivalenteNodalValues = new LineTempDepTempVarEquivnodalValue(e, el);
         e1.add(equivalenteNodalValues.getEquivalentNodalValues());
       }
     }
@@ -158,7 +195,7 @@ public class TempDepParametric extends Parametric {
       Iterator<ElementAreaInitialStrainLoad> it = initialVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        AreaInitialStrainEquivalentNodalValue equivalenteNodalValues = new AreaInitialStrainEquivalentNodalValue(e, el);
+        AreaTempDepIniStrainEquivNodalValue equivalenteNodalValues = new AreaTempDepIniStrainEquivNodalValue(e, el);
         e1.add(equivalenteNodalValues.getEquivalentNodalValues());
       }
     }
@@ -169,7 +206,7 @@ public class TempDepParametric extends Parametric {
       Iterator<ElementAreaTemperatureVariationLoad> it = dualVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        AreaTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new AreaTemperatureVariationEquivalentNodalValue(e, el);
+        AreaTempDepTempVarEquivnodalValue equivalenteNodalValues = new AreaTempDepTempVarEquivnodalValue(e, el);
         e1.add(equivalenteNodalValues.getEquivalentNodalValues());
       }
     }
@@ -191,7 +228,7 @@ public class TempDepParametric extends Parametric {
       Iterator<ElementVolumeInitialStrainLoad> it = initialVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        VolumeInitialStrainEquivalentNodalValue equivalenteNodalValues = new VolumeInitialStrainEquivalentNodalValue(e, el);
+        VolumeTempDepIniStrainEquivNodalValue equivalenteNodalValues = new VolumeTempDepIniStrainEquivNodalValue(e, el);
         e1.add(equivalenteNodalValues.getEquivalentNodalValues());
       }
     }
@@ -202,7 +239,7 @@ public class TempDepParametric extends Parametric {
       Iterator<ElementVolumeTemperatureVariationLoad> it = dualVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        VolumeTemperatureVariationEquivalentNodalValue equivalenteNodalValues = new VolumeTemperatureVariationEquivalentNodalValue(e, el);
+        VolumeTempDepTempVarEquivnodalValue equivalenteNodalValues = new VolumeTempDepTempVarEquivnodalValue(e, el);
         e1.add(equivalenteNodalValues.getEquivalentNodalValues());
       }
     }
