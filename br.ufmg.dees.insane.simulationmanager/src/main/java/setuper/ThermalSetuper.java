@@ -9,33 +9,31 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearThermoMechanica
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.ThermoMechanicalMaterial;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.simulationmanager.ThermoMechanicalSimulationManager;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 public class ThermalSetuper extends FemSetuper {
 
   @Override
   public void setUp(SimulationManager simulationManager) {
+    
     ThermoMechanicalSimulationManager sm = (ThermoMechanicalSimulationManager)simulationManager;
-    Model model = sm.getDataManager().getModel();
-    //Solution solution = sm.getThermalSolution();    
-    //Assembler assembler = initAssembler(model, solution);
-    //solution.setAssembler(assembler);    
+    
+    //Set the problemDriver and the globalAnalysisModel on the model
+    Model model = sm.getDataManager().getModel();         
     model.setProblemDriver(sm.getThermalProblemDriver());
-    //Set information on elements:
-    Iterator<Element> elemIterator = model.getElementsList().iterator();
-    Element aux;
-    while (elemIterator.hasNext()) {
-      aux = elemIterator.next();
-      aux.setProblemDriver(sm.getThermalProblemDriver());      
-      aux.setGlobalAnalysisModel(sm.getThermalGlobalAnalysisModel());
-      this.setPhysicsOnAnalysisModels(model);
-      this.setPhysicsOnConstitutiveModels(model);
-      this.setPhysicsOnMaterials(model);
-    }
+    model.setGlobalAnalysisModel(sm.getThermalGlobalAnalysisModel());
+    
+    this.setPhysicsOnAnalysisModels(model);
+    this.setPhysicsOnConstitutiveModels(model);
+    this.setPhysicsOnMaterials(model);
+    
+    //Reset the model to the current physics
+    model.init();
   }
   
   /**
@@ -95,21 +93,25 @@ public class ThermalSetuper extends FemSetuper {
       node.assignInitialState();
       node.setNodeValues(Node.DOF_LABELS, model.getGlobalAnalysisModel().getDofLabels());
       int ndof = node.getNumberOfDegreesOfFreedom();
-      //Reset the restraints to its default values
-      PointValues restraints = node.getNodeValues(Node.RESTRAINTS);
-      if (restraints != null) {
-        for (int i = 0; i < ndof; i++) {
-          restraints.setPointValueAsBoolean(i, false);
-        }
+      
+      BooleanPointValues restraints = new BooleanPointValues();
+      DoublePointValues preStateVar = new DoublePointValues();
+      DoublePointValues dualVar = new DoublePointValues();
+      DoublePointValues equations = new DoublePointValues();
+      DoublePointValues secDerStateVar = new DoublePointValues();
+      
+      for (int i = 0; i < ndof ; i++ ) {
+        restraints.addPointValue(false);
+        preStateVar.addPointValue(0.0);
+        dualVar.addPointValue(0.0);
+        equations.addPointValue(0.0);
+        secDerStateVar.addPointValue(0.0);
       }
-
-      //Reset the prescribed state variable to its default values; 
-      PointValues preStateVar = node.getNodeValues(Node.PRE_STATE_VARIABLE);
-      if (preStateVar != null) {
-        for (int i = 0; i < ndof; i++) {
-          preStateVar.setPointValueAsDouble(i, 0.0);
-        }        
-      }
+      node.setNodeValues(Node.RESTRAINTS, restraints);
+      node.setNodeValues(Node.PRE_STATE_VARIABLE, preStateVar);
+      node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
+      node.setNodeValues(Node.EQUATIONS, equations);
+      node.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secDerStateVar);
     }
   }
 

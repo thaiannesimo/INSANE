@@ -135,7 +135,7 @@ public class ThermoMechanicalDataManager extends GeneralDataManager {
 
     //Add the load case to the load combination
     BoundaryConditionsSet activeMechanicalBcSet = conditions
-        .getBoundaryconditionSet(mechanicalBcSetId);
+        .getBoundaryConditionSet(mechanicalBcSetId);
 
     String dualVarBcCombinationId = activeMechanicalBcSet.getDualVarBcId();
     LoadCombination lc = model.getLoadCombination(dualVarBcCombinationId);
@@ -157,7 +157,7 @@ public class ThermoMechanicalDataManager extends GeneralDataManager {
    */
   public void removeTempVarLoadFromLoadComb(String tempVarLcLabel, String mechanicalBcSetId) {
     BoundaryConditionsSet activeMechanicalBcSet = conditions
-        .getBoundaryconditionSet(mechanicalBcSetId);
+        .getBoundaryConditionSet(mechanicalBcSetId);
 
     String dualVarBcCombinationId = activeMechanicalBcSet.getDualVarBcId();
     LoadCombination lc = model.getLoadCombination(dualVarBcCombinationId);
