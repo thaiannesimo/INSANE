@@ -26,12 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.material;
 
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-
 /**
  * Specify the minimum requirements for temperature dependent materials.
  * @author Guilherme Botelho, Rodrigo Peixoto, Roque Pitangueira
@@ -56,8 +50,11 @@ public interface TemperatureDependable {
    */
   int getTemperatureDependenceIntegrationOrder();
 
-  
-
-  
-  
+  /**
+   * Returns the material value.
+   * @param key The key of the material value.
+   * @return The material value.
+   */
+  Double getMaterialValues(String key);
+ 
 }
