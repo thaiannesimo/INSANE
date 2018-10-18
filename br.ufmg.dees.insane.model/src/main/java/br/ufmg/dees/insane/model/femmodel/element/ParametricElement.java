@@ -149,13 +149,15 @@ public abstract class ParametricElement extends Element {
     pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
     return pointCoords;
   }
+  
+  
 
   @Override
   public void init() {
     // initializing integration order
     this.initIntegrationOrder();
 
-    // creating correct number of degenerations
+    // calculate the correct number of degenerations
     int dgNumber = this.integrationOrder[0];
     if (this.integrationOrder[1] != 0) {
       dgNumber = dgNumber * this.integrationOrder[1];
@@ -163,10 +165,23 @@ public abstract class ParametricElement extends Element {
     if (this.integrationOrder[2] != 0) {
       dgNumber = dgNumber * this.integrationOrder[2];
     }
-    for (int i = 1; i < dgNumber; i++) {
-      this.addDegeneration(this.getDegenerations().get(0));
+    //adjust the number of degenerations
+    int actualNumberOfDegen = this.getDegenerations().size();
+    
+    if (dgNumber > actualNumberOfDegen) {
+      for (int i = 1; i <= (dgNumber - actualNumberOfDegen) ; i++ ) {
+        this.addDegeneration(this.getDegenerations().get(0));
+      }
+      super.init();
+    } else if (dgNumber < actualNumberOfDegen) {
+      for (int i = actualNumberOfDegen; i > (actualNumberOfDegen - dgNumber) ; i-- ) {
+        this.getDegenerations().remove(i - 1);
+      }
+      super.init();
+    } else {
+      super.init();
     }
-    super.init();
+    
   }
 
   /**
