@@ -117,32 +117,7 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue {
    * @return IVector
    */
   public IVector getInitialStrainAtElementNaturalCoordinate(double[] elementNaturalCoords) {
-    // The source code was commented because this implementation can�t deal with
-    // initial strain loads applied in a region of the element.
-
-    // Check if the load contain the natural coordinate:
-    // First, transform from element coordinate to global cartesian coordinates
-    // double [] cartesianCoordinates =
-    // this.getElementCartesianPointCoords(elementNaturalCoords);
-    // Now check if load domain contains the cartesian point calculated above:
-    // double[] loadNaturalCoordinates =
-    // this.getNaturalCoords(cartesianCoordinates); //Natural coordinates in
-    // load domain
-    // if(loadNaturalCoordinates[0] >= -1.0 ||
-    // loadNaturalCoordinates[0] <= 1.0 ||
-    // loadNaturalCoordinates[1] >= -1.0 ||
-    // loadNaturalCoordinates[1] <= 1.0 ||
-    // loadNaturalCoordinates[2] >= -1.0 ||
-    // loadNaturalCoordinates[2] <= 1.0) {
-    // The point is contained by the element load domain
-    // return getInitrialStrainAtLoadNaturalCoordinate(loadNaturalCoordinates);
     return getInitrialStrainAtLoadNaturalCoordinate(elementNaturalCoords);
-    // }
-    // else{
-    // IVector nullVector = new
-    // IVector(this.getElement().getAnalysisModel().getNumberOfInternalVariables());
-    // return nullVector;
-    // }
   }
 
   protected IVector getInitrialStrainAtLoadNaturalCoordinate(double[] loadNaturalCoords) {
@@ -157,8 +132,6 @@ public class InitialStrainEquivalentNodalValue extends EquivalentNodalValue {
    */
   public IVector getLoadVector(double[] naturalCoords) {
     ElementLoad elementLoad = super.getElmLoad();
-    // Element elem = super.getElement();
-
     IVector loadFunction = (elementLoad.getShape()).getShapeFunction(naturalCoords, null);
     int nloads = loadFunction.getSize();
     ArrayList<PointLoad> pointLoadList = elementLoad.getPointLoadsList();
