@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.BL1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BL3;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ8;
 import br.ufmg.dees.insane.model.femmodel.shape.BT1;
@@ -46,7 +47,9 @@ public class Shapes {
   public static final String LINEAR = "LINEAR";
   public static final String QUADRATIC = "QUADRATIC";
   public static final String CELL_WITH_EMBEDDED_DISCONT = "CELL_WITH_EMBEDDED_DISCONT";
-
+  public static final String CONSTANT2 = "CONSTANT2";
+  public static final String CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS = "CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS";
+  
   public static final String TRIANGULAR = "TRIANGULAR";
   public static final String QUADRILATERAL = "QUADRILATERAL";
 
@@ -126,6 +129,18 @@ public class Shapes {
           return shape;
         }
       }
+      
+      if (elemType.equals(Shapes.CONSTANT2) || elemType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS)) {
+        if (elemGeometry.equals(Shapes.QUADRILATERAL)) {
+          shape = model.getShape(BQ1Other.class.getSimpleName());
+          if (shape == null) {
+            shape = new BQ1Other();
+            model.add(shape);
+          }
+          return shape;
+        }
+      }
+      
       if (elemType.equals(Shapes.LINEAR)) {
         if (elemGeometry.equals(Shapes.TRIANGULAR)) {
           shape = model.getShape(BT3.class.getSimpleName());
@@ -205,6 +220,12 @@ public class Shapes {
     }
     if (Solver.getShapeType2D().equals(Mesh.CELL_WITH_EMBEDDED_DISCONT)) {
       return CELL_WITH_EMBEDDED_DISCONT;
+    }
+    if (Solver.getShapeType2D().equals(Mesh.CONSTANT2)) {
+      return CONSTANT2;
+    }
+    if (Solver.getShapeType2D().equals(Mesh.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS)) {
+      return CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS;
     }
     if (Solver.getShapeType2D().equals(Mesh.AS_DEFINED_BY_MODEL)) {
       return elemType;

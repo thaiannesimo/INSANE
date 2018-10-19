@@ -356,16 +356,42 @@ public class BQ4 extends Q4 implements SubElementable, Serializable {
     return a;
   }
 
-  @Override
+  @Override 
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
-    // TODO Auto-generated method stub
-    return null;
+
+    ArrayList<double[][]> elmsNaturalCoords = new ArrayList<double[][]>();
+
+    IMatrix natCoords = getNaturalNodalCoords();
+
+    double[] n1 = natCoords.getColumn(0).toDoubleArray();
+    double[] n2 = natCoords.getColumn(1).toDoubleArray();
+    double[] n3 = natCoords.getColumn(2).toDoubleArray();
+    double[] n4 = natCoords.getColumn(3).toDoubleArray();
+
+    double[] cp = { 0.0, 0.0 };
+
+    elmsNaturalCoords.add(new double[][] { cp, cp, n1, n2 });
+    elmsNaturalCoords.add(new double[][] { cp, cp, n2, n3 });
+    elmsNaturalCoords.add(new double[][] { cp, cp, n3, n4 });
+    elmsNaturalCoords.add(new double[][] { cp, cp, n4, n1 });
+
+    return elmsNaturalCoords;
+
   }
 
-  @Override
+  @Override 
   public ArrayList<double[][]> getOuterBoundaryNodesNaturalCoordinatesForConstElem() {
-    // TODO Auto-generated method stub
-    return null;
+
+    ArrayList<double[][]> oBoundary = new ArrayList<double[][]>();
+
+    ListIterator<double[][]> elIterator = getSubElementsNodesNaturalCoordinatesForConstElem().listIterator();
+    while (elIterator.hasNext()) {
+      double[][] elmNaturalCoords = elIterator.next();
+      oBoundary.add(new double[][] { elmNaturalCoords[2], elmNaturalCoords[3] });
+    }
+
+    return oBoundary;
+
   }
 
 }
