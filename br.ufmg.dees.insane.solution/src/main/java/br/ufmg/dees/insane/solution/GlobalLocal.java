@@ -1528,9 +1528,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             }
           } while (le.hasNext() && !stop);
 
-        if (currentNode.getLabel().equals("155")){
-        System.out.println("!!!! GlobalLocal currentNode: " + currentNode.getLabel()); 
-      }
+
+          
           IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElement);
           int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
           DoublePointValues stateVariable = new DoublePointValues();
