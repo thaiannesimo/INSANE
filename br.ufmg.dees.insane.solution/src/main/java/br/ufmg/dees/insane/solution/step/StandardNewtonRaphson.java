@@ -279,6 +279,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
             //boolean incipientWeakDiscontinuity = cp.checkPlaneElement(tangentOperator);
             //boolean incipientWeakDiscontinuity2 = cp.checkPlaneElementAdapted(tangentOperator);
             
+            degen.setDiscontinuitySurface("DISCONTINUITY_SURFACE", new IVector(3));
             if(incipientWeakDiscontinuity) {
               System.out.println("Localização detectada!!");
               System.out.println("Passo: "+stepCount);
