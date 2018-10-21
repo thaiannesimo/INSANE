@@ -380,6 +380,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           realLocalElements = localAssembler.getModel().getElementsList();
         }
         
+ //       System.out.println("GlobalLocal: #Elements " + realLocalElements.size()); 
+ //       System.out.println("GlobalLocal: #Nós " + ((MfreeModel) localAssembler.getModel()).getMfreeNodesList().size()); 
+        
         // LOCAL PROBLEM
         if (localAssembler.getSizeOfXu() != 0) {
           // begin - init local elements in GFemElement
