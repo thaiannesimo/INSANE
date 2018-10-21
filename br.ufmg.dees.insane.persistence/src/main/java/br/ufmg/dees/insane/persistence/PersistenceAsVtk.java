@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.persistence;
 import br.ufmg.dees.insane.geometry.surface3d.Facet;
 import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityGeometryHandler3D;
@@ -36,7 +37,10 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByG
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.xfem.NodeDisplacement;
 import br.ufmg.dees.insane.util.xfem.NodeDof;
@@ -109,6 +113,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       fillVtkNormalVectorsFileFromSurfaceDiscontinuity();
       fillVtkSurfaceFrontFileFromSurfaceDiscontinuity();
       fillVtkSurfaceFileFromSurfaceDiscontinuity();
+      fillSifsFileFromSurfaceDiscontinuity();
     }
   }
   
@@ -859,6 +864,85 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       
       surfaceDiscontinuity.setTotalUpdatedSurfaceInsideBoundaries(completeFilename1.toString());
       surfaceDiscontinuity.setTotalUpdatedSurfaceOutsideBoundaries(completeFilename2.toString());
+    }
+  }
+  
+  /**
+   * This method fills a text file with the Stress Intensity Factors computed at the surface discontinuity tip vertices.
+   */
+  public void fillSifsFileFromSurfaceDiscontinuity() {
+    if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
+      
+      StringBuilder sbBaseFileName = new StringBuilder();
+      sbBaseFileName.append(super.getPath()).append(File.separator).append("RESULTS").append(File.separator).append("DCM").append(File.separator);
+      File directory = new File(String.valueOf(sbBaseFileName));
+      if (!directory.exists()) {
+        directory.mkdir();
+      }
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
+      
+      if (this.getSolution() instanceof StaticEquilibriumPath) {
+        completeFilename.append("STEP-").append(fmt.format(((StaticEquilibriumPath) super.getSolution()).getStep().getLabel())); 
+      }
+      completeFilename.append("-SIFs");
+      completeFilename.append(".txt");
+      
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
+      surfaceDiscontinuity.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
+      
+      double load = 0;
+      if (this.getSolution() instanceof StaticEquilibriumPath) {
+        try {
+          IVector loadVector = ((StaticEquilibriumPath) super.getSolution()).getStep().getProportionalLoad();
+          double loadFactor = ((StaticEquilibriumPath) super.getSolution()).getStep().getLoadFactorTotal();
+          if (loadVector != null) {
+            load = loadVector.sum() * loadFactor;
+            System.out.println("Load factor = " + loadFactor);
+            System.out.println("Load = " + load);
+          }
+        } catch (Exception e) {
+          // TODO Auto-generated catch block
+          e.printStackTrace();
+        } 
+      } else if (this.getSolution() instanceof SteadyState) {
+        ListIterator<FemLoading> loadings = ((GFemModel) super.getModel()).getLoadingList().listIterator();
+        while (loadings.hasNext()) {
+          FemLoading loading = loadings.next();
+          if (!loading.getElmPointLoads().isEmpty()) {
+            List<ArrayList<PointLoad>> listOfPointLoads = new ArrayList<ArrayList<PointLoad>>(loading.getElmPointLoads().values());
+            ListIterator<ArrayList<PointLoad>> iterator = listOfPointLoads.listIterator();
+            while (iterator.hasNext()) {
+              ArrayList<PointLoad> pointLoads = iterator.next();
+              ListIterator<PointLoad> it = pointLoads.listIterator();
+              while (it.hasNext()) {
+                PointLoad pointLoad = it.next();
+                ListIterator<Double> i = pointLoad.getLoads().getDoublePointValue().listIterator();
+                while (i.hasNext()) {
+                  double pLoad = i.next();
+                  load = load + pLoad;
+                }
+              }
+            }
+          } else if (!loading.getNodalValues().isEmpty()) {
+            List<PointValues> listOfNodalLoads = new ArrayList<PointValues>(loading.getNodalValues().values());
+            ListIterator<PointValues> iterator = listOfNodalLoads.listIterator();
+            while (iterator.hasNext()) {
+              PointValues pointLoads = iterator.next();
+              ListIterator<Double> i = pointLoads.getDoublePointValue().listIterator();
+              while (i.hasNext()) {
+                double pLoad = i.next();
+                load = load + pLoad;
+              }
+            }
+          }
+        }
+        System.out.println("Load = " + load);
+      }
+      
+      surfaceDiscontinuity.writeSifsFile(completeFilename.toString(), load);
     }
   }
   

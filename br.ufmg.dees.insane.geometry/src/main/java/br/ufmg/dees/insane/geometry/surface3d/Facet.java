@@ -521,8 +521,7 @@ public class Facet {
    * the coordinates of the vertices that belongs to this facet and false if it hasn't.
    * @param point The provided point
    * @param tolerance the tolerance
-   * @return true if the provided point has coordinates between 
-   * the coordinates of the vertices that belongs to this facet and false if it hasn't.
+   * @return true if the provided point has coordinates between the coordinates of the vertices that belongs to this facet and false if it hasn't.
    */
   public boolean pointHasCoordsBetweenMyCoords(double[] point, double tolerance) {
     boolean result = false;
@@ -535,7 +534,7 @@ public class Facet {
     double x = point[0];
     double y = point[1];
     double z = point[2];
-    if((xMin - tolerance) <= x && x <= (xMax + tolerance)
+    if ((xMin - tolerance) <= x && x <= (xMax + tolerance)
         && (yMin - tolerance) <= y && y <= (yMax + tolerance)
         && (zMin - tolerance) <= z && z <= (zMax + tolerance)) {
       result = true;

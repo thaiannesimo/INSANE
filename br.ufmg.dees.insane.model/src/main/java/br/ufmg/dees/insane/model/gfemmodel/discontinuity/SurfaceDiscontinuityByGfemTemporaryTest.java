@@ -4,6 +4,9 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
+import CGAL.Kernel.Point_3;
+import CGAL.Kernel.Triangle_3;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemSolid;
 import br.ufmg.dees.insane.geometry.surface3d.Facet;
@@ -34,8 +37,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
 
-import CGAL.Kernel.Point_3;
-import CGAL.Kernel.Triangle_3;
 import vtk.vtkNativeLibrary;
 
 /**

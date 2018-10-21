@@ -1249,7 +1249,7 @@ public class InsaneInterface extends Interface {
     InsaneInterface.itemVtkToInsaneFiles = itemVtkToInsaneFiles;
   }
 
-	public void setItemGmshToInsane(CmdMenu itemGmshToInsane) {
+  public void setItemGmshToInsane(CmdMenu itemGmshToInsane) {
     InsaneInterface.itemGmshToInsane = itemGmshToInsane;
   }
   

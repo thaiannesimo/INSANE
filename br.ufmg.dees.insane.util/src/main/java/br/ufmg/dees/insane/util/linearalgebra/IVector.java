@@ -1242,4 +1242,16 @@ public class IVector implements Serializable, Cloneable {
       System.out.println();
     }
   }
+  
+  /**
+   * Returns the summation of each element pertaining to this vector.
+   * @return the summation of each element pertaining to this vector.
+   */
+  public double sum() {
+    double sum = 0;
+    for (int i = 0; i < this.getSize(); i++) {
+      sum = sum + this.getElement(i);
+    }
+    return sum;
+  }
 }

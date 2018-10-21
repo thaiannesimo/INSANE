@@ -35,6 +35,21 @@ public class CompactTensionSpecimen extends StressIntensityFactorAnalyticalCalcu
     return k1;
   }
   
+  /**
+   * Returns the mode I stress intensity factor (KI).
+   * @param a The length of the crack
+   * @param w The depth (width) of the specimen
+   * @param p The applied concentrated load
+   * @param b The thickness of the specimen
+   * @return The stress intensity factor KI.
+   * @see "S. K. Kudari et alii, Frattura ed Integrità Strutturale, 39 (2017) 216-225; DOI: 10.3221/IGF-ESIS.39.21"
+   */
+  public double getK1Kudari(double a, double w, double p, double b) {
+    double sigma = ((2.0 * p) * ((2.0 * w) + a)) / (b * Math.pow(w, 2.0));
+    double k1 = this.getC1(a, w) * sigma * Math.sqrt(Math.PI * a);
+    return k1;
+  }
+  
   private double getZy(double a, double w) {
     double zy = 0;
     if ((a / w) < 0.701) {
@@ -64,6 +79,11 @@ public class CompactTensionSpecimen extends StressIntensityFactorAnalyticalCalcu
     double v = 1.12078 - (3.68220 * (a / w)) + (11.95434 * Math.pow((a / w), 2.0)) - (25.85210 * Math.pow((a / w), 3.0))
         + (33.09762 * Math.pow((a / w), 4.0)) - (22.4422 * Math.pow((a / w), 5.0)) + (6.17836 * Math.pow((a / w), 6.0));
     return v;
+  }
+  
+  private double getC1(double a, double w) {
+    double c1 = 4.4827 - (14.99985 * (a / w)) + (20.44016 * Math.pow((a / w), 2.0)) - (3.85185 * Math.pow((a / w), 3.0));
+    return c1;
   }
 
 }

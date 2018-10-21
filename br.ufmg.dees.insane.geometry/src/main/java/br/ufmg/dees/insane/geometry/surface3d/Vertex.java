@@ -553,5 +553,12 @@ public class Vertex {
       this.dcmPoints.add(point);
     }
   }
+  
+  /**
+   * Clear the Displacement Correlation Method's list of points aligned with this Vertex. 
+   */
+  public void clearDcmPoints() {
+    this.dcmPoints.clear();
+  }
 
 }
