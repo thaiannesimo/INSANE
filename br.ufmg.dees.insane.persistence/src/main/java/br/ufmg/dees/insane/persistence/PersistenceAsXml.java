@@ -26,6 +26,38 @@
 
 package br.ufmg.dees.insane.persistence;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.OMXMLBuilderFactory;
+import org.apache.axiom.om.OMXMLParserWrapper;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -121,6 +153,7 @@ import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MazarsMisesDruckerPragerMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsModifiedDamage;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MicroplaneMaterial;
@@ -353,40 +386,7 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.OMXMLBuilderFactory;
-import org.apache.axiom.om.OMXMLParserWrapper;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to handle xml files. The
@@ -3167,6 +3167,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(DeVreeMaterial.K_R, Double.parseDouble(text));
             }
+            // Read "<K ...>" - MazarsMisesDruckerPrager Materials Parameter
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MazarsMisesDruckerPragerMaterial.K, Double.parseDouble(text));
+            }
             // Read "<E2 ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E2"));
             if (!(xmlElement == null)) {
@@ -3526,6 +3532,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
               fillInelasticLaw(ns, xmlElement, mat, dl);
               ((LemaitreChabocheMaterial) mat).setDamageLaw(dl);
+            }
+            
+            // Read "<MazarsMisesDruckerPragerDamageLaw ...>" used in materials
+            // DamageLaw
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsMisesDruckerPragerDamageLaw"));
+            if (!(xmlElement == null)) {
+              InelasticLaw dl = this.getInelasticLaw(ns, xmlElement);
+              fillInelasticLaw(ns, xmlElement, mat, dl);
+              ((MazarsMisesDruckerPragerMaterial) mat).setDamageLaw(dl);
             }
             // Read "<LemaitreChabocheMicropolarDamageLaw ...>" used in
             // materials DamageLaw
@@ -8828,6 +8843,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DeVreeMaterial.K_R))));
           elmMaterial.addChild(elmMatPar);
         }
+        
+        if (material.getMaterialValues().containsKey(MazarsMisesDruckerPragerMaterial.K)) {
+          OMElement elmMatPar = fac.createOMElement("K", omNs);
+          elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMisesDruckerPragerMaterial.K))));
+          elmMaterial.addChild(elmMatPar);
+        }
 
         if (material instanceof LeukartRammMaterial) {
           OMElement elmTagDamLaw = fac.createOMElement("LeukartDamageLaw", omNs);
@@ -8963,6 +8984,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           InelasticLaw damLaw = ((LemaitreChabocheMaterial) material).getDamageLaw();
           fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
         }
+        
+        if (material instanceof MazarsMisesDruckerPragerMaterial) {
+            OMElement elmTagDamLaw = fac.createOMElement("MazarsMisesDruckerPragerDamageLaw", omNs);
+            elmTagDamLaw.addAttribute("class", "" + ((MazarsMisesDruckerPragerMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+            elmMaterial.addChild(elmTagDamLaw);
+
+            InelasticLaw damLaw = ((MazarsMisesDruckerPragerMaterial) material).getDamageLaw();
+            fillFileFromInelasticDamageLaw(elmTagDamLaw, material, damLaw);
+          }
 
         if (material instanceof VolumetricMaterial || material instanceof VolumetricDeviatoricMaterial) {
           // Tension

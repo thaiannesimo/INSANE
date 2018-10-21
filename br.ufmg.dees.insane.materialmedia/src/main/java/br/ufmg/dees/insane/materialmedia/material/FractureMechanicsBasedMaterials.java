@@ -68,7 +68,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public static final String POISSON = "POISSON";
 
   /** The fracture energy of this Material . */
-  public static final String GF = "gf";
+  public static final String GF = "Gf";
 
   /** The characteristic length of this Material . */
   public static final String H = "h";
