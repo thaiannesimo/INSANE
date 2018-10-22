@@ -2160,7 +2160,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
            (Math.abs(nodeCoords.getY() - b[1]) < tol &&
             (nodeCoords.getY()/b[1]) >= 0.0)) {
 
-            System.out.println("In"); 
+         //   System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
           
             MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
             
