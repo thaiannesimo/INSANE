@@ -2428,8 +2428,8 @@ public class HalfEdgeDataStructure implements Serializable {
    */
   public void relpaceEdge(Face vizinha, Vertex newVStart, Vertex newVEnd, Vertex VStart, Vertex VEnd) {
 
-    HalfEdge halfEdge;
-    Edge edge;
+    HalfEdge halfEdge = new HalfEdge();
+    Edge edge = new Edge();
     Loop loop = new Loop();
 
     for (int k = 0; k < vizinha.getLoopList().get(0).getHalfEdgeList().size(); k++) {
@@ -2440,34 +2440,30 @@ public class HalfEdgeDataStructure implements Serializable {
         if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
 
           halfEdge.setVertex(newVStart);
-//          halfEdge.getEdge().setVStart(newVStart);
-//          halfEdge.getEdge().setVEnd(newVEnd);
-          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId() + "-" + halfEdge.getEdge().getVEnd().getId());
+          halfEdge.getEdge().setVEnd(newVEnd);
+          halfEdge.getEdge().setVStart(newVStart);
 
         } else { // LeftHalfEdge
 
           halfEdge.setVertex(newVEnd);
-//          halfEdge.getEdge().setVStart(newVEnd);
-//          halfEdge.getEdge().setVEnd(newVStart);
-          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId() + "-" + halfEdge.getEdge().getVEnd().getId());
-
+          halfEdge.getEdge().setVEnd(newVEnd);
+          halfEdge.getEdge().setVStart(newVStart);
+          
         }
 
       } else if (edge.getVStart().getId().equals(VEnd.getId()) && edge.getVEnd().getId().equals(VStart.getId())) {
 
         if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
 
-          halfEdge.setVertex(newVEnd);
-//          halfEdge.getEdge().setVStart(newVEnd);
-//          halfEdge.getEdge().setVEnd(newVStart);
-          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId() + "-" + halfEdge.getEdge().getVEnd().getId());
+          halfEdge.setVertex(newVEnd);  
+          halfEdge.getEdge().setVEnd(newVStart);
+          halfEdge.getEdge().setVStart(newVEnd);
 
         } else { // LeftHalfEdge
 
-          halfEdge.setVertex(newVEnd);
-//          halfEdge.getEdge().setVStart(newVStart);
-//          halfEdge.getEdge().setVEnd(newVEnd);
-          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId() + "-" + halfEdge.getEdge().getVEnd().getId());
+          halfEdge.setVertex(newVStart);
+          halfEdge.getEdge().setVEnd(newVStart);
+          halfEdge.getEdge().setVStart(newVEnd);
 
         }
 
@@ -2476,10 +2472,10 @@ public class HalfEdgeDataStructure implements Serializable {
         if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
 
           halfEdge.setVertex(newVStart);
-//          halfEdge.getEdge().setVStart(newVStart);
-          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId() + "-" + halfEdge.getEdge().getVEnd().getId());
+          halfEdge.getEdge().setVStart(newVStart);
 
         } else { // LeftHalfEdge
+          
 
         }
 
@@ -2488,32 +2484,34 @@ public class HalfEdgeDataStructure implements Serializable {
         if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
 
           halfEdge.setVertex(newVEnd);
-//          halfEdge.getEdge().setVStart(newVEnd);
-          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId() + "-" + halfEdge.getEdge().getVEnd().getId());
+          halfEdge.getEdge().setVStart(newVEnd);
 
         } else { // LeftHalfEdge
-
+         
+          
         }
       } else if (edge.getVEnd().getId().equals(VEnd.getId())) {
 
         if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+          
 
         } else { // LeftHalfEdge
 
           halfEdge.setVertex(newVEnd);
-//          halfEdge.getEdge().setVEnd(newVEnd);
-          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId() + "-" + halfEdge.getEdge().getVEnd().getId());
+          halfEdge.getEdge().setVEnd(newVEnd);
+
         }
 
       } else if (edge.getVEnd().getId().equals(VStart.getId())) {
 
         if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+          
 
         } else { // LeftHalfEdge
-
+          
           halfEdge.setVertex(newVStart);
-//          halfEdge.getEdge().setVEnd(newVStart);
-          halfEdge.getEdge().setId(halfEdge.getEdge().getVStart().getId() + "-" + halfEdge.getEdge().getVEnd().getId());
+          halfEdge.getEdge().setVEnd(newVStart);
+
         }
       }
     }
