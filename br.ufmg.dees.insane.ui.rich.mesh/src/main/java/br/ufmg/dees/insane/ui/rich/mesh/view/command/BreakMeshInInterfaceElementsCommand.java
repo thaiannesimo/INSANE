@@ -73,7 +73,6 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
     HalfEdgeDataStructure model = this.intFrame.getView().getController().getModel();
     LinkedList<Face> faces = model.getFacesList();
-    LinkedList<Edge> edgesAux = model.getEdgesList();
     for (int i = 0; i < faces.size(); i++) {
 
       Face face = faces.get(i);
@@ -102,11 +101,13 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
                 Vertex e = edge.getVEnd();
                 String ide = model.getVerticesList().size() + 1 + "";
                 Vertex ei = new Vertex(ide, new IPoint3d(e.getCoords().getX() + 0.1, e.getCoords().getY(), e.getCoords().getZ()));
-                model.addVertex(ei);
+                model.addVertex(ei);  
                 
-                model.relpaceEdge(vizinha, si, ei, s, e);               
+                Edge newEdge = new Edge(si, ei);
+                model.relpaceEdge(vizinha, newEdge, s, e);  
                 vizinha.getValues().put("Done", true);
-
+   
+                
                 LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
                 verticesAux.add(s);
                 verticesAux.add(si);
@@ -121,7 +122,8 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
                 model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
                 model.getFacesList().getLast().getValues().put("Interface", true);
 
-               
+                
+
 
               }
             }
