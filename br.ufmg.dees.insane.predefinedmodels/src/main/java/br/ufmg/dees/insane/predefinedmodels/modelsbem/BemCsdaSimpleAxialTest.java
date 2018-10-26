@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
 import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
@@ -80,7 +81,7 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
 
   private static double q = 1.0;
 
-  private static Double[] dispCtrlParameters = new Double[] { 4., 1., +0.3 };
+  private static Double[] dispCtrlParameters = new Double[] { 4., 1., +0.9 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -106,7 +107,7 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
     GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_FT, new IPoint3d(2*a + w, 0.0)); 
     cornersGeometryI.add(c04);
     
-    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, new IPoint3d(2*a + w, h)); 
+    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FT, new IPoint3d(2*a + w, h)); 
     cornersGeometryI.add(c05);
     
     GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(a+w, h)); 
@@ -115,7 +116,7 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
     GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, new IPoint3d(a, h)); 
     cornersGeometryI.add(c07);
     
-    GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_FF, new IPoint3d(0.0, h)); 
+    GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_TT, new IPoint3d(0.0, h)); 
     cornersGeometryI.add(c08);
 
     // Instantiating geometry edges:
@@ -191,11 +192,11 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
     BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
         model, new IPoint3d(2*a + w, 0.0), Mesh.BPV_FT);
     
-    //BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
-      //  model, new IPoint3d(2*a + w, h), Mesh.BPV_FT);
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
+        model, new IPoint3d(2*a + w, h), Mesh.BPV_FT);
     
-   //BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
-     //   model, new IPoint3d(0.0, h), Mesh.BPV_TT);
+   BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
+        model, new IPoint3d(0.0, h), Mesh.BPV_TT);
 
   }
 
@@ -204,17 +205,11 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
 
     BemModel model = mesh.get(0).getModel();
 
-    double force = q / (((2*a)+w) * t);
+    double force = q / (h * t);
     double[] dload = new double[] {+1.0 * force, 0.0};
     
     BemLoadings.applyConstantLoad(dload, 
-        Geometry.getGeometryEdge("edgeC05C06", mesh.get(0).getEdgesGeometry()), model);
-    
-    BemLoadings.applyConstantLoad(dload, 
-        Geometry.getGeometryEdge("edgeC06C07", mesh.get(0).getEdgesGeometry()), model);
-    
-    BemLoadings.applyConstantLoad(dload, 
-        Geometry.getGeometryEdge("edgeC07C08", mesh.get(0).getEdgesGeometry()), model);
+        Geometry.getGeometryEdge("edgeC04C05", mesh.get(0).getEdgesGeometry()), model);
 
   }
 
@@ -252,7 +247,7 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
             ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
           }
 
-          if (elem instanceof BemElementWithEmbeddedDiscont) {
+          if (elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
             ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
             if (lastInc == 0) {
               initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
@@ -260,8 +255,8 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
               initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
             }
             initDiscontEdge.add(elem.getIncidence().get(lastInc));
-            ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
-            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
           }
 
         }
