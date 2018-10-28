@@ -1532,6 +1532,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           } while (le.hasNext() && !stop);
 
 
+          if(currentNode.getLabel().equals("155")){
+            System.out.println("GlobalLocal currentNode"); 
+          }
           
           IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElement);
           int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
@@ -1600,17 +1603,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
 
                 double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-               
-                System.out.println("GlobalLocal currentNode: " + currentNode.getLabel()); 
-                
                 // nodal enriched displacement
                 double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
                 double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
               
-                
-                System.out.println("GlobalLocal stateVar x: " + stateVar); 
-                System.out.println("GlobalLocal glStateVariable x: " + glStateVariable); 
-                System.out.println("GlobalLocal finalNodalDisp x: " + finalNodalDisp); 
+            //    System.out.println("GlobalLocal currentNode: " + currentNode.getLabel()); 
+            //    System.out.println("GlobalLocal stateVar x: " + stateVar); 
+            //    System.out.println("GlobalLocal glStateVariable x: " + glStateVariable); 
+            //    System.out.println("GlobalLocal finalNodalDisp x: " + finalNodalDisp); 
                 
                 stateVariable.addDoublePointValue(0, finalNodalDisp);
 
@@ -1620,10 +1620,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
                 stateVariable.addDoublePointValue(1, finalNodalDisp);
                 
-                System.out.println("GlobalLocal currentNode: " + currentNode.getLabel()); 
-                System.out.println("GlobalLocal stateVar y: " + stateVar); 
-                System.out.println("GlobalLocal glStateVariable y: " + glStateVariable); 
-                System.out.println("GlobalLocal finalNodalDisp y: " + finalNodalDisp); 
+             //   System.out.println("GlobalLocal currentNode: " + currentNode.getLabel()); 
+             //   System.out.println("GlobalLocal stateVar y: " + stateVar); 
+             //   System.out.println("GlobalLocal glStateVariable y: " + glStateVariable); 
+             //   System.out.println("GlobalLocal finalNodalDisp y: " + finalNodalDisp); 
                 
                 currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
 
@@ -2150,13 +2150,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       double tol = 0.0001;
       
       ArrayList<ElementNode> localIncidence = e1.getIncidence();
-    //  System.out.println("naturalCoordsInGlobalCoords: " + naturalCoordsInGlobalCoords.toString());      
+      System.out.println("coords b " + b[0] + " " + b[1]);      
       
       for(int i = 0; i< localIncidence.size();i++){
       
         IPoint3d nodeCoords = localIncidence.get(i).getPoint();
       
-       // System.out.println("nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
+        System.out.println("nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
         
         if (Math.abs(nodeCoords.getX() - b[0]) < tol &&
             (nodeCoords.getX()/b[0]) >= 0.0 && 
