@@ -56,7 +56,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_NOTCHED_RECTANGULAR_STRIP_4;
+  private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_4;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -107,8 +107,8 @@ public class Solver {
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
 
-  private static Integer discretizationFactorInitial = 0;
-  private static Integer discretizationFactorFinal = 0;
+  private static Integer discretizationFactorInitial = 4;
+  private static Integer discretizationFactorFinal = 4;
   private static Integer discretizationFactorStep = 1;
 
   private static Integer numberOfStepsInitial = 100;

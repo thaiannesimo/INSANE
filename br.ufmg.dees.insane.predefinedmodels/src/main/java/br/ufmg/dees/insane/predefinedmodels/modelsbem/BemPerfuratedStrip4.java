@@ -55,21 +55,26 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
 
   // ----------------------------------------------
 
-  private static double dE = 70000.0;
+  private static double dE = 20000.0;
   private static double dNu = 0.2;
+  
+  private static double ft = 2.0;
+  private static double gf = 0.075;
+  private static double chLength = 25.0;
 
   // ----------------------------------------------
 
-  private static Double halfbase = 10.0;
-  private static Double halfheight = 18.0;
-  private static Double radius = 5.0;
+  private static Double halfbase = 100.0;
+  private static Double halfheight = 180.0;
+  private static Double radius = 50.0;
+  private static double width = 20.0;
 
-  private static double q = 0.47 * 243.0;
+  private static double q = 1000. / (halfbase * width);
 
   private static double[] matVonParams0 = new double[] { 0.75, +0.10 * dE };
   private static double[] matMazParams0 = new double[] { 0.00011, 0.99, 1500.0 };
 
-  private static Double[] dispCtrlParameters = new Double[] { 5., 2., 0.051 };
+  private static Double[] dispCtrlParameters = new Double[] { 5., 2., 0.2 };
 
   // ----------------------------------------------
 
@@ -115,6 +120,13 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
     }
     if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
       MaterialSelector.setExponentialMazarsLemaitre(model, 0, dE, dNu, matMazParams0);
+      return true;
+    }
+    if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU) 
+        || Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) {
+      double[] matParams = new double[] { ft / Math.sqrt(dE), 1.0, 
+          chLength * ft / (gf * Math.sqrt(dE)) };
+      MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, matParams);
       return true;
     }
 
@@ -164,9 +176,12 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
       GeometryEdge edgeHA = new GeometryCircle("edgeHA", Mesh.BPV_FF, h, a, radius, center, Math.PI / 4.0, 0.0,
           numberElementsSemiCircle / 2, Shapes.LINEAR);
 
-      // GeometryEdge internalEdgeCF = new GeometryLine("edgeCF", c, f,
-      // numberElementsSemiCircle / 2, BemMesh.LINEAR);
+      //--------------------------------------------------------
+      // For complete domain division by cells:
+      GeometryEdge internalEdgeCF = new GeometryLine("edgeCF", c, f, numberElementsSemiCircle / 2, Shapes.LINEAR);
+      //--------------------------------------------------------
       GeometryEdge internalEdgeCH = new GeometryLine("edgeCH", c, h, numberElementsBase, Shapes.LINEAR);
+      
 
       edgesGeometryI.add(edgeAB);
       edgesGeometryI.add(edgeBC);
@@ -177,21 +192,30 @@ public class BemPerfuratedStrip4 extends BemModelInstance {
       edgesGeometryI.add(edgeGH);
       edgesGeometryI.add(edgeHA);
 
-      // edgesGeometryI.add(internalEdgeCF);
+      //--------------------------------------------------------
+      // For complete domain division by cells:
+      edgesGeometryI.add(internalEdgeCF);
+      //--------------------------------------------------------
       edgesGeometryI.add(internalEdgeCH);
 
       ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
       GeometrySurface internalFaceHABC = new GeometrySurface("faceHABC", edgeHA, edgeAB, edgeBC, internalEdgeCH, +1, +1,
           +1, +1);
-      // GeometrySurface internalFaceCDEF = new GeometrySurface("faceCDEF",
-      // edgeCD, edgeDE, edgeEF, internalEdgeCF, +1, +1, +1, -1);
-      // GeometrySurface internalFaceCFGH = new GeometrySurface("faceCFGH",
-      // internalEdgeCF, edgeFG, edgeGH, internalEdgeCH, +1, +1, +1, -1);
+      //--------------------------------------------------------
+      // For complete domain division by cells:
+      GeometrySurface internalFaceCDEF = new GeometrySurface("faceCDEF",
+      edgeCD, edgeDE, edgeEF, internalEdgeCF, +1, +1, +1, -1);
+      GeometrySurface internalFaceCFGH = new GeometrySurface("faceCFGH",
+      internalEdgeCF, edgeFG, edgeGH, internalEdgeCH, +1, +1, +1, -1);
+      //--------------------------------------------------------
 
       surfacesGeometryI.add(internalFaceHABC);
-      // surfacesGeometryI.add(internalFaceCDEF);
-      // surfacesGeometryI.add(internalFaceCFGH);
+      //--------------------------------------------------------
+      // For complete domain division by cells:
+      surfacesGeometryI.add(internalFaceCDEF);
+      surfacesGeometryI.add(internalFaceCFGH);
+      //--------------------------------------------------------
 
       BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI,
           surfacesGeometryI);
