@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
@@ -103,12 +104,14 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
                 Vertex ei = new Vertex(ide, new IPoint3d(e.getCoords().getX() + 0.1, e.getCoords().getY(), e.getCoords().getZ()));
                 model.addVertex(ei);  
                 
-                Edge newEdge = new Edge(si, ei);
-                model.relpaceEdge(vizinha, newEdge, s, e);  
+
+                Edge newEdge = new Edge(si, ei);                   
                 vizinha.getValues().put("Done", true);
+                model.relpaceEdge(vizinha, newEdge, s, e);  
+
    
                 
-                LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
+                LinkedList <Vertex> verticesAux = new LinkedList<Vertex>();
                 verticesAux.add(s);
                 verticesAux.add(si);
                 verticesAux.add(e);
