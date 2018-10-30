@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
@@ -74,10 +73,11 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
     HalfEdgeDataStructure model = this.intFrame.getView().getController().getModel();
     LinkedList<Face> faces = model.getFacesList();
+    LinkedList<Edge> edgesAux = model.getEdgesList();
     for (int i = 0; i < faces.size(); i++) {
 
       Face face = faces.get(i);
-      if (!face.getValues().containsKey("Interface") && !face.getValues().containsKey("Done")) {
+      if (!face.getValues().containsKey("Interface")) {
 
         LinkedList<Edge> edges = model.getEdges(face);
 
@@ -90,28 +90,29 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
             Face vizinha = (Face) aux.get(k);
 
             if (!vizinha.getId().equals(face.getId()) && !vizinha.getValues().containsKey("Interface")) {
-              if (!face.getValues().containsKey("Done")) {
 
                 System.out.println("Achou a face:" + vizinha.getId());
+                
+                
+                //rotacionar 
 
                 Vertex s = edge.getVStart();
                 String ids = model.getVerticesList().size() + 1 + "";
-                Vertex si = new Vertex(ids, new IPoint3d(s.getCoords().getX() + 0.1, s.getCoords().getY(), s.getCoords().getZ()));
+                Vertex si = new Vertex(ids, new IPoint3d(s.getCoords().getX(), s.getCoords().getY() + 0.1, s.getCoords().getZ()));
                 model.addVertex(si);
 
                 Vertex e = edge.getVEnd();
                 String ide = model.getVerticesList().size() + 1 + "";
-                Vertex ei = new Vertex(ide, new IPoint3d(e.getCoords().getX() + 0.1, e.getCoords().getY(), e.getCoords().getZ()));
-                model.addVertex(ei);  
+                Vertex ei = new Vertex(ide, new IPoint3d(e.getCoords().getX(), e.getCoords().getY() + 0.1, e.getCoords().getZ()));
+                model.addVertex(ei);
                 
-
-                Edge newEdge = new Edge(si, ei);                   
+                
+                Edge newEdge = new Edge(si, ei);
+                model.addEdge(newEdge);
+                model.relpaceEdge(vizinha, newEdge, s, e);               
                 vizinha.getValues().put("Done", true);
-                model.relpaceEdge(vizinha, newEdge, s, e);  
 
-   
-                
-                LinkedList <Vertex> verticesAux = new LinkedList<Vertex>();
+                LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
                 verticesAux.add(s);
                 verticesAux.add(si);
                 verticesAux.add(e);
@@ -125,10 +126,8 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
                 model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
                 model.getFacesList().getLast().getValues().put("Interface", true);
 
-                
+ //               this.intFrame.getView().getController().setModel(model);            
 
-
-              }
             }
           }
 

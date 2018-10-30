@@ -2426,76 +2426,81 @@ public class HalfEdgeDataStructure implements Serializable {
    * @param f
    *          the face to replace the incidence
    */
-  public void relpaceEdge(Face vizinha, Edge edge, Vertex VStart, Vertex VEnd) {
+  public void relpaceEdge(Face vizinha, Edge newEdge, Vertex VStart, Vertex VEnd) {
 
     for (int k = 0; k < vizinha.getLoopList().get(0).getHalfEdgeList().size(); k++) {
+      
       HalfEdge halfEdge = vizinha.getLoopList().get(0).getHalfEdgeList().get(k);
-
-      if (edge.getVStart().getId().equals(VStart.getId()) && edge.getVEnd().getId().equals(VEnd.getId())) {
-
-        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
-         
-          halfEdge.setVertex(edge.getVStart());
-
-        } else { // LeftHalfEdge
-
-          halfEdge.setVertex(edge.getVEnd());
-
-        }
-
-      } else if (edge.getVStart().getId().equals(VEnd.getId()) && edge.getVEnd().getId().equals(VStart.getId())) {
-
-        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
-
-          halfEdge.setVertex(edge.getVEnd());
-
-        } else { // LeftHalfEdge
-
-          halfEdge.setVertex(edge.getVStart());
+      Edge edge = halfEdge.getEdge();     
+      
+      if (edge.getVStart().getId().equals(VStart.getId()) && edge.getVEnd().getId().equals(VEnd.getId())) {               
+        
+        Edge edge1 = newEdge;
+        vizinha.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getLeftHalfEdge());
 
 
-        }
+      } else if (edge.getVStart().getId().equals(VEnd.getId()) && edge.getVEnd().getId().equals(VStart.getId())) {        
+
+        Edge edge1 = newEdge;
+        vizinha.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
 
       } else if (edge.getVStart().getId().equals(VStart.getId())) {
+        
 
         if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
-
-          halfEdge.setVertex(edge.getVStart());
+          
+          Edge edge1 = new Edge(newEdge.getVStart(), edge.getVEnd());
+          this.removeEdge(edge);
+          this.addEdge(edge1);
+          vizinha.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
 
         } else { // LeftHalfEdge
-
+          
+ //         halfEdge.setVertex(newEdge.getVEnd());
+          
         }
 
       } else if (edge.getVStart().getId().equals(VEnd.getId())) {
+        
 
         if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
-
-          halfEdge.setVertex(edge.getVEnd());
+          
+          Edge edge1 = new Edge(newEdge.getVStart(), edge.getVEnd());
+          this.removeEdge(edge);
+          this.addEdge(edge1);
+          vizinha.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
+          
 
         } else { // LeftHalfEdge
-
+          
+//          halfEdge.setVertex(newEdge.getVStart());
+                   
         }
-
       } else if (edge.getVEnd().getId().equals(VEnd.getId())) {
-
-        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
-
-        } else { // LeftHalfEdge
-
-          halfEdge.setVertex(edge.getVEnd());
-
-        }
+        
+        Edge edge1 = new Edge(edge.getVStart(), newEdge.getVEnd());
+        this.removeEdge(edge);
+        this.addEdge(edge1);
+        vizinha.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
+          
 
       } else if (edge.getVEnd().getId().equals(VStart.getId())) {
+        
 
         if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
-
+          
+//          halfEdge.setVertex(newEdge.getVEnd());
+          
         } else { // LeftHalfEdge
-
-          halfEdge.setVertex(edge.getVStart());
-
+          
+          halfEdge.setVertex(newEdge.getVStart());
+          
+          
         }
-      }   
-    }    
-  }  
+      }
+    }
+  }
 }
+
+
+
