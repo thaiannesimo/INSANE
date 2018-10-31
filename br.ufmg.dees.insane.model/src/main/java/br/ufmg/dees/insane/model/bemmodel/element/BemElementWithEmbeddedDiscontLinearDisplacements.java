@@ -231,6 +231,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       f.scale(-1.0);
       IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
       duJump.set(new LinearEquationSystems().croutSolver(dfdu, f));
+      double det = dfdu.determinantLU();
       displJump.add(duJump);
 
       if (displJump.norm() > zero) {
@@ -266,7 +267,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     //-----------------------------------------------------------------------------------
     
-    for(int i=0; i< this.getIncidence().size() ; i++){
+    for(int i=0; i<this.getIncidence().size() ; i++){
       
       Representation repr = ((BemNode) this.getIncidence().get(i).getNode()).getDgn().getRepresentation();
       
@@ -385,7 +386,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     //-----------------------------------------------------------------------------------
 
-    for(int i=0; i< this.getIncidence().size() ; i++){
+    for(int i=0; i<this.getIncidence().size() ; i++){
       
       Representation repr = ((BemNode) this.getIncidence().get(i).getNode()).getDgn().getRepresentation(); 
       
@@ -637,7 +638,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     } 
     
     //mFunction = 0.5 - phiFunction;
-    mFunction = 1.0 - phiFunction;
+    mFunction = 100.0 - phiFunction;
 
     return mFunction;
     

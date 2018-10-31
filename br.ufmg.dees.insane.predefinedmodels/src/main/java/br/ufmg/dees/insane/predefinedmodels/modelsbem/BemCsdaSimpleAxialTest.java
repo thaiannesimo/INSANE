@@ -66,13 +66,13 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
   private static double dNu = 0.0;
 
   private static double ft = 1.0;
-  private static double gf = 0.0035;
+  private static double gf = 0.035;
 
   private static Double a = 1.0;
   private static Double h = 1.0;
   private static Double w = 1.0;
   private static Double t = 1.0;
-  
+
   //private static int neA = 4; // original
   //private static int neH = 4; // original
   private static int neA = 1;
