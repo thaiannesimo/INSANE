@@ -82,14 +82,18 @@ public class Convergence {
    * @return if the convergence occurs
    */
   public boolean checkConvergence(IVector v1, IVector v2) {
+    //   System.out.println("\ndxconv = " + v1);
+    //   System.out.println("\nxconv = " + v2);
     double aux1 = v1.dot(v1);
     double aux2 = v2.dot(v2);
 
     aux1 = Math.sqrt(aux1);
     aux2 = Math.sqrt(aux2);
 
+    System.out.println("\ndxcon = " + aux1);
+    System.out.println("\nxcon = " + aux2);
     this.error = aux1 / aux2;
-
+    System.out.println("\ncurrentError = " + this.error); 
     return (aux1 < (aux2 * tolerance));
   }
 

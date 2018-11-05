@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXml;
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.LoadingSplashScreen;
@@ -221,7 +221,7 @@ public final class LoadXmlFileDialog extends JDialog {
     stepField.setPreferredSize(new Dimension(10, 10));
     stepField.setMinimumSize(new Dimension(10, 10));
     stepField.setSize(new Dimension(10, 10));
-    stepField.setValue(PersistenceAsXml.getPrintSteps());
+    stepField.setValue(PersistenceAsXML.getPrintSteps());
     // if (allStepsCheckBox.isSelected()) {
     // stepField.setEnabled(false);
     // } else {
@@ -575,7 +575,7 @@ public final class LoadXmlFileDialog extends JDialog {
           stepPostp.setModel(model);
           postpModel.getModelList().add(stepPostp);
 
-          loadCont = loadCont + PersistenceAsXml.getPrintSteps();
+          loadCont = loadCont + PersistenceAsXML.getPrintSteps();
 
           loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
           loadDialog.getTextArea().append("  " + aux + "\n");
@@ -742,7 +742,7 @@ public final class LoadXmlFileDialog extends JDialog {
           stepPostp.setModel(model);
           postpModel.getModelList().add(stepPostp);
 
-          loadCont = loadCont + PersistenceAsXml.getPrintSteps();
+          loadCont = loadCont + PersistenceAsXML.getPrintSteps();
 
           loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
           loadDialog.getTextArea().append("  " + aux + "\n");
@@ -924,7 +924,7 @@ public final class LoadXmlFileDialog extends JDialog {
           stepPostp.setModel(model);
           postpModel.getModelList().add(stepPostp);
 
-          loadCont = loadCont + PersistenceAsXml.getPrintSteps();
+          loadCont = loadCont + PersistenceAsXML.getPrintSteps();
 
           loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
           loadDialog.getTextArea().append("  " + aux + "\n");

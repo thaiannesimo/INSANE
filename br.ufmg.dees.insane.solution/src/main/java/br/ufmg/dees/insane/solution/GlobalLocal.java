@@ -389,6 +389,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           localAssembler.update();
 
           IVector desl = localAssembler.getXu();
+          System.out.println("DESLOC = " + desl);
           // Internal forces
           IVector forc = localAssembler.getFp();
           double strainEnergy = (desl.dot(forc)) / 2;

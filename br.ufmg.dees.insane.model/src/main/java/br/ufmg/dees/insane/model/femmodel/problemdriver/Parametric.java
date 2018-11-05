@@ -141,8 +141,7 @@ public class Parametric extends SolidMech {
     }
     // add Line Equivalent Node Values
     if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
-      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues()
-          .get(Element.LINE_DUAL_VARIABLE);
+      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
       Iterator<ElementLoad> it = dualVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();

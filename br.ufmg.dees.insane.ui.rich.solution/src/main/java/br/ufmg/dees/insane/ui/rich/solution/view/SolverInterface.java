@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.ui.rich.solution.view;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 
 import java.awt.Color;
@@ -83,7 +83,7 @@ public class SolverInterface extends JFrame {
   private String name;
   private String savePath;
   private String saveName;
-  private PersistenceAsXml persistence = new PersistenceAsXml();
+  private PersistenceAsXML persistence = new PersistenceAsXML();
   private boolean isPathSet = false;
   private Thread t2 = new Thread();
   private final SolverInterface solverInterface;
@@ -146,7 +146,7 @@ public class SolverInterface extends JFrame {
 
     loadFileButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
-        persistence = new PersistenceAsXml();
+        persistence = new PersistenceAsXML();
         fileChooser = new JFileChooser();
         fileChooser.setFileFilter(filter);
         fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
@@ -415,7 +415,7 @@ public class SolverInterface extends JFrame {
    * .
    * @return the persistence
    */
-  public PersistenceAsXml getPersistence() {
+  public PersistenceAsXML getPersistence() {
     return persistence;
   }
 
@@ -423,7 +423,7 @@ public class SolverInterface extends JFrame {
    * .
    * @param persistence the persistence to set
    */
-  public void setPersistence(PersistenceAsXml persistence) {
+  public void setPersistence(PersistenceAsXML persistence) {
     this.persistence = persistence;
   }
 

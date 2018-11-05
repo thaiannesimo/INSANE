@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
@@ -116,7 +116,7 @@ public class ProcessorCommand implements Command {
 
     // String aux = frame.getMeshName();
 
-    PersistenceAsXml pXML = new PersistenceAsXml();
+    PersistenceAsXML pXML = new PersistenceAsXML();
     pXML.setModel(femModel);
     pXML.setSolution(solution);
     pXML.init();

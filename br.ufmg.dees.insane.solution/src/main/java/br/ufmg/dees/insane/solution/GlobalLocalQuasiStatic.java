@@ -786,6 +786,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
     this.GlobalLocalIterations = globalLocalIterations;
   }
   
+  
   /**
    * @return numMaxSteps
    */

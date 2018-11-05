@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.full;
 
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.util.Iterator;
@@ -39,7 +39,7 @@ import java.util.Iterator;
  */
 public class InnerSolver extends Thread {
 
-  private PersistenceAsXml pXML;
+  private PersistenceAsXML pXML;
   private FemAssembler a;
   private InternalInterface intFrame;
 
@@ -50,7 +50,7 @@ public class InnerSolver extends Thread {
    * @param a Assembler
    * @param intFrame interface.
    */
-  public InnerSolver(PersistenceAsXml pXML, FemAssembler a, InternalInterface intFrame) {
+  public InnerSolver(PersistenceAsXML pXML, FemAssembler a, InternalInterface intFrame) {
     this.pXML = pXML;
     this.a = a;
     this.intFrame = intFrame;
@@ -71,7 +71,7 @@ public class InnerSolver extends Thread {
         // a.assignInitialState();
         LoadCombination loadCombination = it.next();
         pXML.getSolution().setLoadCombination(loadCombination);
-        PersistenceAsXml.setData(intFrame.getCombinable().getDegenerationsDataStructureMap());
+        PersistenceAsXML.setData(intFrame.getCombinable().getDegenerationsDataStructureMap());
 
         try {
           pXML.getSolution().execute();

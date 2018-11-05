@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.predefinedmodels.main;
 
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.predefinedmodels.modelsfem.FemModelCreator;
 import br.ufmg.dees.insane.predefinedmodels.modelsfem.FemModelInstance;
 import br.ufmg.dees.insane.predefinedmodels.output.CompactOutput;
@@ -49,7 +49,7 @@ public class FemAnalysis implements Observer {
   private Model model;
   private FemAssembler assembler;
   private Solution solution;
-  private PersistenceAsXml persistence;
+  private PersistenceAsXML persistence;
 
   private long currentStartingTime;
   private Integer currentDiscretizationFactor;
@@ -150,7 +150,7 @@ public class FemAnalysis implements Observer {
   /** */
   private void setUpPersistence() {
 
-    persistence = new PersistenceAsXml();
+    persistence = new PersistenceAsXML();
 
     subPath = model.getLabel();
     if (!Solver.getSolve()) {

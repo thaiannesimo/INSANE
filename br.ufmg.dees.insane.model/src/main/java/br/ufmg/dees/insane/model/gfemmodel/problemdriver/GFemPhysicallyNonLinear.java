@@ -70,6 +70,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
 	/** Modified for non-linear global-local analysis */
 	/** {@inheritDoc} */
 	@Override
+	@SuppressWarnings("unchecked")
 	public IMatrix getIncrementalC(Element e) throws Exception {
 	  ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -193,6 +194,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
 
 	/** {@inheritDoc} */
 	@Override
+	@SuppressWarnings("unchecked")
 	public IMatrix getTotalC(Element e) throws Exception {
 	  ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
     // ArrayList<Element> localElements = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS"));

@@ -799,6 +799,7 @@ public class LinearEquationSystems implements Serializable {
       System.out.println(" Babuska= " + Math.abs(var));
     }
     x = (IVector) tij.vecDotVec(ui);
+    System.out.println("\nXBABUSKA = " + x);
     return x;
   }
 

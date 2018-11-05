@@ -153,6 +153,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       long startTime = System.currentTimeMillis();
       IMatrix cuu = assembler.getCuu();
+      System.out.println("\nCuuPh = " + cuu); 
       long endTime = System.currentTimeMillis();
       System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(),
           (endTime - startTime));
@@ -247,10 +248,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
       assembler.setXp();
       assembler.update();
 
-      // IVector desl = assembler.getX();
+       IVector deslo = assembler.getX();
       // IVector forc = assembler.getE();
       // double strainEnergy = (desl.dot(forc)) / 2;
-      // System.out.println("Strain Energy = " + strainEnergy);
+       System.out.println("DESLOCAMENTO = " + deslo);
 
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
         IVector desl = null;

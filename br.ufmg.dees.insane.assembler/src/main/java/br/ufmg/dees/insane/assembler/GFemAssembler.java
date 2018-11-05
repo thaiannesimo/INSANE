@@ -174,10 +174,10 @@ public class GFemAssembler extends FemAssembler {
     }
     // Adding stiffness related with penalty method
     double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
+    // penalty
+    // factor
+    // from
+    // model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -198,10 +198,10 @@ public class GFemAssembler extends FemAssembler {
       }
     }
     double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking
-                                                                      // kappa -
-                                                                      // cauchy
-                                                                      // boundary
-                                                                      // condition
+    // kappa -
+    // cauchy
+    // boundary
+    // condition
     if (kappa != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -221,7 +221,9 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
+    System.out.println("\nKrElastico = " + kr); 
     return (kr);
+
   }
 
   @Override
@@ -259,10 +261,10 @@ public class GFemAssembler extends FemAssembler {
     }
     // Adding stiffness related with penalty method
     double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
+    // penalty
+    // factor
+    // from
+    // model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -282,6 +284,7 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
+    System.out.println("\nKrInc = " + kr); 
     return (kr);
   }
 
@@ -320,10 +323,10 @@ public class GFemAssembler extends FemAssembler {
     }
     // Adding stiffness related with penalty method
     double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
+    // penalty
+    // factor
+    // from
+    // model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -364,6 +367,41 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
+
+    // Adding stiffness related with penalty method - Anelize
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
+    // penalty
+    // factor
+    // from
+    // model
+    if (penaltyFactor != 0) {
+      IMatrix cpmExpanded = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+      cpmExpanded.setZero();
+      elements = this.getModel().getElementsList().listIterator();
+      while (elements.hasNext()) {
+        Element element = elements.next();
+        int[] redEquations = this.getElementEquations(element);
+        IMatrix cpm = ((GFemElement) element).getCpm();
+        cpm.scale(penaltyFactor);
+        // Adding elements' stiffness matrix to model's stiffness matrix
+        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+            int a = redEquations[i];
+            int b = redEquations[j];
+            if (a > 0 && b > 0) {
+              cpmExpanded.setElement(a - 1, b - 1, cpmExpanded.getElement(a - 1, b - 1) + cpm.getElement(i, j));
+            }
+          }
+        }
+
+      }
+      IVector result = cpmExpanded.mul(this.getXu());
+      System.out.println("\nResult = " + result); 
+      efv.add(result);
+      System.out.println("\nEfv1 = " + efv); 
+    }
+
+    System.out.println("\nFP = " + efv); 
     return (efv);
   }
 
@@ -378,27 +416,28 @@ public class GFemAssembler extends FemAssembler {
           if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
             pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
                 pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1)
-                    + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+                + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
           }
         }
       }
       // Adding concentrated "restraints" related with penalty method
       double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                  // penalty
-                                                                                  // factor
-                                                                                  // from
-                                                                                  // model
+      // penalty
+      // factor
+      // from
+      // model
       if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE_RESTRAINT)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
             pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
                 pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1)
-                    + node.getNodeValues(Node.DUAL_VARIABLE_RESTRAINT).getDoublePointValue(i));
+                + node.getNodeValues(Node.DUAL_VARIABLE_RESTRAINT).getDoublePointValue(i));
           }
         }
         pr.scale(penaltyFactor);
       }
     }
+    System.out.println("\nNP = " + pr); 
     return (pr);
   }
 
@@ -418,7 +457,7 @@ public class GFemAssembler extends FemAssembler {
           if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
             pr.setElement((-node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)) - 1,
                 pr.getElement((-node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)) - 1)
-                    + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+                + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
           }
         }
       }
@@ -446,17 +485,20 @@ public class GFemAssembler extends FemAssembler {
     }
     // Adding forces related with penalty method
     double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
+    // penalty
+    // factor
+    // from
+    // model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
         Element element = elements.next();
         int[] redEquations = this.getElementEquations(element);
         IVector rpm = ((GFemElement) element).getRpm();
+        IVector epm = ((GFemElement) element).getE();
         rpm.scale(penaltyFactor);
+        System.out.println("\nrpmAssem = " + rpm); 
+        System.out.println("\nepmAssem = " + epm); 
         // Adding elements' equivalent DualVariable vector to model's
         // equivalent DualVariable vector
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
@@ -490,6 +532,7 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
+    System.out.println("\nEP = " + efv); 
     return (efv);
   }
 
