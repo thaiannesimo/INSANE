@@ -47,6 +47,9 @@ public class Face implements Serializable {
   private Solid planarSubdivision;
   private String id;
   private LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
+  private ArrayList<Face> facesVizinhas = new ArrayList<Face>(); 
+  private ArrayList<Edge> oldEdgesVizinhas = new ArrayList<Edge>();
+  private ArrayList<Edge> newEdgesVizinhas = new ArrayList<Edge>();
 
   /**
    * The constructor of this class.
@@ -210,5 +213,29 @@ public class Face implements Serializable {
    */
   public LinkedList<Vertex> getInternalVertices() {
     return internalVertices;
+  }
+
+  public ArrayList<Face> getFacesVizinhas() {
+    return facesVizinhas;
+  }
+
+  public void setFacesVizinhas(ArrayList<Face> facesVizinhas) {
+    this.facesVizinhas = facesVizinhas;
+  }
+
+  public ArrayList<Edge> getOldEdgesVizinhas() {
+    return oldEdgesVizinhas;
+  }
+
+  public void setOldEdgesVizinhas(ArrayList<Edge> oldEdgesVizinhas) {
+    this.oldEdgesVizinhas = oldEdgesVizinhas;
+  }
+
+  public ArrayList<Edge> getNewEdgesVizinhas() {
+    return newEdgesVizinhas;
+  }
+
+  public void setNewEdgesVizinhas(ArrayList<Edge> newEdgesVizinhas) {
+    this.newEdgesVizinhas = newEdgesVizinhas;
   }
 }
