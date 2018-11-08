@@ -27,7 +27,10 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.ListIterator;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -36,6 +39,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -78,10 +82,202 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
     HalfEdgeDataStructure model = this.intFrame.getView().getController().getModel();
     LinkedList<Face> faces = model.getFacesList();
-    LinkedList<Edge> edgesAux = model.getEdgesList();
+    LinkedList<Edge> edges = model.getEdgesList();
+    LinkedList<Vertex> vertices = model.getVerticesList();
+    ArrayList<Edge> edgesToReplace = new ArrayList<Edge>();
+
     for (int i = 0; i < faces.size(); i++) {
 
       Face face = faces.get(i);
+
+      if (!face.getValues().containsKey("Interface")) {
+
+        edges = model.getEdges(face);
+
+        for (int j = 0; j < edges.size(); j++) {
+
+          Edge edge = edges.get(j);
+
+          ArrayList<Face> aux = model.getFacesWithTheEdge(edge);
+
+          for (int k = 0; k < aux.size(); k++) {
+
+            Face vizinha = (Face) aux.get(k);
+
+            if (!vizinha.getId().equals(face.getId()) && !vizinha.getValues().containsKey("Interface") && !face.getValues().containsKey("Done")) {
+
+              System.out.println("Achou a face:" + vizinha.getId());
+
+              face.getFacesVizinhas().add(vizinha);
+              face.getOldEdgesVizinhas().add(edge);
+              edgesToReplace.add(edge);
+
+              IVector coordLocal = this.transformaCoordGlobalLocal(edge);
+
+              HalfEdge hEAux = edge.getRightHalfEdge();
+              if (face.getLoopList().get(0).getHalfEdgeList().contains(hEAux)) {
+
+                IVector coordLocalAdicionado = this.addH(coordLocal);
+                IVector coordGlobalAdicionado = this.transformaCoordLocalGlobal(edge, coordLocalAdicionado);
+
+                String idsAdd = vertices.size() + 1 + "";
+                Vertex siAdd = null;
+                IPoint3d psiAdd = new IPoint3d(coordGlobalAdicionado.getElement(0), coordGlobalAdicionado.getElement(1), coordGlobalAdicionado.getElement(2));
+                siAdd = new Vertex(idsAdd, psiAdd);
+                vertices.add(siAdd);
+
+                String ideAdd = vertices.size() + 1 + "";
+                Vertex eiAdd = null;
+                IPoint3d peiAdd = new IPoint3d(coordGlobalAdicionado.getElement(3), coordGlobalAdicionado.getElement(4), coordGlobalAdicionado.getElement(5));
+                eiAdd = new Vertex(ideAdd, peiAdd);
+                vertices.add(eiAdd);
+
+                Edge newEdgeAdd = new Edge(siAdd, eiAdd);
+                model.addEdge(newEdgeAdd);
+                face.getNewEdgesVizinhas().add(newEdgeAdd);
+
+              } else {
+
+                IVector coordLocalSubtraido = this.subtraiH(coordLocal);
+                IVector coordGlobalSubtraido = this.transformaCoordLocalGlobal(edge, coordLocalSubtraido);
+
+                String idsSub = vertices.size() + 1 + "";
+                Vertex siSub = null;
+                IPoint3d psiSub = new IPoint3d(coordGlobalSubtraido.getElement(0), coordGlobalSubtraido.getElement(1), coordGlobalSubtraido.getElement(2));
+                siSub = new Vertex(idsSub, psiSub);
+                vertices.add(siSub);
+
+                String ideSub = vertices.size() + 1 + "";
+                Vertex eiSub = null;
+                IPoint3d peiSub = new IPoint3d(coordGlobalSubtraido.getElement(3), coordGlobalSubtraido.getElement(4), coordGlobalSubtraido.getElement(5));
+                eiSub = new Vertex(ideSub, peiSub);
+                vertices.add(eiSub);
+
+                Edge newEdgeSub = new Edge(siSub, eiSub);
+                model.addEdge(newEdgeSub);
+                face.getNewEdgesVizinhas().add(newEdgeSub);
+              }
+
+            }
+          }
+        }
+        face.getValues().put("Done", true);
+      }
+
+    }
+
+    for (int i = 0; i < faces.size(); i++) {
+      Face face = faces.get(i);
+      ArrayList<Face> viz = face.getFacesVizinhas();
+
+      for (int j = 0; j < viz.size(); j++) {
+        ArrayList<Edge> oldEdges = face.getOldEdgesVizinhas();
+        ArrayList<Edge> newEdges = face.getNewEdgesVizinhas();
+        Face vizinha = viz.get(j);
+        Edge oldEdge = oldEdges.get(j);
+        Edge newEdge = newEdges.get(j);
+
+        model.relpaceEdge(face, newEdge, oldEdge.getVStart(), oldEdge.getVEnd(), edgesToReplace);
+      }
+
+    }
+
+    for (int k = 0; k < edgesToReplace.size(); k++) {
+      Edge edge = edgesToReplace.get(k);
+      model.removeEdge(edge);
+      Vertex vs = edge.getVStart();
+      Vertex ve = edge.getVEnd();
+      model.removeVertexList(vs);
+      model.removeVertexList(ve);
+    }
+
+    for (int i = 0; i < faces.size(); i++) {
+      Face face = faces.get(i);
+      ArrayList<Face> vizList = face.getFacesVizinhas();
+      for (int j = 0; j < vizList.size(); j++) {
+        Face viz = vizList.get(j);
+        for (int h = 0; h < face.getLoopList().get(0).getHalfEdgeList().size(); h++) {
+          Edge face1Edge = face.getLoopList().get(0).getHalfEdgeList().get(h).getEdge();
+
+          for (int l = 0; l < viz.getLoopList().get(0).getHalfEdgeList().size(); l++) {
+            Edge face2Edge = viz.getLoopList().get(0).getHalfEdgeList().get(l).getEdge();
+            
+            double coordXs1 = face1Edge.getVStart().getCoords().getX();
+            double coordXs2 = face2Edge.getVStart().getCoords().getX();
+            double coordXe1 = face1Edge.getVEnd().getCoords().getX();
+            double coordXe2 = face2Edge.getVEnd().getCoords().getX();
+            double a = coordXs1 + 0.1;
+            double b = coordXe1 + 0.1;
+            
+            double coordYs1 = face1Edge.getVStart().getCoords().getY();
+            double coordYs2 = face2Edge.getVStart().getCoords().getY();
+            double coordYe1 = face1Edge.getVEnd().getCoords().getY();
+            double coordYe2 = face2Edge.getVEnd().getCoords().getY();
+            double c = coordYs1 + 0.1;
+            double d = coordYe1 + 0.1;
+            
+            double tol = 0.0000000001;
+            if (Math.abs(a-coordXs2)<=tol && Math.abs(b-coordXe2)<=tol && !face.getValues().containsKey("OK")) {
+
+              LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
+              verticesAux.add(face1Edge.getVStart());
+              verticesAux.add(face2Edge.getVStart());
+              verticesAux.add(face1Edge.getVEnd());
+              model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
+              model.getFacesList().getLast().getValues().put("Interface", true);
+
+              verticesAux = new LinkedList<Vertex>();
+              verticesAux.add(face2Edge.getVStart());
+              verticesAux.add(face2Edge.getVEnd());
+              verticesAux.add(face1Edge.getVEnd());
+              model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
+              model.getFacesList().getLast().getValues().put("Interface", true);
+
+            } else if (Math.abs(c-coordYs2) < tol && Math.abs(d-coordYe2) < tol && !face.getValues().containsKey("OK")) {
+
+              LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
+              verticesAux.add(face1Edge.getVStart());
+              verticesAux.add(face2Edge.getVStart());
+              verticesAux.add(face1Edge.getVEnd());
+              model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
+              model.getFacesList().getLast().getValues().put("Interface", true);
+
+              verticesAux = new LinkedList<Vertex>();
+              verticesAux.add(face2Edge.getVStart());
+              verticesAux.add(face2Edge.getVEnd());
+              verticesAux.add(face1Edge.getVEnd());
+              model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
+              model.getFacesList().getLast().getValues().put("Interface", true);
+
+            }
+
+          }
+
+        }
+      }
+      
+      face.getValues().put("OK", true);
+
+    }
+    
+    this.intFrame.getView().getController().setModel(model);
+    this.intFrame.getView().getDrawingArea().recompose();
+    this.intFrame.getView().getDrawingArea().display();
+  }
+
+  /**
+   * The execute method.
+   */
+  public void execute2() {
+
+    HalfEdgeDataStructure model = this.intFrame.getView().getController().getModel();
+    LinkedList<Face> faces = model.getFacesList();
+    LinkedList<Edge> edgesToRemove = model.getEdgesList();
+
+    for (int i = 0; i < faces.size(); i++) {
+
+      Face face = faces.get(i);
+      face.getValues().put("done", new ArrayList<Face>());
       if (!face.getValues().containsKey("Interface")) {
 
         LinkedList<Edge> edges = model.getEdges(face);
@@ -94,102 +290,95 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
           for (int k = 0; k < aux.size(); k++) {
             Face vizinha = (Face) aux.get(k);
 
-            if (!vizinha.getId().equals(face.getId()) && !vizinha.getValues().containsKey("Interface")) {
+            if (!vizinha.getValues().containsKey("Replace")) {
+//              vizinha.getValues().put("Replace", new ArrayList<ReplaceEdge>());
+            }
 
-                System.out.println("Achou a face:" + vizinha.getId());
-                
-                double vStartCoordX = edge.getVStart().getCoords().getX();
-                double vStartCoordY = edge.getVStart().getCoords().getY();
-                
-                double vEndCoordX = edge.getVEnd().getCoords().getX();
-                double vEndCoordY = edge.getVEnd().getCoords().getY();
-                
-                double dist = edge.getVStart().getCoords().distance(edge.getVEnd().getCoords());
-                
-                double cosTeta = (vEndCoordX - vStartCoordX) / dist;
-                double senTeta = (vEndCoordY - vStartCoordY) / dist;
+            boolean done = false;
+            if (vizinha.getValues().containsKey("done")) {
+              ArrayList<Face> auxfaceslist = (ArrayList<Face>) vizinha.getValue("done");
+              done = auxfaceslist.contains(face);
+            }
 
-                IMatrix transGlobalLocal = new IMatrix(4, 4);
-                
-                transGlobalLocal.setElement(0, 0, cosTeta);
-                transGlobalLocal.setElement(0, 1, senTeta);
-                transGlobalLocal.setElement(1, 0, -senTeta);
-                transGlobalLocal.setElement(1, 1, cosTeta);
-                transGlobalLocal.setElement(2, 2, cosTeta);
-                transGlobalLocal.setElement(2, 3, senTeta);
-                transGlobalLocal.setElement(3, 2, -senTeta);
-                transGlobalLocal.setElement(3, 3, cosTeta);
-                
-                IMatrix transLocalGlobal = new IMatrix(4, 4);
-                transLocalGlobal.setElement(0, 0, cosTeta);
-                transLocalGlobal.setElement(0, 1, -senTeta);
-                transLocalGlobal.setElement(1, 0, senTeta);
-                transLocalGlobal.setElement(1, 1, cosTeta);
-                transLocalGlobal.setElement(2, 2, cosTeta);
-                transLocalGlobal.setElement(2, 3, -senTeta);
-                transLocalGlobal.setElement(3, 2, senTeta);
-                transLocalGlobal.setElement(3, 3, cosTeta);
-                
-                IVector coordGlobal = new IVector(4);
-                
-                coordGlobal.setElement(0, vStartCoordX);
-                coordGlobal.setElement(1, vStartCoordY);
-                coordGlobal.setElement(2, vEndCoordX);
-                coordGlobal.setElement(3, vEndCoordY);
-                
-                
-                IVector coordLocal = transGlobalLocal.mul(coordGlobal);
-                
-                IVector somaH = new IVector(4);
-                somaH.setElement(1, (0.1)/2);
-                somaH.setElement(3, (0.1)/2);
-                
-                IVector coordLocalAux = coordLocal.add2(somaH);             
-                IVector coordGlobalAux = transLocalGlobal.mul(coordLocalAux);
-                
-                edge.getVStart().getCoords().setX(coordGlobalAux.getElement(0));
-                edge.getVStart().getCoords().setY(coordGlobalAux.getElement(1));
-                edge.getVEnd().getCoords().setX(coordGlobalAux.getElement(2));
-                edge.getVEnd().getCoords().setY(coordGlobalAux.getElement(3));
-                
-                IVector subtraiH = new IVector (4);
-                subtraiH.setElement(1, (-0.1)/2);
-                subtraiH.setElement(3, (-0.1)/2);
-                
-                coordLocalAux = coordLocal.add2(subtraiH);
-                coordGlobalAux = transLocalGlobal.mul(coordLocalAux);
-                                          
-                Vertex s = edge.getVStart();
-                String ids = model.getVerticesList().size() + 1 + "";
-                Vertex si = new Vertex(ids, new IPoint3d(coordGlobalAux.getElement(0), coordGlobalAux.getElement(1), s.getCoords().getZ()));
+            if (!vizinha.getId().equals(face.getId()) && !vizinha.getValues().containsKey("Interface") && !done) {
+
+              System.out.println("Achou a face:" + vizinha.getId());
+
+              IVector coordLocal = this.transformaCoordGlobalLocal(edge);
+              IVector coordLocalAdicionado = this.addH(coordLocal);
+              IVector coordLocalSubtraido = this.subtraiH(coordLocal);
+              IVector coordGlobalAdicionado = this.transformaCoordLocalGlobal(edge, coordLocalAdicionado);
+              IVector coordGlobalSubtraido = this.transformaCoordLocalGlobal(edge, coordLocalSubtraido);
+
+              // edge.getVStart().getCoords().setX(coordGlobalAdicionado.getElement(0));
+              // edge.getVStart().getCoords().setY(coordGlobalAdicionado.getElement(1));
+              // edge.getVStart().getCoords().setZ(coordGlobalAdicionado.getElement(2));
+              // edge.getVEnd().getCoords().setX(coordGlobalAdicionado.getElement(3));
+              // edge.getVEnd().getCoords().setY(coordGlobalAdicionado.getElement(4));
+              // edge.getVEnd().getCoords().setZ(coordGlobalAdicionado.getElement(5));
+
+              // --------------------------------------------------------
+
+              Vertex s = edge.getVStart();
+              String ids = model.getVerticesList().size() + 1 + "";
+              Vertex si = null;
+
+              IPoint3d psi = new IPoint3d(coordGlobalSubtraido.getElement(0), coordGlobalSubtraido.getElement(1), coordGlobalSubtraido.getElement(2));
+              Vertex vAux = model.searchVertex(psi);
+              if (vAux != null) {
+                si = vAux;
+                System.out.println("ID_si: " + si.getId());
+              } else {
+                si = new Vertex(ids, psi);
                 model.addVertex(si);
+              }
 
-                Vertex e = edge.getVEnd();
-                String ide = model.getVerticesList().size() + 1 + "";
-                Vertex ei = new Vertex(ide, new IPoint3d(coordGlobalAux.getElement(2), coordGlobalAux.getElement(3), e.getCoords().getZ()));
+              Vertex e = edge.getVEnd();
+              String ide = model.getVerticesList().size() + 1 + "";
+              Vertex ei = null;
+
+              IPoint3d pei = new IPoint3d(coordGlobalSubtraido.getElement(3), coordGlobalSubtraido.getElement(4), coordGlobalSubtraido.getElement(5));
+              Vertex vAux2 = model.searchVertex(pei);
+              if (vAux2 != null) {
+                ei = vAux2;
+                System.out.println("ID_ei: " + ei.getId());
+              } else {
+                ei = new Vertex(ide, pei);
                 model.addVertex(ei);
-                
-                
-                Edge newEdge = new Edge(si, ei);
-                model.addEdge(newEdge);
-                model.relpaceEdge(vizinha, newEdge, s, e);               
-                vizinha.getValues().put("Done", true);
+              }
 
-                LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
-                verticesAux.add(s);
-                verticesAux.add(si);
-                verticesAux.add(e);
-                model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
-                model.getFacesList().getLast().getValues().put("Interface", true);
+              Edge newEdge = new Edge(si, ei);
+              model.addEdge(newEdge);
+              // --------------------------------------------------------
 
-                verticesAux = new LinkedList<Vertex>();
-                verticesAux.add(ei);
-                verticesAux.add(e);
-                verticesAux.add(si);
-                model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
-                model.getFacesList().getLast().getValues().put("Interface", true);
+              ((ArrayList<Face>) face.getValue("done")).add(vizinha);
+              // ((ArrayList<ReplaceEdge>)
+              // (vizinha.getValues().get("Replace"))).add(new
+              // ReplaceEdge(newEdge, edge));
 
- //               this.intFrame.getView().getController().setModel(model);            
+              // model.relpaceEdge(vizinha, newEdge, s, e);
+              // criar um identificador para constatar a iteração entre faces já
+              // realizada.
+
+              // --------------------------------------------------------
+              LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
+              verticesAux.add(s);
+              verticesAux.add(si);
+              verticesAux.add(e);
+              // model.fillModelFromAFace(verticesAux,
+              // (model.getFacesList().size() + 1) + "");
+              // model.getFacesList().getLast().getValues().put("Interface",
+              // true);
+
+              verticesAux = new LinkedList<Vertex>();
+              verticesAux.add(ei);
+              verticesAux.add(e);
+              verticesAux.add(si);
+              // model.fillModelFromAFace(verticesAux,
+              // (model.getFacesList().size() + 1) + "");
+              // model.getFacesList().getLast().getValues().put("Interface",
+              // true);
+              // --------------------------------------------------------
 
             }
           }
@@ -200,8 +389,21 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
     }
 
-    this.intFrame.getView().getController().setModel(model);
+    // for (int i = 0; i < model.getFacesList().size(); i++) {
+    // Face face = model.getFacesList().get(i);
+    // ArrayList<ReplaceEdge> replace = (ArrayList<ReplaceEdge>)
+    // face.getValues().get("Replace");
+    // for (int j = 0; j < replace.size(); j++) {
+    // ReplaceEdge aux = replace.get(j);
+    // Vertex s = aux.oldEdge.getVStart();
+    // Vertex e = aux.oldEdge.getVEnd();
+    // model.remodelaFace(face, aux.newEdge, s, e);
+    // }
+    // }
 
+    this.intFrame.getView().getController().setModel(model);
+    this.intFrame.getView().getDrawingArea().recompose();
+    this.intFrame.getView().getDrawingArea().display();
   }
 
   /**
@@ -216,6 +418,160 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
    */
   public void redo() {
 
+  }
+
+  public IVector transformaCoordGlobalLocal(Edge edge) {
+
+    double vStartCoordX = edge.getVStart().getCoords().getX();
+    double vStartCoordY = edge.getVStart().getCoords().getY();
+    double vStartCoordZ = edge.getVStart().getCoords().getZ();
+
+    double vEndCoordX = edge.getVEnd().getCoords().getX();
+    double vEndCoordY = edge.getVEnd().getCoords().getY();
+    double vEndCoordZ = edge.getVStart().getCoords().getZ();
+
+    // translação
+
+    double xm = (vStartCoordX + vEndCoordX) / 2.0;
+    double ym = (vStartCoordY + vEndCoordY) / 2.0;
+    double zm = (vStartCoordZ + vEndCoordZ) / 2.0;
+
+    double piX = vStartCoordX - xm;
+    double piY = vStartCoordY - ym;
+    double piZ = vStartCoordZ - zm;
+
+    double pfX = vEndCoordX - xm;
+    double pfY = vEndCoordY - ym;
+    double pfZ = vEndCoordZ - zm;
+
+    double dist = edge.getVStart().getCoords().distance(edge.getVEnd().getCoords());
+
+    double cosTeta = (pfX - piX) / dist;
+    double senTeta = (pfY - piY) / dist;
+
+    IMatrix transGlobalLocal = new IMatrix(6, 6);
+
+    transGlobalLocal.setElement(0, 0, cosTeta);
+    transGlobalLocal.setElement(0, 1, senTeta);
+    transGlobalLocal.setElement(1, 0, -senTeta);
+    transGlobalLocal.setElement(1, 1, cosTeta);
+    transGlobalLocal.setElement(2, 2, 1.0);
+    transGlobalLocal.setElement(3, 3, cosTeta);
+    transGlobalLocal.setElement(3, 4, senTeta);
+    transGlobalLocal.setElement(4, 3, -senTeta);
+    transGlobalLocal.setElement(4, 4, cosTeta);
+    transGlobalLocal.setElement(5, 5, 1.0);
+
+    IVector coordGlobal = new IVector(6);
+
+    coordGlobal.setElement(0, piX);
+    coordGlobal.setElement(1, piY);
+    coordGlobal.setElement(2, piZ);
+    coordGlobal.setElement(3, pfX);
+    coordGlobal.setElement(4, pfY);
+    coordGlobal.setElement(5, pfZ);
+
+    IVector coordLocal = transGlobalLocal.mul(coordGlobal);
+
+    return coordLocal;
+
+  }
+
+  public IVector transformaCoordLocalGlobal(Edge edge, IVector coordLocal) {
+
+    double vStartCoordX = edge.getVStart().getCoords().getX();
+    double vStartCoordY = edge.getVStart().getCoords().getY();
+    double vStartCoordZ = edge.getVStart().getCoords().getZ();
+
+    double vEndCoordX = edge.getVEnd().getCoords().getX();
+    double vEndCoordY = edge.getVEnd().getCoords().getY();
+    double vEndCoordZ = edge.getVStart().getCoords().getZ();
+
+    // translação
+
+    double xm = (vStartCoordX + vEndCoordX) / 2.0;
+    double ym = (vStartCoordY + vEndCoordY) / 2.0;
+    double zm = (vStartCoordZ + vEndCoordZ) / 2.0;
+
+    double piX = vStartCoordX - xm;
+    double piY = vStartCoordY - ym;
+    double piZ = vStartCoordZ - zm;
+
+    double pfX = vEndCoordX - xm;
+    double pfY = vEndCoordY - ym;
+    double pfZ = vEndCoordZ - zm;
+
+    double dist = edge.getVStart().getCoords().distance(edge.getVEnd().getCoords());
+
+    double cosTeta = (pfX - piX) / dist;
+    double senTeta = (pfY - piY) / dist;
+
+    IMatrix transGlobalLocal = new IMatrix(6, 6);
+
+    transGlobalLocal.setElement(0, 0, cosTeta);
+    transGlobalLocal.setElement(0, 1, senTeta);
+    transGlobalLocal.setElement(1, 0, -senTeta);
+    transGlobalLocal.setElement(1, 1, cosTeta);
+    transGlobalLocal.setElement(2, 2, 1.0);
+    transGlobalLocal.setElement(3, 3, cosTeta);
+    transGlobalLocal.setElement(3, 4, senTeta);
+    transGlobalLocal.setElement(4, 3, -senTeta);
+    transGlobalLocal.setElement(4, 4, cosTeta);
+    transGlobalLocal.setElement(5, 5, 1.0);
+
+    IVector coordGlobal = (transGlobalLocal.transpose3()).mul(coordLocal);
+
+    IVector coordGlobalTrans = new IVector(6);
+    coordGlobalTrans.setElement(0, coordGlobal.getElement(0) + xm);
+    coordGlobalTrans.setElement(1, coordGlobal.getElement(1) + ym);
+    coordGlobalTrans.setElement(2, coordGlobal.getElement(2) + zm);
+    coordGlobalTrans.setElement(3, coordGlobal.getElement(3) + xm);
+    coordGlobalTrans.setElement(4, coordGlobal.getElement(4) + ym);
+    coordGlobalTrans.setElement(5, coordGlobal.getElement(5) + zm);
+
+    return coordGlobalTrans;
+
+  }
+
+  public IVector addH(IVector coordLocal) {
+
+    IVector coordLocaltoAdd = new IVector(6);
+
+    coordLocaltoAdd.setElement(0, coordLocal.getElement(0));
+    coordLocaltoAdd.setElement(1, coordLocal.getElement(1));
+    coordLocaltoAdd.setElement(2, coordLocal.getElement(2));
+    coordLocaltoAdd.setElement(3, coordLocal.getElement(3));
+    coordLocaltoAdd.setElement(4, coordLocal.getElement(4));
+    coordLocaltoAdd.setElement(5, coordLocal.getElement(5));
+
+    IVector somaH = new IVector(6);
+    somaH.setElement(1, (0.1) / 2.0);
+    somaH.setElement(4, (0.1) / 2.0);
+
+    IVector coordLocalAdicionado = coordLocaltoAdd.add2(somaH);
+
+    return coordLocalAdicionado;
+
+  }
+
+  public IVector subtraiH(IVector coordLocal) {
+
+    IVector coordLocaltoSub = new IVector(6);
+
+    coordLocaltoSub.setElement(0, coordLocal.getElement(0));
+    coordLocaltoSub.setElement(1, coordLocal.getElement(1));
+    coordLocaltoSub.setElement(2, coordLocal.getElement(2));
+    coordLocaltoSub.setElement(3, coordLocal.getElement(3));
+    coordLocaltoSub.setElement(4, coordLocal.getElement(4));
+    coordLocaltoSub.setElement(5, coordLocal.getElement(5));
+
+    IVector subtraiH = new IVector(6);
+    subtraiH.setElement(1, (-0.1) / 2.0);
+    subtraiH.setElement(4, (-0.1) / 2.0);
+
+    IVector coordLocalSubtraido = coordLocaltoSub.add2(subtraiH);
+
+    return coordLocalSubtraido;
   }
 
 }
