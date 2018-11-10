@@ -478,6 +478,7 @@
         <xs:element minOccurs="0" ref="btht" />
         <xs:element minOccurs="0" ref="bthc" />
         <xs:element minOccurs="0" ref="Kr" />
+        <xs:element minOccurs="0" ref="K" />
         <xs:element minOccurs="0" ref="EquivalentStrain" />
         <xs:element minOccurs="0" ref="BETA_VOLUMETRIC_DAMAGE_FACTOR" />
         <xs:element minOccurs="0" ref="BETA_DEVIATORIC_DAMAGE_FACTOR" />
@@ -493,6 +494,7 @@
         <xs:element minOccurs="0" ref="JuDamageLaw" />
         <xs:element minOccurs="0" ref="JuMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsLemaitreDamageLaw" />
+         <xs:element minOccurs="0" ref="MazarsMisesDruckerPragerDamageLaw" />
         <xs:element minOccurs="0"
           ref="MazarsLemaitreMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsDamageLaw" />
@@ -705,6 +707,7 @@
   </xs:element>
 
   <xs:element name="Kr" type="xs:double" />
+    <xs:element name="K" type="xs:double" />
 
   <xs:element name="IFIDamageLaw">
     <xs:complexType>
@@ -752,6 +755,15 @@
   </xs:element>
 
   <xs:element name="MazarsLemaitreDamageLaw">
+    <xs:complexType>
+      <xs:all>
+        <xs:element minOccurs="0" ref="DamageLawVariables" />
+      </xs:all>
+      <xs:attribute name="class" type="xs:NCName" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+    <xs:element name="MazarsMisesDruckerPragerDamageLaw">
     <xs:complexType>
       <xs:all>
         <xs:element minOccurs="0" ref="DamageLawVariables" />

@@ -91,17 +91,21 @@ public class ScFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 
     if (!((Boolean) previous.get(SmearedCrackingConstitutiveModel.IS_CRACKED)).booleanValue()) {
 
-      IMatrix aux = am.getActiveInternalVariablesTensor(e);
-      aux.trim(2, 2);
-      IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
-      IMatrix values = ievd.getD();
-      IVector eigenvalues = new IVector(values.getNumCol());
-      for (int i = 0; i < 2; i++) {
-        eigenvalues.setElement(i, values.getElement(i, i));
-      }
-      IMatrix ev = new IMatrix(ievd.getV());
-      ev.transpose();
-      IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
+//    	IMatrix aux = am.getActiveInternalVariablesTensor(e);
+//      aux.trim(2, 2);
+//      IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+//      IMatrix values = ievd.getD();
+//      IVector eigenvalues = new IVector(values.getNumCol());
+//      for (int i = 0; i < 2; i++) {
+//        eigenvalues.setElement(i, values.getElement(i, i));
+//      }
+//      IMatrix ev = new IMatrix(ievd.getV());
+//      ev.transpose();
+//      IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
+
+	  IVector eigenvalues = am.getPrincipalValues(e);
+	  double angle = am.getPrincipalDirection(e);
+	  IMatrix transMatrix = am.getStrainTransformationMatrix(angle);
 
       cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
       cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);

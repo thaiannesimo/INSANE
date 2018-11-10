@@ -330,6 +330,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new VolumetricMaterial(20000.0, 0.2));
     imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2));
     imats.add(new ConcreteCohesiveCrack(20000.0, 0.2, 0.00002, 2.0, 416.67));
+    imats.add(new MazarsMisesDruckerPragerMaterial(20000.0, 0.2, 0.4));
     return imats;
   }
 
@@ -491,6 +492,9 @@ public abstract class Material implements Serializable, Documentable {
     if (JuMaterial.class.getSimpleName().equals(mat)) {
       material = new JuMaterial();
     }
+    if (MazarsMisesDruckerPragerMaterial.class.getSimpleName().equals(mat)) {
+      material = new MazarsMisesDruckerPragerMaterial();
+    }
     if (JuMicropolarMaterial.class.getSimpleName().equals(mat)) {
       material = new JuMicropolarMaterial();
     }
@@ -539,6 +543,9 @@ public abstract class Material implements Serializable, Documentable {
     if (MomentCurvatureMaterial.class.getSimpleName().equals(mat)) {
       material = new MomentCurvatureMaterial();
     }
+    if (MazarsMisesDruckerPragerMaterial.class.getSimpleName().equals(mat)) {
+        material = new MazarsMisesDruckerPragerMaterial();
+      }
     return material;
   }
 
@@ -725,6 +732,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof MomentCurvatureMaterial) {
       return MomentCurvatureMaterial.class.getSimpleName();
     }
+    if (mat instanceof MazarsMisesDruckerPragerMaterial) {
+        return MazarsMisesDruckerPragerMaterial.class.getSimpleName();
+      }
     return null;
   }
 
@@ -911,6 +921,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof MomentCurvatureMaterial) {
       return false;
     }
+    if (mat instanceof MazarsMisesDruckerPragerMaterial) {
+        return true;
+      }
     return false;
   }
 
