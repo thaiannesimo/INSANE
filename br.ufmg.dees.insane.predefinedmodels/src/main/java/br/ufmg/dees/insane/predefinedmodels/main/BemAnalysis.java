@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.predefinedmodels.main;
 
 import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.AssemblerSelector;
 import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemModelCreator;
 import br.ufmg.dees.insane.predefinedmodels.modelsbem.BemModelInstance;
@@ -51,7 +51,7 @@ public class BemAnalysis implements Observer {
   private BemModel model;
   private BemAssembler assembler;
   private Solution solution;
-  private PersistenceAsXML persistence;
+  private PersistenceAsXml persistence;
 
   private long currentStartingTime;
   private Integer currentDiscretizationFactor;
@@ -152,7 +152,7 @@ public class BemAnalysis implements Observer {
    */
   private void setUpPersistence() {
 
-    persistence = new PersistenceAsXML();
+    persistence = new PersistenceAsXml();
 
     subPath = model.getLabel();
     if (!Solver.getSolve()) {

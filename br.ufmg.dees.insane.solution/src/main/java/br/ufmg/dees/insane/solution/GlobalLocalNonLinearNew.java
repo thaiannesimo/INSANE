@@ -85,8 +85,7 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.values.ValueCombination;
-import no.uib.cipr.matrix.Matrix;
-import no.uib.cipr.matrix.Vector;
+
 
 
 /**
@@ -229,11 +228,11 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 		IVector xuNew = null;
 		IVector xuNew2 = null;
 
-		//¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨
+		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 		// INICIO DO EXECUTE
 
-		//¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨
+		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 		// LACO "for" UTILIZADO PARA EXECUTAR O BLOCO DE INTRUCAO DA ANALISE GLOBAL-LOCAL NAO-LINEAR ENQUANTO A CONDICAO DE QUE O CONTADOR stpNum ESTIVER SENDO SATISFEITA
 
@@ -250,7 +249,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			this.setStepNumber((int) this.stepNumber);
 			this.setCurrentStepLocal(0);
 			System.out.println("\n----------------------------------------------------------------------------");
-			System.out.println("----------------         BLOCO DE ANÁLISE GLOBAL-LOCAL " + String.format("%02d", (int) this.stepNumber) + "        -----------");
+			System.out.println("----------------         BLOCO DE ANï¿½LISE GLOBAL-LOCAL " + String.format("%02d", (int) this.stepNumber) + "        -----------");
 			System.out.println("----------------------------------------------------------------------------");
 
 			//scale for crack propagation multiple steps
@@ -272,7 +271,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 				//*****************************************************************
 
-				// ETAPA GLOBAL INICIAL - getC(Element e) - MATRIZ ELÁSTICA
+				// ETAPA GLOBAL INICIAL - getC(Element e) - MATRIZ ELï¿½STICA
 
 				//*****************************************************************
 
@@ -327,7 +326,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 						// Gradients method
 						sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 					} else if (this.GlobalSolverType == 4) { // Babuska Method
-						sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+						sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 					} else if (this.GlobalSolverType == 200) { // SuiteSparse
 						double[] w = new double[sel.getBVector().getSize()];
 						w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
@@ -388,7 +387,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 					double strainEnergy = (desl.dot(forc)) / 2;
 
-					System.out.println("Energia de Deformação, Etapa Global Inicial = " + strainEnergy + "\n");
+					System.out.println("Energia de Deformaï¿½ï¿½o, Etapa Global Inicial = " + strainEnergy + "\n");
 
 
 				} else {
@@ -500,7 +499,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 				System.out.println("\n---------------------------------------------------------------");
 
-				System.out.println("Resolvendo as Etapas Local Não Linear e Global Linear Enriquecida  " + String.format("%02d", (int) this.stepNumber));
+				System.out.println("Resolvendo as Etapas Local Nï¿½o Linear e Global Linear Enriquecida  " + String.format("%02d", (int) this.stepNumber));
 
 				System.out.println("---------------------------------------------------------------");
 
@@ -631,7 +630,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 								System.out.println("\n******************************************************************");
 
-								System.out.println("Resolvendo a Etapa Local Não Linear com StandardNewtonRaphson " + String.format("%02d", this.currentStepLocal));
+								System.out.println("Resolvendo a Etapa Local Nï¿½o Linear com StandardNewtonRaphson " + String.format("%02d", this.currentStepLocal));
 
 								System.out.println("******************************************************************");
 
@@ -684,7 +683,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 								double strainEnergyLocal = (desloc.dot(force)) / 2;
 
-								System.out.println("\nEnergia de Deformação, Etapa Local = " + strainEnergyLocal + "\n");
+								System.out.println("\nEnergia de Deformaï¿½ï¿½o, Etapa Local = " + strainEnergyLocal + "\n");
 
 							} else {
 
@@ -768,7 +767,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 				if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs() changes the sparse pattern. Thus, rebuild it.
 
-					((GFemAssemblerSparse) globalAssembler).setSparseDS();
+					((GFemAssemblerSparse) globalAssembler).setSparseDs();
 
 				}
 
@@ -838,7 +837,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 						// PCCG
 
-						sel.babuskaSolverWithPCCGDiag(totalCuu, sel.getBVector());
+						sel.babuskaSolverWithPccgDiag(totalCuu, sel.getBVector());
 
 					} else if (this.GlobalLocalSolverType == 200) { // SuiteSparse
 
@@ -921,10 +920,10 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 					double strainEnergy = (desl.dot(forcint)) / 2;
 
-					System.out.println("\nEnergia de Deformação, Etapa Global Enriquecida = " + strainEnergy + "\n");
+					System.out.println("\nEnergia de Deformaï¿½ï¿½o, Etapa Global Enriquecida = " + strainEnergy + "\n");
 
 
-// VERIFICAR SE ESSE IF É NECESSÁRIO
+// VERIFICAR SE ESSE IF ï¿½ NECESSï¿½RIO
 
 					if (this.getNumMaxSteps() > 1) {
 
@@ -987,7 +986,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 			System.out.println("\n----------------------------------------------------------------------------");
 
-			System.out.println("     FIM DO BLOCO DE ANÁLISE GLOBAL-LOCAL " + String.format("%02d", (int) this.stepNumber) );
+			System.out.println("     FIM DO BLOCO DE ANï¿½LISE GLOBAL-LOCAL " + String.format("%02d", (int) this.stepNumber) );
 
 			System.out.println("----------------------------------------------------------------------------");
 
@@ -1008,11 +1007,11 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	}
 
 
-	//¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨
+	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 	// FIM DO EXECUTE
 
-	//¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨
+	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 		/**
 
@@ -1412,65 +1411,6 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 	}
 
-
-
-	/**
-
-	 * @param iM
-
-	 *          IMatrix
-
-	 * @param m
-
-	 *          Matrix
-
-	 */
-
-	public void iMatrixToMatrix(IMatrix iM, Matrix m) {
-
-		for (int i = 0; i < m.numRows(); i++) {
-
-			for (int j = 0; j < m.numColumns(); j++) {
-
-				if (iM.getElement(i, j) != 0) {
-
-					m.set(i, j, iM.getElement(i, j));
-
-				}
-
-			}
-
-		}
-
-	}
-
-
-
-	/**
-
-	 * @param iV
-
-	 *          IVector
-
-	 * @param v
-
-	 *          vector
-
-	 */
-
-	public void iVectorToVector(IVector iV, Vector v) {
-
-		for (int i = 0; i < v.size(); i++) {
-
-			if (iV.getElement(i) != 0) {
-
-				v.set(i, iV.getElement(i));
-
-			}
-
-		}
-
-	}
 
 
 
