@@ -62,6 +62,7 @@ import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
@@ -70,6 +71,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnric
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
@@ -248,7 +250,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			this.setStepNumber((int) this.stepNumber);
 			this.setCurrentStepLocal(0);
 			System.out.println("\n----------------------------------------------------------------------------");
-			System.out.println("----------------         BLOCO DE AN�LISE GLOBAL-LOCAL " + String.format("%02d", (int) this.stepNumber) + "        -----------");
+			System.out.println("----------------         BLOCO DE ANÁLISE GLOBAL-LOCAL " + String.format("%02d", (int) this.stepNumber) + "        -----------");
 			System.out.println("----------------------------------------------------------------------------");
 
 			//scale for crack propagation multiple steps
@@ -498,7 +500,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 				System.out.println("\n---------------------------------------------------------------");
 
-				System.out.println("Resolvendo as Etapas Local N�o Linear e Global Linear Enriquecida  " + String.format("%02d", (int) this.stepNumber));
+				System.out.println("Resolvendo as Etapas Local Não Linear e Global Linear Enriquecida  " + String.format("%02d", (int) this.stepNumber));
 
 				System.out.println("---------------------------------------------------------------");
 
@@ -524,24 +526,33 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					//counting number of local problem solving times
 
 					this.localStepCounter++;
-
-					this.stepLocal.setLocalAssembler(localAssemblerList.get(j), this.localStepCounter);
+					
+					Assembler localAssembler = localAssemblerList.get(j);
+								
+					this.stepLocal.setLocalAssembler(localAssembler, this.localStepCounter);
 
 					// INICIALIZACAO DO PROBLEMA LOCAL
 
 					if (this.stepLocal.getAssembler().getSizeOfXu() != 0) {
 
-						// begin - init local elements in GFemElement
-
-						for (int i = 0; i < this.stepLocal.getAssembler().getModel().getNumberOfElements(); i++) {
+						
+				   ArrayList<Element> realLocalElements; 
+					  //Débora 11/11/2018
+		        //This is necessary because mfreemodels have mfreelementslist and gfemmodels have elementslist 
+		        if(localAssembler instanceof MfreeAssembler){
+		          realLocalElements = ((MfreeModel) this.stepLocal.getAssembler().getModel()).getMfreeElementsList();
+		        } else {
+		          realLocalElements = this.stepLocal.getAssembler().getModel().getElementsList();
+		        }
+		        
+		        // begin - init local elements in GFemElement
+						for (int i = 0; i < realLocalElements.size(); i++) {
 
 							ArrayList<Element> localElements = new ArrayList<Element>();
 
-							localElements.add(this.stepLocal.getAssembler().getModel().getElementsList().get(i));
+							localElements.add(realLocalElements.get(i));
 
-							((GFemElement) this.stepLocal.getAssembler().getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS",
-
-									localElements);
+							realLocalElements.get(i).setElementValues("LOCAL_ELEMENTS", localElements);
 						}
 
 						// end - creating ArrayList with labels
@@ -555,11 +566,11 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 						// setting information from global elements to local elements
 
-						ArrayList<Element> localElements = this.stepLocal.getAssembler().getModel().getElementsList();
+					//	ArrayList<Element> localElements = this.stepLocal.getAssembler().getModel().getElementsList();
 
-						for (int i = 0; i < localElements.size(); i++) {
+						for (int i = 0; i < realLocalElements.size(); i++) {
 
-							String s = ((String) localElements.get(i).getElementValues("GLOBAL_ELEMENT_LABEL"));
+							String s = ((String) realLocalElements.get(i).getElementValues("GLOBAL_ELEMENT_LABEL"));
 
 							// getting element with label e
 
@@ -567,18 +578,16 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 							// putting information inside the local element
 
-							localElements.get(i).setElementValues("GLOBAL_ELEMENT", e);
+							realLocalElements.get(i).setElementValues("GLOBAL_ELEMENT", e);
 
-							localElements.get(i).setElementValues("GLOBAL_ELEMENT_LABEL", e.getLabel());
+							realLocalElements.get(i).setElementValues("GLOBAL_ELEMENT_LABEL", e.getLabel());
 						}
 
 						if (this.iterNumber > 1) {
 
-							for (int i = 0; i < this.stepLocal.getAssembler().getModel().getElementsList().size(); i++) {
+							for (int i = 0; i < realLocalElements.size(); i++) {
 
-								GFemElement fatherElem = (GFemElement)
-
-										this.stepLocal.getAssembler().getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
+								GFemElement fatherElem = (GFemElement) realLocalElements.get(i).getElementValues("GLOBAL_ELEMENT");
 
 								fatherElem.setElementValues(fatherElem.STEP_GL, 2);
 							}
@@ -3414,4 +3423,3 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 
 }
-
