@@ -28,6 +28,11 @@ package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementAreaValue;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementLineValue;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementValue;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementVolumeValue;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.InitialEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaInitialStrainLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaTemperatureVariationLoad;
@@ -41,6 +46,7 @@ import br.ufmg.dees.insane.model.femmodel.load.ElementVolumeTemperatureVariation
 import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -49,6 +55,9 @@ import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.values.PointValue;
+import br.ufmg.dees.insane.util.values.ValueCase;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -2835,6 +2844,139 @@ public class FemAssembler implements Assembler, Serializable {
     while (elements.hasNext()) {
       Element element = elements.next();
       element.setIterationEnd();
+    }
+  }
+  
+  public void addRestraints(ValueCombination vc) {
+    this.addRestraints(vc, 0.0);
+  }
+
+  public void addRestraints(ValueCombination vc, double time) {
+    this.initRestraints();
+
+    Iterator<ValueCase> iterator = vc.getValueCasesList().iterator();
+    while (iterator.hasNext()) {
+      ValueCase vcase = iterator.next();
+
+      // Setting nodal restraints
+      HashMap<Node, PointValues> vmap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel()).getNodalValues();
+      Set<Node> keys = vmap.keySet();
+      Iterator<Node> iter = keys.iterator();
+      while (iter.hasNext()) {
+        Node node = iter.next();
+        DoublePointValues dpv = new DoublePointValues((DoublePointValues) vmap.get(node));
+        dpv.scale(vcase.getValue(time));
+        node.addNodeValues(Node.DUAL_VARIABLE_RESTRAINT, dpv);
+      }
+
+      // Setting initial equivalent nodal restraints
+      ArrayList<InitialEquivalentNodalValue> iniEqList = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel())
+          .getIniEqNodalValue();
+      Iterator<InitialEquivalentNodalValue> iniEqIter = iniEqList.iterator();
+      while (iniEqIter.hasNext()) {
+        InitialEquivalentNodalValue ienv = iniEqIter.next();
+        Element elm = ienv.getElement();
+        ElementNode elmNode = elm.getNode(ienv.getNodeLabel());
+        DoublePointValues dpv = new DoublePointValues(ienv.getValues());
+        dpv.scale(vcase.getValue(time));
+        elmNode.getElementNodeValues().put(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT, dpv);
+      }
+
+      // Setting element point restraints
+      HashMap<Element, ArrayList<PointValue>> pvmap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel())
+          .getElmPointValues();
+      Set<Element> elmKeys = pvmap.keySet();
+      Iterator<Element> elmIter = elmKeys.iterator();
+      while (elmIter.hasNext()) {
+        Element elm = elmIter.next();
+        ArrayList<PointValue> pvList = pvmap.get(elm);
+        ListIterator<PointValue> pvIter = pvList.listIterator();
+        while (pvIter.hasNext()) {
+          PointValue pv = new PointValue(pvIter.next());
+          pv.scale(vcase.getValue(time));
+        }
+        elm.getElementValues().put(Element.POINT_DUAL_VARIABLE_RESTRAINT, pvList);
+      }
+
+      // Setting element line restraints
+      HashMap<Element, ArrayList<ElementValue>> elmap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel())
+          .getElmLineValues();
+      Set<Element> elmLineKeys = elmap.keySet();
+      Iterator<Element> elmLineIter = elmLineKeys.iterator();
+      while (elmLineIter.hasNext()) {
+        Element elm = elmLineIter.next();
+        ArrayList<ElementValue> evList = elmap.get(elm);
+        ListIterator<ElementValue> evIter = evList.listIterator();
+        ArrayList<ElementValue> evLineList = new ArrayList<ElementValue>();
+        while (evIter.hasNext()) {
+          ElementLineValue el = new ElementLineValue(evIter.next());
+          el.scale(vcase.getValue(time));
+          evLineList.add(el);
+        }
+        elm.getElementValues().put(Element.LINE_DUAL_VARIABLE_RESTRAINT, evLineList);
+      }
+
+      // Setting element area restraints
+      HashMap<Element, ArrayList<ElementValue>> eamap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel())
+          .getElmAreaValues();
+      Set<Element> elmAreaKeys = eamap.keySet();
+      Iterator<Element> elmAreaIter = elmAreaKeys.iterator();
+      while (elmAreaIter.hasNext()) {
+        Element elm = elmAreaIter.next();
+        ArrayList<ElementValue> elList = eamap.get(elm);
+        ListIterator<ElementValue> elIter = elList.listIterator();
+        ArrayList<ElementValue> elAreaList = new ArrayList<ElementValue>();
+        while (elIter.hasNext()) {
+          ElementAreaValue el = new ElementAreaValue(elIter.next());
+          el.scale(vcase.getValue(time));
+          elAreaList.add(el);
+        }
+        elm.getElementValues().put(Element.AREA_DUAL_VARIABLE_RESTRAINT, elAreaList);
+      }
+
+      // Setting element volume loads
+      HashMap<Element, ArrayList<ElementValue>> evmap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel())
+          .getElmVolumeValues();
+      Set<Element> elmVolumeKeys = evmap.keySet();
+      Iterator<Element> elmVolumeIter = elmVolumeKeys.iterator();
+      while (elmVolumeIter.hasNext()) {
+        Element elm = elmVolumeIter.next();
+        ArrayList<ElementValue> elList = evmap.get(elm);
+        ListIterator<ElementValue> elIter = elList.listIterator();
+        ArrayList<ElementValue> elVolumeList = new ArrayList<ElementValue>();
+        while (elIter.hasNext()) {
+          ElementVolumeValue el = new ElementVolumeValue(elIter.next());
+          el.scale(vcase.getValue(time));
+          elVolumeList.add(el);
+        }
+        elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE_RESTRAINT, elVolumeList);
+      }
+    }
+  }
+
+  public void initRestraints() {
+    Iterator<Node> iterator = this.getModel().getNodesList().iterator();
+    while (iterator.hasNext()) {
+      Node node = iterator.next();
+      DoublePointValues dualVar = new DoublePointValues();
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        dualVar.addPointValue(0.0);
+      }
+      node.setNodeValues(Node.DUAL_VARIABLE_RESTRAINT, dualVar);
+    }
+
+    Iterator<Element> iteratorElm = this.getModel().getElementsList().iterator();
+    while (iteratorElm.hasNext()) {
+      Element elm = iteratorElm.next();
+      elm.getElementValues().remove(Element.POINT_DUAL_VARIABLE_RESTRAINT);
+      elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE_RESTRAINT);
+      elm.getElementValues().remove(Element.AREA_DUAL_VARIABLE_RESTRAINT);
+      elm.getElementValues().remove(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
+      Iterator<ElementNode> iteratorElmNode = elm.getIncidence().iterator();
+      while (iteratorElmNode.hasNext()) {
+        ElementNode elmNode = iteratorElmNode.next();
+        elmNode.getElementNodeValues().remove(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT);
+      }
     }
   }
 }

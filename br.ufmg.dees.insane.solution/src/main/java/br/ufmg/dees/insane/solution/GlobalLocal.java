@@ -59,8 +59,15 @@ import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementLineValue;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.computeInteractionIntegral;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
@@ -72,6 +79,9 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnric
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -82,6 +92,7 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
@@ -163,12 +174,19 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
-    computeInteractionIntegral interacIntegral;
-    double thetaCrack = 0.0;// 3.14159265359;
-    IPoint3d crackTipPoint = new IPoint3d(5.0, 20.0, 0.0);
-    double integRadius = 2.0;
-    int[] fractureModes = { 1, 2 };
     
+    double theta = 3.14159265358;
+   // StressIntensityFactors interacIntegral;
+   // StressMethod stressMeth;
+    double KI = 0;
+    double KII = 0;
+    double integralRadiusMultiplier = 2.0;
+    int[] fracModes = {1, 2};
+    this.crackTipPoint = new IPoint3d(4.5, 5.0, 0.0);
+    
+    ArrayList<Element> realLocalElements; 
+    
+     
     // solving global problem
     if (globalAssembler.getSizeOfXu() != 0) {
       System.out.println("\nSolving Global, 1st step");
@@ -191,6 +209,22 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       sel.addToBVector(v);
       sel.addToBVector(globalAssembler.getEp());
       sel.addToBVector(this.getCupXp());
+      
+      if (this.globalAssembler.getModel() instanceof MfreeModel || this.globalAssembler.getModel() instanceof HpCloudModel) {
+        if (!this.globalAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
+          IVector f = null;
+          if (this.globalAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+            f = ((MfreeAssembler) this.globalAssembler).getQlm();
+          } else if (this.globalAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
+            f = ((MfreeAssembler) this.globalAssembler).getRpm();
+          } else if (this.globalAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
+            f = ((MfreeAssembler) this.globalAssembler).getRNm();
+            f.add(((MfreeAssembler) this.globalAssembler).getRNmComplementary());
+          }
+          sel.addToBVector(f);
+        }
+      }
+      
       IMatrix cuu = globalAssembler.getCuu();
       sel.setAMatrix(cuu);
 
@@ -238,10 +272,69 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       globalAssembler.setXp();
       globalAssembler.update();
 
-      IVector desl = globalAssembler.getXu();
-      IVector forc = globalAssembler.getFp();
+//      IVector desl = globalAssembler.getXu();
+//      IVector forc = globalAssembler.getFp();
+//      double strainEnergy = (desl.dot(forc)) / 2;
+//      System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
+      
+
+      
+      
+      IVector desl = globalAssembler.getX();
+      IVector forc = globalAssembler.getE();
       double strainEnergy = (desl.dot(forc)) / 2;
-      System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
+      System.out.println("\nStrain Energy, 1st step X*E= " + strainEnergy + "\n");
+      
+      int ngl = forc.getSize();
+      System.out.println("Degrees of freedom = " + ngl);
+      
+       desl = globalAssembler.getXu();
+       forc = globalAssembler.getFp();
+       strainEnergy = (desl.dot(forc)) / 2;
+      System.out.println("\nStrain Energy, 1st step Xu*Fp= " + strainEnergy + "\n");
+   
+      desl = globalAssembler.getX();
+      forc = globalAssembler.getE();
+      forc.add(globalAssembler.getN());
+      strainEnergy = (desl.dot(forc)) / 2;
+     System.out.println("\nStrain Energy, 1st step X*(E+N)= " + strainEnergy + "\n");
+     
+      //    interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+  //    KI = interacIntegral.getInteractionIntegral().get(0);
+  //    KII = interacIntegral.getInteractionIntegral().get(1);
+  //    System.out.println("mode-I SIF is " + KI);
+  //    System.out.println("mode-II SIF is " + KII);
+      
+//      ArrayList<Element> elem = new ArrayList<Element>();
+//      elem.add(this.getAssembler().getModel().getElement("F312"));
+//      elem.add(this.getAssembler().getModel().getElement("F313"));
+//      elem.add(this.getAssembler().getModel().getElement("E22"));
+//      elem.add(this.getAssembler().getModel().getElement("E27"));
+//      elem.add(this.getAssembler().getModel().getElement("E93"));
+//      elem.add(this.getAssembler().getModel().getElement("E103"));
+//      stressMeth = new StressMethod(crackTipPoint, theta, elem, this.getAssembler().getModel(), 0.5, 0.3);
+//      double KI_SM = stressMeth.getKI();
+//      double KII_SM = stressMeth.getKII();
+//      System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
+//      System.out.println("mode-II SIF is, stress method: " + KII_SM);
+//      interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+//      KI = interacIntegral.getInteractionIntegral().get(0);
+//      KII = interacIntegral.getInteractionIntegral().get(1);
+//      System.out.println("mode-I SIF is " + KI);
+//      System.out.println("mode-II SIF is " + KII);
+//      
+//      ArrayList<Element> elem = new ArrayList<Element>();
+////      elem.add(this.getAssembler().getModel().getElement("F312"));
+////      elem.add(this.getAssembler().getModel().getElement("F313"));
+////      elem.add(this.getAssembler().getModel().getElement("E22"));
+////      elem.add(this.getAssembler().getModel().getElement("E27"));
+//      elem.add(this.getAssembler().getModel().getElement("E93"));
+//      elem.add(this.getAssembler().getModel().getElement("E103"));
+//      stressMeth = new StressMethod(crackTipPoint, theta, elem, this.getAssembler().getModel(), 0.5, 0.3);
+//      double KI_SM = stressMeth.getKI();
+//      double KII_SM = stressMeth.getKII();
+//      System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
+//      System.out.println("mode-II SIF is, stress method: " + KII_SM);
 
       // interacIntegral = new computeInteractionIntegral(crackTipPoint,
       // thetaCrack, integRadius, fractureModes,
@@ -293,36 +386,49 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
         this.setLocalAssembler(localAssemblerList.get(j));
         
+        //Débora 27/03/2017
+        //This is necessary because mfreemodels have mfreelementslist and gfemmodels have elementslist 
+        if(localAssembler instanceof MfreeAssembler){
+          realLocalElements = ((MfreeModel) localAssembler.getModel()).getMfreeElementsList();
+        } else {
+          realLocalElements = localAssembler.getModel().getElementsList();
+        }
+        
+ //       System.out.println("GlobalLocal: #Elements " + realLocalElements.size()); 
+ //       System.out.println("GlobalLocal: #Nós " + ((MfreeModel) localAssembler.getModel()).getMfreeNodesList().size()); 
+        
         // LOCAL PROBLEM
         if (localAssembler.getSizeOfXu() != 0) {
           // System.out.println("Solving for Load Combination " +
           // loadCombination.getLabel());
 
           // begin - init local elements in GFemElement
-          for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
+          //Débora 27/03/2017 - adapted to allow hpcloudmodels 
+          for (int i = 0; i < realLocalElements.size(); i++) {
             ArrayList<Element> localElements = new ArrayList<Element>();
-            localElements.add(localAssembler.getModel().getElementsList().get(i));
-            ((GFemElement) localAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS",
-                localElements);
+
+            localElements.add(realLocalElements.get(i));
+            realLocalElements.get(i).setElementValues("LOCAL_ELEMENTS", localElements);
+
           }
           // end - creating ArrayList with labels
 
           localAssembler.addLoading(this.loadCombinationList.get(j));
-          if ((localAssembler instanceof GFemAssembler) && (this.restraintCombinationList.get(j) != null)) {
-            ((GFemAssembler) localAssembler).addRestraints(restraintCombinationList.get(j));
+          if ((this.restraintCombinationList.get(j) != null)) {
+            ((FemAssembler) localAssembler).addRestraints(restraintCombinationList.get(j));
           }
 
           // setting information from global elements to local elements
-          ArrayList<Element> localElements = localAssembler.getModel().getElementsList();
-          for (int i = 0; i < localElements.size(); i++) {
-            String s = ((String) localElements.get(i).getElementValues("GLOBAL_ELEMENT_LABEL"));
+               
+          for (int i = 0; i < realLocalElements.size(); i++) {
+            String s = ((String) realLocalElements.get(i).getElementValues("GLOBAL_ELEMENT_LABEL"));
             // String s = ((String)
             // localElements.get(i).getElementValues("GLOBAL_ELEMENT"));
             // getting element with label e
             Element e = globalAssembler.getModel().getElement(s);
             // putting information inside the local element
-            localElements.get(i).setElementValues("GLOBAL_ELEMENT", e);
-            localElements.get(i).setElementValues("GLOBAL_ELEMENT_LABEL", e.getLabel());
+            realLocalElements.get(i).setElementValues("GLOBAL_ELEMENT", e);
+            realLocalElements.get(i).setElementValues("GLOBAL_ELEMENT_LABEL", e.getLabel());
           }
           // }
           
@@ -336,13 +442,37 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           }
           //
 
-          sel.setBVector(new IVector(localAssembler.getSizeOfXu()));
+            if (localAssembler instanceof MfreeAssembler){
+             
+                this.loadGlobalResultsIntoLocalModel();
+                
+         }
 
+          
+          sel.setBVector(new IVector(localAssembler.getSizeOfXu()));
           IVector v = localAssembler.getNp();
           sel.addToBVector(v);
           sel.addToBVector(localAssembler.getEp());
           sel.addToBVector(this.getLocalCupXp());
-          IMatrix cuu = localAssembler.getCuu();
+        
+          if (this.localAssembler.getModel() instanceof MfreeModel || this.localAssembler.getModel() instanceof HpCloudModel) {
+            if (!this.localAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
+              IVector f = null;
+              if (this.localAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+                f = ((MfreeAssembler) this.localAssembler).getQlm();
+              } else if (this.localAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
+                f = ((MfreeAssembler) this.localAssembler).getRpm();
+                System.out.println("globalocal: getRpm: " + f);
+              } else if (this.localAssembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
+                f = ((MfreeAssembler) this.localAssembler).getRNm();
+                f.add(((MfreeAssembler) this.localAssembler).getRNmComplementary());
+              }
+              sel.addToBVector(f);
+            }
+          }
+
+           IMatrix cuu = localAssembler.getCuu();
+        //   System.out.println("globalocal: cuu: " + cuu);
           sel.setAMatrix(cuu);
 
           // Choice of the solver:
@@ -391,7 +521,55 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           // Internal forces
           IVector forc = localAssembler.getFp();
           double strainEnergy = (desl.dot(forc)) / 2;
-          System.out.println("Strain Energy, 2nd step = " + strainEnergy);
+          System.out.println("\n Strain Energy, 2nd step Xu*Fp= " + strainEnergy);
+          
+          
+          IVector desl2 = localAssembler.getX();
+          System.out.println("globalocal: desl: " + desl2);
+          // Internal forces
+          IVector forc2 = localAssembler.getE();
+          forc2.add(localAssembler.getN());
+          
+          System.out.println("globalocal: forc: " + forc2);
+          double strainEnergy2 = (desl2.dot(forc2)) / 2;
+          System.out.println("\n Strain Energy, 2nd step X*(E*N)= " + strainEnergy2);
+               
+//          interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2 * integralRadiusMultiplier, fracModes, localAssembler.getModel());
+//          KI = interacIntegral.getInteractionIntegral().get(0);
+//          KII = interacIntegral.getInteractionIntegral().get(1);
+//          System.out.println("mode-I SIF is " + KI);
+//          System.out.println("mode-II SIF is " + KII);
+          
+//          ArrayList<Element> elem = new ArrayList<Element>();
+//          elem.add(this.getLocalAssembler().getModel().getElement("E121"));
+//          elem.add(this.getLocalAssembler().getModel().getElement("E193"));
+//          elem.add(this.getLocalAssembler().getModel().getElement("E315"));
+//          elem.add(this.getLocalAssembler().getModel().getElement("E335"));
+//          elem.add(this.getLocalAssembler().getModel().getElement("E1"));
+//          elem.add(this.getLocalAssembler().getModel().getElement("E3"));
+//          stressMeth = new StressMethod(crackTipPoint, theta, elem, localAssembler.getModel(), 0.65, 0.5);
+//          double KI_SM = stressMeth.getKI();
+//          double KII_SM = stressMeth.getKII();
+//          System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
+//          System.out.println("mode-II SIF is, stress method: " + KII_SM);
+//          interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, localAssembler.getModel());
+//          KI = interacIntegral.getInteractionIntegralPlate().get(0);
+//          KII = interacIntegral.getInteractionIntegralPlate().get(1);
+//          System.out.println("\nmode-I SIF is " + KI);
+//          System.out.println("mode-II SIF is " + KII);
+//          
+//          ArrayList<Element> elem = new ArrayList<Element>();
+////          elem.add(this.getLocalAssembler().getModel().getElement("E121"));
+////          elem.add(this.getLocalAssembler().getModel().getElement("E193"));
+////          elem.add(this.getLocalAssembler().getModel().getElement("E315"));
+////          elem.add(this.getLocalAssembler().getModel().getElement("E335"));
+////          elem.add(this.getLocalAssembler().getModel().getElement("E1"));
+//          elem.add(this.getLocalAssembler().getModel().getElement("E143"));
+//          stressMeth = new StressMethod(crackTipPoint, theta, elem, localAssembler.getModel(), 0.25, 0.75);
+//          double KI_SM = stressMeth.getKiPlate();
+//          double KII_SM = stressMeth.getKiiPlate();
+//          System.out.println("\nmode-I SIF is, stress method: " + KI_SM);
+//          System.out.println("mode-II SIF is, stress method: " + KII_SM);
 
         } else {
           Iterator<LoadCombination> it = this.localAssembler.getModel().getLoadCombinationsList().iterator();
@@ -450,8 +628,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
         sel.setBVector(new IVector(globalAssembler.getSizeOfXu()));
         globalAssembler.addLoading(loadCombination);
-        if ((globalAssembler instanceof GFemAssembler) && (this.restraintCombination != null)) {
-          ((GFemAssembler) globalAssembler).addRestraints(restraintCombination);
+        if (this.restraintCombination != null) {
+          ((FemAssembler) globalAssembler).addRestraints(restraintCombination);
         }
         IVector v = globalAssembler.getNp();
         sel.addToBVector(v);
@@ -556,6 +734,170 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     }
   }
 
+  private void loadGlobalResultsIntoLocalModel(){
+    
+    ArrayList<Element> bcElements = ((MfreeModel) localAssembler.getModel()).getMfreeBoundaryElementsList("ESSENTIAL_BOUNDARIES");  
+   
+    Iterator<Element> bcElementsIterator = bcElements.listIterator();
+    
+    while(bcElementsIterator.hasNext()){
+      Element bcElem = bcElementsIterator.next();
+      
+      //For now, the bcElem has the same name as the element that contains it as a border. 
+      //It will not work if a element has 2 bcElem or if the local element is not the same as the global element
+      //(ex. 1 global element with four local elements). 
+      //this is not used 
+      //globalAssembler.getModel().getElement(bcElem.getLabel());
+        
+        for(int i=0;i<bcElem.getIncidence().size();i++){
+    
+          //Debora - 18-12-17 - this will work only for the  example I'm currently working with, 
+          //where the global and local models share the same coordinate system. 
+          //It is necessary to transform coordinates.
+          
+          Node n = globalAssembler.getModel().getNode(bcElem.getIncidence().get(i).getX(), bcElem.getIncidence().get(i).getY());
+         // System.out.println("bcElem node: " + bcElem.getIncidence().get(i).getX() + " " + bcElem.getIncidence().get(i).getY() + "**************************************");
+          
+          //if the local node is not also a global node
+          if (n == (null)){
+            //Existe um método que checa se um elemento contém um dado nó? 
+            //Acho que tenho que usar o método isPointInsinePolygon 
+                        
+            //Finding a global element that contains the Local Boundary Node 
+            ParametricElement globalElem;
+            
+            for(int j = 0; j < globalAssembler.getModel().getElementsList().size(); j++){ 
+              
+             ArrayList<IPoint3d> vertices = new   ArrayList<IPoint3d>();
+             ParametricElement currentElem = (ParametricElement) globalAssembler.getModel().getElementsList().get(j);
+              
+          //   System.out.println("Element label: " + currentElem.getLabel());
+             
+             for(int k = 0; k < currentElem.getIncidence().size(); k++){
+               
+                vertices.add( currentElem.getIncidence().get(k).getPoint());
+        //      System.out.println("Incidence: " + currentElem.getIncidence().get(k).getLabel());
+                
+             }
+          
+              if (ComputationalGeometry.isPointInOrOnPolygon(bcElem.getIncidence().get(i), vertices)) {
+               
+                //Global Element that contains the current point
+                globalElem = currentElem; 
+            //    System.out.println("Global Element label: " + globalElem.getLabel());
+                
+                //Shape 
+                EnrichedShape shape = (EnrichedShape) globalElem.getShape();
+                
+                //I have a local real coordinate, I need a global natural coordinate 
+                
+                double[] natCoordFromMasterElem = globalElem.getNaturalCoords(bcElem.getIncidence().get(i)).getCoords();
+                IMatrix cartesianNodalCoordsMatrix = globalElem.getLocalCartesianNodalCoordsMatrix();
+                
+          
+                //Shape Functions
+                IMatrix shapeFunction = shape.getShapeFunction(natCoordFromMasterElem, globalElem);
+                
+                IMatrix shapeFunc = globalElem.getAnalysisModel().getStateVariablesOperator(shapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+                               
+                //Displacements 
+                double[] nodalDisplacementOnDouble = globalElem.getStateVariables();
+                IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+                IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+                
+                //Node displacements 
+                DoublePointValues displacement = new DoublePointValues();
+                for (int m = 0; m < functionDisplacement.getSize(); m++){
+                  displacement.addDoublePointValue(m,functionDisplacement.getElement(m));
+                }
+                
+                bcElem.getIncidence().get(i).setNodeValues(Node.PRE_STATE_VARIABLE, displacement);
+             //   System.out.println("displ: " + functionDisplacement.toString()); 
+       //         System.out.println("displ: " + functionDisplacement.toString()); 
+              } 
+                        
+            }
+            
+          } else {
+            
+            DoublePointValues displacement = (DoublePointValues) n.getNodeValues(Node.STATE_VARIABLE);
+            bcElem.getIncidence().get(i).setNodeValues(Node.PRE_STATE_VARIABLE, displacement);
+       //     System.out.println("Global Node displ: " + displacement.getDoublePointValue(0) + " " + displacement.getDoublePointValue(1)); 
+          }
+          
+        }
+      
+   }
+
+  }
+  
+  private void createMfreeBoundaryElementFromBoundaryInfo(){
+    
+    //Débora - não sei se este método está sendo usado. 
+    ArrayList<Element> mfreeElementsList = ((MfreeModel)localAssembler.getModel()).getMfreeElementsList();
+    Iterator<Element> mfreeElementsListIterator = mfreeElementsList.listIterator();
+        
+    while (mfreeElementsListIterator.hasNext()){
+        Element mfreeElement = mfreeElementsListIterator.next();
+        ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) mfreeElement.getElementValues("BOUNDARY_INFORMATION");
+        
+        for (int i = 0; i <boundaryInformation.size(); i++){
+        
+          if (boundaryInformation.get(i) == 3){
+            String label = mfreeElement.getLabel();
+            int intOrder = 2;
+            
+            ElementLineValue elmRestraint = new ElementLineValue();
+            
+            for (int j=0;j<2;j++){
+              PointValue ptRestraint = new PointValue();
+              //Coords                
+              double x = 0;
+              double y = 0;
+              double z = 0;
+              ptRestraint.setCoord(new IPoint3d(x, y, z));
+            
+              //Displacement 
+              DoublePointValues dpv1 = new DoublePointValues();
+             
+              dpv1.addPointValue(0);
+              dpv1.addPointValue(0);           
+              
+              ptRestraint.setValue(dpv1);
+            
+              //Nature           
+              BooleanPointValues bpv1 = new BooleanPointValues();
+              bpv1.addPointValue(true);
+              bpv1.addPointValue(true);
+            
+              ptRestraint.setNature(bpv1);
+            
+              elmRestraint.add(ptRestraint);
+            }
+            
+            elmRestraint.initShape();     
+          
+          if (localAssembler.getModel() instanceof HpCloudModel) {
+            Element elm = ((HpCloudModel) localAssembler.getModel()).addMfreeBoundaryElement(elmRestraint, label, true, intOrder);
+            Element odlElm = elm;
+            elm.setParametricElm(odlElm);
+          } else if (localAssembler.getModel() instanceof MfreeModel) {
+            ((MfreeModel) localAssembler.getModel()).addMfreeBoundaryElement(elmRestraint, label, true, intOrder, mfreeElement);
+          }
+         }
+        }
+        
+        ArrayList<MfreeNode> mfNodes = ((MfreeModel) localAssembler.getModel()).getMfreeNodesList();
+        
+        Iterator<MfreeNode> kr =  ((MfreeModel) localAssembler.getModel()).getMfreeBoundaryNodesList("ESSENTIAL_BOUNDARIES").iterator();
+        while (kr.hasNext()) {
+          MfreeNode boundaryNode = (kr.next());
+          boundaryNode.setSupportDomain(boundaryNode.findNodeSupportDomain(mfNodes, ((MfreeModel) localAssembler.getModel()).getListOfSegments()));
+        }
+    }
+  }
+  
+  
   /**
    * Returns the Cup*Xp of global Assembler FemModel.
    * <p>
@@ -757,11 +1099,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   }
 
   /**
+   * Returns the sel.
    * @return the sel
    */
   public LinearEquationSystems getSel() {
     return sel;
   }
+
 
   /**
    * @return path of the global file.
@@ -931,19 +1275,33 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       for (int j = elementsLockedDiv.size(); j < fatherInfo.size(); j++) {
         elementsLockedDiv.add(fatherInfo.get(j).size() - 1);
       }
-
-      for (int j = 0; j < localAssembler.getModel().getNumberOfElements(); j++) {
-
+      
+      //Débora 27-03-17 - alterações para funcionar com modelo local sem malha
+      ArrayList<Element> elemList;
+      
+      if(localAssembler instanceof MfreeAssembler){
+        elemList = ((MfreeModel) localAssembler.getModel()).getMfreeElementsList();
+      } else {
+        elemList= localAssembler.getModel().getElementsList();
+      }
+      
+    
+      for (int j = 0; j < elemList.size(); j++) {
         // setting the local model name from the current element
         String localName = localAssembler.getModel().getLabel();
-        ((GFemElement) localAssembler.getModel().getElementsList().get(j)).setElementValues("LOCAL_NAME", localName);
+      
+        Element fatherElement;
+        String fatherElementLabel;    
+       
+        
+          elemList.get(j).setElementValues("LOCAL_NAME", localName);
 
-        // getting the global element from the current element
-        Element fatherElement = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j))
-            .getElementValues("GLOBAL_ELEMENT"));
-        String fatherElementLabel = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j))
-            .getElementValues("GLOBAL_ELEMENT")).getLabel();
 
+         // getting the global element from the current element
+         fatherElement = (Element) elemList.get(j).getElementValues("GLOBAL_ELEMENT");
+         fatherElementLabel = fatherElement.getLabel();
+          
+       
         boolean createLine = true;
         if (fatherInfo.size() != 0) {
           createLine = true;
@@ -959,8 +1317,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                   int numDiv = elementsLockedDiv.get(m);
                   while (contElm < numDiv) {
                     Element mainElementTwin = fatherInfoElm.get(k).get(contElm + 1);
-                    ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS"))
-                        .add(localAssembler.getModel().getElementsList().get(j));
+                    ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS")).add(elemList.get(j));
                     contElm++;
                   }
                   if (contElm == numDiv) {
@@ -971,18 +1328,20 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
               // se n�o for um dos elementos locked
               if (locked == false) {
-                fatherInfo.get(k).add(localAssembler.getModel().getElementsList().get(j).getLabel());
-                fatherInfoElm.get(k).add(localAssembler.getModel().getElementsList().get(j));
+                fatherInfo.get(k).add(elemList.get(j).getLabel());
+                fatherInfoElm.get(k).add(elemList.get(j));
 
                 // Element mainElementTwin = fatherInfoElm.get(k).get(contElm);
-                Element mainElementTwin = localAssembler.getModel().getElementsList().get(j);
+                Element mainElementTwin = elemList.get(j);
                 if (((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS")) != null) {
+
                   ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS"))
-                      .add(localAssembler.getModel().getElementsList().get(j));
+                      .add(elemList.get(j));
+
                 } else {
                   ArrayList<Element> createMainTwin = new ArrayList<Element>();
-                  createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-                  localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+                  createMainTwin.add(elemList.get(j));
+                  elemList.get(j).setElementValues("LOCAL_TWINS", createMainTwin);
                 }
 
               }
@@ -999,13 +1358,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             newLine.add(fatherElementLabel);
             newLineElm.add(fatherElement);
 
-            newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
-            newLineElm.add(localAssembler.getModel().getElementsList().get(j));
+            newLine.add(elemList.get(j).getLabel());
+            newLineElm.add(elemList.get(j));
 
             ArrayList<Element> createMainTwin = new ArrayList<Element>();
-            createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-            localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
-
+            createMainTwin.add(elemList.get(j));
+            
+            elemList.get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+            
             fatherInfo.add(newLine);
             fatherInfoElm.add(newLineElm);
           }
@@ -1016,14 +1376,16 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           newLine.add(fatherElementLabel);
           newLineElm.add(fatherElement);
-
-          newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
-          newLineElm.add(localAssembler.getModel().getElementsList().get(j));
-
+          
+          newLine.add(elemList.get(j).getLabel());
+          newLineElm.add(elemList.get(j));
+          
           ArrayList<Element> createMainTwin = new ArrayList<Element>();
-          createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-          localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
-
+          createMainTwin.add(elemList.get(j));
+          
+         // localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+          elemList.get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+         
           fatherInfo.add(newLine);
           fatherInfoElm.add(newLineElm);
 
@@ -1624,53 +1986,141 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     ArrayList<Element> sonListElement = new ArrayList<Element>();
     for (int i = 0; i < sonListString.size(); i++) {
       for (int j = 0; j < this.localAssemblerList.size(); j++) {
+        
+        if (this.localAssemblerList.get(j).getModel() instanceof MfreeModel){ 
+        for (int k = 0; k < ((MfreeModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().size(); k++) {
+        
+         if (sonListString.get(i) == ((MfreeModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k).getLabel()) {
+           //   Element e = ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k);
+          //    System.out.println("GlobalLocal StringToElement: incidence " + e.getIncidence());
+          //    System.out.println("GlobalLocal StringToElement: globalanalysismodel " + e.getGlobalAnalysisModel());
+              
+              sonListElement.add(((MfreeModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k));
+            
+          }
+        }
+        
+        }else{
         for (int k = 0; k < this.localAssemblerList.get(j).getModel().getElementsList().size(); k++) {
-          if (sonListString.get(i) == this.localAssemblerList.get(j).getModel().getElementsList().get(k).getLabel()) {
-            sonListElement.add(this.localAssemblerList.get(j).getModel().getElementsList().get(k));
+         if (sonListString.get(i) == this.localAssemblerList.get(j).getModel().getElementsList().get(k).getLabel()) {
+              sonListElement.add(this.localAssemblerList.get(j).getModel().getElementsList().get(k));
+          //    System.out.println("GlobalLocal StringToElement:" + this.localAssemblerList.get(j).getModel().getElementsList().get(k).getGlobalAnalysisModel());
           }
         }
       }
+      }
     }
+      
     return sonListElement;
   }
 
   // b is global coordinate and e1 is the element where global coordinate lies
   // on that
   @SuppressWarnings("static-access")
-  public IVector giveMeDisplacement(double[] b, GFemElement e1) {
-    GFemElement e2 = e1;
-    if (((GFemElement) e1).isStep3()) {
-      e2 = ((GFemElement) e1.getElementValues("GLOBAL_ELEMENT"));
+  public IVector giveMeDisplacement(double[] b, ParametricElement e1) {
+    ParametricElement e2 = e1;
+    if (((ParametricElement) e1).isStep3()) {
+      e2 = ((ParametricElement) e1.getElementValues("GLOBAL_ELEMENT"));
       e2.setElementValues(e2.STEP_GL, 2);
     }
     double[] g = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
     double[] nodalDisplacementOnDouble = e1.getStateVariables();
     IVector displacement = null;
-    IMatrix shapeFunction = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
-    IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
-    IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
-    IMatrix shapeFunc = e1.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cN);
-    int problemDimension = cN.getNumCol();
-    //
-    if (problemDimension == 2) {
-      if (e1.getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+    IMatrix shapeFunc = new IMatrix();
+    int problemDimension = 0;
+    AnalysisModel analysisModel;
+    
+    if(e1 instanceof GFemElement){
+          
+      EnrichedShape shape = (EnrichedShape) e1.getShape();
+      analysisModel = e1.getAnalysisModel(); 
+      
+      IMatrix  shapeFunction = shape.getShapeFunction(g, e1);
+      IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
+      IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+      shapeFunc = analysisModel.getStateVariablesOperator(localDerivates, shapeFunction, cN);
+      problemDimension = cN.getNumCol();
+    
+      
+      if (problemDimension == 2) {
+        if (e1.getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+          IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+          displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+          //
+        } else {
+          IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+          for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+            nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+            nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+          }
+          IMatrix shapeF = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
+          displacement = shapeF.mulDiagonal(nodalDisplacement);
+        }
+      } else if (problemDimension == 3) {
         IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
         displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-        //
-      } else {
-        IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-        for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-          nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-          nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-        }
-        IMatrix shapeF = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
-        displacement = shapeF.mulDiagonal(nodalDisplacement);
       }
-    } else if (problemDimension == 3) {
-      IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
-      displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+      
+    } else {
+      
+      double tol = 0.0001;
+      
+      ArrayList<ElementNode> localIncidence = e1.getIncidence();
+      System.out.println("coords b " + b[0] + " " + b[1]);      
+      
+      for(int i = 0; i< localIncidence.size();i++){
+      
+        IPoint3d nodeCoords = localIncidence.get(i).getPoint();
+      
+        System.out.println("nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
+        
+        if (Math.abs(nodeCoords.getX() - b[0]) < tol &&
+            (nodeCoords.getX()/b[0]) >= 0.0 && 
+           (Math.abs(nodeCoords.getY() - b[1]) < tol &&
+            (nodeCoords.getY()/b[1]) >= 0.0)) {
+
+         //   System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
+          
+            MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
+            
+          // the support domain (a mfreenode arraylist) => get node's dual
+          // variables and add to a vector
+
+          ArrayList<MfreeNode> sd = (ArrayList<MfreeNode>) n.getSupportDomain();
+          IVector nodesDisplacements = new IVector(sd.size() * sd.get(0).getNodeValues("STATE_VARIABLE").getSize());
+          
+
+          int count = 0;
+          for (int j = 0; j < sd.size(); j++) {
+
+            PointValues pv = sd.get(j).getNodeValues("STATE_VARIABLE");
+
+            for (int k = 0; k < pv.getSize(); k++) {
+              nodesDisplacements.setElement(count, pv.getDoublePointValue(k));
+              count++;
+            }
+
+          }
+
+          IMatrix shapeFunctionAux = (IMatrix) n.getShapeFunctions();
+
+          //10-09-2018 - mudei 1 para 2 para funcionar com hp-cloud
+          IMatrix shapeFunction = shapeFunctionAux.getMatrix(0, 0, 2, shapeFunctionAux.getNumCol());
+
+          shapeFunc = e1.getAnalysisModel().getStateVariablesOperator(shapeFunction, shapeFunction,
+              shapeFunction);
+
+          displacement = shapeFunc.mul(nodesDisplacements);
+         
+
+        }
+        
+      }
+    
     }
-    if (((GFemElement) e1).isStep3()) {
+    
+ 
+    if (((ParametricElement) e1).isStep3()) {
       e2.setElementValues(e2.STEP_GL, 3);
     }
     return displacement;
