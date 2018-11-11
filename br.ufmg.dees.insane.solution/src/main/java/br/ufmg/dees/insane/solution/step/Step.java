@@ -308,4 +308,8 @@ public interface Step {
    * @param loadFactorMultiplier the load factor multiplier to set.
    */
   public void setLoadFactorMultiplier(double loadFactorMultiplier);
+
+  public void setLocalAssembler(Assembler asb, int stepCounter);
+  
 }
+

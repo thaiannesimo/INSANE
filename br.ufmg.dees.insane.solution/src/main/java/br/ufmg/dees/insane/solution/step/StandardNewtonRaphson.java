@@ -688,5 +688,13 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   public void setLoadFactorMultiplier(double loadFactorMultiplier) {
     this.loadFactorMultiplier = loadFactorMultiplier;
   }
+  
+  /** {@inheritDoc} */ // TESTE ANELIZE
+  public void setLocalAssembler(Assembler asb, int stepCounter) {
+    this.setAssembler(asb);
+    if (stepCounter == 0) {
+      asb.init();
+    }
+  }
 
 }

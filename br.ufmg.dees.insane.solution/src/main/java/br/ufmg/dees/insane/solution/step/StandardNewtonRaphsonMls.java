@@ -773,4 +773,13 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
     this.loadFactorMultiplier = loadFactorMultiplier;
   }
 
+  @Override
+  public void setLocalAssembler(Assembler asb, int stepCounter) {
+    this.setAssembler(asb);
+    if (stepCounter == 0) {
+      asb.init();
+    }
+    
+  }
+
 }
