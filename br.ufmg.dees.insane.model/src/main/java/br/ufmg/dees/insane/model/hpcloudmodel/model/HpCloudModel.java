@@ -160,7 +160,7 @@ public class HpCloudModel extends MfreeModel {
     
     if (cloud){
       
-      this.fillNodesCloud();
+//      this.fillNodesCloud();
       
     }
     
@@ -659,18 +659,17 @@ public class HpCloudModel extends MfreeModel {
         maxDist = dist;
       }
     }
-    
-    
+      
 
-    System.out.println(mfnode.getLabel() + " " + maxDist);
+   System.out.println(mfnode.getLabel());
 
   
     //Print Cloud to debug 
-//    System.out.print("[");
-//    for (int is = 0; is < mfreeNodeCloudAux.size(); is++) {
-//      System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
-//    }
-//    System.out.println("]");
+    System.out.print("[");
+    for (int is = 0; is < mfreeNodeCloudAux.size(); is++) {
+      System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
+    }
+    System.out.println("]");
    // end debug    
     }
     
@@ -717,7 +716,7 @@ public class HpCloudModel extends MfreeModel {
   //setting sides 
   for (int j=0; j<this.getMfreeElementsList().size();j++){
     ParametricElement e = (ParametricElement) this.getMfreeElementsList().get(j);
-    System.out.println("e: " + e.getLabel());
+  //  System.out.println("e: " + e.getLabel());
     
     ArrayList<ElementNode> incidence = e.getIncidence();
           

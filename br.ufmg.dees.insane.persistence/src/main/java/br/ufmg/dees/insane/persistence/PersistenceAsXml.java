@@ -2648,18 +2648,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 } // end of Read "<ActiveNode ...>"
 
                 // Read "<Cloud ...>"
-//                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Cloud"));
-//                if (!(xmlElement == null)) {
-//                  cloud = true;
-//                  text = xmlElement.getText().trim();
-//                  ArrayList<Object> mfreeNodeCloud = new ArrayList<Object>();
-//                  StringTokenizer stk = new StringTokenizer(text, " ");
-//                  int cont = stk.countTokens();
-//                  for (int i = 0; i < cont; i++) {
-//                    mfreeNodeCloud.add(stk.nextToken());
-//                  }
-//                  mfnode.setNodeValues(Node.CLOUD, mfreeNodeCloud);
-               // } // end of Read "<ActiveNode ...>"
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Cloud"));
+                if (!(xmlElement == null)) {
+                  cloud = true;
+                  text = xmlElement.getText().trim();
+                  ArrayList<Object> mfreeNodeCloud = new ArrayList<Object>();
+                  StringTokenizer stk = new StringTokenizer(text, " ");
+                  int cont = stk.countTokens();
+                  for (int i = 0; i < cont; i++) {
+                    mfreeNodeCloud.add(stk.nextToken());
+                  }
+                  mfnode.setNodeValues(Node.CLOUD, mfreeNodeCloud);
+                } // end of Read "<ActiveNode ...>"
 
               } // end of Read "<NodeValues ...>
             } // end of while (nodeValuesIter.hasNext())
@@ -2673,20 +2673,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         if (cloud) {
           ArrayList<MfreeNode> mFnList = ((MfreeModel) model).getMfreeNodesList();
-//
-//          for (int i = 0; i < mFnList.size(); i++) {
-//
-//            ArrayList<Object> listS = (ArrayList<Object>) mFnList.get(i).getNodeValues().get(Node.CLOUD);
-//
-//            ArrayList<MfreeNode> listN = new ArrayList<MfreeNode>();
-//
-//            for (int j = 0; j < listS.size(); j++) {
-//              String a = ((String) listS.get(j));
-//              listN.add(((MfreeModel) model).getMfreeNode(a));
-//            }
-//
-//            mFnList.get(i).getNodeValues().put(Node.CLOUD, listN);
-//          }
+
+          for (int i = 0; i < mFnList.size(); i++) {
+
+            ArrayList<Object> listS = (ArrayList<Object>) mFnList.get(i).getNodeValues().get(Node.CLOUD);
+
+            ArrayList<MfreeNode> listN = new ArrayList<MfreeNode>();
+
+            for (int j = 0; j < listS.size(); j++) {
+              String a = ((String) listS.get(j));
+              listN.add(((MfreeModel) model).getMfreeNode(a));
+            }
+
+            mFnList.get(i).getNodeValues().put(Node.CLOUD, listN);
+          }
           int size = (((MfreeModel) model).getInfluenceDomainList().size());
 
           for (int j = 0; j < size; j++) {
