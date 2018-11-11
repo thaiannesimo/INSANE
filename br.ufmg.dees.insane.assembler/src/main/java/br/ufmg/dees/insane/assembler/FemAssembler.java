@@ -313,6 +313,7 @@ public class FemAssembler implements Assembler, Serializable {
       aux.setElement(cont, xp.getElement(i));
       cont++;
     }
+    System.out.println("\nXfemass = " + aux); 
     return (aux);
   }
 
@@ -555,7 +556,7 @@ public class FemAssembler implements Assembler, Serializable {
 
   @Override
   public IMatrix getIncrementalCpu() throws Exception {
-    IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
+    IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -664,14 +665,14 @@ public class FemAssembler implements Assembler, Serializable {
     while (elements.hasNext()) {
       Element element = elements.next();
       int[] redEquations = this.getElementEquations(element);
-      IMatrix c = element.getTotalC();
+      IMatrix totalC = element.getTotalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
           int a = redEquations[i];
           int b = redEquations[j];
           if (a < 0 && b > 0) {
-            k.setElement(-a - 1, b - 1, k.getElement(-a - 1, b - 1) + c.getElement(i, j));
+            k.setElement(-a - 1, b - 1, k.getElement(-a - 1, b - 1) + totalC.getElement(i, j));
           }
         }
       }
@@ -682,19 +683,19 @@ public class FemAssembler implements Assembler, Serializable {
 
   @Override
   public IMatrix getTotalCup() throws Exception {
-    IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
+    IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
       int[] redEquations = this.getElementEquations(element);
-      IMatrix c = element.getTotalC();
+      IMatrix totalC = element.getTotalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
           int a = redEquations[i];
           int b = redEquations[j];
           if (a > 0 && b < 0) {
-            k.setElement(a - 1, -b - 1, k.getElement(a - 1, -b - 1) + c.getElement(i, j));
+            k.setElement(a - 1, -b - 1, k.getElement(a - 1, -b - 1) + totalC.getElement(i, j));
           }
         }
       }
@@ -709,14 +710,14 @@ public class FemAssembler implements Assembler, Serializable {
     while (elements.hasNext()) {
       Element element = elements.next();
       int[] redEquations = this.getElementEquations(element);
-      IMatrix c = element.getTotalC();
+      IMatrix totalC = element.getTotalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
           int a = redEquations[i];
           int b = redEquations[j];
           if (a < 0 && b < 0) {
-            k.setElement(-a - 1, -b - 1, k.getElement(-a - 1, -b - 1) + c.getElement(i, j));
+            k.setElement(-a - 1, -b - 1, k.getElement(-a - 1, -b - 1) + totalC.getElement(i, j));
           }
         }
       }

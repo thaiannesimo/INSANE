@@ -339,9 +339,16 @@ public class SolverClass implements Runnable {
             currentLocalAssembler = new NonLocalFemAssembler();
           } else if (pl.getModel() instanceof GFemModel) {
               currentLocalAssembler = new GFemAssembler();
+          } else if (pl.getModel() instanceof HpCloudModel) {
+            currentLocalAssembler = new HpCloudAssembler();
+            
+          } else if (pl.getModel() instanceof MfreeModel) {
+            currentLocalAssembler = new MfreeAssembler();
+            
           } else {
             currentLocalAssembler = new FemAssembler();
           }
+      
 
           pl.init();
           currentLocalAssembler.setModel(pl.getModel());
