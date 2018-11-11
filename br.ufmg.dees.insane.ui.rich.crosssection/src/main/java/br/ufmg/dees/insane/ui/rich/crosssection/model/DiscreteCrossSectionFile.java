@@ -39,9 +39,6 @@ import java.io.Serializable;
  */
 public class DiscreteCrossSectionFile implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
   private DiscreteCrossSectionModel model;
   private DiscreteCrossSectionViewState viewState;
@@ -62,6 +59,7 @@ public class DiscreteCrossSectionFile implements Serializable {
   }
 
   /**
+   * Returns the model.
    * @return the model
    */
   public DiscreteCrossSectionModel getModel() {
@@ -69,6 +67,7 @@ public class DiscreteCrossSectionFile implements Serializable {
   }
 
   /**
+   * Sets the model.
    * @param model the model to set
    */
   public void setModel(DiscreteCrossSectionModel model) {
@@ -76,6 +75,7 @@ public class DiscreteCrossSectionFile implements Serializable {
   }
 
   /**
+   * Returns the viewState.
    * @return the viewState
    */
   public DiscreteCrossSectionViewState getViewState() {
@@ -83,6 +83,7 @@ public class DiscreteCrossSectionFile implements Serializable {
   }
 
   /**
+   * Sets the viewState.
    * @param viewState the viewState to set
    */
   public void setViewState(DiscreteCrossSectionViewState viewState) {
@@ -90,6 +91,7 @@ public class DiscreteCrossSectionFile implements Serializable {
   }
 
   /**
+   * Returns the combinable.
    * @return the combinable
    */
   public Combinable getCombinable() {
@@ -97,6 +99,7 @@ public class DiscreteCrossSectionFile implements Serializable {
   }
 
   /**
+   * Sets the combinable.
    * @param combinable the combinable to set
    */
   public void setCombinable(Combinable combinable) {

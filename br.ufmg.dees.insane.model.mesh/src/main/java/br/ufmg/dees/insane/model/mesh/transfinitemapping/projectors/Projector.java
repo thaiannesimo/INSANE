@@ -42,8 +42,9 @@ public abstract class Projector {
   }
 
   /**
-   * @param u
-   * @param v
+   * Constructor.
+   * @param u u
+   * @param v v
    * @return node
    */
   public IPoint3d project(int u, int v) {

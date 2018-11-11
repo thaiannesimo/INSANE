@@ -128,13 +128,13 @@ public class SaveAsXmlCommand implements Command, Runnable {
           }
         }
 
-        Path path = FileSystems.getDefault().getPath(parentPath + File.separator + fileName + "." + extension);
         newdirPath = new File(parentPath + File.separator + fileName);
         this.p = new HedsPersistence(parent.getView().getController().getModel(),
             parentPath + File.separator + fileName);
         this.p.setName(fileName);
         p.setExtension("." + extension);
 
+        Path path = FileSystems.getDefault().getPath(parentPath + File.separator + fileName + "." + extension);
         boolean ifFileExists = Files.exists(path, LinkOption.NOFOLLOW_LINKS);
 
         if (!ifFileExists) {

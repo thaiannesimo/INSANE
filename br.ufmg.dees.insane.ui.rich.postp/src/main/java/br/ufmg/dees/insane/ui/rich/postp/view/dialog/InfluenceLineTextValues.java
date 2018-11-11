@@ -45,14 +45,12 @@ import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
 
 /**
+ * InfluenceLineTextValues class.
  * @author spenna
  *
  */
 public class InfluenceLineTextValues extends JFrame {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
   private JPanel contentPane;
   // private String[] sectionsEffortsList;
@@ -72,17 +70,7 @@ public class InfluenceLineTextValues extends JFrame {
   }
 
   /**
-   * Create the frame.
-   */
-  /**
-   * 
-   * 
-   */
-  /**
-   * 
-   */
-  /**
-   * 
+   * Creates the frame.
    */
   @SuppressWarnings({ "unchecked", "rawtypes" })
   public void initComponents() {

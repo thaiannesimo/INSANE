@@ -136,7 +136,7 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 
   @Override
   public void yieldGradStress(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm) {
-    IVector dJ2dSIG = am.getdJ2dSIG(s);
+    IVector dJ2dSIG = am.getdJ2dSig(s);
     double j2 = am.getJ2(s);
     double dFdJ2 = 0.5 * Math.sqrt(3.0 / j2);
     dJ2dSIG.scale(dFdJ2);

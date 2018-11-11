@@ -31,10 +31,9 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import junit.framework.TestCase;
 
 /**
- * 
+ * EligehausenBondLawTest.
  * @author Saulo Silvestre
  * @since August 2012
- *
  */
 public class EligehausenBondLawTest extends TestCase {
 
@@ -84,7 +83,6 @@ public class EligehausenBondLawTest extends TestCase {
 
   /**
    * Class under test for double getStress(double slip).
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetStress() throws Exception {
@@ -103,7 +101,6 @@ public class EligehausenBondLawTest extends TestCase {
 
   /**
    * Class under test for double getTangentModulus().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testgetTangentModulus() throws Exception {
@@ -122,7 +119,6 @@ public class EligehausenBondLawTest extends TestCase {
 
   /**
    * Class under test for double getSecantModulus().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetSecantModulus() throws Exception {

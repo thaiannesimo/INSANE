@@ -347,7 +347,7 @@ public class MLFOCMFixedSCPlaneStrainFilter extends MLFConstitutiveModelFilter i
     Tensor strains = new Tensor(2);
     strains = (Tensor) cv.get(MLFOCMFixedSCAxisymmetricFilter.STRAIN_EIGENVALUES);
 
-    Tensor m = new Tensor(mm.mijklDOTkl(strains));
+    Tensor m = new Tensor(mm.mijkldotkl(strains));
 
     return m;
   }
@@ -451,7 +451,7 @@ public class MLFOCMFixedSCPlaneStrainFilter extends MLFConstitutiveModelFilter i
     this.unLoadLaw(e, am, mat, cv, previous); // funciona
 
     Tensor stressEigenvalues = new Tensor(2);
-    stressEigenvalues = this.getSecantTensor(am, mat, cv).ijklDOTkl(strainEigenvalues);
+    stressEigenvalues = this.getSecantTensor(am, mat, cv).ijkldotkl(strainEigenvalues);
     cv.put(Degeneration.EIGENVALUES_IVAR, strainEigenvalues);
     cv.put(Degeneration.EIGENVALUES_DIVAR, stressEigenvalues);
   }

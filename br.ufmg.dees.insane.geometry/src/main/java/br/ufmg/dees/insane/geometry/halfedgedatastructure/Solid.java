@@ -188,6 +188,7 @@ public class Solid implements Serializable {
   }
 
   /**
+   * Sets CtrlPtsList.
    * @param ctrlPtsList the ctrlPtsList to set
    */
   public void setCtrlPtsList(LinkedList<Vertex> ctrlPtsList) {

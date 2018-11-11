@@ -40,14 +40,11 @@ public class DrawQuadCommand implements Command {
   private InternalInterface intFrame;
   private boolean hasFaces;
 
-  // *****************************************************************************
-
   /** This constructor default. */
   public DrawQuadCommand() {
   }
 
   /**
-   * 
    * Default constructor.
    * 
    * @param parent The InternalInterfaceGeo
@@ -57,8 +54,6 @@ public class DrawQuadCommand implements Command {
     this.intFrame = parent;
     this.hasFaces = hasFaces;
   }
-
-  // ***************************************************************************
 
   /**
    * The execute method.<br>
@@ -79,18 +74,12 @@ public class DrawQuadCommand implements Command {
     ((IView) intFrame.getView()).getDrawingArea().setMovedCommand(new DoesNothingCommand());
   }
 
-  // ****************************************************************************
-
   /** Impossible to undo - not implemented. */
   public void undo() {
   }
-
-  // ****************************************************************************
 
   /** Impossible to redo - not implemented. */
   public void redo() {
   }
 
-  // ****************************************************************************
-
-} // end of this class
+}

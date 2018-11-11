@@ -37,10 +37,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import java.util.ArrayList;
 
 /**
- * The command thar refines the mesh.
+ * The command that refines the mesh.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since July, 2015.
  */
 public class MeshRefinementCommand implements Command {
@@ -50,7 +49,8 @@ public class MeshRefinementCommand implements Command {
   private DrawingArea da;
 
   /**
-   * @param parent
+   * Constructor.
+   * @param parent parent InternalInterface
    */
   public MeshRefinementCommand(InternalInterfacePlaneMesh parent) {
     this.intFrame = parent;

@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing Plane Strain for hp Cloud method.
- * 
  * @author Hudson C. Reis Pereira, Felicio Bruzzi Barros, Roque L S Pitangueira
  * @since 10/01/2015
  * @version 10/01/2015, last modified 01 de 2015
@@ -41,11 +40,10 @@ public class HpCloudPlaneStrain extends PlaneStrainMfree {
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public HpCloudPlaneStrain() {
     super();
-    // TODO Auto-generated constructor stub
   }
 
   @Override
@@ -53,22 +51,20 @@ public class HpCloudPlaneStrain extends PlaneStrainMfree {
     return "HpCloudPlaneStrain";
   }
 
-  /** MODIFICADO PARA O HP CLOUD */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c) {
-    int nGL = dG.getNumCol();
-    IMatrix b = new IMatrix(4, nGL * 2);
-    // IMatrix b = new IMatrix(3, nGL * 2); //alterado em 21/03/3015
+    int nGl = dG.getNumCol();
+    IMatrix b = new IMatrix(4, nGl * 2);
     int problemDimension = c.getNumCol();
     if (problemDimension == 2) {
-      for (int i = 0; i < nGL; i++) {
+      for (int i = 0; i < nGl; i++) {
         b.setElement(0, (2 * i), dG.getElement(0, i)); // du/dx
         b.setElement(1, ((2 * i) + 1), dG.getElement(3, i)); // dv/dy
         b.setElement(2, (2 * i), dG.getElement(2, i)); // du/dy
         b.setElement(2, ((2 * i) + 1), dG.getElement(1, i)); // dv/dx
       }
     } else {
-      for (int i = 0; i < nGL; i++) {
+      for (int i = 0; i < nGl; i++) {
         b.setElement(0, 2 * i, dG.getElement(0, i));
         b.setElement(1, 2 * i + 1, dG.getElement(1, i));
         b.setElement(2, 2 * i, dG.getElement(1, i));
@@ -88,62 +84,6 @@ public class HpCloudPlaneStrain extends PlaneStrainMfree {
     return matrixN;
   }
 
-  // @Override
-  // public IMatrix getDualInternalVariablesOperator(IMatrix e) {
-  // IMatrix d = new IMatrix(3, 3); //adaptado em 21/03/2015
-  //
-  // double ex = e.getElement(0, 0);
-  // double vxy = e.getElement(0, 1);
-  // double vxz = e.getElement(0, 2);
-  //
-  // double vyx = e.getElement(1, 0);
-  // double ey = e.getElement(1, 1);
-  // double vyz = e.getElement(1, 2);
-  //
-  // double vzx = e.getElement(2, 0);
-  // double vzy = e.getElement(2, 1);
-  // double ez = e.getElement(2, 2);
-  //
-  // double gxy = e.getElement(3, 3);
-  //
-  // double ax = 1.0 - vyz * vzy;
-  // double ay = vxy + vxz * vzy;
-  // double az = vxz + vyz * vxy;
-  //
-  // double bx = vyx + vyz * vzx;
-  // double by = 1.0 - vxz * vzx;
-  // double bz = vyz + vxz * vyx;
-  //
-  // double cx = vzx + vyx * vzy;
-  // double cy = vzy + vxy * vzx;
-  // double cz = 1.0 - vxy * vyx;
-  //
-  // double k = 1.0 / (ax * by - ay * bx);
-  //
-  // d.setElement(0, 0, ax * ex);
-  // d.setElement(0, 1, ay * ex);
-  // d.setElement(0, 2, 0.0);
-  // //d.setElement(0, 3, az * ex);
-  //
-  // d.setElement(1, 0, bx * ey);
-  // d.setElement(1, 1, by * ey);
-  // d.setElement(1, 2, 0.0);
-  // //d.setElement(1, 3, bz * ey);
-  //
-  // d.setElement(2, 0, 0.0);
-  // d.setElement(2, 1, 0.0);
-  // d.setElement(2, 2, gxy / k);
-  // //d.setElement(2, 3, 0.0);
-  //
-  // //d.setElement(3, 0, cx * ez);
-  // //d.setElement(3, 1, cy * ez);
-  // //d.setElement(3, 2, 0.0);
-  // //d.setElement(3, 3, cz * ez);
-  //
-  // d.setScale(k);
-  //
-  // return (d);
-  // }
   @Override
   public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
     IMatrix a = new IMatrix(4, e.getNumCol());
@@ -155,4 +95,5 @@ public class HpCloudPlaneStrain extends PlaneStrainMfree {
     }
     return a;
   }
+  
 }

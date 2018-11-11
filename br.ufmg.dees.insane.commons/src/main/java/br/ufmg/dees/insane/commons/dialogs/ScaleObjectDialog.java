@@ -98,8 +98,6 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
   private double s = 1.0;
 
-  // *****************************************************************************************************************************************
-
   /**
    * The Constructor method for this class.
    * 
@@ -116,8 +114,6 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
         intFrame.getOwner().getLocale());
     initComponents();
   }
-
-  // *****************************************************************************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -140,8 +136,6 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
     getContentPane().setLayout(null);
 
-    // *****************************************************************************************************************************************
-
     // initializing all the variables
     fieldS = new DecimalField();
     buttonOk = new JButton();
@@ -149,8 +143,6 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
     panelScaleFactor = new JPanel();
 
     edgesList = controller.getSelectedEdgesList();
-
-    // *****************************************************************************************************************************************
 
     // panel scale factor
     panelScaleFactor.setLayout(null);
@@ -298,10 +290,8 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
       }
     });
 
-  } // end of initComponents
-
-  // *****************************************************************************************************************************************
-
+  }
+  
   /**
    * The method disposes this dialog.
    */
@@ -312,7 +302,6 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
   /**
@@ -451,4 +440,4 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
     }
   }
 
-} // end
+}

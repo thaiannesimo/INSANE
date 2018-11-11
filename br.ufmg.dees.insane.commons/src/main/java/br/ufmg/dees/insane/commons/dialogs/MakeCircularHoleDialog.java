@@ -70,7 +70,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // fields
-  private DecimalField fieldForSelFaceID;
+  private DecimalField fieldForSelFaceId;
   private DecimalField fieldForRay1;
   private DecimalField fieldForRay2;
   private DecimalField fieldForCenterV;
@@ -79,7 +79,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
   private DecimalField fieldForCenterZ;
 
   // labels
-  private JLabel labelSelFaceID;
+  private JLabel labelSelFaceId;
   private JLabel labelRay1;
   private JLabel labelRay2;
   private JLabel labelCenterV;
@@ -113,14 +113,14 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
   private DrawingArea da;
   private ResourceBundle bundle;
 
-  private String vertexID;
+  private String vertexId;
   private IPoint3d center;
   private double ray;
   private double coordX;
   private double coordY;
   private double coordZ;
   private int pos;
-  private String faceID;
+  private String faceId;
   private Face faceOriginal;
   private LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
 
@@ -140,8 +140,6 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
         intFrame.getOwner().getLocale());
     initComponents();
   }
-
-  // ************************************************************************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -173,21 +171,19 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
     panelSelectFace.setBounds(5, 5, 251, 45);
     getContentPane().add(panelSelectFace);
 
-    // label face ID
-    labelSelFaceID = new JLabel();
-    labelSelFaceID.setText(bundle.getString("dlgFaceID"));
-    labelSelFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelSelectFace.add(labelSelFaceID);
-    labelSelFaceID.setBounds(10, 15, 65, 25);
+    // label face Id
+    labelSelFaceId = new JLabel();
+    labelSelFaceId.setText(bundle.getString("dlgFaceId"));
+    labelSelFaceId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelSelectFace.add(labelSelFaceId);
+    labelSelFaceId.setBounds(10, 15, 65, 25);
 
-    // field face ID
-    fieldForSelFaceID = new DecimalField();
-    fieldForSelFaceID.setText("0");
-    fieldForSelFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelSelectFace.add(fieldForSelFaceID);
-    fieldForSelFaceID.setBounds(60, 15, 50, 25);
-
-    // ************************************************************************************************************************************
+    // field face Id
+    fieldForSelFaceId = new DecimalField();
+    fieldForSelFaceId.setText("0");
+    fieldForSelFaceId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelSelectFace.add(fieldForSelFaceId);
+    fieldForSelFaceId.setBounds(60, 15, 50, 25);
 
     // panel center decision
     panelCenterDecision = new JPanel();
@@ -196,8 +192,6 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
         TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelCenterDecision.setBounds(5, 55, 251, 59);
     getContentPane().add(panelCenterDecision);
-
-    // ************************************************************************************************************************************
 
     // center by vertex radio button
     centerByVertexRadioButton = new JRadioButton();
@@ -285,8 +279,6 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
     panelCenterDecision.add(centerByCoordsRadioButton);
     centerByCoordsRadioButton.setBounds(5, 34, 230, 20);
 
-    // ************************************************************************************************************************************
-
     // panel center by vertex
     panelCenterByVertex = new JPanel();
     panelCenterByVertex.setLayout(null);
@@ -297,7 +289,7 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 
     // vertex for center label
     labelCenterV = new JLabel();
-    labelCenterV.setText(bundle.getString("dlgVertexID"));
+    labelCenterV.setText(bundle.getString("dlgVertexId"));
     labelCenterV.setFont(new Font("Arial", Font.PLAIN, 11));
     panelCenterByVertex.add(labelCenterV);
     labelCenterV.setBounds(10, 15, 65, 25);
@@ -331,28 +323,28 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent event) {
 
         faceOriginal = null;
-        faceID = fieldForSelFaceID.getText().trim();
-        faceOriginal = dataStructure.getFace(faceID);
+        faceId = fieldForSelFaceId.getText().trim();
+        faceOriginal = dataStructure.getFace(faceId);
 
-        vertexID = fieldForCenterV.getText().trim();
+        vertexId = fieldForCenterV.getText().trim();
         ray = Double.parseDouble(fieldForRay1.getText());
 
         for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-          if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexID.trim())) {
+          if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vertexId.trim())) {
             center = dataStructure.getVerticesList().get(i).getCoords();
             dataStructure.getVerticesList().get(i).setCtrlVertex(true);
           }
         }
 
-        if ((center != null) & (vertexID != null) & (ray != 0)) {
+        if ((center != null) & (vertexId != null) & (ray != 0)) {
 
           if (faceOriginal.getId() != null) {
             create();
 
-            fieldForSelFaceID.setText("0");
+            fieldForSelFaceId.setText("0");
             fieldForCenterV.setText("0");
             fieldForRay1.setText("0.0");
-            fieldForSelFaceID.repaint();
+            fieldForSelFaceId.repaint();
             fieldForCenterV.repaint();
             fieldForRay1.repaint();
           } else {
@@ -365,8 +357,6 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
         da.display();
       }
     });
-
-    // ************************************************************************************************************************************
 
     // panel center by coords
     panelCenterByCoords = new JPanel();
@@ -436,8 +426,8 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent event) {
 
         faceOriginal = null;
-        faceID = fieldForSelFaceID.getText().trim();
-        faceOriginal = dataStructure.getFace(faceID);
+        faceId = fieldForSelFaceId.getText().trim();
+        faceOriginal = dataStructure.getFace(faceId);
 
         coordX = Double.parseDouble(fieldForCenterX.getText());
         coordY = Double.parseDouble(fieldForCenterY.getText());
@@ -448,20 +438,20 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 
         if ((center != null) & (ray != 0)) {
           if (faceOriginal.getId() != null) {
-            ConstructVertex opMVc = new ConstructVertex(dataStructure);
-            opMVc.addVertex(center);
+            ConstructVertex opMvc = new ConstructVertex(dataStructure);
+            opMvc.addVertex(center);
 
             dataStructure.getVertex(center).setCtrlVertex(true);
             dataStructure.getVertex(center).setNotMovable(true);
 
             create();
 
-            fieldForSelFaceID.setText("0");
+            fieldForSelFaceId.setText("0");
             fieldForCenterX.setText("0.0");
             fieldForCenterY.setText("0.0");
             fieldForCenterZ.setText("0.0");
             fieldForRay2.setText("0.0");
-            fieldForSelFaceID.repaint();
+            fieldForSelFaceId.repaint();
             fieldForCenterX.repaint();
             fieldForCenterY.repaint();
             fieldForCenterZ.repaint();
@@ -476,8 +466,6 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
       }
     });
 
-    // ************************************************************************************************************************************
-
     // panel point position
     panelPointPosition = new JPanel();
     panelPointPosition.setLayout(null);
@@ -485,8 +473,6 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
         TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelPointPosition.setBounds(5, 235, 124, 59);
     getContentPane().add(panelPointPosition);
-
-    // ************************************************************************************************************************************
 
     // right position radio button
     rightRadioButton = new JRadioButton();
@@ -576,8 +562,6 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
     panelPointPosition.add(downRadioButton);
     downRadioButton.setBounds(65, 32, 53, 20);
 
-    // ************************************************************************************************************************************
-
     // initial position set on "down"
     downRadioButton.setSelected(true);
     pos = 75;
@@ -609,8 +593,6 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
     fieldForRay1.setEnabled(true);
     okCenterByVertexButton.setEnabled(true);
 
-    // ************************************************************************************************************************************
-
     // close button
     closeButton = new JButton();
     closeButton.setText(bundle.getString("dlgClose"));
@@ -624,10 +606,8 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
       }
     });
 
-  } // end of initComponents
-
-  // ************************************************************************************************************************************
-
+  }
+  
   /**
    * The method disposes this dialog.
    */
@@ -639,15 +619,12 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
   public void actionPerformed(ActionEvent e) {
   }
 
-  // ************************************************************************************************************************************
-
   /**
    * This method calculates and creates the new vertex for the edge and also the
    * edge itself.
    */
   private void create() {
 
-    ConstructVertex opMV = new ConstructVertex(dataStructure);
     IPoint3d p = new IPoint3d();
     if (pos == 0) {
       p.setX(center.getX() + ray);
@@ -669,7 +646,8 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
       p.setY(center.getY() - ray);
       p.setZ(center.getZ());
     }
-    opMV.addVertex(p);
+    ConstructVertex opMv = new ConstructVertex(dataStructure);
+    opMv.addVertex(p);
 
     // creates the circular edge
     for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
@@ -686,17 +664,17 @@ public class MakeCircularHoleDialog extends JDialog implements ActionListener {
 
     Circle curve = new Circle(center, p);
     Vertex vertex = dataStructure.getVerticesList().getLast();
-    Vertex centralV = new Vertex(vertexID, center);
+    Vertex centralV = new Vertex(vertexId, center);
 
-    ConstructEdge opME = new ConstructEdge(dataStructure);
-    opME.addEdge(vertex, vertex, centralV, curve);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    opMe.addEdge(vertex, vertex, centralV, curve);
     Edge edge = dataStructure.getEdgesList().getLast();
 
     // kills the internal face and creates the hole on the original face
-    CreateHole opKFME = new CreateHole(dataStructure);
-    opKFME.makeCircularHole(faceOriginal, edge);
+    CreateHole opKfMe = new CreateHole(dataStructure);
+    opKfMe.makeCircularHole(faceOriginal, edge);
 
     controller.setModel(dataStructure);
   }
 
-} // end
+}

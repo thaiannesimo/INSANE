@@ -372,7 +372,7 @@ public class BemElementWithEmbeddedDiscont extends BemConstantElement {
           vectorDphiDeta.add(matrixDerivShape.getColumn(i));
         }
       }
-    }
+    } 
 
     IMatrix matrixInvDxDeta = new IMatrix(matrixDxDeta.inverse());
 

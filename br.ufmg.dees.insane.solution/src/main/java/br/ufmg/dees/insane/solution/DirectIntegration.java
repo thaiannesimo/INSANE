@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A class representing a direct integration solution.
- * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since April October 2008
  */

@@ -48,10 +48,10 @@ public class DeleteVertex {
   /**
    * This operator remove one vertex of the model.
    * 
-   * @param mdlHE The half-edge data structure of the model.
+   * @param mdlHe The half-edge data structure of the model.
    */
-  public DeleteVertex(HalfEdgeDataStructure mdlHE) {
-    this.dataStructure = mdlHE;
+  public DeleteVertex(HalfEdgeDataStructure mdlHe) {
+    this.dataStructure = mdlHe;
     this.objectsRemoved = new ArrayList<Object>();
     this.edgesToRemove = new ArrayList<Edge>();
     this.facesToRemove = new ArrayList<Face>();

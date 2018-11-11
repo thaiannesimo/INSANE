@@ -207,7 +207,7 @@ public class GlobalLocalThreeScale extends Solution implements Observer, Seriali
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
 			} else if (this.GlobalSolverType == 4) { // Babuska Method
-				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+				sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
 			}  else if (this.getGlobalSolverType() == 200) { // SuiteSparse
 				double[] w = new double[sel.getBVector().getSize()];
@@ -316,7 +316,7 @@ public class GlobalLocalThreeScale extends Solution implements Observer, Seriali
 					sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
 				} else if (this.LocalSolverType == 4) { // Babuska Method
-					sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+					sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
 				} else if (this.LocalSolverType == 200) { // SuiteSparse
 					double[] w = new double[sel.getBVector().getSize()];
@@ -426,7 +426,7 @@ public class GlobalLocalThreeScale extends Solution implements Observer, Seriali
 						sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
 					} else if (this.SubLocalSolverType == 4) { // Babuska Method
-						sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+						sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
 					} else if (this.SubLocalSolverType == 200) { // SuiteSparse
 						double[] w = new double[sel.getBVector().getSize()];
@@ -493,7 +493,7 @@ public class GlobalLocalThreeScale extends Solution implements Observer, Seriali
 
 			// rps
 			if (localAssembler instanceof GFemAssemblerSparse) { // createGLDofs() changes the sparse pattern. Thus, rebuild it. 
-				((GFemAssemblerSparse) localAssembler).setSparseDS();
+				((GFemAssemblerSparse) localAssembler).setSparseDs();
 			}
 			
 			//Back to local
@@ -525,7 +525,7 @@ public class GlobalLocalThreeScale extends Solution implements Observer, Seriali
 					sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
 				} else if (this.LocalSolverType == 4) { // Babuska Method
-					sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+					sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
 				} else if (this.getLocalSolverType() == 200) { // SuiteSparse
 					double[] w = new double[sel.getBVector().getSize()];
@@ -593,7 +593,7 @@ public class GlobalLocalThreeScale extends Solution implements Observer, Seriali
 //			System.out.println("Size of X is: " + globalAssembler.getSizeOfX());
 		// rps
 		if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs() changes the sparse pattern. Thus, rebuild it. 
-			((GFemAssemblerSparse) globalAssembler).setSparseDS();
+			((GFemAssemblerSparse) globalAssembler).setSparseDs();
 		}
 		// rps
 		
@@ -630,7 +630,7 @@ public class GlobalLocalThreeScale extends Solution implements Observer, Seriali
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
 			} else if (this.GlobalLocalSolverType == 4) { // Babuska Method with PCCG
-				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+				sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
 
 			}  else if (this.getGlobalLocalSolverType() == 200) { // SuiteSparse
 				double[] w = new double[sel.getBVector().getSize()];

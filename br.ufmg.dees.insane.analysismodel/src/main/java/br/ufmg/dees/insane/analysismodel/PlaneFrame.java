@@ -41,7 +41,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a PlaneTruss analysis model of a FrameElement.
- * 
  * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
  * @since September 2003, last modified June 2008
  */
@@ -194,7 +193,6 @@ public class PlaneFrame extends FrameElmAnalysis {
 
   @Override
   public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
-    double[] angles = { 0, 0, 0 };
     // Calculating element length, cos and sin
     IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
     IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
@@ -214,6 +212,7 @@ public class PlaneFrame extends FrameElmAnalysis {
       vz = 0.0;
     }
 
+    double[] angles = { 0, 0, 0 };
     angles[0] = 0.0;
     angles[1] = 0.0;
     if (vy > 0.0 && vx < 0.0) {
@@ -238,7 +237,7 @@ public class PlaneFrame extends FrameElmAnalysis {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -247,9 +246,9 @@ public class PlaneFrame extends FrameElmAnalysis {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -257,7 +256,7 @@ public class PlaneFrame extends FrameElmAnalysis {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -270,7 +269,7 @@ public class PlaneFrame extends FrameElmAnalysis {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("Rz")) {
       b = true;
@@ -279,7 +278,7 @@ public class PlaneFrame extends FrameElmAnalysis {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 
@@ -489,18 +488,15 @@ public class PlaneFrame extends FrameElmAnalysis {
   public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
     // External stiffness approach
 
-    IVector f1 = new IVector(6);
     double l = properties[0] + u.getElement(3) - u.getElement(0);
     double l2 = l * l;
-    double mza = prevF.getElement(2);
-    double fxb = prevF.getElement(3);
-    double mzb = prevF.getElement(5);
+    final double mza = prevF.getElement(2);
+    final double fxb = prevF.getElement(3);
+    final double mzb = prevF.getElement(5);
 
     // IVector deltaU = u;
     IVector deltaU = new IVector(6);
     deltaU.sub(u, prevU);
-
-    IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, prevU, prevF);
 
     IMatrix kge = new IMatrix(6, 6);
     kge.setElement(0, 1, (mza + mzb) / l2);
@@ -516,13 +512,24 @@ public class PlaneFrame extends FrameElmAnalysis {
     kge.setElement(4, 3, (mza + mzb) / l2);
     kge.setElement(4, 4, fxb / l);
 
+    IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, prevU, prevF);
     k.sub(kge);
+    IVector f1 = new IVector(6);
     f1.mul(k, deltaU);
     f1.add(prevF);
 
     return f1;
   }
 
+  /**
+   * Returns Local Internal Force Vector 2.
+   * @param properties properties
+   * @param prevU prevU
+   * @param u u
+   * @param prevF prevF
+   * @param f f
+   * @return Local Internal Force Vector 2
+   */
   public IVector getLocalInternalForceVector2(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
     // Natural deformation approach
 
@@ -558,8 +565,7 @@ public class PlaneFrame extends FrameElmAnalysis {
   }
 
   @Override
-  public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs,
-      ArrayList<PointValueArray> lfs) {
+  public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs, ArrayList<PointValueArray> lfs) {
     // Adding the initial node forces
     double fx = ifs.getElement(0);
     double fy = ifs.getElement(1);
@@ -613,8 +619,7 @@ public class PlaneFrame extends FrameElmAnalysis {
   }
 
   @Override
-  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da,
-      double[] ps) {
+  public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da, double[] ps) {
     // forces at section A
     double fxA = fa.getDoublePointValue(0);
     double mzA = -fa.getDoublePointValue(2);

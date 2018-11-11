@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceDiscreteCrossSe
 import br.ufmg.dees.insane.ui.rich.crosssection.view.DiscreteCrossSectionViewState;
 
 /**
+ * ShowMaterialPointsCoords command.
  * @author Débora Cordeiro
  * 
  */

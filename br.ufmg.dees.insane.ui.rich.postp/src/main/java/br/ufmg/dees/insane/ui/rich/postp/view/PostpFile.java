@@ -50,6 +50,7 @@ public class PostpFile implements Serializable {
   }
 
   /**
+   * Returns the viewState.
    * @return the viewState
    */
   public PostpViewState getViewState() {
@@ -57,6 +58,7 @@ public class PostpFile implements Serializable {
   }
 
   /**
+   * Sets the viewState.
    * @param viewState the viewState to set
    */
   public void setViewState(PostpViewState viewState) {

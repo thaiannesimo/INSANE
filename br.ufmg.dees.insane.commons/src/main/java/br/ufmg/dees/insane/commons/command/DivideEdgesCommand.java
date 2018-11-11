@@ -45,9 +45,7 @@ public class DivideEdgesCommand implements Command {
   private DrawingArea da;
 
   /**
-   * 
    * Default constructor.
-   * 
    * @param parent The InternalInterfaceGeo
    */
   public DivideEdgesCommand(InternalInterface parent) {

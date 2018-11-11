@@ -112,7 +112,7 @@ public class SLFOCMSpaceFrameFilter extends MLFConstitutiveModelFilter implement
     elasticTensor.setElement(0, 4, 0.0);
     elasticTensor.setElement(0, 8, 0.0);
     Tensor strainTensor = (Tensor) cv.get(SLFOCMSpaceFrameFilter.STRAIN_TENSOR);
-    Tensor m = new Tensor(elasticTensor.ijklDOTkl(strainTensor));
+    Tensor m = new Tensor(elasticTensor.ijkldotkl(strainTensor));
     return m;
   }
 

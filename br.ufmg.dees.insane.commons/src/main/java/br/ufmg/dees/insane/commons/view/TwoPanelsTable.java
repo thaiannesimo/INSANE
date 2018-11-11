@@ -157,8 +157,6 @@ public class TwoPanelsTable extends Container {
    */
   private void makeLists() {
     // the left side list
-    ArrayList<JComponent> leftComp = new ArrayList<JComponent>();
-
     JTextField headerL = new JTextField(leftHeader);
     headerL.setHorizontalAlignment(SwingConstants.CENTER);
     headerL.setBackground(headerColor);
@@ -169,6 +167,8 @@ public class TwoPanelsTable extends Container {
     headerL.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
     headerL.setBounds(0, 1, dimHeader.width, dimHeader.height);
     headerL.setEditable(false);
+
+    ArrayList<JComponent> leftComp = new ArrayList<JComponent>();
     leftComp.add(headerL);
 
     for (int i = 0; i < list.size(); i++) {
@@ -187,8 +187,6 @@ public class TwoPanelsTable extends Container {
     this.listL = leftComp;
 
     // the right side list
-    ArrayList<JComponent> rightComp = new ArrayList<JComponent>();
-
     JTextField headerR = new JTextField(rightHeader);
     headerR.setHorizontalAlignment(SwingConstants.CENTER);
     headerR.setBackground(headerColor);
@@ -199,6 +197,8 @@ public class TwoPanelsTable extends Container {
     headerR.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
     headerR.setBounds(0, 1, dimHeader.width, dimHeader.height);
     headerR.setEditable(false);
+
+    ArrayList<JComponent> rightComp = new ArrayList<JComponent>();
     rightComp.add(headerR);
 
     if (compType == COMPONENT_JCHECKBOX) {
@@ -286,8 +286,6 @@ public class TwoPanelsTable extends Container {
     list = leftList;
 
     // the left side list
-    ArrayList<JComponent> leftComp = new ArrayList<JComponent>();
-
     JTextField headerL = new JTextField(leftHeader);
     headerL.setHorizontalAlignment(SwingConstants.CENTER);
     headerL.setBackground(headerColor);
@@ -298,6 +296,8 @@ public class TwoPanelsTable extends Container {
     headerL.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
     headerL.setBounds(0, 1, dimHeader.width, dimHeader.height);
     headerL.setEditable(false);
+
+    ArrayList<JComponent> leftComp = new ArrayList<JComponent>();
     leftComp.add(headerL);
 
     for (int i = 0; i < list.size(); i++) {
@@ -316,8 +316,6 @@ public class TwoPanelsTable extends Container {
     this.listL = leftComp;
 
     // the right side list
-    ArrayList<JComponent> rightComp = new ArrayList<JComponent>();
-
     JTextField headerR = new JTextField(rightHeader);
     headerR.setHorizontalAlignment(SwingConstants.CENTER);
     headerR.setBackground(headerColor);
@@ -328,6 +326,8 @@ public class TwoPanelsTable extends Container {
     headerR.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
     headerR.setBounds(0, 1, dimHeader.width, dimHeader.height);
     headerR.setEditable(false);
+
+    ArrayList<JComponent> rightComp = new ArrayList<JComponent>();
     rightComp.add(headerR);
 
     if (compType == COMPONENT_JCHECKBOX) {

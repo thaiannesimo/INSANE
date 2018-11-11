@@ -35,18 +35,17 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GridBasedDialog;
 /**
  * A class to organize the random mesh generator.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since April, 2015.
  */
 public class GenerateGridBasedMeshCommand implements Command {
 
   private InternalInterface intFrame;
   private Controller controller;
-  // DrawingArea da;
 
   /**
-   * @param parent
+   * Constructor.
+   * @param parent parent InternalInterface
    */
   public GenerateGridBasedMeshCommand(InternalInterface parent) {
     this.intFrame = parent;

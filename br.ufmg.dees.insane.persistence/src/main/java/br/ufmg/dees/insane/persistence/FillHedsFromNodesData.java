@@ -35,8 +35,6 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -45,27 +43,28 @@ import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
+ * FillHedsFromNodesData class.
  * @author Samuel Silva Penna
- * 
  */
 public class FillHedsFromNodesData {
 
   /**
    * This method fill the nodes list.
-   * 
-   * @throws Exception The exception.
    * @param modelElement tag.
    * @param ns namespace.
    * @param heModel data structure.
-   * @param verticesMap auxiliar map.
+   * @param verticesMap auxiliary map.
+   * @throws Exception The exception.
    */
   public static void fillNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap,
       OMElement modelElement, String ns) throws Exception {
-    if (!heModel.getId().equals("BemModel")) {
+    if (!heModel.getId().equals("BemModel") && !heModel.getId().equals("NonLocalBemModel")) {
       // Read "<NodesList ...>"
       OMElement nodesListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
-      fillFEMNodesListFromFile(heModel, verticesMap, nodesListElement, ns);
+      fillFemNodesListFromFile(heModel, verticesMap, nodesListElement, ns);
 
       if (modelElement.getFirstChildWithName(new QName(ns, "IntegrationScheme")) != null) {
         if (modelElement.getFirstChildWithName(new QName(ns, "IntegrationScheme")).getText().equals(Model.SCNI)) {
@@ -84,7 +83,6 @@ public class FillHedsFromNodesData {
 
   /**
    * This method fill the nodes list.
-   * 
    * @throws Exception The exception.
    * @param nodeListElement tag.
    * @param ns namespace.
@@ -92,8 +90,7 @@ public class FillHedsFromNodesData {
    * @param verticesMap auxiliar map.
    */
   @SuppressWarnings("unchecked")
-  public static void fillFEMNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap,
-      OMElement nodeListElement, String ns) throws Exception {
+  public static void fillFemNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement nodeListElement, String ns) throws Exception {
     StringPointValues dofLabels;
     LinkedList<Vertex> vertices = heModel.getVerticesList();
     Vertex vertex;
@@ -159,9 +156,8 @@ public class FillHedsFromNodesData {
                   dofLabels = dof;
                   vertex.setValue(Node.DOF_LABELS, dof);
                 } else {
-                  AnalysisModel anlModel = AnalysisModel
-                      .createInstance((String) heModel.getValue("GlobalAnalysisModel"));
-                  dofLabels = anlModel.getDOFLabels();
+                  AnalysisModel anlModel = AnalysisModel.createInstance((String) heModel.getValue("GlobalAnalysisModel"));
+                  dofLabels = anlModel.getDofLabels();
                   vertex.setValue(Node.DOF_LABELS, dof);
                 } // end of Read "<DOFLabels ...>"
 
@@ -187,8 +183,7 @@ public class FillHedsFromNodesData {
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue(prbDriver.getCoefficientCLabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue(prbDriver.getCoefficientCLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<Stiffness ...>"
 
@@ -199,8 +194,7 @@ public class FillHedsFromNodesData {
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue(prbDriver.getCoefficientALabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue(prbDriver.getCoefficientALabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<Mass ...>"
 
@@ -211,35 +205,29 @@ public class FillHedsFromNodesData {
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue(prbDriver.getCoefficientBLabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue(prbDriver.getCoefficientBLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<Damping ...>"
 
                 // Read "<PreDisplacements ...>"
-                xmlElement = nodeValuesElement
-                    .getFirstChildWithName(new QName(ns, "Pre" + prbDriver.getStateVariableLabel()));
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + prbDriver.getStateVariableLabel()));
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue("Pre" + prbDriver.getStateVariableLabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue("Pre" + prbDriver.getStateVariableLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<PreDisplacements ...>"
 
                 // Read "<PreVelocities ...>"
-                xmlElement = nodeValuesElement
-                    .getFirstChildWithName(new QName(ns, "Pre" + prbDriver.getDerivedStateVariableLabel()));
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + prbDriver.getDerivedStateVariableLabel()));
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue(
-                        "Pre" + prbDriver.getDerivedStateVariableLabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue("Pre" + prbDriver.getDerivedStateVariableLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<PreVelocities ...>"
 
@@ -273,42 +261,35 @@ public class FillHedsFromNodesData {
                 // } // end of Read "<Strain ...>"
 
                 // Read "<Velocities ...>"
-                xmlElement = nodeValuesElement
-                    .getFirstChildWithName(new QName(ns, prbDriver.getDerivedStateVariableLabel()));
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getDerivedStateVariableLabel()));
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue(prbDriver.getDerivedStateVariableLabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue(prbDriver.getDerivedStateVariableLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<Velocities ...>"
 
                 // Read "<Accelerations ...>"
-                xmlElement = nodeValuesElement
-                    .getFirstChildWithName(new QName(ns, prbDriver.getSecondDerivedStateVariableLabel()));
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getSecondDerivedStateVariableLabel()));
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue(
-                        prbDriver.getSecondDerivedStateVariableLabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue(prbDriver.getSecondDerivedStateVariableLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<Accelerations ...>"
 
                 // Read "<Reactions ...>"
-                xmlElement = nodeValuesElement
-                    .getFirstChildWithName(new QName(ns, prbDriver.getUnknownDualVariableLabel()));
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getUnknownDualVariableLabel()));
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue(prbDriver.getUnknownDualVariableLabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue(prbDriver.getUnknownDualVariableLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<Reactions ...>"
 
@@ -328,7 +309,6 @@ public class FillHedsFromNodesData {
 
   /**
    * This method fill the nodes list.
-   * 
    * @throws Exception The exception.
    * @param nodeListElement tag.
    * @param ns namespace.
@@ -336,8 +316,7 @@ public class FillHedsFromNodesData {
    * @param verticesMap auxiliar map.
    */
   @SuppressWarnings("unchecked")
-  public static void fillBemNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap,
-      OMElement nodeListElement, String ns) throws Exception {
+  public static void fillBemNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement nodeListElement, String ns) throws Exception {
     StringPointValues dofLabels;
     LinkedList<Vertex> vertices = heModel.getVerticesList();
     Vertex vertex;
@@ -410,9 +389,8 @@ public class FillHedsFromNodesData {
                   dofLabels = dof;
                   vertex.setValue(Node.DOF_LABELS, dof);
                 } else {
-                  AnalysisModel anlModel = AnalysisModel
-                      .createInstance((String) heModel.getValue("GlobalAnalysisModel"));
-                  dofLabels = anlModel.getDOFLabels();
+                  AnalysisModel anlModel = AnalysisModel.createInstance((String) heModel.getValue("GlobalAnalysisModel"));
+                  dofLabels = anlModel.getDofLabels();
                   vertex.setValue(Node.DOF_LABELS, dof);
                 } // end of Read "<DOFLabels ...>"
 
@@ -438,8 +416,7 @@ public class FillHedsFromNodesData {
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue(prbDriver.getCoefficientCLabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue(prbDriver.getCoefficientCLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<Stiffness ...>"
 
@@ -450,8 +427,7 @@ public class FillHedsFromNodesData {
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue(prbDriver.getCoefficientALabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue(prbDriver.getCoefficientALabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<Mass ...>"
 
@@ -462,35 +438,29 @@ public class FillHedsFromNodesData {
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue(prbDriver.getCoefficientBLabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue(prbDriver.getCoefficientBLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<Damping ...>"
 
                 // Read "<PreDisplacements ...>"
-                xmlElement = nodeValuesElement
-                    .getFirstChildWithName(new QName(ns, "Pre" + prbDriver.getStateVariableLabel()));
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + prbDriver.getStateVariableLabel()));
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue("Pre" + prbDriver.getStateVariableLabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue("Pre" + prbDriver.getStateVariableLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<PreDisplacements ...>"
 
                 // Read "<PreVelocities ...>"
-                xmlElement = nodeValuesElement
-                    .getFirstChildWithName(new QName(ns, "Pre" + prbDriver.getDerivedStateVariableLabel()));
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + prbDriver.getDerivedStateVariableLabel()));
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue(
-                        "Pre" + prbDriver.getDerivedStateVariableLabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue("Pre" + prbDriver.getDerivedStateVariableLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<PreVelocities ...>"
 
@@ -507,42 +477,35 @@ public class FillHedsFromNodesData {
                 } // end of Read "<Displacements ...>"
 
                 // Read "<Velocities ...>"
-                xmlElement = nodeValuesElement
-                    .getFirstChildWithName(new QName(ns, prbDriver.getDerivedStateVariableLabel()));
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getDerivedStateVariableLabel()));
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue(prbDriver.getDerivedStateVariableLabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue(prbDriver.getDerivedStateVariableLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<Velocities ...>"
 
                 // Read "<Accelerations ...>"
-                xmlElement = nodeValuesElement
-                    .getFirstChildWithName(new QName(ns, prbDriver.getSecondDerivedStateVariableLabel()));
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getSecondDerivedStateVariableLabel()));
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue(
-                        prbDriver.getSecondDerivedStateVariableLabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue(prbDriver.getSecondDerivedStateVariableLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<Accelerations ...>"
 
                 // Read "<Reactions ...>"
-                xmlElement = nodeValuesElement
-                    .getFirstChildWithName(new QName(ns, prbDriver.getUnknownDualVariableLabel()));
+                xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getUnknownDualVariableLabel()));
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
                   StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                   int cont = stk.countTokens();
                   for (int i = 0; i < cont; i++) {
-                    vertex.setValue(prbDriver.getUnknownDualVariableLabel() + "-" + dofLabels.getStringPointValue(i),
-                        Double.parseDouble(stk.nextToken()));
+                    vertex.setValue(prbDriver.getUnknownDualVariableLabel() + "-" + dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
                   }
                 } // end of Read "<Reactions ...>"
 
@@ -562,46 +525,6 @@ public class FillHedsFromNodesData {
 
   /**
    * This method fill the Voronoi Vertices list.
-   * 
-   * @throws Exception The exception.
-   * @param cellsList tag.
-   * @param ns namespace.
-   * @param heModel data structure.
-   * @param verticesMap auxiliar map.
-   */
-  /**
-   * @SuppressWarnings("unchecked") public static void
-   * fillVoronoiVerticesListFromFile(HalfEdgeDataStructure heModel,
-   * HashMap<String, Vertex> verticesMap, OMElement cellsList, String ns) throws
-   * Exception { LinkedList<Vertex> vertices = heModel.getVerticesList(); Vertex
-   * vertex; IPoint3d coord;
-   * 
-   * try { Iterator<OMElement> cellsListIter = cellsList.getChildElements();
-   * while (cellsListIter.hasNext()) { OMElement cellIter =
-   * cellsListIter.next(); OMElement voronoiVerticesList =
-   * cellIter.getFirstChildWithName(new QName(ns, "VoronoiVertices")); String
-   * text; OMElement xmlElement; // Read "<VoronoiVerticesList ...>" if
-   * (!(voronoiVerticesList == null)) { Iterator<OMElement> verticeListIter =
-   * voronoiVerticesList.getChildElements(); while (verticeListIter.hasNext()) {
-   * OMElement vertice = (OMElement) verticeListIter.next(); // read each
-   * voronoi vertice if (!(vertice == null)) { vertex = new Vertex();
-   * vertex.setId(vertice.getAttributeValue(new QName(null, "label")).trim());
-   * // Read "<Coord ...>" xmlElement = vertice.getFirstChildWithName(new
-   * QName(ns, "VCoord")); if (!(xmlElement == null)) { text =
-   * xmlElement.getText().trim(); coord = new IPoint3d(); StringTokenizer stk =
-   * new StringTokenizer(text, " \t\n\r");
-   * coord.setX(Double.parseDouble(stk.nextToken()));
-   * coord.setY(Double.parseDouble(stk.nextToken())); if (stk.hasMoreTokens()) {
-   * coord.setZ(Double.parseDouble(stk.nextToken())); } vertex.setCoords(coord);
-   * } // end of Read "<Coord ...>" verticesMap.put(vertex.getId(), vertex);
-   * vertices.add(vertex); } // end of each node } // end of node list } } }
-   * catch (Exception e) { System.out.println("Error fill Voronoi vertices
-   * list"); } }
-   **/
-
-  /**
-   * This method fill the Voronoi Vertices list.
-   * 
    * @throws Exception The exception.
    * @param cellsList tag.
    * @param ns namespace.
@@ -609,8 +532,7 @@ public class FillHedsFromNodesData {
    * @param verticesMap auxiliar map.
    */
   @SuppressWarnings("unchecked")
-  public static void fillVoronoiVerticesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap,
-      OMElement cellsList, String ns) throws Exception {
+  public static void fillVoronoiVerticesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement cellsList, String ns) throws Exception {
     LinkedList<Vertex> vertices = heModel.getVerticesList();
     Vertex vertex;
     Vertex vertex1;
@@ -648,9 +570,9 @@ public class FillHedsFromNodesData {
               vertex1 = new Vertex();
               vertex1 = verticesMap.get(nodeLabel);
 
-              ArrayList<String> facesID = new ArrayList<String>();
-              for (int i = 0; i < vertex1.getFacesID().size(); ++i) {
-                facesID.add(vertex1.getFacesID().get(i));
+              ArrayList<String> facesId = new ArrayList<String>();
+              for (int i = 0; i < vertex1.getFacesId().size(); ++i) {
+                facesId.add(vertex1.getFacesId().get(i));
               }
 
               ArrayList<String> keys = new ArrayList<String>();
@@ -664,7 +586,7 @@ public class FillHedsFromNodesData {
               }
 
               vertex = new Vertex();
-              vertex.setFacesID(facesID);
+              vertex.setFacesId(facesId);
               vertex.setKeys(keys);
               vertex.setValues(values);
 

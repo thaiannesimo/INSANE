@@ -31,21 +31,20 @@ import br.ufmg.dees.insane.predefinedmodels.main.Solver;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ModelSelector;
 import br.ufmg.dees.insane.solution.Solution;
 
-/** */
+/**
+ * FemModelCreator class.
+ **/
 public class FemModelCreator {
 
   /**
    * @param solution A Solution.
-   * @param discretizationFactor An integer defining the overall discretization
-   *          factor.
+   * @param discretizationFactor An integer defining the overall discretization factor.
    * @param sFactor An integer defining an overall size factor.
    * @return A Model.
    */
   public static FemModel create(Solution solution, int discretizationFactor, int sFactor) {
 
-    FemModel model = new FemModel();
-
-    long startTime = System.currentTimeMillis();
+    final long startTime = System.currentTimeMillis();
     FemModelInstance mI = null;
 
     // ----------------------------------------------------------------
@@ -87,6 +86,7 @@ public class FemModelCreator {
       throw new UnsupportedOperationException("\n\nUndefined model for FEM analysis. \n\n");
     }
 
+    FemModel model = new FemModel();
     mI.create(model, solution, discretizationFactor, sFactor);
 
     // ----------------------------------------------------------------
@@ -94,8 +94,7 @@ public class FemModelCreator {
     long endTime = System.currentTimeMillis();
     float seconds = (endTime - startTime) / 1000F;
     if (Solver.getPrint()) {
-      System.out
-          .print("\n\nModel with " + model.getNumberOfNodes() + " nodes generated in [ " + seconds + " seconds ]\n\n");
+      System.out.print("\n\nModel with " + model.getNumberOfNodes() + " nodes generated in [ " + seconds + " seconds ]\n\n");
     }
 
     return model;

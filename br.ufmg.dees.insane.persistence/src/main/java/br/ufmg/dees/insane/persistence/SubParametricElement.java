@@ -36,22 +36,19 @@ import java.util.ArrayList;
 
 /**
  * A class that represents sub-parametric elements.
- * 
  * @author Lapo Gori
  * @since march 2015
- *
  */
 public abstract class SubParametricElement {
 
   /**
-   * The initial incidence of the element, that contains only the nodes at the
-   * vertices.
+   * The initial incidence of the element, that contains only the nodes at the vertices.
    */
   private ArrayList<Node> initialIncidence = new ArrayList<Node>();
 
   /**
-   * The initial nodes list of the model, e.i. the list of the nodes
-   * representing the vertices of the sub-parametric elements.
+   * The initial nodes list of the model, e.i. the list of the nodes representing the vertices of the sub-parametric
+   * elements.
    */
   private static ArrayList<Node> initialNodesList;
 
@@ -73,6 +70,7 @@ public abstract class SubParametricElement {
   private int nNodes;
 
   /**
+   * Construvtor.
    * @param nNodes number of nodes
    */
   public SubParametricElement(int nNodes) {
@@ -85,6 +83,7 @@ public abstract class SubParametricElement {
   public abstract void generatesNodes();
 
   /**
+   * Returns the nNodes.
    * @return the nNodes
    */
   public int getnNodes() {
@@ -92,6 +91,7 @@ public abstract class SubParametricElement {
   }
 
   /**
+   * Sets the nNodes.
    * @param nNodes the nNodes to set
    */
   public void setnNodes(int nNodes) {
@@ -99,14 +99,12 @@ public abstract class SubParametricElement {
   }
 
   /**
-   * Fills the vectors that contain the coordinates of the nodes at the
-   * vertices.
+   * Fills the vectors that contain the coordinates of the nodes at the vertices.
    */
   public abstract void init();
 
   /**
    * Gets the x and y coordinates of the node of natural coordinates a and b.
-   * 
    * @param a the xi natural coordinate of the node
    * @param b the eta natural coordinate of the node
    * @return the x and y coordinates of the node
@@ -115,26 +113,19 @@ public abstract class SubParametricElement {
 
   /**
    * Adds the additional nodes on the selected side of a sub-parametric element.
-   * 
-   * @param nodeInd1 the index in the list "initialIncidence" of the first
-   *          extremity node of the side
-   * @param nodeInd2 the index in the list "initialIncidence" of the second
-   *          extremity node of the side
-   * @param a the natural xi coordinates of the nodes to be added, ordered
-   *          following the incidence of the element
-   * @param b the natural eta coordinates of the nodes to be added, ordered
-   *          following the incidence of the element
+   * @param nodeInd1 the index in the list "initialIncidence" of the first extremity node of the side
+   * @param nodeInd2 the index in the list "initialIncidence" of the second extremity node of the side
+   * @param a the natural xi coordinates of the nodes to be added, ordered following the incidence of the element
+   * @param b the natural eta coordinates of the nodes to be added, ordered following the incidence of the element
    */
   public void setBoundaryNodes(int nodeInd1, int nodeInd2, double[] a, double[] b) {
     /*
-     * In order to avoid conflicts in the nodes generation and labeling, for
-     * each side of the quadrilateral (triangular), the generation of new nodes
-     * is performed taking as initial node the extremity node that presents the
-     * minor value in the list "initialNodesList". Once the index of the
-     * extremity nodes in the list "initialIncidence" is informed, the indexes
-     * in the list "initialNodesList" are compared, and the order of the two
-     * nodes is eventually changed in such a way to have the initial node
-     * characterized by a minor value in the list "initialNodesList".
+     * In order to avoid conflicts in the nodes generation and labeling, for each side of the quadrilateral
+     * (triangular), the generation of new nodes is performed taking as initial node the extremity node that presents
+     * the minor value in the list "initialNodesList". Once the index of the extremity nodes in the list
+     * "initialIncidence" is informed, the indexes in the list "initialNodesList" are compared, and the order of the two
+     * nodes is eventually changed in such a way to have the initial node characterized by a minor value in the list
+     * "initialNodesList".
      */
 
     int iNode = nodeInd1;
@@ -182,9 +173,8 @@ public abstract class SubParametricElement {
   } // End of setBoundaryNodes
 
   /**
-   * Sets the initial nodes of the model, e.i. the set of nodes that represents
-   * the equivalent Q4 or T3 element of the model.
-   * 
+   * Sets the initial nodes of the model, e.i. the set of nodes that represents the equivalent Q4 or T3 element of the
+   * model.
    * @param nodes the initial nodes
    */
   public static void setInitialNodes(ArrayList<Node> nodes) {
@@ -193,7 +183,6 @@ public abstract class SubParametricElement {
 
   /**
    * Returns the initial nodes list of the model.
-   * 
    * @return the initial nodes list of the model
    */
   public static ArrayList<Node> getInitialNodesList() {
@@ -201,9 +190,7 @@ public abstract class SubParametricElement {
   }
 
   /**
-   * Returns the initial incidence of the element, e.i. the list of nodes at the
-   * vertices of the element.
-   * 
+   * Returns the initial incidence of the element, e.i. the list of nodes at the vertices of the element.
    * @return the initial incidence of the element
    */
   public ArrayList<Node> getInitialIncidence() {
@@ -212,7 +199,6 @@ public abstract class SubParametricElement {
 
   /**
    * Sets the incidence of the Q4 equivalent element.
-   * 
    * @param nd incidence
    */
   public void addNode(Node nd) {
@@ -221,7 +207,6 @@ public abstract class SubParametricElement {
 
   /**
    * Returns a node of the incidence of the Q4 equivalent element.
-   * 
    * @param nd the node index
    * @return the node
    */
@@ -231,7 +216,6 @@ public abstract class SubParametricElement {
 
   /**
    * Sets the model.
-   * 
    * @param mod the model
    */
   public void setModel(Model mod) {
@@ -240,7 +224,6 @@ public abstract class SubParametricElement {
 
   /**
    * Sets the element.
-   * 
    * @param elm the element
    */
   public void setElement(Element elm) {
@@ -249,7 +232,6 @@ public abstract class SubParametricElement {
 
   /**
    * Returns this element.
-   * 
    * @return this element
    */
   public Element getElement() {
@@ -257,9 +239,7 @@ public abstract class SubParametricElement {
   }
 
   /**
-   * Adds a boundary node to the element. Can be used both for quadrilateral and
-   * for triangular elements.
-   * 
+   * Adds a boundary node to the element. Can be used both for quadrilateral and for triangular elements.
    * @param iNode the initial node of the side
    * @param fNode the final node of the side
    * @param k the progressive number of the additional node on the side
@@ -267,27 +247,22 @@ public abstract class SubParametricElement {
    * @param b the eta natural coordinate of the additional node
    */
   protected void setBoundaryNode(int iNode, int fNode, int k, double a, double b) {
-    String nodeLabel = "S" + initialIncidence.get(iNode).getLabel() + "-" + initialIncidence.get(fNode).getLabel() + "-"
-        + k;
+    String nodeLabel = "S" + initialIncidence.get(iNode).getLabel() + "-" + initialIncidence.get(fNode).getLabel() + "-" + k;
     if (model.getNode(nodeLabel) == null) {
       node = new Node();
       point = new IPoint3d();
       node.setLabel(nodeLabel);
-      double[] coords = getGeometryInterpolation(a, b); // Gets the real
-                                                        // coordinates of the
-                                                        // node
+      double[] coords = getGeometryInterpolation(a, b); // Gets the real coordinates of the node
       point.setX(coords[0]);
       point.setY(coords[1]);
       node.setPoint(point);
 
       /*
-       * Reads the restraints of the node extremity nodes and, if both have the
-       * same restraints, it adds these restraints to the new node
+       * Reads the restraints of the node extremity nodes and, if both have the same restraints, it adds these
+       * restraints to the new node
        */
-      ArrayList<Boolean> restraintsNodeF = initialIncidence.get(iNode).getNodeValues(Node.RESTRAINTS)
-          .getBooleanPointValue();
-      ArrayList<Boolean> restraintsNodeS = initialIncidence.get(fNode).getNodeValues(Node.RESTRAINTS)
-          .getBooleanPointValue();
+      ArrayList<Boolean> restraintsNodeF = initialIncidence.get(iNode).getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
+      ArrayList<Boolean> restraintsNodeS = initialIncidence.get(fNode).getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
       int r = restraintsNodeF.size();
       BooleanPointValues bpv = new BooleanPointValues();
       for (int i = 0; i < r; i++) {
@@ -307,9 +282,7 @@ public abstract class SubParametricElement {
   } // End of setBoundaryNode
 
   /**
-   * Adds an internal node to the element. Can be used for both quadrilateral
-   * and triangular elements.
-   * 
+   * Adds an internal node to the element. Can be used for both quadrilateral and triangular elements.
    * @param num the label to be added to the element name
    * @param a the xi natural coordinate of the additional node
    * @param b the eta natural coordinate of the additional node
@@ -319,8 +292,7 @@ public abstract class SubParametricElement {
     node = new Node();
     point = new IPoint3d();
     node.setLabel(nodeLabel);
-    double[] coords = getGeometryInterpolation(a, b); // Gets the real
-                                                      // coordinates of the node
+    double[] coords = getGeometryInterpolation(a, b); // Gets the real coordinates of the node
     point.setX(coords[0]);
     point.setY(coords[1]);
     node.setPoint(point);
@@ -331,7 +303,6 @@ public abstract class SubParametricElement {
 
   /**
    * Factory of sub-parametric elements.
-   * 
    * @param s the string that identify the sub-parametric element
    * @return the instance of the sub-parametric element
    */

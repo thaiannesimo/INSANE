@@ -32,7 +32,6 @@ import junit.framework.TestCase;
 
 /**
  * A class representing LinearElasticIsotropicTest.
- * 
  * @author Marcos Fonseca
  * @since 10/06/2005
  */
@@ -43,7 +42,6 @@ public class LinearElasticIsotropicTest extends TestCase {
 
   @Override
   public void setUp() {
-    // mat = new LinearElasticIsotropic(100.0, 5.0, .2, 6.0);
     mat = new LinearElasticIsotropic();
     mat.setMaterialValues(Material.ELASTICITY, 100.0);
     mat.setMaterialValues(Material.SHEAR_MODULUS, 5.0);
@@ -63,7 +61,6 @@ public class LinearElasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs().
-   * 
    * @throws Exception An Exception can be thrown.
    */
   public void testGetPs0() throws Exception {
@@ -91,7 +88,6 @@ public class LinearElasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPt().
-   * 
    * @throws Exception An Exception can be thrown.
    */
   public void testGetPt0() throws Exception {
@@ -119,7 +115,6 @@ public class LinearElasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs(e positiva).
-   * 
    * @throws Exception An Exception can be thrown.
    */
   public void testGetPsPositiva() throws Exception {
@@ -147,7 +142,6 @@ public class LinearElasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs(e negativa).
-   * 
    * @throws Exception An Exception can be thrown.
    */
   public void testGetPsNegativa() throws Exception {
@@ -176,7 +170,6 @@ public class LinearElasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPt(e positiva).
-   * 
    * @throws Exception An Exception can be thrown.
    */
   public void testGetPtPositiva() throws Exception {
@@ -204,7 +197,6 @@ public class LinearElasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPt(e negativa).
-   * 
    * @throws Exception An Exception can be thrown.
    */
   public void testGetPtNegativa() throws Exception {
@@ -230,4 +222,5 @@ public class LinearElasticIsotropicTest extends TestCase {
     ep.negate();
     assertEquals(mat.getPt(ep), ps);
   }
+
 }

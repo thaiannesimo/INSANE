@@ -538,7 +538,7 @@ public class FrameElement extends Element {
     ListIterator<ElementNode> nds = this.getIncidence().listIterator();
     int position = 0;
 
-    StringPointValues dof = this.getAnalysisModel().getDOFLabels(1).get(0);
+    StringPointValues dof = this.getAnalysisModel().getDofLabels(1).get(0);
     int indexDx = -1;
     int indexDy = -1;
     int indexDz = -1;
@@ -690,7 +690,7 @@ public class FrameElement extends Element {
       HashMap<String, ArrayList<IPoint3d>> forceDiagrams) {
     String[] forceLabels = this.getAnalysisModel().getDualInternalVariablesLabels();
     int numberOfForces = forceLabels.length;
-    StringPointValues displacementLabels = this.getAnalysisModel().getDOFLabels();
+    StringPointValues displacementLabels = this.getAnalysisModel().getDofLabels();
     int numberOfDisplacements = displacementLabels.getSize();
 
     // calculates the local displacements
@@ -900,7 +900,7 @@ public class FrameElement extends Element {
       e.printStackTrace();
       return null;
     }
-    int nDOF = this.getAnalysisModel().getDOFLabels().getSize();
+    int nDOF = this.getAnalysisModel().getDofLabels().getSize();
     IMatrix forces = new IMatrix(nDOF, 2);
     for (int i = 0; i < nDOF; i++) {
       forces.setElement(i, 0, initialForces.getElement(i));

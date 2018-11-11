@@ -25,13 +25,22 @@
  */
 package br.ufmg.dees.insane.model.gfemmodel.model;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementValue;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
+import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 import java.util.ArrayList;
@@ -46,10 +55,6 @@ import java.util.ListIterator;
 public class GFemModel extends FemModel { 
 	
 	private static final long serialVersionUID = 1L;
-	
-	private double penaltyParameter;
-	
-	private double kappaParameter;
 	
 	private final ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
 	
@@ -113,6 +118,7 @@ public class GFemModel extends FemModel {
 			Element elem = j.next();
 			elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
 			elem.init();
+			//System.out.println("elem: " + elem.getLabel());
 		}
 		
 	}
@@ -130,11 +136,6 @@ public class GFemModel extends FemModel {
 				}
 			} else if (this.getDiscontinuityType().equals(LEFMcrackGrowthByGfem.class.getSimpleName())) {
 				this.evaluateCracksPropagationLEFM();
-				if (!this.isOnlyOneCrack()) {
-					this.evaluateCracksNucleation();	
-				} else if (this.discontinuitiesLEFMcrack.size() == 0) {
-					this.evaluateCracksNucleation();
-				}
 			}
 		}
 	}
@@ -280,38 +281,7 @@ public class GFemModel extends FemModel {
 		this.currentRestraintCombination = lc;
 	}
 	
-	/**
-	 * Gets the penalty parameter.
-	 * @return penalty parameter
-	 */
-	public double getPenaltyParameter() {
-		return penaltyParameter;
-	}
-	
-	/**
-	 * Gets the kappa.
-	 * @return kappa
-	 */
-	public double getKappaParameter() {
-		return this.kappaParameter;
-	}
-	
-	/**
-	 * Sets the kappa.
-	 * @param kappa kappa
-	 */
-	public void setKappaParameter(double kappa) {
-		this.kappaParameter = kappa;
-	}
 
-	/**
-	 * Sets the penalty parameter.
-	 * @param penaltyParameter penalty parameter
-	 */
-	public void setPenaltyParameter(double penaltyParameter) {
-		this.penaltyParameter = penaltyParameter;
-	}
-	
 	
 //	public AnalysisModel getAnalysisModel(String a) {
 //		AnalysisModel am;
@@ -413,4 +383,5 @@ public class GFemModel extends FemModel {
 			discontinuitiesLEFMcrack.get(i).update();
 		}
 	}
+		
 }

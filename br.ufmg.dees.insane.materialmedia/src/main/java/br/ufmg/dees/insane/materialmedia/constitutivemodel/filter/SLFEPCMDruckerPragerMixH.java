@@ -61,7 +61,7 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
   @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = this.getInelasticPotentialGrad(am, mat, cv); // m = stress based
-    Tensor mb = this.getElasticTensor(am, mat, cv).ijklDOTkl(m); // mb = strain
+    Tensor mb = this.getElasticTensor(am, mat, cv).ijkldotkl(m); // mb = strain
                                                                  // based
     mb.scale(-1.0);
     return mb;
@@ -71,7 +71,7 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getLoadingFunctionPotentialGrad(am, mat, cv); // n = stress
                                                                   // based
-    Tensor nb = this.getElasticTensor(am, mat, cv).ijklDOTkl(n); // nb = strain
+    Tensor nb = this.getElasticTensor(am, mat, cv).ijkldotkl(n); // nb = strain
                                                                  // based
     return nb;
   }
@@ -92,7 +92,7 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
         d.scale(-(1.0 / 3.0) * trSig);
         Tensor aux = d.add2(b);
         Tensor s = m.add2(aux);
-        double norm = Math.sqrt(s.ijDOTij(s).getElement(0, 0));
+        double norm = Math.sqrt(s.ijdotij(s).getElement(0, 0));
         s.scale(Math.sqrt(1.0 / 2.0) * (1.0 / norm));
         Tensor i = new Tensor(2);
         i.getTensor().setIdentity();
@@ -128,7 +128,7 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
         d.scale(-(1.0 / 3.0) * trSig);
         Tensor aux = d.add2(b);
         Tensor s = n.add2(aux);
-        double norm = Math.sqrt(s.ijDOTij(s).getElement(0, 0));
+        double norm = Math.sqrt(s.ijdotij(s).getElement(0, 0));
         s.scale(Math.sqrt(1.0 / 2.0) * (1.0 / norm));
         Tensor i = new Tensor(2);
         i.getTensor().setIdentity();
@@ -153,7 +153,7 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
     Tensor n = this.getLoadingFunctionPotential(am, mat, cv);
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
 
-    Tensor dH = n.ijDOTij(elasticTensor.ijklDOTkl(m));
+    Tensor dH = n.ijdotij(elasticTensor.ijkldotkl(m));
 
     Tensor h = new Tensor(0);
     double alpha = ((IVector) cv.get(SLFEPCMDruckerPragerMixH.ALPHA)).getElement(0);
@@ -193,7 +193,7 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
     b.setElement(2, 2, -0.5 * betha);
     Tensor eta = aux.add2(b);
     Tensor s = sig.add2(eta);
-    Tensor fi = s.ijDOTij(s);
+    Tensor fi = s.ijdotij(s);
     fi.scale(1.0 / 2.0);
     return fi.getElement(0, 0);
   }
@@ -479,7 +479,7 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
       // m = [(1/2) ^ 0.5] * s[n+1]ij / norm[s[n+1]ij]
       Tensor n = this.getLoadingFunctionPotentialGrad(am, mat, cv);
       // normM = (1/2) * 0.5
-      double normM = Math.sqrt(n.ijDOTij(n).getElement(0, 0));
+      double normM = Math.sqrt(n.ijdotij(n).getElement(0, 0));
       // a = s[n+1]ij / norm[s[n+1]ij]
       Tensor a = n.scale2(1.0 / normM);
 
@@ -489,11 +489,11 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
       // i is the 4th order identity tensor:
       // i = I(ijkl) = (1/2) * [d(ik) * d(jl) + d(il) * d(jk)]
       // where d(ij) is the Kronecker Delta
-      i.setTensor((d.ikVECjl(d)).getTensor());
+      i.setTensor((d.ikvecjl(d)).getTensor());
 
       // aux = 1(ij) VEC 1(kl), where 1(ij) = d(ij) is the
       // 2nd order identity tensor
-      Tensor aux = d.ijVECkl(d);
+      Tensor aux = d.ijveckl(d);
       // aux1 = I(ijkl) - 1(ij) VEC 1(kl)
 
       Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
@@ -509,7 +509,7 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
 
       // aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
       // -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
-      Tensor aux2 = aux1.sub3(a.ijVECkl(a));
+      Tensor aux2 = aux1.sub3(a.ijveckl(a));
       Tensor d2fds2 = new Tensor(4);
       // ((1/2) / [(1/2) ^ 0.5] * norm[s[n+1]ij]) * aux2
       d2fds2 = aux2.scale2(3.0 / (Math.sqrt(3.0) * qvm * 2.0));
@@ -523,11 +523,11 @@ public class SLFEPCMDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
       // i is the 4th order identity tensor:
       // i = I(ijkl) = (1/2) * [d(ik) * d(jl) + d(il) * d(jk)]
       // where d(ij) is the Kronecker Delta
-      i.setTensor((d.ikVECjl(d)).getTensor());
+      i.setTensor((d.ikvecjl(d)).getTensor());
 
       // aux = 1(ij) VEC 1(kl), where 1(ij) = d(ij) is the
       // 2nd order identity tensor
-      Tensor aux = d.ijVECkl(d);
+      Tensor aux = d.ijveckl(d);
       // aux1 = I(ijkl) - 1(ij) VEC 1(kl)
 
       Tensor d2fds2 = i.sub3(aux.scale2(1.0 / 3.0));

@@ -47,6 +47,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.LineBorder;
 
 /**
+ * DisplayDialog class.
  * @author Samuel Silva Penna
  */
 public class DisplayDialog extends JDialog {
@@ -330,7 +331,7 @@ public class DisplayDialog extends JDialog {
   }
 
   /**
-   * 
+   * View method.
    */
   private void view() {
     this.state.getMeshVisualizable().setMeshOnOff(this.meshOnOffCheckBox.isSelected());
@@ -409,7 +410,7 @@ public class DisplayDialog extends JDialog {
   }
 
   /**
-   * 
+   * Set up method.
    */
   private void setUp() {
     this.meshOnOffCheckBox.setSelected(this.state.getMeshVisualizable().isMeshOnOff());

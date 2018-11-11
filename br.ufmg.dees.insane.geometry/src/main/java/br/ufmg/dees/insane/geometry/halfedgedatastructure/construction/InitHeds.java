@@ -61,6 +61,7 @@ public class InitHeds {
   }
 
   /**
+   * Returns the vertex.
    * @return the vertex
    */
   public Vertex getVertex() {
@@ -68,6 +69,7 @@ public class InitHeds {
   }
 
   /**
+   * Sets the vertex.
    * @param vertex the vertex
    */
   public void setVertex(Vertex vertex) {

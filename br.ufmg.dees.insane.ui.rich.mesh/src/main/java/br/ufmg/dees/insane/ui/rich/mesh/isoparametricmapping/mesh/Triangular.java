@@ -51,8 +51,7 @@ import java.util.LinkedList;
 /**
  * A class to represent the mesh in the global coordinate system for triangles.
  * 
- * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz
- *         da Silva Pitangueira.
+ * @author Gabriel Neves Alves Ferreira, Gabriel de Oliveira Ribeiro, Roque Luiz da Silva Pitangueira.
  * @since March, 2014.
  */
 public class Triangular {
@@ -73,6 +72,7 @@ public class Triangular {
   }
 
   /**
+   * Returns dataStructure.
    * @return dataStructure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -80,6 +80,7 @@ public class Triangular {
   }
 
   /**
+   * Sets dataStructure.
    * @param dataStructure The dataStructure to be set.
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
@@ -87,6 +88,7 @@ public class Triangular {
   }
 
   /**
+   * Returns outerEdges.
    * @return outerEdges
    */
   public LinkedList<Edge> getOuterEdges() {
@@ -94,6 +96,7 @@ public class Triangular {
   }
 
   /**
+   * Sets outerEdges.
    * @param outerEdges The outerEdges to be set.
    */
   public void setOuterEdges(LinkedList<Edge> outerEdges) {
@@ -267,11 +270,7 @@ public class Triangular {
     int contEdge = 1;
 
     for (int i = 1; i < d + 2; i++) {
-
       for (int j = 1; j < d + 2 - i; j++) {
-
-        int nElement = contFace;
-        Loop loopAux = new Loop(nElement + "");
 
         Vertex knot1 = new Vertex();
         Vertex knot2 = new Vertex();
@@ -283,6 +282,7 @@ public class Triangular {
 
         IPoint3d[] auxiliarPoints = new IPoint3d[11];
 
+        int nElement = contFace;
         for (int k = 1; k <= basis.getElement(nElement).getnKnots(); k++) {
           if (k != 1 && k != 4 && k != 7) {
             double[] naturalCoords = new double[2];
@@ -371,6 +371,7 @@ public class Triangular {
         LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
         heList = dataStructure.getHalfEdgesToFace(aux);
 
+        Loop loopAux = new Loop(nElement + "");
         loopAux.setHalfEdgeList(heList);
 
         heList.get(0).setLoop(loopAux);
@@ -384,8 +385,7 @@ public class Triangular {
         contFace += 1;
 
         if (j != d + 1 - i) {
-          int nElement2 = contFace;
-          Loop loopAux2 = new Loop(nElement2 + "");
+          
 
           Vertex knot12 = new Vertex();
           Vertex knot22 = new Vertex();
@@ -458,7 +458,9 @@ public class Triangular {
 
           LinkedList<HalfEdge> heList2 = new LinkedList<HalfEdge>();
           heList2 = dataStructure.getHalfEdgesToFace(aux2);
-
+          
+          int nElement2 = contFace;
+          Loop loopAux2 = new Loop(nElement2 + "");
           loopAux2.setHalfEdgeList(heList2);
 
           heList2.get(0).setLoop(loopAux2);
@@ -479,14 +481,6 @@ public class Triangular {
         }
 
       }
-
     }
-    //
-    // planarSubdivision.setEdgeList(this.getDataStructure().getEdgesList());
-    // planarSubdivision.setFacesList(this.getDataStructure().getFacesList());
-    // planarSubdivision.setVertexList(this.getDataStructure()
-    // .getVerticesList());
-    // this.getDataStructure().getSolidsList().add(planarSubdivision);
-
   }
 }

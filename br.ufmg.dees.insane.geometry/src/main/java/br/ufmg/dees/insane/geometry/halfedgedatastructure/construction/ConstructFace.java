@@ -94,8 +94,8 @@ public class ConstructFace {
         v2 = vList.get(i + 1);
 
         if ((v1 != v2) && (v1 != null) && (v2 != null)) {
-          ConstructEdge opME = new ConstructEdge(dataStructure);
-          opME.addEdge(v1, v2);
+          ConstructEdge opMe = new ConstructEdge(dataStructure);
+          opMe.addEdge(v1, v2);
 
           for (int j = 0; j < dataStructure.getEdges(v1).size(); j++) {
             Edge edge = dataStructure.getEdges(v1).get(j);
@@ -113,8 +113,8 @@ public class ConstructFace {
       Vertex vL = vList.getLast();
 
       if ((vF != vL) && (vF != null) && (vL != null)) {
-        ConstructEdge opME = new ConstructEdge(dataStructure);
-        opME.addEdge(vL, vF);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
+        opMe.addEdge(vL, vF);
 
         for (int j = 0; j < dataStructure.getEdges(vL).size(); j++) {
           Edge edge = dataStructure.getEdges(vL).get(j);
@@ -181,6 +181,7 @@ public class ConstructFace {
   }
 
   /**
+   * Returns the face.
    * @return the face
    */
   public Face getFace() {
@@ -188,6 +189,7 @@ public class ConstructFace {
   }
 
   /**
+   * Sets the face.
    * @param face the face
    */
   public void setFace(Face face) {
@@ -195,18 +197,11 @@ public class ConstructFace {
   }
 
   /**
+   * Returns the loop.
    * @return the loop
    */
   public Loop getLoop() {
     return loop;
   }
-  //
-  // /**
-  // * A method to return the error message (if it exists).
-  // * @return the error message
-  // */
-  // public String getMessage() {
-  // return message;
-  // }
 
 }

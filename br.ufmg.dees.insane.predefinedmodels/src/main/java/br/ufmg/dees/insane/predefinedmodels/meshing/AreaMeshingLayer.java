@@ -34,7 +34,9 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import java.util.ArrayList;
 import java.util.Collections;
 
-/**  */
+/**
+ * AreaMeshingLayer class.
+ **/
 public class AreaMeshingLayer {
 
   private ArrayList<Node> nodesList;
@@ -49,43 +51,60 @@ public class AreaMeshingLayer {
   public static final String CUT_ONE_SIXTH = "CUT_ONE_SIXTH";
   public static final String CUT_ONE_EIGHTH = "CUT_ONE_EIGHTH";
 
-  /** @return The nodesList. */
+  /**
+   * @return The nodesList.
+   **/
   public ArrayList<Node> getNodesList() {
     return nodesList;
   }
 
-  /** @return The elementsList. */
+  /**
+   * @return The elementsList.
+   **/
   public ArrayList<Element> getElementsList() {
     return elementsList;
   }
 
-  /** @param a A BemNode to be added. */
+  /**
+   * @param a A BemNode to be added.
+   **/
   public void add(Node a) {
     nodesList.add(a);
   }
 
-  /** @param a A BemElement to be added. */
+  /**
+   * @param a A BemElement to be added.
+   **/
   public void add(Element a) {
     elementsList.add(a);
   }
 
-  /** @return the openSides. */
+  /**
+   * Returns the openSides.
+   * @return the openSides
+   **/
   public boolean hasOpenSides() {
     return openSides;
   }
 
-  /** @param openSides the openSides to set. */
+  /**
+   * @param openSides the openSides to set.
+   **/
   public void setOpenSides(boolean openSides) {
     this.openSides = openSides;
   }
 
-  /** */
+  /**
+   * AreaMeshingLayer.
+   **/
   public AreaMeshingLayer() {
     nodesList = new ArrayList<Node>();
     elementsList = new ArrayList<Element>();
   }
 
-  /** @param eList A ArrayList with BemElements. */
+  /**
+   * @param eList A ArrayList with BemElements.
+   **/
   public AreaMeshingLayer(ArrayList<Element> eList) {
     nodesList = new ArrayList<Node>();
     elementsList = new ArrayList<Element>();
@@ -143,7 +162,9 @@ public class AreaMeshingLayer {
     return cutOut;
   }
 
-  /** @param e A BemElement. */
+  /**
+   * @param e A BemElement.
+   **/
   public void addNodesFromAnElement(Element e) {
 
     if (!nodesList.contains(e.getIncidence().get(0).getNode())) {
@@ -176,7 +197,9 @@ public class AreaMeshingLayer {
     }
   }
 
-  /** @param boundaryGeometry A ArrayList with GeometryElement. */
+  /**
+   * @param boundaryGeometry A ArrayList with GeometryElement.
+   **/
   public void addNodesFromElements(ArrayList<GeometryEdge> boundaryGeometry) {
     for (int i = 0; i < boundaryGeometry.size(); i++) {
       ArrayList<Element> eList = boundaryGeometry.get(i).getElementsList();
@@ -187,7 +210,9 @@ public class AreaMeshingLayer {
     }
   }
 
-  /**  */
+  /**
+   * reverse.
+   **/
   public void reverse() {
 
     Collections.reverse(nodesList);

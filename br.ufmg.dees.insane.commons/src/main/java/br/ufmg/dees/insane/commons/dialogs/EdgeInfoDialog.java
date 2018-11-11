@@ -62,27 +62,27 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
-  private JLabel labelEnterID;
+  private JLabel labelEnterId;
   private JLabel labelVStart;
   private JLabel labelVEnd;
   private JLabel labelEnterVStart;
   private JLabel labelEnterVEnd;
-  private JLabel labelID;
+  private JLabel labelId;
 
   // fields
-  private DecimalField fieldEnterID;
+  private DecimalField fieldEnterId;
   private DecimalField fieldEnterVStart;
   private DecimalField fieldEnterVEnd;
 
   // buttons
   private JButton getVerticesButton;
   private JButton swapVerticesButton;
-  private JButton getEdgeIDButton;
+  private JButton getEdgeIdButton;
   private JButton closeButton;
 
   // panels
   private JPanel panelVertices;
-  private JPanel panelEdgeID;
+  private JPanel panelEdgeId;
 
   private IPoint3d zero = new IPoint3d();
   private Vertex vertex = new Vertex(null, zero);
@@ -106,8 +106,6 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
         intFrame.getOwner().getLocale());
     initComponents();
   }
-
-  // ****************************************************************************
 
   /**
    * Initializes the components of the dialog.
@@ -139,19 +137,19 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
     panelVertices.setBounds(5, 5, 130, 160);
     getContentPane().add(panelVertices);
 
-    // enter vertex ID label
-    labelEnterID = new JLabel();
-    labelEnterID.setText("       ID");
-    labelEnterID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertices.add(labelEnterID);
-    labelEnterID.setBounds(10, 15, 50, 25);
+    // enter vertex Id label
+    labelEnterId = new JLabel();
+    labelEnterId.setText("       Id");
+    labelEnterId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertices.add(labelEnterId);
+    labelEnterId.setBounds(10, 15, 50, 25);
 
-    // enter vertex ID field
-    fieldEnterID = new DecimalField();
-    fieldEnterID.setText("0");
-    fieldEnterID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertices.add(fieldEnterID);
-    fieldEnterID.setBounds(65, 15, 30, 25);
+    // enter vertex Id field
+    fieldEnterId = new DecimalField();
+    fieldEnterId.setText("0");
+    fieldEnterId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertices.add(fieldEnterId);
+    fieldEnterId.setBounds(65, 15, 30, 25);
 
     // get vertices button
     getVerticesButton = new JButton();
@@ -165,11 +163,11 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
         edge = null;
         boolean aux = false;
         try {
-          int edgeIDNum = (int) (Double.parseDouble(fieldEnterID.getText()));
-          String edgeID = (String) (edgeIDNum + "");
+          int edgeIdNum = (int) (Double.parseDouble(fieldEnterId.getText()));
+          String edgeId = (String) (edgeIdNum + "");
 
           for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-            if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeID.trim())) {
+            if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeId.trim())) {
               edge = dataStructure.getEdgesList().get(i);
               labelVStart.setText(bundle.getString("dlgEIIniV") + edge.getVStart().getId());
               labelVEnd.setText(bundle.getString("dlgEIFinV") + edge.getVEnd().getId());
@@ -220,18 +218,18 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 
       public void actionPerformed(ActionEvent event) {
         edge = null;
-        int edgeIDNum = (int) (Double.parseDouble(fieldEnterID.getText()));
-        String edgeID = (String) (edgeIDNum + "");
+        int edgeIdNum = (int) (Double.parseDouble(fieldEnterId.getText()));
+        String edgeId = (String) (edgeIdNum + "");
 
         for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-          if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeID.trim())) {
+          if ((dataStructure.getEdgesList().get(i).getId().trim()).equals(edgeId.trim())) {
             edge = dataStructure.getEdgesList().get(i);
-            Vertex auxVS = edge.getVEnd();
-            Vertex auxVE = edge.getVStart();
+            Vertex auxVs = edge.getVEnd();
+            Vertex auxVe = edge.getVStart();
             HalfEdge auxHeR = edge.getLeftHalfEdge();
             HalfEdge auxHeL = edge.getRightHalfEdge();
-            dataStructure.getEdgesList().get(i).setVEnd(auxVE);
-            dataStructure.getEdgesList().get(i).setVStart(auxVS);
+            dataStructure.getEdgesList().get(i).setVEnd(auxVe);
+            dataStructure.getEdgesList().get(i).setVStart(auxVs);
             dataStructure.getEdgesList().get(i).setLeftHalfEdge(auxHeL);
             dataStructure.getEdgesList().get(i).setLeftHalfEdge(auxHeR);
           }
@@ -251,64 +249,64 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
       }
     });
 
-    // edge ID panel
-    panelEdgeID = new JPanel();
-    panelEdgeID.setLayout(null);
-    panelEdgeID.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgEdgeID"),
+    // edge Id panel
+    panelEdgeId = new JPanel();
+    panelEdgeId.setLayout(null);
+    panelEdgeId.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgEdgeId"),
         TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-    panelEdgeID.setBounds(140, 5, 130, 160);
-    getContentPane().add(panelEdgeID);
+    panelEdgeId.setBounds(140, 5, 130, 160);
+    getContentPane().add(panelEdgeId);
 
-    // enter vertex start ID label
+    // enter vertex start Id label
     labelEnterVStart = new JLabel();
-    labelEnterVStart.setText(bundle.getString("dlgEIFirstVID"));
+    labelEnterVStart.setText(bundle.getString("dlgEIFirstVId"));
     labelEnterVStart.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelEdgeID.add(labelEnterVStart);
+    panelEdgeId.add(labelEnterVStart);
     labelEnterVStart.setBounds(10, 15, 80, 25);
 
-    // enter vertex start ID field
+    // enter vertex start Id field
     fieldEnterVStart = new DecimalField();
     fieldEnterVStart.setText("0");
     fieldEnterVStart.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelEdgeID.add(fieldEnterVStart);
+    panelEdgeId.add(fieldEnterVStart);
     fieldEnterVStart.setBounds(90, 15, 30, 25);
 
-    // enter vertex final ID label
+    // enter vertex final Id label
     labelEnterVEnd = new JLabel();
-    labelEnterVEnd.setText(bundle.getString("dlgEISecVID"));
+    labelEnterVEnd.setText(bundle.getString("dlgEISecVId"));
     labelEnterVEnd.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelEdgeID.add(labelEnterVEnd);
+    panelEdgeId.add(labelEnterVEnd);
     labelEnterVEnd.setBounds(10, 40, 80, 25);
 
-    // enter vertex final ID field
+    // enter vertex final Id field
     fieldEnterVEnd = new DecimalField();
     fieldEnterVEnd.setText("0");
     fieldEnterVEnd.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelEdgeID.add(fieldEnterVEnd);
+    panelEdgeId.add(fieldEnterVEnd);
     fieldEnterVEnd.setBounds(90, 40, 30, 25);
 
-    // get edge ID button
-    getEdgeIDButton = new JButton();
-    getEdgeIDButton.setText(bundle.getString("dlgEIGetEID"));
-    getEdgeIDButton.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelEdgeID.add(getEdgeIDButton);
-    getEdgeIDButton.setBounds(5, 70, 120, 25);
-    getEdgeIDButton.addActionListener(new ActionListener() {
+    // get edge Id button
+    getEdgeIdButton = new JButton();
+    getEdgeIdButton.setText(bundle.getString("dlgEIGetEId"));
+    getEdgeIdButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelEdgeId.add(getEdgeIdButton);
+    getEdgeIdButton.setBounds(5, 70, 120, 25);
+    getEdgeIdButton.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent event) {
         edge = null;
         boolean aux = false;
         String id = "";
         try {
-          String vStartID = fieldEnterVStart.getText().trim();
-          String vEndID = fieldEnterVEnd.getText().trim();
+          String vStartId = fieldEnterVStart.getText().trim();
+          String vEndId = fieldEnterVEnd.getText().trim();
 
           int f = 0;
           for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-            if (((dataStructure.getEdgesList().get(i).getVStart().getId().trim()).equals(vStartID.trim())
-                & (dataStructure.getEdgesList().get(i).getVEnd().getId().trim()).equals(vEndID.trim()))
-                | ((dataStructure.getEdgesList().get(i).getVEnd().getId().trim()).equals(vStartID.trim())
-                    & (dataStructure.getEdgesList().get(i).getVStart().getId().trim()).equals(vEndID.trim()))) {
+            if (((dataStructure.getEdgesList().get(i).getVStart().getId().trim()).equals(vStartId.trim())
+                & (dataStructure.getEdgesList().get(i).getVEnd().getId().trim()).equals(vEndId.trim()))
+                | ((dataStructure.getEdgesList().get(i).getVEnd().getId().trim()).equals(vStartId.trim())
+                    & (dataStructure.getEdgesList().get(i).getVStart().getId().trim()).equals(vEndId.trim()))) {
               if (f == 0) {
                 id += dataStructure.getEdgesList().get(i).getId();
                 f = 1;
@@ -325,23 +323,23 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
         }
 
         if (aux) {
-          labelID.setText("ID: " + id);
-          labelID.repaint();
+          labelId.setText("Id: " + id);
+          labelId.repaint();
         } else {
           JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgEIError1"), bundle.getString("dlgEIError"), 2);
-          labelID.setText("ID: " + bundle.getString("dlgNull"));
-          labelID.repaint();
+          labelId.setText("Id: " + bundle.getString("dlgNull"));
+          labelId.repaint();
         }
 
       }
     });
 
-    // ID label
-    labelID = new JLabel();
-    labelID.setText("ID: " + bundle.getString("dlgNull"));
-    labelID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelEdgeID.add(labelID);
-    labelID.setBounds(15, 117, 100, 25);
+    // Id label
+    labelId = new JLabel();
+    labelId.setText("Id: " + bundle.getString("dlgNull"));
+    labelId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelEdgeId.add(labelId);
+    labelId.setBounds(15, 117, 100, 25);
     panelVertices.updateUI();
 
     // close button
@@ -357,9 +355,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
       }
     });
 
-    // panel.updateUI();
-
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -371,7 +367,6 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
-} // end
+}

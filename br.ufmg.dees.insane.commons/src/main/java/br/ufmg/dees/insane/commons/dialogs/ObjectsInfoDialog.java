@@ -98,8 +98,6 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
     }
   }
 
-  // ****************************************************************************
-
   /**
    * Initializes the components of the dialog if the model has faces.
    * 
@@ -248,7 +246,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
         }
       }
     });
-  } // end of initComponents1
+  }
 
   /**
    * Initializes the components of the dialog if the model has not faces.
@@ -377,7 +375,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
         }
       }
     });
-  } // end of initComponents2
+  }
 
   /**
    * The method disposes this dialog.
@@ -391,4 +389,4 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
     // TODO Auto-generated method stub
   }
 
-} // end
+}

@@ -166,7 +166,7 @@ public class HpCloudParametricScni extends HpCloudParametric {
     // int suportDomainOriginalDOFS =
     // nodalIntegrationCell.getNumberOfDegreesOfFreedom();
     int enrichedNodalDOFs = nodalIntegrationCell.getNumberOfEnrichedDOF();
-    int originalNodalDOFs = nodalIntegrationCell.getAnalysisModel().getNumberOfDOF(1);
+    int originalNodalDOFs = nodalIntegrationCell.getAnalysisModel().getNumberOfDof(1);
     double area = nodalIntegrationCell.getArea();
 
     IMatrix b = new IMatrix(3, 2 * (nNos * ((enrichedNodalDOFs - originalNodalDOFs) / 2 + 1)));
@@ -180,13 +180,13 @@ public class HpCloudParametricScni extends HpCloudParametric {
     int i = 0;
     ListIterator<Degeneration> gns = degs.listIterator();
 
-    IMatrix bx1 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDOF(1),
+    IMatrix bx1 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDof(1),
         nNos * ((enrichedNodalDOFs - originalNodalDOFs) / 2 + 1));
-    IMatrix by1 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDOF(1),
+    IMatrix by1 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDof(1),
         nNos * ((enrichedNodalDOFs - originalNodalDOFs) / 2 + 1));
-    IMatrix bx2 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDOF(1),
+    IMatrix bx2 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDof(1),
         nNos * ((enrichedNodalDOFs - originalNodalDOFs) / 2 + 1));
-    IMatrix by2 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDOF(1),
+    IMatrix by2 = new IMatrix(nodalIntegrationCell.getAnalysisModel().getNumberOfDof(1),
         nNos * ((enrichedNodalDOFs - originalNodalDOFs) / 2 + 1));
 
     // int nGL = b.getNumCol();

@@ -67,8 +67,8 @@ public class RemoveVertex {
         ArrayList<String> list = dataStructure.getEdgesByVertexId(vertex.getId());
 
         for (int j = 0; j < list.size(); j++) {
-          RemoveEdge opKE = new RemoveEdge(dataStructure);
-          opKE.removeEdge(list.get(j));
+          RemoveEdge opKe = new RemoveEdge(dataStructure);
+          opKe.removeEdge(list.get(j));
         }
 
         // deleting this vertex

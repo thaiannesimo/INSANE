@@ -307,7 +307,7 @@ public class Vertice extends GeometryEntity {
     incircle.setElement(3, 2, Math.pow(dX, 2.0) + Math.pow(dY, 2.0));
     incircle.setElement(3, 3, 1.0);
 
-    double det = incircle.determinantLU();
+    double det = incircle.determinantLu();
 
     boolean result = false;
     if (det < 0) {

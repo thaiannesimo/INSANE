@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
-import br.ufmg.dees.insane.materialmedia.degeneration.XFEMPrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -830,7 +830,7 @@ public abstract class XfemElement extends ParametricElement {
         ListIterator<Double> weightsOn2dDomainAbove = weightListOn2dDomainAbove.listIterator();
         int k = 1;
         while (integrationPointsOn2dDomainAbove.hasNext()) {
-          Degeneration newDg = new XFEMPrescribedDegeneration();
+          Degeneration newDg = new XfemPrescribedDegeneration();
           IPoint3d ip = (IPoint3d) integrationPointsOn2dDomainAbove.next();
           double w = (Double) weightsOn2dDomainAbove.next();
           Representation representation = new Representation();
@@ -848,7 +848,7 @@ public abstract class XfemElement extends ParametricElement {
           newDg.setOriginalLabel(originalLabel);
           ((PrescribedDegeneration) newDg).setMaterial(oldDgMaterial);
           ((PrescribedDegeneration) newDg).setThickness(oldDgThickness);
-          ((XFEMPrescribedDegeneration) newDg).setPosition(1);
+          ((XfemPrescribedDegeneration) newDg).setPosition(1);
           this.getDegenerations().add(newDg);
           k++;
         }
@@ -860,7 +860,7 @@ public abstract class XfemElement extends ParametricElement {
         ListIterator<IPoint3d> integrationPointsOn2dDomainBelow = integrationPointsListOn2dDomainBelow.listIterator();
         ListIterator<Double> weightsOn2dDomainBelow = weightListOn2dDomainBelow.listIterator();
         while (integrationPointsOn2dDomainBelow.hasNext()) {
-          Degeneration newDg = new XFEMPrescribedDegeneration();
+          Degeneration newDg = new XfemPrescribedDegeneration();
           IPoint3d ip = (IPoint3d) integrationPointsOn2dDomainBelow.next();
           double w = (Double) weightsOn2dDomainBelow.next();
           Representation representation = new Representation();
@@ -878,7 +878,7 @@ public abstract class XfemElement extends ParametricElement {
           newDg.setOriginalLabel(originalLabel);
           ((PrescribedDegeneration) newDg).setMaterial(oldDgMaterial);
           ((PrescribedDegeneration) newDg).setThickness(oldDgThickness);
-          ((XFEMPrescribedDegeneration) newDg).setPosition(-1);
+          ((XfemPrescribedDegeneration) newDg).setPosition(-1);
           this.getDegenerations().add(newDg);
           k++;
         }
@@ -902,7 +902,7 @@ public abstract class XfemElement extends ParametricElement {
       ListIterator<IPoint3d> integrationPointsOn1dDomain = integrationPointsListOn1dDomain.listIterator();
       ListIterator<Double> weightsOn1dDomain = weightListOn1dDomain.listIterator();
       while (integrationPointsOn1dDomain.hasNext()) {
-        Degeneration newDg = new XFEMPrescribedDegeneration();
+        Degeneration newDg = new XfemPrescribedDegeneration();
         IPoint3d ip = (IPoint3d) integrationPointsOn1dDomain.next();
         double w = (Double) weightsOn1dDomain.next();
         Representation representation = new Representation();
@@ -929,7 +929,7 @@ public abstract class XfemElement extends ParametricElement {
         newDg.setOriginalLabel(originalLabel);
         ((PrescribedDegeneration) newDg).setMaterial(oldDgMaterial);
         ((PrescribedDegeneration) newDg).setThickness(oldDgThickness);
-        ((XFEMPrescribedDegeneration) newDg).setPosition(0);
+        ((XfemPrescribedDegeneration) newDg).setPosition(0);
         this.getDegenerations().add(newDg);
         j++;
       }
@@ -962,7 +962,7 @@ public abstract class XfemElement extends ParametricElement {
       }
       while (oldDegenerations2D.hasNext()) {
         Degeneration oldDg2D = oldDegenerations2D.next();
-        Degeneration newDg2D = new XFEMPrescribedDegeneration();
+        Degeneration newDg2D = new XfemPrescribedDegeneration();
         Representation representation = oldDg2D.getRepresentation();
         representation.setAnalysisModel(this.getAnalysisModel());
         // Sets standard constitutive model to degeneration
@@ -973,7 +973,7 @@ public abstract class XfemElement extends ParametricElement {
         newDg2D.setOriginalLabel(originalLabel);
         ((PrescribedDegeneration) newDg2D).setMaterial(oldDgMaterial);
         ((PrescribedDegeneration) newDg2D).setThickness(oldDgThickness);
-        ((XFEMPrescribedDegeneration) newDg2D).setPosition(position);
+        ((XfemPrescribedDegeneration) newDg2D).setPosition(position);
         newDegenerations2D.add(newDg2D);
         k++;
       }
@@ -997,7 +997,7 @@ public abstract class XfemElement extends ParametricElement {
       ListIterator<IPoint3d> integrationPointsOn1dDomain = integrationPointsListOn1dDomain.listIterator();
       ListIterator<Double> weightsOn1dDomain = weightListOn1dDomain.listIterator();
       while (integrationPointsOn1dDomain.hasNext()) {
-        Degeneration newDg = new XFEMPrescribedDegeneration();
+        Degeneration newDg = new XfemPrescribedDegeneration();
         IPoint3d ip = (IPoint3d) integrationPointsOn1dDomain.next();
         double w = (Double) weightsOn1dDomain.next();
         Representation representation = new Representation();
@@ -1017,7 +1017,7 @@ public abstract class XfemElement extends ParametricElement {
         newDg.setOriginalLabel(originalLabel);
         ((PrescribedDegeneration) newDg).setMaterial(oldDgMaterial);
         ((PrescribedDegeneration) newDg).setThickness(oldDgThickness);
-        ((XFEMPrescribedDegeneration) newDg).setPosition(0);
+        ((XfemPrescribedDegeneration) newDg).setPosition(0);
         this.getDegenerations().add(newDg);
         k++;
       }
@@ -1047,7 +1047,7 @@ public abstract class XfemElement extends ParametricElement {
       }
       while (oldDegenerations2D.hasNext()) {
         Degeneration oldDg2D = oldDegenerations2D.next();
-        Degeneration newDg2D = new XFEMPrescribedDegeneration();
+        Degeneration newDg2D = new XfemPrescribedDegeneration();
         Representation representation = oldDg2D.getRepresentation();
         representation.setAnalysisModel(this.getAnalysisModel());
         // Sets standard constitutive model to degeneration
@@ -1058,7 +1058,7 @@ public abstract class XfemElement extends ParametricElement {
         newDg2D.setOriginalLabel(originalLabel);
         ((PrescribedDegeneration) newDg2D).setMaterial(oldDgMaterial);
         ((PrescribedDegeneration) newDg2D).setThickness(oldDgThickness);
-        ((XFEMPrescribedDegeneration) newDg2D).setPosition(position);
+        ((XfemPrescribedDegeneration) newDg2D).setPosition(position);
         newDegenerations2D.add(newDg2D);
         k++;
       }
@@ -1082,7 +1082,7 @@ public abstract class XfemElement extends ParametricElement {
       ListIterator<IPoint3d> integrationPointsOn1dDomain = integrationPointsListOn1dDomain.listIterator();
       ListIterator<Double> weightsOn1dDomain = weightListOn1dDomain.listIterator();
       while (integrationPointsOn1dDomain.hasNext()) {
-        Degeneration newDg = new XFEMPrescribedDegeneration();
+        Degeneration newDg = new XfemPrescribedDegeneration();
         IPoint3d ip = (IPoint3d) integrationPointsOn1dDomain.next();
         double w = (Double) weightsOn1dDomain.next();
         Representation representation = new Representation();
@@ -1102,7 +1102,7 @@ public abstract class XfemElement extends ParametricElement {
         newDg.setOriginalLabel(originalLabel);
         ((PrescribedDegeneration) newDg).setMaterial(oldDgMaterial);
         ((PrescribedDegeneration) newDg).setThickness(oldDgThickness);
-        ((XFEMPrescribedDegeneration) newDg).setPosition(0);
+        ((XfemPrescribedDegeneration) newDg).setPosition(0);
         this.getDegenerations().add(newDg);
         k++;
       }
@@ -1438,7 +1438,7 @@ public abstract class XfemElement extends ParametricElement {
    * @return matrix
    */
   public IMatrix getCohesiveCrackDisplacementsAboveCrackAt(Degeneration gaussPoint) {
-    XFEMPrescribedDegeneration dg = (XFEMPrescribedDegeneration) gaussPoint;
+    XfemPrescribedDegeneration dg = (XfemPrescribedDegeneration) gaussPoint;
     IMatrix cartesianNodalCoordsMatrix = this.getCartesianNodalCoordsMatrix();
     double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
     IVector standShapeFunctions = this.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -1507,7 +1507,7 @@ public abstract class XfemElement extends ParametricElement {
    * @return matrix
    */
   public IMatrix getCohesiveCrackDisplacementsBelowCrackAt(Degeneration gaussPoint) {
-    XFEMPrescribedDegeneration dg = (XFEMPrescribedDegeneration) gaussPoint;
+    XfemPrescribedDegeneration dg = (XfemPrescribedDegeneration) gaussPoint;
     IMatrix cartesianNodalCoordsMatrix = this.getCartesianNodalCoordsMatrix();
     double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
     IVector standShapeFunctions = this.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);

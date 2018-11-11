@@ -46,16 +46,16 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import junit.framework.TestCase;
-
-import org.junit.Ignore;
 
 import java.text.DecimalFormat;
 import java.util.HashMap;
 
+import junit.framework.TestCase;
+
+import org.junit.Ignore;
+
 /**
  * A test of the equivalence of integrations.
- * 
  * @author Rodrigo Peixoto
  * @since July 2013
  */
@@ -69,7 +69,6 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
   private boolean print1 = true;
   private boolean print2 = false;
 
-  /**  */
   @Override
   public void setUp() {
 
@@ -77,18 +76,17 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
 
     problemDriver.setFundamentalSolution(fs);
 
-    ConstitutiveModel cm = new LinearElasticConstModel();
-
     Material m = new LinearElasticIsotropic();
     m.setMaterialValues(Material.ELASTICITY, 100.0);
     m.setMaterialValues(Material.POISSON, 0.2);
+    model.add(m);
+
+    ConstitutiveModel cm = new LinearElasticConstModel();
+    model.add(cm);
 
     Shape shapeBT1 = new BT1();
     Shape shapeBT3 = new BT3();
     Shape shapeBQ4 = new BQ4();
-
-    model.add(m);
-    model.add(cm);
     model.add(shapeBT1);
     model.add(shapeBT3);
     model.add(shapeBQ4);
@@ -97,7 +95,9 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * initModel.
+   **/
   public void initModel() {
     for (int i = 0; i < model.getElementsList().size(); i++) {
       model.getElementsList().get(i).setAnalysisModel(am);
@@ -106,7 +106,9 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     model.init();
   }
 
-  /** */
+  /**
+   * testRegularIntegrations.
+   **/
   public void testRegularIntegrations() {
 
     BemNode n0 = new BemNode(new IPoint3d(9.0, 9.0));
@@ -233,13 +235,7 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     eQ3.setShape(model.getShape("BQ4"));
     eQ4.setShape(model.getShape("BQ4"));
 
-    // -------------------------------------------
-
     initModel();
-
-    // -------------------------------------------
-
-    HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
 
     int[] kernelToIntegrateSijk = new int[2];
     int[] kernelToIntegrateSijkl = new int[2];
@@ -248,101 +244,44 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     kernelToIntegrateSijkl[0] = FundamentalSolution.VE;
     kernelToIntegrateSijkl[1] = BemRegularIntegrator.SHAPE_KERNEL;
 
-    BemIntegrator rTQ = new BemRegularIntegrator();
+    HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
+    BemIntegrator rTq = new BemRegularIntegrator();
 
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT1", kernelToIntegrateSijk, eT1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT2", kernelToIntegrateSijk, eT2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT3", kernelToIntegrateSijk, eT3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT4", kernelToIntegrateSijk, eT4, n0,
-        problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT1", kernelToIntegrateSijk, eT1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT2", kernelToIntegrateSijk, eT2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT3", kernelToIntegrateSijk, eT3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT4", kernelToIntegrateSijk, eT4, n0, problemDriver.getFundamentalSolution());
 
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemTL1", kernelToIntegrateSijk, eTL1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemTL2", kernelToIntegrateSijk, eTL2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemTL3", kernelToIntegrateSijk, eTL3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemTL4", kernelToIntegrateSijk, eTL4, n0,
-        problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemTL1", kernelToIntegrateSijk, eTL1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemTL2", kernelToIntegrateSijk, eTL2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemTL3", kernelToIntegrateSijk, eTL3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemTL4", kernelToIntegrateSijk, eTL4, n0, problemDriver.getFundamentalSolution());
 
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemQ1", kernelToIntegrateSijk, eQ1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemQ2", kernelToIntegrateSijk, eQ2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemQ3", kernelToIntegrateSijk, eQ3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemQ4", kernelToIntegrateSijk, eQ4, n0,
-        problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemQ1", kernelToIntegrateSijk, eQ1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemQ2", kernelToIntegrateSijk, eQ2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemQ3", kernelToIntegrateSijk, eQ3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemQ4", kernelToIntegrateSijk, eQ4, n0, problemDriver.getFundamentalSolution());
 
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT1", kernelToIntegrateSijkl, eT1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT2", kernelToIntegrateSijkl, eT2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT3", kernelToIntegrateSijkl, eT3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT4", kernelToIntegrateSijkl, eT4, n0,
-        problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT1", kernelToIntegrateSijkl, eT1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT2", kernelToIntegrateSijkl, eT2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT3", kernelToIntegrateSijkl, eT3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT4", kernelToIntegrateSijkl, eT4, n0, problemDriver.getFundamentalSolution());
 
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemTL1", kernelToIntegrateSijkl, eTL1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemTL2", kernelToIntegrateSijkl, eTL2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemTL3", kernelToIntegrateSijkl, eTL3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemTL4", kernelToIntegrateSijkl, eTL4, n0,
-        problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemTL1", kernelToIntegrateSijkl, eTL1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemTL2", kernelToIntegrateSijkl, eTL2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemTL3", kernelToIntegrateSijkl, eTL3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemTL4", kernelToIntegrateSijkl, eTL4, n0, problemDriver.getFundamentalSolution());
 
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemQ1", kernelToIntegrateSijkl, eQ1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemQ2", kernelToIntegrateSijkl, eQ2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemQ3", kernelToIntegrateSijkl, eQ3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemQ4", kernelToIntegrateSijkl, eQ4, n0,
-        problemDriver.getFundamentalSolution());
-
-    IMatrix rSijkCoeffElemT1 = coefficientsMap.get("sijkCoeffElemT1");
-    IMatrix rSijkCoeffElemT2 = coefficientsMap.get("sijkCoeffElemT2");
-    IMatrix rSijkCoeffElemT3 = coefficientsMap.get("sijkCoeffElemT3");
-    IMatrix rSijkCoeffElemT4 = coefficientsMap.get("sijkCoeffElemT4");
-
-    IMatrix rSijkCoeffElemTL1 = coefficientsMap.get("sijkCoeffElemTL1");
-    IMatrix rSijkCoeffElemTL2 = coefficientsMap.get("sijkCoeffElemTL2");
-    IMatrix rSijkCoeffElemTL3 = coefficientsMap.get("sijkCoeffElemTL3");
-    IMatrix rSijkCoeffElemTL4 = coefficientsMap.get("sijkCoeffElemTL4");
+    rTq.integrate(coefficientsMap, "sijklCoeffElemQ1", kernelToIntegrateSijkl, eQ1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemQ2", kernelToIntegrateSijkl, eQ2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemQ3", kernelToIntegrateSijkl, eQ3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemQ4", kernelToIntegrateSijkl, eQ4, n0, problemDriver.getFundamentalSolution());
 
     IMatrix rSijkCoeffElemQ1 = coefficientsMap.get("sijkCoeffElemQ1");
     IMatrix rSijkCoeffElemQ2 = coefficientsMap.get("sijkCoeffElemQ2");
     IMatrix rSijkCoeffElemQ3 = coefficientsMap.get("sijkCoeffElemQ3");
     IMatrix rSijkCoeffElemQ4 = coefficientsMap.get("sijkCoeffElemQ4");
-
-    IMatrix rSijklCoeffElemT1 = coefficientsMap.get("sijklCoeffElemT1");
-    IMatrix rSijklCoeffElemT2 = coefficientsMap.get("sijklCoeffElemT2");
-    IMatrix rSijklCoeffElemT3 = coefficientsMap.get("sijklCoeffElemT3");
-    IMatrix rSijklCoeffElemT4 = coefficientsMap.get("sijklCoeffElemT4");
-
-    IMatrix rSijklCoeffElemTL1 = coefficientsMap.get("sijklCoeffElemTL1");
-    IMatrix rSijklCoeffElemTL2 = coefficientsMap.get("sijklCoeffElemTL2");
-    IMatrix rSijklCoeffElemTL3 = coefficientsMap.get("sijklCoeffElemTL3");
-    IMatrix rSijklCoeffElemTL4 = coefficientsMap.get("sijklCoeffElemTL4");
-
-    IMatrix rSijklCoeffElemQ1 = coefficientsMap.get("sijklCoeffElemQ1");
-    IMatrix rSijklCoeffElemQ2 = coefficientsMap.get("sijklCoeffElemQ2");
-    IMatrix rSijklCoeffElemQ3 = coefficientsMap.get("sijklCoeffElemQ3");
-    IMatrix rSijklCoeffElemQ4 = coefficientsMap.get("sijklCoeffElemQ4");
-
-    // -------------------------------------------
-
     IVector uQ = new IVector(rSijkCoeffElemQ1.getNumRow());
-    IVector uT = new IVector(rSijkCoeffElemT1.getNumRow());
-    IVector uTL = new IVector(rSijkCoeffElemTL1.getNumRow());
-    IVector eQ = new IVector(rSijklCoeffElemQ1.getNumRow());
-    IVector eT = new IVector(rSijklCoeffElemT1.getNumRow());
-    IVector eTL = new IVector(rSijklCoeffElemTL1.getNumRow());
-
     for (int i = 0; i < uQ.getSize(); i++) {
       for (int j = 0; j < rSijkCoeffElemQ1.getNumCol(); j++) {
         uQ.addElement(i, rSijkCoeffElemQ1.getElement(i, j));
@@ -352,6 +291,11 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    IMatrix rSijkCoeffElemT1 = coefficientsMap.get("sijkCoeffElemT1");
+    IMatrix rSijkCoeffElemT2 = coefficientsMap.get("sijkCoeffElemT2");
+    IMatrix rSijkCoeffElemT3 = coefficientsMap.get("sijkCoeffElemT3");
+    IMatrix rSijkCoeffElemT4 = coefficientsMap.get("sijkCoeffElemT4");
+    IVector uT = new IVector(rSijkCoeffElemT1.getNumRow());
     for (int i = 0; i < uT.getSize(); i++) {
       for (int j = 0; j < rSijkCoeffElemT1.getNumCol(); j++) {
         uT.addElement(i, rSijkCoeffElemT1.getElement(i, j));
@@ -361,15 +305,25 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
-    for (int i = 0; i < uTL.getSize(); i++) {
+    IMatrix rSijkCoeffElemTL1 = coefficientsMap.get("sijkCoeffElemTL1");
+    IMatrix rSijkCoeffElemTL2 = coefficientsMap.get("sijkCoeffElemTL2");
+    IMatrix rSijkCoeffElemTL3 = coefficientsMap.get("sijkCoeffElemTL3");
+    IMatrix rSijkCoeffElemTL4 = coefficientsMap.get("sijkCoeffElemTL4");
+    IVector uTl = new IVector(rSijkCoeffElemTL1.getNumRow());
+    for (int i = 0; i < uTl.getSize(); i++) {
       for (int j = 0; j < rSijkCoeffElemTL1.getNumCol(); j++) {
-        uTL.addElement(i, rSijkCoeffElemTL1.getElement(i, j));
-        uTL.addElement(i, rSijkCoeffElemTL2.getElement(i, j));
-        uTL.addElement(i, rSijkCoeffElemTL3.getElement(i, j));
-        uTL.addElement(i, rSijkCoeffElemTL4.getElement(i, j));
+        uTl.addElement(i, rSijkCoeffElemTL1.getElement(i, j));
+        uTl.addElement(i, rSijkCoeffElemTL2.getElement(i, j));
+        uTl.addElement(i, rSijkCoeffElemTL3.getElement(i, j));
+        uTl.addElement(i, rSijkCoeffElemTL4.getElement(i, j));
       }
     }
 
+    IMatrix rSijklCoeffElemQ1 = coefficientsMap.get("sijklCoeffElemQ1");
+    IMatrix rSijklCoeffElemQ2 = coefficientsMap.get("sijklCoeffElemQ2");
+    IMatrix rSijklCoeffElemQ3 = coefficientsMap.get("sijklCoeffElemQ3");
+    IMatrix rSijklCoeffElemQ4 = coefficientsMap.get("sijklCoeffElemQ4");
+    IVector eQ = new IVector(rSijklCoeffElemQ1.getNumRow());
     for (int i = 0; i < eQ.getSize(); i++) {
       for (int j = 0; j < rSijklCoeffElemQ1.getNumCol(); j++) {
         eQ.addElement(i, rSijklCoeffElemQ1.getElement(i, j));
@@ -379,6 +333,11 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    IMatrix rSijklCoeffElemT1 = coefficientsMap.get("sijklCoeffElemT1");
+    IMatrix rSijklCoeffElemT2 = coefficientsMap.get("sijklCoeffElemT2");
+    IMatrix rSijklCoeffElemT3 = coefficientsMap.get("sijklCoeffElemT3");
+    IMatrix rSijklCoeffElemT4 = coefficientsMap.get("sijklCoeffElemT4");
+    IVector eT = new IVector(rSijklCoeffElemT1.getNumRow());
     for (int i = 0; i < eT.getSize(); i++) {
       for (int j = 0; j < rSijklCoeffElemT1.getNumCol(); j++) {
         eT.addElement(i, rSijklCoeffElemT1.getElement(i, j));
@@ -388,16 +347,19 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
-    for (int i = 0; i < eTL.getSize(); i++) {
+    IMatrix rSijklCoeffElemTL1 = coefficientsMap.get("sijklCoeffElemTL1");
+    IMatrix rSijklCoeffElemTL2 = coefficientsMap.get("sijklCoeffElemTL2");
+    IMatrix rSijklCoeffElemTL3 = coefficientsMap.get("sijklCoeffElemTL3");
+    IMatrix rSijklCoeffElemTL4 = coefficientsMap.get("sijklCoeffElemTL4");
+    IVector eTl = new IVector(rSijklCoeffElemTL1.getNumRow());
+    for (int i = 0; i < eTl.getSize(); i++) {
       for (int j = 0; j < rSijklCoeffElemTL1.getNumCol(); j++) {
-        eTL.addElement(i, rSijklCoeffElemTL1.getElement(i, j));
-        eTL.addElement(i, rSijklCoeffElemTL2.getElement(i, j));
-        eTL.addElement(i, rSijklCoeffElemTL3.getElement(i, j));
-        eTL.addElement(i, rSijklCoeffElemTL4.getElement(i, j));
+        eTl.addElement(i, rSijklCoeffElemTL1.getElement(i, j));
+        eTl.addElement(i, rSijklCoeffElemTL2.getElement(i, j));
+        eTl.addElement(i, rSijklCoeffElemTL3.getElement(i, j));
+        eTl.addElement(i, rSijklCoeffElemTL4.getElement(i, j));
       }
     }
-
-    // -------------------------------------------
 
     if (print1) {
       System.out.print("\n\n" + "=== REGULAR INTEGRATIONS TEST ===" + "\n");
@@ -406,50 +368,48 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       System.out.print("\n\n" + "(Regular) uT (Const)  =" + "\t");
       printVector(uT, print1);
       System.out.print("\n\n" + "(Regular) uT (Linear) =" + "\t");
-      printVector(uTL, print1);
+      printVector(uTl, print1);
       System.out.print("\n\n" + "(Regular) eQ (Linear) =" + "\t");
       printVector(eQ, print1);
       System.out.print("\n\n" + "(Regular) eT (Const)  =" + "\t");
       printVector(eT, print1);
       System.out.print("\n\n" + "(Regular) eT (Linear) =" + "\t");
-      printVector(eTL, print1);
+      printVector(eTl, print1);
     }
-
-    // -------------------------------------------
 
     if (print1) {
       DecimalFormat exp = new DecimalFormat("0.00000");
       double e = getMaxErrorTwoVectors(uQ, uT);
       double pe = 100.0 * e;
       System.out.print("\n\n" + "*** REG INTEG 'DISPL' QL x TC MAX DIFF =" + "\t" + exp.format(pe) + " %");
-      double e1 = getMaxErrorTwoVectors(uQ, uTL);
+      double e1 = getMaxErrorTwoVectors(uQ, uTl);
       double pe1 = 100.0 * e1;
       System.out.print("\n\n" + "*** REG INTEG 'DISPL' QL x TL MAX DIFF =" + "\t" + exp.format(pe1) + " %");
-      double e2 = getMaxErrorTwoVectors(uTL, uT);
+      double e2 = getMaxErrorTwoVectors(uTl, uT);
       double pe2 = 100.0 * e2;
       System.out.print("\n\n" + "*** REG INTEG 'DISPL' TL x TC MAX DIFF =" + "\t" + exp.format(pe2) + " %");
       double e3 = getMaxErrorTwoVectors(eQ, eT);
       double pe3 = 100.0 * e3;
       System.out.print("\n\n" + "*** REG INTEG 'STRAIN' QL x TC MAX DIFF =" + "\t" + exp.format(pe3) + " %");
-      double e4 = getMaxErrorTwoVectors(eQ, eTL);
+      double e4 = getMaxErrorTwoVectors(eQ, eTl);
       double pe4 = 100.0 * e4;
       System.out.print("\n\n" + "*** REG INTEG 'STRAIN' QL x TL MAX DIFF =" + "\t" + exp.format(pe4) + " %");
-      double e5 = getMaxErrorTwoVectors(eT, eTL);
+      double e5 = getMaxErrorTwoVectors(eT, eTl);
       double pe5 = 100.0 * e5;
       System.out.print("\n\n" + "*** REG INTEG 'STRAIN' TL x TC MAX DIFF =" + "\t" + exp.format(pe5) + " %" + "\n\n");
     }
 
-    // -------------------------------------------
-
     compareTwoVectors(uQ, uT, 1e-8, print2);
     compareTwoVectors(eQ, eT, 1e-8, print2);
-    compareTwoVectors(uQ, uTL, 1e-8, print2);
-    compareTwoVectors(eQ, eTL, 1e-8, print2);
-    compareTwoVectors(uTL, uT, 1e-8, print2);
-    compareTwoVectors(eTL, eT, 1e-8, print2);
+    compareTwoVectors(uQ, uTl, 1e-8, print2);
+    compareTwoVectors(eQ, eTl, 1e-8, print2);
+    compareTwoVectors(uTl, uT, 1e-8, print2);
+    compareTwoVectors(eTl, eT, 1e-8, print2);
   }
 
-  /** */
+  /**
+   * testRegularIntegrations2.
+   **/
   public void testRegularIntegrations2() {
 
     BemNode n0 = new BemNode(new IPoint3d(9.0, 9.0));
@@ -632,13 +592,8 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     eQ3.setShape(model.getShape("BQ4"));
     eQ4.setShape(model.getShape("BQ4"));
 
-    // -------------------------------------------
-
     initModel();
 
-    // -------------------------------------------
-
-    HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
 
     int[] kernelToIntegrateSijk = new int[2];
     int[] kernelToIntegrateSijkl = new int[2];
@@ -647,149 +602,60 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     kernelToIntegrateSijkl[0] = FundamentalSolution.VE;
     kernelToIntegrateSijkl[1] = BemRegularIntegrator.SHAPE_KERNEL;
 
-    BemIntegrator rTQ = new BemRegularIntegrator();
+    HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
+    BemIntegrator rTq = new BemRegularIntegrator();
 
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT1", kernelToIntegrateSijk, eT1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT2", kernelToIntegrateSijk, eT2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT3", kernelToIntegrateSijk, eT3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT4", kernelToIntegrateSijk, eT4, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT5", kernelToIntegrateSijk, eT5, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT6", kernelToIntegrateSijk, eT6, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT7", kernelToIntegrateSijk, eT7, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT8", kernelToIntegrateSijk, eT8, n0,
-        problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT1", kernelToIntegrateSijk, eT1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT2", kernelToIntegrateSijk, eT2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT3", kernelToIntegrateSijk, eT3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT4", kernelToIntegrateSijk, eT4, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT5", kernelToIntegrateSijk, eT5, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT6", kernelToIntegrateSijk, eT6, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT7", kernelToIntegrateSijk, eT7, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT8", kernelToIntegrateSijk, eT8, n0, problemDriver.getFundamentalSolution());
 
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemTL1", kernelToIntegrateSijk, eTL1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemTL2", kernelToIntegrateSijk, eTL2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemTL3", kernelToIntegrateSijk, eTL3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemTL4", kernelToIntegrateSijk, eTL4, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemTL5", kernelToIntegrateSijk, eTL5, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemTL6", kernelToIntegrateSijk, eTL6, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemTL7", kernelToIntegrateSijk, eTL7, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemTL8", kernelToIntegrateSijk, eTL8, n0,
-        problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemTL1", kernelToIntegrateSijk, eTL1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemTL2", kernelToIntegrateSijk, eTL2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemTL3", kernelToIntegrateSijk, eTL3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemTL4", kernelToIntegrateSijk, eTL4, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemTL5", kernelToIntegrateSijk, eTL5, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemTL6", kernelToIntegrateSijk, eTL6, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemTL7", kernelToIntegrateSijk, eTL7, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemTL8", kernelToIntegrateSijk, eTL8, n0, problemDriver.getFundamentalSolution());
 
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemQ1", kernelToIntegrateSijk, eQ1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemQ2", kernelToIntegrateSijk, eQ2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemQ3", kernelToIntegrateSijk, eQ3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemQ4", kernelToIntegrateSijk, eQ4, n0,
-        problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemQ1", kernelToIntegrateSijk, eQ1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemQ2", kernelToIntegrateSijk, eQ2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemQ3", kernelToIntegrateSijk, eQ3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemQ4", kernelToIntegrateSijk, eQ4, n0, problemDriver.getFundamentalSolution());
 
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT1", kernelToIntegrateSijkl, eT1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT2", kernelToIntegrateSijkl, eT2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT3", kernelToIntegrateSijkl, eT3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT4", kernelToIntegrateSijkl, eT4, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT5", kernelToIntegrateSijkl, eT5, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT6", kernelToIntegrateSijkl, eT6, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT7", kernelToIntegrateSijkl, eT7, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT8", kernelToIntegrateSijkl, eT8, n0,
-        problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT1", kernelToIntegrateSijkl, eT1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT2", kernelToIntegrateSijkl, eT2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT3", kernelToIntegrateSijkl, eT3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT4", kernelToIntegrateSijkl, eT4, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT5", kernelToIntegrateSijkl, eT5, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT6", kernelToIntegrateSijkl, eT6, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT7", kernelToIntegrateSijkl, eT7, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT8", kernelToIntegrateSijkl, eT8, n0, problemDriver.getFundamentalSolution());
 
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemTL1", kernelToIntegrateSijkl, eTL1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemTL2", kernelToIntegrateSijkl, eTL2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemTL3", kernelToIntegrateSijkl, eTL3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemTL4", kernelToIntegrateSijkl, eTL4, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemTL5", kernelToIntegrateSijkl, eTL5, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemTL6", kernelToIntegrateSijkl, eTL6, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemTL7", kernelToIntegrateSijkl, eTL7, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemTL8", kernelToIntegrateSijkl, eTL8, n0,
-        problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemTL1", kernelToIntegrateSijkl, eTL1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemTL2", kernelToIntegrateSijkl, eTL2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemTL3", kernelToIntegrateSijkl, eTL3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemTL4", kernelToIntegrateSijkl, eTL4, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemTL5", kernelToIntegrateSijkl, eTL5, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemTL6", kernelToIntegrateSijkl, eTL6, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemTL7", kernelToIntegrateSijkl, eTL7, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemTL8", kernelToIntegrateSijkl, eTL8, n0, problemDriver.getFundamentalSolution());
 
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemQ1", kernelToIntegrateSijkl, eQ1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemQ2", kernelToIntegrateSijkl, eQ2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemQ3", kernelToIntegrateSijkl, eQ3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemQ4", kernelToIntegrateSijkl, eQ4, n0,
-        problemDriver.getFundamentalSolution());
-
-    IMatrix rSijkCoeffElemT1 = coefficientsMap.get("sijkCoeffElemT1");
-    IMatrix rSijkCoeffElemT2 = coefficientsMap.get("sijkCoeffElemT2");
-    IMatrix rSijkCoeffElemT3 = coefficientsMap.get("sijkCoeffElemT3");
-    IMatrix rSijkCoeffElemT4 = coefficientsMap.get("sijkCoeffElemT4");
-    IMatrix rSijkCoeffElemT5 = coefficientsMap.get("sijkCoeffElemT5");
-    IMatrix rSijkCoeffElemT6 = coefficientsMap.get("sijkCoeffElemT6");
-    IMatrix rSijkCoeffElemT7 = coefficientsMap.get("sijkCoeffElemT7");
-    IMatrix rSijkCoeffElemT8 = coefficientsMap.get("sijkCoeffElemT8");
-
-    IMatrix rSijkCoeffElemTL1 = coefficientsMap.get("sijkCoeffElemTL1");
-    IMatrix rSijkCoeffElemTL2 = coefficientsMap.get("sijkCoeffElemTL2");
-    IMatrix rSijkCoeffElemTL3 = coefficientsMap.get("sijkCoeffElemTL3");
-    IMatrix rSijkCoeffElemTL4 = coefficientsMap.get("sijkCoeffElemTL4");
-    IMatrix rSijkCoeffElemTL5 = coefficientsMap.get("sijkCoeffElemTL5");
-    IMatrix rSijkCoeffElemTL6 = coefficientsMap.get("sijkCoeffElemTL6");
-    IMatrix rSijkCoeffElemTL7 = coefficientsMap.get("sijkCoeffElemTL7");
-    IMatrix rSijkCoeffElemTL8 = coefficientsMap.get("sijkCoeffElemTL8");
+    rTq.integrate(coefficientsMap, "sijklCoeffElemQ1", kernelToIntegrateSijkl, eQ1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemQ2", kernelToIntegrateSijkl, eQ2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemQ3", kernelToIntegrateSijkl, eQ3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemQ4", kernelToIntegrateSijkl, eQ4, n0, problemDriver.getFundamentalSolution());
 
     IMatrix rSijkCoeffElemQ1 = coefficientsMap.get("sijkCoeffElemQ1");
     IMatrix rSijkCoeffElemQ2 = coefficientsMap.get("sijkCoeffElemQ2");
     IMatrix rSijkCoeffElemQ3 = coefficientsMap.get("sijkCoeffElemQ3");
     IMatrix rSijkCoeffElemQ4 = coefficientsMap.get("sijkCoeffElemQ4");
-
-    IMatrix rSijklCoeffElemT1 = coefficientsMap.get("sijklCoeffElemT1");
-    IMatrix rSijklCoeffElemT2 = coefficientsMap.get("sijklCoeffElemT2");
-    IMatrix rSijklCoeffElemT3 = coefficientsMap.get("sijklCoeffElemT3");
-    IMatrix rSijklCoeffElemT4 = coefficientsMap.get("sijklCoeffElemT4");
-    IMatrix rSijklCoeffElemT5 = coefficientsMap.get("sijklCoeffElemT5");
-    IMatrix rSijklCoeffElemT6 = coefficientsMap.get("sijklCoeffElemT6");
-    IMatrix rSijklCoeffElemT7 = coefficientsMap.get("sijklCoeffElemT7");
-    IMatrix rSijklCoeffElemT8 = coefficientsMap.get("sijklCoeffElemT8");
-
-    IMatrix rSijklCoeffElemTL1 = coefficientsMap.get("sijklCoeffElemTL1");
-    IMatrix rSijklCoeffElemTL2 = coefficientsMap.get("sijklCoeffElemTL2");
-    IMatrix rSijklCoeffElemTL3 = coefficientsMap.get("sijklCoeffElemTL3");
-    IMatrix rSijklCoeffElemTL4 = coefficientsMap.get("sijklCoeffElemTL4");
-    IMatrix rSijklCoeffElemTL5 = coefficientsMap.get("sijklCoeffElemTL5");
-    IMatrix rSijklCoeffElemTL6 = coefficientsMap.get("sijklCoeffElemTL6");
-    IMatrix rSijklCoeffElemTL7 = coefficientsMap.get("sijklCoeffElemTL7");
-    IMatrix rSijklCoeffElemTL8 = coefficientsMap.get("sijklCoeffElemTL8");
-
-    IMatrix rSijklCoeffElemQ1 = coefficientsMap.get("sijklCoeffElemQ1");
-    IMatrix rSijklCoeffElemQ2 = coefficientsMap.get("sijklCoeffElemQ2");
-    IMatrix rSijklCoeffElemQ3 = coefficientsMap.get("sijklCoeffElemQ3");
-    IMatrix rSijklCoeffElemQ4 = coefficientsMap.get("sijklCoeffElemQ4");
-
-    // -------------------------------------------
-
     IVector uQ = new IVector(rSijkCoeffElemQ1.getNumRow());
-    IVector uT = new IVector(rSijkCoeffElemT1.getNumRow());
-    IVector uTL = new IVector(rSijkCoeffElemTL1.getNumRow());
-    IVector eQ = new IVector(rSijklCoeffElemQ1.getNumRow());
-    IVector eT = new IVector(rSijklCoeffElemT1.getNumRow());
-    IVector eTL = new IVector(rSijklCoeffElemTL1.getNumRow());
-
     for (int i = 0; i < uQ.getSize(); i++) {
       for (int j = 0; j < rSijkCoeffElemQ1.getNumCol(); j++) {
         uQ.addElement(i, rSijkCoeffElemQ1.getElement(i, j));
@@ -799,6 +665,15 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    IMatrix rSijkCoeffElemT1 = coefficientsMap.get("sijkCoeffElemT1");
+    IMatrix rSijkCoeffElemT2 = coefficientsMap.get("sijkCoeffElemT2");
+    IMatrix rSijkCoeffElemT3 = coefficientsMap.get("sijkCoeffElemT3");
+    IMatrix rSijkCoeffElemT4 = coefficientsMap.get("sijkCoeffElemT4");
+    IMatrix rSijkCoeffElemT5 = coefficientsMap.get("sijkCoeffElemT5");
+    IMatrix rSijkCoeffElemT6 = coefficientsMap.get("sijkCoeffElemT6");
+    IMatrix rSijkCoeffElemT7 = coefficientsMap.get("sijkCoeffElemT7");
+    IMatrix rSijkCoeffElemT8 = coefficientsMap.get("sijkCoeffElemT8");
+    IVector uT = new IVector(rSijkCoeffElemT1.getNumRow());
     for (int i = 0; i < uT.getSize(); i++) {
       for (int j = 0; j < rSijkCoeffElemT1.getNumCol(); j++) {
         uT.addElement(i, rSijkCoeffElemT1.getElement(i, j));
@@ -812,19 +687,33 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
-    for (int i = 0; i < uTL.getSize(); i++) {
+    IMatrix rSijkCoeffElemTL1 = coefficientsMap.get("sijkCoeffElemTL1");
+    IMatrix rSijkCoeffElemTL2 = coefficientsMap.get("sijkCoeffElemTL2");
+    IMatrix rSijkCoeffElemTL3 = coefficientsMap.get("sijkCoeffElemTL3");
+    IMatrix rSijkCoeffElemTL4 = coefficientsMap.get("sijkCoeffElemTL4");
+    IMatrix rSijkCoeffElemTL5 = coefficientsMap.get("sijkCoeffElemTL5");
+    IMatrix rSijkCoeffElemTL6 = coefficientsMap.get("sijkCoeffElemTL6");
+    IMatrix rSijkCoeffElemTL7 = coefficientsMap.get("sijkCoeffElemTL7");
+    IMatrix rSijkCoeffElemTL8 = coefficientsMap.get("sijkCoeffElemTL8");
+    IVector uTl = new IVector(rSijkCoeffElemTL1.getNumRow());
+    for (int i = 0; i < uTl.getSize(); i++) {
       for (int j = 0; j < rSijkCoeffElemTL1.getNumCol(); j++) {
-        uTL.addElement(i, rSijkCoeffElemTL1.getElement(i, j));
-        uTL.addElement(i, rSijkCoeffElemTL2.getElement(i, j));
-        uTL.addElement(i, rSijkCoeffElemTL3.getElement(i, j));
-        uTL.addElement(i, rSijkCoeffElemTL4.getElement(i, j));
-        uTL.addElement(i, rSijkCoeffElemTL5.getElement(i, j));
-        uTL.addElement(i, rSijkCoeffElemTL6.getElement(i, j));
-        uTL.addElement(i, rSijkCoeffElemTL7.getElement(i, j));
-        uTL.addElement(i, rSijkCoeffElemTL8.getElement(i, j));
+        uTl.addElement(i, rSijkCoeffElemTL1.getElement(i, j));
+        uTl.addElement(i, rSijkCoeffElemTL2.getElement(i, j));
+        uTl.addElement(i, rSijkCoeffElemTL3.getElement(i, j));
+        uTl.addElement(i, rSijkCoeffElemTL4.getElement(i, j));
+        uTl.addElement(i, rSijkCoeffElemTL5.getElement(i, j));
+        uTl.addElement(i, rSijkCoeffElemTL6.getElement(i, j));
+        uTl.addElement(i, rSijkCoeffElemTL7.getElement(i, j));
+        uTl.addElement(i, rSijkCoeffElemTL8.getElement(i, j));
       }
     }
 
+    IMatrix rSijklCoeffElemQ1 = coefficientsMap.get("sijklCoeffElemQ1");
+    IMatrix rSijklCoeffElemQ2 = coefficientsMap.get("sijklCoeffElemQ2");
+    IMatrix rSijklCoeffElemQ3 = coefficientsMap.get("sijklCoeffElemQ3");
+    IMatrix rSijklCoeffElemQ4 = coefficientsMap.get("sijklCoeffElemQ4");
+    IVector eQ = new IVector(rSijklCoeffElemQ1.getNumRow());
     for (int i = 0; i < eQ.getSize(); i++) {
       for (int j = 0; j < rSijklCoeffElemQ1.getNumCol(); j++) {
         eQ.addElement(i, rSijklCoeffElemQ1.getElement(i, j));
@@ -834,6 +723,15 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    IMatrix rSijklCoeffElemT1 = coefficientsMap.get("sijklCoeffElemT1");
+    IMatrix rSijklCoeffElemT2 = coefficientsMap.get("sijklCoeffElemT2");
+    IMatrix rSijklCoeffElemT3 = coefficientsMap.get("sijklCoeffElemT3");
+    IMatrix rSijklCoeffElemT4 = coefficientsMap.get("sijklCoeffElemT4");
+    IMatrix rSijklCoeffElemT5 = coefficientsMap.get("sijklCoeffElemT5");
+    IMatrix rSijklCoeffElemT6 = coefficientsMap.get("sijklCoeffElemT6");
+    IMatrix rSijklCoeffElemT7 = coefficientsMap.get("sijklCoeffElemT7");
+    IMatrix rSijklCoeffElemT8 = coefficientsMap.get("sijklCoeffElemT8");
+    IVector eT = new IVector(rSijklCoeffElemT1.getNumRow());
     for (int i = 0; i < eT.getSize(); i++) {
       for (int j = 0; j < rSijklCoeffElemT1.getNumCol(); j++) {
         eT.addElement(i, rSijklCoeffElemT1.getElement(i, j));
@@ -847,20 +745,27 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
-    for (int i = 0; i < eTL.getSize(); i++) {
+    IMatrix rSijklCoeffElemTL1 = coefficientsMap.get("sijklCoeffElemTL1");
+    IMatrix rSijklCoeffElemTL2 = coefficientsMap.get("sijklCoeffElemTL2");
+    IMatrix rSijklCoeffElemTL3 = coefficientsMap.get("sijklCoeffElemTL3");
+    IMatrix rSijklCoeffElemTL4 = coefficientsMap.get("sijklCoeffElemTL4");
+    IMatrix rSijklCoeffElemTL5 = coefficientsMap.get("sijklCoeffElemTL5");
+    IMatrix rSijklCoeffElemTL6 = coefficientsMap.get("sijklCoeffElemTL6");
+    IMatrix rSijklCoeffElemTL7 = coefficientsMap.get("sijklCoeffElemTL7");
+    IMatrix rSijklCoeffElemTL8 = coefficientsMap.get("sijklCoeffElemTL8");
+    IVector eTl = new IVector(rSijklCoeffElemTL1.getNumRow());
+    for (int i = 0; i < eTl.getSize(); i++) {
       for (int j = 0; j < rSijklCoeffElemTL1.getNumCol(); j++) {
-        eTL.addElement(i, rSijklCoeffElemTL1.getElement(i, j));
-        eTL.addElement(i, rSijklCoeffElemTL2.getElement(i, j));
-        eTL.addElement(i, rSijklCoeffElemTL3.getElement(i, j));
-        eTL.addElement(i, rSijklCoeffElemTL4.getElement(i, j));
-        eTL.addElement(i, rSijklCoeffElemTL5.getElement(i, j));
-        eTL.addElement(i, rSijklCoeffElemTL6.getElement(i, j));
-        eTL.addElement(i, rSijklCoeffElemTL7.getElement(i, j));
-        eTL.addElement(i, rSijklCoeffElemTL8.getElement(i, j));
+        eTl.addElement(i, rSijklCoeffElemTL1.getElement(i, j));
+        eTl.addElement(i, rSijklCoeffElemTL2.getElement(i, j));
+        eTl.addElement(i, rSijklCoeffElemTL3.getElement(i, j));
+        eTl.addElement(i, rSijklCoeffElemTL4.getElement(i, j));
+        eTl.addElement(i, rSijklCoeffElemTL5.getElement(i, j));
+        eTl.addElement(i, rSijklCoeffElemTL6.getElement(i, j));
+        eTl.addElement(i, rSijklCoeffElemTL7.getElement(i, j));
+        eTl.addElement(i, rSijklCoeffElemTL8.getElement(i, j));
       }
     }
-
-    // -------------------------------------------
 
     if (print1) {
       System.out.print("\n\n" + "=== REGULAR INTEGRATIONS (TRIANGULAR MESH REFINED) TEST ===" + "\n");
@@ -869,50 +774,48 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       System.out.print("\n\n" + "(Regular) uT (Const)  =" + "\t");
       printVector(uT, print1);
       System.out.print("\n\n" + "(Regular) uT (Linear) =" + "\t");
-      printVector(uTL, print1);
+      printVector(uTl, print1);
       System.out.print("\n\n" + "(Regular) eQ (Linear) =" + "\t");
       printVector(eQ, print1);
       System.out.print("\n\n" + "(Regular) eT (Const)  =" + "\t");
       printVector(eT, print1);
       System.out.print("\n\n" + "(Regular) eT (Linear) =" + "\t");
-      printVector(eTL, print1);
+      printVector(eTl, print1);
     }
-
-    // -------------------------------------------
 
     if (print1) {
       DecimalFormat exp = new DecimalFormat("0.00000");
       double e = getMaxErrorTwoVectors(uQ, uT);
       double pe = 100.0 * e;
       System.out.print("\n\n" + "*** REG INTEG 'DISPL' QL x TC MAX DIFF =" + "\t" + exp.format(pe) + " %");
-      double e1 = getMaxErrorTwoVectors(uQ, uTL);
+      double e1 = getMaxErrorTwoVectors(uQ, uTl);
       double pe1 = 100.0 * e1;
       System.out.print("\n\n" + "*** REG INTEG 'DISPL' QL x TL MAX DIFF =" + "\t" + exp.format(pe1) + " %");
-      double e2 = getMaxErrorTwoVectors(uTL, uT);
+      double e2 = getMaxErrorTwoVectors(uTl, uT);
       double pe2 = 100.0 * e2;
       System.out.print("\n\n" + "*** REG INTEG 'DISPL' TL x TC MAX DIFF =" + "\t" + exp.format(pe2) + " %");
       double e3 = getMaxErrorTwoVectors(eQ, eT);
       double pe3 = 100.0 * e3;
       System.out.print("\n\n" + "*** REG INTEG 'STRAIN' QL x TC MAX DIFF =" + "\t" + exp.format(pe3) + " %");
-      double e4 = getMaxErrorTwoVectors(eQ, eTL);
+      double e4 = getMaxErrorTwoVectors(eQ, eTl);
       double pe4 = 100.0 * e4;
       System.out.print("\n\n" + "*** REG INTEG 'STRAIN' QL x TL MAX DIFF =" + "\t" + exp.format(pe4) + " %");
-      double e5 = getMaxErrorTwoVectors(eT, eTL);
+      double e5 = getMaxErrorTwoVectors(eT, eTl);
       double pe5 = 100.0 * e5;
       System.out.print("\n\n" + "*** REG INTEG 'STRAIN' TL x TC MAX DIFF =" + "\t" + exp.format(pe5) + " %" + "\n\n");
     }
 
-    // -------------------------------------------
-
     compareTwoVectors(uQ, uT, 1e-8, print2);
     compareTwoVectors(eQ, eT, 1e-8, print2);
-    compareTwoVectors(uQ, uTL, 1e-8, print2);
-    compareTwoVectors(eQ, eTL, 1e-8, print2);
-    compareTwoVectors(uTL, uT, 1e-8, print2);
-    compareTwoVectors(eTL, eT, 1e-8, print2);
+    compareTwoVectors(uQ, uTl, 1e-8, print2);
+    compareTwoVectors(eQ, eTl, 1e-8, print2);
+    compareTwoVectors(uTl, uT, 1e-8, print2);
+    compareTwoVectors(eTl, eT, 1e-8, print2);
   }
 
-  /** */
+  /**
+   * testRegularIntegrations3.
+   **/
   public void testRegularIntegrations3() {
 
     BemNode n0 = new BemNode(new IPoint3d(9.0, 300.0));
@@ -938,13 +841,7 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
 
     eT.setShape(model.getShape("BT1"));
 
-    // -------------------------------------------
-
     initModel();
-
-    // -------------------------------------------
-
-    HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
 
     int[] kernelToIntegrateSijk = new int[2];
     int[] kernelToIntegrateSijkl = new int[2];
@@ -956,13 +853,11 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     BemIntegrator reg = new BemRegularIntegrator();
     BemIntegrator nearW = new NearWeakly2DSemiAnalyticalTellesCe();
 
-    reg.integrate(coefficientsMap, "sijkCoeffElemT", kernelToIntegrateSijk, eT, n0,
-        problemDriver.getFundamentalSolution());
+    HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
+    reg.integrate(coefficientsMap, "sijkCoeffElemT", kernelToIntegrateSijk, eT, n0, problemDriver.getFundamentalSolution());
     IMatrix rSijkCoeffElemT = coefficientsMap.get("sijkCoeffElemT");
 
-    IMatrix nearWT = nearW.integrate(FundamentalSolution.R, eT, n0, problemDriver.getFundamentalSolution());
-
-    // -------------------------------------------
+    IMatrix nearWt = nearW.integrate(FundamentalSolution.R, eT, n0, problemDriver.getFundamentalSolution());
 
     IVector uTReg = new IVector(rSijkCoeffElemT.getNumRow());
 
@@ -972,15 +867,13 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
-    IVector uTNear = new IVector(nearWT.getNumRow());
+    IVector uTNear = new IVector(nearWt.getNumRow());
 
     for (int i = 0; i < uTNear.getSize(); i++) {
-      for (int j = 0; j < nearWT.getNumCol(); j++) {
-        uTNear.addElement(i, nearWT.getElement(i, j));
+      for (int j = 0; j < nearWt.getNumCol(); j++) {
+        uTNear.addElement(i, nearWt.getElement(i, j));
       }
     }
-
-    // -------------------------------------------
 
     if (print1) {
       System.out.print("\n\n" + "=== REGULAR vs NEAR WEAKLY TEST ===" + "\n");
@@ -990,22 +883,19 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       printVector(uTNear, print1);
     }
 
-    // -------------------------------------------
-
     if (print1) {
       DecimalFormat exp = new DecimalFormat("0.00000");
       double e = getMaxErrorTwoVectors(uTReg, uTNear);
       double pe = 100.0 * e;
-      System.out
-          .print("\n\n" + "*** REG vs NEAR WEAKLY INTEG 'DISPL' MAX DIFF =" + "\t" + exp.format(pe) + " %" + "\n\n");
+      System.out.print("\n\n" + "*** REG vs NEAR WEAKLY INTEG 'DISPL' MAX DIFF =" + "\t" + exp.format(pe) + " %" + "\n\n");
     }
-
-    // -------------------------------------------
 
     compareTwoVectors(uTReg, uTNear, 1e-8, print2);
   }
 
-  /** */
+  /**
+   * testRegularIntegrations4.
+   **/
   public void testRegularIntegrations4() {
 
     BemNode n0 = new BemNode(new IPoint3d(60.0, 40.0));
@@ -1103,13 +993,7 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     eQ3.setShape(model.getShape("BQ4"));
     eQ4.setShape(model.getShape("BQ4"));
 
-    // -------------------------------------------
-
     initModel();
-
-    // -------------------------------------------
-
-    HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
 
     int[] kernelToIntegrateSijk = new int[2];
     int[] kernelToIntegrateSijkl = new int[2];
@@ -1118,85 +1002,34 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     kernelToIntegrateSijkl[0] = FundamentalSolution.VE;
     kernelToIntegrateSijkl[1] = BemRegularIntegrator.SHAPE_KERNEL;
 
-    BemIntegrator rTQ = new BemRegularIntegrator();
-    BemIntegrator nearW = new NearWeakly2DSemiAnalyticalTellesCe();
-    BemIntegrator nearS = new NearStrongly2DSemiAnalyticalTellesCe();
+    HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
+    BemIntegrator rTq = new BemRegularIntegrator();
 
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT1", kernelToIntegrateSijk, eT1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT2", kernelToIntegrateSijk, eT2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT3", kernelToIntegrateSijk, eT3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemT4", kernelToIntegrateSijk, eT4, n0,
-        problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT1", kernelToIntegrateSijk, eT1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT2", kernelToIntegrateSijk, eT2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT3", kernelToIntegrateSijk, eT3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemT4", kernelToIntegrateSijk, eT4, n0, problemDriver.getFundamentalSolution());
 
-    IMatrix nearWT1 = nearW.integrate(FundamentalSolution.R, eT1, n0, problemDriver.getFundamentalSolution());
-    IMatrix nearWT2 = nearW.integrate(FundamentalSolution.R, eT2, n0, problemDriver.getFundamentalSolution());
-    IMatrix nearWT3 = nearW.integrate(FundamentalSolution.R, eT3, n0, problemDriver.getFundamentalSolution());
-    IMatrix nearWT4 = nearW.integrate(FundamentalSolution.R, eT4, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemQ1", kernelToIntegrateSijk, eQ1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemQ2", kernelToIntegrateSijk, eQ2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemQ3", kernelToIntegrateSijk, eQ3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemQ4", kernelToIntegrateSijk, eQ4, n0, problemDriver.getFundamentalSolution());
 
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemQ1", kernelToIntegrateSijk, eQ1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemQ2", kernelToIntegrateSijk, eQ2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemQ3", kernelToIntegrateSijk, eQ3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemQ4", kernelToIntegrateSijk, eQ4, n0,
-        problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT1", kernelToIntegrateSijkl, eT1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT2", kernelToIntegrateSijkl, eT2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT3", kernelToIntegrateSijkl, eT3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemT4", kernelToIntegrateSijkl, eT4, n0, problemDriver.getFundamentalSolution());
 
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT1", kernelToIntegrateSijkl, eT1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT2", kernelToIntegrateSijkl, eT2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT3", kernelToIntegrateSijkl, eT3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemT4", kernelToIntegrateSijkl, eT4, n0,
-        problemDriver.getFundamentalSolution());
-
-    IMatrix nearST1 = nearS.integrate(FundamentalSolution.VE, eT1, n0, problemDriver.getFundamentalSolution());
-    IMatrix nearST2 = nearS.integrate(FundamentalSolution.VE, eT2, n0, problemDriver.getFundamentalSolution());
-    IMatrix nearST3 = nearS.integrate(FundamentalSolution.VE, eT3, n0, problemDriver.getFundamentalSolution());
-    IMatrix nearST4 = nearS.integrate(FundamentalSolution.VE, eT4, n0, problemDriver.getFundamentalSolution());
-
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemQ1", kernelToIntegrateSijkl, eQ1, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemQ2", kernelToIntegrateSijkl, eQ2, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemQ3", kernelToIntegrateSijkl, eQ3, n0,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemQ4", kernelToIntegrateSijkl, eQ4, n0,
-        problemDriver.getFundamentalSolution());
-
-    IMatrix rSijkCoeffElemT1 = coefficientsMap.get("sijkCoeffElemT1");
-    IMatrix rSijkCoeffElemT2 = coefficientsMap.get("sijkCoeffElemT2");
-    IMatrix rSijkCoeffElemT3 = coefficientsMap.get("sijkCoeffElemT3");
-    IMatrix rSijkCoeffElemT4 = coefficientsMap.get("sijkCoeffElemT4");
+    rTq.integrate(coefficientsMap, "sijklCoeffElemQ1", kernelToIntegrateSijkl, eQ1, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemQ2", kernelToIntegrateSijkl, eQ2, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemQ3", kernelToIntegrateSijkl, eQ3, n0, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemQ4", kernelToIntegrateSijkl, eQ4, n0, problemDriver.getFundamentalSolution());
 
     IMatrix rSijkCoeffElemQ1 = coefficientsMap.get("sijkCoeffElemQ1");
     IMatrix rSijkCoeffElemQ2 = coefficientsMap.get("sijkCoeffElemQ2");
     IMatrix rSijkCoeffElemQ3 = coefficientsMap.get("sijkCoeffElemQ3");
     IMatrix rSijkCoeffElemQ4 = coefficientsMap.get("sijkCoeffElemQ4");
-
-    IMatrix rSijklCoeffElemT1 = coefficientsMap.get("sijklCoeffElemT1");
-    IMatrix rSijklCoeffElemT2 = coefficientsMap.get("sijklCoeffElemT2");
-    IMatrix rSijklCoeffElemT3 = coefficientsMap.get("sijklCoeffElemT3");
-    IMatrix rSijklCoeffElemT4 = coefficientsMap.get("sijklCoeffElemT4");
-
-    IMatrix rSijklCoeffElemQ1 = coefficientsMap.get("sijklCoeffElemQ1");
-    IMatrix rSijklCoeffElemQ2 = coefficientsMap.get("sijklCoeffElemQ2");
-    IMatrix rSijklCoeffElemQ3 = coefficientsMap.get("sijklCoeffElemQ3");
-    IMatrix rSijklCoeffElemQ4 = coefficientsMap.get("sijklCoeffElemQ4");
-
-    // -------------------------------------------
-
     IVector uQ = new IVector(rSijkCoeffElemQ1.getNumRow());
-    IVector uTReg = new IVector(rSijkCoeffElemT1.getNumRow());
-    IVector uTNear = new IVector(nearWT1.getNumRow());
-    IVector eQ = new IVector(rSijklCoeffElemQ1.getNumRow());
-    IVector eTReg = new IVector(rSijklCoeffElemT1.getNumRow());
-    IVector eTNear = new IVector(nearST1.getNumRow());
-
     for (int i = 0; i < uQ.getSize(); i++) {
       for (int j = 0; j < rSijkCoeffElemQ1.getNumCol(); j++) {
         uQ.addElement(i, rSijkCoeffElemQ1.getElement(i, j));
@@ -1206,6 +1039,11 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    IMatrix rSijkCoeffElemT1 = coefficientsMap.get("sijkCoeffElemT1");
+    IMatrix rSijkCoeffElemT2 = coefficientsMap.get("sijkCoeffElemT2");
+    IMatrix rSijkCoeffElemT3 = coefficientsMap.get("sijkCoeffElemT3");
+    IMatrix rSijkCoeffElemT4 = coefficientsMap.get("sijkCoeffElemT4");
+    IVector uTReg = new IVector(rSijkCoeffElemT1.getNumRow());
     for (int i = 0; i < uTReg.getSize(); i++) {
       for (int j = 0; j < rSijkCoeffElemT1.getNumCol(); j++) {
         uTReg.addElement(i, rSijkCoeffElemT1.getElement(i, j));
@@ -1215,6 +1053,12 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    BemIntegrator nearW = new NearWeakly2DSemiAnalyticalTellesCe();
+    IMatrix nearWT1 = nearW.integrate(FundamentalSolution.R, eT1, n0, problemDriver.getFundamentalSolution());
+    IMatrix nearWT2 = nearW.integrate(FundamentalSolution.R, eT2, n0, problemDriver.getFundamentalSolution());
+    IMatrix nearWT3 = nearW.integrate(FundamentalSolution.R, eT3, n0, problemDriver.getFundamentalSolution());
+    IMatrix nearWT4 = nearW.integrate(FundamentalSolution.R, eT4, n0, problemDriver.getFundamentalSolution());
+    IVector uTNear = new IVector(nearWT1.getNumRow());
     for (int i = 0; i < uTNear.getSize(); i++) {
       for (int j = 0; j < nearWT1.getNumCol(); j++) {
         uTNear.addElement(i, nearWT1.getElement(i, j));
@@ -1224,6 +1068,11 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    IMatrix rSijklCoeffElemQ1 = coefficientsMap.get("sijklCoeffElemQ1");
+    IMatrix rSijklCoeffElemQ2 = coefficientsMap.get("sijklCoeffElemQ2");
+    IMatrix rSijklCoeffElemQ3 = coefficientsMap.get("sijklCoeffElemQ3");
+    IMatrix rSijklCoeffElemQ4 = coefficientsMap.get("sijklCoeffElemQ4");
+    IVector eQ = new IVector(rSijklCoeffElemQ1.getNumRow());
     for (int i = 0; i < eQ.getSize(); i++) {
       for (int j = 0; j < rSijklCoeffElemQ1.getNumCol(); j++) {
         eQ.addElement(i, rSijklCoeffElemQ1.getElement(i, j));
@@ -1233,6 +1082,11 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    IMatrix rSijklCoeffElemT1 = coefficientsMap.get("sijklCoeffElemT1");
+    IMatrix rSijklCoeffElemT2 = coefficientsMap.get("sijklCoeffElemT2");
+    IMatrix rSijklCoeffElemT3 = coefficientsMap.get("sijklCoeffElemT3");
+    IMatrix rSijklCoeffElemT4 = coefficientsMap.get("sijklCoeffElemT4");
+    IVector eTReg = new IVector(rSijklCoeffElemT1.getNumRow());
     for (int i = 0; i < eTReg.getSize(); i++) {
       for (int j = 0; j < rSijklCoeffElemT1.getNumCol(); j++) {
         eTReg.addElement(i, rSijklCoeffElemT1.getElement(i, j));
@@ -1242,6 +1096,12 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    BemIntegrator nearS = new NearStrongly2DSemiAnalyticalTellesCe();
+    IMatrix nearST1 = nearS.integrate(FundamentalSolution.VE, eT1, n0, problemDriver.getFundamentalSolution());
+    IMatrix nearST2 = nearS.integrate(FundamentalSolution.VE, eT2, n0, problemDriver.getFundamentalSolution());
+    IMatrix nearST3 = nearS.integrate(FundamentalSolution.VE, eT3, n0, problemDriver.getFundamentalSolution());
+    IMatrix nearST4 = nearS.integrate(FundamentalSolution.VE, eT4, n0, problemDriver.getFundamentalSolution());
+    IVector eTNear = new IVector(nearST1.getNumRow());
     for (int i = 0; i < eTNear.getSize(); i++) {
       for (int j = 0; j < nearST1.getNumCol(); j++) {
         eTNear.addElement(i, nearST1.getElement(i, j));
@@ -1250,8 +1110,6 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
         eTNear.addElement(i, nearST4.getElement(i, j));
       }
     }
-
-    // -------------------------------------------
 
     if (print1) {
       System.out.print("\n\n" + "=== REGULAR vs NEAR SEMI-ANALYTICAL COMPLETE INTEGRATIONS TEST ===" + "\n");
@@ -1268,8 +1126,6 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       System.out.print("\n\n" + "(Near S.) eT =" + "\t");
       printVector(eTNear, print1);
     }
-
-    // -------------------------------------------
 
     if (print1) {
       DecimalFormat exp = new DecimalFormat("0.00000");
@@ -1290,11 +1146,8 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       System.out.print("\n\n" + "*** REG INTEG 'STRAIN' QL x TNear MAX DIFF =" + "\t" + exp.format(pe4) + " %");
       double e5 = getMaxErrorTwoVectors(eTReg, eTNear);
       double pe5 = 100.0 * e5;
-      System.out
-          .print("\n\n" + "*** REG INTEG 'STRAIN' TNear x TReg MAX DIFF =" + "\t" + exp.format(pe5) + " %" + "\n\n");
+      System.out.print("\n\n" + "*** REG INTEG 'STRAIN' TNear x TReg MAX DIFF =" + "\t" + exp.format(pe5) + " %" + "\n\n");
     }
-
-    // -------------------------------------------
 
     compareTwoVectors(uQ, uTReg, 1e-8, print2);
     compareTwoVectors(eQ, eTReg, 1e-8, print2);
@@ -1304,7 +1157,9 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     compareTwoVectors(eTNear, eTReg, 1e-8, print2);
   }
 
-  /** */
+  /**
+   * testSingularIntegrations.
+   **/
   public void testSingularIntegrations() {
 
     BemNode n1 = new BemNode(new IPoint3d(10.0, 10.0));
@@ -1427,59 +1282,18 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     eQ3.setShape(model.getShape("BQ4"));
     eQ4.setShape(model.getShape("BQ4"));
 
-    // -------------------------------------------
-
     initModel();
-
-    // -------------------------------------------
 
     BemIntegrator wTConst = new Weakly2DSemiAnalyticalConstElem();
     BemIntegrator wTLinear = new Weakly2DSemiAnalyticalTelles();
     BemIntegrator wQLinear = new Weakly2D3DLachatWatson();
-
-    BemIntegrator sTConst = new Strongly2DSemiAnalyticalConstElem();
-    BemIntegrator sTLinear = new Strongly2DSemiAnalyticalTelles();
-    BemIntegrator sQLinear = new Strongly2D3DGaoDavies();
 
     IMatrix mwT1 = wTConst.integrate(FundamentalSolution.R, eT1, n5, problemDriver.getFundamentalSolution());
     IMatrix mwT2 = wTConst.integrate(FundamentalSolution.R, eT2, n5, problemDriver.getFundamentalSolution());
     IMatrix mwT3 = wTConst.integrate(FundamentalSolution.R, eT3, n5, problemDriver.getFundamentalSolution());
     IMatrix mwT4 = wTConst.integrate(FundamentalSolution.R, eT4, n5, problemDriver.getFundamentalSolution());
 
-    IMatrix mwTL1 = wTLinear.integrate(FundamentalSolution.R, eTL1, n5, problemDriver.getFundamentalSolution());
-    IMatrix mwTL2 = wTLinear.integrate(FundamentalSolution.R, eTL2, n5, problemDriver.getFundamentalSolution());
-    IMatrix mwTL3 = wTLinear.integrate(FundamentalSolution.R, eTL3, n5, problemDriver.getFundamentalSolution());
-    IMatrix mwTL4 = wTLinear.integrate(FundamentalSolution.R, eTL4, n5, problemDriver.getFundamentalSolution());
-
-    IMatrix mwQL1 = wQLinear.integrate(FundamentalSolution.R, eQ1, n5, problemDriver.getFundamentalSolution());
-    IMatrix mwQL2 = wQLinear.integrate(FundamentalSolution.R, eQ2, n5, problemDriver.getFundamentalSolution());
-    IMatrix mwQL3 = wQLinear.integrate(FundamentalSolution.R, eQ3, n5, problemDriver.getFundamentalSolution());
-    IMatrix mwQL4 = wQLinear.integrate(FundamentalSolution.R, eQ4, n5, problemDriver.getFundamentalSolution());
-
-    IMatrix msT1 = sTConst.integrate(FundamentalSolution.VE, eT1, n5, problemDriver.getFundamentalSolution());
-    IMatrix msT2 = sTConst.integrate(FundamentalSolution.VE, eT2, n5, problemDriver.getFundamentalSolution());
-    IMatrix msT3 = sTConst.integrate(FundamentalSolution.VE, eT3, n5, problemDriver.getFundamentalSolution());
-    IMatrix msT4 = sTConst.integrate(FundamentalSolution.VE, eT4, n5, problemDriver.getFundamentalSolution());
-
-    IMatrix msTL1 = sTLinear.integrate(FundamentalSolution.VE, eTL1, n5, problemDriver.getFundamentalSolution());
-    IMatrix msTL2 = sTLinear.integrate(FundamentalSolution.VE, eTL2, n5, problemDriver.getFundamentalSolution());
-    IMatrix msTL3 = sTLinear.integrate(FundamentalSolution.VE, eTL3, n5, problemDriver.getFundamentalSolution());
-    IMatrix msTL4 = sTLinear.integrate(FundamentalSolution.VE, eTL4, n5, problemDriver.getFundamentalSolution());
-
-    IMatrix msQL1 = sQLinear.integrate(FundamentalSolution.VE, eQ1, n5, problemDriver.getFundamentalSolution());
-    IMatrix msQL2 = sQLinear.integrate(FundamentalSolution.VE, eQ2, n5, problemDriver.getFundamentalSolution());
-    IMatrix msQL3 = sQLinear.integrate(FundamentalSolution.VE, eQ3, n5, problemDriver.getFundamentalSolution());
-    IMatrix msQL4 = sQLinear.integrate(FundamentalSolution.VE, eQ4, n5, problemDriver.getFundamentalSolution());
-
-    // -------------------------------------------
-
     IVector uT = new IVector(mwT1.getNumRow());
-    IVector uTL = new IVector(mwTL1.getNumRow());
-    IVector uQ = new IVector(mwQL1.getNumRow());
-    IVector eT = new IVector(msT1.getNumRow());
-    IVector eTL = new IVector(msTL1.getNumRow());
-    IVector eQ = new IVector(msQL1.getNumRow());
-
     for (int i = 0; i < uT.getSize(); i++) {
       for (int j = 0; j < mwT1.getNumCol(); j++) {
         uT.addElement(i, mwT1.getElement(i, j));
@@ -1489,15 +1303,25 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
-    for (int i = 0; i < uTL.getSize(); i++) {
+    IMatrix mwTL1 = wTLinear.integrate(FundamentalSolution.R, eTL1, n5, problemDriver.getFundamentalSolution());
+    IMatrix mwTL2 = wTLinear.integrate(FundamentalSolution.R, eTL2, n5, problemDriver.getFundamentalSolution());
+    IMatrix mwTL3 = wTLinear.integrate(FundamentalSolution.R, eTL3, n5, problemDriver.getFundamentalSolution());
+    IMatrix mwTL4 = wTLinear.integrate(FundamentalSolution.R, eTL4, n5, problemDriver.getFundamentalSolution());
+    IVector uTl = new IVector(mwTL1.getNumRow());
+    for (int i = 0; i < uTl.getSize(); i++) {
       for (int j = 0; j < mwTL1.getNumCol(); j++) {
-        uTL.addElement(i, mwTL1.getElement(i, j));
-        uTL.addElement(i, mwTL2.getElement(i, j));
-        uTL.addElement(i, mwTL3.getElement(i, j));
-        uTL.addElement(i, mwTL4.getElement(i, j));
+        uTl.addElement(i, mwTL1.getElement(i, j));
+        uTl.addElement(i, mwTL2.getElement(i, j));
+        uTl.addElement(i, mwTL3.getElement(i, j));
+        uTl.addElement(i, mwTL4.getElement(i, j));
       }
     }
 
+    IMatrix mwQL1 = wQLinear.integrate(FundamentalSolution.R, eQ1, n5, problemDriver.getFundamentalSolution());
+    IMatrix mwQL2 = wQLinear.integrate(FundamentalSolution.R, eQ2, n5, problemDriver.getFundamentalSolution());
+    IMatrix mwQL3 = wQLinear.integrate(FundamentalSolution.R, eQ3, n5, problemDriver.getFundamentalSolution());
+    IMatrix mwQL4 = wQLinear.integrate(FundamentalSolution.R, eQ4, n5, problemDriver.getFundamentalSolution());
+    IVector uQ = new IVector(mwQL1.getNumRow());
     for (int i = 0; i < uQ.getSize(); i++) {
       for (int j = 0; j < mwQL1.getNumCol(); j++) {
         uQ.addElement(i, mwQL1.getElement(i, j));
@@ -1507,6 +1331,15 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    BemIntegrator sTConst = new Strongly2DSemiAnalyticalConstElem();
+    BemIntegrator sTLinear = new Strongly2DSemiAnalyticalTelles();
+    BemIntegrator sQLinear = new Strongly2D3DGaoDavies();
+
+    IMatrix msT1 = sTConst.integrate(FundamentalSolution.VE, eT1, n5, problemDriver.getFundamentalSolution());
+    IMatrix msT2 = sTConst.integrate(FundamentalSolution.VE, eT2, n5, problemDriver.getFundamentalSolution());
+    IMatrix msT3 = sTConst.integrate(FundamentalSolution.VE, eT3, n5, problemDriver.getFundamentalSolution());
+    IMatrix msT4 = sTConst.integrate(FundamentalSolution.VE, eT4, n5, problemDriver.getFundamentalSolution());
+    IVector eT = new IVector(msT1.getNumRow());
     for (int i = 0; i < eT.getSize(); i++) {
       for (int j = 0; j < msT1.getNumCol(); j++) {
         eT.addElement(i, msT1.getElement(i, j));
@@ -1516,15 +1349,25 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
-    for (int i = 0; i < eTL.getSize(); i++) {
+    IMatrix msTL1 = sTLinear.integrate(FundamentalSolution.VE, eTL1, n5, problemDriver.getFundamentalSolution());
+    IMatrix msTL2 = sTLinear.integrate(FundamentalSolution.VE, eTL2, n5, problemDriver.getFundamentalSolution());
+    IMatrix msTL3 = sTLinear.integrate(FundamentalSolution.VE, eTL3, n5, problemDriver.getFundamentalSolution());
+    IMatrix msTL4 = sTLinear.integrate(FundamentalSolution.VE, eTL4, n5, problemDriver.getFundamentalSolution());
+    IVector eTl = new IVector(msTL1.getNumRow());
+    for (int i = 0; i < eTl.getSize(); i++) {
       for (int j = 0; j < msTL1.getNumCol(); j++) {
-        eTL.addElement(i, msTL1.getElement(i, j));
-        eTL.addElement(i, msTL2.getElement(i, j));
-        eTL.addElement(i, msTL3.getElement(i, j));
-        eTL.addElement(i, msTL4.getElement(i, j));
+        eTl.addElement(i, msTL1.getElement(i, j));
+        eTl.addElement(i, msTL2.getElement(i, j));
+        eTl.addElement(i, msTL3.getElement(i, j));
+        eTl.addElement(i, msTL4.getElement(i, j));
       }
     }
 
+    IMatrix msQL1 = sQLinear.integrate(FundamentalSolution.VE, eQ1, n5, problemDriver.getFundamentalSolution());
+    IMatrix msQL2 = sQLinear.integrate(FundamentalSolution.VE, eQ2, n5, problemDriver.getFundamentalSolution());
+    IMatrix msQL3 = sQLinear.integrate(FundamentalSolution.VE, eQ3, n5, problemDriver.getFundamentalSolution());
+    IMatrix msQL4 = sQLinear.integrate(FundamentalSolution.VE, eQ4, n5, problemDriver.getFundamentalSolution());
+    IVector eQ = new IVector(msQL1.getNumRow());
     for (int i = 0; i < eQ.getSize(); i++) {
       for (int j = 0; j < msQL1.getNumCol(); j++) {
         eQ.addElement(i, msQL1.getElement(i, j));
@@ -1534,8 +1377,6 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
-    // -------------------------------------------
-
     if (print1) {
       System.out.print("\n\n" + "=== SINGULAR (CORNER) INTEGRATIONS TEST ===" + "\n");
       System.out.print("\n\n" + "(Sing corner) uQ (Linear) =" + "\t");
@@ -1543,50 +1384,48 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       System.out.print("\n\n" + "(Sing corner) uT (Const)  =" + "\t");
       printVector(uT, print1);
       System.out.print("\n\n" + "(Sing corner) uT (Linear) =" + "\t");
-      printVector(uTL, print1);
+      printVector(uTl, print1);
       System.out.print("\n\n" + "(Sing corner) eQ (Linear) =" + "\t");
       printVector(eQ, print1);
       System.out.print("\n\n" + "(Sing corner) eT (Const)  =" + "\t");
       printVector(eT, print1);
       System.out.print("\n\n" + "(Sing corner) eT (Linear) =" + "\t");
-      printVector(eTL, print1);
+      printVector(eTl, print1);
     }
-
-    // -------------------------------------------
 
     if (print1) {
       DecimalFormat exp = new DecimalFormat("0.00000");
       double e = getMaxErrorTwoVectors(uQ, uT);
       double pe = 100.0 * e;
       System.out.print("\n\n" + "*** SING CORNER 'DISPL' QL x TC MAX DIFF =" + "\t" + exp.format(pe) + " %");
-      double e1 = getMaxErrorTwoVectors(uQ, uTL);
+      double e1 = getMaxErrorTwoVectors(uQ, uTl);
       double pe1 = 100.0 * e1;
       System.out.print("\n\n" + "*** SING CORNER 'DISPL' QL x TL MAX DIFF =" + "\t" + exp.format(pe1) + " %");
-      double e2 = getMaxErrorTwoVectors(uTL, uT);
+      double e2 = getMaxErrorTwoVectors(uTl, uT);
       double pe2 = 100.0 * e2;
       System.out.print("\n\n" + "*** SING CORNER 'DISPL' TL x TC MAX DIFF =" + "\t" + exp.format(pe2) + " %");
       double e3 = getMaxErrorTwoVectors(eQ, eT);
       double pe3 = 100.0 * e3;
       System.out.print("\n\n" + "*** SING CORNER 'STRAIN' QL x TC MAX DIFF =" + "\t" + exp.format(pe3) + " %");
-      double e4 = getMaxErrorTwoVectors(eQ, eTL);
+      double e4 = getMaxErrorTwoVectors(eQ, eTl);
       double pe4 = 100.0 * e4;
       System.out.print("\n\n" + "*** SING CORNER 'STRAIN' QL x TL MAX DIFF =" + "\t" + exp.format(pe4) + " %");
-      double e5 = getMaxErrorTwoVectors(eTL, eT);
+      double e5 = getMaxErrorTwoVectors(eTl, eT);
       double pe5 = 100.0 * e5;
       System.out.print("\n\n" + "*** SING CORNER 'STRAIN' TL x TC MAX DIFF =" + "\t" + exp.format(pe5) + " %" + "\n\n");
     }
 
-    // -------------------------------------------
-
     compareTwoVectors(uQ, uT, 1e-8, print2);
     compareTwoVectors(eQ, eT, 1e-8, print2);
-    compareTwoVectors(uQ, uTL, 1e-8, print2);
-    compareTwoVectors(eQ, eTL, 1e-8, print2);
-    compareTwoVectors(uTL, uT, 1e-8, print2);
-    compareTwoVectors(eTL, eT, 1e-8, print2);
+    compareTwoVectors(uQ, uTl, 1e-8, print2);
+    compareTwoVectors(eQ, eTl, 1e-8, print2);
+    compareTwoVectors(uTl, uT, 1e-8, print2);
+    compareTwoVectors(eTl, eT, 1e-8, print2);
   }
 
-  /** */
+  /**
+   * testSingularIntegrations2.
+   **/
   public void testSingularIntegrations2() {
 
     BemNode n1 = new BemNode(new IPoint3d(10.0, 10.0));
@@ -1683,13 +1522,7 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     eQ3.setShape(model.getShape("BQ4"));
     eQ4.setShape(model.getShape("BQ4"));
 
-    // -------------------------------------------
-
     initModel();
-
-    // -------------------------------------------
-
-    HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
 
     int[] kernelToIntegrateSijk = new int[2];
     int[] kernelToIntegrateSijkl = new int[2];
@@ -1699,65 +1532,26 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
     kernelToIntegrateSijkl[1] = BemRegularIntegrator.SHAPE_KERNEL;
 
     BemIntegrator wTConst = new Weakly2DSemiAnalyticalConstElem();
-    BemIntegrator wQLinear = new Weakly2D3DLachatWatson();
-
-    BemIntegrator sTConst = new Strongly2DSemiAnalyticalConstElem();
-    BemIntegrator sQLinear = new Strongly2D3DGaoDavies();
-
-    BemIntegrator nearW = new NearWeakly2DSemiAnalyticalTellesCe();
-    BemIntegrator nearS = new NearStrongly2DSemiAnalyticalTellesCe();
 
     BemIntegrator reg = new BemRegularIntegrator();
 
+    HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
     IMatrix mwT1 = wTConst.integrate(FundamentalSolution.R, eT1, n6, problemDriver.getFundamentalSolution());
-    reg.integrate(coefficientsMap, "sijkCoeffElemT2", kernelToIntegrateSijk, eT2, n6,
-        problemDriver.getFundamentalSolution());
-    reg.integrate(coefficientsMap, "sijkCoeffElemT3", kernelToIntegrateSijk, eT3, n6,
-        problemDriver.getFundamentalSolution());
-    reg.integrate(coefficientsMap, "sijkCoeffElemT4", kernelToIntegrateSijk, eT4, n6,
-        problemDriver.getFundamentalSolution());
+    reg.integrate(coefficientsMap, "sijkCoeffElemT2", kernelToIntegrateSijk, eT2, n6, problemDriver.getFundamentalSolution());
+    reg.integrate(coefficientsMap, "sijkCoeffElemT3", kernelToIntegrateSijk, eT3, n6, problemDriver.getFundamentalSolution());
+    reg.integrate(coefficientsMap, "sijkCoeffElemT4", kernelToIntegrateSijk, eT4, n6, problemDriver.getFundamentalSolution());
     IMatrix mwT2 = coefficientsMap.get("sijkCoeffElemT2");
     IMatrix mwT3 = coefficientsMap.get("sijkCoeffElemT3");
     IMatrix mwT4 = coefficientsMap.get("sijkCoeffElemT4");
 
-    IMatrix mwQL1 = wQLinear.integrate(FundamentalSolution.R, eQ1, n6, problemDriver.getFundamentalSolution());
-    IMatrix mwQL2 = wQLinear.integrate(FundamentalSolution.R, eQ2, n6, problemDriver.getFundamentalSolution());
-    IMatrix mwQL3 = wQLinear.integrate(FundamentalSolution.R, eQ3, n6, problemDriver.getFundamentalSolution());
-    IMatrix mwQL4 = wQLinear.integrate(FundamentalSolution.R, eQ4, n6, problemDriver.getFundamentalSolution());
-
-    IMatrix mNearWT2 = nearW.integrate(FundamentalSolution.R, eT2, n6, problemDriver.getFundamentalSolution());
-    IMatrix mNearWT3 = nearW.integrate(FundamentalSolution.R, eT3, n6, problemDriver.getFundamentalSolution());
-    IMatrix mNearWT4 = nearW.integrate(FundamentalSolution.R, eT4, n6, problemDriver.getFundamentalSolution());
-
-    IMatrix msT1 = sTConst.integrate(FundamentalSolution.VE, eT1, n6, problemDriver.getFundamentalSolution());
-    reg.integrate(coefficientsMap, "sijklCoeffElemT2", kernelToIntegrateSijkl, eT2, n6,
-        problemDriver.getFundamentalSolution());
-    reg.integrate(coefficientsMap, "sijklCoeffElemT3", kernelToIntegrateSijkl, eT3, n6,
-        problemDriver.getFundamentalSolution());
-    reg.integrate(coefficientsMap, "sijklCoeffElemT4", kernelToIntegrateSijkl, eT4, n6,
-        problemDriver.getFundamentalSolution());
+    reg.integrate(coefficientsMap, "sijklCoeffElemT2", kernelToIntegrateSijkl, eT2, n6, problemDriver.getFundamentalSolution());
+    reg.integrate(coefficientsMap, "sijklCoeffElemT3", kernelToIntegrateSijkl, eT3, n6, problemDriver.getFundamentalSolution());
+    reg.integrate(coefficientsMap, "sijklCoeffElemT4", kernelToIntegrateSijkl, eT4, n6, problemDriver.getFundamentalSolution());
     IMatrix msT2 = coefficientsMap.get("sijklCoeffElemT2");
     IMatrix msT3 = coefficientsMap.get("sijklCoeffElemT3");
     IMatrix msT4 = coefficientsMap.get("sijklCoeffElemT4");
 
-    IMatrix msQL1 = sQLinear.integrate(FundamentalSolution.VE, eQ1, n6, problemDriver.getFundamentalSolution());
-    IMatrix msQL2 = sQLinear.integrate(FundamentalSolution.VE, eQ2, n6, problemDriver.getFundamentalSolution());
-    IMatrix msQL3 = sQLinear.integrate(FundamentalSolution.VE, eQ3, n6, problemDriver.getFundamentalSolution());
-    IMatrix msQL4 = sQLinear.integrate(FundamentalSolution.VE, eQ4, n6, problemDriver.getFundamentalSolution());
-
-    IMatrix mNearST2 = nearS.integrate(FundamentalSolution.VE, eT2, n6, problemDriver.getFundamentalSolution());
-    IMatrix mNearST3 = nearS.integrate(FundamentalSolution.VE, eT3, n6, problemDriver.getFundamentalSolution());
-    IMatrix mNearST4 = nearS.integrate(FundamentalSolution.VE, eT4, n6, problemDriver.getFundamentalSolution());
-
-    // -------------------------------------------
-
     IVector uTReg = new IVector(mwT1.getNumRow());
-    IVector uTNear = new IVector(mwT1.getNumRow());
-    IVector uQ = new IVector(mwQL1.getNumRow());
-    IVector eTReg = new IVector(msT1.getNumRow());
-    IVector eTNear = new IVector(msT1.getNumRow());
-    IVector eQ = new IVector(msQL1.getNumRow());
-
     for (int i = 0; i < uTReg.getSize(); i++) {
       for (int j = 0; j < mwT1.getNumCol(); j++) {
         uTReg.addElement(i, mwT1.getElement(i, j));
@@ -1767,6 +1561,12 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    BemIntegrator nearW = new NearWeakly2DSemiAnalyticalTellesCe();
+
+    IMatrix mNearWT2 = nearW.integrate(FundamentalSolution.R, eT2, n6, problemDriver.getFundamentalSolution());
+    IMatrix mNearWT3 = nearW.integrate(FundamentalSolution.R, eT3, n6, problemDriver.getFundamentalSolution());
+    IMatrix mNearWT4 = nearW.integrate(FundamentalSolution.R, eT4, n6, problemDriver.getFundamentalSolution());
+    IVector uTNear = new IVector(mwT1.getNumRow());
     for (int i = 0; i < uTNear.getSize(); i++) {
       for (int j = 0; j < mwT1.getNumCol(); j++) {
         uTNear.addElement(i, mwT1.getElement(i, j));
@@ -1776,6 +1576,12 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    BemIntegrator wQLinear = new Weakly2D3DLachatWatson();
+    IMatrix mwQL1 = wQLinear.integrate(FundamentalSolution.R, eQ1, n6, problemDriver.getFundamentalSolution());
+    IMatrix mwQL2 = wQLinear.integrate(FundamentalSolution.R, eQ2, n6, problemDriver.getFundamentalSolution());
+    IMatrix mwQL3 = wQLinear.integrate(FundamentalSolution.R, eQ3, n6, problemDriver.getFundamentalSolution());
+    IMatrix mwQL4 = wQLinear.integrate(FundamentalSolution.R, eQ4, n6, problemDriver.getFundamentalSolution());
+    IVector uQ = new IVector(mwQL1.getNumRow());
     for (int i = 0; i < uQ.getSize(); i++) {
       for (int j = 0; j < mwQL1.getNumCol(); j++) {
         uQ.addElement(i, mwQL1.getElement(i, j));
@@ -1785,6 +1591,9 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    BemIntegrator sTConst = new Strongly2DSemiAnalyticalConstElem();
+    IMatrix msT1 = sTConst.integrate(FundamentalSolution.VE, eT1, n6, problemDriver.getFundamentalSolution());
+    IVector eTReg = new IVector(msT1.getNumRow());
     for (int i = 0; i < eTReg.getSize(); i++) {
       for (int j = 0; j < msT1.getNumCol(); j++) {
         eTReg.addElement(i, msT1.getElement(i, j));
@@ -1794,6 +1603,11 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    BemIntegrator nearS = new NearStrongly2DSemiAnalyticalTellesCe();
+    IMatrix mNearST2 = nearS.integrate(FundamentalSolution.VE, eT2, n6, problemDriver.getFundamentalSolution());
+    IMatrix mNearST3 = nearS.integrate(FundamentalSolution.VE, eT3, n6, problemDriver.getFundamentalSolution());
+    IMatrix mNearST4 = nearS.integrate(FundamentalSolution.VE, eT4, n6, problemDriver.getFundamentalSolution());
+    IVector eTNear = new IVector(msT1.getNumRow());
     for (int i = 0; i < eTNear.getSize(); i++) {
       for (int j = 0; j < msT1.getNumCol(); j++) {
         eTNear.addElement(i, msT1.getElement(i, j));
@@ -1803,6 +1617,12 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       }
     }
 
+    BemIntegrator sQLinear = new Strongly2D3DGaoDavies();
+    IMatrix msQL1 = sQLinear.integrate(FundamentalSolution.VE, eQ1, n6, problemDriver.getFundamentalSolution());
+    IMatrix msQL2 = sQLinear.integrate(FundamentalSolution.VE, eQ2, n6, problemDriver.getFundamentalSolution());
+    IMatrix msQL3 = sQLinear.integrate(FundamentalSolution.VE, eQ3, n6, problemDriver.getFundamentalSolution());
+    IMatrix msQL4 = sQLinear.integrate(FundamentalSolution.VE, eQ4, n6, problemDriver.getFundamentalSolution());
+    IVector eQ = new IVector(msQL1.getNumRow());
     for (int i = 0; i < eQ.getSize(); i++) {
       for (int j = 0; j < msQL1.getNumCol(); j++) {
         eQ.addElement(i, msQL1.getElement(i, j));
@@ -1811,8 +1631,6 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
         eQ.addElement(i, msQL4.getElement(i, j));
       }
     }
-
-    // -------------------------------------------
 
     if (print1) {
       System.out.print("\n\n" + "=== SINGULAR (INTERNAL CP) INTEGRATIONS TEST ===" + "\n");
@@ -1829,8 +1647,6 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       System.out.print("\n\n" + "eT (Const - Near S. integ.)  =" + "\t");
       printVector(eTNear, print1);
     }
-
-    // -------------------------------------------
 
     if (print1) {
       DecimalFormat exp = new DecimalFormat("0.00000");
@@ -1851,11 +1667,8 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
       System.out.print("\n\n" + "*** SING INTERNAL 'STRAIN' QL x TCNear MAX DIFF =  " + "\t" + exp.format(pe4) + " %");
       double e5 = getMaxErrorTwoVectors(eTReg, eTNear);
       double pe5 = 100.0 * e5;
-      System.out.print(
-          "\n\n" + "*** SING INTERNAL 'STRAIN' TCReg x TCNear MAX DIFF =" + "\t" + exp.format(pe5) + " %" + "\n\n");
+      System.out.print("\n\n" + "*** SING INTERNAL 'STRAIN' TCReg x TCNear MAX DIFF =" + "\t" + exp.format(pe5) + " %" + "\n\n");
     }
-
-    // -------------------------------------------
 
     compareTwoVectors(uQ, uTReg, 1e-8, print2);
     compareTwoVectors(uQ, uTNear, 1e-8, print2);
@@ -1866,7 +1679,6 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
 
   /**
    * Verify two matrices with an error margin.
-   * 
    * @param m1 Matrix 1 (reference).
    * @param m2 Matrix 2.
    * @param e precision [unit].
@@ -1898,7 +1710,6 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
 
   /**
    * Verify two vectors with an error margin.
-   * 
    * @param v1 Vector 1 (reference).
    * @param v2 Vector 2.
    * @param e precision [unit].
@@ -1927,7 +1738,6 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
 
   /**
    * Check the maximum error between the correspondent entries of two matrices.
-   * 
    * @param m1 Matrix 1 (reference).
    * @param m2 Matrix 2.
    * @return maximum error.
@@ -1951,7 +1761,6 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
 
   /**
    * Check the maximum error between the correspondent entries of two vectors.
-   * 
    * @param v1 Vector 1 (reference).
    * @param v2 Vector 2.
    * @return maximum error.
@@ -1972,7 +1781,6 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
 
   /**
    * Print a matrix in console.
-   * 
    * @param m Matrix.
    * @param print display on console, true or false.
    */
@@ -1991,7 +1799,6 @@ public class BemTriangularConstCellsIntegrationTest extends TestCase {
 
   /**
    * Print a vector in console.
-   * 
    * @param v Vector.
    * @param print display on console, true or false.
    */

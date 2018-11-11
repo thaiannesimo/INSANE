@@ -192,7 +192,7 @@ public class BemNode extends Node {
     // ----------------------------------------
 
     clearDOFLables();
-    ArrayList<StringPointValues> nodalDOFlabels = am.getDOFLabels(1);
+    ArrayList<StringPointValues> nodalDOFlabels = am.getDofLabels(1);
     StringPointValues newDOFs = new StringPointValues();
     newDOFs = nodalDOFlabels.get(0);
     init(newDOFs);

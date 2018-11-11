@@ -76,17 +76,17 @@ public class MicroplaneConstModelMicropolarSimo extends MicroplaneConstModelMicr
       devStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(1));
       devStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(2));
       devStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(3));
-      Tensor aux4 = dev.ijkTransposeDOTi(devStress);
+      Tensor aux4 = dev.ijkTransposeDotI(devStress);
       Tensor tanSkewSymStress = new Tensor(1);
       tanSkewSymStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(4));
       tanSkewSymStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(5));
       tanSkewSymStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(6));
-      Tensor aux5 = tanSkewSym.ijkTransposeDOTi(tanSkewSymStress);
+      Tensor aux5 = tanSkewSym.ijkTransposeDotI(tanSkewSymStress);
       Tensor aux6 = (aux2.add2(aux4).sub3(aux5))
           .scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_STRAIN)));
       Tensor aux7 = v.scale(aux1 * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(0));
-      Tensor aux9 = (devStress.scale(aux1)).iDOTijk(dev);
-      Tensor aux10 = (tanSkewSymStress.scale(aux1)).iDOTijk(tanSkewSym);
+      Tensor aux9 = (devStress.scale(aux1)).idotijk(dev);
+      Tensor aux10 = (tanSkewSymStress.scale(aux1)).idotijk(tanSkewSym);
       Tensor aux11 = aux7.add2(aux9).sub3(aux10);
       Tensor aux12 = (aux6.kroneckerProduct(aux11)).scale(derived);
       return aux12;
@@ -118,8 +118,8 @@ public class MicroplaneConstModelMicropolarSimo extends MicroplaneConstModelMicr
       tanSkewSymCoupleStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(11));
       tanSkewSymCoupleStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(12));
       tanSkewSymCoupleStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(13));
-      Tensor aux1 = tanSym.ijkTransposeDOTi(tanSymCoupleStress);
-      Tensor aux2 = tanSkewSym.ijkTransposeDOTi(tanSkewSymCoupleStress);
+      Tensor aux1 = tanSym.ijkTransposeDotI(tanSymCoupleStress);
+      Tensor aux2 = tanSkewSym.ijkTransposeDotI(tanSkewSymCoupleStress);
       Tensor aux3 = nn.scale(((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(7));
       Tensor aux4 = (aux3.add2(aux1).sub3(aux2))
           .scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)));
@@ -127,9 +127,9 @@ public class MicroplaneConstModelMicropolarSimo extends MicroplaneConstModelMicr
           * (1.0 - (Double) cv.get(MicroplaneConstModelMicropolar.DMIC_CURVATURE)));
       Tensor aux8 = nn.scale(aux7 * ((IVector) cv.get(MicroplaneConstModelMicropolar.STRESS)).getElement(7));
       Tensor aux9 = tanSymCoupleStress.scale(aux7);
-      Tensor aux10 = aux9.iDOTijk(tanSym);
+      Tensor aux10 = aux9.idotijk(tanSym);
       Tensor aux11 = tanSkewSymCoupleStress.scale(aux7);
-      Tensor aux12 = aux11.iDOTijk(tanSkewSym);
+      Tensor aux12 = aux11.idotijk(tanSkewSym);
       Tensor aux13 = aux8.add2(aux10).sub3(aux12);
       Tensor aux14 = aux4.kroneckerProduct(aux13);
       aux15 = aux14.scale(derived);

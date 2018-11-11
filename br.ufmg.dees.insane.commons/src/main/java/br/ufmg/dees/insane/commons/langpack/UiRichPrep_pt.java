@@ -1398,7 +1398,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
       { "cmdMakeFEM_msg2", "O INSANE não está habilitado para processar" 
         + "\nmodelos com elementos combinados." },
 
-      // ------------------------------------------------------------------------------
-      // END OF LOCALIZED KEY/VALUE PAIRS
+        // ------------------------------------------------------------------------------
+        // END OF LOCALIZED KEY/VALUE PAIRS
   };
 }

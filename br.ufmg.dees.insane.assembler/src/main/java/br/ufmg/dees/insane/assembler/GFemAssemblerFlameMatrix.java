@@ -37,8 +37,7 @@ import java.util.ListIterator;
 
 /**
  * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira, Yuri Oselieri
- * @since May 2005, last modified 05 May 2014. Ramon P Silva, July 2015,
- *        libFlame
+ * @since May 2005, last modified 05 May 2014. Ramon P Silva, July 2015, libFlame
  */
 
 public class GFemAssemblerFlameMatrix extends GFemAssembler {
@@ -78,18 +77,13 @@ public class GFemAssemblerFlameMatrix extends GFemAssembler {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -109,11 +103,7 @@ public class GFemAssemblerFlameMatrix extends GFemAssembler {
         }
       }
     }
-    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking
-                                                                      // kappa -
-                                                                      // cauchy
-                                                                      // boundary
-                                                                      // condition
+    double kappa = ((GFemModel) this.getModel()).getKappaParameter(); // taking kappa - cauchy boundary condition
     if (kappa != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -163,18 +153,13 @@ public class GFemAssemblerFlameMatrix extends GFemAssembler {
         for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF()); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
@@ -224,18 +209,13 @@ public class GFemAssemblerFlameMatrix extends GFemAssembler {
         for (int i = 0; i < (node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF()); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
           if (pos > 0) {
-            kr.setElement(pos - 1, pos - 1,
-                kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
       }
     }
     // Adding stiffness related with penalty method
-    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking
-                                                                                // penalty
-                                                                                // factor
-                                                                                // from
-                                                                                // model
+    double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
     if (penaltyFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {

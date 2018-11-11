@@ -1,5 +1,5 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+* INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -80,7 +80,10 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
   private JButton btnClose;
-  private JButton btnAdd, btnRemove, btnModify, btnApply;
+  private JButton btnAdd;
+  private JButton btnRemove;
+  private JButton btnModify;
+  private JButton btnApply;
 
   private JPanel propertiesPanel;
 
@@ -149,8 +152,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     nf.setMaximumFractionDigits(3);
     nf.setMinimumFractionDigits(3);
 
-    // ......................................................................
-
     container = getContentPane();
     container.add(BorderLayout.NORTH, getMaterialPanel());
     container.add(BorderLayout.SOUTH, getButtonsPanel());
@@ -178,11 +179,10 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns materialPanel.
    * @return materialPanel
    */
   private JPanel getMaterialListPanel() {
-    Dimension dimPanelCombo = new Dimension(200, 60);
-    Dimension dimComboBox = new Dimension(180, 25);
     Dimension dimMaterialPanel;
     Dimension dimPanelList;
     Dimension dimScrollPanel;
@@ -200,11 +200,10 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
       dimScrollPanel = new Dimension(180, 480);
     }
 
-    // ---------------------------------------------------------------------
-
     JPanel panel1 = new JPanel();
     panel1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg1")));
     panel1.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
+    Dimension dimPanelCombo = new Dimension(200, 60);
     this.setDimensionComponent(panel1, dimPanelCombo);
 
     // ComboBox
@@ -214,11 +213,10 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     for (int i = 0; i < idMaterialList.size(); i++) {
       cmbMatMedia.addItem(idMaterialList.get(i));
     }
+    Dimension dimComboBox = new Dimension(180, 25);
     cmbMatMedia.setPreferredSize(dimComboBox);
 
     panel1.add(cmbMatMedia);
-
-    // ----------------------------------------------------------------------
 
     JPanel panel2 = new JPanel();
     panel2.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg2")));
@@ -258,11 +256,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
     panel2.add(scrollPanel);
 
-    // ----------------------------------------------------------------------
-
     setMaterialMediaToShow(materialsList.get(listPanel.getSelectedIndex()));
-
-    // ----------------------------------------------------------------------
 
     JPanel materialPanel = new JPanel();
     materialPanel.setLayout(new BoxLayout(materialPanel, BoxLayout.Y_AXIS));
@@ -275,6 +269,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns propertiesPanel.
    * @return propertiesPanel
    */
   private JPanel getPropertiesPanel() {
@@ -319,9 +314,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
     if (Material.requiresDamageLaw(combinable.getMaterialsMap().get(materialsList.get(0)))) {
 
-      // ---------------------------------------------------------------------
       Dimension dimPanelCombo = new Dimension(290, 50);
-      Dimension dimComboBox = new Dimension(270, 20);
 
       JPanel panel1 = new JPanel();
       panel1.setBorder(BorderFactory.createTitledBorder("Inelastic Law"));
@@ -340,17 +333,16 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         cmbDamageLaw.setSelectedItem(
             InelasticLaw.getDescription(combinable.getMaterialsMap().get(materialsList.get(0)).getDamageLaw()));
       } catch (NullPointerException e) {
-        // cmbDamageLaw.setSelectedIndex(0);
+        //TODO
       }
 
+      Dimension dimComboBox = new Dimension(270, 20);
       cmbDamageLaw.setPreferredSize(dimComboBox);
       cmbDamageLaw.setEnabled(false);
       cmbDamageLaw.addActionListener(this);
       panel1.add(cmbDamageLaw);
 
       propertiesPanel.add(panel1);
-
-      // ----------------------------------------------------------------------
 
       ArrayList<String> keys1 = new ArrayList<String>();
       HashMap<String, Double> damValues;
@@ -391,12 +383,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     if (combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial) {
 
       Dimension dimPanelCombo = new Dimension(290, 50);
-      Dimension dimComboBox = new Dimension(270, 20);
-
-      ArrayList<String> idDamageLawList = combinable.getValidInelasticLawTypes();
 
       // VolumetricTensionLaw
-      // ---------------------------------------------------------------------
 
       JPanel panel1 = new JPanel();
       panel1.setBorder(BorderFactory.createTitledBorder("Volumetric Tension Law"));
@@ -404,6 +392,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
       this.setDimensionComponent(panel1, dimPanelCombo);
 
       // ComboBox
+      ArrayList<String> idDamageLawList = combinable.getValidInelasticLawTypes();
       cmbTensionLaw = new JComboBox<String>();
       for (int i = 0; i < idDamageLawList.size(); i++) {
         cmbTensionLaw.addItem(idDamageLawList.get(i));
@@ -413,17 +402,16 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         cmbTensionLaw.setSelectedItem(InelasticLaw.getDescription(
             ((VolumetricMaterial) combinable.getMaterialsMap().get(materialsList.get(0))).getVolumetricTensionLaw()));
       } catch (NullPointerException e) {
-        // cmbTensionLaw.setSelectedIndex(0);
+        // TODO
       }
 
+      Dimension dimComboBox = new Dimension(270, 20);
       cmbTensionLaw.setPreferredSize(dimComboBox);
       cmbTensionLaw.setEnabled(false);
       cmbTensionLaw.addActionListener(this);
       panel1.add(cmbTensionLaw);
 
       propertiesPanel.add(panel1);
-
-      // ----------------------------------------------------------------------
 
       ArrayList<String> keys1 = new ArrayList<String>();
       HashMap<String, Double> tensionLawValues;
@@ -462,7 +450,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
       }
 
       // VolumetricCompressionLaw
-      // ---------------------------------------------------------------------
 
       JPanel panel2 = new JPanel();
       panel2.setBorder(BorderFactory.createTitledBorder("Volumetric Compression Law"));
@@ -480,7 +467,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
             InelasticLaw.getDescription(((VolumetricMaterial) combinable.getMaterialsMap().get(materialsList.get(0)))
                 .getVolumetricCompressionLaw()));
       } catch (NullPointerException e) {
-        // cmbCompressionLaw.setSelectedIndex(0);
+        // TODO
       }
 
       cmbCompressionLaw.setPreferredSize(dimComboBox);
@@ -489,8 +476,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
       panel2.add(cmbCompressionLaw);
 
       propertiesPanel.add(panel2);
-
-      // ----------------------------------------------------------------------
 
       ArrayList<String> keys2 = new ArrayList<String>();
       HashMap<String, Double> compressionLawValues;
@@ -529,7 +514,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
       }
 
       // DeviatoricLaw
-      // ---------------------------------------------------------------------
       if (combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial) {
 
         JPanel panel3 = new JPanel();
@@ -548,7 +532,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
               .getDescription(((VolumetricDeviatoricMaterial) combinable.getMaterialsMap().get(materialsList.get(0)))
                   .getDeviatoricLaw()));
         } catch (NullPointerException e) {
-          // cmbDeviatoricLaw.setSelectedIndex(0);
+          // TODO
         }
 
         cmbDeviatoricLaw.setPreferredSize(dimComboBox);
@@ -557,8 +541,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         panel3.add(cmbDeviatoricLaw);
 
         propertiesPanel.add(panel3);
-
-        // ----------------------------------------------------------------------
 
         ArrayList<String> keys3 = new ArrayList<String>();
         HashMap<String, Double> deviatoricLawValues;
@@ -602,6 +584,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns panelButtons.
    * @return panelButtons
    */
   private JPanel getButtonsPanel() {
@@ -609,7 +592,6 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
     this.setDimensionComponent(panelButtons, new Dimension(w, 100));
 
-    // ----------------------------------------------------------------------
     Dimension dimButtons = new Dimension(100, 25);
 
     btnAdd = new JButton(bundle.getString("btnAdd"));
@@ -714,10 +696,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
           cmbDamageLaw
               .setSelectedItem(InelasticLaw.getDescription(combinable.getMaterialsMap().get(mat).getDamageLaw()));
         } catch (NullPointerException e) {
-          // cmbDamageLaw.setSelectedIndex(0);
+          // TODO
         }
-
-        // ----------------------------------------------------------------------
 
         ArrayList<String> keys1 = new ArrayList<String>();
         HashMap<String, Double> damValues;
@@ -760,15 +740,12 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
       if (combinable.getMaterialsMap().get(mat) instanceof VolumetricMaterial) {
 
         // VolumetricTensionLaw
-        // ---------------------------------------------------------------------
         try {
           cmbTensionLaw.setSelectedItem(InelasticLaw
               .getDescription(((VolumetricMaterial) combinable.getMaterialsMap().get(mat)).getVolumetricTensionLaw()));
         } catch (NullPointerException e) {
-          // cmbTensionLaw.setSelectedIndex(0);
+          // TODO
         }
-
-        // ----------------------------------------------------------------------
 
         ArrayList<String> keys1 = new ArrayList<String>();
         HashMap<String, Double> tensionLawValues;
@@ -809,15 +786,12 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         tableTensionLaw.repaint();
 
         // VolumetricCompressionLaw
-        // ---------------------------------------------------------------------
         try {
           cmbCompressionLaw.setSelectedItem(InelasticLaw.getDescription(
               ((VolumetricMaterial) combinable.getMaterialsMap().get(mat)).getVolumetricCompressionLaw()));
         } catch (NullPointerException e) {
-          // cmbCompressionLaw.setSelectedIndex(0);
+          // TODO
         }
-
-        // ----------------------------------------------------------------------
 
         ArrayList<String> keys2 = new ArrayList<String>();
         HashMap<String, Double> compressionLawValues;
@@ -858,17 +832,14 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         tableCompressionLaw.repaint();
 
         // DeviatoricLaw
-        // ---------------------------------------------------------------------
         if (combinable.getMaterialsMap().get(mat) instanceof VolumetricDeviatoricMaterial) {
 
           try {
             cmbDeviatoricLaw.setSelectedItem(InelasticLaw.getDescription(
                 ((VolumetricDeviatoricMaterial) combinable.getMaterialsMap().get(mat)).getDeviatoricLaw()));
           } catch (NullPointerException e) {
-            // cmbDeviatoricLaw.setSelectedIndex(0);
+            // TODO
           }
-
-          // ----------------------------------------------------------------------
 
           ArrayList<String> keys3 = new ArrayList<String>();
           HashMap<String, Double> deviatoricLawValues;

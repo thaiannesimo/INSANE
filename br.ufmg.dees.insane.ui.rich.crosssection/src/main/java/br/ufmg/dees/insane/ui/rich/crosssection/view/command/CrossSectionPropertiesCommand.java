@@ -47,6 +47,7 @@ public class CrossSectionPropertiesCommand implements Command {
   private InternalInterfaceCrossSection parent;
 
   /**
+   * Constructor.
    * @param parent the {@link InternalInterfaceCrossSection}
    */
   public CrossSectionPropertiesCommand(InternalInterfaceCrossSection parent) {

@@ -37,8 +37,7 @@ import java.io.File;
 /**
  * A class to organize the random mesh generator.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since April, 2015.
  */
 public class ProcessingXmlConstructor implements Runnable {
@@ -110,6 +109,7 @@ public class ProcessingXmlConstructor implements Runnable {
   }
 
   /**
+   * Returns originalDataStructure.
    * @return originalDataStructure
    */
   public HalfEdgeDataStructure getOriginalDataStructure() {
@@ -117,6 +117,7 @@ public class ProcessingXmlConstructor implements Runnable {
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
@@ -139,8 +140,7 @@ public class ProcessingXmlConstructor implements Runnable {
 
       loadFile();
 
-      (((IView) parent.getView()).getController()).setModel(heds);
-      // (((IView) parent.getView()).getController()).fit();
+      (((IView) parent.getView()).getController()).setModel(heds);      // (((IView) parent.getView()).getController()).fit();
       ((IView) parent.getView()).getDrawingArea().recompose();
       ((IView) parent.getView()).getDrawingArea().display();
 
@@ -148,6 +148,7 @@ public class ProcessingXmlConstructor implements Runnable {
         dlg.dispose();
         threadDlg.stop();
       } catch (Exception e2) {
+        //does nothing
       }
 
     }
@@ -182,6 +183,7 @@ public class ProcessingXmlConstructor implements Runnable {
         dlg.dispose();
         threadDlg.stop();
       } catch (Exception e2) {
+        //does nothing
       }
 
     }

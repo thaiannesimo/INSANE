@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.ListIterator;
 
 /**
+ * The ISequence class.
  * @author Samuel Penna
  */
 public class ISequence implements Serializable {
@@ -122,6 +123,14 @@ public class ISequence implements Serializable {
     pointsList = pts;
   }
 
+  /**
+   * Sets the pointsList.
+   * @param pointsList the pointsList to set
+   */
+  public void setPointsList(List<IPoint3d> pointsList) {
+    this.pointsList = pointsList;
+  }
+  
   /**
    * Returns the number of points of this Sequence.
    * 
@@ -266,14 +275,6 @@ public class ISequence implements Serializable {
    */
   public void clearPoints() {
     pointsList.clear();
-  }
-
-  /**
-   * @param pointsList
-   *          the pointsList to set
-   */
-  public void setPointsList(List<IPoint3d> pointsList) {
-    this.pointsList = pointsList;
   }
 
   /**

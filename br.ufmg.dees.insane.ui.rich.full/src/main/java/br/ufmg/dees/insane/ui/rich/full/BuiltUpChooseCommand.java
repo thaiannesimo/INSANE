@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.ui.rich.full;
 
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.DrawBuildedUpBeamCommand;
-import br.ufmg.dees.insane.commons.command.DrawBuildedUpGridCommand;
-import br.ufmg.dees.insane.commons.command.DrawBuildedUpTrussCommand;
+import br.ufmg.dees.insane.commons.command.DrawBuiltUpBeamCommand;
+import br.ufmg.dees.insane.commons.command.DrawBuiltUpGridCommand;
+import br.ufmg.dees.insane.commons.command.DrawBuiltUpTrussCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -47,7 +47,7 @@ import java.io.ObjectOutputStream;
 import javax.swing.JOptionPane;
 
 /**
- * BuildedUpChooseCommand.
+ * BuiltUpChooseCommand.
  * 
  * @author Silveira, Marco Tulio
  * @since 9 June 2011
@@ -71,11 +71,7 @@ public class BuiltUpChooseCommand implements Command {
     this.frame = parent;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.command.Command#execute()
-   */
+  @Override
   public void execute() {
     FramedStaticLinearInternalInterfaceGeoJogl intFrame = new FramedStaticLinearInternalInterfaceGeoJogl();
     intFrame.setOwner(frame);
@@ -86,10 +82,10 @@ public class BuiltUpChooseCommand implements Command {
 
     if (mdlChoose == 1) {
 
-      this.drawBeam = new DrawBuildedUpBeamCommand(frame);
+      this.drawBeam = new DrawBuiltUpBeamCommand(frame);
       drawBeam.execute();
 
-      if (((DrawBuildedUpBeamCommand) drawBeam).getDlg().isAccepted()) {
+      if (((DrawBuiltUpBeamCommand) drawBeam).getDlg().isAccepted()) {
         frame.addInternalFrame(intFrame);
         centralize(intFrame);
         save(intFrame, path, mdlName);
@@ -106,27 +102,25 @@ public class BuiltUpChooseCommand implements Command {
       // }
 
     } else if (mdlChoose == 3) {
-      this.drawTruss = new DrawBuildedUpTrussCommand(frame);
+      this.drawTruss = new DrawBuiltUpTrussCommand(frame);
       drawTruss.execute();
 
-      if (((DrawBuildedUpTrussCommand) drawTruss).getDlg().isAccepted()) {
+      if (((DrawBuiltUpTrussCommand) drawTruss).getDlg().isAccepted()) {
         frame.addInternalFrame(intFrame);
         centralize(intFrame);
         save(intFrame, path, mdlName);
       }
 
     } else if (mdlChoose == 4) {
-      this.drawGrid = new DrawBuildedUpGridCommand(frame);
+      this.drawGrid = new DrawBuiltUpGridCommand(frame);
       drawGrid.execute();
 
-      if (((DrawBuildedUpGridCommand) drawGrid).getDlg().isAccepted()) {
+      if (((DrawBuiltUpGridCommand) drawGrid).getDlg().isAccepted()) {
         frame.addInternalFrame(intFrame);
         centralize(intFrame);
         save(intFrame, path, mdlName);
       }
-
     }
-
   }
 
   /**
@@ -161,6 +155,7 @@ public class BuiltUpChooseCommand implements Command {
   }
 
   /**
+   * Centralizes model.
    * @param intFrame internal frame
    */
   public void centralize(FramedStaticLinearInternalInterfaceGeoJogl intFrame) {
@@ -168,31 +163,34 @@ public class BuiltUpChooseCommand implements Command {
     ((IView) intFrame.getView()).getController().computeBarycenter();
     ((IView) intFrame.getView()).getViewState()
         .setBasePoint(((IView) intFrame.getView()).getController().getBarycenter());
-
   }
 
   /**
-   * @return mdl.
+   * Returns mdl.
+   * @return mdl mdl
    */
   public int getMdlChoose() {
     return mdlChoose;
   }
 
   /**
-   * @param mdlChoose mdl.
+   * Sets mdl.
+   * @param mdlChoose mdl
    */
   public void setMdlChoose(int mdlChoose) {
     this.mdlChoose = mdlChoose;
   }
 
   /**
-   * @return path path.
+   * Returns path.
+   * @return path path
    */
   public String getPath() {
     return path;
   }
 
   /**
+   * Sets path.
    * @param path path
    */
   public void setPath(String path) {
@@ -200,6 +198,7 @@ public class BuiltUpChooseCommand implements Command {
   }
 
   /**
+   * Returns label.
    * @return label
    */
   public String getMdlName() {
@@ -207,28 +206,19 @@ public class BuiltUpChooseCommand implements Command {
   }
 
   /**
+   * Sets label.
    * @param mdlName label
    */
   public void setMdlName(String mdlName) {
     this.mdlName = mdlName;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.command.Command#redo()
-   */
+  @Override
   public void redo() {
-
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.command.Command#undo()
-   */
+  @Override
   public void undo() {
-
   }
 
 }

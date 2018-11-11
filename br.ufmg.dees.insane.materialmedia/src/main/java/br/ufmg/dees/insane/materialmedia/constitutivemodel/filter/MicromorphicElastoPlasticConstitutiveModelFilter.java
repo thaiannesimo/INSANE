@@ -82,7 +82,7 @@ public abstract class MicromorphicElastoPlasticConstitutiveModelFilter extends E
       // computing the elastic stresses
       Tensor elasticStrain = totalStrain.sub3(plasticStrain);
       Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
-      Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain); // ijklDOTkl
+      Tensor sigma = elasticTensor.ijkldotkl(elasticStrain); // ijklDOTkl
                                                              // replaced with
                                                              // cont
       cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);

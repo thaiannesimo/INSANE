@@ -41,6 +41,7 @@ public class DiscreteCrossSectionPropertiesCommand implements Command {
   private InternalInterfaceDiscreteCrossSection parent;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public DiscreteCrossSectionPropertiesCommand(InternalInterfaceDiscreteCrossSection parent) {

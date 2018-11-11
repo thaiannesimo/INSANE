@@ -157,7 +157,6 @@ public class InformationDialog extends JDialog {
   private void initializeComponent(Object obj) {
 
     if (obj instanceof Vertex) {
-      Vertex vertex = (Vertex) obj;
       textArea = new JTextArea();
       textArea.setBackground(Color.black);
       textArea.setForeground(Color.GREEN);
@@ -169,6 +168,7 @@ public class InformationDialog extends JDialog {
       scrollTextArea.setAutoscrolls(true);
 
       panel = new JPanel();
+      Vertex vertex = (Vertex) obj;
 
       String text = "";
       text += "  " + "Node: " + vertex.getId() + "\n";
@@ -192,7 +192,6 @@ public class InformationDialog extends JDialog {
     }
 
     if (obj instanceof Face) {
-      Face face = (Face) obj;
       textArea = new JTextArea();
       textArea.setBackground(Color.black);
       textArea.setForeground(Color.GREEN);
@@ -203,6 +202,7 @@ public class InformationDialog extends JDialog {
       scrollTextArea = new JScrollPane();
       scrollTextArea.setAutoscrolls(true);
 
+      Face face = (Face) obj;
       panel = new JPanel();
 
       String text = "";
@@ -255,7 +255,6 @@ public class InformationDialog extends JDialog {
 
     }
     if (obj instanceof Edge) {
-      Edge edge = (Edge) obj;
 
       textArea = new JTextArea();
       textArea.setBackground(Color.black);
@@ -267,6 +266,7 @@ public class InformationDialog extends JDialog {
       scrollTextArea = new JScrollPane();
       scrollTextArea.setAutoscrolls(true);
 
+      Edge edge = (Edge) obj;
       panel = new JPanel();
 
       String text = "";

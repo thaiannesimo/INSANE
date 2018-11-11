@@ -53,12 +53,10 @@ public class ImportGfemXmlCommand implements Command {
   private InsaneInterface owner;
   private JFileChooser fileChooser = new JFileChooser();
   private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
-  // private PostpModel postpModelMesh;
   private boolean validFile;
 
   /**
    * Creates new ImportXMLCommand and sets the FileFilter of FileChooser.
-   * 
    * @param parent The JFrame parent.
    */
   public ImportGfemXmlCommand(InsaneInterface parent) {
@@ -68,7 +66,6 @@ public class ImportGfemXmlCommand implements Command {
 
   /**
    * The constructor of this class.
-   * 
    * @param parent prent
    * @param path path
    * @param modelName model label.
@@ -80,8 +77,7 @@ public class ImportGfemXmlCommand implements Command {
 
   /**
    * Calls the file chooser an encode the fem model as a XML file.
-   * 
-   * @throws Exception
+   * @throws Exception exception
    */
 
   public void execute() {

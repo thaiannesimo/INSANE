@@ -64,8 +64,7 @@ import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.computeInteractionIntegral;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
+
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
@@ -247,7 +246,7 @@ public class GlobalLocalNonLinearGlobal extends StaticEquilibriumPath implements
             sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
     
           } else if (this.GlobalSolverType == 4) { // Babuska Method
-            sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+            sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
     
           } else if (this.GlobalSolverType == 200) { // SuiteSparse
             double[] w = new double[sel.getBVector().getSize()];
@@ -392,7 +391,7 @@ public class GlobalLocalNonLinearGlobal extends StaticEquilibriumPath implements
             sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
     
           } else if (this.LocalSolverType == 4) { // Babuska Method
-            sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+            sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
             
           } else if (this.LocalSolverType == 5) { // Static Equilibrium Path
             //  stepLocal.getAssembler().getCuu();

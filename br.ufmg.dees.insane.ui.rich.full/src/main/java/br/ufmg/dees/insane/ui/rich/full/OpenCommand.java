@@ -58,12 +58,11 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to
+ * This class is an implementation of the interface Command. It's unable to
  * undo or redo. Its "execute" opens a stored model calling a file chooser to
  * get the file.
  * 
- * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira, Debora Cordeiro,
- *         Carlos Belem
+ * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira, Debora Cordeiro, Carlos Belem
  * @since 20/07/2009
  * @see gui.command.Command
  */

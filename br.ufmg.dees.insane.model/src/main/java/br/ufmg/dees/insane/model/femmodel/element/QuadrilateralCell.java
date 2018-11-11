@@ -126,6 +126,9 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 
   @Override
   public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
+   
+   // System.out.println("Label cell: " + this.getLabel());
+   
     ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
     TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making
                                                       // the cell's support
@@ -141,6 +144,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
         MfreeNode mfNode = (MfreeNode) incidence.get(i).getNode();
         // if (node.isInside(incidence.get(i).getPoint())) {
         // if (mfNode.isInside(node)) {
+    //    System.out.println("mfNode: " +  mfNode.getLabel());
         if (node.isInside(mfNode)) {
           Segment sAB = new Segment(node.getPoint(), mfNode.getPoint());
           ListIterator<Segment> segments = listOfSegments.listIterator();
@@ -360,7 +364,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 
   @Override
   public int getNumberOfDegreesOfFreedom() {
-    return this.getAnalysisModel().getNumberOfDOF(this.getSupportDomain().size());
+    return this.getAnalysisModel().getNumberOfDof(this.getSupportDomain().size());
   }
 
   /**
@@ -370,7 +374,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
   public void setDOFLabels() {
     // TreeSet<MfreeNode> incidence = getSupportDomain();
     ArrayList<MfreeNode> incidence = getSupportDomain();
-    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(incidence.size());
+    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(incidence.size());
     // ListIterator<ElementNode> nodes = incidence.listIterator();
     Iterator<MfreeNode> nodes = incidence.iterator();
     int i = 0;
@@ -412,7 +416,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
       int nDOF = dofLabels.getSize();
       IntPointValues indexes = new IntPointValues();
       for (int j = 0; j < nDOF; j++) {
-        int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j), nDOF);
+        int index = this.getGlobalAnalysisModel().getDofIndex(dofLabels.getStringPointValue(j), nDOF);
         indexes.addPointValue(index);
       }
       node.setGlobalDOFIndexes(indexes);
@@ -799,7 +803,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
       StringPointValues dofLabels = node.getDofLables();
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
+        if (nDOF == getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
               .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
           // elmNodeStateVariables[k + j] =
@@ -823,7 +827,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
    * @return state variables array (e.g. displacements).
    */
   public double[] getStateVariables(ArrayList<MfreeNode> sd) {
-    double[] elmNodeStateVariables = new double[this.getAnalysisModel().getNumberOfDOF(sd.size())];
+    double[] elmNodeStateVariables = new double[this.getAnalysisModel().getNumberOfDof(sd.size())];
     ListIterator<MfreeNode> nodes = sd.listIterator();
     // double[] elmNodeStateVariables = new
     // double[(this.getNumberOfDegreesOfFreedom())];
@@ -838,7 +842,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
       StringPointValues dofLabels = node.getDofLables();
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
+        if (nDOF == getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
               .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
           // elmNodeStateVariables[k + j] =

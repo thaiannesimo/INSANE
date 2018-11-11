@@ -182,8 +182,8 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
     mOperator.setValue(2, 2, 2, 1.0);
     mOperator.setValue(3, 3, 3, 1.0);
 
-    Tensor aux = der.ijklpqDOTmpq(mOperator);
-    m = aux.mijklDOTkl(strain);
+    Tensor aux = der.ijklpqdotmpq(mOperator);
+    m = aux.mijkldotkl(strain);
 
     return m;
   }
@@ -240,7 +240,7 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 
     this.unLoadLaw(e, am, mat, cv, previous);
 
-    Tensor stressEigenvalues = this.getSecantTensor(am, mat, cv).ijklDOTkl(strainEigenvalues);
+    Tensor stressEigenvalues = this.getSecantTensor(am, mat, cv).ijkldotkl(strainEigenvalues);
     cv.put(MLFOCMThemodynamicalForceDamageModelFilter.STRESS_EIGENVALUES, stressEigenvalues);
 
   }
@@ -432,7 +432,7 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
   public Tensor getModifiedThermoForces(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor mY = new Tensor(2);
     Tensor strainEigenvalues = (Tensor) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.THERMODYNAMIC_FORCES);
-    Tensor stressEigenvalues = this.getSecantTensor(am, mat, cv).ijklDOTkl(strainEigenvalues);
+    Tensor stressEigenvalues = this.getSecantTensor(am, mat, cv).ijkldotkl(strainEigenvalues);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
         double def = strainEigenvalues.getValue(i, j);

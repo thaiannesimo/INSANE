@@ -86,9 +86,9 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
     LinkedList<Color> colorsPalette = new LinkedList<Color>();
     if (palette.equals("BWR32Colors")) {
       if (isTransparent) {
-        colorsPalette = ColorsPalette.colorsPaletteBWR32Trans();
+        colorsPalette = ColorsPalette.colorsPaletteBwr32Trans();
       } else {
-        colorsPalette = ColorsPalette.colorsPaletteBWR32();
+        colorsPalette = ColorsPalette.colorsPaletteBwr32();
       }
     }
     if (palette.equals("Full32Colors")) {
@@ -107,9 +107,9 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
     }
     if (palette.equals("BWR8Colors")) {
       if (isTransparent) {
-        colorsPalette = ColorsPalette.colorsPaletteBWR8Trans();
+        colorsPalette = ColorsPalette.colorsPaletteBwr8Trans();
       } else {
-        colorsPalette = ColorsPalette.colorsPaletteBWR8();
+        colorsPalette = ColorsPalette.colorsPaletteBwr8();
       }
     }
     if (palette.equals("Full8Colors")) {
@@ -586,7 +586,8 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
   }
 
   /**
-   * @return the maximum scale value.
+   * returns the maximum scale value.
+   * @return the maximum scale value
    */
   public Double getScaleMax() {
     return scaleMax;
@@ -602,7 +603,8 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
   }
 
   /**
-   * @return the minimum scale value.
+   * Returns the minimum scale value.
+   * @return the minimum scale value
    */
   public Double getScaleMin() {
     return scaleMin;

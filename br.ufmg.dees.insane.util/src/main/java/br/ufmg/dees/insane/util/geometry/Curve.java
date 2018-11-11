@@ -40,6 +40,7 @@ public class Curve implements Serializable, Cloneable {
   private IPoint3d control;
 
   /**
+   * Returns the control.
    * @return the control
    */
   public IPoint3d getControl() {
@@ -47,8 +48,8 @@ public class Curve implements Serializable, Cloneable {
   }
 
   /**
-   * @param control
-   *          the control to set
+   * Sets the control.
+   * @param control the control to set
    */
   public void setControl(IPoint3d control) {
     this.control = control;
@@ -178,8 +179,8 @@ public class Curve implements Serializable, Cloneable {
   }
 
   /**
-   * @param curve
-   *          curve
+   * Returns if this curve is similar to the given curve.
+   * @param curve curve
    * @return true or false
    */
   public boolean isSimilar(Curve curve) {

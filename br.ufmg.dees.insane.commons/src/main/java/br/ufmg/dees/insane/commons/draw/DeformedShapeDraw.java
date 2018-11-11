@@ -41,7 +41,6 @@ import java.util.ArrayList;
 
 /**
  * This class makes a load line draw.
- * 
  * @author Penna, Samuel
  * @since May 2008
  */
@@ -57,14 +56,14 @@ public class DeformedShapeDraw extends Draw {
   private float width = 1.0f;
 
   /**
+   * Constructor.
    * @param points points
    * @param deltaList deltaList
    * @param vi point i
    * @param vf point f
    * @param view view
    */
-  public DeformedShapeDraw(ArrayList<IPoint3d> points, ArrayList<IPoint3d> deltaList, IPoint3d vi, IPoint3d vf,
-      IView view) {
+  public DeformedShapeDraw(ArrayList<IPoint3d> points, ArrayList<IPoint3d> deltaList, IPoint3d vi, IPoint3d vf, IView view) {
     this.setView(view);
     this.setRepresents(points);
     this.points = points;
@@ -75,17 +74,6 @@ public class DeformedShapeDraw extends Draw {
 
   @Override
   public void draw(GL2 gl) {
-    // ArrayList<Point> pointsView = this.toView(computeDeformedDraw());
-    //
-    // g.setStroke(new BasicStroke(width, BasicStroke.CAP_ROUND,
-    // BasicStroke.JOIN_ROUND));
-    // g.setColor(this.color);
-    //
-    // for (int i = 0; i < pointsView.size() - 1; i++) {
-    // Point p1 = pointsView.get(i);
-    // Point p2 = pointsView.get(i + 1);
-    // g.drawLine(p1.x, p1.y, p2.x, p2.y);
-    // }
 
     gl.glLineWidth(1.0f);
     gl.glBegin(GL2.GL_LINE_STRIP);
@@ -94,14 +82,10 @@ public class DeformedShapeDraw extends Draw {
     gl.glColor3f(colors[0], colors[1], colors[2]);
     ArrayList<IPoint3d> points = computeDeformedDraw();
 
-    // gl.glVertex3d(vi.getX(), vi.getY(), vi.getZ());
-
     for (int i = 0; i < points.size(); i++) {
       IPoint3d p = points.get(i);
       gl.glVertex3d(p.getX(), p.getY(), p.getZ());
     }
-
-    // gl.glVertex3d(vf.getX(), vf.getY(), vf.getZ());
 
     gl.glEnd();
     gl.glFlush();
@@ -109,15 +93,13 @@ public class DeformedShapeDraw extends Draw {
 
   /**
    * Transforms a point from local to global coordinate system.
-   * 
    * @return The point in global coordinate system.
    */
   public ArrayList<IPoint3d> computeDeformedDraw() {
     ArrayList<IPoint3d> deformed = new ArrayList<IPoint3d>();
     for (int i = 0; i < points.size(); i++) {
       IPoint3d po = new IPoint3d(points.get(i).getX(), points.get(i).getY(), points.get(i).getZ());
-      IPoint3d pd = new IPoint3d(deltaList.get(i).getX() * deformedScale[0], deltaList.get(i).getY() * deformedScale[1],
-          deltaList.get(i).getZ() * deformedScale[2]);
+      IPoint3d pd = new IPoint3d(deltaList.get(i).getX() * deformedScale[0], deltaList.get(i).getY() * deformedScale[1], deltaList.get(i).getZ() * deformedScale[2]);
       IVector poVector = po.toVector();
       IVector pdVector = pd.toVector();
       poVector.add(pdVector);
@@ -133,27 +115,13 @@ public class DeformedShapeDraw extends Draw {
     return deformed;
   }
 
-  // /**
-  // * To view.
-  // * @param points points.
-  // * @return to local points
-  // */
-  // protected ArrayList<Point> toView(ArrayList<IPoint3d> points) {
-  // ArrayList<Point> pointsView = new ArrayList<Point>();
-  // for (int i = 0; i < points.size(); i++) {
-  // pointsView.add(this.transform(points.get(i)));
-  // }
-  // return pointsView;
-  // }
-
   @Override
   public Rectangle getBounds() {
     return null;
   }
 
   /**
-   * The method return the rotationMatrix.
-   * 
+   * The method returns the rotationMatrix.
    * @return the rotationMatrix.
    */
   public IMatrix getRotationMatrix() {
@@ -162,7 +130,6 @@ public class DeformedShapeDraw extends Draw {
 
   /**
    * Set the rotationMatrix to rotationMatrix.
-   * 
    * @param rotationMatrix the rotationMatrix to set
    */
   public void setRotationMatrix(IMatrix rotationMatrix) {
@@ -171,7 +138,6 @@ public class DeformedShapeDraw extends Draw {
 
   /**
    * The method return the vi.
-   * 
    * @return the vi.
    */
   public IPoint3d getVi() {
@@ -180,7 +146,6 @@ public class DeformedShapeDraw extends Draw {
 
   /**
    * Set the vi to vi.
-   * 
    * @param vi the vi to set
    */
   public void setVi(IPoint3d vi) {
@@ -189,7 +154,6 @@ public class DeformedShapeDraw extends Draw {
 
   /**
    * The method return the vf.
-   * 
    * @return the vf.
    */
   public IPoint3d getVf() {
@@ -198,7 +162,6 @@ public class DeformedShapeDraw extends Draw {
 
   /**
    * Set the vf to vf.
-   * 
    * @param vf the vf to set
    */
   public void setVf(IPoint3d vf) {
@@ -207,7 +170,6 @@ public class DeformedShapeDraw extends Draw {
 
   /**
    * The method return the deformedScale.
-   * 
    * @return the deformedScale.
    */
   public double[] getDeformedScale() {
@@ -216,7 +178,6 @@ public class DeformedShapeDraw extends Draw {
 
   /**
    * Set the deformedScale to deformedScale.
-   * 
    * @param deformedScale the deformedScale to set
    */
   public void setDeformedScale(double[] deformedScale) {
@@ -225,7 +186,6 @@ public class DeformedShapeDraw extends Draw {
 
   /**
    * The method return the color.
-   * 
    * @return the color.
    */
   public Color getColor() {
@@ -234,7 +194,6 @@ public class DeformedShapeDraw extends Draw {
 
   /**
    * Set the color to color.
-   * 
    * @param color the color to set
    */
   public void setColor(Color color) {
@@ -243,7 +202,6 @@ public class DeformedShapeDraw extends Draw {
 
   /**
    * The method return the width.
-   * 
    * @return the width.
    */
   public float getWidth() {
@@ -252,7 +210,6 @@ public class DeformedShapeDraw extends Draw {
 
   /**
    * Set the width to width.
-   * 
    * @param width the width to set
    */
   public void setWidth(float width) {

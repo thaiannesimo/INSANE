@@ -44,6 +44,7 @@ public class CreateNewLoadingCommand implements Command {
   private JComboBox<String>[] loading;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    * @param loading The loading JComboBox
    */

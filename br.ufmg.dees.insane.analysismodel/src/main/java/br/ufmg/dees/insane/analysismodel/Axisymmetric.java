@@ -167,6 +167,48 @@ public class Axisymmetric extends Plane implements Serializable {
     return (b);
   }
 
+
+  @Override
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+    int nNos = d.getNumCol();
+    IMatrix dG = new IMatrix(2, d.getNumCol());
+    IMatrix b = new IMatrix(4, (2 * nNos));
+    IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
+    dG.mul(j1, d);
+
+    IMatrix l = new IMatrix(2, 2);
+    l.mul(dG, u);
+    l.transpose();
+
+    IVector x = new IVector(nNos);
+    IVector deltaX = new IVector(nNos);
+    x.zero();
+    deltaX.zero();
+    c.getColumn(0, x); // nodal x-coordinates
+    u.getColumn(0, deltaX); // nodal x-displacements
+    double r = x.dot(n); // radius at the integration point
+    double l33Up = deltaX.dot(n);
+    double l33 = l33Up / r;
+
+    for (int i = 0; i < nNos; i++) {
+      b.setElement(0, 2 * i, dG.getElement(0, i) * l.getElement(0, 0));
+      b.setElement(0, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 0));
+      b.setElement(1, 2 * i, dG.getElement(1, i) * l.getElement(0, 1));
+      b.setElement(1, 2 * i + 1, dG.getElement(1, i) * l.getElement(1, 1));
+
+      // u/r -> hoop strain
+      if (r < ZERO) {
+        b.setElement(2, 2 * i, l33 * b.getElement(0, (2 * i)));
+      } else {
+        b.setElement(2, 2 * i, l33 * (n.getElement(i)) / r);
+      }
+
+      b.setElement(3, 2 * i, dG.getElement(0, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 0));
+      b.setElement(3, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 0));
+    }
+    return b;
+  }
+
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(4, 4);
@@ -395,7 +437,7 @@ public class Axisymmetric extends Plane implements Serializable {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -403,9 +445,9 @@ public class Axisymmetric extends Plane implements Serializable {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -413,7 +455,7 @@ public class Axisymmetric extends Plane implements Serializable {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -424,7 +466,7 @@ public class Axisymmetric extends Plane implements Serializable {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy")) {
       b = true;
@@ -571,7 +613,7 @@ public class Axisymmetric extends Plane implements Serializable {
   }
 
   @Override
-  public IVector getdJ2dSIG(IVector s) {
+  public IVector getdJ2dSig(IVector s) {
     IVector derivate = new IVector(4);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -596,7 +638,7 @@ public class Axisymmetric extends Plane implements Serializable {
   }
 
   @Override
-  public IVector getdJ3dSIG(IVector s) {
+  public IVector getdJ3dSig(IVector s) {
     IVector derivate = new IVector(4);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -621,7 +663,7 @@ public class Axisymmetric extends Plane implements Serializable {
   }
 
   @Override
-  public IVector getdI1dSIG(IVector s) {
+  public IVector getdI1dSig(IVector s) {
     IVector derivate = new IVector(3);
     derivate.setElement(0, 1.0);
     derivate.setElement(1, 1.0);
@@ -639,7 +681,7 @@ public class Axisymmetric extends Plane implements Serializable {
   }
 
   @Override
-  public IVector getdI2dSIG(IVector s) {
+  public IVector getdI2dSig(IVector s) {
     IVector derivate = new IVector(4);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -663,7 +705,7 @@ public class Axisymmetric extends Plane implements Serializable {
   }
 
   @Override
-  public IVector getdI3dSIG(IVector s) {
+  public IVector getdI3dSig(IVector s) {
     IVector derivate = new IVector(4);
     double s0 = s.getElement(0);
     double s1 = s.getElement(1);
@@ -717,47 +759,6 @@ public class Axisymmetric extends Plane implements Serializable {
     }
 
     return (b);
-  }
-
-  @Override
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-    int nNos = d.getNumCol();
-    IMatrix dG = new IMatrix(2, d.getNumCol());
-    IMatrix b = new IMatrix(4, (2 * nNos));
-    IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
-    dG.mul(j1, d);
-
-    IMatrix l = new IMatrix(2, 2);
-    l.mul(dG, u);
-    l.transpose();
-
-    IVector x = new IVector(nNos);
-    IVector deltaX = new IVector(nNos);
-    x.zero();
-    deltaX.zero();
-    c.getColumn(0, x); // nodal x-coordinates
-    u.getColumn(0, deltaX); // nodal x-displacements
-    double r = x.dot(n); // radius at the integration point
-    double l33Up = deltaX.dot(n);
-    double l33 = l33Up / r;
-
-    for (int i = 0; i < nNos; i++) {
-      b.setElement(0, 2 * i, dG.getElement(0, i) * l.getElement(0, 0));
-      b.setElement(0, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 0));
-      b.setElement(1, 2 * i, dG.getElement(1, i) * l.getElement(0, 1));
-      b.setElement(1, 2 * i + 1, dG.getElement(1, i) * l.getElement(1, 1));
-
-      // u/r -> hoop strain
-      if (r < ZERO) {
-        b.setElement(2, 2 * i, l33 * b.getElement(0, (2 * i)));
-      } else {
-        b.setElement(2, 2 * i, l33 * (n.getElement(i)) / r);
-      }
-
-      b.setElement(3, 2 * i, dG.getElement(0, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 0));
-      b.setElement(3, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 0));
-    }
-    return b;
   }
 
   @Override

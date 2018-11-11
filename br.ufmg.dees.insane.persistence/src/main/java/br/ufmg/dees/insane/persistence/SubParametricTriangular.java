@@ -29,13 +29,14 @@ package br.ufmg.dees.insane.persistence;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
+ * SubParametricTriangular class.
  * @author Lapo Gori
  * @since november 2015
- *
  */
 public abstract class SubParametricTriangular extends SubParametricElement {
 
   /**
+   * Constructor.
    * @param nNodes number of nodes
    */
   public SubParametricTriangular(int nNodes) {
@@ -46,11 +47,6 @@ public abstract class SubParametricTriangular extends SubParametricElement {
   private IVector xT3 = new IVector(3);
   private IVector yT3 = new IVector(3);
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.persistence.SubParametricElement#init()
-   */
   @Override
   public void init() {
 
@@ -61,12 +57,6 @@ public abstract class SubParametricTriangular extends SubParametricElement {
 
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.persistence.SubParametricElement#
-   * getGeometryInterpolation(double, double)
-   */
   @Override
   public double[] getGeometryInterpolation(double a, double b) {
 

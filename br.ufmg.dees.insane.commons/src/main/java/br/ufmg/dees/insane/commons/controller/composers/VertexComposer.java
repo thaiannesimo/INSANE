@@ -139,7 +139,7 @@ public class VertexComposer implements Composable {
         if (this.getVisualizable().isLabelOn()) {
           gl.glRasterPos3f((float) (vertexList.get(i).getPoint().getX() - delta),
               (float) (vertexList.get(i).getPoint().getY() - delta), (float) (vertexList.get(i).getPoint().getZ()));
-          glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
+          glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
               ((Vertex) vertexList.get(i).getRepresents()).getId());
         }
 
@@ -152,7 +152,7 @@ public class VertexComposer implements Composable {
           numberFormat.setMaximumFractionDigits(3);
 
           gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-          glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
+          glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
               "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
         }
       }
@@ -230,6 +230,7 @@ public class VertexComposer implements Composable {
   }
 
   /**
+   * Returns the Data Structure.
    * @return the Data Structure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -237,6 +238,7 @@ public class VertexComposer implements Composable {
   }
 
   /**
+   * Sets the Data Structure.
    * @param dataStructure the Data Structure to set
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {

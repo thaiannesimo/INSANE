@@ -33,25 +33,22 @@ import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceDiscreteCrossSe
 import javax.swing.JInternalFrame;
 
 /**
+ * ExportCrossSection Command.
  * @author Débora Cordeiro
- *
  */
 public class ExportCrossSectionCommand implements Command {
 
   private InternalInterfaceDiscreteCrossSection intFrame;
 
   /**
-   * The constructor.
-   * 
+   * The constructor.   * 
    * @param intFrame the intFrame the InternalInterfaceDiscreteCrossSection
    */
   public ExportCrossSectionCommand(InternalInterfaceDiscreteCrossSection intFrame) {
     this.intFrame = intFrame;
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
 
     intFrame.getModelCrossSection().getDiscreteDataStructure();
@@ -62,7 +59,7 @@ public class ExportCrossSectionCommand implements Command {
       JInternalFrame auxFrame = ((InsaneInterface) intFrame.getOwner()).getInternalFrame("InternalInterfaceAttributes");
       auxFrame.toFront();
     } catch (Exception e) {
-
+      //does nothing
     }
 
   }

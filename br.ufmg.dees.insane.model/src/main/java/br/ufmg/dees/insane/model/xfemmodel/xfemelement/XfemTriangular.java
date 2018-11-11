@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.xfemmodel.xfemelement;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
-import br.ufmg.dees.insane.materialmedia.degeneration.XFEMPrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -125,9 +125,9 @@ public abstract class XfemTriangular extends XfemElement {
    */
   @Override
   public void addDegeneration(Degeneration dg) {
-    if (dg instanceof XFEMPrescribedDegeneration) {
+    if (dg instanceof XfemPrescribedDegeneration) {
       try {
-        this.getDegenerations().add((XFEMPrescribedDegeneration) (((XFEMPrescribedDegeneration) dg).clone()));
+        this.getDegenerations().add((XfemPrescribedDegeneration) (((XfemPrescribedDegeneration) dg).clone()));
       } catch (CloneNotSupportedException e) {
         e.printStackTrace();
       }

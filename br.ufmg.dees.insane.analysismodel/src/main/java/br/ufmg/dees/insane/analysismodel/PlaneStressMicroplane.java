@@ -34,7 +34,6 @@ import java.io.Serializable;
 
 /**
  * A class representing PlaneStressMicroplane.
- * 
  * @author Jamile Fuina
  * @since 04/09/2008
  */
@@ -364,13 +363,12 @@ public class PlaneStressMicroplane extends Plane implements Serializable {
   @Override
   public double getJ2(IVector s) {
     IVector dev = this.getDeviatoricDualInternalVariable(s);
-    double j2 = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1)
-        + dev.getElement(3) * dev.getElement(3)) / 2.0 + dev.getElement(2) * dev.getElement(2);
+    double j2 = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1) + dev.getElement(3) * dev.getElement(3)) / 2.0 + dev.getElement(2) * dev.getElement(2);
     return j2;
   }
 
   @Override
-  public IVector getdJ2dSIG(IVector s) {
+  public IVector getdJ2dSig(IVector s) {
     IVector derivate = new IVector(4);
     derivate.setElement(0, (2.0 * s.getElement(0) - s.getElement(1) - s.getElement(3)) / 3.0);
     derivate.setElement(1, (2.0 * s.getElement(1) - s.getElement(0) - s.getElement(3)) / 3.0);

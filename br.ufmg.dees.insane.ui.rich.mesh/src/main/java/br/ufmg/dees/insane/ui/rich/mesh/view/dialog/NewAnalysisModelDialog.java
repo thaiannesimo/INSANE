@@ -66,12 +66,12 @@ public class NewAnalysisModelDialog extends JDialog implements ActionListener {
   private static final long serialVersionUID = 1L;
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
-  private JButton btnOk, btnCancel;
+  private JButton btnOk;
+  private JButton btnCancel;
   private Container container;
-  private /* InternalInterfaceUnidimensionalMesh */InternalInterface intFrame;
+  private InternalInterface intFrame;
   private InsaneInterface frame;
   private String gAnModelChoosed;
-  private String gCombChoosed;
   private ResourceBundle bundle;
   private final int w;
   private JList<String> anModelList;
@@ -134,7 +134,6 @@ public class NewAnalysisModelDialog extends JDialog implements ActionListener {
    */
   private JPanel getCombinablePanel() {
     Dimension dimCombPanel = new Dimension(w / 2, 190);
-    Dimension dimScrollPanel = new Dimension(w / 2 - 20, 170);
 
     JPanel combPanel = new JPanel();
     combPanel.setLayout(new BoxLayout(combPanel, BoxLayout.Y_AXIS));
@@ -155,7 +154,6 @@ public class NewAnalysisModelDialog extends JDialog implements ActionListener {
       @SuppressWarnings("deprecation")
       public void valueChanged(ListSelectionEvent e) {
         if (combList.getSelectedValues().length != 0) {
-          gCombChoosed = combList.getSelectedValue();
           combinable = Combinable.getInstance((String) combList.getSelectedValue());
           anModelList.setListData(combinable.getAnalysisModelTypes());
           anModelList.setSelectedIndex(0);
@@ -167,6 +165,7 @@ public class NewAnalysisModelDialog extends JDialog implements ActionListener {
     JScrollPane scrollPanel = new JScrollPane(combList);
     scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
     scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+    Dimension dimScrollPanel = new Dimension(w / 2 - 20, 170);
     this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
     combPanel.add(scrollPanel);
@@ -181,7 +180,6 @@ public class NewAnalysisModelDialog extends JDialog implements ActionListener {
    */
   private JPanel getAnalysisTypePanel() {
     Dimension dimAnalysisPanel = new Dimension(w / 2, 190);
-    Dimension dimScrollPanel = new Dimension(w / 2 - 20, 170);
 
     JPanel anTypePanel = new JPanel();
     anTypePanel.setLayout(new BoxLayout(anTypePanel, BoxLayout.Y_AXIS));
@@ -210,6 +208,7 @@ public class NewAnalysisModelDialog extends JDialog implements ActionListener {
     JScrollPane scrollPanel = new JScrollPane(anModelList);
     scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
     scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+    Dimension dimScrollPanel = new Dimension(w / 2 - 20, 170);
     this.setDimensionComponent(scrollPanel, dimScrollPanel);
 
     anTypePanel.add(scrollPanel);
@@ -218,15 +217,16 @@ public class NewAnalysisModelDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns panelButtons.
    * @return panelButtons
    */
   private JPanel getPanelButtons() {
-    Dimension dimButtons = new Dimension(100, 25);
 
     JPanel panelButtons = new JPanel();
     this.setDimensionComponent(panelButtons, new Dimension(w, 35));
     panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
 
+    Dimension dimButtons = new Dimension(100, 25);
     btnOk = new JButton(bundle.getString("btnOk"));
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.setFont(new Font("Arial", Font.PLAIN, 11));

@@ -193,7 +193,7 @@ public class DrawCircleDialog extends JDialog {
 
       public void actionPerformed(ActionEvent event) {
 
-        ((CrossSectionController) ((IView) intFrame.getView()).getController()).clearCS();
+        ((CrossSectionController) ((IView) intFrame.getView()).getController()).clearCs();
 
         // center
         IPoint3d p = new IPoint3d(Double.parseDouble(fieldForX.getText()), Double.parseDouble(fieldForY.getText()),
@@ -245,6 +245,7 @@ public class DrawCircleDialog extends JDialog {
   }
 
   /**
+   * Returns the state.
    * @return the state
    */
   public CrossSectionViewState getState() {
@@ -252,6 +253,7 @@ public class DrawCircleDialog extends JDialog {
   }
 
   /**
+   * Sets the state.
    * @param state the state to set
    */
   public void setState(CrossSectionViewState state) {

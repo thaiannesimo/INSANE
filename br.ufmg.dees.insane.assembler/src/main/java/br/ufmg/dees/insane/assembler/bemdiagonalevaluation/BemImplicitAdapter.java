@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * The BemImplicitAdapter abstract class.
- * 
  * @since January 2014
  */
 public abstract class BemImplicitAdapter {

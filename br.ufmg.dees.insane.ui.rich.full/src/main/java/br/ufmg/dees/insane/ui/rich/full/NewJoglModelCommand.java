@@ -47,8 +47,8 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 /**
- * @author Samuel Silva Penna
- * 
+ * NewJoglModelCommand class.
+ * @author Samuel Silva Penna * 
  */
 public class NewJoglModelCommand implements Command {
 
@@ -56,6 +56,7 @@ public class NewJoglModelCommand implements Command {
   private JFileChooser fileChooser;
 
   /**
+   * Constructor.
    * @param parent The InternalInterface
    */
   public NewJoglModelCommand(InsaneInterface parent) {
@@ -152,6 +153,7 @@ public class NewJoglModelCommand implements Command {
   }
 
   /**
+   * Sets frame.
    * @param frame the frame to set
    */
   public void setFrame(InsaneInterface frame) {

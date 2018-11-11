@@ -54,8 +54,7 @@ import java.util.List;
 /**
  * A interface defining a model controller.
  * 
- * @author Penna, Samuel & Pitangueira, Roque & Cordeiro, Debora & Vilela,
- *         Carlos
+ * @author Penna, Samuel & Pitangueira, Roque & Cordeiro, Debora & Vilela, Carlos
  * @since april 2005
  * @version fev 2009
  */
@@ -103,23 +102,19 @@ public abstract class Controller {
   public abstract void removeAll();
 
   /**
-   * Removes all the selected draw in the list and the referent part of the
-   * model.
-   * 
+   * Removes all the selected draw in the list and the referent part of the model.
    * @return The list of selected draws
    */
   public abstract List<ArrayList<Object>> removeSelection();
 
   /**
    * Returns true if there is any selected draw in the list.
-   * 
    * @return true if there is any selected draw in the list
    */
   public abstract boolean isSelected();
 
   /**
    * Returns the draw that contains the given point.
-   * 
    * @param po The given point
    * @return The draw that contains the given point
    */
@@ -127,7 +122,6 @@ public abstract class Controller {
 
   /**
    * Selects a draw that contains the given point.
-   * 
    * @param p The given point
    */
   public void select(IPoint3d p) {
@@ -159,7 +153,6 @@ public abstract class Controller {
 
   /**
    * Returns true if some draw of the list contains the given point.
-   * 
    * @param p3d The given point
    * @return true if some draw of the list contains the given point
    */
@@ -187,7 +180,6 @@ public abstract class Controller {
 
   /**
    * Draw the composed model - The draws list.
-   * 
    * @param dr The JOGL Graphics.
    */
   public synchronized void display(GLAutoDrawable dr) {
@@ -200,6 +192,9 @@ public abstract class Controller {
     }
   }
 
+  /**
+   * fit method.
+   */
   public void fit() {
     if (first) {
       first = false;
@@ -228,6 +223,10 @@ public abstract class Controller {
 
   }
 
+  /**
+   * findMinMax method.
+   * @return MinMax
+   */
   public synchronized Rectangle2D.Double findMinMax() {
     IMatrix pt = new IMatrix(1, 4);
 
@@ -266,7 +265,6 @@ public abstract class Controller {
 
   /**
    * Returns the location of a draw that contains the given point.
-   * 
    * @param p The given point
    * @return The location of a draw that contains the given point.
    */
@@ -274,14 +272,12 @@ public abstract class Controller {
 
   /**
    * Returns the location of the barycenter of the model.
-   * 
    * @return The location of the barycenter of the model.
    */
   public abstract Vertex computeBarycenter();
 
   /**
    * Gets the location of the barycenter of the model.
-   * 
    * @return The location of the barycenter of the model.
    */
   public Vertex getBarycenter() {
@@ -290,7 +286,6 @@ public abstract class Controller {
 
   /**
    * Sets the location of the barycenter of the model.
-   * 
    * @param barycenter The location of the barycenter of the model.
    */
   public void setBarycenter(Vertex barycenter) {
@@ -306,7 +301,6 @@ public abstract class Controller {
 
   /**
    * adds a composer into the controller.
-   * 
    * @param c The composer to be added
    */
   public void addComposer(Composable c) {
@@ -315,7 +309,6 @@ public abstract class Controller {
 
   /**
    * Removes a composer from the controller.
-   * 
    * @param label The composer label
    */
   public void removeComposer(String label) {
@@ -331,7 +324,6 @@ public abstract class Controller {
 
   /**
    * Gets the view of the controller.
-   * 
    * @return The view of the controller
    */
   public IView getView() {
@@ -340,7 +332,6 @@ public abstract class Controller {
 
   /**
    * Sets the view of the controller.
-   * 
    * @param view The view of to be set
    */
   public void setView(IView view) {
@@ -349,7 +340,6 @@ public abstract class Controller {
 
   /**
    * Gets a composer.
-   * 
    * @param label The composer label
    * @return The composer with the given label
    */
@@ -367,7 +357,6 @@ public abstract class Controller {
 
   /**
    * Gets all the composers of the controller.
-   * 
    * @return A list with all the composers of the controller
    */
   public ArrayList<Composable> getComposers() {
@@ -376,7 +365,6 @@ public abstract class Controller {
 
   /**
    * Sets all the composers of the controller.
-   * 
    * @param composers A list with all the composers to be set
    */
   public void setComposers(ArrayList<Composable> composers) {
@@ -384,6 +372,7 @@ public abstract class Controller {
   }
 
   /**
+   * Returns the selections.
    * @return the selections
    */
   public ArrayList<Object> getSelections() {
@@ -391,6 +380,7 @@ public abstract class Controller {
   }
 
   /**
+   * Sets the selections.
    * @param selections the selections to set
    */
   public void setSelections(ArrayList<Object> selections) {
@@ -398,6 +388,7 @@ public abstract class Controller {
   }
 
   /**
+   * Returns the dataStructure.
    * @return the dataStructure
    */
   public HalfEdgeDataStructure getModel() {
@@ -405,6 +396,7 @@ public abstract class Controller {
   }
 
   /**
+   * Sets the dataStructure.
    * @param dataStructure the dataStructure to set
    */
   public void setModel(HalfEdgeDataStructure dataStructure) {
@@ -420,6 +412,7 @@ public abstract class Controller {
   }
 
   /**
+   * Returns the list of selected vertices.
    * @return the list of selected vertices
    */
   public ArrayList<Vertex> getSelectedVerticesList() {
@@ -427,6 +420,7 @@ public abstract class Controller {
   }
 
   /**
+   * Sets the list of selected vertices.
    * @param selectedVerticesList the list of selected vertices to set
    */
   public void setSelectedVerticesList(ArrayList<Vertex> selectedVerticesList) {
@@ -434,6 +428,7 @@ public abstract class Controller {
   }
 
   /**
+   * Returns the list of selected edges.
    * @return the list of selected edges
    */
   public ArrayList<Edge> getSelectedEdgesList() {
@@ -441,6 +436,7 @@ public abstract class Controller {
   }
 
   /**
+   * Sets the list of selected edges.
    * @param selectedEdgesList the list of selected edges to set
    */
   public void setSelectedEdgesList(ArrayList<Edge> selectedEdgesList) {
@@ -448,6 +444,7 @@ public abstract class Controller {
   }
 
   /**
+   * Returns the list of selected faces.
    * @return the list of selected faces
    */
   public ArrayList<Face> getSelectedFacesList() {
@@ -455,6 +452,7 @@ public abstract class Controller {
   }
 
   /**
+   * Sets the list of selected faces.
    * @param selectedFacesList the list of selected faces to set
    */
   public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {
@@ -463,7 +461,6 @@ public abstract class Controller {
 
   /**
    * This method gets all the points.
-   * 
    * @return pointsList the list
    */
   public ArrayList<IPoint3d> getAllPointsList() {
@@ -545,122 +542,96 @@ public abstract class Controller {
 
   /**
    * Calculates the maxX.
-   * 
    * @param pointList the points list.
    * @return maxX the maximum x.
    */
   public double calculeMaxX(ArrayList<IPoint3d> pointList) {
     double maxX = pointList.get(0).getX();
     for (int i = 0; i < pointList.size(); i++) {
-
       if (pointList.get(i).getX() >= maxX) {
-
         maxX = pointList.get(i).getX();
-
-      } // end of if
-    } // end of for
+      }
+    }
     return maxX;
-  } // end of cauculeMaxX
+  }
 
   /**
    * Calculates the maxY.
-   * 
    * @param pointList the points list.
    * @return maxY the maximum y.
    */
   public double calculeMaxY(ArrayList<IPoint3d> pointList) {
     double maxY = pointList.get(0).getY();
     for (int i = 0; i < pointList.size(); i++) {
-
       if (pointList.get(i).getY() >= maxY) {
-
         maxY = pointList.get(i).getY();
-
-      } // end of if
-    } // end of for
+      }
+    }
     return maxY;
-  } // end of cauculeMaxY
+  }
 
   /**
    * Calculates the maxZ.
-   * 
    * @param pointList the points list.
    * @return maxZ the maximum z.
    */
   public double calculeMaxZ(ArrayList<IPoint3d> pointList) {
     double maxZ = pointList.get(0).getZ();
     for (int i = 0; i < pointList.size(); i++) {
-
       if (pointList.get(i).getZ() >= maxZ) {
-
         maxZ = pointList.get(i).getZ();
-
-      } // end of if
-    } // end of for
+      }
+    }
     return maxZ;
-  } // end of cauculeMaxZ
+  }
 
   /**
-   * Calculates the minX.
-   * 
+   * Calculates the minX. 
    * @param pointList the points list.
    * @return minX the minimum x.
    */
   public double calculeMinX(ArrayList<IPoint3d> pointList) {
     double minX = pointList.get(0).getX();
     for (int i = 0; i < pointList.size(); i++) {
-
       if (pointList.get(i).getX() <= minX) {
-
         minX = pointList.get(i).getX();
-
-      } // end of if
-    } // end of for
-
+      }
+    }
     return minX;
-  } // end of cauculeMinX
+  }
 
   /**
    * Calculates the minY.
-   * 
    * @param pointList the points list.
    * @return minY the minimum y.
    */
   public double calculeMinY(ArrayList<IPoint3d> pointList) {
     double minY = pointList.get(0).getY();
     for (int i = 0; i < pointList.size(); i++) {
-
       if (pointList.get(i).getY() <= minY) {
-
         minY = pointList.get(i).getY();
-
-      } // end of if
-    } // end of for
-
+      }
+    }
     return minY;
-  } // end of cauculeMinY
+  }
 
   /**
    * Calculates the minZ.
-   * 
    * @param pointList the points list.
    * @return minZ the minimum z.
    */
   public double calculeMinZ(ArrayList<IPoint3d> pointList) {
     double minZ = pointList.get(0).getZ();
     for (int i = 0; i < pointList.size(); i++) {
-
       if (pointList.get(i).getZ() <= minZ) {
-
         minZ = pointList.get(i).getZ();
-
-      } // end of if
-    } // end of for
-
+      }
+    }
     return minZ;
-  } // end of cauculeMinZ
+  }
 
   /**
+   * Returns the data structure vertices list.
    * @return the data structure vertices list.
    */
   public LinkedList<Vertex> getVertices() {
@@ -669,7 +640,6 @@ public abstract class Controller {
 
   /**
    * Set the data structure vertices list.
-   * 
    * @param vertices vertices list.
    */
   public void setVertices(LinkedList<Vertex> vertices) {
@@ -677,8 +647,7 @@ public abstract class Controller {
   }
 
   /**
-   * Return the boolean.
-   * 
+   * Returns the boolean.
    * @return the first the boolean.
    */
   public boolean isFirst() {
@@ -686,8 +655,7 @@ public abstract class Controller {
   }
 
   /**
-   * Set the boolean to first.
-   * 
+   * Sets the boolean to first.
    * @param first the first to set
    */
   public void setFirst(boolean first) {

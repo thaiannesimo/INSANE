@@ -69,7 +69,7 @@ public class HpCloudHexahedralCell extends HexahedralCell {
   public void setDOFLabels() {
     // TreeSet<MfreeNode> incidence = getSupportDomain();
     ArrayList<MfreeNode> incidence = getSupportDomain();
-    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(incidence.size());
+    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(incidence.size());
     // ListIterator<ElementNode> nodes = incidence.listIterator();
     Iterator<MfreeNode> nodes = incidence.iterator();
     int i = 0;
@@ -219,7 +219,7 @@ public class HpCloudHexahedralCell extends HexahedralCell {
       // int nDOF = dofLabels.getSize();
       int nDOF = pv.getSize();
       for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
+        if (nDOF == getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
               .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
           // elmNodeStateVariables[k + j] =

@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.XFEMPrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
 import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.CrackTip;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
@@ -125,8 +125,8 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
     ListIterator<Degeneration> degenerationsIterator = degenerations.listIterator();
     while (degenerationsIterator.hasNext()) {
       Degeneration degeneration = degenerationsIterator.next();
-      if (degeneration instanceof XFEMPrescribedDegeneration) {
-        ((XFEMPrescribedDegeneration) degeneration).setPickedForCrackDirectionComputation(true);
+      if (degeneration instanceof XfemPrescribedDegeneration) {
+        ((XfemPrescribedDegeneration) degeneration).setPickedForCrackDirectionComputation(true);
       }
     }
 
@@ -140,7 +140,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
         IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
-        if (((XFEMPrescribedDegeneration) dg).isPickedForCrackDirectionComputation()) {
+        if (((XfemPrescribedDegeneration) dg).isPickedForCrackDirectionComputation()) {
           double w = this.getWeightedFunction(p, cTP);
           sumW = sumW + (w * area);
         }
@@ -156,7 +156,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
         IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
-        if (((XFEMPrescribedDegeneration) dg).isPickedForCrackDirectionComputation()) {
+        if (((XfemPrescribedDegeneration) dg).isPickedForCrackDirectionComputation()) {
           double w = this.getWeightedFunction(p, cTP);
           w = w / sumW;
           IVector stress = el.getDegenerationDualInternalVariables(dg);
@@ -558,8 +558,8 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
     ListIterator<Degeneration> degenerationsIterator = degenerations.listIterator();
     while (degenerationsIterator.hasNext()) {
       Degeneration degeneration = degenerationsIterator.next();
-      if (degeneration instanceof XFEMPrescribedDegeneration) {
-        ((XFEMPrescribedDegeneration) degeneration).setPickedForCrackDirectionComputation(true);
+      if (degeneration instanceof XfemPrescribedDegeneration) {
+        ((XfemPrescribedDegeneration) degeneration).setPickedForCrackDirectionComputation(true);
       }
     }
 
@@ -573,7 +573,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
         IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
-        if (((XFEMPrescribedDegeneration) dg).isPickedForCrackDirectionComputation()) {
+        if (((XfemPrescribedDegeneration) dg).isPickedForCrackDirectionComputation()) {
           double w = this.getWeightedFunction(p, cTP);
           sumW = sumW + (w * area);
         }
@@ -589,7 +589,7 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw {
       while (dgs.hasNext()) {
         Degeneration dg = (Degeneration) dgs.next();
         IVector p = el.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
-        if (((XFEMPrescribedDegeneration) dg).isPickedForCrackDirectionComputation()) {
+        if (((XfemPrescribedDegeneration) dg).isPickedForCrackDirectionComputation()) {
           double w = this.getWeightedFunction(p, cTP);
           w = w / sumW;
           IVector stress = el.getDegenerationDualInternalVariables(dg);

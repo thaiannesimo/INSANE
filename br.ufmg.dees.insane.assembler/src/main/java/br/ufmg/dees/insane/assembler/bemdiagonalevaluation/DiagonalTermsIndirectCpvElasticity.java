@@ -36,17 +36,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * A auxiliary class to assemble the diagonal terms of the first BIE using the
- * indirect formulation.
- * 
+ * A auxiliary class to assemble the diagonal terms of the first BIE using the indirect formulation.
  * @author Filipe Emanuel.
  * @since July 2012.
  */
 public class DiagonalTermsIndirectCpvElasticity extends DiagonalTermsIndirectCpv {
 
   @Override
-  public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement,
-      HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+  public String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
     boolean singular = bemElement.containNodeAsIncidence(ccp);
 
@@ -55,13 +52,11 @@ public class DiagonalTermsIndirectCpvElasticity extends DiagonalTermsIndirectCpv
       BemProblemDriver pd = (BemProblemDriver) bemElement.getProblemDriver();
 
       HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-      integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL,
-          new int[] { pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL });
+      integrations.put(BemElement.FIRST_BIE + BemElement.SECOND_KERNEL, new int[] { pd.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL });
 
       BemRegularIntegrator.integrate(coefficients, integrations, bemElement, ccp, 12, pd.getFundamentalSolution());
 
-      cancelStronglySingularContribution(bemElement, ccp, coefficients,
-          BemElement.FIRST_BIE + BemElement.SECOND_KERNEL);
+      cancelStronglySingularContribution(bemElement, ccp, coefficients, BemElement.FIRST_BIE + BemElement.SECOND_KERNEL);
 
     }
 

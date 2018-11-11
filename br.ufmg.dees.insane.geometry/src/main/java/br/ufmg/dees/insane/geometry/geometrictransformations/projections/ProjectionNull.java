@@ -38,9 +38,6 @@ import java.io.Serializable;
  */
 public class ProjectionNull extends Projection implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   @Override

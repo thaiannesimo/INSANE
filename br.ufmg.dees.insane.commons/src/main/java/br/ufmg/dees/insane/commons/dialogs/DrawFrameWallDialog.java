@@ -302,8 +302,8 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
         if ((v1Coords.getX() != v2Coords.getX()) & (v1Coords.getY() != v2Coords.getY()) & (subHorizontal > 0)
             & (subVertical > 0)) {
           if (dataStructure.getVerticesList().size() == 0) {
-            InitHeds opMVFS = new InitHeds(dataStructure);
-            opMVFS.addVertex(v1Coords);
+            InitHeds opMvFs = new InitHeds(dataStructure);
+            opMvFs.addVertex(v1Coords);
           } else {
             if (dataStructure.getFacesList().size() != 0) {
               if ((dataStructure.getFacesList().getFirst().getId()) == null) {
@@ -312,8 +312,8 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
             }
           }
           if (dataStructure.verifyVertex(v1Coords)) {
-            ConstructVertex opMV = new ConstructVertex(dataStructure);
-            opMV.addVertex(v1Coords);
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
+            opMv.addVertex(v1Coords);
             v1 = dataStructure.getVerticesList().getLast();
           } else {
             v1 = dataStructure.getVertex(v1Coords);
@@ -326,8 +326,8 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
           }
 
           if (dataStructure.verifyVertex(v2Coords)) {
-            ConstructVertex opMV = new ConstructVertex(dataStructure);
-            opMV.addVertex(v2Coords);
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
+            opMv.addVertex(v2Coords);
             v2 = dataStructure.getVerticesList().getLast();
           } else {
             v2 = dataStructure.getVertex(v2Coords);
@@ -360,7 +360,7 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
     getContentPane().add(warning);
     warning.setBounds(5, 170, 300, 25);
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -372,7 +372,6 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
   /**
@@ -391,29 +390,31 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
 
           // Creates the vertices of the rectangles of the wall.
           LinkedList<Vertex> vList = new LinkedList<Vertex>();
-          ConstructVertex opMV = new ConstructVertex(dataStructure);
-          ConstructEdge opME = new ConstructEdge(dataStructure);
-          IPoint3d p1, p2, p3, p4;
-          Vertex a1, a2, a3, a4;
+          ConstructVertex opMv = new ConstructVertex(dataStructure);
+          ConstructEdge opMe = new ConstructEdge(dataStructure);
+          Vertex a1;
+          Vertex a2;
+          Vertex a3;
+          Vertex a4;
 
-          p1 = new IPoint3d(x1 + (dx) * (j - 1), y1 + (dy) * (i - 1), coordZ);
-          p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, coordZ);
-          p3 = new IPoint3d(p2.getX(), p1.getY(), coordZ);
-          p4 = new IPoint3d(p1.getX(), p2.getY(), coordZ);
+          IPoint3d p1 = new IPoint3d(x1 + (dx) * (j - 1), y1 + (dy) * (i - 1), coordZ);
+          IPoint3d p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, coordZ);
+          IPoint3d p3 = new IPoint3d(p2.getX(), p1.getY(), coordZ);
+          IPoint3d p4 = new IPoint3d(p1.getX(), p2.getY(), coordZ);
 
           if ((j == 1) & (i == 1)) {
             a1 = dataStructure.getVertex(p1);
             vList.add(a1);
 
-            opMV.addVertex(p3);
+            opMv.addVertex(p3);
             a3 = dataStructure.getVerticesList().getLast();
             vList.add(a3);
 
-            opMV.addVertex(p2);
+            opMv.addVertex(p2);
             a2 = dataStructure.getVerticesList().getLast();
             vList.add(a2);
 
-            opMV.addVertex(p4);
+            opMv.addVertex(p4);
             a4 = dataStructure.getVerticesList().getLast();
             vList.add(a4);
           }
@@ -422,11 +423,11 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
             a1 = dataStructure.getVertex(p1);
             vList.add(a1);
 
-            opMV.addVertex(p3);
+            opMv.addVertex(p3);
             a3 = dataStructure.getVerticesList().getLast();
             vList.add(a3);
 
-            opMV.addVertex(p2);
+            opMv.addVertex(p2);
             a2 = dataStructure.getVerticesList().getLast();
             vList.add(a2);
 
@@ -441,11 +442,11 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
             a3 = dataStructure.getVertex(p3);
             vList.add(a3);
 
-            opMV.addVertex(p2);
+            opMv.addVertex(p2);
             a2 = dataStructure.getVerticesList().getLast();
             vList.add(a2);
 
-            opMV.addVertex(p4);
+            opMv.addVertex(p4);
             a4 = dataStructure.getVerticesList().getLast();
             vList.add(a4);
           }
@@ -461,7 +462,7 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
               a2 = dataStructure.getVertex(p2);
               vList.add(a2);
             } else {
-              opMV.addVertex(p2);
+              opMv.addVertex(p2);
               a2 = dataStructure.getVerticesList().getLast();
               vList.add(a2);
             }
@@ -472,35 +473,35 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
 
           // Create the edges of the rectangles
           if ((j == 1) & (i == 1)) {
-            opME.addEdge(vList.get(0), vList.get(1));
+            opMe.addEdge(vList.get(0), vList.get(1));
 
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(1), vList.get(2));
 
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
 
-            opME.addEdge(vList.get(3), vList.get(0));
+            opMe.addEdge(vList.get(3), vList.get(0));
           }
 
           if ((j > 1) & (i == 1)) {
-            opME.addEdge(vList.get(0), vList.get(1));
+            opMe.addEdge(vList.get(0), vList.get(1));
 
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(1), vList.get(2));
 
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
           }
 
           if ((j == 1) & (i > 1)) {
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(1), vList.get(2));
 
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
 
-            opME.addEdge(vList.get(3), vList.get(0));
+            opMe.addEdge(vList.get(3), vList.get(0));
           }
 
           if ((j > 1) & (i > 1)) {
-            opME.addEdge(vList.get(1), vList.get(2));
+            opMe.addEdge(vList.get(1), vList.get(2));
 
-            opME.addEdge(vList.get(2), vList.get(3));
+            opMe.addEdge(vList.get(2), vList.get(3));
           }
 
         }
@@ -548,4 +549,4 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener {
 
   }
 
-} // end of this class
+}

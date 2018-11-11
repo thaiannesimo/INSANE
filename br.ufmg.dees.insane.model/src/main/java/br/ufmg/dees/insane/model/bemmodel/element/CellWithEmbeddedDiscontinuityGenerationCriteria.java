@@ -50,7 +50,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 
   private static double newElementScaleFactor = 1.0;
 
-  private static boolean stopGrowingElementSize = true;
+  private static boolean stopGrowingElementSize = false;
 
   /** Returns a List of new internal elements.
    * @param model A BemModel.
@@ -113,9 +113,9 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
       
       // ---------- Cells generation interruption: needs improvement ----------
 
-      //      if (node.getPoint().getY() > 6.75) {
-      //        return false;
-      //      }
+      if (node.getPoint().getY() > 290.0) {
+        return false;
+      }
       
       // ----------------------------------------------------------------------
 

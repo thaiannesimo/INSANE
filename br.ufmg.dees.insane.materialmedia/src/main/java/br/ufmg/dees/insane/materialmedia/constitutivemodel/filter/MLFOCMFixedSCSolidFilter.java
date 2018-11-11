@@ -328,7 +328,7 @@ public class MLFOCMFixedSCSolidFilter extends MLFConstitutiveModelFilter impleme
     Tensor strains = new Tensor(2);
     strains = (Tensor) cv.get(MLFOCMFixedSCSolidFilter.STRAIN_EIGENVALUES);
 
-    Tensor m = new Tensor(mm.mijklDOTkl(strains));
+    Tensor m = new Tensor(mm.mijkldotkl(strains));
 
     return m;
   }

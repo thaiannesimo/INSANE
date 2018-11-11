@@ -44,7 +44,6 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 
 /**
  * A class representing a BemNode Degeneration for Continuum Strong Discontinuity Approach.
- * 
  * @author Rodrigo Peixoto
  * @since April 2015
  */
@@ -74,8 +73,6 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   private boolean limitNormal = false;
 
-  // --------------------------------------------------------------------
-
   /**
    * Set the discontActive status.
    * @param active A boolean.
@@ -92,133 +89,162 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     return discontActive;
   }
 
-  /** Set the displacement jump vector.
-   *  @param ujump An IVector. */
+  /**
+   * Set the displacement jump vector.
+   * @param ujump An IVector.
+   */
   public void setDisplacementJumpVector(IVector ujump) {
     displJump.setSize(ujump.getSize());
     displJump.set(ujump);
   }
 
-  /** Get the displacement jump vector.
-   *  @return displJump An IVector. */
+  /**
+   * Get the displacement jump vector.
+   * @return displJump An IVector.
+   */
   public IVector getDisplacementJumpVector() {
     return displJump;
   }
 
-  /** Set the geometric gradient vector.
-   *  @param dphi An IVector. */
+  /**
+   * Set the geometric gradient vector.
+   * @param dphi An IVector.
+   */
   public void setGeometricGradientVector(IVector dphi) {
     geometricGradient.setSize(dphi.getSize());
     geometricGradient.set(dphi);
   }
 
-  /** Get the geometric gradient vector.
-   *  @return geometricGradient An IVector. */
+  /**
+   * Get the geometric gradient vector.
+   * @return geometricGradient An IVector.
+   */
   public IVector getGeometricGradientVector() {
     return geometricGradient;
   }
 
-  /** Set the discontinuity bandwidth where the dissipative effects are distributed.
-   *  @param k A double. */
+  /**
+   * Set the discontinuity bandwidth where the dissipative effects are distributed.
+   * @param k A double.
+   */
   public void setDiscontinuityBandwidth(double k) {
     discontBandwidth = k;
   }
 
-  /** Get the discontinuity bandwidth where the dissipative effects are distributed.
-   *  @return discontBandwidth A double. */
+  /**
+   * Get the discontinuity bandwidth where the dissipative effects are distributed.
+   * @return discontBandwidth A double.
+   */
   public double getDiscontinuityBandwidth() {
     return discontBandwidth;
   }
 
-  /** Set the previous normal vector to the discontinuity surface.
-   *  @param normal An IVector. */
+  /**
+   * Set the previous normal vector to the discontinuity surface.
+   * @param normal An IVector.
+   */
   public void setPrevDiscontinuityNormalVector(IVector normal) {
     prevDiscontNormal.setSize(normal.getSize());
     prevDiscontNormal.set(normal);
   }
 
-  /** Get the previous normal vector to the discontinuity surface.
-   *  @return prevDiscontNormal An IVector. */
+  /**
+   * Get the previous normal vector to the discontinuity surface.
+   * @return prevDiscontNormal An IVector.
+   */
   public IVector getPrevDiscontinuityNormalVector() {
     return prevDiscontNormal;
   }
 
-  /** Set the normal vector to the discontinuity surface.
-   *  @param normal An IVector. */
+  /**
+   * Set the normal vector to the discontinuity surface.
+   * @param normal An IVector.
+   */
   public void setDiscontinuityNormalVector(IVector normal) {
     discontNormal.setSize(normal.getSize());
     discontNormal.set(normal);
   }
 
-  /** Get the normal vector to the discontinuity surface.
-   *  @return discontNormal An IVector. */
+  /**
+   * Get the normal vector to the discontinuity surface.
+   * @return discontNormal An IVector.
+   */
   public IVector getDiscontinuityNormalVector() {
     return discontNormal;
   }
 
-  /** Set the tolerance for displacement jump evaluation.
-   *  @param tol A double. */
+  /**
+   * Set the tolerance for displacement jump evaluation.
+   * @param tol A double.
+   */
   public void setTolerance(double tol) {
     tolerance = tol;
   }
 
-  /** Get the tolerance for displacement jump evaluation.
-   *  @return tolerance A double. */
+  /**
+   * Get the tolerance for displacement jump evaluation.
+   * @return tolerance A double.
+   */
   public double getTolerance() {
     return tolerance;
   }
 
-  /** Set the maximum number of iterations for displacement jump evaluation.
-   *  @param iter An integer. */
+  /**
+   * Set the maximum number of iterations for displacement jump evaluation.
+   * @param iter An integer.
+   */
   public void setMaximumNumberOfIterations(int iter) {
     maxIter = iter;
   }
 
-  /** Get the maximum number of iterations for displacement jump evaluation.
-   *  @return maxIter An integer. */
+  /**
+   * Get the maximum number of iterations for displacement jump evaluation.
+   * @return maxIter An integer.
+   */
   public int getMaximumNumberOfIterations() {
     return maxIter;
   }
 
-  /** Set the convergence status for displacement jump evaluation.
-   *  @param convergence A boolean. */
+  /**
+   * Set the convergence status for displacement jump evaluation.
+   * @param convergence A boolean.
+   */
   public void setConvergence(boolean convergence) {
     conv = convergence;
   }
 
-  /** Get the convergence status for displacement jump evaluation.
-   *  @return conv A boolean. */
+  /**
+   * Get the convergence status for displacement jump evaluation.
+   * @return conv A boolean.
+   */
   public boolean getConvergence() {
     return conv;
   }
 
-  /** Set the limit normal boolean.
-   *  @param ln A boolean. */
+  /**
+   * Set the limit normal boolean.
+   * @param ln A boolean.
+   */
   public void setLimitNormal(boolean ln) {
     limitNormal = ln;
   }
 
-  /** Get the limit normal boolean.
-   *  @return limitNormal A boolean. */
+  /**
+   * Get the limit normal boolean.
+   * @return limitNormal A boolean.
+   */
   public boolean getLimitNormal() {
     return limitNormal;
   }
 
-  // --------------------------------------------------------------------
-
   // (* Initialization methods. *)
 
-  /** 
-   * Initialization defining the parameters:
-   * 
-   * <p>uJump: displacement jump components,
-   * 
-   * <p>dPhi: Grad Phi components,
-   * 
-   * <p>k: localization bandwidth,
-   * 
-   * <p>normal: normal vector to the discontinuity direction.
-   * 
+  /**
+   * Initialization defining the parameters:<br>
+   * uJump: displacement jump components,<br>
+   * dPhi: Grad Phi components,<br>
+   * k: localization bandwidth,<br>
+   * normal: normal vector to the discontinuity direction.
    * @param uJump An IVector.
    * @param dPhi An IVector.
    * @param k a double.
@@ -234,47 +260,35 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     super.init();
   }
 
-  /** 
-   * Initialization defining the parameters:
-   * 
-   * <p>dPhi: Grad Phi components,
-   * 
-   * <p>k: localization bandwidth,
-   * 
+  /**
+   * Initialization defining the parameters:<br>
+   * dPhi: Grad Phi components,<br>
+   * k: localization bandwidth
    * @param dPhi An IVector.
    * @param k a double.
    */
   public void init(IVector dPhi, double k) {
     this.setGeometricGradientVector(dPhi);
     this.setDiscontinuityBandwidth(k);
-    this.setDisplacementJumpVector(new IVector(
-        this.getRepresentation().getAnalysisModel().getDominion()));
-    this.setDiscontinuityNormalVector(new IVector(
-        this.getRepresentation().getAnalysisModel().getDominion()));
+    this.setDisplacementJumpVector(new IVector(this.getRepresentation().getAnalysisModel().getDominion()));
+    this.setDiscontinuityNormalVector(new IVector(this.getRepresentation().getAnalysisModel().getDominion()));
     ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setL(k);
     super.init();
   }
 
-  /** 
-   * Initialization defining the parameter:
-   * 
-   * <p>k: localization bandwidth,
-   * 
+  /**
+   * Initialization defining the parameter:<br>
+   * k: localization bandwidths
    * @param k a double.
    */
   public void init(double k) {
-    this.setGeometricGradientVector(new IVector(
-        this.getRepresentation().getAnalysisModel().getDominion()));
+    this.setGeometricGradientVector(new IVector(this.getRepresentation().getAnalysisModel().getDominion()));
     this.setDiscontinuityBandwidth(k);
-    this.setDisplacementJumpVector(new IVector(
-        this.getRepresentation().getAnalysisModel().getDominion()));
-    this.setDiscontinuityNormalVector(new IVector(
-        this.getRepresentation().getAnalysisModel().getDominion()));
+    this.setDisplacementJumpVector(new IVector(this.getRepresentation().getAnalysisModel().getDominion()));
+    this.setDiscontinuityNormalVector(new IVector(this.getRepresentation().getAnalysisModel().getDominion()));
     ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setL(k);
     super.init();
   }
-
-  // --------------------------------------------------------------------
 
   // (* Methods to evaluate the displacement jump. *)
 
@@ -326,12 +340,10 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
 
-    IMatrix mdPhi = ((BemAnalysisModel) am)
-        .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
-    
-    IMatrix matrixNc = ((BemAnalysisModel) am)
-        .getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
-    
+    IMatrix mdPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
+
+    IMatrix matrixNc = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
+
     IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
     mbNcT.transpose();
 
@@ -341,10 +353,8 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     interfaceStrain.add(vdPhiJumpU.scale2(-1.0));
     interfaceStrain.add((matrixNc.mul(displJump)).scale2(1.0 / discontBandwidth));
 
-    IVector interfaceStress = repr.getCm().mountDualInternalVariableVector(interfaceStrain, am,
-        this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
-    interfaceStress = am.modifyDualInternalVariablesVector(interfaceStress,
-        this.getGeometricProperties());
+    IVector interfaceStress = repr.getCm().mountDualInternalVariableVector(interfaceStrain, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
+    interfaceStress = am.modifyDualInternalVariablesVector(interfaceStress, this.getGeometricProperties());
 
     IVector resid = new IVector(interfaceStress.scale2(-1.0));
     IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
@@ -358,8 +368,8 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   }
 
   /**
-   * A method to evaluates the tangential operator for linearization of the
-   * discontinuity surface equilibrium equation, used in Newton's method.
+   * A method to evaluates the tangential operator for linearization of the discontinuity surface equilibrium equation,
+   * used in Newton's method.
    * @return An IMatrix.
    * @throws Exception An Exception can be thrown.
    */
@@ -368,19 +378,15 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
 
-    IMatrix mdPhi = ((BemAnalysisModel) am)
-        .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
-    
-    IMatrix matrixNc = ((BemAnalysisModel) am)
-        .getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
-    
+    IMatrix mdPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
+
+    IMatrix matrixNc = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
+
     IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
     mbNcT.transpose();
 
-    IMatrix matrixInterfaceEt = repr.getCm()
-        .mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
-    matrixInterfaceEt = am
-        .modifyDualInternalVariablesOperator(matrixInterfaceEt, this.getGeometricProperties());
+    IMatrix matrixInterfaceEt = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
+    matrixInterfaceEt = am.modifyDualInternalVariablesOperator(matrixInterfaceEt, this.getGeometricProperties());
 
     IMatrix matrixAux1 = mdPhi.scale2(-1.0);
     matrixAux1.add(matrixNc.scale2(1.0 / discontBandwidth));
@@ -395,8 +401,6 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   }
 
-  // --------------------------------------------------------------------
-
   // (* Stresses and Tangent Operator. *)
 
   @Override
@@ -406,23 +410,21 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     AnalysisModel am = repr.getAnalysisModel();
 
     if (!discontActive) {
-      
-      IVector stress = repr.getCm().mountDualInternalVariableVector(strain, am,
-          this.getMaterial(),repr.getConstitutiveVariables(), repr.getPreviousVariables());
+
+      IVector stress = repr.getCm().mountDualInternalVariableVector(strain, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
       stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
       repr.getConstitutiveVariables().put(Degeneration.IVAR, strain);
       repr.getConstitutiveVariables().put(Degeneration.DIVAR, stress);
-      
+
       return stress;
-      
+
     } else {
-      
+
       updateBandwidthFromInelasticLaw();
       this.updateDiplacementJump(strain);
       IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
       IVector regStrain = new IVector(strain);
-      IMatrix mdPhi = ((BemAnalysisModel) am)
-          .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
+      IMatrix mdPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
       regStrain.add((mdPhi.mul(displJump)).scale2(-1.0));
       IVector stress = matrixEo.mul(regStrain);
       stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
@@ -430,65 +432,50 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       repr.getConstitutiveVariables().put(Degeneration.DIVAR, stress);
 
       return stress;
-      
+
     }
 
   }
 
   @Override
   public IMatrix mountCt() throws Exception {
-    
-    // * October, 20th - 2016:
-    //    If this.getDiscontActiveStatus() = false, this method was returning
-    //    the linear elastic constitutive operator, which is valid only for
-    //    the "direct discontinuity case". For bifurcation analysis, it needs
-    //    to return the appropriate tangent operator. Modifications done. - R. Peixoto.    
 
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
-    
-    IMatrix et = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
-    et = am.modifyDualInternalVariablesOperator(et, this.getGeometricProperties());
 
-    if (!this.getDiscontActiveStatus()) {
-      
-      return et;
-      
-    } else {
+    IMatrix mEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
 
+    if (this.getDiscontActiveStatus()) {
+
+      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
+      mbNcT.transpose();
+      IMatrix mInterfaceEt = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
+      mInterfaceEt = am.modifyDualInternalVariablesOperator(mInterfaceEt, this.getGeometricProperties());
+
+      mInterfaceEt.scale(-1.0);
       IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
       IMatrix invDfDu = dfdu.inverse();
-      
-      IMatrix mdPhi = ((BemAnalysisModel) am)
-          .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
-      
-      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
-      mbNcT.transpose(); 
-      
-      IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
-      
-      et.scale(-1.0);
-      
-      IMatrix matrixAux1 = new IMatrix(matrixEo.add2(et));
-      IMatrix matrixAux2 = new IMatrix(mbNcT.mul2(matrixAux1));
-      IMatrix matrixAux3 = new IMatrix(invDfDu.mul2(matrixAux2));
-      IMatrix matrixAux4 = new IMatrix(mdPhi.mul2(matrixAux3));
-      matrixAux4.scale(-1.0);
-      IMatrix matrixI = new IMatrix(matrixAux4.getNumRow(), matrixAux4.getNumCol());
-      matrixI.setIdentity();
-      matrixEo.mul(matrixI.add2(matrixAux4));
-      
-      return matrixEo;
+      IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradient);
+      IMatrix mAux1 = new IMatrix(mEo.add2(mInterfaceEt));
+      IMatrix mAux2 = new IMatrix(mbNcT.mul2(mAux1));
+      IMatrix mAux3 = new IMatrix(invDfDu.mul2(mAux2));
+      IMatrix mAux4 = new IMatrix(mDPhi.mul2(mAux3));
+      mAux4.scale(-1.0);
+      IMatrix mI = new IMatrix(mAux4.getNumRow(), mAux4.getNumCol());
+      mI.setIdentity();
+      mEo.mul(mI.add2(mAux4));
 
     }
+
+    return mEo;
 
   }
 
   // --------------------------------------------------------------------
 
   /**
-   * A method that verifies if the discontinuity initiation condition was achieved.
-   * If true, the discontinuity is activated.
+   * A method that verifies if the discontinuity initiation condition was achieved. If true, the discontinuity is
+   * activated.
    * @throws Exception An Exception can be thrown.
    */
   public void checkAndActivateDiscontinuity() throws Exception {
@@ -497,23 +484,19 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     AnalysisModel am = repr.getAnalysisModel();
 
     if (repr.getCm() instanceof UnifiedConstitutiveModel) {
-      if (((UnifiedConstitutiveModel) repr.getCm())
-          .getFilter() instanceof IsotropicConstitutiveModelFilter) {
+      if (((UnifiedConstitutiveModel) repr.getCm()).getFilter() instanceof IsotropicConstitutiveModelFilter) {
 
-        double dam = (Double) repr
-            .getConstitutiveVariables(IsotropicConstitutiveModelFilter.SDAMAGE);
+        double dam = (Double) repr.getConstitutiveVariables(IsotropicConstitutiveModelFilter.SDAMAGE);
 
         if (dam != 0.0) {
 
-          double ddamagedr = (Double) repr
-              .getConstitutiveVariables(IsotropicConstitutiveModelFilter.TDAMAGE);
-          
+          double ddamagedr = (Double) repr.getConstitutiveVariables(IsotropicConstitutiveModelFilter.TDAMAGE);
+
           double r = (Double) repr.getConstitutiveVariables(IsotropicConstitutiveModelFilter.KAPPA);
           IVector strain = (IVector) repr.getConstitutiveVariables().get(Degeneration.IVAR);
           IVector stress = (IVector) repr.getConstitutiveVariables().get(Degeneration.DIVAR);
 
-          if (((DamageLawExponentialForCsda) this.getMaterial()
-              .getDamageLaw()).getDirectStrongDiscontRegime()) {
+          if (((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).getDirectStrongDiscontRegime()) {
 
             IMatrix aux = am.getActiveDualInternalVariablesTensor(stress);
             IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
@@ -563,15 +546,14 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
               if (e2 > 0.0) {
                 e2p = e2;
               }
-              
+
               IMatrix eigenvectors = new IMatrix(ievd.getV());
 
               IVector firstPrincipalDir = new IVector(eigenvectors.getColumn(maxEingevaluePos));
               firstPrincipalDir.setSize(am.getDominion());
               firstPrincipalDir.scale(1.0 / firstPrincipalDir.norm());
 
-              double sin2Theta = -1.0 * ((e2 * (e1p - e2p)) 
-                  + (e2p * (e1 - e2))) / (2.0 * (e1 - e2) * (e1p - e2p));
+              double sin2Theta = -1.0 * ((e2 * (e1p - e2p)) + (e2p * (e1 - e2))) / (2.0 * (e1 - e2) * (e1p - e2p));
               double theta = 0.0;
               if (sin2Theta > 1.0) {
                 theta = 1.0;
@@ -579,8 +561,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
                 double sinTheta = Math.sqrt(sin2Theta);
                 theta = Math.asin(sinTheta);
                 if (prevDiscontNormal.norm() > 1e-3) {
-                  double alpha = Math
-                      .atan2(prevDiscontNormal.getElement(1), prevDiscontNormal.getElement(0));
+                  double alpha = Math.atan2(prevDiscontNormal.getElement(1), prevDiscontNormal.getElement(0));
                   if (alpha > 0.5 * Math.PI && alpha < Math.PI) {
                     theta = Math.PI - theta;
                   }
@@ -604,15 +585,14 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
                 double nu = this.getMaterial().getMaterialValues(Material.POISSON);
                 gamma = this.getMaterial().getMaterialValues(Material.ELASTICITY) / (1.0 - nu * nu);
               }
-              
+
               double h = 1.0 - dam - (r * ddamagedr);
 
               double hcrit = (1.0 - dam) * (1.0 - (r * r / (r * r - gamma * ett * ettp)));
 
               if (hcrit >= h) {
                 // Bifurcation condition achieved.
-                ((DamageLawExponentialForCsda) this.getMaterial()
-                    .getDamageLaw()).setBifurcation(hcrit, r);
+                ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setBifurcation(hcrit, r);
                 this.setDiscontActiveStatus(true);
                 this.evaluateDiscontNormalOrientation(firstPrincipalDir, theta);
                 this.updateBandwidthFromInelasticLaw();
@@ -651,8 +631,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
                 double sinTheta = Math.sqrt(sin2Theta);
                 theta = Math.asin(sinTheta);
                 if (prevDiscontNormal.norm() > 1e-3) {
-                  double alpha = Math
-                      .atan2(prevDiscontNormal.getElement(1), prevDiscontNormal.getElement(0));
+                  double alpha = Math.atan2(prevDiscontNormal.getElement(1), prevDiscontNormal.getElement(0));
                   if (alpha > 0.5 * Math.PI && alpha < Math.PI) {
                     theta = Math.PI - theta;
                   }
@@ -674,15 +653,14 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
                 double nu = this.getMaterial().getMaterialValues(Material.POISSON);
                 gamma = this.getMaterial().getMaterialValues(Material.ELASTICITY) / (1.0 - nu * nu);
               }
-              
+
               double h = 1.0 - dam - (r * ddamagedr);
 
               double hcrit = (1.0 - dam) * (1.0 - (r * r / (r * r - gamma * ett * ett)));
 
               if (hcrit >= h) {
                 // Bifurcation condition achieved.
-                ((DamageLawExponentialForCsda) this.getMaterial()
-                    .getDamageLaw()).setBifurcation(hcrit, r);
+                ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setBifurcation(hcrit, r);
                 this.setDiscontActiveStatus(true);
                 this.evaluateDiscontNormalOrientation(firstPrincipalDir, theta);
                 this.updateBandwidthFromInelasticLaw();
@@ -701,22 +679,18 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   /**
    * A method to evaluate the normal vector to the discontinuity surface.
-   * @param firstPrincipalStrainDir An IVector with the
-   *        first principal strain direction at the bifurcation time.
-   * @param theta A double with the angle (in rad) between the
-   *        first principal strain direction and the normal vector
+   * @param firstPrincipalStrainDir An IVector with the first principal strain direction at the bifurcation time.
+   * @param theta A double with the angle (in rad) between the first principal strain direction and the normal vector
    */
   public void evaluateDiscontNormalOrientation(IVector firstPrincipalStrainDir, double theta) {
 
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
 
-    double n1 = (firstPrincipalStrainDir.getElement(0) * Math.cos(theta)) 
-        - (firstPrincipalStrainDir.getElement(1) * Math.sin(theta));
-    
-    double n2 = (firstPrincipalStrainDir.getElement(1) * Math.cos(theta)) 
-        + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
-    
+    double n1 = (firstPrincipalStrainDir.getElement(0) * Math.cos(theta)) - (firstPrincipalStrainDir.getElement(1) * Math.sin(theta));
+
+    double n2 = (firstPrincipalStrainDir.getElement(1) * Math.cos(theta)) + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
+
     IVector normal = new IVector(am.getDominion());
     normal.setElement(0, n1);
     normal.setElement(1, n2);
@@ -736,11 +710,10 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
     Material mat = this.getMaterial();
 
-    if (mat instanceof SimoJuMaterial
-        && mat.getDamageLaw() instanceof DamageLawExponentialForCsda) {
-      
+    if (mat instanceof SimoJuMaterial && mat.getDamageLaw() instanceof DamageLawExponentialForCsda) {
+
       this.setDiscontinuityBandwidth(((DamageLawExponentialForCsda) mat.getDamageLaw()).getH());
-      
+
     }
 
   }

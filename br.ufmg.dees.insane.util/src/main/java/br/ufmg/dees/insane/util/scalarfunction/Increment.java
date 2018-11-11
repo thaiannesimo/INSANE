@@ -38,9 +38,6 @@ import java.util.ArrayList;
  */
 public class Increment implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   /** The label of this Sequence. */

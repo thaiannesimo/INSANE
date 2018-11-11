@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing HpCloudPlaneStress.
- * 
  * @author Hudson C Reis Pereira, Felicio Bruzzi Barros, Roque Pitangueira
  * @since 01/2015
  */
@@ -40,11 +39,10 @@ public class HpCloudPlaneStress extends PlaneStressMfree {
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public HpCloudPlaneStress() {
     super();
-    // TODO Auto-generated constructor stub
   }
 
   @Override
@@ -52,21 +50,20 @@ public class HpCloudPlaneStress extends PlaneStressMfree {
     return "HpCloudPlaneStress";
   }
 
-  /** MODIFICADO PARA HP CLOUD */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c) {
-    int nGL = dG.getNumCol();
-    IMatrix b = new IMatrix(3, nGL * 2);
+    int nGl = dG.getNumCol();
+    IMatrix b = new IMatrix(3, nGl * 2);
     int problemDimension = c.getNumCol();
     if (problemDimension == 2) {
-      for (int i = 0; i < nGL; i++) {
+      for (int i = 0; i < nGl; i++) {
         b.setElement(0, (2 * i), dG.getElement(0, i)); // du/dx
         b.setElement(1, ((2 * i) + 1), dG.getElement(3, i)); // dv/dy
         b.setElement(2, (2 * i), dG.getElement(2, i)); // du/dy
         b.setElement(2, ((2 * i) + 1), dG.getElement(1, i)); // dv/dx
       }
     } else {
-      for (int i = 0; i < nGL; i++) {
+      for (int i = 0; i < nGl; i++) {
         b.setElement(0, (2 * i), dG.getElement(0, i));
         b.setElement(1, ((2 * i) + 1), dG.getElement(1, i));
         b.setElement(2, (2 * i), dG.getElement(1, i));
@@ -76,23 +73,18 @@ public class HpCloudPlaneStress extends PlaneStressMfree {
     return b;
   }
 
-  // @Override
-  // public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
-  // IMatrix matrixN = new IMatrix(2, 2 * (n.getSize()));
-  // for (int i = 0; i < (n.getSize()); i++) {
-  // for (int j = 0; j < 2; j++) {
-  // matrixN.setElement(j, (2 * i) + j, n.getElement(i));
-  // }
-  // }
-  // return matrixN;
-  // }
+
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
     IMatrix matrixN = new IMatrix(2, 2 * (n.getNumCol()));
+ //   System.out.println("hpcloudplanestress ***** N: " + n.getNumCol());
     for (int i = 0; i < (n.getNumCol()); i++) {
+ //     System.out.println("hpcloudplanestress:"+ (2 * i) + " " + (n.getElement(0, i)));
+ //     System.out.println("hpcloudplanestress:"+ (2 * i + 1) + " " + (n.getElement(1, i)));
       matrixN.setElement(0, 2 * i, n.getElement(0, i));
       matrixN.setElement(1, 2 * i + 1, n.getElement(1, i));
     }
     return matrixN;
   }
+
 }

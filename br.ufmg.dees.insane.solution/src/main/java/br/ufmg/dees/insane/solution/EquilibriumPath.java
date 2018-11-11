@@ -32,7 +32,6 @@ import java.util.Observer;
 
 /**
  * A class defining an Equilibrium Path.
- *
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
  * @since March 2005, last modified September 2007
  */
@@ -50,7 +49,6 @@ public abstract class EquilibriumPath extends Solution implements Observer, Seri
 
   /**
    * Returns the current step.
-   * 
    * @return The current step.
    */
   public int getCurrentStep() {
@@ -58,7 +56,8 @@ public abstract class EquilibriumPath extends Solution implements Observer, Seri
   }
 
   /**
-   * @return Returns the numMaxSteps.
+   * Returns the numMaxSteps.
+   * @return the numMaxSteps
    */
   public int getNumMaxSteps() {
     return numMaxSteps;
@@ -66,15 +65,13 @@ public abstract class EquilibriumPath extends Solution implements Observer, Seri
 
   /**
    * Sets the maximum number of steps.
-   * 
-   * @param numMS the maximum number of steps
+   * @param numMs the maximum number of steps
    */
-  public void setNumMaxSteps(int numMS) {
-    numMaxSteps = numMS;
+  public void setNumMaxSteps(int numMs) {
+    numMaxSteps = numMs;
   }
 
   @Override
-
   public void update(Observable o, Object arg) {
     this.hasChanged();
     this.setChanged();
@@ -82,6 +79,7 @@ public abstract class EquilibriumPath extends Solution implements Observer, Seri
   }
 
   /**
+   * Sets CurrentStep.
    * @param cStep the currentStep to set
    */
   public void setCurrentStep(int cStep) {

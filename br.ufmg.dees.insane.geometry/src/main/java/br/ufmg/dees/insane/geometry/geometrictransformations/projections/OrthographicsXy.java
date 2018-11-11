@@ -38,9 +38,6 @@ import java.io.Serializable;
  */
 public class OrthographicsXy extends Orthographics implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   private double tz;

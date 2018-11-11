@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 
 /**
  * A class that represents the material model of ANSYS.
- * 
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
  */
@@ -43,7 +42,6 @@ public class MaterialTranscription {
 
   /**
    * The constructor of this class.
-   * 
    * @param e elasticity
    * @param n poisson
    * @param g shear.
@@ -61,7 +59,6 @@ public class MaterialTranscription {
 
   /**
    * The constructor of this class.
-   * 
    * @param e elasticity
    * @param n poisson
    * @param g shear.
@@ -84,7 +81,6 @@ public class MaterialTranscription {
 
   /**
    * Return the double.
-   * 
    * @return the e the double.
    */
   public double getE() {
@@ -93,7 +89,6 @@ public class MaterialTranscription {
 
   /**
    * Set the double to e.
-   * 
    * @param e the e to set
    */
   public void setE(double e) {
@@ -102,7 +97,6 @@ public class MaterialTranscription {
 
   /**
    * Return the double.
-   * 
    * @return the n the double.
    */
   public double getN() {
@@ -111,7 +105,6 @@ public class MaterialTranscription {
 
   /**
    * Set the double to n.
-   * 
    * @param n the n to set
    */
   public void setN(double n) {
@@ -120,7 +113,6 @@ public class MaterialTranscription {
 
   /**
    * Return the double.
-   * 
    * @return the g the double.
    */
   public double getG() {
@@ -129,7 +121,6 @@ public class MaterialTranscription {
 
   /**
    * Set the double to g.
-   * 
    * @param g the g to set
    */
   public void setG(double g) {
@@ -138,7 +129,6 @@ public class MaterialTranscription {
 
   /**
    * Return the String.
-   * 
    * @return the id the String.
    */
   public String getId() {
@@ -147,7 +137,6 @@ public class MaterialTranscription {
 
   /**
    * Set the String to id.
-   * 
    * @param id the id to set
    */
   public void setId(String id) {
@@ -156,7 +145,6 @@ public class MaterialTranscription {
 
   /**
    * Return the String.
-   * 
    * @return the classM the String.
    */
   public String getClassM() {
@@ -165,7 +153,6 @@ public class MaterialTranscription {
 
   /**
    * Set the String to classM.
-   * 
    * @param classM the classM to set
    */
   public void setClassM(String classM) {

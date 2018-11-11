@@ -63,9 +63,7 @@ public class SetSelectWindowCommand implements Command {
     this.parent = parent;
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
     click++;
 
@@ -86,13 +84,12 @@ public class SetSelectWindowCommand implements Command {
 
       IPoint3d fin = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
       IPoint3d p1 = po;
-      IPoint3d p2 = new IPoint3d(fin.getX(), po.getY(), 0.0);
-      IPoint3d p3 = new IPoint3d(fin);
-      IPoint3d p4 = new IPoint3d(po.getX(), fin.getY(), 0.0);
-
       shp[0] = p1;
+      IPoint3d p2 = new IPoint3d(fin.getX(), po.getY(), 0.0);
       shp[1] = p2;
+      IPoint3d p3 = new IPoint3d(fin);
       shp[2] = p3;
+      IPoint3d p4 = new IPoint3d(po.getX(), fin.getY(), 0.0);
       shp[3] = p4;
 
       GeneralPath poly = new GeneralPath();
@@ -151,12 +148,9 @@ public class SetSelectWindowCommand implements Command {
 
       ((IView) parent.getView()).getDrawingArea().setClickedCommand(new SetSelectWindowCommand(parent));
       ((IView) parent.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
-      // ((IViewJOGL) parent.getView()).getDrawingAreaJogl().setCursor();
-      ((IView) parent.getView()).getDrawingArea()
-          .setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+      ((IView) parent.getView()).getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 
       ((IView) parent.getView()).getDrawingArea().setMovedCommand(null);
-      // ((IViewJOGL) parent.getView()).getDrawingAreaJogl().setBox(shp);
 
     }
 

@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import java.util.ResourceBundle;
 
 /**
- *
+ * Grid Command.
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since January 2004 - Modified April 2007
  */
@@ -79,5 +79,4 @@ public class GridCommand implements Command {
   public void redo() {
   }
 
-  // ****************************************************************************
 }

@@ -68,12 +68,12 @@ public class CrossSectionPropertiesDialog extends JDialog {
 
   // fields
   private TextField fieldForArea;
-  private TextField fieldForIZ;
-  private TextField fieldForIY;
-  private TextField fieldForIX;
-  private TextField fieldForICZ;
-  private TextField fieldForICY;
-  private TextField fieldForICX;
+  private TextField fieldForIz;
+  private TextField fieldForIy;
+  private TextField fieldForIx;
+  private TextField fieldForIcz;
+  private TextField fieldForIcy;
+  private TextField fieldForIcx;
   private TextField fieldForFormFactorY;
   private TextField fieldForFormFactorX;
 
@@ -85,9 +85,9 @@ public class CrossSectionPropertiesDialog extends JDialog {
   private JLabel labelX;
   private JLabel labelCentroid1;
   private JLabel labelCentroid2;
-  private JLabel labelCZ;
-  private JLabel labelCY;
-  private JLabel labelCX;
+  private JLabel labelCz;
+  private JLabel labelCy;
+  private JLabel labelCx;
   private JLabel labelFormFactorY;
   private JLabel labelFormFactorX;
 
@@ -121,19 +121,6 @@ public class CrossSectionPropertiesDialog extends JDialog {
    * The method initializes this dialog.
    */
   private void initComponents() {
-
-    CrossSectionGeometricModel model = ((CrossSectionController) ((IView) intFrame.getView()).getController())
-        .getCrossSection();
-    HashMap<String, Double> map = model.calculateProperties();
-
-    double a = map.get("AREA");
-    Object ix = map.get("Ix");
-    Object iy = map.get("Iy");
-    Object iz = map.get("Iz");
-    double iCy = map.get("Icy");
-    double iCx = map.get("Icx");
-    double fy = map.get("FormFactorY");
-    double fx = 0.0;
 
     Image ico = Toolkit.getDefaultToolkit()
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
@@ -180,9 +167,13 @@ public class CrossSectionPropertiesDialog extends JDialog {
     labelArea.setFont(new Font("Arial", Font.PLAIN, 11));
     panelArea.add(labelArea);
     labelArea.setBounds(10, 20, 50, 25);
-
+    
+    CrossSectionGeometricModel model = ((CrossSectionController) ((IView) intFrame.getView()).getController()).getCrossSection();
+    HashMap<String, Double> map = model.calculateProperties();
+    
     fieldForArea = new TextField();
-    fieldForArea.setText("" + a);
+    
+    fieldForArea.setText("" + map.get("AREA"));
     fieldForArea.setFont(new Font("Arial", Font.PLAIN, 11));
     panelArea.add(fieldForArea);
     fieldForArea.setBounds(60, 20, 130, 25);
@@ -201,12 +192,12 @@ public class CrossSectionPropertiesDialog extends JDialog {
     panelInertia.add(labelX);
     labelX.setBounds(10, 30, 50, 25);
 
-    fieldForIX = new TextField();
-    fieldForIX.setText("" + ix);
-    fieldForIX.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(fieldForIX);
-    fieldForIX.setBounds(60, 30, 130, 25);
-    fieldForIX.setEditable(false);
+    fieldForIx = new TextField();
+    fieldForIx.setText("" + map.get("Ix"));
+    fieldForIx.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(fieldForIx);
+    fieldForIx.setBounds(60, 30, 130, 25);
+    fieldForIx.setEditable(false);
 
     // Iy
     labelY = new JLabel();
@@ -215,12 +206,12 @@ public class CrossSectionPropertiesDialog extends JDialog {
     panelInertia.add(labelY);
     labelY.setBounds(10, 60, 50, 25);
 
-    fieldForIY = new TextField();
-    fieldForIY.setText("" + iy);
-    fieldForIY.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(fieldForIY);
-    fieldForIY.setBounds(60, 60, 130, 25);
-    fieldForIY.setEditable(false);
+    fieldForIy = new TextField();
+    fieldForIy.setText("" + map.get("Iy"));
+    fieldForIy.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(fieldForIy);
+    fieldForIy.setBounds(60, 60, 130, 25);
+    fieldForIy.setEditable(false);
 
     // Iz
     labelZ = new JLabel();
@@ -229,12 +220,12 @@ public class CrossSectionPropertiesDialog extends JDialog {
     panelInertia.add(labelZ);
     labelZ.setBounds(10, 90, 50, 25);
 
-    fieldForIZ = new TextField();
-    fieldForIZ.setText("" + iz);
-    fieldForIZ.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(fieldForIZ);
-    fieldForIZ.setBounds(60, 90, 130, 25);
-    fieldForIZ.setEditable(false);
+    fieldForIz = new TextField();
+    fieldForIz.setText("" + map.get("Iz"));
+    fieldForIz.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(fieldForIz);
+    fieldForIz.setBounds(60, 90, 130, 25);
+    fieldForIz.setEditable(false);
 
     labelCentroid1 = new JLabel();
     labelCentroid1.setText(bundle.getString("dlgCSPCentroidals"));
@@ -243,46 +234,46 @@ public class CrossSectionPropertiesDialog extends JDialog {
     labelCentroid1.setBounds(10, 115, 230, 20);
 
     // Icx
-    labelCX = new JLabel();
-    labelCX.setText("ICx: ");
-    labelCX.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(labelCX);
-    labelCX.setBounds(10, 135, 50, 25);
+    labelCx = new JLabel();
+    labelCx.setText("ICx: ");
+    labelCx.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(labelCx);
+    labelCx.setBounds(10, 135, 50, 25);
 
-    fieldForICX = new TextField();
-    fieldForICX.setText("" + iCx);
-    fieldForICX.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(fieldForICX);
-    fieldForICX.setBounds(60, 135, 130, 25);
-    fieldForICX.setEditable(false);
+    fieldForIcx = new TextField();
+    fieldForIcx.setText("" + map.get("Icx"));
+    fieldForIcx.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(fieldForIcx);
+    fieldForIcx.setBounds(60, 135, 130, 25);
+    fieldForIcx.setEditable(false);
 
     // ICy
-    labelCY = new JLabel();
-    labelCY.setText("ICy: ");
-    labelCY.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(labelCY);
-    labelCY.setBounds(10, 165, 50, 25);
+    labelCy = new JLabel();
+    labelCy.setText("ICy: ");
+    labelCy.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(labelCy);
+    labelCy.setBounds(10, 165, 50, 25);
 
-    fieldForICY = new TextField();
-    fieldForICY.setText("" + iCy);
-    fieldForICY.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(fieldForICY);
-    fieldForICY.setBounds(60, 165, 130, 25);
-    fieldForICY.setEditable(false);
+    fieldForIcy = new TextField();
+    fieldForIcy.setText("" + map.get("Icy"));
+    fieldForIcy.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(fieldForIcy);
+    fieldForIcy.setBounds(60, 165, 130, 25);
+    fieldForIcy.setEditable(false);
 
     // Iz
-    labelCZ = new JLabel();
-    labelCZ.setText("ICz: ");
-    labelCZ.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(labelCZ);
-    labelCZ.setBounds(10, 195, 50, 25);
+    labelCz = new JLabel();
+    labelCz.setText("ICz: ");
+    labelCz.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(labelCz);
+    labelCz.setBounds(10, 195, 50, 25);
 
-    fieldForICZ = new TextField();
-    fieldForICZ.setText("" + (iCx + iCy));
-    fieldForICZ.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelInertia.add(fieldForICZ);
-    fieldForICZ.setBounds(60, 195, 130, 25);
-    fieldForICZ.setEditable(false);
+    fieldForIcz = new TextField();
+    fieldForIcz.setText("" + (map.get("Icx") + map.get("Icy")));
+    fieldForIcz.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelInertia.add(fieldForIcz);
+    fieldForIcz.setBounds(60, 195, 130, 25);
+    fieldForIcz.setEditable(false);
 
     NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
     numberFormat.setMaximumFractionDigits(3);
@@ -304,7 +295,7 @@ public class CrossSectionPropertiesDialog extends JDialog {
     labelFormFactorY.setBounds(10, 20, 50, 25);
 
     fieldForFormFactorY = new TextField();
-    fieldForFormFactorY.setText("" + fy);
+    fieldForFormFactorY.setText("" + map.get("FormFactorY"));
     fieldForFormFactorY.setFont(new Font("Arial", Font.PLAIN, 11));
     panelFormFactors.add(fieldForFormFactorY);
     fieldForFormFactorY.setBounds(60, 20, 130, 25);
@@ -318,6 +309,7 @@ public class CrossSectionPropertiesDialog extends JDialog {
     labelFormFactorX.setBounds(10, 50, 50, 25);
 
     fieldForFormFactorX = new TextField();
+    double fx = 0.0;
     fieldForFormFactorX.setText("" + fx);
     fieldForFormFactorX.setFont(new Font("Arial", Font.PLAIN, 11));
     panelFormFactors.add(fieldForFormFactorX);
@@ -347,6 +339,7 @@ public class CrossSectionPropertiesDialog extends JDialog {
   }
 
   /**
+   * Returns the state.
    * @return the state
    */
   public CrossSectionViewState getState() {
@@ -354,10 +347,11 @@ public class CrossSectionPropertiesDialog extends JDialog {
   }
 
   /**
+   * Sets the state.
    * @param state the state to set
    */
   public void setState(CrossSectionViewState state) {
     this.state = state;
   }
-
+  
 }

@@ -190,7 +190,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 
         if (aux1 & (segments > 0)) {
           if (segments > 1) {
-            ConstructVertex opMV = new ConstructVertex(dataStructure);
+            ConstructVertex opMv = new ConstructVertex(dataStructure);
             // for each selected edge
             for (int i = 0; i < eList.size(); i++) {
               edge = eList.get(i);
@@ -217,7 +217,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
                 int parts = (int) Math.ceil(size / segments);
                 for (int j = 1; j < segments; j++) {
                   IPoint3d p = pts.get(parts * j);
-                  opMV.addVertex(p);
+                  opMv.addVertex(p);
                   vList.add(dataStructure.getVerticesList().getLast());
                 }
               } else if (curve instanceof Arc) {
@@ -233,7 +233,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
                 int parts = (int) Math.ceil(size / segments);
                 for (int j = 1; j < segments; j++) {
                   IPoint3d p = pts.get(parts * j);
-                  opMV.addVertex(p);
+                  opMv.addVertex(p);
                   vList.add(dataStructure.getVerticesList().getLast());
                 }
               } else if (curve instanceof QuadraticCurve) {
@@ -243,7 +243,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
                 int parts = (int) Math.ceil(size / segments);
                 for (int j = 1; j < segments; j++) {
                   IPoint3d p = aux[parts * j];
-                  opMV.addVertex(p);
+                  opMv.addVertex(p);
                   vList.add(dataStructure.getVerticesList().getLast());
                 }
               } else if (curve instanceof CubicCurve) {
@@ -253,7 +253,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
                 int parts = (int) Math.ceil(size / segments);
                 for (int j = 1; j < segments; j++) {
                   IPoint3d p = aux[parts * j];
-                  opMV.addVertex(p);
+                  opMv.addVertex(p);
                   vList.add(dataStructure.getVerticesList().getLast());
                 }
               } else if (curve == null) {
@@ -289,7 +289,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
                   }
 
                   IPoint3d p = new IPoint3d(x, y, z);
-                  opMV.addVertex(p);
+                  opMv.addVertex(p);
                   vList.add(dataStructure.getVerticesList().getLast());
                 }
               }
@@ -304,15 +304,15 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
               String idEdge = edge.getId();
 
               // removing the original edge
-              RemoveEdge opKE = new RemoveEdge(dataStructure);
-              opKE.removeEdge(idEdge);
+              RemoveEdge opKe = new RemoveEdge(dataStructure);
+              opKe.removeEdge(idEdge);
 
               // creating the new edges
               LinkedList<Edge> newEdges = new LinkedList<Edge>();
               for (int j = 0; j < (vList.size() - 1); j++) {
-                ConstructEdge opME = new ConstructEdge(dataStructure);
-                opME.addEdge(vList.get(j), vList.get(j + 1));
-                newEdges.add(opME.getEdge());
+                ConstructEdge opMe = new ConstructEdge(dataStructure);
+                opMe.addEdge(vList.get(j), vList.get(j + 1));
+                newEdges.add(opMe.getEdge());
               }
 
               // recreating the old faces with the new edges
@@ -320,13 +320,12 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 
                 // getting the original edges, without the divided edge
                 ArrayList<Edge> eList = new ArrayList<Edge>();
-                String id = facesList.get(j).getId();
                 for (int k = 0; k < facesList.get(j).getLoopList().size(); k++) {
                   for (int l = 0; l < facesList.get(j).getLoopList().get(k).getHalfEdgeList().size(); l++) {
                     Edge edgeOld = facesList.get(j).getLoopList().get(k).getHalfEdgeList().get(l).getEdge();
-                    double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
-                    double edgeID = Double.parseDouble(idEdge.trim());
-                    if (edgeOldID != edgeID) {
+                    double edgeOldId = Double.parseDouble(edgeOld.getId().trim());
+                    double edgeId = Double.parseDouble(idEdge.trim());
+                    if (edgeOldId != edgeId) {
                       eList.add(edgeOld);
                     } // end of "if"
                   } // end of "for l"
@@ -340,8 +339,9 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
                 // recreating the old face
                 LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
                 heList = dataStructure.getHalfEdgesToFace(eList);
-                ConstructFace opMF = new ConstructFace(dataStructure);
-                opMF.addFace(heList);
+                ConstructFace opMf = new ConstructFace(dataStructure);
+                opMf.addFace(heList);
+                String id = facesList.get(j).getId();
                 dataStructure.getFacesList().getLast().setIndex(id);
 
               } // end of "for j"
@@ -372,7 +372,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
       }
     });
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -384,7 +384,6 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
-} // end
+}

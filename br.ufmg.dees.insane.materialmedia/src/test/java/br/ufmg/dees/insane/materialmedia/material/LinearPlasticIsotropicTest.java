@@ -32,7 +32,6 @@ import junit.framework.TestCase;
 
 /**
  * A class representing LinearPlasticIsotropicTest.
- * 
  * @author Marcos Fonseca
  * @since 16/06/2005
  */
@@ -48,7 +47,6 @@ public class LinearPlasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPs0() throws Exception {
@@ -76,7 +74,6 @@ public class LinearPlasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPt().
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPt0() throws Exception {
@@ -104,7 +101,6 @@ public class LinearPlasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs(e < lim).
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPsPosLin() throws Exception {
@@ -145,7 +141,6 @@ public class LinearPlasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs(e > lim).
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPsPosConst() throws Exception {
@@ -186,7 +181,6 @@ public class LinearPlasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs(e < lim).
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPsNegLin() throws Exception {
@@ -228,7 +222,6 @@ public class LinearPlasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs(e > lim).
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPsNegConst() throws Exception {
@@ -270,7 +263,6 @@ public class LinearPlasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs(e < lim).
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPtPosLin() throws Exception {
@@ -311,7 +303,6 @@ public class LinearPlasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs(e > lim).
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPtPosConst() throws Exception {
@@ -352,7 +343,6 @@ public class LinearPlasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs(e < lim).
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPtNegLin() throws Exception {
@@ -394,7 +384,6 @@ public class LinearPlasticIsotropicTest extends TestCase {
 
   /**
    * Class under test for IMatrix getPs(e > lim).
-   * 
    * @throws Exception An Exception can be thrown
    */
   public void testGetPtNegConst() throws Exception {

@@ -27,9 +27,7 @@
 package br.ufmg.dees.insane.analysismodel;
 
 /**
- * A class representing analysis model referring to the elements of DKT Plane
- * Shell.
- * 
+ * A class representing analysis model referring to the elements of DKT Plane Shell.
  * @author Flavio Ajeje, Roque Pitangueira
  * @since 23/03/2009
  */
@@ -46,8 +44,7 @@ public class DiscreteKirchhoffTriangularShell extends PlaneShell {
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy",
-        "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy" };
+    String[] dLabels = { "GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy", "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy" };
     return dLabels;
   }
 

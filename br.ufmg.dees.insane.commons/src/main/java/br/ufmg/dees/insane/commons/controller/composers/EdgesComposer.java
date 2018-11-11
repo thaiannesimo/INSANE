@@ -76,6 +76,7 @@ public class EdgesComposer implements Composable {
   private GLUT glut = new GLUT();
 
   /**
+   * Constructor.
    * @param view the view
    * @param dataStructure the data structure
    */
@@ -247,7 +248,7 @@ public class EdgesComposer implements Composable {
 
     } // end of "if Invisible"
 
-  } // end of "compose"
+  }
 
   @Override
   public void display(GLAutoDrawable drawable) {
@@ -278,23 +279,10 @@ public class EdgesComposer implements Composable {
 
         if (curve == null) {
           gl.glRasterPos3f((float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - delta), // REVIS�O:
-              // +
-              // 0.5
-              // -->
-              // -
-              // delta
               (float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - delta), // REVIS�O:
-              // +
-              // 0.5
-              // -->
-              // -
-              // delta
               (float) (((edgesList.get(i).getPi().getZ()) + edgesList.get(i).getPf().getZ()) / 2)); // REVIS�O:
-          // +
-          // 0.5
-          // -->
           try {
-            glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
+            glut.glutBitmapString(edgeVisualizable.getFontOpenGl(), ((Edge) edgesList.get(i).getRepresents()).getId());
           } catch (Exception e) {
             glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, ((Edge) edgesList.get(i).getRepresents()).getId());
           }
@@ -304,7 +292,7 @@ public class EdgesComposer implements Composable {
               (float) (((Circle) curve).getAuxiliarPoints()[pos]).getY(),
               (float) (((Circle) curve).getAuxiliarPoints()[pos]).getZ());
           try {
-            glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
+            glut.glutBitmapString(edgeVisualizable.getFontOpenGl(), ((Edge) edgesList.get(i).getRepresents()).getId());
           } catch (Exception e) {
             glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
           }
@@ -314,7 +302,7 @@ public class EdgesComposer implements Composable {
               (float) (((Arc) curve).getAuxiliarPoints()[pos]).getY(),
               (float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
           try {
-            glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
+            glut.glutBitmapString(edgeVisualizable.getFontOpenGl(), ((Edge) edgesList.get(i).getRepresents()).getId());
           } catch (Exception e) {
             glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
           }
@@ -325,7 +313,7 @@ public class EdgesComposer implements Composable {
               (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getY(),
               (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
           try {
-            glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
+            glut.glutBitmapString(edgeVisualizable.getFontOpenGl(), ((Edge) edgesList.get(i).getRepresents()).getId());
           } catch (Exception e) {
             glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
           }
@@ -336,7 +324,7 @@ public class EdgesComposer implements Composable {
               (float) (((CubicCurve) curve).getDiscrete()[pos]).getY(),
               (float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
           try {
-            glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
+            glut.glutBitmapString(edgeVisualizable.getFontOpenGl(), ((Edge) edgesList.get(i).getRepresents()).getId());
           } catch (Exception e) {
             glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
           }
@@ -347,7 +335,7 @@ public class EdgesComposer implements Composable {
               (float) (((L3Curve) curve).getDiscrete()[pos]).getY(),
               (float) (((L3Curve) curve).getDiscrete()[pos]).getZ());
           try {
-            glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
+            glut.glutBitmapString(edgeVisualizable.getFontOpenGl(), ((Edge) edgesList.get(i).getRepresents()).getId());
           } catch (Exception e) {
             glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
           }
@@ -358,7 +346,7 @@ public class EdgesComposer implements Composable {
               (float) (((L4Curve) curve).getDiscrete()[pos]).getY(),
               (float) (((L4Curve) curve).getDiscrete()[pos]).getZ());
           try {
-            glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
+            glut.glutBitmapString(edgeVisualizable.getFontOpenGl(), ((Edge) edgesList.get(i).getRepresents()).getId());
           } catch (Exception e) {
             glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
           }
@@ -368,7 +356,7 @@ public class EdgesComposer implements Composable {
           gl.glRasterPos3f((float) (((Group) curve).getDiscrete()[pos]).getX(),
               (float) (((Group) curve).getDiscrete()[pos]).getY(), (float) (((Group) curve).getDiscrete()[pos]).getZ());
           try {
-            glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
+            glut.glutBitmapString(edgeVisualizable.getFontOpenGl(), ((Edge) edgesList.get(i).getRepresents()).getId());
           } catch (Exception e) {
             glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
           }
@@ -378,7 +366,7 @@ public class EdgesComposer implements Composable {
               (float) (((edge.getVStart().getCoords().getY() + edge.getVEnd().getCoords().getY()) / 2) + 0.5),
               (float) (((edge.getVStart().getCoords().getZ() + edge.getVEnd().getCoords().getZ()) / 2) + 0.5));
           try {
-            glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), ((Edge) edgesList.get(i).getRepresents()).getId());
+            glut.glutBitmapString(edgeVisualizable.getFontOpenGl(), ((Edge) edgesList.get(i).getRepresents()).getId());
           } catch (Exception e) {
             glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, edge.getId());
           }
@@ -493,6 +481,7 @@ public class EdgesComposer implements Composable {
   }
 
   /**
+   * Returns the data structure.
    * @return the data structure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -500,6 +489,7 @@ public class EdgesComposer implements Composable {
   }
 
   /**
+   * Sets the data structure.
    * @param dataStructure the data structure to set
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
@@ -514,12 +504,10 @@ public class EdgesComposer implements Composable {
   @Override
   public void removeAll() {
     // TODO Auto-generated method stub
-
   }
 
   /**
-   * Return the edgesList.
-   * 
+   * Returns the edgesList.
    * @return the edgesList
    */
   public ArrayList<LineDraw> getEdgeList() {

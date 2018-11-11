@@ -60,7 +60,7 @@ public class VertexVisualizable implements Visualizable, Serializable {
   private Color ctrlPtsColor;
   private byte ctrlPtsType;
   private boolean isCtrlPtsOn;
-  private int fontOpenGL;
+  private int fontOpenGl;
 
   /**
    * The Constructor method for this class.
@@ -70,7 +70,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
   }
 
   @Override
-
   public void setDefault() {
     color = Color.WHITE;
     label = "";
@@ -89,108 +88,91 @@ public class VertexVisualizable implements Visualizable, Serializable {
     ctrlPtsType = (byte) 4;
     isCtrlPtsOn = true;
     labelPlace = (byte) 1;
-    fontOpenGL = GLUT.BITMAP_HELVETICA_12;
+    fontOpenGl = GLUT.BITMAP_HELVETICA_12;
   }
 
   @Override
-
   public Color getColor() {
     return color;
   }
 
   @Override
-
   public void setColor(Color color) {
     this.color = color;
   }
 
   @Override
-
   public String getLabel() {
     return label;
   }
 
   @Override
-
   public void setLabel(String label) {
     this.label = label;
   }
 
   @Override
-
   public Color getLabelColor() {
     return labelColor;
   }
 
   @Override
-
   public void setLabelColor(Color labelColor) {
     this.labelColor = labelColor;
   }
 
   @Override
-
   public String getLabelFontType() {
     return labelFontType;
   }
 
   @Override
-
   public void setLabelFontType(String labelFontType) {
     this.labelFontType = labelFontType;
   }
 
   @Override
-
   public int getLabelSize() {
     return labelSize;
   }
 
   @Override
-
   public void setLabelSize(int labelSize) {
     this.labelSize = labelSize;
   }
 
   @Override
-
   public byte getLabelStyle() {
     return labelStyle;
   }
 
   @Override
-
   public void setLabelStyle(byte labelStyle) {
     this.labelStyle = labelStyle;
   }
 
   @Override
-
   public boolean isLabelOn() {
     return isLabelOn;
   }
 
   @Override
-
   public void setLabelOn(boolean isLabelOn) {
     this.isLabelOn = isLabelOn;
   }
 
   @Override
-
   public boolean isOn() {
     return isOn;
   }
 
   @Override
-
   public void setIsOn(boolean isOn) {
     this.isOn = isOn;
   }
 
   /**
    * The method return the isCoordsOn.
-   * 
    * @return the isCoordsOn
    */
   public boolean isCoordsOn() {
@@ -199,7 +181,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isCoordsOn the isCoordsOn to set
    */
   public void setCoordsOn(boolean isCoordsOn) {
@@ -208,7 +189,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getMarkType.
-   * 
    * @return the markType
    */
   public byte getMarkType() {
@@ -217,7 +197,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the byte.
-   * 
    * @param markType the markType to set
    */
   public void setMarkType(byte markType) {
@@ -226,7 +205,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getMarkSize.
-   * 
    * @return the markSize
    */
   public int getMarkSize() {
@@ -234,8 +212,7 @@ public class VertexVisualizable implements Visualizable, Serializable {
   }
 
   /**
-   * The method sets the int.
-   * 
+   * The method sets the markSize.
    * @param markSize the markSize to set
    */
   public void setMarkSize(int markSize) {
@@ -244,7 +221,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getLabelPlace.
-   * 
    * @return the labelPlace
    */
   public byte getLabelPlace() {
@@ -253,7 +229,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the byte.
-   * 
    * @param labelPlace the labelPlace to set
    */
   public void setLabelPlace(byte labelPlace) {
@@ -262,7 +237,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the isSelectable.
-   * 
    * @return the isSelectable
    */
   public boolean isSelectable() {
@@ -271,7 +245,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isSelectable the isSelectable to set
    */
   public void setSelectable(boolean isSelectable) {
@@ -280,7 +253,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getInvisibleList.
-   * 
    * @return the invisibleList
    */
   public ArrayList<Object> getInvisibleList() {
@@ -289,7 +261,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the ArrayList.
-   * 
    * @param invisibleList the invisibleList to set
    */
   public void setInvisibleList(ArrayList<Object> invisibleList) {
@@ -298,7 +269,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getCtrlPtsColor.
-   * 
    * @return the ctrlPtsColor
    */
   public Color getCtrlPtsColor() {
@@ -307,7 +277,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the Color.
-   * 
    * @param ctrlPtsColor the ctrlPtsColor to set
    */
   public void setCtrlPtsColor(Color ctrlPtsColor) {
@@ -316,7 +285,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the getCtrlPtsType.
-   * 
    * @return the ctrlPtsType
    */
   public byte getCtrlPtsType() {
@@ -325,7 +293,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the byte.
-   * 
    * @param ctrlPtsType the ctrlPtsType to set
    */
   public void setCtrlPtsType(byte ctrlPtsType) {
@@ -334,7 +301,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method return the isCtrlPtsOn.
-   * 
    * @return the isCtrlPtsOn
    */
   public boolean isCtrlPtsOn() {
@@ -343,7 +309,6 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * The method sets the boolean.
-   * 
    * @param isCtrlPtsOn the isCtrlPtsOn to set
    */
   public void setCtrlPtsOn(boolean isCtrlPtsOn) {
@@ -352,18 +317,18 @@ public class VertexVisualizable implements Visualizable, Serializable {
 
   /**
    * Return the fontOpenGL.
-   * 
    * @return the fontOpenGL
    */
-  public int getFontOpenGL() {
-    return fontOpenGL;
+  public int getFontOpenGl() {
+    return fontOpenGl;
   }
 
   /**
-   * @param fontOpenGL the fontOpenGL to set
+   * Sets the fontOpenGL.
+   * @param fontOpenGl the fontOpenGL to set
    */
-  public void setFontOpenGL(int fontOpenGL) {
-    this.fontOpenGL = fontOpenGL;
+  public void setFontOpenGl(int fontOpenGl) {
+    this.fontOpenGl = fontOpenGl;
   }
 
-} // End Of This Class
+}

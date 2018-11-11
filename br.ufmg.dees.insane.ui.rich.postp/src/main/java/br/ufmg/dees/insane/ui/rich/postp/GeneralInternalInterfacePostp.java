@@ -263,11 +263,11 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   private final Command lastZoomCmd = new LastZoomCommand(this);
   private final Command redrawCmd = new LimitsDialogCommand();
 
-  private final Command setPlanXYCmd = new SetPlanXyCommand();
-  private final Command setPlanXZCmd = new SetPlanXzCommand();
-  private final Command setPlanYZCmd = new SetPlanYzCommand();
-  private final Command setPerspectiveSECmd = new SetPerspectiveSeCommand();
-  private final Command setPerspectiveSWCmd = new SetPerspectiveSwCommand();
+  private final Command setPlanXyCmd = new SetPlanXyCommand();
+  private final Command setPlanXzCmd = new SetPlanXzCommand();
+  private final Command setPlanYzCmd = new SetPlanYzCommand();
+  private final Command setPerspectiveSeCmd = new SetPerspectiveSeCommand();
+  private final Command setPerspectiveSwCmd = new SetPerspectiveSwCommand();
   private final Command setPerspectiveCmd = new SetPerspectiveCommand();
   private final Command setRotationXCmd = new SetRotationXCommand();
   private final Command setRotationYCmd = new SetRotationYCommand();
@@ -1039,27 +1039,27 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
 
     menuView.add(itemProjectionXY);
     itemProjectionXY.removeListeners();
-    itemProjectionXY.setCommand(setPlanXYCmd);
+    itemProjectionXY.setCommand(setPlanXyCmd);
     itemProjectionXY.addActionListener(this);
 
     menuView.add(itemProjectionYZ);
     itemProjectionYZ.removeListeners();
-    itemProjectionYZ.setCommand(setPlanYZCmd);
+    itemProjectionYZ.setCommand(setPlanYzCmd);
     itemProjectionYZ.addActionListener(this);
 
     menuView.add(itemProjectionXZ);
     itemProjectionXZ.removeListeners();
-    itemProjectionXZ.setCommand(setPlanXZCmd);
+    itemProjectionXZ.setCommand(setPlanXzCmd);
     itemProjectionXZ.addActionListener(this);
 
     menuView.add(itemPerpectiveSE);
     itemPerpectiveSE.removeListeners();
-    itemPerpectiveSE.setCommand(setPerspectiveSECmd);
+    itemPerpectiveSE.setCommand(setPerspectiveSeCmd);
     itemPerpectiveSE.addActionListener(this);
 
     menuView.add(itemPerpectiveSW);
     itemPerpectiveSW.removeListeners();
-    itemPerpectiveSW.setCommand(setPerspectiveSWCmd);
+    itemPerpectiveSW.setCommand(setPerspectiveSwCmd);
     itemPerpectiveSW.addActionListener(this);
 
     menuView.add(itemPerpective);
@@ -1181,6 +1181,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   }
 
   @Override
+  @SuppressWarnings({ "unchecked", "rawtypes" })
   public ArrayList<JToolBar> getNorthToolBarList() {
     // Setting tools
 
@@ -1515,35 +1516,35 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     viewToolBar.add(xyPlanButton);
     setDimensionButtons(xyPlanButton);
     xyPlanButton.setToolTipText("XY");
-    xyPlanButton.setCommand(setPlanXYCmd);
+    xyPlanButton.setCommand(setPlanXyCmd);
     xyPlanButton.removeListeners();
     xyPlanButton.addActionListener(this);
 
     viewToolBar.add(yzPlanButton);
     setDimensionButtons(yzPlanButton);
     yzPlanButton.setToolTipText("YZ");
-    yzPlanButton.setCommand(setPlanYZCmd);
+    yzPlanButton.setCommand(setPlanYzCmd);
     yzPlanButton.removeListeners();
     yzPlanButton.addActionListener(this);
 
     viewToolBar.add(xzPlanButton);
     setDimensionButtons(xzPlanButton);
     xzPlanButton.setToolTipText("XZ");
-    xzPlanButton.setCommand(setPlanXZCmd);
+    xzPlanButton.setCommand(setPlanXzCmd);
     xzPlanButton.removeListeners();
     xzPlanButton.addActionListener(this);
 
     viewToolBar.add(isoSEButton);
     setDimensionButtons(isoSEButton);
     isoSEButton.setToolTipText("Perspective SE");
-    isoSEButton.setCommand(setPerspectiveSECmd);
+    isoSEButton.setCommand(setPerspectiveSeCmd);
     isoSEButton.removeListeners();
     isoSEButton.addActionListener(this);
 
     viewToolBar.add(isoSWButton);
     setDimensionButtons(isoSWButton);
     isoSWButton.setToolTipText("Perspective SW");
-    isoSWButton.setCommand(setPerspectiveSWCmd);
+    isoSWButton.setCommand(setPerspectiveSwCmd);
     isoSWButton.removeListeners();
     isoSWButton.addActionListener(this);
 
@@ -1823,15 +1824,15 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     ((LimitsDialogCommand) this.redrawCmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 
-    ((SetPlanXyCommand) this.setPlanXYCmd)
+    ((SetPlanXyCommand) this.setPlanXyCmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetPlanXzCommand) this.setPlanXZCmd)
+    ((SetPlanXzCommand) this.setPlanXzCmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetPlanYzCommand) this.setPlanYZCmd)
+    ((SetPlanYzCommand) this.setPlanYzCmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetPerspectiveSeCommand) this.setPerspectiveSECmd)
+    ((SetPerspectiveSeCommand) this.setPerspectiveSeCmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-    ((SetPerspectiveSwCommand) this.setPerspectiveSWCmd)
+    ((SetPerspectiveSwCommand) this.setPerspectiveSwCmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
     ((SetPerspectiveCommand) this.setPerspectiveCmd)
         .setParent((GeneralInternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
@@ -2136,8 +2137,8 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     frame.getStatusBar().getSnapButton().setEnabled(false);
     frame.getStatusBar().getSnapButton().setSelected(false);
 
-    frame.getStatusBar().getKeyBoardButton().setEnabled(false);
-    frame.getStatusBar().getKeyBoardButton().setSelected(false);
+    frame.getStatusBar().getKeyboardButton().setEnabled(false);
+    frame.getStatusBar().getKeyboardButton().setSelected(false);
   }
 
   /**

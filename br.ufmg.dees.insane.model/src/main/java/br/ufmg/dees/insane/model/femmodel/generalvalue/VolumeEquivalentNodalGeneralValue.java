@@ -72,7 +72,7 @@ public class VolumeEquivalentNodalGeneralValue extends EquivalentNodalGeneralVal
     dL = (this.getElmValue().getShape()).getDerivedShapeFunction(naturalCoords, null);
     jacob.mul(dL, cN);
 
-    return (jacob.determinantLU());
+    return (jacob.determinantLu());
   }
 
 }

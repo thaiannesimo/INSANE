@@ -40,7 +40,6 @@ import java.io.Serializable;
  */
 public class MeshVisualizable implements Visualizable, Serializable {
 
-  /**   */
   private static final long serialVersionUID = 1L;
 
   private Color color = Color.YELLOW;

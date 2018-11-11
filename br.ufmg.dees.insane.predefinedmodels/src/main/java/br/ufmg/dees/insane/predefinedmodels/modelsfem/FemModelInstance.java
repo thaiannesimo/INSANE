@@ -43,7 +43,9 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * FemModelInstance class.
+ **/
 public abstract class FemModelInstance {
 
   private static Integer sizeFactor = 1;
@@ -53,8 +55,7 @@ public abstract class FemModelInstance {
   /**
    * @param model A BemModel.
    * @param solution A Solution.
-   * @param discretizationFactor An integer defining the overall discretization
-   *          factor.
+   * @param discretizationFactor An integer defining the overall discretization factor.
    * @param sFactor An integer defining an overall size factor.
    */
   public void create(FemModel model, Solution solution, int discretizationFactor, Integer sFactor) {
@@ -86,8 +87,7 @@ public abstract class FemModelInstance {
     }
 
     if (!setUpMaterialParameters(model)) {
-      throw new UnsupportedOperationException(
-          "\n\nUnable to set material parameters. \nUndefined material for chosen model. \n\n");
+      throw new UnsupportedOperationException("\n\nUnable to set material parameters. \nUndefined material for chosen model. \n\n");
     }
 
     // ---------------------------------------------------------------
@@ -124,10 +124,14 @@ public abstract class FemModelInstance {
   // -----------------------------------------------------------------------------------------------------------------------------------------------------
   // -----------------------------------------------------------------------------------------------------------------------------------------------------
 
-  /** @param model A BemModel. */
+  /**
+   * @param model A BemModel.
+   **/
   public abstract void setModelIdentification(Model model);
 
-  /** @param model A BemModel. */
+  /**
+   * @param model A BemModel.
+   **/
   public abstract void setUpModelParameters(Model model);
 
   /**
@@ -136,27 +140,27 @@ public abstract class FemModelInstance {
    */
   public abstract boolean setUpMaterialParameters(Model model);
 
-  /** @param model A Model. */
+  /**
+   * @param model A Model.
+   **/
   public void setDifferentMaterial(Model model) {
   }
 
   /**
    * @param model A BemModel.
-   * @param femMesh An ArrayList<FemMesh>.
-   * @param discretizationFactor An integer defining an overall discretization
-   *          factor.
+   * @param femMesh An ArrayList of FemMesh.
+   * @param discretizationFactor An integer defining an overall discretization factor.
    */
-  public abstract void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh,
-      Integer discretizationFactor);
+  public abstract void setUpGeometryAndDiscretizationParameters(Model model, ArrayList<FemMesh> femMesh, Integer discretizationFactor);
 
-  /** @param femMesh An ArrayList<FemMesh>. */
+  /**
+   * @param femMesh An ArrayList of FemMesh.
+   **/
   public abstract void setUpLoadings(ArrayList<FemMesh> femMesh);
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
-  /** @param femMesh An ArrayList<FemMesh>. */
+  /**
+   * @param femMesh An ArrayList of FemMesh.
+   **/
   public void setParticularBoundaryConditions(ArrayList<FemMesh> femMesh) {
   }
 
@@ -168,25 +172,23 @@ public abstract class FemModelInstance {
     return false;
   }
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
-  /** @return The sizeFactor model code. */
+  /**
+   * @return The sizeFactor model code.
+   **/
   public Integer getSizeFactor() {
     return sizeFactor;
   }
 
-  /** @param s A string */
+  /**
+   * @param s A string.
+   **/
   public void setFactorLessCode(String s) {
     factorLessCode = s;
   }
 
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-
-  /** @param solution A Solution. */
+  /**
+   * @param solution A Solution.
+   **/
   public void setIterativeStrategy(Solution solution) {
 
     if (solution instanceof StaticEquilibriumPath) {
@@ -199,18 +201,13 @@ public abstract class FemModelInstance {
         return;
 
       } else {
-        System.out.print("\nUnable to set iterative strategy. \n"
-            + "Chosen model does not define chosen strategy. Choose another type of iterative strategy. \n\n");
+        System.out.print("\nUnable to set iterative strategy. \n" + "Chosen model does not define chosen strategy. Choose another type of iterative strategy. \n\n");
         throw new UnsupportedOperationException();
 
       }
     }
 
   }
-
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
-  // -----------------------------------------------------------------------------------------------------------------------------------------------------
 
   /**
    * @param model A FemModel.

@@ -31,11 +31,6 @@ package br.ufmg.dees.insane.parser.transcriptor.modeldata;
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
  */
-
-/**
- * @author Samuel Silva Penna
- *
- */
 public class EnrichedTranscription {
 
   private String id;
@@ -45,7 +40,6 @@ public class EnrichedTranscription {
 
   /**
    * The constructor of this class.
-   * 
    * @param id id
    * @param classe class
    * @param g g
@@ -61,7 +55,6 @@ public class EnrichedTranscription {
 
   /**
    * The constructor of this class.
-   * 
    * @param id id
    * @param nG ng.
    */
@@ -75,7 +68,6 @@ public class EnrichedTranscription {
 
   /**
    * The constructor of this class.
-   * 
    * @param id id
    */
   public EnrichedTranscription(String id) {
@@ -91,6 +83,7 @@ public class EnrichedTranscription {
   }
 
   /**
+   * fillingEnrichment method.
    * @param x x
    * @param y y
    * @param z z
@@ -113,6 +106,7 @@ public class EnrichedTranscription {
   }
 
   /**
+   * printG method.
    * @param n n
    * @return string
    */
@@ -131,7 +125,6 @@ public class EnrichedTranscription {
 
   /**
    * Return the String.
-   * 
    * @return the id the String.
    */
   public String getId() {
@@ -140,7 +133,6 @@ public class EnrichedTranscription {
 
   /**
    * Set the String to id.
-   * 
    * @param id the id to set
    */
   public void setId(String id) {
@@ -149,7 +141,6 @@ public class EnrichedTranscription {
 
   /**
    * Return the String.
-   * 
    * @return the classE the String.
    */
   public String getClassE() {
@@ -158,7 +149,6 @@ public class EnrichedTranscription {
 
   /**
    * Set the String to classE.
-   * 
    * @param classE the classE to set
    */
   public void setClassE(String classE) {
@@ -167,7 +157,6 @@ public class EnrichedTranscription {
 
   /**
    * Return the int[][].
-   * 
    * @return the g the int[][].
    */
   public int[][] getG() {
@@ -176,7 +165,6 @@ public class EnrichedTranscription {
 
   /**
    * Set the int[][] to g.
-   * 
    * @param g the g to set
    */
   public void setG(int[][] g) {
@@ -185,7 +173,6 @@ public class EnrichedTranscription {
 
   /**
    * Return the int.
-   * 
    * @return the nG the int.
    */
   public int getnG() {
@@ -194,7 +181,6 @@ public class EnrichedTranscription {
 
   /**
    * Set the int to nG.
-   * 
    * @param nG the nG to set
    */
   public void setnG(int nG) {

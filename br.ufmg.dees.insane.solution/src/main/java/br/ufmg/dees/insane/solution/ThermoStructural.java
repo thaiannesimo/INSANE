@@ -67,7 +67,6 @@ import java.util.Observer;
 
 /**
  * A class representing a Thermo-Structural Solver.
- * 
  * @author Guilherme Botelho, Roque Pitangueira
  * @since October 2015
  */
@@ -98,6 +97,7 @@ public class ThermoStructural extends Solution implements Observer, Serializable
   }
 
   /**
+   * Returns keys.
    * @return keys
    */
   public String[] getKeys() {
@@ -319,40 +319,38 @@ public class ThermoStructural extends Solution implements Observer, Serializable
 
   /**
    * Returns the Cup*Xp of this Assembler FemModel.
-   * <p>
-   * The data is stored in the same order of equations.<br>
-   * Ex.: CupXp[0] is related to equation -1.
    * 
+   * <p>The data is stored in the same order of equations.<br>
+   * Ex.: CupXp[0] is related to equation -1.
    * @return The Cup*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
+  /*
   private IVector getCupXp() throws Exception {
     IMatrix cup = assembler.getCup();
     IVector fed = new IVector(cup.getNumRow());
     fed.mul(cup, assembler.getXp());
     fed.negate();
     return (fed);
-  }
+  }*/
 
   /**
    * Returns the Cpp*Xp of this Assembler FemModel.
-   * <p>
-   * The data is stored in the same order of equations.<br>
-   * Ex.: CppXp[0] is related to equation -1.
    * 
+   * <p>The data is stored in the same order of equations.<br>
+   * Ex.: CppXp[0] is related to equation -1.
    * @return The Cpp*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
+   *           substitution of system.exit)
    */
+  /*
   private IVector getCppXp() throws Exception {
     IMatrix cpp = assembler.getCpp();
     IVector fed = new IVector(cpp.getNumRow());
     fed.mul(cpp, assembler.getXp());
     return (fed);
-  }
+  }*/
 
   @Override
   public void addObserver(Observer arg0) {
@@ -382,27 +380,23 @@ public class ThermoStructural extends Solution implements Observer, Serializable
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BfsKirchhoffPlate
-        || am instanceof CkzKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
-        || am instanceof Grid || am instanceof Heterosis || am instanceof Line1D || am instanceof Line2D
-        || am instanceof Line3D || am instanceof MzcKirchhoffPlate || am instanceof PlaneFrame
-        || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss
-        || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
-        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
-        || am instanceof TimoshenkoSpaceFrame) {
+    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BfsKirchhoffPlate || am instanceof CkzKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
+        || am instanceof Grid || am instanceof Heterosis || am instanceof Line1D || am instanceof Line2D || am instanceof Line3D || am instanceof MzcKirchhoffPlate || am instanceof PlaneFrame
+        || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
+        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame) {
       return true;
     }
     return false;
   }
 
   /**
+   * Returns the sel.
    * @return the sel
    */
   public LinearEquationSystems getSel() {
     return sel;
   }
 
-  // b is global coordinate and e1 is the element that b lies on it.
   /**
    * @param b global coordinate
    * @param e1 is the element that b lies on it

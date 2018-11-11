@@ -76,32 +76,25 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * A class to combine the numerical core classes resulting in a plate static
- * linear analysis.
- * 
+ * A class to combine the numerical core classes resulting in a plate static linear analysis.
  * @author Samuel Penna & Roque Pitangueira & Carlos Belem & Debora Cordeiro.
  * @since 22/07/2009
  */
 public class PlateStaticLinearAnalysis extends Combinable implements Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
 
   private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
 
   /**
-   * Constructor default.
+   * Default constructor.
    */
   public PlateStaticLinearAnalysis() {
 
   }
 
   /**
-   * Constructs a Plate Static Linear Analysis and assigns the chosen analysis
-   * model.
-   * 
+   * Constructs a Plate Static Linear Analysis and assigns the chosen analysis model.
    * @param analysisModelLabel the label of the chosen analysis model
    */
   public PlateStaticLinearAnalysis(String analysisModelLabel) {
@@ -112,10 +105,10 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     super.setMaterialsMap(new HashMap<String, Material>());
     super.setDegenerationsMap(new HashMap<String, Degeneration>());
 
-    // Setting the defaut Degeneration
+    // Setting the default Degeneration
     this.addDegeneration("Section", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));
 
-    // setting the defaut Material
+    // setting the default Material
     this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
 
     // setting the default Material at default Degeneration
@@ -133,31 +126,27 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     super.setLoadCases(new ArrayList<LoadCase>());
   }
 
-  /**
-   * @return the label of this class.
-   */
+  @Override
   public String getLabel() {
     return "Plate Static Linear Analysis";
   }
 
   @Override
-  protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
+  protected ArrayList<AnalysisModel> getValidAnalysisModelsFromInsane() {
     ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
     anlModelList.add(new ReissnerMindlinPlate());
     return anlModelList;
   }
 
   @Override
-  protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
+  protected ArrayList<Degeneration> getValidDegenerationsFromInsane() {
     ArrayList<Degeneration> degenerationsList = Degeneration.getCombinables(this.getAnalysisModel());
     return degenerationsList;
   }
 
-  /**
-   * @return the arraylist of degenerations.
-   */
+  @Override
   public ArrayList<String> getValidDegenerationTypes() {
-    ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromINSANE();
+    ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromInsane();
     ArrayList<String> m = new ArrayList<String>();
     for (int i = 0; i < degenerationList.size(); i++) {
       if (degenerationList.get(i) instanceof PrescribedDegeneration) {
@@ -169,19 +158,13 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     return m;
   }
 
-  /**
-   * This method returns a hash map with the necessary values for a given
-   * instance.
-   * 
-   * @param s the instance name
-   * @return the material values
-   */
+  @Override
   public Object getValidDegenerationMap(String s) {
     ArrayList<String> degenerationsList = this.getValidDegenerationTypes();
     Degeneration deg = null;
     for (int i = 0; i < degenerationsList.size(); i++) {
       if (degenerationsList.get(i).equals(s)) {
-        deg = this.getValidDegenerationsFromINSANE().get(i);
+        deg = this.getValidDegenerationsFromInsane().get(i);
         i = degenerationsList.size();
       }
     }
@@ -199,13 +182,6 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     return values;
   }
 
-  /**
-   * Allows the degeneration creation.
-   * 
-   * @param label the degeneration's label.
-   * @param instance the type.
-   * @param values the degeneration's value.
-   */
   @SuppressWarnings("unchecked")
   @Override
   public void addDegeneration(String label, String instance, Object values) {
@@ -222,12 +198,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     }
   }
 
-  /**
-   * This method returns an object with the existing degeneration values.
-   * 
-   * @param key the material's name
-   * @return the map with the materials values
-   */
+  @Override
   public HashMap<String, Double> getDegenerationValues(String key) {
     HashMap<String, Double> map = new HashMap<String, Double>();
     if (this.getDegenerationsMap().keySet().contains(key)) {
@@ -236,45 +207,23 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
 
       } else {
         map = new HashMap<String, Double>();
-        map.put("MATERIAL_POINTS",
-            Double.parseDouble("" + this.getDegenerationsMap().get(key).getMaterialPoints().size()));
+        map.put("MATERIAL_POINTS", Double.parseDouble("" + this.getDegenerationsMap().get(key).getMaterialPoints().size()));
       }
     }
 
     return map;
   }
 
-  /**
-   * This method sets a degeneration value by receiving the degeneration's
-   * label, the value's key and the value itself.
-   * 
-   * @param key the values's name
-   * @param label the degeneration's label
-   * @param value the value
-   */
+  @Override
   public void setDegenerationValues(String label, String key, double value) {
     ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key, value);
   }
 
-  /**
-   * This method sets a material value by receiving the material's label, the
-   * value's key and the value itself.
-   * 
-   * @param key the values's name
-   * @param label the degeneration's label
-   * @param value the value
-   */
+  @Override
   public void setMaterialValues(String label, String key, double value) {
     this.getMaterialsMap().get(label).setMaterialValues(key, value);
   }
 
-  /**
-   * Sets a material at a prescribed degeneration.
-   * 
-   * @param label the degeneration's label.
-   * @param instance the type.
-   * @param mat the degeneration's material.
-   */
   @Override
   public void setMaterialAtDegeneration(String label, String instance, String mat) {
     if (instance.equals("PrescribedDegeneration")) {
@@ -298,12 +247,6 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     return usedMat;
   }
 
-  /**
-   * Gets the material of a prescribed degeneration.
-   * 
-   * @param deg the degeneration's label
-   * @return mat the material's label
-   */
   @Override
   public String getMaterialOfDegeneration(String deg) {
     Degeneration degeneretion = this.getDegenerationsMap().get(deg);
@@ -315,14 +258,9 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     return mat;
   }
 
-  /**
-   * Builder of the finite element model.
-   * 
-   * @param dataStructure the data structure
-   * @return femModel
-   */
+  @Override
   public FemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
-    ArrayList<String> dOFLabels = super.getAnalysisModelDOFLabels().getPointValue();
+    ArrayList<String> dofLabels = super.getAnalysisModelDofLabels().getPointValue();
 
     FemModel model = new FemModel();
 
@@ -364,27 +302,27 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
       DoublePointValues springs = new DoublePointValues();
       springs.setPoint(vertex.getCoords());
 
-      for (int j = 0; j < dOFLabels.size(); j++) {
+      for (int j = 0; j < dofLabels.size(); j++) {
         try {
-          restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dOFLabels.get(j)));
+          restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           restraints.addPointValue(false);
         }
 
         try {
-          preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
+          preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           preDisplacements.addPointValue(0.0);
         }
 
         try {
-          mass.addPointValue((Double) vertex.getValue("MASS-" + dOFLabels.get(j)));
+          mass.addPointValue((Double) vertex.getValue("MASS-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           mass.addPointValue(0.0);
         }
 
         try {
-          springs.addPointValue((Double) vertex.getValue("SPRING-" + dOFLabels.get(j)));
+          springs.addPointValue((Double) vertex.getValue("SPRING-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           springs.addPointValue(0.0);
         }
@@ -394,11 +332,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
       node.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
       node.setNodeValues(Node.COEFFICIENTS_C, springs);
       node.setNodeValues(Node.COEFFICIENTS_A, mass);
-
-      /*****************************************/
       node.setAngle(0.0);
-      /*****************************************/
-
       model.add(node);
     }
 
@@ -418,31 +352,25 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
       element.setLabel(face.getId());
       element.setAnalysisModel(super.getAnalysisModel());
       element.setProblemDriver(super.getProblemDriver());
-      /*****************************************/
       if (element instanceof Triangular) {
-        element.setShape(super.getNCSTriangularShape());
+        element.setShape(super.getNcsTriangularShape());
       } else {
-        element.setShape(super.getNCSQuadrilateralShape());
+        element.setShape(super.getNcsQuadrilateralShape());
       }
-      /*****************************************/
       element.setConstitutiveModel(super.getConstitutiveModel());
       element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
 
-      /*****************************************/
-      if (!model.getDegenerationsList()
-          .contains((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
+      if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
         model.add((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
       }
 
-      if (!model.getMaterialsList()
-          .contains(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial())) {
+      if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial())) {
         model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial());
       }
 
       if (!model.getConstitutiveModelsList().contains(super.getConstitutiveModel())) {
         model.add(super.getConstitutiveModel());
       }
-      /*****************************************/
       incidence.clear();
       HalfEdge halfEdge;
       for (int j = 0; j < face.getLoopList().get(0).getHalfEdgeList().size(); j++) {
@@ -460,20 +388,16 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
         DoublePointValues preDisplacements = new DoublePointValues();
         preDisplacements.setPoint(incidence.get(j).getCoords());
 
-        for (int k = 0; k < dOFLabels.size(); k++) {
+        for (int k = 0; k < dofLabels.size(); k++) {
           try {
-            preDisplacements.addPointValue((Double) incidence.get(j).getValue("PREDISPLACEMENT-" + dOFLabels.get(k)));
+            preDisplacements.addPointValue((Double) incidence.get(j).getValue("PREDISPLACEMENT-" + dofLabels.get(k)));
           } catch (NullPointerException e) {
             preDisplacements.addPointValue(0.0);
           }
         }
 
         elementNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacements);
-
-        /*****************************************/
         elementNode.setAngle(0.0);
-        /*****************************************/
-
         list.add(elementNode);
       }
 
@@ -517,11 +441,8 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
             }
           }
 
-          double[][] m = {
-              { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(),
-                  edge.getVStart().getCoords().getZ() },
-              { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(),
-                  edge.getVEnd().getCoords().getZ() } };
+          double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() },
+              { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
           IMatrix matrix = new IMatrix(m);
           IMatrix rot = this.getEdgeRotationMatrix(matrix);
           IMatrix rotation = new IMatrix(rot.getMatrix());
@@ -540,9 +461,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
               temp.mul(rotation, pVector);
 
               PointLoad pl = new PointLoad();
-              pl.setCoord(edge.getVStart().getCoords().getX() + temp.getElement(0),
-                  edge.getVStart().getCoords().getY() + temp.getElement(1),
-                  edge.getVStart().getCoords().getZ() + temp.getElement(2));
+              pl.setCoord(edge.getVStart().getCoords().getX() + temp.getElement(0), edge.getVStart().getCoords().getY() + temp.getElement(1), edge.getVStart().getCoords().getZ() + temp.getElement(2));
               pl.setLoad(domainLoads.get(k).getList().get(0).getLoads());
 
               pointLoads.add(pl);
@@ -557,20 +476,17 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
               IVector temp2 = new IVector(p2Vector.getSize());
               temp2.mul(rotation, p2Vector);
 
-              ElementLoad el = new ElementLineLoad();
-
               PointLoad pl1 = new PointLoad();
-              pl1.setCoord(edge.getVStart().getCoords().getX() + temp1.getElement(0),
-                  edge.getVStart().getCoords().getY() + temp1.getElement(1),
+              pl1.setCoord(edge.getVStart().getCoords().getX() + temp1.getElement(0), edge.getVStart().getCoords().getY() + temp1.getElement(1),
                   edge.getVStart().getCoords().getZ() + temp1.getElement(2));
               pl1.setLoad(domainLoads.get(k).getList().get(0).getLoads());
 
               PointLoad pl2 = new PointLoad();
-              pl2.setCoord(edge.getVStart().getCoords().getX() + temp2.getElement(0),
-                  edge.getVStart().getCoords().getY() + temp2.getElement(1),
+              pl2.setCoord(edge.getVStart().getCoords().getX() + temp2.getElement(0), edge.getVStart().getCoords().getY() + temp2.getElement(1),
                   edge.getVStart().getCoords().getZ() + temp2.getElement(2));
               pl2.setLoad(domainLoads.get(k).getList().get(1).getLoads());
 
+              ElementLoad el = new ElementLineLoad();
               ((ElementLineLoad) el).add(pl1);
               ((ElementLineLoad) el).add(pl2);
               ((ElementLineLoad) el).initShape();
@@ -583,10 +499,8 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList()
-                .size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId()
-                  .equals(keysPLoad.get(j))) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId().equals(keysPLoad.get(j))) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -654,16 +568,12 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
 
         if (keysIniEq.get(j).split("-")[1].trim().equals("I")) {
 
-          InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
-
           String key = "";
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList()
-                .size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId()
-                  .equals(keysIniEq.get(j).split("-")[0].trim())) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId().equals(keysIniEq.get(j).split("-")[0].trim())) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -686,6 +596,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
             }
           }
 
+          InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
           iniEqLoad.setElement(model.getElement(key));
           iniEqLoad.setNodeLabel(edge.getVStart().getId());
           iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
@@ -694,16 +605,12 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
 
         } else if (keysIniEq.get(j).split("-")[1].trim().equals("F")) {
 
-          InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
-
           String key = "";
           boolean found = false;
 
           for (int k = 0; k < dataStructure.getFacesList().size(); k++) {
-            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList()
-                .size(); l++) {
-              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId()
-                  .equals(keysIniEq.get(j).split("-")[0].trim())) {
+            for (int l = 0; l < dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().size(); l++) {
+              if (dataStructure.getFacesList().get(k).getLoopList().get(0).getHalfEdgeList().get(l).getEdge().getId().equals(keysIniEq.get(j).split("-")[0].trim())) {
                 key = dataStructure.getFacesList().get(k).getId();
                 found = true;
                 break;
@@ -726,6 +633,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
             }
           }
 
+          InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
           iniEqLoad.setElement(model.getElement(key));
           iniEqLoad.setNodeLabel(edge.getVEnd().getId());
           iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
@@ -777,15 +685,7 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     return model;
   }
 
-  /**
-   * Verifies if everything is ok with the model information. a) Element without
-   * section b) Section without material c) Section with null thickness d) No
-   * load combinations e) Load combination without load cases f) There is an
-   * element that is not triangular or quadrilateral
-   * 
-   * @param dataStructure the Half Edge Data Structure to verify
-   * @return message The error message.
-   */
+  @Override
   public String verifyDataConsistency(HalfEdgeDataStructure dataStructure) {
     int a = 0;
     int b = 0;
@@ -803,10 +703,8 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
         if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() == null) {
           b++;
         }
-        if ((Degeneration) super.getDegenerationsMap()
-            .get(face.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
-          if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getDegenerationValues()
-              .get(Degeneration.THICKNESS) == 0.0) {
+        if ((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
+          if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.THICKNESS) == 0.0) {
             c++;
           }
         }
@@ -824,15 +722,13 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     }
 
     for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-      if (dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() < 3
-          || dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() > 4) {
+      if (dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() < 3 || dataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size() > 4) {
         f++;
       }
     }
 
     for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-      if (dataStructure.getEdgesList().get(i).getRightHalfEdge().getLoop() == null
-          && dataStructure.getEdgesList().get(i).getLeftHalfEdge().getLoop() == null) {
+      if (dataStructure.getEdgesList().get(i).getRightHalfEdge().getLoop() == null && dataStructure.getEdgesList().get(i).getLeftHalfEdge().getLoop() == null) {
         f++;
       }
     }
@@ -876,95 +772,72 @@ public class PlateStaticLinearAnalysis extends Combinable implements Serializabl
     return msg;
   }
 
-  /**
-   * This method returns a String array list with the instanciable material
-   * classes.
-   * 
-   * @return m the string array list
-   */
+  @Override
   public ArrayList<String> getValidIterativeStrategyTypes() {
     ArrayList<String> m = new ArrayList<String>();
     m.add("Not Supported");
     return m;
   }
 
-  /**
-   * @return the analysis type list.
-   */
-  protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromINSANE() {
+  @Override
+  protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromInsane() {
     return null;
   }
 
-  /**
-   * This method returns a Hash Map with the existing materials values.
-   * 
-   * @param key the material's name
-   * @return the map with the materials values
-   */
+  @Override
   public String[] getIterativeStrategyKeys(String key) {
     String[] isKeys = new String[1];
     isKeys[0] = "Not Supported";
     return isKeys;
   }
 
-  /**
-   * @return the analysis type list.
-   */
+  @Override
   public String getSolutionName() {
     return "SteadyState";
   }
 
-  /**
-   * @return the analysis type list.
-   */
-  public String[] getValidStepsFromINSANE() {
+  @Override
+  public String[] getValidStepsFromInsane() {
     String[] keys = new String[1];
     keys[0] = "Not Supported";
     return keys;
   }
 
-  /**
-   * @return the analysis type list.
-   */
+  @Override
   public String[] getSolutionValues() {
     SteadyState sol = new SteadyState();
     return sol.getKeys();
   }
 
-  /**
-   * @return the analysis type list.
-   */
+  @Override
   public Solution getSolution() {
     SteadyState sep = new SteadyState();
     return sep;
   }
 
-  /**
-   * @return the degenerationsDataStructureMap
-   */
+  @Override
   public HashMap<String, HalfEdgeDataStructure> getDegenerationsDataStructureMap() {
     return degenerationsDataStructureMap;
   }
 
-  /**
-   * @param degenerationsDataStructureMap the degenerationsDataStructureMap to
-   *          set
-   */
+  @Override
   public void setDegenerationsDataStructureMap(HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap) {
     this.degenerationsDataStructureMap = degenerationsDataStructureMap;
   }
 
   @Override
-  protected ArrayList<Shape> getValidShapesFromINSANE() {
+  protected ArrayList<Shape> getValidShapesFromInsane() {
     // TODO Auto-generated method stub
     return null;
   }
 
   /**
+   * Returns the rotation matrix.
    * @param cN the matrix
    * @return the matrix
    */
   public IMatrix getEdgeRotationMatrix(IMatrix cN) {
     return ((Plate) this.getAnalysisModel()).getEdgeRotationMatrix(cN);
   }
+  
 }

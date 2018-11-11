@@ -86,6 +86,7 @@ public class FacesComposer implements Composable {
   private HashMap<String, boolean[]> isHoleCirc = new HashMap<String, boolean[]>();
 
   /**
+   * Constructor.
    * @param view the view
    * @param dataStructure the data structure
    */
@@ -164,7 +165,6 @@ public class FacesComposer implements Composable {
 
   /**
    * The method draws the faces.
-   * 
    * @param drawable the jogl drawable.
    */
   public void facesDrawT(GLAutoDrawable drawable) {
@@ -199,12 +199,10 @@ public class FacesComposer implements Composable {
           coordsList.add(faceVList.get(j).getCoords().getCoords());
         }
 
-        GLU.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
-        GLU.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
-        GLU.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
-        GLU.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
-        // glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); //
-        // combineCallback);
+        GLU.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback);
+        GLU.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback);
+        GLU.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback);
+        GLU.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback);
 
         GLU.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_RULE, GLU.GLU_TESS_WINDING_NONZERO);
 
@@ -228,8 +226,6 @@ public class FacesComposer implements Composable {
           if (((Face) holesList.get(z).getRepresents()).getId().trim() == f.getId().trim()) {
 
             FaceDraw hD = holesList.get(z);
-            // LinkedList<Vertex> holeVList =
-            // dataStructure.getVerticesFace(f);
             LinkedList<Vertex> holeVList = hD.getVerticesList();
             LinkedList<double[]> holeCoordsList = new LinkedList<double[]>();
 
@@ -254,7 +250,7 @@ public class FacesComposer implements Composable {
         }
 
         // finish the face
-        GLU.gluTessEndPolygon(tobj); // AQUI
+        GLU.gluTessEndPolygon(tobj);
         gl.glEndList();
         GLU.gluDeleteTess(tobj);
 
@@ -309,56 +305,51 @@ public class FacesComposer implements Composable {
             gl.glRasterPos3f((float) ((((Circle) curve).getCenter().getX() + ((Circle) curve).getRadius() + delta / 4)),
                 (float) ((((Circle) curve).getCenter().getY() + ((Circle) curve).getRadius() + delta / 4)),
                 (float) ((((Circle) curve).getCenter().getZ())));
-            glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+            glut.glutBitmapString(faceVisualizable.getFontOpenGl(), f.getId());
           } else if (curve instanceof Arc) {
             int pos = Math.abs(((Arc) curve).getAuxiliarPoints().length / 2);
             gl.glRasterPos3f((float) ((((Arc) curve).getAuxiliarPoints()[pos]).getX() + delta),
                 (float) ((((Arc) curve).getAuxiliarPoints()[pos]).getY() + delta),
                 (float) (((Arc) curve).getAuxiliarPoints()[pos]).getZ());
-            glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+            glut.glutBitmapString(faceVisualizable.getFontOpenGl(), f.getId());
           } else if (curve instanceof QuadraticCurve) {
             curve.setNParts(100);
             int pos = Math.abs(((QuadraticCurve) curve).getDiscrete().length / 2);
             gl.glRasterPos3f((float) ((((QuadraticCurve) curve).getDiscrete()[pos]).getX() + delta),
                 (float) ((((QuadraticCurve) curve).getDiscrete()[pos]).getY() + delta),
                 (float) (((QuadraticCurve) curve).getDiscrete()[pos]).getZ());
-            glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+            glut.glutBitmapString(faceVisualizable.getFontOpenGl(), f.getId());
           } else if (curve instanceof CubicCurve) {
             curve.setNParts(100);
             int pos = Math.abs(((CubicCurve) curve).getDiscrete().length / 2);
             gl.glRasterPos3f((float) ((((CubicCurve) curve).getDiscrete()[pos]).getX() + delta),
                 (float) ((((CubicCurve) curve).getDiscrete()[pos]).getY() + delta),
                 (float) (((CubicCurve) curve).getDiscrete()[pos]).getZ());
-            glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+            glut.glutBitmapString(faceVisualizable.getFontOpenGl(), f.getId());
           } else if (curve instanceof L3Curve) {
             curve.setNParts(100);
             int pos = Math.abs(((L3Curve) curve).getDiscrete().length / 2);
             gl.glRasterPos3f((float) ((((L3Curve) curve).getDiscrete()[pos]).getX() + delta),
                 (float) ((((L3Curve) curve).getDiscrete()[pos]).getY() + delta),
                 (float) (((L3Curve) curve).getDiscrete()[pos]).getZ());
-            glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+            glut.glutBitmapString(faceVisualizable.getFontOpenGl(), f.getId());
           } else if (curve instanceof L4Curve) {
             curve.setNParts(100);
             int pos = Math.abs(((L4Curve) curve).getDiscrete().length / 2);
             gl.glRasterPos3f((float) ((((L4Curve) curve).getDiscrete()[pos]).getX() + delta),
                 (float) ((((L4Curve) curve).getDiscrete()[pos]).getY() + delta),
                 (float) (((L4Curve) curve).getDiscrete()[pos]).getZ());
-            glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+            glut.glutBitmapString(faceVisualizable.getFontOpenGl(), f.getId());
           } else if (curve instanceof Group) {
             curve.setNParts(100);
             int pos = Math.abs(((Group) curve).getDiscrete().length / 2);
             gl.glRasterPos3f((float) ((((Group) curve).getDiscrete()[pos]).getX() + delta),
                 (float) ((((Group) curve).getDiscrete()[pos]).getY() + delta),
                 (float) (((Group) curve).getDiscrete()[pos]).getZ());
-            glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+            glut.glutBitmapString(faceVisualizable.getFontOpenGl(), f.getId());
           } else {
-            // gl.glRasterPos3f((float) ((((edge.getVertex().getCoords().getX()
-            // + delta)))),
-            // (float) ((((edge.getVertex().getCoords().getY() + delta)))),
-            // (float)
-            // (((edge.getVertex().getCoords().getZ()))));
             gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
-            glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+            glut.glutBitmapString(faceVisualizable.getFontOpenGl(), f.getId());
 
           }
         }
@@ -368,7 +359,6 @@ public class FacesComposer implements Composable {
 
   /**
    * The method draws the faces.
-   * 
    * @param drawable the jogl drawable.
    */
   public void facesDraw(GLAutoDrawable drawable) {
@@ -400,7 +390,7 @@ public class FacesComposer implements Composable {
           gl.glColor3i(255, 255, 255);
           gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
           gl.glEnable(GL2.GL_DEPTH_TEST);
-          glut.glutBitmapString(faceVisualizable.getFontOpenGL(), f.getId());
+          glut.glutBitmapString(faceVisualizable.getFontOpenGl(), f.getId());
           gl.glDisable(GL2.GL_DEPTH_TEST);
         }
       }
@@ -524,6 +514,7 @@ public class FacesComposer implements Composable {
   }
 
   /**
+   * Returns the data structure.
    * @return the data structure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -531,6 +522,7 @@ public class FacesComposer implements Composable {
   }
 
   /**
+   * Sets the data structure.
    * @param dataStructure the data structure to set
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
@@ -544,15 +536,13 @@ public class FacesComposer implements Composable {
 
   /**
    * Makes the vertices list.
-   * 
    * @param vList the list of vertices of the loop
    * @param heList the list of half-edges of the loop
    */
   private void makeVerticesList(LinkedList<Vertex> vList, LinkedList<HalfEdge> heList) {
     for (int iii = 0; iii < heList.size(); iii++) {
 
-      // defines the type of face to be composed, based on the type of
-      // edge
+      // defines the type of face to be composed, based on the type of edge
       Curve shapeCurve = heList.get(iii).getEdge().getShapeCurve();
 
       // composes a regular face
@@ -727,10 +717,8 @@ public class FacesComposer implements Composable {
   class TessellCallBack implements GLUtessellatorCallback {
     private GL2 gl;
 
-    // private GLU glu;
-
     /**
-     * 
+     * Constructor. 
      * @param gl gl
      * @param glu glu
      */
@@ -739,25 +727,17 @@ public class FacesComposer implements Composable {
       // this.glu = glu;
     }
 
-    /**
-     * 
-     * @param type type
-     */
+    @Override
     public void begin(int type) {
       gl.glBegin(type);
     }
 
-    /**
-     * 
-     */
+    @Override
     public void end() {
       gl.glEnd();
     }
 
-    /**
-     * 
-     * @param vertexData vertexData
-     */
+    @Override
     public void vertex(Object vertexData) {
       double[] pointer;
       if (vertexData instanceof double[]) {
@@ -770,26 +750,12 @@ public class FacesComposer implements Composable {
       }
     }
 
-    /**
-     * 
-     * @param vertexData vertexData
-     * @param polygonData polygonData
-     */
+    @Override
     public void vertexData(Object vertexData, Object polygonData) {
 
     }
 
-    /**
-     * CombineCallback is used to create a new vertex when edges intersect.
-     * coordinate location is trivial to calculate, but weight[4] may be used to
-     * average color, normal, or texture coordinate data. In this program, color
-     * is weighted.
-     * 
-     * @param coords coords
-     * @param data Object[] data
-     * @param weight weight
-     * @param outData Object[] outData
-     */
+    @Override
     public void combine(double[] coords, Object[] data, float[] weight, Object[] outData) {
       double[] vertex = new double[6];
 
@@ -805,62 +771,35 @@ public class FacesComposer implements Composable {
 
     }
 
-    /**
-     * @param coords coords
-     * @param data Object[] data
-     * @param weight weight
-     * @param outData Object[] outData
-     * @param polygonData the polygonData
-     */
+    @Override
     public void combineData(double[] coords, Object[] data, float[] weight, Object[] outData, Object polygonData) {
 
     }
 
-    /**
-     * @param errnum the number of the error
-     */
+    @Override
     public void error(int errnum) {
-      // String estring;
-      //
-      // estring = glu.gluErrorString(errnum);
-      // System.err.println("Tessellation Error: " + estring);
-      // System.exit(0);
     }
 
-    /**
-     * @param type type
-     * @param polygonData polygonData
-     */
+    @Override
     public void beginData(int type, Object polygonData) {
-
     }
 
-    /**
-     * @param polygonData polygonData
-     */
+    @Override
     public void endData(Object polygonData) {
     }
 
-    /**
-     * @param boundaryEdge the boundary edge
-     */
+    @Override
     public void edgeFlag(boolean boundaryEdge) {
     }
 
-    /**
-     * @param boundaryEdge the boundary edge
-     * @param polygonData polygonData
-     */
+    @Override
     public void edgeFlagData(boolean boundaryEdge, Object polygonData) {
     }
 
-    /**
-     * @param errnum the number of the error
-     * @param polygonData polygonData
-     */
+    @Override
     public void errorData(int errnum, Object polygonData) {
     }
-  } // tessellCallBack
+  }
 
   @Override
   public void removeAll() {

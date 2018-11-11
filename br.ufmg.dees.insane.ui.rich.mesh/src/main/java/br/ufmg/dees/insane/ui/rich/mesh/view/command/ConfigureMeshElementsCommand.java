@@ -42,6 +42,7 @@ public class ConfigureMeshElementsCommand implements Command {
   private InternalInterface parent;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public ConfigureMeshElementsCommand(InternalInterface parent) {

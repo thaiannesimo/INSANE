@@ -223,13 +223,6 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
                   vList.add(eList.get(i).getCenter());
                 }
 
-                /*
-                 * if (!vList.contains(dataStructure.getVertex(((Arc)
-                 * curve).getAuxiliarPoint()))) {
-                 * vList.add(dataStructure.getVertex(((Arc)
-                 * curve).getAuxiliarPoint())); }
-                 */
-
               } else if (curve instanceof QuadraticCurve) {
 
                 if (!vList.contains(eList.get(i).getControl1())) {
@@ -291,9 +284,7 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
       }
     });
 
-    // panel.updateUI();
-
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -307,4 +298,4 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
     // TODO Auto-generated method stub
   }
 
-} // end
+}

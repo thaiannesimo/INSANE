@@ -166,7 +166,7 @@ public final class ImportSettingsDialog extends JDialog {
   }
 
   /**
-   * 
+   * action method.
    */
   private void action() {
     owner.getImportSettings().setInternalVariableOn(internalVariableCheckBox.isSelected());

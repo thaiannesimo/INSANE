@@ -65,7 +65,8 @@ public class OpenMeshCommand implements Command {
   }
 
   /**
-   * @param owner insane interface
+   * Constructor.
+   * @param owner owner InternalInterface
    */
   public OpenMeshCommand(InsaneInterface owner) {
     this.owner = owner;

@@ -51,8 +51,7 @@ import javax.swing.border.TitledBorder;
 /**
  * A class to organize the semi-grid mesh generator.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since April, 2015.
  */
 public class DefineGridGenerateMeshDialog extends JDialog implements ActionListener {
@@ -62,8 +61,7 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
    * 
    * @param parent The parent to be set.
    * @param modal The modal to be set.
-   * @param elementSize The average size of the sides of the triangular
-   *          elements.
+   * @param elementSize The average size of the sides of the triangular elements.
    */
   public DefineGridGenerateMeshDialog(InternalInterfacePlaneMesh parent, boolean modal, double elementSize) {
     super(parent.getOwner(), modal);
@@ -90,7 +88,7 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
   private Controller controller;
 
   /**
-   * 
+   * initComponents.
    */
   public void initComponents() {
     Image ico = Toolkit.getDefaultToolkit()
@@ -178,7 +176,6 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
           original = controller.getModel();
         }
 
-        // intFrame.getView().getViewStateJOGL().getVertexVisualizable().setIsOn(false);
         controller.deSelectAll();
 
         GridBasedMeshConstructor meshConstructor = new GridBasedMeshConstructor(controller, original,
@@ -211,9 +208,7 @@ public class DefineGridGenerateMeshDialog extends JDialog implements ActionListe
     controller = null;
   }
 
-  /**
-   * @param e
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

@@ -59,7 +59,7 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMDeVree.STRAIN_TENSOR)));
-    Tensor m = new Tensor(elasticTensor.ijklDOTkl(strainTensor));
+    Tensor m = new Tensor(elasticTensor.ijkldotkl(strainTensor));
     m.scale(-1.0);
     return m;
   }
@@ -88,7 +88,7 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
     // deformacao
     // energeticamente ativas, o equil�brio tangente fica mais estavel.
     // double je = e.ijDOTij(e).getValue();
-    double je = 0.5 * e.ijDOTij(e).getValue();
+    double je = 0.5 * e.ijdotij(e).getValue();
 
     Tensor dJeDe = e.scale(2.0);
     /*
@@ -103,14 +103,14 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
     // depsDeps.setValue(3, 1, 3, 1, 1.0);depsDeps.setValue(3, 2, 3, 2,
     // 1.0);depsDeps.setValue(3, 3, 3, 3, 1.0);
 
-    Tensor depsDeps = delta.ikVECjl(delta).add2(delta.ilVECjk(delta)).scale2(0.5);
-    Tensor deDeps1 = delta.ijVECkl(delta).scale(1.0 / 3.0);
+    Tensor depsDeps = delta.ikvecjl(delta).add2(delta.ilvecjk(delta)).scale2(0.5);
+    Tensor deDeps1 = delta.ijveckl(delta).scale(1.0 / 3.0);
     /*
      * deDeps1 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl)
      */
     Tensor deDeps = depsDeps.sub3(deDeps1);
 
-    Tensor dJeDeps = dJeDe.klDOTklij(deDeps);
+    Tensor dJeDeps = dJeDe.kldotklij(deDeps);
 
     Tensor n = new Tensor(2);
     if (je != 0.0 && tre != 0.0) {
@@ -168,7 +168,7 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
     // energeticamente ativas, o equil�brio tangente fica mais estavel.
     // double je = e.ijDOTij(e).getValue();
 
-    double je = 0.5 * e.ijDOTij(e).getValue();
+    double je = 0.5 * e.ijdotij(e).getValue();
     double value = ((k - 1.0) / (2.0 * k * (1.0 - 2.0 * v))) * tre
         + ((1.0 / (2.0 * k)) * Math.sqrt(((Math.pow(k - 1.0, 2)) / (Math.pow(1.0 - 2.0 * v, 2))) * Math.pow(tre, 2)
             + ((12.0 * k) / (Math.pow(1.0 + v, 2))) * je));

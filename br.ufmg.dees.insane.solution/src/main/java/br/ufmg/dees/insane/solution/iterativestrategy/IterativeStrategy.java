@@ -1,5 +1,5 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+* INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -33,61 +33,63 @@ import java.util.HashMap;
 
 /**
  * A class defining a iterative strategy.
- *
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
 public interface IterativeStrategy extends Serializable {
 
   /**
+   * Returns the first iteractive load factor.
    * @return the first iteractive load factor
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when run by web Service - substitution of system.exit)
    */
   public abstract double getPredictor() throws Exception;
 
   /**
+   * Returns the current iteractive load factor.
    * @return the current iteractive load factor
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-   *           execution when runned by web Service - substitution of
-   *           system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when run by web Service - substitution of system.exit)
    */
   public abstract double getCorrector() throws Exception;
 
   /**
+   * Returns initial Load Factor.
    * @return initial Load Factor
    */
   public abstract double getLoadFactor();
 
   /**
+   * Sets initial Load Factor.
    * @param lf the first load factor
    */
   public abstract void setLoadFactor(double lf);
 
   /**
+   * Returns Load Factor.
    * @return Load Factor
    */
   public abstract double getLambda();
 
   /**
+   * Sets the current step.
    * @param sp the current step
    */
   public abstract void setStep(Step sp);
 
   /**
+   * Returns the current step.
    * @return the current step
    */
   public abstract Step getStep();
 
   /**
    * Initializes an iterative strategy from a map.
-   * 
    * @param map map
    */
   public void setIterativeStrategy(HashMap<String, Object> map);
 
   /**
+   * Returns keys.
    * @return keys
    */
   public String[] getKeys();

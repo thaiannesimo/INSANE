@@ -37,8 +37,8 @@ import java.awt.Rectangle;
 import java.awt.Shape;
 
 /**
- * @author Fernanda Mello, Flavio Fonseca, Roque Pitangueira, Samuel Penna,
- *         Tulio Antunes
+ * NodalLoadDraw class.
+ * @author Fernanda Mello, Flavio Fonseca, Roque Pitangueira, Samuel Penna, Tulio Antunes
  * @since April 2004 Last Update: December 2012
  */
 public abstract class NodalLoadDraw extends Draw {
@@ -49,7 +49,7 @@ public abstract class NodalLoadDraw extends Draw {
   /**
    * Inner class DX.
    */
-  public static class DX extends NodalLoadDraw {
+  public static class Dx extends NodalLoadDraw {
 
     /**
      * Constructor.
@@ -58,7 +58,7 @@ public abstract class NodalLoadDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public DX(IPoint3d vo, IView view, Object represents) {
+    public Dx(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -176,7 +176,7 @@ public abstract class NodalLoadDraw extends Draw {
   /**
    * Inner class DY.
    */
-  public static class DY extends NodalLoadDraw {
+  public static class Dy extends NodalLoadDraw {
 
     /**
      * Constructor.
@@ -185,7 +185,7 @@ public abstract class NodalLoadDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public DY(IPoint3d vo, IView view, Object represents) {
+    public Dy(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -302,7 +302,7 @@ public abstract class NodalLoadDraw extends Draw {
   /**
    * Inner class DZ.
    */
-  public static class DZ extends NodalLoadDraw {
+  public static class Dz extends NodalLoadDraw {
 
     /**
      * Constructor.
@@ -311,7 +311,7 @@ public abstract class NodalLoadDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public DZ(IPoint3d vo, IView view, Object represents) {
+    public Dz(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -429,7 +429,7 @@ public abstract class NodalLoadDraw extends Draw {
   /**
    * Inner class RX.
    */
-  public static class RX extends NodalLoadDraw {
+  public static class Rx extends NodalLoadDraw {
 
     /**
      * Constructor.
@@ -438,7 +438,7 @@ public abstract class NodalLoadDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public RX(IPoint3d vo, IView view, Object represents) {
+    public Rx(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -598,7 +598,7 @@ public abstract class NodalLoadDraw extends Draw {
   /**
    * Inner class RXPlate.
    */
-  public static class RXPlate extends NodalLoadDraw {
+  public static class RxPlate extends NodalLoadDraw {
 
     /**
      * Constructor.
@@ -607,7 +607,7 @@ public abstract class NodalLoadDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public RXPlate(IPoint3d vo, IView view, Object represents) {
+    public RxPlate(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -766,7 +766,7 @@ public abstract class NodalLoadDraw extends Draw {
   /**
    * Inner class RY.
    */
-  public static class RY extends NodalLoadDraw {
+  public static class Ry extends NodalLoadDraw {
 
     /**
      * Constructor.
@@ -775,7 +775,7 @@ public abstract class NodalLoadDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public RY(IPoint3d vo, IView view, Object represents) {
+    public Ry(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -934,7 +934,7 @@ public abstract class NodalLoadDraw extends Draw {
   /**
    * Inner class RYPlate.
    */
-  public static class RYPlate extends NodalLoadDraw {
+  public static class RyPlate extends NodalLoadDraw {
 
     /**
      * Constructor.
@@ -943,7 +943,7 @@ public abstract class NodalLoadDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public RYPlate(IPoint3d vo, IView view, Object represents) {
+    public RyPlate(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -1103,7 +1103,7 @@ public abstract class NodalLoadDraw extends Draw {
   /**
    * Inner class RZ.
    */
-  public static class RZ extends NodalLoadDraw {
+  public static class Rz extends NodalLoadDraw {
 
     /**
      * Constructor.
@@ -1112,7 +1112,7 @@ public abstract class NodalLoadDraw extends Draw {
      * @param view view
      * @param represents represents
      */
-    public RZ(IPoint3d vo, IView view, Object represents) {
+    public Rz(IPoint3d vo, IView view, Object represents) {
       this.setVo(vo);
       this.setView(view);
       this.setRepresents(represents);
@@ -1268,6 +1268,7 @@ public abstract class NodalLoadDraw extends Draw {
   }
 
   /**
+   * Returns intensity.
    * @return 0
    */
   protected float getIntensity() {
@@ -1276,6 +1277,7 @@ public abstract class NodalLoadDraw extends Draw {
   }
 
   /**
+   * Returns if is blend.
    * @return false
    */
   private static boolean isBlend() {
@@ -1284,6 +1286,7 @@ public abstract class NodalLoadDraw extends Draw {
   }
 
   /**
+   * Returns the vo.
    * @return the vo
    */
   public IPoint3d getVo() {
@@ -1291,6 +1294,7 @@ public abstract class NodalLoadDraw extends Draw {
   }
 
   /**
+   * Sets the vo.
    * @param vo the vo to set
    */
   public void setVo(IPoint3d vo) {
@@ -1320,6 +1324,7 @@ public abstract class NodalLoadDraw extends Draw {
   }
 
   /**
+   * Returns width.
    * @return width
    */
   public float getWidth() {
@@ -1327,6 +1332,7 @@ public abstract class NodalLoadDraw extends Draw {
   }
 
   /**
+   * Sets width.
    * @param width the width
    */
   public void setWidth(float width) {

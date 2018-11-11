@@ -42,6 +42,7 @@ public class SettingsCommand implements Command {
   private InternalInterface parent;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public SettingsCommand(InternalInterface parent) {

@@ -48,13 +48,13 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemICircularTunnelRegionSwelling class.
+ **/
 public class BemICircularTunnelRegionSwelling extends BemModelInstance {
 
   private static double dE = 1000.0;
   private static double dNu = 0.0;
-
-  // ----------------------------------------------
 
   private static Double radiusI = 1.0;
   private static Double radiusII = 1.0;
@@ -62,11 +62,7 @@ public class BemICircularTunnelRegionSwelling extends BemModelInstance {
   private static Double lql = 2.0 * radiusI;
   private static Double hql = 0.5 * radiusI;
 
-  // ----------------------------------------------
-
   private static int numberElementsRadius = 1;
-
-  // ----------------------------------------------
 
   @Override
   public void setModelIdentification(BemModel model) {
@@ -104,77 +100,65 @@ public class BemICircularTunnelRegionSwelling extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // ------------------------------------
 
-    ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
+    ArrayList<GeometryCorner> cornersGeometry1 = new ArrayList<GeometryCorner>();
 
     double cIx = 0.0;
     double cIy = -0.5 * hql - 2.0 * radiusI;
 
-    IPoint3d centerI = new IPoint3d(cIx, cIy);
+    GeometryCorner cn1 = new GeometryCorner("cnI", Mesh.BPV_FF, new IPoint3d(cIx, cIy + radiusI));
+    GeometryCorner ce1 = new GeometryCorner("ceI", Mesh.BPV_FF, new IPoint3d(cIx + radiusI, cIy));
+    GeometryCorner cs1 = new GeometryCorner("csI", Mesh.BPV_FF, new IPoint3d(cIx, cIy - radiusI));
+    GeometryCorner cw1 = new GeometryCorner("cwI", Mesh.BPV_FF, new IPoint3d(cIx - radiusI, cIy));
 
-    GeometryCorner cnI = new GeometryCorner("cnI", Mesh.BPV_FF, new IPoint3d(cIx, cIy + radiusI));
-    GeometryCorner ceI = new GeometryCorner("ceI", Mesh.BPV_FF, new IPoint3d(cIx + radiusI, cIy));
-    GeometryCorner csI = new GeometryCorner("csI", Mesh.BPV_FF, new IPoint3d(cIx, cIy - radiusI));
-    GeometryCorner cwI = new GeometryCorner("cwI", Mesh.BPV_FF, new IPoint3d(cIx - radiusI, cIy));
+    cornersGeometry1.add(cn1);
+    cornersGeometry1.add(ce1);
+    cornersGeometry1.add(cs1);
+    cornersGeometry1.add(cw1);
 
-    cornersGeometryI.add(cnI);
-    cornersGeometryI.add(ceI);
-    cornersGeometryI.add(csI);
-    cornersGeometryI.add(cwI);
+    ArrayList<GeometryEdge> edgesGeometry1 = new ArrayList<GeometryEdge>();
 
-    ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
-
-    edgesGeometryI.add(new GeometryCircle("NE", Mesh.BPV_FF, cnI, ceI, radiusI, centerI, +Math.PI / 2.0, 0.0,
-        numberElementsRadius, Shapes.QUADRATIC));
-    edgesGeometryI.add(new GeometryCircle("SE", Mesh.BPV_FF, ceI, csI, radiusI, centerI, 0.0, -Math.PI / 2.0,
-        numberElementsRadius, Shapes.QUADRATIC));
-    edgesGeometryI.add(new GeometryCircle("SW", Mesh.BPV_FF, csI, cwI, radiusI, centerI, -Math.PI / 2.0, -Math.PI,
-        numberElementsRadius, Shapes.QUADRATIC));
-    edgesGeometryI.add(new GeometryCircle("NW", Mesh.BPV_FF, cwI, cnI, radiusI, centerI, Math.PI, Math.PI / 2.0,
-        numberElementsRadius, Shapes.QUADRATIC));
-
-    BemMesh boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI);
+    IPoint3d center1 = new IPoint3d(cIx, cIy);
+    edgesGeometry1.add(new GeometryCircle("NE", Mesh.BPV_FF, cn1, ce1, radiusI, center1, +Math.PI / 2.0, 0.0, numberElementsRadius, Shapes.QUADRATIC));
+    edgesGeometry1.add(new GeometryCircle("SE", Mesh.BPV_FF, ce1, cs1, radiusI, center1, 0.0, -Math.PI / 2.0, numberElementsRadius, Shapes.QUADRATIC));
+    edgesGeometry1.add(new GeometryCircle("SW", Mesh.BPV_FF, cs1, cw1, radiusI, center1, -Math.PI / 2.0, -Math.PI, numberElementsRadius, Shapes.QUADRATIC));
+    edgesGeometry1.add(new GeometryCircle("NW", Mesh.BPV_FF, cw1, cn1, radiusI, center1, Math.PI, Math.PI / 2.0, numberElementsRadius, Shapes.QUADRATIC));
 
     // ------------------------------------
 
-    ArrayList<GeometryCorner> cornersGeometryII = new ArrayList<GeometryCorner>();
+    ArrayList<GeometryCorner> cornersGeometry2 = new ArrayList<GeometryCorner>();
 
     double cIIx = 0.0;
     double cIIy = +0.5 * hql + 2.0 * radiusII;
 
-    IPoint3d centerII = new IPoint3d(cIIx, cIIy);
+    GeometryCorner cn2 = new GeometryCorner("cnII", Mesh.BPV_FF, new IPoint3d(cIIx, cIIy + radiusII));
+    GeometryCorner ce2 = new GeometryCorner("ceII", Mesh.BPV_FF, new IPoint3d(cIIx + radiusII, cIIy));
+    GeometryCorner cs2 = new GeometryCorner("csII", Mesh.BPV_FF, new IPoint3d(cIIx, cIIy - radiusII));
+    GeometryCorner cw2 = new GeometryCorner("cwII", Mesh.BPV_FF, new IPoint3d(cIIx - radiusII, cIIy));
 
-    GeometryCorner cnII = new GeometryCorner("cnII", Mesh.BPV_FF, new IPoint3d(cIIx, cIIy + radiusII));
-    GeometryCorner ceII = new GeometryCorner("ceII", Mesh.BPV_FF, new IPoint3d(cIIx + radiusII, cIIy));
-    GeometryCorner csII = new GeometryCorner("csII", Mesh.BPV_FF, new IPoint3d(cIIx, cIIy - radiusII));
-    GeometryCorner cwII = new GeometryCorner("cwII", Mesh.BPV_FF, new IPoint3d(cIIx - radiusII, cIIy));
+    cornersGeometry2.add(cn2);
+    cornersGeometry2.add(ce2);
+    cornersGeometry2.add(cs2);
+    cornersGeometry2.add(cw2);
 
-    cornersGeometryII.add(cnII);
-    cornersGeometryII.add(ceII);
-    cornersGeometryII.add(csII);
-    cornersGeometryII.add(cwII);
+    ArrayList<GeometryEdge> edgesGeometry2 = new ArrayList<GeometryEdge>();
 
-    ArrayList<GeometryEdge> edgesGeometryII = new ArrayList<GeometryEdge>();
+    IPoint3d center2 = new IPoint3d(cIIx, cIIy);
+    edgesGeometry2.add(new GeometryCircle("NE", Mesh.BPV_FF, cn2, ce2, radiusII, center2, +Math.PI / 2.0, 0.0, numberElementsRadius, Shapes.QUADRATIC));
+    edgesGeometry2.add(new GeometryCircle("SE", Mesh.BPV_FF, ce2, cs2, radiusII, center2, 0.0, -Math.PI / 2.0, numberElementsRadius, Shapes.QUADRATIC));
+    edgesGeometry2.add(new GeometryCircle("SW", Mesh.BPV_FF, cs2, cw2, radiusII, center2, -Math.PI / 2.0, -Math.PI, numberElementsRadius, Shapes.QUADRATIC));
+    edgesGeometry2.add(new GeometryCircle("NW", Mesh.BPV_FF, cw2, cn2, radiusII, center2, Math.PI, Math.PI / 2.0, numberElementsRadius, Shapes.QUADRATIC));
 
-    edgesGeometryII.add(new GeometryCircle("NE", Mesh.BPV_FF, cnII, ceII, radiusII, centerII, +Math.PI / 2.0, 0.0,
-        numberElementsRadius, Shapes.QUADRATIC));
-    edgesGeometryII.add(new GeometryCircle("SE", Mesh.BPV_FF, ceII, csII, radiusII, centerII, 0.0, -Math.PI / 2.0,
-        numberElementsRadius, Shapes.QUADRATIC));
-    edgesGeometryII.add(new GeometryCircle("SW", Mesh.BPV_FF, csII, cwII, radiusII, centerII, -Math.PI / 2.0, -Math.PI,
-        numberElementsRadius, Shapes.QUADRATIC));
-    edgesGeometryII.add(new GeometryCircle("NW", Mesh.BPV_FF, cwII, cnII, radiusII, centerII, Math.PI, Math.PI / 2.0,
-        numberElementsRadius, Shapes.QUADRATIC));
-
-    BemMesh boundaryII = new BemMesh2D(model, discretizationFactor, cornersGeometryII, edgesGeometryII);
+    BemMesh boundary2 = new BemMesh2D(model, discretizationFactor, cornersGeometry2, edgesGeometry2);
 
     // ------------------------------------
 
-    bemMesh.add(boundaryI);
-    bemMesh.add(boundaryII);
+    BemMesh boundary1 = new BemMesh2D(model, discretizationFactor, cornersGeometry1, edgesGeometry1);
+    bemMesh.add(boundary1);
+    bemMesh.add(boundary2);
 
   }
 
@@ -206,37 +190,35 @@ public class BemICircularTunnelRegionSwelling extends BemModelInstance {
   @Override
   public void setUpDomainGeometryAndDiscretizationParameters(ArrayList<BemMesh> bemMesh) {
 
-    ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
-    ArrayList<GeometryEdge> edgesGeometryII = bemMesh.get(1).getEdgesGeometry();
-    ArrayList<GeometrySurface> surfacesGeometryI = bemMesh.get(0).getSurfaceGeometry();
+    ArrayList<GeometryEdge> edgesGeometry1 = bemMesh.get(0).getEdgesGeometry();
+    ArrayList<GeometrySurface> surfacesGeometry1 = bemMesh.get(0).getSurfaceGeometry();
 
     // ------------------------------------
 
-    double domainDiscretizationLengthI = 0.5 * radiusI;
+    double domainDiscretizationLength1 = 0.5 * radiusI;
     double lambdaFactorI = 0.9;
 
-    AreaMeshingLayer initialLayerI = new AreaMeshingLayer();
-    initialLayerI.addNodesFromElements(edgesGeometryI);
-    initialLayerI.setOpenSides(false);
+    AreaMeshingLayer initialLayer1 = new AreaMeshingLayer();
+    initialLayer1.addNodesFromElements(edgesGeometry1);
+    initialLayer1.setOpenSides(false);
 
-    GeometrySurface faceIA = new GeometrySurface("sI", initialLayerI, domainDiscretizationLengthI, lambdaFactorI,
-        edgesGeometryI.get(0).getElementType());
+    GeometrySurface face1A = new GeometrySurface("sI", initialLayer1, domainDiscretizationLength1, lambdaFactorI, edgesGeometry1.get(0).getElementType());
 
-    surfacesGeometryI.add(faceIA);
+    surfacesGeometry1.add(face1A);
 
     // ------------------------------------
 
-    double domainDiscretizationLengthII = 0.5 * radiusII;
-    double lambdaFactorII = 0.9;
+    double domainDiscretizationLength2 = 0.5 * radiusII;
+    double lambdaFactor2 = 0.9;
 
-    AreaMeshingLayer initialLayerII = new AreaMeshingLayer();
-    initialLayerII.addNodesFromElements(edgesGeometryII);
-    initialLayerII.setOpenSides(false);
+    AreaMeshingLayer initialLayer2 = new AreaMeshingLayer();
+    ArrayList<GeometryEdge> edgesGeometry2 = bemMesh.get(1).getEdgesGeometry();
+    initialLayer2.addNodesFromElements(edgesGeometry2);
+    initialLayer2.setOpenSides(false);
 
-    GeometrySurface faceIIA = new GeometrySurface("sII", initialLayerII, domainDiscretizationLengthII, lambdaFactorII,
-        edgesGeometryII.get(0).getElementType());
+    GeometrySurface face2A = new GeometrySurface("sII", initialLayer2, domainDiscretizationLength2, lambdaFactor2, edgesGeometry2.get(0).getElementType());
 
-    surfacesGeometryI.add(faceIIA);
+    surfacesGeometry1.add(face2A);
 
     // ------------------------------------
 

@@ -76,7 +76,7 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMOliver.STRAIN_TENSOR)));
-    Tensor mij = new Tensor(elasticTensor.ijklDOTkl(strainTensor));
+    Tensor mij = new Tensor(elasticTensor.ijkldotkl(strainTensor));
     mij.scale(-1.0);
     return mij;
   }
@@ -97,7 +97,7 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
       lt.transpose();
       IVector eg = lt.mul(am.getActiveInternalVariablesVector(posEv.getTensor()));
       rot.setTensor(am.getActiveInternalVariablesTensor(eg));
-      Tensor stressTensor = new Tensor(elasticTensor.ijklDOTkl(rot));
+      Tensor stressTensor = new Tensor(elasticTensor.ijkldotkl(rot));
       nij = stressTensor.scale(con);
     } else {
       nij = new Tensor(2);
@@ -120,12 +120,16 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
    * @param mat material.
    * @return eqv strain.
    */
-  private double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
+  protected double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strainTensor1 = new Tensor(getPositiveStrainsEigenvalues(strainTensor));
     Tensor strainTensor2 = new Tensor(strainTensor);
-    Tensor delta = new Tensor(elasticTensor.ijklDOTkl(strainTensor1));
-    Tensor deltaL = new Tensor(delta.ijDOTij(strainTensor2));
+    Tensor delta = new Tensor(elasticTensor.ijkldotkl(strainTensor1));
+    Tensor deltaL = new Tensor(delta.ijdotij(strainTensor2));
+    if (deltaL.getElement(0, 0) < 0.0) {
+      // System.out.print("\n\n ***** Negative value during evaluation of equiv. strain ***** \n\n");
+      deltaL.scale(-1.0);
+    }
     double value = Math.sqrt(deltaL.getTensor().getElement(0, 0));
     return value;
   }
@@ -147,9 +151,11 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
     return aux;
   }
 
-  @Override
+  /**
+   * @throws Exception
+   */
   public void updateConstitutivesVariables(IVector strain, AnalysisModel am, Material mat, 
-      HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+      HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 
     Tensor strainTensor = new Tensor(2);
     IMatrix acv = am.getInternalVariablesTensor(strain, mat.getPs());
@@ -233,8 +239,9 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
     IVector dam = new IVector(dv);
     cv.put(Degeneration.DAMAGE_VALUES, dam);
 
-    double[] consVar = new double[1];
+    double[] consVar = new double[2];
     consVar[0] = curEqvStrain;
+    consVar[1] = curSdamage;
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
@@ -255,8 +262,9 @@ public class SLFICMOliver extends IsotropicConstitutiveModelFilter implements Se
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {
-    String[] labels = new String[1];
+    String[] labels = new String[2];
     labels[0] = "EquivalentStrain";
+    labels[1] = "Damage";
     return labels;
   }
 

@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * Class representing an Orthogonal Residue Standard Newton-Raphson.
- * 
  * @author Jamile Fuina, Roque Pitangueira
  */
 public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphson {
@@ -52,7 +51,6 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
 
   /**
    * Constructor.
-   * 
    * @param numMaxIterations numMaxIterations
    * @param tolerance tolerance
    * @param convType convType
@@ -83,7 +81,7 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
   }
 
   @Override
-  public IVector getXQ() throws Exception {
+  public IVector getXq() throws Exception {
     this.setF(this.getAssembler().getFp());
     IVector aux1 = new IVector(this.getNumEq());
     aux1.sub(this.getR(), this.getF());
@@ -92,14 +90,13 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
     csi = -aux2 / aux3;
     incR.scale(csi);
     this.getQ().add(aux1, incR);
-    this.setDx(this.getLES().croutSolver(this.getAssembler().getIncrementalCuu(), this.getQ()));
+    this.setDx(this.getLes().croutSolver(this.getAssembler().getIncrementalCuu(), this.getQ()));
     this.correct(this.getDx());
     return this.getDx();
   }
 
   /**
    * Corrects step.
-   * 
    * @param x x
    */
   private void correct(IVector x) {
@@ -111,7 +108,6 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
 
   /**
    * Sets DXmax.
-   * 
    * @param dx dx
    */
   public void setDXmax(double dx) {
@@ -120,7 +116,6 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
 
   /**
    * Returns Csi.
-   * 
    * @return csi
    */
   public double getCsi() {
@@ -129,7 +124,6 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
 
   /**
    * Returns DIncFactor.
-   * 
    * @return dIncFactor
    */
   public double getDIncFactor() {
@@ -162,16 +156,16 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
     incXinicial.zero();
     this.setCurrentIteration(1);
     for (int j = 0; j < this.getNumMaxIterations(); j++) {
-      this.getXP();
+      this.getXp();
       if (this.getCurrentIteration() == 1) {
         this.assignStepState(this.getIs().getPredictor());
-        this.getXQ();
+        this.getXq();
       }
       if (this.getCurrentIteration() == 1) {
         this.assignStepState(this.getIs().getPredictor());
-        this.getXQ();
+        this.getXq();
       } else {
-        this.getXQ();
+        this.getXq();
       }
       lFactor = this.getIs().getCorrector();
       this.getX().add(this.getX(), this.getDx());

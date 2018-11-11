@@ -51,8 +51,7 @@ import java.util.ListIterator;
 /**
  * The mesh/attributes controller for the model.
  * 
- * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho, Tulio
- *         Antunes
+ * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho, Tulio Antunes
  * @since 24 July 2009 Last Update: December 2012
  */
 public class AttributesController extends Controller {
@@ -73,12 +72,6 @@ public class AttributesController extends Controller {
   private InternalInterfaceAttributes intFrame;
   private LinkedList<Vertex> vertices;
 
-  // private HashMap<String, ArrayList<String>> visibleLoads = new
-  // HashMap<String,
-  // ArrayList<String>>();
-  // private String visibleLoadCombination = "";
-  // ****************************************************************************
-
   /**
    * The constructor method xyplot_controller, initializes IView.
    * 
@@ -88,11 +81,7 @@ public class AttributesController extends Controller {
   public AttributesController(IView vs) {
     this.view = vs;
     super.setView(vs);
-    // this.setSelections(new ArrayList<Object>());
-    // this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
   }
-
-  // ****************************************************************************
 
   @Override
   public void init() {
@@ -160,7 +149,7 @@ public class AttributesController extends Controller {
       }
     }
 
-  } // end Compose
+  }
 
   /**
    * Draw the composed model - The draws list.
@@ -188,13 +177,6 @@ public class AttributesController extends Controller {
 
     this.init();
 
-    // Iterator<Composable> it = this.getComposers().iterator();
-    // while (it.hasNext()) {
-    // Composable composable = it.next();
-    // if (composable.getVisualizable().isOn()) {
-    // composable.setDataStructure(model);
-    // }
-    // }
     this.vertices = model.getVerticesList();
     this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));
   }
@@ -224,9 +206,9 @@ public class AttributesController extends Controller {
         if (pd.isSelected()) {
           Vertex vert = (Vertex) pd.getRepresents();
           this.getSelections().remove(vert);
-          DeleteVertexFace opKVF = new DeleteVertexFace(this.getModel());
-          opKVF.removeVertex(vert);
-          sel.add(opKVF.getObjectsRemoved());
+          DeleteVertexFace opKvf = new DeleteVertexFace(this.getModel());
+          opKvf.removeVertex(vert);
+          sel.add(opKvf.getObjectsRemoved());
         }
       }
     }
@@ -296,8 +278,6 @@ public class AttributesController extends Controller {
 
   }
 
-  // ****************************************************************************
-
   @Override
   public Object get(Point2D po) {
     return null;
@@ -323,9 +303,8 @@ public class AttributesController extends Controller {
     return composer.getLineDrawList();
   }
 
-  // ****************************************************************************
-
   /**
+   * Returns the intFrame.
    * @return the intFrame
    */
   public InternalInterfaceAttributes getIntFrame() {
@@ -333,6 +312,7 @@ public class AttributesController extends Controller {
   }
 
   /**
+   * Sets the intFrame.
    * @param intFrame the intFrame to set
    */
   public void setIntFrame(InternalInterfaceAttributes intFrame) {
@@ -344,8 +324,6 @@ public class AttributesController extends Controller {
     this.setBarycenter(ComputationalGeometry.barycentre(this.getModel().getVerticesList()));
     return this.getBarycenter();
   }
-
-  // ****************************************************************************
 
   /** Select only all vertex. */
   public void selectAllVertex() {
@@ -359,4 +337,4 @@ public class AttributesController extends Controller {
     composer.selectAll();
   }
 
-} // end of this class
+}

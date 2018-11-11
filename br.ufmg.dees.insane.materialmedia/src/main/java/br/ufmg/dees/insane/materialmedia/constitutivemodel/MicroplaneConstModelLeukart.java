@@ -103,7 +103,7 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
     Tensor aux1 = (v.kroneckerProduct(v)).scale(((MicroplaneMaterial) mat).getEvo());
     Tensor dev = ((MicroplanePointLeukart) am)
         .getDevInternalVariableOperator((IVector) cv.get(MicroplaneConstModelLeukart.NORMAL));
-    Tensor aux2 = (dev.ijkDOTimn(dev)).scale(((MicroplaneMaterial) mat).getEdo());
+    Tensor aux2 = (dev.ijkdotimn(dev)).scale(((MicroplaneMaterial) mat).getEdo());
     cs = (aux1.add2(aux2)).scale(1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC));
     return cs;
   }

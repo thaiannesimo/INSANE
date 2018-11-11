@@ -36,6 +36,7 @@ import java.awt.Toolkit;
 import javax.swing.JOptionPane;
 
 /**
+ * PreviewCubic Command.
  * @author Vilela, Carlos Henrique Belem
  * @since 19 dez 2008
  */
@@ -51,8 +52,6 @@ public class PreviewCubicCommand implements Command {
   private double angStart;
   private double angArc;
 
-  // ****************************************************************************
-
   /**
    * Creates new PreviewCubicCommand and gets the DrawingArea from parent.
    *
@@ -63,26 +62,26 @@ public class PreviewCubicCommand implements Command {
     this.da = ((IView) intFrame.getView()).getDrawingArea();
   }
 
-  // ****************************************************************************
-
   /**
    * The execute method.
    */
   public void execute() {
     try {
       end = da.getWorldPoint();
-      int np = 100;
 
-      double nx, ny, t;
-      double p1x, p1y, p2x, p2y, ctrl1x, ctrl1y, ctrl2x, ctrl2y;
-      p1x = start.getX();
-      p1y = start.getY();
-      p2x = end.getX();
-      p2y = end.getY();
-      ctrl1x = control1.getX();
-      ctrl1y = control1.getY();
-      ctrl2x = control2.getX();
-      ctrl2y = control2.getY();
+      double nx;
+      double ny;
+      double t;
+      double p1x = start.getX();
+      double p1y = start.getY();
+      double p2x = end.getX();
+      double p2y = end.getY();
+      double ctrl1x = control1.getX();
+      double ctrl1y = control1.getY();
+      double ctrl2x = control2.getX();
+      double ctrl2y = control2.getY();
+
+      int np = 100;
       auxiliarPoints = new IPoint3d[np + 1];
       for (int count = 0; count <= np; count++) {
         t = (double) count / np;
@@ -103,21 +102,22 @@ public class PreviewCubicCommand implements Command {
     }
   }
 
-  // ****************************************************************************
-
-  /** @return the angArc */
+  /**
+   * Returns the angArc.
+   * @return the angArc
+   **/
   public double getAngleArc() {
     return angStart;
   }
 
-  // ****************************************************************************
-
-  /** @return the angStart */
+  /**
+   * Returns the angStart.
+   * @return the angStart
+   **/
   public double getAngleStart() {
     return angArc;
   }
 
-  // ****************************************************************************
   /**
    * Sets the arc start point.
    * 
@@ -126,8 +126,6 @@ public class PreviewCubicCommand implements Command {
   public void setStartPoint(IPoint3d s) {
     this.start = s;
   }
-
-  // ****************************************************************************
 
   /**
    * Sets the control1 point.
@@ -138,8 +136,6 @@ public class PreviewCubicCommand implements Command {
     this.control1 = control1;
   }
 
-  // ****************************************************************************
-
   /**
    * Sets the control2 point.
    * 
@@ -149,8 +145,6 @@ public class PreviewCubicCommand implements Command {
     this.control2 = control2;
   }
 
-  // ****************************************************************************
-
   /**
    * Sets the arc end point.
    * 
@@ -159,15 +153,12 @@ public class PreviewCubicCommand implements Command {
   public void setEndPoint(IPoint3d end) {
     this.end = end;
   }
-
-  // ****************************************************************************
+  
   /**
    * Impossible to undo - not implemented.
    */
   public void undo() {
   }
-
-  // ****************************************************************************
 
   /**
    * Impossible to redo - not implemented.
@@ -175,5 +166,4 @@ public class PreviewCubicCommand implements Command {
   public void redo() {
   }
 
-  // ****************************************************************************
 }

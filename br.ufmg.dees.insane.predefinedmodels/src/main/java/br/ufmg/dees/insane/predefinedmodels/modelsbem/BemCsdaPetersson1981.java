@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/** This class represents a three point bending of a Notched beam.
+/** This class represents a three point bending problem of a Notched beam.
  *  Reference: Petersson, P. E., (1981), Crack growth and development
  *              of fracture zones in plain concrete and similar materials,
  *              Tech. Report, TVBM-1006, Division of Building Materials,
@@ -88,172 +88,146 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
 
   private static Double[] dispCtrlParameters = new Double[] { 14., 2., -1.0 };
 
-  // --------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------
-
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, 
-      ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // Instantiating geometry corners:
 
     ArrayList<GeometryCorner> cornersGeometryI = new ArrayList<GeometryCorner>();
 
-    GeometryCorner c01 = new GeometryCorner("c01", Mesh.BPV_FF, new IPoint3d(-0.5 * l, 0.0)); 
+    GeometryCorner c01 = new GeometryCorner("c01", Mesh.BPV_FF, new IPoint3d(-0.5 * l, 0.0));
     cornersGeometryI.add(c01);
-    
-    GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FF, new IPoint3d(-0.5 * l + b, 0.0)); 
+
+    GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FF, new IPoint3d(-0.5 * l + b, 0.0));
     cornersGeometryI.add(c02);
-    
-    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FF, new IPoint3d(-0.5 * w, 0.0)); 
+
+    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FF, new IPoint3d(-0.5 * w, 0.0));
     cornersGeometryI.add(c03);
-    
-    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_FF, new IPoint3d(-0.5 * w, a)); 
+
+    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_FF, new IPoint3d(-0.5 * w, a));
     cornersGeometryI.add(c04);
-    
-    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, new IPoint3d(-0.5 * meshSize, a)); 
+
+    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, new IPoint3d(-0.5 * meshSize, a));
     cornersGeometryI.add(c05);
-    
-    GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(+0.5 * meshSize, a)); 
+
+    GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(+0.5 * meshSize, a));
     cornersGeometryI.add(c06);
-    
-    GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, new IPoint3d(+0.5 * w, a)); 
+
+    GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, new IPoint3d(+0.5 * w, a));
     cornersGeometryI.add(c07);
-    
-    GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_FF, new IPoint3d(+0.5 * w, 0.0)); 
+
+    GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_FF, new IPoint3d(+0.5 * w, 0.0));
     cornersGeometryI.add(c08);
-    
-    GeometryCorner c09 = new GeometryCorner("c09", Mesh.BPV_FF, new IPoint3d(+0.5 * l - b, 0.0)); 
+
+    GeometryCorner c09 = new GeometryCorner("c09", Mesh.BPV_FF, new IPoint3d(+0.5 * l - b, 0.0));
     cornersGeometryI.add(c09);
-    
-    GeometryCorner c10 = new GeometryCorner("c10", Mesh.BPV_FF, new IPoint3d(+0.5 * l, 0.0)); 
+
+    GeometryCorner c10 = new GeometryCorner("c10", Mesh.BPV_FF, new IPoint3d(+0.5 * l, 0.0));
     cornersGeometryI.add(c10);
-    
-    GeometryCorner c11 = new GeometryCorner("c11", Mesh.BPV_FF, new IPoint3d(+0.5 * l, h)); 
+
+    GeometryCorner c11 = new GeometryCorner("c11", Mesh.BPV_FF, new IPoint3d(+0.5 * l, h));
     cornersGeometryI.add(c11);
-    
-    GeometryCorner c12 = new GeometryCorner("c12", Mesh.BPV_FF, new IPoint3d(+0.5 * l - b, h)); 
+
+    GeometryCorner c12 = new GeometryCorner("c12", Mesh.BPV_FF, new IPoint3d(+0.5 * l - b, h));
     cornersGeometryI.add(c12);
-    
-    GeometryCorner c13 = new GeometryCorner("c13", Mesh.BPV_FF, new IPoint3d(+0.5 * loadSize, h)); 
+
+    GeometryCorner c13 = new GeometryCorner("c13", Mesh.BPV_FF, new IPoint3d(+0.5 * loadSize, h));
     cornersGeometryI.add(c13);
-    
-    GeometryCorner c14 = new GeometryCorner("c14", Mesh.BPV_FF, new IPoint3d(0.0, h)); 
+
+    GeometryCorner c14 = new GeometryCorner("c14", Mesh.BPV_FF, new IPoint3d(0.0, h));
     cornersGeometryI.add(c14);
-    
-    GeometryCorner c15 = new GeometryCorner("c15", Mesh.BPV_FF, new IPoint3d(-0.5 * loadSize, h)); 
+
+    GeometryCorner c15 = new GeometryCorner("c15", Mesh.BPV_FF, new IPoint3d(-0.5 * loadSize, h));
     cornersGeometryI.add(c15);
-    
-    GeometryCorner c16 = new GeometryCorner("c16", Mesh.BPV_FF, new IPoint3d(-0.5 * l + b, h)); 
+
+    GeometryCorner c16 = new GeometryCorner("c16", Mesh.BPV_FF, new IPoint3d(-0.5 * l + b, h));
     cornersGeometryI.add(c16);
-    
-    GeometryCorner c17 = new GeometryCorner("c17", Mesh.BPV_FF, new IPoint3d(-0.5 * l, h)); 
+
+    GeometryCorner c17 = new GeometryCorner("c17", Mesh.BPV_FF, new IPoint3d(-0.5 * l, h));
     cornersGeometryI.add(c17);
 
-    GeometryCorner c18 = new GeometryCorner("c18", new IPoint3d(+0.5 * meshSize, 
-        a + 1.0 * meshSize)); 
+    GeometryCorner c18 = new GeometryCorner("c18", new IPoint3d(+0.5 * meshSize, a + 1.0 * meshSize));
     cornersGeometryI.add(c18);
-    
-    GeometryCorner c19 = new GeometryCorner("c19", new IPoint3d(-0.5 * meshSize, 
-        a + 1.0 * meshSize)); 
+
+    GeometryCorner c19 = new GeometryCorner("c19", new IPoint3d(-0.5 * meshSize, a + 1.0 * meshSize));
     cornersGeometryI.add(c19);
 
     // Instantiating geometry edges:
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-    GeometryEdge edgeC01C02 = new GeometryLine("edgeC01C02", Mesh.BPV_FF, c01, c02, neL01, 
-        Shapes.LINEAR);
+    GeometryEdge edgeC01C02 = new GeometryLine("edgeC01C02", Mesh.BPV_FF, c01, c02, neL01, Shapes.LINEAR);
     edgesGeometryI.add(edgeC01C02);
-    
-    GeometryEdge edgeC02C03 = new GeometryLine("edgeC02C03", Mesh.BPV_FF, c02, c03, neL02, 
-        Shapes.LINEAR);
+
+    GeometryEdge edgeC02C03 = new GeometryLine("edgeC02C03", Mesh.BPV_FF, c02, c03, neL02, Shapes.LINEAR);
     edgesGeometryI.add(edgeC02C03);
-    
-    GeometryEdge edgeC03C04 = new GeometryLine("edgeC03C04", Mesh.BPV_FF, c03, c04, neA, 
-        Shapes.LINEAR);
+
+    GeometryEdge edgeC03C04 = new GeometryLine("edgeC03C04", Mesh.BPV_FF, c03, c04, neA, Shapes.LINEAR);
     edgesGeometryI.add(edgeC03C04);
-    
-    GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_FF, c04, c05, neW2, 
-        Shapes.LINEAR); 
+
+    GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_FF, c04, c05, neW2, Shapes.LINEAR);
     edgesGeometryI.add(edgeC04C05);
-    
-    GeometryEdge edgeC05C06 = new GeometryLine("edgeC05C06", Mesh.BPV_FF, c05, c06, 1, 
-        Shapes.LINEAR); 
+
+    GeometryEdge edgeC05C06 = new GeometryLine("edgeC05C06", Mesh.BPV_FF, c05, c06, 1, Shapes.LINEAR);
     edgesGeometryI.add(edgeC05C06);
-    
-    GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, neW2, 
-        Shapes.LINEAR); 
+
+    GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, neW2, Shapes.LINEAR);
     edgesGeometryI.add(edgeC06C07);
-    
-    GeometryEdge edgeC07C08 = new GeometryLine("edgeC07C08", Mesh.BPV_FF, c07, c08, neA, 
-        Shapes.LINEAR); 
+
+    GeometryEdge edgeC07C08 = new GeometryLine("edgeC07C08", Mesh.BPV_FF, c07, c08, neA, Shapes.LINEAR);
     edgesGeometryI.add(edgeC07C08);
-    
-    GeometryEdge edgeC08C09 = new GeometryLine("edgeC08C09", Mesh.BPV_FF, c08, c09, neL02, 
-        Shapes.LINEAR); 
+
+    GeometryEdge edgeC08C09 = new GeometryLine("edgeC08C09", Mesh.BPV_FF, c08, c09, neL02, Shapes.LINEAR);
     edgesGeometryI.add(edgeC08C09);
-    
-    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", Mesh.BPV_FF, c09, c10, neL01, 
-        Shapes.LINEAR); 
+
+    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", Mesh.BPV_FF, c09, c10, neL01, Shapes.LINEAR);
     edgesGeometryI.add(edgeC09C10);
-    
-    GeometryEdge edgeC10C11 = new GeometryLine("edgeC10C11", Mesh.BPV_FF, c10, c11, neH, 
-        Shapes.LINEAR); 
+
+    GeometryEdge edgeC10C11 = new GeometryLine("edgeC10C11", Mesh.BPV_FF, c10, c11, neH, Shapes.LINEAR);
     edgesGeometryI.add(edgeC10C11);
-    
-    GeometryEdge edgeC11C12 = new GeometryLine("edgeC11C12", Mesh.BPV_FF, c11, c12, neL01, 
-        Shapes.LINEAR); 
+
+    GeometryEdge edgeC11C12 = new GeometryLine("edgeC11C12", Mesh.BPV_FF, c11, c12, neL01, Shapes.LINEAR);
     edgesGeometryI.add(edgeC11C12);
-    
-    GeometryEdge edgeC12C13 = new GeometryLine("edgeC12C13", Mesh.BPV_FF, c12, c13, neL03, 
-        Shapes.LINEAR); 
+
+    GeometryEdge edgeC12C13 = new GeometryLine("edgeC12C13", Mesh.BPV_FF, c12, c13, neL03, Shapes.LINEAR);
     edgesGeometryI.add(edgeC12C13);
-    
-    GeometryEdge edgeC13C14 = new GeometryLine("edgeC13C14", Mesh.BPV_FF, c13, c14, neLoad2, 
-        Shapes.LINEAR); 
+
+    GeometryEdge edgeC13C14 = new GeometryLine("edgeC13C14", Mesh.BPV_FF, c13, c14, neLoad2, Shapes.LINEAR);
     edgesGeometryI.add(edgeC13C14);
-    
-    GeometryEdge edgeC14C15 = new GeometryLine("edgeC14C15", Mesh.BPV_FF, c14, c15, neLoad2, 
-        Shapes.LINEAR); 
+
+    GeometryEdge edgeC14C15 = new GeometryLine("edgeC14C15", Mesh.BPV_FF, c14, c15, neLoad2, Shapes.LINEAR);
     edgesGeometryI.add(edgeC14C15);
-    
-    GeometryEdge edgeC15C16 = new GeometryLine("edgeC15C16", Mesh.BPV_FF, c15, c16, neL03, 
-        Shapes.LINEAR); 
+
+    GeometryEdge edgeC15C16 = new GeometryLine("edgeC15C16", Mesh.BPV_FF, c15, c16, neL03, Shapes.LINEAR);
     edgesGeometryI.add(edgeC15C16);
-    
-    GeometryEdge edgeC16C17 = new GeometryLine("edgeC16C17", Mesh.BPV_FF, c16, c17, neL01, 
-        Shapes.LINEAR); 
+
+    GeometryEdge edgeC16C17 = new GeometryLine("edgeC16C17", Mesh.BPV_FF, c16, c17, neL01, Shapes.LINEAR);
     edgesGeometryI.add(edgeC16C17);
-    
-    GeometryEdge edgeC17C01 = new GeometryLine("edgeC17C01", Mesh.BPV_FF, c17, c01, neH, 
-        Shapes.LINEAR); 
+
+    GeometryEdge edgeC17C01 = new GeometryLine("edgeC17C01", Mesh.BPV_FF, c17, c01, neH, Shapes.LINEAR);
     edgesGeometryI.add(edgeC17C01);
 
-    GeometryEdge edgeC06C18 = new GeometryLine("edgeC06C18", c06, c18, 1, Shapes.LINEAR); 
+    GeometryEdge edgeC06C18 = new GeometryLine("edgeC06C18", c06, c18, 1, Shapes.LINEAR);
     edgesGeometryI.add(edgeC06C18);
-    
-    GeometryEdge edgeC18C19 = new GeometryLine("edgeC18C19", c18, c19, 1, Shapes.LINEAR); 
+
+    GeometryEdge edgeC18C19 = new GeometryLine("edgeC18C19", c18, c19, 1, Shapes.LINEAR);
     edgesGeometryI.add(edgeC18C19);
-    
-    GeometryEdge edgeC19C05 = new GeometryLine("edgeC19C05", c19, c05, 1, Shapes.LINEAR); 
+
+    GeometryEdge edgeC19C05 = new GeometryLine("edgeC19C05", c19, c05, 1, Shapes.LINEAR);
     edgesGeometryI.add(edgeC19C05);
 
     // Instantiating geometry surfaces:
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-    GeometrySurface surfA = new GeometrySurface("sA", 
-        edgeC05C06, edgeC06C18, edgeC18C19, edgeC19C05, +1, +1, +1, +1);
-    
+    GeometrySurface surfA = new GeometrySurface("sA", edgeC05C06, edgeC06C18, edgeC18C19, edgeC19C05, +1, +1, +1, +1);
+
     surfacesGeometryI.add(surfA);
 
     // Instantiating geometry to mesh:
 
-    BemMesh toMeshI = new BemMesh2D(model, discretizationFactor, 
-        cornersGeometryI, edgesGeometryI, surfacesGeometryI);
-    
+    BemMesh toMeshI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI, surfacesGeometryI);
+
     bemMesh.add(toMeshI);
 
   }
@@ -262,12 +236,10 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
   public void setParticularBoundaryConditions(ArrayList<BemMesh> mesh) {
 
     BemModel model = mesh.get(0).getModel();
-    
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
-        model, new IPoint3d(-0.5 * l, 0.0), Mesh.BPV_TT);
-    
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
-        model, new IPoint3d(+0.5 * l, 0.0), Mesh.BPV_FT);
+
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(-0.5 * l, 0.0), Mesh.BPV_TT);
+
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(+0.5 * l, 0.0), Mesh.BPV_FT);
 
   }
 
@@ -277,13 +249,11 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
     BemModel model = mesh.get(0).getModel();
 
     double force = q / (loadSize * t);
-    double[] dload = new double[] {0.0, -1.0 * force};
-    
-    BemLoadings.applyConstantLoad(dload, 
-        Geometry.getGeometryEdge("edgeC13C14", mesh.get(0).getEdgesGeometry()), model);
-    
-    BemLoadings.applyConstantLoad(dload, 
-        Geometry.getGeometryEdge("edgeC14C15", mesh.get(0).getEdgesGeometry()), model);
+    double[] dload = new double[] { 0.0, -1.0 * force };
+
+    BemLoadings.applyConstantLoad(dload, Geometry.getGeometryEdge("edgeC13C14", mesh.get(0).getEdgesGeometry()), model);
+
+    BemLoadings.applyConstantLoad(dload, Geometry.getGeometryEdge("edgeC14C15", mesh.get(0).getEdgesGeometry()), model);
 
   }
 
@@ -346,15 +316,10 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
 
   }
 
-  // --------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------
-  // --------------------------------------------------------------------------------------------
-
   @Override
   public void setModelIdentification(BemModel model) {
 
-    model.setLabel(model.getLabel() + "_" + "l" + l.intValue() + "h" 
-        + h.intValue() + "w" + (int) w + "a" + (int) a);
+    model.setLabel(model.getLabel() + "_" + "l" + l.intValue() + "h" + h.intValue() + "w" + (int) w + "a" + (int) a);
     setFactorLessCode("");
 
   }
@@ -365,7 +330,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
     ((BemProblemDriver) model.getProblemDriver()).setFundamentalSolution(new Kelvin2DPlaneStress());
     model.setGlobalAnalysisModel(new BemPlaneStress());
     model.setLabel(this.getClass().getSimpleName());
-    model.setCellGC(new CellWithEmbeddedDiscontinuityGenerationCriteria());
+    model.setCellGenCrit(new CellWithEmbeddedDiscontinuityGenerationCriteria());
 
   }
 
@@ -382,22 +347,21 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
       return true;
     }
     if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
-      double[] param = new double[] {(ft / Math.sqrt(dE)), 0.999, 15.0};
+      double[] param = new double[] { (ft / Math.sqrt(dE)), 0.999, 15.0 };
       MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, param);
       return true;
     }
-    if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT) 
-        || Solver.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) {
+    if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT) || Solver.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) {
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
-      // If sd = true, strong discontinuity regime directly begins after 
+      // If sd = true, strong discontinuity regime directly begins after
       // the elastic regime and no bifurcation analysis is performed.
       boolean sd = false;
-      double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};
+      double[] param = new double[] { gf, (ft / Math.sqrt(dE)), 0.01, 0.9 };
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;
     }
     if (Solver.getMaterial().equals(MaterialSelector.M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
-      double[] param = new double[] {gf, 40.0, 0.0, 10.0 * ft, ft, 0.0, 0.002};
+      double[] param = new double[] { gf, 40.0, 0.0, 10.0 * ft, ft, 0.0, 0.002 };
       MaterialSelector.setCarreiaIngraffea(model, 0, dE, dNu, param);
       return true;
     }
@@ -410,8 +374,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
   public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
     if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
-      IterativeStrategySelector
-        .setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
+      IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
       return true;
     }
     return false;
@@ -419,6 +382,3 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
   }
 
 }
-
-
-

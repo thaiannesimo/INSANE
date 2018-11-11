@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class defining a solution form for Newton Raphson Scheme.
- * 
  * @author Samuel Silva Penna
  * @since August 2012
  */
@@ -76,14 +75,13 @@ public class BemSolverAdapter extends SolverAdapter {
   }
 
   @Override
-  public IVector getXP(IMatrix c, IVector p) {
+  public IVector getXp(IMatrix c, IVector p) {
 
     // if (print) { System.out.print(" - Due to P \n"); }
 
     // if (print) { System.out.print(" - Evaluating strain {ep}. \n"); }
     // if (print) { System.out.print(" Start evaluation of {ep} ... \n"); }
-    ep = ((BemImplicit) getAssembler()).getBemImplicitAdapter()
-        .evaluateStrainSolutionVectorDueToQ(((BemImplicit) getAssembler()), c, p);
+    ep = ((BemImplicit) getAssembler()).getBemImplicitAdapter().evaluateStrainSolutionVectorDueToQ(((BemImplicit) getAssembler()), c, p);
     if (print) {
       System.out.print("            ... {ep} done! \n");
     }
@@ -117,15 +115,14 @@ public class BemSolverAdapter extends SolverAdapter {
   }
 
   @Override
-  public IVector getXQ(IMatrix c, IVector q) {
+  public IVector getXq(IMatrix c, IVector q) {
 
     // if (print) { System.out.print(" - Due to Q \n"); }
 
     // if (print) { System.out.print(" - Evaluating strain increment {deq}.
     // \n"); }
     // if (print) { System.out.print(" Start evaluation of {deq} ... \n"); }
-    deq = ((BemImplicit) getAssembler()).getBemImplicitAdapter()
-        .evaluateStrainSolutionVectorDueToQ(((BemImplicit) getAssembler()), c, q);
+    deq = ((BemImplicit) getAssembler()).getBemImplicitAdapter().evaluateStrainSolutionVectorDueToQ(((BemImplicit) getAssembler()), c, q);
     if (print) {
       System.out.print("            ... {deq} done! \n");
     }
@@ -207,7 +204,7 @@ public class BemSolverAdapter extends SolverAdapter {
 
     BemModel model = (BemModel) ((BemImplicit) getAssembler()).getModel();
 
-    boolean updated = ((BemImplicit) getAssembler()).updateAssemblerForNewInternalElements(model, factor);
+    final boolean updated = ((BemImplicit) getAssembler()).updateAssemblerForNewInternalElements(model, factor);
 
     b = ((BemImplicit) getAssembler()).getBoundarySolutionVector();
 
@@ -284,28 +281,28 @@ public class BemSolverAdapter extends SolverAdapter {
     }
   }
 
-  /** @param elasticFactor A double. */
+  /**
+   * Sets ElasticFactor.
+   * @param elasticFactor A double
+   **/
   public void setElasticFactor(double elasticFactor) {
     this.elasticFactor = elasticFactor;
   }
 
-  /** @param originalTotalFactor A double. */
+  /**
+   * Sets OriginalTotalFactor.
+   * @param originalTotalFactor A double
+   **/
   public void setOriginalTotalFactor(double originalTotalFactor) {
     this.originalTotalFactor = originalTotalFactor;
   }
 
-  /** @param jumpElasticPart A boolean. */
+  /**
+   * Sets JumpElasticPart.
+   * @param jumpElasticPart A boolean.
+   **/
   public void setJumpElasticPart(boolean jumpElasticPart) {
     this.jumpElasticPart = jumpElasticPart;
   }
-
-  // *
-  // --------------------------------------------------------------------------------
-  // *
-  // --------------------------------------------------------------------------------
-  // *
-  // --------------------------------------------------------------------------------
-  // *
-  // --------------------------------------------------------------------------------
 
 }

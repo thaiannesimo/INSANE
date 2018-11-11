@@ -41,6 +41,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 
 /**
+ * LDraw class.
  * @author Debora Cordeiro
  * @since 2008
  */
@@ -128,7 +129,6 @@ public class LDraw extends CrossSectionDraw {
   @Override
   public boolean contains(Point p) {
     DrawingArea da = ((IView) this.getView()).getDrawingArea();
-    boolean isPointInPolygon = false;
 
     Point pv0 = da.getViewPoint(this.getPointsList().get(1));
     shape[0].addPoint(pv0.x, pv0.y);
@@ -138,7 +138,8 @@ public class LDraw extends CrossSectionDraw {
     shape[0].addPoint(pv4.x, pv4.y);
     Point pv5 = da.getViewPoint(this.getPointsList().get(3));
     shape[0].addPoint(pv5.x, pv5.y);
-    // isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[0]);
+
+    boolean isPointInPolygon = false;
     isPointInPolygon = shape[0].contains(p);
 
     if (isPointInPolygon) {
@@ -150,7 +151,6 @@ public class LDraw extends CrossSectionDraw {
       shape[1].addPoint(pv2.x, pv2.y);
       Point pv3 = da.getViewPoint(this.getPointsList().get(4));
       shape[1].addPoint(pv3.x, pv3.y);
-      // isPointInPolygon = ComputationalGeometry.pointInPolygon(p, shape[1]);
       isPointInPolygon = shape[1].contains(p);
     }
 
@@ -190,4 +190,5 @@ public class LDraw extends CrossSectionDraw {
   public void setOrientation(int orient) {
     // TODO Auto-generated method stub
   }
+  
 }

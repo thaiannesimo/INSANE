@@ -91,16 +91,17 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFIC
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_LemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_Mazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_MazarsLemaitre;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_Oliver;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_SIDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFICM_NonLocal_SimoJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SLFOCM_NonLocal_SODamageDeBorst_Filter;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.EquivalentStrain;
-import br.ufmg.dees.insane.materialmedia.equivalentstrain.JuVDEquivStrain;
-import br.ufmg.dees.insane.materialmedia.equivalentstrain.LemaitreVDEquivStrain;
-import br.ufmg.dees.insane.materialmedia.equivalentstrain.MazarsVDEquivStrain;
-import br.ufmg.dees.insane.materialmedia.equivalentstrain.SimoJuVDEquivStrain;
-import br.ufmg.dees.insane.materialmedia.equivalentstrain.ThermodynamicVDEquivStrain;
-import br.ufmg.dees.insane.materialmedia.equivalentstrain.VreeVDEquivStrain;
+import br.ufmg.dees.insane.materialmedia.equivalentstrain.JuVdEquivStrain;
+import br.ufmg.dees.insane.materialmedia.equivalentstrain.LemaitreVdEquivStrain;
+import br.ufmg.dees.insane.materialmedia.equivalentstrain.MazarsVdEquivStrain;
+import br.ufmg.dees.insane.materialmedia.equivalentstrain.SimoJuVdEquivStrain;
+import br.ufmg.dees.insane.materialmedia.equivalentstrain.ThermodynamicVdEquivStrain;
+import br.ufmg.dees.insane.materialmedia.equivalentstrain.VreeVdEquivStrain;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -602,6 +603,12 @@ public abstract class ConstitutiveModel {
       SLFICM_NonLocal_SimoJu filter = new SLFICM_NonLocal_SimoJu();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    if (constModel.equals("SLFICM_NonLocal_Oliver")) {
+      cm = new UCMSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_Oliver");
+      SLFICMOliver filter = new SLFICM_NonLocal_Oliver();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
     if (constModel.equals("SLFGICM_MixedDeviatoricVolumetricMicroPolarMazars")) {
       cm = new UCMSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFGICM_MixedDeviatoricVolumetricMicroPolarMazars");
@@ -779,7 +786,8 @@ public abstract class ConstitutiveModel {
     if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStress")
         || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMfree")
         || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_CompositeReinforcedConcrete")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStress")) {
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStress")
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_HpCloudPlaneStress")) {
       cm = new UCMMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
       MLFOCMFixedSCPlaneStressFilter filter = new MLFOCMFixedSCPlaneStressFilter();
@@ -787,7 +795,8 @@ public abstract class ConstitutiveModel {
     }
     if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrain")
         || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrainMfree")
-        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStrain")) {
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_GFemPlaneStrain")
+        || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_HpCloudPlaneStrain")) {
       cm = new UCMMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
       MLFOCMFixedSCPlaneStrainFilter filter = new MLFOCMFixedSCPlaneStrainFilter();
@@ -908,7 +917,7 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_JuVDEquivStrain");
       SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      EquivalentStrain eqvs = EquivalentStrain.createInstance(JuVDEquivStrain.class.getSimpleName());
+      EquivalentStrain eqvs = EquivalentStrain.createInstance(JuVdEquivStrain.class.getSimpleName());
       filter.setEquivalentStrain(eqvs);
     }
     if ((constModel).equals("SLFMMLeukartRamm_LemaitreVDEquivStrain")) {
@@ -916,7 +925,7 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_LemaitreVDEquivStrain");
       SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      EquivalentStrain eqvs = EquivalentStrain.createInstance(LemaitreVDEquivStrain.class.getSimpleName());
+      EquivalentStrain eqvs = EquivalentStrain.createInstance(LemaitreVdEquivStrain.class.getSimpleName());
       filter.setEquivalentStrain(eqvs);
     }
     if ((constModel).equals("SLFMMLeukartRamm_MazarsVDEquivStrain")) {
@@ -924,7 +933,7 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_MazarsVDEquivStrain");
       SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      EquivalentStrain eqvs = EquivalentStrain.createInstance(MazarsVDEquivStrain.class.getSimpleName());
+      EquivalentStrain eqvs = EquivalentStrain.createInstance(MazarsVdEquivStrain.class.getSimpleName());
       filter.setEquivalentStrain(eqvs);
     }
     if ((constModel).equals("SLFMMLeukartRamm_SimoJuVDEquivStrain")) {
@@ -932,7 +941,7 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_SimoJuVDEquivStrain");
       SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      EquivalentStrain eqvs = EquivalentStrain.createInstance(SimoJuVDEquivStrain.class.getSimpleName());
+      EquivalentStrain eqvs = EquivalentStrain.createInstance(SimoJuVdEquivStrain.class.getSimpleName());
       filter.setEquivalentStrain(eqvs);
     }
     if ((constModel).equals("SLFMMLeukartRamm_ThermodynamicVDEquivStrain")) {
@@ -940,7 +949,7 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_ThermodynamicVDEquivStrain");
       SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      EquivalentStrain eqvs = EquivalentStrain.createInstance(ThermodynamicVDEquivStrain.class.getSimpleName());
+      EquivalentStrain eqvs = EquivalentStrain.createInstance(ThermodynamicVdEquivStrain.class.getSimpleName());
       filter.setEquivalentStrain(eqvs);
     }
     if ((constModel).equals("SLFMMLeukartRamm_VreeVDEquivStrain")) {
@@ -948,7 +957,7 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_VreeVDEquivStrain");
       SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      EquivalentStrain eqvs = EquivalentStrain.createInstance(VreeVDEquivStrain.class.getSimpleName());
+      EquivalentStrain eqvs = EquivalentStrain.createInstance(VreeVdEquivStrain.class.getSimpleName());
       filter.setEquivalentStrain(eqvs);
     }
     return cm;

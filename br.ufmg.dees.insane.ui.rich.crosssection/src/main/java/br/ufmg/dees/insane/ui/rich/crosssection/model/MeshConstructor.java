@@ -27,24 +27,17 @@
 package br.ufmg.dees.insane.ui.rich.crosssection.model;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.mesh.nodegeneration.RandomMesh;
-import br.ufmg.dees.insane.persistence.HedsPersistence;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.GeneratingMeshDialog;
-
-import java.util.Date;
 
 /**
  * A class to organize the random mesh generator.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since April, 2015.
  */
 public class MeshConstructor implements Runnable {
-
-  private InsaneInternalInterface intFrame;
 
   private Controller controller;
   private HalfEdgeDataStructure originalDataStructure = null;
@@ -52,7 +45,6 @@ public class MeshConstructor implements Runnable {
   private double elementSize;
   private GeneratingMeshDialog dlg = null;
   private PhysicalProperties property;
-  private HedsPersistence hedsP = null;
 
   /**
    * The default constructor.
@@ -77,6 +69,7 @@ public class MeshConstructor implements Runnable {
   }
 
   /**
+   * Returns originalDataStructure.
    * @return originalDataStructure
    */
   public HalfEdgeDataStructure getOriginalDataStructure() {
@@ -84,17 +77,11 @@ public class MeshConstructor implements Runnable {
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
     return newDataStructure;
-  }
-
-  /**
-   * @param hedsP HEDSPersistence.
-   */
-  public void setHedsP(HedsPersistence hedsP) {
-    this.hedsP = hedsP;
   }
 
   /**
@@ -137,24 +124,14 @@ public class MeshConstructor implements Runnable {
    */
   public void generateMesh() {
 
-    double tStart = new Date().getTime();
-
     controller.getModel().getValues().put("originalDataStructure", originalDataStructure);
 
     RandomMesh rm = new RandomMesh(originalDataStructure, elementSize);
     rm.generateMesh();
     newDataStructure = rm.getNewDataStructure();
 
-    double tEnd = new Date().getTime();
-    double executionTime = (tEnd - tStart) / 1000.0;
-
-    tStart = new Date().getTime();
-
     property = new PhysicalProperties(newDataStructure);
     property.calcule();
-
-    tEnd = new Date().getTime();
-    executionTime = (tEnd - tStart) / 1000.0;
 
     // try {
     // hedsP.setOriginalHeds(originalDataStructure);

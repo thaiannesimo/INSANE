@@ -31,8 +31,8 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import org.apache.axiom.om.OMElement;
 
 /**
+ * FillHedsFromAnalysisModelData class.
  * @author Samuel Silva Penna
- *
  */
 public class FillHedsFromAnalysisModelData {
 
@@ -42,8 +42,7 @@ public class FillHedsFromAnalysisModelData {
    * @param heModel data structure.
    * @throws Exception Exception The exception.
    */
-  public static void fillGlobalAnalysisModelFromFile(HalfEdgeDataStructure heModel, OMElement xmlElement, String ns)
-      throws Exception {
+  public static void fillGlobalAnalysisModelFromFile(HalfEdgeDataStructure heModel, OMElement xmlElement, String ns) throws Exception {
     try {
       String text;
       if (!(xmlElement == null)) {

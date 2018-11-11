@@ -37,12 +37,9 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import java.util.HashMap;
 
 /**
- * A class representing a unified elasto-plastic constitutive model filter for a
- * micro-morphic continuum.
- * 
+ * A class representing a unified elasto-plastic constitutive model filter for a micro-morphic continuum.
  * @author Lapo Gori
  * @since january 2015
- *
  */
 public class MicromorphicClosetPointProjection extends ReturnMappingAlgorithm {
 
@@ -59,8 +56,8 @@ public class MicromorphicClosetPointProjection extends ReturnMappingAlgorithm {
   }
 
   @Override
-  public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am,
-      Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws ReturnNotAchieved {
+  public void returnMappingAlgorithm(IVector e, ElastoPlasticConstitutiveModelFilter filter, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous)
+      throws ReturnNotAchieved {
     // Simo and Hughes "Closest Point" Algorithm
     Tensor totalStrain = new Tensor(2);
     totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
@@ -73,21 +70,17 @@ public class MicromorphicClosetPointProjection extends ReturnMappingAlgorithm {
     IVector q = null;
 
     do {
-      // 2. - Checking the yielding condition and evaluating the residuals flow
-      // rule and the
-      // hardening law
-      // computing the elastic stresses
+      // 2. - Checking the yielding condition and evaluating the residuals flow rule and the hardening law computing the
+      // elastic stresses
       Tensor elasticStrain = totalStrain.sub3(plasticStrain);
       Tensor elasticTensor = filter.getElasticTensor(am, mat, cv);
-      Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain);
+      Tensor sigma = elasticTensor.ijkldotkl(elasticStrain);
       cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
       // computing hardening law
       q = filter.getInternalVariables(am, mat, alpha, cv);
       cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
       // computing the yielding condition
       double f = filter.getLoadingFunction(am, mat, cv, previous);
-      // computing the residual flow rule
-      IVector r = filter.getResidualPlasticFlow(am, mat, cv, previous);
       //
       filter.getApex(am, mat, cv);
       // checking the convergence of the process
@@ -101,6 +94,8 @@ public class MicromorphicClosetPointProjection extends ReturnMappingAlgorithm {
         conv = false;
         throw new ReturnNotAchieved(" Closest Point ");
       }
+      // computing the residual flow rule
+      IVector r = filter.getResidualPlasticFlow(am, mat, cv, previous);
       if (Math.abs(f) <= tol1 && r.norm() <= tol2) {
         conv = true;
         break;
@@ -108,9 +103,7 @@ public class MicromorphicClosetPointProjection extends ReturnMappingAlgorithm {
         conv = false;
       }
 
-      // 3. Computing the elastic moduli and the tangent consistent moduli and
-      // the inverse of
-      // [A] matrix
+      // 3. Computing the elastic moduli and the tangent consistent moduli and the inverse of [A] matrix
       IMatrix d = filter.getModuliTangentConsistent(am, mat, cv, previous);
       IMatrix invA = filter.getHeissianMatrix(d, am, mat, cv, previous);
       IMatrix a = invA.inverse();
@@ -128,14 +121,14 @@ public class MicromorphicClosetPointProjection extends ReturnMappingAlgorithm {
       IMatrix operator = filter.getOperator(d, am, mat, cv, previous);
       IVector aux6 = operator.mul(aux5);
 
-      Tensor plasticStrainsINC = filter.getPlasticStrainsIncrements(aux6, am);
-      IVector internalVariablesINC = filter.getInternalVariblesIncrements(aux6, am);
+      Tensor plasticStrainsInc = filter.getPlasticStrainsIncrements(aux6, am);
+      IVector internalVariablesInc = filter.getInternalVariblesIncrements(aux6, am);
 
       // 6. Updating the state variables and the consistency parameters
-      plasticStrain = plasticStrain.add2(plasticStrainsINC);
+      plasticStrain = plasticStrain.add2(plasticStrainsInc);
       cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
-      alpha = alpha.add2(internalVariablesINC);
+      alpha = alpha.add2(internalVariablesInc);
       cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
 
       dGamma += d2Gamma;

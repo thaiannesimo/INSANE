@@ -34,7 +34,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a line analysis model in 1D.
- * 
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Jamile Fuina
  * @since September 2004, last modified June 2008
  */
@@ -53,7 +52,7 @@ public class Line1D extends Line {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
 
@@ -61,9 +60,9 @@ public class Line1D extends Line {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -71,7 +70,7 @@ public class Line1D extends Line {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx")) {
       b = true;
@@ -80,7 +79,7 @@ public class Line1D extends Line {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else {
@@ -89,7 +88,7 @@ public class Line1D extends Line {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return n;
   }
 

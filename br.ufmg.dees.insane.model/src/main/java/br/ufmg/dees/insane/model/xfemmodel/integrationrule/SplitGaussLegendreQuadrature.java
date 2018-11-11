@@ -431,7 +431,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
         areaSub.setElement(0, 2, 1.0);
         areaSub.setElement(1, 2, 1.0);
         areaSub.setElement(2, 2, 1.0);
-        double area = 0.5 * areaSub.determinantLU(); // area of
+        double area = 0.5 * areaSub.determinantLu(); // area of
         // subtriangle
 
         // ********************************************************************************
@@ -498,7 +498,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
         areaSub.setElement(0, 2, 1.0);
         areaSub.setElement(1, 2, 1.0);
         areaSub.setElement(2, 2, 1.0);
-        double area = 0.5 * areaSub.determinantLU(); // area of
+        double area = 0.5 * areaSub.determinantLu(); // area of
         // subtriangle
 
         // ********************************************************************************

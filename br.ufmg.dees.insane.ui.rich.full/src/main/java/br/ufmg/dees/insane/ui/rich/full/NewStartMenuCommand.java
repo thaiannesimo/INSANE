@@ -55,7 +55,8 @@ public class NewStartMenuCommand implements Command {
   }
 
   /**
-   * @return the dialog.
+   * Returns the dialog.
+   * @return the dialog
    */
   public NewStartMenuDialog getDialog() {
     return dlg;

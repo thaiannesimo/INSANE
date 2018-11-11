@@ -81,24 +81,24 @@ public class RemoveObjectsSelectedCommand implements Command {
 
     while (fList.size() != 0) {
       for (int i = 0; i < fList.size(); i++) {
-        RemoveFace opKF = new RemoveFace(dataStructure);
-        opKF.removeFace(fList.get(i).getId());
+        RemoveFace opKf = new RemoveFace(dataStructure);
+        opKf.removeFace(fList.get(i).getId());
         fList.remove(fList.get(i));
       }
     }
 
     while (eList.size() != 0) {
       for (int i = 0; i < eList.size(); i++) {
-        RemoveEdge opKE = new RemoveEdge(dataStructure);
-        opKE.removeEdge(eList.get(i).getId());
+        RemoveEdge opKe = new RemoveEdge(dataStructure);
+        opKe.removeEdge(eList.get(i).getId());
         eList.remove(eList.get(i));
       }
     }
 
     while (vList.size() != 0) {
       for (int i = 0; i < vList.size(); i++) {
-        RemoveVertex opKV = new RemoveVertex(dataStructure);
-        opKV.removeVertex(vList.get(i).getId());
+        RemoveVertex opKv = new RemoveVertex(dataStructure);
+        opKv.removeVertex(vList.get(i).getId());
         vList.remove(vList.get(i));
       }
     }

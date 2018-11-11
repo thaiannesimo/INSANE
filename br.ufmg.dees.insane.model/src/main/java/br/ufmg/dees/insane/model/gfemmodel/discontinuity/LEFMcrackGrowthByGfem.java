@@ -33,45 +33,34 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CrackingConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
-import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
-import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.shape.L2;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.computeInteractionIntegral;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeI;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
-import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
-import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
-import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
  * A class representing a crack growth procedure by GFEM.
  * It is written according to DiscontinuityByGFEM class.
  * 
- * @author Mohammad Malekan, Leandro Lopes, Felicio Barros, Roque Pitangueira
- * @since June 2016
+ * @author Mohammad Malekan, Leandro Lopes, Felicio Barros
+ * @since June 2016, last modified April 2017
  */
 public class LEFMcrackGrowthByGfem {
   
@@ -93,20 +82,24 @@ public class LEFMcrackGrowthByGfem {
   /** The discontinuous enrichment. */
   private DiscontinuousEnrichment enrichmentDiscontinuous = new DiscontinuousEnrichment();
   
-  /** The near tip enrichment. */
+  /** The near tip enrichment for last point. */
   private NearTipEnrichment enrichmentNearTip = new NearTipEnrichment();
   
   /** Polynomial enrichment */
   private PolynomialEnrichment enrichmentPoly = new PolynomialEnrichment();
   
-  /** The crack enrichment for mode I. */
-  private CrackEnrichmentModeI enrichmentCrackI = new CrackEnrichmentModeI();
-  private CrackEnrichmentModeII enrichmentCrackII = new CrackEnrichmentModeII();
+  /** The crack enrichment for mode I for last point */
+//  private CrackEnrichmentModeI enrichmentCrackI = new CrackEnrichmentModeI();
+//  private CrackEnrichmentModeII enrichmentCrackII = new CrackEnrichmentModeII();
+  private StableCrackEnrichmentModeI enrichmentCrackI = new StableCrackEnrichmentModeI();
+  private StableCrackEnrichmentModeII enrichmentCrackII = new StableCrackEnrichmentModeII();
   
-  /** If first point is also a crack tip */
+  /** If first point is also a crack tip o be evaluated */
   private NearTipEnrichment enrichmentNearTipFirstP = new NearTipEnrichment();
-  private CrackEnrichmentModeI enrichmentCrackIFirstP = new CrackEnrichmentModeI();
-  private CrackEnrichmentModeII enrichmentCrackIFirstP_II = new CrackEnrichmentModeII();
+//  private CrackEnrichmentModeI enrichmentCrackIFirstP = new CrackEnrichmentModeI();
+//  private CrackEnrichmentModeII enrichmentCrackIFirstP_II = new CrackEnrichmentModeII();
+  private StableCrackEnrichmentModeI enrichmentCrackIFirstP = new StableCrackEnrichmentModeI();
+  private StableCrackEnrichmentModeII enrichmentCrackIFirstP_II = new StableCrackEnrichmentModeII();
   
   /** The Model. */
   private Model model;
@@ -120,7 +113,6 @@ public class LEFMcrackGrowthByGfem {
   /** List of enriched nodes to represent this discontinuity by 
    * enriching them via Heaviside enrichment function(Discontinuous enrichment). */
   private ArrayList<Node> enrichedNodesByHeaviside = new ArrayList<Node>();
-  private ArrayList<Node> nodesNotToEnrichByHeaviside = new ArrayList<Node>();
   
   /** List of enriched nodes to be enriched by via near tip enrichment function 
    * in order to capture the crackTip stress gradiants. */
@@ -141,9 +133,6 @@ public class LEFMcrackGrowthByGfem {
   /** List of enriched nodes to be enriched by via polynomial enrichment function. */
   private ArrayList<Node> enrichedNodesByPolyFunction = new ArrayList<Node>();
   
-  /** The discrete constitutive model. **/
-  private CrackingConstModel discreteConstitutiveModel = new CohesiveCrackConstModel();
-  
   /* The keys */
   /** The first point of discontinuity in the element. */
   public static final String ELM_FIRST_POINT = "ELM_FIRST_POINT";
@@ -155,9 +144,6 @@ public class LEFMcrackGrowthByGfem {
   
   /** The second point of discontinuity in the element. */
   public static final String ELM_SECOND_POINT_INTERNAL = "ELM_SECOND_POINT_INTERNAL_";
-  
-  private int intFirstPointCount = 0;
-  private int intLastPointCount = 0;
   
   private boolean isFirstElemOnOuterBoundary = false;
   ElementLine FirstElemOnOuterBoundEdges;
@@ -180,11 +166,10 @@ public class LEFMcrackGrowthByGfem {
   private ArrayList<IPoint3d> allFirstPoints = new ArrayList<IPoint3d>();
   private ArrayList<IPoint3d> allLastPoints = new ArrayList<IPoint3d>();
   private ArrayList<IPoint3d> allPoints = new ArrayList<IPoint3d>();
-  private ArrayList<IPoint3d> initialFirstPoints = new ArrayList<IPoint3d>();
   
   // For SIF calculation
-  private stressMethod stressMethod;
-  private computeInteractionIntegral interacIntegral;
+  private StressMethod stressMethod;
+  private StressIntensityFactors interacIntegral;
   
   //Total Crack propagation length
   private double totalCrackLenghLast = 0;
@@ -212,7 +197,6 @@ public class LEFMcrackGrowthByGfem {
   private double crackIncrement;
   
   private int stepCounter = 0;
-  private int crackPropCounterSteps = 0;
   
   /**
    * The default constructor of this Discontinuity.
@@ -249,6 +233,8 @@ public class LEFMcrackGrowthByGfem {
     if (this.SingleOrDoubleCrackTip == 1) {
       this.enrichmentCrackI.setLabel(label + "-crackModeIEnrP2");
       this.enrichmentCrackI.setDiscontinuity(this, this.lastPoint, this.lastQ, this.lastLambda, this.lastTheta0);
+      this.enrichmentCrackII.setLabel(label + "-crackModeIIEnrP2");
+      this.enrichmentCrackII.setDiscontinuity(this, this.lastPoint, this.lastQ, this.lastLambda, this.lastTheta0);
       
       this.enrichmentNearTip.setLabel(label + "-nearTipEnrP2");
       this.enrichmentNearTip.setDiscontinuity(this, this.lastPoint, this.lastTheta0);
@@ -256,7 +242,7 @@ public class LEFMcrackGrowthByGfem {
     } else if (this.SingleOrDoubleCrackTip == 2) {
       this.enrichmentCrackIFirstP.setLabel(label + "-crackModeIEnrP1");
       this.enrichmentCrackIFirstP.setDiscontinuity(this, this.firstPoint, this.firstQ, this.firstLambda, this.firstTheta0);
-      this.enrichmentCrackIFirstP_II.setLabel(label + "-crackModeIEnrP1");
+      this.enrichmentCrackIFirstP_II.setLabel(label + "-crackModeIIEnrP1");
       this.enrichmentCrackIFirstP_II.setDiscontinuity(this, this.firstPoint, this.firstQ, this.firstLambda, this.firstTheta0);
       
       this.enrichmentNearTipFirstP.setLabel(label + "-nearTipEnrP1");
@@ -264,7 +250,7 @@ public class LEFMcrackGrowthByGfem {
       
       this.enrichmentCrackI.setLabel(label + "-crackModeIEnrP2");
       this.enrichmentCrackI.setDiscontinuity(this, this.lastPoint, this.lastQ, this.lastLambda, this.lastTheta0);
-      this.enrichmentCrackII.setLabel(label + "-crackModeIEnrP2");
+      this.enrichmentCrackII.setLabel(label + "-crackModeIIEnrP2");
       this.enrichmentCrackII.setDiscontinuity(this, this.lastPoint, this.lastQ, this.lastLambda, this.lastTheta0);
       
       this.enrichmentNearTip.setLabel(label + "-nearTipEnrP2");
@@ -302,7 +288,7 @@ public class LEFMcrackGrowthByGfem {
       this.enrichmentCrackII.setLabel(label + "-crackModeIIEnrP2");
       this.enrichmentCrackII.setDiscontinuity(this, this.lastPoint, this.lastQ, this.lastLambda, this.lastTheta0);
       
-      this.enrichmentNearTip.setLabel(label + "-nearTipEnr");
+      this.enrichmentNearTip.setLabel(label + "-nearTipEnrP2");
       this.enrichmentNearTip.setDiscontinuity(this, this.lastPoint, this.lastTheta0);
       
     } else if (this.SingleOrDoubleCrackTip == 2) {
@@ -562,7 +548,7 @@ public class LEFMcrackGrowthByGfem {
     } else {
       // The first element.
       if (firstPointInsideElem) {
-        this.intFirstPointCount += 1;
+//        this.intFirstPointCount += 1;
         elemDiscontinuity.get(0).setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT_INTERNAL, firstPoint);
       } else {
         elemDiscontinuity.get(0).setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT, firstPoint);
@@ -730,8 +716,6 @@ public class LEFMcrackGrowthByGfem {
     ArrayList<Node> nodesNotEnriched = new ArrayList<Node>();
     // Sets nodes to be enriched by Heaviside function
     ArrayList<Node> nodesToBeEnrichedByHeaviside = new ArrayList<Node>();
-    // Sets nodes to be enriched by Heaviside function
-    ArrayList<Node> nodesToBeEnrichedByJumpFunc = new ArrayList<Node>();
     // nodes to be enriched by nearTip function for first point
     ArrayList<Node> nodesToBeEnrichedByNearTipFuncFirstPoint = new ArrayList<Node>();
     // nodes to be enriched by nearTip function for last point
@@ -955,14 +939,14 @@ public class LEFMcrackGrowthByGfem {
       }
       
       //Filling nodesToBeEnrichedByNearTipFuncLastPoint Array
-    //      for (int i = 0; i < lastElemNodes.size(); i++) {
-    //        if (!nodesToBeEnrichedByNearTipFuncLastPoint.contains(lastElemNodes.get(i))) {
-    //          nodesToBeEnrichedByNearTipFuncLastPoint.add(lastElemNodes.get(i));
-    //        }
-    //      }
+      for (int i = 0; i < lastElemNodes.size(); i++) {
+        if (!nodesToBeEnrichedByNearTipFuncLastPoint.contains(lastElemNodes.get(i))) {
+          nodesToBeEnrichedByNearTipFuncLastPoint.add(lastElemNodes.get(i));
+        }
+      }
       
-      nodesToBeEnrichedByNearTipFuncFirstPoint = new ArrayList<Node>();
-      nodesToBeEnrichedByNearTipFuncLastPoint = new ArrayList<Node>();
+//      nodesToBeEnrichedByNearTipFuncFirstPoint = new ArrayList<Node>();
+//      nodesToBeEnrichedByNearTipFuncLastPoint = new ArrayList<Node>();
       
       for (int i = 2; i < elemDiscontinuity.size(); i++) {
         for (int j = 0; j < elemDiscontinuity.get(i).getIncidence().size(); j++) {
@@ -1028,8 +1012,7 @@ public class LEFMcrackGrowthByGfem {
 //    nodesToBeEnrichedByNearTipFuncLastPoint = new ArrayList<Node>();
 //    nodesToBeEnrichedByNearTipFuncFirstPoint = new ArrayList<Node>();
     // Enriching the nodes via Heaviside, near tip functions and Polynomial enrichment
-      this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByNearTipFuncFirstPoint, 
-          nodesToBeEnrichedByNearTipFuncLastPoint, nodesToBeEnrichedByPoly);
+    this.enrichingNodes(nodesToBeEnrichedByHeaviside, nodesToBeEnrichedByNearTipFuncFirstPoint, nodesToBeEnrichedByNearTipFuncLastPoint, nodesToBeEnrichedByPoly);
   }
   
   /**
@@ -1108,18 +1091,8 @@ public class LEFMcrackGrowthByGfem {
     
     if (currentFirstPointElem == null && currentLastPointElem == null) {
       propagation = false;
-    }
-    
-    stepCounter++;
-    //Remove those nodes from enrichedNodesByHeaviside ArrayList that are far from discontinuity line
-//    if (stepCounter == 1) {
-//      this.removeNodeFromList("Heaviside");
-////      for (int j = 0; j < this.enrichedNodesByHeaviside.size(); j++) {
-////        System.out.println(this.enrichedNodesByHeaviside.get(j).getLabel());
-////      }
-//    }
-    //
-    
+    }  
+    stepCounter++;    
     
     if (currentFirstPointElem != null) {
       // Update first point.
@@ -1347,69 +1320,7 @@ public class LEFMcrackGrowthByGfem {
                 }
               }
             }
-      
-  //            //there is another element that share this first point
-  //            currentFirstPointElem.setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT, firstElementPoint);
-  //            currentFirstPointElem.setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL, firstPoint);
-  //            lastCurrentFirstPointElem = firstElement;
-  //            
-  //            //here, we look to find another element that shares that first point
-  //            for (int i = 0; i < elements.size(); i++) {
-  //              if (ComputationalGeometry.isPointInOrOnPolygon(firstElementPoint, elements.get(i).getVertices())) {
-  //                elemDiscontinuity.add(elements.get(i));
-  //                elements.get(i).setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT, firstElementPoint);
-  //                elements.get(i).setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT, firstElementPoint);
-  //                this.firstElement = elements.get(i);
-  //                break;
-  //              }
-  //            }
-  //            
-  //            this.allFirstPoints.add((IPoint3d) currentFirstPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //            
-  //            this.allPoints.add((IPoint3d) currentFirstPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //            this.allPoints.add((IPoint3d) currentFirstPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT_INTERNAL));
-  //            
-  //            this.allFirstPoints.add((IPoint3d) firstElement.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //            
-  //            this.allPoints.add((IPoint3d) firstElement.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //            this.allPoints.add((IPoint3d) firstElement.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT));
-  //          }
-  //            
-  //          } else {
-  //            //new point is inside of another element, we have to find out which one
-  //            for (int i = 0; i < elements.size(); i++) {
-  //              if (ComputationalGeometry.isPointInPolygon(firstElementPoint, elements.get(i).getVertices())) {
-  //                lastCurrentFirstPointElem = currentFirstPointElem;
-  //                lastCurrentFirstPointElem.setSplit(true);
-  //                elemDiscontinuity.add(elements.get(i));
-  //                currentFirstPointElem = elements.get(i);
-  //                currentFirstPointElem.setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT, firstElementPoint);
-  //                
-  //                //finding currentFirstPointElem second point, i.e. the point on its boundary
-  //                for (int j = 0; j < currentElementEdges.size(); j++) {
-  //                  pIni = currentElementEdges.get(j).getNodes().get(0);
-  //                  pFin = currentElementEdges.get(j).getNodes().get(currentElementEdges.get(j).getNodes().size() - 1); 
-  //                  intersection = ComputationalGeometry.intersection(firstElementPoint, secondElementPoint, pIni, pFin);
-  //                  if (intersection != null) {
-  //                    if (intersection.distance(firstElementPoint) < intersection.distance(secondElementPoint)) {
-  //                      currentFirstPointElem.setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT, intersection);
-  //                      lastCurrentFirstPointElem.setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT, intersection);
-  //                      break;
-  //                    }
-  //                  }                   
-  //                } //end of "finding currentFirstPointElem first point..."
-  //                this.firstElement = currentFirstPointElem;
-  //                //adding first & last point to the arrays of points
-  //                this.allFirstPoints.add((IPoint3d) lastCurrentFirstPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //                this.allPoints.add((IPoint3d) lastCurrentFirstPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //                
-  //                this.allFirstPoints.add((IPoint3d) firstElement.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //                
-  //                this.allPoints.add((IPoint3d) firstElement.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT));
-  //                this.allPoints.add((IPoint3d) firstElement.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT));
-  //                //end of "adding first & last point..."
-  //                
-  //
+            
             //identifying if this first element is on the outer boundary of the problem or not.
             //if so, we have to define outer edge of this element, to not cross by the first point.
             IPoint3d pointOnEdge = null;
@@ -1457,16 +1368,18 @@ public class LEFMcrackGrowthByGfem {
           // nodes to be enriched by nearTip function for last point
           ArrayList<Node> nodesToBeEnrichedByNearTipFuncLastPoint = new ArrayList<Node>();
           
-//          if (this.enrichedNodesByCrackEnrFirstPoint.size() > 0 && stepCounter > 1) {
-//            for (int i = 0; i < this.enrichedNodesByCrackEnrFirstPoint.size(); i++) {
-//              Node currentNode = this.enrichedNodesByCrackEnrFirstPoint.get(i);
-//              this.removeNodeFromList(currentNode);
-//            }
-//          }
+          if (this.enrichedNodesByNearTipFuncFirstPoint.size() > 0) {
+            for (int i = 0; i < this.enrichedNodesByNearTipFuncFirstPoint.size(); i++) {
+              Node currentNode = this.enrichedNodesByNearTipFuncFirstPoint.get(i);
+              this.removeNodeFromList(currentNode, "FirstPoint");
+            }
+          }
           
           if (!this.firstElement.isSplit()) {
-            for (int i = 0; i < this.firstElement.getIncidence().size(); i++) {
-              nodesToBeEnrichedByNearTipFuncFirstPoint.add(this.firstElement.getIncidence().get(i).getNode());
+            for (int i = 0; i < this.lastElement.getIncidence().size(); i++) {
+              if(!enrichedNodesByNearTipFuncFirstPoint.contains(this.firstElement.getIncidence().get(i).getNode())) {
+                nodesToBeEnrichedByNearTipFuncFirstPoint.add(this.firstElement.getIncidence().get(i).getNode());
+                }
             }
           } else {
             ArrayList<Node> nodesNotToBeEnriched = new ArrayList<Node>();
@@ -1482,13 +1395,14 @@ public class LEFMcrackGrowthByGfem {
             }
             for (int i = 0; i < this.firstElement.getIncidence().size(); i++) {
               if (!nodesNotToBeEnriched.contains(this.firstElement.getIncidence().get(i).getNode()) &&
-                  !enrichedNodesByHeaviside.contains(this.firstElement.getIncidence().get(i).getNode())) {
+                  !enrichedNodesByHeaviside.contains(this.firstElement.getIncidence().get(i).getNode()) &&
+                  !enrichedNodesByNearTipFuncFirstPoint.contains(this.firstElement.getIncidence().get(i).getNode())) {
                 nodesToBeEnrichedByHeaviside.add(this.firstElement.getIncidence().get(i).getNode());
               }
             }
           }
           
-          nodesToBeEnrichedByNearTipFuncFirstPoint = new ArrayList<Node>();
+//          nodesToBeEnrichedByNearTipFuncFirstPoint = new ArrayList<Node>();
           
           if (lastCurrentFirstPointElem != null) {
             for (int i = 0; i < lastCurrentFirstPointElem.getIncidence().size(); i++) {
@@ -1741,12 +1655,6 @@ public class LEFMcrackGrowthByGfem {
                     } else {
                       secondPoint = intersection;
                     }
-                    
-  //                    if (intersection.distance(secondElementPoint) >= intersection.distance(firstElementPoint)) {
-  //                      elements.get(i).setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT, intersection);
-  //                    } else if (intersection.distance(secondElementPoint) < intersection.distance(firstElementPoint)) {
-  //                      elements.get(i).setElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT, intersection);
-  //                    }
                   }
                 }
                 if (firstPoint != null && secondPoint != null) { 
@@ -1813,17 +1721,18 @@ public class LEFMcrackGrowthByGfem {
         // nodes to be enriched by nearTip function for last point
         ArrayList<Node> nodesToBeEnrichedByNearTipFuncLastPoint = new ArrayList<Node>();
         
-//        if (this.enrichedNodesByCrackEnrLastPoint.size() > 0 && stepCounter > 1) {
-//          for (int i = 0; i < this.enrichedNodesByCrackEnrLastPoint.size(); i++) {
-//            Node currentNode = this.enrichedNodesByCrackEnrLastPoint.get(i);
-//            this.removeNodeFromList(currentNode);
-//          }
-//        }
-        
+        if (this.enrichedNodesByNearTipFuncLastPoint.size() > 0) {
+          for (int i = 0; i < this.enrichedNodesByNearTipFuncLastPoint.size(); i++) {
+            Node currentNode = this.enrichedNodesByNearTipFuncLastPoint.get(i);
+            this.removeNodeFromList(currentNode, "LastPoint");
+          }
+        }
         
         if (!this.lastElement.isSplit()) {
           for (int i = 0; i < this.lastElement.getIncidence().size(); i++) {
-            nodesToBeEnrichedByNearTipFuncLastPoint.add(this.lastElement.getIncidence().get(i).getNode());
+            if(!enrichedNodesByNearTipFuncLastPoint.contains(this.lastElement.getIncidence().get(i).getNode())) {
+                nodesToBeEnrichedByNearTipFuncLastPoint.add(this.lastElement.getIncidence().get(i).getNode());
+              }
           }
         } else {
           ArrayList<Node> nodesNotToBeEnriched = new ArrayList<Node>();
@@ -1838,19 +1747,22 @@ public class LEFMcrackGrowthByGfem {
             }
           }
           for (int i = 0; i < this.lastElement.getIncidence().size(); i++) {
-            if (!nodesNotToBeEnriched.contains(this.lastElement.getIncidence().get(i).getNode()) &&
+            if (
+                !nodesNotToBeEnriched.contains(this.lastElement.getIncidence().get(i).getNode()) &&
+                !enrichedNodesByNearTipFuncLastPoint.contains(this.lastElement.getIncidence().get(i).getNode()) &&
                 !enrichedNodesByHeaviside.contains(this.lastElement.getIncidence().get(i).getNode())) {
               nodesToBeEnrichedByHeaviside.add(this.lastElement.getIncidence().get(i).getNode());
+              enrichedNodesByHeaviside.add(this.lastElement.getIncidence().get(i).getNode());
             }
           }
         }
         
-        nodesToBeEnrichedByNearTipFuncLastPoint = new ArrayList<Node>();
+//        nodesToBeEnrichedByNearTipFuncLastPoint = new ArrayList<Node>();
         
         if (lastCurrentLastPointElem != null) {
           for (int i = 0; i < lastCurrentLastPointElem.getIncidence().size(); i++) {
             if (lastCurrentLastPointElem.isSplit() && !enrichedNodesByHeaviside.contains(lastCurrentLastPointElem.getIncidence().get(i).getNode()) &&
-                !nodesToBeEnrichedByNearTipFuncLastPoint.contains(lastCurrentLastPointElem.getIncidence().get(i).getNode())) {
+                !enrichedNodesByNearTipFuncLastPoint.contains(lastCurrentLastPointElem.getIncidence().get(i).getNode())) {
                 if (this.isEnrichableNode(lastCurrentLastPointElem.getIncidence().get(i).getNode(), 
                     (IPoint3d) lastCurrentLastPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT), 
                     (IPoint3d) lastCurrentLastPointElem.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT))) {
@@ -1896,163 +1808,6 @@ public class LEFMcrackGrowthByGfem {
   }
   
   /**
-   * Sets the parameters for consideration of cohesion in the segment of the crack that splits this element.
-   * Note: Number of integration points in the segment of the crack that splits this element:
-   *     2 * nPoints - 1 = 2 * (N - 1) --> nPoints ~= N
-   *     nPoints: Number of points in one direction to exact integration of the element shape function times itself.
-   *     (N - 1): Degree of the element shape function in one direction.
-   *     N: Number of nodes of the line shape of the element.
-   *
-   * @param element The element that will take into account the cohesion in the segment of the crack that it contains.
-   */ 
-  public void setsCohesion(Element element) {
-    int nPoints = element.getShape().getLineShape().getNumberOfNodes();
-    //I decided to have 4 Gauss point over the crack line, feel free to change this.
-  nPoints = 4;
-  
-  IPoint3d pIni = (IPoint3d) element.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT);
-  IPoint3d pFin = (IPoint3d) element.getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT);
-  
-  IVector crackCoords = new IVector(6);
-  crackCoords.setElement(0, pIni.getX());
-  crackCoords.setElement(1, pIni.getY());
-  crackCoords.setElement(2, pIni.getZ());
-  crackCoords.setElement(3, pFin.getX());
-  crackCoords.setElement(4, pFin.getY());
-  crackCoords.setElement(5, pFin.getZ());
-  
-  IntegrationPoint integrationPoints = new GaussPoint();
-  
-  ArrayList<Double> ipNaturalLineCoords = new ArrayList<Double>(nPoints);
-  ArrayList<Double> ipWeights = new ArrayList<Double>(nPoints);
-  
-  for (int i = 0; i < nPoints; i++) {   
-    ipNaturalLineCoords.add(integrationPoints.getCoord(nPoints - 1, i));
-    ipWeights.add(integrationPoints.getWeight(nPoints - 1, i));
-  }
-  
-  ArrayList<IPoint3d> ipNaturalElementCoords = new ArrayList<IPoint3d>(nPoints);
-  
-  L2 lineAux = new L2();
-  
-  for (int i = 0; i < nPoints; i++) {
-    double[] ip = new double[1];
-    ip[0] = ipNaturalLineCoords.get(i);
-    
-    IVector n = lineAux.getShapeFunction(ip, null);
-    
-    IMatrix matrixN = element.getAnalysisModel().getGeometricOperator(n);
-    
-    IPoint3d ipCartesianCoords = new IPoint3d(matrixN.mul(crackCoords).toDoubleArray());
-    
-    ipNaturalElementCoords.add(element.getNaturalCoords(ipCartesianCoords));    
-  }
-  
-  double jac = 0.5 * pIni.distance(pFin);
-  
-  for (int i = 0; i < nPoints; i++) {
-    ipWeights.set(i, jac * ipWeights.get(i));
-  }
-  
-  IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
-  double scale = 1.0 / crackOrientation.norm();
-  crackOrientation.scale(scale);
-  
-  // Parameters of the cohesive law.
-  Degeneration pdgAux = element.getDegenerations().get(0);
-  double t = ((PrescribedDegeneration) pdgAux).getThickness();
-  Material material = pdgAux.getMaterial();
-  
-  double length = pIni.distance(pFin);
-  
-  double e0 = 0.0;
-  if (material.materialValuesContainsKey(Material.ELASTICITY)) {
-    e0 = material.getMaterialValues(Material.ELASTICITY);
-  } else if (material.materialValuesContainsKey(Material.E0)) {
-    e0 = material.getMaterialValues(Material.E0);
-  }
-  
-  double gf;    
-  if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.GF)) {
-    gf = material.getMaterialValues(FractureMechanicsBasedMaterials.GF);
-  } else if (material.materialValuesContainsKey(ConcreteCohesiveCrack.FRACTURE_ENERGY)) {
-    gf = material.getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
-  } else {
-    IVector d = new IVector(element.getStateVariables());
-    IMatrix k = null;
-    try {
-      k = element.getTotalC();
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-    IVector f = k.mul(d);
-    
-    gf = f.dot(d) / (t * length);     
-  }
-  
-  double dinit;
-  if (material.materialValuesContainsKey(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS)) {
-    dinit = material.getMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS);
-  } else {
-    double g = material.getShearModulus();      
-    double bth;   
-    if (material.materialValuesContainsKey(Material.SHEAR_FACTOR)) {
-      bth = material.getMaterialValues(Material.SHEAR_FACTOR);
-    } else if (material.materialValuesContainsKey(FractureMechanicsBasedMaterials.BTH)) {
-      bth = material.getMaterialValues(FractureMechanicsBasedMaterials.BTH);
-    } else {
-      bth = 0.05;
-    }     
-    dinit = bth * g / length;     
-  }
-  
-  // The transformation matrix of the global system (XYZ) to the crack local system (normal x tangential).
-  double cos = crackOrientation.getElement(1);
-  double sin = -crackOrientation.getElement(0);
-  
-  IMatrix l = new IMatrix(3, 3);
-  l.setElement(0, 0, cos);
-  l.setElement(0, 1, sin);
-  l.setElement(1, 0, -sin);
-  l.setElement(1, 1, cos);
-  l.setElement(2, 2, 1);
-  
-  IMatrix lt = l.transpose3();
-  
-  ArrayList<Degeneration> crackIntegrationPoints = new ArrayList<Degeneration>(nPoints);
-  for (int i = 0; i < nPoints; i++) { 
-    Representation representation = new Representation();
-    IPoint3d ip = ipNaturalElementCoords.get(i);
-    INaturalCoords nc = new INaturalCoords();
-    nc.setCsi1(ip.getX());
-    nc.setCsi2(ip.getY());
-    representation.setNaturalcoords(nc);
-    representation.setWeight(ipWeights.get(i)); // Computes the Jacobian transformation (detJ).
-    representation.setAnalysisModel(element.getAnalysisModel());      
-    representation.setCm(this.discreteConstitutiveModel);
-    
-    double ft = l.mul2(this.getNonLocalStress(element, element.getCartesianPointCoords(nc.toDouble()))).mul2(lt).getElement(0, 0);
-    
-    if (ft < 0.0) {
-      ft = 0.1 * Math.abs(ft);
-    }
-    
-    PrescribedDegeneration pdg = new PrescribedDegeneration();
-    pdg.setLabel(this.label + "-IP-" + (i + 1));
-      pdg.setOriginalLabel(pdgAux.getOriginalLabel());
-      pdg.setMaterial(new ConcreteCohesiveCrack(e0, 0.0, 0.0, gf, ft, dinit));
-      pdg.setThickness(t);
-      pdg.setRepresentation(representation);    
-      pdg.init();
-      
-      crackIntegrationPoints.add(pdg);
-    }
-    
-    ((GFemElement) element).getCracksIntegrationPoints().put(label, crackIntegrationPoints);
-    
-  }
-  
-  /**
    * Enriching the nodes to represent this discontinuity through GFEM.
    * 
    * @param nodesToBeEnriched The nodes to be enriched to represent this discontinuity through GFEM.
@@ -2061,7 +1816,47 @@ public class LEFMcrackGrowthByGfem {
   public void enrichingNodes(ArrayList<Node> nodesToBeEnrichedByHeavisied, ArrayList<Node> nodesToBeEnrichedByNearTipP1, 
       ArrayList<Node> nodesToBeEnrichedByNearTipP2, ArrayList<Node> nodesToBeEnrichedByPoly) {
     
-    ArrayList<String> dOFLabels = elements.get(0).getAnalysisModel().getDOFLabels().getPointValue();    
+    boolean polyEnr = true;
+    boolean crackEnrLast = true;
+    boolean crackEnrFirst = true;
+    boolean nearTipEnrLast = true;
+    boolean nearTipEnrFirst = true;
+    
+    //comment those lines that are related to the enrichment types you want to be included in the analysis.
+    polyEnr = false;
+//    crackEnrLast = false;
+    crackEnrFirst = false;
+    nearTipEnrLast = false;
+    nearTipEnrFirst = false;
+    
+    if (polyEnr) {
+      nodesToBeEnrichedByPoly.addAll(nodesToBeEnrichedByNearTipP1);
+      nodesToBeEnrichedByPoly.addAll(nodesToBeEnrichedByNearTipP2);
+      this.enrichedNodesByPolyFunction.addAll(nodesToBeEnrichedByPoly);
+    }
+    
+    enrichedNodesByNearTipFuncFirstPoint.addAll(nodesToBeEnrichedByNearTipP1);
+    enrichedNodesByNearTipFuncLastPoint.addAll(nodesToBeEnrichedByNearTipP2);
+    
+    ArrayList<Node> nodesToBeEnrichedByNearTipFirstPoint = new ArrayList<Node>();
+    ArrayList<Node> nodesToBeEnrichedByNearTipLastPoint = new ArrayList<Node>();
+    ArrayList<Node> nodesToBeEnrichedByCrackEnrModeIFirstPoint = new ArrayList<Node>();
+    ArrayList<Node> nodesToBeEnrichedByCrackEnrModeILastPoint = new ArrayList<Node>();
+    
+    if (nearTipEnrFirst) {
+      nodesToBeEnrichedByNearTipFirstPoint.addAll(nodesToBeEnrichedByNearTipP1);
+    }
+    if (nearTipEnrLast) {
+      nodesToBeEnrichedByNearTipLastPoint.addAll(nodesToBeEnrichedByNearTipP2);
+    }
+    if (crackEnrFirst) {
+      nodesToBeEnrichedByCrackEnrModeIFirstPoint.addAll(nodesToBeEnrichedByNearTipP1);
+    }
+    if (crackEnrLast) {
+      nodesToBeEnrichedByCrackEnrModeILastPoint.addAll(nodesToBeEnrichedByNearTipP2);
+    }
+  
+    ArrayList<String> dOFLabels = elements.get(0).getAnalysisModel().getDofLabels().getPointValue();    
     
     for (int i = 0; i < nodesToBeEnrichedByHeavisied.size(); i++) { 
       // Assigns Heaviside enrichment.
@@ -2180,11 +1975,6 @@ public class LEFMcrackGrowthByGfem {
   //end of loop over nodes of Heaviside enrichment
   }
   
-  ArrayList<Node> nodesToBeEnrichedByNearTipFirstPoint = new ArrayList<Node>();
-//  nodesToBeEnrichedByNearTipFirstPoint.addAll(nodesToBeEnrichedByNearTipP1);
-  ArrayList<Node> nodesToBeEnrichedByNearTipLastPoint = new ArrayList<Node>();
-//  nodesToBeEnrichedByNearTipLastPoint.addAll(nodesToBeEnrichedByNearTipP2);
-  
   for (int i = 0; i < nodesToBeEnrichedByNearTipFirstPoint.size(); i++) { 
     // Assigns near tip enrichment.
     //first point
@@ -2195,11 +1985,13 @@ public class LEFMcrackGrowthByGfem {
       enrich.add(enrichmentNearTipFirstP);
       nodesToBeEnrichedByNearTipFirstPoint.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
     }
-    
+
+    //number of additional dofs due to near tip enrichment function
+    int dOFLabelsNearTipEnr = 4;
     // Includes DOFLabels relating to near tip enrichment.
     if (nodesToBeEnrichedByNearTipFirstPoint.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((StringPointValues) nodesToBeEnrichedByNearTipFirstPoint.get(i).getNodeValues().get(Node.DOF_LABELS))
           .addPointValue(label + "-nearTipEnrP1-" + dOFLabels.get(j));
         }
@@ -2210,7 +2002,7 @@ public class LEFMcrackGrowthByGfem {
         spvDOFLabels.addPointValue(dOFLabels.get(j));
       }
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           spvDOFLabels.addPointValue(label + "-nearTipEnrP1-" + dOFLabels.get(j));
         }
       }
@@ -2220,7 +2012,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes restraint relating to near tip enrichment.
     if (nodesToBeEnrichedByNearTipFirstPoint.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((BooleanPointValues) nodesToBeEnrichedByNearTipFirstPoint.get(i).getNodeValues().get(Node.RESTRAINTS))
           .addPointValue(((BooleanPointValues) nodesToBeEnrichedByNearTipFirstPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
         }
@@ -2230,7 +2022,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes mass relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipFirstPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipFirstPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
         }
       }
@@ -2239,7 +2031,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes damping relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipFirstPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipFirstPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
         }
       }
@@ -2248,7 +2040,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes spring relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipFirstPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipFirstPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
         }
       }
@@ -2257,7 +2049,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes pre state variable relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipFirstPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipFirstPoint.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
         }
       }
@@ -2266,7 +2058,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes element pre state variable relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipFirstPoint.get(i).nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipFirstPoint.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE)).addPointValue(0.0);
         }
       }
@@ -2275,7 +2067,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes pre derived state variable relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipFirstPoint.get(i).nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipFirstPoint.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
         }
       }
@@ -2284,7 +2076,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes state variable relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipFirstPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipFirstPoint.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
         }
       }
@@ -2293,7 +2085,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes derived state variable relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipFirstPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipFirstPoint.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
         }
       }
@@ -2302,7 +2094,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes second derived state variable relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipFirstPoint.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipFirstPoint.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
         }
       }
@@ -2311,7 +2103,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes unknown dual variable relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipFirstPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipFirstPoint.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
         }
       }
@@ -2344,11 +2136,13 @@ public class LEFMcrackGrowthByGfem {
     crackTip.add(this.lastPoint.getY());
     crackTip.add(this.lastPoint.getZ());
     enrichmentNearTip.setInitialPoint(crackTip);
-    
+
+    //number of additional dofs due to near tip enrichment function
+    int dOFLabelsNearTipEnr = 4;
     // Includes DOFLabels relating to near tip enrichment.
     if (nodesToBeEnrichedByNearTipLastPoint.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((StringPointValues) nodesToBeEnrichedByNearTipLastPoint.get(i).getNodeValues().get(Node.DOF_LABELS))
           .addPointValue(label + "-nearTipEnrP2-" + dOFLabels.get(j));
         }
@@ -2359,7 +2153,7 @@ public class LEFMcrackGrowthByGfem {
         spvDOFLabels.addPointValue(dOFLabels.get(j));
       }
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           spvDOFLabels.addPointValue(label + "-nearTipEnrP2-" + dOFLabels.get(j));
         }
       }
@@ -2369,7 +2163,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes restraint relating to near tip enrichment.
     if (nodesToBeEnrichedByNearTipLastPoint.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((BooleanPointValues) nodesToBeEnrichedByNearTipLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS))
           .addPointValue(((BooleanPointValues) nodesToBeEnrichedByNearTipLastPoint.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
         }
@@ -2379,7 +2173,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes mass relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipLastPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipLastPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
         }
       }
@@ -2388,7 +2182,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes damping relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipLastPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipLastPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
         }
       }
@@ -2397,7 +2191,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes spring relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipLastPoint.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipLastPoint.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
         }
       }
@@ -2406,7 +2200,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes pre state variable relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipLastPoint.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipLastPoint.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
         }
       }
@@ -2415,7 +2209,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes element pre state variable relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipLastPoint.get(i).nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipLastPoint.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE)).addPointValue(0.0);
         }
       }
@@ -2424,7 +2218,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes pre derived state variable relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipLastPoint.get(i).nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipLastPoint.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
         }
       }
@@ -2433,7 +2227,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes state variable relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipLastPoint.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipLastPoint.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
         }
       }
@@ -2442,7 +2236,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes derived state variable relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipLastPoint.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipLastPoint.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
         }
       }
@@ -2451,7 +2245,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes second derived state variable relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipLastPoint.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipLastPoint.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
         }
       }
@@ -2460,7 +2254,7 @@ public class LEFMcrackGrowthByGfem {
     // Includes unknown dual variable relating to near tip enrichment, if the node requires this information.
     if (nodesToBeEnrichedByNearTipLastPoint.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
       for (int j = 0; j < dOFLabels.size(); j++) {
-        for (int k = 0; k < 4; k++) {
+        for (int k = 0; k < dOFLabelsNearTipEnr; k++) {
           ((DoublePointValues) nodesToBeEnrichedByNearTipLastPoint.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
         }
       }
@@ -2477,9 +2271,6 @@ public class LEFMcrackGrowthByGfem {
   //end of loop over nodes of near tip enrichment for last point
   }
   
-//  nodesToBeEnrichedByPoly.addAll(nodesToBeEnrichedByNearTipP1);
-//  nodesToBeEnrichedByPoly.addAll(nodesToBeEnrichedByNearTipP2);
-//  this.enrichedNodesByPolyFunction.addAll(nodesToBeEnrichedByPoly);
     for (int i = 0; i < nodesToBeEnrichedByPoly.size(); i++) {  
       // Assigns polynomial enrichment.
       if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
@@ -2490,10 +2281,13 @@ public class LEFMcrackGrowthByGfem {
         nodesToBeEnrichedByPoly.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
       }
       
+      //size of polynomial enrichment parameters
+      int polyParamSize = enrichmentPoly.getNumberOfParameters();
+      
       // Includes DOFLabels relating to polynomial enrichment.
       if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
         for (int j = 0; j < dOFLabels.size(); j++) {
-          for (int k = 0; k < enrichmentPoly.getNumberOfParameters(); k++) {
+          for (int k = 0; k < polyParamSize; k++) {
             ((StringPointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.DOF_LABELS))
             .addPointValue(label + "-polyEnr-" + dOFLabels.get(j) + Integer.toString(k));
           }
@@ -2501,12 +2295,12 @@ public class LEFMcrackGrowthByGfem {
       } else {
         StringPointValues spvDOFLabels = new StringPointValues();
         for (int j = 0; j < dOFLabels.size(); j++) {
-          for (int k = 0; k < enrichmentPoly.getNumberOfParameters(); k++) {
+          for (int k = 0; k < polyParamSize; k++) {
             spvDOFLabels.addPointValue(dOFLabels.get(j));
           }
         }
         for (int j = 0; j < dOFLabels.size(); j++) {
-          for (int k = 0; k < enrichmentPoly.getNumberOfParameters(); k++) {
+          for (int k = 0; k < polyParamSize; k++) {
             spvDOFLabels.addPointValue(label + "-polyEnr-" + dOFLabels.get(j) + Integer.toString(k));
           }
         }
@@ -2516,7 +2310,7 @@ public class LEFMcrackGrowthByGfem {
       // Includes restraint relating to polynomial enrichment.
       if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
         for (int j = 0; j < dOFLabels.size(); j++) {
-          for (int k = 0; k < enrichmentPoly.getNumberOfParameters(); k++) {
+          for (int k = 0; k < polyParamSize; k++) {
             ((BooleanPointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.RESTRAINTS))
             .addPointValue(((BooleanPointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.RESTRAINTS)).getBooleanPointValue(j));
           }
@@ -2526,7 +2320,7 @@ public class LEFMcrackGrowthByGfem {
       // Includes mass relating to polynomial enrichment, if the node requires this information.
       if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
         for (int j = 0; j < dOFLabels.size(); j++) {
-          for (int k = 0; k < enrichmentPoly.getNumberOfParameters(); k++) {
+          for (int k = 0; k < polyParamSize; k++) {
             ((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
           }
         }
@@ -2535,7 +2329,7 @@ public class LEFMcrackGrowthByGfem {
       // Includes damping relating to polynomial enrichment, if the node requires this information.
       if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
         for (int j = 0; j < dOFLabels.size(); j++) {
-          for (int k = 0; k < enrichmentPoly.getNumberOfParameters(); k++) {
+          for (int k = 0; k < polyParamSize; k++) {
             ((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
           }
         }
@@ -2544,7 +2338,7 @@ public class LEFMcrackGrowthByGfem {
       // Includes spring relating to polynomial enrichment, if the node requires this information.
       if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
         for (int j = 0; j < dOFLabels.size(); j++) {
-          for (int k = 0; k < enrichmentPoly.getNumberOfParameters(); k++) {
+          for (int k = 0; k < polyParamSize; k++) {
             ((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
           }
         }
@@ -2553,7 +2347,7 @@ public class LEFMcrackGrowthByGfem {
       // Includes pre state variable relating to polynomial enrichment, if the node requires this information.
       if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
         for (int j = 0; j < dOFLabels.size(); j++) {
-          for (int k = 0; k < enrichmentPoly.getNumberOfParameters(); k++) {
+          for (int k = 0; k < polyParamSize; k++) {
             ((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE)).addPointValue(0.0);
           }
         }
@@ -2562,7 +2356,7 @@ public class LEFMcrackGrowthByGfem {
       // Includes element pre state variable relating to polynomial enrichment, if the node requires this information.
       if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
         for (int j = 0; j < dOFLabels.size(); j++) {
-          for (int k = 0; k < enrichmentPoly.getNumberOfParameters(); k++) {
+          for (int k = 0; k < polyParamSize; k++) {
             ((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE)).addPointValue(0.0);
           }
         }
@@ -2571,7 +2365,7 @@ public class LEFMcrackGrowthByGfem {
       // Includes pre derived state variable relating to polynomial enrichment, if the node requires this information.
       if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
         for (int j = 0; j < dOFLabels.size(); j++) {
-          for (int k = 0; k < enrichmentPoly.getNumberOfParameters(); k++) {
+          for (int k = 0; k < polyParamSize; k++) {
             ((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
           }
         }
@@ -2580,7 +2374,7 @@ public class LEFMcrackGrowthByGfem {
       // Includes state variable relating to polynomial enrichment, if the node requires this information.
       if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
         for (int j = 0; j < dOFLabels.size(); j++) {
-          for (int k = 0; k < enrichmentPoly.getNumberOfParameters(); k++) {
+          for (int k = 0; k < polyParamSize; k++) {
             ((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
           }
         }
@@ -2589,7 +2383,7 @@ public class LEFMcrackGrowthByGfem {
       // Includes derived state variable relating to polynomial enrichment, if the node requires this information.
       if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
         for (int j = 0; j < dOFLabels.size(); j++) {
-          for (int k = 0; k < enrichmentPoly.getNumberOfParameters(); k++) {
+          for (int k = 0; k < polyParamSize; k++) {
             ((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
           }
         }
@@ -2598,7 +2392,7 @@ public class LEFMcrackGrowthByGfem {
       // Includes second derived state variable relating to polynomial enrichment, if the node requires this information.
       if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
         for (int j = 0; j < dOFLabels.size(); j++) {
-          for (int k = 0; k < enrichmentPoly.getNumberOfParameters(); k++) {
+          for (int k = 0; k < polyParamSize; k++) {
             ((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
           }
         }
@@ -2607,7 +2401,7 @@ public class LEFMcrackGrowthByGfem {
       // Includes unknown dual variable relating to polynomial enrichment, if the node requires this information.
       if (nodesToBeEnrichedByPoly.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
         for (int j = 0; j < dOFLabels.size(); j++) {
-          for (int k = 0; k < enrichmentPoly.getNumberOfParameters(); k++) {
+          for (int k = 0; k < polyParamSize; k++) {
             ((DoublePointValues) nodesToBeEnrichedByPoly.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE)).addPointValue(0.0);
           }
         }
@@ -2617,7 +2411,7 @@ public class LEFMcrackGrowthByGfem {
       for (int j = 0; j < model.getLoadingList().size(); j++) {
         if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedByPoly.get(i))) {
           for (int k = 0; k < dOFLabels.size(); k++) {
-            for (int l = 0; l < enrichmentPoly.getNumberOfParameters(); l++) {
+            for (int l = 0; l < polyParamSize; l++) {
               model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedByPoly.get(i)).addPointValue(0.0);
             }
           }
@@ -2625,12 +2419,6 @@ public class LEFMcrackGrowthByGfem {
       }
     //end of loop over nodes of polynomial enrichment
     }
-    
-    
-    ArrayList<Node> nodesToBeEnrichedByCrackEnrModeIFirstPoint = new ArrayList<Node>();
-//    nodesToBeEnrichedByCrackEnrModeIFirstPoint.addAll(nodesToBeEnrichedByNearTipP1);
-    ArrayList<Node> nodesToBeEnrichedByCrackEnrModeILastPoint = new ArrayList<Node>();
-//    nodesToBeEnrichedByCrackEnrModeILastPoint.addAll(nodesToBeEnrichedByNearTipP2);
     
     for (int i = 0; i < nodesToBeEnrichedByCrackEnrModeIFirstPoint.size(); i++) {
       ArrayList<Double> crackTip = new ArrayList<Double>();
@@ -2835,8 +2623,8 @@ public class LEFMcrackGrowthByGfem {
         nodesToBeEnrichedByCrackEnrModeILastPoint.get(i).setNodeValues(Node.DOF_LABELS, spvDOFLabels);  
       }
       
-    int enrDOFsizeNode = 2 * dOFLabels.size();
-//      int enrDOFsizeNode = dOFLabels.size();
+      int enrDOFsizeNode = 2 * dOFLabels.size();
+//      enrDOFsizeNode = dOFLabels.size();
       
       // Includes restraint relating to crack enrichment mode I for last point
       if (nodesToBeEnrichedByCrackEnrModeILastPoint.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
@@ -2928,21 +2716,6 @@ public class LEFMcrackGrowthByGfem {
     //end of loop over nodes of crack enrichment mode I for last point
     }
     
-    // Stores the nodes that were enriched by the Heaviside function
-    //    enrichedNodesByHeaviside.addAll(nodesToBeEnrichedByHeavisied);
-    
-    
-    //    // Stores the nodes that were enriched by the near tip function for first point
-    //    enrichedNodesByNearTipFuncFirstPoint.addAll(nodesToBeEnrichedByNearTipFirstPoint);
-    //    
-    //    // Stores the nodes that were enriched by the near tip function for last point
-    //    enrichedNodesByNearTipFuncLastPoint.addAll(nodesToBeEnrichedByNearTipLastPoint);
-    //    
-//        // Stores the nodes that were enddAll(nodesToBeEnrichedByNearTipLastPoint);
-    //
-    //    // Stores the nodes that were enriched by the polynomial function
-    //    enrichedNodesByPolyFunction.addAll(nodesToBeEnrichedByPoly);
-    
     // Print the enriched nodes due to this discontinuity.
     if (enrichedNodesByHeaviside.size() > 0) {
       System.out.println("\nHeavisied enriched nodes due to the discontinuity " + label + ":");
@@ -2951,41 +2724,39 @@ public class LEFMcrackGrowthByGfem {
       }
     }
     
-    if (nodesToBeEnrichedByNearTipFirstPoint.size() > 0) {
+    if (nearTipEnrFirst) {
       System.out.println("\nNearTip enriched nodes due to the discontinuity " + label + " for First crack tip:");
-      for (int i = 0; i < nodesToBeEnrichedByNearTipFirstPoint.size(); i++) {
-        System.out.println(nodesToBeEnrichedByNearTipFirstPoint.get(i).getLabel());
+      for (int i = 0; i < enrichedNodesByNearTipFuncFirstPoint.size(); i++) {
+        System.out.println(enrichedNodesByNearTipFuncFirstPoint.get(i).getLabel());
       }
     }
     
-    if (nodesToBeEnrichedByNearTipLastPoint.size() > 0) {
+    if (nearTipEnrLast) {
       System.out.println("\nNearTip enriched nodes due to the discontinuity " + label + " for Last crack tip:");
-      for (int i = 0; i < nodesToBeEnrichedByNearTipLastPoint.size(); i++) {
-        System.out.println(nodesToBeEnrichedByNearTipLastPoint.get(i).getLabel());
+      for (int i = 0; i < enrichedNodesByNearTipFuncLastPoint.size(); i++) {
+        System.out.println(enrichedNodesByNearTipFuncLastPoint.get(i).getLabel());
       }
     }
     
-    if (enrichedNodesByPolyFunction.size() > 0) {
+    if (polyEnr) {
       System.out.println("\nPolynomial enriched nodes due to the discontinuity " + label + ":");
       for (int i = 0; i < enrichedNodesByPolyFunction.size(); i++) {
         System.out.println(enrichedNodesByPolyFunction.get(i).getLabel());
       }
     }
     
-    enrichedNodesByCrackEnrFirstPoint.addAll(nodesToBeEnrichedByCrackEnrModeIFirstPoint);
-    if (enrichedNodesByCrackEnrFirstPoint.size() > 0) {
+    if (crackEnrFirst) {
       System.out.println("\nCrackModeI enriched nodes due to the discontinuity " + label + " for First crack tip:");
-      for (int i = 0; i < enrichedNodesByCrackEnrFirstPoint.size(); i++) {
-        System.out.println(enrichedNodesByCrackEnrFirstPoint.get(i).getLabel());
+      for (int i = 0; i < enrichedNodesByNearTipFuncFirstPoint.size(); i++) {
+        System.out.println(enrichedNodesByNearTipFuncFirstPoint.get(i).getLabel());
       }
     }
     
-    enrichedNodesByCrackEnrLastPoint.addAll(nodesToBeEnrichedByNearTipLastPoint);
-    if (enrichedNodesByCrackEnrLastPoint.size() > 0) {
+    if (crackEnrLast) {
     //      enrichedNodesByCrackEnrLastPoint = new ArrayList<Node>();
       System.out.println("\nCrackModeI enriched nodes due to the discontinuity " + label + " for Last crack tip:");
-      for (int i = 0; i < enrichedNodesByCrackEnrLastPoint.size(); i++) {
-        System.out.println(enrichedNodesByCrackEnrLastPoint.get(i).getLabel());
+      for (int i = 0; i < enrichedNodesByNearTipFuncLastPoint.size(); i++) {
+        System.out.println(enrichedNodesByNearTipFuncLastPoint.get(i).getLabel());
       }
     }
   }
@@ -3218,7 +2989,7 @@ public class LEFMcrackGrowthByGfem {
   /**
    * 
    */
-  public void removeNodeFromList(Node currentNode) {
+  public void removeNodeFromList(Node currentNode, String firstOrLastPoint) {
     ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE"); // storing the
     // enrichment matrix
     int numberOfEnrichTypes = enrichmentArray.size();
@@ -3231,9 +3002,12 @@ public class LEFMcrackGrowthByGfem {
       if (problemDimension == 2) {
         if (this.elemDiscontinuity.get(0).getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
           StringPointValues newDofLabel = new StringPointValues();
-          newDofLabel.addPointValue("W");
-          newDofLabel.addPointValue("Rx");
-          newDofLabel.addPointValue("Ry");
+          String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+          String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+          String dof3 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(3);
+          newDofLabel.addPointValue(dof1);
+          newDofLabel.addPointValue(dof2);
+          newDofLabel.addPointValue(dof3);
           currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
           BooleanPointValues newRestraints = new BooleanPointValues();
           newRestraints.addPointValue(false);
@@ -3255,15 +3029,13 @@ public class LEFMcrackGrowthByGfem {
           stateVariable.addDoublePointValue(2, stateVar);
           
           currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-          
-          //for (int k = 3; k < numberOfNodalDofLabels - 3; k++) {
-          //currentNode.setNodeValues(Node.STATE_VARIABLE, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-          //}
         
         } else {
           StringPointValues newDofLabel = new StringPointValues();
-          newDofLabel.addPointValue("dx");
-          newDofLabel.addPointValue("dy");
+          String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+          String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+          newDofLabel.addPointValue(dof1);
+          newDofLabel.addPointValue(dof2);
           currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
           BooleanPointValues newRestraints = new BooleanPointValues();
           newRestraints.addPointValue(false);
@@ -3271,7 +3043,7 @@ public class LEFMcrackGrowthByGfem {
           currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
           ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
           currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-          
+          //1st dof
           double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
           stateVariable.addDoublePointValue(0, stateVar);
           
@@ -3280,17 +3052,16 @@ public class LEFMcrackGrowthByGfem {
           stateVariable.addDoublePointValue(1, stateVar);
           
           currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-          
-          //for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
-          //currentNode.setNodeValues(Node.STATE_VARIABLE, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-          //}
         }
       }
       if (problemDimension == 3) {
         StringPointValues newDofLabel = new StringPointValues();
-        newDofLabel.addPointValue("dx");
-        newDofLabel.addPointValue("dy");
-        newDofLabel.addPointValue("dz");
+        String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+        String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+        String dof3 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(3);
+        newDofLabel.addPointValue(dof1);
+        newDofLabel.addPointValue(dof2);
+        newDofLabel.addPointValue(dof3);
         currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
         BooleanPointValues newRestraints = new BooleanPointValues();
         newRestraints.addPointValue(false);
@@ -3314,118 +3085,226 @@ public class LEFMcrackGrowthByGfem {
         currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
       }
     } else {
-        StringPointValues newDofLabel = new StringPointValues();
-        // there are other enrichment types along with Heaviside
-        // enrichment for this node
-        if (problemDimension == 2) {
-          if (this.elemDiscontinuity.get(0).getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-            newDofLabel.addPointValue("W");
-            newDofLabel.addPointValue("Rx");
-            newDofLabel.addPointValue("Ry");
-            for (int k = 3; k < numberOfNodalDofLabels; k++) {
-              if (!currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals(label + "-crackModeIEnrP2-" + k) || 
-                  !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals(label + "-crackModeIIEnrP2-" + k) ||
-                  !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals(label + "-crackModeIEnrP1-" + k) ||
-                  !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals(label + "-crackModeIIEnrP1-" + k)) {
-                newDofLabel.addPointValue(currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel());
-              }
-            }
-          
-          } else {
-            newDofLabel.addPointValue("dx");
-            newDofLabel.addPointValue("dy");
-            for (int k = 2; k < numberOfNodalDofLabels; k++) {
-              System.out.println(currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel());
-              if (!currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals(label + "-crackModeIEnrP2-" + k) || 
-                  !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals(label + "-crackModeIIEnrP2-" + k) ||
-                  !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals(label + "-crackModeIEnrP1-" + k) ||
-                  !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals(label + "-crackModeIIEnrP1-" + k)) {
-                newDofLabel.addPointValue(currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel());
-              }
-            }
-            currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-          }
+      //labels of the different enrichment types
+      ArrayList<String> enrichLabels = new ArrayList<String>();
+      enrichLabels.add("-crackModeIEnrP1-");
+      enrichLabels.add("-crackModeIIEnrP1-");
+      enrichLabels.add("-crackModeIEnrP2-");
+      enrichLabels.add("-crackModeIIEnrP2-");
+      enrichLabels.add("-nearTipEnrP1-");
+      enrichLabels.add("-nearTipEnrP2-");
+//      enrichLabels.add("-Poly-");
+      
+//      int PolyEnrParamSize = 0;
+//      boolean PolyEnrichment = false;
+      ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+      for (int k = 0; k < numberOfEnrichTypes; k++) {
+        if (!enrichmentArray.get(k).getLabel().equals(label + "-crackModeIEnrP1") && 
+            !enrichmentArray.get(k).getLabel().equals(label + "-crackModeIIEnrP1") &&
+            !enrichmentArray.get(k).getLabel().equals(label + "-crackModeIEnrP2") && 
+            !enrichmentArray.get(k).getLabel().equals(label + "-crackModeIIEnrP2") && 
+//            !enrichmentArray.get(k).getLabel().equals(label + "-Poly") &&
+            !enrichmentArray.get(k).getLabel().equals(label + "-nearTipEnrP1") && 
+            !enrichmentArray.get(k).getLabel().equals(label + "-nearTipEnrP2")) {
+          newEnrichmentArray.add(enrichmentArray.get(k));
         }
-        if (problemDimension == 3) {
-          newDofLabel.addPointValue("dx");
-          newDofLabel.addPointValue("dy");
-          newDofLabel.addPointValue("dz");
+//        if(enrichmentArray.get(k).getLabel().equals(label + "-Poly")) {
+//          PolyEnrParamSize = ((PolynomialEnrichment) enrichmentArray.get(k)).getNumberOfParameters();
+//          PolyEnrichment = true;
+//        }
+      }
+      currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+      
+      StringPointValues newDofLabel = new StringPointValues();
+      // there are other enrichment types along with Heaviside
+      // enrichment for this node
+      if (problemDimension == 2) {
+        if (this.elemDiscontinuity.get(0).getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+          String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+          String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+          String dof3 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(2);
+          newDofLabel.addPointValue(dof1);
+          newDofLabel.addPointValue(dof2);
+          newDofLabel.addPointValue(dof3);
           for (int k = 3; k < numberOfNodalDofLabels; k++) {
-            if (!currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals(label + "-crackModeIEnrP2-" + k) || 
-                !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals(label + "-crackModeIIEnrP2-" + k) ||
-                !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals(label + "-crackModeIEnrP1-" + k) ||
-                !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals(label + "-crackModeIIEnrP1-" + k)) {
-              newDofLabel.addPointValue(currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel());
+            //I tried to use the following for loop to remove nodal dofs, but I had 'Java heap space' problem.
+            //If your machine has enough amount of RAM, feel free to use this for loop instead of if condition.
+//            for (int j = 0; j < enrichLabels.size(); j++) {
+//              for (int i = 0; i < newDofLabel.getSize(); i++) {
+//                if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + enrichLabels.get(j) + newDofLabel.getDoublePointValue(i))) {
+//                  newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
+//                }
+//              }
+//            }
+            if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP2-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP2-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP2-" + dof3) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP2-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP2-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP2-" + dof3) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP1-" + dof1) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP1-" + dof2) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP1-" + dof3) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP1-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP1-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP1-" + dof3) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP1-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP1-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP1-" + dof3) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP2-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP2-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP2-" + dof3)) {
+              
+              newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
+            }
+//            if (PolyEnrichment) {
+//              for (int i = 0; i < PolyEnrParamSize; i++) {
+//                if(!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-polyEnr-" + dof1 + Integer.toString(k)) && 
+//                    !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-polyEnr-" + dof2 + Integer.toString(k)) &&
+//                    !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-polyEnr-" + dof3 + Integer.toString(k))) {
+//                  
+//                  newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
+//                }
+//              }
+//            }
+          } 
+        } else {
+          String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+          String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+          newDofLabel.addPointValue(dof1);
+          newDofLabel.addPointValue(dof2);
+          for (int k = 2; k < numberOfNodalDofLabels; k++) {
+//            boolean PolyEnrDOF = false;
+//            if (PolyEnrichment) {
+//              for (int i = 0; i < PolyEnrParamSize; i++) {
+//                if(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-polyEnr-" + dof1 + Integer.toString(k)) || 
+//                    currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-polyEnr-" + dof2 + Integer.toString(k))) {
+//                  
+//                  PolyEnrDOF = true;
+//                  break;
+//                }
+//              }
+//              if(!PolyEnrDOF) {
+//                newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
+//              }
+            if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP2-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP2-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP2-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP2-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP1-" + dof1) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIEnrP1-" + dof2) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP1-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-crackModeIIEnrP1-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP1-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP1-" + dof2) &&
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP2-" + dof1) && 
+                !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + "-nearTipEnrP2-" + dof2)) {
+                
+                newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
             }
           }
-        }
-        BooleanPointValues newRestraints = new BooleanPointValues();
-        for (int k = 0; k < newDofLabel.getSize(); k++) {
-          newRestraints.addPointValue(false);
-        }
-        currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-        ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-        for (int k = 0; k < numberOfEnrichTypes; k++) {
-          if (!enrichmentArray.get(k).getLabel().equals("enrichmentCrackI") || 
-              !enrichmentArray.get(k).getLabel().equals("enrichmentCrackII") ||
-              !enrichmentArray.get(k).getLabel().equals("enrichmentCrackIFirstP") || 
-              !enrichmentArray.get(k).getLabel().equals("enrichmentCrackIFirstP_II")) {
-            newEnrichmentArray.add(enrichmentArray.get(k));
-          }
-        }
-        currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-        
-        DoublePointValues newDoublePointValues = new DoublePointValues();
-        for (int j = 0; j < newDofLabel.getSize(); j++) {
-          newDoublePointValues.addPointValue(0.0);
-        }
-        
-        // Includes mass if the node requires this information.
-        if (currentNode.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
-          currentNode.setNodeValues(Node.COEFFICIENTS_A, newDoublePointValues);
-        }     
-        
-        // Includes damping if the node requires this information.
-        if (currentNode.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
-          currentNode.setNodeValues(Node.COEFFICIENTS_B, newDoublePointValues);
-        }
-        
-        // Includes spring if the node requires this information.
-        if (currentNode.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-          currentNode.setNodeValues(Node.COEFFICIENTS_C, newDoublePointValues);
-        }
-        
-        // Includes pre state variable if the node requires this information.
-        if (currentNode.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-          currentNode.setNodeValues(Node.PRE_STATE_VARIABLE, newDoublePointValues);
-        }
-        
-        // Includes element pre state variable if the node requires this information.
-        if (currentNode.nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
-          currentNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, newDoublePointValues);
-        }
-        
-        // Includes pre derived state variable if the node requires this information.
-        if (currentNode.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
-          currentNode.setNodeValues(Node.PRE_DERIVED_STATE_VARIABLE, newDoublePointValues);
-        }
-        
-        // Includes derived state variable if the node requires this information.
-        if (currentNode.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
-          currentNode.setNodeValues(Node.DERIVED_STATE_VARIABLE, newDoublePointValues);
-        }
-        
-        // Includes second derived state variable if the node requires this information.
-        if (currentNode.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
-          currentNode.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, newDoublePointValues);
-        }
-        
-        // Includes unknown dual variable if the node requires this information.
-        if (currentNode.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
-          currentNode.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, newDoublePointValues);
         }
       }
+      if (problemDimension == 3) {
+        String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+        String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+        String dof3 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(2);
+        newDofLabel.addPointValue(dof1);
+        newDofLabel.addPointValue(dof2);
+        newDofLabel.addPointValue(dof3);
+        for (int k = 3; k < numberOfNodalDofLabels; k++) {
+          for (int j = 0; j < enrichLabels.size(); j++) {
+            for (int i = 0; i < newDofLabel.getSize(); i++) {
+              if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals(label + enrichLabels.get(j) + newDofLabel.getDoublePointValue(i))) {
+                newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
+              }
+            }
+          }
+        }
+      }
+      currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+      for (int k = 0; k < newDofLabel.getSize(); k++) {
+        stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+      }
+      currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+      
+      BooleanPointValues newRestraints = new BooleanPointValues();
+      for (int k = 0; k < newDofLabel.getSize(); k++) {
+        newRestraints.addPointValue(false);
+      }
+      currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+      
+      DoublePointValues newDoublePointValues = new DoublePointValues();
+      for (int j = 0; j < newDofLabel.getSize(); j++) {
+        newDoublePointValues.addPointValue(0.0);
+      }
+      
+      // Includes mass if the node requires this information.
+      if (currentNode.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+        currentNode.setNodeValues(Node.COEFFICIENTS_A, newDoublePointValues);
+      }     
+      
+      // Includes damping if the node requires this information.
+      if (currentNode.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+        currentNode.setNodeValues(Node.COEFFICIENTS_B, newDoublePointValues);
+      }
+      
+      // Includes spring if the node requires this information.
+      if (currentNode.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        currentNode.setNodeValues(Node.COEFFICIENTS_C, newDoublePointValues);
+      }
+      
+      // Includes pre state variable if the node requires this information.
+      if (currentNode.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        currentNode.setNodeValues(Node.PRE_STATE_VARIABLE, newDoublePointValues);
+      }
+      
+      // Includes element pre state variable if the node requires this information.
+      if (currentNode.nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+        currentNode.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, newDoublePointValues);
+      }
+      
+      // Includes pre derived state variable if the node requires this information.
+      if (currentNode.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+        currentNode.setNodeValues(Node.PRE_DERIVED_STATE_VARIABLE, newDoublePointValues);
+      }
+      
+      // Includes derived state variable if the node requires this information.
+      if (currentNode.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+        currentNode.setNodeValues(Node.DERIVED_STATE_VARIABLE, newDoublePointValues);
+      }
+      
+      // Includes second derived state variable if the node requires this information.
+      if (currentNode.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+        currentNode.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, newDoublePointValues);
+      }
+      
+      // Includes unknown dual variable if the node requires this information.
+      if (currentNode.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+        currentNode.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, newDoublePointValues);
+      }
     }
+    
+    if (firstOrLastPoint.equals("FirstPoint")) {
+      for (int i = 0; i < this.enrichedNodesByNearTipFuncFirstPoint.size(); i++) {
+        if (this.enrichedNodesByNearTipFuncFirstPoint.get(i).getCoords()[0] == currentNode.getCoords()[0] &&
+            this.enrichedNodesByNearTipFuncFirstPoint.get(i).getCoords()[1] == currentNode.getCoords()[1] &&
+            this.enrichedNodesByNearTipFuncFirstPoint.get(i).getCoords()[2] == currentNode.getCoords()[2]) {
+          this.enrichedNodesByNearTipFuncFirstPoint.remove(0);
+        }
+      } 
+    }
+    
+    if (firstOrLastPoint.equals("LastPoint")) {
+      for (int i = 0; i < this.enrichedNodesByNearTipFuncLastPoint.size(); i++) {
+        if (this.enrichedNodesByNearTipFuncLastPoint.get(i).getCoords()[0] == currentNode.getCoords()[0] &&
+            this.enrichedNodesByNearTipFuncLastPoint.get(i).getCoords()[1] == currentNode.getCoords()[1] &&
+            this.enrichedNodesByNearTipFuncLastPoint.get(i).getCoords()[2] == currentNode.getCoords()[2]) {
+          this.enrichedNodesByNearTipFuncLastPoint.remove(0);
+        }
+      } 
+    }
+  }
   
   /**
    * A method to calculate the SIFs and return the status of crack propagation and its required parameters.
@@ -3438,12 +3317,14 @@ public class LEFMcrackGrowthByGfem {
     ArrayList<Double> CrackPropagationData = new ArrayList<Double>(); 
     double canPropagate = 0;
     double theta = 0;
-    computeInteractionIntegral interacIntegral;
-    stressMethod stressMeth;
+    StressIntensityFactors interacIntegral;
+    StressMethod stressMeth;
     double KI = 0;
     double KII = 0;
     double KIII = 0;
     double Kc = this.model.getMaterialsList().get(0).getMaterialValues("FRACTURE_TOUGHNESS");
+    //The change in direction angle is limited to the following variable.
+    double deltaThetaLimit = Math.toRadians(15);
   
     String pointName = "";
     if (firstOrLastPoint == 1) {
@@ -3454,7 +3335,7 @@ public class LEFMcrackGrowthByGfem {
     
     if (this.fractureMode == 1 || this.fractureMode == 2 || this.fractureMode == 3) {
       int[] fracModes = {this.fractureMode};
-      interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model);
+      interacIntegral = new StressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
       if (this.model.getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
 //        if (firstOrLastPoint == 1) {
 //          //First crack tip
@@ -3478,30 +3359,9 @@ public class LEFMcrackGrowthByGfem {
 //          }
 //        }
       } else {
-//        if (firstOrLastPoint == 1) {
-//          //First crack tip
-//          if (this.totalCrackLenghFirst > 0) {
-//            //we have to use corresponding method that deals with crack surface tractions
-//            interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
-//            KI = interacIntegral.getInteractIntegTractionCrack().get(this.fractureMode - 1);
-//            
-//          } else if (this.totalCrackLenghFirst == 0) {
-//            KI = interacIntegral.getInteractionIntegral().get(this.fractureMode - 1);
-//          }
-//        } else if (firstOrLastPoint == 2) {
-//          //Last crack tip
-//          if (this.totalCrackLenghLast > 0) {
-//            //we have to use corresponding method that deals with crack surface tractions
-//            interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
-//            KI = interacIntegral.getInteractIntegTractionCrack().get(this.fractureMode - 1);
-//            
-//            
-//          } else if (this.totalCrackLenghLast == 0) {
             KI = interacIntegral.getInteractionIntegral().get(this.fractureMode - 1);
-//          }
-//        }
       }
-      System.out.println("mode_" + Integer.toString(this.fractureMode) + " SIF of the " + pointName + " is " + KI);
+//      System.out.println("mode_" + Integer.toString(this.fractureMode) + " SIF of the \"" + pointName + "\" is " + KI);
       
       if (Math.abs(KI) >= Kc) {
         canPropagate = 1;
@@ -3515,46 +3375,18 @@ public class LEFMcrackGrowthByGfem {
       }
       CrackPropagationData.add(canPropagate);
       CrackPropagationData.add(theta);
-    }
     
-    if (this.model.getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-      if (this.fractureMode == 4) {
-        int[] fracModes = {1, 2};
-        interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model);
-//        if (firstOrLastPoint == 1) {
-//          //First crack tip
-//          if (this.totalCrackLenghFirst > 0) {
-//            //we have to use corresponding method that deals with crack surface tractions
-//            interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
-//            KI = interacIntegral.getInteractIntegTractionCrack().get(0);
-//            KII = interacIntegral.getInteractIntegTractionCrack().get(1);
-//            
-//          } else if (this.totalCrackLenghFirst == 0) {
-//            KI = interacIntegral.getInteractionIntegral().get(0);
-//            KII = interacIntegral.getInteractionIntegral().get(1);
-//          }
-//        } else if (firstOrLastPoint == 2) {
-//          //Last crack tip
-//          if (this.totalCrackLenghLast > 0) {
-//            //we have to use corresponding method that deals with crack surface tractions
-//            interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
-//            KI = interacIntegral.getInteractIntegTractionCrack().get(0);
-//            KII = interacIntegral.getInteractIntegTractionCrack().get(1);
-//            
-//          } else if (this.totalCrackLenghLast == 0) {
-//            KI = interacIntegral.getInteractionIntegral().get(0);
-//            KII = interacIntegral.getInteractionIntegral().get(1);
-//          }
-//        }
+    } else if (this.fractureMode == 4) {
+      int[] fracModes = {1, 2};
+      if (this.model.getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+        interacIntegral = new StressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
+        KI = interacIntegral.getInteractionIntegralPlate().get(0);
+        KII = interacIntegral.getInteractionIntegralPlate().get(1);
 //        System.out.println("modeI SIF of the " + pointName + " is " + KI);
 //        System.out.println("modeII SIF of the " + pointName + " is " + KII);
         
-        KI = interacIntegral.getInteractionIntegralPlate().get(0);
-        KII = interacIntegral.getInteractionIntegralPlate().get(1);
-        
-        if ((Math.pow(KI, 2) + Math.pow(KII, 2)) >= Math.pow(Kc, 2)) {
+        if ((Math.pow(KI, 2) + Math.pow(KII, 2)) >= Math.pow(Kc, 2) && KII != 0.0) {
           canPropagate = 1;
-          
           double ratio = KII / KI;
           double A = -2.0 * (ratio);
           double B = 0;
@@ -3571,7 +3403,6 @@ public class LEFMcrackGrowthByGfem {
             value = theta % (2 * Math.PI);
             theta = value * (2 * Math.PI);
           }
-          
           
           double ratio_1 = KI / KII;
           double B_1 = 0;
@@ -3592,313 +3423,195 @@ public class LEFMcrackGrowthByGfem {
           if (firstOrLastPoint == 1) {
             theta += this.firstTheta0;
             theta_1 += this.firstTheta0;
-//            if(Math.abs(theta - this.firstTheta0) > Math.PI/9) {
-//              if (theta < this.firstTheta0) {
-//                theta = this.firstTheta0 - Math.PI/15;
-//              } else if (theta > this.firstTheta0) {
-//                theta = this.firstTheta0 + Math.PI/15;
-//              } else {
-//                theta = this.firstTheta0;
-//              }
-//            }
           } else if (firstOrLastPoint == 2) {
             theta += this.lastTheta0;
             theta_1 += this.lastTheta0;
-//            if(Math.abs(theta - this.lastTheta0) > Math.PI/9) {
-//              if (theta < this.lastTheta0) {
-//                theta = this.lastTheta0 - Math.PI/15;
-//              } else if (theta > this.lastTheta0) {
-//                theta = this.lastTheta0 + Math.PI/15;
-//              } else {
-//                theta = this.lastTheta0;
-//              }
-//            }
           }
           
-          System.out.println("Theta of the " + pointName + " is " + Math.toDegrees(theta));
-          System.out.println("Theta of the " + pointName + " is (new) " + Math.toDegrees(theta_1));
-          
-//          CrackPropagationData.add(canPropagate);
-//          CrackPropagationData.add(theta);
-
-          //Stress method approach
-          ArrayList<Element> elem = new ArrayList<Element>();
           if (firstOrLastPoint == 1) {
-            elem.add(this.firstElement);
+            if (Math.abs(this.firstTheta0 - theta) > deltaThetaLimit) {
+              if (this.firstTheta0 >= 0) {
+                if (theta > this.firstTheta0) {
+                  theta = this.firstTheta0 + deltaThetaLimit;
+                } else if (theta_1 < this.firstTheta0) {
+                  theta = this.firstTheta0 - deltaThetaLimit;                
+                } 
+              } else {
+                if (theta > this.firstTheta0) {
+                  theta = this.firstTheta0 + deltaThetaLimit;                
+                } else if (theta < this.firstTheta0) {
+                  theta = this.firstTheta0 - deltaThetaLimit;                
+                }
+              }
+            }
           } else if (firstOrLastPoint == 2) {
-            elem.add(this.lastElement);
+            if (Math.abs(this.lastTheta0 - theta) > deltaThetaLimit) {
+              if (this.lastTheta0 >= 0) {
+                if (theta > this.lastTheta0) {
+                  theta = this.lastTheta0 + deltaThetaLimit;
+                } else if (theta < this.lastTheta0) {
+                  theta = this.lastTheta0 - deltaThetaLimit;                
+                }
+              } else {
+                if (theta > this.lastTheta0) {
+                  theta = this.lastTheta0 + deltaThetaLimit;                
+                } else if (theta < this.lastTheta0) {
+                  theta = this.lastTheta0 - deltaThetaLimit;                
+                }
+              }
+            }
           }
-          stressMeth = new stressMethod(point, theta0, elem, model, 0.075, 0.55);
-          double KI_SM = stressMeth.getKiPlate();
-          double KII_SM = stressMeth.getKiiPlate();
-          System.out.println("modeI SIF of the " + pointName + " is, stress method: " + KI_SM);
-          System.out.println("modeII SIF of the " + pointName + " is, stress method: " + KII_SM);
-//          if ((Math.pow(KI_SM, 2) + Math.pow(KII_SM, 2)) >= Math.pow(Kc, 2)) {
-//            canPropagate = 1;
-            ratio = KII_SM / KI_SM;
-            A = -2.0 * (ratio); 
-            B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
-        
-            double theta_s = 2.0 * Math.atan2(A, B);
-            if (firstOrLastPoint == 1) {
-              theta_s = theta_s + this.firstTheta0;
-            } else if (firstOrLastPoint == 2) {
-              theta_s = theta_s + this.lastTheta0;
-            }
-            if (theta_s > (2 * Math.PI)) {
-              double value = theta_s % (2 * Math.PI);
-              theta_s = value * (2 * Math.PI);
-              value = theta_s % (2 * Math.PI);
-              theta_s = value * (2 * Math.PI);
-            }
-            
-//            CrackPropagationData.add(canPropagate);
-//            CrackPropagationData.add(theta);
-            
-            System.out.println("Theta of the " + pointName + " is, stress method: " + Math.toDegrees(theta_s));
-            
-            CrackPropagationData.add(canPropagate);
-//            theta = theta_s;
-            CrackPropagationData.add(theta);
-//          }
+//          System.out.println("Theta of the \"" + pointName + "\" is " + Math.toDegrees(theta));
+//          System.out.println("Theta of the \"" + pointName + "\" is (new) " + Math.toDegrees(theta_1));
           
+          CrackPropagationData.add(canPropagate);
+          CrackPropagationData.add(theta);
+
+//          //Stress method approach
+//          ArrayList<Element> elem = new ArrayList<Element>();
+//          if (firstOrLastPoint == 1) {
+//            elem.add(this.firstElement);
+//          } else if (firstOrLastPoint == 2) {
+//            elem.add(this.lastElement);
+//          }
+//          stressMeth = new stressMethod(point, theta0, elem, model, 0.2, 0.85);
+//          double KI_SM = stressMeth.getKiPlate();
+//          double KII_SM = stressMeth.getKiiPlate();
+//          System.out.println("modeI SIF of the " + pointName + " is, stress method: " + KI_SM);
+//          System.out.println("modeII SIF of the " + pointName + " is, stress method: " + KII_SM);
+//          if ((Math.pow(KI_SM, 2) + Math.pow(KII_SM, 2)) >= Math.pow(Kc, 2)) {
+////            canPropagate = 1;
+//            ratio = KII_SM / KI_SM;
+//            A = -2.0 * (ratio); 
+//            B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
+//        
+//            double theta_s = 2.0 * Math.atan2(A, B);
+//            if (firstOrLastPoint == 1) {
+//              theta_s = theta_s + this.firstTheta0;
+//            } else if (firstOrLastPoint == 2) {
+//              theta_s = theta_s + this.lastTheta0;
+//            }
+//            if (theta_s > (2 * Math.PI)) {
+//              double value = theta_s % (2 * Math.PI);
+//              theta_s = value * (2 * Math.PI);
+//              value = theta_s % (2 * Math.PI);
+//              theta_s = value * (2 * Math.PI);
+//            }
+//            System.out.println("Theta of the " + pointName + " is, stress method: " + Math.toDegrees(theta_s));
+//          }            
         } else {
           CrackPropagationData.add(canPropagate);
           theta = theta0;
         }
-      } else if (this.fractureMode == 5) {
-        
-      } else if (this.fractureMode == 6) {
-        
-      }
-    } else {
-      if (this.fractureMode == 4) {
-        int[] fracModes = {1, 2};
-        interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model);
-//        if (firstOrLastPoint == 1) {
-          //First crack tip
-//          if (this.totalCrackLenghFirst > 0) {
-//            //we have to use corresponding method that deals with crack surface tractions
-//            interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
-//            KI = interacIntegral.getInteractIntegTractionCrack().get(0);
-//            KII = interacIntegral.getInteractIntegTractionCrack().get(1);
-//            
-//          } else if (this.totalCrackLenghFirst == 0) {
-            KI = interacIntegral.getInteractionIntegral().get(0);
-            KII = interacIntegral.getInteractionIntegral().get(1);
-//          }
-//        } else if (firstOrLastPoint == 2) {
-          //Last crack tip
-//          if (this.totalCrackLenghLast > 0) {
-//            //we have to use corresponding method that deals with crack surface tractions
-//            interacIntegral = new computeInteractionIntegral(point, theta0, this.integralRadiusMultiplier, fracModes, model, firstOrLastPoint);
-//            KI = interacIntegral.getInteractIntegTractionCrack().get(0);
-//            KII = interacIntegral.getInteractIntegTractionCrack().get(1);
-//            
-//          } else if (this.totalCrackLenghLast == 0) {
-//            KI = interacIntegral.getInteractionIntegral().get(0);
-//            KII = interacIntegral.getInteractionIntegral().get(1);
-//          }
-//        }
-//        System.out.println("modeI SIF of the " + pointName + " is " + KI);
-//        System.out.println("modeII SIF of the " + pointName + " is " + KII);
-        
-        if ((Math.pow(KI, 2) + Math.pow(KII, 2)) >= Math.pow(Kc, 2)) {
-          canPropagate = 1;
+      } else {
+        if (this.fractureMode == 4) {
+          interacIntegral = new StressIntensityFactors(point, theta0, this.integralRadiusMultiplier, fracModes, model);
+          KI = interacIntegral.getInteractionIntegral().get(0);
+          KII = interacIntegral.getInteractionIntegral().get(1);
+          System.out.println("modeI SIF of the " + pointName + " is " + KI);
+          System.out.println("modeII SIF of the " + pointName + " is " + KII);
           
-          double ratio = KII / KI;
-          double A = -2.0 * (ratio);
-          double B = 0;
-    //      if (KII > 0) {
-    //        B = 1.0 - Math.sqrt(1.0 + 8.0 * ratio * ratio);
-    //      } else if (KII < 0) {
-            B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
-    //      }
-          double theta_2 = 2.0 * Math.atan2(A, B);
-          
-          double ratio_1 = KI / KII;
-          double B_1 = 0;
-          if (KII > 0) {
-            B_1 = 0.25 * (ratio_1 - Math.sqrt(ratio_1 * ratio_1 + 8));
-          } else if (KII < 0) {
-            B_1 = 0.25 * (ratio_1 + Math.sqrt(ratio_1 * ratio_1 + 8));
+          if ((Math.pow(KI, 2) + Math.pow(KII, 2)) >= Math.pow(Kc, 2)) {
+            canPropagate = 1;
+            double ratio = KII / KI;
+            double A = -2.0 * (ratio);
+            double B = 0;
+      //      if (KII > 0) {
+      //        B = 1.0 - Math.sqrt(1.0 + 8.0 * ratio * ratio);
+      //      } else if (KII < 0) {
+              B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
+      //      }
+            theta = 2.0 * Math.atan2(A, B);
+            
+            double ratio_1 = KI / KII;
+            double B_1 = 0;
+            if (KII > 0) {
+              B_1 = 0.25 * (ratio_1 - Math.sqrt(ratio_1 * ratio_1 + 8));
+            } else if (KII < 0) {
+              B_1 = 0.25 * (ratio_1 + Math.sqrt(ratio_1 * ratio_1 + 8));
+            }
+            double theta_2 = 2.0 * Math.atan(B_1);
+            
+            if (firstOrLastPoint == 1) {
+              theta = theta + this.firstTheta0;
+              theta_2 = theta_2 + this.firstTheta0;
+            } else if (firstOrLastPoint == 2) {
+              theta = theta + this.lastTheta0;
+              theta_2 = theta_2 + this.lastTheta0;
+            }
+            
+            if (theta > (2 * Math.PI)) {
+              double value = theta % (2 * Math.PI);
+              theta = value * (2 * Math.PI);
+              value = theta % (2 * Math.PI);
+              theta = value * (2 * Math.PI);
+            }
+            if (theta_2 > (2 * Math.PI)) {
+              double value = theta_2 % (2 * Math.PI);
+              theta_2 = value * (2 * Math.PI);
+              value = theta_2 % (2 * Math.PI);
+              theta_2 = value * (2 * Math.PI);
+            }
+            
+//            theta = theta_2;
+            if (firstOrLastPoint == 1) {
+              if (Math.abs(this.firstTheta0 - theta) > deltaThetaLimit) {
+                if (this.firstTheta0 >= 0) {
+                  if (theta > this.firstTheta0) {
+                    theta = this.firstTheta0 + deltaThetaLimit;
+                  } else if (theta < this.firstTheta0) {
+                    theta = this.firstTheta0 - deltaThetaLimit;                
+                  } 
+                } else {
+                  if (theta > this.firstTheta0) {
+                    theta = this.firstTheta0 + deltaThetaLimit;                
+                  } else if (theta < this.firstTheta0) {
+                    theta = this.firstTheta0 - deltaThetaLimit;                
+                  }
+                }
+              }
+            } else if (firstOrLastPoint == 2) {
+              if (Math.abs(this.lastTheta0 - theta) > deltaThetaLimit) {
+                if (this.lastTheta0 >= 0) {
+                  if (theta > this.lastTheta0) {
+                    theta = this.lastTheta0 + deltaThetaLimit;
+                  } else if (theta < this.lastTheta0) {
+                    theta = this.lastTheta0 - deltaThetaLimit;                
+                  } 
+                } else {
+                  if (theta > this.lastTheta0) {
+                    theta = this.lastTheta0 + deltaThetaLimit;                
+                  } else if (theta < this.lastTheta0) {
+                    theta = this.lastTheta0 - deltaThetaLimit;                
+                  }
+                }
+              }
+            }
+            
+            System.out.println("Theta of the \"" + pointName + "\" is, interctInteg: " + Math.toDegrees(theta));
+            System.out.println("Theta of the \"" + pointName + "\" is, interctInteg_new: " + Math.toDegrees(theta_2));
+            
+            CrackPropagationData.add(canPropagate);
+            CrackPropagationData.add(theta);
+            
+          } else {
+            CrackPropagationData.add(canPropagate);
+            theta = theta0;
           }
-          double theta_1 = 2.0 * Math.atan(B_1);
-          
-          if (firstOrLastPoint == 1) {
-            theta_1 = theta_1 + this.firstTheta0;
-            theta_2 = theta_2 + this.firstTheta0;
-          } else if (firstOrLastPoint == 2) {
-            theta_1 = theta_1 + this.lastTheta0;
-            theta_2 = theta_2 + this.lastTheta0;
-          }
-          
-          if (theta_1 > (2 * Math.PI)) {
-            double value = theta_1 % (2 * Math.PI);
-            theta_1 = value * (2 * Math.PI);
-            value = theta_1 % (2 * Math.PI);
-            theta_1 = value * (2 * Math.PI);
-          }
-          if (theta_2 > (2 * Math.PI)) {
-            double value = theta_2 % (2 * Math.PI);
-            theta_2 = value * (2 * Math.PI);
-            value = theta_2 % (2 * Math.PI);
-            theta_2 = value * (2 * Math.PI);
-          }
-          
-//          if (firstOrLastPoint == 1) {
-//            if (this.crackPropCounterSteps == 1) {
-//              theta_1 = theta + this.firstTheta0;
-//            } else if (this.crackPropCounterSteps == 2) {
-//              
-//            } else if (this.crackPropCounterSteps >= 3) {
-//              
-//            }
-//            theta_1 = theta + this.firstTheta0;
-//            theta_2 = theta + this.firstTheta0;
-//          } else if (firstOrLastPoint == 2) {
-//            theta_1 = theta + this.lastTheta0;
-//            theta_2 = theta + this.lastTheta0;
-//          }
-          
-          CrackPropagationData.add(canPropagate);
-          theta = theta_2;
-          CrackPropagationData.add(theta);
-          
-          System.out.println("Theta of the " + pointName + " is, interctInteg: " + Math.toDegrees(theta_2));
-          System.out.println("Theta of the " + pointName + " is, interctInteg_new: " + Math.toDegrees(theta_1));
-          
-        } 
-        else {
-          CrackPropagationData.add(canPropagate);
-          theta = theta0;
         }
-        
-        
-        //Stress method approach
-        ArrayList<Element> elem = new ArrayList<Element>();
-        if (firstOrLastPoint == 1) {
-          elem.add(this.firstElement);
-        } else if (firstOrLastPoint == 2) {
-          elem.add(this.lastElement);
-        }
-        stressMeth = new stressMethod(point, theta0, elem, model, 0, 0.5);
-        double KI_SM = stressMeth.getKI();
-        double KII_SM = stressMeth.getKII();
-//        System.out.println("modeI SIF of the " + pointName + " is, stress method: " + KI_SM);
-//        System.out.println("modeII SIF of the " + pointName + " is, stress method: " + KII_SM);
-        if ((Math.pow(KI_SM, 2) + Math.pow(KII_SM, 2)) >= Math.pow(Kc, 2)) {
-//          canPropagate = 1;
-          double ratio = KII_SM / KI_SM;
-          double A = -2.0 * (ratio); 
-          double B = 1.0 + Math.sqrt(1.0 + 8.0 * ratio * ratio);
-      
-          double theta_s = 2.0 * Math.atan2(A, B);
-          if (firstOrLastPoint == 1) {
-            theta_s = theta + this.firstTheta0;
-          } else if (firstOrLastPoint == 2) {
-            theta_s = theta + this.lastTheta0;
-          }
-          if (theta_s > (2 * Math.PI)) {
-            double value = theta_s % (2 * Math.PI);
-            theta_s = value * (2 * Math.PI);
-            value = theta_s % (2 * Math.PI);
-            theta_s = value * (2 * Math.PI);
-          }
-          
-//          CrackPropagationData.add(canPropagate);
-//          CrackPropagationData.add(theta);
-          
-          System.out.println("Theta of the " + pointName + " is, stress method: " + Math.toDegrees(theta_s));
-          
-        }
-//        else {
-//          CrackPropagationData.add(canPropagate);
-//          theta = theta0;
-//        }
       }
     }
     
     if (firstOrLastPoint == 1) {
       this.firstTheta0 = theta;
-      System.out.println("Total crack incrementation of the " + pointName + " is: " + this.totalCrackLenghFirst);
-      
+//      System.out.println("Total crack incrementation of the \"" + pointName + "\" is: " + this.totalCrackLenghFirst);
     } else if (firstOrLastPoint == 2) {
       this.lastTheta0 = theta;
-      System.out.println("Total crack incrementation of the " + pointName + " is: " + this.totalCrackLenghLast);
+//      System.out.println("Total crack incrementation of the \"" + pointName + "\" is: " + this.totalCrackLenghLast);
     }
     
     return CrackPropagationData;
-  }
-  
-  /**
-   * Sets nonlocal stress, referred to the global system, at the provided point.
-   * 
-   * @param element The element containing the provided point where wants to evaluate the nonlocal stress.
-   * @param coords The provided point where wants to evaluate the nonlocal stress.
-   * 
-   * @return The (IMatrix) nonlocal stress, referred to the global system, at the provided point.
-   */
-  private IMatrix getNonLocalStress(Element element, IVector coords) {
-    IPoint3d point = new IPoint3d(coords.toDoubleArray());
-    
-    ArrayList<ElementLine> elementEdges = element.getShape().getLines(element.getIncidence());
-    
-    IMatrix coordsVertices = new IMatrix(elementEdges.size() + 1, 2);
-    for (int i = 0; i < elementEdges.size(); i++) {
-      coordsVertices.addElement(i, 0, elementEdges.get(i).getNodes().get(0).getX());
-      coordsVertices.addElement(i, 1, elementEdges.get(i).getNodes().get(0).getY());
-    }
-    coordsVertices.addElement(elementEdges.size(), 0, elementEdges.get(0).getNodes().get(0).getX());
-    coordsVertices.addElement(elementEdges.size(), 1, elementEdges.get(0).getNodes().get(0).getY());
-    
-    double principalDiagonal = 0.0;
-    double secundaryDiagonal = 0.0;
-    for (int i = 0; i < elementEdges.size(); i++) {
-      principalDiagonal += coordsVertices.getElement(i, 0) * coordsVertices.getElement(i + 1, 1);
-      secundaryDiagonal += coordsVertices.getElement(i, 1) * coordsVertices.getElement(i + 1, 0);
-    }
-      
-    double area = Math.abs(principalDiagonal - secundaryDiagonal) / 2;
-    
-    double lc = Math.sqrt(area);
-    
-    double l = 1.5 * lc;
-    
-    ListIterator<Degeneration> mps = element.getDegenerations().listIterator();
-    ArrayList<Double> weights = new ArrayList<Double>();
-    IPoint3d p;
-    double r;
-    while (mps.hasNext()) {
-      Degeneration degeneration = mps.next();
-      p = new IPoint3d(element.getCartesianPointCoords(degeneration.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray());
-      r = point.distance(p);
-      weights.add(1.0 / (Math.pow(2.0 * Math.PI, 1.5) * Math.pow(l, 3.0)) * (Math.exp(-Math.pow(r, 2.0) / (2.0 * (Math.pow(l, 2.0))))));
-    }
-    
-    double sumW = 0.0;
-    for (int i = 0; i < weights.size(); i++) {
-      sumW += weights.get(i);
-    }
-    
-    mps = element.getDegenerations().listIterator();
-    IVector sNonLocal = new IVector(element.getAnalysisModel().getNumberOfInternalVariables());
-    IVector s = null;
-    while (mps.hasNext()) {
-      Degeneration degeneration = mps.next();
-      try {
-        s = degeneration.mountDualInternalVariableVector(element.getPointInternalVariables(degeneration));
-      } catch (Exception e) {
-        e.printStackTrace();
-      }
-      s.scale(weights.get(mps.previousIndex()) / sumW);
-      sNonLocal.add(s);   
-    }
-    
-    IMatrix nonLocalStressTensor = element.getAnalysisModel().getActiveDualInternalVariablesTensor(sNonLocal);
-    
-    return nonLocalStressTensor;
-  }
+  }  
   
   /**
    * check if a node can be enriched by Heaviside or must neglected during enrichment process.
@@ -3923,85 +3636,8 @@ public class LEFMcrackGrowthByGfem {
     double oneSidePercentage = 0;
     double theOtherSidePercentage = 0;
   
-  //    double leftOrBelowLinePercentage = 0;
-  //    double rightOrAboveLinePercentage = 0;
-  //
-  //    //follow this if crack line is vertical
-  //    if(pointB.getX() == pointA.getX()) {
-  //      for (int i = 0; i < listOfElement.size(); i++) {
-  //        int leftOrBelowLineCount = 0;
-  //        int rightOrAboveLineCount = 0;
-  //        double area = this.getMyArea(listOfElement.get(i));
-  //        //Loop over Element Gauss points
-  //        ListIterator<Degeneration> gns = listOfElement.get(i).getDegenerations().listIterator();
-  //        while (gns.hasNext()) {
-  //          Degeneration degeneration = gns.next();
-  //          double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-  //          double[] natCoordsInCartesian = listOfElement.get(i).getCartesianPointCoords(naturalCoords).getVector();
-  //          int natCoordsStatus = ComputationalGeometry.isLeftRightOrOverLine(pointA, pointB, new IPoint3d(natCoordsInCartesian));
-  //          if (natCoordsStatus == 1) {
-  //            leftOrBelowLineCount += 1;
-  //          } else if (natCoordsStatus == 2) {
-  //            rightOrAboveLineCount += 1;
-  //          }
-  //        }
-  //        double eachGaussEffectiveArea = area / (listOfElement.get(i).getDegenerations().size());
-  //        leftOrBelowLinePercentage += leftOrBelowLineCount * eachGaussEffectiveArea;
-  //        rightOrAboveLinePercentage += rightOrAboveLineCount * eachGaussEffectiveArea;
-  //      }
-  //      
-  //      if (ComputationalGeometry.isLeftRightOrOverLine(pointA, pointB, new IPoint3d(node.getX(), node.getY())) == 1) {
-  //        leftOrBelowLinePercentage = leftOrBelowLinePercentage / (leftOrBelowLinePercentage + rightOrAboveLinePercentage);
-  //        if (leftOrBelowLinePercentage < tolerance) {
-  //          isEnrichable = false;
-  //        }
-  //      } else if (ComputationalGeometry.isLeftRightOrOverLine(pointA, pointB, new IPoint3d(node.getX(), node.getY())) == 2) {
-  //        rightOrAboveLinePercentage = rightOrAboveLinePercentage / (leftOrBelowLinePercentage + rightOrAboveLinePercentage);
-  //        if (rightOrAboveLinePercentage < tolerance) {
-  //          isEnrichable = false;
-  //        }
-  //      }
-  //    }
-  //    
-  //    //follow this if crack line is horizontal
-  //    if(pointB.getY() == pointA.getY()) {
-  //      for (int i = 0; i < listOfElement.size(); i++) {
-  //        int leftOrBelowLineCount = 0;
-  //        int rightOrAboveLineCount = 0;
-  //        double area = this.getMyArea(listOfElement.get(i));
-  //        //Loop over Element Gauss points
-  //        ListIterator<Degeneration> gns = listOfElement.get(i).getDegenerations().listIterator();
-  //        while (gns.hasNext()) {
-  //          Degeneration degeneration = gns.next();
-  //          double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-  //          double[] natCoordsInCartesian = listOfElement.get(i).getCartesianPointCoords(naturalCoords).getVector();
-  //          int natCoordsStatus = ComputationalGeometry.isBelowOrAboveLine(pointA, pointB, new IPoint3d(natCoordsInCartesian));
-  //          if (natCoordsStatus == 1) {
-  //            leftOrBelowLineCount += 1;
-  //          } else if (natCoordsStatus == 2) {
-  //            rightOrAboveLineCount += 1;
-  //          }
-  //        }
-  //        double eachGaussEffectiveArea = area / (listOfElement.get(i).getDegenerations().size());
-  //        leftOrBelowLinePercentage += leftOrBelowLineCount * eachGaussEffectiveArea;
-  //        rightOrAboveLinePercentage += rightOrAboveLineCount * eachGaussEffectiveArea;
-  //      }
-  //      
-  //      if (ComputationalGeometry.isBelowOrAboveLine(pointA, pointB, new IPoint3d(node.getX(), node.getY())) == 1) {
-  //        leftOrBelowLinePercentage = leftOrBelowLinePercentage / (leftOrBelowLinePercentage + rightOrAboveLinePercentage);
-  //        if (leftOrBelowLinePercentage < tolerance) {
-  //          isEnrichable = false;
-  //        }
-  //      } else if (ComputationalGeometry.isBelowOrAboveLine(pointA, pointB, new IPoint3d(node.getX(), node.getY())) == 2) {
-  //        rightOrAboveLinePercentage = rightOrAboveLinePercentage / (leftOrBelowLinePercentage + rightOrAboveLinePercentage);
-  //        if (rightOrAboveLinePercentage < tolerance) {
-  //          isEnrichable = false;
-  //        }
-  //      }
-  //    }
-  
-  //follow this if crack line in inclined
-  //    if((pointB.getY() != pointA.getY()) && (pointB.getX() != pointA.getX())) {
+    //follow this if crack line in inclined
+    //    if((pointB.getY() != pointA.getY()) && (pointB.getX() != pointA.getX())) {
     for (int i = 0; i < listOfElement.size(); i++) {
       int oneside = 0;
       int theOtherSide = 0;
@@ -4178,232 +3814,10 @@ public class LEFMcrackGrowthByGfem {
           
         } while (!isLastPoint);
       } else {
-      allPoints.add(this.lastPoint);
+        allPoints.add(this.lastPoint);
+      }
     }
-    
-  //      counter = 0;
-  //      currentPoint = initFirstPoint;
-  //      do {
-  //        if (!this.allLastPoints.get(counter).isTheSame(currentPoint)) {
-  //          currentPoint = this.allLastPoints.get(counter);
-  //          if (currentPoint.isTheSame(lastPoint)) {
-  //            allPoints.add(currentPoint);
-  //            isLastPoint = true;
-  //          }
-  //          if (!isLastPoint) {
-  //            allPoints.add(currentPoint);
-  //          }
-  //        }
-  //        counter++;
-  //        
-  //      } while (!isLastPoint);
-  }
-  
-  //    do {
-  //      allPoints.add(currentPoint);
-  //      for (int i = 0; i < elemDiscontinuity.size(); i++) {
-  //        if (((IPoint3d) elemDiscontinuity.get(i).getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_FIRST_POINT)).isTheSame(currentPoint)) {
-  //          currentPoint = (IPoint3d) elemDiscontinuity.get(i).getElementValues(label + "-" + LEFMcrackGrowthByGfem.ELM_SECOND_POINT);
-  //          if (currentPoint.isTheSame(lastPoint)) {
-  //            allPoints.add(currentPoint);
-  //            isLastPoint = true;
-  //          }
-  //          break;
-  //        }     
-  //      } 
-  //    } while (!isLastPoint);
-    
     return allPoints;
-  }
-  
-  /**
-   * A method to erase extra enrichment functions from the node
-   * @param currentNode
-   * @param label
-   * @param enichmentLabel
-   */
-  public void eraseExtraDofs(Node currentNode, String label, String enichmentLabel){
-    
-    GFemElement e = (GFemElement) model.getElementsList().get(0);
-    IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
-    int problemDimension = cN.getNumCol();
-  
-    ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE"); // storing the enrichment matrix
-  int numberOfEnrichTypes = enrichmentArray.size();
-  DoublePointValues stateVariable = new DoublePointValues();
-        
-  if(numberOfEnrichTypes == 1) {
-    if (problemDimension == 2) {
-      if (model.getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-        StringPointValues newDofLabel = new StringPointValues();
-        PointValues dofLabels = currentNode.getNodeValues(Node.DOF_LABELS);
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(0));
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(1));
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(2));
-        currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-        BooleanPointValues newRestraints = new BooleanPointValues();
-        newRestraints.addPointValue(false);
-        newRestraints.addPointValue(false);
-        newRestraints.addPointValue(false);
-        currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-        ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-        currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-      } else {
-        StringPointValues newDofLabel = new StringPointValues();
-        PointValues dofLabels = currentNode.getNodeValues(Node.DOF_LABELS);
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(0));
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(1));
-        currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-        BooleanPointValues newRestraints = new BooleanPointValues();
-        newRestraints.addPointValue(false);
-        newRestraints.addPointValue(false);
-        currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-        ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-        currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-        
-  //          double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-  //          // nodal enriched displacement
-  //          double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
-  //          double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
-  //          stateVariable.addDoublePointValue(0, finalNodalDisp);           
-  //          
-  //          //2nd dof
-  //          stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-  //          glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
-  //          finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
-  //          stateVariable.addDoublePointValue(1, finalNodalDisp);
-  //          
-  //          currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-  //          
-  //          for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
-  //            currentNode.setNodeValues(Node.STATE_VARIABLE, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-  //          }
-        for (int k = 0; k < 2; k++) {
-          stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-        }
-        currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-      }
-    }
-    if (problemDimension == 3) {
-      StringPointValues newDofLabel = new StringPointValues();
-      PointValues dofLabels = currentNode.getNodeValues(Node.DOF_LABELS);
-      newDofLabel.addPointValue(dofLabels.getStringPointValue(0));
-      newDofLabel.addPointValue(dofLabels.getStringPointValue(1));
-      newDofLabel.addPointValue(dofLabels.getStringPointValue(2));
-      currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-      BooleanPointValues newRestraints = new BooleanPointValues();
-      newRestraints.addPointValue(false);
-      newRestraints.addPointValue(false);
-      newRestraints.addPointValue(false);
-      currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-      ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-      currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-    }
-  } else {
-    int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
-    StringPointValues newDofLabel = new StringPointValues();
-    //there are other enrichment types along with current enrichment for this node
-    if (problemDimension == 2) {
-      if (model.getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-        PointValues dofLabels = currentNode.getNodeValues(Node.DOF_LABELS);
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(0));
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(1));
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(2));
-        for (int k = 3; k < numberOfNodalDofLabels; k++) {
-          if (!dofLabels.getStringPointValue(k).contains(label)) {
-            newDofLabel.addPointValue(dofLabels.getStringPointValue(k));
-          }
-        }
-        
-      } else {
-        PointValues dofLabels = currentNode.getNodeValues(Node.DOF_LABELS);
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(0));
-        newDofLabel.addPointValue(dofLabels.getStringPointValue(1));
-        
-        for (int k = 0; k < 2; k++) {
-          stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-        }
-        
-        int count = 2;
-        for (int k = 2; k < numberOfNodalDofLabels; k++) {
-          if (!dofLabels.getStringPointValue(k).contains(label)) {
-            newDofLabel.addPointValue(dofLabels.getStringPointValue(k));
-            stateVariable.addDoublePointValue(count, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-            count++;
-          }
-        }
-        currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-        currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-        
-      }
-    }
-    if (problemDimension == 3) {
-      PointValues dofLabels = currentNode.getNodeValues(Node.DOF_LABELS);
-      newDofLabel.addPointValue(dofLabels.getStringPointValue(0));
-      newDofLabel.addPointValue(dofLabels.getStringPointValue(1));
-      newDofLabel.addPointValue(dofLabels.getStringPointValue(2));
-      for (int k = 3; k < numberOfNodalDofLabels; k++) {
-        if (!currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl1") && 
-            !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl2") &&
-            !currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel().equals("gl3")) {
-          newDofLabel.addPointValue(currentNode.getArrayNodeValues("DOF_LABELS").get(k).getLabel());
-          }
-        }
-      }
-      BooleanPointValues newRestraints = new BooleanPointValues();
-      for (int k = 0; k < newDofLabel.getSize(); k++) { 
-        newRestraints.addPointValue(false);
-      }
-      currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-      ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-      for (int k = 0; k < numberOfEnrichTypes; k++) {
-        if (!enrichmentArray.get(k).getLabel().equals(enichmentLabel)) {
-          newEnrichmentArray.add(enrichmentArray.get(k));
-        }
-      }
-      currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-    }
-  }
-  
-  //b is global coordinate and e1 is the element where global coordinate lies on that
-  @SuppressWarnings("static-access")
-  public IVector giveMeDisplacement (double[] b, GFemElement e1){
-    GFemElement e2 = e1;
-    if (((GFemElement) e1).isStep3()) {
-      e2 = ((GFemElement) e1.getElementValues("GLOBAL_ELEMENT"));
-    e2.setElementValues(e2.STEP_GL , 2);
-  }
-  double[] g = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-  double[] nodalDisplacementOnDouble = e1.getStateVariables();
-  IVector displacement = null;
-  IMatrix shapeFunction = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
-  IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
-  IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
-  IMatrix shapeFunc = e1.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cN);
-  int problemDimension = cN.getNumCol();
-  //
-  if (problemDimension == 2) {
-    if (e1.getAnalysisModel() instanceof GFemReissnerMindlinPlate){
-      IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
-      displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec); 
-    //
-      } else {
-        IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-        for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-          nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-          nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-        }
-        IMatrix shapeF = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
-        displacement = shapeF.mulDiagonal(nodalDisplacement);
-      }
-    } else if (problemDimension == 3) {
-      IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
-      displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-    }
-    if (((GFemElement) e1).isStep3()) {
-      e2.setElementValues(e2.STEP_GL , 3);
-    }
-    return displacement;
   }
   
   /**
@@ -4478,19 +3892,19 @@ public class LEFMcrackGrowthByGfem {
     this.enrichedNodesByNearTipFuncFirstPoint = enrichedNodesByNearTipFunc;
   }
   
-  public stressMethod getStressMethod() {
+  public StressMethod getStressMethod() {
     return stressMethod;
   }
   
-  public void setStressMethod(stressMethod stressMethod) {
+  public void setStressMethod(StressMethod stressMethod) {
     this.stressMethod = stressMethod;
   }
   
-  public computeInteractionIntegral getInteracIntegral() {
+  public StressIntensityFactors getInteracIntegral() {
     return interacIntegral;
   }
   
-  public void setInteracIntegral(computeInteractionIntegral interacIntegral) {
+  public void setInteracIntegral(StressIntensityFactors interacIntegral) {
     this.interacIntegral = interacIntegral;
   }
   

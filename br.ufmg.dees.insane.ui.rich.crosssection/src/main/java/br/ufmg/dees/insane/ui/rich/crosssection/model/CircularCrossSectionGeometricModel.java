@@ -72,23 +72,24 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
    */
   public void computePoints() {
 
-    ConstructVertex opMV = new ConstructVertex(this.getDataStructure());
+    ConstructVertex opmv = new ConstructVertex(this.getDataStructure());
     IPoint3d start = new IPoint3d(p.getX() - r, p.getY(), p.getZ());
-    opMV.addVertex(p);
-    opMV.addVertex(start);
+    opmv.addVertex(p);
+    opmv.addVertex(start);
 
     Circle curve = new Circle(p, start);
     Vertex vertex = this.getDataStructure().getVerticesList().getLast();
 
-    ConstructEdge opME = new ConstructEdge(this.getDataStructure());
-    opME.addEdge(vertex, vertex, curve);
+    ConstructEdge opme = new ConstructEdge(this.getDataStructure());
+    opme.addEdge(vertex, vertex, curve);
 
-    ConstructFace opMF = new ConstructFace(this.getDataStructure());
-    opMF.addCircularFace(this.getDataStructure().getEdges(vertex).get(0));
+    ConstructFace opmf = new ConstructFace(this.getDataStructure());
+    opmf.addCircularFace(this.getDataStructure().getEdges(vertex).get(0));
 
   }
 
   /**
+   * Returns the p.
    * @return the p
    */
   public IPoint3d getP() {
@@ -96,6 +97,7 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
   }
 
   /**
+   * Sets the p.
    * @param p the p to set
    */
   public void setP(IPoint3d p) {
@@ -103,6 +105,7 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
   }
 
   /**
+   * Returns the r.
    * @return the r
    */
   public double getR() {
@@ -110,6 +113,7 @@ public class CircularCrossSectionGeometricModel extends CrossSectionGeometricMod
   }
 
   /**
+   * Sets the r.
    * @param r the r to set
    */
   public void setR(double r) {

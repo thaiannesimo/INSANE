@@ -102,7 +102,7 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
     Tensor m = new Tensor(2);
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
     Tensor strain = (Tensor) cv.get(SLFICMIFIDamage.STRAIN_TENSOR);
-    m = elasticTensor.ijklDOTkl(strain);
+    m = elasticTensor.ijkldotkl(strain);
     m.scale(-1.0);
     return m;
   }

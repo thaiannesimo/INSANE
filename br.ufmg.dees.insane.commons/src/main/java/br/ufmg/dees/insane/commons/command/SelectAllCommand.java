@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
+ * SelectAll Command.
  * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
  * @version 16 jan 2009
  * @version 29 April 2009
@@ -45,7 +46,6 @@ public class SelectAllCommand implements Command {
   private static final String EDGES_COMPOSER = "EDGES_COMPOSER";
   private static final String FACES_COMPOSER = "FACES_COMPOSER";
   private int clicks = 0;
-  // *****************************************************************************
 
   /**
    * Creates new SelectAllCommand.
@@ -57,8 +57,6 @@ public class SelectAllCommand implements Command {
     this.controller = (Controller) ((IView) parent.getView()).getController();
     this.da = ((IView) intFrame.getView()).getDrawingArea();
   }
-
-  // *****************************************************************************
 
   /**
    * The execute method.
@@ -74,6 +72,7 @@ public class SelectAllCommand implements Command {
       try {
         controller.getComposer(FACES_COMPOSER).selectAll();
       } catch (Exception e) {
+        //does nothing
       }
 
       da.recompose();
@@ -87,6 +86,7 @@ public class SelectAllCommand implements Command {
       try {
         controller.getComposer(FACES_COMPOSER).deSelectAll();
       } catch (Exception e) {
+        //does nothing
       }
 
       da.recompose();
@@ -94,8 +94,6 @@ public class SelectAllCommand implements Command {
     }
 
   }
-
-  // *****************************************************************************
 
   /**
    * The undo method.
@@ -106,8 +104,6 @@ public class SelectAllCommand implements Command {
     da.display();
   }
 
-  // *****************************************************************************
-
   /**
    * The redo method.
    */
@@ -115,5 +111,4 @@ public class SelectAllCommand implements Command {
     this.execute();
   }
 
-  // ****************************************************************************
-} // end of this class
+}

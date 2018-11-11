@@ -34,7 +34,7 @@ import java.util.Properties;
 import javax.swing.JFrame;
 
 /**
- *
+ * SetPath Command.
  * @author Samuel Silva Penna
  * @since June 2014
  */
@@ -79,11 +79,12 @@ public class SetPathCommand implements Command {
       File propertiesFile = new File(insanePath, "Insane.path");
       properties.store(new FileOutputStream(propertiesFile), "#Insane path file");
     } catch (IOException e) {
-
+      //does nothing
     }
   }
 
   /**
+   * Returns lastFolderPath.
    * @return lastFolderPath
    */
   public String getLastFolderPath() {
@@ -91,6 +92,7 @@ public class SetPathCommand implements Command {
   }
 
   /**
+   * Sets lastFolderPath.
    * @param lastFolderPath lastFolderPath
    */
   public void setLastFolderPath(String lastFolderPath) {

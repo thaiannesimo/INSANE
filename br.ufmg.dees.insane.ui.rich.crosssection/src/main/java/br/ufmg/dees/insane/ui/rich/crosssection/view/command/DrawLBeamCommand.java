@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.ui.rich.crosssection.view.dialog.DrawLBeamDialog;
  * This class is an implementation of the interface Command. It's unabled to
  * undo or redo.
  * 
- * @author Carlos Henrique Belém Vilela & Debora Coelho cordeiro
+ * @author Carlos Henrique Belém Vilela & Debora Coelho Cordeiro
  * @since 2008
  */
 public class DrawLBeamCommand implements Command {
@@ -51,9 +51,7 @@ public class DrawLBeamCommand implements Command {
 
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
 
     DrawLBeamDialog dlg = new DrawLBeamDialog(parent, false);

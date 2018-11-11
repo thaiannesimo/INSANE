@@ -41,6 +41,7 @@ public class DrawFaceRecKeyboardCommand implements Command {
   private InternalInterface parent;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public DrawFaceRecKeyboardCommand(InternalInterface parent) {
@@ -48,9 +49,7 @@ public class DrawFaceRecKeyboardCommand implements Command {
 
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
     DrawFaceRecDialog deg = new DrawFaceRecDialog(parent, false);
     deg.setVisible(true);

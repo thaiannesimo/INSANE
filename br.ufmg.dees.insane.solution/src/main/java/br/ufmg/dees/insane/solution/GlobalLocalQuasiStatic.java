@@ -62,10 +62,6 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.computeInteractionIntegral;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.computeInteractionIntegral;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
@@ -85,14 +81,14 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
- * A class representing a Linear Solver using a Global-Local strategy for 
+ * A class representing a Linear Solver using a Global-Local strategy for
  * quasi-static crack propagation procedure.
  * 
  * @author Mohammad Malekan, Felicio Bruzzi Barros
- * @since November 2016, last modified 
+ * @since November 2016, last modified March 2017
  */
 public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Serializable {
-  
+
   private static final long serialVersionUID = 1L;
 
   private final LinearEquationSystems sel = new LinearEquationSystems();
@@ -119,39 +115,40 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   // if information "0" local comes from global element
   private ArrayList<String> localEnricherList;
   private String enrichmentType;
-  private boolean isWithCrackPropagation = false;
-  private IPoint3d crackTipPoint;
-  
+  private boolean isWithCrackPropagationLocal = false;
+  private int totalNumGLcycles = 0;
+  private int GL_Iterations = 0;
+
   /** {@inheritDoc} */
   public Assembler getAssembler() {
     return this.globalAssembler;
   }
-  
+
   /** {@inheritDoc} */
   public Assembler getLocalAssembler() {
     return this.localAssembler;
   }
-  
+
   /** {@inheritDoc} */
   public void setAssembler(Assembler asb) {
     this.globalAssembler = asb;
     asb.init();
   }
-  
+
   /** {@inheritDoc} */
   public void setLocalAssembler(Assembler asb) {
     this.localAssembler = asb;
-//    if (this.getNumMaxSteps() == 1) {
-//      if (this.iterNumber == 1) {
-//        asb.init();
-//      }
-//    } else {
+    if (this.getGlobalLocalIterations() == 1) {
       if (this.stepNumber == 1) {
         asb.init();
       }
-//    }
+    } else {
+      if (this.stepNumber == 1 && this.iterNumber == 1) {
+        asb.init();
+      }
+    }
   }
-  
+
   /**
    * @return keys
    */
@@ -160,375 +157,102 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
     keys[0] = "Not Supported";
     return keys;
   }
-  
+
   /** {@inheritDoc} */
-  
+
   public void update(Observable o, Object arg) {
     this.hasChanged();
     this.setChanged();
     this.notifyObservers(this);
   }
-  
+
   /** {@inheritDoc} */
   @Override
   public void execute() throws Exception {
-    computeInteractionIntegral interacIntegral;
-    double thetaCrack = 0.0;// 3.14159265359;
-    IPoint3d crackTipPoint = new IPoint3d(5.0, 20.0, 0.0);
-    double integRadius = 2.0;
-    int[] fractureModes = { 1, 2 };
-    
+
     for (int stpNum = 0; stpNum < this.getNumMaxSteps(); stpNum++) {
       this.stepNumber = stpNum + 1;
       this.setStepNumber((int) this.stepNumber);
-      
+
       System.out.println("\n---------------------------------------------------------------");
       System.out.println("----------------         Step number " + String.format("%02d", (int) this.stepNumber) + "        ----------------");
       System.out.println("---------------------------------------------------------------");
-      
-      //scale for crack propagation multiple steps
-      double mult = this.stepNumber/this.getNumMaxSteps();
-      
-      if (this.stepNumber > 1) {
-        this.eraseGFemGlobalDofs();
-      }
-      
-      // solving global problem
-      if (globalAssembler.getSizeOfXu() != 0) {
-        System.out.println("\nSolving Global, 1st step");
-    
-        // begin - init global elements in GFemElement
-        for (int i = 0; i < globalAssembler.getModel().getNumberOfElements(); i++) {
-          ArrayList<Element> localElements = new ArrayList<Element>();
-          localElements.add(globalAssembler.getModel().getElementsList().get(i));
-          ((GFemElement) globalAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS",
-              localElements);
-        }
-        // end - creating ArrayList with labels
-    
-        //no crack propagation in the first step of global-local analysis
-        if (((GFemModel) this.getAssembler().getModel()).isWithCrackPropagation()) {
-          isWithCrackPropagation = true;
-          ((GFemModel) this.getAssembler().getModel()).setWithCrackPropagation(false);
-        }
-        //
-        
-        sel.setBVector(new IVector(globalAssembler.getSizeOfXu()));
-        globalAssembler.addLoading(loadCombination);
-        if ((globalAssembler instanceof GFemAssembler) && (this.restraintCombination != null)) {
-          ((GFemAssembler) globalAssembler).addRestraints(restraintCombination);
-        }
-        
-        IVector v = globalAssembler.getNp();
-        sel.addToBVector(v);
-        sel.addToBVector(globalAssembler.getEp());
-        sel.getBVector().scale(mult);
-        sel.addToBVector(this.getCupXp());
-        IMatrix cuu = globalAssembler.getCuu();
-        sel.setAMatrix(cuu);
-    
-        // Choice of the solver:
-        long startTime = System.currentTimeMillis();
-        if (this.GlobalSolverType == 1) { // Cholesky method
-          sel.choleskySolver(cuu, sel.getBVector());
-    
-        } else if (this.GlobalSolverType == 2) { // Crout method
-          sel.croutSolver(cuu, sel.getBVector());
-    
-        } else if (this.GlobalSolverType == 3) { // Pre-Conditioned Conjugate
-                                                 // Gradients method
-          sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
-    
-        } else if (this.GlobalSolverType == 4) { // Babuska Method
-          sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
-    
-        } else if (this.GlobalSolverType == 200) { // SuiteSparse
-          double[] w = new double[sel.getBVector().getSize()];
-          w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
-          sel.setXVector(new IVector(w));
-    
-        } else if (this.GlobalSolverType == 201) { // SuiteSparse
-          double[] w = new double[sel.getBVector().getSize()];
-          w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
-          sel.setXVector(new IVector(w));
-        } else {
-          sel.croutSolver();
-        }
-        
-        long endTime = System.currentTimeMillis();
-        System.out.println("\nSolver took:  " + (endTime - startTime) + "ms");
-    
-        globalAssembler.setXu(sel.getXVector());
-    
-        sel.setAMatrix(globalAssembler.getCpu());
-        sel.setXVector(globalAssembler.getXu());
-        sel.solverB();
-        sel.subFromBVector(globalAssembler.getEu());
-        sel.addToBVector(this.getCppXp());
-        // Subtracting possibles dual variables previously set.
-        sel.subFromBVector(globalAssembler.getNu());
-    
-        globalAssembler.setNu(sel.getBVector());
-        globalAssembler.setXp();
-        globalAssembler.update();
-    
-        IVector desl = globalAssembler.getXu();
-        IVector forc = globalAssembler.getFp();
-        double strainEnergy = (desl.dot(forc)) / 2;
-        System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
-    
-        // interacIntegral = new computeInteractionIntegral(crackTipPoint,
-        // thetaCrack, integRadius, fractureModes,
-        // this.globalAssembler.getModel());
-        // System.out.println("mode I SIF = " +
-        // interacIntegral.getInteractionIntegral().get(0));
-        // System.out.println("mode II SIF = " +
-        // interacIntegral.getInteractionIntegral().get(1));
-    
-      } else {
-        Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
-        while (it.hasNext()) {
-          globalAssembler.initLoading();
-          System.out.println("Solving for Load Combination " + loadCombination.getLabel());
-          sel.setBVector(new IVector(globalAssembler.getSizeOfXp()));
-          sel.setAMatrix(globalAssembler.getCpu());
-          sel.setXVector(globalAssembler.getXu());
-          sel.solverB();
-          sel.subFromBVector(globalAssembler.getEu());
-          sel.addToBVector(this.getCppXp());
-          // Subtracting possibles dual variables previously set.
-          sel.subFromBVector(globalAssembler.getNu());
-          globalAssembler.setNu(sel.getBVector());
-    
-          globalAssembler.setXp();
-          globalAssembler.update();
-        }
-      }
-      // end solve global problem
-      
-      for (int glIter = 0; glIter < this.getGlobalLocalIterations(); glIter++) {
-        this.iterNumber = glIter + 1;
-        System.out.println("\n---------------------------------------------");
-        System.out.println("----  Global-Local iteration number " + String.format("%02d", this.iterNumber) + "   ----");
-        System.out.println("---------------------------------------------");
-        
-        if (this.iterNumber > 1) {
-          this.eraseGFemGlobalDofs();
-        }
-    
-        for (int j = 0; j < localAssemblerList.size(); j++) {
-          int locNum = j + 1;
-          System.out.println("\nSolving Local, 2nd step\nLocal problem number " + locNum);
-    
-          this.setLocalAssembler(localAssemblerList.get(j));
-          
-          // LOCAL PROBLEM
-          if (localAssembler.getSizeOfXu() != 0) {
-            // System.out.println("Solving for Load Combination " +
-            // loadCombination.getLabel());
-    
-            // begin - init local elements in GFemElement
-            for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
-              ArrayList<Element> localElements = new ArrayList<Element>();
-              localElements.add(localAssembler.getModel().getElementsList().get(i));
-              ((GFemElement) localAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS",
-                  localElements);
-            }
-            // end - creating ArrayList with labels
-    
-            localAssembler.addLoading(this.loadCombinationList.get(j));
-            if ((localAssembler instanceof GFemAssembler) && (this.restraintCombinationList.get(j) != null)) {
-              ((GFemAssembler) localAssembler).addRestraints(restraintCombinationList.get(j));
-            }
-    
-            // setting information from global elements to local elements
-            ArrayList<Element> localElements = localAssembler.getModel().getElementsList();
-            for (int i = 0; i < localElements.size(); i++) {
-              String s = ((String) localElements.get(i).getElementValues("GLOBAL_ELEMENT_LABEL"));
-              // String s = ((String)
-              // localElements.get(i).getElementValues("GLOBAL_ELEMENT"));
-              // getting element with label e
-              Element e = globalAssembler.getModel().getElement(s);
-              // putting information inside the local element
-              localElements.get(i).setElementValues("GLOBAL_ELEMENT", e);
-              localElements.get(i).setElementValues("GLOBAL_ELEMENT_LABEL", e.getLabel());
-            }
-            // }
-            
-            //
-            if (this.iterNumber > 1) {
-              for (int i = 0; i < localAssembler.getModel().getElementsList().size(); i++) {
-                GFemElement fatherElem = (GFemElement)
-                localAssembler.getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
-                fatherElem.setElementValues(fatherElem.STEP_GL, 2);
-              }
-            }
-            //
-            
-            //no crack propagation in the 2nd step of global-local analysis
-            if (((GFemModel) this.getLocalAssembler().getModel()).isWithCrackPropagation()) {
-              ((GFemModel) this.getLocalAssembler().getModel()).setWithCrackPropagation(false);
-            }
-            //
-            
-            sel.setBVector(new IVector(localAssembler.getSizeOfXu()));
-            IVector v = localAssembler.getNp();
-            sel.addToBVector(v);
-            sel.addToBVector(localAssembler.getEp());
-            sel.getBVector().scale(mult);
-            sel.addToBVector(this.getLocalCupXp());
-            IMatrix cuu = localAssembler.getCuu();
-            sel.setAMatrix(cuu);
-    
-            // Choice of the solver:
-            if (this.LocalSolverType == 1) { // Cholesky method
-              sel.choleskySolver(cuu, sel.getBVector());
-    
-            } else if (this.LocalSolverType == 2) { // Crout method
-              sel.croutSolver(cuu, sel.getBVector());
-    
-            } else if (this.LocalSolverType == 3) { // Pre-Conditioned Conjugate
-                                                    // Gradients method
-              sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
-    
-            } else if (this.LocalSolverType == 4) { // Babuska Method
-              sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
-    
-            } else if (this.LocalSolverType == 200) { // SuiteSparse
-              double[] w = new double[sel.getBVector().getSize()];
-              w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
-              sel.setXVector(new IVector(w));
-    
-            } else if (this.LocalSolverType == 201) { // SuiteSparse
-              double[] w = new double[sel.getBVector().getSize()];
-              w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
-              sel.setXVector(new IVector(w));
-            } else {
-              sel.croutSolver();
-            }
-    
-            localAssembler.setXu(sel.getXVector());
-    
-            sel.setAMatrix(localAssembler.getCpu());
-            sel.setXVector(localAssembler.getXu());
-            sel.solverB();
-            sel.subFromBVector(localAssembler.getEu());
-            sel.addToBVector(this.getLocalCppXp());
-            // Subtracting possibles dual variables previously set.
-            sel.subFromBVector(localAssembler.getNu());
-    
-            localAssembler.setNu(sel.getBVector());
-            localAssembler.setXp();
-            localAssembler.update();
-    
-            IVector desl = localAssembler.getXu();
-            // Internal forces
-            IVector forc = localAssembler.getFp();
-            double strainEnergy = (desl.dot(forc)) / 2;
-            System.out.println("Strain Energy, 2nd step = " + strainEnergy);
-    
-          } else {
-            Iterator<LoadCombination> it = this.localAssembler.getModel().getLoadCombinationsList().iterator();
-            while (it.hasNext()) {
-              localAssembler.initLoading();
-              System.out.println("Solving for Load Combination " + loadCombination.getLabel());
-              sel.setBVector(new IVector(localAssembler.getSizeOfXp()));
-              sel.setAMatrix(localAssembler.getCpu());
-              sel.setXVector(localAssembler.getXu());
-              sel.solverB();
-              sel.subFromBVector(localAssembler.getEu());
-              sel.addToBVector(this.getCppXp());
-              // Subtracting possibles dual variables previously set.
-              sel.subFromBVector(localAssembler.getNu());
-              localAssembler.setNu(sel.getBVector());
-    
-              localAssembler.setXp();
-              localAssembler.update();
-            }
-          }
-          // end solve local problem
-    
-        }
-    
-        // begin enterlude
-    
-        ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
-        
-        fatherInfo = this.getFatherInfo();
-        this.setLocalInGlobal(fatherInfo);
-    
-        this.createGLDofs();
-        globalAssembler.numberEquations();
-        // rps
-        if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs() changes the
-                                                              // sparse pattern. Thus, rebuild it.
-          ((GFemAssemblerSparse) globalAssembler).setSparseDS();
-        }
-        // rps
-    
-        // end - setting elements from fatherInfo labels and informing the node
-        // about the GlobalLocal enrichment
-    
-        // ends enterlude
-    
-        // BACK to global solution
+
+      // scale for crack propagation multiple steps
+      double mult = this.stepNumber / this.getNumMaxSteps();
+
+      // if (this.stepNumber > 1) {
+      // this.eraseGFemGlobalDofs();
+      // }
+
+      if (this.stepNumber == 1) {
+        // solving global problem
         if (globalAssembler.getSizeOfXu() != 0) {
-          System.out.println("\n\nSolving Global-Local, 3rd step");
-    
+          System.out.println("\nSolving Global, 1st step");
+
+          // begin - init global elements in GFemElement
+          for (int i = 0; i < globalAssembler.getModel().getNumberOfElements(); i++) {
+            ArrayList<Element> localElements = new ArrayList<Element>();
+            localElements.add(globalAssembler.getModel().getElementsList().get(i));
+            ((GFemElement) globalAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS",
+                localElements);
+          }
+          // end - creating ArrayList with labels
+
+          // no crack propagation in the first step of global-local analysis
+          if (((GFemModel) this.getAssembler().getModel()).isWithCrackPropagation()) {
+            // isWithCrackPropagation = true;
+            ((GFemModel) this.getAssembler().getModel()).setWithCrackPropagation(false);
+          }
+          //
+
           sel.setBVector(new IVector(globalAssembler.getSizeOfXu()));
           globalAssembler.addLoading(loadCombination);
           if ((globalAssembler instanceof GFemAssembler) && (this.restraintCombination != null)) {
             ((GFemAssembler) globalAssembler).addRestraints(restraintCombination);
           }
-    
-          //crack propagation is active in the 3rd step of global-local analysis
-          if (isWithCrackPropagation) {
-            ((GFemModel) this.getAssembler().getModel()).setWithCrackPropagation(true);
-          }
-          //
-          
+
           IVector v = globalAssembler.getNp();
           sel.addToBVector(v);
           sel.addToBVector(globalAssembler.getEp());
-          sel.getBVector().scale(mult);
+//          sel.getBVector().scale(mult);
           sel.addToBVector(this.getCupXp());
           IMatrix cuu = globalAssembler.getCuu();
           sel.setAMatrix(cuu);
-    
+
           // Choice of the solver:
           long startTime = System.currentTimeMillis();
-          if (this.GlobalLocalSolverType == 1) { // Cholesky method
+          if (this.GlobalSolverType == 1) { // Cholesky method
             sel.choleskySolver(cuu, sel.getBVector());
-    
-          } else if (this.GlobalLocalSolverType == 2) { // Crout method
+
+          } else if (this.GlobalSolverType == 2) { // Crout method
             sel.croutSolver(cuu, sel.getBVector());
-    
-          } else if (this.GlobalLocalSolverType == 3) { // Pre-Conditioned
-                                                        // Conjugate Gradients method
+
+          } else if (this.GlobalSolverType == 3) { // Pre-Conditioned Conjugate
+                                                   // Gradients method
             sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
-    
-          } else if (this.GlobalLocalSolverType == 4) { // Babuska Method with
-                                                        // PCCG
-            sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
-    
-          } else if (this.GlobalLocalSolverType == 200) { // SuiteSparse
+
+          } else if (this.GlobalSolverType == 4) { // Babuska Method with PCCG
+            sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
+
+          } else if (this.GlobalSolverType == 200) { // SuiteSparse
             double[] w = new double[sel.getBVector().getSize()];
             w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
             sel.setXVector(new IVector(w));
-    
-          } else if (this.GlobalLocalSolverType == 201) { // SuiteSparse with Babuska solver
+
+          } else if (this.GlobalSolverType == 201) { // SuiteSparse
             double[] w = new double[sel.getBVector().getSize()];
             w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
             sel.setXVector(new IVector(w));
           } else {
             sel.croutSolver();
           }
+
           long endTime = System.currentTimeMillis();
           System.out.println("\nSolver took:  " + (endTime - startTime) + "ms");
-          // System.out.println("Norm 2 Condition Number is = " + cuu.cond());
-    
+
           globalAssembler.setXu(sel.getXVector());
-    
+
           sel.setAMatrix(globalAssembler.getCpu());
           sel.setXVector(globalAssembler.getXu());
           sel.solverB();
@@ -536,17 +260,16 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
           sel.addToBVector(this.getCppXp());
           // Subtracting possibles dual variables previously set.
           sel.subFromBVector(globalAssembler.getNu());
-    
+
           globalAssembler.setNu(sel.getBVector());
           globalAssembler.setXp();
           globalAssembler.update();
-    
-          IVector desl = globalAssembler.getX();
-          IVector forc = globalAssembler.getE();
+
+          IVector desl = globalAssembler.getXu();
+          IVector forc = globalAssembler.getFp();
           double strainEnergy = (desl.dot(forc)) / 2;
-          System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
-    
-          // integRadius = 0.1;
+          System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
+
           // interacIntegral = new computeInteractionIntegral(crackTipPoint,
           // thetaCrack, integRadius, fractureModes,
           // this.globalAssembler.getModel());
@@ -554,29 +277,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
           // interacIntegral.getInteractionIntegral().get(0));
           // System.out.println("mode II SIF = " +
           // interacIntegral.getInteractionIntegral().get(1));
-    
-          // if (this.iterNumber > 1) {
-          // if (listOfElement != null) {
-          // for (int k = 0; k < listOfElement.size(); k++) {
-          // System.out.println(listOfElement.get(k).getLabel());
-          // for (int l = 0; l < listOfElement.get(k).getStateVariables().length;
-          // l++) {
-          // System.out.print(listOfElement.get(k).getStateVariables()[l] + " ");
-          // }
-          // System.out.println("\n");
-          // }
-          // }
-          // }
-          
-          
-          if (this.getNumMaxSteps() > 1) {
-            for (int i = 0; i < localAssembler.getModel().getElementsList().size(); i++) {
-              GFemElement fatherElem = (GFemElement)
-              localAssembler.getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
-              fatherElem.setElementValues(fatherElem.STEP_GL, 2);
-            }
-          }
-    
+
         } else {
           Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
           while (it.hasNext()) {
@@ -591,7 +292,327 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
             // Subtracting possibles dual variables previously set.
             sel.subFromBVector(globalAssembler.getNu());
             globalAssembler.setNu(sel.getBVector());
-  
+
+            globalAssembler.setXp();
+            globalAssembler.update();
+          }
+        }
+      }
+      // end solve global problem
+      
+//      if (this.stepNumber == 1) {
+//        GL_Iterations = 10;
+//      } else {
+//        GL_Iterations = this.getGlobalLocalIterations();
+//      }
+      
+      for (int glIter = 0; glIter < this.getGlobalLocalIterations(); glIter++) {
+//      for (int glIter = 0; glIter < GL_Iterations; glIter++) {
+        this.iterNumber = glIter + 1;
+        System.out.println("\n---------------------------------------------");
+        System.out.println("----  Global-Local iteration number " + String.format("%02d", this.iterNumber) + "   ----");
+        System.out.println("---------------------------------------------");
+
+        if (this.iterNumber > 1 || this.stepNumber > 1) {
+          this.eraseGFemGlobalDofs();
+        }
+
+        for (int j = 0; j < localAssemblerList.size(); j++) {
+          int locNum = j + 1;
+          System.out.println("\nSolving Local, 2nd step\nLocal problem number " + locNum);
+
+          this.setLocalAssembler(localAssemblerList.get(j));
+
+          // LOCAL PROBLEM
+          if (localAssembler.getSizeOfXu() != 0) {
+            // System.out.println("Solving for Load Combination " +
+            // loadCombination.getLabel());
+
+            // begin - init local elements in GFemElement
+            for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
+              ArrayList<Element> localElements = new ArrayList<Element>();
+              localElements.add(localAssembler.getModel().getElementsList().get(i));
+              ((GFemElement) localAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_ELEMENTS",
+                  localElements);
+            }
+            // end - creating ArrayList with labels
+
+            localAssembler.addLoading(this.loadCombinationList.get(j));
+            if ((localAssembler instanceof GFemAssembler) && (this.restraintCombinationList.get(j) != null)) {
+              ((GFemAssembler) localAssembler).addRestraints(restraintCombinationList.get(j));
+            }
+
+            // setting information from global elements to local elements
+            ArrayList<Element> localElements = localAssembler.getModel().getElementsList();
+            for (int i = 0; i < localElements.size(); i++) {
+              String s = ((String) localElements.get(i).getElementValues("GLOBAL_ELEMENT_LABEL"));
+              // String s = ((String)
+              // localElements.get(i).getElementValues("GLOBAL_ELEMENT"));
+              // getting element with label e
+              Element e = globalAssembler.getModel().getElement(s);
+              // putting information inside the local element
+              localElements.get(i).setElementValues("GLOBAL_ELEMENT", e);
+              localElements.get(i).setElementValues("GLOBAL_ELEMENT_LABEL", e.getLabel());
+            }
+            // }
+
+            //
+            if (this.iterNumber > 1) {
+              for (int i = 0; i < localAssembler.getModel().getElementsList().size(); i++) {
+                GFemElement fatherElem = (GFemElement) localAssembler.getModel().getElementsList().get(i)
+                    .getElementValues("GLOBAL_ELEMENT");
+                fatherElem.setElementValues(fatherElem.STEP_GL, 2);
+              }
+            }
+            //
+
+            // crack propagation is active in the 2nd step of global-local
+            // analysis
+            if (((GFemModel) this.getLocalAssembler().getModel()).isWithCrackPropagation()) {
+              isWithCrackPropagationLocal = true;
+            }
+            if (isWithCrackPropagationLocal) {
+              if (this.getGlobalLocalIterations() > 1 && (this.iterNumber < this.getGlobalLocalIterations())) {
+                ((GFemModel) this.getLocalAssembler().getModel()).setWithCrackPropagation(false);
+              } else if (this.getGlobalLocalIterations() > 1 && (this.iterNumber == this.getGlobalLocalIterations())) {
+                ((GFemModel) this.getLocalAssembler().getModel()).setWithCrackPropagation(true);
+              } else if (this.getGlobalLocalIterations() == 1) {
+                ((GFemModel) this.getLocalAssembler().getModel()).setWithCrackPropagation(true);
+              }
+            }
+//            if (this.stepNumber == 1) {
+//              if (this.iterNumber < this.GL_Iterations) {
+//                ((GFemModel) this.getLocalAssembler().getModel()).setWithCrackPropagation(false);
+//              } else {
+//                ((GFemModel) this.getLocalAssembler().getModel()).setWithCrackPropagation(true);
+//              } 
+//            }
+            
+            //
+
+            sel.setBVector(new IVector(localAssembler.getSizeOfXu()));
+            IVector v = localAssembler.getNp();
+            sel.addToBVector(v);
+            sel.addToBVector(localAssembler.getEp());
+            if (this.stepNumber > 1) {
+              sel.getBVector().scale(mult);
+            }
+            sel.addToBVector(this.getLocalCupXp());
+            IMatrix cuu = localAssembler.getCuu();
+            sel.setAMatrix(cuu);
+
+            // Choice of the solver:
+            if (this.LocalSolverType == 1) { // Cholesky method
+              sel.choleskySolver(cuu, sel.getBVector());
+
+            } else if (this.LocalSolverType == 2) { // Crout method
+              sel.croutSolver(cuu, sel.getBVector());
+
+            } else if (this.LocalSolverType == 3) { // Pre-Conditioned Conjugate
+                                                    // Gradients method
+              sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
+
+            } else if (this.LocalSolverType == 4) { // Babuska Method with PCCG
+              sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
+
+            } else if (this.LocalSolverType == 200) { // SuiteSparse
+              double[] w = new double[sel.getBVector().getSize()];
+              w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
+              sel.setXVector(new IVector(w));
+
+            } else if (this.LocalSolverType == 201) { // SuiteSparse
+              double[] w = new double[sel.getBVector().getSize()];
+              w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
+              sel.setXVector(new IVector(w));
+            } else {
+              sel.croutSolver();
+            }
+
+            localAssembler.setXu(sel.getXVector());
+
+            sel.setAMatrix(localAssembler.getCpu());
+            sel.setXVector(localAssembler.getXu());
+            sel.solverB();
+            sel.subFromBVector(localAssembler.getEu());
+            sel.addToBVector(this.getLocalCppXp());
+            // Subtracting possibles dual variables previously set.
+            sel.subFromBVector(localAssembler.getNu());
+
+            localAssembler.setNu(sel.getBVector());
+            localAssembler.setXp();
+            localAssembler.update();
+
+            IVector desl = localAssembler.getXu();
+            // Internal forces
+            IVector forc = localAssembler.getFp();
+            double strainEnergy = (desl.dot(forc)) / 2;
+            System.out.println("Strain Energy, 2nd step = " + strainEnergy);
+
+          } else {
+            Iterator<LoadCombination> it = this.localAssembler.getModel().getLoadCombinationsList().iterator();
+            while (it.hasNext()) {
+              localAssembler.initLoading();
+              System.out.println("Solving for Load Combination " + loadCombination.getLabel());
+              sel.setBVector(new IVector(localAssembler.getSizeOfXp()));
+              sel.setAMatrix(localAssembler.getCpu());
+              sel.setXVector(localAssembler.getXu());
+              sel.solverB();
+              sel.subFromBVector(localAssembler.getEu());
+              sel.addToBVector(this.getCppXp());
+              // Subtracting possibles dual variables previously set.
+              sel.subFromBVector(localAssembler.getNu());
+              localAssembler.setNu(sel.getBVector());
+
+              localAssembler.setXp();
+              localAssembler.update();
+            }
+          }
+          // end solve local problem
+
+        }
+
+        // begin enterlude
+
+        ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
+
+        fatherInfo = this.getFatherInfo();
+        this.setLocalInGlobal(fatherInfo);
+        // end - setting elements from fatherInfo labels and informing the node
+        // about the GlobalLocal enrichment
+        this.createGLDofs();
+        // ends enterlude
+        
+        globalAssembler.numberEquations();
+        // createGLDofs() changes the  sparse pattern. Thus, rebuild it.
+        if (globalAssembler instanceof GFemAssemblerSparse) { 
+          ((GFemAssemblerSparse) globalAssembler).setSparseDs();
+        }
+
+        // BACK to global solution
+        if (globalAssembler.getSizeOfXu() != 0) {
+          System.out.println("\n\nSolving Global-Local, 3rd step");
+
+          sel.setBVector(new IVector(globalAssembler.getSizeOfXu()));
+          globalAssembler.addLoading(loadCombination);
+          if ((globalAssembler instanceof GFemAssembler) && (this.restraintCombination != null)) {
+            ((GFemAssembler) globalAssembler).addRestraints(restraintCombination);
+          }
+
+          // no crack propagation in the 3rd step of global-local analysis
+          if (((GFemModel) this.getAssembler().getModel()).isWithCrackPropagation()) {
+            ((GFemModel) this.getAssembler().getModel()).setWithCrackPropagation(false);
+          }
+          //
+
+          IVector v = globalAssembler.getNp();
+          sel.addToBVector(v);
+          sel.addToBVector(globalAssembler.getEp());
+          if (this.stepNumber > 1) {
+            sel.getBVector().scale(mult);
+          }
+          sel.addToBVector(this.getCupXp());
+          IMatrix cuu = globalAssembler.getCuu();
+          sel.setAMatrix(cuu);
+
+          // Choice of the solver:
+          long startTime = System.currentTimeMillis();
+          if (this.GlobalLocalSolverType == 1) { // Cholesky method
+            sel.choleskySolver(cuu, sel.getBVector());
+
+          } else if (this.GlobalLocalSolverType == 2) { // Crout method
+            sel.croutSolver(cuu, sel.getBVector());
+
+          } else if (this.GlobalLocalSolverType == 3) { // Pre-Conditioned
+                                                        // Conjugate Gradients
+                                                        // method
+            sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
+
+          } else if (this.GlobalLocalSolverType == 4) { // Babuska Method with PCCG
+            sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
+
+          } else if (this.GlobalLocalSolverType == 200) { // SuiteSparse
+            double[] w = new double[sel.getBVector().getSize()];
+            w = ((SparseMatrix) cuu).sparseSolver(sel.getBVector().getVector(), w);
+            sel.setXVector(new IVector(w));
+
+          } else if (this.GlobalLocalSolverType == 201) { // SuiteSparse with
+                                                          // Babuska solver
+            double[] w = new double[sel.getBVector().getSize()];
+            w = ((SparseMatrix) cuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
+            sel.setXVector(new IVector(w));
+          } else {
+            sel.croutSolver();
+          }
+          long endTime = System.currentTimeMillis();
+          System.out.println("\nSolver took:  " + (endTime - startTime) + "ms");
+          // System.out.println("Norm 2 Condition Number is = " + cuu.cond());
+
+          globalAssembler.setXu(sel.getXVector());
+
+          sel.setAMatrix(globalAssembler.getCpu());
+          sel.setXVector(globalAssembler.getXu());
+          sel.solverB();
+          sel.subFromBVector(globalAssembler.getEu());
+          sel.addToBVector(this.getCppXp());
+          // Subtracting possibles dual variables previously set.
+          sel.subFromBVector(globalAssembler.getNu());
+
+          globalAssembler.setNu(sel.getBVector());
+          globalAssembler.setXp();
+          globalAssembler.update();
+
+          IVector desl = globalAssembler.getX();
+          IVector forc = globalAssembler.getE();
+          double strainEnergy = (desl.dot(forc)) / 2;
+          System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
+
+          // integRadius = 0.1;
+          // interacIntegral = new computeInteractionIntegral(crackTipPoint,
+          // thetaCrack, integRadius, fractureModes,
+          // this.globalAssembler.getModel());
+          // System.out.println("mode I SIF = " +
+          // interacIntegral.getInteractionIntegral().get(0));
+          // System.out.println("mode II SIF = " +
+          // interacIntegral.getInteractionIntegral().get(1));
+
+          // if (this.iterNumber > 1) {
+          // if (listOfElement != null) {
+          // for (int k = 0; k < listOfElement.size(); k++) {
+          // System.out.println(listOfElement.get(k).getLabel());
+          // for (int l = 0; l <
+          // listOfElement.get(k).getStateVariables().length;
+          // l++) {
+          // System.out.print(listOfElement.get(k).getStateVariables()[l] + "
+          // ");
+          // }
+          // System.out.println("\n");
+          // }
+          // }
+          // }
+
+          if (this.getNumMaxSteps() > 1) {
+            for (int i = 0; i < localAssembler.getModel().getElementsList().size(); i++) {
+              GFemElement fatherElem = (GFemElement) localAssembler.getModel().getElementsList().get(i)
+                  .getElementValues("GLOBAL_ELEMENT");
+              fatherElem.setElementValues(fatherElem.STEP_GL, 2);
+            }
+          }
+
+        } else {
+          Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
+          while (it.hasNext()) {
+            globalAssembler.initLoading();
+            System.out.println("Solving for Load Combination " + loadCombination.getLabel());
+            sel.setBVector(new IVector(globalAssembler.getSizeOfXp()));
+            sel.setAMatrix(globalAssembler.getCpu());
+            sel.setXVector(globalAssembler.getXu());
+            sel.solverB();
+            sel.subFromBVector(globalAssembler.getEu());
+            sel.addToBVector(this.getCppXp());
+            // Subtracting possibles dual variables previously set.
+            sel.subFromBVector(globalAssembler.getNu());
+            globalAssembler.setNu(sel.getBVector());
+
             globalAssembler.setXp();
             globalAssembler.update();
           }
@@ -599,7 +620,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
       }
     }
   }
-  
+
   /**
    * Returns the Cup*Xp of global Assembler FemModel.
    * <p>
@@ -618,7 +639,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
     fed.negate();
     return (fed);
   }
-  
+
   /**
    * Returns the Cup*Xp of local Assembler FemModel.
    * <p>
@@ -637,7 +658,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
     fed.negate();
     return (fed);
   }
-  
+
   /**
    * Returns the Cpp*Xp of this Assembler FemModel.
    * <p>
@@ -655,7 +676,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
     fed.mul(cpp, globalAssembler.getXp());
     return (fed);
   }
-  
+
   /**
    * Returns the Cpp*Xp of localAssembler FemModel.
    * <p>
@@ -673,38 +694,38 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
     fed.mul(cpp, localAssembler.getXp());
     return (fed);
   }
-  
+
   /** {@inheritDoc} */
   @Override
   public void addObserver(Observer arg0) {
   }
-  
+
   /** {@inheritDoc} */
   @Override
   public LoadCombination getLoadCombination() {
     return loadCombination;
   }
-  
+
   /** {@inheritDoc} */
   @Override
   public ValueCombination getRestraintCombination() {
     return restraintCombination;
   }
-  
+
   /** {@inheritDoc} */
   @Override
   public void setLoadCombination(LoadCombination lc) {
     this.getAssembler().getModel().setCurrentLoadCombination(lc.getLabel());
     this.loadCombination = lc;
   }
-  
+
   /** {@inheritDoc} */
   @Override
   public void setRestraintCombination(ValueCombination lc) {
     ((GFemModel) this.getAssembler().getModel()).setCurrentRestraintCombination(lc.getLabel());
     this.restraintCombination = lc;
   }
-  
+
   /** {@inheritDoc} */
   @Override
   public boolean isCombinable(AnalysisModel am) {
@@ -720,14 +741,14 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
     }
     return false;
   }
-  
+
   /**
    * @return GlobalSolvertupe
    */
   public int getGlobalSolverType() {
     return GlobalSolverType;
   }
-  
+
   /**
    * @param GlobalSolverType
    *          GlobalSolverType
@@ -735,14 +756,14 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   public void setGlobalSolverType(int GlobalSolverType) {
     this.GlobalSolverType = GlobalSolverType;
   }
-  
+
   /**
    * @return LocalSolvertupe
    */
   public int getLocalSolverType() {
     return LocalSolverType;
   }
-  
+
   /**
    * @param LocalSolverType
    *          LocalSolverType
@@ -750,14 +771,14 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   public void setLocalSolverType(int LocalSolverType) {
     this.LocalSolverType = LocalSolverType;
   }
-  
+
   /**
    * @return GlobalLocalSolvertupe
    */
   public int getGlobalLocalSolverType() {
     return GlobalLocalSolverType;
   }
-  
+
   /**
    * @param solverType
    *          solverType
@@ -765,7 +786,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   public void setGlobalLocalSolverType(int GlobalLocalSolverType) {
     this.GlobalLocalSolverType = GlobalLocalSolverType;
   }
-  
+
   /**
    * @return GlobalLocalIterations
    */
@@ -775,7 +796,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
     }
     return GlobalLocalIterations;
   }
-  
+
   /**
    * @param globalLocalIterations
    *          globalLocalIterations
@@ -783,8 +804,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   public void setGlobalLocalIterations(int globalLocalIterations) {
     this.GlobalLocalIterations = globalLocalIterations;
   }
-  
-  
+
   /**
    * @return numMaxSteps
    */
@@ -794,7 +814,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
     }
     return numMaxSteps;
   }
-  
+
   /**
    * @param numMaxSteps
    *          numMaxSteps
@@ -802,38 +822,30 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   public void setNumMaxSteps(int numMaxSteps) {
     this.numMaxSteps = numMaxSteps;
   }
-  
+
   /**
    * @return step
    */
   public int getStepNumber() {
     return (int) this.stepNumber;
   }
-  
+
   /**
-   * @param step int
+   * @param step
+   *          int
    */
   public void setStepNumber(int step) {
     this.stepNumber = step;
   }
-  
-  
+
   public String getEnrichmentType() {
     return enrichmentType;
   }
-  
+
   public void setEnrichmentType(String enrichmentType) {
     this.enrichmentType = enrichmentType;
   }
-  
-  public IPoint3d getCrackTipPoint() {
-    return crackTipPoint;
-  }
-  
-  public void setCrackTipPoint(IPoint3d crackTipPoint) {
-    this.crackTipPoint = crackTipPoint;
-  }
-  
+
   /**
    * @return the sel
    */
@@ -847,7 +859,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   public ArrayList<String> getLocalPath() {
     return localPath;
   }
-  
+
   /**
    * @param localPath
    *          path of global file.
@@ -855,14 +867,14 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   public void setLocalPath(ArrayList<String> localPath) {
     this.localPath = localPath;
   }
-  
+
   /**
    * @return globalEnrichedNodes.
    */
   public ArrayList<String> getGlobalEnrichedNodes() {
     return globalEnrichedNodes;
   }
-  
+
   /**
    * @param globalEnrichedNodes
    *          globalEnrichedNodes.
@@ -870,7 +882,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   public void setGlobalEnrichedNodes(ArrayList<String> globalEnrichedNodes) {
     this.globalEnrichedNodes = globalEnrichedNodes;
   }
-  
+
   /**
    * @param localEnricherList
    *          localEnricherList.
@@ -878,97 +890,94 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   public void setLocalEnricher(ArrayList<String> localEnricherList) {
     this.localEnricherList = localEnricherList;
   }
-  
+
   public ArrayList<String> getLocalEnricher() {
     return localEnricherList;
   }
-  
+
   public ArrayList<Assembler> getLocalAssemblerList() {
     return localAssemblerList;
   }
-  
+
   public void setLocalAssemblerList(ArrayList<Assembler> localAssemblerList) {
     this.localAssemblerList = localAssemblerList;
   }
-  
+
   public String getGlobalPath() {
     return globalPath;
   }
-  
+
   public void setGlobalPath(String globalPath) {
     this.globalPath = globalPath;
   }
-  
+
   public ArrayList<LoadCombination> getLoadCombinationList() {
     return loadCombinationList;
   }
-  
+
   public void setLoadCombinationList(ArrayList<LoadCombination> loadCombinationList) {
     this.loadCombinationList = loadCombinationList;
   }
-  
+
   public void addLoadCombinationList(LoadCombination loadCombination) {
     this.loadCombinationList.add(loadCombination);
   }
-  
+
   public ArrayList<ValueCombination> getRestraintCombinationList() {
     return restraintCombinationList;
   }
-  
+
   public void setRestraintCombinationList(ArrayList<ValueCombination> restraintCombinationList) {
     this.restraintCombinationList = restraintCombinationList;
   }
-  
+
   public void addRestraintCombinationList(ValueCombination restraintCombination) {
     this.restraintCombinationList.add(restraintCombination);
   }
-  
+
   public ArrayList<ArrayList<String>> getFatherInfo(Assembler localAssembler, ArrayList<ArrayList<String>> fatherInfo) {
-  
+
     ArrayList<String> elementsLocked = new ArrayList<String>();
-  
+
     for (int i = 0; i < fatherInfo.size(); i++) {
       elementsLocked.add(fatherInfo.get(i).get(0));
     }
-  
+
     // ArrayList<ArrayList<String>> fatherInfo = new
-  // ArrayList<ArrayList<String>>();
-  
-  for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
-  
-    // setting the local model name in a certain local element
-    String localName = localAssembler.getModel().getLabel();
-    ((GFemElement) localAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_NAME", localName);
-  
-    // getting the global element for a certain local element
-    String fatherElementLabel = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(i))
-        .getElementValues("GLOBAL_ELEMENT")).getLabel();
-  
-    boolean createLine = true;
-    if (fatherInfo.size() != 0) {
-      createLine = true;
-      for (int j = 0; j < fatherInfo.size(); j++) { // !
-  
-        if (fatherInfo.get(j).get(0) == fatherElementLabel) {
-  
-          // verifica se � um dos elementos locked
-          boolean locked = false;
-          for (int k = 0; k < elementsLocked.size(); k++) {
-            if (fatherElementLabel == elementsLocked.get(k)) {
-              locked = true;
+    // ArrayList<ArrayList<String>>();
+
+    for (int i = 0; i < localAssembler.getModel().getNumberOfElements(); i++) {
+      // setting the local model name in a certain local element
+      String localName = localAssembler.getModel().getLabel();
+      ((GFemElement) localAssembler.getModel().getElementsList().get(i)).setElementValues("LOCAL_NAME", localName);
+
+      // getting the global element for a certain local element
+      String fatherElementLabel = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(i))
+          .getElementValues("GLOBAL_ELEMENT")).getLabel();
+
+      boolean createLine = true;
+      if (fatherInfo.size() != 0) {
+        createLine = true;
+        for (int j = 0; j < fatherInfo.size(); j++) { // !
+
+          if (fatherInfo.get(j).get(0) == fatherElementLabel) {
+
+            // verifying one of the locked elements
+            boolean locked = false;
+            for (int k = 0; k < elementsLocked.size(); k++) {
+              if (fatherElementLabel == elementsLocked.get(k)) {
+                locked = true;
+              }
             }
-          }
-  
-          // se n�o for um dos elementos locked
+
+            // if it isn't one of the locked elements
             if (locked == false) {
               fatherInfo.get(j).add(localAssembler.getModel().getElementsList().get(i).getLabel());
             }
-  
             createLine = false;
-  
           }
         }
-  
+
         if (createLine) {
           ArrayList<String> newLine = new ArrayList<String>();
           newLine.add(fatherElementLabel);
@@ -983,190 +992,201 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
         fatherInfo.add(newLine);
       }
     }
-  
     return fatherInfo;
   }
-  
+
   @SuppressWarnings("unchecked")
   public ArrayList<ArrayList<String>> getFatherInfo() {
-  
+
     ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
     ArrayList<ArrayList<Element>> fatherInfoElm = new ArrayList<ArrayList<Element>>();
-  
+
     for (int i = 0; i < this.localAssemblerList.size(); i++) {
-  
       Assembler localAssembler = this.localAssemblerList.get(i);
-  
+
       ArrayList<String> elementsLocked = new ArrayList<String>();
       ArrayList<Integer> elementsLockedDiv = new ArrayList<Integer>();
       int contElm = 0;
-  
+
       // after each local model the elements locked are actualized
-    for (int j = 0; j < fatherInfo.size(); j++) {
-      elementsLocked.add(fatherInfo.get(j).get(0));
-    }
-  
-    for (int j = elementsLockedDiv.size(); j < fatherInfo.size(); j++) {
-      elementsLockedDiv.add(fatherInfo.get(j).size() - 1);
-    }
-  
-    for (int j = 0; j < localAssembler.getModel().getNumberOfElements(); j++) {
-  
-      // setting the local model name from the current element
-      String localName = localAssembler.getModel().getLabel();
-      ((GFemElement) localAssembler.getModel().getElementsList().get(j)).setElementValues("LOCAL_NAME", localName);
-  
-      // getting the global element from the current element
-      Element fatherElement = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j))
-          .getElementValues("GLOBAL_ELEMENT"));
-      String fatherElementLabel = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j))
-          .getElementValues("GLOBAL_ELEMENT")).getLabel();
-  
-      boolean createLine = true;
-      if (fatherInfo.size() != 0) {
-        createLine = true;
-        for (int k = 0; k < fatherInfo.size(); k++) { // !
-  
-          if (fatherInfo.get(k).get(0) == fatherElementLabel) {
-  
-            // verifica se � um dos elementos locked
-            boolean locked = false;
-            for (int m = 0; m < elementsLocked.size(); m++) {
-              if (fatherElementLabel == elementsLocked.get(m)) {
-                locked = true;
-                int numDiv = elementsLockedDiv.get(m);
-                while (contElm < numDiv) {
-                  Element mainElementTwin = fatherInfoElm.get(k).get(contElm + 1);
+      for (int j = 0; j < fatherInfo.size(); j++) {
+        elementsLocked.add(fatherInfo.get(j).get(0));
+      }
+
+      for (int j = elementsLockedDiv.size(); j < fatherInfo.size(); j++) {
+        elementsLockedDiv.add(fatherInfo.get(j).size() - 1);
+      }
+
+      for (int j = 0; j < localAssembler.getModel().getNumberOfElements(); j++) {
+
+        // setting the local model name from the current element
+        String localName = localAssembler.getModel().getLabel();
+        ((GFemElement) localAssembler.getModel().getElementsList().get(j)).setElementValues("LOCAL_NAME", localName);
+
+        // getting the global element from the current element
+        Element fatherElement = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j))
+            .getElementValues("GLOBAL_ELEMENT"));
+        String fatherElementLabel = ((GFemElement) ((GFemElement) localAssembler.getModel().getElementsList().get(j))
+            .getElementValues("GLOBAL_ELEMENT")).getLabel();
+
+        boolean createLine = true;
+        if (fatherInfo.size() != 0) {
+          createLine = true;
+          for (int k = 0; k < fatherInfo.size(); k++) { // !
+
+            if (fatherInfo.get(k).get(0) == fatherElementLabel) {
+
+              // verifying one of the locked elements
+              boolean locked = false;
+              for (int m = 0; m < elementsLocked.size(); m++) {
+                if (fatherElementLabel == elementsLocked.get(m)) {
+                  locked = true;
+                  int numDiv = elementsLockedDiv.get(m);
+                  while (contElm < numDiv) {
+                    Element mainElementTwin = fatherInfoElm.get(k).get(contElm + 1);
+                    ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS"))
+                        .add(localAssembler.getModel().getElementsList().get(j));
+                    contElm++;
+                  }
+                  if (contElm == numDiv) {
+                    contElm = 0;
+                  }
+                }
+              }
+
+              // if it isn't one of the locked elements
+              if (locked == false) {
+                fatherInfo.get(k).add(localAssembler.getModel().getElementsList().get(j).getLabel());
+                fatherInfoElm.get(k).add(localAssembler.getModel().getElementsList().get(j));
+
+                // Element mainElementTwin = fatherInfoElm.get(k).get(contElm);
+                Element mainElementTwin = localAssembler.getModel().getElementsList().get(j);
+                if (((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS")) != null) {
                   ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS"))
                       .add(localAssembler.getModel().getElementsList().get(j));
-                  contElm++;
+                } else {
+                  ArrayList<Element> createMainTwin = new ArrayList<Element>();
+                  createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
+                  localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
                 }
-                if (contElm == numDiv) {
-                  contElm = 0;
-                }
+
               }
+              createLine = false;
             }
-  
-            // se n�o for um dos elementos locked
-            if (locked == false) {
-              fatherInfo.get(k).add(localAssembler.getModel().getElementsList().get(j).getLabel());
-              fatherInfoElm.get(k).add(localAssembler.getModel().getElementsList().get(j));
-  
-              // Element mainElementTwin = fatherInfoElm.get(k).get(contElm);
-              Element mainElementTwin = localAssembler.getModel().getElementsList().get(j);
-              if (((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS")) != null) {
-                ((ArrayList<Element>) mainElementTwin.getElementValues("LOCAL_TWINS"))
-                    .add(localAssembler.getModel().getElementsList().get(j));
-              } else {
-                ArrayList<Element> createMainTwin = new ArrayList<Element>();
-                createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-                localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
-              }
-  
-            }
-  
-            createLine = false;
-  
+          }
+
+          if (createLine) {
+            ArrayList<String> newLine = new ArrayList<String>();
+            ArrayList<Element> newLineElm = new ArrayList<Element>();
+
+            newLine.add(fatherElementLabel);
+            newLineElm.add(fatherElement);
+
+            newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
+            newLineElm.add(localAssembler.getModel().getElementsList().get(j));
+
+            ArrayList<Element> createMainTwin = new ArrayList<Element>();
+            createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
+            localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
+
+            fatherInfo.add(newLine);
+            fatherInfoElm.add(newLineElm);
           }
         }
-  
-        if (createLine) {
+        if (fatherInfo.size() == 0) {
           ArrayList<String> newLine = new ArrayList<String>();
           ArrayList<Element> newLineElm = new ArrayList<Element>();
-  
+
           newLine.add(fatherElementLabel);
           newLineElm.add(fatherElement);
-  
+
           newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
           newLineElm.add(localAssembler.getModel().getElementsList().get(j));
-  
+
           ArrayList<Element> createMainTwin = new ArrayList<Element>();
           createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
           localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
-  
+
           fatherInfo.add(newLine);
           fatherInfoElm.add(newLineElm);
-        }
-      }
-      if (fatherInfo.size() == 0) {
-        ArrayList<String> newLine = new ArrayList<String>();
-        ArrayList<Element> newLineElm = new ArrayList<Element>();
-  
-        newLine.add(fatherElementLabel);
-        newLineElm.add(fatherElement);
-  
-        newLine.add(localAssembler.getModel().getElementsList().get(j).getLabel());
-        newLineElm.add(localAssembler.getModel().getElementsList().get(j));
-  
-        ArrayList<Element> createMainTwin = new ArrayList<Element>();
-        createMainTwin.add(localAssembler.getModel().getElementsList().get(j));
-        localAssembler.getModel().getElementsList().get(j).setElementValues("LOCAL_TWINS", createMainTwin);
-  
-          fatherInfo.add(newLine);
-          fatherInfoElm.add(newLineElm);
-  
         }
       }
     }
-  
     return fatherInfo;
   }
-  
+
   /**
    * Creating GL.
    */
   public void createGLDofs() {
     // creating a GlobalLocalEnrichment object and setting on GlobalModel
-  EnrichmentType enrichGL = null;
-  if (this.enrichmentType == null) {
-    // default one
-    enrichGL = new GlobalLocalEnrichment();
-    enrichGL.setLabel("GlobalLocalEnrichment");
-  } else if (this.enrichmentType.equals("SGFEMgl")) {
-    enrichGL = new StableGlobalLocalEnrichment();
-    enrichGL.setLabel("StableGlobalLocalEnrichment");
-    ((StableGlobalLocalEnrichment) enrichGL).setModel((GFemModel) this.localAssembler.getModel());
-  } else if (this.enrichmentType.equals("GFEMgl")) {
-    enrichGL = new GlobalLocalEnrichment();
-    enrichGL.setLabel("GlobalLocalEnrichment");
-  }
-  
-  ((GFemModel) this.globalAssembler.getModel()).add(enrichGL);
-  
-  GFemElement e = (GFemElement) globalAssembler.getModel().getElementsList().get(0);
-  IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
-  int problemDimension = cN.getNumCol();
-  
-  // GL Step number
-  String glStep = "-" + String.format("%02d", (int) this.stepNumber);
-  
-  for (int k = 0; k < this.globalAssembler.getModel().getNumberOfNodes(); k++) {
-    for (int m = 0; m < this.globalEnrichedNodes.size(); m++) {
-      if (this.globalAssembler.getModel().getNodesList().get(k).getLabel().equals(this.globalEnrichedNodes.get(m))) {
-        // add gl enrichment
-        ArrayList<EnrichmentType> enrichmentArray = ((ArrayList<EnrichmentType>) this.globalAssembler.getModel()
-            .getNode(this.globalEnrichedNodes.get(m)).getArrayNodeValues("ENRICHMENT_TYPE"));
-        enrichmentArray.add(enrichGL);
-  
-        Node currentNode = this.getAssembler().getModel().getNode(this.globalEnrichedNodes.get(m));
-  
-        if (problemDimension == 2) {
-          if (this.globalAssembler.getModel().getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1" + glStep);
-            ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
-            ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-            ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-  
-            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2" + glStep);
-            ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
-            ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-            ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-  
-            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl3" + glStep);
-            ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
-            ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-            ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-          } else {
+    EnrichmentType enrichGL = null;
+    if (this.enrichmentType == null) {
+      // default one
+      enrichGL = new GlobalLocalEnrichment();
+      enrichGL.setLabel("GlobalLocalEnrichment");
+    } else if (this.enrichmentType.equals("SGFEMgl")) {
+      enrichGL = new StableGlobalLocalEnrichment();
+      enrichGL.setLabel("StableGlobalLocalEnrichment");
+      ((StableGlobalLocalEnrichment) enrichGL).setModel((GFemModel) this.localAssembler.getModel());
+    } else if (this.enrichmentType.equals("GFEMgl")) {
+      enrichGL = new GlobalLocalEnrichment();
+      enrichGL.setLabel("GlobalLocalEnrichment");
+    }
+
+    ((GFemModel) this.globalAssembler.getModel()).add(enrichGL);
+
+    GFemElement e = (GFemElement) globalAssembler.getModel().getElementsList().get(0);
+    IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
+    int problemDimension = cN.getNumCol();
+
+    // GL Step number
+    String glStep = "-" + String.format("%02d", (int) this.stepNumber);
+
+    for (int k = 0; k < this.globalAssembler.getModel().getNumberOfNodes(); k++) {
+      for (int m = 0; m < this.globalEnrichedNodes.size(); m++) {
+        if (this.globalAssembler.getModel().getNodesList().get(k).getLabel().equals(this.globalEnrichedNodes.get(m))) {
+          // add gl enrichment
+          ArrayList<EnrichmentType> enrichmentArray = ((ArrayList<EnrichmentType>) this.globalAssembler.getModel()
+              .getNode(this.globalEnrichedNodes.get(m)).getArrayNodeValues("ENRICHMENT_TYPE"));
+          enrichmentArray.add(enrichGL);
+
+          Node currentNode = this.getAssembler().getModel().getNode(this.globalEnrichedNodes.get(m));
+
+          if (problemDimension == 2) {
+            if (this.globalAssembler.getModel().getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1" + glStep);
+              ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
+              ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+              ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2" + glStep);
+              ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
+              ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+              ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl3" + glStep);
+              ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
+              ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+              ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+            } else {
+              // add new dofs
+              // int numberOfFEMDofs =
+              // fatherElement.getIncidence().get(k).getNumberOfDegreesOfFreedom()
+              // -
+              // fatherElement.getIncidence().get(k).getNumberOfEnrichedDOF();
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1" + glStep);
+              ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
+              ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+              ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+
+              ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2" + glStep);
+              ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
+              ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+              ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+            }
+
+          } else if (problemDimension == 3) {
             // add new dofs
             // int numberOfFEMDofs =
             // fatherElement.getIncidence().get(k).getNumberOfDegreesOfFreedom()
@@ -1176,66 +1196,378 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
             ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
             ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
             ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-  
+
             ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2" + glStep);
             ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
             ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
             ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+
+            ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl3" + glStep);
+            ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
+            ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+            ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
           }
-  
-        } else if (problemDimension == 3) {
-          // add new dofs
-          // int numberOfFEMDofs =
-          // fatherElement.getIncidence().get(k).getNumberOfDegreesOfFreedom()
-          // -
-          // fatherElement.getIncidence().get(k).getNumberOfEnrichedDOF();
-          ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1" + glStep);
-          ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
-          ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-          ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-  
-          ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2" + glStep);
-          ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
-          ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-          ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-  
-          ((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl3" + glStep);
-          ((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
-          ((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-          ((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
-        }
-  
-        StringPointValues localEnricher = ((StringPointValues) currentNode.getNodeValues("LOCAL_ENRICHER"));
-        localEnricher.addPointValue(this.localEnricherList.get(m));
-  
-        enrichmentArray = ((ArrayList<EnrichmentType>) this.globalAssembler.getModel()
-            .getNode(this.globalEnrichedNodes.get(m)).getArrayNodeValues("ENRICHMENT_TYPE"));
+
+          StringPointValues localEnricher = ((StringPointValues) currentNode.getNodeValues("LOCAL_ENRICHER"));
+          localEnricher.addPointValue(this.localEnricherList.get(m));
+
+          enrichmentArray = ((ArrayList<EnrichmentType>) this.globalAssembler.getModel()
+              .getNode(this.globalEnrichedNodes.get(m)).getArrayNodeValues("ENRICHMENT_TYPE"));
         }
       }
     }
   }
-  
+
   @SuppressWarnings("unchecked")
   public void eraseGFemGlobalDofs() {
-  
+
     GFemElement e = (GFemElement) globalAssembler.getModel().getElementsList().get(0);
     IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
     int problemDimension = cN.getNumCol();
-    
+
     // GL step number
-    String glStep = "-" + String.format("%02d", ((int) this.stepNumber - 1));
-    
+    this.totalNumGLcycles += 1;
+    String glStep = "-";
+    if (this.stepNumber == 1) {
+      glStep += String.format("%02d", ((int) this.stepNumber));
+    } else {
+      if (this.totalNumGLcycles == (this.getGlobalLocalIterations() * (this.stepNumber - 1))) {
+        glStep += String.format("%02d", ((int) this.stepNumber - 1));
+      } else {
+        glStep += String.format("%02d", ((int) this.stepNumber));
+      }
+    }
+
     for (int i = 0; i < this.globalAssembler.getModel().getNumberOfNodes(); i++) {
       for (int j = 0; j < this.globalEnrichedNodes.size(); j++) {
         if (this.globalAssembler.getModel().getNodesList().get(i).getLabel().equals(this.globalEnrichedNodes.get(j))) {
           Node currentNode = this.getAssembler().getModel().getNode(this.globalEnrichedNodes.get(j));
-    
-          ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE"); // storing
-                                                                                                         // the
-                                                                                                         // enrichment
-                                                                                                         // matrix
+
+          ArrayList<EnrichmentType> enrichmentArray = currentNode.getArrayNodeValues("ENRICHMENT_TYPE"); // storing the enrichment matrix
           int numberOfEnrichTypes = enrichmentArray.size();
-    
+
+          GFemElement auxElemGlobal = null;
+          boolean stop = false;
+          for (int k = 0; k < this.globalAssembler.getModel().getElementsList().size(); k++) {
+            for (int l = 0; l < this.globalAssembler.getModel().getElementsList().get(k).getIncidence().size(); l++) {
+              if (this.globalAssembler.getModel().getElementsList().get(k).getIncidence().get(l).getNode().equals(currentNode)) {
+                auxElemGlobal = (GFemElement) this.globalAssembler.getModel().getElementsList().get(k);
+                stop = true;
+                break;
+              }
+            }
+            if (stop) {
+              break;
+            }
+          }
+
+          ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS")).listIterator();
+          stop = false;
+          GFemElement auxElement = null;
+          do {
+            auxElement = le.next();
+            for (int k = 0; k < auxElement.getIncidence().size(); k++) {
+              double x = currentNode.getCoords()[0];
+              double y = currentNode.getCoords()[1];
+              double z = currentNode.getCoords()[2];
+              if (auxElement.getIncidence().get(k).getNode().getCoords()[0] == x
+                  && auxElement.getIncidence().get(k).getNode().getCoords()[1] == y
+                  && auxElement.getIncidence().get(k).getNode().getCoords()[2] == z) {
+                stop = true;
+                break;
+              }
+            }
+          } while (le.hasNext() && !stop);
+
+          IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElement);
+          int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
+          DoublePointValues stateVariable = new DoublePointValues();
+
+          if (numberOfEnrichTypes == 1) {
+            // this node has only globalLocal enrichment function
+            if (problemDimension == 2) {
+              if (this.globalAssembler.getModel().getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+                StringPointValues newDofLabel = new StringPointValues();
+                String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+                String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+                String dof3 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(2);
+                newDofLabel.addPointValue(dof1);
+                newDofLabel.addPointValue(dof2);
+                newDofLabel.addPointValue(dof3);
+                currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+                
+                ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+                currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+
+                double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+                // nodal enriched displacement
+                double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 3);
+                double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
+                stateVariable.addDoublePointValue(0, finalNodalDisp);
+
+                // 2nd dof
+                stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+                glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
+                finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
+                stateVariable.addDoublePointValue(1, finalNodalDisp);
+
+                // 3rd dof
+                stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(2);
+                glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
+                finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(2);
+                stateVariable.addDoublePointValue(2, finalNodalDisp);
+
+                currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+
+                //add restraints
+                BooleanPointValues newRestraints = new BooleanPointValues();
+                for (int k = 0; k < numberOfNodalDofLabels - 3; k++) {
+                  newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+                }
+                currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+                
+              } else {
+                StringPointValues newDofLabel = new StringPointValues();
+                String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+                String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+                newDofLabel.addPointValue(dof1);
+                newDofLabel.addPointValue(dof2);
+                currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+
+                //add restraints
+                BooleanPointValues newRestraints = new BooleanPointValues();
+                for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
+                  newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+                }
+                currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+                
+                ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+                currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+
+                double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+                // nodal enriched displacement
+                double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
+                double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
+                stateVariable.addDoublePointValue(0, finalNodalDisp);
+
+                // 2nd dof
+                stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+                glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
+                finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
+                stateVariable.addDoublePointValue(1, finalNodalDisp);
+
+                currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+                // ((DoublePointValues)
+                // currentNode.getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(finalNodalDisp1);
+                // currentNode.setNodeValues(Node.STATE_VARIABLE,
+                // finalNodalDisp);
+                // currentNode.addNodeValues("STATE_VARIABLE", stateVariable);
+              }
+            }
+            if (problemDimension == 3) {
+              StringPointValues newDofLabel = new StringPointValues();
+              String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+              String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+              String dof3 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(2);
+              newDofLabel.addPointValue(dof1);
+              newDofLabel.addPointValue(dof2);
+              newDofLabel.addPointValue(dof3);
+              currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+
+              double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+              // nodal enriched displacement
+              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 3);
+              double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
+              stateVariable.addDoublePointValue(0, finalNodalDisp);
+
+              // 2nd dof
+              stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
+              finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
+              stateVariable.addDoublePointValue(1, finalNodalDisp);
+
+              // 3rd dof
+              stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(2);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
+              finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(2);
+              stateVariable.addDoublePointValue(2, finalNodalDisp);
+              
+              currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+              
+              //add restraints
+              BooleanPointValues newRestraints = new BooleanPointValues();
+              for (int k = 0; k < numberOfNodalDofLabels - 3; k++) {
+                newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+              }
+              currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+              
+              ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+              currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+            }
+          } else {
+            StringPointValues newDofLabel = new StringPointValues();
+            // there are other enrichment types along with globalLocal
+            // enrichment for this node
+            if (problemDimension == 2) {
+              if (this.globalAssembler.getModel().getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+                String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+                String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+                String dof3 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(2);
+                newDofLabel.addPointValue(dof1);
+                newDofLabel.addPointValue(dof2);
+                newDofLabel.addPointValue(dof3);
+                for (int k = 3; k < numberOfNodalDofLabels; k++) {
+                  if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" + glStep)
+                      && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" + glStep)
+                      && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl3" + glStep)) {
+                    newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
+                  }
+                }
+
+                double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+                // nodal enriched displacement
+                double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 3);
+                double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
+                stateVariable.addDoublePointValue(0, finalNodalDisp);
+
+                // 2nd dof
+                stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+                glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
+                finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
+                stateVariable.addDoublePointValue(1, finalNodalDisp);
+
+                // 3rd dof
+                stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(2);
+                glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
+                finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(2);
+                stateVariable.addDoublePointValue(2, finalNodalDisp);
+
+                for (int k = 3; k < numberOfNodalDofLabels - 3; k++) {
+                  stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+                }
+                
+                currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+
+                //add restraints
+                BooleanPointValues newRestraints = new BooleanPointValues();
+                for (int k = 0; k < numberOfNodalDofLabels - 3; k++) {
+                  newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+                }
+                currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+
+              } else {
+                String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+                String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+                newDofLabel.addPointValue(dof1);
+                newDofLabel.addPointValue(dof2);
+                for (int k = 2; k < numberOfNodalDofLabels; k++) {
+                  if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" + glStep)
+                      && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" + glStep)) {
+                    newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
+                  }
+                }
+              }
+              currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+              
+              double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+              // nodal enriched displacement
+              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
+              double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
+              stateVariable.addDoublePointValue(0, finalNodalDisp);
+
+              // 2nd dof
+              stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
+              finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
+              stateVariable.addDoublePointValue(1, finalNodalDisp);
+
+              for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
+                stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+              }
+              
+              currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+              
+              //add restraints
+              BooleanPointValues newRestraints = new BooleanPointValues();
+              for (int k = 0; k < numberOfNodalDofLabels - 2; k++) {
+                newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+              }
+              currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+              
+            }
+            if (problemDimension == 3) {
+              String dof1 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(0);
+              String dof2 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(1);
+              String dof3 = currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(3);
+              newDofLabel.addPointValue(dof1);
+              newDofLabel.addPointValue(dof2);
+              newDofLabel.addPointValue(dof3);
+              for (int k = 3; k < numberOfNodalDofLabels; k++) {
+                if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" + glStep)
+                    && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" + glStep)
+                    && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl3" + glStep)) {
+                  newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
+                }
+              }
+              currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
+
+              double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+              // nodal enriched displacement
+              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 3);
+              double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
+              stateVariable.addDoublePointValue(0, finalNodalDisp);
+
+              // 2nd dof
+              stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 2);
+              finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
+              stateVariable.addDoublePointValue(1, finalNodalDisp);
+
+              // 3rd dof
+              stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(2);
+              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(numberOfNodalDofLabels - 1);
+              finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(2);
+              stateVariable.addDoublePointValue(2, finalNodalDisp);
+
+              for (int k = 3; k < numberOfNodalDofLabels - 3; k++) {
+                stateVariable.addDoublePointValue(k, currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+              }
+              
+              currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+
+              //add restraints
+              BooleanPointValues newRestraints = new BooleanPointValues();
+              for (int k = 0; k < numberOfNodalDofLabels - 3; k++) {
+                newRestraints.addPointValue(currentNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k));
+              }
+              currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
+            }
+            
+            ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
+            for (int k = 0; k < numberOfEnrichTypes; k++) {
+              if (!enrichmentArray.get(k).getLabel().equals("GlobalLocalEnrichment")
+                  && !enrichmentArray.get(k).getLabel().equals("StableGlobalLocalEnrichment")) {
+                newEnrichmentArray.add(enrichmentArray.get(k));
+              }
+            }
+            currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
+          }
+        }
+      }
+    }
+  }
+
+  @SuppressWarnings("unchecked")
+  public void updateGLNodalDisplacement() {
+    GFemElement e = (GFemElement) globalAssembler.getModel().getElementsList().get(0);
+    IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
+    int problemDimension = cN.getNumCol();
+
+    for (int i = 0; i < this.globalAssembler.getModel().getNumberOfNodes(); i++) {
+      for (int j = 0; j < this.globalEnrichedNodes.size(); j++) {
+        if (this.globalAssembler.getModel().getNodesList().get(i).getLabel().equals(this.globalEnrichedNodes.get(j))) {
+          Node currentNode = this.getAssembler().getModel().getNode(this.globalEnrichedNodes.get(j));
+
           GFemElement auxElemGlobal = null;
           boolean stop = false;
           for (int k = 0; k < this.globalAssembler.getModel().getElementsList().size(); k++) {
@@ -1251,7 +1583,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
               break;
             }
           }
-    
+
           ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS"))
               .listIterator();
           stop = false;
@@ -1270,214 +1602,73 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
               }
             }
           } while (le.hasNext() && !stop);
-    
+
           IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElement);
+
           int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
           DoublePointValues stateVariable = new DoublePointValues();
-    
-          if (numberOfEnrichTypes == 1) {
-            // this node has only globalLocal enrichment function
-            if (problemDimension == 2) {
-              if (this.globalAssembler.getModel().getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-                StringPointValues newDofLabel = new StringPointValues();
-                newDofLabel.addPointValue("W");
-                newDofLabel.addPointValue("Rx");
-                newDofLabel.addPointValue("Ry");
-                currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-                BooleanPointValues newRestraints = new BooleanPointValues();
-                newRestraints.addPointValue(false);
-                newRestraints.addPointValue(false);
-                newRestraints.addPointValue(false);
-                currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-                ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-                currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-              } else {
-                StringPointValues newDofLabel = new StringPointValues();
-                newDofLabel.addPointValue("dx");
-                newDofLabel.addPointValue("dy");
-                currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-                BooleanPointValues newRestraints = new BooleanPointValues();
-                newRestraints.addPointValue(false);
-                newRestraints.addPointValue(false);
-                currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-                ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-                currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-    
+          if (problemDimension == 2) {
+            if (this.globalAssembler.getModel().getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+              if (currentNode.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+                // 1st dof
+                // nodal displacement
+                double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+                // nodal enriched displacement
+                double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
+                    .getDoublePointValue(numberOfNodalDofLabels - 3);
+                double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
+                stateVariable.addDoublePointValue(0, finalNodalDisp);
+
+                // 2nd dof
+                stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+                glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
+                    .getDoublePointValue(numberOfNodalDofLabels - 2);
+                finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
+                stateVariable.addDoublePointValue(1, finalNodalDisp);
+
+                // 3rd dof
+                stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(2);
+                // nodal enriched displacement
+                glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
+                    .getDoublePointValue(numberOfNodalDofLabels - 1);
+                finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(2);
+                stateVariable.addDoublePointValue(2, finalNodalDisp);
+
+                currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
+
+                for (int k = 3; k < numberOfNodalDofLabels - 3; k++) {
+                  currentNode.setNodeValues(Node.STATE_VARIABLE,
+                      currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
+                }
+              }
+            } else {
+              if (currentNode.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+                // 1st dof
+                // nodal displacement
                 double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
                 // nodal enriched displacement
                 double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
                     .getDoublePointValue(numberOfNodalDofLabels - 2);
                 double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
                 stateVariable.addDoublePointValue(0, finalNodalDisp);
-    
+
                 // 2nd dof
                 stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
                 glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
                     .getDoublePointValue(numberOfNodalDofLabels - 1);
                 finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
                 stateVariable.addDoublePointValue(1, finalNodalDisp);
-    
+
                 currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-                // ((DoublePointValues)
-                // currentNode.getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(finalNodalDisp1);
-                // currentNode.setNodeValues(Node.STATE_VARIABLE,
-                // finalNodalDisp);
-                // currentNode.addNodeValues("STATE_VARIABLE", stateVariable);
-    
+
                 for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
                   currentNode.setNodeValues(Node.STATE_VARIABLE,
                       currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
                 }
               }
             }
-            if (problemDimension == 3) {
-              StringPointValues newDofLabel = new StringPointValues();
-              newDofLabel.addPointValue("dx");
-              newDofLabel.addPointValue("dy");
-              newDofLabel.addPointValue("dz");
-              currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-              BooleanPointValues newRestraints = new BooleanPointValues();
-              newRestraints.addPointValue(false);
-              newRestraints.addPointValue(false);
-              newRestraints.addPointValue(false);
-              currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-              ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-              currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
-            }
-          } else {
-            StringPointValues newDofLabel = new StringPointValues();
-            // there are other enrichment types along with globalLocal
-            // enrichment for this node
-            if (problemDimension == 2) {
-              if (this.globalAssembler.getModel().getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-                newDofLabel.addPointValue("W");
-                newDofLabel.addPointValue("Rx");
-                newDofLabel.addPointValue("Ry");
-                for (int k = 3; k < numberOfNodalDofLabels; k++) {
-                  if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" + glStep)
-                      && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" + glStep)
-                      && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl3" + glStep)) {
-                    newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
-                  }
-                }
-    
-                // currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-                // BooleanPointValues newRestraints = new BooleanPointValues();
-                // for (int k = 0; k < newDofLabel.getSize(); k++) {
-                // newRestraints.addPointValue(false);
-                // }
-                //// newRestraints.addPointValue(false);
-                //// newRestraints.addPointValue(false);
-                // currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-                // ArrayList<EnrichmentType> newEnrichmentArray = new
-                // ArrayList<EnrichmentType>();
-                // for (int k = 0; k < numberOfEnrichTypes; k++) {
-                // if
-                // (!enrichmentArray.get(k).getLabel().equals("GlobalLocalEnrichment")
-                // &&
-                // !enrichmentArray.get(k).getLabel().equals("StableGlobalLocalEnrichment"))
-                // {
-                // newEnrichmentArray.add(enrichmentArray.get(k));
-                // }
-                // }
-                // currentNode.setNodeValues(Node.ENRICHMENT_TYPE,
-                // newEnrichmentArray);
-              } else {
-                newDofLabel.addPointValue("dx");
-                newDofLabel.addPointValue("dy");
-                for (int k = 2; k < numberOfNodalDofLabels; k++) {
-                  if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" + glStep)
-                      && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" + glStep)) {
-                    newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
-                  }
-                }
-                currentNode.setNodeValues(Node.DOF_LABELS, newDofLabel);
-    
-              }
-            }
-            if (problemDimension == 3) {
-              newDofLabel.addPointValue("dx");
-              newDofLabel.addPointValue("dy");
-              newDofLabel.addPointValue("dz");
-              for (int k = 3; k < numberOfNodalDofLabels; k++) {
-                if (!currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl1" + glStep)
-                    && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl2" + glStep)
-                    && !currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k).equals("gl3" + glStep)) {
-                  newDofLabel.addPointValue(currentNode.getNodeValues("DOF_LABELS").getStringPointValue().get(k));
-                }
-              }
-            }
-            BooleanPointValues newRestraints = new BooleanPointValues();
-            for (int k = 0; k < newDofLabel.getSize(); k++) {
-              newRestraints.addPointValue(false);
-            }
-            currentNode.setNodeValues(Node.RESTRAINTS, newRestraints);
-            ArrayList<EnrichmentType> newEnrichmentArray = new ArrayList<EnrichmentType>();
-            for (int k = 0; k < numberOfEnrichTypes; k++) {
-              if (!enrichmentArray.get(k).getLabel().equals("GlobalLocalEnrichment")
-                  && !enrichmentArray.get(k).getLabel().equals("StableGlobalLocalEnrichment")) {
-                newEnrichmentArray.add(enrichmentArray.get(k));
-              }
-            }
-            currentNode.setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray);
           }
-        }
-      }
-    }
-  }
-  
-  @SuppressWarnings("unchecked")
-  public void updateGLNodalDisplacement() {
-    GFemElement e = (GFemElement) globalAssembler.getModel().getElementsList().get(0);
-    IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
-    int problemDimension = cN.getNumCol();
-  
-    for (int i = 0; i < this.globalAssembler.getModel().getNumberOfNodes(); i++) {
-      for (int j = 0; j < this.globalEnrichedNodes.size(); j++) {
-        if (this.globalAssembler.getModel().getNodesList().get(i).getLabel().equals(this.globalEnrichedNodes.get(j))) {
-          Node currentNode = this.getAssembler().getModel().getNode(this.globalEnrichedNodes.get(j));
-  
-          GFemElement auxElemGlobal = null;
-          boolean stop = false;
-          for (int k = 0; k < this.globalAssembler.getModel().getElementsList().size(); k++) {
-            for (int l = 0; l < this.globalAssembler.getModel().getElementsList().get(k).getIncidence().size(); l++) {
-              if (this.globalAssembler.getModel().getElementsList().get(k).getIncidence().get(l).getNode()
-                  .equals(currentNode)) {
-                auxElemGlobal = (GFemElement) this.globalAssembler.getModel().getElementsList().get(k);
-                stop = true;
-                break;
-              }
-            }
-            if (stop) {
-              break;
-            }
-          }
-  
-          ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS"))
-            .listIterator();
-        stop = false;
-        GFemElement auxElement = null;
-        do {
-          auxElement = le.next();
-          for (int k = 0; k < auxElement.getIncidence().size(); k++) {
-            double x = currentNode.getCoords()[0];
-            double y = currentNode.getCoords()[1];
-            double z = currentNode.getCoords()[2];
-            if (auxElement.getIncidence().get(k).getNode().getCoords()[0] == x
-                && auxElement.getIncidence().get(k).getNode().getCoords()[1] == y
-                && auxElement.getIncidence().get(k).getNode().getCoords()[2] == z) {
-              stop = true;
-              break;
-            }
-          }
-        } while (le.hasNext() && !stop);
-  
-        IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElement);
-  
-        int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();
-        DoublePointValues stateVariable = new DoublePointValues();
-        if (problemDimension == 2) {
-          if (this.globalAssembler.getModel().getGlobalAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+          if (problemDimension == 3) {
             if (currentNode.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
               // 1st dof
               // nodal displacement
@@ -1487,14 +1678,14 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
                   .getDoublePointValue(numberOfNodalDofLabels - 3);
               double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
               stateVariable.addDoublePointValue(0, finalNodalDisp);
-  
+
               // 2nd dof
               stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
               glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
                   .getDoublePointValue(numberOfNodalDofLabels - 2);
               finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
               stateVariable.addDoublePointValue(1, finalNodalDisp);
-  
+
               // 3rd dof
               stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(2);
               // nodal enriched displacement
@@ -1502,69 +1693,9 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
                   .getDoublePointValue(numberOfNodalDofLabels - 1);
               finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(2);
               stateVariable.addDoublePointValue(2, finalNodalDisp);
-  
+
               currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-  
-              for (int k = 3; k < numberOfNodalDofLabels - 3; k++) {
-                currentNode.setNodeValues(Node.STATE_VARIABLE,
-                    currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-              }
-            }
-          } else {
-            if (currentNode.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
-              // 1st dof
-              // nodal displacement
-              double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-              // nodal enriched displacement
-              double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                  .getDoublePointValue(numberOfNodalDofLabels - 2);
-              double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
-              stateVariable.addDoublePointValue(0, finalNodalDisp);
-  
-              // 2nd dof
-              stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                  .getDoublePointValue(numberOfNodalDofLabels - 1);
-              finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
-              stateVariable.addDoublePointValue(1, finalNodalDisp);
-  
-              currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-  
-              for (int k = 2; k < numberOfNodalDofLabels - 2; k++) {
-                currentNode.setNodeValues(Node.STATE_VARIABLE,
-                    currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
-              }
-            }
-          }
-        }
-        if (problemDimension == 3) {
-          if (currentNode.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
-            // 1st dof
-            // nodal displacement
-            double stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-            // nodal enriched displacement
-            double glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                .getDoublePointValue(numberOfNodalDofLabels - 3);
-            double finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(0);
-            stateVariable.addDoublePointValue(0, finalNodalDisp);
-  
-            // 2nd dof
-            stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
-            glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                .getDoublePointValue(numberOfNodalDofLabels - 2);
-            finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(1);
-            stateVariable.addDoublePointValue(1, finalNodalDisp);
-  
-            // 3rd dof
-            stateVar = currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(2);
-            // nodal enriched displacement
-              glStateVariable = currentNode.getNodeValues(Node.STATE_VARIABLE)
-                  .getDoublePointValue(numberOfNodalDofLabels - 1);
-              finalNodalDisp = stateVar + glStateVariable * nodalDispFromLocalElement.getElement(2);
-              stateVariable.addDoublePointValue(2, finalNodalDisp);
-  
-              currentNode.setNodeValues(Node.STATE_VARIABLE, stateVariable);
-  
+
               for (int k = 3; k < numberOfNodalDofLabels - 3; k++) {
                 currentNode.setNodeValues(Node.STATE_VARIABLE,
                     currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k));
@@ -1575,57 +1706,41 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
       }
     }
   }
-  
+
   @SuppressWarnings({ "unchecked", "static-access" })
   public void setLocalInGlobal(ArrayList<ArrayList<String>> fatherInfo) {
     // percorre elementos do modelo global
-  for (int i = 0; i < this.globalAssembler.getModel().getNumberOfElements(); i++) {
-    GFemElement fatherElement = ((GFemElement) this.globalAssembler.getModel().getElementsList().get(i));
-    // Informing that now we are in step 3 analysis
-    fatherElement.setElementValues(fatherElement.STEP_GL, 3);
-  
-    // Informing who are the sonElement to the fatherElements
-  
-    // percorre o fatherInfo pra ver se o elemento � enriquecido
-    for (int j = 0; j < fatherInfo.size(); j++) {
-      // se o elemento deve ser enriquecido eu descubro qual s�o os filhos
-      if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
-        // removendo o primeiro elemento da lista - sobra s� os elementos
-        // filhos
-        fatherInfo.get(j).remove(0);
-  //        if (this.getNumMaxSteps() == 1) {
-          if (this.iterNumber == 1) {
+    for (int i = 0; i < this.globalAssembler.getModel().getNumberOfElements(); i++) {
+      GFemElement fatherElement = ((GFemElement) this.globalAssembler.getModel().getElementsList().get(i));
+      // Informing that now we are in step 3 analysis
+      fatherElement.setElementValues(fatherElement.STEP_GL, 3);
+
+      // Informing who are the sonElement to the fatherElements
+
+      // percorre o fatherInfo pra ver se o elemento � enriquecido
+      for (int j = 0; j < fatherInfo.size(); j++) {
+        // se o elemento deve ser enriquecido eu descubro qual s�o os filhos
+        if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
+          // removendo o primeiro elemento da lista - sobra s� os elementos
+          // filhos
+          fatherInfo.get(j).remove(0);
+          if (this.iterNumber == 1 && this.stepNumber == 1) {
             ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
-          
+
             // depois de descobrir o label dos filhos eu busco os filhos atrav�s
             // dos v�rios modelos locais
             ArrayList<String> sonListString = fatherInfo.get(j);
             ArrayList<Element> sonListElement = this.stringToElement(sonListString);
-  
+
             for (int m = 0; m < sonListElement.size(); m++) {
               ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).add(sonListElement.get(m));
             }
           }
-  //        } else {
-  //          if (this.stepNumber == 1) {
-  //            ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
-  //            
-  //            // depois de descobrir o label dos filhos eu busco os filhos atrav�s
-  //            // dos v�rios modelos locais
-  //            ArrayList<String> sonListString = fatherInfo.get(j);
-  //            ArrayList<Element> sonListElement = this.stringToElement(sonListString);
-  //  
-  //            for (int m = 0; m < sonListElement.size(); m++) {
-  //              ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).add(sonListElement.get(m));
-  //            }
-  //          }
-  //        }
-          
         }
       }
     }
   }
-  
+
   /**
    * @param removeFatherInfo
    *          info.
@@ -1633,69 +1748,51 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
   @SuppressWarnings({ "unchecked", "static-access" })
   public void removeLocalInGlobal(ArrayList<ArrayList<String>> fatherInfo) {
     // percorre elementos do modelo global
-  for (int i = 0; i < this.globalAssembler.getModel().getNumberOfElements(); i++) {
-    GFemElement fatherElement = ((GFemElement) this.globalAssembler.getModel().getElementsList().get(i));
-    // Informing that now we are in step 3 analysis
-    fatherElement.setElementValues(fatherElement.STEP_GL, 2);
-  
-    // Informing who are the sonElement to the fatherElements
-  
-    // percorre o fatherInfo pra ver se o elemento � enriquecido
-    for (int j = 0; j < fatherInfo.size(); j++) {
-      // se o elemento deve ser enriquecido eu descubro qual s�o os
-      // filhos
-      if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
-        // removendo o primeiro elemento da lista - sobra s� os
-        // elementos filhos
-        fatherInfo.get(j).remove(0);
-        ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
-        //
-        // depois de descobrir o label dos filhos eu busco os filhos
-        // atrav�s dos v�rios modelos locais
-        // ArrayList<String> sonListString = fatherInfo.get(j);
-        // ArrayList<Element> sonListElement =
-        // this.stringToElement(sonListString);
-  
-        // for (int m = 0; m < sonListElement.size(); m++) {
-        // ((ArrayList<Element>)
-        // fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
-        // }
+    for (int i = 0; i < this.globalAssembler.getModel().getNumberOfElements(); i++) {
+      GFemElement fatherElement = ((GFemElement) this.globalAssembler.getModel().getElementsList().get(i));
+      // Informing that now we are in step 3 analysis
+      fatherElement.setElementValues(fatherElement.STEP_GL, 2);
+
+      // Informing who are the sonElement to the fatherElements
+      for (int j = 0; j < fatherInfo.size(); j++) {
+        // se o elemento deve ser enriquecido eu descubro qual s�o os
+        // filhos
+        if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
+          // removendo o primeiro elemento da lista - sobra s� os
+          // elementos filhos
+          fatherInfo.get(j).remove(0);
+          ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
         }
       }
     }
   }
-  
+
   @SuppressWarnings("unchecked")
   public void setStepGLForFather(ArrayList<ArrayList<String>> fatherInfo) {
     // percorre elementos do modelo global
-  for (int i = 0; i < this.globalAssembler.getModel().getNumberOfElements(); i++) {
-    GFemElement fatherElement = ((GFemElement) this.globalAssembler.getModel().getElementsList().get(i));
-    // Informing that now we are in step 2 analysis
-    fatherElement.setElementValues(fatherElement.STEP_GL, 2);
-  
-    // Informing who are the sonElement to the fatherElements
-  
-    // percorre o fatherInfo pra ver se o elemento � enriquecido
-    for (int j = 0; j < fatherInfo.size(); j++) {
-      // se o elemento deve ser enriquecido eu descubro qual s�o os filhos
-      if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
-        // removendo o primeiro elemento da lista - sobra s� os elementos
-        // filhos
-        fatherInfo.get(j).remove(0);
-        //
-        // depois de descobrir o label dos filhos eu busco os filhos atrav�s
-        // dos v�rios modelos locais
-        ArrayList<String> sonListString = fatherInfo.get(j);
-        ArrayList<Element> sonListElement = this.stringToElement(sonListString);
-  
-        for (int m = 0; m < sonListElement.size(); m++) {
-          ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).add(sonListElement.get(m));
+    for (int i = 0; i < this.globalAssembler.getModel().getNumberOfElements(); i++) {
+      GFemElement fatherElement = ((GFemElement) this.globalAssembler.getModel().getElementsList().get(i));
+      // Informing that now we are in step 2 analysis
+      fatherElement.setElementValues(fatherElement.STEP_GL, 2);
+
+      // Informing who are the sonElement to the fatherElements
+      for (int j = 0; j < fatherInfo.size(); j++) {
+        // se o elemento deve ser enriquecido eu descubro qual s�o os filhos
+        if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
+          // removendo o primeiro elemento da lista - sobra s� os elementos
+          // filhos
+          fatherInfo.get(j).remove(0);
+          ArrayList<String> sonListString = fatherInfo.get(j);
+          ArrayList<Element> sonListElement = this.stringToElement(sonListString);
+
+          for (int m = 0; m < sonListElement.size(); m++) {
+            ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).add(sonListElement.get(m));
           }
         }
       }
     }
   }
-  
+
   public ArrayList<Element> stringToElement(ArrayList<String> sonListString) {
     ArrayList<Element> sonListElement = new ArrayList<Element>();
     for (int i = 0; i < sonListString.size(); i++) {
@@ -1709,7 +1806,7 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
     }
     return sonListElement;
   }
-  
+
   // b is global coordinate and e1 is the element where global coordinate lies
   // on that
   @SuppressWarnings("static-access")
@@ -1717,22 +1814,22 @@ public class GlobalLocalQuasiStatic extends GlobalLocal implements Observer, Ser
     GFemElement e2 = e1;
     if (((GFemElement) e1).isStep3()) {
       e2 = ((GFemElement) e1.getElementValues("GLOBAL_ELEMENT"));
-    e2.setElementValues(e2.STEP_GL, 2);
-  }
-  double[] g = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-  double[] nodalDisplacementOnDouble = e1.getStateVariables();
-  IVector displacement = null;
-  IMatrix shapeFunction = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
-  IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
-  IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
-  IMatrix shapeFunc = e1.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cN);
-  int problemDimension = cN.getNumCol();
-  //
-  if (problemDimension == 2) {
-    if (e1.getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
-      IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
-      displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
-      //
+      e2.setElementValues(e2.STEP_GL, 2);
+    }
+    double[] g = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+    double[] nodalDisplacementOnDouble = e1.getStateVariables();
+    IVector displacement = null;
+    IMatrix shapeFunction = ((EnrichedShape) e1.getShape()).getShapeFunction(g, e1);
+    IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
+    IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+    IMatrix shapeFunc = e1.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cN);
+    int problemDimension = cN.getNumCol();
+    //
+    if (problemDimension == 2) {
+      if (e1.getAnalysisModel() instanceof GFemReissnerMindlinPlate) {
+        IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+        displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+        //
       } else {
         IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
         for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {

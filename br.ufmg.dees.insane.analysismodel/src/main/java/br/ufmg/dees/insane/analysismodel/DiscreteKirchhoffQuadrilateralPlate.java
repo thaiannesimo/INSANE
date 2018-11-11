@@ -35,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a shell.
- * 
  * @author Flavio Ajeje, Roque Pitangueira
  * @since 15/03/2009
  */
@@ -222,7 +221,6 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
   @Override
   public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 
-    IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
     IMatrix cNmod = new IMatrix(8, 2);
     cNmod.setElement(0, 0, cN.getElement(0, 0));
     cNmod.setElement(0, 1, cN.getElement(0, 1));
@@ -241,21 +239,20 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
     cNmod.setElement(7, 0, (cN.getElement(3, 0) + cN.getElement(0, 0)) / 2.0);
     cNmod.setElement(7, 1, (cN.getElement(3, 1) + cN.getElement(0, 1)) / 2.0);
 
+    IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
     jacobian.mul(dl, cNmod);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 
   /**
    * Returns the jacobian matrix according to analysis model type.
-   * 
    * @param dl The matrix containing local derivates of shape functions.
    * @param cN The matrix containing the nodal coordinates in cartesian system.
    * @return The jacobian matrix according to analysis model type.
    */
   private IMatrix getJacobianMatrix(IMatrix dl, IMatrix cN) {
 
-    IMatrix jac = new IMatrix(this.getDominion(), this.getDominion());
     IMatrix cNmod = new IMatrix(8, 2);
     cNmod.setElement(0, 0, cN.getElement(0, 0));
     cNmod.setElement(0, 1, cN.getElement(0, 1));
@@ -274,12 +271,13 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
     cNmod.setElement(7, 0, (cN.getElement(3, 0) + cN.getElement(0, 0)) / 2.0);
     cNmod.setElement(7, 1, (cN.getElement(3, 1) + cN.getElement(0, 1)) / 2.0);
 
+    IMatrix jac = new IMatrix(this.getDominion(), this.getDominion());
     jac.mul(dl, cNmod);
     return jac;
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dz") || s.trim().equals("Rx") || s.trim().equals("Ry")) {
       b = true;
@@ -288,7 +286,7 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dz");
     spv.addPointValue("Rx");
@@ -297,9 +295,9 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -307,7 +305,7 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dz")) {
       return 0;
     } else if (s.trim().equals("Rx")) {
@@ -325,7 +323,7 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 3 * n;
   }
 

@@ -62,7 +62,7 @@ public class SLFEPCMMicropolarVonMises extends MicromorphicElastoPlasticConstitu
   @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = this.getInelasticGrad(am, mat, cv); // m = stress based
-    Tensor mb = this.getElasticTensor(am, mat, cv).ijklDOTkl(m); // mb = strain
+    Tensor mb = this.getElasticTensor(am, mat, cv).ijkldotkl(m); // mb = strain
                                                                  // based
                                                                  // //ijklDOTkl
                                                                  // is replaced
@@ -74,7 +74,7 @@ public class SLFEPCMMicropolarVonMises extends MicromorphicElastoPlasticConstitu
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getInelasticGrad(am, mat, cv); // n = stress based
-    Tensor nb = this.getElasticTensor(am, mat, cv).ijklDOTkl(n); // nb = strain
+    Tensor nb = this.getElasticTensor(am, mat, cv).ijkldotkl(n); // nb = strain
                                                                  // based
                                                                  // //ijklDOTkl
                                                                  // is replaced
@@ -145,7 +145,7 @@ public class SLFEPCMMicropolarVonMises extends MicromorphicElastoPlasticConstitu
     Tensor n = this.getInelasticGrad(am, mat, cv);
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
 
-    Tensor dH = n.ijDOTij(elasticTensor.ijklDOTkl(m)); // ijklDOTkl and ijDOTij
+    Tensor dH = n.ijdotij(elasticTensor.ijkldotkl(m)); // ijklDOTkl and ijDOTij
                                                        // are replaced by
                                                        // totalContLast
 
@@ -188,10 +188,10 @@ public class SLFEPCMMicropolarVonMises extends MicromorphicElastoPlasticConstitu
                                                    // order 2 and dimension 3
 
     // 1/4 sigD * sigD
-    Tensor s1 = sigD.ijDOTij(sigD).scale2(0.25);
+    Tensor s1 = sigD.ijdotij(sigD).scale2(0.25);
 
     // 1/4 sigD * sigDT
-    Tensor s2 = sigD.ijDOTij(sigD.transpose()).scale2(0.25);
+    Tensor s2 = sigD.ijdotij(sigD.transpose()).scale2(0.25);
 
     // 1/2 muD * muD / (Lf²)
     /*
@@ -202,7 +202,7 @@ public class SLFEPCMMicropolarVonMises extends MicromorphicElastoPlasticConstitu
      * double lf = mat.getMaterialValues(MicromorphicMaterial.LENGTH_BENDING);
      * !!! Tensor s3 = muD.cont(muD).scale2(1.0 / (2.0 * lf * lf)); !!!
      */
-    Tensor s3 = muD.ijDOTij(muD).scale2(0.5);
+    Tensor s3 = muD.ijdotij(muD).scale2(0.5);
 
     // 1/4 sigD * sigD + 1/4 sigD * sigDT + 1/2 muD * muD / (Lf²)
     Tensor j2 = s1.add2(s2).add2(s3);
@@ -418,8 +418,8 @@ public class SLFEPCMMicropolarVonMises extends MicromorphicElastoPlasticConstitu
      * sigDT)
      */
     Tensor aux1 = Tensor.fourthOrdId(3).add2(Tensor.fourthOrdIdT(3))
-        .sub3(Tensor.secondOrdId(3).ijVECkl(Tensor.secondOrdId(3)).scale2(2.0 / 3.0));
-    Tensor aux2 = (sigD.add2(sigD).transpose()).ijVECkl(sigD.add2(sigD).transpose());
+        .sub3(Tensor.secondOrdId(3).ijveckl(Tensor.secondOrdId(3)).scale2(2.0 / 3.0));
+    Tensor aux2 = (sigD.add2(sigD).transpose()).ijveckl(sigD.add2(sigD).transpose());
     Tensor s1 = aux1.add2(aux2.scale2(-1.0 / (4.0 * j2))).scale2(3.0 / (4.0 * Math.sqrt(3.0 * j2)));
 
     /*
@@ -430,8 +430,8 @@ public class SLFEPCMMicropolarVonMises extends MicromorphicElastoPlasticConstitu
      * The tensor s2 has been corrected since the terms Lf are already
      * considered in the couple-stress and micro-curvature tensors
      */
-    Tensor aux3 = Tensor.fourthOrdId(3).add2(Tensor.secondOrdId(3).ijVECkl(Tensor.secondOrdId(3)).scale2(-1.0 / 3.0));
-    Tensor aux4 = muD.ijVECkl(muD);
+    Tensor aux3 = Tensor.fourthOrdId(3).add2(Tensor.secondOrdId(3).ijveckl(Tensor.secondOrdId(3)).scale2(-1.0 / 3.0));
+    Tensor aux4 = muD.ijveckl(muD);
     // Tensor s2 = aux3.add2(aux4.scale2(-1.0 / (2.0 * lf * lf *
     // j2))).scale2(3.0 / (2.0 * lf * lf * Math.sqrt(3.0 * j2)));!!!
     Tensor s2 = aux3.add2(aux4.scale2(-1.0 / (2.0 * j2))).scale2(3.0 / (2.0 * Math.sqrt(3.0 * j2)));
@@ -444,7 +444,7 @@ public class SLFEPCMMicropolarVonMises extends MicromorphicElastoPlasticConstitu
      * The tensor s3 has been corrected since the terms Lf are already
      * considered in the couple-stress and micro-curvature tensors
      */
-    Tensor aux5 = (sigD.add2(sigD.transpose())).ijVECkl(muD);
+    Tensor aux5 = (sigD.add2(sigD.transpose())).ijveckl(muD);
     // Tensor s3 = aux5.scale2(-9.0 / (8.0 * lf * lf * Math.sqrt(Math.pow(3.0 *
     // j2, 3)))); !!!
     Tensor s3 = aux5.scale2(-9.0 / (8.0 * Math.sqrt(Math.pow(3.0 * j2, 3))));
@@ -457,7 +457,7 @@ public class SLFEPCMMicropolarVonMises extends MicromorphicElastoPlasticConstitu
      * The tensor s4 has been corrected since the terms Lf are already
      * considered in the couple-stress and micro-curvature tensors
      */
-    Tensor aux6 = muD.ijVECkl(sigD.add2(sigD.transpose()));
+    Tensor aux6 = muD.ijveckl(sigD.add2(sigD.transpose()));
     // Tensor s4 = aux6.scale2(-9.0 / (8.0 * lf * lf * Math.sqrt(Math.pow(3.0 *
     // j2, 3)))); !!!
     Tensor s4 = aux6.scale2(-9.0 / (8.0 * Math.sqrt(Math.pow(3.0 * j2, 3))));

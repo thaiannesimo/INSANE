@@ -90,9 +90,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
   private TwoPanelsTable tableAngles;
   private TwoPanelsTable tableEnrichment;
 
-  private JComboBox<String> comboCS;
+  private JComboBox<String> comboCs;
 
-  private/* General */InternalInterfaceAttributes intFrame;
+  private InternalInterfaceAttributes intFrame;
   private int w;
   private Container container;
   private JTabbedPane tabbedPane;
@@ -106,9 +106,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
   private static Dimension dimPanelImg = new Dimension(160, 190);
   private static Dimension dimButtons = new Dimension(100, 25);
 
-  private String panelGFEMEnrichmentName = "panelGFEMEnrichment";
-
-  // ****************************************************************************
+  private String panelGfemEnrichmentName = "panelGFEMEnrichment";
 
   /**
    * Default constructor.
@@ -116,12 +114,12 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
    * @param parent The InternalInterfaceAttributes
    * @param vertexList ArrayList of Vertex
    */
-  public NodeAttributesDialog(/* General */InternalInterfaceAttributes parent, LinkedList<Vertex> vertexList) {
+  public NodeAttributesDialog(InternalInterfaceAttributes parent, LinkedList<Vertex> vertexList) {
     this.intFrame = parent;
     this.vertexList = vertexList;
     this.combinable = intFrame.getCombinable();
     this.dataStructure = ((IView) intFrame.getView()).getController().getModel();
-    this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
+    this.leftList = combinable.getAnalysisModelDofLabels().getPointValue();
 
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
         intFrame.getOwner().getLocale());
@@ -137,8 +135,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     this.setVisible(false);
     this.setTitle(bundle2.getString("dlgNodeAttTitle"));
   }
-
-  // ****************************************************************************
 
   /** Initializes the components of the dialog. */
   public void init() {
@@ -167,7 +163,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     }
 
     if (combinable instanceof PlaneStaticAnalysis) {
-      tabbedPane.add("GFEM Enrichment", getTabGFEMEnrichment());
+      tabbedPane.add("GFEM Enrichment", getTabGfemEnrichment());
     }
 
     container = getContentPane();
@@ -175,8 +171,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     container.add(BorderLayout.CENTER, getAnalysisPanel());
     container.add(BorderLayout.SOUTH, this.getPanelButtons());
   }
-
-  // ****************************************************************************
 
   /**
    * Returns the analysis model panel.
@@ -186,22 +180,20 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
   private JPanel getAnalysisPanel() {
 
     Dimension dimAnalysisPanel = new Dimension(w, 45);
-    Dimension dimTxtf = new Dimension(w - 20, 20);
-
+    
     JPanel elemAnalysisPanel = new JPanel();
     elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
     elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
     this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
     JLabel label = new JLabel(combinable.getAnalysisModelLabel());
+    Dimension dimTxtf = new Dimension(w - 20, 20);
     this.setDimensionComponent(label, dimTxtf);
 
     elemAnalysisPanel.add(label);
 
     return elemAnalysisPanel;
   }
-
-  // ****************************************************************************
 
   /**
    * Return the tab Restraints.
@@ -236,8 +228,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     return panelRestraints;
   }
 
-  // ****************************************************************************
-
   /**
    * Return the tab Springs.
    * 
@@ -268,8 +258,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
     return panelSprings;
   }
-
-  // ****************************************************************************
 
   /**
    * Return the tab PreDisp.
@@ -302,8 +290,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     return panelPreDisp;
   }
 
-  // ****************************************************************************
-
   /**
    * Return the tab Mass.
    * 
@@ -335,8 +321,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     return panelMass;
   }
 
-  // ****************************************************************************
-
   /**
    * Return the tab Constraints.
    * 
@@ -367,8 +351,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
     return panelConstraints;
   }
-
-  // ****************************************************************************
 
   /**
    * Return the tab Angle.
@@ -414,8 +396,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     return panelAngle;
   }
 
-  // ****************************************************************************
-
   /**
    * Return the tab Enrichment.
    * 
@@ -449,22 +429,19 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     return panelEnrichment;
   }
 
-  // ****************************************************************************
-
   /**
    * Return the tab GFEMEnrichment.
    * 
    * @return panelEnrichment
    */
-  private JPanel getTabGFEMEnrichment() {
-    JPanel panelGFEMEnrichment = new JPanel();
-    panelGFEMEnrichment.setName(panelGFEMEnrichmentName);
-    panelGFEMEnrichment.setLayout(new BoxLayout(panelGFEMEnrichment, BoxLayout.X_AXIS));
-    this.setDimensionComponent(panelGFEMEnrichment, new Dimension(w, 190));
-    ArrayList<String> idEnrichmentsList = combinable.getEnrichmentsKeys();
+  private JPanel getTabGfemEnrichment() {
+    JPanel panelGfemEnrichment = new JPanel();
+    panelGfemEnrichment.setName(panelGfemEnrichmentName);
+    panelGfemEnrichment.setLayout(new BoxLayout(panelGfemEnrichment, BoxLayout.X_AXIS));
+    this.setDimensionComponent(panelGfemEnrichment, new Dimension(w, 190));
 
     ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-    panelGFEMEnrichment.add(getImagePanel(img));
+    panelGfemEnrichment.add(getImagePanel(img));
 
     JPanel panelC1 = new JPanel();
     Dimension dimPanelC1 = new Dimension(270, 190);
@@ -473,29 +450,30 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     JLabel label1 = new JLabel();
     label1.setText("Choose the node's enrichment:");
 
-    comboCS = new JComboBox<String>();
-    Dimension dimComboBox = new Dimension(250, 25);
-    comboCS.setAutoscrolls(true);
-    comboCS.setBackground(Color.white);
-    comboCS.setForeground(Color.black);
+    comboCs = new JComboBox<String>();
+    comboCs.setAutoscrolls(true);
+    comboCs.setBackground(Color.white);
+    comboCs.setForeground(Color.black);
 
-    comboCS.addItem("No enrichment.");
+    comboCs.addItem("No enrichment.");
+    ArrayList<String> idEnrichmentsList = combinable.getEnrichmentsKeys();
     for (int i = 0; i < idEnrichmentsList.size(); i++) {
-      comboCS.addItem(idEnrichmentsList.get(i));
+      comboCs.addItem(idEnrichmentsList.get(i));
     }
-    if (comboCS.getItemCount() == 0) {
-      comboCS.addItem("No enrichment to select!");
-      comboCS.setSelectedIndex(0);
+    if (comboCs.getItemCount() == 0) {
+      comboCs.addItem("No enrichment to select!");
+      comboCs.setSelectedIndex(0);
     } else {
       if (vertexList.get(0).getValues().containsKey("ENRICHMENT_TYPE")) {
-        comboCS.setSelectedItem(((EnrichmentType) vertexList.get(0).getValues().get("ENRICHMENT_TYPE")).getLabel());
+        comboCs.setSelectedItem(((EnrichmentType) vertexList.get(0).getValues().get("ENRICHMENT_TYPE")).getLabel());
       } else {
-        comboCS.setSelectedItem(0);
+        comboCs.setSelectedItem(0);
       }
     }
 
-    comboCS.setPreferredSize(dimComboBox);
-    comboCS.setEnabled(false);
+    Dimension dimComboBox = new Dimension(250, 25);
+    comboCs.setPreferredSize(dimComboBox);
+    comboCs.setEnabled(false);
 
     btnAcceptEnrichment = new JButton(bundle2.getString("accept"));
     this.setDimensionComponent(btnAcceptEnrichment, dimButtons);
@@ -532,16 +510,16 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     warning4.setFont(new Font("Arial", Font.ITALIC, 9));
 
     panelC1.add(label1);
-    panelC1.add(comboCS);
+    panelC1.add(comboCs);
     panelC1.add(panelButtons);
     panelC1.add(warning1);
     panelC1.add(warning2);
     panelC1.add(warning3);
     panelC1.add(warning4);
 
-    panelGFEMEnrichment.add(panelC1);
+    panelGfemEnrichment.add(panelC1);
 
-    return panelGFEMEnrichment;
+    return panelGfemEnrichment;
   }
 
   /**
@@ -559,8 +537,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
     return panelImage;
   }
-
-  // ****************************************************************************
 
   /**
    * Returns the panel buttons.
@@ -587,8 +563,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     return panelButtons;
   }
 
-  // ****************************************************************************
-
   /**
    * Sets the dimensions for the components.
    * 
@@ -602,8 +576,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     comp.setMaximumSize(dim);
   }
 
-  // ****************************************************************************
-
   @Override
   public void actionPerformed(ActionEvent e) {
 
@@ -611,7 +583,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
       try {
 
-        if (panelGFEMEnrichmentName.equals(this.getTabbedPane().getSelectedComponent().getName())
+        if (panelGfemEnrichmentName.equals(this.getTabbedPane().getSelectedComponent().getName())
             && vertexList.size() > 1) {
           this.intFrame.getView().getController().deSelectAll();
           vertexList.clear();
@@ -621,9 +593,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
         for (int i = 0; i < vertexList.size(); i++) {
 
-          for (int j = 0; j < this.combinable.getAnalysisModelDOFLabels().getSize(); j++) {
+          for (int j = 0; j < this.combinable.getAnalysisModelDofLabels().getSize(); j++) {
 
-            String direction = this.combinable.getAnalysisModelDOFLabels().getPointValue(j);
+            String direction = this.combinable.getAnalysisModelDofLabels().getPointValue(j);
 
             Boolean valueR = (Boolean) tableRestraints.getComponentValue(j);
             this.vertexList.get(i).setValue("RESTRAINTS-" + direction, valueR);
@@ -649,14 +621,14 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
           if (combinable.getAnalysisModelLabel().equalsIgnoreCase("PlaneFrame")
               || combinable.getAnalysisModelLabel().equalsIgnoreCase("PlaneTruss")) {
-            Double valueAX = (Double) tableAngles.getComponentValue(0);
-            this.vertexList.get(i).setValue("ANGLE-X", valueAX);
+            Double valueAx = (Double) tableAngles.getComponentValue(0);
+            this.vertexList.get(i).setValue("ANGLE-X", valueAx);
 
-            Double valueAY = (Double) tableAngles.getComponentValue(1);
-            this.vertexList.get(i).setValue("ANGLE-Y", valueAY);
+            Double valueAy = (Double) tableAngles.getComponentValue(1);
+            this.vertexList.get(i).setValue("ANGLE-Y", valueAy);
 
-            Double valueAZ = (Double) tableAngles.getComponentValue(2);
-            this.vertexList.get(i).setValue("ANGLE-Z", valueAZ);
+            Double valueAz = (Double) tableAngles.getComponentValue(2);
+            this.vertexList.get(i).setValue("ANGLE-Z", valueAz);
           }
 
         }
@@ -683,9 +655,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
         btnOk.setEnabled(true);
         btnAcceptEnrichment.setEnabled(false);
         btnModifyEnrichment.setEnabled(true);
-        comboCS.setEnabled(false);
+        comboCs.setEnabled(false);
 
-        String enrichmentName = (String) this.comboCS.getSelectedItem();
+        String enrichmentName = (String) this.comboCs.getSelectedItem();
         for (int i = 0; i < vertexList.size(); i++) {
           if (!enrichmentName.equals("No enrichment.")) {
             this.vertexList.get(i).setValue("ENRICHMENT_TYPE", combinable.getEnrichmentMap().get(enrichmentName));
@@ -706,7 +678,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
       btnOk.setEnabled(false);
       btnAcceptEnrichment.setEnabled(true);
       btnModifyEnrichment.setEnabled(false);
-      comboCS.setEnabled(true);
+      comboCs.setEnabled(true);
 
     }
 
@@ -717,6 +689,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
   }
 
   /**
+   * Returns the tabbedPane.
    * @return the tabbedPane
    */
   public JTabbedPane getTabbedPane() {

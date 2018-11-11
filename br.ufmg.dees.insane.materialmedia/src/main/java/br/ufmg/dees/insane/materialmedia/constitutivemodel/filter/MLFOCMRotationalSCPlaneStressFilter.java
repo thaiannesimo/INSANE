@@ -165,7 +165,7 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
     Tensor strains = new Tensor(2);
     strains = (Tensor) cv.get(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES);
 
-    Tensor m = new Tensor(mm.mijklDOTkl(strains));
+    Tensor m = new Tensor(mm.mijkldotkl(strains));
 
     return m;
   }

@@ -39,6 +39,10 @@ public class ConstrainedDelaunay extends Delaunay {
     super(0);
   }
 
+  /**
+   * Constructor.
+   * @param vertices vertices
+   */
   public ConstrainedDelaunay(LinkedList<Vertex> vertices) {
     super(vertices);
     super.setDelaunay(this);

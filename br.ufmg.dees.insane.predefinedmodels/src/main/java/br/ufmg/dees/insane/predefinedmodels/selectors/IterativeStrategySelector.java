@@ -38,7 +38,9 @@ import br.ufmg.dees.insane.solution.iterativestrategy.StrainControl;
 import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-/** */
+/**
+ * IterativeStrategySelector class.
+ */
 public class IterativeStrategySelector {
 
   public static final String NONE = "NONE";
@@ -85,8 +87,7 @@ public class IterativeStrategySelector {
    * @param directionControl An int.
    * @param solution A StaticEquilibriumPath.
    */
-  public static void setUpDisplacementControlIterativeStrategy(double dispTotalFactor, String nodeControl,
-      int directionControl, StaticEquilibriumPath solution) {
+  public static void setUpDisplacementControlIterativeStrategy(double dispTotalFactor, String nodeControl, int directionControl, StaticEquilibriumPath solution) {
 
     IterativeStrategy[] its = new IterativeStrategy[1];
     its[0] = new DisplacementControl(dispTotalFactor / solution.getNumMaxSteps(), nodeControl, directionControl);
@@ -103,8 +104,7 @@ public class IterativeStrategySelector {
     String nodeControl = params[0].toString().split("\\.")[0];
     int directionControl = params[1].intValue();
     double dispTotalFactor = params[2];
-    IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl,
-        solution);
+    IterativeStrategySelector.setUpDisplacementControlIterativeStrategy(dispTotalFactor, nodeControl, directionControl, solution);
 
   }
 
@@ -114,8 +114,7 @@ public class IterativeStrategySelector {
    * @param mC An IVector.
    * @param solution A StaticEquilibriumPath.
    */
-  public static void setUpStrainControlIterativeStrategy(double strainTotalFactor, String nodeControl, IVector mC,
-      StaticEquilibriumPath solution) {
+  public static void setUpStrainControlIterativeStrategy(double strainTotalFactor, String nodeControl, IVector mC, StaticEquilibriumPath solution) {
 
     IterativeStrategy[] its = new IterativeStrategy[1];
     its[0] = new StrainControl(strainTotalFactor / solution.getNumMaxSteps(), nodeControl, mC);

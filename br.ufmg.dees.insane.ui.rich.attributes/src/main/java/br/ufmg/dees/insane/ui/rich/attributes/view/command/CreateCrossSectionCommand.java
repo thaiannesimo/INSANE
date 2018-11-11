@@ -31,13 +31,11 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.ModelCrossSectionListDialog;
 
 /**
- * 
+ * CreateCrossSection command. 
  */
 public class CreateCrossSectionCommand implements Command {
 
   private InternalInterface intFrame;
-
-  // *****************************************************************************
 
   /**
    * Creates new LimitsSettingsCommand.
@@ -48,25 +46,18 @@ public class CreateCrossSectionCommand implements Command {
     this.intFrame = parent;
   }
 
-  // *****************************************************************************
-
   @Override
   public void execute() {
     ModelCrossSectionListDialog dlg = new ModelCrossSectionListDialog(intFrame);
     dlg.setVisible(true);
   }
 
-  // *****************************************************************************
-
   @Override
   public void undo() {
   }
-
-  // *****************************************************************************
 
   @Override
   public void redo() {
   }
 
-  // *****************************************************************************
 }

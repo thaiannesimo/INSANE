@@ -31,7 +31,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Damage Material of the type BiLinear.
- * 
  * @author Samuel Silva Penna
  * @since March 2013
  */
@@ -52,7 +51,6 @@ public class HardeningLawLinear extends InelasticLaw implements Serializable {
 
   /**
    * Constructs a HSELinear.
-   * 
    * @param parameters The parameters of the Inelastic Law
    */
   public HardeningLawLinear(HashMap<String, Double> parameters) {
@@ -65,7 +63,6 @@ public class HardeningLawLinear extends InelasticLaw implements Serializable {
 
   /**
    * Return the list of parameters default.
-   * 
    * @return the list of parameters default.
    */
   public static final HashMap<String, Double> getParametersDefault() {
@@ -78,7 +75,6 @@ public class HardeningLawLinear extends InelasticLaw implements Serializable {
 
   /**
    * Constructs a HSELinear.
-   * 
    * @param inelaticModulus the hardening/softening to set.
    */
   public HardeningLawLinear(double inelaticModulus) {
@@ -102,14 +98,16 @@ public class HardeningLawLinear extends InelasticLaw implements Serializable {
   }
 
   /**
-   * @return the hardening/softening modulus.
+   * Returns the hardening/softening modulus.
+   * @return the hardening/softening modulus
    */
   public double getInelaticModulus() {
     return hardeningModulus;
   }
 
   /**
-   * @param inelaticModulus the hardening/softening to set.
+   * Sets the hardening/softening modulus.
+   * @param inelaticModulus the hardening/softening to set
    */
   public void setInelaticModulus(double inelaticModulus) {
     this.hardeningModulus = inelaticModulus;

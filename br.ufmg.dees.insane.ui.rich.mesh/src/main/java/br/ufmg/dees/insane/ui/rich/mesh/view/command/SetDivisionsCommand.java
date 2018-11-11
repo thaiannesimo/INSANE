@@ -34,8 +34,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetDivisionsNonSelectedDialo
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetDivisionsSelectedDialog;
 
 /**
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since September, 2014.
  */
 public class SetDivisionsCommand implements Command {
@@ -44,7 +43,8 @@ public class SetDivisionsCommand implements Command {
   private Controller controller;
 
   /**
-   * @param parent
+   * Constructor.
+   * @param parent parent InternalInterface
    */
   public SetDivisionsCommand(InternalInterface parent) {
     this.intFrame = parent;

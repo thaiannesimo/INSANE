@@ -305,7 +305,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
 
   @Override
   public int getNumberOfDegreesOfFreedom() {
-    return this.getAnalysisModel().getNumberOfDOF(this.getSupportDomain().size());
+    return this.getAnalysisModel().getNumberOfDof(this.getSupportDomain().size());
   }
 
   /**
@@ -315,7 +315,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
   public void setDOFLabels() {
     // TreeSet<MfreeNode> incidence = getSupportDomain();
     ArrayList<MfreeNode> incidence = getSupportDomain();
-    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(incidence.size());
+    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(incidence.size());
     // ListIterator<ElementNode> nodes = incidence.listIterator();
     Iterator<MfreeNode> nodes = incidence.iterator();
     int i = 0;
@@ -357,7 +357,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
       int nDOF = dofLabels.getSize();
       IntPointValues indexes = new IntPointValues();
       for (int j = 0; j < nDOF; j++) {
-        int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j), nDOF);
+        int index = this.getGlobalAnalysisModel().getDofIndex(dofLabels.getStringPointValue(j), nDOF);
         indexes.addPointValue(index);
       }
       node.setGlobalDOFIndexes(indexes);
@@ -748,7 +748,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
       StringPointValues dofLabels = node.getDofLables();
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
+        if (nDOF == getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
               .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
           // elmNodeStateVariables[k + j] =
@@ -772,7 +772,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
    * @return state variables array (e.g. displacements).
    */
   public double[] getStateVariables(ArrayList<MfreeNode> sd) {
-    double[] elmNodeStateVariables = new double[this.getAnalysisModel().getNumberOfDOF(sd.size())];
+    double[] elmNodeStateVariables = new double[this.getAnalysisModel().getNumberOfDof(sd.size())];
     ListIterator<MfreeNode> nodes = sd.listIterator();
     // double[] elmNodeStateVariables = new
     // double[(this.getNumberOfDegreesOfFreedom())];
@@ -787,7 +787,7 @@ public class HexahedralCell extends Hexahedral { // implements Cell {
       StringPointValues dofLabels = node.getDofLables();
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
+        if (nDOF == getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
               .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
           // elmNodeStateVariables[k + j] =

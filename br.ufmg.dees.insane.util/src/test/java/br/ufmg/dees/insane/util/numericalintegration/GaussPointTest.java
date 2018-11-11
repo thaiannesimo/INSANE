@@ -42,9 +42,7 @@ public class GaussPointTest extends TestCase {
   @Override
   protected void setUp() throws Exception {
     gp = new GaussPoint();
-    analyticalvalue = 0.6102055923403342; // integration from 0 to 1 of
-                                          // ((3*(x*x)*Math.cos(x)*Math.cos(x)/(2+x))
-                                          // multiplied by ln(1/x)dx
+    analyticalvalue = 0.6102055923403342; // integration from 0 to 1 of ((3*(x*x)*Math.cos(x)*Math.cos(x)/(2+x)) multiplied by ln(1/x)dx
   }
 
   /**

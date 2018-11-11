@@ -192,7 +192,7 @@ public class MfreeParametric extends SolidMech {
       } // end while
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -311,7 +311,7 @@ public class MfreeParametric extends SolidMech {
       // Assembler do Segundo termo local em coordenadas globais colocando na
       // finalStifenesMatrix as contribuicoes de cada celula
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -477,7 +477,7 @@ public class MfreeParametric extends SolidMech {
     }
 
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
-    IVector finalQLM = new IVector(e.getGlobalAnalysisModel().getNumberOfDOF(nod));
+    IVector finalQLM = new IVector(e.getGlobalAnalysisModel().getNumberOfDof(nod));
 
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
@@ -680,7 +680,7 @@ public class MfreeParametric extends SolidMech {
       f.scale(integrationCoef);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -826,7 +826,7 @@ public class MfreeParametric extends SolidMech {
       kPM.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = analysisModel.getNumberOfDOF(degsd.size());
+      int dgDOF = analysisModel.getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -921,7 +921,7 @@ public class MfreeParametric extends SolidMech {
       kPM.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = analysisModel.getNumberOfDOF(degsd.size());
+      int dgDOF = analysisModel.getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -1010,7 +1010,7 @@ public class MfreeParametric extends SolidMech {
           IMatrix stateVariableOperator = analysisModel.getStateVariablesOperator(dphi, phi,
               cartesianNodalCoordsMatrix);
           Iterator<MfreeNode> pointSd = pointsSd.iterator();
-          int pointDOF = e.getAnalysisModel().getNumberOfDOF(pointsSd.size());
+          int pointDOF = e.getAnalysisModel().getNumberOfDof(pointsSd.size());
           int[] pointLocalEqn = new int[pointDOF];
           int l = 0;
           int i = 0;
@@ -1050,7 +1050,7 @@ public class MfreeParametric extends SolidMech {
       IMatrix compCpm = new IMatrix(mfDOF, mfDOF);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -1104,7 +1104,7 @@ public class MfreeParametric extends SolidMech {
     AnalysisModel boundaryElementAnalysisModel = e.getAnalysisModel();
     Shape shapeFEM = e.getShape();
     int mFreeDOF = e.getNumberOfDegreesOfFreedom();
-    int lambdaDOF = globalAnalysisModel.getNumberOfDOF(shapeFEM.getNumberOfNodes());
+    int lambdaDOF = globalAnalysisModel.getNumberOfDof(shapeFEM.getNumberOfNodes());
     ArrayList<MfreeNode> sd = e.getSupportDomain();
     IMatrix cellG = new IMatrix(mFreeDOF, lambdaDOF);
     IMatrix finalG = new IMatrix(mFreeDOF, lambdaDOF);
@@ -1156,7 +1156,7 @@ public class MfreeParametric extends SolidMech {
       gLM.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -1196,7 +1196,7 @@ public class MfreeParametric extends SolidMech {
     AnalysisModel boundaryElementAnalysisModel = e.getAnalysisModel();
     Shape shapeFEM = e.getShape();
     int mfDOF = e.getNumberOfDegreesOfFreedom();
-    int lambdaDOF = globalAnalysisModel.getNumberOfDOF(shapeFEM.getNumberOfNodes());
+    int lambdaDOF = globalAnalysisModel.getNumberOfDof(shapeFEM.getNumberOfNodes());
     ArrayList<MfreeNode> sd = e.getSupportDomain();
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
@@ -1242,7 +1242,7 @@ public class MfreeParametric extends SolidMech {
           IMatrix stateVariableOperator = globalAnalysisModel.getStateVariablesOperator(dphi, phi,
               cartesianNodalCoordsMatrix);
           Iterator<MfreeNode> pointSd = pointsSd.iterator();
-          int pointDOF = e.getGlobalAnalysisModel().getNumberOfDOF(pointsSd.size());
+          int pointDOF = e.getGlobalAnalysisModel().getNumberOfDof(pointsSd.size());
           int[] pointLocalEqn = new int[pointDOF];
           int l = 0;
           int i = 0;
@@ -1350,6 +1350,10 @@ public class MfreeParametric extends SolidMech {
       }
     }
 
+ //   System.out.println("Bountary Element:  " + e.getLabel() + " *********************************************************");
+ //   System.out.println("prescribedX:  " + prescribedX.toString());
+    
+    
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     Iterator<MfreeNode> sdNodes = sd.iterator();
     IVector cellRPM = new IVector(numberOfDegreesOfFreedom);
@@ -1408,7 +1412,7 @@ public class MfreeParametric extends SolidMech {
       rPM.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -1515,7 +1519,7 @@ public class MfreeParametric extends SolidMech {
       rPM.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -1637,7 +1641,7 @@ public class MfreeParametric extends SolidMech {
       force.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;
@@ -1748,7 +1752,7 @@ public class MfreeParametric extends SolidMech {
       prescribedN.scale(weight * jac * coeff);
 
       Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDOF(degsd.size());
+      int dgDOF = e.getGlobalAnalysisModel().getNumberOfDof(degsd.size());
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;

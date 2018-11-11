@@ -114,8 +114,8 @@ public class MakeCircularHoleMouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHeds opMVFS = new InitHeds(dataStructure);
-        opMVFS.addVertex(point);
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
 
         // if Z is locked, get its value;
         if (((IView) controller.getView()).getViewState().isZLocked()) {
@@ -139,8 +139,8 @@ public class MakeCircularHoleMouseCommand implements Command {
               .setZ(((IView) controller.getView()).getViewState().getZ());
         }
 
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
         controller.setModel(dataStructure);
         da.recompose();
         da.display();
@@ -186,8 +186,8 @@ public class MakeCircularHoleMouseCommand implements Command {
           da.setMovedCommand(pc);
         } else {
           clicks--;
-          RemoveVertex opKV = new RemoveVertex(dataStructure);
-          opKV.removeVertex(dataStructure.getVerticesList().getLast().getId());
+          RemoveVertex opKv = new RemoveVertex(dataStructure);
+          opKv.removeVertex(dataStructure.getVerticesList().getLast().getId());
           center = null;
         }
       } else {
@@ -225,8 +225,8 @@ public class MakeCircularHoleMouseCommand implements Command {
           ((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
         } else {
           clicks--;
-          RemoveVertex opKV = new RemoveVertex(dataStructure);
-          opKV.removeVertex(dataStructure.getVerticesList().getLast().getId());
+          RemoveVertex opKv = new RemoveVertex(dataStructure);
+          opKv.removeVertex(dataStructure.getVerticesList().getLast().getId());
           vertex = null;
           ray = 0;
         }
@@ -261,13 +261,13 @@ public class MakeCircularHoleMouseCommand implements Command {
 
     Circle curve = new Circle(center.getCoords(), vertex.getCoords());
     Vertex v = dataStructure.getVertex(vertex.getCoords());
-    ConstructEdge opME = new ConstructEdge(dataStructure);
-    opME.addEdge(v, v, curve);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    opMe.addEdge(v, v, curve);
     Edge edge = dataStructure.getEdgesList().getLast();
 
     // kills the internal face and creates the hole on the original face
-    CreateHole opKFME = new CreateHole(dataStructure);
-    opKFME.makeCircularHole(faceOriginal, edge);
+    CreateHole opKfme = new CreateHole(dataStructure);
+    opKfme.makeCircularHole(faceOriginal, edge);
 
     controller.setModel(dataStructure);
     da.recompose();

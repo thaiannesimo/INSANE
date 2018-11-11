@@ -227,6 +227,9 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
   public boolean isInside(IPoint3d x, IPoint3d center) {
     double[] c = center.getCoords();
     double[] b = x.getCoords();
+    
+    //System.out.println("X x: " + b[0] + " y: " + b[1]);
+    
     boolean inside = true;
 
     // TODO Which criteria should be used? Border cases

@@ -71,8 +71,6 @@ public class PostProcessorCommand implements Command {
   public void execute() {
     frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_POSTPROCESSOR);
 
-    Solution solution = ((InternalInterfaceAttributes) frame.getActiveInternalFrame()).getSolution();
-
     String path = ((InsaneInternalInterface) frame.getActiveInternalFrame()).getPath();
     String modelName = ((InsaneInternalInterface) frame.getActiveInternalFrame()).getModelName();
     int q = ((InternalInterfaceAttributes) frame.getActiveFrame()).getCurrentProcessing();
@@ -88,6 +86,7 @@ public class PostProcessorCommand implements Command {
 
     path += File.separator + "Processing-" + fmt.format(q) + File.separator + "RESULTS";
 
+    Solution solution = ((InternalInterfaceAttributes) frame.getActiveInternalFrame()).getSolution();
     if (solution instanceof StaticEquilibriumPath) {
       m = m + "-STEP-000";
     }

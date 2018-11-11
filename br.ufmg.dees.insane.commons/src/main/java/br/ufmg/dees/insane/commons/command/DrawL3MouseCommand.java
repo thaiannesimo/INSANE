@@ -114,13 +114,9 @@ public class DrawL3MouseCommand implements Command {
             start = controller.getSelectedVerticesList().get(i);
             aux = true;
           } else if (clicks == 2) {
-            // if
-            // (!dataStructure.isStartEndEdgePoint((controller.getSelectedVerticesList().get(i).getId())))
-            // {
             control1 = controller.getSelectedVerticesList().get(i);
             control1.setCtrlVertex(true);
             aux = true;
-            // }
           } else if (clicks == 3) {
             end = controller.getSelectedVerticesList().get(i);
             aux = true;
@@ -129,8 +125,8 @@ public class DrawL3MouseCommand implements Command {
       }
 
       if (!aux) {
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
 
         if (clicks == 1) {
           start = dataStructure.getVerticesList().getLast();
@@ -145,8 +141,8 @@ public class DrawL3MouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHeds opMVFS = new InitHeds(dataStructure);
-        opMVFS.addVertex(point);
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
         if (clicks == 1) {
           start = dataStructure.getVerticesList().getLast();
         } else if (clicks == 2) {
@@ -166,8 +162,8 @@ public class DrawL3MouseCommand implements Command {
           }
         }
 
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
         if (clicks == 1) {
           start = dataStructure.getVerticesList().getLast();
         } else if (clicks == 2) {
@@ -232,8 +228,8 @@ public class DrawL3MouseCommand implements Command {
 
     L3Curve curve = new L3Curve(start.getCoords(), control1.getCoords(), end.getCoords());
 
-    ConstructEdge opME = new ConstructEdge(dataStructure);
-    opME.addEdge(start, end, control1, curve);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    opMe.addEdge(start, end, control1, curve);
     controller.setModel(dataStructure);
     da.recompose();
     da.display();

@@ -199,7 +199,7 @@ public class DrawUniversalBeamDialog extends JDialog {
         double wLen = Double.parseDouble(fieldForWebLength.getText());
         double fLen = Double.parseDouble(fieldForFlangeLength.getText());
 
-        ((CrossSectionController) ((IView) intFrame.getView()).getController()).clearCS();
+        ((CrossSectionController) ((IView) intFrame.getView()).getController()).clearCs();
 
         ICrossSectionGeometricModel cS = new ICrossSectionGeometricModel(wThic, fThic, wLen, fLen);
 
@@ -249,6 +249,7 @@ public class DrawUniversalBeamDialog extends JDialog {
   }
 
   /**
+   * Returns the state.
    * @return the state
    */
   public CrossSectionViewState getState() {
@@ -256,6 +257,7 @@ public class DrawUniversalBeamDialog extends JDialog {
   }
 
   /**
+   * Sets the state.
    * @param state the state to set
    */
   public void setState(CrossSectionViewState state) {

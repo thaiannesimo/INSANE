@@ -35,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a Line Contact analysis model with 3 DFO.
- * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since September 2012,last modified August 2012
  */
@@ -49,7 +48,7 @@ public class EmbeddedBond extends AnalysisModel {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return n * this.getNdf();
   }
 
@@ -59,16 +58,16 @@ public class EmbeddedBond extends AnalysisModel {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("w");
     return spv;
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -76,7 +75,7 @@ public class EmbeddedBond extends AnalysisModel {
   }
 
   @Override
-  public boolean containsDOFlabel(String d) {
+  public boolean containsDofLabel(String d) {
     boolean b = false;
     if (d.trim().equals("w")) {
       b = true;
@@ -85,7 +84,7 @@ public class EmbeddedBond extends AnalysisModel {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("w")) {
       return 2;
     } else {
@@ -101,9 +100,13 @@ public class EmbeddedBond extends AnalysisModel {
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 
-    IMatrix prov = new IMatrix(this.getNumberOfDOF(cN.getNumRow()), this.getNumberOfDOF(cN.getNumRow()));
+    IMatrix prov = new IMatrix(this.getNumberOfDof(cN.getNumRow()), this.getNumberOfDof(cN.getNumRow()));
     prov.setIdentity();
     return prov;
+  }
+
+  public IMatrix getTransformationMatrix(IMatrix angle) {
+    return null;
   }
 
   @Override
@@ -150,14 +153,10 @@ public class EmbeddedBond extends AnalysisModel {
     return d;
   }
 
-  public IMatrix getTransformationMatrix(IMatrix angle) {
-    return null;
-  }
-
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 
-    IMatrix matrixN = new IMatrix(4, this.getNumberOfDOF(n.getSize()));
+    IMatrix matrixN = new IMatrix(4, this.getNumberOfDof(n.getSize()));
     matrixN.setZero();
 
     IMatrix l = new IMatrix(2, n.getSize());
@@ -172,7 +171,7 @@ public class EmbeddedBond extends AnalysisModel {
     }
 
     matrixN.add(l, 0, 0);
-    matrixN.add(l, 2, (int) (this.getNumberOfDOF(n.getSize()) * 0.5));
+    matrixN.add(l, 2, (int) (this.getNumberOfDof(n.getSize()) * 0.5));
 
     return matrixN;
 
@@ -199,6 +198,6 @@ public class EmbeddedBond extends AnalysisModel {
   @Override
   public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
     return s;
-  };
+  }
 
 }

@@ -35,9 +35,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * 
  * A class representing an analysis model Composite Quadrilateral.
- * 
  * @author Saulo Silvestre
  * @since February 2012,
  */
@@ -52,8 +50,7 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   private AnalysisModel parentAnalysisModel;
 
   /**
-   * instance responsible to represent the analysis model of the embedded
-   * element.
+   * instance responsible to represent the analysis model of the embedded element.
    */
   private ArrayList<AnalysisModel> layerAnalysisModel = new ArrayList<AnalysisModel>();
 
@@ -66,6 +63,7 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   private String label = "CompositeReinforcedConcrete";
 
   /**
+   * Sets Label.
    * @param label the label to set
    */
   public void setLabel(String label) {
@@ -74,7 +72,6 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
 
   /**
    * Returns the layer AnalysisModel with the specified label.
-   * 
    * @param a The label of the desired AnalysisModel.
    * @return The AnalysisModel with the specified label.
    */
@@ -91,8 +88,15 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
+   * Returns the layerAnalysisModel.
+   * @return the layerAnalysisModel
+   */
+  public ArrayList<AnalysisModel> getLayerAnalysisModel() {
+    return layerAnalysisModel;
+  }
+
+  /**
    * Returns the layer AnalysisModel with the specified label.
-   * 
    * @param a The label of the desired AnalysisModel.
    * @return The AnalysisModel with the specified label.
    */
@@ -109,38 +113,7 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
-   * add layer Analysis Model.
-   * 
-   * @param layerAM the layer bond AnalysisModel
-   */
-  public void addlayerAnalysisModel(AnalysisModel layerAM) {
-    layerAnalysisModel.add(layerAM);
-  }
-
-  /**
-   * add bond Anlysis Model.
-   * 
-   * @param bondAM the layer bond AnalysisModel
-   */
-  public void addBondAnalysisModel(AnalysisModel bondAM) {
-    bondAnalysisModel.add(bondAM);
-  }
-
-  /**
-   * @return the layerAnalysisModel
-   */
-  public ArrayList<AnalysisModel> getLayerAnalysisModel() {
-    return layerAnalysisModel;
-  }
-
-  /**
-   * @param layerAnalysisModel the layerAnalysisModel to set
-   */
-  public void setLayerAnalysisModel(ArrayList<AnalysisModel> layerAnalysisModel) {
-    this.layerAnalysisModel = layerAnalysisModel;
-  }
-
-  /**
+   * Returns the bondAnalysisModel.
    * @return the bondAnalysisModel
    */
   public ArrayList<AnalysisModel> getBondAnalysisModel() {
@@ -148,6 +121,31 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
+   * Adds layer Analysis Model.
+   * @param layerAm the layer bond AnalysisModel
+   */
+  public void addlayerAnalysisModel(AnalysisModel layerAm) {
+    layerAnalysisModel.add(layerAm);
+  }
+
+  /**
+   * add bond Analysis Model.
+   * @param bondAm the layer bond AnalysisModel
+   */
+  public void addBondAnalysisModel(AnalysisModel bondAm) {
+    bondAnalysisModel.add(bondAm);
+  }
+
+  /**
+   * Sets LayerAnalysisModel.
+   * @param layerAnalysisModel the layerAnalysisModel to set
+   */
+  public void setLayerAnalysisModel(ArrayList<AnalysisModel> layerAnalysisModel) {
+    this.layerAnalysisModel = layerAnalysisModel;
+  }
+
+  /**
+   * Sets BondAnalysisModel.
    * @param bondAnalysisModel the bondAnalysisModel to set
    */
   public void setBondAnalysisModel(ArrayList<AnalysisModel> bondAnalysisModel) {
@@ -155,6 +153,7 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
+   * Returns the parentAnalysisModel.
    * @return the parentAnalysisModel
    */
   public AnalysisModel getParentAnalysisModel() {
@@ -162,6 +161,7 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
+   * Sets ParentAnalysisModel.
    * @param parentAnalysisModel the parentAnalysisModel to set
    */
   public void setParentAnalysisModel(AnalysisModel parentAnalysisModel) {
@@ -170,37 +170,34 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
 
   /**
    * Returns the number of degrees of freedom of parent element.
-   * 
    * @param n The number of nodes.
    * @return the number of degrees of freedom.
    */
-  public int getParentNumberOfDOF(int n) {
+  public int getParentNumberOfDof(int n) {
 
-    return parentAnalysisModel.getNumberOfDOF(n);
+    return parentAnalysisModel.getNumberOfDof(n);
   }
 
   /**
    * Returns the number of degrees of freedom of embedded element.
-   * 
    * @param n The number of nodes.
    * @param layerAnalysisModel id of layer analysis Model
    * @return the number of degrees of freedom.
    */
-  public int getLayerNumberOfDOF(String layerAnalysisModel, int n) {
+  public int getLayerNumberOfDof(String layerAnalysisModel, int n) {
 
-    return this.getLayerAnalysisModel(layerAnalysisModel).getNumberOfDOF(n);
+    return this.getLayerAnalysisModel(layerAnalysisModel).getNumberOfDof(n);
   }
 
   /**
    * Returns the number of degrees of freedom of embedded element.
-   * 
    * @param n The number of nodes.
    * @param bondAnalysisModel id of bond analysis Model
    * @return the number of degrees of freedom.
    */
-  public int getBondNumberOfDOF(String bondAnalysisModel, int n) {
+  public int getBondNumberOfDof(String bondAnalysisModel, int n) {
 
-    return this.getBondAnalysisModel(bondAnalysisModel).getNumberOfDOF(n);
+    return this.getBondAnalysisModel(bondAnalysisModel).getNumberOfDof(n);
   }
 
   @Override
@@ -208,13 +205,12 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
 
     IMatrix jacobian = new IMatrix(2, 2);
     jacobian.mul(dl, cN);
-    double detJ = jacobian.determinantLU();
+    double detJ = jacobian.determinantLu();
     return detJ;
   }
 
   /**
    * Returns the Embedded layer jacobian transformation ac.
-   * 
    * @param dl The matrix containing local derivates of shape functions.
    * @param cN The matrix containing the nodal coordinates in cartesian system.
    * @return The Embedded jacobian transformation.
@@ -244,25 +240,22 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
-   * Returns the Matrix that transforms the strain field of the parent element
-   * in a component axis reinforced layer (T).
-   * 
+   * Returns the Matrix that transforms the strain field of the parent element in a component axis reinforced layer (T).
    * @param cosDir The vector containing directors cosines.
-   * @return t The matrix representing the transformation between internal
-   *         variable and state variable in the steel (T)
+   * @return t The matrix representing the transformation between internal variable and state variable in the steel (T)
    */
 
   public IMatrix getParentStrainTransformationMatrix(IVector cosDir) {
 
-    int nIDV = this.getParentAnalysisModel().getNumberOfDualInternalVariables();
-    IMatrix t = new IMatrix(1, nIDV);
+    int nIdv = this.getParentAnalysisModel().getNumberOfDualInternalVariables();
+    IMatrix t = new IMatrix(1, nIdv);
     double l = cosDir.getElement(0);
     double m = cosDir.getElement(1);
 
     t.setElement(0, 0, l * l);
     t.setElement(0, 1, m * m);
 
-    if (nIDV > 3) {
+    if (nIdv > 3) {
       double n = cosDir.getElement(2);
       t.setElement(0, 2, n * n);
       t.setElement(0, 3, l * m);
@@ -278,13 +271,10 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
 
   /**
    * Returns the Embedded Internal Variable Operator (Bs).
-   * 
    * @param d The matrix containing local derivates of parent shape functions.
-   * @param cN The matrix containing the parent nodal coordinates in cartesian
-   *          system.
+   * @param cN The matrix containing the parent nodal coordinates in cartesian system.
    * @param cosDir The vector containing directors cosines.
-   * @return The matrix representing the transformation between internal
-   *         variable and state variable in the steel (Bs)
+   * @return The matrix representing the transformation between internal variable and state variable in the steel (Bs)
    */
   public IMatrix getBs(IMatrix d, IMatrix cN, IVector cosDir) {
 
@@ -296,12 +286,9 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
 
   /**
    * Returns the Bond Internal Variable Operator (Bb).
-   * 
    * @param d The matrix containing local derivates of embedde shape functions.
-   * @param cN The matrix containing the layer nodal coordinates in cartesian
-   *          system.
-   * @return The matrix representing the transformation between internal
-   *         variable and state variable (B)
+   * @param cN The matrix containing the layer nodal coordinates in cartesian system.
+   * @return The matrix representing the transformation between internal variable and state variable (B)
    */
   public IMatrix getBondInternalVariablesOperator(IMatrix d, IMatrix cN) {
 
@@ -312,15 +299,12 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
-   * Returns the Internal Variable Operator matrix related to analysis model the
-   * parente element.
-   * 
+   * Returns the Internal Variable Operator matrix related to analysis model the parente element.
    * @param d The matrix containing local derivates of shape functions.
    * @param d2 The matrix containing local second derivates of shape functions.
    * @param n The vector containing shape functions in natural coordinates.
    * @param c The matrix containing nodal coordinates in cartesian system.
-   * @return The matrix representing the transformation between internal
-   *         variable and state variable (B)
+   * @return The matrix representing the transformation between internal variable and state variable (B)
    */
   public IMatrix getParentInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 
@@ -328,22 +312,15 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
-   * Returns the Internal Variable Operator matrix related to analysis model the
-   * bond element.
-   * 
+   * Returns the Internal Variable Operator matrix related to analysis model the bond element.
    * @param d The matrix containing local derivates of parent shape functions.
-   * @param cN The matrix containing the parent nodal coordinates in cartesian
-   *          system.
-   * @param dlayer The matrix containing local derivates of embedde shape
-   *          functions.
-   * @param cNLayer The matrix containing the layer nodal coordinates in
-   *          cartesian system.
+   * @param cN The matrix containing the parent nodal coordinates in cartesian system.
+   * @param dlayer The matrix containing local derivates of embedde shape functions.
+   * @param cNLayer The matrix containing the layer nodal coordinates in cartesian system.
    * @param cosDir The vector containing directors cosines.
-   * @return The matrix representing the transformation between internal
-   *         variable and state variable (B)
+   * @return The matrix representing the transformation between internal variable and state variable (B)
    */
-  public IMatrix getLayerInternalVariablesOperator(IMatrix d, IMatrix cN, IMatrix dlayer, IMatrix cNLayer,
-      IVector cosDir) {
+  public IMatrix getLayerInternalVariablesOperator(IMatrix d, IMatrix cN, IMatrix dlayer, IMatrix cNLayer, IVector cosDir) {
 
     IMatrix bs = this.getBs(d, cN, cosDir);
     IMatrix bb = this.getBondInternalVariablesOperator(dlayer, cNLayer);
@@ -355,12 +332,9 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
-   * Mounts the matrix of the material properties for the analysis model the
-   * Parent Element.
-   * 
+   * Mounts the matrix of the material properties for the analysis model the Parent Element.
    * @param e The matrix of material properties.
-   * @return The matrix representing the transformation between dual internal
-   *         variable and the internal variable (D)
+   * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
    */
   public IMatrix getParentDualInternalVariablesOperator(IMatrix e) {
 
@@ -368,13 +342,10 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
-   * Mounts the matrix of the material properties for the analysis model the
-   * Parent Element.
-   * 
+   * Mounts the matrix of the material properties for the analysis model the Parent Element.
    * @param e The matrix of material properties.
    * @param analysismodel analysismodel
-   * @return The matrix representing the transformation between dual internal
-   *         variable and the internal variable (D)
+   * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
    */
   public IMatrix getEmbeddedLayerDualInternalVariablesOperator(IMatrix e, String analysismodel) {
 
@@ -382,14 +353,11 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
-   * Mounts the matrix of the material properties for the analysis model the
-   * Parent Element.
-   * 
+   * Mounts the matrix of the material properties for the analysis model the Parent Element.
    * @param e The matrix of material properties.
    * @param bondAnalysisModel;
    * @param bondAnalysisModel bondAnalysisModel;
-   * @return The matrix representing the transformation between dual internal
-   *         variable and the internal variable (D)
+   * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
    */
   public IMatrix getBondDualInternalVariablesOperator(IMatrix e, String bondAnalysisModel) {
 
@@ -397,11 +365,9 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
-   * Modifies matrix of the Dual Internal Variable Operator for the analysis
-   * model the parent element. the parent Element
-   * 
-   * @param e The matrix representing the transformation between dual internal
-   *          variable and the internal variable (D).
+   * Modifies matrix of the Dual Internal Variable Operator for the analysis model the parent element. the parent
+   * Element
+   * @param e The matrix representing the transformation between dual internal variable and the internal variable (D).
    * @param gps The GeometricProperties of Degeneration.
    * @return The Dual Internal Variable Operator modified.
    */
@@ -411,41 +377,32 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
-   * Modifies matrix of the Dual Internal Variable Operator for the analysis
-   * model the emebedded layer. the parent Element
-   * 
-   * @param e The matrix representing the transformation between dual internal
-   *          variable and the internal variable (D).
+   * Modifies matrix of the Dual Internal Variable Operator for the analysis model the emebedded layer. the parent
+   * Element
+   * @param e The matrix representing the transformation between dual internal variable and the internal variable (D).
    * @param gps The GeometricProperties of Degeneration.
-   * @param layerAnalysisModel
+   * @param layerAnalysisModel layerAnalysisModel
    * @return The Dual Internal Variable Operator modified.
    */
-  public IMatrix modifyDualInternalVariablesOperatorOfEmbeddeLayerElement(IMatrix e, GeometricProperties gps,
-      String layerAnalysisModel) {
+  public IMatrix modifyDualInternalVariablesOperatorOfEmbeddeLayerElement(IMatrix e, GeometricProperties gps, String layerAnalysisModel) {
 
     return this.getLayerAnalysisModel(layerAnalysisModel).modifyDualInternalVariablesOperator(e, gps);
   }
 
   /**
-   * Modifies matrix of the Dual Internal Variable Operator for the analysis
-   * model the bond part. the parent Element
-   * 
-   * @param e The matrix representing the transformation between dual internal
-   *          variable and the internal variable (D).
+   * Modifies matrix of the Dual Internal Variable Operator for the analysis model the bond part. the parent Element
+   * @param e The matrix representing the transformation between dual internal variable and the internal variable (D).
    * @param gps The GeometricProperties of Degeneration.
    * @param bondAnalysisModel bondAnalysisModel
    * @return The Dual Internal Variable Operator modified.
    */
-  public IMatrix modifyDualInternalVariablesOperatorOfBond(IMatrix e, GeometricProperties gps,
-      String bondAnalysisModel) {
+  public IMatrix modifyDualInternalVariablesOperatorOfBond(IMatrix e, GeometricProperties gps, String bondAnalysisModel) {
 
     return this.getBondAnalysisModel(bondAnalysisModel).modifyDualInternalVariablesOperator(e, gps);
   }
 
   /**
-   * Modifies vector of the Dual Internal Variable Operator for the analysis the
-   * parent element.
-   * 
+   * Modifies vector of the Dual Internal Variable Operator for the analysis the parent element.
    * @param s The Dual Internal Variable Vector.
    * @param gps The GeometricProperties of Degeneration.
    * @return The Dual Internal Variable Vector modified.
@@ -456,44 +413,35 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
-   * Modifies vector of the Dual Internal Variable Operator for the analysis
-   * model the embedded layer.
-   * 
+   * Modifies vector of the Dual Internal Variable Operator for the analysis model the embedded layer.
    * @param s The Dual Internal Variable Vector.
    * @param gps The GeometricProperties of Degeneration.
    * @param layerAnalysisModel layerAnalysisModel
    * @return The Dual Internal Variable Vector modified.
    */
-  public IVector modifyDualInternalVariablesVectorOfEmbeddeLayerElement(IVector s, GeometricProperties gps,
-      String layerAnalysisModel) {
+  public IVector modifyDualInternalVariablesVectorOfEmbeddeLayerElement(IVector s, GeometricProperties gps, String layerAnalysisModel) {
 
     return this.getLayerAnalysisModel(layerAnalysisModel).modifyDualInternalVariablesVector(s, gps);
   }
 
   /**
-   * Modifies vector of the Dual Internal Variable Operator for the analysis
-   * model the bond.
-   * 
+   * Modifies vector of the Dual Internal Variable Operator for the analysis model the bond.
    * @param s The Dual Internal Variable Vector.
    * @param gps The GeometricProperties of Degeneration.
    * @param layerAnalysisModel layerAnalysisModel
    * @return The Dual Internal Variable Vector modified.
    */
-  public IVector modifyDualInternalVariablesVectorOfBond(IVector s, GeometricProperties gps,
-      String layerAnalysisModel) {
+  public IVector modifyDualInternalVariablesVectorOfBond(IVector s, GeometricProperties gps, String layerAnalysisModel) {
 
     return this.getLayerAnalysisModel(layerAnalysisModel).modifyDualInternalVariablesVector(s, gps);
   }
 
   /**
-   * Mounts the State Variable operator matrix accordingly to the parente
-   * elemente AnalysisModel.
-   * 
+   * Mounts the State Variable operator matrix accordingly to the parente elemente AnalysisModel.
    * @param d The matrix containing local derivates of shape functions.
    * @param n The vector containing shape functions in natural coordinates.
    * @param c The matrix containing nodal coordinates in cartesian system.
-   * @return The State Variable operator matrix accordingly to the AnalysisModel
-   *         type.
+   * @return The State Variable operator matrix accordingly to the AnalysisModel type.
    */
   public IMatrix getParenteStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 
@@ -501,15 +449,12 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
-   * Mounts the State Variable operator matrix accordingly to the embedded layer
-   * AnalysisModel.
-   * 
+   * Mounts the State Variable operator matrix accordingly to the embedded layer AnalysisModel.
    * @param d The matrix containing local derivates of shape functions.
    * @param n The vector containing shape functions in natural coordinates.
    * @param c The matrix containing nodal coordinates in cartesian system.
    * @param layerAnalysisModel layerAnalysisModel
-   * @return The State Variable operator matrix accordingly to the AnalysisModel
-   *         type.
+   * @return The State Variable operator matrix accordingly to the AnalysisModel type.
    */
   public IMatrix getEmbeddedLayerStateVariablesOperator(IMatrix d, IVector n, IMatrix c, String layerAnalysisModel) {
 
@@ -517,15 +462,12 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   /**
-   * Mounts the State Variable operator matrix accordingly to the bond element
-   * AnalysisModel.
-   * 
+   * Mounts the State Variable operator matrix accordingly to the bond element AnalysisModel.
    * @param d The matrix containing local derivates of shape functions.
    * @param n The vector containing shape functions in natural coordinates.
    * @param c The matrix containing nodal coordinates in cartesian system.
    * @param bondAnalysisModel bondAnalysisModel
-   * @return The State Variable operator matrix accordingly to the AnalysisModel
-   *         type.
+   * @return The State Variable operator matrix accordingly to the AnalysisModel type.
    */
   public IMatrix getBondParenteStateVariablesOperator(IMatrix d, IVector n, IMatrix c, String bondAnalysisModel) {
 
@@ -534,14 +476,14 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
 
   @Override
   public int getNumberOfInternalVariables() {
-    int nIV = this.getParentAnalysisModel().getNumberOfInternalVariables() + 1;
-    return nIV;
+    int nIv = this.getParentAnalysisModel().getNumberOfInternalVariables() + 1;
+    return nIv;
   }
 
   @Override
   public int getNumberOfDualInternalVariables() {
-    int nDIV = this.getParentAnalysisModel().getNumberOfDualInternalVariables() + 1;
-    return nDIV;
+    int nDiv = this.getParentAnalysisModel().getNumberOfDualInternalVariables() + 1;
+    return nDiv;
   }
 
   @Override
@@ -585,8 +527,8 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
-    StringPointValues spvParent = this.getParentAnalysisModel().getDOFLabels();
+  public StringPointValues getDofLabels() {
+    StringPointValues spvParent = this.getParentAnalysisModel().getDofLabels();
     StringPointValues spv = new StringPointValues();
     ListIterator<String> pointValues = spvParent.getStringPointValue().listIterator();
     while (pointValues.hasNext()) {
@@ -598,10 +540,10 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
 
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -609,17 +551,17 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
 
     return this.getDominion() * n;
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     int index = -1;
-    int n = this.getDOFLabels().getSize();
+    int n = this.getDofLabels().getSize();
     for (int i = 0; i < n; i++) {
-      if (s.trim().equals(this.getDOFLabels().getStringPointValue(i))) {
+      if (s.trim().equals(this.getDofLabels().getStringPointValue(i))) {
         index = i;
       }
     }
@@ -627,12 +569,12 @@ public class CompositeReinforcedConcrete extends CompositeAnalysisModel {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
 
     boolean b = false;
-    int nDOF = this.getDOFLabels().getSize();
-    for (int i = 0; i < nDOF; i++) {
-      if (s.trim().equals(this.getDOFLabels().getStringPointValue(i))) {
+    int nDof = this.getDofLabels().getSize();
+    for (int i = 0; i < nDof; i++) {
+      if (s.trim().equals(this.getDofLabels().getStringPointValue(i))) {
         b = true;
       }
     }

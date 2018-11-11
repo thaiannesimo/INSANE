@@ -62,7 +62,8 @@ import javax.swing.JTextField;
 public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
-  private JButton btnOk, btnCancel;
+  private JButton btnOk;
+  private JButton btnCancel;
   private boolean existName;
   private JTextField txtfName;
   private Container container;
@@ -96,29 +97,26 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
   /** Initializes the components of the dialog. */
   public void initialize() {
-    Dimension dimPanel = new Dimension(290, 35);
-    Dimension dimButtons = new Dimension(85, 25);
-    Dimension dimTxtFields = new Dimension(200, 20);
+
     Dimension dimLabels = new Dimension(50, 20);
 
     Image ico = Toolkit.getDefaultToolkit()
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
-    // ----------------------------------------------------------------------
     // Labels
     JLabel lblName = new JLabel(bundle.getString("dlgMaterial_msg9"));
     this.setDimensionComponent(lblName, dimLabels);
 
-    // ----------------------------------------------------------------------
     // TextFields
     int next = (loadingNames.size() + 1);
     txtfName = new JTextField(bundle2.getString("loading") + " " + next);
+    Dimension dimTxtFields = new Dimension(200, 20);
     this.setDimensionComponent(txtfName, dimTxtFields);
 
-    // ----------------------------------------------------------------------
     // Buttons
     btnOk = new JButton(bundle.getString("btnOk"));
+    Dimension dimButtons = new Dimension(85, 25);
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.addActionListener(new ActionListener() {
 
@@ -134,14 +132,11 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
           ConstantFunction function = new ConstantFunction();
           function.setAmplitude(1.0);
-          function.setLabel("Function-" + function.getAmplitude()); // REVISÃO:
-                                                                    // "Function-"
-                                                                    // +
-                                                                    // function.getAmplitude()
+          function.setLabel("Function-" + function.getAmplitude());
 
           loadCase.setScalarFunction(function);
 
-          if (!combinable.getValidStepsFromINSANE()[0].equals("Not Supported")) {
+          if (!combinable.getValidStepsFromInsane()[0].equals("Not Supported")) {
             loadCase.setIsIncremental(true);
           }
 
@@ -179,10 +174,10 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
     });
     getRootPane().setDefaultButton(btnCancel);
 
-    // ----------------------------------------------------------------------
     // Panels
     JPanel panel1 = new JPanel();
     panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
+    Dimension dimPanel = new Dimension(290, 35);
     this.setDimensionComponent(panel1, dimPanel);
     panel1.add(lblName);
     panel1.add(txtfName);
@@ -193,15 +188,12 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
     panelButtons.add(btnOk);
     panelButtons.add(btnCancel);
 
-    // ----------------------------------------------------------------------
     // The Container
     container = getContentPane();
     container.setLayout(new BorderLayout());
     container.add(BorderLayout.CENTER, panel1);
     container.add(BorderLayout.SOUTH, panelButtons);
   }
-
-  // ****************************************************************************
 
   /**
    * Sets the dimensions for the components.
@@ -216,14 +208,10 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
     comp.setMaximumSize(dim);
   }
 
-  // ****************************************************************************
-
   @Override
   public String getName() {
     return this.txtfName.getText();
   }
-
-  // ****************************************************************************
 
   /**
    * Verify if the name of the model already exist.
@@ -249,13 +237,9 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
   }
 
-  /**
-   * 
-   * @param e the event
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
-
   }
 
-} // end
+}

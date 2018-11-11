@@ -36,17 +36,21 @@ public class RFunction extends WeightFunction implements java.io.Serializable {
 
   private static final long serialVersionUID = 1L;
 
+  /** {@inheritDoc} 
+   * */
   @Override
-  public double getValue(double r) {
-    if (r >= 1.0) {
+  public double getValue(double ray) {
+    if (ray >= 1.0) {
       return 0;
     } else {
       return 1.0;
     }
   }
 
+  /** {@inheritDoc} 
+   * */
   @Override
-  public double getFirstDerivativeValue(double r) {
+  public double getFirstDerivativeValue(double ray) {
     return 0.0;
   }
 }

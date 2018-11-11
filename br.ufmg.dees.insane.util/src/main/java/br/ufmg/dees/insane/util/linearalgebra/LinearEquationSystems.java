@@ -72,8 +72,7 @@ public class LinearEquationSystems implements Serializable {
   /**
    * Sets the A IMatrix of this Solution.
    * 
-   * @param aux
-   *          The A IMatrix of this Solution.
+   * @param aux The A IMatrix of this Solution.
    */
   public void setAMatrix(IMatrix aux) {
     a = aux;
@@ -91,8 +90,7 @@ public class LinearEquationSystems implements Serializable {
   /**
    * Sets the B IVector of this Solution.
    * 
-   * @param aux
-   *          The B IVector of this Solution.
+   * @param aux The B IVector of this Solution.
    */
   public void setBVector(IVector aux) {
     b = aux;
@@ -101,8 +99,7 @@ public class LinearEquationSystems implements Serializable {
   /**
    * Adds the given IVector to the B IVector of this Solution. B = B + a
    * 
-   * @param a
-   *          The IVector to be added to the B IVector of this Solution.
+   * @param a The IVector to be added to the B IVector of this Solution.
    */
   public void addToBVector(IVector a) {
     b.add(a);
@@ -111,8 +108,7 @@ public class LinearEquationSystems implements Serializable {
   /**
    * Subtracts the given IVector from the B IVector of this Solution. B = B - a
    * 
-   * @param a
-   *          The IVector to be subtracted from the B IVector of this Solution.
+   * @param a The IVector to be subtracted from the B IVector of this Solution.
    */
   public void subFromBVector(IVector a) {
     b.sub(a);
@@ -130,8 +126,7 @@ public class LinearEquationSystems implements Serializable {
   /**
    * Sets the X IVector of this Solution.
    * 
-   * @param aux
-   *          The X IVector of this Solution.
+   * @param aux The X IVector of this Solution.
    */
   public void setXVector(IVector aux) {
     x = aux;
@@ -145,8 +140,7 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * @param tol
-   *          Tolerance used on the Babuska procedure.
+   * @param tol Tolerance used on the Babuska procedure.
    */
   public void setBabuskaTol(double tol) {
     this.babuskaTol = tol;
@@ -160,8 +154,7 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * @param perturb
-   *          The perturbation used on the Babuska procedure.
+   * @param perturb The perturbation used on the Babuska procedure.
    */
   public void setBabuskaPerturb(double perturb) {
     this.babuskaPerturb = perturb;
@@ -175,14 +168,14 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * @param gradTol
-   *          The tolerance used on the Conjugated Gradients method.
+   * @param gradTol The tolerance used on the Conjugated Gradients method.
    */
   public void setGradTol(double gradTol) {
     this.gradTol = gradTol;
   }
 
   /**
+   * Returns the iterations.
    * @return the iterations
    */
   public int getIterations() {
@@ -190,8 +183,8 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * @param iterations
-   *          the iterations to set
+   * Sets the iterations.
+   * @param iterations the iterations to set
    */
   public void setIterations(int iterations) {
     this.iterations = iterations;
@@ -215,8 +208,7 @@ public class LinearEquationSystems implements Serializable {
    * Solves the linear equations system <i>A*X=B</i><br>
    * A and B must have been previously set.
    * 
-   * @param lu
-   *          Given matrix LU
+   * @param lu Given matrix LU
    */
   public void croutSolver(IMatrix lu) {
     x = new IVector(a.getNumRow());
@@ -224,6 +216,39 @@ public class LinearEquationSystems implements Serializable {
     x.ludBackSolve(lu, b, permutation);
   }
 
+  /**
+   * Solves the system for the variable X.<br>
+   * Solves the linear equations system <i>M*X=V</i>
+   * 
+   * @param m matrix
+   * @param v vector
+   * @return unknown vector
+   */
+  public IVector croutSolver(IMatrix m, IVector v) {
+    x = new IVector(m.getNumRow());
+    IMatrix cho = new IMatrix(m.getNumRow(), m.getNumCol());
+    IVector permutation = new IVector(m.getNumRow());
+    m.lud(cho, permutation);
+    x.ludBackSolve(cho, v, permutation);
+    return x;
+  }
+
+  /**
+   * Solves the system for the variable X.<br>
+   * Solves the linear equations system <i>M*X=V</i>
+   * 
+   * @param m matrix
+   * @param v vector
+   * @param lu Given matrix LU
+   * @param permutation Vector permutation
+   * @return unknown vector
+   */
+  public IVector croutSolver(IMatrix m, IVector v, IMatrix lu, IVector permutation) {
+    x = new IVector(m.getNumRow());
+    x.ludBackSolve(lu, v, permutation);
+    return x;
+  }
+  
   /**
    * Solves the system for the variable X Solves the linear equations system
    * A*X=B by the Cholesky Method A and B must have been previously set.
@@ -240,8 +265,7 @@ public class LinearEquationSystems implements Serializable {
    * A*X=B by the Cholesky Method, given the L matrix A and B must have been
    * previously set.
    * 
-   * @param l
-   *          given matrix L
+   * @param l given matrix L
    */
   public void choleskySolver(IMatrix l) {
     x = new IVector(a.getNumRow());
@@ -252,16 +276,13 @@ public class LinearEquationSystems implements Serializable {
    * Solves the system for the variable X by the Cholesky Method.<br>
    * Solves the linear equations system <i>M*X=V</i>
    * 
-   * @param m
-   *          matrix
-   * @param v
-   *          vector
+   * @param m matrix
+   * @param v vector
    * @return unknown vector
    */
   public IVector choleskySolver(IMatrix m, IVector v) {
     x = new IVector(m.getNumRow());
-    IMatrix cho = (IMatrix) m.clone(); // new IMatrix(m.getNumRow(),
-                                       // m.getNumCol());
+    IMatrix cho = (IMatrix) m.clone();
     cho.setZero();
     m.choleskyD(cho);
     x.choleskyDBackSolve(cho, v);
@@ -273,15 +294,11 @@ public class LinearEquationSystems implements Serializable {
    * matrix.<br>
    * Solves the linear equations system <i>M*X=V</i>
    * 
-   * @param m
-   *          matrix
-   * @param v
-   *          vector
-   * @param l
-   *          given matrix L
+   * @param m matrix
+   * @param v vector
+   * @param l given matrix L
    * @return unknown vector
    * 
-
    */
   public IVector choleskySolver(IMatrix m, IVector v, IMatrix l) {
     x = new IVector(m.getNumRow());
@@ -303,53 +320,10 @@ public class LinearEquationSystems implements Serializable {
    * Solves the system for the variable X.<br>
    * Solves the linear equations system <i>M*X=V</i>
    * 
-   * @param m
-   *          matrix
-   * @param v
-   *          vector
-   * @return unknown vector
-   */
-  public IVector croutSolver(IMatrix m, IVector v) {
-    x = new IVector(m.getNumRow());
-    IMatrix cho = new IMatrix(m.getNumRow(), m.getNumCol());
-    IVector permutation = new IVector(m.getNumRow());
-    m.lud(cho, permutation);
-    x.ludBackSolve(cho, v, permutation);
-    return x;
-  }
-
-  /**
-   * Solves the system for the variable X.<br>
-   * Solves the linear equations system <i>M*X=V</i>
-   * 
-   * @param m
-   *          matrix
-   * @param v
-   *          vector
-   * @param lu
-   *          Given matrix LU
-   * @param permutation
-   *          Vector permutation
-   * @return unknown vector
-   */
-  public IVector croutSolver(IMatrix m, IVector v, IMatrix lu, IVector permutation) {
-    x = new IVector(m.getNumRow());
-    x.ludBackSolve(lu, v, permutation);
-    return x;
-  }
-
-  /**
-   * Solves the system for the variable X.<br>
-   * Solves the linear equations system <i>M*X=V</i>
-   * 
-   * @param m
-   *          matrix
-   * @param v
-   *          vector
-   * @param lu
-   *          returns the LU matrix
-   * @param permutation
-   *          returns the permutation vector
+   * @param m matrix
+   * @param v vector
+   * @param lu returns the LU matrix
+   * @param permutation returns the permutation vector
    * @return unknown vector
    */
   public IVector croutSolver2(IMatrix m, IVector v, IMatrix lu, IVector permutation) {
@@ -364,10 +338,8 @@ public class LinearEquationSystems implements Serializable {
    * Gradients. The preconditioner used is the Jacobi (or diagonal)
    * preconditioner Ax = b. The A matrix must be symmetric.
    * 
-   * @param a
-   *          Matrix a
-   * @param b
-   *          Matrix b
+   * @param a Matrix a
+   * @param b Matrix b
    * @return Vector x, the result
    */
   public IVector preconditionedConjugateGradientsSolver(IMatrix a, IVector b) {
@@ -395,8 +367,6 @@ public class LinearEquationSystems implements Serializable {
     }
 
     gradTol = 1e-12;
-    // boolean cTest = x.isZero(gradTol);
-    // while (!cTest) {
     while (!r.isZero(gradTol)) {
       if (k == 0) {
         z0 = vDiag.vecDotVec(r);
@@ -417,7 +387,6 @@ public class LinearEquationSystems implements Serializable {
       x.add(x1, p.scaleVector(alpha));
       r.sub(r1, a.mul(p).scaleVector(alpha));
 
-      // cTest = x.isZero(gradTol, x1);
       x1 = (IVector) x.clone();
       r2 = (IVector) r1.clone();
       r1 = (IVector) r.clone();
@@ -432,16 +401,24 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * This method solves a linear system by the Pre-Conditioned Conjugate
+   * Gradients. Ax = b The A IMatrix must be symmetric
+   * 
+   * @return Vector x, the result
+   */
+  public IVector preconditionedConjugateGradientsSolver() {
+    return preconditionedConjugateGradientsSolver(this.getAMatrix(), this.getBVector());
+  }
+  
+  /**
+   * This method solves a linear system by the Pre-Conditioned Conjugate
    * Gradients. The preconditioner used is the Incomplete Cholesky
    * Preconditioner (here called ICP) Ax = b The A matrix must be symmetric
    * 
-   * @param a
-   *          The A matrix of the system Ax = b;
-   * @param b
-   *          The b vector of the system Ax = b;
+   * @param a The A matrix of the system Ax = b;
+   * @param b The b vector of the system Ax = b;
    * @return The vector x, the result of the system.
    */
-  public IVector preconditionedConjugateGradientsSolverICP(IMatrix a, IVector b) {
+  public IVector preconditionedConjugateGradientsSolverIcp(IMatrix a, IVector b) {
     IVector x = new IVector(b);
 
     IMatrix m = new IMatrix(a.getNumCol(), a.getNumCol());
@@ -452,7 +429,6 @@ public class LinearEquationSystems implements Serializable {
     IVector r = new IVector(b.getSize());
     IVector r1 = new IVector(b.getSize());
     IVector r2 = new IVector(b.getSize());
-    IVector z0 = new IVector(b.getSize());
     IVector z1 = new IVector(b.getSize());
     IVector z2 = new IVector(b.getSize());
 
@@ -464,7 +440,8 @@ public class LinearEquationSystems implements Serializable {
     r2 = (IVector) r.clone();
 
     m.inverse();
-
+    
+    IVector z0 = new IVector(b.getSize());
     z0 = m.mul(r);
 
     gradTol = 1e-12;
@@ -503,15 +480,12 @@ public class LinearEquationSystems implements Serializable {
    * this method. This matrix can be generated using the method
    * incompleteCholeskyPreconditioner and making the inversion of this matrix.
    * 
-   * @param a
-   *          The A matrix of the system Ax = b;
-   * @param b
-   *          The b vector of the system Ax = b;
-   * @param m
-   *          The preconditioner matrix.
+   * @param a The A matrix of the system Ax = b;
+   * @param b The b vector of the system Ax = b;
+   * @param m The preconditioner matrix.
    * @return he vector x, the result of the system.
    */
-  public IVector preconditionedConjugateGradientsSolverICP(IMatrix a, IVector b, IMatrix m) {
+  public IVector preconditionedConjugateGradientsSolverIcp(IMatrix a, IVector b, IMatrix m) {
     IVector x = new IVector(b);
 
     int k = 0;
@@ -566,15 +540,12 @@ public class LinearEquationSystems implements Serializable {
    * internal linear systems are solved by the Pre-Conditioned Conjugate
    * Gradients procedure.
    * 
-   * @param k
-   *          Matrix K
-   * @param f
-   *          Vector F
+   * @param k Matrix K
+   * @param f Vector F
    * @return Vector U, the result
    */
-  public IVector babuskaSolverWithPCCGDiag(IMatrix k, IVector f) {
+  public IVector babuskaSolverWithPccgDiag(IMatrix k, IVector f) {
 
-    IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
 
@@ -585,7 +556,8 @@ public class LinearEquationSystems implements Serializable {
 
     IVector fn = new IVector(tij.getSize());
     fn = tij.vecDotVec(f);
-
+    
+    IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
     ke.normPrincDiag(tij, k);
     kn.set(ke);
 
@@ -628,20 +600,17 @@ public class LinearEquationSystems implements Serializable {
    * internal linear systems are solved by the Pre-Conditioned Conjugate
    * Gradients procedure and Matrix Preconditioned.
    * 
-   * @param k
-   *          Matrix K
-   * @param f
-   *          Vector F
+   * @param k Matrix K
+   * @param f Vector F
    * @return Vector U, the result
    */
-  public IVector babuskaSolverWithPCCGCholInc(IMatrix k, IVector f) {
+  public IVector babuskaSolverWithPccgCholInc(IMatrix k, IVector f) {
 
     // Matrix Preconditioned
     IMatrix m = new IMatrix(k.getNumCol(), k.getNumCol());
     m = k.incompleteCholeskyPreconditioner();
     m.inverse();
 
-    IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
 
@@ -653,19 +622,20 @@ public class LinearEquationSystems implements Serializable {
     IVector fn = new IVector(tij.getSize());
     fn = tij.vecDotVec(f);
 
+    IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
     ke.normPrincDiag(tij, k);
     kn.set(ke);
 
     double babuskaPert = 1e-10;
     ke.addPerturbDiag(babuskaPert);
 
-    IVector u0 = preconditionedConjugateGradientsSolverICP(ke, fn, m);
+    IVector u0 = preconditionedConjugateGradientsSolverIcp(ke, fn, m);
 
     IVector r0 = (IVector) fn.clone();
     IVector temp1 = kn.mul(u0);
     r0.sub(temp1);
 
-    IVector e0 = preconditionedConjugateGradientsSolverICP(ke, r0, m);
+    IVector e0 = preconditionedConjugateGradientsSolverIcp(ke, r0, m);
 
     IVector ri = (IVector) r0.clone();
     IVector ui = (IVector) u0.clone();
@@ -675,7 +645,7 @@ public class LinearEquationSystems implements Serializable {
 
     while (Math.abs(var) > babuskaTol) {
       ri.sub(kn.mul(ei));
-      ei = preconditionedConjugateGradientsSolverICP(ke, ri, m);
+      ei = preconditionedConjugateGradientsSolverIcp(ke, ri, m);
       ui.add(ei);
       var = (kn.mul(ei).dot(ei) / kn.mul(ui).dot(ui));
     }
@@ -687,15 +657,12 @@ public class LinearEquationSystems implements Serializable {
    * This method solves a linear system by the Babuska procedure KU = F. The
    * internal linear systems are solved by the Cholesky procedure
    * 
-   * @param k
-   *          Matrix K
-   * @param f
-   *          Vector F
+   * @param k Matrix K
+   * @param f Vector F
    * @return Vector U, the result
    */
   public IVector babuskaSolverWithCholesky(IMatrix k, IVector f) {
 
-    IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
 
@@ -707,6 +674,7 @@ public class LinearEquationSystems implements Serializable {
     IVector fn = (IVector) f.clone();
     fn = tij.vecDotVec(f);
 
+    IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
     ke.normPrincDiag(tij, k);
     kn.set(ke);
 
@@ -752,7 +720,6 @@ public class LinearEquationSystems implements Serializable {
    */
   public IVector babuskaSolverWithCrout(IMatrix k, IVector f) {
 
-    IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
 
@@ -764,6 +731,7 @@ public class LinearEquationSystems implements Serializable {
     IVector fn = new IVector(tij.getSize());
     fn = tij.vecDotVec(f);
 
+    IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
     ke.normPrincDiag(tij, k);
     kn.set(ke);
 
@@ -804,25 +772,9 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * This method solves a linear system by the Pre-Conditioned Conjugate
-   * Gradients. Ax = b The A IMatrix must be symmetric
-   * 
-   * @return Vector x, the result
-   */
-  public IVector preconditionedConjugateGradientsSolver() {
-    return preconditionedConjugateGradientsSolver(this.getAMatrix(), this.getBVector());
-  }
-
-  /**
-   * @param a
-   *          The degree second term coefficient of the degree third equation to
-   *          be resolved.
-   * @param b
-   *          The degree first term coefficient of the degree third equation to
-   *          be resolved.
-   * @param c
-   *          The degree zero term coefficient of the degree third equation to
-   *          be resolved.
+   * @param a The degree second term coefficient of the degree third equation to be resolved.
+   * @param b The degree first term coefficient of the degree third equation to be resolved.
+   * @param c The degree zero term coefficient of the degree third equation to be resolved.
    * @return The roots of the degree third equation.
    */
   public IVector cardanMethod(double a, double b, double c) {

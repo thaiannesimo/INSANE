@@ -32,7 +32,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing constitutiveModel for moment cuvature models.
- * 
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */
@@ -52,7 +51,6 @@ public class MomentCurvatureTable implements MomentCurvatureLaw {
 
   /**
    * Returns the value of tangent modulus for a given slip.
-   * 
    * @param c curvature
    * @return Tangent modulus
    */
@@ -115,7 +113,6 @@ public class MomentCurvatureTable implements MomentCurvatureLaw {
 
   /**
    * Returns the value of secant modulus for a given slip.
-   * 
    * @param c curvature
    * @return Secant modulus
    */
@@ -184,11 +181,10 @@ public class MomentCurvatureTable implements MomentCurvatureLaw {
 
       return secantModulus;
     }
-  };
+  }
 
   /**
    * Returns the value of tangent modulus for a given slip.
-   * 
    * @param c curvature
    * @return Tangent modulus
    */
@@ -204,7 +200,6 @@ public class MomentCurvatureTable implements MomentCurvatureLaw {
 
   /**
    * Returns the value of tangent modulus for a given slip.
-   * 
    * @param c curvature
    * @return Tangent modulus
    */
@@ -238,7 +233,6 @@ public class MomentCurvatureTable implements MomentCurvatureLaw {
 
   /**
    * Returns the value of tangent modulus for a given slip.
-   * 
    * @param c curvature
    * @return Tangent modulus
    */
@@ -272,7 +266,6 @@ public class MomentCurvatureTable implements MomentCurvatureLaw {
 
   /**
    * Returns the value of secant modulus for a given slip.
-   * 
    * @param c curvature
    * @return Secant modulus
    */
@@ -288,7 +281,6 @@ public class MomentCurvatureTable implements MomentCurvatureLaw {
 
   /**
    * Returns the value of secant modulus for a given slip.
-   * 
    * @param c curvature
    * @return Secant modulus
    */
@@ -328,7 +320,6 @@ public class MomentCurvatureTable implements MomentCurvatureLaw {
 
   /**
    * Returns the value of secant modulus for a given slip.
-   * 
    * @param c curvature
    * @return Secant modulus
    */
@@ -367,9 +358,7 @@ public class MomentCurvatureTable implements MomentCurvatureLaw {
   }
 
   /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#getLabel()
+   * Returns label.
    * @return label
    */
   public String getLabel() {
@@ -377,9 +366,7 @@ public class MomentCurvatureTable implements MomentCurvatureLaw {
   }
 
   /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#setLabel(java.lang.String)
+   * Sets label.
    * @param label label
    */
   public void setLabel(String label) {
@@ -397,6 +384,7 @@ public class MomentCurvatureTable implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns points lists.
    * @return points lists
    */
   public ArrayList<IPoint3d> getMcNegativePointsList() {
@@ -404,6 +392,7 @@ public class MomentCurvatureTable implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets McNegativePointsList.
    * @param mcNegativePointsList points list
    */
   public void setMcNegativePointsList(ArrayList<IPoint3d> mcNegativePointsList) {
@@ -411,13 +400,15 @@ public class MomentCurvatureTable implements MomentCurvatureLaw {
   }
 
   /**
-   * @return points lists
+   * Returns mcPositivePointsList.
+   * @return mcPositivePointsList
    */
   public ArrayList<IPoint3d> getMcPositivePointsList() {
     return mcPositivePointsList;
   }
 
   /**
+   * Sets mcPositivePointsList.
    * @param mcPositivePointsList points list
    */
   public void setMcPositivePointsList(ArrayList<IPoint3d> mcPositivePointsList) {

@@ -59,7 +59,7 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
   @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor m = this.getInelasticGrad(am, mat, cv); // m = stress based
-    Tensor mb = this.getElasticTensor(am, mat, cv).ijklDOTkl(m); // mb = strain
+    Tensor mb = this.getElasticTensor(am, mat, cv).ijkldotkl(m); // mb = strain
                                                                  // based
     mb.scale(-1.0);
     return mb;
@@ -68,7 +68,7 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getInelasticGrad(am, mat, cv); // n = stress based
-    Tensor nb = this.getElasticTensor(am, mat, cv).ijklDOTkl(n); // nb = strain
+    Tensor nb = this.getElasticTensor(am, mat, cv).ijkldotkl(n); // nb = strain
                                                                  // based
     return nb;
   }
@@ -150,7 +150,7 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
     d.getTensor().setIdentity();
     d.scale(-(1.0 / 3.0) * tr);
     Tensor s = sig.add2(d);
-    Tensor fi = s.ijDOTij(s);
+    Tensor fi = s.ijdotij(s);
     fi.scale(1.0 / 2.0);
     return fi.getElement(0, 0);
   }
@@ -200,8 +200,8 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
     d.getTensor().setIdentity();
     d.scale(-(1.0 / 3.0) * tr);
     Tensor s = sig.add2(d);
-    Tensor fi = s.ikDOTkj(s);
-    Tensor J3 = s.ijDOTij(fi);
+    Tensor fi = s.ikdotkj(s);
+    Tensor J3 = s.ijdotij(fi);
     J3.scale(1.0 / 3.0);
     return J3.getElement(0, 0);
 
@@ -225,7 +225,7 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
       Tensor s = sig.add2(d);
       Tensor f = new Tensor(2);
       f.getTensor().setIdentity();
-      Tensor t = s.ikDOTkj(s).add2(f.scale(-2.0 * j2 / 3.0));
+      Tensor t = s.ikdotkj(s).add2(f.scale(-2.0 * j2 / 3.0));
       return t;
     }
     return sig;
@@ -273,7 +273,7 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
     Tensor n = this.getInelasticGrad(am, mat, cv);
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
 
-    Tensor dH = n.ijDOTij(elasticTensor.ijklDOTkl(m));
+    Tensor dH = n.ijdotij(elasticTensor.ijkldotkl(m));
 
     Tensor h = new Tensor(0);
     double alpha = ((IVector) cv.get(SLFEPCMRankine.ALPHA)).getElement(0);
@@ -658,14 +658,14 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
     double aux1 = -(3.0 * Math.sqrt(3.0) * j3 / (4.0 * Math.pow(j2, 3.0) * a1) + cos / (2.0 * Math.pow(j2, 1.5)));
     double aux2 = 27.0 * Math.pow(j3, 2.0) * cos / (Math.pow(j2, 4.5) * Math.pow(a1, 3.0));
     double aux3 = aux1 + aux2;
-    Tensor df1 = (this.getdJ2ds(am, mat, cv).ijVECkl(this.getdJ2ds(am, mat, cv))).scale2(aux3);
+    Tensor df1 = (this.getdJ2ds(am, mat, cv).ijveckl(this.getdJ2ds(am, mat, cv))).scale2(aux3);
 
     double aux4 = (cos / Math.sqrt(j2) - 3.0 * Math.sqrt(3.0) * j3 / (2.0 * Math.pow(j2, 2.0) * a1));
     Tensor d = new Tensor(2);
     d.getTensor().setIdentity();
     Tensor i = new Tensor(4);
-    i.setTensor((d.ikVECjl(d)).getTensor());
-    Tensor a2 = d.ijVECkl(d);
+    i.setTensor((d.ikvecjl(d)).getTensor());
+    Tensor a2 = d.ijveckl(d);
     Tensor df2 = i.sub3(a2.scale2(1.0 / 3.0)).scale2(aux4);
 
     double aux5 = Math.sqrt(3.0) / (j2 * a1);
@@ -673,16 +673,16 @@ public class SLFEPCMRankine extends ElastoPlasticConstitutiveModelFilter impleme
 
     double aux6 = 4.0 * Math.sqrt(3.0) / (Math.pow(j2, 2.0) * a1)
         - (18.0 * cos * j3 / (Math.pow(j2, 3.5) * Math.pow(a1, 3.0)));
-    Tensor df4 = this.getdJ2ds(am, mat, cv).ijVECkl(this.getdJ3ds(am, mat, cv)).scale2(aux6);
+    Tensor df4 = this.getdJ2ds(am, mat, cv).ijveckl(this.getdJ3ds(am, mat, cv)).scale2(aux6);
 
     double aux7 = Math.sqrt(3.0) / (2.0 * a1 * Math.pow(j2, 2.0));
     double aux8 = (4.0 * Math.sqrt(3.0) * j3 * cos / Math.pow(a1 * Math.sqrt(j2), 3.0) - 1 / a1)
         * (3.0 * Math.sqrt(3.0) / (2.0 * Math.pow(j2, 2.0)));
     double aux9 = aux7 + aux8;
-    Tensor df5 = this.getdJ3ds(am, mat, cv).ijVECkl(this.getdJ2ds(am, mat, cv)).scale2(aux9);
+    Tensor df5 = this.getdJ3ds(am, mat, cv).ijveckl(this.getdJ2ds(am, mat, cv)).scale2(aux9);
 
     double aux10 = -12.0 * cos / (Math.pow(a1, 3.0) * Math.pow(j2, 2.5));
-    Tensor df6 = this.getdJ3ds(am, mat, cv).ijVECkl(this.getdJ3ds(am, mat, cv)).scale2(aux10);
+    Tensor df6 = this.getdJ3ds(am, mat, cv).ijveckl(this.getdJ3ds(am, mat, cv)).scale2(aux10);
 
     Tensor D2FDS2 = df1.add2(df2.add2(df3.add2(df4.add2(df5.add2(df6)))));
 

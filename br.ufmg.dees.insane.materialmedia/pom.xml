@@ -7,48 +7,31 @@
     <version>1.0-SNAPSHOT</version>
   </parent>
 
-  <!-- The Basics -->
-  <groupId>br.ufmg.dees.insane</groupId>
+  <!-- Project Information -->
   <artifactId>materialmedia</artifactId>
-  <version>1.0-SNAPSHOT</version>
   <packaging>jar</packaging>
-  <dependencies>
-    <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>util</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>analysismodel</artifactId>
-      <version>1.0-SNAPSHOT</version>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>continuouspointmodel</artifactId>
-      <version>1.0-SNAPSHOT</version>
-    </dependency>
-  </dependencies>
-
-  <!-- More Project Information -->
   <name>MaterialMedia</name>
   <description>Insane Materia Media</description>
-  <url>http://www.insane.dees.ufmg.br</url>
-  <inceptionYear>2004</inceptionYear>
-  <licenses>
-    <license>
-      <name>GPL</name>
-      <url>http://www.gnu.org/licenses/gpl.txt</url>
-      <distribution>repo</distribution>
-    </license>
-  </licenses>
 
-  <properties>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-  </properties>
+  <dependencies>
+
+    <!-- Insane dependencies -->
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>analysismodel</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>continuouspointmodel</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>util</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+
+  </dependencies>
+
 </project>

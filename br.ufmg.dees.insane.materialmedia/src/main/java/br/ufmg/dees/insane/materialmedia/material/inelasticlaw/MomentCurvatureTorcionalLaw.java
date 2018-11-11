@@ -1,5 +1,5 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+* INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialmedia.material.inelasticlaw;
 
 /**
  * A class representing constitutiveModel for moment curvature models.
- * 
  * @author Leandro Mota Peres, Roque Pitangueira, Samuel Penna
  * @since September 2013
  */
@@ -43,7 +42,6 @@ public class MomentCurvatureTorcionalLaw implements MomentCurvatureLaw {
 
   /**
    * Returns the value of tangent modulus for a given slip.
-   * 
    * @param c curvature
    * @return Tangent modulus
    */
@@ -59,7 +57,6 @@ public class MomentCurvatureTorcionalLaw implements MomentCurvatureLaw {
 
   /**
    * Returns the value of secant modulus for a given slip.
-   * 
    * @param c curvature
    * @return Secant modulus
    */
@@ -72,12 +69,10 @@ public class MomentCurvatureTorcionalLaw implements MomentCurvatureLaw {
       secantModulus = (((mtcr - mtr) * c + mtr * rtcr - mtcr * rtr) / (rtcr - rtr)) / c;
     }
     return secantModulus;
-  };
+  }
 
   /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#getLabel()
+   * Returns label.
    * @return label
    */
   public String getLabel() {
@@ -85,9 +80,7 @@ public class MomentCurvatureTorcionalLaw implements MomentCurvatureLaw {
   }
 
   /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.materialMedia.material.inelasticlaw.MomentCurvatureLaw#setLabel(java.lang.String)
+   * Sets label.
    * @param label label
    */
   public void setLabel(String label) {
@@ -105,13 +98,15 @@ public class MomentCurvatureTorcionalLaw implements MomentCurvatureLaw {
   }
 
   /**
-   * @return mtr.
+   * Returns mtr.
+   * @return mtr
    */
   public double getMtr() {
     return mtr;
   }
 
   /**
+   * Sets mtr.
    * @param mtr mtr
    */
   public void setMtr(double mtr) {
@@ -119,6 +114,7 @@ public class MomentCurvatureTorcionalLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns mtcr.
    * @return mtcr
    */
   public double getMtcr() {
@@ -126,6 +122,7 @@ public class MomentCurvatureTorcionalLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets mtcr.
    * @param mtcr mtcr
    */
   public void setMtcr(double mtcr) {
@@ -133,6 +130,7 @@ public class MomentCurvatureTorcionalLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns rtr.
    * @return rtr
    */
   public double getRtr() {
@@ -140,6 +138,7 @@ public class MomentCurvatureTorcionalLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets rtr.
    * @param rtr rtr
    */
   public void setRtr(double rtr) {
@@ -147,6 +146,7 @@ public class MomentCurvatureTorcionalLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Returns rtcr.
    * @return rtcr
    */
   public double getRtcr() {
@@ -154,6 +154,7 @@ public class MomentCurvatureTorcionalLaw implements MomentCurvatureLaw {
   }
 
   /**
+   * Sets rtcr.
    * @param rtcr rtcr
    */
   public void setRtcr(double rtcr) {

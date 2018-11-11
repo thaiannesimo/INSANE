@@ -110,6 +110,7 @@ public class InsaneDesktopPane extends JDesktopPane {
   }
 
   /**
+   * Returns the image.
    * @return the image
    */
   public Image getImage() {
@@ -117,6 +118,7 @@ public class InsaneDesktopPane extends JDesktopPane {
   }
 
   /**
+   * Sets the image.
    * @param image the image to set
    */
   public void setImage(Image image) {

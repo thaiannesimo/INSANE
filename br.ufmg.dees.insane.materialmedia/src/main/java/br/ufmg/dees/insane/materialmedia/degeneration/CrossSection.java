@@ -41,7 +41,6 @@ import java.util.ListIterator;
 
 /**
  * A class representing CrossSection Degeneration.
- * 
  * @author Marcos Fonseca
  * @since 31/05/2005
  */
@@ -54,16 +53,14 @@ public class CrossSection extends Degeneration implements Serializable {
 
   @Override
   public IMatrix mountC() throws Exception {
-    IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
-        this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
+    IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     while (mps.hasNext()) {
       MaterialPoint mpt = mps.next();
       mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
-      mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(),
-          (IVector) this.getRepresentation().getConstitutiveVariables().get(CrossSection.GENERALIZED_STRAINS)));
-      IMatrix aux4 = mpt.getCm().mountC(mpt.getContinuousPointModel(), mpt.getMaterial(),
-          mpt.getConstitutiveVariables());
+      mpt.setConstitutiveVariables(OnePointConstModel.STRAINS,
+          this.getMpInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(CrossSection.GENERALIZED_STRAINS)));
+      IMatrix aux4 = mpt.getCm().mountC(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
       aux4.setScale(mpt.getVolumeValue());
       aux.add(aux4);
     }
@@ -72,13 +69,11 @@ public class CrossSection extends Degeneration implements Serializable {
 
   @Override
   public IMatrix mountCt() throws Exception {
-    IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
-        this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
+    IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     while (mps.hasNext()) {
       MaterialPoint mpt = mps.next();
-      IMatrix aux4 = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(),
-          mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
+      IMatrix aux4 = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
       aux4.setScale(mpt.getVolumeValue());
       aux.add(aux4);
     }
@@ -87,13 +82,11 @@ public class CrossSection extends Degeneration implements Serializable {
 
   @Override
   public IMatrix mountCs() throws Exception {
-    IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(),
-        this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
+    IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     while (mps.hasNext()) {
       MaterialPoint mpt = mps.next();
-      IMatrix aux4 = mpt.getCm().mountCs(mpt.getContinuousPointModel(), mpt.getMaterial(),
-          mpt.getConstitutiveVariables());
+      IMatrix aux4 = mpt.getCm().mountCs(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
       aux4.setScale(mpt.getVolumeValue());
       aux.add(aux4);
     }
@@ -107,11 +100,10 @@ public class CrossSection extends Degeneration implements Serializable {
     while (mps.hasNext()) {
       MaterialPoint mpt = mps.next();
       mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
-      IVector strains = this.getMPInternalVariables(mpt.getLabel(), v);
+      IVector strains = this.getMpInternalVariables(mpt.getLabel(), v);
       mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strains);
       if (mpt.getCm() instanceof UnifiedConstitutiveModel) {
-        ((UnifiedConstitutiveModel) mpt.getCm()).getFilter().updateConstitutivesVariables(strains,
-            mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(),
+        ((UnifiedConstitutiveModel) mpt.getCm()).getFilter().updateConstitutivesVariables(strains, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(),
             mpt.getPreviousVariables());
       }
     }
@@ -124,8 +116,7 @@ public class CrossSection extends Degeneration implements Serializable {
 
   @Override
   public void update() {
-    this.getRepresentation().getPreviousVariables().put(CrossSection.GENERALIZED_STRAINS,
-        this.getRepresentation().getConstitutiveVariables().get(CrossSection.GENERALIZED_STRAINS));
+    this.getRepresentation().getPreviousVariables().put(CrossSection.GENERALIZED_STRAINS, this.getRepresentation().getConstitutiveVariables().get(CrossSection.GENERALIZED_STRAINS));
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     while (mps.hasNext()) {
       MaterialPoint mp = mps.next();
@@ -137,20 +128,16 @@ public class CrossSection extends Degeneration implements Serializable {
   public void init() {
     this.getRepresentation().setConstitutiveVariables(new HashMap<Object, Object>(1));
     this.getRepresentation().setPreviousVariables(new HashMap<Object, Object>(1));
-    this.getRepresentation().getPreviousVariables().put(CrossSection.GENERALIZED_STRAINS,
-        new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
-    this.getRepresentation().getConstitutiveVariables().put(CrossSection.GENERALIZED_STRAINS,
-        new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+    this.getRepresentation().getPreviousVariables().put(CrossSection.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+    this.getRepresentation().getConstitutiveVariables().put(CrossSection.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     while (mps.hasNext()) {
       MaterialPoint mp = mps.next();
       mp.init();
     }
 
-    this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR,
-        new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
-    this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR,
-        new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
+    this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+    this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
 
   }
 

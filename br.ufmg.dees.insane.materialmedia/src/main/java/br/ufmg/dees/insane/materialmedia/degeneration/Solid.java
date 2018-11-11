@@ -34,7 +34,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Solid Degeneration.
- * 
  * @author Marcos Fonseca
  * @since 02/12/2005
  */
@@ -88,6 +87,6 @@ public class Solid extends Degeneration {
   @Override
   public void setDegenerationValues(String key, double d) {
     // TODO Auto-generated method stub
-
   }
+
 }

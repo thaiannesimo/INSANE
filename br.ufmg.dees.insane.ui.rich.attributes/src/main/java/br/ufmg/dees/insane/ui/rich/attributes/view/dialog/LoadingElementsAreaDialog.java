@@ -96,8 +96,8 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
   private ArrayList<Face> faceList;
   private Combinable combinable;
   private ArrayList<String> leftList;
-  private ArrayList<String> loadingsID;
-  private ArrayList<String> areaLoadID;
+  private ArrayList<String> loadingsId;
+  private ArrayList<String> areaLoadId;
   private ArrayList<DomainLoad> areaLoadsList;
   private Image ico;
 
@@ -115,9 +115,9 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
     this.intFrame = parent;
     this.faceList = faceList;
     this.combinable = intFrame.getCombinable();
-    this.loadingsID = combinable.getLoadingsLabels();
-    this.areaLoadID = new ArrayList<String>();
-    this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
+    this.loadingsId = combinable.getLoadingsLabels();
+    this.areaLoadId = new ArrayList<String>();
+    this.leftList = combinable.getAnalysisModelDofLabels().getPointValue();
     numberFormat = NumberFormat.getNumberInstance(Locale.UK);
     numberFormat.setMaximumFractionDigits(3);
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
@@ -178,11 +178,11 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
 
     this.setDimensionComponent(loadings, dimComboBox);
 
-    for (int i = 0; i < loadingsID.size(); i++) {
-      loadings.addItem(loadingsID.get(i));
+    for (int i = 0; i < loadingsId.size(); i++) {
+      loadings.addItem(loadingsId.get(i));
     }
 
-    if (loadingsID.size() != 0) {
+    if (loadingsId.size() != 0) {
       loadings.setSelectedIndex(0);
     }
 
@@ -241,7 +241,6 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
   private JPanel getAnalysisPanel() {
 
     Dimension dimAnalysisPanel = new Dimension(w, 45);
-    Dimension dimTxtf = new Dimension(w - 20, 20);
 
     JPanel elemAnalysisPanel = new JPanel();
     elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -249,6 +248,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
     this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
     JLabel label = new JLabel(combinable.getAnalysisModelLabel());
+    Dimension dimTxtf = new Dimension(w - 20, 20);
     this.setDimensionComponent(label, dimTxtf);
 
     elemAnalysisPanel.add(label);
@@ -341,8 +341,6 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
     return panelButtons;
   }
 
-  // ****************************************************************************
-
   /**
    * Sets the dimensions for the components.
    * 
@@ -388,7 +386,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
         btnNewAreaLoad.setEnabled(false);
       }
     } else if (e.getSource() == loadings) {
-      updateAreaLoadsID();
+      updateAreaLoadsId();
       updateAreaLoads();
 
       // Habilita o botao modify se existir algum carregamento selecionado.
@@ -495,15 +493,15 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
   /**
    * Updates the area loads ids.
    */
-  public void updateAreaLoadsID() {
+  public void updateAreaLoadsId() {
     try {
-      areaLoadID = new ArrayList<String>();
+      areaLoadId = new ArrayList<String>();
       Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
       ArrayList<DomainLoad> values = l.getElementLoads().get(faceList.get(0).getId());
 
       for (int i = 0; i < values.size(); i++) {
         if (values.get(i) instanceof DomainAreaLoad) {
-          areaLoadID.add(values.get(i).getId());
+          areaLoadId.add(values.get(i).getId());
         }
       }
     } catch (NullPointerException e) {
@@ -548,6 +546,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
   }
 
   /**
+   * Returns the loadings.
    * @return the loadings
    */
   public JComboBox<String> getLoadings() {
@@ -555,6 +554,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
   }
 
   /**
+   * Sets the loadings.
    * @param loadings the loadings to set
    */
   public void setLoadings(JComboBox<String> loadings) {
@@ -562,6 +562,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
   }
 
   /**
+   * Returns the areaLoads.
    * @return the areaLoads
    */
   public JComboBox<String> getAreaLoads() {
@@ -569,6 +570,7 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
   }
 
   /**
+   * Sets the areaLoads.
    * @param areaLoads the areaLoads to set
    */
   public void setAreaLoads(JComboBox<String> areaLoads) {
@@ -576,17 +578,19 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
   }
 
   /**
-   * @return the areaLoadID
+   * Returns the areaLoadId.
+   * @return the areaLoadId
    */
-  public ArrayList<String> getAreaLoadID() {
-    return areaLoadID;
+  public ArrayList<String> getAreaLoadId() {
+    return areaLoadId;
   }
 
   /**
-   * @param areaLoadID the areaLoadID to set
+   * Sets the areaLoadId.
+   * @param areaLoadId the areaLoadId to set
    */
-  public void setAreaLoadID(ArrayList<String> areaLoadID) {
-    this.areaLoadID = areaLoadID;
+  public void setAreaLoadId(ArrayList<String> areaLoadId) {
+    this.areaLoadId = areaLoadId;
   }
 
   @Override
@@ -594,10 +598,11 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
   }
 
   /**
-   * @return the allAreaLoadID
+   * Returns the allAreaLoadId.
+   * @return the allAreaLoadId
    */
-  public ArrayList<String> getAllAreaLoadID() {
-    ArrayList<String> allAreaLoadsID = new ArrayList<String>();
+  public ArrayList<String> getAllAreaLoadId() {
+    ArrayList<String> allAreaLoadsId = new ArrayList<String>();
     Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 
     ArrayList<String> keys = new ArrayList<String>();
@@ -606,20 +611,21 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
     for (int i = 0; i < keys.size(); i++) {
       ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
       for (int j = 0; j < values.size(); j++) {
-        if (values.get(j) instanceof DomainAreaLoad && !allAreaLoadsID.contains(values.get(j).getId())) {
-          allAreaLoadsID.add(values.get(j).getId());
+        if (values.get(j) instanceof DomainAreaLoad && !allAreaLoadsId.contains(values.get(j).getId())) {
+          allAreaLoadsId.add(values.get(j).getId());
         }
       }
     }
 
-    return allAreaLoadsID;
+    return allAreaLoadsId;
   }
 
   /**
-   * @return the allLoadID
+   * Returns the allLoadId.
+   * @return the allLoadId
    */
-  public ArrayList<String> getAllLoadID() {
-    ArrayList<String> allLoadID = new ArrayList<String>();
+  public ArrayList<String> getAllLoadId() {
+    ArrayList<String> allLoadId = new ArrayList<String>();
     Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 
     ArrayList<String> keys = new ArrayList<String>();
@@ -628,11 +634,11 @@ public class LoadingElementsAreaDialog extends JDialog implements ActionListener
     for (int i = 0; i < keys.size(); i++) {
       ArrayList<DomainLoad> values = l.getElementLoads().get(keys.get(i));
       for (int j = 0; j < values.size(); j++) {
-        allLoadID.add(values.get(j).getId());
+        allLoadId.add(values.get(j).getId());
       }
     }
 
-    return allLoadID;
+    return allLoadId;
   }
 
 }

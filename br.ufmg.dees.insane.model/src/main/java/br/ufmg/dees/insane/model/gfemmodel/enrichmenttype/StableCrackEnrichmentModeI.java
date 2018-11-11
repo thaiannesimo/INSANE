@@ -31,9 +31,12 @@ import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.shape.Q4FlatTop;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -71,6 +74,15 @@ public class StableCrackEnrichmentModeI extends EnrichmentType {
 		// TODO Auto-generated method stub
 		return 0;
 	}
+	
+	public void setDiscontinuity(LEFMcrackGrowthByGfem crackGrowthByGFEM, IPoint3d initialPoint, double Q, double lambda, double theta) {
+    for (int i = 0; i < initialPoint.getCoords().length; i++) {
+      this.initialPoint.add(i, initialPoint.getCoords()[i]);
+    }
+    this.setQ(Q);
+    this.setLambda(lambda);
+    this.setTheta0(theta);
+  }
 
 	@Override
 	public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, double[] integPoint, ElementNode currentNode, Element localElement) {
@@ -139,7 +151,8 @@ public class StableCrackEnrichmentModeI extends EnrichmentType {
 		
 		//------------------------------------------------------------------------------------------
 		IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
-		IVector originalShapeFunction = originalShape.getShapeFunction(integPoint, cN);
+		IVector originalShapeFunction = originalShape.getGeometricShapeFunction(integPoint, cN);
+    IVector flatTopShapeFunction = originalShape.getShapeFunction(integPoint, cN);
 				
 		int problemDimension = cN.getNumCol();
 		ArrayList<ElementNode> incidence = localElement.getIncidence();
@@ -187,18 +200,36 @@ public class StableCrackEnrichmentModeI extends EnrichmentType {
 //			}
 
 			if (problemDimension == 2) {
-				double newValue = originalShapeFunction.getElement(contNode) * phiNewX;
-				shapeIX += newValue;
-				newValue = originalShapeFunction.getElement(contNode) * phiNewY;
-				shapeIY += newValue;
+			  if (localElement.getShape().getOriginalShape() instanceof Q4FlatTop) {
+			    double newValue = flatTopShapeFunction.getElement(contNode) * phiNewX;
+			    shapeIX += newValue;
+	        newValue = flatTopShapeFunction.getElement(contNode) * phiNewY;
+	        shapeIY += newValue;
+			  } else {
+			    double newValue = originalShapeFunction.getElement(contNode) * phiNewX;
+          shapeIX += newValue;
+          newValue = originalShapeFunction.getElement(contNode) * phiNewY;
+          shapeIY += newValue;
+			  }
+				
 			}
 			if (problemDimension == 3) {
-				double newValue = originalShapeFunction.getElement(contNode) * phiNewX;
-				shapeIX += newValue;
-				newValue = originalShapeFunction.getElement(contNode) * phiNewY;
-				shapeIY += newValue;
-				newValue = originalShapeFunction.getElement(contNode) * phiNewX;
-				shapeIZ += newValue;
+			  if (localElement.getShape().getOriginalShape() instanceof Q4FlatTop) {
+  				double newValue = flatTopShapeFunction.getElement(contNode) * phiNewX;
+  				shapeIX += newValue;
+  				newValue = flatTopShapeFunction.getElement(contNode) * phiNewY;
+  				shapeIY += newValue;
+  				newValue = flatTopShapeFunction.getElement(contNode) * phiNewX;
+  				shapeIZ += newValue;
+  				
+			  } else {
+			    double newValue = originalShapeFunction.getElement(contNode) * phiNewX;
+          shapeIX += newValue;
+          newValue = originalShapeFunction.getElement(contNode) * phiNewY;
+          shapeIY += newValue;
+          newValue = originalShapeFunction.getElement(contNode) * phiNewX;
+          shapeIZ += newValue;
+			  }
 			}
 		}
 					
@@ -324,7 +355,8 @@ public class StableCrackEnrichmentModeI extends EnrichmentType {
 		
 		//**************************************************************************************
 		IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
-		IMatrix derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
+		IMatrix derivedOrigShapeFunction = originalShape.getGeometricDerivedShapeFunction(integPoint, cN);
+    IMatrix flatTopPuLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
 				
 		int problemDimension = cN.getNumCol();
 
@@ -348,7 +380,7 @@ public class StableCrackEnrichmentModeI extends EnrichmentType {
 				j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
 				j1.setElement(1, 1, jacobian.getElement(0, 0));
 				j1.transpose();
-				j1.setScale(1.0 / jacobian.determinantLU());
+				j1.setScale(1.0 / jacobian.determinantLu());
 			} else if (problemDimension == 3) {
 				j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
 				j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
@@ -361,7 +393,7 @@ public class StableCrackEnrichmentModeI extends EnrichmentType {
 				j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
 				j1.transpose();
-				j1.setScale((1.0 / (jacobian.determinantLU())));
+				j1.setScale((1.0 / (jacobian.determinantLu())));
 			}
 		} else {
 			j1 = new IMatrix(1, 1);
@@ -417,21 +449,42 @@ public class StableCrackEnrichmentModeI extends EnrichmentType {
 //			}
 
 			if (problemDimension == 2) {
-				double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * phiNewX;
-				newXDerivedShapeFunction0 += newValue;
-				
-				newValue = puGlobalDerivedShapeFunction.getElement(1, contNode) * phiNewY;
-				newYDerivedShapeFunction0 += newValue;
+			  if (localElement.getShape().getOriginalShape() instanceof Q4FlatTop) {
+  				double newValue = flatTopPuLocalDerivedShapeFunction.getElement(0, contNode) * phiNewX;
+  				newXDerivedShapeFunction0 += newValue;
+  				
+  				newValue = flatTopPuLocalDerivedShapeFunction.getElement(1, contNode) * phiNewY;
+  				newYDerivedShapeFunction0 += newValue;
+  				
+			  } else {
+			    double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * phiNewX;
+          newXDerivedShapeFunction0 += newValue;
+          
+          newValue = puGlobalDerivedShapeFunction.getElement(1, contNode) * phiNewY;
+          newYDerivedShapeFunction0 += newValue;
+			  }
 			}
 			if (problemDimension == 3) {
-				double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * phiNewX;
-				newXDerivedShapeFunction0 += newValue;
-				
-				newValue = puGlobalDerivedShapeFunction.getElement(1, contNode) * phiNewY;
-				newYDerivedShapeFunction0 += newValue;
-				
-				newValue = puGlobalDerivedShapeFunction.getElement(2, contNode) * phiNewY;
-				newZDerivedShapeFunction0 += newValue;
+			  if (localElement.getShape().getOriginalShape() instanceof Q4FlatTop) {
+  				double newValue = flatTopPuLocalDerivedShapeFunction.getElement(0, contNode) * phiNewX;
+  				newXDerivedShapeFunction0 += newValue;
+  				
+  				newValue = flatTopPuLocalDerivedShapeFunction.getElement(1, contNode) * phiNewY;
+  				newYDerivedShapeFunction0 += newValue;
+  				
+  				newValue = flatTopPuLocalDerivedShapeFunction.getElement(2, contNode) * phiNewY;
+  				newZDerivedShapeFunction0 += newValue;
+  				
+			  } else {
+			    double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * phiNewX;
+          newXDerivedShapeFunction0 += newValue;
+          
+          newValue = puGlobalDerivedShapeFunction.getElement(1, contNode) * phiNewY;
+          newYDerivedShapeFunction0 += newValue;
+          
+          newValue = puGlobalDerivedShapeFunction.getElement(2, contNode) * phiNewY;
+          newZDerivedShapeFunction0 += newValue;
+			  }
 			}
 			}
 
@@ -555,7 +608,8 @@ public class StableCrackEnrichmentModeI extends EnrichmentType {
 
 		//**************************************************************************************
 		IMatrix cN = localElement.getLocalCartesianNodalCoordsMatrix();
-		IMatrix derivedOrigShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
+		IMatrix derivedOrigShapeFunction = originalShape.getGeometricDerivedShapeFunction(integPoint, cN);
+    IMatrix flatTopPuLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(integPoint, cN);
 				
 		int problemDimension = cN.getNumCol();
 
@@ -579,7 +633,7 @@ public class StableCrackEnrichmentModeI extends EnrichmentType {
 				j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
 				j1.setElement(1, 1, jacobian.getElement(0, 0));
 				j1.transpose();
-				j1.setScale(1.0 / jacobian.determinantLU());
+				j1.setScale(1.0 / jacobian.determinantLu());
 			} else if (problemDimension == 3) {
 				j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
 				j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
@@ -592,7 +646,7 @@ public class StableCrackEnrichmentModeI extends EnrichmentType {
 				j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
 				j1.transpose();
-				j1.setScale((1.0 / (jacobian.determinantLU())));
+				j1.setScale((1.0 / (jacobian.determinantLu())));
 			}
 		} else {
 			j1 = new IMatrix(1, 1);
@@ -648,21 +702,40 @@ public class StableCrackEnrichmentModeI extends EnrichmentType {
 //			}
 
 			if (problemDimension == 2) {
-				double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * phiNewX;
-				newXDerivedShapeFunction0 += newValue;
-				
-				newValue = puGlobalDerivedShapeFunction.getElement(1, contNode) * phiNewY;
-				newYDerivedShapeFunction0 += newValue;
+			  if (localElement.getShape().getOriginalShape() instanceof Q4FlatTop) {
+			    double newValue = flatTopPuLocalDerivedShapeFunction.getElement(0, contNode) * phiNewX;
+          newXDerivedShapeFunction0 += newValue;
+          
+          newValue = flatTopPuLocalDerivedShapeFunction.getElement(1, contNode) * phiNewY;
+          newYDerivedShapeFunction0 += newValue;
+			  } else {
+  				double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * phiNewX;
+  				newXDerivedShapeFunction0 += newValue;
+  				
+  				newValue = puGlobalDerivedShapeFunction.getElement(1, contNode) * phiNewY;
+  				newYDerivedShapeFunction0 += newValue;
+			  }
 			}
 			if (problemDimension == 3) {
-				double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * phiNewX;
-				newXDerivedShapeFunction0 += newValue;
-				
-				newValue = puGlobalDerivedShapeFunction.getElement(1, contNode) * phiNewY;
-				newYDerivedShapeFunction0 += newValue;
-				
-				newValue = puGlobalDerivedShapeFunction.getElement(2, contNode) * phiNewY;
-				newZDerivedShapeFunction0 += newValue;
+			  if (localElement.getShape().getOriginalShape() instanceof Q4FlatTop) {
+			    double newValue = flatTopPuLocalDerivedShapeFunction.getElement(0, contNode) * phiNewX;
+          newXDerivedShapeFunction0 += newValue;
+          
+          newValue = flatTopPuLocalDerivedShapeFunction.getElement(1, contNode) * phiNewY;
+          newYDerivedShapeFunction0 += newValue;
+          
+          newValue = flatTopPuLocalDerivedShapeFunction.getElement(2, contNode) * phiNewY;
+          newZDerivedShapeFunction0 += newValue;
+			  } else {
+  				double newValue = puGlobalDerivedShapeFunction.getElement(0, contNode) * phiNewX;
+  				newXDerivedShapeFunction0 += newValue;
+  				
+  				newValue = puGlobalDerivedShapeFunction.getElement(1, contNode) * phiNewY;
+  				newYDerivedShapeFunction0 += newValue;
+  				
+  				newValue = puGlobalDerivedShapeFunction.getElement(2, contNode) * phiNewY;
+  				newZDerivedShapeFunction0 += newValue;
+			  }
 			}
 			}
 

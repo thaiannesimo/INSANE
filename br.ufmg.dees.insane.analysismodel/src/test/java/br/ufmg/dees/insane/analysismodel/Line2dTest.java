@@ -33,7 +33,6 @@ import junit.framework.TestCase;
 
 /**
  * Test class for Line_2D.
- * 
  * @author Flavio Fonseca
  * @since November 2007
  */
@@ -80,8 +79,7 @@ public class Line2dTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d,
-   * IMatrix d2, IVector n, IMatrix c).
+   * Class under test for IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c).
    */
   public void testGetInternalVariablesOperator() {
     IMatrix bl = new IMatrix(1, 4);
@@ -94,8 +92,7 @@ public class Line2dTest extends TestCase {
   }
 
   /**
-   * Class under test for IMatrix getNonLinearInternalVariablesOperator(IMatrix
-   * d, IMatrix d2, IVector n, IMatrix c).
+   * Class under test for IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c).
    */
   public void testGetInternalVariablesOperator2() {
     IMatrix bnl = new IMatrix(2, 4);

@@ -47,10 +47,9 @@ public class Circle extends Curve implements Serializable {
   }
 
   /**
-   * @param center
-   *          central point
-   * @param pStart
-   *          start point
+   * Constructor.
+   * @param center central point
+   * @param pStart start point
    */
   public Circle(IPoint3d center, IPoint3d pStart) {
     this.pCenter = center;
@@ -59,12 +58,10 @@ public class Circle extends Curve implements Serializable {
   }
 
   /**
-   * @param center
-   *          central point
-   * @param pStart
-   *          start point
-   * @param dp
-   *          dp
+   * Constructor.
+   * @param center central point
+   * @param pStart start point
+   * @param dp dp
    */
   public Circle(IPoint3d center, IPoint3d pStart, int dp) {
     this.pCenter = center;
@@ -74,6 +71,7 @@ public class Circle extends Curve implements Serializable {
   }
 
   /**
+   * Returns the center.
    * @return the center
    */
   public IPoint3d getCenter() {
@@ -81,14 +79,15 @@ public class Circle extends Curve implements Serializable {
   }
 
   /**
-   * @param center
-   *          the center to set
+   * Sets the center.
+   * @param center the center to set
    */
   public void setCenter(IPoint3d center) {
     this.pCenter = center;
   }
 
   /**
+   * Returns the radius.
    * @return the radius
    */
   public double getRadius() {
@@ -97,6 +96,7 @@ public class Circle extends Curve implements Serializable {
   }
 
   /**
+   * Returns the pStart.
    * @return the pStart
    */
   public IPoint3d getPStart() {
@@ -104,8 +104,8 @@ public class Circle extends Curve implements Serializable {
   }
 
   /**
-   * @param start
-   *          the pStart to set
+   * Sets the pStart.
+   * @param start the pStart to set
    */
   public void setPStart(IPoint3d start) {
     pStart = start;
@@ -143,7 +143,9 @@ public class Circle extends Curve implements Serializable {
     double x = 0;
     double y = 0;
     double z = 0;
-    double c1, c2, angle;
+    double c1;
+    double c2;
+    double angle;
 
     this.auxiliarPoints = new IPoint3d[np];
 
@@ -154,83 +156,57 @@ public class Circle extends Curve implements Serializable {
         c2 = this.getRadius() * Math.sin(angle * Math.PI / 180);
 
         switch (drawPlane) {
-        case 1: // draw plane = XY
-          x = c1 + pCenter.getX();
-          y = c2 + pCenter.getY();
-          z = pCenter.getZ();
-          break;
-
-        case 2: // draw plane = XZ
-          x = c1 + pCenter.getX();
-          y = pCenter.getY();
-          z = c2 + pCenter.getZ();
-          break;
-
-        case 3: // draw plane = YZ
-          x = pCenter.getX();
-          y = c2 + pCenter.getY();
-          z = c1 + pCenter.getZ();
-          break;
-
-        default:
-          break;
+          case 1: // draw plane = XY
+            x = c1 + pCenter.getX();
+            y = c2 + pCenter.getY();
+            z = pCenter.getZ();
+            break;
+  
+          case 2: // draw plane = XZ
+            x = c1 + pCenter.getX();
+            y = pCenter.getY();
+            z = c2 + pCenter.getZ();
+            break;
+  
+          case 3: // draw plane = YZ
+            x = pCenter.getX();
+            y = c2 + pCenter.getY();
+            z = c1 + pCenter.getZ();
+            break;
+  
+          default:
+            break;
         }
         auxiliarPoints[i] = new IPoint3d(x, y, z);
       } // for
     } // if
   }
 
-  /** Makes an array of 3d points to mapping the circle. */
-  /**
-   * @param axis
-   *          axis.
+  /** 
+   * Makes an array of 3d points to mapping the circle.
+   * @param axis axis.
    */
   public void makeAuxiliarPoints(int axis) {
     IPoint3d aux = new IPoint3d();
-    @SuppressWarnings("unused")
-    double centerVar0, centerVar1, startVar0, startVar1;
+    
     switch (axis) {
-    case (1): // axis X
-      aux = new IPoint3d(pCenter.getX() + 5.0, pCenter.getY(), +pCenter.getZ());
-
-      centerVar0 = pCenter.getX();
-      centerVar1 = pCenter.getY();
-
-      startVar0 = pStart.getX();
-      startVar1 = pStart.getY();
-
-      drawPlane = 1;
-
-      break;
-    case (2): // axis Y
-
-      aux = new IPoint3d(pCenter.getX(), pCenter.getY() + 5.0, +pCenter.getZ());
-
-      centerVar0 = pCenter.getY();
-      centerVar1 = pCenter.getZ();
-
-      startVar0 = pStart.getY();
-      startVar1 = pStart.getZ();
-      drawPlane = 2;
-
-      break;
-    case (3): // axis Z
-
-      aux = new IPoint3d(pCenter.getX(), pCenter.getY(), +pCenter.getZ() + 5.0);
-
-      centerVar0 = pCenter.getZ();
-      centerVar1 = pCenter.getX();
-
-      startVar0 = pStart.getZ();
-      startVar1 = pStart.getX();
-      drawPlane = 3;
-
-      break;
-    default:
-      break;
+      case (1): // axis X
+        aux = new IPoint3d(pCenter.getX() + 5.0, pCenter.getY(), +pCenter.getZ());
+        drawPlane = 1;
+        break;
+      case (2): // axis Y
+        aux = new IPoint3d(pCenter.getX(), pCenter.getY() + 5.0, +pCenter.getZ());
+        drawPlane = 2;
+        break;
+      case (3): // axis Z
+        aux = new IPoint3d(pCenter.getX(), pCenter.getY(), +pCenter.getZ() + 5.0);
+        drawPlane = 3;
+        break;
+      default:
+        break;
     }
 
-    /* IPoint3d */aux = new IPoint3d(pCenter.getX() + 5.0, pCenter.getY(), +pCenter.getZ());
+    aux = new IPoint3d(pCenter.getX() + 5.0, pCenter.getY(), +pCenter.getZ());
 
     double[] vector0 = new double[2];
     vector0[0] = aux.getX() - pCenter.getX();
@@ -254,7 +230,9 @@ public class Circle extends Curve implements Serializable {
     double x = 0;
     double y = 0;
     double z = 0;
-    double c1, c2, angle;
+    double c1;
+    double c2;
+    double angle;
 
     this.auxiliarPoints = new IPoint3d[np];
 
@@ -265,26 +243,26 @@ public class Circle extends Curve implements Serializable {
         c2 = this.getRadius() * Math.sin(angle * Math.PI / 180);
 
         switch (drawPlane) {
-        case 3: // draw plane = XY
-          x = c1 + pCenter.getX();
-          y = c2 + pCenter.getY();
-          z = pCenter.getZ();
-          break;
-
-        case 2: // draw plane = XZ
-          x = c1 + pCenter.getX();
-          y = pCenter.getY();
-          z = c2 + pCenter.getZ();
-          break;
-
-        case 1: // draw plane = YZ
-          x = pCenter.getX();
-          y = c2 + pCenter.getY();
-          z = c1 + pCenter.getZ();
-          break;
-
-        default:
-          break;
+          case 3: // draw plane = XY
+            x = c1 + pCenter.getX();
+            y = c2 + pCenter.getY();
+            z = pCenter.getZ();
+            break;
+  
+          case 2: // draw plane = XZ
+            x = c1 + pCenter.getX();
+            y = pCenter.getY();
+            z = c2 + pCenter.getZ();
+            break;
+  
+          case 1: // draw plane = YZ
+            x = pCenter.getX();
+            y = c2 + pCenter.getY();
+            z = c1 + pCenter.getZ();
+            break;
+  
+          default:
+            break;
         }
         auxiliarPoints[i] = new IPoint3d(x, y, z);
       } // for
@@ -299,7 +277,9 @@ public class Circle extends Curve implements Serializable {
     double x = 0;
     double y = 0;
     double z = 0;
-    double c1, c2, angle;
+    double c1;
+    double c2;
+    double angle;
 
     IPoint3d[] mapping = new IPoint3d[this.getNParts()];
 
@@ -310,26 +290,26 @@ public class Circle extends Curve implements Serializable {
         c2 = this.getRadius() * Math.sin(angle * Math.PI / 180);
 
         switch (drawPlane) {
-        case 1: // draw plane = XY
-          x = c1 + pCenter.getX();
-          y = c2 + pCenter.getY();
-          z = pCenter.getZ();
-          break;
-
-        case 2: // draw plane = XZ
-          x = c1 + pCenter.getX();
-          y = pCenter.getY();
-          z = c2 + pCenter.getZ();
-          break;
-
-        case 3: // draw plane = YZ
-          x = pCenter.getX();
-          y = c2 + pCenter.getY();
-          z = c1 + pCenter.getZ();
-          break;
-
-        default:
-          break;
+          case 1: // draw plane = XY
+            x = c1 + pCenter.getX();
+            y = c2 + pCenter.getY();
+            z = pCenter.getZ();
+            break;
+  
+          case 2: // draw plane = XZ
+            x = c1 + pCenter.getX();
+            y = pCenter.getY();
+            z = c2 + pCenter.getZ();
+            break;
+  
+          case 3: // draw plane = YZ
+            x = pCenter.getX();
+            y = c2 + pCenter.getY();
+            z = c1 + pCenter.getZ();
+            break;
+  
+          default:
+            break;
 
         }
         mapping[i] = new IPoint3d(x, y, z);
@@ -352,33 +332,35 @@ public class Circle extends Curve implements Serializable {
     double x = 0;
     double y = 0;
     double z = 0;
-    double c1, c2, angle;
+    double c1;
+    double c2;
+    double angle;
 
     angle = angleIncr * t;
     c1 = this.getRadius() * Math.cos(angle * Math.PI / 180);
     c2 = this.getRadius() * Math.sin(angle * Math.PI / 180);
 
     switch (drawPlane) {
-    case 1: // draw plane = XY
-      x = c1 + pCenter.getX();
-      y = c2 + pCenter.getY();
-      z = pCenter.getZ();
-      break;
-
-    case 2: // draw plane = XZ
-      x = c1 + pCenter.getX();
-      y = pCenter.getY();
-      z = c2 + pCenter.getZ();
-      break;
-
-    case 3: // draw plane = YZ
-      x = pCenter.getX();
-      y = c2 + pCenter.getY();
-      z = c1 + pCenter.getZ();
-      break;
-
-    default:
-      break;
+      case 1: // draw plane = XY
+        x = c1 + pCenter.getX();
+        y = c2 + pCenter.getY();
+        z = pCenter.getZ();
+        break;
+  
+      case 2: // draw plane = XZ
+        x = c1 + pCenter.getX();
+        y = pCenter.getY();
+        z = c2 + pCenter.getZ();
+        break;
+  
+      case 3: // draw plane = YZ
+        x = pCenter.getX();
+        y = c2 + pCenter.getY();
+        z = c1 + pCenter.getZ();
+        break;
+  
+      default:
+        break;
     }
 
     IPoint3d[] mapping = new IPoint3d[1];
@@ -424,6 +406,7 @@ public class Circle extends Curve implements Serializable {
   }
 
   /**
+   * Returns the drawPlane.
    * @return the drawPlane
    */
   public int getDrawPlane() {
@@ -431,8 +414,8 @@ public class Circle extends Curve implements Serializable {
   }
 
   /**
-   * @param drawPlane
-   *          the drawPlane to set
+   * Sets the drawPlane.
+   * @param drawPlane the drawPlane to set
    */
   public void setDrawPlane(int drawPlane) {
     this.drawPlane = drawPlane;

@@ -47,34 +47,20 @@ public class NewFrameGeoModelCommand implements Command {
     this.frame = owner;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.command.Command#execute()
-   */
+  @Override
   public void execute() {
     NewFrameGeoModelDialog dlg = new NewFrameGeoModelDialog(this.frame);
     dlg.setVisible(true);
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.command.Command#redo()
-   */
+  @Override
   public void redo() {
     // TODO Auto-generated method stub
-
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.command.Command#undo()
-   */
+  @Override
   public void undo() {
     // TODO Auto-generated method stub
-
   }
 
 }

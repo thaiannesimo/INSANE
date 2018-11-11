@@ -34,7 +34,6 @@ import java.util.HashMap;
 
 /**
  * A class defining a Generalized Displacement Control.
- * 
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
@@ -57,22 +56,12 @@ public class MfreeGeneralizedDisplacementControl implements IterativeStrategy {
   public MfreeGeneralizedDisplacementControl() {
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
-   * @param map map
-   */
+  @Override
   public void setIterativeStrategy(HashMap<String, Object> map) {
     this.loadFactor = (Double) map.get(MfreeGeneralizedDisplacementControl.LOAD_FACTOR);
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy#getKeys()
-   * @return keys
-   */
+  @Override
   public String[] getKeys() {
     String[] keys = new String[1];
     keys[0] = MfreeGeneralizedDisplacementControl.LOAD_FACTOR;
@@ -80,21 +69,20 @@ public class MfreeGeneralizedDisplacementControl implements IterativeStrategy {
   }
 
   /**
-   * @param loadFactor the displacement adopted to the Displacement Control
-   *          Strategy
+   * Constructor.
+   * @param loadFactor the displacement adopted to the Displacement Control Strategy
    */
   public MfreeGeneralizedDisplacementControl(double loadFactor) {
     this.loadFactor = loadFactor;
   }
 
   @Override
-
   public double getPredictor() {
     if (q == 1) {
-      IVector xp = ((MfreeStandardNewtonRaphson) getStep()).getDxpMfree();
       sumdx = new IVector(step.getAssembler().getSizeOfXu());
       dxi = new IVector(step.getAssembler().getSizeOfXu());
       dxi1 = new IVector(step.getAssembler().getSizeOfXu());
+      IVector xp = ((MfreeStandardNewtonRaphson) getStep()).getDxpMfree();
       dxi = xp;
       dxi1 = xp;
       aux1 = xp.dot(xp);
@@ -115,7 +103,6 @@ public class MfreeGeneralizedDisplacementControl implements IterativeStrategy {
   }
 
   @Override
-
   public double getCorrector() throws Exception {
     IVector unbalancedX = ((MfreeStandardNewtonRaphson) getStep()).getDxqMfree();
     IVector xp = ((MfreeStandardNewtonRaphson) getStep()).getDxpMfree();
@@ -129,31 +116,26 @@ public class MfreeGeneralizedDisplacementControl implements IterativeStrategy {
   }
 
   @Override
-
   public double getLoadFactor() {
     return loadFactor;
   }
 
   @Override
-
   public void setLoadFactor(double lf) {
     this.loadFactor = lf;
   }
 
   @Override
-
   public double getLambda() {
     return lambda;
   }
 
   @Override
-
   public void setStep(Step sp) {
     this.step = sp;
   }
 
   @Override
-
   public Step getStep() {
     return step;
   }

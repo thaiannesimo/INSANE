@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.util.geometry;
 import java.io.Serializable;
 
 /**
+ * The L4Curve class.
  * @author gabriel
  * 
  */
@@ -49,14 +50,10 @@ public class L4Curve extends Curve implements Serializable, Cloneable {
   /**
    * This constructor receives four points.
    * 
-   * @param p1
-   *          point 1
-   * @param p2
-   *          point 2
-   * @param p3
-   *          point 3
-   * @param p4
-   *          point 4
+   * @param p1 point 1
+   * @param p2 point 2
+   * @param p3 point 3
+   * @param p4 point 4
    */
   public L4Curve(IPoint3d p1, IPoint3d p2, IPoint3d p3, IPoint3d p4) {
     this.p1 = p1;
@@ -68,8 +65,7 @@ public class L4Curve extends Curve implements Serializable, Cloneable {
   /**
    * This constructor receives four points.
    * 
-   * @param discrete
-   *          The array of four points in the curve.
+   * @param discrete The array of four points in the curve.
    */
   public L4Curve(IPoint3d[] discrete) {
     this.p1 = discrete[0];
@@ -123,20 +119,19 @@ public class L4Curve extends Curve implements Serializable, Cloneable {
    */
   public void discrete() {
 
-    double nx, ny, nz, t;
     IPoint3d[] mapping = new IPoint3d[this.getNParts() + 1];
 
     for (int count = 0; count <= this.getNParts(); count++) {
 
-      t = (double) count / this.getNParts();
+      double t = (double) count / this.getNParts();
       double n1 = (t - 1.0 / 3.0) * (t - 2.0 / 3.0) * (t - 1) * 9.0 / 2.0 * (-1.0);
       double n2 = (t) * (t - 2.0 / 3.0) * (t - 1) * 27.0 / 2.0;
       double n3 = (t) * (t - 1.0 / 3.0) * (t - 1) * 27.0 / 2.0 * (-1.0);
       double n4 = (t) * (t - 1.0 / 3.0) * (t - 2.0 / 3.0) * 9.0 / 2.0;
 
-      nx = p1.getX() * n1 + p2.getX() * n2 + p3.getX() * n3 + p4.getX() * n4;
-      ny = p1.getY() * n1 + p2.getY() * n2 + p3.getY() * n3 + p4.getY() * n4;
-      nz = p1.getZ() * n1 + p2.getZ() * n2 + p3.getZ() * n3 + p4.getZ() * n4;
+      double nx = p1.getX() * n1 + p2.getX() * n2 + p3.getX() * n3 + p4.getX() * n4;
+      double ny = p1.getY() * n1 + p2.getY() * n2 + p3.getY() * n3 + p4.getY() * n4;
+      double nz = p1.getZ() * n1 + p2.getZ() * n2 + p3.getZ() * n3 + p4.getZ() * n4;
 
       mapping[count] = new IPoint3d(nx, ny, nz);
 
@@ -153,14 +148,13 @@ public class L4Curve extends Curve implements Serializable, Cloneable {
    * @return an array of IPoint3d with the discrete points of this curve
    */
   public IPoint3d getPoint(double t) {
-    double nx, ny, nz;
     double n1 = (t - 1.0 / 3.0) * (t - 2.0 / 3.0) * (t - 1) * 9.0 / 2.0 * (-1.0);
     double n2 = (t) * (t - 2.0 / 3.0) * (t - 1) * 27.0 / 2.0;
     double n3 = (t) * (t - 1.0 / 3.0) * (t - 1) * 27.0 / 2.0 * (-1.0);
     double n4 = (t) * (t - 1.0 / 3.0) * (t - 2.0 / 3.0) * 9.0 / 2.0;
-    nx = p1.getX() * n1 + p2.getX() * n2 + p3.getX() * n3 + p4.getX() * n4;
-    ny = p1.getY() * n1 + p2.getY() * n2 + p3.getY() * n3 + p4.getY() * n4;
-    nz = p1.getZ() * n1 + p2.getZ() * n2 + p3.getZ() * n3 + p4.getZ() * n4;
+    double nx = p1.getX() * n1 + p2.getX() * n2 + p3.getX() * n3 + p4.getX() * n4;
+    double ny = p1.getY() * n1 + p2.getY() * n2 + p3.getY() * n3 + p4.getY() * n4;
+    double nz = p1.getZ() * n1 + p2.getZ() * n2 + p3.getZ() * n3 + p4.getZ() * n4;
     IPoint3d[] mapping = new IPoint3d[1];
     mapping[0] = new IPoint3d(nx, ny, nz);
     this.setDiscrete(mapping);
@@ -168,39 +162,39 @@ public class L4Curve extends Curve implements Serializable, Cloneable {
   }
 
   /**
-   * @param ini
-   *          the p1 to set
+   * Sets the p1.
+   * @param ini the p1 to set
    */
   public void setPIni(IPoint3d ini) {
     p1 = ini;
   }
 
   /**
-   * @param p2
-   *          the p2 to set
+   * Sets the p2.
+   * @param p2 the p2 to set
    */
   public void setP2(IPoint3d p2) {
     this.p2 = p2;
   }
 
   /**
-   * @param p3
-   *          the p3 to set
+   * Sets the p3.
+   * @param p3 the p3 to set
    */
   public void setP3(IPoint3d p3) {
     this.p3 = p3;
   }
 
   /**
-   * @param end
-   *          the p4 to set
+   * Sets the p4.
+   * @param end the p4 to set
    */
   public void setPEnd(IPoint3d end) {
     p4 = end;
   }
 
   /**
-   *  
+   *  Inverts the curve.
    */
   public void invert() {
     IPoint3d aux1 = (IPoint3d) p4.clone();

@@ -32,8 +32,16 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveMo
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemmodel.NonLocalBemModel;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.ConstModelType;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.DistributionFunction;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.BellDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.ConstantDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.GaussianDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.LinearDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.StepDistribution;
 
 /**
  * A class to select the constitutive models.
@@ -42,8 +50,7 @@ public class ConstitutiveModelSelector {
 
   public static final String AUTO = "AUTO";
   public static final String CM_LINEAR_ELASTIC = "CM_LINEAR_ELASTIC";
-  public static final String CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES 
-      = "CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES";
+  public static final String CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES = "CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES";
   public static final String CM_UNIFIED_SLF_MAZARS = "CM_UNIFIED_SLF_MAZARS";
   public static final String CM_UNIFIED_SLF_MAZARS_LEMAITRE = "CM_UNIFIED_SLF_MAZARS_LEMAITRE";
   public static final String CM_UNIFIED_MLF_OSCM_FD = "CM_UNIFIED_MLF_OSCM_FD";
@@ -72,8 +79,7 @@ public class ConstitutiveModelSelector {
 
       if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES)) {
         ConstitutiveModel cm = ConstitutiveModel.createInstance("SLFOCM_Plasticity_VonMises", "");
-        ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter())
-            .setReturnMappingAlgorithm(new ClosestPointProjection());
+        ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(new ClosestPointProjection());
         model.add(cm);
         return;
       }
@@ -100,13 +106,29 @@ public class ConstitutiveModelSelector {
         return;
       }
 
-      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_SIMO_JU)) {
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_SIMO_JU) 
+          && Solver.getConstitutiveModelType().equals(ConstModelType.LOCAL)) {
         model.add(ConstitutiveModel.createInstance("SLFICM_SimoJu", ""));
         return;
       }
+      
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_SIMO_JU) 
+          && Solver.getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+        model.add(ConstitutiveModel.createInstance("SLFICM_NonLocal_SimoJu", ""));
+        setDistributionFunction(model);
+        return;
+      }
 
-      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_OLIVER)) {
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_OLIVER) 
+          && Solver.getConstitutiveModelType().equals(ConstModelType.LOCAL)) {
         model.add(ConstitutiveModel.createInstance("SLFICM_Oliver", ""));
+        return;
+      }
+      
+      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_OLIVER) 
+          && Solver.getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+        model.add(ConstitutiveModel.createInstance("SLFICM_NonLocal_Oliver", ""));
+        setDistributionFunction(model);
         return;
       }
 
@@ -124,15 +146,58 @@ public class ConstitutiveModelSelector {
 
     }
 
-    System.out.print("\nUnable to set constitutive model. \n"
-        + "Undefined constitutive model, or chosen "
-        + "constitutive model and solution are incompatible. \n\n");
+    System.out.print("\nUnable to set constitutive model. \n" + "Undefined constitutive model, or chosen " + "constitutive model and solution are incompatible. \n\n");
     throw new UnsupportedOperationException();
 
   }
+  
+  /**
+   * A method to select a distribution function for non-local constitutive models.
+   */
+  public static void setDistributionFunction(Model model) {
+    
+    if (Solver.getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+      
+      if (Solver.getDistributionFunction().equals(DistributionFunction.BELL)) {
+        double dimL = Solver.getNonLocalDimL();
+        double constant = Solver.getNonLocalConstant();
+        BellDistribution bellDistribution = new BellDistribution(dimL, constant);
+        ((NonLocalBemModel) model).setDistributionFunction(bellDistribution);
+      }
+      
+      if (Solver.getDistributionFunction().equals(DistributionFunction.CONSTANT)) {
+        double dimL = Solver.getNonLocalDimL();
+        double constant = Solver.getNonLocalConstant();
+        ConstantDistribution constantDistribution = new ConstantDistribution(dimL, constant);
+        ((NonLocalBemModel) model).setDistributionFunction(constantDistribution);
+      }
+      
+      if (Solver.getDistributionFunction().equals(DistributionFunction.GAUSSIAN)) {
+        double dimL = Solver.getNonLocalDimL();
+        double constant = Solver.getNonLocalConstant();
+        GaussianDistribution gaussianDistribution = new GaussianDistribution(dimL, constant);
+        ((NonLocalBemModel) model).setDistributionFunction(gaussianDistribution);
+      }
+      
+      if (Solver.getDistributionFunction().equals(DistributionFunction.LINEAR)) {
+        double dimL = Solver.getNonLocalDimL();
+        LinearDistribution linearDistribution = new LinearDistribution(dimL);
+        ((NonLocalBemModel) model).setDistributionFunction(linearDistribution);
+      }
+      
+      if (Solver.getDistributionFunction().equals(DistributionFunction.STEP)) {
+        double dimL = Solver.getNonLocalDimL();
+        double constant = Solver.getNonLocalConstant();
+        StepDistribution stepDistribution = new StepDistribution(dimL, constant);
+        ((NonLocalBemModel) model).setDistributionFunction(stepDistribution);
+      }
+      
+    }
+    
+  }
 
   /**
-   * A method to check the constitutive model type. 
+   * A method to check the constitutive model type.
    */
   public static void checkConstitutiveModelType() {
 
@@ -142,8 +207,7 @@ public class ConstitutiveModelSelector {
         return;
       }
       if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
-        Solver.setMaterialType(MaterialSelector.M_ELASTOPLASTIC_VON_MISES, 
-            CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES);
+        Solver.setMaterialType(MaterialSelector.M_ELASTOPLASTIC_VON_MISES, CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES);
         return;
       }
       if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) {
@@ -167,25 +231,22 @@ public class ConstitutiveModelSelector {
         return;
       }
       if (Solver.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) {
-        Solver.setMaterialType(MaterialSelector.M_LEMAITRE_CHABOCHE, 
-            CM_UNIFIED_SLF_LEMAITRE_CHABOCHE);
+        Solver.setMaterialType(MaterialSelector.M_LEMAITRE_CHABOCHE, CM_UNIFIED_SLF_LEMAITRE_CHABOCHE);
         return;
       }
       if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) {
-        Solver.setMaterialType(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT, 
-            CM_UNIFIED_SLF_SIMO_JU);
+        Solver.setMaterialType(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_SIMO_JU);
         return;
       }
       if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) {
-        Solver.setMaterialType(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT, 
-            CM_UNIFIED_SLF_OLIVER);
+        Solver.setMaterialType(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_OLIVER);
         return;
       }
-      System.out.print("\n\nCould not defined constitutive "
-          + "model by using the problem materials. \n\n");
+      System.out.print("\n\nCould not defined constitutive " + "model by using the problem materials. \n\n");
       throw new UnsupportedOperationException();
     }
 
   }
-
+  
 }
+

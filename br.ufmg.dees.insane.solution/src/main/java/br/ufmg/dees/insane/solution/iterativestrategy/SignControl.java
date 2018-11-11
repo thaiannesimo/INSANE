@@ -29,13 +29,14 @@ package br.ufmg.dees.insane.solution.iterativestrategy;
 import java.io.Serializable;
 
 /**
+ * SignControl class.
  * @author Samuel Penna, Roque Pitangueira
- *
  */
 public interface SignControl extends Serializable {
 
   /**
-   * @return the sign of load factor in arc legth control methods.
+   * Returns the sign of load factor in arc length control methods.
+   * @return the sign of load factor in arc length control methods
    */
   public double getSign();
 

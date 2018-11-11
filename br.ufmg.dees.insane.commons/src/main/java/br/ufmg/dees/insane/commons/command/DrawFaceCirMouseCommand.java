@@ -116,8 +116,8 @@ public class DrawFaceCirMouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHeds opMVFS = new InitHeds(dataStructure);
-        opMVFS.addVertex(point);
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
         Vertex v = dataStructure.getVertex(point);
 
         // if Z is locked, get its value;
@@ -135,8 +135,8 @@ public class DrawFaceCirMouseCommand implements Command {
           }
         }
 
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
         Vertex v = dataStructure.getVertex(point);
 
         // if Z is locked, get its value;
@@ -208,13 +208,13 @@ public class DrawFaceCirMouseCommand implements Command {
 
     Circle curve = new Circle(center.getCoords(), vertex.getCoords());
     Vertex v = dataStructure.getVertex(vertex.getCoords());
-    ConstructEdge opME = new ConstructEdge(dataStructure);
-    opME.addEdge(v, v, center, curve);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    opMe.addEdge(v, v, center, curve);
 
     Edge edge = dataStructure.getEdgesList().getLast();
 
-    ConstructFace opMF = new ConstructFace(dataStructure);
-    opMF.addCircularFace(edge);
+    ConstructFace opMf = new ConstructFace(dataStructure);
+    opMf.addCircularFace(edge);
 
     controller.setModel(dataStructure);
     da.recompose();

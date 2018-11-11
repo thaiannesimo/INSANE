@@ -50,17 +50,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 
-/**  */
+/**
+ * LineMeshing class.
+ **/
 public abstract class LineMeshing {
 
   /**
    * @param model A BemModel.
-   * @param corners An ArrayList<IPoint3d>.
-   * @param edges An ArrayList<GeometryElement>.
+   * @param corners An ArrayList of IPoint3d.
+   * @param edges An ArrayList of GeometryElement.
    * @param location A String.
    */
-  public static void createCornersNodes(BemModel model, ArrayList<GeometryCorner> corners,
-      ArrayList<GeometryEdge> edges, String location) {
+  public static void createCornersNodes(BemModel model, ArrayList<GeometryCorner> corners, ArrayList<GeometryEdge> edges, String location) {
 
     int nodesCount = model.getNumberOfActiveNodes() + 1;
 
@@ -91,7 +92,7 @@ public abstract class LineMeshing {
 
   /**
    * @param c A GeometryCorner.
-   * @param edges An ArrayList<GeometryElement>.
+   * @param edges An ArrayList of GeometryElement.
    */
   public static void referenceCornerNodeToEdges(GeometryCorner c, ArrayList<GeometryEdge> edges) {
 
@@ -112,12 +113,11 @@ public abstract class LineMeshing {
 
   /**
    * @param model A BemModel.
-   * @param edges An ArrayList<GeometryElement>.
+   * @param edges An ArrayList of GeometryElement.
    * @param overallFactor An Integer.
    * @param location A String.
    */
-  public static void createEdgesNodes(BemModel model, ArrayList<GeometryEdge> edges, Integer overallFactor,
-      String location) {
+  public static void createEdgesNodes(BemModel model, ArrayList<GeometryEdge> edges, Integer overallFactor, String location) {
 
     int nodesCount = model.getNumberOfActiveNodes() + 1;
 
@@ -158,12 +158,11 @@ public abstract class LineMeshing {
 
   /**
    * @param model A BemModel.
-   * @param edges An ArrayList<GeometryElement>.
+   * @param edges An ArrayList of GeometryElement.
    * @param overallFactor An Integer.
    * @param location A String.
    */
-  public static void createEdgesElements(BemModel model, ArrayList<GeometryEdge> edges, Integer overallFactor,
-      String location) {
+  public static void createEdgesElements(BemModel model, ArrayList<GeometryEdge> edges, Integer overallFactor, String location) {
 
     boolean internalStatus = false;
 
@@ -175,8 +174,7 @@ public abstract class LineMeshing {
 
       if ((!g.isInternal() && location == Geometry.BOUNDARY) || (g.isInternal() && location == Geometry.DOMAIN)) {
 
-        Shape shape = Shapes.getShapeForMeshGeneration(Shapes.EDGE, Shapes.get1DElementType(g.getElementType()), null,
-            model);
+        Shape shape = Shapes.getShapeForMeshGeneration(Shapes.EDGE, Shapes.get1DElementType(g.getElementType()), null, model);
 
         Integer numberOfElements = (int) Math.pow(2, overallFactor) * g.getFactorlessNumberOfLinearElements();
 
@@ -222,8 +220,7 @@ public abstract class LineMeshing {
 
             for (int k = 0; k < be.getIncidence().size(); k++) {
               HashMap<String, Object> hash = new HashMap<String, Object>();
-              hash.put(ElementNode.TRACTION_PRESCRIBED,
-                  Mesh.getElementNodeTractionPrescriptonStatus(g.displacementPrescribed()));
+              hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(g.displacementPrescribed()));
               be.getIncidence().get(k).setElementNodeValues(hash);
             }
 
@@ -234,7 +231,9 @@ public abstract class LineMeshing {
     }
   }
 
-  /** @param model A BemModel. */
+  /**
+   * @param model A BemModel.
+   **/
   public static void setImposedElementDiscontinuities(BemModel model) {
 
     if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
@@ -269,8 +268,7 @@ public abstract class LineMeshing {
       return;
     }
 
-    System.out.print("\nError defining elements discontinuities. " + "<< " + Solver.getBoundaryElementsContinuity()
-        + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining elements discontinuities. " + "<< " + Solver.getBoundaryElementsContinuity() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
 
@@ -320,7 +318,7 @@ public abstract class LineMeshing {
   }
 
   /**
-   * @param edges An ArrayList<GeometryElement>.
+   * @param edges An ArrayList of GeometryElement.
    * @param accumlatedPerimeter A double.
    * @return A double.
    */
@@ -361,7 +359,7 @@ public abstract class LineMeshing {
   }
 
   /**
-   * @param edges An ArrayList<GeometryEdge>.
+   * @param edges An ArrayList of GeometryEdge.
    * @param dmlb A double.
    */
   public static void setEdgeElementsLambdas(ArrayList<GeometryEdge> edges, double dmlb) {

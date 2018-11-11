@@ -47,36 +47,29 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemTensionTestSpecimen4 class.
+ **/
 public class BemTensionTestSpecimen4 extends BemModelInstance {
 
   private static double a = 1.0;
 
-  // ----------------------------------------------
-
   private static double dE = 70000.0;
   private static double dNu = 0.2;
-
-  // ----------------------------------------------
 
   private static Double b1 = 10.0 * a;
   private static Double b2 = 5.0 * a;
   private static Double h1 = 30.0 * a;
   private static Double r = 50.0 * a;
 
-  // ----------------------------------------------
-
   private static int numberElementsBase = 1;
   private static int numberElementsHeight = 1;
   private static int numberElementsCircle = 2;
 
-  // ----------------------------------------------
-
   @Override
   public void setModelIdentification(BemModel model) {
 
-    model.setLabel(
-        model.getLabel() + "_" + "b" + b1.intValue() + b2.intValue() + "h" + h1.intValue() + "r" + r.intValue());
+    model.setLabel(model.getLabel() + "_" + "b" + b1.intValue() + b2.intValue() + "h" + h1.intValue() + "r" + r.intValue());
 
     setFactorLessCode("" + numberElementsBase + numberElementsHeight + numberElementsCircle);
 
@@ -107,8 +100,7 @@ public class BemTensionTestSpecimen4 extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     double theta = Math.acos((r - (b1 - b2)) / r);
 
@@ -134,20 +126,19 @@ public class BemTensionTestSpecimen4 extends BemModelInstance {
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-    GeometryEdge edgeAB = new GeometryLine("edgeAB", Mesh.BPV_FT, a, b, numberElementsBase, Shapes.LINEAR);
-    GeometryEdge edgeBC = new GeometryCircle("edgeBC", Mesh.BPV_FF, b, c, r, center, Math.PI, Math.PI - theta,
-        numberElementsCircle, Shapes.LINEAR);
-    GeometryEdge edgeCD = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, numberElementsHeight, Shapes.LINEAR);
-    GeometryEdge edgeDE = new GeometryLine("edgeDE", Mesh.BPV_FF, d, e, numberElementsBase, Shapes.LINEAR);
-    GeometryEdge edgeEF = new GeometryLine("edgeEF", Mesh.BPV_TF, e, f, numberElementsHeight, Shapes.LINEAR);
-    GeometryEdge edgeFA = new GeometryLine("edgeFG", Mesh.BPV_TF, f, a, numberElementsCircle, Shapes.LINEAR);
+    GeometryEdge edgeAb = new GeometryLine("edgeAB", Mesh.BPV_FT, a, b, numberElementsBase, Shapes.LINEAR);
+    GeometryEdge edgeBc = new GeometryCircle("edgeBC", Mesh.BPV_FF, b, c, r, center, Math.PI, Math.PI - theta, numberElementsCircle, Shapes.LINEAR);
+    GeometryEdge edgeCd = new GeometryLine("edgeCD", Mesh.BPV_FF, c, d, numberElementsHeight, Shapes.LINEAR);
+    GeometryEdge edgeDe = new GeometryLine("edgeDE", Mesh.BPV_FF, d, e, numberElementsBase, Shapes.LINEAR);
+    GeometryEdge edgeEf = new GeometryLine("edgeEF", Mesh.BPV_TF, e, f, numberElementsHeight, Shapes.LINEAR);
+    GeometryEdge edgeFa = new GeometryLine("edgeFG", Mesh.BPV_TF, f, a, numberElementsCircle, Shapes.LINEAR);
 
-    edgesGeometryI.add(edgeAB);
-    edgesGeometryI.add(edgeBC);
-    edgesGeometryI.add(edgeCD);
-    edgesGeometryI.add(edgeDE);
-    edgesGeometryI.add(edgeEF);
-    edgesGeometryI.add(edgeFA);
+    edgesGeometryI.add(edgeAb);
+    edgesGeometryI.add(edgeBc);
+    edgesGeometryI.add(edgeCd);
+    edgesGeometryI.add(edgeDe);
+    edgesGeometryI.add(edgeEf);
+    edgesGeometryI.add(edgeFa);
 
     BemMesh2D boundaryI = new BemMesh2D(model, discretizationFactor, cornersGeometryI, edgesGeometryI);
 

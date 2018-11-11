@@ -45,8 +45,7 @@ import java.util.LinkedList;
 /**
  * The mesh refinement class.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since June, 2016.
  */
 public class LineBasedRefinement {
@@ -85,6 +84,7 @@ public class LineBasedRefinement {
   }
 
   /**
+   * Returns the range.
    * @return the range
    */
   public double getRange() {
@@ -92,6 +92,7 @@ public class LineBasedRefinement {
   }
 
   /**
+   * Returns the rate.
    * @return the rate
    */
   public double getRate() {
@@ -99,6 +100,7 @@ public class LineBasedRefinement {
   }
 
   /**
+   * Returns the originalMesh.
    * @return the originalMesh
    */
   public HalfEdgeDataStructure getOriginalMesh() {
@@ -106,6 +108,7 @@ public class LineBasedRefinement {
   }
 
   /**
+   * Returns the newDataStructure.
    * @return the newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
@@ -113,6 +116,7 @@ public class LineBasedRefinement {
   }
 
   /**
+   * Returns the new mesh.
    * @return the new mesh
    */
   public HalfEdgeDataStructure getNewMesh() {
@@ -120,6 +124,7 @@ public class LineBasedRefinement {
   }
 
   /**
+   * Returns the domain.
    * @return the domain
    */
   public HalfEdgeDataStructure getDomain() {
@@ -257,8 +262,6 @@ public class LineBasedRefinement {
 
     tStart = new Date().getTime();
 
-    // VariableDistanceBoundary boundary = new VariableDistanceBoundary(domain,
-    // pIni, pEnd, range, size, rate, smoothLevel);
     VariableDistanceBoundary boundary = new VariableDistanceBoundary(domain, list, range, size, rate, smoothLevel);
     boundary.createBoundary();
 
@@ -270,7 +273,7 @@ public class LineBasedRefinement {
 
     VariableDistanceCavendish cavendish = new VariableDistanceCavendish(boundary);
     cavendish.fillNodes();
-    cavendish.fillHEDS();
+    cavendish.fillHeds();
 
     tEnd = new Date().getTime();
     executionTime = (tEnd - tStart) / 1000.0;
@@ -709,7 +712,8 @@ public class LineBasedRefinement {
   }
 
   /**
-   * @param candidate The candidade
+   * Returns the distance to line.
+   * @param candidate The candidate
    * @param p1 The first point of the line
    * @param p2 The second point of the line
    * @return The distance
@@ -740,9 +744,6 @@ public class LineBasedRefinement {
       aux2 = vCand.add2(vEndNeg);
 
       double cos2 = aux1.dot(aux2) / (aux1.norm() * aux2.norm());
-
-      // System.out.println("\n\ncos1 = " + cos1);
-      // System.out.println("cos2 = " + cos2);
 
       if (cos1 < 0) {
         d = candidate.distance(p1);

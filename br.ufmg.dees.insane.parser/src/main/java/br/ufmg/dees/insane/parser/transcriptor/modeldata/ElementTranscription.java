@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 
 /**
  * A class that represents the incidence of model elements of the ANSYS.
- * 
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
  */
@@ -38,50 +37,46 @@ public class ElementTranscription {
   private NodeTranscription[] inc;
   private String id;
   private String classe;
-  private String modConst;
+  private String constitutiveModel;
   private SectionTranscription sec;
   private TranscriptionModel md;
-  private int[] orderIntegration;
+  private int[] integrationOrder;
 
   /**
    * The constructor of this class.
-   * 
    * @param inc inc
    * @param id id
    * @param classe class
    * @param modConst const model
    * @param sec sections
    * @param md model
-   * @param ordemIntegracao integration order
+   * @param integrationOrder integration order
    */
-  public ElementTranscription(NodeTranscription[] inc, String id, String classe, String modConst,
-      SectionTranscription sec, TranscriptionModel md, int[] ordemIntegracao) {
+  public ElementTranscription(NodeTranscription[] inc, String id, String classe, String modConst, SectionTranscription sec, TranscriptionModel md, int[] integrationOrder) {
     super();
     this.inc = inc;
     this.id = id;
     this.classe = classe;
-    this.modConst = modConst;
+    this.constitutiveModel = modConst;
     this.sec = sec;
     this.md = md;
-    this.orderIntegration = ordemIntegracao;
+    this.integrationOrder = integrationOrder;
   }
 
   /**
    * The constructor of this class.
-   * 
    * @param inc inc
    * @param id id
    * @param classe class
    * @param sec sections
    * @param md model
    */
-  public ElementTranscription(NodeTranscription[] inc, String id, String classe, SectionTranscription sec,
-      TranscriptionModel md) {
+  public ElementTranscription(NodeTranscription[] inc, String id, String classe, SectionTranscription sec, TranscriptionModel md) {
     super();
     this.inc = inc;
     this.id = id;
     this.classe = classe;
-    this.modConst = "LinearElasticConstModel";
+    this.constitutiveModel = "LinearElasticConstModel";
     this.sec = sec;
     this.md = md;
   }
@@ -94,6 +89,7 @@ public class ElementTranscription {
   }
 
   /**
+   * printInc method.
    * @return string
    */
   public String printInc() {
@@ -110,16 +106,17 @@ public class ElementTranscription {
   }
 
   /**
+   * printOrdInt method.
    * @return string
    */
   public String printOrdInt() {
     String s = "";
 
-    for (int i = 0; i < this.getOrderIntegration().length - 1; i++) {
-      s += this.getOrderIntegration()[i] + " ";
+    for (int i = 0; i < this.getIntegrationOrder().length - 1; i++) {
+      s += this.getIntegrationOrder()[i] + " ";
     }
-    for (int i = this.getOrderIntegration().length - 1; i < this.getOrderIntegration().length; i++) {
-      s += this.getOrderIntegration()[i] + "";
+    for (int i = this.getIntegrationOrder().length - 1; i < this.getIntegrationOrder().length; i++) {
+      s += this.getIntegrationOrder()[i] + "";
     }
 
     return s;
@@ -127,7 +124,6 @@ public class ElementTranscription {
 
   /**
    * Return the NodeTranscription[].
-   * 
    * @return the inc the NodeTranscription[].
    */
   public NodeTranscription[] getInc() {
@@ -136,7 +132,6 @@ public class ElementTranscription {
 
   /**
    * Set the NodeTranscription[] to inc.
-   * 
    * @param inc the inc to set
    */
   public void setInc(NodeTranscription[] inc) {
@@ -145,7 +140,6 @@ public class ElementTranscription {
 
   /**
    * Return the String.
-   * 
    * @return the id the String.
    */
   public String getId() {
@@ -154,7 +148,6 @@ public class ElementTranscription {
 
   /**
    * Set the String to id.
-   * 
    * @param id the id to set
    */
   public void setId(String id) {
@@ -163,7 +156,6 @@ public class ElementTranscription {
 
   /**
    * Return the String.
-   * 
    * @return the classe the String.
    */
   public String getClasse() {
@@ -172,7 +164,6 @@ public class ElementTranscription {
 
   /**
    * Set the String to classe.
-   * 
    * @param classe the classe to set
    */
   public void setClasse(String classe) {
@@ -181,25 +172,22 @@ public class ElementTranscription {
 
   /**
    * Return the String.
-   * 
    * @return the modConst the String.
    */
-  public String getModConst() {
-    return modConst;
+  public String getConstitutiveModel() {
+    return constitutiveModel;
   }
 
   /**
    * Set the String to modConst.
-   * 
-   * @param modConst the modConst to set
+   * @param constitutiveModel the modConst to set
    */
-  public void setModConst(String modConst) {
-    this.modConst = modConst;
+  public void setConstitutiveModel(String constitutiveModel) {
+    this.constitutiveModel = constitutiveModel;
   }
 
   /**
    * Return the SectionTranscription.
-   * 
    * @return the sec the SectionTranscription.
    */
   public SectionTranscription getSec() {
@@ -208,7 +196,6 @@ public class ElementTranscription {
 
   /**
    * Set the SectionTranscription to sec.
-   * 
    * @param sec the sec to set
    */
   public void setSec(SectionTranscription sec) {
@@ -217,7 +204,6 @@ public class ElementTranscription {
 
   /**
    * Return the TranscriptionModel.
-   * 
    * @return the md the TranscriptionModel.
    */
   public TranscriptionModel getMd() {
@@ -226,7 +212,6 @@ public class ElementTranscription {
 
   /**
    * Set the TranscriptionModel to md.
-   * 
    * @param md the md to set
    */
   public void setMd(TranscriptionModel md) {
@@ -235,20 +220,18 @@ public class ElementTranscription {
 
   /**
    * Return the int[].
-   * 
    * @return the orderIntegration the int[].
    */
-  public int[] getOrderIntegration() {
-    return orderIntegration;
+  public int[] getIntegrationOrder() {
+    return integrationOrder;
   }
 
   /**
-   * Set the int[] to orderIntegration.
-   * 
-   * @param orderIntegration the orderIntegration to set
+   * Set the int[] to integrationOrder.
+   * @param integrationOrder the integrationOrder to set
    */
-  public void setOrderIntegration(int[] orderIntegration) {
-    this.orderIntegration = orderIntegration;
+  public void setIntegrationOrder(int[] integrationOrder) {
+    this.integrationOrder = integrationOrder;
   }
 
 }

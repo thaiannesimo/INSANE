@@ -43,47 +43,36 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
   /**
    * Solves the system Ax=b by using the <b>libFlame</b> LU native solver.
    * 
-   * @param a
-   *          the system matrix, which will be <b>destroyed</b> at the end.
+   * @param a the system matrix, which will be <b>destroyed</b> at the end.
    *          Matrix A is stored column after column. The FlameMatrix class
    *          takes care of this issue.
-   * @param x
-   *          the solution vector (double[]).
-   * @param b
-   *          the right hand side vector (double[]).
+   * @param x the solution vector (double[]).
+   * @param b the right hand side vector (double[]).
    * @return x the solution vector (double[]).
    */
-  protected native double[] flameLU(double[] a, double[] x, double[] b);
+  protected native double[] flameLu(double[] a, double[] x, double[] b);
 
   /**
    * Solves the system Ax=b by using the <b>libFlame</b> LU native solver.
    * 
-   * @param a
-   *          the system matrix, which will be <b>destroyed</b> at the end. The
+   * @param a the system matrix, which will be <b>destroyed</b> at the end. The
    *          square matrix A is stored column after column. The FlameMatrix
    *          class takes care of this issue. This version solves nb right hand
    *          sides.
-   * @param x
-   *          the solution vector of size m * nb (double[]).
-   * @param b
-   *          the right hand side vector of size m * nb (double[]).
-   * @param m
-   *          the order of the linear system.
-   * @param nb
-   *          the number of right hand sides.
+   * @param x the solution vector of size m * nb (double[]).
+   * @param b the right hand side vector of size m * nb (double[]).
+   * @param m the order of the linear system.
+   * @param nb the number of right hand sides.
    * @return x the solution vector (double[]).
    */
-  protected native double[] flameLU(double[] a, double[] x, double[] b, int m, int nb);
+  protected native double[] flameLu(double[] a, double[] x, double[] b, int m, int nb);
 
   /**
    * Matrix condition number (2 norm). Uses the SVD native method from libFlame.
    * 
-   * @param a
-   *          The square matrix
-   * @param m
-   *          The number of rows of matrix A.
-   * @param n
-   *          The number of coluns of matrix A.
+   * @param a The square matrix
+   * @param m The number of rows of matrix A.
+   * @param n The number of coluns of matrix A.
    * @return the condition number of matrix A.
    */
   protected native double flameSvdCond2Norm(double[] a, int m, int n);
@@ -91,12 +80,9 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
   /**
    * Matrix condition number (2 norm). Uses the SVD native method from libFlame.
    * 
-   * @param a
-   *          The square matrix
-   * @param m
-   *          The number of rows of matrix A.
-   * @param n
-   *          The number of coluns of matrix A.
+   * @param a The square matrix
+   * @param m The number of rows of matrix A.
+   * @param n The number of coluns of matrix A.
    * @return the largest singular value.
    */
   protected native double flameSvdNorm2(double[] a, int m, int n);
@@ -104,12 +90,8 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
   // Load libraries
   static {
     System.out.println(System.getProperty("os.name") + "-" + System.getProperty("os.arch"));
-    if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows
-                                                                                  // x64
-                                                                                  // or
-                                                                                  // x32
-      if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32
-                                                                               // libraries
+    if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows x64 or x32
+      if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32 libraries
         System.out.println("*** Loading Windows x64 Flame solver classes ***");
         System.loadLibrary("libwinpthread-1");
         System.loadLibrary("libgcc_s_seh-1");
@@ -138,10 +120,8 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
   /**
    * Constructor.
    * 
-   * @param nRow
-   *          number of rows of this matrix.
-   * @param nCol
-   *          number of columns of this matrix.
+   * @param nRow number of rows of this matrix.
+   * @param nCol number of columns of this matrix.
    */
   public FlameMatrix(int nRow, int nCol) {
     setNumRow(nRow);
@@ -152,14 +132,10 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
   /**
    * Constructs a flame matrix from the data structure of a Suite Sparse matrix.
    * 
-   * @param ai
-   *          A vector of integers, size nnz, containing the row pointer within
-   *          each column.
-   * @param ap
-   *          The column pointer, size n+1.
-   * @param ax
-   *          A vector of doubles, size nnz, containing the value of the sparse
-   *          matrix at the position specified by ap(j), ai(k).
+   * @param ai A vector of integers, size nnz, containing the row pointer within each column.
+   * @param ap The column pointer, size n+1.
+   * @param ax A vector of doubles, size nnz, containing the value of the sparse
+   *           matrix at the position specified by ap(j), ai(k).
    */
   public FlameMatrix(int[] ai, int[] ap, double[] ax) {
     int n = ap.length - 1;
@@ -180,8 +156,7 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
   /**
    * Constructs a flame matrix from an IMatrix.
    * 
-   * @param a
-   *          input IMatrix.
+   * @param a input IMatrix.
    */
   public FlameMatrix(IMatrix a) {
     int n = a.getNumCol();
@@ -200,12 +175,9 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
   /**
    * Modifies the value at the specified row and column of this matrix.
    * 
-   * @param i
-   *          the row number to be modified (zero indexed)
-   * @param j
-   *          the column number to be modified (zero indexed)
-   * @param value
-   *          the new matrix element value
+   * @param i the row number to be modified (zero indexed)
+   * @param j the column number to be modified (zero indexed)
+   * @param value the new matrix element value
    */
   @Override
   public void setElement(int i, int j, double value) {
@@ -215,10 +187,8 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
   /**
    * Retrieves the value at the specified row and column of this matrix.
    * 
-   * @param i
-   *          the row number to be retrieved (zero indexed)
-   * @param j
-   *          the column number to be retrieved (zero indexed)
+   * @param i the row number to be retrieved (zero indexed)
+   * @param j the column number to be retrieved (zero indexed)
    * @return the value at the indexed element
    */
   @Override
@@ -232,14 +202,12 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
    * the solution vector x into this vector. This vector should be the same
    * length or longer than b.
    * 
-   * @param b
-   *          The b vector in the equation A*x = b
-   * @param x
-   *          The x vector in the equation Ax=b;
+   * @param b The b vector in the equation A*x = b
+   * @param x The x vector in the equation Ax=b;
    * @return the solution vector (double[] x)
    */
   public double[] flameSolve(IVector b, double[] x) {
-    return flameLU(this.flameVector, b.getVector(), x);
+    return flameLu(this.flameVector, b.getVector(), x);
   }
 
   /**
@@ -248,14 +216,12 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
    * the solution vector x into this vector. This vector should be the same
    * length or longer than b.
    * 
-   * @param b
-   *          The b vector in the equation A*x = b
-   * @param x
-   *          The x vector in the equation Ax=b;
+   * @param b The b vector in the equation A*x = b
+   * @param x The x vector in the equation Ax=b;
    * @return the solution vector (IVector)
    */
   public IVector flameSolve(IVector b, IVector x) {
-    IVector y = new IVector(flameLU(this.flameVector, b.getVector(), x.getVector()));
+    IVector y = new IVector(flameLu(this.flameVector, b.getVector(), x.getVector()));
     return y;
   }
 
@@ -264,14 +230,12 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
    * the solution into vector x. This vector should be the same length or longer
    * than b. This matrix will be <b>destroyed</b> at the end.
    * 
-   * @param b
-   *          The right hand side double[] vector b in the equation A*x = b;
-   * @param x
-   *          The solution double[] vector x in the equation A*x = b;
+   * @param b The right hand side double[] vector b in the equation A*x = b;
+   * @param x The solution double[] vector x in the equation A*x = b;
    * @return x the solution vector (double[]).
    */
   public double[] flameSolve(double[] b, double[] x) {
-    return flameLU(this.flameVector, b, x);
+    return flameLu(this.flameVector, b, x);
   }
 
   /**
@@ -280,18 +244,14 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
    * the solution vector x into this vector. This vector should be the same
    * length or longer than b.
    * 
-   * @param b
-   *          The double vector b in the equation A*x = b;
-   * @param x
-   *          The double vector x in the equation A*x = b;
-   * @param m
-   *          The order of the linear system.
-   * @param nb
-   *          The number of right hand sides.
+   * @param b The double vector b in the equation A*x = b;
+   * @param x The double vector x in the equation A*x = b;
+   * @param m The order of the linear system.
+   * @param nb The number of right hand sides.
    * @return x the solution vector.
    */
   public double[] flameSolve(double[] b, double[] x, int m, int nb) {
-    return flameLU(this.flameVector, b, x, m, nb);
+    return flameLu(this.flameVector, b, x, m, nb);
   }
 
   /**
@@ -300,14 +260,12 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
    * the solution vector x into this vector. This vector should be the same
    * length or longer than b.
    * 
-   * @param b
-   *          The double vector b in the equation A*x = b;
-   * @param x
-   *          The double vector x in the equation A*x = b;
+   * @param b The double vector b in the equation A*x = b;
+   * @param x The double vector x in the equation A*x = b;
    * @return x the solution vector.
    */
   public IMatrix flameSolve(IMatrix b, IMatrix x) {
-    flameLU(this.flameVector, b.toVector().getVector(), x.toVector().getVector());
+    flameLu(this.flameVector, b.toVector().getVector(), x.toVector().getVector());
     return x;
   }
 
@@ -353,8 +311,7 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
   /**
    * Scales this matrix by the scale factor s.
    * 
-   * @param s
-   *          the scalar value
+   * @param s the scalar value
    */
   @Override
   public void scale(double s) {

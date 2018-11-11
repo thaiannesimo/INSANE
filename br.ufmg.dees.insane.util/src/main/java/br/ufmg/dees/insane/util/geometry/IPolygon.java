@@ -30,7 +30,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- *
+ * The IPolygon class.
  * @author Debora
  * @since 24/10/2008
  */
@@ -51,8 +51,7 @@ public class IPolygon implements Serializable {
   /**
    * Constructs and initializes a IPolygon from the array of ipont3d.
    * 
-   * @param pointsList
-   *          the array of ipoint3d.
+   * @param pointsList the array of ipoint3d.
    */
   public IPolygon(ArrayList<IPoint3d> pointsList) {
     this.pointsList = pointsList;
@@ -61,10 +60,8 @@ public class IPolygon implements Serializable {
   /**
    * Constructs and initializes a IPolygon from the array of IPoint3d.
    * 
-   * @param pointsList
-   *          the array of ipoint3d.
-   * @param label
-   *          the polygons label.
+   * @param pointsList the array of ipoint3d.
+   * @param label the polygons label.
    */
   public IPolygon(ArrayList<IPoint3d> pointsList, String label) {
     this.pointsList = pointsList;
@@ -72,6 +69,7 @@ public class IPolygon implements Serializable {
   }
 
   /**
+   * Returns the pointsList.
    * @return the pointsList
    */
   public ArrayList<IPoint3d> getPointsList() {
@@ -79,14 +77,15 @@ public class IPolygon implements Serializable {
   }
 
   /**
-   * @param pointsList
-   *          the pointsList to set
+   * Sets the pointsList.
+   * @param pointsList the pointsList to set
    */
   public void setPointsList(ArrayList<IPoint3d> pointsList) {
     this.pointsList = pointsList;
   }
 
   /**
+   * Returns the label.
    * @return the label
    */
   public String getLabel() {
@@ -94,8 +93,8 @@ public class IPolygon implements Serializable {
   }
 
   /**
-   * @param label
-   *          the label to set
+   * Sets the label.
+   * @param label the label to set
    */
   public void setLabel(String label) {
     this.label = label;

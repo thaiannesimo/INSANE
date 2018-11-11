@@ -34,7 +34,6 @@ import java.util.HashMap;
 
 /**
  * A class containing the Kelvin2DPlaneStress set of fundamental solutions.
- * 
  * @author Filipe Emanuel, Rodrigo Peixoto.
  * @since May 2012.
  */
@@ -62,22 +61,17 @@ public class Kelvin2DPlaneStress extends Kelvin2D {
 
     // prepare necessary constants
     double c5 = 1.0 - 2.0 * dNu; // auxiliary constant
-    double c4 = 1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR); // another auxiliary
-                                                          // constant
+    double c4 = 1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR); // another auxiliary constant
 
     // computation of the R_ijk
     statRijk.getMatrix()[0][0] = -c4 * (c5 * vDrDx.getVector()[0] + 2 * Math.pow(vDrDx.getVector()[0], 3));
-    statRijk.getMatrix()[1][0] = -c4
-        * (-c5 * vDrDx.getVector()[1] + 2 * Math.pow(vDrDx.getVector()[0], 2) * vDrDx.getVector()[1]);
+    statRijk.getMatrix()[1][0] = -c4 * (-c5 * vDrDx.getVector()[1] + 2 * Math.pow(vDrDx.getVector()[0], 2) * vDrDx.getVector()[1]);
 
-    statRijk.getMatrix()[0][1] = -c4
-        * (-c5 * vDrDx.getVector()[0] + 2 * Math.pow(vDrDx.getVector()[1], 2) * vDrDx.getVector()[0]);
+    statRijk.getMatrix()[0][1] = -c4 * (-c5 * vDrDx.getVector()[0] + 2 * Math.pow(vDrDx.getVector()[1], 2) * vDrDx.getVector()[0]);
     statRijk.getMatrix()[1][1] = -c4 * (c5 * vDrDx.getVector()[1] + 2 * Math.pow(vDrDx.getVector()[1], 3));
 
-    statRijk.getMatrix()[0][2] = 2
-        * (-c4 * (c5 * vDrDx.getVector()[1] + 2 * Math.pow(vDrDx.getVector()[0], 2) * vDrDx.getVector()[1]));
-    statRijk.getMatrix()[1][2] = 2
-        * (-c4 * (c5 * vDrDx.getVector()[0] + 2 * Math.pow(vDrDx.getVector()[1], 2) * vDrDx.getVector()[0]));
+    statRijk.getMatrix()[0][2] = 2 * (-c4 * (c5 * vDrDx.getVector()[1] + 2 * Math.pow(vDrDx.getVector()[0], 2) * vDrDx.getVector()[1]));
+    statRijk.getMatrix()[1][2] = 2 * (-c4 * (c5 * vDrDx.getVector()[0] + 2 * Math.pow(vDrDx.getVector()[1], 2) * vDrDx.getVector()[0]));
 
     return statRijk;
   }

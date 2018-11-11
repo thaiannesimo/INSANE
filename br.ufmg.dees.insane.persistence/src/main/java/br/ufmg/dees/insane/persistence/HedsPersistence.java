@@ -42,13 +42,6 @@ import br.ufmg.dees.insane.util.geometry.L3Curve;
 import br.ufmg.dees.insane.util.geometry.L4Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.impl.builder.StAXOMBuilder;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -62,24 +55,25 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.StringTokenizer;
 
-import javax.swing.JOptionPane;
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
+
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamReader;
 import javax.xml.stream.XMLStreamWriter;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 /**
- * A class representing PersistenceAsXML using XML Schema for validation and
- * Axiom (Axis2) to handle XML files.
- * 
- * The Class ValidateSAXStream, validates the XML file against the Insane XML
- * Schema
- * 
- * @author Neves, Gabriel & Procopio, Carlos & Amorim, Maria & Sales, Gabriel &
- *         Dolabela, Mateus & Bernis, Anna.
+ * A class representing PersistenceAsXML using XML Schema for validation and Axiom (Axis2) to handle XML files. The
+ * Class ValidateSAXStream, validates the XML file against the Insane XML Schema
+ * @author Neves, Gabriel & Procopio, Carlos & Amorim, Maria & Sales, Gabriel & Dolabela, Mateus & Bernis, Anna.
  * @since 2015
  */
 
@@ -119,13 +113,12 @@ public class HedsPersistence implements Serializable {
 
   /**
    * Constructor.
-   * 
    * @param heds the dataStructure
    * @param path the name of the file
    */
   public HedsPersistence(HalfEdgeDataStructure heds, String path) {
     super();
-    this.heds = heds;
+    HedsPersistence.heds = heds;
     this.path = path;
   }
 
@@ -138,8 +131,7 @@ public class HedsPersistence implements Serializable {
   }
 
   /**
-   * @param oheds The original dataStructure of this application before applied
-   *          the mesh command.
+   * @param oheds The original dataStructure of this application before applied the mesh command.
    */
 
   public void setOriginalHeds(HalfEdgeDataStructure oheds) {
@@ -147,6 +139,7 @@ public class HedsPersistence implements Serializable {
   }
 
   /**
+   * Returns the fileName.
    * @return the fileName
    */
 
@@ -155,6 +148,7 @@ public class HedsPersistence implements Serializable {
   }
 
   /**
+   * Sets the fileName.
    * @param fileName the fileName to set
    */
 
@@ -163,7 +157,8 @@ public class HedsPersistence implements Serializable {
   }
 
   /**
-   * @param name the fileName to set
+   * Sets the name.
+   * @param name the name to set
    */
 
   public void setName(String name) {
@@ -222,11 +217,10 @@ public class HedsPersistence implements Serializable {
 
   /**
    * This method fills a XML file with cross section data.
-   * 
    * @param heds The data structure.
    */
 
-  private void fillFileFromHEDS(HalfEdgeDataStructure heds) {
+  private void fillFileFromHeds(HalfEdgeDataStructure heds) {
 
     // Creating format
     DecimalFormat fmt = new DecimalFormat();
@@ -250,9 +244,8 @@ public class HedsPersistence implements Serializable {
       elmVertex.addAttribute("label", "" + label, null);
 
       OMElement elmCoord = fac.createOMElement("Coord", "http://www.dees.ufmg.br", null);
-      elmCoord.setText(String.valueOf(fmt.format(vertex.getCoords().getX())) + " "
-          + (String.valueOf(fmt.format(vertex.getCoords().getY()))) + " "
-          + (String.valueOf(fmt.format(vertex.getCoords().getZ()))));
+      elmCoord.setText(
+          String.valueOf(fmt.format(vertex.getCoords().getX())) + " " + (String.valueOf(fmt.format(vertex.getCoords().getY()))) + " " + (String.valueOf(fmt.format(vertex.getCoords().getZ()))));
       elmVertex.addChild(elmCoord);
       elmVertexList.addChild(elmVertex);
     }
@@ -311,7 +304,6 @@ public class HedsPersistence implements Serializable {
 
     for (int i = 0; i < heds.getFacesList().size(); i++) {
       Face face = (Face) heds.getFacesList().get(i);
-      String label = heds.getFacesList().get(i).getId();
 
       String facesIncidence = "";
       String auxFacesIncidence;
@@ -319,24 +311,22 @@ public class HedsPersistence implements Serializable {
       LinkedList<Edge> edgesForHoleList = new LinkedList<Edge>();
 
       // Gets the loop of the original face
-      for (int countHELSize = 0; countHELSize < face.getLoopList().get(0).getHalfEdgeList().size(); countHELSize++) {
-        auxFacesIncidence = face.getLoopList().get(0).getHalfEdgeList().get(countHELSize).getEdge().getId();
+      for (int countHelSize = 0; countHelSize < face.getLoopList().get(0).getHalfEdgeList().size(); countHelSize++) {
+        auxFacesIncidence = face.getLoopList().get(0).getHalfEdgeList().get(countHelSize).getEdge().getId();
 
-        if (face.getLoopList().get(0).getHalfEdgeList().get(countHELSize).getEdge().getShapeCurve() instanceof Circle) {
+        if (face.getLoopList().get(0).getHalfEdgeList().get(countHelSize).getEdge().getShapeCurve() instanceof Circle) {
           facesIncidence = " " + auxFacesIncidence;
         } else {
           facesIncidence = facesIncidence + " " + auxFacesIncidence;
         }
       }
-      facesIncidence = facesIncidence.substring(1, facesIncidence.length()); // Deletes
-                                                                             // the
-                                                                             // initial
-                                                                             // space.
+      facesIncidence = facesIncidence.substring(1, facesIncidence.length()); // Deletes the initial space.
 
       // Creating elements "Face"
       OMElement elmFace = fac.createOMElement("Face", "http://www.dees.ufmg.br", null);
       OMElement elmIncidence = fac.createOMElement("EdgeIncidence", "http://www.dees.ufmg.br", null);
       elmIncidence.setText(facesIncidence);
+      String label = heds.getFacesList().get(i).getId();
       elmFace.addAttribute("label", "" + label, null);
       elmFace.addChild(elmIncidence);
       elmFacesList.addChild(elmFace);
@@ -345,9 +335,8 @@ public class HedsPersistence implements Serializable {
       for (int countLoopList = 1; countLoopList < face.getLoopList().size(); countLoopList++) {
         String incidenceEdgesHole = "";
 
-        for (int countHELSize = 0; countHELSize < face.getLoopList().get(countLoopList).getHalfEdgeList()
-            .size(); countHELSize++) {
-          Edge e = face.getLoopList().get(countLoopList).getHalfEdgeList().get(countHELSize).getEdge();
+        for (int countHelSize = 0; countHelSize < face.getLoopList().get(countLoopList).getHalfEdgeList().size(); countHelSize++) {
+          Edge e = face.getLoopList().get(countLoopList).getHalfEdgeList().get(countHelSize).getEdge();
 
           if (!edgesForHoleList.contains(e)) {
             edgesForHoleList.add(e);
@@ -359,10 +348,7 @@ public class HedsPersistence implements Serializable {
             }
           }
         }
-        incidenceEdgesHole = incidenceEdgesHole.substring(1, incidenceEdgesHole.length()); // Deletes
-                                                                                           // the
-                                                                                           // initial
-                                                                                           // space.
+        incidenceEdgesHole = incidenceEdgesHole.substring(1, incidenceEdgesHole.length()); // Deletes the initial space.
 
         // Creating elements "Hole"
         OMElement elmHole = fac.createOMElement("Hole", "http://www.dees.ufmg.br", null);
@@ -390,20 +376,15 @@ public class HedsPersistence implements Serializable {
 
   /**
    * Serializes the root OMElement into a XML file.
-   * 
    * @param resultFile The name of the output file.
    */
 
-  private void serializeTreeIntoXMLDocument(String resultFile) {
+  private void serializeTreeIntoXmlDocument(String resultFile) {
     try {
-      // preparing to write the file
-      OutputStream os = new FileOutputStream(resultFile);
-      JOptionPane savingWarn = new JOptionPane();
 
       // setting output properties (indentation and so on...)
       XMLOutputFactory factory = new StaxUtilsXMLOutputFactory(XMLOutputFactory.newInstance());
       factory.setProperty(StaxUtilsXMLOutputFactory.INDENTING, Boolean.TRUE);
-      XMLStreamWriter writer = factory.createXMLStreamWriter(os);
 
       // creating a factory
       OMFactory fac = OMAbstractFactory.getOMFactory();
@@ -416,6 +397,10 @@ public class HedsPersistence implements Serializable {
       // doc.setCharsetEncoding("UTF-8");
       doc.setOMDocumentElement(docOutput);
 
+      // preparing to write the file
+      OutputStream os = new FileOutputStream(resultFile);
+      XMLStreamWriter writer = factory.createXMLStreamWriter(os);
+      
       // write the xml headers
       doc.serialize(os);
       os.write("\n".getBytes());
@@ -426,7 +411,7 @@ public class HedsPersistence implements Serializable {
       os.flush();
       os.close();
 
-      int i = savingWarn.CLOSED_OPTION;
+      //int i = JOptionPane.CLOSED_OPTION;
     } catch (Exception e) {
       System.out.println("Problem serializing The Insane OMElement ");
       System.out.println(e.getLocalizedMessage());
@@ -436,11 +421,10 @@ public class HedsPersistence implements Serializable {
 
   /**
    * This method fills a degeneration XML file with cross section data.
-   * 
    * @param heds The data structure.
    */
 
-  private void fillDegenerationFileFromHEDS(HalfEdgeDataStructure heds) {
+  private void fillDegenerationFileFromHeds(HalfEdgeDataStructure heds) {
 
     // Creating format
     DecimalFormat fmt = new DecimalFormat();
@@ -468,9 +452,7 @@ public class HedsPersistence implements Serializable {
 
       // Creating elements "DegenerationPoint"
       OMElement elmDegenerationPoint = fac.createOMElement("DegenerationPoint", "http://www.dees.ufmg.br", null);
-      elmDegenerationPoint.addAttribute("SectionCoord",
-          "" + (String.valueOf(fmt.format(baricenter.getX()))) + " " + (String.valueOf(fmt.format(baricenter.getY()))),
-          null);
+      elmDegenerationPoint.addAttribute("SectionCoord", "" + (String.valueOf(fmt.format(baricenter.getX()))) + " " + (String.valueOf(fmt.format(baricenter.getY()))), null);
       elmDegenerationPoint.addAttribute("label", "" + label, null);
       elmDegeneration.addChild(elmDegenerationPoint);
 
@@ -492,8 +474,8 @@ public class HedsPersistence implements Serializable {
 
     init();
     File newdirPath = new File(path);
-    fillFileFromHEDS(heds);
-    serializeTreeIntoXMLDocument(newdirPath.getAbsolutePath() + extension);
+    fillFileFromHeds(heds);
+    serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() + extension);
 
   }
 
@@ -505,8 +487,8 @@ public class HedsPersistence implements Serializable {
 
     initDegeneration();
     File newdirPath = new File(path);
-    fillDegenerationFileFromHEDS(heds);
-    serializeTreeIntoXMLDocument(newdirPath.getAbsolutePath() + extension);
+    fillDegenerationFileFromHeds(heds);
+    serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() + extension);
   }
 
   /**
@@ -517,8 +499,8 @@ public class HedsPersistence implements Serializable {
     try {
       init();
       File newdirPath = new File(path + " (original geometry)");
-      fillFileFromHEDS(originalHeds);
-      serializeTreeIntoXMLDocument(newdirPath.getAbsolutePath() + extension);
+      fillFileFromHeds(originalHeds);
+      serializeTreeIntoXmlDocument(newdirPath.getAbsolutePath() + extension);
     } catch (Exception e) {
       // TODO: handle exception
     }
@@ -550,6 +532,7 @@ public class HedsPersistence implements Serializable {
       fillFaceListFromFile(faceListElement, this.edgesMap, ns);
 
     } catch (Exception e) {
+      //does nothing
     }
 
     return heds;
@@ -557,15 +540,13 @@ public class HedsPersistence implements Serializable {
 
   /**
    * This method fills the vertex list.
-   * 
    * @param vertexListElement tag.
-   * @param verticesMap auxiliar map.
+   * @param verticesMap auxiliary map.
    * @param ns namespace.
    */
 
   @SuppressWarnings("unchecked")
-  public static void fillVertexListFromFile(OMElement vertexListElement, HashMap<String, Vertex> verticesMap,
-      String ns) {
+  public static void fillVertexListFromFile(OMElement vertexListElement, HashMap<String, Vertex> verticesMap, String ns) {
 
     String text;
     IPoint3d coord;
@@ -604,18 +585,16 @@ public class HedsPersistence implements Serializable {
 
   /**
    * This method fills the edge list.
-   * 
    * @param edgeListElement tag.
-   * @param verticesMap auxiliar map.
-   * @param edgesMap auxiliar map.
+   * @param verticesMap auxiliary map.
+   * @param edgesMap auxiliary map.
    * @param ns namespace.
    */
 
   @SuppressWarnings("unchecked")
-  public static void fillEdgeListFromFile(OMElement edgeListElement, HashMap<String, Vertex> verticesMap,
-      HashMap<String, Edge> edgesMap, String ns) {
+  public static void fillEdgeListFromFile(OMElement edgeListElement, HashMap<String, Vertex> verticesMap, HashMap<String, Edge> edgesMap, String ns) {
 
-    ConstructEdge opME = new ConstructEdge(heds);
+    ConstructEdge opMe = new ConstructEdge(heds);
     String text;
     OMElement xmlElement;
     OMElement xmlElementShape;
@@ -642,8 +621,8 @@ public class HedsPersistence implements Serializable {
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
 
-              opME.addEdge(start, end, label);
-              edgesMap.put(label, opME.getEdge());
+              opMe.addEdge(start, end, label);
+              edgesMap.put(label, opMe.getEdge());
 
             } else if (shape.equals("Circle")) {
 
@@ -653,22 +632,21 @@ public class HedsPersistence implements Serializable {
               center.setCtrlVertex(true);
 
               Circle circle = new Circle(center.getCoords(), start.getCoords());
-              opME.addEdge(start, end, center, circle, label);
+              opMe.addEdge(start, end, center, circle, label);
 
-              edgesMap.put(label, opME.getEdge());
+              edgesMap.put(label, opMe.getEdge());
 
             } else if (shape.equals("Arc")) {
 
               Vertex start = verticesMap.get(stk.nextToken());
               Vertex end = verticesMap.get(stk.nextToken());
               Vertex center = verticesMap.get(stk.nextToken());
-              IPoint3d iP3D = new IPoint3d(center.getCoords().getX() + 15.0, center.getCoords().getY(),
-                  center.getCoords().getZ());
+              IPoint3d iP3D = new IPoint3d(center.getCoords().getX() + 15.0, center.getCoords().getY(), center.getCoords().getZ());
               center.setCtrlVertex(true);
 
               Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), iP3D);
-              opME.addEdge(start, end, center, arc, label);
-              edgesMap.put(label, opME.getEdge());
+              opMe.addEdge(start, end, center, arc, label);
+              edgesMap.put(label, opMe.getEdge());
 
             } else if (shape.equals("L3Curve")) {
 
@@ -678,8 +656,8 @@ public class HedsPersistence implements Serializable {
               ctrl.setCtrlVertex(true);
 
               L3Curve l3curve = new L3Curve(start.getCoords(), ctrl.getCoords(), end.getCoords());
-              opME.addEdge(start, end, ctrl, l3curve, label);
-              edgesMap.put(label, opME.getEdge());
+              opMe.addEdge(start, end, ctrl, l3curve, label);
+              edgesMap.put(label, opMe.getEdge());
 
             } else if (shape.equals("QuadraticCurve")) {
 
@@ -689,8 +667,8 @@ public class HedsPersistence implements Serializable {
               ctrl.setCtrlVertex(true);
 
               QuadraticCurve qcurve = new QuadraticCurve(start.getCoords(), ctrl.getCoords(), end.getCoords());
-              opME.addEdge(start, end, ctrl, null, qcurve, label);
-              edgesMap.put(label, opME.getEdge());
+              opMe.addEdge(start, end, ctrl, null, qcurve, label);
+              edgesMap.put(label, opMe.getEdge());
 
             } else if (shape.equals("L4Curve")) {
 
@@ -702,8 +680,8 @@ public class HedsPersistence implements Serializable {
               ctrl2.setCtrlVertex(true);
 
               L4Curve l4curve = new L4Curve(start.getCoords(), ctrl1.getCoords(), ctrl2.getCoords(), end.getCoords());
-              opME.addEdge(start, end, ctrl1, ctrl2, l4curve, label);
-              edgesMap.put(label, opME.getEdge());
+              opMe.addEdge(start, end, ctrl1, ctrl2, l4curve, label);
+              edgesMap.put(label, opMe.getEdge());
 
             } else if (shape.equals("CubicCurve")) {
 
@@ -714,10 +692,9 @@ public class HedsPersistence implements Serializable {
               ctrl1.setCtrlVertex(true);
               ctrl2.setCtrlVertex(true);
 
-              CubicCurve cubiccurve = new CubicCurve(start.getCoords(), ctrl1.getCoords(), ctrl2.getCoords(),
-                  end.getCoords());
-              opME.addEdge(start, end, ctrl1, ctrl2, cubiccurve, label);
-              edgesMap.put(label, opME.getEdge());
+              CubicCurve cubiccurve = new CubicCurve(start.getCoords(), ctrl1.getCoords(), ctrl2.getCoords(), end.getCoords());
+              opMe.addEdge(start, end, ctrl1, ctrl2, cubiccurve, label);
+              edgesMap.put(label, opMe.getEdge());
 
             }
           } // end of Read "<Incidence>"
@@ -728,15 +705,14 @@ public class HedsPersistence implements Serializable {
 
   /**
    * This method fills the face list.
-   * 
    * @param faceListElement tag.
-   * @param edgesMap auxiliar map.
+   * @param edgesMap auxiliary map.
    * @param ns namespace.
    */
   @SuppressWarnings("unchecked")
   public static void fillFaceListFromFile(OMElement faceListElement, HashMap<String, Edge> edgesMap, String ns) {
 
-    ConstructFace opMF = new ConstructFace(heds);
+    ConstructFace opMf = new ConstructFace(heds);
     String text;
     OMElement xmlElement;
     OMElement xmlElementHole;
@@ -766,7 +742,7 @@ public class HedsPersistence implements Serializable {
               Edge edge = edgesMap.get(auxEdgeString);
               edgesList.add(edge);
               // Adds the original face to the HEDS.
-              opMF.addCircularFace(edge);
+              opMf.addCircularFace(edge);
 
             } else {
 
@@ -781,7 +757,7 @@ public class HedsPersistence implements Serializable {
 
               // Adds the original face to the HEDS.
               LinkedList<HalfEdge> hEdgesOriginalFaceList = heds.getHalfEdgesToFace(edgesList);
-              opMF.addFace(hEdgesOriginalFaceList);
+              opMf.addFace(hEdgesOriginalFaceList);
             }
             // end of Read "<Incidence>"
 
@@ -812,13 +788,13 @@ public class HedsPersistence implements Serializable {
                   LinkedList<HalfEdge> holeHEdgesList = heds.getHalfEdgesToFace(holeEdgeList);
 
                   // Adds the face of the hole to the HEDS
-                  opMF.addFace(holeHEdgesList);
+                  opMf.addFace(holeHEdgesList);
                   Face faceHole = heds.getFacesList().getLast();
 
                   // Kills the internal face and creates the hole on the
                   // original face
-                  CreateHole opKFME = new CreateHole(heds);
-                  opKFME.makeHole(originalFace, faceHole);
+                  CreateHole opKfme = new CreateHole(heds);
+                  opKfme.makeHole(originalFace, faceHole);
 
                 } else {
 
@@ -827,8 +803,8 @@ public class HedsPersistence implements Serializable {
 
                   // Kills the internal face and creates the hole on the
                   // original face
-                  CreateHole opKFME = new CreateHole(heds);
-                  opKFME.makeCircularHole(originalFace, edge);
+                  CreateHole opKfme = new CreateHole(heds);
+                  opKfme.makeCircularHole(originalFace, edge);
 
                 }
               }
@@ -841,18 +817,16 @@ public class HedsPersistence implements Serializable {
 
   /**
    * Reads the root element from a xml file.
-   * 
    * @param filename The File Name that will be read
    * @return The xml file root element - an Axiom OMElement object
    * @throws Exception An Exception can be thrown
    */
-
   public static OMElement readXmlFile(String filename) throws Exception {
     // create the parser
     XMLStreamReader parser;
     try {
       // Validates The XML file
-      String validationMsg = ValidateSaxStream.validateXmlHEDS("file:///" + filename);
+      String validationMsg = ValidateSaxStream.validateXmlHeds("file:///" + filename);
       if (validationMsg.startsWith("Not validated!")) {
         throw new Exception(validationMsg);
       }

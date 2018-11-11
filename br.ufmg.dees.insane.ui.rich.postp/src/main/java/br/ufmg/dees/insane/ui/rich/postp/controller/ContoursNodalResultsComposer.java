@@ -583,7 +583,6 @@ public class ContoursNodalResultsComposer implements Composable {
         isLine = true;
       }
 
-      Loop loop = t.getLoopList().get(0);
       ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
 
       if (this.scaleColorsState.getSpecifiedMax() != null) {
@@ -597,6 +596,7 @@ public class ContoursNodalResultsComposer implements Composable {
         }
       }
 
+      Loop loop = t.getLoopList().get(0);
       ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min, isLine);
       resLimits = calc.getRespLimits();
       for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
@@ -611,14 +611,15 @@ public class ContoursNodalResultsComposer implements Composable {
         if (((Double) v.getValue(meshvisualizable.getZKey())) == null) {
           v.setValue(meshvisualizable.getZKey(), new Double(0));
         }
-        double x = v.getCoords().getX()
+        
+        double[] coords = new double[3];
+        coords[0] = v.getCoords().getX()
             + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
-        double y = v.getCoords().getY()
+        coords[1] = v.getCoords().getY()
             + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
-        double z = v.getCoords().getZ()
+        coords[2] = v.getCoords().getZ()
             + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
-        IPoint3d p = new IPoint3d(x, y, z);
-
+        
         double value = 0.0;
         if (v.getValues().containsKey(key)) {
           value = ((Double) v.getValue(key)).doubleValue();
@@ -633,7 +634,8 @@ public class ContoursNodalResultsComposer implements Composable {
             value = this.scaleColorsState.getSpecifiedMin();
           }
         }
-
+        
+        IPoint3d p = new IPoint3d(coords);
         calc.addVertex(p, value);
       }
       calc.end();
@@ -659,13 +661,13 @@ public class ContoursNodalResultsComposer implements Composable {
         for (int j = (contoursList.size() - 2); j > 0; j--) {
           Contour contour = contoursList.get(j - 1);
           if (!contour.isLine()) {
-            Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
 
             gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
             gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
             gl.glPolygonOffset(inc, inc);
             gl.glBegin(GL2.GL_POLYGON);
             float[] colorsB = new float[3];
+            Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
             color.getRGBColorComponents(colorsB);
             gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
             for (int i = 0; i < contour.getContoursVertices().size(); i++) {
@@ -684,13 +686,13 @@ public class ContoursNodalResultsComposer implements Composable {
         for (int j = (contoursList.size() - 2); j > 0; j--) {
           Contour contour = contoursList.get(j - 1);
           if (contour.isLine()) {
-            Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
 
             gl.glLineWidth(((PostpViewState) this.view.getViewState()).getRangeWidth());
             gl.glEnable(GL2.GL_LINE_SMOOTH);
             gl.glBegin(GL2.GL_LINES);
             gl.glEnable(GL2.GL_LINE_WIDTH);
             float[] colorsB = new float[3];
+            Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
             color.getRGBColorComponents(colorsB);
             gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 
@@ -715,7 +717,6 @@ public class ContoursNodalResultsComposer implements Composable {
         // Bidimensional faces
         for (int j = (contoursList.size() - 2); j > 0; j--) {
           Contour contour = contoursList.get(j - 1);
-          Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
 
           gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
           gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
@@ -723,6 +724,7 @@ public class ContoursNodalResultsComposer implements Composable {
 
           gl.glBegin(GL2.GL_POLYGON);
           float[] colorsB = new float[3];
+          Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
           color.getRGBColorComponents(colorsB);
           gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
           for (int i = 0; i < contour.getContoursVertices().size(); i++) {
@@ -740,7 +742,6 @@ public class ContoursNodalResultsComposer implements Composable {
         for (int j = (contoursList.size() - 2); j > 0; j--) {
           Contour contour = contoursList.get(j - 1);
           if (contour.isLine()) {
-            Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
 
             gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
             gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
@@ -748,6 +749,7 @@ public class ContoursNodalResultsComposer implements Composable {
             gl.glLineWidth(((PostpViewState) this.view.getViewState()).getRangeWidth());
             gl.glBegin(GL2.GL_LINE_STRIP);
             float[] colorsB = new float[3];
+            Color color = (this.scaleColorsState.getColorsPalette().get(contour.getLevel()));
             color.getRGBColorComponents(colorsB);
             gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 
@@ -1034,6 +1036,11 @@ public class ContoursNodalResultsComposer implements Composable {
   }
 
   @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
@@ -1089,11 +1096,6 @@ public class ContoursNodalResultsComposer implements Composable {
 
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 

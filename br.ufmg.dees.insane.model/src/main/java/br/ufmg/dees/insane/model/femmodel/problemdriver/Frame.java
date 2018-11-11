@@ -177,7 +177,7 @@ public class Frame extends SolidMech {
 
     if (elm.hasLiberations()) {
 
-      int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
+      int ndf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize() * 2;
 
       IMatrix mat2 = new IMatrix(ndf, ndf);
 
@@ -217,8 +217,8 @@ public class Frame extends SolidMech {
    */
   @SuppressWarnings("unchecked")
   private IVector localEquivalentForceVector(FrameElement elm) {
-    int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
-    int ndfByNode = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
+    int ndf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize() * 2;
+    int ndfByNode = elm.getAnalysisModel().getDofLabels(1).get(0).getSize();
     FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
     CcsUnidimensional shp = (CcsUnidimensional) elm.getShape();
 
@@ -389,7 +389,7 @@ public class Frame extends SolidMech {
     IVector vec = this.localEquivalentForceVector(elm);
 
     if (elm.hasLiberations()) {
-      int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
+      int ndf = elm.getAnalysisModel().getDofLabels(1).get(0).getSize() * 2;
       FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
 
       IVector vec2 = new IVector(ndf);

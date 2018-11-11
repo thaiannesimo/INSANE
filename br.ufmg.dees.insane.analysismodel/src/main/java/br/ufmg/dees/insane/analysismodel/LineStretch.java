@@ -34,9 +34,7 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import java.util.ArrayList;
 
 /**
- * A class representing a unidimensional line analysis model for microstretch
- * continuum.
- * 
+ * A class representing a unidimensional line analysis model for microstretch continuum.
  * @author Jamile Fuina
  * @since 18/06/2008
  */
@@ -56,7 +54,7 @@ public class LineStretch extends Micromorphic {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("MS");
@@ -64,9 +62,9 @@ public class LineStretch extends Micromorphic {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -74,7 +72,7 @@ public class LineStretch extends Micromorphic {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("MS")) {
       b = true;
@@ -83,7 +81,7 @@ public class LineStretch extends Micromorphic {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("MS")) {
@@ -94,7 +92,7 @@ public class LineStretch extends Micromorphic {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 2 * n;
   }
 
@@ -105,7 +103,7 @@ public class LineStretch extends Micromorphic {
 
   @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
-    IMatrix t = new IMatrix(this.getNumberOfDOF(cn.getNumRow()), this.getNumberOfDOF(cn.getNumRow()));
+    IMatrix t = new IMatrix(this.getNumberOfDof(cn.getNumRow()), this.getNumberOfDof(cn.getNumRow()));
     t.setIdentity();
     return t;
   }
@@ -212,7 +210,6 @@ public class LineStretch extends Micromorphic {
 
   /**
    * Returns the jacobian matrix.
-   * 
    * @param dl The matrix of local derivates.
    * @param cN The matrix of nodal coordinates.
    * @return dl * cN The jacobian matrix.
@@ -225,7 +222,6 @@ public class LineStretch extends Micromorphic {
 
   /**
    * Returns the inverse of jacobian matrix.
-   * 
    * @param a The jacobian matrix.
    * @return the inverse of jacobian matrix.
    */

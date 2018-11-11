@@ -54,61 +54,63 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 
-/**  */
+/**
+ * AreaMeshing.
+ **/
 public abstract class AreaMeshing {
 
   private ArrayList<AreaMeshingLayer> layersForElements;
 
-  /** @return The layersForElements. */
+  /**
+   * @return The layersForElements.
+   **/
   public ArrayList<AreaMeshingLayer> getLayersForElements() {
     return layersForElements;
   }
 
-  /** @param layersForElements The layersForElements to be set. */
+  /**
+   * @param layersForElements The layersForElements to be set.
+   **/
   public void setLayersForElements(ArrayList<AreaMeshingLayer> layersForElements) {
     this.layersForElements = layersForElements;
   }
 
   /**
    * @param model A BemModel.
-   * @param surfaceGeometry An ArrayList<GeometrySurface>.
+   * @param surfaceGeometry An ArrayList of GeometrySurface.
    * @param nodesinternal A boolean.
    * @param nodesactive A boolean.
    * @param elementsinternal A boolean.
    * @param elementsactive A boolean.
    */
-  public static void createSurfaceMesh(Model model, ArrayList<GeometrySurface> surfaceGeometry, boolean nodesinternal,
-      boolean nodesactive, boolean elementsinternal, boolean elementsactive) {
+  public static void createSurfaceMesh(Model model, ArrayList<GeometrySurface> surfaceGeometry, boolean nodesinternal, boolean nodesactive, boolean elementsinternal, boolean elementsactive) {
 
     for (int i = 0; i < surfaceGeometry.size(); i++) {
       GeometrySurface s = surfaceGeometry.get(i);
-      s.getSurfaceAreaMeshing().createSurfaceMesh(model, s, nodesinternal, nodesactive, elementsinternal,
-          elementsactive);
+      s.getSurfaceAreaMeshing().createSurfaceMesh(model, s, nodesinternal, nodesactive, elementsinternal, elementsactive);
     }
 
   }
 
   /**
    * @param model A BemModel.
-   * @param surfaceGeometry An ArrayList<GeometrySurface>.
+   * @param surfaceGeometry An ArrayList of GeometrySurface.
    * @param nodesinternal A boolean.
    * @param nodesactive A boolean.
    * @param elementsinternal A boolean.
    * @param elementsactive A boolean.
    */
-  public abstract void createSurfaceMesh(Model model, GeometrySurface surfaceGeometry, boolean nodesinternal,
-      boolean nodesactive, boolean elementsinternal, boolean elementsactive);
+  public abstract void createSurfaceMesh(Model model, GeometrySurface surfaceGeometry, boolean nodesinternal, boolean nodesactive, boolean elementsinternal, boolean elementsactive);
 
   /**
    * @param model A BemModel.
-   * @param surfaceGeometry An ArrayList<GeometrySurface>.
+   * @param surfaceGeometry An ArrayList of GeometrySurface.
    * @param internal A boolean.
    * @param active A boolean.
    * @param previousRow A CellMeshingLayer.
    * @param row A CellMeshingLayer.
    */
-  protected static void createElementsForGivenRow(Model model, GeometrySurface surfaceGeometry, boolean internal,
-      boolean active, AreaMeshingLayer previousRow, AreaMeshingLayer row) {
+  protected static void createElementsForGivenRow(Model model, GeometrySurface surfaceGeometry, boolean internal, boolean active, AreaMeshingLayer previousRow, AreaMeshingLayer row) {
 
     String elementType = Shapes.get2DElementType(surfaceGeometry.getElementType());
 
@@ -125,8 +127,7 @@ public abstract class AreaMeshing {
     int b = (2 * row.getNodesList().size() + aux - 1) / 3;
 
     int numberOfElements = 0;
-    if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
-        || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+    if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
       numberOfElements = previousRow.getNodesList().size() - 1;
     }
     if (elementType.equals(Shapes.QUADRATIC)) {
@@ -174,8 +175,7 @@ public abstract class AreaMeshing {
 
       if (j != numberOfElements) {
 
-        if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
-            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+        if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
           if (elementGeometry.equals(Shapes.TRIANGULAR)) {
 
             IPoint3d p1 = previousRow.getNodesList().get(j).getPoint();
@@ -229,8 +229,7 @@ public abstract class AreaMeshing {
 
         // (* Creating Last Internal Cell For Given Row if its closed. *)
 
-        if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
-            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
+        if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT) || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT)) {
           if (elementGeometry.equals(Shapes.TRIANGULAR)) {
 
             IPoint3d p1 = previousRow.getNodesList().get(j).getPoint();
@@ -325,8 +324,7 @@ public abstract class AreaMeshing {
         if (!internal) {
           for (int k = 0; k < e.getIncidence().size(); k++) {
             HashMap<String, Object> hash = new HashMap<String, Object>();
-            hash.put(ElementNode.TRACTION_PRESCRIBED,
-                Mesh.getElementNodeTractionPrescriptonStatus(surfaceGeometry.displacementPrescribed()));
+            hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(surfaceGeometry.displacementPrescribed()));
             e.getIncidence().get(k).setElementNodeValues(hash);
           }
         }
@@ -347,22 +345,19 @@ public abstract class AreaMeshing {
           if (!internal) {
             for (int k = 0; k < e1.getIncidence().size(); k++) {
               HashMap<String, Object> hash = new HashMap<String, Object>();
-              hash.put(ElementNode.TRACTION_PRESCRIBED,
-                  Mesh.getElementNodeTractionPrescriptonStatus(surfaceGeometry.displacementPrescribed()));
+              hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(surfaceGeometry.displacementPrescribed()));
               e1.getIncidence().get(k).setElementNodeValues(hash);
             }
 
             for (int k = 0; k < e2.getIncidence().size(); k++) {
               HashMap<String, Object> hash = new HashMap<String, Object>();
-              hash.put(ElementNode.TRACTION_PRESCRIBED,
-                  Mesh.getElementNodeTractionPrescriptonStatus(surfaceGeometry.displacementPrescribed()));
+              hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(surfaceGeometry.displacementPrescribed()));
               e2.getIncidence().get(k).setElementNodeValues(hash);
             }
 
             for (int k = 0; k < e3.getIncidence().size(); k++) {
               HashMap<String, Object> hash = new HashMap<String, Object>();
-              hash.put(ElementNode.TRACTION_PRESCRIBED,
-                  Mesh.getElementNodeTractionPrescriptonStatus(surfaceGeometry.displacementPrescribed()));
+              hash.put(ElementNode.TRACTION_PRESCRIBED, Mesh.getElementNodeTractionPrescriptonStatus(surfaceGeometry.displacementPrescribed()));
               e3.getIncidence().get(k).setElementNodeValues(hash);
             }
           }
@@ -370,155 +365,11 @@ public abstract class AreaMeshing {
 
       }
 
-      // Element e = null;
-      // Element e1 = null;
-      //
-      // if (model instanceof BemModel) { e = new BemElement(); e1 = new
-      // BemElement(); }
-      // if (elementType.equals(Shapes.CONSTANT)) { e = new
-      // BemConstantElement(); e1 = new BemConstantElement(); }
-      //
-      // if (model instanceof FemModel &&
-      // elementGeometry.equals(Shapes.QUADRILATERAL)) { e = new
-      // Quadrilateral(); }
-      // if (model instanceof FemModel &&
-      // elementGeometry.equals(Shapes.TRIANGULAR)) { e = new Triangular(); e1 =
-      // new Triangular(); }
-      //
-      // elementsCount++;
-      // e.setLabel("E" + elementsCount);
-      //
-      //
-      // if (j != numberOfElements) {
-      //
-      // if (elementType.equals(Shapes.LINEAR) ||
-      // elementType.equals(Shapes.CONSTANT)) {
-      // if (elementGeometry.equals(Shapes.TRIANGULAR)) {
-      // e.addNode(previousRow.getNodesList().get(j));
-      // e.addNode(previousRow.getNodesList().get(j + 1));
-      // e.addNode(row.getNodesList().get(j + 1));
-      // elementsCount++;
-      // e1.setLabel("E" + elementsCount);
-      // e1.addNode(previousRow.getNodesList().get(j));
-      // e1.addNode(row.getNodesList().get(j + 1));
-      // e1.addNode(row.getNodesList().get(j));
-      // }
-      // if (elementGeometry.equals(Shapes.QUADRILATERAL)) {
-      // e.addNode(previousRow.getNodesList().get(j));
-      // e.addNode(previousRow.getNodesList().get(j + 1));
-      // e.addNode(row.getNodesList().get(j + 1));
-      // e.addNode(row.getNodesList().get(j));
-      // }
-      // }
-      // if (elementType.equals(Shapes.QUADRATIC)) {
-      // e.addNode(previousRow.getNodesList().get(2 * j));
-      // e.addNode(previousRow.getNodesList().get(2 * j + 2));
-      // e.addNode(row.getNodesList().get(2 * j + 2));
-      // e.addNode(row.getNodesList().get(2 * j));
-      // e.addNode(previousRow.getNodesList().get(2 * j + 1));
-      // e.addNode(row.getNodesList().get(b + j + 1));
-      // e.addNode(row.getNodesList().get(2 * j + 1));
-      // e.addNode(row.getNodesList().get(b + j));
-      // }
-      //
-      // } else {
-      //
-      // // (* Creating Last Internal Cell For Given Row if its closed. *)
-      //
-      // if (elementType.equals(Shapes.LINEAR) ||
-      // elementType.equals(Shapes.CONSTANT)) {
-      // if (elementGeometry.equals(Shapes.TRIANGULAR)) {
-      // e.addNode(previousRow.getNodesList().get(j));
-      // e.addNode(previousRow.getNodesList().get(0));
-      // e.addNode(row.getNodesList().get(0));
-      // elementsCount++;
-      // e1.setLabel("E" + elementsCount);
-      // e1.addNode(previousRow.getNodesList().get(j));
-      // e1.addNode(row.getNodesList().get(0));
-      // e1.addNode(row.getNodesList().get(j));
-      // }
-      // if (elementGeometry.equals(Shapes.QUADRILATERAL)) {
-      // e.addNode(previousRow.getNodesList().get(j));
-      // e.addNode(previousRow.getNodesList().get(0));
-      // e.addNode(row.getNodesList().get(0));
-      // e.addNode(row.getNodesList().get(j));
-      // }
-      // }
-      // if (elementType.equals(Shapes.QUADRATIC)) {
-      // e.addNode(previousRow.getNodesList().get(2 * j));
-      // e.addNode(previousRow.getNodesList().get(0));
-      // e.addNode(row.getNodesList().get(0));
-      // e.addNode(row.getNodesList().get(2 * j));
-      // e.addNode(previousRow.getNodesList().get(2 * j + 1));
-      // e.addNode(row.getNodesList().get(b));
-      // e.addNode(row.getNodesList().get(2 * j + 1));
-      // e.addNode(row.getNodesList().get(b + j));
-      // }
-      //
-      // }
-      //
-      // e.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
-      // e.setAnalysisModel(model.getGlobalAnalysisModel());
-      // e.setProblemDriver(model.getProblemDriver());
-      // e.setShape(shape);
-      // model.add(e);
-      // row.add(e);
-      // surfaceGeometry.add(e);
-      //
-      // if (elementGeometry.equals(Shapes.TRIANGULAR)) {
-      // e1.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
-      // e1.setAnalysisModel(model.getGlobalAnalysisModel());
-      // e1.setProblemDriver(model.getProblemDriver());
-      // e1.setShape(shape);
-      // model.add(e1);
-      // row.add(e1);
-      // surfaceGeometry.add(e1);
-      // }
-      //
-      // if (model instanceof BemModel) {
-      //
-      // ((BemElement) e).setInternal(internal);
-      // ((BemElement) e).setActive(active);
-      // ((BemElement) e).initDefaultLambdaValues();
-      //
-      // if (!internal) {
-      // for (int k = 0; k < e.getIncidence().size(); k++) {
-      // HashMap<String, Object> hash = new HashMap<String, Object>();
-      // hash.put(ElementNode.TRACTION_PRESCRIBED,
-      // Mesh.getElementNodeTractionPrescriptonStatus(surfaceGeometry.displacementPrescribed()));
-      // e.getIncidence().get(k).setElementNodeValues(hash);
-      // }
-      // }
-      //
-      // if (elementGeometry.equals(Shapes.TRIANGULAR)) {
-      // ((BemElement) e1).setInternal(internal);
-      // ((BemElement) e1).setActive(active);
-      // ((BemElement) e1).initDefaultLambdaValues();
-      //
-      // if (!internal) {
-      // for (int k = 0; k < e1.getIncidence().size(); k++) {
-      // HashMap<String, Object> hash = new HashMap<String, Object>();
-      // hash.put(ElementNode.TRACTION_PRESCRIBED,
-      // Mesh.getElementNodeTractionPrescriptonStatus(surfaceGeometry.displacementPrescribed()));
-      // e1.getIncidence().get(k).setElementNodeValues(hash);
-      // }
-      // }
-      // }
-      //
-      // }
-
       if (model instanceof FemModel) {
 
         PrescribedDegeneration dgn = new PrescribedDegeneration();
         dgn.setOriginalLabel("PrescribedDegeneration");
         dgn.setMaterial(model.getMaterialsList().get(0));
-        // Representation rep = new
-        // Representation(model.getConstitutiveModelsList().get(0), am);
-        // rep.init();
-        // rep.setCartesianCoords(node.getPoint());
-        // rep.getCm().init(rep.getPreviousVariables(),
-        // rep.getConstitutiveVariables(), am, mat);
-        // dgn.setRepresentation(rep);
 
         e.addDegeneration(dgn);
 
@@ -541,8 +392,7 @@ public abstract class AreaMeshing {
    * @param factor A double.
    * @return The new node coordinate.
    */
-  protected static double[] getCoordsByline(AreaMeshingLayer initialLayer, AreaMeshingLayer finalLayer,
-      Integer nodeIndex, Integer rowIndex, Integer numberOfRows, double factor) {
+  protected static double[] getCoordsByline(AreaMeshingLayer initialLayer, AreaMeshingLayer finalLayer, Integer nodeIndex, Integer rowIndex, Integer numberOfRows, double factor) {
 
     double[] coords = new double[3];
 
@@ -584,7 +434,9 @@ public abstract class AreaMeshing {
 
   }
 
-  /** @param model A BemModel. */
+  /**
+   * @param model A BemModel.
+   **/
   public static void setImposedElementDiscontinuities(BemModel model) {
 
     if (Solver.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_CONTINUITY)) {
@@ -640,8 +492,7 @@ public abstract class AreaMeshing {
       return;
     }
 
-    System.out.print("\nError defining domain elements discontinuities. " + "<< " + Solver.getDomainElementsContinuity()
-        + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining domain elements discontinuities. " + "<< " + Solver.getDomainElementsContinuity() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
 
@@ -711,26 +562,22 @@ public abstract class AreaMeshing {
 
       double[] lb = new double[4];
 
-      if (!((BemNode) be.getIncidence().get(3).getNode()).isInternal()
-          && !((BemNode) be.getIncidence().get(0).getNode()).isInternal()) {
+      if (!((BemNode) be.getIncidence().get(3).getNode()).isInternal() && !((BemNode) be.getIncidence().get(0).getNode()).isInternal()) {
         lb[0] = Solver.getDomainLambda();
       } else {
         lb[0] = 1.0;
       }
-      if (!((BemNode) be.getIncidence().get(1).getNode()).isInternal()
-          && !((BemNode) be.getIncidence().get(2).getNode()).isInternal()) {
+      if (!((BemNode) be.getIncidence().get(1).getNode()).isInternal() && !((BemNode) be.getIncidence().get(2).getNode()).isInternal()) {
         lb[1] = Solver.getDomainLambda();
       } else {
         lb[1] = 1.0;
       }
-      if (!((BemNode) be.getIncidence().get(0).getNode()).isInternal()
-          && !((BemNode) be.getIncidence().get(1).getNode()).isInternal()) {
+      if (!((BemNode) be.getIncidence().get(0).getNode()).isInternal() && !((BemNode) be.getIncidence().get(1).getNode()).isInternal()) {
         lb[2] = Solver.getDomainLambda();
       } else {
         lb[2] = 1.0;
       }
-      if (!((BemNode) be.getIncidence().get(2).getNode()).isInternal()
-          && !((BemNode) be.getIncidence().get(3).getNode()).isInternal()) {
+      if (!((BemNode) be.getIncidence().get(2).getNode()).isInternal() && !((BemNode) be.getIncidence().get(3).getNode()).isInternal()) {
         lb[3] = Solver.getDomainLambda();
       } else {
         lb[3] = 1.0;
@@ -775,32 +622,6 @@ public abstract class AreaMeshing {
 
       int nbi = be.getNumberOfBoundaryIncidences();
 
-      // if (nbi == 1) {
-      //
-      // if(!((BemNode) be.getIncidence().get(1).getNode()).isInternal() ||
-      // !((BemNode) be.getIncidence().get(2).getNode()).isInternal()) { lb[0] =
-      // Solver.DOMAIN_LAMBDA; } else { lb[0] = 0.0; }
-      // if(!((BemNode) be.getIncidence().get(0).getNode()).isInternal() ||
-      // !((BemNode) be.getIncidence().get(2).getNode()).isInternal()) { lb[1] =
-      // Solver.DOMAIN_LAMBDA; } else { lb[1] = 0.0; }
-      // if(!((BemNode) be.getIncidence().get(0).getNode()).isInternal() ||
-      // !((BemNode) be.getIncidence().get(1).getNode()).isInternal()) { lb[2] =
-      // Solver.DOMAIN_LAMBDA; } else { lb[2] = 0.0; }
-      //
-      // } else {
-      //
-      // if(!((BemNode) be.getIncidence().get(1).getNode()).isInternal() &&
-      // !((BemNode) be.getIncidence().get(2).getNode()).isInternal()) { lb[0] =
-      // Solver.DOMAIN_LAMBDA; } else { lb[0] = 0.0; }
-      // if(!((BemNode) be.getIncidence().get(0).getNode()).isInternal() &&
-      // !((BemNode) be.getIncidence().get(2).getNode()).isInternal()) { lb[1] =
-      // Solver.DOMAIN_LAMBDA; } else { lb[1] = 0.0; }
-      // if(!((BemNode) be.getIncidence().get(0).getNode()).isInternal() &&
-      // !((BemNode) be.getIncidence().get(1).getNode()).isInternal()) { lb[2] =
-      // Solver.DOMAIN_LAMBDA; } else { lb[2] = 0.0; }
-      //
-      // }
-
       if (nbi != 0) {
         for (int i = 0; i < lb.length; i++) {
           lb[i] = Solver.getDomainLambda();
@@ -811,8 +632,7 @@ public abstract class AreaMeshing {
 
     }
 
-    System.out.print("\nError defining domain elements discontinuities. " + "<< " + Solver.getDomainElementsContinuity()
-        + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining domain elements discontinuities. " + "<< " + Solver.getDomainElementsContinuity() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
 
@@ -832,8 +652,6 @@ public abstract class AreaMeshing {
     double coordY = p1.getY() + p2.getY() + p3.getY() + p4.getY();
     double coordZ = p1.getZ() + p2.getZ() + p3.getZ() + p4.getZ();
 
-    IPoint3d p0 = new IPoint3d(coordX / 4.0, coordY / 4.0, coordZ / 4.0);
-
     Node n = null;
 
     if (model instanceof BemModel) {
@@ -846,6 +664,7 @@ public abstract class AreaMeshing {
 
     int nodeNumber = model.getNodesList().size() + 1;
 
+    IPoint3d p0 = new IPoint3d(coordX / 4.0, coordY / 4.0, coordZ / 4.0);
     n.setLabel("" + nodeNumber);
     n.setPoint(p0);
     model.add(n);

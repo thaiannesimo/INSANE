@@ -297,7 +297,7 @@ public abstract class CompositeElement extends ParametricElement {
   public int getlayerNumberOfDegreesOfFreedom(int i) {
 
     Layer l = this.getLayer(i);
-    return (this.getAnalysisModel().getNumberOfDOF(l.getIncidence().size()));
+    return (this.getAnalysisModel().getNumberOfDof(l.getIncidence().size()));
   }
 
   /**
@@ -308,7 +308,7 @@ public abstract class CompositeElement extends ParametricElement {
   public int getParentNumberOfDegreesOfFreedom() {
 
     return ((CompositeAnalysisModel) this.getAnalysisModel()).getParentAnalysisModel()
-        .getNumberOfDOF(this.getParentIncidence().size());
+        .getNumberOfDof(this.getParentIncidence().size());
   }
 
   /**
@@ -475,7 +475,7 @@ public abstract class CompositeElement extends ParametricElement {
   public double[] getParentStateVariables() {
 
     double[] elmNodeStateVariables = new double[((CompositeReinforcedConcrete) this.getAnalysisModel())
-        .getParentAnalysisModel().getNumberOfDOF(this.getParentIncidence().size())];
+        .getParentAnalysisModel().getNumberOfDof(this.getParentIncidence().size())];
     ListIterator<ElementNode> nodes = this.getParentIncidence().listIterator();
     int j = 0;
     while (nodes.hasNext()) {
@@ -484,7 +484,7 @@ public abstract class CompositeElement extends ParametricElement {
       StringPointValues dofLabels = node.getDofLables();
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
-        if (nDOF == this.getGlobalAnalysisModel().getNumberOfDOF(1)) {
+        if (nDOF == this.getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE)
               .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
         } else {

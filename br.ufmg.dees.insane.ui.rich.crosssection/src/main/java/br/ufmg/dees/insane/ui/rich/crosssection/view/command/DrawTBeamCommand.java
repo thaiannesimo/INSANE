@@ -43,17 +43,14 @@ public class DrawTBeamCommand implements Command {
   private InternalInterface parent;
 
   /**
-   * the {@link Constructor#}.
-   * 
+   * Constructor. 
    * @param parent the internal interface
    */
   public DrawTBeamCommand(InternalInterface parent) {
     this.parent = parent;
   }
 
-  /**
-   * Calls the dialog.
-   */
+  @Override
   public void execute() {
 
     DrawTBeamDialog dlg = new DrawTBeamDialog(parent, false);
@@ -75,6 +72,7 @@ public class DrawTBeamCommand implements Command {
   }
 
   /**
+   * Returns the parent.
    * @return the parent
    */
   public InternalInterface getParent() {
@@ -82,6 +80,7 @@ public class DrawTBeamCommand implements Command {
   }
 
   /**
+   * Sets the parent.
    * @param parent the parent to set
    */
   public void setParent(InternalInterfaceCrossSection parent) {

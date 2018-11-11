@@ -35,8 +35,8 @@ import com.jogamp.opengl.GLCapabilities;
 import com.jogamp.opengl.GLProfile;
 
 /**
- * @author Roque TODO To change the template for this generated type comment go
- *         to Window - Preferences - Java - Code Style - Code Templates
+ * InternalInterfaceCrossSection class.
+ * @author Roque
  */
 public class CrossSectionView extends IView {
 
@@ -44,7 +44,6 @@ public class CrossSectionView extends IView {
 
   /**
    * The constructor of this class.
-   * 
    * @param parent the parent
    */
   public CrossSectionView(InternalInterfaceCrossSection parent) {
@@ -66,6 +65,7 @@ public class CrossSectionView extends IView {
   }
 
   /**
+   * Set coords.
    * @param x coord x
    * @param y coord y
    * @param z coord z

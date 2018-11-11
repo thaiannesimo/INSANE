@@ -31,13 +31,11 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.StaticDistributionfunctionsDialog;
 
 /**
- * 
+ * SetDistributionFunction Command.
  */
 public class SetDistributionFunctionCommand implements Command {
 
   private InternalInterface intFrame;
-
-  // *****************************************************************************
 
   /**
    * Creates new LimitsSettingsCommand.
@@ -48,25 +46,18 @@ public class SetDistributionFunctionCommand implements Command {
     this.intFrame = parent;
   }
 
-  // *****************************************************************************
-
   @Override
   public void execute() {
     StaticDistributionfunctionsDialog dlg = new StaticDistributionfunctionsDialog(intFrame);
     dlg.setVisible(true);
   }
 
-  // *****************************************************************************
-
   @Override
   public void undo() {
   }
-
-  // *****************************************************************************
 
   @Override
   public void redo() {
   }
 
-  // *****************************************************************************
 }

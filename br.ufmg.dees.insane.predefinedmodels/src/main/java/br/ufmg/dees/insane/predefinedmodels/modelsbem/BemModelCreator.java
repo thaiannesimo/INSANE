@@ -27,20 +27,21 @@
 package br.ufmg.dees.insane.predefinedmodels.modelsbem;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.NonLocalBemModel;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.Solver.ConstModelType;
 import br.ufmg.dees.insane.predefinedmodels.main.Solver.ModelSelector;
 import br.ufmg.dees.insane.solution.Solution;
 
 /**
- * A class to create a BEM model. 
+ * A class to create a BEM model.
  */
 public class BemModelCreator {
 
   /**
    * @param solution A Solution.
-   * @param discretizationFactor An integer defining the overall 
-   *        discretization factor.
+   * @param discretizationFactor An integer defining the overall discretization factor.
    * @param sfactor An integer defining an overall size factor.
    * @return A Model.
    */
@@ -69,7 +70,10 @@ public class BemModelCreator {
     // ----------------------------------------------------------------
 
     if (Solver.getProblem().equals(ModelSelector.BEM_POTENTIAL_RECTANGULAR_STRIP)) {
-      modI = new BemPotentialRectangularStrip();
+      modI = new BemPotentialRectangularStrip();  
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_POTENTIAL_CYLINDER)) {
+      modI = new BemPotentialCylinder();
     }
     if (Solver.getProblem().equals(ModelSelector.BEM_POTENTIAL_3D_BAR)) {
       modI = new BemPotential3DBar();
@@ -95,7 +99,12 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_2)) {
       modI = new BemRectangularStrip2();
     }
-
+    if (Solver.getProblem().equals(ModelSelector.BEM_RECTANGULAR_STRIP_4)) {
+      modI = new BemRectangularStrip4();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_NOTCHED_RECTANGULAR_STRIP_4)) {
+      modI = new BemNotchedRectangularStrip4();
+    }
     if (Solver.getProblem().equals(ModelSelector.BEM_PRESSURIZED_CYLINDER_4)) {
       modI = new BemPressurizedCylinder4();
     }
@@ -116,6 +125,21 @@ public class BemModelCreator {
     }
     if (Solver.getProblem().equals(ModelSelector.BEM_DAMAGED_BEAM)) {
       modI = new BemDamagedBeam();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_2D_BEAM1)) {
+      modI = new Bem2DBeam1();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_2D_BEAM2)) {
+      modI = new Bem2DBeam2();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_3POINT_BENDING_BEAM)) {
+      modI = new BemThreePointBending();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_L_PANEL)) {
+      modI = new BemLPanel();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_SIMPLE_BEAM)) {
+      modI = new BemSimpleBeam();
     }
 
     // ----------------------------------------------------------------
@@ -146,9 +170,15 @@ public class BemModelCreator {
     }
 
     // ----------------------------------------------------------------
-    
+
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_PETERSSON1981)) {
       modI = new BemCsdaPetersson1981();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982)) {
+      modI = new BemCsdaArreaIngraffea1982();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_SHI2000)) {
+      modI = new BemCsdaShi2000();
     }
 
     // ----------------------------------------------------------------
@@ -156,13 +186,19 @@ public class BemModelCreator {
     if (modI == null) {
       throw new UnsupportedOperationException("\n\nUndefined model for BEM analysis. \n\n");
     }
-    
+
     long startTime = System.currentTimeMillis();
     
-    BemModel model = new BemModel();
+    BemModel model = null;
+    
+    if (Solver.getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+      model = new NonLocalBemModel();
+    } else if (Solver.getConstitutiveModelType().equals(ConstModelType.LOCAL)) {
+      model = new BemModel();
+    }
 
     modI.create(model, solution, discretizationFactor, sfactor);
-    
+
     long endTime = System.currentTimeMillis();
     float seconds = (endTime - startTime) / 1000F;
 
@@ -170,22 +206,16 @@ public class BemModelCreator {
 
     BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
 
-    pd.setFirstBIE(Solver.getFirstBie().toString(), 
-        Solver.getFirstBieBoundaryFormulation().toString(),
-        Solver.getFirstBieDomainFormulation().toString());
-    
-    pd.setSecondBIE(Solver.getSecondBie().toString(), 
-        Solver.getSecondBieBoundaryFormulation().toString(),
-        Solver.getSecondBieDomainFormulation().toString());
+    pd.setFirstBIE(Solver.getFirstBie().toString(), Solver.getFirstBieBoundaryFormulation().toString(), Solver.getFirstBieDomainFormulation().toString());
+
+    pd.setSecondBIE(Solver.getSecondBie().toString(), Solver.getSecondBieBoundaryFormulation().toString(), Solver.getSecondBieDomainFormulation().toString());
     pd.setInitialFieldLabel(Solver.getNonLinearInitialField());
 
-    String pdLabel = BemProblemDriver.class.getSimpleName() + "."
-        + pd.getFundamentalSolution().getClass().getSimpleName() + "." + Solver.getFirstBie() + "."
-        + Solver.getFirstBieBoundaryFormulation() + "." + Solver.getFirstBieDomainFormulation();
+    String pdLabel = BemProblemDriver.class.getSimpleName() + "." + pd.getFundamentalSolution().getClass().getSimpleName() + "." + Solver.getFirstBie() + "." + Solver.getFirstBieBoundaryFormulation()
+        + "." + Solver.getFirstBieDomainFormulation();
 
     if (!Solver.getSecondBie().equals(BemProblemDriver.NONE)) {
-      pdLabel += "." + Solver.getSecondBie() + "." + Solver.getSecondBieBoundaryFormulation() + "."
-          + Solver.getSecondBieDomainFormulation() + "." + Solver.getNonLinearInitialField();
+      pdLabel += "." + Solver.getSecondBie() + "." + Solver.getSecondBieBoundaryFormulation() + "." + Solver.getSecondBieDomainFormulation() + "." + Solver.getNonLinearInitialField();
     }
 
     pd.setLabel(pdLabel);
@@ -193,9 +223,7 @@ public class BemModelCreator {
     // ----------------------------------------------------------------
 
     if (Solver.getPrint()) {
-      System.out
-          .print("\n\nModel with " + model.getNumberOfNodes() 
-          + " nodes generated in [ " + seconds + " seconds ]\n\n");
+      System.out.print("\n\nModel with " + model.getNumberOfNodes() + " nodes generated in [ " + seconds + " seconds ]\n\n");
     }
 
     return model;

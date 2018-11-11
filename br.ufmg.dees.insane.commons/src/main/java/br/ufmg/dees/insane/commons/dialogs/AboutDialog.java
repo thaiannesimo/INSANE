@@ -53,6 +53,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.MatteBorder;
 
 /**
+ * About Dialog.
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since July 2004
  */
@@ -200,7 +201,6 @@ public class AboutDialog extends EnhancedDialog {
 
       int y = firstLineOffset;
 
-      // g.setFont(new Font("Dialog", Font.PLAIN, 10));
       g.setColor(Color.BLACK);
 
       for (int i = 0; i <= lines; i++) {
@@ -262,6 +262,7 @@ public class AboutDialog extends EnhancedDialog {
           try {
             Thread.sleep(100);
           } catch (Exception e) {
+            //does nothing
           }
 
           repaint(LEFT + getWidth() / 2 - maxWidth, TOP, maxWidth * 2, getHeight() - TOP - BOTTOM);

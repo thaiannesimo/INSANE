@@ -66,13 +66,15 @@ public abstract class InternalInterface extends JInternalFrame implements Action
   private Combinable combinable;
 
   /**
-   * @return the internal interface label's.
+   * Returns the internal interface label.
+   * @return the internal interface label
    */
   public String getLabel() {
     return "InternalInterface";
   }
 
   /**
+   * Returns the isGhost.
    * @return the isGhost
    */
   public boolean isGhost() {
@@ -80,6 +82,7 @@ public abstract class InternalInterface extends JInternalFrame implements Action
   }
 
   /**
+   * Sets the isGhost.
    * @param isGhost the isGhost to set
    */
   public void setGhost(boolean isGhost) {
@@ -141,12 +144,12 @@ public abstract class InternalInterface extends JInternalFrame implements Action
       UIManager.put("Viewport.font", fontResourceNew);
 
     } catch (Exception e) {
+      //does nothing
     }
   }
 
   /**
    * Returns the current view.
-   * 
    * @return The current view.
    */
   public IView getView() {
@@ -170,7 +173,6 @@ public abstract class InternalInterface extends JInternalFrame implements Action
 
   /**
    * Returns this InternalInterface's parent.
-   * 
    * @return This InternalInterface's parent
    */
   public Interface getOwner() {
@@ -179,7 +181,6 @@ public abstract class InternalInterface extends JInternalFrame implements Action
 
   /**
    * Set this InternalInterface's owner.
-   * 
    * @param owner This InternalInterface's owner
    */
   public void setOwner(Interface owner) {
@@ -188,7 +189,6 @@ public abstract class InternalInterface extends JInternalFrame implements Action
 
   /**
    * Set this InternalInterface's keyboardState.
-   * 
    * @param state This InternalInterface's keyboardState
    */
   public void setKeyboardState(boolean state) {
@@ -197,7 +197,6 @@ public abstract class InternalInterface extends JInternalFrame implements Action
 
   /**
    * Returns this InternalInterface's keyboardState.
-   * 
    * @return This InternalInterface's keyboardState
    */
   public boolean isKeyboardOn() {
@@ -219,42 +218,36 @@ public abstract class InternalInterface extends JInternalFrame implements Action
 
   /**
    * Returns the JMenus to be added to its owner.
-   * 
    * @return The JMenus to be added to its owner
    */
   public abstract HalfEdgeDataStructure getModel();
 
   /**
    * Returns the JMenus to be added to its owner.
-   * 
    * @return The JMenus to be added to its owner
    */
   public abstract ArrayList<JMenu> getMenuList();
 
   /**
    * Return the JToolBars to be added to its owner in North ToolBar.
-   * 
    * @return The JToolBars to be added to its owner in North ToolBar
    */
   public abstract ArrayList<JToolBar> getNorthToolBarList();
 
   /**
    * Return the JToolBars to be added to its owner in East ToolBar.
-   * 
    * @return The JToolBars to be added to its owner in East ToolBar
    */
   public abstract ArrayList<JToolBar> getEastToolBarList();
 
   /**
    * Return the JToolBars to be added to its owner in West ToolBar.
-   * 
    * @return The JToolBars to be added to its owner in West ToolBar
    */
   public abstract ArrayList<JToolBar> getWestToolBarList();
 
   /**
    * Return the ImageIcon to be shown in the title bar.
-   * 
    * @return The ImageIcon to be shown in the title bar
    */
   public Image getInternalFrameIcon() {
@@ -268,6 +261,7 @@ public abstract class InternalInterface extends JInternalFrame implements Action
   public abstract void setStateUndoRedo();
 
   /**
+   * Returns the drawArea.
    * @return the drawArea
    */
   public JPanel getDrawArea() {
@@ -275,6 +269,7 @@ public abstract class InternalInterface extends JInternalFrame implements Action
   }
 
   /**
+   * Sets the drawArea.
    * @param drawArea the drawArea to set
    */
   public void setDrawArea(JPanel drawArea) {
@@ -282,6 +277,7 @@ public abstract class InternalInterface extends JInternalFrame implements Action
   }
 
   /**
+   * Returns the keyboardState.
    * @return the keyboardState
    */
   public boolean isKeyboardState() {
@@ -289,6 +285,7 @@ public abstract class InternalInterface extends JInternalFrame implements Action
   }
 
   /**
+   * Sets View.
    * @param view the view to set
    */
   public void setView(IView view) {
@@ -296,6 +293,7 @@ public abstract class InternalInterface extends JInternalFrame implements Action
   }
 
   /**
+   * Returns the combinable.
    * @return the combinable
    */
   public Combinable getCombinable() {
@@ -303,6 +301,7 @@ public abstract class InternalInterface extends JInternalFrame implements Action
   }
 
   /**
+   * Sets the combinable.
    * @param combinable the combinable to set
    */
   public void setCombinable(Combinable combinable) {

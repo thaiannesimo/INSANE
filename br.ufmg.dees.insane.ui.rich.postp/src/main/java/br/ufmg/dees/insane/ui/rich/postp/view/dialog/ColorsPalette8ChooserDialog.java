@@ -93,7 +93,7 @@ public class ColorsPalette8ChooserDialog extends JDialog {
     ActionListener list1 = new ChoiceListenerFullPaletteCheckBoxOn();
     full8ColorsPaletteCheckBox.setText(bundle.getString("dlgFull8PaletteCheckBox"));
     full8ColorsPaletteCheckBox.addActionListener(list1);
-    ActionListener list2 = new ChoiceListenerBWRPaletteCheckBoxOn();
+    ActionListener list2 = new ChoiceListenerBwrPaletteCheckBoxOn();
     bwr8ColorsPaletteCheckBox.setText(bundle.getString("dlgRWB8PaletteCheckBox"));
     bwr8ColorsPaletteCheckBox.addActionListener(list2);
     ActionListener list3 = new ChoiceListenerGrayScalePaletteCheckBoxOn();
@@ -102,9 +102,6 @@ public class ColorsPalette8ChooserDialog extends JDialog {
 
     okButton = new JButton(bundle.getString("dlgOK2"));
     cancelButton = new JButton(bundle.getString("dlgCancel2"));
-
-    ColorsPalete8Panel colors = new ColorsPalete8Panel();
-    Line8ColorsPanel line = new Line8ColorsPanel();
 
     okButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
@@ -119,11 +116,16 @@ public class ColorsPalette8ChooserDialog extends JDialog {
       }
     });
 
+    ColorsPalete8Panel colors = new ColorsPalete8Panel();
+    
     contentPane.setLayout(null);
     addComponent(contentPane, colors, 20, 5, 400, 200);
     addComponent(contentPane, this.full8ColorsPaletteCheckBox, 20, 210, 130, 30);
     addComponent(contentPane, this.bwr8ColorsPaletteCheckBox, 160, 210, 130, 30);
     addComponent(contentPane, this.grayScale8ColorsPaletteCheckBox, 300, 210, 130, 30);
+    
+    Line8ColorsPanel line = new Line8ColorsPanel();
+    
     addComponent(contentPane, line, 0, 250, 500, 10);
     addComponent(contentPane, okButton, 110, 265, 80, 30);
     addComponent(contentPane, cancelButton, 200, 265, 85, 30);
@@ -203,7 +205,7 @@ public class ColorsPalette8ChooserDialog extends JDialog {
   /**
    * Auxiliary class.
    */
-  private class ChoiceListenerBWRPaletteCheckBoxOn implements ActionListener {
+  private class ChoiceListenerBwrPaletteCheckBoxOn implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent event) {
       if (bwr8ColorsPaletteCheckBox.isSelected()) {
@@ -228,58 +230,58 @@ public class ColorsPalette8ChooserDialog extends JDialog {
     }
   }
 
+  /**
+   * Inner class to draw 8 colors palette.
+   * 
+   * @author Samuel Silva Penna
+   * 
+   */
+  class ColorsPalete8Panel extends JPanel {
+    private static final long serialVersionUID = 1L;
+  
+    @Override
+    public void paintComponent(Graphics g) {
+      LinkedList<Color> palete = ColorsPalette.colorsPaletteFull8();
+      int deltaY = 0;
+      for (int i = 0; i < palete.size(); i++) {
+        g.setColor(palete.get(i));
+        g.fillRect(0, deltaY, 40, 24);
+        deltaY += 24;
+      }
+      g.setColor(Color.BLACK);
+      g.drawRect(0, 0, 40, 192);
+      palete = ColorsPalette.colorsPaletteBwr8();
+      deltaY = 0;
+      for (int i = 0; i < palete.size(); i++) {
+        g.setColor(palete.get(i));
+        g.fillRect(140, deltaY, 40, 24);
+        deltaY += 24;
+      }
+      g.setColor(Color.BLACK);
+      g.drawRect(140, 0, 40, 192);
+      palete = ColorsPalette.colorsPaletteGrayScale8();
+      deltaY = 0;
+      for (int i = 0; i < palete.size(); i++) {
+        g.setColor(palete.get(i));
+        g.fillRect(280, deltaY, 40, 24);
+        deltaY += 24;
+      }
+      g.setColor(Color.BLACK);
+      g.drawRect(280, 0, 40, 192);
+    }
+  } // end of this class
+  
+  /**
+   * Auxiliary class.
+   */
+  class Line8ColorsPanel extends JPanel {
+    private static final long serialVersionUID = 1L;
+  
+    @Override
+    public void paintComponent(Graphics g) {
+      g.setColor(Color.GRAY);
+      g.drawLine(0, 0, 1000, 0);
+    }
+  } // end of this class
+
 } // End of ColorsPalete8Choser
-
-/**
- * Inner class to draw 8 colors palette.
- * 
- * @author Samuel Silva Penna
- * 
- */
-class ColorsPalete8Panel extends JPanel {
-  private static final long serialVersionUID = 1L;
-
-  @Override
-  public void paintComponent(Graphics g) {
-    LinkedList<Color> palete = ColorsPalette.colorsPaletteFull8();
-    int deltaY = 0;
-    for (int i = 0; i < palete.size(); i++) {
-      g.setColor(palete.get(i));
-      g.fillRect(0, deltaY, 40, 24);
-      deltaY += 24;
-    }
-    g.setColor(Color.BLACK);
-    g.drawRect(0, 0, 40, 192);
-    palete = ColorsPalette.colorsPaletteBWR8();
-    deltaY = 0;
-    for (int i = 0; i < palete.size(); i++) {
-      g.setColor(palete.get(i));
-      g.fillRect(140, deltaY, 40, 24);
-      deltaY += 24;
-    }
-    g.setColor(Color.BLACK);
-    g.drawRect(140, 0, 40, 192);
-    palete = ColorsPalette.colorsPaletteGrayScale8();
-    deltaY = 0;
-    for (int i = 0; i < palete.size(); i++) {
-      g.setColor(palete.get(i));
-      g.fillRect(280, deltaY, 40, 24);
-      deltaY += 24;
-    }
-    g.setColor(Color.BLACK);
-    g.drawRect(280, 0, 40, 192);
-  }
-} // end of this class
-
-/**
- * Auxiliary class.
- */
-class Line8ColorsPanel extends JPanel {
-  private static final long serialVersionUID = 1L;
-
-  @Override
-  public void paintComponent(Graphics g) {
-    g.setColor(Color.GRAY);
-    g.drawLine(0, 0, 1000, 0);
-  }
-} // end of this class

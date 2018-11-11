@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * A abstract class for BemPlane analysis models.
- * 
  * @author Filipe Emanuel.
  * @since August 2011.
  */
@@ -71,7 +70,7 @@ public abstract class BemPlane extends BemAnalysisModel {
       case 2:
 
         jacobian = dl.mul2(cN);
-        double detJ = jacobian.determinantLU();
+        double detJ = jacobian.determinantLu();
         return detJ;
 
       default:

@@ -44,16 +44,16 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import junit.framework.TestCase;
-
-import org.junit.Ignore;
 
 import java.text.DecimalFormat;
 import java.util.HashMap;
 
+import junit.framework.TestCase;
+
+import org.junit.Ignore;
+
 /**
  * A test of the equivalence of integrations.
- * 
  * @author Rodrigo Peixoto
  * @since May 2013
  */
@@ -71,7 +71,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
   private boolean print1 = false;
   private boolean print2 = false;
 
-  /**  */
   @Override
   public void setUp() {
 
@@ -92,7 +91,9 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
 
   }
 
-  /**  */
+  /**
+   * initModel.
+   **/
   public void initModel() {
     for (int i = 0; i < model.getElementsList().size(); i++) {
       model.getElementsList().get(i).setAnalysisModel(am);
@@ -101,7 +102,9 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
     model.init();
   }
 
-  /**  */
+  /**
+   * testWeakly1.
+   **/
   public void testWeakly1() {
 
     BemNode n1 = new BemNode(new IPoint3d(10.0, 10.0));
@@ -142,11 +145,7 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
     eT2.setShape(model.getShape("BT3"));
     eQ1.setShape(model.getShape("BQ4"));
 
-    // -------------------------------------------
-
     initModel();
-
-    // -------------------------------------------
 
     BemIntegrator wT1 = new Weakly2DSemiAnalyticalTelles();
     BemIntegrator wT2 = new Weakly2DSemiAnalyticalTelles();
@@ -165,8 +164,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
     wCoeffElemT.add(wCoeffElemT2.getMatrix(0, 0, 2, 3), 0, 6);
     wCoeffElemT.add(wCoeffElemT2.getMatrix(0, 3, 2, 6), 0, 9);
 
-    // -------------------------------------------
-
     IVector uQ = new IVector(wCoeffElemQ.getNumRow());
     IVector uT = new IVector(wCoeffElemT.getNumRow());
 
@@ -181,8 +178,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
         uT.addElement(i, wCoeffElemT.getElement(i, j));
       }
     }
-
-    // -------------------------------------------
 
     if (print2) {
       System.out.print("\n\n" + "wCoeffElemT1 =" + "\n");
@@ -202,8 +197,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
       printVector(uT, print1);
     }
 
-    // -------------------------------------------
-
     if (print1) {
       DecimalFormat exp = new DecimalFormat("0.00000");
       double e = getMaxErrorTwoVectors(uQ, uT);
@@ -211,13 +204,13 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
       System.out.print("\n\n" + "*** WEAKLY 1 INTEG MAX DIFFERENCE =" + "\t" + exp.format(pe) + " %" + "\n\n");
     }
 
-    // -------------------------------------------
-
     compareTwoVectors(uQ, uT, 1e-5, print2);
 
   }
 
-  /** */
+  /**
+   * testWeakly2.
+   **/
   public void testWeakly2() {
 
     BemNode n1 = new BemNode(new IPoint3d(10.0, 10.0));
@@ -339,11 +332,7 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
     eQ3.setShape(model.getShape("BQ4"));
     eQ4.setShape(model.getShape("BQ4"));
 
-    // -------------------------------------------
-
     initModel();
-
-    // -------------------------------------------
 
     BemIntegrator wT1 = new Weakly2DSemiAnalyticalTelles();
     BemIntegrator wT2 = new Weakly2DSemiAnalyticalTelles();
@@ -370,8 +359,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
     IMatrix wCoeffElemQ2 = wQ2.integrate(FundamentalSolution.R, eQ2, n1, problemDriver.getFundamentalSolution());
     IMatrix wCoeffElemQ3 = wQ3.integrate(FundamentalSolution.R, eQ3, n1, problemDriver.getFundamentalSolution());
     IMatrix wCoeffElemQ4 = wQ4.integrate(FundamentalSolution.R, eQ4, n1, problemDriver.getFundamentalSolution());
-
-    // -------------------------------------------
 
     IVector uQ1 = new IVector(wCoeffElemQ1.getNumRow());
     IVector uQ2 = new IVector(wCoeffElemQ2.getNumRow());
@@ -405,8 +392,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
       }
     }
 
-    // -------------------------------------------
-
     if (print2) {
       System.out.print("\n\n" + "(Weakly 2) uQ1 =" + "\t");
       printVector(uQ1, print1);
@@ -426,29 +411,21 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
       printVector(uT78, print1);
     }
 
-    // -------------------------------------------
-
     if (print2) {
       DecimalFormat exp = new DecimalFormat("0.00000");
       double e1 = getMaxErrorTwoVectors(uQ1, uT12);
       double pe1 = 100.0 * e1;
-      System.out
-          .print("\n\n" + "*** WEAKLY 2 INTEG MAX DIFFERENCE OF QUAD 1 =" + "\t" + exp.format(pe1) + " %" + "\n\n");
+      System.out.print("\n\n" + "*** WEAKLY 2 INTEG MAX DIFFERENCE OF QUAD 1 =" + "\t" + exp.format(pe1) + " %" + "\n\n");
       double e2 = getMaxErrorTwoVectors(uQ2, uT34);
       double pe2 = 100.0 * e2;
-      System.out
-          .print("\n\n" + "*** WEAKLY 2 INTEG MAX DIFFERENCE OF QUAD 2 =" + "\t" + exp.format(pe2) + " %" + "\n\n");
+      System.out.print("\n\n" + "*** WEAKLY 2 INTEG MAX DIFFERENCE OF QUAD 2 =" + "\t" + exp.format(pe2) + " %" + "\n\n");
       double e3 = getMaxErrorTwoVectors(uQ3, uT56);
       double pe3 = 100.0 * e3;
-      System.out
-          .print("\n\n" + "*** WEAKLY 2 INTEG MAX DIFFERENCE OF QUAD 3 =" + "\t" + exp.format(pe3) + " %" + "\n\n");
+      System.out.print("\n\n" + "*** WEAKLY 2 INTEG MAX DIFFERENCE OF QUAD 3 =" + "\t" + exp.format(pe3) + " %" + "\n\n");
       double e4 = getMaxErrorTwoVectors(uQ4, uT78);
       double pe4 = 100.0 * e4;
-      System.out
-          .print("\n\n" + "*** WEAKLY 2 INTEG MAX DIFFERENCE OF QUAD 4 =" + "\t" + exp.format(pe4) + " %" + "\n\n");
+      System.out.print("\n\n" + "*** WEAKLY 2 INTEG MAX DIFFERENCE OF QUAD 4 =" + "\t" + exp.format(pe4) + " %" + "\n\n");
     }
-
-    // -------------------------------------------
 
     IVector uQ = new IVector(wCoeffElemQ1.getNumRow());
     IVector uT = new IVector(wCoeffElemT1.getNumRow());
@@ -475,16 +452,12 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
       }
     }
 
-    // -------------------------------------------
-
     if (print1) {
       System.out.print("\n\n" + "(Weakly 2) uQ =" + "\t");
       printVector(uQ, print1);
       System.out.print("\n\n" + "(Weakly 2) uT =" + "\t");
       printVector(uT, print1);
     }
-
-    // -------------------------------------------
 
     if (print1) {
       DecimalFormat exp = new DecimalFormat("0.00000");
@@ -493,12 +466,12 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
       System.out.print("\n\n" + "*** WEAKLY 2 INTEG MAX DIFFERENCE =" + "\t" + exp.format(pe) + " %" + "\n\n");
     }
 
-    // -------------------------------------------
-
     compareTwoVectors(uQ, uT, 1e-5, print2);
   }
 
-  /** */
+  /**
+   * testStrongly.
+   **/
   public void testStrongly() {
 
     BemNode n1 = new BemNode(new IPoint3d(10.0, 10.0));
@@ -620,11 +593,7 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
     eQ3.setShape(model.getShape("BQ4"));
     eQ4.setShape(model.getShape("BQ4"));
 
-    // -------------------------------------------
-
     initModel();
-
-    // -------------------------------------------
 
     BemIntegrator sT1 = new Strongly2DSemiAnalyticalTelles();
     BemIntegrator sT2 = new Strongly2DSemiAnalyticalTelles();
@@ -652,8 +621,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
     IMatrix sCoeffElemQ3 = sQ3.integrate(FundamentalSolution.VE, eQ3, n1, problemDriver.getFundamentalSolution());
     IMatrix sCoeffElemQ4 = sQ4.integrate(FundamentalSolution.VE, eQ4, n1, problemDriver.getFundamentalSolution());
 
-    // -------------------------------------------
-
     IVector eQ = new IVector(sCoeffElemQ1.getNumRow());
     IVector eT = new IVector(sCoeffElemT1.getNumRow());
 
@@ -679,16 +646,12 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
       }
     }
 
-    // -------------------------------------------
-
     if (print1) {
       System.out.print("\n\n" + "(Strongly) eQ =" + "\t");
       printVector(eQ, print1);
       System.out.print("\n\n" + "(Strongly) eT =" + "\t");
       printVector(eT, print1);
     }
-
-    // -------------------------------------------
 
     if (print1) {
       DecimalFormat exp = new DecimalFormat("0.00000");
@@ -697,12 +660,12 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
       System.out.print("\n\n" + "*** STRONGLY INTEG MAX DIFFERENCE =" + "\t" + exp.format(pe) + " %" + "\n\n");
     }
 
-    // -------------------------------------------
-
     compareTwoVectors(eQ, eT, 1e-5, print2);
   }
 
-  /** */
+  /**
+   * testRegular.
+   **/
   public void testRegular() {
 
     BemNode cp1 = new BemNode(new IPoint3d(0.0, 0.0));
@@ -746,13 +709,7 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
     eT2.setShape(model.getShape("BT3"));
     eQ1.setShape(model.getShape("BQ4"));
 
-    // -------------------------------------------
-
     initModel();
-
-    // -------------------------------------------
-
-    HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
 
     int[] kernelToIntegrateSijk = new int[2];
     int[] kernelToIntegrateSijkl = new int[2];
@@ -761,29 +718,20 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
     kernelToIntegrateSijkl[0] = FundamentalSolution.VE;
     kernelToIntegrateSijkl[1] = BemRegularIntegrator.SHAPE_KERNEL;
 
-    BemIntegrator rTQ = new BemRegularIntegrator();
-    BemIntegrator rTT = new BemRegularTriangularElementsIntegrator();
+    BemIntegrator rTq = new BemRegularIntegrator();
+    BemIntegrator rTt = new BemRegularTriangularElementsIntegrator();
 
-    rTT.integrate(coefficientsMap, "sijkCoeffElemT1", kernelToIntegrateSijk, eT1, cp1,
-        problemDriver.getFundamentalSolution());
-    rTT.integrate(coefficientsMap, "sijkCoeffElemT2", kernelToIntegrateSijk, eT2, cp1,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijkCoeffElemQ", kernelToIntegrateSijk, eQ1, cp1,
-        problemDriver.getFundamentalSolution());
-    rTT.integrate(coefficientsMap, "sijklCoeffElemT1", kernelToIntegrateSijkl, eT1, cp1,
-        problemDriver.getFundamentalSolution());
-    rTT.integrate(coefficientsMap, "sijklCoeffElemT2", kernelToIntegrateSijkl, eT2, cp1,
-        problemDriver.getFundamentalSolution());
-    rTQ.integrate(coefficientsMap, "sijklCoeffElemQ", kernelToIntegrateSijkl, eQ1, cp1,
-        problemDriver.getFundamentalSolution());
+    HashMap<String, IMatrix> coefficientsMap = new HashMap<String, IMatrix>();
+    rTt.integrate(coefficientsMap, "sijkCoeffElemT1", kernelToIntegrateSijk, eT1, cp1, problemDriver.getFundamentalSolution());
+    rTt.integrate(coefficientsMap, "sijkCoeffElemT2", kernelToIntegrateSijk, eT2, cp1, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijkCoeffElemQ", kernelToIntegrateSijk, eQ1, cp1, problemDriver.getFundamentalSolution());
+    rTt.integrate(coefficientsMap, "sijklCoeffElemT1", kernelToIntegrateSijkl, eT1, cp1, problemDriver.getFundamentalSolution());
+    rTt.integrate(coefficientsMap, "sijklCoeffElemT2", kernelToIntegrateSijkl, eT2, cp1, problemDriver.getFundamentalSolution());
+    rTq.integrate(coefficientsMap, "sijklCoeffElemQ", kernelToIntegrateSijkl, eQ1, cp1, problemDriver.getFundamentalSolution());
 
     IMatrix rSijkCoeffElemT1 = coefficientsMap.get("sijkCoeffElemT1");
     IMatrix rSijkCoeffElemT2 = coefficientsMap.get("sijkCoeffElemT2");
     IMatrix rSijkCoeffElemQ = coefficientsMap.get("sijkCoeffElemQ");
-
-    IMatrix rSijklCoeffElemT1 = coefficientsMap.get("sijklCoeffElemT1");
-    IMatrix rSijklCoeffElemT2 = coefficientsMap.get("sijklCoeffElemT2");
-    IMatrix rSijklCoeffElemQ = coefficientsMap.get("sijklCoeffElemQ");
 
     IMatrix rSijkCoeffElemT = new IMatrix(rSijkCoeffElemQ.getNumRow(), rSijkCoeffElemQ.getNumCol());
 
@@ -794,6 +742,9 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
     rSijkCoeffElemT.add(rSijkCoeffElemT2.getMatrix(0, 0, 2, 3), 0, 6);
     rSijkCoeffElemT.add(rSijkCoeffElemT2.getMatrix(0, 3, 2, 6), 0, 9);
 
+    IMatrix rSijklCoeffElemT1 = coefficientsMap.get("sijklCoeffElemT1");
+    IMatrix rSijklCoeffElemT2 = coefficientsMap.get("sijklCoeffElemT2");
+    IMatrix rSijklCoeffElemQ = coefficientsMap.get("sijklCoeffElemQ");
     IMatrix rSijklCoeffElemT = new IMatrix(rSijklCoeffElemQ.getNumRow(), rSijklCoeffElemQ.getNumCol());
 
     rSijklCoeffElemT.add(rSijklCoeffElemT1.getMatrix(0, 0, 3, 3), 0, 0);
@@ -803,38 +754,33 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
     rSijklCoeffElemT.add(rSijklCoeffElemT2.getMatrix(0, 0, 3, 3), 0, 6);
     rSijklCoeffElemT.add(rSijklCoeffElemT2.getMatrix(0, 3, 3, 6), 0, 9);
 
-    // -------------------------------------------
-
     IVector uQ = new IVector(rSijkCoeffElemQ.getNumRow());
-    IVector uT = new IVector(rSijkCoeffElemT.getNumRow());
-    IVector eQ = new IVector(rSijklCoeffElemQ.getNumRow());
-    IVector eT = new IVector(rSijklCoeffElemT.getNumRow());
-
     for (int i = 0; i < uQ.getSize(); i++) {
       for (int j = 0; j < rSijkCoeffElemQ.getNumCol(); j++) {
         uQ.addElement(i, rSijkCoeffElemQ.getElement(i, j));
       }
     }
 
+    IVector uT = new IVector(rSijkCoeffElemT.getNumRow());
     for (int i = 0; i < uT.getSize(); i++) {
       for (int j = 0; j < rSijkCoeffElemT.getNumCol(); j++) {
         uT.addElement(i, rSijkCoeffElemT.getElement(i, j));
       }
     }
 
+    IVector eQ = new IVector(rSijklCoeffElemQ.getNumRow());
     for (int i = 0; i < eQ.getSize(); i++) {
       for (int j = 0; j < rSijklCoeffElemQ.getNumCol(); j++) {
         eQ.addElement(i, rSijklCoeffElemQ.getElement(i, j));
       }
     }
 
+    IVector eT = new IVector(rSijklCoeffElemT.getNumRow());
     for (int i = 0; i < eT.getSize(); i++) {
       for (int j = 0; j < rSijklCoeffElemT.getNumCol(); j++) {
         eT.addElement(i, rSijklCoeffElemT.getElement(i, j));
       }
     }
-
-    // -------------------------------------------
 
     if (print2) {
       System.out.print("\n\n" + "rSijkCoeffElemT1 =" + "\n");
@@ -866,8 +812,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
       printVector(eT, print1);
     }
 
-    // -------------------------------------------
-
     if (print1) {
       DecimalFormat exp = new DecimalFormat("0.00000");
       double e = getMaxErrorTwoVectors(uQ, uT);
@@ -878,8 +822,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
       System.out.print("\n\n" + "*** REG INTEG Sijkl MAX DIFFERENCE =" + "\t" + exp.format(pe1) + " %" + "\n\n");
     }
 
-    // -------------------------------------------
-
     compareTwoVectors(uQ, uT, 1e-4, print2);
     compareTwoVectors(eQ, eT, 1e-3, print2);
 
@@ -887,7 +829,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
 
   /**
    * Verify two matrices with an error margin.
-   * 
    * @param m1 Matrix 1 (reference).
    * @param m2 Matrix 2.
    * @param e precision [unit].
@@ -919,7 +860,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
 
   /**
    * Verify two vectors with an error margin.
-   * 
    * @param v1 Vector 1 (reference).
    * @param v2 Vector 2.
    * @param e precision [unit].
@@ -948,7 +888,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
 
   /**
    * Check the maximum error between the correspondent entries of two matrices.
-   * 
    * @param m1 Matrix 1 (reference).
    * @param m2 Matrix 2.
    * @return maximum error.
@@ -972,7 +911,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
 
   /**
    * Check the maximum error between the correspondent entries of two vectors.
-   * 
    * @param v1 Vector 1 (reference).
    * @param v2 Vector 2.
    * @return maximum error.
@@ -993,7 +931,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
 
   /**
    * Print a matrix in console.
-   * 
    * @param m Matrix.
    * @param print display on console, true or false.
    */
@@ -1012,7 +949,6 @@ public class BemTriangularCellsIntegrationTest extends TestCase {
 
   /**
    * Print a vector in console.
-   * 
    * @param v Vector.
    * @param print display on console, true or false.
    */

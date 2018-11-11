@@ -121,7 +121,7 @@ public class SLFEPCM_UnidimensionalPlasticity extends ElastoPlasticConstitutiveM
     Tensor n = this.getLoadingFunctionPotential(cpm, mat, cv);
     Tensor elasticTensor = this.getElasticTensor(cpm, mat, cv);
 
-    Tensor dH = n.ijDOTij(elasticTensor.ijklDOTkl(m));
+    Tensor dH = n.ijdotij(elasticTensor.ijkldotkl(m));
 
     Tensor h = new Tensor(0);
     double alpha = (Double) (cv.get(SLFEPCM_UnidimensionalPlasticity.PLASTIC_STRAIN));

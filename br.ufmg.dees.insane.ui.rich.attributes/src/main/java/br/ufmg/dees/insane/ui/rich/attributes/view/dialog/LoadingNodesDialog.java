@@ -88,7 +88,7 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
   private ArrayList<Vertex> vertexList;
   private Combinable combinable;
   private ArrayList<String> leftList;
-  private ArrayList<String> loadingsID;
+  private ArrayList<String> loadingsId;
   private Image ico;
 
   private static Dimension dimPanelImg = new Dimension(160, 190);
@@ -104,8 +104,8 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
     this.intFrame = parent;
     this.vertexList = vertexList;
     this.combinable = intFrame.getCombinable();
-    this.loadingsID = combinable.getLoadingsLabels();
-    this.leftList = combinable.getAnalysisModelDOFLabels().getPointValue();
+    this.loadingsId = combinable.getLoadingsLabels();
+    this.leftList = combinable.getAnalysisModelDofLabels().getPointValue();
     this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
         intFrame.getOwner().getLocale());
     this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.mesh.langpack.UiRichMeshJogl",
@@ -161,11 +161,11 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
     loadings = new JComboBox<String>();
     this.setDimensionComponent(loadings, dimComboBox);
 
-    for (int i = 0; i < loadingsID.size(); i++) {
-      loadings.addItem(loadingsID.get(i));
+    for (int i = 0; i < loadingsId.size(); i++) {
+      loadings.addItem(loadingsId.get(i));
     }
 
-    if (loadingsID.size() != 0) {
+    if (loadingsId.size() != 0) {
       loadings.setSelectedIndex(0);
     }
     loadings.addActionListener(this);
@@ -188,7 +188,6 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
   private JPanel getAnalysisPanel() {
 
     Dimension dimAnalysisPanel = new Dimension(w, 45);
-    Dimension dimTxtf = new Dimension(w - 20, 20);
 
     JPanel elemAnalysisPanel = new JPanel();
     elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -196,6 +195,7 @@ public class LoadingNodesDialog extends JDialog implements ActionListener, Chang
     this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
     JLabel label = new JLabel(combinable.getAnalysisModelLabel());
+    Dimension dimTxtf = new Dimension(w - 20, 20);
     this.setDimensionComponent(label, dimTxtf);
 
     elemAnalysisPanel.add(label);

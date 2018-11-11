@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
- *
+ * PostProcessor command.
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since April 2007
  */

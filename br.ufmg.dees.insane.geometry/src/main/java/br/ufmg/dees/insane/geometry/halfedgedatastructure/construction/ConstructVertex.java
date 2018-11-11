@@ -60,12 +60,14 @@ public class ConstructVertex {
     try {
       lastVertexId = Integer.parseInt(this.dataStructure.getVerticesList().getLast().getId());
     } catch (Exception e) {
+      //does nothing
     }
     this.vertex = new Vertex((lastVertexId + 1) + "", p);
     this.dataStructure.getVerticesList().add(vertex);
   }
 
   /**
+   * Returns the vertex.
    * @return the vertex
    */
   public Vertex getVertex() {
@@ -73,6 +75,7 @@ public class ConstructVertex {
   }
 
   /**
+   * Sets the vertex.
    * @param vertex the vertex
    */
   public void setVertex(Vertex vertex) {

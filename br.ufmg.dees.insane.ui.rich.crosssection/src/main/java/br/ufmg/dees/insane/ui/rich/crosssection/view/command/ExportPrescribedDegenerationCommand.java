@@ -38,6 +38,7 @@ import java.util.HashMap;
 import javax.swing.JInternalFrame;
 
 /**
+ * ExportPrescribedDegeneration Command.
  * @author Débora Cordeiro
  *
  */
@@ -46,17 +47,14 @@ public class ExportPrescribedDegenerationCommand implements Command {
   private InternalInterfaceCrossSection intFrame;
 
   /**
-   * The constructor.
-   * 
+   * The constructor. 
    * @param intFrame the intFrame the InternalInterfaceDiscreteCrossSection
    */
   public ExportPrescribedDegenerationCommand(InternalInterfaceCrossSection intFrame) {
     this.intFrame = intFrame;
   }
 
-  /**
-   * 
-   */
+  @Override
   @SuppressWarnings("unchecked")
   public void execute() {
 
@@ -90,7 +88,7 @@ public class ExportPrescribedDegenerationCommand implements Command {
       JInternalFrame auxFrame = ((InsaneInterface) intFrame.getOwner()).getInternalFrame("InternalInterfaceAttributes");
       auxFrame.toFront();
     } catch (Exception e) {
-
+      //does nothing
     }
 
   }

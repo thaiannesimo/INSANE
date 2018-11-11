@@ -35,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a line analysis model in 2D.
- * 
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Jamile Fuina
  * @since September 2004, last modified June 2008
  */
@@ -54,7 +53,7 @@ public class Line2D extends Line {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -63,9 +62,9 @@ public class Line2D extends Line {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -73,7 +72,7 @@ public class Line2D extends Line {
   }
 
   @Override
-  public boolean containsDOFlabel(String s) {
+  public boolean containsDofLabel(String s) {
     boolean b = false;
     if (s.trim().equals("Dx") || s.trim().equals("Dy")) {
       b = true;
@@ -82,7 +81,7 @@ public class Line2D extends Line {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -93,7 +92,7 @@ public class Line2D extends Line {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return 2 * n;
   }
 
@@ -106,7 +105,6 @@ public class Line2D extends Line {
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
     IMatrix t = new IMatrix(2 * cn.getNumRow(), 2 * cn.getNumRow());
 
-    IVector cosines = new IVector(this.getDominion());
     IVector layerCoor = cn.toVectorByColumn();
     IMatrix aux = dl;
 
@@ -116,10 +114,10 @@ public class Line2D extends Line {
     if (this.getDominion() > 2) {
       derivedShape.add(aux, 2, cn.getNumRow() * 2);
     }
+    IVector cosines = new IVector(this.getDominion());
     cosines = derivedShape.mul(layerCoor);
 
-    double scale = Math
-        .sqrt(cosines.getElement(0) * cosines.getElement(0) + cosines.getElement(1) * cosines.getElement(1));
+    double scale = Math.sqrt(cosines.getElement(0) * cosines.getElement(0) + cosines.getElement(1) * cosines.getElement(1));
 
     cosines.scale(1 / scale);
 

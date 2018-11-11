@@ -81,8 +81,8 @@ public class DrawVertexMouseCommand implements Command {
     }
 
     if (dataStructure.getVerticesList().size() == 0) {
-      InitHeds opMVFS = new InitHeds(dataStructure);
-      opMVFS.addVertex(vertex);
+      InitHeds opMvfs = new InitHeds(dataStructure);
+      opMvfs.addVertex(vertex);
       dataStructure.getVertex(vertex).setCtrlVertex(false);
       dataStructure.getVertex(vertex).setNotMovable(false);
 
@@ -96,8 +96,8 @@ public class DrawVertexMouseCommand implements Command {
         }
       }
 
-      ConstructVertex opMV = new ConstructVertex(dataStructure);
-      opMV.addVertex(vertex);
+      ConstructVertex opMv = new ConstructVertex(dataStructure);
+      opMv.addVertex(vertex);
       dataStructure.getVertex(vertex).setCtrlVertex(false);
       dataStructure.getVertex(vertex).setNotMovable(false);
 

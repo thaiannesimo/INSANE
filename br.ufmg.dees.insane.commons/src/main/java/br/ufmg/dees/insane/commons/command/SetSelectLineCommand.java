@@ -57,16 +57,11 @@ public class SetSelectLineCommand implements Command {
     this.parent = parent;
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
 
     click++;
 
-    // ResourceBundle bundle =
-    // ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.Commons",
-    // parent.getOwner().getLocale());
     IPoint3d point = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
     IPoint3d[] shp = new IPoint3d[4];
 
@@ -75,21 +70,18 @@ public class SetSelectLineCommand implements Command {
       PreviewEdgeCommand pe = new PreviewEdgeCommand(parent);
       pe.setInitialPoint(po);
       ((IView) parent.getView()).getDrawingArea().setMovedCommand(pe);
-      // ((InsaneInterface)
-      // parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
     }
 
     if (click % 2 == 0) {
 
       IPoint3d fin = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
       IPoint3d p1 = new IPoint3d(po.getX() + 0.5, po.getY() + 0.5, 0.0);
-      IPoint3d p2 = new IPoint3d(po.getX() - 0.5, po.getY() - 0.5, 0.0);
-      IPoint3d p3 = new IPoint3d(fin.getX() - 0.5, fin.getY() - 0.5, 0.0);
-      IPoint3d p4 = new IPoint3d(fin.getX() + 0.5, fin.getY() + 0.5, 0.0);
-
       shp[0] = p1;
+      IPoint3d p2 = new IPoint3d(po.getX() - 0.5, po.getY() - 0.5, 0.0);
       shp[1] = p2;
+      IPoint3d p3 = new IPoint3d(fin.getX() - 0.5, fin.getY() - 0.5, 0.0);
       shp[2] = p3;
+      IPoint3d p4 = new IPoint3d(fin.getX() + 0.5, fin.getY() + 0.5, 0.0);
       shp[3] = p4;
 
       GeneralPath poly = new GeneralPath();
@@ -100,10 +92,6 @@ public class SetSelectLineCommand implements Command {
       poly.closePath();
 
       HalfEdgeDataStructure ds = ((IView) parent.getView()).getController().getModel();
-      // DrawingAreaJogl da = ((IViewJOGL)
-      // parent.getView()).getDrawingAreaJogl();
-      // ControllerJOGL controller = ((IViewJOGL)
-      // parent.getView()).getControllerJOGL();
 
       for (int k = 0; k < ds.getVerticesList().size(); k++) {
         IPoint3d p = ds.getVerticesList().get(k).getCoords();

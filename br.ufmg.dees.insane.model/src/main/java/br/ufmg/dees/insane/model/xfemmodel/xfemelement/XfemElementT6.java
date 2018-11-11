@@ -252,7 +252,7 @@ public class XfemElementT6 extends XfemTriangular {
     area.setElement(0, 2, 1.0);
     area.setElement(1, 2, 1.0);
     area.setElement(2, 2, 1.0);
-    return (0.5 * area.determinantLU());
+    return (0.5 * area.determinantLu());
   }
 
   @Override
@@ -345,7 +345,7 @@ public class XfemElementT6 extends XfemTriangular {
         areaTri.setElement(1, 2, 1.0);
         areaTri.setElement(2, 2, 1.0);
 
-        a += 0.5 * areaTri.determinantLU();
+        a += 0.5 * areaTri.determinantLu();
       }
     } else {
       CrackTip cTip = (CrackTip) enrItem;

@@ -36,7 +36,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a Line Contact analysis model with 3 DFO.
- * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since August 2012
  */
@@ -51,7 +50,7 @@ public class ContactLineSolid extends ContactAnalysisModel {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return n * this.getNdf();
   }
 
@@ -61,7 +60,7 @@ public class ContactLineSolid extends ContactAnalysisModel {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -70,9 +69,9 @@ public class ContactLineSolid extends ContactAnalysisModel {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -80,7 +79,7 @@ public class ContactLineSolid extends ContactAnalysisModel {
   }
 
   @Override
-  public boolean containsDOFlabel(String d) {
+  public boolean containsDofLabel(String d) {
     boolean b = false;
     if (d.trim().equals("Dx") || d.trim().equals("Dy") || d.trim().equals("Dz")) {
       b = true;
@@ -89,7 +88,7 @@ public class ContactLineSolid extends ContactAnalysisModel {
   }
 
   @Override
-  public int getDOFindex(String s, int nDOF) {
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -162,10 +161,17 @@ public class ContactLineSolid extends ContactAnalysisModel {
     return t;
   }
 
+  /**
+   * Returns Transformation Matrix.
+   * @param angle angled
+   * @return Transformation Matrix
+   */
+  public IMatrix getTransformationMatrix(IMatrix angle) {
+    return null;
+  }
+
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-
-    IMatrix matrixN = getStateVariablesOperator(d, n, c);
 
     IMatrix a = new IMatrix(3, 6);
     a.setZero();
@@ -178,8 +184,10 @@ public class ContactLineSolid extends ContactAnalysisModel {
     a.setElement(2, 2, -1);
     a.setElement(2, 5, 1);
 
-    IMatrix b = new IMatrix(3, this.getNumberOfDOF(c.getNumRow()));
+    IMatrix b = new IMatrix(3, this.getNumberOfDof(c.getNumRow()));
     b.setZero();
+
+    IMatrix matrixN = getStateVariablesOperator(d, n, c);
     b.mul(a, matrixN);
 
     return b;
@@ -235,14 +243,10 @@ public class ContactLineSolid extends ContactAnalysisModel {
     return d;
   }
 
-  public IMatrix getTransformationMatrix(IMatrix angle) {
-    return null;
-  }
-
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 
-    IMatrix matrixN = new IMatrix(6, this.getNumberOfDOF(n.getSize()));
+    IMatrix matrixN = new IMatrix(6, this.getNumberOfDof(n.getSize()));
     matrixN.setZero();
 
     IMatrix l = new IMatrix(3, n.getSize() * 3 / 2);
@@ -268,7 +272,7 @@ public class ContactLineSolid extends ContactAnalysisModel {
     }
 
     matrixN.add(l, 0, 0);
-    int index = (int) (this.getNumberOfDOF(n.getSize()) * 0.5);
+    int index = (int) (this.getNumberOfDof(n.getSize()) * 0.5);
     matrixN.add(m, 3, index);
     return matrixN;
   }
@@ -284,5 +288,6 @@ public class ContactLineSolid extends ContactAnalysisModel {
     }
     geoOp.scale(0.5);
     return geoOp;
-  };
+  }
+  
 }

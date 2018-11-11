@@ -57,6 +57,7 @@ public class DeformedShapeDraw extends Draw {
   private float width = 1.0f;
 
   /**
+   * Constructor.
    * @param points points
    * @param deltaList deltaList
    * @param vi point i

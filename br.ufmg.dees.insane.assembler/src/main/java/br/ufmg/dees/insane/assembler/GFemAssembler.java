@@ -127,7 +127,7 @@ public class GFemAssembler extends FemAssembler {
       node = nodes.next();
       int nDOF = node.getNodeValues(Node.DOF_LABELS).getSize();
       for (int j = 0; j < nDOF; j++) {
-        if (nDOF == this.getModel().getGlobalAnalysisModel().getNumberOfDOF(1)) {
+        if (nDOF == this.getModel().getGlobalAnalysisModel().getNumberOfDof(1)) {
           equations[j + i] = node.getNodeValues(Node.EQUATIONS)
               .getIntPointValue(node.getGlobalDOFIndexes().getIntPointValue(j));
         } else {
@@ -417,6 +417,7 @@ public class GFemAssembler extends FemAssembler {
             pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
                 pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1)
                 + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+               
           }
         }
       }

@@ -61,8 +61,8 @@ public class UCMMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
     Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
     Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv);
-    Tensor delta = new Tensor(damageGrad.mijVECnkl(loadingGrad));
-    Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
+    Tensor delta = new Tensor(damageGrad.mijvecnkl(loadingGrad));
+    Tensor deltaL = new Tensor(hardSoft.nmdotnmijkl(delta));
     tangentOperator = new Tensor(secantOperator.add2(deltaL));
     IMatrix r = am.reduceToMatrix(tangentOperator);
     if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
@@ -92,8 +92,8 @@ public class UCMMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
     Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
     Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv);
-    Tensor delta = new Tensor(damageGrad.mijVECnkl(loadingGrad));
-    Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
+    Tensor delta = new Tensor(damageGrad.mijvecnkl(loadingGrad));
+    Tensor deltaL = new Tensor(hardSoft.nmdotnmijkl(delta));
     tangentOperator = new Tensor(secantOperator.add2(deltaL));
     IMatrix r = cpm.reduceToMatrix(tangentOperator);
     if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {

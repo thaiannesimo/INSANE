@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.ui.rich.postp.view;
 import java.util.ArrayList;
 
 /**
+ * ModelKeys class.
  * @author Samuel Silva Penna
  */
 public class ModelKeys {

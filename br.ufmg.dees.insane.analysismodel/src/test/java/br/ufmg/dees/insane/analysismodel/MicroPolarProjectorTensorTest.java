@@ -34,11 +34,8 @@ import org.junit.Before;
 import org.junit.Test;
 
 /**
- * Test for the volumetric and deviatoric projectors for the micro-polar
- * plane-stress case.
- * 
+ * Test for the volumetric and deviatoric projectors for the micro-polar plane-stress case.
  * @author Lapo Gori
- *
  */
 public class MicroPolarProjectorTensorTest extends TestCase {
 
@@ -50,8 +47,7 @@ public class MicroPolarProjectorTensorTest extends TestCase {
   }
 
   /**
-   * Test method for
-   * {@link br.ufmg.dees.insane.analysisModel.MicroPolarPlaneStress#getVolumetricProjector()}.
+   * Test method for {@link br.ufmg.dees.insane.analysisModel.MicroPolarPlaneStress#getVolumetricProjector()}.
    */
   @Test
   public void testGetVolumetricProjector() {
@@ -72,8 +68,7 @@ public class MicroPolarProjectorTensorTest extends TestCase {
   }
 
   /**
-   * Test method for
-   * {@link br.ufmg.dees.insane.analysisModel.MicroPolarPlaneStress#getDeviatoricProjector()}.
+   * Test method for {@link br.ufmg.dees.insane.analysisModel.MicroPolarPlaneStress#getDeviatoricProjector()}.
    */
   @Test
   public void testGetDeviatoricProjector() {

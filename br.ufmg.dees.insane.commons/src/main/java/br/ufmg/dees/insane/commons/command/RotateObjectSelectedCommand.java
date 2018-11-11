@@ -41,6 +41,7 @@ public class RotateObjectSelectedCommand implements Command {
   private InternalInterface parent;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public RotateObjectSelectedCommand(InternalInterface parent) {

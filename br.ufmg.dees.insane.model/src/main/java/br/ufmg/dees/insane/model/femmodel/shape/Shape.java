@@ -60,6 +60,20 @@ public abstract class Shape {
   public IVector getShapeFunction(double[] g, IMatrix cN) {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  /**
+   * Returns the IVector containing the values of shape function evaluated in
+   * provided points.
+   * 
+   * @param g The array containing the natural coordinates in which the shape
+   *          function will be evaluated.
+   * @param cN The matrix containing nodal coordinates in Cartesian system.
+   * @return The IVector containing the values of shape function evaluated in
+   *         provided points.
+   */
+  public IVector getGeometricShapeFunction(double[] g, IMatrix cN) {
+    return getShapeFunction(g, cN);
+  }
 
   /**
    * Returns the IMatrix containing the values of shape function derived and
@@ -73,6 +87,20 @@ public abstract class Shape {
    */
   public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
     throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Returns the IMatrix containing the values of shape function derived and
+   * evaluated in provided points.
+   * 
+   * @param g The array containing the natural coordinates in which the shape
+   *          function will be evaluated.
+   * @param cN The matrix containing nodal coordinates in Cartesian system.
+   * @return The IMatrix containing the values of shape function derived in and
+   *         evaluated in provided points.
+   */
+  public IMatrix getGeometricDerivedShapeFunction(double[] g, IMatrix cN) {
+    return getDerivedShapeFunction(g, cN);
   }
 
   /**
@@ -440,6 +468,9 @@ public abstract class Shape {
     }
     if (s.equals(Q4.class.getSimpleName())) {
       return new Q4();
+    }
+    if (s.equals(Q4FlatTop.class.getSimpleName())) {
+      return new Q4FlatTop();
     }
     if (s.equals(Q8.class.getSimpleName())) {
       return new Q8();

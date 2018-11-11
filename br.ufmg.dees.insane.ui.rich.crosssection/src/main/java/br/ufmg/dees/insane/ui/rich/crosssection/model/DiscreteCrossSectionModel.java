@@ -40,7 +40,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * This is the model of a dicretized cross section.
+ * This is the model of a discretized cross section.
  * 
  * @author Debora Cordeiro
  * @since 2008
@@ -71,6 +71,7 @@ public class DiscreteCrossSectionModel implements Serializable {
   }
 
   /**
+   * Returns the discreteDataStructure.
    * @return the discreteDataStructure
    */
   public HalfEdgeDataStructure getDiscreteDataStructure() {
@@ -78,6 +79,7 @@ public class DiscreteCrossSectionModel implements Serializable {
   }
 
   /**
+   * Sets the discreteDataStructure.
    * @param discreteDataStructure the discreteDataStructure to set
    */
   public void setDiscreteDataStructure(HalfEdgeDataStructure discreteDataStructure) {
@@ -85,6 +87,7 @@ public class DiscreteCrossSectionModel implements Serializable {
   }
 
   /**
+   * Returns the centroid.
    * @return the centroid
    */
   public IPoint3d getCentroid() {
@@ -92,88 +95,11 @@ public class DiscreteCrossSectionModel implements Serializable {
   }
 
   /**
+   * Sets the centroid.
    * @param centroid the centroid to set
    */
   public void setCentroid(IPoint3d centroid) {
     this.centroid = centroid;
-  }
-
-  /**
-   * @return the map
-   */
-  public HashMap<String, Object> getMap() {
-    return map;
-  }
-
-  /**
-   * @param map the map to set
-   */
-  public void setMap(HashMap<String, Object> map) {
-    this.map = map;
-  }
-
-  /**
-   * @return the materialsList
-   */
-  public ArrayList<Material> getMaterialsList() {
-    return materialsList;
-  }
-
-  /**
-   * @param materialsList the materialsList to set
-   */
-  public void setMaterialsList(ArrayList<Material> materialsList) {
-    this.materialsList = materialsList;
-  }
-
-  /**
-   * @return the label
-   */
-  public String getLabel() {
-    return label;
-  }
-
-  /**
-   * @param label the label to set
-   */
-  public void setLabel(String label) {
-    this.label = label;
-  }
-
-  /**
-   * @return heds
-   */
-  public HalfEdgeDataStructure getTranslatedDataStructure() {
-    this.setCentroid();
-    HalfEdgeDataStructure data = discreteDataStructure;
-
-    for (int i = 0; i < data.getVerticesList().size(); i++) {
-      Vertex v = data.getVerticesList().get(i);
-      IPoint3d p = v.getCoords();
-
-      // System.out.println("p: " + v.getId() + " x:" + p.getX() + " y:"+
-      // p.getY() + " z:" + p.getZ());
-
-      IPoint3d pt = new IPoint3d(p.getX() - this.centroid.getX(), p.getY() - this.centroid.getY(),
-          p.getZ() - this.centroid.getZ());
-      v.setCoords(pt);
-
-      // System.out.println("v: " + v.getId() + " x:" + pt.getX() + " y:"+
-      // pt.getY() + " z:" + pt.getZ());
-    }
-
-    for (int i = 0; i < data.getFacesList().size(); i++) {
-      Face f = data.getFacesList().get(i);
-      IPoint3d p = (IPoint3d) f.getValue("point");
-
-      IPoint3d pt = new IPoint3d(p.getX() - this.centroid.getX(), p.getY() - this.centroid.getY(),
-          p.getZ() - this.centroid.getZ());
-      f.setValue("point", pt);
-
-    }
-    // System.out.println("_________________________________________");
-
-    return data;
   }
 
   /**
@@ -222,4 +148,84 @@ public class DiscreteCrossSectionModel implements Serializable {
     this.setCentroid(new IPoint3d(xC, yC, 0.0));
 
   }
+
+  /**
+   * Returns the map.
+   * @return the map
+   */
+  public HashMap<String, Object> getMap() {
+    return map;
+  }
+
+  /**
+   * Sets the map.
+   * @param map the map to set
+   */
+  public void setMap(HashMap<String, Object> map) {
+    this.map = map;
+  }
+
+  /**
+   * Returns the materialsList.
+   * @return the materialsList
+   */
+  public ArrayList<Material> getMaterialsList() {
+    return materialsList;
+  }
+
+  /**
+   * Sets the materialsList.
+   * @param materialsList the materialsList to set
+   */
+  public void setMaterialsList(ArrayList<Material> materialsList) {
+    this.materialsList = materialsList;
+  }
+
+  /**
+   * Returns the label.
+   * @return the label
+   */
+  public String getLabel() {
+    return label;
+  }
+
+  /**
+   * Sets the label.
+   * @param label the label to set
+   */
+  public void setLabel(String label) {
+    this.label = label;
+  }
+
+  /**
+   * Returns heds.
+   * @return heds
+   */
+  public HalfEdgeDataStructure getTranslatedDataStructure() {
+    this.setCentroid();
+    HalfEdgeDataStructure data = discreteDataStructure;
+
+    for (int i = 0; i < data.getVerticesList().size(); i++) {
+      Vertex v = data.getVerticesList().get(i);
+      IPoint3d p = v.getCoords();
+
+      IPoint3d pt = new IPoint3d(p.getX() - this.centroid.getX(), p.getY() - this.centroid.getY(),
+          p.getZ() - this.centroid.getZ());
+      v.setCoords(pt);
+
+    }
+
+    for (int i = 0; i < data.getFacesList().size(); i++) {
+      Face f = data.getFacesList().get(i);
+      IPoint3d p = (IPoint3d) f.getValue("point");
+
+      IPoint3d pt = new IPoint3d(p.getX() - this.centroid.getX(), p.getY() - this.centroid.getY(),
+          p.getZ() - this.centroid.getZ());
+      f.setValue("point", pt);
+
+    }
+
+    return data;
+  }
+
 }

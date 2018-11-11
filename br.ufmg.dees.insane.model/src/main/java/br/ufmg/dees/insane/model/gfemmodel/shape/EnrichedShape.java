@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementArea;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementVolume;
+import br.ufmg.dees.insane.model.femmodel.shape.Q4FlatTop;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeII;
@@ -43,7 +44,6 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentM
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -78,23 +78,16 @@ public class EnrichedShape extends Shape implements Serializable {
 		// verifying if is global-local step 3 analysis - if is step 3, now the
 		// element is global - to verify if the element is in step 3, observe if
 		// there is more than 1 element son
-//		String globalLocalType = "";
-		if (((GFemElement) elementSon).isStep3()) {
-			GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+		if (((ParametricElement) elementSon).isStep3()) {
+		  ParametricElement elementFather = ((ParametricElement) e.getElementValues("GLOBAL_ELEMENT"));
 			e = elementFather;
-//			globalLocalType = "GlobalLocal";
 		}
-//		else if (((GFemElement) elementSon).isStep3SubLocal()) {
-//			GFemElement elementFather = ((GFemElement) e.getElementValues("SUB_GLOBAL_ELEMENT"));
-//			e = elementFather;
-//			globalLocalType = "GlobalLocalThreeScale";
-//		}
 
 		IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
 		IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
 		IVector nCgC = e.getCartesianPointCoords(g);
 
-		if (((GFemElement) elementSon).isStep3() || ((GFemElement) elementSon).isStep3SubLocal()) {
+		if (((ParametricElement) elementSon).isStep3() || ((ParametricElement) elementSon).isStep3SubLocal()) {
 			nCgC = elementSon.getCartesianPointCoords(g);
 			// transform global coordinate in local coordinate from father
 			// element --> to get the partition of unity
@@ -181,13 +174,14 @@ public class EnrichedShape extends Shape implements Serializable {
 						if (localEnricher.equalsIgnoreCase("0")) {
 							(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 							nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+				//			System.out.println("Enriched Shape currentNode:" + currentNode.getLabel()); 
+				//			System.out.println("Enriched Shape nodalParcialMultipliers:" + nodalParcialMultipliers); 
+						
 						} else {
-							// Getting twins from son element (when there are not
-							// twins, the twin will be the own element)
+							// Getting twins from son element (when there are not twins, the twin will be the own element)
 							ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
 							for (int i = 0; i < twinElements.size(); i++) {
-								// Looking for the element that will be the local
-								// enricher
+								// Looking for the element that will be the local enricher
 								if (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME"))) {
 									Element elementEnricher = twinElements.get(i);
 									(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
@@ -335,13 +329,13 @@ public class EnrichedShape extends Shape implements Serializable {
 
 		Element elementSon = e;
 
-		e = (GFemElement) elementSon;
+		e = (ParametricElement) elementSon;
 
 		// Verifing if the element is global local step 3 - if the element is in
 		// step 3, now the element is global - to verify if the element is step
 		// 3, look if the element has more than 1 element son
-		if (((GFemElement) elementSon).isStep3()) {
-			GFemElement elementFather = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+		if (((ParametricElement) elementSon).isStep3()) {
+		  ParametricElement elementFather = ((ParametricElement) e.getElementValues("GLOBAL_ELEMENT"));
 			e = elementFather;
 		}
 
@@ -350,7 +344,7 @@ public class EnrichedShape extends Shape implements Serializable {
 		IVector nCgC = e.getCartesianPointCoords(g);
 		IMatrix puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(g, cN);
 
-		if (((GFemElement) elementSon).isStep3()) {
+		if (((ParametricElement) elementSon).isStep3()) {
 			nCgC = elementSon.getCartesianPointCoords(g);
 			// find global coordinate in local coordinate from father element
 			// --> to get the pu
@@ -380,7 +374,7 @@ public class EnrichedShape extends Shape implements Serializable {
 				j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
 				j1.setElement(1, 1, jacobian.getElement(0, 0));
 				j1.transpose();
-				j1.setScale(1.0 / jacobian.determinantLU());
+				j1.setScale(1.0 / jacobian.determinantLu());
 			} else if (problemDimension == 3) {
 				j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
 				j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
@@ -393,7 +387,7 @@ public class EnrichedShape extends Shape implements Serializable {
 				j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
 				j1.transpose();
-				j1.setScale((1.0 / (jacobian.determinantLU())));
+				j1.setScale((1.0 / (jacobian.determinantLu())));
 			}
 		} else {
 			j1 = new IMatrix(1, 1);
@@ -524,16 +518,7 @@ public class EnrichedShape extends Shape implements Serializable {
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 				} else {
-					// multipliers =
-					// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-					// incidence.get(contNode), elementSon);
-					// xDevMultipliers =
-					// enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-					// incidence.get(contNode), elementSon);
-					// yDevMultipliers =
-					// enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-					// incidence.get(contNode), elementSon);
-
+				
 					// Getting current node and verifying what is his
 					// localEnricher
 					ElementNode currentNode = incidence.get(contNode);
@@ -620,6 +605,10 @@ public class EnrichedShape extends Shape implements Serializable {
 						nodalTotalYDevMultipliers.add(0, tempDevY1);
 						nodalTotalYDevMultipliers.add(1, tempDevY2);
 					} else {
+					  
+					  
+		//			  System.out.println("Enriched Shape -- g: " + g[0] + " " + g[1]);
+	//				   System.out.println("Enriched Shape -- element: " + e.getLabel());
 						nodalTotalMultipliers.add(0, multipliers.get(0));
 						nodalTotalMultipliers.add(1, multipliers.get(1));
 						nodalTotalXDevMultipliers.add(0, xDevMultipliers.get(0));

@@ -32,23 +32,22 @@ import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
+ * FillHedsFromSolutionData class.
  * @author Samuel Silva Penna
- *
  */
 public class FillHedsFromSolutionData {
 
   /**
    * This method fill the solution.
-   * 
    * @param root The axiom element
    * @param ns The name space
    * @param heModel data structure.

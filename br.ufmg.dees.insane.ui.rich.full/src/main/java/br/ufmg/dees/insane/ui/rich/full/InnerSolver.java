@@ -28,53 +28,59 @@ package br.ufmg.dees.insane.ui.rich.full;
 
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.util.Iterator;
 
 /**
+ * InnerSolver class.
  * @author Samuel Silva Penna
  *
  */
 public class InnerSolver extends Thread {
 
-  private PersistenceAsXML pXML;
+
+  private PersistenceAsXml pXML;
   private FemAssembler a;
+
+  private PersistenceAsXml pXml;
+
   private InternalInterface intFrame;
 
   /**
    * The constructor of this class.
    * 
-   * @param pXML persistence
-   * @param a Assembler
+   * @param pXml persistence
    * @param intFrame interface.
    */
-  public InnerSolver(PersistenceAsXML pXML, FemAssembler a, InternalInterface intFrame) {
+  public InnerSolver(PersistenceAsXml pXML, FemAssembler a, InternalInterface intFrame) {
     this.pXML = pXML;
     this.a = a;
     this.intFrame = intFrame;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see java.lang.Thread#run()
-   */
+  public InnerSolver(PersistenceAsXml pXml2, InternalInterfaceAttributes intFrame2) {
+    this.pXML = pXml2;
+    this.intFrame = intFrame2;
+  }
+
+  @Override
   public void run() {
 
     try {
-      pXML.init();
-      pXML.getModel().addObserver(pXML);
-      Iterator<LoadCombination> it = pXML.getModel().getLoadCombinationsList().iterator();
+      pXml.init();
+      pXml.getModel().addObserver(pXml);
+      Iterator<LoadCombination> it = pXml.getModel().getLoadCombinationsList().iterator();
       while (it.hasNext()) {
-        // a.assignInitialState();
         LoadCombination loadCombination = it.next();
-        pXML.getSolution().setLoadCombination(loadCombination);
-        PersistenceAsXML.setData(intFrame.getCombinable().getDegenerationsDataStructureMap());
+
+        pXml.getSolution().setLoadCombination(loadCombination);
+        PersistenceAsXml.setData(intFrame.getCombinable().getDegenerationsDataStructureMap());
 
         try {
-          pXML.getSolution().execute();
+          pXml.getSolution().execute();
         } catch (Exception e) {
           e.printStackTrace();
         }

@@ -71,6 +71,16 @@ public class HpCloudMfreeCell extends ParametricElement {
    */
   private ArrayList<Element> couplingElementsList;
 
+  
+  /**
+   * Returns the incidence of this Element.
+   * 
+   * @return The incidence of this Element.
+   */
+  public ArrayList<ElementNode> getIncidence() {
+    return this.parametricElement.getIncidence();
+  }
+  
   @Override
   public void addDegeneration(Degeneration dg) {
     this.parametricElement.addDegeneration(dg);
@@ -318,7 +328,7 @@ public class HpCloudMfreeCell extends ParametricElement {
       StringPointValues dofLabels = node.getDofLables();
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
+        if (nDOF == this.getParametricElm().getGlobalAnalysisModel().getNumberOfDof(1)) {
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS)
               .getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
           // elmNodeStateVariables[k + j] =

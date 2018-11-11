@@ -43,9 +43,7 @@ import java.util.Observable;
 
 /**
  * A class defining a Standard Newton-Rapson.
- * 
- * @author Jamile Fuina, Roque Pitangueira, Samuel Penna, Ramon Silva (mesh
- *         free)
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Penna, Ramon Silva (mesh free)
  * @since March 2005, last modified July 2013
  */
 public class StandardNewtonRaphsonMls extends Observable implements Step, Cloneable, Serializable {
@@ -98,7 +96,6 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 
   /**
    * Constructor method.
-   * 
    * @param numMaxIterations numMaxIterations
    * @param tolerance tolerance
    * @param convType convType
@@ -114,28 +111,25 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   @Override
-
-  public IVector getXP() {
+  public IVector getXp() {
     dxp = sel.croutSolver(this.cuu, p);
     return dxp;
   }
 
   @Override
-  public IVector getXQ() throws Exception {
+  public IVector getXq() throws Exception {
     dxq = sel.croutSolver(this.cuu, q);
     return dxq;
   }
 
   /**
    * Evaluates vectors dxp and dxq using Crout.
-   * 
    * @throws Exception e
    */
   @SuppressWarnings("unused")
-  private void setXPXQ() throws Exception {
+  private void setXpXq() throws Exception {
     if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-      System.out.println(
-          "*** Error in setXPXQ() at MfreeStandardNewtonRaphson. Operation not supported with Lagrange Multipliers.");
+      System.out.println("*** Error in setXPXQ() at MfreeStandardNewtonRaphson. Operation not supported with Lagrange Multipliers.");
     }
 
     // LU with pivoting
@@ -154,14 +148,11 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 
   /**
    * Evaluates vectors dxp and dxq using native library solvers.
-   * 
    * @throws Exception e
    */
-  private void getXPandXQ() throws Exception {
-    if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)
-        && (this.assembler instanceof SparseMatrix || this.assembler instanceof SkylineMatrix)) {
-      System.out.println(
-          "*** Error in getXPandXQ() at StandardNewtonRaphsonMls. Operation not supported with Lagrange Multipliers and SkylineMatrix nor SparseMatrix.");
+  private void getXpAndXq() throws Exception {
+    if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS) && (this.assembler instanceof SparseMatrix || this.assembler instanceof SkylineMatrix)) {
+      System.out.println("*** Error in getXPandXQ() at StandardNewtonRaphsonMls. Operation not supported with Lagrange Multipliers and SkylineMatrix nor SparseMatrix.");
     }
 
     if (cuu instanceof SkylineMatrix) { // LDL^T with skyline storage
@@ -230,16 +221,12 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
     Convergence conv = new Convergence(tolerance);
 
     if (convType == FORCE) {
-      convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(q),
-          ((MfreeAssembler) this.assembler).getPhysicalVector(r));
+      convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(q), ((MfreeAssembler) this.assembler).getPhysicalVector(r));
     } else if (convType == DISPLACEMENT) {
-      convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(this.dx),
-          ((MfreeAssembler) this.assembler).getPhysicalVector(assembler.getXu()));
+      convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(this.dx), ((MfreeAssembler) this.assembler).getPhysicalVector(assembler.getXu()));
     } else if (convType == BOTH) {
-      convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(q),
-          ((MfreeAssembler) this.assembler).getPhysicalVector(r))
-          && conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(this.dx),
-              ((MfreeAssembler) this.assembler).getPhysicalVector(assembler.getXu()));
+      convResult = conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(q), ((MfreeAssembler) this.assembler).getPhysicalVector(r))
+          && conv.checkConvergence(((MfreeAssembler) this.assembler).getPhysicalVector(this.dx), ((MfreeAssembler) this.assembler).getPhysicalVector(assembler.getXu()));
     }
 
     this.currentError = conv.getError();
@@ -256,11 +243,12 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   @Override
-  public void setNumMaxIterations(int numMI) {
-    numMaxIterations = numMI;
+  public void setNumMaxIterations(int numMi) {
+    numMaxIterations = numMi;
   }
 
   /**
+   * Returns the initialX.
    * @return the initialX
    */
   public IVector getInitialX() {
@@ -268,29 +256,27 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets InitialX.
    * @param initialX the initialX to set
    */
   public void setInitialX(IVector initialX) {
     this.initialX = initialX;
   }
 
-  /**
-   * @return the x
-   */
+  @Override
   public IVector getX() {
     return x;
   }
 
   /**
+   * Sets the x.
    * @param x the x to set
    */
   public void setX(IVector x) {
     this.x = x;
   }
 
-  /**
-   * @return the dx
-   */
+  @Override
   public IVector getDx() {
     if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       return ((MfreeAssembler) this.assembler).getPhysicalVector(dx);
@@ -300,15 +286,14 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets dx.
    * @param dx the dx to set
    */
   public void setDx(IVector dx) {
     this.dx = dx;
   }
 
-  /**
-   * @return the dxp
-   */
+  @Override
   public IVector getDxp() {
     if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       return ((MfreeAssembler) this.assembler).getPhysicalVector(dxp);
@@ -318,15 +303,14 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets dxp.
    * @param dxp the dxp to set
    */
   public void setDxp(IVector dxp) {
     this.dxp = dxp;
   }
 
-  /**
-   * @return the dxq
-   */
+  @Override
   public IVector getDxq() {
     if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
       return ((MfreeAssembler) this.assembler).getPhysicalVector(dxq);
@@ -336,6 +320,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets dxq.
    * @param dxq the dxq to set
    */
   public void setDxq(IVector dxq) {
@@ -343,6 +328,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Returns the fPhysical.
    * @return the fPhysical
    */
   public IVector getFPhysical() {
@@ -350,6 +336,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets the fPhysical.
    * @param f the vector fPhysical to set
    */
   public void setFPhysical(IVector f) {
@@ -357,6 +344,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Returns the rPhysical.
    * @return the rPhysical
    */
   public IVector getRPhysical() {
@@ -364,6 +352,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets the rPhysical.
    * @param f the vector rPhysical to set
    */
   public void setRPhysical(IVector f) {
@@ -371,6 +360,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Returns the qPhysical.
    * @return the qPhysical
    */
   public IVector getQPhysical() {
@@ -378,6 +368,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets QPhysical.
    * @param f the vector qPhysical to set
    */
   public void setQPhysical(IVector f) {
@@ -385,6 +376,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Returns the p.
    * @return the p
    */
   public IVector getP() {
@@ -392,6 +384,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets the p.
    * @param p the p to set
    */
   public void setP(IVector p) {
@@ -399,6 +392,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Returns the r.
    * @return the r
    */
   public IVector getR() {
@@ -406,6 +400,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets the r.
    * @param r the r to set
    */
   public void setR(IVector r) {
@@ -413,6 +408,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Returns the cuu.
    * @return the cuu
    */
   public IMatrix getCuu() {
@@ -420,6 +416,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets the cuu.
    * @param cuu the cuu to set
    */
   public void setCuu(IMatrix cuu) {
@@ -427,6 +424,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Returns the f.
    * @return the f
    */
   public IVector getF() {
@@ -434,6 +432,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets the f.
    * @param f the f to set
    */
   public void setF(IVector f) {
@@ -441,6 +440,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Returns the unbalancedForce.
    * @return the unbalancedForce
    */
   public IVector getQ() {
@@ -448,6 +448,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets the unbalancedForce.
    * @param unbalancedForce the unbalancedForce to set
    */
   public void setQ(IVector unbalancedForce) {
@@ -455,6 +456,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Returns the numEq.
    * @return the numEq
    */
   public int getNumEq() {
@@ -462,6 +464,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets the numEq.
    * @param numEq the numEq to set
    */
   public void setNumEq(int numEq) {
@@ -469,6 +472,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Returns the is.
    * @return the is
    */
   public IterativeStrategy getIs() {
@@ -476,6 +480,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets the is.
    * @param is the is to set
    */
   public void setIs(IterativeStrategy is) {
@@ -483,6 +488,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Returns the convResult.
    * @return the convResult
    */
   public boolean isConvResult() {
@@ -490,6 +496,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets the convResult.
    * @param convResult the convResult to set
    */
   public void setConvResult(boolean convResult) {
@@ -497,6 +504,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Returns the sel.
    * @return the sel
    */
   public LinearEquationSystems getSel() {
@@ -504,6 +512,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets CurrentIteration.
    * @param currentIteration the currentIteration to set
    */
   public void setCurrentIteration(int currentIteration) {
@@ -511,6 +520,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   /**
+   * Sets CurrentError.
    * @param currentError the currentError to set
    */
   public void setCurrentError(double currentError) {
@@ -543,7 +553,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 
 
   @Override
-  public LinearEquationSystems getLES() {
+  public LinearEquationSystems getLes() {
     return this.sel;
   }
 
@@ -628,7 +638,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
       }
 
       // this.setXPXQ();
-      this.getXPandXQ();
+      this.getXpAndXq();
 
       double lf;
       if (currentIteration == 1) {
@@ -736,40 +746,22 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
     this.notifyObservers();
   }
 
-  /**
-   * The method return the getToleranceControl.
-   * 
-   * @return the toleranceControl
-   */
+  @Override
   public ToleranceControl getToleranceControl() {
     return toleranceControl;
   }
 
-  /**
-   * The method sets the ToleranceControl.
-   * 
-   * @param toleranceControl the toleranceControl to set
-   */
+  @Override
   public void setToleranceControl(ToleranceControl toleranceControl) {
     this.toleranceControl = toleranceControl;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.step.Step#getEquilibriumType()
-   * @return eq type.
-   */
+  @Override
   public byte getEquilibriumType() {
     return equilibriumType;
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.step.Step#setEquilibriumType(byte)
-   * @param eqlType eq type.
-   */
+  @Override
   public void setEquilibriumType(byte eqlType) {
     this.equilibriumType = eqlType;
   }

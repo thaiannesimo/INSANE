@@ -32,8 +32,7 @@ import java.util.ArrayList;
 /**
  * Class representing StringPointValues.
  * 
- * @author Roque Pitangueira, Samir Saliba, Flavio Fonseca, Jamile Fuina, Marcos
- *         Fonseca
+ * @author Roque Pitangueira, Samir Saliba, Flavio Fonseca, Jamile Fuina, Marcos Fonseca
  * @since August 2005, last modified October 2007
  */
 public class StringPointValues extends PointValues implements Serializable {
@@ -52,8 +51,7 @@ public class StringPointValues extends PointValues implements Serializable {
   /**
    * Constructs a StringPointValues as a copy of the given one.
    * 
-   * @param pv
-   *          The StringPointValues to be copied.
+   * @param pv The StringPointValues to be copied.
    */
   public StringPointValues(StringPointValues pv) {
     ArrayList<String> aux = new ArrayList<String>();
@@ -69,43 +67,43 @@ public class StringPointValues extends PointValues implements Serializable {
   }
 
   @Override
-  public ArrayList<Double> getDoublePointValue() {
-    return null;
-  }
-
-  @Override
-  public ArrayList<Integer> getIntPointValue() {
-    return null;
-  }
-
-  @Override
-  public ArrayList<Boolean> getBooleanPointValue() {
-    return null;
-  }
-
-  @Override
-  public ArrayList<String> getStringPointValue() {
-    return this.stringPointValue;
-  }
-
-  @Override
   public String getPointValue(int i) {
     return this.stringPointValue.get(i);
+  }
+  
+  @Override
+  public ArrayList<Double> getDoublePointValue() {
+    return null;
   }
 
   @Override
   public double getDoublePointValue(int i) {
     return 0;
   }
+  
+  @Override
+  public ArrayList<Integer> getIntPointValue() {
+    return null;
+  }
 
   @Override
   public int getIntPointValue(int i) {
     return 0;
   }
+  
+  @Override
+  public ArrayList<Boolean> getBooleanPointValue() {
+    return null;
+  }
 
   @Override
   public boolean getBooleanPointValue(int i) {
     return false;
+  }
+  
+  @Override
+  public ArrayList<String> getStringPointValue() {
+    return this.stringPointValue;
   }
 
   @Override
@@ -118,20 +116,11 @@ public class StringPointValues extends PointValues implements Serializable {
   }
 
   @Override
-  public void setPointValueAsInt(ArrayList<Integer> ipv) {
-  }
-
-  @Override
-  public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {
-  }
-
-  @Override
-  public void setPointValueAsString(ArrayList<String> spv) {
-    this.stringPointValue.addAll(spv);
-  }
-
-  @Override
   public void setPointValueAsDouble(int i, double d) {
+  }
+  
+  @Override
+  public void setPointValueAsInt(ArrayList<Integer> ipv) {
   }
 
   @Override
@@ -139,7 +128,16 @@ public class StringPointValues extends PointValues implements Serializable {
   }
 
   @Override
+  public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {
+  }
+
+  @Override
   public void setPointValueAsBoolean(int i, boolean b) {
+  }
+  
+  @Override
+  public void setPointValueAsString(ArrayList<String> spv) {
+    this.stringPointValue.addAll(spv);
   }
 
   @Override

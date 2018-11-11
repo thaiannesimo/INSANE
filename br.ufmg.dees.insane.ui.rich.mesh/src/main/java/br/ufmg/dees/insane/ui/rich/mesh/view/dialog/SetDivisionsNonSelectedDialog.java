@@ -29,8 +29,6 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
-import java.util.ResourceBundle;
-
 import javax.swing.JOptionPane;
 
 /**
@@ -42,7 +40,6 @@ import javax.swing.JOptionPane;
 public class SetDivisionsNonSelectedDialog implements Command {
 
   private InternalInterface intFrame;
-  private ResourceBundle bundle;
 
   /**
    * Default constructor.
@@ -51,8 +48,6 @@ public class SetDivisionsNonSelectedDialog implements Command {
    */
   public SetDivisionsNonSelectedDialog(InternalInterface parent) {
     this.intFrame = parent;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.DrawingAreaJogl",
-        intFrame.getOwner().getLocale());
   }
 
   /**

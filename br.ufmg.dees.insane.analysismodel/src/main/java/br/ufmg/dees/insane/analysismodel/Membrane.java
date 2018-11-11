@@ -30,11 +30,9 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * This class represents a membrane Analysis Model (a spacial plane stress).
- * 
+ * This class represents a membrane Analysis Model (a spatial plane stress).
  * @author Pitangueira, R. L. and Penna, S. S.
  * @since 23/03/2009
- *
  */
 public class Membrane extends PlaneStress {
 
@@ -68,7 +66,6 @@ public class Membrane extends PlaneStress {
 
   /**
    * Returns the rotation matrix for a frame in the space.
-   * 
    * @param cN The matrix containing nodal coordinates in cartesian system.
    * @return The local stiffness matrix for the type of FrameAnalysisModel.
    */

@@ -77,14 +77,6 @@ public class MeshJoglController extends Controller {
   private EdgesComposer edgesComposer;
   private FacesComposer facesComposer;
 
-  // private AxisComposer axisComposer;
-
-  // private HashMap<String, ArrayList<String>> visibleLoads = new
-  // HashMap<String,
-  // ArrayList<String>>();
-  // private String visibleLoadCombination = "";
-  // ****************************************************************************
-
   /**
    * The constructor method xyplot_controller, initializes IView.
    * 
@@ -97,8 +89,6 @@ public class MeshJoglController extends Controller {
     this.setSelections(new ArrayList<Object>());
     this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
   }
-
-  // ****************************************************************************
 
   @Override
   public void init() {
@@ -116,13 +106,8 @@ public class MeshJoglController extends Controller {
     vertexComposer.getVisualizable().setIsOn(true);
     this.addComposer(vertexComposer);
 
-    // axisComposer = new AxisComposer(view);
-    // axisComposer.getVisualizable().setIsOn(true);
-    // this.addComposer(axisComposer);
-
   }
 
-  // ****************************************************************************
 
   /**
    * Sets the state of all composers.
@@ -136,8 +121,6 @@ public class MeshJoglController extends Controller {
       composable.getVisualizable().setIsOn(st);
     }
   }
-
-  // ****************************************************************************
 
   /**
    * Sets the MeshModel and calculates its barycenter.
@@ -154,9 +137,9 @@ public class MeshJoglController extends Controller {
   public void add(Object obj) {
   }
 
-  // ****************************************************************************
-
-  /** Renumerate all faces, edges and vertex of the Planar Subdivision. */
+  /** 
+   * Renumerate all faces, edges and vertex of the Planar Subdivision. 
+   **/
   public void renumElements() {
     HalfEdgeDataStructure mdlDataStructure = this.getModel();
     int cont;
@@ -197,8 +180,6 @@ public class MeshJoglController extends Controller {
       cont++;
     }
   }
-
-  // ****************************************************************************
 
   /**
    * Renumbers an specified object.
@@ -253,8 +234,6 @@ public class MeshJoglController extends Controller {
 
   }
 
-  // ****************************************************************************
-
   @Override
   public void remove(Object obj) {
     HalfEdgeDataStructure mdlDataStructure = this.getModel();
@@ -277,17 +256,12 @@ public class MeshJoglController extends Controller {
 
     this.renumerate(obj);
 
-    // this.compose();
   }
-
-  // ****************************************************************************
 
   /** Remove all draw elements. */
   @Override
   public void removeAll() {
   }
-
-  // ****************************************************************************
 
   @Override
   public List<ArrayList<Object>> removeSelection() {
@@ -300,9 +274,9 @@ public class MeshJoglController extends Controller {
         if (pd.isSelected()) {
           Vertex vert = (Vertex) pd.getRepresents();
           this.getSelections().remove(vert);
-          DeleteVertexFace opKVF = new DeleteVertexFace(this.getModel());
-          opKVF.removeVertex(vert);
-          sel.add(opKVF.getObjectsRemoved());
+          DeleteVertexFace opKvf = new DeleteVertexFace(this.getModel());
+          opKvf.removeVertex(vert);
+          sel.add(opKvf.getObjectsRemoved());
         }
       }
     }
@@ -310,8 +284,6 @@ public class MeshJoglController extends Controller {
     this.compose();
     return sel;
   }
-
-  // ****************************************************************************
 
   /**
    * Verifies if contains a 2d point.
@@ -323,8 +295,6 @@ public class MeshJoglController extends Controller {
     return false;
   }
 
-  // ****************************************************************************
-
   /**
    * Verifies if contains a 3d point.
    * 
@@ -335,14 +305,10 @@ public class MeshJoglController extends Controller {
     return false;
   }
 
-  // ****************************************************************************
-
   @Override
   public Point pick(Point p) {
     return null;
   }
-
-  // ****************************************************************************
 
   @Override
   public boolean isSelected() {
@@ -358,8 +324,6 @@ public class MeshJoglController extends Controller {
 
     return control;
   }
-
-  // ****************************************************************************
 
   /**
    * Return the represents of an draw object.
@@ -381,8 +345,6 @@ public class MeshJoglController extends Controller {
     return null;
 
   }
-
-  // ****************************************************************************
 
   @Override
   public Object get(Point2D po) {
@@ -408,8 +370,6 @@ public class MeshJoglController extends Controller {
     EdgesComposer composer = (EdgesComposer) this.getComposer(EdgesComposer.EDGES_COMPOSER);
     return composer.getEdgeList();
   }
-
-  // ****************************************************************************
 
   /**
    * This method gets the cross section points of the first loop of each face.
@@ -555,8 +515,6 @@ public class MeshJoglController extends Controller {
     return pointsList;
   }
 
-  // ****************************************************************************
-
   @Override
   public Vertex computeBarycenter() {
     ArrayList<Vertex> vList = new ArrayList<Vertex>();
@@ -567,8 +525,6 @@ public class MeshJoglController extends Controller {
     this.setBarycenter(ComputationalGeometry.barycentre(vList));
     return this.getBarycenter();
   }
-
-  // ****************************************************************************
 
   /** Select only all vertex. */
   public void selectAllVertex() {
@@ -581,8 +537,6 @@ public class MeshJoglController extends Controller {
     EdgesComposer composer = (EdgesComposer) this.getComposer(EdgesComposer.EDGES_COMPOSER);
     composer.selectAll();
   }
-
-  // ****************************************************************************
 
   @Override
   public synchronized Rectangle2D.Double findMinMax() {
@@ -623,35 +577,4 @@ public class MeshJoglController extends Controller {
     return limits;
   }
 
-  // /**
-  // * @return the visibleLoads
-  // */
-  // public HashMap<String, ArrayList<String>> getVisibleLoads() {
-  // return visibleLoads;
-  // }
-  //
-  // /**
-  // * @param visibleLoads the visibleLoads to set
-  // */
-  // public void setVisibleLoads(HashMap<String, ArrayList<String>>
-  // visibleLoads) {
-  // this.visibleLoads = visibleLoads;
-  // }
-  //
-  // /**
-  // * @return the visibleLoadcombination
-  // */
-  // public String getVisibleLoadCombination() {
-  // return visibleLoadCombination;
-  // }
-  //
-  // /**
-  // * @param visibleLoadcombination the visibleLoadcombination to set
-  // */
-  // public void setVisibleLoadCombination(String visibleLoadCombination) {
-  // this.visibleLoadCombination = visibleLoadCombination;
-  // }
-
-  // ****************************************************************************
-
-} // end of this class
+}

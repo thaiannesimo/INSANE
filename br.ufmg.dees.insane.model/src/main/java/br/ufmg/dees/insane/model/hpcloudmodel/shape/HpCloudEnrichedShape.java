@@ -71,39 +71,19 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
       ParametricElement parametric, AnalysisModel analysisModel) {
 
     IMatrix originalShapeFunction = originalShape.getShapeFunction(xq, nodesOfInfluenceDomain, null);
-    // element.getCartesianNodalCoordsMatrix();
 
-    // int problemDimension = 3;
-    //
-    // if (elem == null) {
-    // if (element instanceof Quadrilateral) {
-    // problemDimension = 2;
-    // } else if (element instanceof Bar) {
-    // problemDimension = 1;
-    // }
-    // } else {
-    // problemDimension = elem.getCartesianNodalCoordsMatrix().getNumCol();
-    //
-    // }
     int problemDimension = (originalShapeFunction.getNumRow() - 1);
 
     IVector coordsOfxq = new IVector(xq.getCoords());
-    IVector phi = new IVector(originalShapeFunction.getNumCol()); // fun��es de
-                                                                  // forma n�o
-                                                                  // enriquecidas
-    IMatrix dphi = new IMatrix(originalShapeFunction.getNumRow() - 1, originalShapeFunction.getNumCol()); // derivada
-                                                                                                          // das
-                                                                                                          // fun��es
-                                                                                                          // de
-                                                                                                          // foma
-                                                                                                          // n�o
-                                                                                                          // enriquecidas
+    IVector phi = new IVector(originalShapeFunction.getNumCol()); //Enriched shape function                     
+                                                                 
+    IMatrix dphi = new IMatrix(originalShapeFunction.getNumRow() - 1, originalShapeFunction.getNumCol()); // derived enriched shape function                                                                                                  
+                                                                                                      
+                                                                                                     
     originalShapeFunction.getRow(0, phi);
     originalShapeFunction.copySubMatrix(1, 0, originalShapeFunction.getNumRow() - 1, originalShapeFunction.getNumCol(),
         0, 0, dphi);
-    // ArrayList<MfreeNode> incid = (ArrayList<MfreeNode>)
-    // nodesOfInfluenceDomain;
-    // ListIterator<MfreeNode> nodeIter = nodesOfInfluenceDomain.listIterator();
+
     ArrayList<Double> newShapeFunctionX = new ArrayList<Double>();
     ArrayList<Double> newShapeFunctionY = new ArrayList<Double>();
     ArrayList<Double> newShapeFunctionZ = new ArrayList<Double>();
@@ -120,7 +100,6 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
     ArrayList<Double> newZDerivedShapeFunction2 = new ArrayList<Double>();
 
     int numberOfNodes = nodesOfInfluenceDomain.size();
-    // int numberOfNodes = incid.size();
 
     for (int contNode = 0; contNode < numberOfNodes; contNode++) {
 
@@ -157,8 +136,7 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
         newZDerivedShapeFunction1.add(dphi.getElement(2, contNode));
         newZDerivedShapeFunction2.add(dphi.getElement(2, contNode));
       }
-      // enrichmentArray =
-      // incid.get(contNode).getArrayNodeValues("ENRICHMENT_TYPE");
+
       enrichmentArray = nodesOfInfluenceDomain.get(contNode).getArrayNodeValues("ENRICHMENT_TYPE");
 
       int numberOfEnrichmentTypes = enrichmentArray.size();
@@ -196,37 +174,8 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
               nodesOfInfluenceDomain.get(contNode), elem, parametric);
         } else {
 
-          // // nodalParcialMultipliers =
-          //
-          // ElementNode currentNode = incidence.get(contNode);
-          // String localEnricher =
-          // currentNode.getNodeValues("LOCAL_ENRICHER").getStringPointValue(0);
-          //
-          // if (localEnricher.equalsIgnoreCase("0")) {
-          // nodalParcialMultipliers =
-          // enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-          // incidence.get(contNode), elementSon);
-          // } else {
-          // // Getting twins from son element (when there are not
-          // // twins, the twin will be the own element)
-          // ArrayList<Element> twinElements = (ArrayList<Element>)
-          // elementSon.getElementValues("LOCAL_TWINS");
-          // for (int i = 0; i < twinElements.size(); i++) {
-          // // Looking for the element that will be the local
-          // // enricher
-          // if
-          // (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME")))
-          // {
-          // Element elementEnricher = twinElements.get(i);
-          // nodalParcialMultipliers =
-          // enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-          // incidence.get(contNode), elementEnricher);
-          // }
-          // }
-          // }
-          //
-          // }
-        }
+        }   
+        
         if (problemDimension == 1) {
           if (nodalTotalMultipliers.size() > 0) {
             ArrayList<Double> tempX = new ArrayList<Double>();
@@ -234,7 +183,6 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
 
             for (int k = 0; k < nodalTotalMultipliers.get(0).size(); k++) {
               tempX.add(nodalTotalMultipliers.get(0).get(k));
-              // tempXaux.add(nodalTotalMultipliers.get(0).get(k));
               tempDevX.add(nodalTotalXDevMultipliers.get(0).get(k));
             }
             for (int k = 0; k < nodalPartialMultipliers.get(0).size(); k++) {
@@ -314,35 +262,35 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
           nodalTotalZDevMultipliers.add(2, zDevMultipliers.get(2));
         }
       }
-      // Multiplicando a Parti��o da Unidade por multiplicadores
+      
+      // PoU x multipliers 
 
       if (problemDimension == 1 && nodalTotalMultipliers.size() > 0) {
-        // enriquecimento das fun��es de forma
+        // shape functions enrichment
         for (int j = 0; j < nodalTotalMultipliers.get(0).size(); j++) {
           double newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(0).get(j);
           newShapeFunctionX.add(newValue);
-          // enriquecimento das derivadas das fun��es de forma
+       // derived shape functions enrichment
           double nextXDevShapeFunction = (phi.getElement(contNode) * nodalTotalXDevMultipliers.get(0).get(j))
               + dphi.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(j);
           newXDerivedShapeFunction0.add(nextXDevShapeFunction);
         }
       } else if (problemDimension == 2 && nodalTotalMultipliers.size() > 0) {
         for (int j = 0; j < nodalTotalMultipliers.get(0).size(); j++) {
-          // enriquecimento das fun��es de forma
+       // shape functions enrichment
           double newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(0).get(j);
           newShapeFunctionX.add(newValue);
           newValue = phi.getElement(contNode) * nodalTotalMultipliers.get(1).get(j);
           newShapeFunctionY.add(newValue);
 
-          // enriquecimento das derivadas das fun��es de forma em X no arraylist
-          // 0
+          // derived shape functions enrichment X (O)
           double a = phi.getElement(contNode);
           double b = nodalTotalXDevMultipliers.get(0).get(j);
           double c = dphi.getElement(0, contNode);
           double d = nodalTotalMultipliers.get(0).get(j);
           double nextXDevShapeFunction = (a * b) + (c * d);
 
-          // enriquecimento das fun��es de forma em Y no arraylist 0
+          // derived shape functions enrichment Y (O)
           a = phi.getElement(contNode);
           b = nodalTotalYDevMultipliers.get(0).get(j);
           c = dphi.getElement(1, contNode);
@@ -352,15 +300,14 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
           newXDerivedShapeFunction0.add(nextXDevShapeFunction);
           newYDerivedShapeFunction0.add(nextYDevShapeFunction);
 
-          // enriquecimento das derivadas das fun��es de forma em X no arraylist
-          // 1
+          // derived shape functions enrichment X (1)
           a = phi.getElement(contNode);
           b = nodalTotalXDevMultipliers.get(1).get(j);
           c = dphi.getElement(0, contNode);
           d = nodalTotalMultipliers.get(1).get(j);
           nextXDevShapeFunction = (a * b) + (c * d);
 
-          // enriquecimento das fun��es de forma em Y no arraylist 1
+          // derived shape functions enrichment Y (1)
           a = phi.getElement(contNode);
           b = nodalTotalYDevMultipliers.get(1).get(j);
           c = dphi.getElement(1, contNode);
@@ -502,56 +449,7 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
         n.setElement(11, i, newZDerivedShapeFunction2.get(i));
       }
     }
-    // IMatrix d = new IMatrix(problemDimension * problemDimension,
-    // newXDerivedShapeFunction0.size());
-    //
-    // if (problemDimension == 1) {
-    // for (int j = 0; j < newShapeFunctionX.size(); j++) {
-    // //Fun��es de forma
-    // n.setElement(0, j, newShapeFunctionX.get(j));
-    // //Derivadas das fun��es de forma
-    // d.setElement(0, j, newXDerivedShapeFunction0.get(j));
-    // }
-    // } else if (problemDimension == 2) {
-    // for (int j = 0; j < newShapeFunctionX.size(); j++) {
-    // //Fun��es de forma
-    // n.setElement(0, j, newShapeFunctionX.get(j));
-    // n.setElement(1, j, newShapeFunctionY.get(j));
-    // //Derivada das fun��es de forma
-    // d.setElement(0, j, newXDerivedShapeFunction0.get(j));
-    // d.setElement(1, j, newXDerivedShapeFunction1.get(j));
-    // d.setElement(2, j, newYDerivedShapeFunction0.get(j));
-    // d.setElement(3, j, newYDerivedShapeFunction1.get(j));
-    // }
-    // } else if (problemDimension == 3) {
-    // for (int j = 0; j < newShapeFunctionX.size(); j++) {
-    // //Fun��es de forma
-    // n.setElement(0, j, newShapeFunctionX.get(j));
-    // n.setElement(1, j, newShapeFunctionY.get(j));
-    // n.setElement(2, j, newShapeFunctionZ.get(j));
-    // //Derivada das fun��es de forma
-    // d.setElement(0, j, newXDerivedShapeFunction0.get(j));
-    // d.setElement(1, j, newXDerivedShapeFunction1.get(j));
-    // d.setElement(2, j, newXDerivedShapeFunction2.get(j));
-    //
-    // d.setElement(3, j, newYDerivedShapeFunction0.get(j));
-    // d.setElement(4, j, newYDerivedShapeFunction1.get(j));
-    // d.setElement(5, j, newYDerivedShapeFunction2.get(j));
-    //
-    // d.setElement(6, j, newZDerivedShapeFunction0.get(j));
-    // d.setElement(7, j, newZDerivedShapeFunction1.get(j));
-    // d.setElement(8, j, newZDerivedShapeFunction2.get(j));
-    // }
-    // }
 
-    // ******************************fim teste******************************
-    ///////////////////////////////////////////////////////////////////////
-    //////////////////////////////////////////////////////////////////////
-    // if (problemDimension == 1) {
-    // finalMatrix = new IMatrix(2, newShapeFunctionX.size());
-    // } else if (problemDimension == 2) {
-    // finalMatrix = new IMatrix(3, newShapeFunctionX.size());
-    // }
     IMatrix finalMatrix = new IMatrix(problemDimension + 1, newShapeFunctionX.size());
 
     if (problemDimension == 1) {
@@ -573,12 +471,8 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
         finalMatrix.setElement(3, i, newZDerivedShapeFunction0.get(i));
       }
     }
-    // } else { System.out.println("Error fill enrichment. Dimension no have
-    // match. See class HpCloudEnrichedShape");
 
-    // }
     return n;
-    // return finalMatrix;
   }
 
   @Override
@@ -599,7 +493,7 @@ public class HpCloudEnrichedShape extends MfreeShape implements Serializable {
       ParametricElement parametric, AnalysisModel analysisModel) {
     IMatrix aux = this.getShapeFunction(xq, nodes, elem, parametric, analysisModel);
     // atualmente este m�todo funciona para problemas bidimensionais
-    int dOF = analysisModel.getNumberOfDOF(1);
+    int dOF = analysisModel.getNumberOfDof(1);
     IMatrix phi = new IMatrix(dOF, aux.getNumCol());
     aux.copySubMatrix(0, 0, dOF, aux.getNumCol(), 0, 0, phi);
     return phi;

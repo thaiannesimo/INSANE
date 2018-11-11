@@ -51,8 +51,7 @@ import javax.swing.WindowConstants;
 /**
  * The dialog associated to the random mesh.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
  * @since March, 2015.
  */
 public class CavendishDialog extends JDialog implements ActionListener {
@@ -226,9 +225,7 @@ public class CavendishDialog extends JDialog implements ActionListener {
     close();
   }
 
-  /**
-   * @param e
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

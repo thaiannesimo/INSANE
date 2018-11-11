@@ -151,7 +151,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
     }
 
     Tensor r = new Tensor(2);
-    r = identity3.klDOTklij(e);
+    r = identity3.kldotklij(e);
 
     Tensor a = new Tensor(2);
     for (int i = 1; i <= 3; i++) {
@@ -181,13 +181,13 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
     Tensor aux3 = dfcDe.scale(dftDc);
     Tensor aux4 = dftDe.scale(dfcDc);
     aux3.sub2(aux4);
-    Tensor auxA = a.ijVECkl(aux3);
+    Tensor auxA = a.ijveckl(aux3);
     auxA.scale(1.0 / h);
 
     Tensor aux5 = dftDe.scale(dfcDt);
     Tensor aux6 = dfcDe.scale(dftDt);
     aux5.sub2(aux6);
-    Tensor auxB = b.ijVECkl(aux5);
+    Tensor auxB = b.ijveckl(aux5);
     auxB.scale(1.0 / h);
 
     tangent.sub2(auxA);
@@ -1153,7 +1153,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
       }
     }
 
-    double je = (e.ijDOTij(e)).scale(0.5).getElement(0, 0);
+    double je = (e.ijdotij(e)).scale(0.5).getElement(0, 0);
 
     double ft = je - at * tre * tre + bt * rt * tre - kt * rt * rt * (1.0 - alpha * wc);
 
@@ -1202,7 +1202,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
       }
     }
 
-    double je = (e.ijDOTij(e)).scale(0.5).getElement(0, 0);
+    double je = (e.ijdotij(e)).scale(0.5).getElement(0, 0);
 
     double ft = 4.0 * m * m * je - 9.0 * at * (kp * trp + kn * trn) * (kp * trp + kn * trn)
         + 3.0 * bt * rt * (kp * trp + kn * trn) - kt * rt * rt * (1.0 - alpha * wc);
@@ -1385,7 +1385,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
     }
 
     Tensor r = new Tensor(2);
-    r = identity3.klDOTklij(e);
+    r = identity3.kldotklij(e);
 
     Tensor dftdDe = new Tensor(2);
     for (int i = 1; i < 3; i++) {
@@ -1972,7 +1972,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
     }
 
     Tensor r = new Tensor(2);
-    r = identity3.klDOTklij(e);
+    r = identity3.kldotklij(e);
 
     Tensor dfcdDe = new Tensor(2);
     for (int i = 1; i < 3; i++) {

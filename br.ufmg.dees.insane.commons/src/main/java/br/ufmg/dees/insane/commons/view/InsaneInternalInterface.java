@@ -61,6 +61,7 @@ public abstract class InsaneInternalInterface extends InternalInterface {
   public abstract int getModule();
 
   /**
+   * Returns the path.
    * @return the path
    */
   public String getPath() {
@@ -68,6 +69,7 @@ public abstract class InsaneInternalInterface extends InternalInterface {
   }
 
   /**
+   * Sets the path.
    * @param path the path to set
    */
   public void setPath(String path) {
@@ -75,6 +77,7 @@ public abstract class InsaneInternalInterface extends InternalInterface {
   }
 
   /**
+   * Returns the modelName.
    * @return the modelName
    */
   public String getModelName() {
@@ -82,6 +85,7 @@ public abstract class InsaneInternalInterface extends InternalInterface {
   }
 
   /**
+   * Sets the modelName.
    * @param modelName the modelName to set
    */
   public void setModelName(String modelName) {
@@ -94,6 +98,7 @@ public abstract class InsaneInternalInterface extends InternalInterface {
   public abstract void setModel(HalfEdgeDataStructure model);
 
   /**
+   * Sets coord.
    * @param x coord x
    * @param y coord y
    * @param z coord z

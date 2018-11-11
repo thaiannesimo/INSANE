@@ -515,18 +515,18 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
   // Command CrossSection
   private Command addCmdProp = new CrossSectionPropertiesCommand(this);
   private Command addCmdD = new DiscretizeCrossSectionCommand(this);
-  private Command addCmdCM = new ChooseFacesMaterialCommand(this);
+  private Command addCmdCm = new ChooseFacesMaterialCommand(this);
   private Command createMaterialCmd = new CreateMaterialCommand(this);
-  private Command verifyCSCmd = new IsCrossSectionValidCommand(this);
+  private Command verifyCsCmd = new IsCrossSectionValidCommand(this);
   private Command exportModelCmd = new ExportPrescribedDegenerationCommand(this);
 
   // Command Zoom
   private Command redrawCmd = new RedrawCommand(this);
   private Command zoomCmd = new ZoomCommand(this);
-  private Command addCmdZI = new ZoomInCommand(this);
-  private Command addCmdZO = new ZoomOutCommand(this);
+  private Command addCmdZi = new ZoomInCommand(this);
+  private Command addCmdZo = new ZoomOutCommand(this);
   private Command zoomAllCdm = new ZoomAllCommand(this);
-  private Command addCmdZE = new ZoomExtentsCommand(this);
+  private Command addCmdZe = new ZoomExtentsCommand(this);
   private Command zoonPreviousCmd = new LastZoomCommand(this);
 
   private final Command setRotationMouseCmd = new SetRotationMouseCommand(this);
@@ -600,7 +600,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
   }
 
   /**
-   * @return the internal interface label's.
+   * Returns the internal interface label's.
+   * @return the internal interface label's
    */
   public String getLabel() {
     return "InternalInterfaceCrossSection";
@@ -676,7 +677,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
   @Override
   public ArrayList<JMenu> getMenuList() {
-    ArrayList<JMenu> menus = new ArrayList<JMenu>();
 
     // menu draw
     menuDraw.removeAll();
@@ -914,7 +914,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     // menu Cross Section
 
     menuCrossSection.add(verifyCSM);
-    verifyCSM.setCommand(verifyCSCmd);
+    verifyCSM.setCommand(verifyCsCmd);
     verifyCSM.removeListeners();
     verifyCSM.addActionListener(this);
 
@@ -929,7 +929,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     createMaterialM.addActionListener(this);
 
     menuCrossSection.add(chooseFacesMaterialM);
-    chooseFacesMaterialM.setCommand(addCmdCM);
+    chooseFacesMaterialM.setCommand(addCmdCm);
     chooseFacesMaterialM.removeListeners();
     chooseFacesMaterialM.addActionListener(this);
 
@@ -955,12 +955,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     itemWindow.addActionListener(this);
 
     menuView.add(itemZoomIn);
-    itemZoomIn.setCommand(addCmdZI);
+    itemZoomIn.setCommand(addCmdZi);
     itemZoomIn.removeListeners();
     itemZoomIn.addActionListener(this);
 
     menuView.add(itemZoomOut);
-    itemZoomOut.setCommand(addCmdZO);
+    itemZoomOut.setCommand(addCmdZo);
     itemZoomOut.removeListeners();
     itemZoomOut.addActionListener(this);
 
@@ -970,7 +970,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     itemAll.addActionListener(this);
 
     menuView.add(itemExtents);
-    itemExtents.setCommand(addCmdZE);
+    itemExtents.setCommand(addCmdZe);
     itemExtents.removeListeners();
     itemExtents.addActionListener(this);
 
@@ -1071,7 +1071,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     itemViewGlobalAxis.removeListeners();
     itemViewGlobalAxis.addActionListener(this);
     itemViewGlobalAxis.setEnabled(false);
-
+    
+    ArrayList<JMenu> menus = new ArrayList<JMenu>();
     menus.add(menuDraw);
     menus.add(menuSelect);
     menus.add(menuCrossSection);
@@ -1121,9 +1122,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
   @Override
   public ArrayList<JToolBar> getNorthToolBarList() {
-    // Setting tools
-    ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-
+    
     // Setting file tool bar
     fileToolBar.removeAll();
     fileToolBar.setFloatable(true);
@@ -1297,13 +1296,13 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
     northtoolBar.add(chooseFacesMaterialCommand);
     setDimensionButtons(chooseFacesMaterialCommand);
-    chooseFacesMaterialCommand.setCommand(addCmdCM);
+    chooseFacesMaterialCommand.setCommand(addCmdCm);
     chooseFacesMaterialCommand.removeListeners();
     chooseFacesMaterialCommand.addActionListener(this);
 
     northtoolBar.add(verifyCSBtn);
     setDimensionButtons(verifyCSBtn);
-    verifyCSBtn.setCommand(verifyCSCmd);
+    verifyCSBtn.setCommand(verifyCsCmd);
     verifyCSBtn.removeListeners();
     verifyCSBtn.addActionListener(this);
 
@@ -1325,6 +1324,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     exportModelBtn.removeListeners();
     exportModelBtn.addActionListener(this);
 
+    ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(fileToolBar);
     tbs.add(settingsToolBar);
     tbs.add(drawToolBar);
@@ -1335,7 +1335,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
   @Override
   public ArrayList<JToolBar> getEastToolBarList() {
-    ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
     // Setting Zoom bar
     zoomToolBar.removeAll();
@@ -1355,13 +1354,13 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
     zoomToolBar.add(zoomIn);
     setDimensionButtons(zoomIn);
-    zoomIn.setCommand(addCmdZI);
+    zoomIn.setCommand(addCmdZi);
     zoomIn.removeListeners();
     zoomIn.addActionListener(this);
 
     zoomToolBar.add(zoomOut);
     setDimensionButtons(zoomOut);
-    zoomOut.setCommand(addCmdZO);
+    zoomOut.setCommand(addCmdZo);
     zoomOut.removeListeners();
     zoomOut.addActionListener(this);
 
@@ -1373,7 +1372,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
     zoomToolBar.add(fit);
     setDimensionButtons(fit);
-    fit.setCommand(addCmdZE);
+    fit.setCommand(addCmdZe);
     fit.removeListeners();
     fit.addActionListener(this);
 
@@ -1465,6 +1464,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     btnDivide.setCommand(cmdDivideFrames);
     btnDivide.addActionListener(this);
 
+    ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(zoomToolBar);
     tbs.add(mouseToolBar);
     tbs.add(modifyToolBar);
@@ -1474,7 +1474,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
   @Override
   public ArrayList<JToolBar> getWestToolBarList() {
-    ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
     selectToolBar.removeAll();
     selectToolBar.setFloatable(true);
@@ -1617,6 +1616,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     hideSelectionButton.removeListeners();
     hideSelectionButton.addActionListener(this);
 
+    ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
     tbs.add(selectToolBar);
     tbs.add(showToolBar);
 
@@ -1633,7 +1633,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     this.currentLocale = currrentLoc;
     bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.ui.rich.crosssection.langpack.UiRichCrosssection",
         currentLocale);
-    ResourceBundle bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
     this.setTitle(bundle.getString("INSANECrossSectionTitle") + InsaneProperties.getVersion());
 
     // menu draw
@@ -1800,6 +1799,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     rotationButton.setToolTipText(bundle.getString("toolTipRotate"));
     moveButton.setToolTipText(bundle.getString("toolTipMove"));
 
+    ResourceBundle bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep", currentLocale);
     // modify tool bar
     // Menu and Toolbar Modify
     menuModify.setText(bundle2.getString("uiMnuModify"));
@@ -1963,8 +1963,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
     frame.getStatusBar().getSnapButton().setEnabled(true);
     frame.getStatusBar().getSnapButton().setSelected(false);
 
-    frame.getStatusBar().getKeyBoardButton().setEnabled(true);
-    frame.getStatusBar().getKeyBoardButton().setSelected(false);
+    frame.getStatusBar().getKeyboardButton().setEnabled(true);
+    frame.getStatusBar().getKeyboardButton().setSelected(false);
   }
 
   /**
@@ -1986,10 +1986,11 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
   }
 
   /**
-   * @param viewGL the view
+   * Sets the view.
+   * @param viewGl the view
    */
-  public void setViewL(IView viewGL) {
-    this.view = viewGL;
+  public void setViewL(IView viewGl) {
+    this.view = viewGl;
   }
 
   @Override
@@ -2041,6 +2042,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
   }
 
   /**
+   * Returns the showVerticesM.
    * @return the showVerticesM
    */
   public static CmdCheckBoxMenu getShowVerticesM() {
@@ -2048,6 +2050,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
   }
 
   /**
+   * Sets ShowVerticesM.
    * @param showVerticesM the showVerticesM to set
    */
   public static void setShowVerticesM(CmdCheckBoxMenu showVerticesM) {
@@ -2055,6 +2058,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
   }
 
   /**
+   * Returns the showEdgesM.
    * @return the showEdgesM
    */
   public static CmdCheckBoxMenu getShowEdgesM() {
@@ -2062,6 +2066,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
   }
 
   /**
+   * Sets ShowEdgesM.
    * @param showEdgesM the showEdgesM to set
    */
   public static void setShowEdgesM(CmdCheckBoxMenu showEdgesM) {
@@ -2069,6 +2074,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
   }
 
   /**
+   * Returns the showFacesM.
    * @return the showFacesM
    */
   public static CmdCheckBoxMenu getShowFacesM() {
@@ -2076,6 +2082,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
   }
 
   /**
+   * Sets the showFacesM.
    * @param showFacesM the showFacesM to set
    */
   public static void setShowFacesM(CmdCheckBoxMenu showFacesM) {
@@ -2088,15 +2095,10 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.commons.view.InternalInterface#getModel()
-   * @return HEDS
-   */
+  @Override
   public HalfEdgeDataStructure getModel() {
     // TODO Auto-generated method stub
     return null;
   }
 
-} // end of this class
+}

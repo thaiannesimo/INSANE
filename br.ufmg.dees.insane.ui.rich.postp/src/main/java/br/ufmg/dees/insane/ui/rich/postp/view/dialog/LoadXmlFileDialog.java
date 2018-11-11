@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXml;
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.LoadingSplashScreen;
@@ -221,7 +221,7 @@ public final class LoadXmlFileDialog extends JDialog {
     stepField.setPreferredSize(new Dimension(10, 10));
     stepField.setMinimumSize(new Dimension(10, 10));
     stepField.setSize(new Dimension(10, 10));
-    stepField.setValue(PersistenceAsXML.getPrintSteps());
+    stepField.setValue(PersistenceAsXml.getPrintSteps());
     // if (allStepsCheckBox.isSelected()) {
     // stepField.setEnabled(false);
     // } else {
@@ -491,6 +491,7 @@ public final class LoadXmlFileDialog extends JDialog {
     private LoadingDialog loadDialog;
 
     /**
+     * Returns the loadDialog.
      * @return the loadDialog
      */
     public LoadingDialog getLoadDialog() {
@@ -498,6 +499,7 @@ public final class LoadXmlFileDialog extends JDialog {
     }
 
     /**
+     * Sets the loadDialog.
      * @param loadDialog the loadDialog to set
      */
     public void setLoadDialog(LoadingDialog loadDialog) {
@@ -524,8 +526,7 @@ public final class LoadXmlFileDialog extends JDialog {
       int contFiles = 0;
 
       File file = new File("");
-      GeneralInternalInterfacePostp intFrame;
-
+      
       if (!name.contains(".xml")) {
         name += ".xml";
       }
@@ -575,7 +576,7 @@ public final class LoadXmlFileDialog extends JDialog {
           stepPostp.setModel(model);
           postpModel.getModelList().add(stepPostp);
 
-          loadCont = loadCont + PersistenceAsXML.getPrintSteps();
+          loadCont = loadCont + PersistenceAsXml.getPrintSteps();
 
           loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
           loadDialog.getTextArea().append("  " + aux + "\n");
@@ -617,7 +618,7 @@ public final class LoadXmlFileDialog extends JDialog {
 
       LoadingSplashScreen.getInstance().finish();
 
-      intFrame = new GeneralInternalInterfacePostp();
+      GeneralInternalInterfacePostp intFrame = new GeneralInternalInterfacePostp();
       intFrame.setCombinable(getCombinable());
       intFrame.validate();
       intFrame.setPostpModel(postpModel);
@@ -661,6 +662,7 @@ public final class LoadXmlFileDialog extends JDialog {
     private LoadingDialog loadDialog;
 
     /**
+     * Returns the loadDialog.
      * @return the loadDialog
      */
     public LoadingDialog getLoadDialog() {
@@ -668,6 +670,7 @@ public final class LoadXmlFileDialog extends JDialog {
     }
 
     /**
+     * Sets the loadDialog.
      * @param loadDialog the loadDialog to set
      */
     public void setLoadDialog(LoadingDialog loadDialog) {
@@ -691,7 +694,6 @@ public final class LoadXmlFileDialog extends JDialog {
       int contFiles = 0;
 
       File file = new File("");
-      GeneralInternalInterfacePostp intFrame;
 
       if (!name.contains(".xml")) {
         name += ".xml";
@@ -742,7 +744,7 @@ public final class LoadXmlFileDialog extends JDialog {
           stepPostp.setModel(model);
           postpModel.getModelList().add(stepPostp);
 
-          loadCont = loadCont + PersistenceAsXML.getPrintSteps();
+          loadCont = loadCont + PersistenceAsXml.getPrintSteps();
 
           loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
           loadDialog.getTextArea().append("  " + aux + "\n");
@@ -784,7 +786,7 @@ public final class LoadXmlFileDialog extends JDialog {
 
       LoadingSplashScreen.getInstance().finish();
 
-      intFrame = new GeneralInternalInterfacePostp();
+      GeneralInternalInterfacePostp intFrame = new GeneralInternalInterfacePostp();
       intFrame.validate();
       intFrame.setPostpModel(postpModel);
       intFrame.setModel(postpModel.getModelList().get(0).getModel());
@@ -822,6 +824,7 @@ public final class LoadXmlFileDialog extends JDialog {
   }
 
   /**
+   * Returns combinable.
    * @return combinable
    */
   public Combinable getCombinable() {
@@ -829,6 +832,7 @@ public final class LoadXmlFileDialog extends JDialog {
   }
 
   /**
+   * Sets combinable.
    * @param combinable combinable.
    */
   public void setCombinable(Combinable combinable) {
@@ -843,6 +847,7 @@ public final class LoadXmlFileDialog extends JDialog {
     private LoadingDialog loadDialog;
 
     /**
+     * Returns the loadDialog.
      * @return the loadDialog
      */
     public LoadingDialog getLoadDialog() {
@@ -850,6 +855,7 @@ public final class LoadXmlFileDialog extends JDialog {
     }
 
     /**
+     * Sets the loadDialog.
      * @param loadDialog the loadDialog to set
      */
     public void setLoadDialog(LoadingDialog loadDialog) {
@@ -873,7 +879,6 @@ public final class LoadXmlFileDialog extends JDialog {
       int contFiles = 0;
 
       File file = new File("");
-      GeneralInternalInterfacePostp intFrame;
 
       if (!name.contains(".xml")) {
         name += ".xml";
@@ -924,7 +929,7 @@ public final class LoadXmlFileDialog extends JDialog {
           stepPostp.setModel(model);
           postpModel.getModelList().add(stepPostp);
 
-          loadCont = loadCont + PersistenceAsXML.getPrintSteps();
+          loadCont = loadCont + PersistenceAsXml.getPrintSteps();
 
           loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
           loadDialog.getTextArea().append("  " + aux + "\n");
@@ -966,7 +971,7 @@ public final class LoadXmlFileDialog extends JDialog {
 
       LoadingSplashScreen.getInstance().finish();
 
-      intFrame = new GeneralInternalInterfacePostp();
+      GeneralInternalInterfacePostp intFrame = new GeneralInternalInterfacePostp();
       intFrame.validate();
       intFrame.setPostpModel(postpModel);
       intFrame.setModel(postpModel.getModelList().get(0).getModel());

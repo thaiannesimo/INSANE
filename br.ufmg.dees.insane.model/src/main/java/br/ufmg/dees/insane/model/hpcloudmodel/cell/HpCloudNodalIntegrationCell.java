@@ -467,7 +467,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
   @Override
   public void setDOFLabels() {
     ArrayList<MfreeNode> sd = getSupportDomain();
-    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(sd.size());
+    ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDofLabels(sd.size());
     Iterator<MfreeNode> nodes = sd.iterator();
     int i = 0;
     StringPointValues oldDOFs = new StringPointValues();
@@ -521,7 +521,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
       int nDOF = dofLabels.getSize();
       IntPointValues indexes = new IntPointValues();
       for (int j = 0; j < nDOF; j++) {
-        int index = this.getGlobalAnalysisModel().getDOFindex(dofLabels.getStringPointValue(j), nDOF);
+        int index = this.getGlobalAnalysisModel().getDofIndex(dofLabels.getStringPointValue(j), nDOF);
         indexes.addPointValue(index);
       }
       node.setGlobalDOFIndexes(indexes);
@@ -879,11 +879,11 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
       PointValues pv = node.getNodeValues(Node.DOF_LABELS);
       // int nDOF = dofLabels.getSize();
       int nDOF = pv.getSize();
-      int ka = getGlobalAnalysisModel().getNumberOfDOF(1);
+      int ka = getGlobalAnalysisModel().getNumberOfDof(1);
 
       // int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
+        if (nDOF == getGlobalAnalysisModel().getNumberOfDof(1)) {
           // elmNodeStateVariables[k + j] =
           // node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.STATE_VARIABLE)
@@ -911,7 +911,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
    * @return MLS Parameters array.
    */
   public double[] getStateVariables(ArrayList<MfreeNode> sd) {
-    double[] elmNodeStateVariables = new double[this.getAnalysisModel().getNumberOfDOF(sd.size())];
+    double[] elmNodeStateVariables = new double[this.getAnalysisModel().getNumberOfDof(sd.size())];
     ListIterator<MfreeNode> nodes = sd.listIterator();
     int j = 0;
     while (nodes.hasNext()) {
@@ -920,7 +920,7 @@ public class HpCloudNodalIntegrationCell extends NodalIntegrationCell {
       StringPointValues dofLabels = node.getDofLables();
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
-        if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
+        if (nDOF == getGlobalAnalysisModel().getNumberOfDof(1)) {
           // elmNodeStateVariables[k + j] =
           // node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
           elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.STATE_VARIABLE)

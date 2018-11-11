@@ -99,21 +99,19 @@ public class QuadraticCurve extends Curve implements Serializable, Cloneable {
    * Discretizes this curve.
    */
   public void discrete() {
-    double nx, ny, t, n;
-    double p1x, p1y, p2x, p2y, ctrlx, ctrly;
-    p1x = pIni.getX();
-    p1y = pIni.getY();
-    p2x = pEnd.getX();
-    p2y = pEnd.getY();
-    ctrlx = ctrl.getX();
-    ctrly = ctrl.getY();
+    double p1x = pIni.getX();
+    double p1y = pIni.getY();
+    double p2x = pEnd.getX();
+    double p2y = pEnd.getY();
+    double ctrlx = ctrl.getX();
+    double ctrly = ctrl.getY();
     IPoint3d[] mapping = new IPoint3d[this.getNParts() + 1];
     for (int count = 0; count <= this.getNParts(); count++) {
-      t = (double) count / this.getNParts();
-      n = 2;
-      nx = -p1x * Math.pow(t, 2) + p1x + Math.pow(t, 2) * p2x - n * Math.pow(t, 2) * (ctrlx - p1x)
+      double t = (double) count / this.getNParts();
+      double n = 2;
+      double nx = -p1x * Math.pow(t, 2) + p1x + Math.pow(t, 2) * p2x - n * Math.pow(t, 2) * (ctrlx - p1x)
           + n * t * (ctrlx - p1x);
-      ny = -p1y * Math.pow(t, 2) + p1y + Math.pow(t, 2) * p2y - n * Math.pow(t, 2) * (ctrly - p1y)
+      double ny = -p1y * Math.pow(t, 2) + p1y + Math.pow(t, 2) * p2y - n * Math.pow(t, 2) * (ctrly - p1y)
           + n * t * (ctrly - p1y);
       mapping[count] = new IPoint3d(nx, ny, pIni.getZ());
     }
@@ -128,18 +126,16 @@ public class QuadraticCurve extends Curve implements Serializable, Cloneable {
    * @return an array of IPoint3d with the discrete points of this curve
    */
   public IPoint3d getPoint(double t) {
-    double nx, ny, n;
-    double p1x, p1y, p2x, p2y, ctrlx, ctrly;
-    n = 2.0;
-    p1x = pIni.getX();
-    p1y = pIni.getY();
-    p2x = pEnd.getX();
-    p2y = pEnd.getY();
-    ctrlx = ctrl.getX();
-    ctrly = ctrl.getY();
-    nx = -p1x * Math.pow(t, 2) + p1x + Math.pow(t, 2) * p2x - n * Math.pow(t, 2) * (ctrlx - p1x)
+    double n = 2.0;
+    double p1x = pIni.getX();
+    double p1y = pIni.getY();
+    double p2x = pEnd.getX();
+    double p2y = pEnd.getY();
+    double ctrlx = ctrl.getX();
+    double ctrly = ctrl.getY();
+    double nx = -p1x * Math.pow(t, 2) + p1x + Math.pow(t, 2) * p2x - n * Math.pow(t, 2) * (ctrlx - p1x)
         + n * t * (ctrlx - p1x);
-    ny = -p1y * Math.pow(t, 2) + p1y + Math.pow(t, 2) * p2y - n * Math.pow(t, 2) * (ctrly - p1y)
+    double ny = -p1y * Math.pow(t, 2) + p1y + Math.pow(t, 2) * p2y - n * Math.pow(t, 2) * (ctrly - p1y)
         + n * t * (ctrly - p1y);
     IPoint3d[] mapping = new IPoint3d[1];
     mapping[0] = new IPoint3d(nx, ny, pIni.getZ());
@@ -148,24 +144,24 @@ public class QuadraticCurve extends Curve implements Serializable, Cloneable {
   }
 
   /**
-   * @param ctrl
-   *          the ctrl to set
+   * Sets the ctrl.
+   * @param ctrl the ctrl to set
    */
   public void setControlPoint(IPoint3d ctrl) {
     this.ctrl = ctrl;
   }
 
   /**
-   * @param ini
-   *          the pIni to set
+   * Sets the pIni.
+   * @param ini the pIni to set
    */
   public void setPIni(IPoint3d ini) {
     pIni = ini;
   }
 
   /**
-   * @param end
-   *          the pEnd to set
+   * Sets the pEnd.
+   * @param end the pEnd to set
    */
   public void setPEnd(IPoint3d end) {
     pEnd = end;

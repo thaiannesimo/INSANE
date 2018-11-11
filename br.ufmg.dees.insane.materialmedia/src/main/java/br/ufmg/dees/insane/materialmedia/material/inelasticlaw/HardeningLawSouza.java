@@ -30,13 +30,10 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing the hardening function of the AISI 1010 low carbon
- * steel, derivative of the hardening curve with respect to e. This curve is
- * shown in the paper "An one-dimensional implementation of a coupled
- * elasto-plastic model for ductile damage" (Esmaeili and Öchsner, 2011) and in
- * the book "Computational Methods for Plasticity: Theory and Applications"(de
- * Souza Neto et al., 2008)
- * 
+ * A class representing the hardening function of the AISI 1010 low carbon steel, derivative of the hardening curve with
+ * respect to e. This curve is shown in the paper "An one-dimensional implementation of a coupled elasto-plastic model
+ * for ductile damage" (Esmaeili and Öchsner, 2011) and in the book "Computational Methods for Plasticity: Theory and
+ * Applications"(de Souza Neto et al., 2008)
  * @author Samuel Silva Penna, Anelize Borges Monteiro, Roque Pitangueira
  * @since 05/03/2013
  */
@@ -52,17 +49,16 @@ public class HardeningLawSouza extends InelasticLaw implements Serializable {
   private double fy;
 
   /**
-   * Constructs a HSESouza. Hardening curve: fy(e) = 620 + 3300*[1-exp(-0.4 *
-   * e)]; Hardening function: H(e) = 0.4 * 3300 * exp(-0.4 * e)
+   * Constructs a HSESouza.<br>
+   * Hardening curve: fy(e) = 620 + 3300*[1-exp(-0.4 * e)]; Hardening function: H(e) = 0.4 * 3300 * exp(-0.4 * e)
    */
   public HardeningLawSouza() {
     this.setLabel("HSESouza");
   }
 
   /**
-   * Constructs a HSESouza. Hardening curve: fy(e) = 620 + 3300*[1-exp(-0.4 *
-   * e)]; Hardening function: H(e) = 0.4 * 3300 * exp(-0.4 * e)
-   * 
+   * Constructs a HSESouza.<br>
+   * Hardening curve: fy(e) = 620 + 3300*[1-exp(-0.4 * e)]; Hardening function: H(e) = 0.4 * 3300 * exp(-0.4 * e)
    * @param parameters The parameters of the Inelastic Law
    */
   public HardeningLawSouza(HashMap<String, Double> parameters) {
@@ -78,7 +74,6 @@ public class HardeningLawSouza extends InelasticLaw implements Serializable {
 
   /**
    * Return the list of parameters default.
-   * 
    * @return the list of parameters default.
    */
   public static final HashMap<String, Double> getParametersDefault() {
@@ -100,13 +95,15 @@ public class HardeningLawSouza extends InelasticLaw implements Serializable {
   }
 
   /**
-   * @return the hardening/softening modulus.
+   * Returns the hardening/softening modulus.
+   * @return the hardening/softening modulus
    */
   public double getHardeningModulus() {
     return hardeningModulus;
   }
 
   /**
+   * Sets the hardening/softening modulus.
    * @param hardeningModulus hardening/softening to set.
    */
   public void setHardeningModulus(double hardeningModulus) {
@@ -114,6 +111,7 @@ public class HardeningLawSouza extends InelasticLaw implements Serializable {
   }
 
   /**
+   * Returns the parameter a.
    * @return the parameter a
    */
   public double getA() {
@@ -121,6 +119,7 @@ public class HardeningLawSouza extends InelasticLaw implements Serializable {
   }
 
   /**
+   * Sets the parameter a.
    * @param a to set the parameter a
    */
   public void setA(double a) {
@@ -128,6 +127,7 @@ public class HardeningLawSouza extends InelasticLaw implements Serializable {
   }
 
   /**
+   * Returns the parameter b.
    * @return the parameter b
    */
   public double getB() {
@@ -135,6 +135,7 @@ public class HardeningLawSouza extends InelasticLaw implements Serializable {
   }
 
   /**
+   * Sets the parameter b.
    * @param b to set the parameter b
    */
   public void setB(double b) {
@@ -142,6 +143,7 @@ public class HardeningLawSouza extends InelasticLaw implements Serializable {
   }
 
   /**
+   * Returns the initial yield stress.
    * @return the initial yield stress
    */
   public double getFy() {
@@ -149,6 +151,7 @@ public class HardeningLawSouza extends InelasticLaw implements Serializable {
   }
 
   /**
+   * Sets the initial yield stress.
    * @param fy to set the initial yield stress
    */
   public void setFy(double fy) {
@@ -161,13 +164,15 @@ public class HardeningLawSouza extends InelasticLaw implements Serializable {
   }
 
   /**
-   * @return the hardening/softening modulus.
+   * Returns the hardening/softening modulus.
+   * @return the hardening/softening modulus
    */
   public double getInelaticModulus() {
     return hardeningModulus;
   }
 
   /**
+   * Sets the hardening/softening modulus.
    * @param inelaticModulus the hardening/softening to set.
    */
   public void setInelaticModulus(double inelaticModulus) {

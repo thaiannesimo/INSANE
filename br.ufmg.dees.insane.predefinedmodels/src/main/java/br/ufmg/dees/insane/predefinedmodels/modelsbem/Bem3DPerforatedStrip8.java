@@ -48,17 +48,15 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * Bem3DPerforatedStrip8 class.
+ **/
 public class Bem3DPerforatedStrip8 extends BemModelInstance {
 
   private static double w = 1000.0;
 
-  // ----------------------------------------------
-
   private static double dE = 70000.0;
   private static double dNu = 0.2;
-
-  // ----------------------------------------------
 
   private static Double thickness = 0.5 * w;
   private static Double radius = 2.5 * w;
@@ -67,23 +65,17 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
 
   private static Double q = 10.0;
 
-  // ----------------------------------------------
-
   private static int numberElementsHalfSemiCircle = 3;
   private static int numberElementsBases = 3;
   private static int numberElementsHalfHeights = 3;
   private static int numberElementsThickness = 1;
 
-  // ----------------------------------------------
-
   @Override
   public void setModelIdentification(BemModel model) {
 
-    model.setLabel(model.getLabel() + "_" + "b" + halfbase.intValue() + "h" + halfheight.intValue() + "t"
-        + thickness.intValue() + "r" + radius.intValue());
+    model.setLabel(model.getLabel() + "_" + "b" + halfbase.intValue() + "h" + halfheight.intValue() + "t" + thickness.intValue() + "r" + radius.intValue());
 
-    setFactorLessCode(
-        "" + numberElementsHalfSemiCircle + numberElementsBases + numberElementsHalfHeights + numberElementsThickness);
+    setFactorLessCode("" + numberElementsHalfSemiCircle + numberElementsBases + numberElementsHalfHeights + numberElementsThickness);
 
   }
 
@@ -112,8 +104,7 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     IPoint3d fc = new IPoint3d(0.0, 0.0, 0.5 * +thickness);
     IPoint3d bc = new IPoint3d(0.0, 0.0, 0.5 * -thickness);
@@ -121,35 +112,23 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
     // ------------------------------------
 
     ArrayList<GeometryCorner> cornersGeometry = new ArrayList<GeometryCorner>();
-    ArrayList<GeometryEdge> edgesGeometry = new ArrayList<GeometryEdge>();
-    ArrayList<GeometrySurface> surfaceGeometry = new ArrayList<GeometrySurface>();
 
     GeometryCorner fp1 = new GeometryCorner("fp1", Mesh.BPV_FTF, new IPoint3d(radius, 0.0, 0.5 * +thickness));
     GeometryCorner bp1 = new GeometryCorner("bp1", Mesh.BPV_FTT, new IPoint3d(radius, 0.0, 0.5 * -thickness));
-    GeometryCorner fp2 = new GeometryCorner("fp2", Mesh.BPV_FTF,
-        new IPoint3d(radius + halfbase, 0.0, 0.5 * +thickness));
-    GeometryCorner bp2 = new GeometryCorner("bp2", Mesh.BPV_FTT,
-        new IPoint3d(radius + halfbase, 0.0, 0.5 * -thickness));
-    GeometryCorner fp3 = new GeometryCorner("fp3", Mesh.BPV_FFF,
-        new IPoint3d(radius + halfbase, radius + halfbase, 0.5 * +thickness));
-    GeometryCorner bp3 = new GeometryCorner("bp3", Mesh.BPV_FFT,
-        new IPoint3d(radius + halfbase, radius + halfbase, 0.5 * -thickness));
-    GeometryCorner fp4 = new GeometryCorner("fp4", Mesh.BPV_FFF,
-        new IPoint3d(radius + halfbase, halfheight, 0.5 * +thickness));
-    GeometryCorner bp4 = new GeometryCorner("bp4", Mesh.BPV_FFT,
-        new IPoint3d(radius + halfbase, halfheight, 0.5 * -thickness));
+    GeometryCorner fp2 = new GeometryCorner("fp2", Mesh.BPV_FTF, new IPoint3d(radius + halfbase, 0.0, 0.5 * +thickness));
+    GeometryCorner bp2 = new GeometryCorner("bp2", Mesh.BPV_FTT, new IPoint3d(radius + halfbase, 0.0, 0.5 * -thickness));
+    GeometryCorner fp3 = new GeometryCorner("fp3", Mesh.BPV_FFF, new IPoint3d(radius + halfbase, radius + halfbase, 0.5 * +thickness));
+    GeometryCorner bp3 = new GeometryCorner("bp3", Mesh.BPV_FFT, new IPoint3d(radius + halfbase, radius + halfbase, 0.5 * -thickness));
+    GeometryCorner fp4 = new GeometryCorner("fp4", Mesh.BPV_FFF, new IPoint3d(radius + halfbase, halfheight, 0.5 * +thickness));
+    GeometryCorner bp4 = new GeometryCorner("bp4", Mesh.BPV_FFT, new IPoint3d(radius + halfbase, halfheight, 0.5 * -thickness));
     GeometryCorner fp5 = new GeometryCorner("fp5", Mesh.BPV_TFF, new IPoint3d(0.0, halfheight, 0.5 * +thickness));
     GeometryCorner bp5 = new GeometryCorner("bp5", Mesh.BPV_TFT, new IPoint3d(0.0, halfheight, 0.5 * -thickness));
-    GeometryCorner fp6 = new GeometryCorner("fp6", Mesh.BPV_TFF,
-        new IPoint3d(0.0, radius + halfbase, 0.5 * +thickness));
-    GeometryCorner bp6 = new GeometryCorner("bp6", Mesh.BPV_TFT,
-        new IPoint3d(0.0, radius + halfbase, 0.5 * -thickness));
+    GeometryCorner fp6 = new GeometryCorner("fp6", Mesh.BPV_TFF, new IPoint3d(0.0, radius + halfbase, 0.5 * +thickness));
+    GeometryCorner bp6 = new GeometryCorner("bp6", Mesh.BPV_TFT, new IPoint3d(0.0, radius + halfbase, 0.5 * -thickness));
     GeometryCorner fp7 = new GeometryCorner("fp7", Mesh.BPV_TFF, new IPoint3d(0.0, radius, 0.5 * +thickness));
     GeometryCorner bp7 = new GeometryCorner("bp7", Mesh.BPV_TFT, new IPoint3d(0.0, radius, 0.5 * -thickness));
-    GeometryCorner fp8 = new GeometryCorner("fp8", Mesh.BPV_FFF,
-        new IPoint3d(radius * Math.cos(Math.PI / 4.0), radius * Math.sin(Math.PI / 4.0), 0.5 * +thickness));
-    GeometryCorner bp8 = new GeometryCorner("bp8", Mesh.BPV_FFT,
-        new IPoint3d(radius * Math.cos(Math.PI / 4.0), radius * Math.sin(Math.PI / 4.0), 0.5 * -thickness));
+    GeometryCorner fp8 = new GeometryCorner("fp8", Mesh.BPV_FFF, new IPoint3d(radius * Math.cos(Math.PI / 4.0), radius * Math.sin(Math.PI / 4.0), 0.5 * +thickness));
+    GeometryCorner bp8 = new GeometryCorner("bp8", Mesh.BPV_FFT, new IPoint3d(radius * Math.cos(Math.PI / 4.0), radius * Math.sin(Math.PI / 4.0), 0.5 * -thickness));
 
     cornersGeometry.add(fp1);
     cornersGeometry.add(bp1);
@@ -169,41 +148,27 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
     cornersGeometry.add(bp8);
 
     GeometryEdge fedge12 = new GeometryLine("fedge12", Mesh.BPV_FTF, fp1, fp2, numberElementsBases, Shapes.QUADRATIC);
-    GeometryEdge fedge23 = new GeometryLine("fedge23", Mesh.BPV_FFF, fp2, fp3, numberElementsHalfSemiCircle,
-        Shapes.QUADRATIC);
-    GeometryEdge fedge34 = new GeometryLine("fedge34", Mesh.BPV_FFF, fp3, fp4, numberElementsHalfHeights,
-        Shapes.QUADRATIC);
-    GeometryEdge fedge45 = new GeometryLine("fedge45", Mesh.BPV_FFF, fp4, fp5, numberElementsHalfSemiCircle,
-        Shapes.QUADRATIC);
-    GeometryEdge fedge56 = new GeometryLine("fedge56", Mesh.BPV_TFF, fp5, fp6, numberElementsHalfHeights,
-        Shapes.QUADRATIC);
+    GeometryEdge fedge23 = new GeometryLine("fedge23", Mesh.BPV_FFF, fp2, fp3, numberElementsHalfSemiCircle, Shapes.QUADRATIC);
+    GeometryEdge fedge34 = new GeometryLine("fedge34", Mesh.BPV_FFF, fp3, fp4, numberElementsHalfHeights, Shapes.QUADRATIC);
+    GeometryEdge fedge45 = new GeometryLine("fedge45", Mesh.BPV_FFF, fp4, fp5, numberElementsHalfSemiCircle, Shapes.QUADRATIC);
+    GeometryEdge fedge56 = new GeometryLine("fedge56", Mesh.BPV_TFF, fp5, fp6, numberElementsHalfHeights, Shapes.QUADRATIC);
     GeometryEdge fedge67 = new GeometryLine("fedge67", Mesh.BPV_TFF, fp6, fp7, numberElementsBases, Shapes.QUADRATIC);
-    GeometryEdge fedge78 = new GeometryCircle("fedge78", Mesh.BPV_FFF, fp7, fp8, radius, fc, Math.PI / 2.0,
-        Math.PI / 4.0, numberElementsHalfSemiCircle, Shapes.QUADRATIC);
-    GeometryEdge fedge81 = new GeometryCircle("fedge81", Mesh.BPV_FFF, fp8, fp1, radius, fc, Math.PI / 4.0, 0.0,
-        numberElementsHalfSemiCircle, Shapes.QUADRATIC);
+    GeometryEdge fedge78 = new GeometryCircle("fedge78", Mesh.BPV_FFF, fp7, fp8, radius, fc, Math.PI / 2.0, Math.PI / 4.0, numberElementsHalfSemiCircle, Shapes.QUADRATIC);
+    GeometryEdge fedge81 = new GeometryCircle("fedge81", Mesh.BPV_FFF, fp8, fp1, radius, fc, Math.PI / 4.0, 0.0, numberElementsHalfSemiCircle, Shapes.QUADRATIC);
 
-    GeometryEdge fedge63 = new GeometryLine("fedge63", Mesh.BPV_FFF, fp6, fp3, numberElementsHalfSemiCircle,
-        Shapes.QUADRATIC);
+    GeometryEdge fedge63 = new GeometryLine("fedge63", Mesh.BPV_FFF, fp6, fp3, numberElementsHalfSemiCircle, Shapes.QUADRATIC);
     GeometryEdge fedge83 = new GeometryLine("fedge83", Mesh.BPV_FFF, fp8, fp3, numberElementsBases, Shapes.QUADRATIC);
 
     GeometryEdge bedge12 = new GeometryLine("bedge12", Mesh.BPV_FTT, bp1, bp2, numberElementsBases, Shapes.QUADRATIC);
-    GeometryEdge bedge23 = new GeometryLine("bedge23", Mesh.BPV_FFT, bp2, bp3, numberElementsHalfSemiCircle,
-        Shapes.QUADRATIC);
-    GeometryEdge bedge34 = new GeometryLine("bedge34", Mesh.BPV_FFT, bp3, bp4, numberElementsHalfHeights,
-        Shapes.QUADRATIC);
-    GeometryEdge bedge45 = new GeometryLine("bedge45", Mesh.BPV_FFT, bp4, bp5, numberElementsHalfSemiCircle,
-        Shapes.QUADRATIC);
-    GeometryEdge bedge56 = new GeometryLine("bedge56", Mesh.BPV_TFT, bp5, bp6, numberElementsHalfHeights,
-        Shapes.QUADRATIC);
+    GeometryEdge bedge23 = new GeometryLine("bedge23", Mesh.BPV_FFT, bp2, bp3, numberElementsHalfSemiCircle, Shapes.QUADRATIC);
+    GeometryEdge bedge34 = new GeometryLine("bedge34", Mesh.BPV_FFT, bp3, bp4, numberElementsHalfHeights, Shapes.QUADRATIC);
+    GeometryEdge bedge45 = new GeometryLine("bedge45", Mesh.BPV_FFT, bp4, bp5, numberElementsHalfSemiCircle, Shapes.QUADRATIC);
+    GeometryEdge bedge56 = new GeometryLine("bedge56", Mesh.BPV_TFT, bp5, bp6, numberElementsHalfHeights, Shapes.QUADRATIC);
     GeometryEdge bedge67 = new GeometryLine("bedge67", Mesh.BPV_TFT, bp6, bp7, numberElementsBases, Shapes.QUADRATIC);
-    GeometryEdge bedge78 = new GeometryCircle("bedge78", Mesh.BPV_FFT, bp7, bp8, radius, bc, Math.PI / 2.0,
-        Math.PI / 4.0, numberElementsHalfSemiCircle, Shapes.QUADRATIC);
-    GeometryEdge bedge81 = new GeometryCircle("bedge81", Mesh.BPV_FFT, bp8, bp1, radius, bc, Math.PI / 4.0, 0.0,
-        numberElementsHalfSemiCircle, Shapes.QUADRATIC);
+    GeometryEdge bedge78 = new GeometryCircle("bedge78", Mesh.BPV_FFT, bp7, bp8, radius, bc, Math.PI / 2.0, Math.PI / 4.0, numberElementsHalfSemiCircle, Shapes.QUADRATIC);
+    GeometryEdge bedge81 = new GeometryCircle("bedge81", Mesh.BPV_FFT, bp8, bp1, radius, bc, Math.PI / 4.0, 0.0, numberElementsHalfSemiCircle, Shapes.QUADRATIC);
 
-    GeometryEdge bedge63 = new GeometryLine("bedge63", Mesh.BPV_FFT, bp6, bp3, numberElementsHalfSemiCircle,
-        Shapes.QUADRATIC);
+    GeometryEdge bedge63 = new GeometryLine("bedge63", Mesh.BPV_FFT, bp6, bp3, numberElementsHalfSemiCircle, Shapes.QUADRATIC);
     GeometryEdge bedge83 = new GeometryLine("bedge83", Mesh.BPV_FFT, bp8, bp3, numberElementsBases, Shapes.QUADRATIC);
 
     GeometryEdge sedge1 = new GeometryLine("sedge1", Mesh.BPV_FTF, bp1, fp1, numberElementsThickness, Shapes.QUADRATIC);
@@ -215,6 +180,7 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
     GeometryEdge sedge7 = new GeometryLine("sedge7", Mesh.BPV_TFF, bp7, fp7, numberElementsThickness, Shapes.QUADRATIC);
     GeometryEdge sedge8 = new GeometryLine("sedge8", Mesh.BPV_FFF, bp8, fp8, numberElementsThickness, Shapes.QUADRATIC);
 
+    ArrayList<GeometryEdge> edgesGeometry = new ArrayList<GeometryEdge>();
     edgesGeometry.add(fedge12);
     edgesGeometry.add(bedge12);
     edgesGeometry.add(sedge1);
@@ -244,37 +210,24 @@ public class Bem3DPerforatedStrip8 extends BemModelInstance {
     edgesGeometry.add(fedge83);
     edgesGeometry.add(bedge83);
 
-    GeometrySurface faceA = new GeometrySurface("faceA", Mesh.BPV_FTF, bedge12, sedge2, fedge12, sedge1, +1, +1, -1,
-        -1);
-    GeometrySurface faceB = new GeometrySurface("faceB", Mesh.BPV_FFF, bedge23, sedge3, fedge23, sedge2, +1, +1, -1,
-        -1);
-    GeometrySurface faceC = new GeometrySurface("faceC", Mesh.BPV_FFF, bedge34, sedge4, fedge34, sedge3, +1, +1, -1,
-        -1);
-    GeometrySurface faceD = new GeometrySurface("faceD", Mesh.BPV_FFF, bedge45, sedge5, fedge45, sedge4, +1, +1, -1,
-        -1);
-    GeometrySurface faceE = new GeometrySurface("faceE", Mesh.BPV_TFF, bedge56, sedge6, fedge56, sedge5, +1, +1, -1,
-        -1);
-    GeometrySurface faceF = new GeometrySurface("faceF", Mesh.BPV_TFF, bedge67, sedge7, fedge67, sedge6, +1, +1, -1,
-        -1);
-    GeometrySurface faceG = new GeometrySurface("faceG", Mesh.BPV_FFF, bedge78, sedge8, fedge78, sedge7, +1, +1, -1,
-        -1);
-    GeometrySurface faceH = new GeometrySurface("faceH", Mesh.BPV_FFF, bedge81, sedge1, fedge81, sedge8, +1, +1, -1,
-        -1);
+    GeometrySurface faceA = new GeometrySurface("faceA", Mesh.BPV_FTF, bedge12, sedge2, fedge12, sedge1, +1, +1, -1, -1);
+    GeometrySurface faceB = new GeometrySurface("faceB", Mesh.BPV_FFF, bedge23, sedge3, fedge23, sedge2, +1, +1, -1, -1);
+    GeometrySurface faceC = new GeometrySurface("faceC", Mesh.BPV_FFF, bedge34, sedge4, fedge34, sedge3, +1, +1, -1, -1);
+    GeometrySurface faceD = new GeometrySurface("faceD", Mesh.BPV_FFF, bedge45, sedge5, fedge45, sedge4, +1, +1, -1, -1);
+    GeometrySurface faceE = new GeometrySurface("faceE", Mesh.BPV_TFF, bedge56, sedge6, fedge56, sedge5, +1, +1, -1, -1);
+    GeometrySurface faceF = new GeometrySurface("faceF", Mesh.BPV_TFF, bedge67, sedge7, fedge67, sedge6, +1, +1, -1, -1);
+    GeometrySurface faceG = new GeometrySurface("faceG", Mesh.BPV_FFF, bedge78, sedge8, fedge78, sedge7, +1, +1, -1, -1);
+    GeometrySurface faceH = new GeometrySurface("faceH", Mesh.BPV_FFF, bedge81, sedge1, fedge81, sedge8, +1, +1, -1, -1);
 
-    GeometrySurface ffaceA = new GeometrySurface("ffaceA", Mesh.BPV_FFF, fedge81, fedge12, fedge23, fedge83, +1, +1, +1,
-        -1);
-    GeometrySurface ffaceB = new GeometrySurface("ffaceB", Mesh.BPV_FFF, fedge78, fedge83, fedge63, fedge67, +1, +1, -1,
-        +1);
-    GeometrySurface ffaceC = new GeometrySurface("ffaceC", Mesh.BPV_FFF, fedge63, fedge34, fedge45, fedge56, +1, +1, +1,
-        +1);
+    GeometrySurface ffaceA = new GeometrySurface("ffaceA", Mesh.BPV_FFF, fedge81, fedge12, fedge23, fedge83, +1, +1, +1, -1);
+    GeometrySurface ffaceB = new GeometrySurface("ffaceB", Mesh.BPV_FFF, fedge78, fedge83, fedge63, fedge67, +1, +1, -1, +1);
+    GeometrySurface ffaceC = new GeometrySurface("ffaceC", Mesh.BPV_FFF, fedge63, fedge34, fedge45, fedge56, +1, +1, +1, +1);
 
-    GeometrySurface bfaceA = new GeometrySurface("bfaceA", Mesh.BPV_FFT, bedge81, bedge83, bedge23, bedge12, -1, +1, -1,
-        -1);
-    GeometrySurface bfaceB = new GeometrySurface("bfaceB", Mesh.BPV_FFT, bedge78, bedge67, bedge63, bedge83, -1, -1, +1,
-        -1);
-    GeometrySurface bfaceC = new GeometrySurface("bfaceC", Mesh.BPV_FFT, bedge63, bedge56, bedge45, bedge34, -1, -1, -1,
-        -1);
+    GeometrySurface bfaceA = new GeometrySurface("bfaceA", Mesh.BPV_FFT, bedge81, bedge83, bedge23, bedge12, -1, +1, -1, -1);
+    GeometrySurface bfaceB = new GeometrySurface("bfaceB", Mesh.BPV_FFT, bedge78, bedge67, bedge63, bedge83, -1, -1, +1, -1);
+    GeometrySurface bfaceC = new GeometrySurface("bfaceC", Mesh.BPV_FFT, bedge63, bedge56, bedge45, bedge34, -1, -1, -1, -1);
 
+    ArrayList<GeometrySurface> surfaceGeometry = new ArrayList<GeometrySurface>();
     surfaceGeometry.add(faceA);
     surfaceGeometry.add(faceB);
     surfaceGeometry.add(faceC);

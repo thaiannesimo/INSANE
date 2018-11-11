@@ -83,6 +83,7 @@ public class OpenSolutionCommand implements Command {
   }
 
   /**
+   * Returns the owner.
    * @return the owner
    */
   public InsaneInterface getOwner() {
@@ -90,6 +91,7 @@ public class OpenSolutionCommand implements Command {
   }
 
   /**
+   * Sets the owner.
    * @param owner the owner to set
    */
   public void setOwner(InsaneInterface owner) {

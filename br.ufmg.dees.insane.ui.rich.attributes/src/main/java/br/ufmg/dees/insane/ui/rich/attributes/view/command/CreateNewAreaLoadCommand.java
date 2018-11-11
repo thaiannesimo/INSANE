@@ -43,6 +43,7 @@ public class CreateNewAreaLoadCommand implements Command {
   private LoadingElementsAreaDialog auxDlg;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    * @param auxDlg The dialog LoadingElementsAreaDialog
    */

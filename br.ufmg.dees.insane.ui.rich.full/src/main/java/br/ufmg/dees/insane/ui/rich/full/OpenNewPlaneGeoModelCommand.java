@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJog
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglViewState;
-//import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;			
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -47,25 +46,24 @@ import java.io.ObjectOutputStream;
 import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
-import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
 
 /**
+ * OpenNewPlaneGeoModelCommand class.
  * @author Jale
- * 
  */
 public class OpenNewPlaneGeoModelCommand implements Command {
 
   private InsaneInterface frame;
   private JFileChooser fileChooser;
   private ResourceBundle bundle;
-  private JFrame jFrame;
 
   private NewStartMenuDialog dialog;
   private boolean hasDialog;
 
   /**
+   * Constructor.
    * @param parent The InternalInterface
    */
   public OpenNewPlaneGeoModelCommand(InsaneInterface parent) {
@@ -74,6 +72,7 @@ public class OpenNewPlaneGeoModelCommand implements Command {
   }
 
   /**
+   * Constructor.
    * @param parent The InternalInterface
    * @param dialog The NewStartMenuDialog
    */
@@ -142,6 +141,7 @@ public class OpenNewPlaneGeoModelCommand implements Command {
         objAux = stream.readObject();
         stream.close();
       } catch (Exception exc) {
+        //does nothing
       }
 
       if (objAux instanceof GeoJoglFile) {
@@ -252,6 +252,7 @@ public class OpenNewPlaneGeoModelCommand implements Command {
   }
 
   /**
+   * Sets frame.
    * @param frame the frame to set
    */
   public void setFrame(InsaneInterface frame) {

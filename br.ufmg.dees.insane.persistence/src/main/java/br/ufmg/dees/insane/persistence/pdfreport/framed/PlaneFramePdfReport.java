@@ -27,18 +27,14 @@
 package br.ufmg.dees.insane.persistence.pdfreport.framed;
 
 /**
- * A class to create a pdf report file from a INSANE xml file for a plane frame
- * model.
- * 
+ * A class to create a pdf report file from a INSANE xml file for a plane frame model.
  * @author Pitangueira, Roque Luiz.
  * @since 21.05.2011
  */
 public class PlaneFramePdfReport extends FramedModelPdfReport {
 
   /**
-   * Constructs an instance of PDFReport for a plane frame model and initializes
-   * the xml root and name space.
-   * 
+   * Constructs an instance of PDFReport for a plane frame model and initializes the xml root and name space.
    * @param xmlFile The xml file name
    * @param pdfFile The report pdf file
    */
@@ -47,9 +43,7 @@ public class PlaneFramePdfReport extends FramedModelPdfReport {
   }
 
   /**
-   * Constructs an instance of PDFReport for plane frame model and initializes
-   * the xml root and name space.
-   * 
+   * Constructs an instance of PDFReport for plane frame model and initializes the xml root and name space.
    * @param xmlFile The xml file name
    */
   public PlaneFramePdfReport(String xmlFile) {

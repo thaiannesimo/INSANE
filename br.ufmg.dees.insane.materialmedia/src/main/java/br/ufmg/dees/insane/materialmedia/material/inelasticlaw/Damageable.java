@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialmedia.material.inelasticlaw;
 
 /**
  * A interface representing Damage Material.
- * 
  * @author Samuel Silva Penna
  * @since May 2009, last modified 05/09/2012
  */
@@ -42,7 +41,6 @@ public interface Damageable {
 
   /**
    * Return an specified secant material properties.
-   * 
    * @param eps Equivalent Strain.
    * @return The secant material properties.
    */
@@ -50,9 +48,9 @@ public interface Damageable {
 
   /**
    * Return an specified tangent material properties.
-   * 
    * @param eps Equivalent Strain.
    * @return The tangent material properties.
    */
   public double getInelasticModulus(double eps);
+
 }

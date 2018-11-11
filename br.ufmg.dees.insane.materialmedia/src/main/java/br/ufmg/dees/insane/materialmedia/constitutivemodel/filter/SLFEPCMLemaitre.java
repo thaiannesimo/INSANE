@@ -109,7 +109,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
     // Evaluate the elastic trial state
     Tensor elasticStrain = totalStrain.sub3(plasticStrain);
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
-    Tensor sigmaE = (elasticTensor.scale2(1.0 - previousD)).ijklDOTkl(elasticStrain); // Equation
+    Tensor sigmaE = (elasticTensor.scale2(1.0 - previousD)).ijkldotkl(elasticStrain); // Equation
                                                                                       // (14)
     cv.put(SLFEPCMLemaitre.STRESS_TENSOR, sigmaE);
 
@@ -121,7 +121,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
     vol.setValue(2, 2, (1.0 / 3.0) * tr);
     vol.setValue(3, 3, (1.0 / 3.0) * tr);
     Tensor dev = sigmaE.sub3(vol);
-    Tensor dev2 = dev.ijDOTij(dev);
+    Tensor dev2 = dev.ijdotij(dev);
     double dev3 = dev2.getValue(1, 1);
     double j2 = Math.sqrt(dev3) * (Math.sqrt(3.0 / 2.0));
 
@@ -154,7 +154,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
       volumetricTrial.setValue(2, 2, (1.0 / 3.0) * trTrial);
       volumetricTrial.setValue(3, 3, (1.0 / 3.0) * trTrial);
       Tensor deviatorTrial = sigmaTrial.sub3(volumetricTrial);
-      Tensor modDevTrial = deviatorTrial.ijDOTij(deviatorTrial);
+      Tensor modDevTrial = deviatorTrial.ijdotij(deviatorTrial);
       double modDeviatorTrial = modDevTrial.getValue(1, 1);
 
       Tensor nRadialReturnTrial = deviatorTrial.scale2(1.0 / Math.sqrt(modDeviatorTrial)); // Equation
@@ -167,7 +167,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
       // Stress tensor
       double shear = ((LemaitreMaterial) mat).getShearModulus();
-      Tensor tIntermStress = (this.getElasticTensor(am, mat, cv).scale2(1.0 - dnAlg)).ijklDOTkl(elasticStrain);
+      Tensor tIntermStress = (this.getElasticTensor(am, mat, cv).scale2(1.0 - dnAlg)).ijkldotkl(elasticStrain);
 
       double aux1 = Math.sqrt(3.0 / 2.0) * 2.0 * shear * dGammaAlg * (1.0 - dnAlg);
       Tensor nFlowDirectionTrial = nRadialReturnTrial.scale2(1.0 / (1.0 - dnAlg)); // Equation
@@ -210,7 +210,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
       // (ii) COMPUTE THE RESIDUAL FUNCTIONS X and Z
 
       // Stress tensor T^ (intermediate stress tensor)
-      Tensor tIntermediate = (this.getElasticTensor(am, mat, cv).scale2(1.0 - d)).ijklDOTkl(elasticStrain);
+      Tensor tIntermediate = (this.getElasticTensor(am, mat, cv).scale2(1.0 - d)).ijkldotkl(elasticStrain);
 
       // J2^ (intermediate J2)
       double tr = tIntermediate.getValue(1, 1) + tIntermediate.getValue(2, 2) + tIntermediate.getValue(3, 3);
@@ -219,7 +219,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
       volInt.setValue(2, 2, (1.0 / 3.0) * tr);
       volInt.setValue(3, 3, (1.0 / 3.0) * tr);
       Tensor devInt = tIntermediate.sub3(volInt);
-      Tensor dev2Int = devInt.ijDOTij(devInt);
+      Tensor dev2Int = devInt.ijdotij(devInt);
       double dev3Int = dev2Int.getValue(1, 1);
       double j2Intermediate = Math.sqrt((3.0 / 2.0) * dev3Int);
 
@@ -400,7 +400,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
     vol.setValue(3, 3, (1.0 / 3.0) * tr);
     double tra = (1.0 / 3.0) * tr;
     Tensor dev = stressTensor.sub3(vol);
-    Tensor dev2 = dev.ijDOTij(dev);
+    Tensor dev2 = dev.ijdotij(dev);
     double dev3 = dev2.getValue(1, 1);
     double j2 = Math.sqrt((3.0 / 2.0) * dev3);
 
@@ -433,7 +433,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
     double v4 = 1.0 / (1.0 - d);
     double v5 = v4 * Math.pow(y / r, s);
     Tensor m = new Tensor(complianceTensor);
-    return m.ijklDOTkl(stressTensor).scale(v5);
+    return m.ijkldotkl(stressTensor).scale(v5);
   }
 
   // Inelastic potential strain based mb. See the equation (3.69a) (Penna, 2011)
@@ -449,7 +449,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
     Tensor mb = new Tensor(elasticTensor);
     mb.scale(-1.0);
-    return mb.ijklDOTkl(this.getStressBasedInelasticPotential(am, mat, cv));
+    return mb.ijkldotkl(this.getStressBasedInelasticPotential(am, mat, cv));
   }
 
   // Loading function potential stress based n. See the equation (2.73)
@@ -469,7 +469,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
     volum.getTensor().setIdentity();
     volum.scale(-(1.0 / 3.0) * trSig);
     Tensor dev = sig.add2(volum); // dev[T]
-    double normDev = Math.sqrt(dev.ijDOTij(dev).getValue(1, 1)); // ||dev[T]||
+    double normDev = Math.sqrt(dev.ijdotij(dev).getValue(1, 1)); // ||dev[T]||
     Tensor nN = dev.scale2(1.0 / normDev); // equa��o (20)
     Tensor n = nN.scale2(1.0 / (1.0 - d));
     return n.scale2(Math.sqrt(3.0 / 2.0)); // verificar
@@ -487,7 +487,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor nb = new Tensor(2);
-    nb = this.getElasticTensor(am, mat, cv).ijklDOTkl(this.getStressBasedLoadingFunctionPotential(am, mat, cv));
+    nb = this.getElasticTensor(am, mat, cv).ijkldotkl(this.getStressBasedLoadingFunctionPotential(am, mat, cv));
     return nb;
   }
 
@@ -502,7 +502,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
     // System.out.println(m);
     // System.out.println(n);
 
-    Tensor dH = n.ijDOTij(elasticTensor.ijklDOTkl(m));
+    Tensor dH = n.ijdotij(elasticTensor.ijkldotkl(m));
 
     Tensor h = new Tensor(0); // h = 1 / h
     double alpha = ((Double) cv.get(SLFEPCMVonMises.ALPHA));

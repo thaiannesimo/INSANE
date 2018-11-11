@@ -47,6 +47,7 @@ public class VerifyDataConsistenceCommand implements Command {
   private ResourceBundle bundle;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    */
   public VerifyDataConsistenceCommand(InternalInterfaceAttributes parent) {

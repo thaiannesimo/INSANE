@@ -55,12 +55,18 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
   private int optionButton = CANCEL_OPTION;
-  private JButton btnCancel, btnOk;
+  private JButton btnCancel;
+  private JButton btnOk;
   private InsaneInterface frame;
   private ResourceBundle bundle;
-  private int w, nVertex, nEdges, nFaces;
+  private int w;
+  private int nVertex;
+  private int nEdges;
+  private int nFaces;
   private Container container;
-  private JRadioButton rdbFramed, rdbPlane, rdbComb;
+  private JRadioButton rdbFramed;
+  private JRadioButton rdbPlane;
+  private JRadioButton rdbComb;
   private String combOption;
 
   /**
@@ -120,7 +126,6 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
   private JPanel getModelDatePanel() {
 
     Dimension dimPanel = new Dimension(w, 55);
-    Dimension dimTxtF = new Dimension(w - 20, 25);
 
     JPanel modelDatePanel = new JPanel();
     modelDatePanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -128,6 +133,7 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
     this.setDimensionComponent(modelDatePanel, dimPanel);
 
     JLabel txtfGeoData = new JLabel("");
+    Dimension dimTxtF = new Dimension(w - 20, 25);
     this.setDimensionComponent(txtfGeoData, dimTxtF);
     txtfGeoData.setText(" " + bundle.getString("cmdParserGM_msg2") + nVertex + "   "
         + bundle.getString("cmdParserGM_msg3") + nEdges + "   " + bundle.getString("cmdParserGM_msg4") + nFaces);
@@ -144,7 +150,6 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
   private JPanel getCombPanel() {
 
     Dimension dimCombPanel = new Dimension(w, 105);
-    Dimension dimPanelLine = new Dimension(w - 20, 25);
 
     JPanel combPanel = new JPanel();
     combPanel.setLayout(new BoxLayout(combPanel, BoxLayout.Y_AXIS));
@@ -174,6 +179,8 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
     btnGrupo.add(rdbPlane);
     btnGrupo.add(rdbComb);
 
+    Dimension dimPanelLine = new Dimension(w - 20, 25);
+    
     JPanel panelL1 = new JPanel();
     this.setDimensionComponent(panelL1, dimPanelLine);
     panelL1.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
@@ -202,12 +209,13 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
    * @return panelButtons
    */
   private JPanel getPanelButtons() {
-    Dimension dimButtons = new Dimension(100, 25);
 
     JPanel panelButtons = new JPanel();
     this.setDimensionComponent(panelButtons, new Dimension(w, 35));
     panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 3));
 
+    Dimension dimButtons = new Dimension(100, 25);
+    
     btnOk = new JButton(bundle.getString("btnOk"));
     this.setDimensionComponent(btnOk, dimButtons);
     btnOk.addActionListener(this);
@@ -245,7 +253,8 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
   }
 
   /**
-   * @return the combOption (FRAMED or PLANE or COMB).
+   * Returns the combOption (FRAMED or PLANE or COMB).
+   * @return the combOption (FRAMED or PLANE or COMB)
    */
   public String getCombOption() {
     return combOption;

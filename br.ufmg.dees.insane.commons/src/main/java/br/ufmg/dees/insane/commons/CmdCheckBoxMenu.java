@@ -33,7 +33,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JCheckBoxMenuItem;
 
 /**
- *
+ * CmdCheckBoxMenu.
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
  */
 public class CmdCheckBoxMenu extends JCheckBoxMenuItem implements CommandHolder {

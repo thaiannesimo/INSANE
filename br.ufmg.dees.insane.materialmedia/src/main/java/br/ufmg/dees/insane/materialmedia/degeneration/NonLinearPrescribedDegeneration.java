@@ -34,7 +34,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a cross section whose properties are given by the user.
- * 
  * @author Flavio Fonseca, Roque Pitangueira, Samir Silva, Marcos Fonseca
  * @since 20/09/2006, last modified October 2007
  */
@@ -51,8 +50,7 @@ public class NonLinearPrescribedDegeneration extends PrescribedDegeneration impl
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
-    IVector moment = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(),
-        repr.getConstitutiveVariables(), repr.getPreviousVariables());
+    IVector moment = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
     // stress = am.modifyDualInternalVariablesVector(stress,
     // this.getGeometricProperties());
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
@@ -95,12 +93,9 @@ public class NonLinearPrescribedDegeneration extends PrescribedDegeneration impl
   public void init() {
     Representation repr = this.getRepresentation();
     repr.init();
-    repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(),
-        this.getMaterial());
-    repr.getConstitutiveVariables().put(Degeneration.IVAR,
-        new IVector(repr.getAnalysisModel().getNumberOfInternalVariables()));
-    repr.getConstitutiveVariables().put(Degeneration.DIVAR,
-        new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));
+    repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(), this.getMaterial());
+    repr.getConstitutiveVariables().put(Degeneration.IVAR, new IVector(repr.getAnalysisModel().getNumberOfInternalVariables()));
+    repr.getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));
   }
 
   @Override

@@ -66,10 +66,6 @@ import java.util.Arrays;
  * @since 22/04/2008
  * @version 27/11/2012, last modification april 2016
  */
-/**
- * @author Lapo
- *
- */
 public class Tensor implements Serializable {
 
   private static final long serialVersionUID = 1L;
@@ -80,21 +76,12 @@ public class Tensor implements Serializable {
    * Defines the range of variation of each index. It is an array with a number
    * of elements equal to the order of the tensor.
    */
-  // private int dimension = 3;
   private int[] dimension;
 
-  //////////////////////////////////////////////////////////////////////////////////////////
-  /*
-   * CONSTRUCTORS
-   */
-  //////////////////////////////////////////////////////////////////////////////////////////
-
   /**
-   * Constructs a new Tensor and copies the initial values from the parameter
-   * tensor.
+   * Constructs a new Tensor and copies the initial values from the parameter tensor.
    * 
-   * @param tensor
-   *          the source of the initial values of the new Tensor
+   * @param tensor the source of the initial values of the new Tensor
    */
   public Tensor(Tensor tensor) {
     this.setOrder(tensor.getOrder());
@@ -106,8 +93,7 @@ public class Tensor implements Serializable {
   /**
    * Constructs a new Tensor with the indicated order.
    * 
-   * @param order
-   *          the order of the constructed tensor.
+   * @param order the order of the constructed tensor.
    */
   public Tensor(int order) {
     this.setOrder(order);
@@ -117,8 +103,7 @@ public class Tensor implements Serializable {
   /**
    * Constructs a zero order Tensor with the parameter value.
    * 
-   * @param t0
-   *          the element of the constructed tensor.
+   * @param t0 the element of the constructed tensor.
    */
   public Tensor(double t0) {
     this.initTensor(0);
@@ -128,8 +113,7 @@ public class Tensor implements Serializable {
   /**
    * Constructs a new Tensor with the indicated order.
    * 
-   * @param order
-   *          the order of the constructed tensor.
+   * @param order the order of the constructed tensor.
    */
   private void initTensor(int order) {
 
@@ -201,26 +185,19 @@ public class Tensor implements Serializable {
   /**
    * Constructs a new Tensor with the indicated order and dimension.
    * 
-   * @param order
-   *          the order of the constructed tensor
-   * @param dim
-   *          the dimension of this tensor
+   * @param order the order of the constructed tensor
+   * @param dim the dimension of this tensor
    */
   public Tensor(int order, int dim) {
     this.setOrder(order);
-    // this.setDimension(dim);
     this.initTensor(order, dim);
   }
 
   /**
    * Constructs a new tensor with the indicated order and dimension.
    * 
-   * @param order
-   *          the order of the constructed tensor, that informs the number of
-   *          indexes
-   * @param dimension
-   *          the dimension of the constructed tensor, that informs the range of
-   *          variation of each index
+   * @param order the order of the constructed tensor, that informs the number of indexes
+   * @param dimension the dimension of the constructed tensor, that informs the range of variation of each index
    */
   private void initTensor(int order, int dimension) {
 
@@ -293,10 +270,8 @@ public class Tensor implements Serializable {
    * Constructs a new tensor with the indicated order and set of dimensions, one
    * for each index.
    * 
-   * @param order
-   *          The order of this tensor.
-   * @param dimension
-   *          The array of dimensions.
+   * @param order The order of this tensor.
+   * @param dimension The array of dimensions.
    */
   public Tensor(int order, int[] dimension) {
     this.setOrder(order);
@@ -308,12 +283,8 @@ public class Tensor implements Serializable {
    * Constructs a new tensor with the indicated order and set of dimensions, one
    * for each index.
    * 
-   * @param order
-   *          The order of the constructed tensor, that informs the number of
-   *          indexes
-   * @param dimension
-   *          The array of dimensions of the constructed tensor, that informs
-   *          the range of variation of each index
+   * @param order The order of the constructed tensor, that informs the number of indexes
+   * @param dimension The array of dimensions of the constructed tensor, that informs the range of variation of each index
    */
   private void initTensor(int order, int[] dimension) {
 
@@ -378,55 +349,29 @@ public class Tensor implements Serializable {
     }
   }
 
-  //////////////////////////////////////////////////////////////////////////////////////////
-  /*
-   * TOTAL CONTRACTION OPERATIONS
-   */
-  //////////////////////////////////////////////////////////////////////////////////////////
-
   /**
    * Returns the contractions between this first order tensor with another first
    * order tensor C = Ai Bi resulting in a zero order tensor.
    * 
-   * <P>The Unit Testing was performed in this method. (5-OK!!!!) Its method is
-   * equal the method iDOTi
+   * <P>The Unit Testing was performed in this method. (5-OK!). 
+   * This method is equal the method iDOTi
    * 
-   * @param b
-   *          The first order tensor.
+   * @param b The first order tensor.
    * @return The zero order tensor.
    */
-  public Tensor iDOTi(Tensor b) {
-    return this.iDOTi(this, b);
-    // int dimI = this.getDimension()[0];
-    // Tensor t = new Tensor(0, dimI);
-    // double c = 0;
-    // for (int i = 1; i < dimI + 1; i++) {
-    // c += this.getValue(i) * b.getValue(i);
-    // }
-    // t.setValue(c);
-    // return t;
+  public Tensor idoti(Tensor b) {
+    return this.idoti(this, b);
   }
-  // public Tensor iDOTi(Tensor t1) {
-  // Tensor t0 = new Tensor(0);
-  // double value = 0.0;
-  // for (int p = 1; p <= 3; p++) {
-  // value += this.getValue(p) * t1.getValue(p);
-  // }
-  // t0.setValue(value);
-  // return t0;
-  // }
 
   /**
-   * Performs the tensor contraction C = Ai Bi. The Unit Testing was performed
-   * in this method.
+   * Performs the tensor contraction C = Ai Bi. 
+   * The Unit Testing was performed in this method.
    * 
-   * @param a
-   *          a first order tensor
-   * @param b
-   *          a first order tensor
+   * @param a a first order tensor
+   * @param b a first order tensor
    * @return a zero order tensor
    */
-  public Tensor iDOTi(Tensor a, Tensor b) {
+  public Tensor idoti(Tensor a, Tensor b) {
     int dimI = a.getDimension()[0];
     Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dimI);
     double c = 0;
@@ -441,37 +386,22 @@ public class Tensor implements Serializable {
    * Performs the tensor contraction Cj = Ai Bij, where A is this tensor. The
    * Unit Testing was performed in this method.
    * 
-   * @param b
-   *          a second order tensor
+   * @param b a second order tensor
    * @return a first order tensor
    */
-  public Tensor iDOTij(Tensor b) {
-    return this.iDOTij(this, b);
-    // int dimI = b.getDimension()[0];
-    // int dimJ = b.getDimension()[1];
-    // int[] dim = {dimJ};
-    // Tensor t = new Tensor(1, dim);
-    // for (int j = 1; j < dimJ + 1; j++) {
-    // double c = 0;
-    // for (int i = 1; i < dimI + 1; i++) {
-    // c += this.getValue(i) * b.getValue(i, j);
-    // }
-    // t.setValue(j, c);
-    // }
-    // return t;
+  public Tensor idotij(Tensor b) {
+    return this.idotij(this, b);
   }
 
   /**
    * Performs the tensor contraction Cj = Ai Bij. The Unit Testing was performed
    * in this method.
    * 
-   * @param a
-   *          a first order tensor
-   * @param b
-   *          a second order tensor
+   * @param a a first order tensor
+   * @param b a second order tensor
    * @return a first order tensor
    */
-  public Tensor iDOTij(Tensor a, Tensor b) {
+  public Tensor idotij(Tensor a, Tensor b) {
     int dimI = b.getDimension()[0];
     int dimJ = b.getDimension()[1];
     int[] dim = { dimJ };
@@ -490,40 +420,22 @@ public class Tensor implements Serializable {
    * Returns the scalar product of a first order tensor (this) with another one
    * of third order Cjk = Ai Bijk resulting in a second order tensor.
    * 
-   * @param b
-   *          The third order tensor.
+   * @param b The third order tensor.
    * @return the second order tensor.
    */
-  public Tensor iDOTijk(Tensor b) {
-    return this.iDOTijk(this, b);
-    // int dimI = b.getDimension()[0];
-    // int dimJ = b.getDimension()[1];
-    // int dimK = b.getDimension()[2];
-    // int[] dim = {dimJ, dimK};
-    // Tensor t = new Tensor(2, dim);
-    // for (int j = 1; j < dimJ + 1; j++) {
-    // for (int k = 1; k < dimK + 1; k++) {
-    // double c = 0;
-    // for (int i = 1; i < dimI + 1; i++) {
-    // c += this.getValue(i) * b.getValue(i, j, k);
-    // }
-    // t.setValue(j, k, c);
-    // }
-    // }
-    // return t;
+  public Tensor idotijk(Tensor b) {
+    return this.idotijk(this, b);
   }
 
   /**
    * Performs the tensor contraction Cjk = Ai Bijk. The Unit Testing was
    * performed in this method.
    * 
-   * @param a
-   *          a first order tensor
-   * @param b
-   *          a second order tensor
+   * @param a a first order tensor
+   * @param b a second order tensor
    * @return a second order tensor
    */
-  public Tensor iDOTijk(Tensor a, Tensor b) {
+  public Tensor idotijk(Tensor a, Tensor b) {
     int dimI = b.getDimension()[0];
     int dimJ = b.getDimension()[1];
     int dimK = b.getDimension()[2];
@@ -545,55 +457,22 @@ public class Tensor implements Serializable {
    * Returns the scalar product of this first order tensor with another one of
    * fourth order Cjkl = Ai Bijkl resulting in a third order tensor.
    * 
-   * @param b
-   *          The fourth order tensor.
+   * @param b The fourth order tensor.
    * @return the third order tensor.
    */
-  public Tensor iDOTijkl(Tensor b) {
-    return this.iDOTijkl(this, b);
-    // int dim = this.getDimension();
-    // Tensor t = new Tensor(Math.abs(this.getOrder() - b.getOrder()), dim);
-    // for (int j = 1; j < dim + 1; j++) {
-    // for (int k = 1; k < dim + 1; k++) {
-    // for (int l = 1; l < dim + 1; l++) {
-    // double c = 0;
-    // for (int i = 1; i < dim + 1; i++) {
-    // c += this.getValue(i) * b.getValue(i, j, k, l);
-    // }
-    // t.setValue(j, k, l, c);
-    // }
-    // }
-    // }
-    // return t;
+  public Tensor idotijkl(Tensor b) {
+    return this.idotijkl(this, b);
   }
-  // public Tensor iDOTimno(Tensor m1, Tensor m2) {
-  // IMatrix a = new IMatrix(3, 9);
-  // a.setElement(0, 0, m1.getElement(0, 0));
-  // a.setElement(1, 1, m1.getElement(0, 0));
-  // a.setElement(2, 2, m1.getElement(0, 0));
-  // a.setElement(0, 3, m1.getElement(1, 0));
-  // a.setElement(1, 4, m1.getElement(1, 0));
-  // a.setElement(2, 5, m1.getElement(1, 0));
-  // a.setElement(0, 6, m1.getElement(2, 0));
-  // a.setElement(1, 7, m1.getElement(2, 0));
-  // a.setElement(2, 8, m1.getElement(2, 0));
-  // IMatrix b = new IMatrix(m2.getTensor());
-  // IMatrix ab = new IMatrix(3, 9);
-  // ab.mul(a, b);
-  // return this.toTensor(ab);
-  // }
 
   /**
    * Performs the tensor contraction Cjkl = Ai Bijkl. The Unit Testing was
    * performed in this method.
    * 
-   * @param a
-   *          a first order tensor
-   * @param b
-   *          a fourth order tensor
+   * @param a a first order tensor
+   * @param b a fourth order tensor
    * @return a third order tensor
    */
-  public Tensor iDOTijkl(Tensor a, Tensor b) {
+  public Tensor idotijkl(Tensor a, Tensor b) {
     int dimI = b.getDimension()[0];
     int dimJ = b.getDimension()[1];
     int dimK = b.getDimension()[2];
@@ -618,35 +497,22 @@ public class Tensor implements Serializable {
    * Returns the scalar product of this second order tensor with another one of
    * first order Ci = Aij Bj resulting in a first order tensor.
    * 
-   * @param b
-   *          The first order tensor.
+   * @param b The first order tensor.
    * @return the first order tensor.
    */
-  public Tensor ijDOTj(Tensor b) {
-    return this.ijDOTj(this, b);
-    // int dim = this.getDimension();
-    // Tensor t = new Tensor(Math.abs(this.getOrder() - b.getOrder()), dim);
-    // for (int i = 1; i < dim + 1; i++) {
-    // double c = 0;
-    // for (int j = 1; j < dim + 1; j++) {
-    // c += this.getValue(i, j) * b.getValue(j);
-    // }
-    // t.setValue(i, c);
-    // }
-    // return t;
+  public Tensor ijdotj(Tensor b) {
+    return this.ijdotj(this, b);
   }
 
   /**
    * Performs the tensor contraction Ci = Aij Bj. The Unit Testing was performed
    * in this method.
    * 
-   * @param a
-   *          a second order tensor
-   * @param b
-   *          a first order tensor
+   * @param a a second order tensor
+   * @param b a first order tensor
    * @return a first order tensor
    */
-  public Tensor ijDOTj(Tensor a, Tensor b) {
+  public Tensor ijdotj(Tensor a, Tensor b) {
     int dimI = a.getDimension()[0];
     int dimJ = a.getDimension()[1];
     int[] dim = { dimI };
@@ -665,35 +531,22 @@ public class Tensor implements Serializable {
    * Returns the scalar product of a second order tensor (this) with another one
    * of second order C = Aij Bij resulting in a zero order tensor.
    * 
-   * @param b
-   *          The second order tensor.
+   * @param b The second order tensor.
    * @return the zero order tensor.
    */
-  public Tensor ijDOTij(Tensor b) {
-    return this.ijDOTij(this, b);
-    // int dim = this.getDimension();
-    // Tensor t = new Tensor(Math.abs(this.getOrder() - b.getOrder()), dim);
-    // double c = 0;
-    // for (int i = 1; i < dim + 1; i++) {
-    // for (int j = 1; j < dim + 1; j++) {
-    // c += this.getValue(i, j) * b.getValue(i, j);
-    // }
-    // }
-    // t.setValue(c);
-    // return t;
+  public Tensor ijdotij(Tensor b) {
+    return this.ijdotij(this, b);
   }
 
   /**
    * Performs the tensor contraction C = Aij Bij. The Unit Testing was performed
    * in this method.
    * 
-   * @param a
-   *          a second order tensor
-   * @param b
-   *          a second order tensor
+   * @param a a second order tensor
+   * @param b a second order tensor
    * @return a zero order tensor
    */
-  public Tensor ijDOTij(Tensor a, Tensor b) {
+  public Tensor ijdotij(Tensor a, Tensor b) {
     int dimI = a.getDimension()[0];
     int dimJ = a.getDimension()[1];
     int[] dim = { 1 };
@@ -712,37 +565,22 @@ public class Tensor implements Serializable {
    * Performs the tensor contraction Ck = Aij Bijk, where Aij is this tensor The
    * Unit Testing was performed in this method.
    * 
-   * @param b
-   *          a third order tensor
+   * @param b a third order tensor
    * @return a first order tensor
    */
-  public Tensor ijDOTijk(Tensor b) {
-    return this.ijDOTijk(this, b);
-    // int dim = this.getDimension();
-    // Tensor t = new Tensor(Math.abs(this.getOrder() - b.getOrder()), dim);
-    // for (int k = 1; k < dim + 1; k++) {
-    // double c = 0;
-    // for (int i = 1; i < dim + 1; i++) {
-    // for (int j = 1; j < dim + 1; j++) {
-    // c += this.getValue(i, j) * b.getValue(i, j, k);
-    // }
-    // }
-    // t.setValue(k, c);
-    // }
-    // return t;
+  public Tensor ijdotijk(Tensor b) {
+    return this.ijdotijk(this, b);
   }
 
   /**
    * Performs the tensor contraction Ck = Aij Bijk. The Unit Testing was
    * performed in this method.
    * 
-   * @param a
-   *          a second order tensor
-   * @param b
-   *          a third order tensor
+   * @param a a second order tensor
+   * @param b a third order tensor
    * @return a first order tensor
    */
-  public Tensor ijDOTijk(Tensor a, Tensor b) {
+  public Tensor ijdotijk(Tensor a, Tensor b) {
     int dimI = b.getDimension()[0];
     int dimJ = b.getDimension()[1];
     int dimK = b.getDimension()[2];
@@ -764,39 +602,22 @@ public class Tensor implements Serializable {
    * Performs the tensor contraction Ckl = Aij Bijkl, where Aij is this tensor.
    * The Unit Testing was performed in this method.
    * 
-   * @param b
-   *          a fourth order tensor
+   * @param b a fourth order tensor
    * @return a third order tensor
    */
-  public Tensor ijDOTijkl(Tensor b) {
-    return this.ijDOTijkl(this, b);
-    // int dim = this.getDimension();
-    // Tensor t = new Tensor(Math.abs(this.getOrder() - b.getOrder()), dim);
-    // for (int k = 1; k < dim + 1; k++) {
-    // for (int l = 1; l < dim + 1; l++) {
-    // double c = 0;
-    // for (int i = 1; i < dim + 1; i++) {
-    // for (int j = 1; j < dim + 1; j++) {
-    // c += this.getValue(i, j) * b.getValue(i, j, k, l);
-    // }
-    // }
-    // t.setValue(k, l, c);
-    // }
-    // }
-    // return t;
+  public Tensor ijdotijkl(Tensor b) {
+    return this.ijdotijkl(this, b);
   }
 
   /**
    * Performs the tensor contraction Ckl = Aij Bijkl. The Unit Testing was
    * performed in this method.
    * 
-   * @param a
-   *          a second order tensor
-   * @param b
-   *          a fourth order tensor
+   * @param a a second order tensor
+   * @param b a fourth order tensor
    * @return a third order tensor
    */
-  public Tensor ijDOTijkl(Tensor a, Tensor b) {
+  public Tensor ijdotijkl(Tensor a, Tensor b) {
     int dimI = b.getDimension()[0];
     int dimJ = b.getDimension()[1];
     int dimK = b.getDimension()[2];
@@ -822,48 +643,22 @@ public class Tensor implements Serializable {
    * tensor and a sixth order tensor Rijkl = Pnm x Qnmijkl resulting in a fourth
    * order tensor.
    * 
-   * @param b
-   *          a sixth order tensor.
+   * @param b a sixth order tensor.
    * @return a sixth order tensor.
    */
-  public Tensor nmDOTnmijkl(Tensor b) {
-    return this.nmDOTnmijkl(this, b);
-    // Tensor r = new Tensor(4);
-    // int p = 0;
-    // int q = 0;
-    // for (int n = 0; n < 9; n++) {
-    // p = n;
-    // for (int m = 0; m < 9; m++) {
-    // q = m;
-    // for (int i = 0; i < 3; i++) {
-    // for (int j = 0; j < 3; j++) {
-    // double aux1 = r.getElement(n, m);
-    // double aux2 = this.getElement(i, j);
-    // double aux3 = m2.getElement(p, q);
-    // r.setElement(n, m, aux1 + aux2 * aux3);
-    // q += 9;
-    // }
-    // p += 9;
-    // q = m;
-    // }
-    // p = n;
-    // }
-    // p = 0;
-    // }
-    // return r;
+  public Tensor nmdotnmijkl(Tensor b) {
+    return this.nmdotnmijkl(this, b);
   }
 
   /**
    * Returns the dot product between a second order tensor and a sixth order
    * tensor Cijkl = Anm Bnmijkl reusulting in a fourth ordert tensor.
    * 
-   * @param a
-   *          The second order tensor
-   * @param b
-   *          The sixth order tensor
+   * @param a The second order tensor
+   * @param b The sixth order tensor
    * @return A fourth order tensor
    */
-  public Tensor nmDOTnmijkl(Tensor a, Tensor b) {
+  public Tensor nmdotnmijkl(Tensor a, Tensor b) {
 
     int dimN = b.getDimension()[0];
     int dimM = b.getDimension()[1];
@@ -900,37 +695,22 @@ public class Tensor implements Serializable {
    * Performs the tensor contraction Cij = Aijk Bk, where Aijk is this tensor.
    * The Unit Testing was performed in this method.
    * 
-   * @param b
-   *          a first order tensor
+   * @param b a first order tensor
    * @return a second order tensor
    */
-  public Tensor ijkDOTk(Tensor b) {
-    return this.ijkDOTk(this, b);
-    // int dim = this.getDimension();
-    // Tensor t = new Tensor(Math.abs(this.getOrder() - b.getOrder()), dim);
-    // for (int i = 1; i < dim + 1; i++) {
-    // for (int j = 1; j < dim + 1; j++) {
-    // double c = 0;
-    // for (int k = 1; k < dim + 1; k++) {
-    // c += this.getValue(i, j, k) * b.getValue(k);
-    // }
-    // t.setValue(i, j, c);
-    // }
-    // }
-    // return t;
+  public Tensor ijkdotk(Tensor b) {
+    return this.ijkdotk(this, b);
   }
 
   /**
    * Performs the tensor contraction Cij = Aijk Bk. The Unit Testing was
    * performed in this method.
    * 
-   * @param a
-   *          a third order tensor
-   * @param b
-   *          a first order tensor
+   * @param a a third order tensor
+   * @param b a first order tensor
    * @return a second order tensor
    */
-  public Tensor ijkDOTk(Tensor a, Tensor b) {
+  public Tensor ijkdotk(Tensor a, Tensor b) {
     int dimI = a.getDimension()[0];
     int dimJ = a.getDimension()[1];
     int dimK = a.getDimension()[2];
@@ -952,37 +732,22 @@ public class Tensor implements Serializable {
    * Performs the tensor contraction Ci = Aijk Bjk, where Aijk is this tensor.
    * The Unit Testing was performed in this method.
    * 
-   * @param b
-   *          a second order tensor
+   * @param b a second order tensor
    * @return a first order tensor
    */
-  public Tensor ijkDOTjk(Tensor b) {
-    return this.ijkDOTjk(this, b);
-    // int dim = this.getDimension();
-    // Tensor t = new Tensor(Math.abs(this.getOrder() - b.getOrder()), dim);
-    // for (int i = 1; i < dim + 1; i++) {
-    // double c = 0;
-    // for (int j = 1; j < dim + 1; j++) {
-    // for (int k = 1; k < dim + 1; k++) {
-    // c += this.getValue(i, j, k) * b.getValue(j, k);
-    // }
-    // }
-    // t.setValue(i, c);
-    // }
-    // return t;
+  public Tensor ijkdotjk(Tensor b) {
+    return this.ijkdotjk(this, b);
   }
 
   /**
    * Performs the tensor contraction Ci = Aijk Bjk. The Unit Testing was
    * performed in this method.
    * 
-   * @param a
-   *          a third order tensor
-   * @param b
-   *          a second order tensor
+   * @param a a third order tensor
+   * @param b a second order tensor
    * @return a first order tensor
    */
-  public Tensor ijkDOTjk(Tensor a, Tensor b) {
+  public Tensor ijkdotjk(Tensor a, Tensor b) {
     int dimI = a.getDimension()[0];
     int dimJ = a.getDimension()[1];
     int dimK = a.getDimension()[2];
@@ -1004,37 +769,22 @@ public class Tensor implements Serializable {
    * Performs the tensor product C = Aijk Bijk, where Aijk is this tensor. The
    * Unit Testing was performed in this method.
    * 
-   * @param b
-   *          a third order tensor
+   * @param b a third order tensor
    * @return a zero order tensor
    */
-  public Tensor ijkDOTijk(Tensor b) {
-    return this.ijkDOTijk(this, b);
-    // int dim = this.getDimension();
-    // Tensor t = new Tensor(Math.abs(this.getOrder() - b.getOrder()), dim);
-    // double c = 0;
-    // for (int i = 1; i < dim + 1; i++) {
-    // for (int j = 1; j < dim + 1; j++) {
-    // for (int k = 1; k < dim + 1; k++) {
-    // c += this.getValue(i, j, k) * b.getValue(i, j, k);
-    // }
-    // }
-    // }
-    // t.setValue(c);
-    // return t;
+  public Tensor ijkdotijk(Tensor b) {
+    return this.ijkdotijk(this, b);
   }
 
   /**
    * Performs the tensor product C = Aijk Bijk. The Unit Testing was performed
    * in this method.
    * 
-   * @param a
-   *          a third order tensor
-   * @param b
-   *          a third order tensor
+   * @param a a third order tensor
+   * @param b a third order tensor
    * @return a zero order tensor
    */
-  public Tensor ijkDOTijk(Tensor a, Tensor b) {
+  public Tensor ijkdotijk(Tensor a, Tensor b) {
     int dimI = a.getDimension()[0];
     int dimJ = a.getDimension()[1];
     int dimK = a.getDimension()[2];
@@ -1056,39 +806,22 @@ public class Tensor implements Serializable {
    * Performs the tensor contraction Cl = Aijk Bijkl, where Aijk is this tensor.
    * The Unit Testing was performed in this method.
    * 
-   * @param b
-   *          a fourth order tensor
+   * @param b a fourth order tensor
    * @return a first order tensor
    */
-  public Tensor ijkDOTijkl(Tensor b) {
-    return this.ijkDOTijkl(this, b);
-    // int dim = this.getDimension();
-    // Tensor t = new Tensor(Math.abs(this.getOrder() - b.getOrder()), dim);
-    // for (int l = 1; l < dim + 1; l++) {
-    // double c = 0;
-    // for (int i = 1; i < dim + 1; i++) {
-    // for (int j = 1; j < dim + 1; j++) {
-    // for (int k = 1; k < dim + 1; k++) {
-    // c += this.getValue(i, j, k) * b.getValue(i, j, k, l);
-    // }
-    // }
-    // }
-    // t.setValue(l, c);
-    // }
-    // return t;
+  public Tensor ijkdotijkl(Tensor b) {
+    return this.ijkdotijkl(this, b);  
   }
 
   /**
    * Performs the tensor contraction Cl = Aijk Bijkl. The Unit Testing was
    * performed in this method.
    * 
-   * @param a
-   *          a third order tensor
-   * @param b
-   *          a fourth order tensor
+   * @param a a third order tensor
+   * @param b a fourth order tensor
    * @return a first order tensor
    */
-  public Tensor ijkDOTijkl(Tensor a, Tensor b) {
+  public Tensor ijkdotijkl(Tensor a, Tensor b) {
     int dimI = b.getDimension()[0];
     int dimJ = b.getDimension()[1];
     int dimK = b.getDimension()[2];
@@ -1116,11 +849,10 @@ public class Tensor implements Serializable {
    * 
    * <P>The Unit Testing was performed in this method. (4-OK!!!!)
    * 
-   * @param t1
-   *          The first order tensor.
+   * @param t1 The first order tensor.
    * @return The transpose third order tensor.
    */
-  public Tensor ijklDOT2l(Tensor t1) {
+  public Tensor ijkldot2l(Tensor t1) {
     Tensor t3 = new Tensor(3);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
@@ -1140,25 +872,22 @@ public class Tensor implements Serializable {
    * Returns the scalar product of this fourth order tensor with another one of
    * first order Cijk = Aijkl Cl resulting in a third order tensor.
    * 
-   * @param b
-   *          The first order tensor.
+   * @param b The first order tensor.
    * @return the third order tensor.
    */
-  public Tensor ijklDOTl(Tensor b) {
-    return this.ijklDOTl(this, b);
+  public Tensor ijkldotl(Tensor b) {
+    return this.ijkldotl(this, b);
   }
 
   /**
    * Returns the scalar product of a fourth order tensor with another one of
    * first order Cijk = Aijkl Cl resulting in a third order tensor.
    * 
-   * @param a
-   *          The fourth order tensor.
-   * @param b
-   *          The first order tensor.
+   * @param a The fourth order tensor.
+   * @param b The first order tensor.
    * @return the third order tensor.
    */
-  public Tensor ijklDOTl(Tensor a, Tensor b) {
+  public Tensor ijkldotl(Tensor a, Tensor b) {
     int dimI = a.getDimension()[0];
     int dimJ = a.getDimension()[1];
     int dimK = a.getDimension()[2];
@@ -1183,39 +912,22 @@ public class Tensor implements Serializable {
    * Returns the scalar product of a fourth order tensor with another one of
    * second order Cij = Aijkl Bkl resulting in a second order tensor.
    * 
-   * @param b
-   *          The second third order tensor.
+   * @param b The second third order tensor.
    * @return The second order tensor.
    */
-  public Tensor ijklDOTkl(Tensor b) {
-    return this.ijklDOTkl(this, b);
-    // int dim = this.getDimension();
-    // Tensor t = new Tensor(Math.abs(this.getOrder() - b.getOrder()), dim);
-    // for (int i = 1; i < dim + 1; i++) {
-    // for (int j = 1; j < dim + 1; j++) {
-    // double c = 0;
-    // for (int k = 1; k < dim + 1; k++) {
-    // for (int l = 1; l < dim + 1; l++) {
-    // c += this.getValue(i, j, k, l) * b.getValue(k, l);
-    // }
-    // }
-    // t.setValue(i, j, c);
-    // }
-    // }
-    // return t;
+  public Tensor ijkldotkl(Tensor b) {
+    return this.ijkldotkl(this, b);
   }
 
   /**
    * Performs the tensor contraction Cij = Aijkl Bkl. The Unit Testing was
    * performed in this method.
    * 
-   * @param a
-   *          a fourth order tensor
-   * @param b
-   *          a second order tensor
+   * @param a a fourth order tensor
+   * @param b a second order tensor
    * @return a second order tensor
    */
-  public Tensor ijklDOTkl(Tensor a, Tensor b) {
+  public Tensor ijkldotkl(Tensor a, Tensor b) {
     int dimI = a.getDimension()[0];
     int dimJ = a.getDimension()[1];
     int dimK = a.getDimension()[2];
@@ -1240,39 +952,22 @@ public class Tensor implements Serializable {
    * Performs the tensor contraction Ci = Aijkl Bjkl, where Aijkl is this
    * tensor. The Unit Testing was performed in this method.
    * 
-   * @param b
-   *          a third order tensor
+   * @param b a third order tensor
    * @return a first order tensor
    */
-  public Tensor ijklDOTjkl(Tensor b) {
-    return this.ijklDOTjkl(this, b);
-    // int dim = this.getDimension();
-    // Tensor t = new Tensor(Math.abs(this.getOrder() - b.getOrder()), dim);
-    // for (int i = 1; i < dim + 1; i++) {
-    // double c = 0;
-    // for (int j = 1; j < dim + 1; j++) {
-    // for (int k = 1; k < dim + 1; k++) {
-    // for (int l = 1; l < dim + 1; l++) {
-    // c += this.getValue(i, j, k, l) * b.getValue(j, k, l);
-    // }
-    // }
-    // }
-    // t.setValue(i, c);
-    // }
-    // return t;
+  public Tensor ijkldotjkl(Tensor b) {
+    return this.ijkldotjkl(this, b);
   }
 
   /**
    * Performs the tensor contraction Ci = Aijkl Bjkl. The Unit Testing was
    * performed in this method.
    * 
-   * @param a
-   *          a fourth order tensor
-   * @param b
-   *          a third order tensor
+   * @param a a fourth order tensor
+   * @param b a third order tensor
    * @return a first order tensor
    */
-  public Tensor ijklDOTjkl(Tensor a, Tensor b) {
+  public Tensor ijkldotjkl(Tensor a, Tensor b) {
     int dimI = a.getDimension()[0];
     int dimJ = a.getDimension()[1];
     int dimK = a.getDimension()[2];
@@ -1297,39 +992,22 @@ public class Tensor implements Serializable {
    * Performs the tensor contraction C = Aijkl Bijkl, where Aijkl is this
    * tensor. The Unit Testing was performed in this method.
    * 
-   * @param b
-   *          a fourth order tensor
+   * @param b a fourth order tensor
    * @return a zero order tensor
    */
-  public Tensor ijklDOTijkl(Tensor b) {
-    return this.ijklDOTijkl(this, b);
-    // int dim = this.getDimension();
-    // Tensor t = new Tensor(Math.abs(this.getOrder() - b.getOrder()), dim);
-    // double c = 0;
-    // for (int i = 1; i < dim + 1; i++) {
-    // for (int j = 1; j < dim + 1; j++) {
-    // for (int k = 1; k < dim + 1; k++) {
-    // for (int l = 1; l < dim + 1; l++) {
-    // c += this.getValue(i, j, k, l) * b.getValue(i, j, k, l);
-    // }
-    // }
-    // }
-    // }
-    // t.setValue(c);
-    // return t;
+  public Tensor ijkldotijkl(Tensor b) {
+    return this.ijkldotijkl(this, b);
   }
 
   /**
    * Performs the tensor contraction C = Aijkl Bijkl. The Unit Testing was
    * performed in this method.
    * 
-   * @param a
-   *          a fourth order tensor
-   * @param b
-   *          a fourth order tensor
+   * @param a a fourth order tensor
+   * @param b a fourth order tensor
    * @return a zero order tensor
    */
-  public Tensor ijklDOTijkl(Tensor a, Tensor b) {
+  public Tensor ijkldotijkl(Tensor a, Tensor b) {
     int dimI = a.getDimension()[0];
     int dimJ = a.getDimension()[1];
     int dimK = a.getDimension()[2];
@@ -1357,8 +1035,8 @@ public class Tensor implements Serializable {
    * @param b a fourth order tensor   
    * @return a fourth order tensor
    */
-  public Tensor ijmnDOTmnkl(Tensor b) {
-    return this.ijmnDOTmnkl(this, b);
+  public Tensor ijmndotmnkl(Tensor b) {
+    return this.ijmndotmnkl(this, b);
   }
   
   
@@ -1368,7 +1046,7 @@ public class Tensor implements Serializable {
    * @param b a fourth order tensor
    * @return a fourth order tensor
    */
-  public Tensor ijmnDOTmnkl(Tensor a, Tensor b) {
+  public Tensor ijmndotmnkl(Tensor a, Tensor b) {
     int dimI = a.getDimension()[0];
     int dimJ = a.getDimension()[1];
     int dimM = a.getDimension()[2];
@@ -1394,7 +1072,7 @@ public class Tensor implements Serializable {
           } //Loop l
         } //Loop k
       } //Loop j
-    }//Loop i
+    } //Loop i
     return t;
   }
   
@@ -1404,8 +1082,8 @@ public class Tensor implements Serializable {
    * @param b a fourth order tensor   
    * @return a fourth order tensor
    */
-  public Tensor ijmnDOTklmn(Tensor b) {
-    return this.ijmnDOTklmn(this, b);
+  public Tensor ijmndotklmn(Tensor b) {
+    return this.ijmndotklmn(this, b);
   }
   
   
@@ -1415,7 +1093,7 @@ public class Tensor implements Serializable {
    * @param b a fourth order tensor
    * @return a fourth order tensor
    */
-  public Tensor ijmnDOTklmn(Tensor a, Tensor b) {
+  public Tensor ijmndotklmn(Tensor a, Tensor b) {
     int dimI = a.getDimension()[0];
     int dimJ = a.getDimension()[1];
     int dimM = a.getDimension()[2];
@@ -1441,41 +1119,18 @@ public class Tensor implements Serializable {
           } //Loop l
         } //Loop k
       } //Loop j
-    }//Loop i
+    } //Loop i
     return t;
   }
-
-  // END OF TOTAL CONTRACTIONS OPERATIONS
-  //////////////////////////////////////////////////////////////////////////////////////////
-
-  //////////////////////////////////////////////////////////////////////////////////////////
-  /*
-   * PARTIAL CONTRACTION OPERATIONS
-   */
-  //////////////////////////////////////////////////////////////////////////////////////////
-
-  // TODO
-
-  // END OF PARTIAL CONTRACTIONS OPERATIONS
-  //////////////////////////////////////////////////////////////////////////////////////////
-
-  //////////////////////////////////////////////////////////////////////////////////////////
-  /*
-   * TENSORIAL PRODUCTS
-   */
-  //////////////////////////////////////////////////////////////////////////////////////////
-
-  // TODO
 
   /**
    * This method return the result of a product between two second order tensors
    * Cijkl = Aij x Bkl resulting in a fourth order tensor.
    * 
-   * @param b
-   *          The second order tensor.
+   * @param b The second order tensor.
    * @return The fourth order tensor.
    */
-  public Tensor ijVECkl(Tensor b) {
+  public Tensor ijveckl(Tensor b) {
     int dimI = this.getDimension()[0];
     int dimJ = this.getDimension()[1];
     int dimK = b.getDimension()[0];
@@ -1493,60 +1148,19 @@ public class Tensor implements Serializable {
       }
     }
     return t;
-    // Tensor r = new Tensor(4);
-    // for (int i = 1; i <= 3; i++) {
-    // for (int j = 1; j <= 3; j++) {
-    // for (int k = 1; k <= 3; k++) {
-    // for (int l = 1; l <= 3; l++) {
-    // double value = this.getValue(i, j) * m2.getValue(k, l);
-    // r.setValue(i, j, k, l, value);
-    // }
-    // }
-    // }
-    // }
-    // return r;
   }
 
-  // /**
-  // * Perform the tensorial product between this tensor and the informed one,
-  // e.g.
-  // * Cijkl = Aij x Bkl. Works only for two second order tensors!
-  // * The Unit Testing was performed in this method.
-  // * @param b the informed tensor
-  // * @return the tensorial product between this tensor and the informed one
-  // */
-  // public Tensor tensProd(Tensor b) {
-  // int dimI = this.getDimension()[0];
-  // int dimJ = this.getDimension()[1];
-  // int dimK = b.getDimension()[0];
-  // int dimL = b.getDimension()[1];
-  // int[] dim = {dimI, dimJ, dimK, dimL};
-  //
-  // Tensor t = new Tensor(4, dim);
-  // for (int i = 1; i < dimI + 1; i++) {
-  // for (int j = 1; j < dimJ + 1; j++) {
-  // for (int k = 1; k < dimK + 1; k++) {
-  // for (int l = 1; l < dimL + 1; l++) {
-  // t.setValue(i, j, k, l, this.getValue(i, j) * b.getValue(k, l));
-  // }
-  // }
-  // }
-  // }
-  // return t;
-  // }
-  
-  
   /**
    * Performs the tensorial product between this second-order tensor 
    * and the informed second-order tensor, resulting in the following 
-   * fourth-order tensor:
+   * fourth-order tensor.
    * 
-   * C_ijkl = A_ik B_lj
+   * <p>C_ijkl = A_ik B_lj
    * 
    * @param b a second-order tensor
    * @return a fourth-order tensor 
    */
-  public Tensor ikVEClj(Tensor b) {
+  public Tensor ikveclj(Tensor b) {
     int dimI = this.getDimension()[0];
     int dimK = this.getDimension()[1];
     int dimL = b.getDimension()[0];
@@ -1570,11 +1184,10 @@ public class Tensor implements Serializable {
    * This method return the result of a product between two third order tensors
    * Rmnijkl = Pmij x Qnkl resulting in a sixth order tensor.
    * 
-   * @param b
-   *          a third order tensor.
+   * @param b a third order tensor.
    * @return a sixth order tensor.
    */
-  public Tensor mijVECnkl(Tensor b) {
+  public Tensor mijvecnkl(Tensor b) {
 
     int dimM = this.getDimension()[0];
     int dimI = this.getDimension()[1];
@@ -1600,79 +1213,13 @@ public class Tensor implements Serializable {
       }
     }
     return tn;
-    // Tensor r = new Tensor(6);
-    // IMatrix p1 = this.thirdOrderToVector(1);
-    // IMatrix p2 = this.thirdOrderToVector(2);
-    // IMatrix p3 = this.thirdOrderToVector(3);
-    //
-    // IMatrix q1 = m2.thirdOrderToVector(1);
-    // IMatrix q2 = m2.thirdOrderToVector(2);
-    // IMatrix q3 = m2.thirdOrderToVector(3);
-    // q1.transpose();
-    // q2.transpose();
-    // q3.transpose();
-    //
-    // IMatrix aux = new IMatrix(27, 27);
-    // aux.setZero();
-    // int l = 0;
-    // int c = 0;
-    // int contC = 0;
-    // int contL = 0;
-    // for (int i = 0; i < 9; i++) {
-    // for (int j = 0; j < 9; j++) {
-    // aux.setElement(l + 3 * contL, c + 3 * contC, p1.getElement(i, 0) *
-    // q1.getElement(0, j));
-    // aux.setElement(l + 3 * contL, c + 3 * contC + 9, p1.getElement(i, 0) *
-    // q2.getElement(0, j));
-    // aux.setElement(l + 3 * contL, c + 3 * contC + 18, p1.getElement(i, 0) *
-    // q3.getElement(0, j));
-    //
-    // aux.setElement(l + 3 * contL + 9, c + 3 * contC, p2.getElement(i, 0) *
-    // q1.getElement(0, j));
-    // aux.setElement(l + 3 * contL + 9, c + 3 * contC + 9, p2.getElement(i, 0)
-    // * q2.getElement(0, j));
-    // aux.setElement(l + 3 * contL + 9, c + 3 * contC + 18, p2.getElement(i, 0)
-    // * q3.getElement(0, j));
-    //
-    // aux.setElement(l + 3 * contL + 18, c + 3 * contC, p3.getElement(i, 0) *
-    // q1.getElement(0, j));
-    // aux.setElement(l + 3 * contL + 18, c + 3 * contC + 9, p3.getElement(i, 0)
-    // * q2.getElement(0, j));
-    // aux.setElement(l + 3 * contL + 18, c + 3 * contC + 18, p3.getElement(i,
-    // 0) * q3.getElement(0, j));
-    //
-    // if (c == 2) {
-    // c = 0;
-    // if (l == 2) {
-    // l = 0;
-    // } else {
-    // l += 1;
-    // }
-    // } else {
-    // c += 1;
-    // }
-    // }
-    // if (contC == 2) {
-    // contC = 0;
-    // if (contL == 2) {
-    // contL = 0;
-    // } else {
-    // contL++;
-    // }
-    // } else {
-    // contC++;
-    // }
-    // }
-    // r.setTensor(aux);
-    //
-    // return r;
   }
 
   /**
-   * . Cmnijkl = Amij x Bnkl
+   * Cmnijkl = Amij x Bnkl.
    * 
-   * @param b
-   * @return
+   * @param b the Tensor
+   * @return Tensor
    */
   public Tensor testVec(Tensor b) {
 
@@ -1702,20 +1249,10 @@ public class Tensor implements Serializable {
     return tn;
   }
 
-  // END OF TENSORIAL PRODUCTS
-  //////////////////////////////////////////////////////////////////////////////////////////
-
-  //////////////////////////////////////////////////////////////////////////////////////////
-  /*
-   * SET AND GET VALUES
-   */
-  //////////////////////////////////////////////////////////////////////////////////////////
-
   /**
    * Set a value in a zero order tensor: T = [...].
    * 
-   * @param value
-   *          the value to be set
+   * @param value the value to be set
    */
   public void setValue(double value) {
     this.tensor.setElement(0, 0, value);
@@ -1723,12 +1260,11 @@ public class Tensor implements Serializable {
 
   /**
    * Set a value in a specified position in a first order tensor: Ti =
-   * [...|...|...].
    * 
-   * @param i
-   *          position i=1,2,3;
-   * @param value
-   *          value
+   * <p>[...|...|...].
+   * 
+   * @param i position i=1,2,3;
+   * @param value value
    */
   public void setValue(int i, double value) {
     this.tensor.setElement(i - 1, 0, value);
@@ -1737,12 +1273,9 @@ public class Tensor implements Serializable {
   /**
    * Set a value in a specified position in a second order tensor (Tij).
    * 
-   * @param i
-   *          position i = 1,2,3;
-   * @param j
-   *          position j = 1,2,3;
-   * @param value
-   *          value.
+   * @param i position i = 1,2,3;
+   * @param j position j = 1,2,3;
+   * @param value value.
    */
   public void setValue(int i, int j, double value) {
     this.tensor.setElement(i - 1, j - 1, value);
@@ -1752,34 +1285,14 @@ public class Tensor implements Serializable {
    * Set a value in a specified position in a third order tensor (Tnij).
    * Modified for extended tensor definition.
    * 
-   * @param n
-   *          position n = 1,2,...;
-   * @param i
-   *          position i = 1,2,...;
-   * @param j
-   *          position j = 1,2,...;
-   * @param value
-   *          value.
+   * @param n position n = 1,2,...;
+   * @param i position i = 1,2,...;
+   * @param j position j = 1,2,...;
+   * @param value value.
    */
   public void setValue(int n, int i, int j, double value) {
-    // int dimN = this.getDimension()[0];
-    // int dimI = this.getDimension()[1];
     int dimJ = this.getDimension()[2];
-
     int contN = (n - 1) * dimJ;
-
-    // int contN = 0;
-    // if (this.dimension == 0) {
-    // if (n == 1) {
-    // contN = 0;
-    // } else if (n == 2) {
-    // contN = 3;
-    // } else if (n == 3) {
-    // contN = 6;
-    // }
-    // } else {
-    // contN = (n - 1) * this.dimension;
-    // }
     this.tensor.setElement(i - 1, (j - 1) + contN, value);
   }
 
@@ -1787,16 +1300,11 @@ public class Tensor implements Serializable {
    * Set a value in a specified position in a fourth order tensor (Tijkl).
    * Modified for extended tensor definition.
    * 
-   * @param i
-   *          position i = 1,2,...;
-   * @param j
-   *          position j = 1,2,...;
-   * @param k
-   *          position k = 1,2,...;
-   * @param l
-   *          position l = 1,2,...;
-   * @param value
-   *          value.
+   * @param i position i = 1,2,...;
+   * @param j position j = 1,2,...;
+   * @param k position k = 1,2,...;
+   * @param l position l = 1,2,...;
+   * @param value value.
    */
   public void setValue(int i, int j, int k, int l, double value) {
 
@@ -1806,49 +1314,20 @@ public class Tensor implements Serializable {
     int contI = (i - 1) * dimK;
     int contJ = (j - 1) * dimL;
 
-    // int contI = 0;
-    // int contJ = 0;
-    // if (this.dimension == 0) {
-    // if (i == 1) {
-    // contI = 0;
-    // } else if (i == 2) {
-    // contI = 3;
-    // } else if (i == 3) {
-    // contI = 6;
-    // }
-    // if (j == 1) {
-    // contJ = 0;
-    // } else if (j == 2) {
-    // contJ = 3;
-    // } else if (j == 3) {
-    // contJ = 6;
-    // }
-    // } else {
-    // contI = (i - 1) * this.dimension;
-    // contJ = (j - 1) * this.dimension;
-    // }
     this.tensor.setElement((k - 1) + contI, (l - 1) + contJ, value);
   }
 
   /**
    * Set a value in a specified position in a fifth order tensor (Tnijkl).
    * 
-   * @param n
-   *          index.
-   * @param i
-   *          position n = 1,2,3;
-   * @param j
-   *          position j = 1,2,3;
-   * @param k
-   *          position k = 1,2,3;
-   * @param l
-   *          position l = 1,2,3;
-   * @param value
-   *          value.
+   * @param n index.
+   * @param i position n = 1,2,3;
+   * @param j position j = 1,2,3;
+   * @param k position k = 1,2,3;
+   * @param l position l = 1,2,3;
+   * @param value value.
    */
   public void setValue(int n, int i, int j, int k, int l, double value) {
-    int dimN = this.getDimension()[0];
-    int dimI = this.getDimension()[1];
     int dimJ = this.getDimension()[2];
     int dimK = this.getDimension()[3];
     int dimL = this.getDimension()[4];
@@ -1856,55 +1335,22 @@ public class Tensor implements Serializable {
     int contI = (i - 1) * dimK;
     int contJ = (j - 1) * dimL;
     int contN = (n - 1) * dimL * dimJ;
-    // int contN = 0;
-    // if (n == 1) {
-    // contN = 0;
-    // } else if (n == 2) {
-    // contN = 9;
-    // } else if (n == 3) {
-    // contN = 18;
-    // }
-    // int contI = 0;
-    // if (i == 1) {
-    // contI = 0;
-    // } else if (i == 2) {
-    // contI = 3;
-    // } else if (i == 3) {
-    // contI = 6;
-    // }
-    // int contJ = 0;
-    // if (j == 1) {
-    // contJ = 0;
-    // } else if (j == 2) {
-    // contJ = 3;
-    // } else if (j == 3) {
-    // contJ = 6;
-    // }
     this.tensor.setElement((k - 1) + contI, (l - 1) + contJ + contN, value);
   }
 
   /**
    * Set a value in a specified position in a sixth order tensor (Tnmijkl).
    * 
-   * @param n
-   *          position n = 1,2,3;
-   * @param m
-   *          position m = 1,2,3;
-   * @param i
-   *          position i = 1,2,3;
-   * @param j
-   *          position j = 1,2,3;
-   * @param k
-   *          position k = 1,2,3;
-   * @param l
-   *          position l = 1,2,3;
-   * @param value
-   *          value.
+   * @param n position n = 1,2,3;
+   * @param m position m = 1,2,3;
+   * @param i position i = 1,2,3;
+   * @param j position j = 1,2,3;
+   * @param k position k = 1,2,3;
+   * @param l position l = 1,2,3;
+   * @param value value.
    */
   public void setValue(int n, int m, int i, int j, int k, int l, double value) {
 
-    int dimN = this.getDimension()[0];
-    int dimM = this.getDimension()[1];
     int dimI = this.getDimension()[2];
     int dimJ = this.getDimension()[3];
     int dimK = this.getDimension()[4];
@@ -1915,38 +1361,6 @@ public class Tensor implements Serializable {
     int contN = (n - 1) * dimI * dimK;
     int contM = (m - 1) * dimJ * dimL;
 
-    // int contN = 0;
-    // if (n == 1) {
-    // contN = 0;
-    // } else if (n == 2) {
-    // contN = 9;
-    // } else if (n == 3) {
-    // contN = 18;
-    // }
-    // int contM = 0;
-    // if (m == 1) {
-    // contM = 0;
-    // } else if (m == 2) {
-    // contM = 9;
-    // } else if (m == 3) {
-    // contM = 18;
-    // }
-    // int contI = 0;
-    // if (i == 1) {
-    // contI = 0;
-    // } else if (i == 2) {
-    // contI = 3;
-    // } else if (i == 3) {
-    // contI = 6;
-    // }
-    // int contJ = 0;
-    // if (j == 1) {
-    // contJ = 0;
-    // } else if (j == 2) {
-    // contJ = 3;
-    // } else if (j == 3) {
-    // contJ = 6;
-    // }
     this.tensor.setElement((k - 1) + contI + contN, (l - 1) + contJ + contM, value);
   }
 
@@ -1962,8 +1376,7 @@ public class Tensor implements Serializable {
   /**
    * Return a value in a specified position.
    * 
-   * @param i
-   *          index
+   * @param i index
    * @return value
    */
   public double getValue(int i) {
@@ -1973,10 +1386,8 @@ public class Tensor implements Serializable {
   /**
    * Return a value in a specified position.
    * 
-   * @param i
-   *          index
-   * @param j
-   *          index
+   * @param i index
+   * @param j index
    * @return value.
    */
   public double getValue(int i, int j) {
@@ -1987,32 +1398,15 @@ public class Tensor implements Serializable {
    * Return a value in a specified position. Modified for extended tensor
    * definition.
    * 
-   * @param n
-   *          index
-   * @param i
-   *          index
-   * @param j
-   *          index
+   * @param n index
+   * @param i index
+   * @param j index
    * @return value.
    * 
    */
   public double getValue(int n, int i, int j) {
-
     int dimJ = this.getDimension()[2];
     int contN = (n - 1) * dimJ;
-
-    // int contN = 0;
-    // if (this.dimension == 0) {
-    // if (n == 1) {
-    // contN = 0;
-    // } else if (n == 2) {
-    // contN = 3;
-    // } else if (n == 3) {
-    // contN = 6;
-    // }
-    // } else {
-    // contN = (n - 1) * this.dimension;
-    // }
     return this.tensor.getElement(i - 1, (j - 1) + contN);
   }
 
@@ -2020,66 +1414,32 @@ public class Tensor implements Serializable {
    * Return a value in a specified position. Modified for extended tensor
    * definition.
    * 
-   * @param i
-   *          index
-   * @param j
-   *          index
-   * @param k
-   *          index
-   * @param l
-   *          index
+   * @param i index
+   * @param j index
+   * @param k index
+   * @param l index
    * @return value.
    */
   public double getValue(int i, int j, int k, int l) {
-
     int dimK = this.getDimension()[2];
     int dimL = this.getDimension()[3];
-
     int contI = (i - 1) * dimK;
     int contJ = (j - 1) * dimL;
-    // int contI = 0;
-    // int contJ = 0;
-    // if (this.dimension == 0) {
-    // if (i == 1) {
-    // contI = 0;
-    // } else if (i == 2) {
-    // contI = 3;
-    // } else if (i == 3) {
-    // contI = 6;
-    // }
-    // if (j == 1) {
-    // contJ = 0;
-    // } else if (j == 2) {
-    // contJ = 3;
-    // } else if (j == 3) {
-    // contJ = 6;
-    // }
-    // } else {
-    // contI = (i - 1) * this.dimension;
-    // contJ = (j - 1) * this.dimension;
-    // }
     return this.tensor.getElement((k - 1) + contI, (l - 1) + contJ);
   }
 
   /**
    * Return a value in a specified position. (Modified)
    * 
-   * @param n
-   *          index
-   * @param i
-   *          index
-   * @param j
-   *          index
-   * @param k
-   *          index
-   * @param l
-   *          index
+   * @param n index
+   * @param i index
+   * @param j index
+   * @param k index
+   * @param l index
    * @return value
    */
   public double getValue(int n, int i, int j, int k, int l) {
 
-    int dimN = this.getDimension()[0];
-    int dimI = this.getDimension()[1];
     int dimJ = this.getDimension()[2];
     int dimK = this.getDimension()[3];
     int dimL = this.getDimension()[4];
@@ -2088,54 +1448,22 @@ public class Tensor implements Serializable {
     int contJ = (j - 1) * dimL;
     int contN = (n - 1) * dimL * dimJ;
 
-    // int contN = 0;
-    // if (n == 1) {
-    // contN = 0;
-    // } else if (n == 2) {
-    // contN = 9;
-    // } else if (n == 3) {
-    // contN = 18;
-    // }
-    // int contI = 0;
-    // if (i == 1) {
-    // contI = 0;
-    // } else if (i == 2) {
-    // contI = 3;
-    // } else if (i == 3) {
-    // contI = 6;
-    // }
-    // int contJ = 0;
-    // if (j == 1) {
-    // contJ = 0;
-    // } else if (j == 2) {
-    // contJ = 3;
-    // } else if (j == 3) {
-    // contJ = 6;
-    // }
     return this.tensor.getElement((k - 1) + contI, (l - 1) + contJ + contN);
   }
 
   /**
    * Return a value in a specified position.
    * 
-   * @param n
-   *          index
-   * @param m
-   *          index
-   * @param i
-   *          index
-   * @param j
-   *          index
-   * @param k
-   *          index
-   * @param l
-   *          index
+   * @param n index
+   * @param m index
+   * @param i index
+   * @param j index
+   * @param k index
+   * @param l index
    * @return value.
    */
   public double getValue(int n, int m, int i, int j, int k, int l) {
 
-    int dimN = this.getDimension()[0];
-    int dimM = this.getDimension()[1];
     int dimI = this.getDimension()[2];
     int dimJ = this.getDimension()[3];
     int dimK = this.getDimension()[4];
@@ -2146,55 +1474,13 @@ public class Tensor implements Serializable {
     int contN = (n - 1) * dimI * dimK;
     int contM = (m - 1) * dimJ * dimL;
 
-    // int contN = 0;
-    // if (n == 1) {
-    // contN = 0;
-    // } else if (n == 2) {
-    // contN = 9;
-    // } else if (n == 3) {
-    // contN = 18;
-    // }
-    // int contM = 0;
-    // if (m == 1) {
-    // contM = 0;
-    // } else if (m == 2) {
-    // contM = 9;
-    // } else if (m == 3) {
-    // contM = 18;
-    // }
-    // int contI = 0;
-    // if (i == 1) {
-    // contI = 0;
-    // } else if (i == 2) {
-    // contI = 3;
-    // } else if (i == 3) {
-    // contI = 6;
-    // }
-    // int contJ = 0;
-    // if (j == 1) {
-    // contJ = 0;
-    // } else if (j == 2) {
-    // contJ = 3;
-    // } else if (j == 3) {
-    // contJ = 6;
-    // }
     return this.tensor.getElement((k - 1) + contI + contN, (l - 1) + contJ + contM);
   }
-
-  // END OF SET AND GET VALUES
-  //////////////////////////////////////////////////////////////////////////////////////////
-
-  //////////////////////////////////////////////////////////////////////////////////////////
-  /*
-   * SUM OF TENSORS
-   */
-  //////////////////////////////////////////////////////////////////////////////////////////
 
   /**
    * Returns the sum of this tensor and t2.
    * 
-   * @param t2
-   *          the second tensor
+   * @param t2 the second tensor
    * @return the sum of this tensor and t2.
    */
   public final Tensor add2(Tensor t2) {
@@ -2208,8 +1494,7 @@ public class Tensor implements Serializable {
   /**
    * Returns the difference of this tensor and t2. ONLY SECOND ORDER TENSORS!
    * 
-   * @param t2
-   *          the second tensor
+   * @param t2 the second tensor
    * @return the difference of this tensor and t2.
    */
   public final Tensor sub3(Tensor t2) {
@@ -2226,8 +1511,7 @@ public class Tensor implements Serializable {
   /**
    * Sets the value of this tensor to the sum of this tensor and t2.
    * 
-   * @param t2
-   *          the second tensor
+   * @param t2 the second tensor
    */
   public final void add(Tensor t2) {
     IMatrix aux1 = new IMatrix(this.getTensor());
@@ -2238,8 +1522,7 @@ public class Tensor implements Serializable {
   /**
    * Sets the value of this tensor to the difference of this tensor and t2.
    * 
-   * @param t2
-   *          the second tensor
+   * @param t2 the second tensor
    */
   public final void sub2(Tensor t2) {
     IMatrix aux1 = new IMatrix(this.tensor);
@@ -2258,8 +1541,7 @@ public class Tensor implements Serializable {
    * Sets the value of this tensor equal to the negation of the Tensor
    * parameter.
    * 
-   * @param t1
-   *          The source tensor.
+   * @param t1 The source tensor.
    * @return the negation of the tensor t1.
    */
   public final Tensor negate(Tensor t1) {
@@ -2271,10 +1553,8 @@ public class Tensor implements Serializable {
   /**
    * Returns the difference of tensors t1 and t2.
    * 
-   * @param t1
-   *          the first tensor
-   * @param t2
-   *          the second tensor
+   * @param t1 the first tensor
+   * @param t2 the second tensor
    * @return the difference of tensors t1 and t2.
    */
   public final Tensor sub(Tensor t1, Tensor t2) {
@@ -2288,8 +1568,7 @@ public class Tensor implements Serializable {
   /**
    * Places the matrix values into this tensor.
    * 
-   * @param m
-   *          the matrix.
+   * @param m the matrix.
    * @return the tensor.
    */
   private Tensor toTensor(IMatrix m) {
@@ -2347,12 +1626,9 @@ public class Tensor implements Serializable {
   /**
    * Place the matrix values in a tensor with specified order and dimension.
    * 
-   * @param mat
-   *          the matrix to be placed in a tensor
-   * @param ord
-   *          the order of the tensor
-   * @param dim
-   *          the dimension the tensor
+   * @param mat the matrix to be placed in a tensor
+   * @param ord the order of the tensor
+   * @param dim the dimension the tensor
    * @return the new tensor
    */
   private Tensor toTensor(IMatrix mat, int ord, int[] dim) {
@@ -2361,20 +1637,16 @@ public class Tensor implements Serializable {
     return t;
   }
 
-  // END OF SUM OF TENSORS
-  //////////////////////////////////////////////////////////////////////////////////////////
-
   /**
    * Returns the scalar product of a third order tensor with another one of
    * third order, resulting in a fourth order tensor. PS: If some of the third
    * order tensors will be transposed, these will not have to be transposed
    * before calling the method.
    * 
-   * @param m2
-   *          The second third order tensor.
+   * @param m2 The second third order tensor.
    * @return the fourth order tensor.
    */
-  public Tensor ijkDOTimn(Tensor m2) {
+  public Tensor ijkdotimn(Tensor m2) {
     Tensor m = new Tensor(4);
     m.setZero();
     int a = 1;
@@ -2414,12 +1686,10 @@ public class Tensor implements Serializable {
    * Returns the scalar product of a third order tensor (this) with another one
    * of first order, resulting in a second order tensor.
    * 
-   * @param m2
-   *          The first order tensor.
+   * @param m2 The first order tensor.
    * @return the second order tensor.
    */
-  public Tensor ijkDOTi(Tensor m2) {
-    IMatrix a = new IMatrix(this.tensor);
+  public Tensor ijkdoti(Tensor m2) {
     IMatrix b = new IMatrix(9, 3);
     b.setElement(0, 0, m2.getElement(0, 0));
     b.setElement(1, 1, m2.getElement(0, 0));
@@ -2431,6 +1701,7 @@ public class Tensor implements Serializable {
     b.setElement(7, 1, m2.getElement(2, 0));
     b.setElement(8, 2, m2.getElement(2, 0));
     IMatrix ab = new IMatrix(3, 3);
+    IMatrix a = new IMatrix(this.tensor);
     ab.mul(a, b);
     return this.toTensor(ab);
   }
@@ -2441,12 +1712,11 @@ public class Tensor implements Serializable {
    * 
    * <P>PS: The third order tensor (this) does not have to be transposed.
    * 
-   * @param m2
-   *          The first order tensor.
+   * @param m2 The first order tensor.
    * @return the second order tensor.
    */
-  public Tensor ijkTransposeDOTi(Tensor m2) {
-    return m2.iDOTijk(this);
+  public Tensor ijkTransposeDotI(Tensor m2) {
+    return m2.idotijk(this);
   }
 
   /**
@@ -2459,8 +1729,8 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * @param order
-   *          the order to set
+   * Sets the order.
+   * @param order the order to set
    */
   public void setOrder(int order) {
     this.order = order;
@@ -2469,10 +1739,8 @@ public class Tensor implements Serializable {
   /**
    * Retrieves the value at the specified row and column of this tensor.
    * 
-   * @param row
-   *          the row number to be retrieved (zero indexed)
-   * @param column
-   *          the column number to be retrieved (zero indexed)
+   * @param row the row number to be retrieved (zero indexed)
+   * @param column the column number to be retrieved (zero indexed)
    * @return the value at the indexed element
    */
   public final double getElement(int row, int column) {
@@ -2482,12 +1750,9 @@ public class Tensor implements Serializable {
   /**
    * Modifies the value at the specified row and column of this tensor.
    * 
-   * @param row
-   *          the row number to be modified (zero indexed)
-   * @param column
-   *          the column number to be modified (zero indexed)
-   * @param value
-   *          the new tensor element value
+   * @param row the row number to be modified (zero indexed)
+   * @param column the column number to be modified (zero indexed)
+   * @param value the new tensor element value
    */
   public final void setElement(int row, int column, double value) {
     this.tensor.setElement(row, column, value);
@@ -2547,8 +1812,7 @@ public class Tensor implements Serializable {
    * Returns the kronecker product between the this tensor and the tensor t2.
    * The kronecker product creates higher dimensional objects.
    * 
-   * @param t2
-   *          The second tensor.
+   * @param t2 The second tensor.
    * @return The kronecker product.
    */
   public Tensor kroneckerProduct(Tensor t2) {
@@ -2561,25 +1825,11 @@ public class Tensor implements Serializable {
   /**
    * Returns the number of colmuns of the tensor t1.
    * 
-   * @param t1
-   *          The tensor for which if it desires to know the number of columns
-   *          when this is represented as a matrix.
+   * @param t1 The tensor for which if it desires to know the number of columns when this is represented as a matrix.
    * @return number of columns of the tensor t1.
    */
   private int getNumCol(Tensor t1) {
     return t1.getTensor().getNumCol();
-  }
-
-  /**
-   * Returns the number of rows of the tensor t1.
-   * 
-   * @param t1
-   *          The tensor for which if it desires to know the line number when
-   *          this is represented as a matrix.
-   * @return number of rows of the tensor t1.
-   */
-  private int getNumRow(Tensor t1) {
-    return t1.getTensor().getNumRow();
   }
 
   /**
@@ -2589,6 +1839,16 @@ public class Tensor implements Serializable {
    */
   public int getNumCol() {
     return this.tensor.getNumCol();
+  }
+  
+  /**
+   * Returns the number of rows of the tensor t1.
+   * 
+   * @param t1 The tensor for which if it desires to know the line number when this is represented as a matrix.
+   * @return number of rows of the tensor t1.
+   */
+  private int getNumRow(Tensor t1) {
+    return t1.getTensor().getNumRow();
   }
 
   /**
@@ -2604,10 +1864,8 @@ public class Tensor implements Serializable {
    * Returns the value of the scalar multiplication of the scale factor with the
    * this tensor.
    * 
-   * @param s
-   *          The scalar value
-   * @return The value of the scalar multiplication of the scale factor with the
-   *         this tensor.
+   * @param s The scalar value
+   * @return The value of the scalar multiplication of the scale factor with the this tensor.
    */
   public Tensor scale(double s) {
     this.tensor.scale(s);
@@ -2618,10 +1876,8 @@ public class Tensor implements Serializable {
    * Returns the value of the scalar multiplication of the scale factor with the
    * this tensor.
    * 
-   * @param s
-   *          The scalar value
-   * @return The value of the scalar multiplication of the scale factor with the
-   *         this tensor.
+   * @param s The scalar value
+   * @return The value of the scalar multiplication of the scale factor with the this tensor.
    */
   public Tensor scale2(double s) {
     Tensor r = new Tensor(this.getOrder(), this.getDimension());
@@ -2633,8 +1889,7 @@ public class Tensor implements Serializable {
   /**
    * Returns all the values of the tensor t1 to zero.
    * 
-   * @param t1
-   *          the tensor that will be zeroed.
+   * @param t1 the tensor that will be zeroed.
    * @return all the values of the tensor t1 to zero.
    */
   public Tensor setZero(Tensor t1) {
@@ -2653,11 +1908,10 @@ public class Tensor implements Serializable {
    * This method return the result of a product between two second order tensor
    * resulting in a fourth order tensor: Rijkl = Pij x Qkl.
    * 
-   * @param m2
-   *          a second order tensor.
+   * @param m2 a second order tensor.
    * @return a fourth order tensor.
    */
-  public Tensor ijVECklSYM(Tensor m2) {
+  public Tensor ijvecklSym(Tensor m2) {
     Tensor r = new Tensor(4);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
@@ -2676,11 +1930,10 @@ public class Tensor implements Serializable {
    * This method return the result of a product between two second order tensor
    * resulting in a fourth order tensor: Rijkl = Pij x Qkl.
    * 
-   * @param m2
-   *          a second order tensor.
+   * @param m2 a second order tensor.
    * @return a fourth order tensor.
    */
-  public Tensor ikDOTkj(Tensor m2) {
+  public Tensor ikdotkj(Tensor m2) {
     Tensor r = new Tensor(2);
     for (int i = 0; i < this.getNumRow(); i++) {
       for (int j = 0; j < this.getNumCol(); j++) {
@@ -2696,11 +1949,10 @@ public class Tensor implements Serializable {
    * This method return the result of a product between two fourth order tensor
    * resulting in a fourth order tensor: Rijkl = Pijnm x Qnmkl.
    * 
-   * @param t
-   *          a fourth order tensor.
+   * @param t a fourth order tensor.
    * @return a fourth order tensor.
    */
-  public Tensor ijnmDOTnmkl(Tensor t) {
+  public Tensor ijnmdotnmkl(Tensor t) {
     Tensor r = new Tensor(4);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
@@ -2725,11 +1977,10 @@ public class Tensor implements Serializable {
    * and a second order tensor resulting in a third order tensor: Rmij = Pmijkl
    * x Qkl.
    * 
-   * @param m2
-   *          a third order tensor.
+   * @param m2 a third order tensor.
    * @return a third order tensor.
    */
-  public Tensor mijklDOTkl(Tensor m2) {
+  public Tensor mijkldotkl(Tensor m2) {
     Tensor r = new Tensor(3);
     IMatrix aux = new IMatrix(3, 9);
     aux.setZero();
@@ -2759,11 +2010,10 @@ public class Tensor implements Serializable {
    * tensor and a sixth order tensor resulting in a fourth order tensor: Rijkl =
    * Pnm x Qnmijkl.
    * 
-   * @param m2
-   *          a sixth order tensor.
+   * @param m2 a sixth order tensor.
    * @return a sixth order tensor.
    */
-  public Tensor ijklpqDOTmpq(Tensor m2) {
+  public Tensor ijklpqdotmpq(Tensor m2) {
     Tensor r = new Tensor(5);
 
     for (int i = 1; i <= 3; i++) {
@@ -2791,11 +2041,10 @@ public class Tensor implements Serializable {
    * tensor and a sixth order tensor resulting in a fourth order tensor: Rijkl =
    * Pnm x Qnmijkl.
    * 
-   * @param m2
-   *          a sixth order tensor.
+   * @param m2 a sixth order tensor.
    * @return a sixth order tensor.
    */
-  public Tensor pqijklDOTpq(Tensor m2) {
+  public Tensor pqijkldotpq(Tensor m2) {
     Tensor r = new Tensor(4);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
@@ -2820,11 +2069,10 @@ public class Tensor implements Serializable {
    * tensor and a second order tensor resulting in a sixth order tensor: Rnmijkl
    * = Qijkl x Pnm.
    * 
-   * @param p
-   *          a second order tensor.
+   * @param p a second order tensor.
    * @return r sixth order tensor.
    */
-  public Tensor ijklVECnm(Tensor p) {
+  public Tensor ijklvecnm(Tensor p) {
     Tensor r = new Tensor(6);
     int row = 0;
     int col = 0;
@@ -2846,11 +2094,10 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * @param p
-   *          tensor
+   * @param p tensor
    * @return tensor.
    */
-  public Tensor ikVECjl(Tensor p) {
+  public Tensor ikvecjl(Tensor p) {
     Tensor r = new Tensor(4);
     for (int i = 1; i <= 3; i++) {
       for (int k = 1; k <= 3; k++) {
@@ -2865,11 +2112,10 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * @param p
-   *          tensor
+   * @param p tensor
    * @return tensor.
    */
-  public Tensor ilVECjk(Tensor p) {
+  public Tensor ilvecjk(Tensor p) {
     Tensor r = new Tensor(4);
     for (int i = 1; i <= 3; i++) {
       for (int k = 1; k <= 3; k++) {
@@ -2886,8 +2132,7 @@ public class Tensor implements Serializable {
   /**
    * This method return the result of a kronecker product between two tensors.
    * 
-   * @param p
-   *          a second order tensor.
+   * @param p a second order tensor.
    * @return r the result tensor.
    */
   public Tensor kronecker(Tensor p) {
@@ -2956,8 +2201,7 @@ public class Tensor implements Serializable {
    * [t123] [t223] [t323] [t131] [t231] [t331] [t132] [t232] [t332] [t133]
    * [t233] [t333]
    * 
-   * @param n
-   *          index
+   * @param n index
    * @return a column matrix.
    */
   public IMatrix thirdOrderToVector(int n) {
@@ -2991,8 +2235,7 @@ public class Tensor implements Serializable {
   /**
    * Set the IMatrix to tensor.
    * 
-   * @param tensor
-   *          the tensor to set
+   * @param tensor the tensor to set
    */
   public void setTensor(IMatrix tensor) {
     int numRow = tensor.getNumRow();
@@ -3004,19 +2247,13 @@ public class Tensor implements Serializable {
     }
   }
 
-  // ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // New tensorial operations used for Microplanes Unified Models
-  // ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
   /**
-   * Returns the sum between one second order tensor and other second order
-   * tensor.
+   * Returns the sum between one second order tensor and other second order tensor.
    * 
-   * @param tensor2
-   *          The second order tensor.
+   * @param tensor2 The second order tensor.
    * @return The second order tensor.
    */
-  public Tensor ijADDij(Tensor tensor2) {
+  public Tensor ijaddij(Tensor tensor2) {
     Tensor t2 = new Tensor(4);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
@@ -3032,11 +2269,10 @@ public class Tensor implements Serializable {
    * Returns the sum between one fourth order tensor and other fourth order
    * tensor.
    * 
-   * @param tensor4
-   *          The fourth order tensor.
+   * @param tensor4 The fourth order tensor.
    * @return The fourth order tensor.
    */
-  public Tensor ijklADDijkl(Tensor tensor4) {
+  public Tensor ijkladdijkl(Tensor tensor4) {
 
     int dimI = this.getDimension()[0];
     int dimJ = this.getDimension()[0];
@@ -3064,12 +2300,10 @@ public class Tensor implements Serializable {
    * Returns the sum between one fourth order tensor and other fourth order
    * tensor.
    * 
-   * @param tensor4
-   *          The fourth order tensor.
-   * @param otherTensor
-   *          The fourth order tensor.
+   * @param tensor4 The fourth order tensor.
+   * @param otherTensor The fourth order tensor.
    */
-  public final void ijklADDijkl(Tensor tensor4, Tensor otherTensor) {
+  public final void ijkladdijkl(Tensor tensor4, Tensor otherTensor) {
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
         for (int k = 1; k <= 3; k++) {
@@ -3083,19 +2317,16 @@ public class Tensor implements Serializable {
     }
   }
 
-  // End Temporary Methods -------------------------------
-
   /**
    * Returns the contractions between a third order tensor with another third
    * order tensor, resulting in a fourth order tensor.
    * 
    * <P>The Unit Testing was performed in this method. (1-OK!!!!)
    * 
-   * @param t3
-   *          The third order tensor.
+   * @param t3 The third order tensor.
    * @return The fourth order tensor.
    */
-  public Tensor pijDOTpkl(Tensor t3) {
+  public Tensor pijdotpkl(Tensor t3) {
     Tensor t4 = new Tensor(4);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
@@ -3119,11 +2350,10 @@ public class Tensor implements Serializable {
    * 
    * <P>Unit testing performed in this method. (2-OK!!!!)
    * 
-   * @param t1
-   *          The first order tensor.
+   * @param t1 The first order tensor.
    * @return The second order tensor.
    */
-  public Tensor pijDOTp(Tensor t1) {
+  public Tensor pijdotp(Tensor t1) {
     Tensor t2 = new Tensor(2);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
@@ -3143,11 +2373,10 @@ public class Tensor implements Serializable {
    * 
    * <P>Unit testing performed in this method. (OK!!!!)
    * 
-   * @param t3
-   *          The third order tensor.
+   * @param t3 The third order tensor.
    * @return The second order tensor.
    */
-  public Tensor pDOTpkl(Tensor t3) {
+  public Tensor pdotpkl(Tensor t3) {
     Tensor t2 = new Tensor(2);
     for (int k = 1; k <= 3; k++) {
       for (int l = 1; l <= 3; l++) {
@@ -3165,11 +2394,10 @@ public class Tensor implements Serializable {
    * Returns the contractions between a third order tensor with another second
    * order tensor, resulting in a first order tensor.
    * 
-   * @param t2
-   *          The second order tensor.
+   * @param t2 The second order tensor.
    * @return The first order tensor.
    */
-  public Tensor ijkDOTij(Tensor t2) {
+  public Tensor ijkdotij(Tensor t2) {
     Tensor t1 = new Tensor(1);
     for (int k = 1; k <= 3; k++) {
       double value = 0.0;
@@ -3239,11 +2467,10 @@ public class Tensor implements Serializable {
    * Returns the scalar product of a fourth order tensor with another one of
    * second order, resulting in a second order tensor.
    * 
-   * @param m2
-   *          The second third order tensor.
+   * @param m2 The second third order tensor.
    * @return the second order tensor.
    */
-  public Tensor klDOTklij(Tensor m2) {
+  public Tensor kldotklij(Tensor m2) {
     Tensor m = new Tensor(2);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
@@ -3259,24 +2486,6 @@ public class Tensor implements Serializable {
     return m;
   }
 
-  // ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // The next methods are duplicated.
-  // ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-  // /**
-  // * Returns the deviatoric part of the fourth order identity tensor.
-  // *
-  // * The Unit Testing was performed in this method. (OK!!!!) Its method is
-  // equal the method "deviatoricFourOrderTensor()". Deleting!
-  // *
-  // * @return the deviatoric part of the fourth order identity tensor.
-  // */
-  // public Tensor deviatoricIdentity() {
-  // Tensor iSym = this.symmetricIdentity();
-  // Tensor iVol = this.volumetricIdentity();
-  // return this.sub(iSym, iVol);
-  // }
-
   @Override
   public String toString() {
     String s = "\n";
@@ -3285,456 +2494,6 @@ public class Tensor implements Serializable {
     s += tensor.toString() + "\n";
     return s;
   }
-
-  // ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  /*
-   * New set of methods realized in order to extend the new constitutive model
-   * framework to micro-morphic materials. This set of methods realizes an
-   * extended definition of tensor, characterized by and order (e.i. the number
-   * of indexes) and by a dimension (e.i. the range of variation of each index,
-   * assumed to be the same for each index). This formulation extends the
-   * previous one where the range of each index was three.
-   */
-  // ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-  // /**
-  // * Returns the total contraction of this tensor with the indicated tensor,
-  // * e.g. Cij = Aijkl Bkl or Ckl = Bij Aijkl.
-  // * The Unit Testing was performed in this method.
-  // * @param tn the indicated tensor
-  // * @return the total contraction of this tensor with the indicated one
-  // */
-  // public Tensor cont(Tensor tn) {
-  // Tensor t = null;
-  // int ord1 = this.order;
-  // int ord2 = tn.getOrder();
-  // if (ord1 == ord2) { //Tensors with the same order
-  // switch (ord1) {
-  // //case 0:
-  // //
-  // // break;
-  // case 1:
-  // t = this.iCONTi(this, tn); //Ai Bi
-  // break;
-  // case 2:
-  // t = this.ijCONTij(this, tn); //Aij Bij
-  // break;
-  // case 3:
-  // t = ijkCONTijk(this, tn); //Aijk Bijk
-  // break;
-  // case 4:
-  // t = this.ijklCONTijkl(this, tn); //Aijkl Bijkl
-  // break;
-  // default:
-  // break;
-  // } //End of switch
-  // } else if (ord1 > ord2) {
-  // switch (ord1) {
-  // case 2: //Aij Bj
-  // t = this.ijCONTj(this, tn);
-  // break;
-  // case 3: //Aijk Bjk or Aijk Bk
-  // if (ord2 == 1) {
-  // t = this.ijkCONTk(this, tn); //Aijk Bk
-  // } else if (ord2 == 2) {
-  // t = this.ijkCONTjk(this, tn); //Aijk Bjk
-  // }
-  // break;
-  // case 4: //Aijkl Bjkl or Aijkl Bkl or Aijkl Bl
-  // if (ord2 == 1) {
-  // t = this.ijklCONTl(this, tn); //Aijkl Bl
-  // } else if (ord2 == 2) {
-  // t = this.ijklCONTkl(this, tn); //Aijkl Bkl
-  // } else if (ord2 == 3) {
-  // t = this.ijklCONTjkl(this, tn); //Aijkl Bjkl
-  // }
-  // break;
-  // default:
-  // break;
-  // } //End of switch
-  // } else if (ord1 < ord2) {
-  // switch (ord1) {
-  // case 1: //Ai Bij or Ai Bijk or Ai Bijkl
-  // if (ord2 == 2) {
-  // t = this.iCONTij(this, tn); //Ai Bij
-  // } else if (ord2 == 3) {
-  // t = this.iCONTijk(this, tn); //Ai Bijk
-  // } else if (ord2 == 4) {
-  // t = this.iCONTijkl(this, tn); //Ai Bijkl
-  // }
-  // break;
-  // case 2: //Aij Bijk or Aij Bijkl
-  // if (ord2 == 3) {
-  // t = this.ijCONTijk(this, tn); //Aij Bijk
-  // } else if (ord2 == 4) {
-  // t = this.ijCONTijkl(this, tn); //Aij Bijkl
-  // }
-  // break;
-  // case 3: //Aijk Bijkl
-  // t = ijkCONTijkl(this, tn);
-  // break;
-  // default:
-  // break;
-  // } //End of switch
-  // } //End of control over tensors order
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction C = Ai Bi.
-  // * The Unit Testing was performed in this method.
-  // * @param a a first order tensor
-  // * @param b a first order tensor
-  // * @return a zero order tensor
-  // */
-  // private Tensor iCONTi(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // double c = 0;
-  // for (int i = 1; i < dim + 1; i++) {
-  // c += a.getValue(i) * b.getValue(i);
-  // }
-  // t.setValue(c);
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction Cj = Ai Bij.
-  // * The Unit Testing was performed in this method.
-  // * @param a a first order tensor
-  // * @param b a second order tensor
-  // * @return a first order tensor
-  // */
-  // private Tensor iCONTij(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // for (int j = 1; j < dim + 1; j++) {
-  // double c = 0;
-  // for (int i = 1; i < dim + 1; i++) {
-  // c += a.getValue(i) * b.getValue(i, j);
-  // }
-  // t.setValue(j, c);
-  // }
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction Cjk = Ai Bijk.
-  // * The Unit Testing was performed in this method.
-  // * @param a a first order tensor
-  // * @param b a second order tensor
-  // * @return a second order tensor
-  // */
-  // private Tensor iCONTijk(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // for (int j = 1; j < dim + 1; j++) {
-  // for (int k = 1; k < dim + 1; k++) {
-  // double c = 0;
-  // for (int i = 1; i < dim + 1; i++) {
-  // c += a.getValue(i) * b.getValue(i, j, k);
-  // }
-  // t.setValue(j, k, c);
-  // }
-  // }
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction Cjkl = Ai Bijkl.
-  // * The Unit Testing was performed in this method.
-  // * @param a a first order tensor
-  // * @param b a fourth order tensor
-  // * @return a third order tensor
-  // */
-  // private Tensor iCONTijkl(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // for (int j = 1; j < dim + 1; j++) {
-  // for (int k = 1; k < dim + 1; k++) {
-  // for (int l = 1; l < dim + 1; l++) {
-  // double c = 0;
-  // for (int i = 1; i < dim + 1; i++) {
-  // c += a.getValue(i) * b.getValue(i, j, k, l);
-  // }
-  // t.setValue(j, k, l, c);
-  // }
-  // }
-  // }
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction C = Aij Bij.
-  // * The Unit Testing was performed in this method.
-  // * @param a a second order tensor
-  // * @param b a second order tensor
-  // * @return a zero order tensor
-  // */
-  // private Tensor ijCONTij(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // double c = 0;
-  // for (int i = 1; i < dim + 1; i++) {
-  // for (int j = 1; j < dim + 1; j++) {
-  // c += a.getValue(i, j) * b.getValue(i, j);
-  // }
-  // }
-  // t.setValue(c);
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction Ck = Aij Bijk.
-  // * The Unit Testing was performed in this method.
-  // * @param a a second order tensor
-  // * @param b a third order tensor
-  // * @return a first order tensor
-  // */
-  // private Tensor ijCONTijk(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // for (int k = 1; k < dim + 1; k++) {
-  // double c = 0;
-  // for (int i = 1; i < dim + 1; i++) {
-  // for (int j = 1; j < dim + 1; j++) {
-  // c += a.getValue(i, j) * b.getValue(i, j, k);
-  // }
-  // }
-  // t.setValue(k, c);
-  // }
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction Ckl = Aij Bijkl.
-  // * The Unit Testing was performed in this method.
-  // * @param a a second order tensor
-  // * @param b a fourth order tensor
-  // * @return a third order tensor
-  // */
-  // private Tensor ijCONTijkl(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // for (int k = 1; k < dim + 1; k++) {
-  // for (int l = 1; l < dim + 1; l++) {
-  // double c = 0;
-  // for (int i = 1; i < dim + 1; i++) {
-  // for (int j = 1; j < dim + 1; j++) {
-  // c += a.getValue(i, j) * b.getValue(i, j, k, l);
-  // }
-  // }
-  // t.setValue(k, l, c);
-  // }
-  // }
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor product C = Aijk Bijk.
-  // * The Unit Testing was performed in this method.
-  // * @param a a third order tensor
-  // * @param b a third order tensor
-  // * @return a zero order tensor
-  // */
-  // private Tensor ijkCONTijk(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // double c = 0;
-  // for (int i = 1; i < dim + 1; i++) {
-  // for (int j = 1; j < dim + 1; j++) {
-  // for (int k = 1; k < dim + 1; k++) {
-  // c += a.getValue(i, j, k) * b.getValue(i, j, k);
-  // }
-  // }
-  // }
-  // t.setValue(c);
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction Cl = Aijk Bijkl.
-  // * The Unit Testing was performed in this method.
-  // * @param a a third order tensor
-  // * @param b a fourth order tensor
-  // * @return a first order tensor
-  // */
-  // private Tensor ijkCONTijkl(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // for (int l = 1; l < dim + 1; l++) {
-  // double c = 0;
-  // for (int i = 1; i < dim + 1; i++) {
-  // for (int j = 1; j < dim + 1; j++) {
-  // for (int k = 1; k < dim + 1; k++) {
-  // c += a.getValue(i, j, k) * b.getValue(i, j, k, l);
-  // }
-  // }
-  // }
-  // t.setValue(l, c);
-  // }
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction C = Aijkl Bijkl.
-  // * The Unit Testing was performed in this method.
-  // * @param a a fourth order tensor
-  // * @param b a fourth order tensor
-  // * @return a zero order tensor
-  // */
-  // private Tensor ijklCONTijkl(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // double c = 0;
-  // for (int i = 1; i < dim + 1; i++) {
-  // for (int j = 1; j < dim + 1; j++) {
-  // for (int k = 1; k < dim + 1; k++) {
-  // for (int l = 1; l < dim + 1; l++) {
-  // c += a.getValue(i, j, k, l) * b.getValue(i, j, k, l);
-  // }
-  // }
-  // }
-  // }
-  // t.setValue(c);
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction Ci = Aij Bj.
-  // * The Unit Testing was performed in this method.
-  // * @param a a second order tensor
-  // * @param b a first order tensor
-  // * @return a first order tensor
-  // */
-  // private Tensor ijCONTj(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // for (int i = 1; i < dim + 1; i++) {
-  // double c = 0;
-  // for (int j = 1; j < dim + 1; j++) {
-  // c += a.getValue(i, j) * b.getValue(j);
-  // }
-  // t.setValue(i, c);
-  // }
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction Cij = Aijk Bk.
-  // * The Unit Testing was performed in this method.
-  // * @param a a third order tensor
-  // * @param b a first order tensor
-  // * @return a second order tensor
-  // */
-  // private Tensor ijkCONTk(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // for (int i = 1; i < dim + 1; i++) {
-  // for (int j = 1; j < dim + 1; j++) {
-  // double c = 0;
-  // for (int k = 1; k < dim + 1; k++) {
-  // c += a.getValue(i, j, k) * b.getValue(k);
-  // }
-  // t.setValue(i, j, c);
-  // }
-  // }
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction Cijk = Aijkl Bl.
-  // * The Unit Testing was performed in this method.
-  // * @param a a fourth order tensor
-  // * @param b a first order tensor
-  // * @return a third order tensor
-  // */
-  // private Tensor ijklCONTl(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // for (int i = 1; i < dim + 1; i++) {
-  // for (int j = 1; j < dim + 1; j++) {
-  // for (int k = 1; k < dim + 1; k++) {
-  // double c = 0;
-  // for (int l = 1; l < dim + 1; l++) {
-  // c += a.getValue(i, j, k, l) * b.getValue(l);
-  // }
-  // t.setValue(i, j, k, c);
-  // }
-  // }
-  // }
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction Ci = Aijk Bjk.
-  // * The Unit Testing was performed in this method.
-  // * @param a a third order tensor
-  // * @param b a second order tensor
-  // * @return a first order tensor
-  // */
-  // private Tensor ijkCONTjk(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // for (int i = 1; i < dim + 1; i++) {
-  // double c = 0;
-  // for (int j = 1; j < dim + 1; j++) {
-  // for (int k = 1; k < dim + 1; k++) {
-  // c += a.getValue(i, j, k) * b.getValue(j, k);
-  // }
-  // }
-  // t.setValue(i, c);
-  // }
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction Ci = Aijkl Bjkl.
-  // * The Unit Testing was performed in this method.
-  // * @param a a fourth order tensor
-  // * @param b a third order tensor
-  // * @return a first order tensor
-  // */
-  // private Tensor ijklCONTjkl(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // for (int i = 1; i < dim + 1; i++) {
-  // double c = 0;
-  // for (int j = 1; j < dim + 1; j++) {
-  // for (int k = 1; k < dim + 1; k++) {
-  // for (int l = 1; l < dim + 1; l++) {
-  // c += a.getValue(i, j, k, l) * b.getValue(j, k, l);
-  // }
-  // }
-  // }
-  // t.setValue(i, c);
-  // }
-  // return t;
-  // }
-  //
-  // /**
-  // * Performs the tensor contraction Cij = Aijkl Bkl.
-  // * The Unit Testing was performed in this method.
-  // * @param a a fourth order tensor
-  // * @param b a second order tensor
-  // * @return a second order tensor
-  // */
-  // private Tensor ijklCONTkl(Tensor a, Tensor b) {
-  // int dim = a.getDimension();
-  // Tensor t = new Tensor(Math.abs(a.getOrder() - b.getOrder()), dim);
-  // for (int i = 1; i < dim + 1; i++) {
-  // for (int j = 1; j < dim + 1; j++) {
-  // double c = 0;
-  // for (int k = 1; k < dim + 1; k++) {
-  // for (int l = 1; l < dim + 1; l++) {
-  // c += a.getValue(i, j, k, l) * b.getValue(k, l);
-  // }
-  // }
-  // t.setValue(i, j, c);
-  // }
-  // }
-  // return t;
-  // }
 
   /**
    * Returns the deviatoric part of this second order tensor tensor. The Unit
@@ -3746,7 +2505,6 @@ public class Tensor implements Serializable {
     Tensor t = new Tensor(this.getOrder(), this.getDimension());
     Tensor d = new Tensor(this.getOrder(), this.getDimension());
     d.getTensor().setIdentity();
-    // d.scale(-(1.0 / 3.0) * this.trace());
     t = this.add2(d.scale2(-(1.0 / 3.0) * this.trace()));
     return t;
   }
@@ -3755,8 +2513,7 @@ public class Tensor implements Serializable {
    * Returns the second order identity tensor, for the informed dimension. The
    * Unit Testing was performed in this method.
    * 
-   * @param dim
-   *          the informed dimension of the tensor
+   * @param dim the informed dimension of the tensor
    * @return the second order identity tensor
    */
   public static Tensor secondOrdId(int dim) {
@@ -3781,8 +2538,7 @@ public class Tensor implements Serializable {
    * fourth order tensor, for the informed dimension. The Unit Testing was
    * performed in this method.
    * 
-   * @param dim
-   *          the specified dimension of the tensor
+   * @param dim the specified dimension of the tensor
    * @return the fourth order identity tensor
    */
   public static Tensor fourthOrdId(int dim) {
@@ -3810,8 +2566,7 @@ public class Tensor implements Serializable {
    * <P>This method should be used in case of reduced problems (e.g., plane-stress)
    * where only active components are considered.
    * 
-   * @param id
-   *          The informed second-order identity tensor
+   * @param id The informed second-order identity tensor
    * @return The fourth-order identity tensor
    */
   public static Tensor fourthOrdId(Tensor id) {
@@ -3846,8 +2601,7 @@ public class Tensor implements Serializable {
    * a fourth order tensor, for the informed dimension. The Unit Testing was
    * performed in this method.
    * 
-   * @param dim
-   *          the specified dimension of the tensor
+   * @param dim the specified dimension of the tensor
    * @return the fourth order identity tensor
    */
   public static Tensor fourthOrdIdT(int dim) {
@@ -3875,8 +2629,7 @@ public class Tensor implements Serializable {
    * <P>This method should be used in case of reduced problems (e.g., plane-stress)
    * where only active components are considered.
    * 
-   * @param id
-   *          The informed second-order identity tensor
+   * @param id The informed second-order identity tensor
    * @return The fourth-order identity tensor
    */
   public static Tensor fourthOrdIdT(Tensor id) {
@@ -3910,8 +2663,7 @@ public class Tensor implements Serializable {
    * Returns the fourth order symmetric identity tensor, for the informed
    * dimension.
    * 
-   * @param dim
-   *          the dimension
+   * @param dim the dimension
    * @return the fourth order symmetric identity tensor
    */
   public static Tensor fourthOrdIdSym(int dim) {
@@ -3936,17 +2688,16 @@ public class Tensor implements Serializable {
    * | 0 1 0 |<br>
    * | 0 0 0 |<br>
    * 
-   * @param id
-   *          The second-order identity tensor
+   * @param id The second-order identity tensor
    * @return The fourth order symmetric identity tensor
    */
   public static Tensor fourthOrdIdSym(Tensor id) {
     int dim = id.getDimension()[0];
     Tensor t = new Tensor(4, dim);
     Tensor iD = Tensor.fourthOrdId(id);
-    Tensor iDT = Tensor.fourthOrdIdT(id);
+    Tensor iDt = Tensor.fourthOrdIdT(id);
 
-    t = iD.add2(iDT);
+    t = iD.add2(iDt);
     t = t.scale2(0.5);
 
     return t;
@@ -3967,8 +2718,7 @@ public class Tensor implements Serializable {
    * Returns the fourth order skew-symmetric identity tensor, for the informed
    * dimension.
    * 
-   * @param dim
-   *          the dimension
+   * @param dim the dimension
    * @return the fourth order skew-symmetric identity tensor
    */
   public static Tensor fourthOrdIdSkw(int dim) {
@@ -4004,36 +2754,20 @@ public class Tensor implements Serializable {
    * | 0 1 0 |<br>
    * | 0 0 0 |<br>
    * 
-   * @param id
-   *          The second-order identity tensor
+   * @param id The second-order identity tensor
    * @return The fourth order skew-symmetric identity tensor
    */
   public static Tensor fourthOrdIdSkw(Tensor id) {
     int dim = id.getDimension()[0];
     Tensor t = new Tensor(4, dim);
     Tensor iD = Tensor.fourthOrdId(id);
-    Tensor iDT = Tensor.fourthOrdIdT(id);
+    Tensor iDt = Tensor.fourthOrdIdT(id);
 
-    t = iD.sub3(iDT);
+    t = iD.sub3(iDt);
     t = t.scale2(0.5);
 
     return t;
   }
-
-  /**
-   * Returns the fourth-order volumetric projector tensor, with dimension three.
-   * 
-   * <P>Pv = 1/3 id_ij id_kl
-   * 
-   * @return The fourth-order volumetric projector tensor
-   */
-  // public Tensor getVolumetricProjector() {
-  //
-  // Tensor id = Tensor.secondOrdId();
-  // Tensor pV = id.ijVECkl(id);
-  // return pV.scale(1.0 / 3.0);
-  //
-  // }
 
   /**
    * Return the trace of this tensor. Must be a second order tensor! The Unit
@@ -4052,8 +2786,7 @@ public class Tensor implements Serializable {
   /**
    * Sets the dimension of this tensor.
    * 
-   * @param dim
-   *          the dimension of this tensor
+   * @param dim the dimension of this tensor
    */
   public void setDimension(int[] dim) {
     this.dimension = dim;
@@ -4069,8 +2802,9 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the transposition of this tensor. It is limited to second order
-   * tensors!!!!!!!!!!!! The Unit Testing was performed in this method.
+   * Returns the transposition of this tensor. 
+   * It is limited to second order tensors! 
+   * The Unit Testing was performed in this method.
    * 
    * @return the transposed tensor
    */
@@ -4087,13 +2821,6 @@ public class Tensor implements Serializable {
 
     return t;
   }
-
-  // ----------------------------------------------------------------
-  /*
-   * 
-   * Methods that allow to obtain sub-tensors or invariants of subtensors
-   * 
-   */
 
   /**
    * Returns a sub-tensor of this tensor. The sub-tensor is identified by means
@@ -4117,12 +2844,8 @@ public class Tensor implements Serializable {
    * 
    * <P>S2 = 105
    * 
-   * @param initialInd
-   *          The initial values of the indexes of the sub-tensor w.r.t. the
-   *          global tensor
-   * @param finalInd
-   *          The final values of the indexes of the sub-tensor w.r.t. the
-   *          global tensor
+   * @param initialInd The initial values of the indexes of the sub-tensor w.r.t. the global tensor
+   * @param finalInd The final values of the indexes of the sub-tensor w.r.t. the global tensor
    * @return The sub-tensor
    */
   public Tensor getSubTensor(int[] initialInd, int[] finalInd) {
@@ -4161,9 +2884,9 @@ public class Tensor implements Serializable {
       // The dimension of the second index of this tensor
       int dimJ = this.getDimension()[0];
       // The dimension of the third index of this tensor
-      int dimK = this.getDimension()[0];
+      //int dimK = this.getDimension()[0];
       // The dimension of the fourth index of this tensor
-      int dimL = this.getDimension()[0];
+      //int dimL = this.getDimension()[0];
 
       // The initial value of the first index
       int iIn = initialInd[0];
@@ -4213,14 +2936,9 @@ public class Tensor implements Serializable {
    * initial and final values of the sub-tensor indexes inside the global
    * tensor.
    * 
-   * @param subTensor
-   *          The sub-tensor
-   * @param initialInd
-   *          The initial values of the indexes of the sub-tensor w.r.t. the
-   *          global tensor
-   * @param finalInd
-   *          The final values of the indexes of the sub-tensor w.r.t. the
-   *          global tensor
+   * @param subTensor The sub-tensor
+   * @param initialInd The initial values of the indexes of the sub-tensor w.r.t. the global tensor
+   * @param finalInd The final values of the indexes of the sub-tensor w.r.t. the global tensor
    */
   public void setSubTensor(Tensor subTensor, int[] initialInd, int[] finalInd) {
 
@@ -4252,9 +2970,9 @@ public class Tensor implements Serializable {
       // The dimension of the second index of this tensor
       int dimJ = this.getDimension()[0];
       // The dimension of the third index of this tensor
-      int dimK = this.getDimension()[0];
+      //int dimK = this.getDimension()[0];
       // The dimension of the fourth index of this tensor
-      int dimL = this.getDimension()[0];
+      //int dimL = this.getDimension()[0];
 
       // The initial value of the first index
       int iIn = initialInd[0];
@@ -4273,9 +2991,9 @@ public class Tensor implements Serializable {
       // The final value of the fourth index
       int lF = finalInd[3];
       // The range of the first index
-      int rI = iF - iIn + 1;
+      //int rI = iF - iIn + 1;
       // The range of the second index
-      int rJ = jF - jIn + 1;
+      //int rJ = jF - jIn + 1;
       // The range of the third index
       int rK = kF - kIn + 1;
       // The range of the fourth index
@@ -4289,18 +3007,8 @@ public class Tensor implements Serializable {
               (j - 1) * dimJ + kIn - 1, targetMatrix);
         }
       }
-
     }
-
   }
-
-  // ----------------------------------------------------------------
-
-  // ---------------------------------------------------------------
-  /*
-   * The following methods refers to the generalized representation of stress
-   * and strain tensors in the micro-morphic continuum theory.
-   */
 
   /**
    * Returns the trace of the stress tensor (or of the micro-deformation
@@ -4349,8 +3057,7 @@ public class Tensor implements Serializable {
    * with dimension 3, represented by 9x9 matrices are the constitutive
    * operators A and C
    * 
-   * @param n
-   *          indicates the first or the second sub-tensor
+   * @param n indicates the first or the second sub-tensor
    * @return the sub-tensor
    */
   public Tensor getMicropolarSubTensor(int n) {
@@ -4412,10 +3119,8 @@ public class Tensor implements Serializable {
    * contains the stress or strain tensor, while the second one the
    * couple-stress or micro-curvature tensor.
    * 
-   * @param t
-   *          the sub-tensor
-   * @param n
-   *          the sub-tensor position
+   * @param t the sub-tensor
+   * @param n the sub-tensor position
    */
   public void setMicropolarSubTensor(Tensor t, int n) {
 
@@ -4468,10 +3173,5 @@ public class Tensor implements Serializable {
 
     return t;
   }
-
-  // ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // End of the set of methods added to represent the extended definition of
-  // tensor
-  // ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 }

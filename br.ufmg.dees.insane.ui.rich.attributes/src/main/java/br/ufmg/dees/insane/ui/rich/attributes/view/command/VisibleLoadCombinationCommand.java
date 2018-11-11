@@ -39,6 +39,7 @@ public class VisibleLoadCombinationCommand implements Command {
   private InternalInterfaceAttributes intFrame;
 
   /**
+   * Constructor.
    * @param parent The parent InternalInterface
    */
   public VisibleLoadCombinationCommand(/* General */InternalInterfaceAttributes parent) {

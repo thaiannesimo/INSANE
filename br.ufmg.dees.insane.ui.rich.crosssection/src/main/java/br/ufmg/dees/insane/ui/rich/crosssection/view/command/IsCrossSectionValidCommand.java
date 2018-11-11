@@ -97,6 +97,7 @@ public class IsCrossSectionValidCommand implements Command {
   }
 
   /**
+   * Returns the msg1.
    * @return the msg1
    */
   public String getMsg1() {
@@ -104,6 +105,7 @@ public class IsCrossSectionValidCommand implements Command {
   }
 
   /**
+   * Sets the msg1.
    * @param msg1 the msg1 to set
    */
   public void setMsg1(String msg1) {
@@ -111,6 +113,7 @@ public class IsCrossSectionValidCommand implements Command {
   }
 
   /**
+   * Returns the msg2.
    * @return the msg2
    */
   public String getMsg2() {
@@ -118,6 +121,7 @@ public class IsCrossSectionValidCommand implements Command {
   }
 
   /**
+   * Sets the msg2.
    * @param msg2 the msg2 to set
    */
   public void setMsg2(String msg2) {

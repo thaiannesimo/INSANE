@@ -167,7 +167,6 @@ public class JacobiMethod {
     // zero.
     if (Math.abs(this.apq) > tol) {
       for (int cont = 0; cont < numMaxIterations - 1; cont++) {
-        IMatrix a = new IMatrix(this.matrix);
         getApq();
         computeParameters();
         computeEpqMatrix();
@@ -178,7 +177,8 @@ public class JacobiMethod {
 
         IMatrix epqT = new IMatrix(epq.getNumRow(), epq.getNumCol());
         epqT.transpose(epq);
-
+        
+        IMatrix a = new IMatrix(this.matrix);
         epqT.mul(a);
         epqT.mul(epq);
 

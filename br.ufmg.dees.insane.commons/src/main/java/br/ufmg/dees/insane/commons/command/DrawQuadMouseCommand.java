@@ -127,8 +127,8 @@ public class DrawQuadMouseCommand implements Command {
       }
 
       if (!aux) {
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
 
         if (clicks == 1) {
           start = dataStructure.getVerticesList().getLast();
@@ -143,8 +143,8 @@ public class DrawQuadMouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHeds opMVFS = new InitHeds(dataStructure);
-        opMVFS.addVertex(point);
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
         if (clicks == 1) {
           start = dataStructure.getVerticesList().getLast();
         } else if (clicks == 2) {
@@ -163,8 +163,8 @@ public class DrawQuadMouseCommand implements Command {
             dataStructure.getFacesList().removeFirst();
           }
         }
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
         if (clicks == 1) {
           start = dataStructure.getVerticesList().getLast();
         } else if (clicks == 2) {
@@ -229,8 +229,8 @@ public class DrawQuadMouseCommand implements Command {
 
     QuadraticCurve curve = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
 
-    ConstructEdge opME = new ConstructEdge(dataStructure);
-    opME.addEdge(start, end, control, null, curve);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    opMe.addEdge(start, end, control, null, curve);
     controller.setModel(dataStructure);
     da.recompose();
     da.display();

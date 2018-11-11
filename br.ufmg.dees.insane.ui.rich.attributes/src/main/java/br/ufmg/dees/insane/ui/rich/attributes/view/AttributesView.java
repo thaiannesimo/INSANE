@@ -53,8 +53,7 @@ public class AttributesView extends IView {
     this.parent = parent;
     super.setViewState(new AttributesViewState());
 
-    // Get the default OpenGL profile, reflecting the best for your running
-    // platform
+    // Get the default OpenGL profile, reflecting the best for your running platform
     GLProfile glp = GLProfile.getDefault();
     // Specifies a set of OpenGL capabilities, based on your profile.
     GLCapabilities caps = new GLCapabilities(glp);
@@ -67,13 +66,12 @@ public class AttributesView extends IView {
     super.setController(new AttributesController(this));
 
     AttributesViewState attributesViewState = new AttributesViewState();
-    // attributesViewState.setDistort(false);
-    // attributesViewState.initMeshVisualizables;
     super.setViewState(attributesViewState);
 
   }
 
   /**
+   * Sets coords.
    * @param x coord x
    * @param y coord y
    * @param z coord z
@@ -91,4 +89,4 @@ public class AttributesView extends IView {
     return parent;
   }
 
-} // end of this class
+}

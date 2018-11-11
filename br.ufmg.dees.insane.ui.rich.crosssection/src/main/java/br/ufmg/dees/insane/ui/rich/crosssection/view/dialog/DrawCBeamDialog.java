@@ -82,6 +82,7 @@ public class DrawCBeamDialog extends JDialog {
   private CrossSectionViewState state;
 
   /**
+   * Returns the state.
    * @return the state
    */
   public CrossSectionViewState getState() {
@@ -89,6 +90,7 @@ public class DrawCBeamDialog extends JDialog {
   }
 
   /**
+   * Sets the state.
    * @param state the state to set
    */
   public void setState(CrossSectionViewState state) {

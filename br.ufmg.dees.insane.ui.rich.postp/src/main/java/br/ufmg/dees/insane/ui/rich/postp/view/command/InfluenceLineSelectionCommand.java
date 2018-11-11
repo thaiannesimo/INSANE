@@ -129,6 +129,7 @@ public class InfluenceLineSelectionCommand implements Command {
   }
 
   /**
+   * Returns the model.
    * @return the model
    */
   public HalfEdgeDataStructure getModel() {
@@ -136,6 +137,7 @@ public class InfluenceLineSelectionCommand implements Command {
   }
 
   /**
+   * Sets the model.
    * @param model the model to set
    */
   public void setModel(HalfEdgeDataStructure model) {

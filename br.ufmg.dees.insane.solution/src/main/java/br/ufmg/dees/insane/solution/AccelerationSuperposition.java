@@ -35,7 +35,6 @@ import java.util.HashMap;
 
 /**
  * A class representing a modal solution by acceleration superposition.
- * 
  * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
  * @since January 2005, last modified April 2014
  */
@@ -44,26 +43,19 @@ public class AccelerationSuperposition extends ModeSuperposition {
   private static final long serialVersionUID = 1L;
 
   /**
-   * A LinearEquationSystems instance to enable kinematicSolver() to use
-   * different methods.
+   * A LinearEquationSystems instance to enable kinematicSolver() to use different methods.
    */
   private final LinearEquationSystems sel = new LinearEquationSystems();
 
   /**
    * Initializes the solution from a map.
-   * 
    * @param map map
    */
   public void setDynamicEquilibriumPath(HashMap<String, Object> map) {
 
   }
 
-  /**
-   * (non-Javadoc).
-   * 
-   * @see br.ufmg.dees.insane.solution.DynamicEquilibriumPath#getKeys()
-   * @return keys
-   */
+  @Override
   public String[] getKeys() {
     String[] keys = new String[4];
     return keys;
@@ -96,13 +88,12 @@ public class AccelerationSuperposition extends ModeSuperposition {
       sel.croutSolver(this.getCuu(), this.getEndForces());
       this.getX().set(sel.getXVector());
 
-    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate
-                                            // Gradients method
+    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
       sel.preconditionedConjugateGradientsSolver(this.getCuu(), this.getEndForces());
       this.getX().set(sel.getXVector());
 
     } else if (this.getSolverType() == 4) { // Babuska Method
-      sel.babuskaSolverWithPCCGDiag(this.getCuu(), this.getEndForces());
+      sel.babuskaSolverWithPccgDiag(this.getCuu(), this.getEndForces());
       this.getX().set(sel.getXVector());
 
     } else {
@@ -114,9 +105,8 @@ public class AccelerationSuperposition extends ModeSuperposition {
     // Calculating the dynamic response
     for (int i = this.getMyModal().getNumOfNullEigenValues(); i < this.getMyModal().getNumOfModes(); i++) {
       disp = new IVector(this.getMyModal().getEigenVectors().getColumn(i));
-      disp.scale(
-          -this.getPrincipalVelocities().getElement(i) * 2 * this.getXi().getElement(i) / this.getOmega().getElement(i)
-              - 1 / Math.pow(this.getOmega().getElement(i), 2) * this.getPrincipalAccelerations().getElement(i));
+      disp.scale(-this.getPrincipalVelocities().getElement(i) * 2 * this.getXi().getElement(i) / this.getOmega().getElement(i)
+          - 1 / Math.pow(this.getOmega().getElement(i), 2) * this.getPrincipalAccelerations().getElement(i));
       this.getX().add(disp);
     }
 
@@ -134,10 +124,10 @@ public class AccelerationSuperposition extends ModeSuperposition {
   @Override
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
-
   }
 
   /**
+   * Returns the sel.
    * @return the sel
    */
   public LinearEquationSystems getSel() {

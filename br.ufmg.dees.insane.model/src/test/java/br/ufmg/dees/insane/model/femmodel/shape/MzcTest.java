@@ -33,7 +33,6 @@ import junit.framework.TestCase;
 
 /**
  * A test of class MZC.
- * 
  * @author Samir
  * @since 16/10/2006
  */
@@ -163,4 +162,5 @@ public class MzcTest extends TestCase {
 
     assertEquals(natCoords, shp.getNaturalNodalCoords());
   }
+
 }

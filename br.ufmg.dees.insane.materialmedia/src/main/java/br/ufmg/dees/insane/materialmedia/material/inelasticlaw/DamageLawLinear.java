@@ -31,7 +31,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Damage Material of the type Linear.
- * 
  * @author Samuel Silva Penna
  * @since March 2011
  */
@@ -54,7 +53,6 @@ public class DamageLawLinear extends InelasticLaw implements Serializable {
 
   /**
    * Constructs a DamageLaw Linear.
-   * 
    * @param parameters The parameters of the Inelastic Law
    */
   public DamageLawLinear(HashMap<String, Double> parameters) {
@@ -68,7 +66,6 @@ public class DamageLawLinear extends InelasticLaw implements Serializable {
 
   /**
    * Return the list of parameters default.
-   * 
    * @return the list of parameters default.
    */
   public static final HashMap<String, Double> getParametersDefault() {
@@ -128,7 +125,6 @@ public class DamageLawLinear extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the kf the double.
    */
   public double getKf() {
@@ -137,7 +133,6 @@ public class DamageLawLinear extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to kf.
-   * 
    * @param kf the kf to set
    */
   public void setKf(double kf) {
@@ -146,7 +141,6 @@ public class DamageLawLinear extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the k0 the double.
    */
   public double getK0() {
@@ -155,10 +149,10 @@ public class DamageLawLinear extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to k0.
-   * 
    * @param k0 the k0 to set
    */
   public void setK0(double k0) {
     this.k0 = k0;
   }
+
 }

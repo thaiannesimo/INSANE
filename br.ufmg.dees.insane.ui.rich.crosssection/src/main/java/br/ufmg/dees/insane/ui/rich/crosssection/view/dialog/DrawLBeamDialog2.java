@@ -239,6 +239,7 @@ public class DrawLBeamDialog2 extends JDialog {
   }
 
   /**
+   * Returns the state.
    * @return the state
    */
   public GeoJoglViewState getState() {
@@ -246,6 +247,7 @@ public class DrawLBeamDialog2 extends JDialog {
   }
 
   /**
+   * Sets the state.
    * @param state the state to set
    */
   public void setState(GeoJoglViewState state) {

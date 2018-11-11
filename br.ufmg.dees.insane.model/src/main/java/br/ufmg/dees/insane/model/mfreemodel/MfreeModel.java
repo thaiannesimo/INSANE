@@ -64,7 +64,7 @@ import java.util.ListIterator;
 /**
  * A class representing a Mesh Free model.
  *
- * @author Ramon Silva, Roque Pitangueira
+ * @author Ramon Silva, Roque Pitangueira, Débora Cordeiro
  * @since April 2008, last modified May 2011
  * @see MfreeNode
  * @see Element
@@ -89,8 +89,6 @@ public class MfreeModel extends FemModel {
   private ArrayList<Element> mfElements = new ArrayList<Element>();
 
   /** This MfreeModel's InfluenceDomain list. */
-  // private TreeSet<InfluenceDomain> influenceDomains = new
-  // TreeSet<InfluenceDomain>();
   private ArrayList<InfluenceDomain> influenceDomains = new ArrayList<InfluenceDomain>();
 
   /** This MfreeModel's shape. */
@@ -145,6 +143,24 @@ public class MfreeModel extends FemModel {
    * by automatic way (true) or manually (false).
    */
   private boolean automaticNodalDistribution = false;
+
+  
+  
+  public HashMap<String, ArrayList<Element>> getMfBoundaryElements() {
+    return mfBoundaryElements;
+  }
+
+  public void setMfBoundaryElements(HashMap<String, ArrayList<Element>> mfBoundaryElements) {
+    this.mfBoundaryElements = mfBoundaryElements;
+  }
+
+  public HashMap<String, ArrayList<MfreeNode>> getMfBoundaryNodes() {
+    return mfBoundaryNodes;
+  }
+
+  public void setMfBoundaryNodes(HashMap<String, ArrayList<MfreeNode>> mfBoundaryNodes) {
+    this.mfBoundaryNodes = mfBoundaryNodes;
+  }
 
   /**
    * 
@@ -201,24 +217,11 @@ public class MfreeModel extends FemModel {
     boundaryElements.add(mfBoundaryElement);
   }
 
-  // /** This MfreeModel's weight. */
-  // private MfreeWeight weight;
-
-  // /**
-  // * Mesh Model Constructor.
-  // */
-  // public MfreeModel() {
-  // super();
-  // }
-
   /**
    * Returns the MfreeModel's field nodes (or mesh free nodes).
    * 
    * @return The field nodes list.
    */
-  // public TreeSet<MfreeNode> getMfreeNodesList() {
-  // return this.mfNodes;
-  // }
   public ArrayList<MfreeNode> getMfreeNodesList() {
     return this.mfNodes;
   }
@@ -228,9 +231,6 @@ public class MfreeModel extends FemModel {
    * 
    * @param n The field nodes list.
    */
-  // public void setMfreeNodesList(TreeSet<MfreeNode> n) {
-  // this.mfNodes = n;
-  // }
   public void setMfreeNodesList(ArrayList<MfreeNode> n) {
     this.mfNodes = n;
   }
@@ -558,9 +558,6 @@ public class MfreeModel extends FemModel {
    * 
    * @return The Influence Domains list.
    */
-  // public TreeSet<InfluenceDomain> getInfluenceDomainList() {
-  // return this.influenceDomains;
-  // }
   public ArrayList<InfluenceDomain> getInfluenceDomainList() {
     return this.influenceDomains;
   }
@@ -570,9 +567,6 @@ public class MfreeModel extends FemModel {
    * 
    * @param id The cells list.
    */
-  // public void setInfluenceDomainList(TreeSet<InfluenceDomain> id) {
-  // this.influenceDomains = id;
-  // }
   public void setInfluenceDomainList(ArrayList<InfluenceDomain> id) {
     this.influenceDomains = id;
   }
@@ -712,8 +706,8 @@ public class MfreeModel extends FemModel {
     }
 
     // Add Protected Segment - for visibility in meshless
-    // this.listOfSegments.add(new Segment(new IPoint3d( 0.0, 0.0), new
-    // IPoint3d(250.0, 250.0))); // USE THIS ONE!
+     this.listOfSegments.add(new Segment(new IPoint3d( 0.0, 0.0), new
+     IPoint3d(250.0, 250.0))); // USE THIS ONE!
     // Begin Test
     // this.listOfSegments.add(new Segment(new IPoint3d(250.0, 250.0), new
     // IPoint3d(250.0, 0.0)));
@@ -735,12 +729,12 @@ public class MfreeModel extends FemModel {
       // node).findNodeSupportDomain(mfNodes));
       ((MfreeNode) node).setSupportDomain(((MfreeNode) node).findNodeSupportDomain(this.mfNodes, this.listOfSegments));
       // begin debug
-      // ArrayList<MfreeNode> nsd = ((MfreeNode) node).getSupportDomain();
-      // System.out.print("Support domain for node " + node.getLabel() + ": [");
-      // for (int is = 0; is < nsd.size(); is++) {
-      // System.out.print(nsd.get(is).getLabel() + " ");
-      // }
-      // System.out.println("]");
+       ArrayList<MfreeNode> nsd = ((MfreeNode) node).getSupportDomain();
+       System.out.print("Support domain for node " + node.getLabel() + ": [");
+       for (int is = 0; is < nsd.size(); is++) {
+       System.out.print(nsd.get(is).getLabel() + " ");
+       }
+       System.out.println("]");
       // end debug
       // node.setSupportDomain(node.findNodeSupportDomain(mfNodes));
     }
@@ -844,7 +838,7 @@ public class MfreeModel extends FemModel {
           } // endif
         } while (j.hasNext() && !foundElement);
       }
-
+      
       cell.init();
 
       // System.out.println();

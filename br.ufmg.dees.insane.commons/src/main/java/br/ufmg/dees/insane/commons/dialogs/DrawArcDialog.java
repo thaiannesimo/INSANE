@@ -80,15 +80,15 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
-  private JLabel labelVStartID;
+  private JLabel labelVStartId;
   private JLabel labelVStartCoordX;
   private JLabel labelVStartCoordY;
   private JLabel labelVStartCoordZ;
-  private JLabel labelVEndID;
+  private JLabel labelVEndId;
   private JLabel labelVEndCoordX;
   private JLabel labelVEndCoordY;
   private JLabel labelVEndCoordZ;
-  private JLabel labelVCenterID;
+  private JLabel labelVCenterId;
   private JLabel labelVCenterCoordX;
   private JLabel labelVCenterCoordY;
   private JLabel labelVCenterCoordZ;
@@ -96,15 +96,15 @@ public class DrawArcDialog extends JDialog implements ActionListener {
   private JLabel warning2;
 
   // fields
-  private DecimalField fieldVStartID;
+  private DecimalField fieldVStartId;
   private DecimalField fieldVStartCoordX;
   private DecimalField fieldVStartCoordY;
   private DecimalField fieldVStartCoordZ;
-  private DecimalField fieldVEndID;
+  private DecimalField fieldVEndId;
   private DecimalField fieldVEndCoordX;
   private DecimalField fieldVEndCoordY;
   private DecimalField fieldVEndCoordZ;
-  private DecimalField fieldVCenterID;
+  private DecimalField fieldVCenterId;
   private DecimalField fieldVCenterCoordX;
   private DecimalField fieldVCenterCoordY;
   private DecimalField fieldVCenterCoordZ;
@@ -138,20 +138,18 @@ public class DrawArcDialog extends JDialog implements ActionListener {
   private ResourceBundle bundle;
   private Command cmdExtents;
 
-  private String vStartID;
+  private String vStartId;
   private IPoint3d vStartCoords;
   private Vertex vStart;
-  private String vEndID;
+  private String vEndId;
   private IPoint3d vEndCoords;
   private Vertex vEnd;
-  private String vCenterID;
+  private String vCenterId;
   private IPoint3d vCenterCoords;
   private Vertex vCenter;
   private boolean hasFaces;
 
   private boolean verify;
-
-  // ************************************************************************************************************************************
 
   /**
    * The Constructor method for this class.
@@ -178,8 +176,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     }
   }
 
-  // ************************************************************************************************************************************
-
   /**
    * Initializes the components of the dialog if the model has faces.
    * 
@@ -202,8 +198,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
     getContentPane().setLayout(null);
 
-    // ************************************************************************************************************************************
-
     // panel vertex 1
     panelVertex1 = new JPanel();
     panelVertex1.setLayout(null);
@@ -212,19 +206,19 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     panelVertex1.setBounds(5, 5, 140, 170);
     getContentPane().add(panelVertex1);
 
-    // label vertex 1 ID
-    labelVStartID = new JLabel();
-    labelVStartID.setText(bundle.getString("dlgVertexID"));
-    labelVStartID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(labelVStartID);
-    labelVStartID.setBounds(10, 38, 65, 25);
+    // label vertex 1 Id
+    labelVStartId = new JLabel();
+    labelVStartId.setText(bundle.getString("dlgVertexId"));
+    labelVStartId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(labelVStartId);
+    labelVStartId.setBounds(10, 38, 65, 25);
 
-    // field vertex 1 ID
-    fieldVStartID = new DecimalField();
-    fieldVStartID.setText("0");
-    fieldVStartID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(fieldVStartID);
-    fieldVStartID.setBounds(80, 38, 50, 25);
+    // field vertex 1 Id
+    fieldVStartId = new DecimalField();
+    fieldVStartId.setText("0");
+    fieldVStartId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(fieldVStartId);
+    fieldVStartId.setBounds(80, 38, 50, 25);
 
     // label vertex 1 coordinate X
     labelVStartCoordX = new JLabel();
@@ -271,8 +265,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     panelVertex1.add(fieldVStartCoordZ);
     fieldVStartCoordZ.setBounds(80, 135, 50, 25);
 
-    // ************************************************************************************************************************************
-
     // panel vertex 2
     panelVertex2 = new JPanel();
     panelVertex2.setLayout(null);
@@ -281,19 +273,19 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     panelVertex2.setBounds(150, 5, 140, 170);
     getContentPane().add(panelVertex2);
 
-    // label vertex 2 ID
-    labelVEndID = new JLabel();
-    labelVEndID.setText(bundle.getString("dlgVertexID"));
-    labelVEndID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(labelVEndID);
-    labelVEndID.setBounds(10, 38, 65, 25);
+    // label vertex 2 Id
+    labelVEndId = new JLabel();
+    labelVEndId.setText(bundle.getString("dlgVertexId"));
+    labelVEndId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(labelVEndId);
+    labelVEndId.setBounds(10, 38, 65, 25);
 
-    // field vertex 2 ID
-    fieldVEndID = new DecimalField();
-    fieldVEndID.setText("0");
-    fieldVEndID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(fieldVEndID);
-    fieldVEndID.setBounds(80, 38, 50, 25);
+    // field vertex 2 Id
+    fieldVEndId = new DecimalField();
+    fieldVEndId.setText("0");
+    fieldVEndId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(fieldVEndId);
+    fieldVEndId.setBounds(80, 38, 50, 25);
 
     // label vertex 2 coordinate X
     labelVEndCoordX = new JLabel();
@@ -340,8 +332,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     panelVertex2.add(fieldVEndCoordZ);
     fieldVEndCoordZ.setBounds(80, 135, 50, 25);
 
-    // ************************************************************************************************************************************
-
     // panel vertex 3
     panelVertex3 = new JPanel();
     panelVertex3.setLayout(null);
@@ -350,19 +340,19 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     panelVertex3.setBounds(295, 5, 140, 170);
     getContentPane().add(panelVertex3);
 
-    // label vertex 3 ID
-    labelVCenterID = new JLabel();
-    labelVCenterID.setText(bundle.getString("dlgVertexID"));
-    labelVCenterID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex3.add(labelVCenterID);
-    labelVCenterID.setBounds(10, 38, 65, 25);
+    // label vertex 3 Id
+    labelVCenterId = new JLabel();
+    labelVCenterId.setText(bundle.getString("dlgVertexId"));
+    labelVCenterId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex3.add(labelVCenterId);
+    labelVCenterId.setBounds(10, 38, 65, 25);
 
-    // field vertex 3 ID
-    fieldVCenterID = new DecimalField();
-    fieldVCenterID.setText("0");
-    fieldVCenterID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex3.add(fieldVCenterID);
-    fieldVCenterID.setBounds(80, 38, 50, 25);
+    // field vertex 3 Id
+    fieldVCenterId = new DecimalField();
+    fieldVCenterId.setText("0");
+    fieldVCenterId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex3.add(fieldVCenterId);
+    fieldVCenterId.setBounds(80, 38, 50, 25);
 
     // label vertex 3 coordinate X
     labelVCenterCoordX = new JLabel();
@@ -409,8 +399,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     panelVertex3.add(fieldVCenterCoordZ);
     fieldVCenterCoordZ.setBounds(80, 135, 50, 25);
 
-    // ************************************************************************************************************************************
-
     // ok button
     okButton = new JButton();
     okButton.setText("OK");
@@ -422,10 +410,10 @@ public class DrawArcDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent event) {
         if (existingVStartRadioButton.isSelected()) {
           vStart = null;
-          vStartID = fieldVStartID.getText().trim();
+          vStartId = fieldVStartId.getText().trim();
 
           for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-            if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vStartID.trim())) {
+            if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vStartId.trim())) {
               vStart = dataStructure.getVerticesList().get(i);
               vStartCoords = vStart.getCoords();
             }
@@ -433,10 +421,10 @@ public class DrawArcDialog extends JDialog implements ActionListener {
         }
         if (existingVEndRadioButton.isSelected()) {
           vEnd = null;
-          vEndID = fieldVEndID.getText().trim();
+          vEndId = fieldVEndId.getText().trim();
 
           for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-            if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vEndID.trim())) {
+            if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vEndId.trim())) {
               vEnd = dataStructure.getVerticesList().get(i);
               vEndCoords = vEnd.getCoords();
             }
@@ -444,10 +432,10 @@ public class DrawArcDialog extends JDialog implements ActionListener {
         }
         if (existingVCenterRadioButton.isSelected()) {
           vCenter = null;
-          vCenterID = fieldVCenterID.getText().trim();
+          vCenterId = fieldVCenterId.getText().trim();
 
           for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-            if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vCenterID.trim())) {
+            if ((dataStructure.getVerticesList().get(i).getId().trim()).equals(vCenterId.trim())) {
               vCenter = dataStructure.getVerticesList().get(i);
               dataStructure.getVerticesList().get(i).setCtrlVertex(true);
               dataStructure.getVerticesList().get(i).setNotMovable(true);
@@ -461,23 +449,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
           double z = Double.parseDouble(fieldVStartCoordZ.getText());
 
           vStartCoords = new IPoint3d(x, y, z);
-
-          /*
-           * if (dataStructure.getVerticesList().size () == 0) {
-           * EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-           * opMVFS.addVertex(vStartCoords); } else { if (dataStructure
-           * .getFacesList().size() != 0) { if ((
-           * dataStructure.getFacesList().getFirst ().getId()) == null) {
-           * dataStructure.getPlanarSubdivision( ).getFaceList().removeFirst();
-           * } }
-           * 
-           * if (dataStructure.verifyVertex(vStartCoords)) { EulerOperatorMV
-           * opMV = new EulerOperatorMV(dataStructure);
-           * opMV.addVertex(vStartCoords); } else {
-           * //JOptionPane.showMessageDialog(intFrame,
-           * bundle.getString("dlgVertexExists"), "Ooops...", 2); } }
-           */
-
           makeVertex(vStartCoords);
 
           vStart = dataStructure.getVertex(vStartCoords);
@@ -488,22 +459,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
           double z = Double.parseDouble(fieldVEndCoordZ.getText());
 
           vEndCoords = new IPoint3d(x, y, z);
-
-          /*
-           * if (dataStructure.getVerticesList().size () == 0) {
-           * EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-           * opMVFS.addVertex(vEndCoords); } else { if
-           * (dataStructure.getPlanarSubdivision ().getFaceList().size() != 0) {
-           * if ((dataStructure.getPlanarSubdivision
-           * ().getFaceList().getFirst().getId()) == null) { dataStructure
-           * .getFacesList().removeFirst(); } }
-           * 
-           * if (dataStructure.verifyVertex(vEndCoords)) { EulerOperatorMV opMV
-           * = new EulerOperatorMV(dataStructure); opMV.addVertex(vEndCoords); }
-           * else { //JOptionPane.showMessageDialog(intFrame,
-           * bundle.getString("dlgVertexExists"), "Ooops...", 2); } }
-           */
-
           makeVertex(vEndCoords);
 
           vEnd = dataStructure.getVertex(vEndCoords);
@@ -513,31 +468,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
           double y = Double.parseDouble(fieldVCenterCoordY.getText());
           double z = Double.parseDouble(fieldVCenterCoordZ.getText());
 
-          // Vertex v = new Vertex();
-
           vCenterCoords = new IPoint3d(x, y, z);
-          /*
-           * if (dataStructure.getVerticesList().size () == 0) { //v = new
-           * Vertex("", vCenterCoords); //v.setCtrlVertex(true);
-           * //v.setNotMovable(true); EulerOperatorMVFS opMVFS = new
-           * EulerOperatorMVFS(dataStructure); opMVFS.addVertex(vCenterCoords);
-           * dataStructure.getVertex(vCenterCoords ).setCtrlVertex(true);
-           * dataStructure.getVertex(vCenterCoords ).setNotMovable(true); } else
-           * { if (dataStructure.getPlanarSubdivision ().getFaceList().size() !=
-           * 0) { if ((dataStructure.getPlanarSubdivision
-           * ().getFaceList().getFirst().getId()) == null) { dataStructure
-           * .getFacesList().removeFirst(); } }
-           * 
-           * if (dataStructure.verifyVertex(vCenterCoords)) { EulerOperatorMV
-           * opMV = new EulerOperatorMV(dataStructure);
-           * opMV.addVertex(vCenterCoords);
-           * dataStructure.getVertex(vCenterCoords ).setCtrlVertex(true);
-           * dataStructure.getVertex(vCenterCoords ).setNotMovable(true); //v =
-           * new Vertex("", vCenterCoords); //v.setCtrlVertex(true);
-           * //v.setNotMovable(true); } else {
-           * //JOptionPane.showMessageDialog(intFrame,
-           * bundle.getString("dlgVertexExists"), "Ooops...", 2); } }
-           */
 
           makeVertex(vCenterCoords);
           dataStructure.getVertex(vCenterCoords).setCtrlVertex(true);
@@ -561,8 +492,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
       }
     });
 
-    // ************************************************************************************************************************************
-
     // close button
     closeButton = new JButton();
     closeButton.setText(bundle.getString("dlgClose"));
@@ -576,8 +505,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
         close();
       }
     });
-
-    // ************************************************************************************************************************************
 
     // "close polygon?" check box
     closePolyCheckBox = new JCheckBox();
@@ -598,16 +525,12 @@ public class DrawArcDialog extends JDialog implements ActionListener {
       }
     });
 
-    // ************************************************************************************************************************************
-
     // "make face?" check box
     makeFaceCheckBox = new JCheckBox();
     makeFaceCheckBox.setText(bundle.getString("dlgFill"));
     makeFaceCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
     getContentPane().add(makeFaceCheckBox);
     makeFaceCheckBox.setBounds(270, 180, 250, 25);
-
-    // ************************************************************************************************************************************
 
     // use existing vertex 1 radio button
     existingVStartRadioButton = new JRadioButton();
@@ -625,8 +548,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
           fieldVStartCoordY.setEnabled(false);
           labelVStartCoordZ.setEnabled(false);
           fieldVStartCoordZ.setEnabled(false);
-          labelVStartID.setEnabled(true);
-          fieldVStartID.setEnabled(true);
+          labelVStartId.setEnabled(true);
+          fieldVStartId.setEnabled(true);
         } else if (!newVStartRadioButton.isSelected()) {
           existingVStartRadioButton.setSelected(true);
         }
@@ -646,8 +569,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newVStartRadioButton.isSelected()) {
           existingVStartRadioButton.setSelected(false);
-          labelVStartID.setEnabled(false);
-          fieldVStartID.setEnabled(false);
+          labelVStartId.setEnabled(false);
+          fieldVStartId.setEnabled(false);
           labelVStartCoordX.setEnabled(true);
           fieldVStartCoordX.setEnabled(true);
           labelVStartCoordY.setEnabled(true);
@@ -679,8 +602,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
           fieldVEndCoordY.setEnabled(false);
           labelVEndCoordZ.setEnabled(false);
           fieldVEndCoordZ.setEnabled(false);
-          labelVEndID.setEnabled(true);
-          fieldVEndID.setEnabled(true);
+          labelVEndId.setEnabled(true);
+          fieldVEndId.setEnabled(true);
         } else if (!newVEndRadioButton.isSelected()) {
           existingVEndRadioButton.setSelected(true);
         }
@@ -700,8 +623,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newVEndRadioButton.isSelected()) {
           existingVEndRadioButton.setSelected(false);
-          labelVEndID.setEnabled(false);
-          fieldVEndID.setEnabled(false);
+          labelVEndId.setEnabled(false);
+          fieldVEndId.setEnabled(false);
           labelVEndCoordX.setEnabled(true);
           fieldVEndCoordX.setEnabled(true);
           labelVEndCoordY.setEnabled(true);
@@ -733,8 +656,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
           fieldVCenterCoordY.setEnabled(false);
           labelVCenterCoordZ.setEnabled(false);
           fieldVCenterCoordZ.setEnabled(false);
-          labelVCenterID.setEnabled(true);
-          fieldVCenterID.setEnabled(true);
+          labelVCenterId.setEnabled(true);
+          fieldVCenterId.setEnabled(true);
         } else if (!newVCenterRadioButton.isSelected()) {
           existingVCenterRadioButton.setSelected(true);
         }
@@ -754,8 +677,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newVCenterRadioButton.isSelected()) {
           existingVCenterRadioButton.setSelected(false);
-          labelVCenterID.setEnabled(false);
-          fieldVCenterID.setEnabled(false);
+          labelVCenterId.setEnabled(false);
+          fieldVCenterId.setEnabled(false);
           labelVCenterCoordX.setEnabled(true);
           fieldVCenterCoordX.setEnabled(true);
           labelVCenterCoordY.setEnabled(true);
@@ -771,8 +694,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     panelVertex3.add(newVCenterRadioButton);
     newVCenterRadioButton.setBounds(5, 65, 130, 20);
 
-    // ************************************************************************************************************************************
-
     // initial selection on "existing vertices"
     newVStartRadioButton.setSelected(false);
     labelVStartCoordX.setEnabled(false);
@@ -782,8 +703,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     labelVStartCoordZ.setEnabled(false);
     fieldVStartCoordZ.setEnabled(false);
     existingVStartRadioButton.setSelected(true);
-    labelVStartID.setEnabled(true);
-    fieldVStartID.setEnabled(true);
+    labelVStartId.setEnabled(true);
+    fieldVStartId.setEnabled(true);
 
     newVEndRadioButton.setSelected(false);
     labelVEndCoordX.setEnabled(false);
@@ -793,8 +714,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     labelVEndCoordZ.setEnabled(false);
     fieldVEndCoordZ.setEnabled(false);
     existingVEndRadioButton.setSelected(true);
-    labelVEndID.setEnabled(true);
-    fieldVEndID.setEnabled(true);
+    labelVEndId.setEnabled(true);
+    fieldVEndId.setEnabled(true);
 
     newVCenterRadioButton.setSelected(false);
     labelVCenterCoordX.setEnabled(false);
@@ -804,8 +725,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     labelVCenterCoordZ.setEnabled(false);
     fieldVCenterCoordZ.setEnabled(false);
     existingVCenterRadioButton.setSelected(true);
-    labelVCenterID.setEnabled(true);
-    fieldVCenterID.setEnabled(true);
+    labelVCenterId.setEnabled(true);
+    fieldVCenterId.setEnabled(true);
 
     // initial: "close polygon" not selected and "make face" disabled
     closePolyCheckBox.setSelected(false);
@@ -825,9 +746,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     getContentPane().add(warning2);
     warning2.setBounds(5, 252, 430, 25);
 
-  } // end of initComponents
-
-  // ************************************************************************************************************************************
+  }
 
   /**
    * Initializes the components of the dialog if the model has not faces.
@@ -852,8 +771,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
     getContentPane().setLayout(null);
 
-    // ************************************************************************************************************************************
-
     // panel vertex 1
     panelVertex1 = new JPanel();
     panelVertex1.setLayout(null);
@@ -862,29 +779,28 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     panelVertex1.setBounds(5, 5, 140, 170);
     getContentPane().add(panelVertex1);
 
-    // label vertex 1 ID
-    labelVStartID = new JLabel();
-    labelVStartID.setText(bundle.getString("dlgVertexID"));
-    labelVStartID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(labelVStartID);
-    labelVStartID.setBounds(10, 38, 85, 25);
+    // label vertex 1 Id
+    labelVStartId = new JLabel();
+    labelVStartId.setText(bundle.getString("dlgVertexId"));
+    labelVStartId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(labelVStartId);
+    labelVStartId.setBounds(10, 38, 85, 25);
 
-    // field vertex 1 ID
-    fieldVStartID = new DecimalField();
-    fieldVStartID.setText("0");
-    fieldVStartID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex1.add(fieldVStartID);
-    fieldVStartID.setBounds(100, 38, 30, 25);
-    fieldVStartID.addFocusListener(new FocusListener() {
+    // field vertex 1 Id
+    fieldVStartId = new DecimalField();
+    fieldVStartId.setText("0");
+    fieldVStartId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex1.add(fieldVStartId);
+    fieldVStartId.setBounds(100, 38, 30, 25);
+    fieldVStartId.addFocusListener(new FocusListener() {
 
       public void focusGained(FocusEvent e) {
-        fieldVStartID.setSelectionStart(0);
-        fieldVStartID.setSelectionEnd(fieldVStartID.getText().length());
+        fieldVStartId.setSelectionStart(0);
+        fieldVStartId.setSelectionEnd(fieldVStartId.getText().length());
       }
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -911,7 +827,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -938,7 +853,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -968,12 +882,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
-
-    // ************************************************************************************************************************************
 
     // panel vertex 2
     panelVertex2 = new JPanel();
@@ -983,29 +894,28 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     panelVertex2.setBounds(150, 5, 140, 170);
     getContentPane().add(panelVertex2);
 
-    // label vertex 2 ID
-    labelVEndID = new JLabel();
-    labelVEndID.setText(bundle.getString("dlgVertexID"));
-    labelVEndID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(labelVEndID);
-    labelVEndID.setBounds(10, 38, 85, 25);
+    // label vertex 2 Id
+    labelVEndId = new JLabel();
+    labelVEndId.setText(bundle.getString("dlgVertexId"));
+    labelVEndId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(labelVEndId);
+    labelVEndId.setBounds(10, 38, 85, 25);
 
-    // field vertex 2 ID
-    fieldVEndID = new DecimalField();
-    fieldVEndID.setText("0");
-    fieldVEndID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex2.add(fieldVEndID);
-    fieldVEndID.setBounds(100, 38, 30, 25);
-    fieldVEndID.addFocusListener(new FocusListener() {
+    // field vertex 2 Id
+    fieldVEndId = new DecimalField();
+    fieldVEndId.setText("0");
+    fieldVEndId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex2.add(fieldVEndId);
+    fieldVEndId.setBounds(100, 38, 30, 25);
+    fieldVEndId.addFocusListener(new FocusListener() {
 
       public void focusGained(FocusEvent e) {
-        fieldVEndID.setSelectionStart(0);
-        fieldVEndID.setSelectionEnd(fieldVEndID.getText().length());
+        fieldVEndId.setSelectionStart(0);
+        fieldVEndId.setSelectionEnd(fieldVEndId.getText().length());
       }
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -1032,7 +942,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -1059,7 +968,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -1089,12 +997,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
-
-    // ************************************************************************************************************************************
 
     // panel vertex 3
     panelVertex3 = new JPanel();
@@ -1104,29 +1009,28 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     panelVertex3.setBounds(295, 5, 140, 170);
     getContentPane().add(panelVertex3);
 
-    // label vertex 3 ID
-    labelVCenterID = new JLabel();
-    labelVCenterID.setText(bundle.getString("dlgVertexID"));
-    labelVCenterID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex3.add(labelVCenterID);
-    labelVCenterID.setBounds(10, 38, 85, 25);
+    // label vertex 3 Id
+    labelVCenterId = new JLabel();
+    labelVCenterId.setText(bundle.getString("dlgVertexId"));
+    labelVCenterId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex3.add(labelVCenterId);
+    labelVCenterId.setBounds(10, 38, 85, 25);
 
-    // field vertex 3 ID
-    fieldVCenterID = new DecimalField();
-    fieldVCenterID.setText("0");
-    fieldVCenterID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelVertex3.add(fieldVCenterID);
-    fieldVCenterID.setBounds(100, 38, 30, 25);
-    fieldVCenterID.addFocusListener(new FocusListener() {
+    // field vertex 3 Id
+    fieldVCenterId = new DecimalField();
+    fieldVCenterId.setText("0");
+    fieldVCenterId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelVertex3.add(fieldVCenterId);
+    fieldVCenterId.setBounds(100, 38, 30, 25);
+    fieldVCenterId.addFocusListener(new FocusListener() {
 
       public void focusGained(FocusEvent e) {
-        fieldVCenterID.setSelectionStart(0);
-        fieldVCenterID.setSelectionEnd(fieldVCenterID.getText().length());
+        fieldVCenterId.setSelectionStart(0);
+        fieldVCenterId.setSelectionEnd(fieldVCenterId.getText().length());
       }
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -1153,7 +1057,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -1180,7 +1083,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
@@ -1210,12 +1112,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
       public void focusLost(FocusEvent e) {
         // TODO Auto-generated method stub
-
       }
 
     });
-
-    // ************************************************************************************************************************************
 
     // ok button
     okButton = new JButton();
@@ -1231,16 +1130,16 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
         try {
           if (existingVStartRadioButton.isSelected()) {
-            vStartID = fieldVStartID.getText().trim();
-            vStartCoords = dataStructure.getVertex(vStartID).getCoords();
+            vStartId = fieldVStartId.getText().trim();
+            vStartCoords = dataStructure.getVertex(vStartId).getCoords();
           }
           if (existingVEndRadioButton.isSelected()) {
-            vEndID = fieldVEndID.getText().trim();
-            vEndCoords = dataStructure.getVertex(vEndID).getCoords();
+            vEndId = fieldVEndId.getText().trim();
+            vEndCoords = dataStructure.getVertex(vEndId).getCoords();
           }
           if (existingVCenterRadioButton.isSelected()) {
-            vCenterID = fieldVCenterID.getText().trim();
-            vCenterCoords = dataStructure.getVertex(vCenterID).getCoords();
+            vCenterId = fieldVCenterId.getText().trim();
+            vCenterCoords = dataStructure.getVertex(vCenterId).getCoords();
           }
           aux1 = true;
         } catch (NullPointerException npe) {
@@ -1294,84 +1193,84 @@ public class DrawArcDialog extends JDialog implements ActionListener {
                   dataStructure.getFacesList().removeFirst();
                 }
 
-                ConstructVertex opMV = new ConstructVertex(dataStructure);
+                ConstructVertex opMv = new ConstructVertex(dataStructure);
                 if (newVStartRadioButton.isSelected()) {
-                  opMV.addVertex(vStartCoords);
+                  opMv.addVertex(vStartCoords);
                   vStart = dataStructure.getVerticesList().getLast();
                 } else {
-                  if (!dataStructure.getVertex(vStartID).isCtrlVertex()) {
-                    vStart = dataStructure.getVertex(vStartID);
+                  if (!dataStructure.getVertex(vStartId).isCtrlVertex()) {
+                    vStart = dataStructure.getVertex(vStartId);
                   } else {
-                    opMV.addVertex(vStartCoords);
+                    opMv.addVertex(vStartCoords);
                     vStart = dataStructure.getVerticesList().getLast();
                   }
                 }
 
                 if (newVEndRadioButton.isSelected()) {
-                  opMV.addVertex(vEndCoords);
+                  opMv.addVertex(vEndCoords);
                   vEnd = dataStructure.getVerticesList().getLast();
                 } else {
-                  if (!dataStructure.getVertex(vEndID).isCtrlVertex()) {
-                    vEnd = dataStructure.getVertex(vEndID);
+                  if (!dataStructure.getVertex(vEndId).isCtrlVertex()) {
+                    vEnd = dataStructure.getVertex(vEndId);
                   } else {
-                    opMV.addVertex(vEndCoords);
+                    opMv.addVertex(vEndCoords);
                     vEnd = dataStructure.getVerticesList().getLast();
                   }
                 }
 
                 if (newVCenterRadioButton.isSelected()) {
-                  opMV.addVertex(vCenterCoords);
+                  opMv.addVertex(vCenterCoords);
                   vCenter = dataStructure.getVerticesList().getLast();
                   vCenter.setCtrlVertex(true);
                 } else {
-                  if (dataStructure.verifyEdge(vCenterID)) {
-                    opMV.addVertex(vCenterCoords);
+                  if (dataStructure.verifyEdge(vCenterId)) {
+                    opMv.addVertex(vCenterCoords);
                     vCenter = dataStructure.getVerticesList().getLast();
                     vCenter.setCtrlVertex(true);
                   } else {
-                    vCenter = dataStructure.getVertex(vCenterID);
+                    vCenter = dataStructure.getVertex(vCenterId);
                     vCenter.setCtrlVertex(true);
                   }
                 }
               } else {
-                InitHeds opMVFS = new InitHeds(dataStructure);
+                InitHeds opMvFs = new InitHeds(dataStructure);
 
                 if (newVStartRadioButton.isSelected()) {
-                  opMVFS.addVertex(vStartCoords);
+                  opMvFs.addVertex(vStartCoords);
                   vStart = dataStructure.getVerticesList().getLast();
                 } else {
-                  if (!dataStructure.getVertex(vStartID).isCtrlVertex()) {
-                    vStart = dataStructure.getVertex(vStartID);
+                  if (!dataStructure.getVertex(vStartId).isCtrlVertex()) {
+                    vStart = dataStructure.getVertex(vStartId);
                   } else {
-                    opMVFS.addVertex(vStartCoords);
+                    opMvFs.addVertex(vStartCoords);
                     vStart = dataStructure.getVerticesList().getLast();
                   }
                 }
 
-                ConstructVertex opMV = new ConstructVertex(dataStructure);
+                ConstructVertex opMv = new ConstructVertex(dataStructure);
                 if (newVEndRadioButton.isSelected()) {
-                  opMV.addVertex(vEndCoords);
+                  opMv.addVertex(vEndCoords);
                   vEnd = dataStructure.getVerticesList().getLast();
                 } else {
-                  if (!dataStructure.getVertex(vEndID).isCtrlVertex()) {
-                    vEnd = dataStructure.getVertex(vEndID);
+                  if (!dataStructure.getVertex(vEndId).isCtrlVertex()) {
+                    vEnd = dataStructure.getVertex(vEndId);
                   } else {
-                    opMV.addVertex(vEndCoords);
+                    opMv.addVertex(vEndCoords);
                     vEnd = dataStructure.getVerticesList().getLast();
                   }
                 }
 
                 if (newVCenterRadioButton.isSelected()) {
-                  opMV.addVertex(vCenterCoords);
+                  opMv.addVertex(vCenterCoords);
                   vCenter = dataStructure.getVerticesList().getLast();
                   vCenter.setCtrlVertex(true);
                 } else {
-                  if (dataStructure.verifyEdge(vCenterID)) {
-                    opMV.addVertex(vCenterCoords);
+                  if (dataStructure.verifyEdge(vCenterId)) {
+                    opMv.addVertex(vCenterCoords);
                     vCenter = dataStructure.getVerticesList().getLast();
                     vCenter.setCtrlVertex(true);
                   } else {
-                    vCenter = dataStructure.getVertex(vCenterID);
+                    vCenter = dataStructure.getVertex(vCenterId);
                     vCenter.setCtrlVertex(true);
                   }
                 }
@@ -1382,9 +1281,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
               repaintAll();
               cmdExtents.execute();
             } else {
-              String dist1, dist2;
-              dist1 = null;
-              dist2 = null;
+              String dist1 = null;
+              String dist2 = null;
 
               if ((vCenterCoords.distance(vStartCoords) < 100) & vCenterCoords.distance(vStartCoords) > 0.001) {
                 DecimalFormat fmt1 = new DecimalFormat("0.0000");
@@ -1464,8 +1362,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     });
     getRootPane().setDefaultButton(okButton);
 
-    // ************************************************************************************************************************************
-
     // close button
     closeButton = new JButton();
     closeButton.setText(bundle.getString("dlgClose"));
@@ -1480,16 +1376,12 @@ public class DrawArcDialog extends JDialog implements ActionListener {
       }
     });
 
-    // ************************************************************************************************************************************
-
     // "close polygon?" check box
     closePolyCheckBox = new JCheckBox();
     closePolyCheckBox.setText(bundle.getString("dlgDAMakeCircularRegion"));
     closePolyCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
     getContentPane().add(closePolyCheckBox);
     closePolyCheckBox.setBounds(10, 180, 280, 25);
-
-    // ************************************************************************************************************************************
 
     // use existing vertex 1 radio button
     existingVStartRadioButton = new JRadioButton();
@@ -1507,8 +1399,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
           fieldVStartCoordY.setEnabled(false);
           labelVStartCoordZ.setEnabled(false);
           fieldVStartCoordZ.setEnabled(false);
-          labelVStartID.setEnabled(true);
-          fieldVStartID.setEnabled(true);
+          labelVStartId.setEnabled(true);
+          fieldVStartId.setEnabled(true);
         } else if (!newVStartRadioButton.isSelected()) {
           existingVStartRadioButton.setSelected(true);
         }
@@ -1528,8 +1420,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newVStartRadioButton.isSelected()) {
           existingVStartRadioButton.setSelected(false);
-          labelVStartID.setEnabled(false);
-          fieldVStartID.setEnabled(false);
+          labelVStartId.setEnabled(false);
+          fieldVStartId.setEnabled(false);
           labelVStartCoordX.setEnabled(true);
           fieldVStartCoordX.setEnabled(true);
           labelVStartCoordY.setEnabled(true);
@@ -1561,8 +1453,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
           fieldVEndCoordY.setEnabled(false);
           labelVEndCoordZ.setEnabled(false);
           fieldVEndCoordZ.setEnabled(false);
-          labelVEndID.setEnabled(true);
-          fieldVEndID.setEnabled(true);
+          labelVEndId.setEnabled(true);
+          fieldVEndId.setEnabled(true);
         } else if (!newVEndRadioButton.isSelected()) {
           existingVEndRadioButton.setSelected(true);
         }
@@ -1582,8 +1474,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newVEndRadioButton.isSelected()) {
           existingVEndRadioButton.setSelected(false);
-          labelVEndID.setEnabled(false);
-          fieldVEndID.setEnabled(false);
+          labelVEndId.setEnabled(false);
+          fieldVEndId.setEnabled(false);
           labelVEndCoordX.setEnabled(true);
           fieldVEndCoordX.setEnabled(true);
           labelVEndCoordY.setEnabled(true);
@@ -1615,8 +1507,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
           fieldVCenterCoordY.setEnabled(false);
           labelVCenterCoordZ.setEnabled(false);
           fieldVCenterCoordZ.setEnabled(false);
-          labelVCenterID.setEnabled(true);
-          fieldVCenterID.setEnabled(true);
+          labelVCenterId.setEnabled(true);
+          fieldVCenterId.setEnabled(true);
         } else if (!newVCenterRadioButton.isSelected()) {
           existingVCenterRadioButton.setSelected(true);
         }
@@ -1636,8 +1528,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newVCenterRadioButton.isSelected()) {
           existingVCenterRadioButton.setSelected(false);
-          labelVCenterID.setEnabled(false);
-          fieldVCenterID.setEnabled(false);
+          labelVCenterId.setEnabled(false);
+          fieldVCenterId.setEnabled(false);
           labelVCenterCoordX.setEnabled(true);
           fieldVCenterCoordX.setEnabled(true);
           labelVCenterCoordY.setEnabled(true);
@@ -1653,8 +1545,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     panelVertex3.add(newVCenterRadioButton);
     newVCenterRadioButton.setBounds(5, 65, 130, 20);
 
-    // ************************************************************************************************************************************
-
     // initial selection on "existing vertices"
     newVStartRadioButton.setSelected(false);
     labelVStartCoordX.setEnabled(false);
@@ -1664,8 +1554,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     labelVStartCoordZ.setEnabled(false);
     fieldVStartCoordZ.setEnabled(false);
     existingVStartRadioButton.setSelected(true);
-    labelVStartID.setEnabled(true);
-    fieldVStartID.setEnabled(true);
+    labelVStartId.setEnabled(true);
+    fieldVStartId.setEnabled(true);
 
     newVEndRadioButton.setSelected(false);
     labelVEndCoordX.setEnabled(false);
@@ -1675,8 +1565,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     labelVEndCoordZ.setEnabled(false);
     fieldVEndCoordZ.setEnabled(false);
     existingVEndRadioButton.setSelected(true);
-    labelVEndID.setEnabled(true);
-    fieldVEndID.setEnabled(true);
+    labelVEndId.setEnabled(true);
+    fieldVEndId.setEnabled(true);
 
     newVCenterRadioButton.setSelected(false);
     labelVCenterCoordX.setEnabled(false);
@@ -1686,8 +1576,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     labelVCenterCoordZ.setEnabled(false);
     fieldVCenterCoordZ.setEnabled(false);
     existingVCenterRadioButton.setSelected(true);
-    labelVCenterID.setEnabled(true);
-    fieldVCenterID.setEnabled(true);
+    labelVCenterId.setEnabled(true);
+    fieldVCenterId.setEnabled(true);
 
     // initial: "close polygon" not selected
     closePolyCheckBox.setSelected(false);
@@ -1705,10 +1595,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     getContentPane().add(warning2);
     warning2.setBounds(5, 252, 430, 25);
 
-  } // end of initComponents
-
-  // ************************************************************************************************************************************
-
+  }
+  
   /**
    * The method disposes this dialog.
    */
@@ -1720,12 +1608,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
   public void actionPerformed(ActionEvent e) {
   }
 
-  // ************************************************************************************************************************************
-
   /**
-   * Transform IPoint3D into Vertex
-   */
-  /**
+   * Transform IPoint3D into Vertex.
    * @param p point
    * @return a vertex
    */
@@ -1735,8 +1619,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     Vertex v;
 
     if (dataStructure.getVerticesList().size() == 0) {
-      InitHeds opMVFS = new InitHeds(dataStructure);
-      opMVFS.addVertex(point);
+      InitHeds opMvFs = new InitHeds(dataStructure);
+      opMvFs.addVertex(point);
       v = dataStructure.getVerticesList().getLast();
     } else {
       if (dataStructure.getFacesList().size() != 0) {
@@ -1746,8 +1630,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
       }
 
       if (dataStructure.verifyVertex(point)) {
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
         v = dataStructure.getVerticesList().getLast();
       } else {
         v = dataStructure.getVertex(p);
@@ -1761,8 +1645,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
    * This method creates the new edge.
    */
   private void create() {
-    // this is an auxiliar point to help the mapping process while creating
-    // the arc
+    // this is an auxiliary point to help the mapping process while creating the arc
     IPoint3d aux = new IPoint3d(vCenter.getCoords().getX() + 15.0, vCenter.getCoords().getY(),
         vCenter.getCoords().getZ());
 
@@ -1771,8 +1654,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
       vEnd.setCoords(curve.getEnd().getCoords());
 
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(vStart, vEnd, vCenter, curve);
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(vStart, vEnd, vCenter, curve);
       controller.setModel(dataStructure);
 
       try {
@@ -1780,6 +1663,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
           dataStructure.getFacesList().removeFirst();
         }
       } catch (NoSuchElementException nsee) {
+        //does nothing
       }
     }
 
@@ -1796,8 +1680,6 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     }
   }
 
-  // ************************************************************************************************************************************
-
   /**
    * Clears and repaints all fields.
    */
@@ -1805,43 +1687,41 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     fieldVStartCoordX.setText("0.0");
     fieldVStartCoordY.setText("0.0");
     fieldVStartCoordZ.setText("0.0");
-    fieldVStartID.setText("0");
+    fieldVStartId.setText("0");
     fieldVEndCoordX.setText("0.0");
     fieldVEndCoordY.setText("0.0");
     fieldVEndCoordZ.setText("0.0");
     if (state.isZLocked()) {
       fieldVEndCoordZ.setText("" + state.getZ());
     }
-    fieldVEndID.setText("0");
+    fieldVEndId.setText("0");
     fieldVCenterCoordX.setText("0.0");
     fieldVCenterCoordY.setText("0.0");
     fieldVCenterCoordZ.setText("0.0");
     if (state.isZLocked()) {
       fieldVCenterCoordZ.setText("" + state.getZ());
     }
-    fieldVCenterID.setText("0");
+    fieldVCenterId.setText("0");
 
     fieldVStartCoordX.repaint();
     fieldVStartCoordY.repaint();
     fieldVStartCoordZ.repaint();
-    fieldVStartID.repaint();
+    fieldVStartId.repaint();
     fieldVEndCoordX.repaint();
     fieldVEndCoordY.repaint();
     fieldVEndCoordZ.repaint();
-    fieldVEndID.repaint();
+    fieldVEndId.repaint();
     fieldVCenterCoordX.repaint();
     fieldVCenterCoordY.repaint();
     fieldVCenterCoordZ.repaint();
     if (state.isZLocked()) {
       fieldVCenterCoordZ.setText("" + state.getZ());
     }
-    fieldVCenterID.repaint();
+    fieldVCenterId.repaint();
 
     da.recompose();
     da.display();
   }
-
-  // ************************************************************************************************************************************
 
   /**
    * Clears the initial variables.
@@ -1856,25 +1736,21 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     verify = false;
   }
 
-  // ************************************************************************************************************************************
-
   /**
    * Closes the polygon as a circular region.
    */
   private void closePoly() {
 
-    ConstructEdge opME = new ConstructEdge(dataStructure);
-    ConstructVertex opMV = new ConstructVertex(dataStructure);
-    opMV.addVertex(vCenter.getCoords());
-    opME.addEdge(vStart, dataStructure.getVerticesList().getLast());
-    opME.addEdge(vEnd, dataStructure.getVerticesList().getLast());
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    ConstructVertex opMv = new ConstructVertex(dataStructure);
+    opMv.addVertex(vCenter.getCoords());
+    opMe.addEdge(vStart, dataStructure.getVerticesList().getLast());
+    opMe.addEdge(vEnd, dataStructure.getVerticesList().getLast());
     controller.setModel(dataStructure);
     da.recompose();
     da.display();
 
   }
-
-  // ************************************************************************************************************************************
 
   /**
    * Makes a face using the circular region.
@@ -1883,15 +1759,14 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     dataStructure.getVertex(vCenterCoords).setCtrlVertex(false);
 
     if (dataStructure.verifyEdge(vStart, vCenter) && dataStructure.verifyEdge(vEnd, vCenter)) {
-      ConstructEdge opME = new ConstructEdge(dataStructure);
-      opME.addEdge(vStart, vCenter);
-      opME.addEdge(vEnd, vCenter);
+      ConstructEdge opMe = new ConstructEdge(dataStructure);
+      opMe.addEdge(vStart, vCenter);
+      opMe.addEdge(vEnd, vCenter);
       controller.setModel(dataStructure);
       da.recompose();
       da.display();
     } else {
-      // JOptionPane.showMessageDialog(intFrame, opME.getMessage(),
-      // "Ooops...", 2);
+      // JOptionPane.showMessageDialog(intFrame, opMe.getMessage(), "Ooops...", 2);
     }
 
     ArrayList<Edge> eList = new ArrayList<Edge>();
@@ -1903,9 +1778,9 @@ public class DrawArcDialog extends JDialog implements ActionListener {
     LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
     heList = dataStructure.getHalfEdgesToFace(eList);
 
-    if (dataStructure.verifyFaceHE(heList)) {
-      ConstructFace opMF = new ConstructFace(dataStructure);
-      opMF.addFace(heList);
+    if (dataStructure.verifyFaceHe(heList)) {
+      ConstructFace opMf = new ConstructFace(dataStructure);
+      opMf.addFace(heList);
       controller.setModel(dataStructure);
       da.recompose();
       da.display();
@@ -1913,18 +1788,16 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
   }
 
-  // ************************************************************************************************************************************
-
   /**
    * Verifies if the distances between the pairs [center-start] and [center-end]
    * are equals. If not, it shows a message to the user reporting this.
    */
   private void verify() {
-    double distCS = vCenterCoords.distance(vStartCoords);
-    double distCE = vCenterCoords.distance(vEndCoords);
-    if (distCS == distCE) {
+    double distCs = vCenterCoords.distance(vStartCoords);
+    double distCe = vCenterCoords.distance(vEndCoords);
+    if (distCs == distCe) {
       verify = true;
     }
   }
 
-} // end
+}

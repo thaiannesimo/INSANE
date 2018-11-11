@@ -31,7 +31,6 @@ import java.util.HashMap;
 
 /**
  * A class representing Polynomial Damage law.
- * 
  * @author Samuel Silva Penna
  * @since March 2011
  */
@@ -54,7 +53,6 @@ public class DamageLawPolynomial extends InelasticLaw implements Serializable {
 
   /**
    * Constructs a DamageLaw Polynomial.
-   * 
    * @param parameters The parameters of the Inelastic Law
    */
   public DamageLawPolynomial(HashMap<String, Double> parameters) {
@@ -69,7 +67,6 @@ public class DamageLawPolynomial extends InelasticLaw implements Serializable {
 
   /**
    * Return the list of parameters default.
-   * 
    * @return the list of parameters default.
    */
   public static final HashMap<String, Double> getParametersDefault() {
@@ -82,7 +79,6 @@ public class DamageLawPolynomial extends InelasticLaw implements Serializable {
 
   /**
    * Return an specified secant material properties.
-   * 
    * @param eps equivalente strain.
    * @return an secant material properties
    */
@@ -114,7 +110,6 @@ public class DamageLawPolynomial extends InelasticLaw implements Serializable {
 
   /**
    * Return an specified tangent material properties.
-   * 
    * @param eps equivalente strain.
    * @return an tangent material properties
    */
@@ -143,7 +138,6 @@ public class DamageLawPolynomial extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the alpha the double.
    */
   public double getAlpha() {
@@ -152,7 +146,6 @@ public class DamageLawPolynomial extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to alpha.
-   * 
    * @param alpha the alpha to set
    */
   public void setAlpha(double alpha) {
@@ -161,7 +154,6 @@ public class DamageLawPolynomial extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the betha the double.
    */
   public double getBetha() {
@@ -170,7 +162,6 @@ public class DamageLawPolynomial extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to betha.
-   * 
    * @param betha the betha to set
    */
   public void setBetha(double betha) {
@@ -179,7 +170,6 @@ public class DamageLawPolynomial extends InelasticLaw implements Serializable {
 
   /**
    * Return the double.
-   * 
    * @return the kappa the double.
    */
   public double getKappa() {
@@ -188,7 +178,6 @@ public class DamageLawPolynomial extends InelasticLaw implements Serializable {
 
   /**
    * Set the double to kappa.
-   * 
    * @param kappa the kappa to set
    */
   public void setKappa(double kappa) {

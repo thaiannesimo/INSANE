@@ -93,7 +93,7 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
   public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(this.getElasticTensor(new KirchhoffPlatePoint(), mat, cv));
     Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMKirchhoffPlate.STRAIN_EIGENVALUES)));
-    Tensor m = new Tensor(elasticTensor.ijklDOTkl(strainTensor));
+    Tensor m = new Tensor(elasticTensor.ijkldotkl(strainTensor));
     m.scale(-1.0);
     return m;
   }

@@ -30,8 +30,6 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import org.apache.axiom.om.OMElement;
-
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -39,9 +37,10 @@ import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
 
+import org.apache.axiom.om.OMElement;
+
 /**
  * This class fill the discontinuities list.
- * 
  * @author Samuel Penna & Leandro Lopes
  * @since May 2015
  */
@@ -49,15 +48,13 @@ public class FillHedsFromDiscontinuitiesData {
 
   /**
    * This method fill the discontinuities list.
-   * 
    * @param discontinuityListElement tag.
    * @param ns namespace.
    * @param heModel data structure.
    * @throws Exception e.
    */
   @SuppressWarnings("unchecked")
-  public static void fillDiscontinuitiesListFromFile(HalfEdgeDataStructure heModel, OMElement discontinuityListElement,
-      String ns) throws Exception {
+  public static void fillDiscontinuitiesListFromFile(HalfEdgeDataStructure heModel, OMElement discontinuityListElement, String ns) throws Exception {
     // all existing discontinuities in the model.
     HashMap<String, LinkedList<Vertex>> discontinuitiesList = new HashMap<String, LinkedList<Vertex>>();
     String label = "";

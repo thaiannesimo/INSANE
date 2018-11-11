@@ -74,7 +74,7 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
-  private JLabel labelBasePointID;
+  private JLabel labelBasePointId;
   private JLabel labelBasePointCoordX;
   private JLabel labelBasePointCoordY;
   private JLabel labelBasePointCoordZ;
@@ -86,7 +86,7 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
   private JLabel labelFrameDeep;
 
   // fields
-  private DecimalField fieldBasePointID;
+  private DecimalField fieldBasePointId;
   private DecimalField fieldBasePointCoordX;
   private DecimalField fieldBasePointCoordY;
   private DecimalField fieldBasePointCoordZ;
@@ -122,7 +122,7 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
   private boolean accepted = false;
   private Command cmdExtents;
 
-  private String basePointID;
+  private String basePointId;
   private IPoint3d basePointCoords;
   private Vertex v1;
   private IPoint3d finalPointCoords;
@@ -182,18 +182,18 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
     getContentPane().add(panelBasePoint);
 
     // label Base Point ID
-    labelBasePointID = new JLabel();
-    labelBasePointID.setText(bundle.getString("dlgBeamGen_msg3"));
-    labelBasePointID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelBasePoint.add(labelBasePointID);
-    labelBasePointID.setBounds(10, 38, 65, 25);
+    labelBasePointId = new JLabel();
+    labelBasePointId.setText(bundle.getString("dlgBeamGen_msg3"));
+    labelBasePointId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelBasePoint.add(labelBasePointId);
+    labelBasePointId.setBounds(10, 38, 65, 25);
 
     // field vertex 1 ID
-    fieldBasePointID = new DecimalField();
-    fieldBasePointID.setText("0");
-    fieldBasePointID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelBasePoint.add(fieldBasePointID);
-    fieldBasePointID.setBounds(80, 38, 50, 25);
+    fieldBasePointId = new DecimalField();
+    fieldBasePointId.setText("0");
+    fieldBasePointId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelBasePoint.add(fieldBasePointId);
+    fieldBasePointId.setBounds(80, 38, 50, 25);
 
     // label vertex 1 coordinate X
     labelBasePointCoordX = new JLabel();
@@ -380,8 +380,8 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
           fieldBasePointCoordY.setEnabled(false);
           labelBasePointCoordZ.setEnabled(false);
           fieldBasePointCoordZ.setEnabled(false);
-          labelBasePointID.setEnabled(true);
-          fieldBasePointID.setEnabled(true);
+          labelBasePointId.setEnabled(true);
+          fieldBasePointId.setEnabled(true);
         } else if (!newBasePointRadioButton.isSelected()) {
           existingBasePointRadioButton.setSelected(true);
         }
@@ -401,8 +401,8 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newBasePointRadioButton.isSelected()) {
           existingBasePointRadioButton.setSelected(false);
-          labelBasePointID.setEnabled(false);
-          fieldBasePointID.setEnabled(false);
+          labelBasePointId.setEnabled(false);
+          fieldBasePointId.setEnabled(false);
           labelBasePointCoordX.setEnabled(true);
           fieldBasePointCoordX.setEnabled(true);
           labelBasePointCoordY.setEnabled(true);
@@ -490,8 +490,8 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
       labelBasePointCoordZ.setEnabled(false);
       fieldBasePointCoordZ.setEnabled(false);
       existingBasePointRadioButton.setSelected(true);
-      labelBasePointID.setEnabled(true);
-      fieldBasePointID.setEnabled(true);
+      labelBasePointId.setEnabled(true);
+      fieldBasePointId.setEnabled(true);
       panelBasePoint.setVisible(true);
     } else {
       newBasePointRadioButton.setSelected(true);
@@ -503,8 +503,8 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
       fieldBasePointCoordZ.setEnabled(true);
       existingBasePointRadioButton.setSelected(false);
       existingBasePointRadioButton.setEnabled(false);
-      labelBasePointID.setEnabled(false);
-      fieldBasePointID.setEnabled(false);
+      labelBasePointId.setEnabled(false);
+      fieldBasePointId.setEnabled(false);
     }
 
     planeFrameRadioButton.setSelected(true);
@@ -552,8 +552,8 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
     if (existingBasePointRadioButton.isSelected()) {
 
       v1 = null;
-      basePointID = fieldBasePointID.getText().trim();
-      v1 = dataStructure.getVertex(basePointID);
+      basePointId = fieldBasePointId.getText().trim();
+      v1 = dataStructure.getVertex(basePointId);
       v1.getCoords();
 
       if (planeFrameRadioButton.isSelected()) {
@@ -702,7 +702,7 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
           }
 
         } else {
-
+          //does nothing
         }
 
       } else if (spaceFrameRadioButton.isSelected()) {
@@ -802,8 +802,8 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
 
     if ((v1 != v2) & (v1 != null) & (v2 != null)) {
       if (dataStructure.verifyEdge(v1, v2)) {
-        ConstructEdge opME = new ConstructEdge(dataStructure);
-        opME.addEdge(v1, v2);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
+        opMe.addEdge(v1, v2);
 
         Edge edge = dataStructure.getEdgesList().getLast();
         eList.add(edge);
@@ -828,8 +828,8 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
     Vertex v;
 
     if (dataStructure.getVerticesList().size() == 0) {
-      InitHeds opMVFS = new InitHeds(dataStructure);
-      opMVFS.addVertex(point);
+      InitHeds opMvfs = new InitHeds(dataStructure);
+      opMvfs.addVertex(point);
       v = dataStructure.getVerticesList().getLast();
     } else {
       if (dataStructure.getFacesList().size() != 0) {
@@ -839,8 +839,8 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
       }
 
       if (dataStructure.verifyVertex(point)) {
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
         v = dataStructure.getVerticesList().getLast();
       } else {
         v = dataStructure.getVertex(p);
@@ -857,7 +857,7 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
     fieldBasePointCoordX.setText("0.0");
     fieldBasePointCoordY.setText("0.0");
     fieldBasePointCoordZ.setText("0.0");
-    fieldBasePointID.setText("0");
+    fieldBasePointId.setText("0");
     fieldFrameLevels.setText("0");
     fieldFrameColumns.setText("0");
     fieldFrameZPlanes.setText("0");
@@ -868,7 +868,7 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
     fieldBasePointCoordX.repaint();
     fieldBasePointCoordY.repaint();
     fieldBasePointCoordZ.repaint();
-    fieldBasePointID.repaint();
+    fieldBasePointId.repaint();
     fieldFrameLevels.repaint();
     fieldFrameColumns.repaint();
     fieldFrameZPlanes.repaint();
@@ -896,6 +896,7 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Returns if is accepted.
    * @return true or false
    */
   public boolean isAccepted() {
@@ -910,6 +911,7 @@ public class DrawBuiltUpFrameDialog extends JDialog implements ActionListener {
   }
 
   /**
+   * Sets internal Frame.
    * @param intFrame interface
    */
   public void setIntFrame(InternalInterface intFrame) {

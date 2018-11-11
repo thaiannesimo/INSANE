@@ -30,9 +30,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * A class representing an analysis model for a micro-polar continuum in a state
- * of plane-stress, adapted for meshfree methods.
- * 
+ * A class representing an analysis model for a micro-polar continuum in a state of plane-stress, adapted for meshfree
+ * methods.
  * @author Lapo Gori
  * @since June 2016
  */
@@ -41,7 +40,7 @@ public class MicroPolarPlaneStressMfree extends MicroPolarPlaneStress {
   private static final long serialVersionUID = 1L;
 
   /**
-   * 
+   * Constructor.
    */
   public MicroPolarPlaneStressMfree() {
     super();
@@ -53,16 +52,12 @@ public class MicroPolarPlaneStressMfree extends MicroPolarPlaneStress {
   }
 
   /**
-   * Returns the Internal Variable Operator matrix related to analysis model
-   * type (Ex: matrix B).
-   * 
+   * Returns the Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
    * @param dG The matrix containing global derivatives of shape functions.
-   * @param dG2 The matrix containing global second derivatives of shape
-   *          functions.
+   * @param dG2 The matrix containing global second derivatives of shape functions.
    * @param nG The vector containing shape functions in global coordinates.
    * @param c The matrix containing nodal coordinates in Cartesian system.
-   * @return The matrix representing the transformation between internal
-   *         variable and state variable (B).
+   * @return The matrix representing the transformation between internal variable and state variable (B).
    */
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix dG2, IVector nG, IMatrix c) {

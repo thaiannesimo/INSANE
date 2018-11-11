@@ -299,9 +299,7 @@ public class CavendishDialogDegeneration extends JDialog implements ActionListen
     close();
   }
 
-  /**
-   * @param e
-   */
+  @Override
   public void actionPerformed(ActionEvent e) {
     // TODO Auto-generated method stub
 

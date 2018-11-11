@@ -40,6 +40,7 @@ public class GroupCommand implements Command {
   private HalfEdgeDataStructure heds;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public GroupCommand(InternalInterface parent) {
@@ -47,9 +48,7 @@ public class GroupCommand implements Command {
     heds = parent.getView().getController().getModel();
   }
 
-  /**
-   * 	
-   */
+  @Override
   public void execute() {
 
     LinkedList<Edge> edgeList = new LinkedList<Edge>();
@@ -60,36 +59,8 @@ public class GroupCommand implements Command {
 
     Group group = new Group("", edgeList);
     heds.getEdgesList().removeAll(group.getEdgeList());
-    ConstructEdge opME = new ConstructEdge(heds);
-    opME.addEdge(heds.getVertex(group.getPIni()), heds.getVertex(group.getPEnd()), group);
-
-    // ArrayList<Face> facesWithGroup =
-    // heds.getFacesWithTheEdge(edgeList.getFirst());
-    // ArrayList<Face> newFacesWithGroup = new ArrayList<Face>();
-
-    // for (int i = 0; i < facesWithGroup.size(); i++) {
-    //
-    // ArrayList<Edge> edgesInFace = new ArrayList<Edge>();
-    // edgesInFace.add(heds.getEdgesList().getLast());
-    //
-    // for (int j = 0; j <
-    // facesWithGroup.get(i).getLoopList().getFirst().getHalfEdgeList().size();
-    // j++) {
-    // if
-    // (group.getEdgeList().contains(facesWithGroup.get(i).getLoopList().getFirst().getHalfEdgeList().get(j).getEdge()))
-    // {
-    // edgesInFace.add(facesWithGroup.get(i).getLoopList().getFirst().getHalfEdgeList().get(j).getEdge());
-    // }
-    // }
-    //
-    // Loop loop = new Loop();
-    // loop.setHalfEdgeList(heds.getHalfEdgesToFace(edgesInFace));
-    // newFacesWithGroup.add(new Face("", loop));
-    //
-    // }
-
-    // heds.getFacesList().removeAll(facesWithGroup);
-    // heds.getFacesList().addAll(newFacesWithGroup);
+    ConstructEdge opMe = new ConstructEdge(heds);
+    opMe.addEdge(heds.getVertex(group.getPIni()), heds.getVertex(group.getPEnd()), group);
 
     parent.getView().getController().deSelectAll();
     parent.getView().getDrawingArea().recompose();

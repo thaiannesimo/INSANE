@@ -65,13 +65,9 @@ public class VerticesComposer implements Composable {
   private VertexVisualizable vertexVisualizable;
   public static final String NODES_COMPOSER = "VERTEX_COMPOSER";
 
-  // ****************************************************************************
-
   /** The default constructor. */
   public VerticesComposer() {
   }
-
-  // ****************************************************************************
 
   /**
    * Default constructor.
@@ -86,8 +82,6 @@ public class VerticesComposer implements Composable {
     this.meshModel = meshModel;
     this.vertexVisualizable = (view.getViewState()).getVertexVisualizable();
   }
-
-  // ****************************************************************************
 
   @Override
   public void compose() {
@@ -132,8 +126,6 @@ public class VerticesComposer implements Composable {
     }
   }
 
-  // ****************************************************************************
-
   @Override
   public void select(Point p) {
     if (vertexVisualizable.isSelectable()) {
@@ -164,8 +156,6 @@ public class VerticesComposer implements Composable {
     } // end of "if"
   }
 
-  // ****************************************************************************
-
   @Override
   public void selectAll() {
     if (vertexVisualizable.isSelectable()) {
@@ -185,8 +175,6 @@ public class VerticesComposer implements Composable {
     controller.getSelectedVerticesList().clear();
     da.recompose();
   }
-
-  // ****************************************************************************
 
   @Override
   public void display(GLAutoDrawable drawable) {
@@ -220,14 +208,13 @@ public class VerticesComposer implements Composable {
             pD.setColor(vertexVisualizable.getColor());
           }
         }
-        // pD.setSize(this.view.getViewStateJOGL().getVertexVisualizable().getMarkSize());
         pD.draw(gl);
 
         if (this.getVisualizable().isLabelOn()) {
           gl.glRasterPos3f((float) (visiblePointsDrawList.get(i).getPoint().getX() - delta),
               (float) (visiblePointsDrawList.get(i).getPoint().getY() - delta),
               (float) (visiblePointsDrawList.get(i).getPoint().getZ()));
-          glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
+          glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
               ((Vertex) visiblePointsDrawList.get(i).getRepresents()).getId());
         }
 
@@ -240,7 +227,7 @@ public class VerticesComposer implements Composable {
           numberFormat.setMaximumFractionDigits(3);
 
           gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-          glut.glutBitmapString(vertexVisualizable.getFontOpenGL(),
+          glut.glutBitmapString(vertexVisualizable.getFontOpenGl(),
               "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
 
         }
@@ -248,14 +235,10 @@ public class VerticesComposer implements Composable {
     }
   }
 
-  // ****************************************************************************
-
   @Override
   public String getLabel() {
     return VerticesComposer.NODES_COMPOSER;
   }
-
-  // ****************************************************************************
 
   /**
    * Verifies if contains a 2d point.
@@ -267,8 +250,6 @@ public class VerticesComposer implements Composable {
     return false;
   }
 
-  // ****************************************************************************
-
   /**
    * Verifies if contains a 3d point.
    * 
@@ -279,9 +260,8 @@ public class VerticesComposer implements Composable {
     return false;
   }
 
-  // ****************************************************************************
-
   /**
+   * Returns the pointsDrawList.
    * @return the pointsDrawList
    */
   public ArrayList<PointDraw> getPointsDrawList() {
@@ -331,5 +311,4 @@ public class VerticesComposer implements Composable {
 
   }
 
-  // ****************************************************************************
 }

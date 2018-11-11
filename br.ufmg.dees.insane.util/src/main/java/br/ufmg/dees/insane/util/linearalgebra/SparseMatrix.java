@@ -100,12 +100,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   static {
     System.out.println(System.getProperty("os.name") + "-" + System.getProperty("os.arch"));
-    if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows
-                                                                                  // x64
-                                                                                  // or
-                                                                                  // x32
-      if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32
-                                                                               // libraries
+    if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows x64 or x32
+      if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32 libraries
         System.out.println("*** Loading Windows x64 sparse solver classes ***");
         System.loadLibrary("libwinpthread-1");
         System.loadLibrary("libgcc_s_seh-1");
@@ -155,8 +151,8 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   }
 
   /**
-   * @param nz
-   *          is set as numberOfNonZeros
+   * Sets numberOfNonZeros.
+   * @param nz is set as numberOfNonZeros
    */
   public void setNumOfNonZeros(int nz) {
     this.nnz = nz;
@@ -183,6 +179,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   }
 
   /**
+   * Gets Ax.
    * @return the ax A vector of doubles, size nnz, containing the value of the
    *         sparse matrix at the position specified by ap(j), ai(k).
    */
@@ -268,9 +265,6 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     double[] fn = new double[n];
     int i = 0;
     double aii = 0;
-    double babuskaPerturb = 1e-10;
-    double babuskaTol = 1e-10;
-    double eps;
 
     // Compute normalized terms
     try {
@@ -306,6 +300,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     SparseMatrix kn = new SparseMatrix(ke);
 
     // Perturbed matrix
+    double babuskaPerturb = 1e-10;
     ke.addPerturbDiag(babuskaPerturb);
 
     // Setup
@@ -315,6 +310,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     IVector t = new IVector(x); // t = kn u0
     IVector ri = new IVector(fn); // r0 = fn
     ri.sub(t); // r0 = fn - kn u0
+    double eps;
     eps = 1.0 / t.dot(ui); // eps = 1 / (kn u0).u0;
 
     x = ke.sparseSolver(ri.toDoubleArray(), x); // x = ke^-1 r0
@@ -324,6 +320,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     eps *= t.dot(ei); // eps = (kn e0).e0 / (kn u0).u0;
 
     // Iterative refinement
+    double babuskaTol = 1e-10;
     while (Math.abs(eps) > babuskaTol) {
       x = kn.vecMul(ei.toDoubleArray()); // x = kn ei
       t = new IVector(x); // t = x

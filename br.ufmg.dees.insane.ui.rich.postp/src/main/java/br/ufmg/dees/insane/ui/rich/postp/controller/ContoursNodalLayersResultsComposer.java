@@ -228,13 +228,13 @@ public class ContoursNodalLayersResultsComposer implements Composable {
         for (int j = (contoursList.size() - 2); j > 0; j--) {
           Contour contour = contoursList.get(j - 1);
           if (!contour.isLine()) {
-            Color color = (this.scaleColorsVisualizable.getColorsPalette().get(contour.getLevel()));
 
             gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
             gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
             gl.glPolygonOffset(inc, inc);
             gl.glBegin(GL2.GL_POLYGON);
             float[] colorsB = new float[3];
+            Color color = (this.scaleColorsVisualizable.getColorsPalette().get(contour.getLevel()));
             color.getRGBColorComponents(colorsB);
             gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
             for (int i = 0; i < contour.getContoursVertices().size(); i++) {
@@ -253,13 +253,13 @@ public class ContoursNodalLayersResultsComposer implements Composable {
         for (int j = (contoursList.size() - 2); j > 0; j--) {
           Contour contour = contoursList.get(j - 1);
           if (contour.isLine()) {
-            Color color = (this.scaleColorsVisualizable.getColorsPalette().get(contour.getLevel()));
 
             gl.glLineWidth(((PostpViewState) this.view.getViewState()).getRangeWidth());
             gl.glEnable(GL2.GL_LINE_SMOOTH);
             gl.glBegin(GL2.GL_LINES);
             gl.glEnable(GL2.GL_LINE_WIDTH);
             float[] colorsB = new float[3];
+            Color color = (this.scaleColorsVisualizable.getColorsPalette().get(contour.getLevel()));
             color.getRGBColorComponents(colorsB);
             gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 
@@ -284,7 +284,6 @@ public class ContoursNodalLayersResultsComposer implements Composable {
         // Bidimensional faces
         for (int j = (contoursList.size() - 2); j > 0; j--) {
           Contour contour = contoursList.get(j - 1);
-          Color color = (this.scaleColorsVisualizable.getColorsPalette().get(contour.getLevel()));
 
           gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
           gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
@@ -292,6 +291,7 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 
           gl.glBegin(GL2.GL_POLYGON);
           float[] colorsB = new float[3];
+          Color color = (this.scaleColorsVisualizable.getColorsPalette().get(contour.getLevel()));
           color.getRGBColorComponents(colorsB);
           gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
           for (int i = 0; i < contour.getContoursVertices().size(); i++) {
@@ -309,7 +309,6 @@ public class ContoursNodalLayersResultsComposer implements Composable {
         for (int j = (contoursList.size() - 2); j > 0; j--) {
           Contour contour = contoursList.get(j - 1);
           if (contour.isLine()) {
-            Color color = (this.scaleColorsVisualizable.getColorsPalette().get(contour.getLevel()));
 
             gl.glPolygonMode(GL2.GL_FRONT_AND_BACK, GL2.GL_FILL);
             gl.glEnable(GL2.GL_POLYGON_OFFSET_FILL);
@@ -317,6 +316,7 @@ public class ContoursNodalLayersResultsComposer implements Composable {
             gl.glLineWidth(((PostpViewState) this.view.getViewState()).getRangeWidth());
             gl.glBegin(GL2.GL_LINE_STRIP);
             float[] colorsB = new float[3];
+            Color color = (this.scaleColorsVisualizable.getColorsPalette().get(contour.getLevel()));
             color.getRGBColorComponents(colorsB);
             gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 
@@ -425,6 +425,11 @@ public class ContoursNodalLayersResultsComposer implements Composable {
   }
 
   @Override
+  public void select(IPoint3d p) {
+    // TODO Auto-generated method stub
+  }
+
+  @Override
   public void selectAll() {
     // TODO Auto-generated method stub
   }
@@ -480,11 +485,6 @@ public class ContoursNodalLayersResultsComposer implements Composable {
 
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
-  }
-
-  @Override
-  public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
 

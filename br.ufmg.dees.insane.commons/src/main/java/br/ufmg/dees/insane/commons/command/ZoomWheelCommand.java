@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 
 /**
+ * ZoomWheel Command.
  * @author Samuel Silva Penna
  * @since 11/04/2009
  */
@@ -48,7 +49,6 @@ public class ZoomWheelCommand implements Command {
 
   @Override
   public void execute() {
-    // ((IViewJOGL)this.parent.getView()).getViewStateJOGL().setInAction(true);
     if (((IView) parent.getView()).getDrawingArea().isDistort()) {
       double[] limits = ((IView) parent.getView()).getDrawingArea().getLimitsDistort();
       double w = Math.abs(limits[1] - limits[0]);
@@ -91,7 +91,6 @@ public class ZoomWheelCommand implements Command {
           newLimits[4], newLimits[5]);
     }
     ((IView) parent.getView()).getDrawingArea().display();
-    // ((IViewJOGL)this.parent.getView()).getViewStateJOGL().setInAction(false);
 
   }
 
@@ -102,4 +101,5 @@ public class ZoomWheelCommand implements Command {
   @Override
   public void undo() {
   }
+  
 }

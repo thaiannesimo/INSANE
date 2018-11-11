@@ -50,7 +50,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/**  */
+/**
+ * BemReissnerRectangularPlate class.
+ **/
 public class BemReissnerRectangularPlate extends BemModelInstance {
 
   private static double a = 100.0;
@@ -106,8 +108,7 @@ public class BemReissnerRectangularPlate extends BemModelInstance {
   }
 
   @Override
-  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh,
-      Integer discretizationFactor) {
+  public void setUpGeometryAndDiscretizationParameters(BemModel model, ArrayList<BemMesh> bemMesh, Integer discretizationFactor) {
 
     // ------------------------------------
 
@@ -175,8 +176,7 @@ public class BemReissnerRectangularPlate extends BemModelInstance {
     AreaMeshingLayer finalLayer = new AreaMeshingLayer(rB.getElementsList());
     AreaMeshingLayer leftLayer = new AreaMeshingLayer(rC.getElementsList());
 
-    GeometrySurface faceA = new GeometrySurface("sA", initialLayer, rightLayer, finalLayer, leftLayer,
-        rA.getElementType());
+    GeometrySurface faceA = new GeometrySurface("sA", initialLayer, rightLayer, finalLayer, leftLayer, rA.getElementType());
 
     surfacesGeometryI.add(faceA);
 
@@ -205,11 +205,9 @@ public class BemReissnerRectangularPlate extends BemModelInstance {
 
     ArrayList<GeometryEdge> edgesGeometryI = boundaryMesh.get(0).getEdgesGeometry();
 
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.getBoundaryLambda(),
-        Solver.getBoundaryLambda());
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("B", edgesGeometryI), 1.0, Solver.getBoundaryLambda(), Solver.getBoundaryLambda());
     LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("C", edgesGeometryI), Solver.getBoundaryLambda());
-    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), Solver.getBoundaryLambda(),
-        Solver.getBoundaryLambda(), 1.0);
+    LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("D", edgesGeometryI), Solver.getBoundaryLambda(), Solver.getBoundaryLambda(), 1.0);
 
   }
 

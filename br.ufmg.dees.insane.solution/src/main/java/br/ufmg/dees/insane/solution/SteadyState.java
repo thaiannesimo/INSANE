@@ -56,8 +56,6 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.computeInteractionIntegral;
-import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.stressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -81,9 +79,7 @@ import java.util.Observer;
 
 /**
  * A class representing a Linear Solver.
- * 
- * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix,
- *         Alexandre Lopes
+ * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix, Alexandre Lopes
  * @since July 2005, last modified August 2010
  */
 public class SteadyState extends Solution implements Observer, Serializable {
@@ -116,7 +112,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
   }
 
   @Override
-
   public void update(Observable o, Object arg) {
     this.hasChanged();
     this.setChanged();
@@ -143,6 +138,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
             f = ((MfreeAssembler) this.assembler).getQlm();
           } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
             f = ((MfreeAssembler) this.assembler).getRpm();
+            System.out.println("steadyState - getRpm: " + f);
           } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
             f = ((MfreeAssembler) this.assembler).getRNm();
             f.add(((MfreeAssembler) this.assembler).getRNmComplementary());
@@ -155,16 +151,14 @@ public class SteadyState extends Solution implements Observer, Serializable {
       IMatrix cuu = assembler.getCuu();
       System.out.println("\nCuuPh = " + cuu); 
       long endTime = System.currentTimeMillis();
-      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(),
-          (endTime - startTime));
+      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
       sel.setAMatrix(cuu);
 
       // Choice of the solver:
       startTime = System.currentTimeMillis();
       String solverName = new String();
-      if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned
-                                       // Conjugate Gradients
-        sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+      if (this.getSolverType() == 1) { // Babuska Method with Pre-Conditioned Conjugate Gradients
+        sel.babuskaSolverWithPccgDiag(cuu, sel.getBVector());
         solverName = "babuskaSolverWithPCCGDiag";
       } else if (this.getSolverType() == 2) { // Babuska Method with Crout
         sel.babuskaSolverWithCrout(cuu, sel.getBVector());
@@ -174,10 +168,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
         sel.babuskaSolverWithCholesky(cuu, sel.getBVector());
         solverName = "babuskaSolverWithCholesky";
 
-      } else if (this.getSolverType() == 4) { // Babuska Method with with
-                                              // Pre-Conditioned Conjugate
-                                              // Gradients and Cholesky
-        sel.babuskaSolverWithPCCGCholInc(cuu, sel.getBVector());
+      } else if (this.getSolverType() == 4) { // Babuska Method with with Pre-Conditioned Conjugate Gradients and Cholesky
+        sel.babuskaSolverWithPccgCholInc(cuu, sel.getBVector());
         solverName = "babuskaSolverWithPCCGCholInc";
 
       } else if (this.getSolverType() == 5) { // Cholesky Method
@@ -188,8 +180,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
         sel.croutSolver(cuu, sel.getBVector());
         solverName = "Crout";
 
-      } else if (this.getSolverType() == 7) { // Pre-Conditioned Conjugate
-                                              // Gradients Method
+      } else if (this.getSolverType() == 7) { // Pre-Conditioned Conjugate Gradients Method
         sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
         solverName = "preconditionedConjugateGradientsSolver";
 
@@ -219,9 +210,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
         sel.croutSolver(cuu, sel.getBVector());
         solverName = "Default (Crout)";
       }
-
       endTime = System.currentTimeMillis();
       System.out.println("\nSolver type: " + solverName + " took " + (endTime - startTime) + "ms");
+      
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
 
@@ -251,6 +242,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
        IVector deslo = assembler.getX();
       // IVector forc = assembler.getE();
       // double strainEnergy = (desl.dot(forc)) / 2;
+      
        System.out.println("DESLOCAMENTO = " + deslo);
 
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
@@ -259,18 +251,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
         if (this.assembler.getModel() instanceof HpCloudModel) {
           desl = xuEn;
           IConsole.println("Displacement parameter = [" + xuEn + "]");
-          // System.out.println("Displacement parameter = [" + xuEn + "]");
           desl1 = assembler.getX();
           IConsole.println("Displacement = [" + desl1 + "]");
-          // System.out.println("Displacement = [" + desl1 + "]");
         } else {
           desl = assembler.getX();
-          // IConsole.println("Displacement = [" + desl + "]");
-          // System.out.println("Displacement = [" + desl + "]");
         }
         IVector forc = assembler.getE();
         IConsole.println("Force = [" + forc + "]");
-        // System.out.println("Force = [" + forc + "]");
 
         forc.add(assembler.getN());
         double strainEnergy = (desl.dot(forc)) / 2;
@@ -444,13 +431,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
   }
 
   /**
+   * Returns the sel.
    * @return the sel
    */
   public LinearEquationSystems getSel() {
     return sel;
   }
 
-  // b is global coordinate and e1 is the element that b lies on it.
   /**
    * @param b global coordinate
    * @param e1 is the element that b lies on it

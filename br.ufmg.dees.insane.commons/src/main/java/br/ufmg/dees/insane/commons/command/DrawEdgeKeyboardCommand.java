@@ -41,6 +41,7 @@ public class DrawEdgeKeyboardCommand implements Command {
   private InternalInterface parent;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public DrawEdgeKeyboardCommand(InternalInterface parent) {
@@ -48,9 +49,7 @@ public class DrawEdgeKeyboardCommand implements Command {
 
   }
 
-  /**
-   * 
-   */
+  @Override
   public void execute() {
     DrawEdgeDialog deg = new DrawEdgeDialog(parent, false);
     deg.setVisible(true);

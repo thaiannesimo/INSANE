@@ -38,9 +38,6 @@ import java.io.Serializable;
  */
 public class AxisVisualizable implements Visualizable, Serializable {
 
-  /**
-   * 
-   */
   private static final long serialVersionUID = 1L;
   private Color color;
   private String label;

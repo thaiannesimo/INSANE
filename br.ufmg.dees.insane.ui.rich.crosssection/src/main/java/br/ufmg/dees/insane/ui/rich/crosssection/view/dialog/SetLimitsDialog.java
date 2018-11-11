@@ -202,6 +202,7 @@ public class SetLimitsDialog extends JDialog {
   }
 
   /**
+   * Returns the state.
    * @return the state
    */
   public CrossSectionViewState getState() {
@@ -209,6 +210,7 @@ public class SetLimitsDialog extends JDialog {
   }
 
   /**
+   * Sets the state.
    * @param state the state to set
    */
   public void setState(CrossSectionViewState state) {

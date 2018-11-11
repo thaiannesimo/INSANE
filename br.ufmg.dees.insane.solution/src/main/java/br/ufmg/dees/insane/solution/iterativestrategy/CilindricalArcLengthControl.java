@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class defining a Cilindrical Arc Length Control.
- *
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
@@ -45,6 +44,7 @@ public class CilindricalArcLengthControl extends ArcLengthControl {
   }
 
   /**
+   * Constructor.
    * @param loadFactor load factor
    */
   public CilindricalArcLengthControl(double loadFactor) {
@@ -52,39 +52,34 @@ public class CilindricalArcLengthControl extends ArcLengthControl {
   }
 
   @Override
-
   public double getCorrector() throws Exception {
     IVector xp = this.getStep().getDxp();
     IVector unbalancedX = this.getStep().getDxq();
     int n = xp.getSize();
     IVector aux = new IVector(n);
-    IVector incX1 = new IVector(n);
-    IVector incX2 = new IVector(n);
-    double a, b, c;
-    double delta;
-    double r1;
-    double r2;
-    double theta1, theta2;
     double lr;
-    double d1, d2;
+    double d1;
+    double d2;
 
     aux.add(this.getIncX(), this.getStep().getDxq());
-    a = xp.dot(xp);
-    b = 2 * aux.dot(xp);
-    c = aux.dot(aux) - this.getArcLength() * this.getArcLength();
-    delta = b * b - 4 * a * c;
+    double a = xp.dot(xp);
+    double b = 2 * aux.dot(xp);
+    double c = aux.dot(aux) - this.getArcLength() * this.getArcLength();
+    double delta = b * b - 4 * a * c;
     if (delta < 0.0) {
       System.out.println("Cilindrical Arc Length Control with negative square root");
       throw new Exception("Cilindrical Arc Length Control with negative square root");
     }
-    r1 = (-b + Math.sqrt(delta)) / (2 * a);
-    r2 = (-b - Math.sqrt(delta)) / (2 * a);
+    double r1 = (-b + Math.sqrt(delta)) / (2 * a);
+    IVector incX1 = new IVector(n);
     incX1.add(this.getIncX(), unbalancedX);
     incX1.scaleAdd(r1, xp, incX1);
+    double r2 = (-b - Math.sqrt(delta)) / (2 * a);
+    IVector incX2 = new IVector(n);
     incX2.add(this.getIncX(), unbalancedX);
     incX2.scaleAdd(r2, xp, incX2);
-    theta1 = incX1.dot(this.getIncX());
-    theta2 = incX2.dot(this.getIncX());
+    double theta1 = incX1.dot(this.getIncX());
+    double theta2 = incX2.dot(this.getIncX());
     if (theta1 > 0.0 && theta2 < 0.0) {
       this.setLambda(r1);
     } else if (theta1 < 0.0 && theta2 > 0.0) {

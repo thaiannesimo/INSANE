@@ -30,13 +30,10 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Damage Material. See article: "Non-local damage
- * mechanics with application to concrete" by Milan Jirasek (2004) in RFGC
- * 8/2004. Failure, Degradation and Instabilities, pages 683 to 707
- * 
+ * A class representing Damage Material. See article: "Non-local damage mechanics with application to concrete" by Milan
+ * Jirasek (2004) in RFGC 8/2004. Failure, Degradation and Instabilities, pages 683 to 707
  * @author Samuel Silva Penna
  * @since 11/11/2015
- * 
  */
 public class DamageLawLinearJirasek extends InelasticLaw implements Serializable {
 
@@ -54,7 +51,6 @@ public class DamageLawLinearJirasek extends InelasticLaw implements Serializable
 
   /**
    * Constructs a DamageLaw Exponential.
-   * 
    * @param parameters The parameters of the Inelastic Law
    */
   public DamageLawLinearJirasek(HashMap<String, Double> parameters) {
@@ -67,7 +63,6 @@ public class DamageLawLinearJirasek extends InelasticLaw implements Serializable
 
   /**
    * Return the list of parameters default.
-   * 
    * @return the list of parameters default.
    */
   public static final HashMap<String, Double> getParametersDefault() {
@@ -80,7 +75,6 @@ public class DamageLawLinearJirasek extends InelasticLaw implements Serializable
 
   /**
    * Constructs a DamageLaw Exponential.
-   * 
    * @param kappa the kappa to set
    * @param kappaF the kappaF to set
    */
@@ -140,7 +134,6 @@ public class DamageLawLinearJirasek extends InelasticLaw implements Serializable
 
   /**
    * Return the double.
-   * 
    * @return the kappa the double.
    */
   public double getKappa() {
@@ -149,7 +142,6 @@ public class DamageLawLinearJirasek extends InelasticLaw implements Serializable
 
   /**
    * Set the double to kappa.
-   * 
    * @param kappa the kappa to set
    */
   public void setKappa(double kappa) {
@@ -157,6 +149,7 @@ public class DamageLawLinearJirasek extends InelasticLaw implements Serializable
   }
 
   /**
+   * Returns kappaF.
    * @return kappaF
    */
   public double getKappaF() {
@@ -164,9 +157,11 @@ public class DamageLawLinearJirasek extends InelasticLaw implements Serializable
   }
 
   /**
+   * Sets kappaF.
    * @param kappaF kappaF
    */
   public void setKappaF(double kappaF) {
     this.kappaF = kappaF;
   }
+
 }

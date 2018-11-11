@@ -182,7 +182,7 @@ public abstract class MfreeCell extends ParametricElement {
    */
   @Override
   public int getNumberOfDegreesOfFreedom() {
-    return this.getAnalysisModel().getNumberOfDOF(this.sd.size());
+    return this.getAnalysisModel().getNumberOfDof(this.sd.size());
   }
 
   /**

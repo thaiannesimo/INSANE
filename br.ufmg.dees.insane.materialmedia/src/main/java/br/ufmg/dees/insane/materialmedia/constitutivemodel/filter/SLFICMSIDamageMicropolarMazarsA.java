@@ -96,7 +96,7 @@ public class SLFICMSIDamageMicropolarMazarsA extends
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor generalizedElasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor generalizedStrainTensor = new Tensor(((Tensor) cv.get(SLFICMSIDamageMicropolarMazarsA.GENERALIZED_STRAIN_TENSOR)));
-		Tensor m = new Tensor(generalizedElasticTensor.ijklDOTkl(generalizedStrainTensor));
+		Tensor m = new Tensor(generalizedElasticTensor.ijkldotkl(generalizedStrainTensor));
 		m.scale(-1.0);
 		return m;
 	}

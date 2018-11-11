@@ -42,6 +42,7 @@ public class RemoveObjectsNoneSelectedCommand implements Command {
   private boolean hasFaces;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    * @param hasFaces a boolean indicating whether the model has faces or not
    */
@@ -50,9 +51,7 @@ public class RemoveObjectsNoneSelectedCommand implements Command {
     this.hasFaces = hasFaces;
   }
 
-  /**
-   * 	
-   */
+  @Override
   public void execute() {
     RemoveObjectsDialog dlg = new RemoveObjectsDialog(parent, false, hasFaces);
     dlg.setVisible(true);

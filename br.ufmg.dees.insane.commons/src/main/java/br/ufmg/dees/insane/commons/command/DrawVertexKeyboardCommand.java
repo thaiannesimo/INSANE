@@ -41,6 +41,7 @@ public class DrawVertexKeyboardCommand implements Command {
   private InternalInterface parent;
 
   /**
+   * Constructor.
    * @param parent the parent internal interface
    */
   public DrawVertexKeyboardCommand(InternalInterface parent) {

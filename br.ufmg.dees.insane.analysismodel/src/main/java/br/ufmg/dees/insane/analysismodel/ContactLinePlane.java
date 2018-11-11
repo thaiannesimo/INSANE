@@ -35,7 +35,6 @@ import java.util.ArrayList;
 
 /**
  * A class representing a Line Contact analysis model with 2 DFO.
- * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since September 2012,last modified August 2012
  */
@@ -50,7 +49,7 @@ public class ContactLinePlane extends ContactAnalysisModel {
   }
 
   @Override
-  public int getNumberOfDOF(int n) {
+  public int getNumberOfDof(int n) {
     return n * this.getNdf();
   }
 
@@ -60,7 +59,7 @@ public class ContactLinePlane extends ContactAnalysisModel {
   }
 
   @Override
-  public StringPointValues getDOFLabels() {
+  public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
     spv.addPointValue("Dx");
     spv.addPointValue("Dy");
@@ -68,9 +67,9 @@ public class ContactLinePlane extends ContactAnalysisModel {
   }
 
   @Override
-  public ArrayList<StringPointValues> getDOFLabels(int n) {
+  public ArrayList<StringPointValues> getDofLabels(int n) {
     ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-    StringPointValues spv = this.getDOFLabels();
+    StringPointValues spv = this.getDofLabels();
     for (int i = 0; i < n; i++) {
       al.add(i, spv);
     }
@@ -78,7 +77,7 @@ public class ContactLinePlane extends ContactAnalysisModel {
   }
 
   @Override
-  public boolean containsDOFlabel(String d) {
+  public boolean containsDofLabel(String d) {
     boolean b = false;
     if (d.trim().equals("Dx") || d.trim().equals("Dy")) {
       b = true;
@@ -86,7 +85,8 @@ public class ContactLinePlane extends ContactAnalysisModel {
     return b;
   }
 
-  public int getDOFindex(String s, int nDOF) {
+  @Override
+  public int getDofIndex(String s, int nDof) {
     if (s.trim().equals("Dx")) {
       return 0;
     } else if (s.trim().equals("Dy")) {
@@ -119,7 +119,6 @@ public class ContactLinePlane extends ContactAnalysisModel {
 
     IMatrix t = new IMatrix(2 * cN.getNumRow(), 2 * cN.getNumRow());
 
-    IVector cosines = new IVector(this.getDominion());
     IVector layerCoor = cNodais.toVectorByColumn();
     IMatrix aux = dL;
 
@@ -129,10 +128,11 @@ public class ContactLinePlane extends ContactAnalysisModel {
     if (this.getDominion() > 2) {
       derivedShape.add(aux, 2, cNodais.getNumRow() * 2);
     }
+    
+    IVector cosines = new IVector(this.getDominion());
     cosines = derivedShape.mul(layerCoor);
 
-    double scale = Math
-        .sqrt(cosines.getElement(0) * cosines.getElement(0) + cosines.getElement(1) * cosines.getElement(1));
+    double scale = Math.sqrt(cosines.getElement(0) * cosines.getElement(0) + cosines.getElement(1) * cosines.getElement(1));
 
     cosines.scale(1 / scale);
 
@@ -157,8 +157,6 @@ public class ContactLinePlane extends ContactAnalysisModel {
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 
-    IMatrix matrixN = getStateVariablesOperator(d, n, c);
-
     IMatrix a = new IMatrix(2, 4);
     a.setZero();
     a.setElement(0, 0, -1);
@@ -167,8 +165,10 @@ public class ContactLinePlane extends ContactAnalysisModel {
     a.setElement(1, 1, -1);
     a.setElement(1, 3, 1);
 
-    IMatrix b = new IMatrix(2, this.getNumberOfDOF(c.getNumRow()));
+    IMatrix b = new IMatrix(2, this.getNumberOfDof(c.getNumRow()));
     b.setZero();
+
+    IMatrix matrixN = getStateVariablesOperator(d, n, c);
     b.mul(a, matrixN);
     return b;
   }
@@ -246,12 +246,12 @@ public class ContactLinePlane extends ContactAnalysisModel {
     }
     geoOp.scale(0.5);
     return geoOp;
-  };
+  }
 
   @Override
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 
-    IMatrix matrixN = new IMatrix(4, this.getNumberOfDOF(n.getSize()));
+    IMatrix matrixN = new IMatrix(4, this.getNumberOfDof(n.getSize()));
     matrixN.setZero();
 
     IMatrix l = new IMatrix(2, n.getSize());
@@ -277,7 +277,7 @@ public class ContactLinePlane extends ContactAnalysisModel {
     }
 
     matrixN.add(l, 0, 0);
-    matrixN.add(m, 2, (int) (this.getNumberOfDOF(n.getSize()) * 0.5));
+    matrixN.add(m, 2, (int) (this.getNumberOfDof(n.getSize()) * 0.5));
 
     return matrixN;
   }

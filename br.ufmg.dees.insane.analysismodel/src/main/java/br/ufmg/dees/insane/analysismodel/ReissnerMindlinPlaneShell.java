@@ -29,9 +29,7 @@ package br.ufmg.dees.insane.analysismodel;
 import java.io.Serializable;
 
 /**
- * A class representing analysis model referring to the elements of
- * Reissner-Mindlin Plane Shell.
- * 
+ * A class representing analysis model referring to the elements of Reissner-Mindlin Plane Shell.
  * @author Flavio Ajeje, Roque Pitangueira
  * @since 03/07/2008, last modified July 2008
  */
@@ -53,8 +51,7 @@ public class ReissnerMindlinPlaneShell extends PlaneShell implements Serializabl
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dLabels = { "GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy",
-        "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy", "GeneralizedStress_Qxz",
+    String[] dLabels = { "GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy", "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy", "GeneralizedStress_Qxz",
         "GeneralizedStress_Qyz" };
     return dLabels;
   }

@@ -73,7 +73,7 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
 
   private static final long serialVersionUID = 1L;
   // labels
-  private JLabel labelBasePointID;
+  private JLabel labelBasePointId;
   private JLabel labelBasePointCoordX;
   private JLabel labelBasePointCoordY;
   private JLabel labelBasePointCoordZ;
@@ -82,7 +82,7 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
   private JLabel labelPanelHeight;
 
   // fields
-  private DecimalField fieldBasePointID;
+  private DecimalField fieldBasePointId;
   private DecimalField fieldBasePointCoordX;
   private DecimalField fieldBasePointCoordY;
   private DecimalField fieldBasePointCoordZ;
@@ -123,7 +123,7 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
   private Command cmdExtents;
   private Command cmdOffSet;
 
-  private String basePointID;
+  private String basePointId;
   private IPoint3d basePointCoords;
   private Vertex v1;
   private IPoint3d finalPointCoords;
@@ -206,19 +206,19 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
     panelBasePoint.setBounds(5, 30, 140, 170);
     getContentPane().add(panelBasePoint);
 
-    // label Base Point ID
-    labelBasePointID = new JLabel();
-    labelBasePointID.setText(bundle.getString("dlgBeamGen_msg3"));
-    labelBasePointID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelBasePoint.add(labelBasePointID);
-    labelBasePointID.setBounds(10, 38, 65, 25);
+    // label Base Point Id
+    labelBasePointId = new JLabel();
+    labelBasePointId.setText(bundle.getString("dlgBeamGen_msg3"));
+    labelBasePointId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelBasePoint.add(labelBasePointId);
+    labelBasePointId.setBounds(10, 38, 65, 25);
 
-    // field vertex 1 ID
-    fieldBasePointID = new DecimalField();
-    fieldBasePointID.setText("0");
-    fieldBasePointID.setFont(new Font("Arial", Font.PLAIN, 11));
-    panelBasePoint.add(fieldBasePointID);
-    fieldBasePointID.setBounds(80, 38, 50, 25);
+    // field vertex 1 Id
+    fieldBasePointId = new DecimalField();
+    fieldBasePointId.setText("0");
+    fieldBasePointId.setFont(new Font("Arial", Font.PLAIN, 11));
+    panelBasePoint.add(fieldBasePointId);
+    fieldBasePointId.setBounds(80, 38, 50, 25);
 
     // label vertex 1 coordinate X
     labelBasePointCoordX = new JLabel();
@@ -332,8 +332,8 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
         if (existingBasePointRadioButton.isSelected()) {
 
           v1 = null;
-          basePointID = fieldBasePointID.getText().trim();
-          v1 = dataStructure.getVertex(basePointID);
+          basePointId = fieldBasePointId.getText().trim();
+          v1 = dataStructure.getVertex(basePointId);
           v1.getCoords();
 
           if (retangShappedCheckBox.isSelected()) {
@@ -362,10 +362,8 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
                   if (i == 1) {
                     makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
                   } else if ((i > ((panelNumber / 2) + 0.5) && i < panelNumber)) {
-                    // makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
                     makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
                   } else if (i <= (panelNumber / 2)) {
-                    // makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
                     makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
                   } else if (i == ((panelNumber / 2) + 0.5)) {
                     makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
@@ -639,10 +637,8 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
                   if (i == 1) {
                     makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
                   } else if ((i > ((panelNumber / 2) + 0.5) && i < panelNumber)) {
-                    // makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
                     makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
                   } else if (i <= (panelNumber / 2)) {
-                    // makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
                     makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
                   } else if (i == ((panelNumber / 2) + 0.5)) {
                     makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
@@ -956,7 +952,7 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
 
     // use existing vertex 1 radio button
     existingBasePointRadioButton = new JRadioButton();
-    existingBasePointRadioButton.setText(/* bundle.getString("dlgExisting") */"Use Existing Vertex");
+    existingBasePointRadioButton.setText("Use Existing Vertex");
     existingBasePointRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
     existingBasePointRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
     existingBasePointRadioButton.addActionListener(new ActionListener() {
@@ -970,8 +966,8 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
           fieldBasePointCoordY.setEnabled(false);
           labelBasePointCoordZ.setEnabled(false);
           fieldBasePointCoordZ.setEnabled(false);
-          labelBasePointID.setEnabled(true);
-          fieldBasePointID.setEnabled(true);
+          labelBasePointId.setEnabled(true);
+          fieldBasePointId.setEnabled(true);
         } else if (!newBasePointRadioButton.isSelected()) {
           existingBasePointRadioButton.setSelected(true);
         }
@@ -984,9 +980,7 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
     // create new vertex 1 radio button
     newBasePointRadioButton = new JRadioButton();
     newBasePointRadioButton
-        .setText("Create New Vertex"/*
-                                     * bundle.getString( "dlgCreateNew")
-                                     */);
+        .setText("Create New Vertex");
     newBasePointRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
     newBasePointRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
     newBasePointRadioButton.addActionListener(new ActionListener() {
@@ -994,8 +988,8 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
       public void actionPerformed(ActionEvent e) {
         if (newBasePointRadioButton.isSelected()) {
           existingBasePointRadioButton.setSelected(false);
-          labelBasePointID.setEnabled(false);
-          fieldBasePointID.setEnabled(false);
+          labelBasePointId.setEnabled(false);
+          fieldBasePointId.setEnabled(false);
           labelBasePointCoordX.setEnabled(true);
           fieldBasePointCoordX.setEnabled(true);
           labelBasePointCoordY.setEnabled(true);
@@ -1102,8 +1096,8 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
       labelBasePointCoordZ.setEnabled(false);
       fieldBasePointCoordZ.setEnabled(false);
       existingBasePointRadioButton.setSelected(true);
-      labelBasePointID.setEnabled(true);
-      fieldBasePointID.setEnabled(true);
+      labelBasePointId.setEnabled(true);
+      fieldBasePointId.setEnabled(true);
     } else {
       newBasePointRadioButton.setSelected(true);
       labelBasePointCoordX.setEnabled(true);
@@ -1114,8 +1108,8 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
       fieldBasePointCoordZ.setEnabled(true);
       existingBasePointRadioButton.setSelected(false);
       existingBasePointRadioButton.setEnabled(false);
-      labelBasePointID.setEnabled(false);
-      fieldBasePointID.setEnabled(false);
+      labelBasePointId.setEnabled(false);
+      fieldBasePointId.setEnabled(false);
     }
     panelBasePoint.setVisible(true);
 
@@ -1133,7 +1127,7 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
     retangShappedCheckBox.setSelected(false);
     copy3DCheckBox.setSelected(false);
 
-  } // end of initComponents
+  }
 
   /**
    * The method disposes this dialog.
@@ -1157,16 +1151,15 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
 
     if ((v1 != v2) & (v1 != null) & (v2 != null)) {
       if (dataStructure.verifyEdge(v1, v2)) {
-        ConstructEdge opME = new ConstructEdge(dataStructure);
-        opME.addEdge(v1, v2);
+        ConstructEdge opMe = new ConstructEdge(dataStructure);
+        opMe.addEdge(v1, v2);
 
         Edge edge = dataStructure.getEdgesList().getLast();
         eList.add(edge);
 
         controller.setModel(dataStructure);
       } else {
-        // JOptionPane.showMessageDialog(intFrame, opME.getMessage(),
-        // "Ooops...", 2);
+        // JOptionPane.showMessageDialog(intFrame, opMe.getMessage(), "Ooops...", 2);
       }
     }
   }
@@ -1183,8 +1176,8 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
     Vertex v;
 
     if (dataStructure.getVerticesList().size() == 0) {
-      InitHeds opMVFS = new InitHeds(dataStructure);
-      opMVFS.addVertex(point);
+      InitHeds opMvFs = new InitHeds(dataStructure);
+      opMvFs.addVertex(point);
       v = dataStructure.getVerticesList().getLast();
     } else {
       if (dataStructure.getFacesList().size() != 0) {
@@ -1194,8 +1187,8 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
       }
 
       if (dataStructure.verifyVertex(point)) {
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
         v = dataStructure.getVerticesList().getLast();
       } else {
 
@@ -1213,7 +1206,7 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
     fieldBasePointCoordX.setText("0.0");
     fieldBasePointCoordY.setText("0.0");
     fieldBasePointCoordZ.setText("0.0");
-    fieldBasePointID.setText("0");
+    fieldBasePointId.setText("0");
     fieldPanelNumber.setText("0");
     fieldPanelWidth.setText("0.0");
     fieldPanelHeight.setText("0.0");
@@ -1221,7 +1214,7 @@ public class DrawBuiltUpTrussDialog extends JDialog implements ActionListener {
     fieldBasePointCoordX.repaint();
     fieldBasePointCoordY.repaint();
     fieldBasePointCoordZ.repaint();
-    fieldBasePointID.repaint();
+    fieldBasePointId.repaint();
     fieldPanelNumber.repaint();
     fieldPanelWidth.repaint();
     fieldPanelHeight.repaint();

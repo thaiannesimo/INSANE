@@ -270,14 +270,14 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
       // cartesianNodalCoordsMatrix);
       // Find degeneration's Cartesian coordinates
       // IPoint3d xq = new
-      // IPoint3d(e.getCartesianPointCoords(naturalCoords).toDoubleArray());
+      // IPoint3d(e.getCartesianPoint Coords(naturalCoords).toDoubleArray());
       // Find degeneration's support domain
       // ArrayList<MfreeNode> degsd = e.findPointSupportDomain(xq, sd);
       ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
           .get(Degeneration.SUPPORT_DOMAIN);
       couplingElement = (Element) degeneration.getMeshFreeValues().get(Degeneration.COUPLING_ELEMENT);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
-
+      
       // Finally, evaluates shape function and its derivatives
       // couplingElement = ((QuadrilateralCell) e).getElementContainingPoint(xq,
       // ((QuadrilateralCell) e).getCouplingElementsList());
@@ -436,8 +436,17 @@ public class HpCloudPhysicallyNonLinear extends HpCloudParametric {
       // TODO this should be changed, since each node could have different DOF's
       // dgDOF should be accounted for by counting the nDOF of each node in
       // degsd list
-      Iterator<MfreeNode> dgNodes = degsd.iterator();
-      int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+
+    
+        Iterator<MfreeNode> dgNodes = degsd.iterator();
+     // int dgDOF = e.getAnalysisModel().getNumberOfDOF(degsd.size());
+      
+    //modif debora 15/11/15 - (18/01/17 pelo q eu lembro, tenho que conferir com o que esta no insane lab para ver se ja fiz considerando dof diferentes por no)
+	//	System.out.println("n lin hpCloudParametric!");
+		MfreeNode nodeAux =  degsd.get(0);
+		int dgDOF = degsd.size() * nodeAux.getNumberOfDegreesOfFreedom();
+	//	System.out.println(" n lin hpCloudParametric dgDOF:" + dgDOF);
+		
       int[] degLocalEqn = new int[dgDOF];
       k = 0;
       int n = 0;

@@ -121,8 +121,8 @@ public class DrawCircleMouseCommand implements Command {
       }
 
       if (!aux) {
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
 
         if (clicks == 1) {
           center = dataStructure.getVerticesList().getLast();
@@ -135,8 +135,8 @@ public class DrawCircleMouseCommand implements Command {
     } else {
 
       if (dataStructure.getVerticesList().size() == 0) {
-        InitHeds opMVFS = new InitHeds(dataStructure);
-        opMVFS.addVertex(point);
+        InitHeds opMvfs = new InitHeds(dataStructure);
+        opMvfs.addVertex(point);
         if (clicks == 1) {
           center = dataStructure.getVerticesList().getLast();
           center.setCtrlVertex(true);
@@ -154,8 +154,8 @@ public class DrawCircleMouseCommand implements Command {
           }
         }
 
-        ConstructVertex opMV = new ConstructVertex(dataStructure);
-        opMV.addVertex(point);
+        ConstructVertex opMv = new ConstructVertex(dataStructure);
+        opMv.addVertex(point);
         if (clicks == 1) {
           center = dataStructure.getVerticesList().getLast();
           center.setCtrlVertex(true);
@@ -202,8 +202,8 @@ public class DrawCircleMouseCommand implements Command {
 
     Circle curve = new Circle(center.getCoords(), vertex.getCoords());
 
-    ConstructEdge opME = new ConstructEdge(dataStructure);
-    opME.addEdge(vertex, vertex, center, curve);
+    ConstructEdge opMe = new ConstructEdge(dataStructure);
+    opMe.addEdge(vertex, vertex, center, curve);
     controller.setModel(dataStructure);
     da.recompose();
     da.display();

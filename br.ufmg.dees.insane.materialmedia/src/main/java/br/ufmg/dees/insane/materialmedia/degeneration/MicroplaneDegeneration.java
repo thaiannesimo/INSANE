@@ -48,8 +48,8 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import java.util.ArrayList;
 
 /**
+ * MicroplaneDegeneration.
  * @author Jamile Fuina, Roque Pitangueira
- *
  */
 public abstract class MicroplaneDegeneration extends Degeneration {
 
@@ -74,42 +74,45 @@ public abstract class MicroplaneDegeneration extends Degeneration {
   private Material material;
 
   /** The constitutive model of this Degeneration. */
-  private MicroplaneConstModel microplaneCM;
+  private MicroplaneConstModel microplaneCm;
 
   /** The analysis model of this Degeneration. */
-  private MicroplanePoint microplanePM;
+  private MicroplanePoint microplanePm;
 
   /**
-   * @return the constitutive model of this Degeneration.
+   * Returns the constitutive model of this Degeneration.
+   * @return the constitutive model of this Degeneration
    */
-  public MicroplaneConstModel getMicroplaneCM() {
-    return microplaneCM;
+  public MicroplaneConstModel getMicroplaneCm() {
+    return microplaneCm;
   }
 
   /**
-   * @param microplaneCM the constitutive model to set
+   * Sets the constitutive model of this Degeneration.
+   * @param microplaneCm the constitutive model to set
    */
-  public void setMicroplaneCM(MicroplaneConstModel microplaneCM) {
-    this.microplaneCM = microplaneCM;
+  public void setMicroplaneCm(MicroplaneConstModel microplaneCm) {
+    this.microplaneCm = microplaneCm;
   }
 
   /**
-   * @return the analysis model of this Degeneration.
+   * Returns the analysis model of this Degeneration.
+   * @return the analysis model of this Degeneration
    */
-  public MicroplanePoint getMicroplanePM() {
-    return microplanePM;
+  public MicroplanePoint getMicroplanePm() {
+    return microplanePm;
   }
 
   /**
-   * @param microplanePM the analysis model to set
+   * Sets MicroplanePm.
+   * @param microplanePm the analysis model to set
    */
-  public void setMicroplanePM(MicroplanePoint microplanePM) {
-    this.microplanePM = microplanePM;
+  public void setMicroplanePm(MicroplanePoint microplanePm) {
+    this.microplanePm = microplanePm;
   }
 
   /**
    * Returns the maximum number of microplanes of the Degeneration.
-   * 
    * @return The maximum number of microplanes of the Degeneration.
    */
   public int getNumMaxMicroplanes() {
@@ -118,7 +121,6 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 
   /**
    * Sets the maximum number of microplanes of the Degeneration.
-   * 
    * @param a The maximum number of microplanes of the Degeneration.
    */
   public void setNumMaxMicroplanes(int a) {
@@ -127,7 +129,6 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 
   /**
    * Returns if the table of microplanes is symmetrical or not.
-   * 
    * @return If the table of microplanes is symmetrical or not.
    */
   public boolean getSymmetric() {
@@ -136,7 +137,6 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 
   /**
    * Sets if the table of microplanes is symmetrical or not.
-   * 
    * @param a If the table of microplanes is symmetrical or not
    */
   public void setSymmetric(boolean a) {
@@ -145,7 +145,6 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 
   /**
    * Returns the sphere radius of microplanes of the Degeneration.
-   * 
    * @return The sphere radius of microplanes of the Degeneration.
    */
   public double getRadius() {
@@ -154,7 +153,6 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 
   /**
    * Sets the sphere radius of microplanes of the Degeneration.
-   * 
    * @param a The sphere radius of microplanes of the Degeneration.
    */
   public void setRadius(double a) {
@@ -163,7 +161,6 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 
   /**
    * Returns the thickness of this Degeneration.
-   * 
    * @return The thickness of this Degeneration.
    */
   public double getThickness() {
@@ -172,7 +169,6 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 
   /**
    * Sets the thickness of this Degeneration.
-   * 
    * @param a The thickness of this Degeneration.
    */
   public void setThickness(double a) {
@@ -185,6 +181,7 @@ public abstract class MicroplaneDegeneration extends Degeneration {
   }
 
   /**
+   * Sets Material.
    * @param material the material to set
    */
   public void setMaterial(Material material) {
@@ -203,7 +200,6 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 
   /**
    * Returns the GeometricProperties of this Degeneration.
-   * 
    * @return Returns the GeometricProperties of this Degeneration.
    */
   public GeometricProperties getGeometricProperties() {
@@ -219,7 +215,6 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 
   /**
    * It returns the fourth order tensor in a matrix 6 x 6.
-   * 
    * @param t The fourth order tensor.
    * @return the fourth order tensor in a matrix 6 x 6.
    */
@@ -250,7 +245,6 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 
   /**
    * It returns the fourth order tensor in a matrix 9 x 9.
-   * 
    * @param t The fourth order tensor.
    * @return the fourth order tensor in a matrix 9 x 9.
    */
@@ -275,8 +269,7 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PolarPlaneStress
-        || am instanceof PolarPlaneStrain || am instanceof StretchPolarPlaneStress || am instanceof Line1D
+    if (am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PolarPlaneStress || am instanceof PolarPlaneStrain || am instanceof StretchPolarPlaneStress || am instanceof Line1D
         || am instanceof Line2D || am instanceof Line3D || am instanceof Solid || am instanceof Axisymmetric) {
       return true;
     }

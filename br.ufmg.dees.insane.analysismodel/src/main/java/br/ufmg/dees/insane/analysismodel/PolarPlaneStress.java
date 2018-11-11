@@ -34,7 +34,6 @@ import java.io.Serializable;
 
 /**
  * A class representing a PolarPlaneStress.
- * 
  * @author Jamile Fuina
  * @since 17/11/2005
  * @version january 2015
@@ -113,18 +112,14 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 
   @Override
   public String[] getInternalVariablesLabels() {
-    // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy",
-    // "\u03baxzLf",
-    // "\u03bayzLf"};
+    // String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03baxzLf", "\u03bayzLf"};
     String[] dLabels = { "Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gxzLf", "Strain_gyzLf" };
     return dLabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy",
-    // "\u03bcxz/Lf",
-    // "\u03bcyz/Lf"};
+    // String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03bcxz/Lf", "\u03bcyz/Lf"};
     String[] dLabels = { "Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Sxz/Lf", "Stress_Syz/Lf" };
     return dLabels;
   }
@@ -211,17 +206,11 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
   public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
 
     /*
-     * Returns the fourth-order tensor with dimension 6 that performs the
-     * operation
-     * 
-     * | sxx sxy 0 0 0 0 | | exx exy 0 0 0 0 | | syx syy 0 0 0 0 | | eyx eyy 0 0
-     * 0 0 | | 0 0 0 0 0 0 | = E | 0 0 ezz 0 0 0 | | 0 0 0 0 0 mxz/Lf| | 0 0 0 0
-     * 0 kxz*Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 | | 0 0 0
-     * 0 0 0 |
-     * 
-     * The only non-zero components of this tensor are: E1111 = E/(1-v^2) E1122
-     * = Ev/(1-v^2) E2211 = Ev/(1-v^2) E2222 = E/(1-v^2) E1212 = G + a E1221 = G
-     * - a E2112 = G - a E2121 = G + a E4646 = 2G E5656 = 2G
+     * Returns the fourth-order tensor with dimension 6 that performs the operation | sxx sxy 0 0 0 0 | | exx exy 0 0 0
+     * 0 | | syx syy 0 0 0 0 | | eyx eyy 0 0 0 0 | | 0 0 0 0 0 0 | = E | 0 0 ezz 0 0 0 | | 0 0 0 0 0 mxz/Lf| | 0 0 0 0 0
+     * kxz*Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 | | 0 0 0 0 0 0 | The only non-zero components of
+     * this tensor are: E1111 = E/(1-v^2) E1122 = Ev/(1-v^2) E2211 = Ev/(1-v^2) E2222 = E/(1-v^2) E1212 = G + a E1221 =
+     * G - a E2112 = G - a E2121 = G + a E4646 = 2G E5656 = 2G
      */
 
     Tensor s = new Tensor(4, 6);
@@ -250,12 +239,9 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
   @Override
   public IMatrix getCompliance(IMatrix e) {
     /*
-     * Returns the compliance matrix
-     * 
-     * | exx | | 1/E 0 0 -v/E 0 0 | | exy | | 0 (G+a)/4Ga -(G-a)/4Ga 0 0 0 | |
-     * eyx | = | 0 -(G-a)/4Ga (G+a)/4Ga 0 0 0 | | eyy | |-v/E 0 0 1/E 0 0 | |
-     * kxz Lf | | 0 0 0 0 1/2G 0 | | kyz Lf | | 0 0 0 0 0 1/2G |
-     * 
+     * Returns the compliance matrix | exx | | 1/E 0 0 -v/E 0 0 | | exy | | 0 (G+a)/4Ga -(G-a)/4Ga 0 0 0 | | eyx | = | 0
+     * -(G-a)/4Ga (G+a)/4Ga 0 0 0 | | eyy | |-v/E 0 0 1/E 0 0 | | kxz Lf | | 0 0 0 0 1/2G 0 | | kyz Lf | | 0 0 0 0 0
+     * 1/2G |
      */
     IMatrix c = new IMatrix(6, 6);
 
@@ -284,20 +270,12 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
   public Tensor getComplianceTensor(IMatrix e) {
 
     /*
-     * Returns the compliance tensor, e.i. the tensor that performs the
-     * operation
-     * 
-     * | exx exy 0 0 0 0 | | sxx sxy 0 0 0 0 | | eyx eyy 0 0 0 0 | | syx syy 0 0
-     * 0 0 | | 0 0 ezz 0 0 0 | = C | 0 0 0 0 0 0 | | 0 0 0 0 0 kxz*Lf| | 0 0 0 0
-     * 0 mxz/Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 0 | | 0 0 0
-     * 0 0 0 |
-     * 
-     * The only non-zero components of this tensor are C1111 = 1/E C1122 = -v/E
-     * C2211 = -v/E C2222 = 1/E C1212 = (G + a)/(4Ga) C1221 = - (G - a)/(4Ga)
-     * C2112 = - (G - a)/(4Ga) C2121 = (G + a)/(4Ga) C4646 = 1/(2G) C5656 =
-     * 1/(2G)
-     * 
-     * See if ezz must be considered C3311 = -v/E ??? C3322 = -v/E ???
+     * Returns the compliance tensor, e.i. the tensor that performs the operation | exx exy 0 0 0 0 | | sxx sxy 0 0 0 0
+     * | | eyx eyy 0 0 0 0 | | syx syy 0 0 0 0 | | 0 0 ezz 0 0 0 | = C | 0 0 0 0 0 0 | | 0 0 0 0 0 kxz*Lf| | 0 0 0 0 0
+     * mxz/Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 0 | | 0 0 0 0 0 0 | The only non-zero components of
+     * this tensor are C1111 = 1/E C1122 = -v/E C2211 = -v/E C2222 = 1/E C1212 = (G + a)/(4Ga) C1221 = - (G - a)/(4Ga)
+     * C2112 = - (G - a)/(4Ga) C2121 = (G + a)/(4Ga) C4646 = 1/(2G) C5656 = 1/(2G) See if ezz must be considered C3311 =
+     * -v/E ??? C3322 = -v/E ???
      */
 
     Tensor c = new Tensor(4, 6);
@@ -330,12 +308,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
   public IMatrix getActiveInternalVariablesTensor(IVector a) {
 
     /*
-     * Returns the 6 x 6 matrix
-     * 
-     * | exx exy 0 0 0 0 | | eyx eyy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0
-     * kxz*Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 |
-     * 
-     * taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf]
+     * Returns the 6 x 6 matrix | exx exy 0 0 0 0 | | eyx eyy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0 kxz*Lf| | 0 0 0 0 0
+     * kyz*Lf| | 0 0 0 0 0 0 | taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf]
      */
 
     IMatrix tn = new IMatrix(6, 6);
@@ -355,17 +329,9 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
   public IMatrix getActiveInternalVariablesTensor(IVector a, int n) {
 
     /*
-     * For n = 1, expands the vector [exx exy eyx eyy] to the 3x3 matrix
-     * 
-     * | exx exy 0 | | eyx eyy 0 | | 0 0 0 |
-     * 
-     * representing the strain tensor gamma.
-     * 
-     * For n = 2, expands the vector [kxz*Lf kyz*Lf] to the 3x3 matrix
-     * 
-     * | 0 0 kxz*Lf| | 0 0 kyz*Lf| | 0 0 0 |
-     * 
-     * representing the micro-curvature tensor kappa.
+     * For n = 1, expands the vector [exx exy eyx eyy] to the 3x3 matrix | exx exy 0 | | eyx eyy 0 | | 0 0 0 |
+     * representing the strain tensor gamma. For n = 2, expands the vector [kxz*Lf kyz*Lf] to the 3x3 matrix | 0 0
+     * kxz*Lf| | 0 0 kyz*Lf| | 0 0 0 | representing the micro-curvature tensor kappa.
      */
 
     IMatrix tn = new IMatrix(3, 3);
@@ -386,25 +352,13 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
     return tn;
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see
-   * br.ufmg.dees.insane.analysismodel.AnalysisModel#getInternalVariablesTensor(
-   * br.ufmg.dees.insane. util.linearAlgebra.IVector,
-   * br.ufmg.dees.insane.util.linearAlgebra.IMatrix)
-   */
   @Override
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 
     /*
-     * Returns the 6 x 6 matrix
-     * 
-     * | exx exy 0 0 0 0 | | eyx eyy 0 0 0 0 | | 0 0 ezz 0 0 0 | | 0 0 0 0 0
-     * kxz*Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 |
-     * 
-     * taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf], where
-     * the term ezz is calculated as "v * (exx + eyy) / (v - 1)"
+     * Returns the 6 x 6 matrix | exx exy 0 0 0 0 | | eyx eyy 0 0 0 0 | | 0 0 ezz 0 0 0 | | 0 0 0 0 0 kxz*Lf| | 0 0 0 0
+     * 0 kyz*Lf| | 0 0 0 0 0 0 | taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf], where the term ezz is
+     * calculated as "v * (exx + eyy) / (v - 1)"
      */
 
     IMatrix tn = new IMatrix(6, 6);
@@ -428,12 +382,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
   public IVector getActiveDualInternalVariablesVector(IMatrix a) {
 
     /*
-     * Returns the vector [sxx sxy syx syy mxz/Lf myz/Lf] taking the values from
-     * the 6 x 6 matrix
-     * 
-     * | sxx sxy 0 0 0 0 | | syx syy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0
-     * mxz/Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 0 |
-     * 
+     * Returns the vector [sxx sxy syx syy mxz/Lf myz/Lf] taking the values from the 6 x 6 matrix | sxx sxy 0 0 0 0 | |
+     * syx syy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0 mxz/Lf| | 0 0 0 0 0 myz/Lf| | 0 0 0 0 0 0 |
      */
 
     IVector vec = new IVector(6);
@@ -452,11 +402,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
   @Override
   public IMatrix reduceToMatrix(Tensor tn) {
     /*
-     * Reduce a fourth order tensor with dimension equal to 6 to a 6 x 6 matrix,
-     * compatible with the format
-     * 
-     * | sxx | | exx | | sxy | | exy | | syx | = Matrix | eyx | | syy | | eyy |
-     * | mxz/Lf | | kxz*Lf | | myz/Lf | | kxz*Lf |
+     * Reduce a fourth order tensor with dimension equal to 6 to a 6 x 6 matrix, compatible with the format | sxx | |
+     * exx | | sxy | | exy | | syx | = Matrix | eyx | | syy | | eyy | | mxz/Lf | | kxz*Lf | | myz/Lf | | kxz*Lf |
      */
 
     IMatrix s = new IMatrix(6, 6);
@@ -516,12 +463,8 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
   public IVector getActiveInternalVariablesVector(IMatrix a) {
 
     /*
-     * Returns the vector [exx exy eyx eyy kxz*Lf kyz*Lf] taking the values from
-     * the 6 x 6 matrix
-     * 
-     * | exx exy 0 0 0 0 | | eyx eyy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0
-     * kxz*Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 |
-     * 
+     * Returns the vector [exx exy eyx eyy kxz*Lf kyz*Lf] taking the values from the 6 x 6 matrix | exx exy 0 0 0 0 | |
+     * eyx eyy 0 0 0 0 | | 0 0 0 0 0 0 | | 0 0 0 0 0 kxz*Lf| | 0 0 0 0 0 kyz*Lf| | 0 0 0 0 0 0 |
      */
 
     IVector vec = new IVector(6);
@@ -541,19 +484,9 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
   public IVector getActiveInternalVariablesVector(IMatrix a, int n) {
 
     /*
-     * For n = 1, returns the vector [exx exy eyx eyy] associated to the 3x3
-     * matrix
-     * 
-     * | exx exy 0 | | eyx eyy 0 | | 0 0 0 |
-     * 
-     * representing the strain tensor gamma.
-     * 
-     * For n = 2, returns the vector [kxz*Lf kyz*Lf] associated to the 3x3
-     * matrix
-     * 
-     * | 0 0 kxz*Lf| | 0 0 kyz*Lf| | 0 0 0 |
-     * 
-     * representing the micro-curvature tensor kappa.
+     * For n = 1, returns the vector [exx exy eyx eyy] associated to the 3x3 matrix | exx exy 0 | | eyx eyy 0 | | 0 0 0
+     * | representing the strain tensor gamma. For n = 2, returns the vector [kxz*Lf kyz*Lf] associated to the 3x3
+     * matrix | 0 0 kxz*Lf| | 0 0 kyz*Lf| | 0 0 0 | representing the micro-curvature tensor kappa.
      */
 
     IVector vec = null;
@@ -578,13 +511,6 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
     return vec;
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.analysismodel.AnalysisModel#
-   * getStressTransformationMatrix(br.ufmg.dees.
-   * insane.util.linearAlgebra.IMatrix)
-   */
   @Override
   public IMatrix getStressTransformationMatrix(IMatrix eigenVectors) {
 
@@ -592,45 +518,20 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
     return te;
   }
 
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.analysismodel.AnalysisModel#
-   * getStrainTransformationMatrix(br.ufmg.dees.
-   * insane.util.linearAlgebra.IMatrix)
-   */
   @Override
   public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 
     /*
-     * Returns the strain transformation matrix [Te], an orthogonal matrix
-     * allowing the transformation of the generalized strain vector Gamma from a
-     * global system (x,y) to a local system (1,2), coincident with the
-     * principal system of the strain tensor gamma (without micro-curvatures)
-     * 
-     * {GL} = [Te] {GG} = {g11 g12 g21 g22 k13 k23}^T = [Te] {gxx gxy gyx gyy
-     * kxz xyz}^T
-     * 
-     * The input is a matrix containing the eigenvectors of the strain tensor g,
-     * ordered in lines
-     * 
-     * | ux uy uz | 1st eigenvector | vx vy vz | 2nd eigenvector | 0 0 1 | 3rd
-     * eigenvector
-     * 
-     * The transformation matrix is represented in terms of eigenvectors
-     * components as
-     * 
-     * | ux*ux ux*uy uy*ux uy*uy 0 0 | | ux*vx ux*vy uy*vx uy*vy 0 0 | | ux*vx
-     * uy*vx ux*vy uy*vy 0 0 | | vx*vx vx*vy vy*vx vy*vy 0 0 | | 0 0 0 0 ux uy |
-     * | 0 0 0 0 vx vy |
-     * 
-     * or in terms of the rotation angle between the global and local systems as
-     * 
-     * | c*c c*s c*s s*s 0 0 | |-c*s c*c -s*s s*c 0 0 | |-c*s -s*s c*c c*s 0 0 |
-     * | s*s -c*s -c*s c*c 0 0 | | 0 0 0 0 c s | | 0 0 0 0 -s c |
-     * 
-     * where s and c represent, respectively, the sin and the cos of the
-     * rotation angle.
+     * Returns the strain transformation matrix [Te], an orthogonal matrix allowing the transformation of the
+     * generalized strain vector Gamma from a global system (x,y) to a local system (1,2), coincident with the principal
+     * system of the strain tensor gamma (without micro-curvatures) {GL} = [Te] {GG} = {g11 g12 g21 g22 k13 k23}^T =
+     * [Te] {gxx gxy gyx gyy kxz xyz}^T The input is a matrix containing the eigenvectors of the strain tensor g,
+     * ordered in lines | ux uy uz | 1st eigenvector | vx vy vz | 2nd eigenvector | 0 0 1 | 3rd eigenvector The
+     * transformation matrix is represented in terms of eigenvectors components as | ux*ux ux*uy uy*ux uy*uy 0 0 | |
+     * ux*vx ux*vy uy*vx uy*vy 0 0 | | ux*vx uy*vx ux*vy uy*vy 0 0 | | vx*vx vx*vy vy*vx vy*vy 0 0 | | 0 0 0 0 ux uy | |
+     * 0 0 0 0 vx vy | or in terms of the rotation angle between the global and local systems as | c*c c*s c*s s*s 0 0 |
+     * |-c*s c*c -s*s s*c 0 0 | |-c*s -s*s c*c c*s 0 0 | | s*s -c*s -c*s c*c 0 0 | | 0 0 0 0 c s | | 0 0 0 0 -s c |
+     * where s and c represent, respectively, the sin and the cos of the rotation angle.
      */
 
     IMatrix te = new IMatrix(6, 6);
@@ -671,11 +572,9 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
   }
 
   /**
-   * Returns the transformation matrices of the strain vector and of the
-   * micro-curvature vector of the micro-polar plane-stress theory, from the
-   * global system to the local system, where the local system is the principal
-   * system of the strain tensor gamma.
-   * 
+   * Returns the transformation matrices of the strain vector and of the micro-curvature vector of the micro-polar
+   * plane-stress theory, from the global system to the local system, where the local system is the principal system of
+   * the strain tensor gamma.
    * @param eigenVectors the eigenvectors of the strain tensor gamma
    * @param n the index of the first or the second transformation matrix
    * @return the first or the second tranformation matrix
@@ -684,51 +583,50 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 
     IMatrix te = null;
     switch (n) {
-    case 1:
-      te = new IMatrix(4, 4);
+      case 1:
+        te = new IMatrix(4, 4);
 
-      // First Row
-      te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
-      te.setElement(0, 1, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
-      te.setElement(0, 2, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 0));
-      te.setElement(0, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
+        // First Row
+        te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
+        te.setElement(0, 1, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+        te.setElement(0, 2, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 0));
+        te.setElement(0, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
 
-      // Second Row
-      te.setElement(1, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
-      te.setElement(1, 1, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1));
-      te.setElement(1, 2, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 0));
-      te.setElement(1, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+        // Second Row
+        te.setElement(1, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+        te.setElement(1, 1, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1));
+        te.setElement(1, 2, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 0));
+        te.setElement(1, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
 
-      // Third Row
-      te.setElement(2, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
-      te.setElement(2, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 0));
-      te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1));
-      te.setElement(2, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+        // Third Row
+        te.setElement(2, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+        te.setElement(2, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 0));
+        te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1));
+        te.setElement(2, 3, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
 
-      // Fourth Row
-      te.setElement(3, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
-      te.setElement(3, 1, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
-      te.setElement(3, 2, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 0));
-      te.setElement(3, 3, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
-      break;
-    case 2:
-      te = new IMatrix(2, 2);
+        // Fourth Row
+        te.setElement(3, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
+        te.setElement(3, 1, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+        te.setElement(3, 2, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 0));
+        te.setElement(3, 3, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
+        break;
+      case 2:
+        te = new IMatrix(2, 2);
 
-      // First Row
-      te.setElement(0, 0, eigenVectors.getElement(0, 0));
-      te.setElement(0, 1, eigenVectors.getElement(0, 1));
+        // First Row
+        te.setElement(0, 0, eigenVectors.getElement(0, 0));
+        te.setElement(0, 1, eigenVectors.getElement(0, 1));
 
-      // Second Row
-      te.setElement(1, 0, eigenVectors.getElement(1, 0));
-      te.setElement(1, 1, eigenVectors.getElement(1, 1));
-      break;
-    default:
-      break;
+        // Second Row
+        te.setElement(1, 0, eigenVectors.getElement(1, 0));
+        te.setElement(1, 1, eigenVectors.getElement(1, 1));
+        break;
+      default:
+        break;
 
     }
 
     return te;
   }
 
-  // ------------------------------------------------------------------------
 }

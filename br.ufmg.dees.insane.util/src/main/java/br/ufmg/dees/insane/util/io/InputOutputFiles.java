@@ -42,8 +42,8 @@ import java.io.PrintStream;
 public class InputOutputFiles {
 
   /**
-   * @param file
-   *          file to be read
+   * Returns the reader.
+   * @param file file to be read
    * @return reader
    */
   public static FileReader getReader(String file) {
@@ -51,17 +51,16 @@ public class InputOutputFiles {
     try {
       reader = new FileReader(file);
     } catch (Exception e) {
-
+      //does nothing
     }
     return reader;
   }
 
   /**
-   * @param fi
-   *          file reader
+   * Reads a line.
+   * @param fi file reader
    * @return line
-   * @throws Exception
-   *           e
+   * @throws Exception e
    */
   public static String readLine(FileReader fi) throws Exception {
     try {

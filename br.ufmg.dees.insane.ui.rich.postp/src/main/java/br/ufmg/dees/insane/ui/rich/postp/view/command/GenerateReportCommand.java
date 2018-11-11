@@ -117,17 +117,7 @@ public class GenerateReportCommand implements Command {
       }
     }
 
-    /*******************************************************************************/
     String xmlFile = ((GeneralInternalInterfacePostp) intFrame).getPath();
-
-    // Teste da classe BarDiagramsFromXML
-    // BarDiagramsFromXML bd = new BarDiagramsFromXML(XMLFile);
-    //
-    // HashMap<String, ArrayList<IPoint3d>> forceDiagrams =
-    // bd.getForceDiagram("1", 0.1);
-    // HashMap<String, ArrayList<IPoint3d>> dispDiagrams =
-    // bd.getDisplacementDiagram("1", forceDiagrams);
-    // Increment deformada = bd.getDeformedShape("1", dispDiagrams);
 
     PdfReport report = PdfReport.createInstance(xmlFile);
     report.setPdfFile(path);
@@ -135,10 +125,6 @@ public class GenerateReportCommand implements Command {
     File file = fileChooser.getSelectedFile();
     try {
       report.create();
-      // File tempFile = new
-      // File(path.split(path.split("/")[path.split("/").length -
-      // 1].split(".pdf")[0])[0] + path.split("/")[path.split("/").length -
-      // 1].split(".pdf")[0] + "-temp.pdf");
       File tempFile = new File(path + "-temp.pdf");
       tempFile.delete();
     } catch (Exception e) {
@@ -147,7 +133,6 @@ public class GenerateReportCommand implements Command {
       e.printStackTrace();
     }
 
-    /*******************************************************************************/
   }
 
   /** Impossible to undo - not implemented. */
@@ -158,4 +143,4 @@ public class GenerateReportCommand implements Command {
   public void redo() {
   }
 
-} // end of this class
+}

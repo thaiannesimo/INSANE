@@ -556,7 +556,7 @@ public class FaceSettingsDialog extends JDialog {
   }
 
   /**
-   * 
+   * approvedPerform method.
    */
   private void approvedPerform() {
     if (modifyAllCheckBox.isSelected()) {
@@ -564,8 +564,6 @@ public class FaceSettingsDialog extends JDialog {
         if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostp) {
           FaceVisualizable faceVisualizable = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame
               .getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState()).getFaceVisualizable();
-          FaceStateVisualizable faceStateVisualizable = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame
-              .getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState()).getFaceStateVisualizable();
 
           faceVisualizable.setLabelFontType((String) this.fontComboBox.getSelectedItem());
           faceVisualizable.setLabelSize(Integer.parseInt((String) this.fontSizeComboBox.getSelectedItem()));
@@ -594,6 +592,9 @@ public class FaceSettingsDialog extends JDialog {
             aux = 0f;
           }
           faceVisualizable.setIntensity(aux);
+          
+          FaceStateVisualizable faceStateVisualizable = ((PostpViewState) ((IView) ((GeneralInternalInterfacePostp) this.intFrame
+              .getOwner().getDesktop().getAllFrames()[i]).getView()).getViewState()).getFaceStateVisualizable();
           faceStateVisualizable.setFillType((String) this.fillTypeStateFaceComboBox.getSelectedItem());
           faceStateVisualizable.setColor(this.faceStateColorTextField.getBackground());
           aux = Float.parseFloat(intensityFillStateFaceTextField.getText());
@@ -612,8 +613,6 @@ public class FaceSettingsDialog extends JDialog {
     } else if (modifySelectedCheckBox.isSelected()) {
       FaceVisualizable faceVisualizable = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState())
           .getFaceVisualizable();
-      FaceStateVisualizable faceStateVisualizable = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState())
-          .getFaceStateVisualizable();
 
       faceVisualizable.setLabelFontType((String) this.fontComboBox.getSelectedItem());
       faceVisualizable.setLabelSize(Integer.parseInt((String) this.fontSizeComboBox.getSelectedItem()));
@@ -642,6 +641,9 @@ public class FaceSettingsDialog extends JDialog {
         aux = 0f;
       }
       faceVisualizable.setIntensity(aux);
+      
+      FaceStateVisualizable faceStateVisualizable = ((PostpViewState) ((IView) this.intFrame.getView()).getViewState())
+          .getFaceStateVisualizable();
       faceStateVisualizable.setFillType((String) this.fillTypeStateFaceComboBox.getSelectedItem());
       faceStateVisualizable.setColor(this.faceStateColorTextField.getBackground());
       aux = Float.parseFloat(intensityFillStateFaceTextField.getText());

@@ -61,7 +61,7 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMLemaitreChaboche.STRAIN_TENSOR)));
-    Tensor m = new Tensor(elasticTensor.ijklDOTkl(strainTensor));
+    Tensor m = new Tensor(elasticTensor.ijkldotkl(strainTensor));
     m.scale(-1.0);
     return m;
   }
@@ -70,7 +70,7 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = am.getDualInternalVariablesOperatorTensor(mat.getPs());
     Tensor strainTensor = ((Tensor) cv.get(SLFICMLemaitreChaboche.STRAIN_TENSOR));
-    Tensor stressTensor = elasticTensor.ijklDOTkl(strainTensor);
+    Tensor stressTensor = elasticTensor.ijkldotkl(strainTensor);
     double eqvs = (Double) cv.get(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN);
     double e0 = ((LemaitreChabocheMaterial) mat).getMaterialValues(Material.ELASTICITY);
     Tensor n;
@@ -100,8 +100,8 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
   protected double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
     double e0 = ((LemaitreChabocheMaterial) mat).getMaterialValues(Material.ELASTICITY);
-    Tensor delta = elasticTensor.ijklDOTkl(strainTensor);
-    Tensor deltaL = strainTensor.ijDOTij(delta);
+    Tensor delta = elasticTensor.ijkldotkl(strainTensor);
+    Tensor deltaL = strainTensor.ijdotij(delta);
     double value = Math.sqrt((1.0 / e0) * deltaL.getTensor().getElement(0, 0));
     return value;
   }

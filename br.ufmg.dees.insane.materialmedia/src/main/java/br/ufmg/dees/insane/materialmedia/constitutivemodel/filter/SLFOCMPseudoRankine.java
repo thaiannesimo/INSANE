@@ -184,10 +184,10 @@ public class SLFOCMPseudoRankine extends MLFConstitutiveModelFilter implements S
     }
 
     Tensor fGrad = this.getFGrad(am, mat, cv);
-    Tensor aux = fGrad.nmDOTnmijkl(dEdL);
+    Tensor aux = fGrad.nmdotnmijkl(dEdL);
 
     Tensor str = (Tensor) cv.get(SLFOCMPseudoRankine.EFF_STRAIN_EIGENVALUES);
-    Tensor m = aux.ijklDOTkl(str);
+    Tensor m = aux.ijkldotkl(str);
 
     return m;
   }
@@ -225,8 +225,8 @@ public class SLFOCMPseudoRankine extends MLFConstitutiveModelFilter implements S
     Tensor n = this.getFGrad(am, mat, cv);
     Tensor m = this.getFGrad(am, mat, cv);
     Tensor dYdL = this.getDYDL(am, mat, cv);
-    Tensor aux = dYdL.ijklDOTkl(m);
-    double f = (n.ijDOTij(aux)).getElement(0, 0);
+    Tensor aux = dYdL.ijkldotkl(m);
+    double f = (n.ijdotij(aux)).getElement(0, 0);
 
     double dr = getDerivedHistoryFactor(am, mat, cv);
 
@@ -257,7 +257,7 @@ public class SLFOCMPseudoRankine extends MLFConstitutiveModelFilter implements S
     Tensor dydw = this.getDYDW(am, mat, cv);
     Tensor dwdl = this.getDWDL(am, mat, cv);
     Tensor dYdL = new Tensor(4);
-    dYdL = dydw.ijnmDOTnmkl(dwdl);
+    dYdL = dydw.ijnmdotnmkl(dwdl);
     return dYdL;
   }
 
@@ -398,7 +398,7 @@ public class SLFOCMPseudoRankine extends MLFConstitutiveModelFilter implements S
     alpha.setValue(1, 3, 1, 3, Math.sqrt(fi1 * fi3));
 
     Tensor strain = (Tensor) cv.get(SLFOCMPseudoRankine.STRAIN_EIGENVALUES);
-    Tensor effStrain = alpha.ijklDOTkl(strain);
+    Tensor effStrain = alpha.ijkldotkl(strain);
 
     return effStrain;
   }
@@ -425,10 +425,10 @@ public class SLFOCMPseudoRankine extends MLFConstitutiveModelFilter implements S
     IMatrix transMatrix = am.getStrainTransformationMatrix(eigenvectors);
     cv.put(SLFOCMPseudoRankine.TRANSFORMATION_MATRIX, transMatrix);
 
-    Tensor stress = this.getSecantTensor(am, mat, cv).ijklDOTkl(strainEigenvalues);
+    Tensor stress = this.getSecantTensor(am, mat, cv).ijkldotkl(strainEigenvalues);
     cv.put(SLFOCMPseudoRankine.STRESS_EIGENVALUES, stress);
 
-    Tensor effStress = this.getElasticTensor(am, mat, cv).ijklDOTkl(effStrain);
+    Tensor effStress = this.getElasticTensor(am, mat, cv).ijkldotkl(effStrain);
     cv.put(SLFOCMPseudoRankine.EFF_STRESS_EIGENVALUES, effStress);
 
     Tensor ymod = this.getYMod(am, mat, cv);
@@ -560,7 +560,7 @@ public class SLFOCMPseudoRankine extends MLFConstitutiveModelFilter implements S
     damT.setElement(8, 8, df3);
     Tensor m = this.getFGrad(am, mat, cv);
     // double dr = (vol.ijDOTij(m)).getElement(0, 0);
-    double dr = (vol.ijDOTij((dL.ijklDOTkl((damT.ijklDOTkl(m)))))).getElement(0, 0);
+    double dr = (vol.ijdotij((dL.ijkldotkl((damT.ijkldotkl(m)))))).getElement(0, 0);
 
     return dr;
   }

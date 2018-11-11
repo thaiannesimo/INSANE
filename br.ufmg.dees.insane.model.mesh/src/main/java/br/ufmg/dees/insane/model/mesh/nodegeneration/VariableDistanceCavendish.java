@@ -38,8 +38,7 @@ import java.util.LinkedList;
  * This is the class responsible for generating randomly distributed nodes with
  * a variable average distance between them into a given two dimensional region.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna.
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna.
  * @since February, 2015.
  */
 public class VariableDistanceCavendish {
@@ -55,6 +54,7 @@ public class VariableDistanceCavendish {
   private int initialNodeNumber;
 
   /**
+   * Constructor.
    * @param boundary The boundary
    */
   public VariableDistanceCavendish(VariableDistanceBoundary boundary) {
@@ -74,6 +74,7 @@ public class VariableDistanceCavendish {
   }
 
   /**
+   * Returns d.
    * @return d
    */
   public double getD() {
@@ -81,13 +82,15 @@ public class VariableDistanceCavendish {
   }
 
   /**
-   * @param d
+   * Sets d.
+   * @param d d
    */
   public void setD(double d) {
     this.d = d;
   }
 
   /**
+   * Returns attemptsTol.
    * @return attemptsTol
    */
   public int getAttemptsTol() {
@@ -95,27 +98,31 @@ public class VariableDistanceCavendish {
   }
 
   /**
-   * @param attemptsTol
+   * Sets attemptsTol.
+   * @param attemptsTol attemptsTol
    */
   public void setAttemptsTol(int attemptsTol) {
     this.attemptsTol = attemptsTol;
   }
 
   /**
-   * @return tol
+   * Returns tol.
+   * @return tol tol
    */
   public double getPercentageTol() {
     return tol;
   }
 
   /**
-   * @param percentageTol
+   * Sets percentageTol.
+   * @param percentageTol percentageTol
    */
   public void setPercentageTol(double percentageTol) {
     this.tol = percentageTol;
   }
 
   /**
+   * Returns newDataStructure.
    * @return newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
@@ -123,35 +130,40 @@ public class VariableDistanceCavendish {
   }
 
   /**
-   * @param newDataStructure
+   * Sets newDataStructure.
+   * @param newDataStructure newDataStructure
    */
   public void setNewDataStructure(HalfEdgeDataStructure newDataStructure) {
     this.newDataStructure = newDataStructure;
   }
 
   /**
-   * @return boundaryNodes
+   * Returns boundaryNodes.
+   * @return boundaryNodes boundaryNodes
    */
   public LinkedList<IPoint3d> getBoundary() {
     return boundaryNodes;
   }
 
   /**
-   * @param boundary
+   * Sets boundary.
+   * @param boundary boundary
    */
   public void setBoundary(LinkedList<IPoint3d> boundary) {
     this.boundaryNodes = boundary;
   }
 
   /**
-   * @return nodes
+   * Returns nodes.
+   * @return nodes nodes
    */
   public LinkedList<IPoint3d> getNodes() {
     return nodes;
   }
 
   /**
-   * @param nodes
+   * Sets nodes.
+   * @param nodes nodes
    */
   public void setNodes(LinkedList<IPoint3d> nodes) {
     this.nodes = nodes;
@@ -273,13 +285,14 @@ public class VariableDistanceCavendish {
   }
 
   /**
-   * @return newDataStructure
+   * Returns newDataStructure.
+   * @return newDataStructure newDataStructure
    */
-  public HalfEdgeDataStructure fillHEDS() {
+  public HalfEdgeDataStructure fillHeds() {
     newDataStructure = new HalfEdgeDataStructure();
-    ConstructVertex opMV = new ConstructVertex(newDataStructure);
+    ConstructVertex opmv = new ConstructVertex(newDataStructure);
     for (int i = 0; i < nodes.size(); i++) {
-      opMV.addVertex(nodes.get(i));
+      opmv.addVertex(nodes.get(i));
     }
     return newDataStructure;
   }

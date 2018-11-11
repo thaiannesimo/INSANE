@@ -288,7 +288,7 @@ public final class ColorsPalette {
    * 
    * @return the scale color
    */
-  public static LinkedList<Color> colorsPaletteBWR32() {
+  public static LinkedList<Color> colorsPaletteBwr32() {
     LinkedList<Color> colorsPalette = new LinkedList<Color>();
     Color rangeColor;
 
@@ -368,7 +368,7 @@ public final class ColorsPalette {
    * 
    * @return the scale color
    */
-  public static LinkedList<Color> colorsPaletteBWR32Trans() {
+  public static LinkedList<Color> colorsPaletteBwr32Trans() {
     LinkedList<Color> colorsPalette = new LinkedList<Color>();
     Color rangeColor;
 
@@ -449,7 +449,7 @@ public final class ColorsPalette {
    * 
    * @return the scale color
    */
-  public static LinkedList<Color> colorsPaletteBWR8() {
+  public static LinkedList<Color> colorsPaletteBwr8() {
     LinkedList<Color> colorsPalette = new LinkedList<Color>();
     Color rangeColor;
 
@@ -481,7 +481,7 @@ public final class ColorsPalette {
    * 
    * @return the scale color
    */
-  public static LinkedList<Color> colorsPaletteBWR8Trans() {
+  public static LinkedList<Color> colorsPaletteBwr8Trans() {
     LinkedList<Color> colorsPalette = new LinkedList<Color>();
     Color rangeColor;
 

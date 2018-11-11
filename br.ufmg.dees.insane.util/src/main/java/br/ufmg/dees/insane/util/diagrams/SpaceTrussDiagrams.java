@@ -39,7 +39,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * 
  * A class to evaluate force and displacement diagrams in a given space truss
  * bar.
  * 
@@ -64,7 +63,6 @@ public class SpaceTrussDiagrams extends BarDiagrams {
     IVector localDisp = this.getLocalDisplacements(globalDisp);
     StringPointValues displacementLabels = this.getDisplacementLabels();
     HashMap<String, ISequence> dispDiagrams = new HashMap<String, ISequence>();
-    double l = this.getLength();
     double min1 = localDisp.getElement(0);
     double max1 = localDisp.getElement(0);
     if (localDisp.getElement(3) > max1) {
@@ -73,6 +71,7 @@ public class SpaceTrussDiagrams extends BarDiagrams {
     if (localDisp.getElement(3) < min1) {
       min1 = localDisp.getElement(3);
     }
+    double l = this.getLength();
     dispDiagrams.put(displacementLabels.getStringPointValue(0), new ISequence());
     dispDiagrams.get(displacementLabels.getStringPointValue(0)).add(new IPoint3d(0.0, localDisp.getElement(0), 0.0));
     dispDiagrams.get(displacementLabels.getStringPointValue(0)).add(new IPoint3d(l, localDisp.getElement(3), 0.0));
