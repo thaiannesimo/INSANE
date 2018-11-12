@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -77,7 +77,7 @@ public class StandaloneSolver {
    * 
    * @param p PersistenceAsXML
    */
-  public StandaloneSolver(PersistenceAsXML p) {
+  public StandaloneSolver(PersistenceAsXml p) {
     // this.p = p;
     syncSolverManager = new SynchronizedSolverManager();
   }
@@ -89,7 +89,7 @@ public class StandaloneSolver {
    */
   public static void main(String[] args) {
 
-    PersistenceAsXML p = new PersistenceAsXML();
+    PersistenceAsXml p = new PersistenceAsXml();
     String fileName = args[0];
 
     File f = null;
@@ -201,7 +201,7 @@ public class StandaloneSolver {
 
           File file = new File(currentLocalPath);
 
-          PersistenceAsXML pl = new PersistenceAsXML();
+          PersistenceAsXml pl = new PersistenceAsXml();
           pl.setId("local");
           pl.setPath(p.getPath());
           pl.setSubPath(p.getSubPath());

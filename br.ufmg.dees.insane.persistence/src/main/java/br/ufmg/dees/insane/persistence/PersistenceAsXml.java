@@ -400,7 +400,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * @since September 2003.
  * @version 14/11/2012, last modified May 2014
  */
-public class PersistenceAsXML extends Observable implements Persistence, Observer, Serializable {
+public class PersistenceAsXml extends Observable implements Persistence, Observer, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -15822,7 +15822,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 	 *          the printSteps to set
 	 */
 	public static void setPrintSteps(int printSteps) {
-		PersistenceAsXML.printSteps = printSteps;
+		PersistenceAsXml.printSteps = printSteps;
 	}
 
 	/**
@@ -15837,7 +15837,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 	 *          the data to set
 	 */
 	public static void setData(HashMap<String, HalfEdgeDataStructure> data) {
-		PersistenceAsXML.crossSectionData = data;
+		PersistenceAsXml.crossSectionData = data;
 	}
 
 	/**
