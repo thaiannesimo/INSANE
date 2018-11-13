@@ -85,6 +85,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     LinkedList<Edge> edges = model.getEdgesList();
     LinkedList<Vertex> vertices = model.getVerticesList();
     ArrayList<Edge> edgesToReplace = new ArrayList<Edge>();
+    ArrayList<Vertex> verticesToReplace = new ArrayList<Vertex>();
 
     for (int i = 0; i < faces.size(); i++) {
 
@@ -104,13 +105,16 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
             Face vizinha = (Face) aux.get(k);
 
-            if (!vizinha.getId().equals(face.getId()) && !vizinha.getValues().containsKey("Interface") && !face.getValues().containsKey("Done")) {
+            if (!vizinha.getId().equals(face.getId()) && !vizinha.getValues().containsKey("Interface")
+                && !face.getValues().containsKey("Done")) {
 
               System.out.println("Achou a face:" + vizinha.getId());
 
               face.getFacesVizinhas().add(vizinha);
               face.getOldEdgesVizinhas().add(edge);
               edgesToReplace.add(edge);
+              verticesToReplace.add(edge.getVStart());
+              verticesToReplace.add(edge.getVEnd());
 
               IVector coordLocal = this.transformaCoordGlobalLocal(edge);
 
@@ -122,13 +126,15 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
                 String idsAdd = vertices.size() + 1 + "";
                 Vertex siAdd = null;
-                IPoint3d psiAdd = new IPoint3d(coordGlobalAdicionado.getElement(0), coordGlobalAdicionado.getElement(1), coordGlobalAdicionado.getElement(2));
+                IPoint3d psiAdd = new IPoint3d(coordGlobalAdicionado.getElement(0), coordGlobalAdicionado.getElement(1),
+                    coordGlobalAdicionado.getElement(2));
                 siAdd = new Vertex(idsAdd, psiAdd);
                 vertices.add(siAdd);
 
                 String ideAdd = vertices.size() + 1 + "";
                 Vertex eiAdd = null;
-                IPoint3d peiAdd = new IPoint3d(coordGlobalAdicionado.getElement(3), coordGlobalAdicionado.getElement(4), coordGlobalAdicionado.getElement(5));
+                IPoint3d peiAdd = new IPoint3d(coordGlobalAdicionado.getElement(3), coordGlobalAdicionado.getElement(4),
+                    coordGlobalAdicionado.getElement(5));
                 eiAdd = new Vertex(ideAdd, peiAdd);
                 vertices.add(eiAdd);
 
@@ -143,13 +149,15 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
                 String idsSub = vertices.size() + 1 + "";
                 Vertex siSub = null;
-                IPoint3d psiSub = new IPoint3d(coordGlobalSubtraido.getElement(0), coordGlobalSubtraido.getElement(1), coordGlobalSubtraido.getElement(2));
+                IPoint3d psiSub = new IPoint3d(coordGlobalSubtraido.getElement(0), coordGlobalSubtraido.getElement(1),
+                    coordGlobalSubtraido.getElement(2));
                 siSub = new Vertex(idsSub, psiSub);
                 vertices.add(siSub);
 
                 String ideSub = vertices.size() + 1 + "";
                 Vertex eiSub = null;
-                IPoint3d peiSub = new IPoint3d(coordGlobalSubtraido.getElement(3), coordGlobalSubtraido.getElement(4), coordGlobalSubtraido.getElement(5));
+                IPoint3d peiSub = new IPoint3d(coordGlobalSubtraido.getElement(3), coordGlobalSubtraido.getElement(4),
+                    coordGlobalSubtraido.getElement(5));
                 eiSub = new Vertex(ideSub, peiSub);
                 vertices.add(eiSub);
 
@@ -177,7 +185,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
         Edge oldEdge = oldEdges.get(j);
         Edge newEdge = newEdges.get(j);
 
-        model.relpaceEdge(face, newEdge, oldEdge.getVStart(), oldEdge.getVEnd(), edgesToReplace);
+        model.relpaceEdge(face, newEdge, oldEdge.getVStart(), oldEdge.getVEnd(), edgesToReplace, verticesToReplace);
       }
 
     }
@@ -185,10 +193,18 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     for (int k = 0; k < edgesToReplace.size(); k++) {
       Edge edge = edgesToReplace.get(k);
       model.removeEdge(edge);
-      Vertex vs = edge.getVStart();
-      Vertex ve = edge.getVEnd();
-      model.removeVertexList(vs);
-      model.removeVertexList(ve);
+    }
+    for (int i = 0; i < verticesToReplace.size(); i++) {
+      Vertex v = verticesToReplace.get(i);
+      for (int j = 0; j < faces.size(); j++) {
+        Face face = faces.get(j);
+        for (int h = 0; h < face.getLoopList().get(0).getHalfEdgeList().size(); h++) {
+          Edge edgeAux = face.getLoopList().get(0).getHalfEdgeList().get(h).getEdge();
+          if(!edgeAux.getVEnd().equals(v)&&!edgeAux.getVStart().equals(v)) {
+            model.removeVertexList(v);
+          }
+        }
+      }
     }
 
     for (int i = 0; i < faces.size(); i++) {
@@ -201,23 +217,23 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
           for (int l = 0; l < viz.getLoopList().get(0).getHalfEdgeList().size(); l++) {
             Edge face2Edge = viz.getLoopList().get(0).getHalfEdgeList().get(l).getEdge();
-            
+
             double coordXs1 = face1Edge.getVStart().getCoords().getX();
             double coordXs2 = face2Edge.getVStart().getCoords().getX();
             double coordXe1 = face1Edge.getVEnd().getCoords().getX();
             double coordXe2 = face2Edge.getVEnd().getCoords().getX();
-            double a = coordXs1 + 0.1;
-            double b = coordXe1 + 0.1;
-            
+            double a = coordXs1 + 0.01;
+            double b = coordXe1 + 0.01;
+
             double coordYs1 = face1Edge.getVStart().getCoords().getY();
             double coordYs2 = face2Edge.getVStart().getCoords().getY();
             double coordYe1 = face1Edge.getVEnd().getCoords().getY();
             double coordYe2 = face2Edge.getVEnd().getCoords().getY();
-            double c = coordYs1 + 0.1;
-            double d = coordYe1 + 0.1;
-            
+            double c = coordYs1 + 0.01;
+            double d = coordYe1 + 0.01;
+
             double tol = 0.0000000001;
-            if (Math.abs(a-coordXs2)<=tol && Math.abs(b-coordXe2)<=tol && !face.getValues().containsKey("OK")) {
+            if (Math.abs(a - coordXs2) <= tol && Math.abs(b - coordXe2) <= tol && !face.getValues().containsKey("OK")) {
 
               LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
               verticesAux.add(face1Edge.getVStart());
@@ -233,7 +249,8 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
               model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
               model.getFacesList().getLast().getValues().put("Interface", true);
 
-            } else if (Math.abs(c-coordYs2) < tol && Math.abs(d-coordYe2) < tol && !face.getValues().containsKey("OK")) {
+            } else if (Math.abs(c - coordYs2) < tol && Math.abs(d - coordYe2) < tol
+                && !face.getValues().containsKey("OK")) {
 
               LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
               verticesAux.add(face1Edge.getVStart());
@@ -255,14 +272,16 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
         }
       }
-      
+
       face.getValues().put("OK", true);
+      System.out.println("Fez:" + face.getId());
 
     }
-    
+
     this.intFrame.getView().getController().setModel(model);
     this.intFrame.getView().getDrawingArea().recompose();
     this.intFrame.getView().getDrawingArea().display();
+    
   }
 
   /**
@@ -291,7 +310,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
             Face vizinha = (Face) aux.get(k);
 
             if (!vizinha.getValues().containsKey("Replace")) {
-//              vizinha.getValues().put("Replace", new ArrayList<ReplaceEdge>());
+              // vizinha.getValues().put("Replace", new ArrayList<ReplaceEdge>());
             }
 
             boolean done = false;
@@ -323,7 +342,8 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
               String ids = model.getVerticesList().size() + 1 + "";
               Vertex si = null;
 
-              IPoint3d psi = new IPoint3d(coordGlobalSubtraido.getElement(0), coordGlobalSubtraido.getElement(1), coordGlobalSubtraido.getElement(2));
+              IPoint3d psi = new IPoint3d(coordGlobalSubtraido.getElement(0), coordGlobalSubtraido.getElement(1),
+                  coordGlobalSubtraido.getElement(2));
               Vertex vAux = model.searchVertex(psi);
               if (vAux != null) {
                 si = vAux;
@@ -337,7 +357,8 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
               String ide = model.getVerticesList().size() + 1 + "";
               Vertex ei = null;
 
-              IPoint3d pei = new IPoint3d(coordGlobalSubtraido.getElement(3), coordGlobalSubtraido.getElement(4), coordGlobalSubtraido.getElement(5));
+              IPoint3d pei = new IPoint3d(coordGlobalSubtraido.getElement(3), coordGlobalSubtraido.getElement(4),
+                  coordGlobalSubtraido.getElement(5));
               Vertex vAux2 = model.searchVertex(pei);
               if (vAux2 != null) {
                 ei = vAux2;
@@ -545,8 +566,8 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     coordLocaltoAdd.setElement(5, coordLocal.getElement(5));
 
     IVector somaH = new IVector(6);
-    somaH.setElement(1, (0.1) / 2.0);
-    somaH.setElement(4, (0.1) / 2.0);
+    somaH.setElement(1, (0.01) / 2.0);
+    somaH.setElement(4, (0.01) / 2.0);
 
     IVector coordLocalAdicionado = coordLocaltoAdd.add2(somaH);
 
@@ -566,8 +587,8 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     coordLocaltoSub.setElement(5, coordLocal.getElement(5));
 
     IVector subtraiH = new IVector(6);
-    subtraiH.setElement(1, (-0.1) / 2.0);
-    subtraiH.setElement(4, (-0.1) / 2.0);
+    subtraiH.setElement(1, (-0.01) / 2.0);
+    subtraiH.setElement(4, (-0.01) / 2.0);
 
     IVector coordLocalSubtraido = coordLocaltoSub.add2(subtraiH);
 
