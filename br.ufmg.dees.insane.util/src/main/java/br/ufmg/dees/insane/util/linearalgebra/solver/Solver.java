@@ -123,7 +123,7 @@ public abstract class Solver {
       case Flame:
         return new Flame();
       case SuitSparse:
-        return new SuitSparse();
+        return new SuiteSparse();
       case BabuskaSuitSparse:
         return new BabuskaSuitSparse();
       default:
