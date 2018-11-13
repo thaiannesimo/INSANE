@@ -250,6 +250,10 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public PointValues getNodeValues(String key) {
     return (PointValues) nodeValues.get(key);
   }
+  
+  public Object getNodeValuesObject(String key) {
+    return nodeValues.get(key);
+  }
 
   /**
    * The method return the nodeValues.

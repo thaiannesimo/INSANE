@@ -321,6 +321,7 @@ import br.ufmg.dees.insane.solution.NonLinearWilsonTheta;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.SteadyStateParallel;
 import br.ufmg.dees.insane.solution.WilsonTheta;
 import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
@@ -995,6 +996,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         ((GlobalLocal) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(BemSteadyState.class.getSimpleName())) {
         solution = new BemSteadyState();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyStateParallel")) {
+        solution = new SteadyStateParallel();
       } else {
         throw new Exception("Invalid Solution Class");
       }

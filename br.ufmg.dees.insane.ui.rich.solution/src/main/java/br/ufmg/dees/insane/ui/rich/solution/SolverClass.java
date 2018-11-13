@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.BemImplicit;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
+import br.ufmg.dees.insane.assembler.FemAssemblerParallel;
 import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
 import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
@@ -56,6 +57,7 @@ import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.GlobalLocal;
+import br.ufmg.dees.insane.solution.SteadyStateParallel;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -154,6 +156,8 @@ public class SolverClass implements Runnable {
           a = new FemAssemblerFlameMatrix();
         } else if (p.getSolution().getSolverType() == 200) {
           a = new FemAssemblerSparse();
+        } else if (p.getSolution() instanceof SteadyStateParallel) {
+          a = new FemAssemblerParallel();
         } else {
           a = new FemAssembler();
         }
