@@ -110,7 +110,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     // panelH.add(decimalFieldlH);
     //
     //
-    // this.h = 0.01;
+    // this.h = 0.1;
     // JButton buttonOk = new JButton("OK");
     // buttonOk.addActionListener(new ActionListener() {
     // public void actionPerformed(ActionEvent event) {
@@ -264,15 +264,15 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
             double coordXs2 = face2Edge.getVStart().getCoords().getX();
             double coordXe1 = face1Edge.getVEnd().getCoords().getX();
             double coordXe2 = face2Edge.getVEnd().getCoords().getX();
-            double a = coordXs1 + 0.01;
-            double b = coordXe1 + 0.01;
+            double a = coordXs1 + 0.1;
+            double b = coordXe1 + 0.1;
 
             double coordYs1 = face1Edge.getVStart().getCoords().getY();
             double coordYs2 = face2Edge.getVStart().getCoords().getY();
             double coordYe1 = face1Edge.getVEnd().getCoords().getY();
             double coordYe2 = face2Edge.getVEnd().getCoords().getY();
-            double c = coordYs1 + 0.01;
-            double d = coordYe1 + 0.01;
+            double c = coordYs1 + 0.1;
+            double d = coordYe1 + 0.1;
 
             double tol = 0.0000000001;
             if (Math.abs(a - coordXs2) <= tol && Math.abs(b - coordXe2) <= tol && !face.getValues().containsKey("OK")) {
@@ -604,8 +604,8 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     coordLocaltoAdd.setElement(5, coordLocal.getElement(5));
 
     IVector somaH = new IVector(6);
-    somaH.setElement(1, (0.01) / 2.0);
-    somaH.setElement(4, (0.01) / 2.0);
+    somaH.setElement(1, (0.1) / 2.0);
+    somaH.setElement(4, (0.1) / 2.0);
 
     IVector coordLocalAdicionado = coordLocaltoAdd.add2(somaH);
 
@@ -625,8 +625,8 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     coordLocaltoSub.setElement(5, coordLocal.getElement(5));
 
     IVector subtraiH = new IVector(6);
-    subtraiH.setElement(1, (-0.01) / 2.0);
-    subtraiH.setElement(4, (-0.01) / 2.0);
+    subtraiH.setElement(1, (-0.1) / 2.0);
+    subtraiH.setElement(4, (-0.1) / 2.0);
 
     IVector coordLocalSubtraido = coordLocaltoSub.add2(subtraiH);
 

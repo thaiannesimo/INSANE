@@ -1311,11 +1311,11 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       }
     }
 
-    for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
-      if (dataStructure.getEdgesList().get(i).getRightHalfEdge().getLoop() == null && dataStructure.getEdgesList().get(i).getLeftHalfEdge().getLoop() == null) {
-        f++;
-      }
-    }
+//    for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
+//      if (dataStructure.getEdgesList().get(i).getRightHalfEdge().getLoop() == null || dataStructure.getEdgesList().get(i).getLeftHalfEdge().getLoop() == null) {
+//        f++;
+//      }
+//    }
 
     if (this.getConstitutiveModelLabel() == null) {
       g++;
