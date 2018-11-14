@@ -63,7 +63,9 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
@@ -226,14 +228,18 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	@Override
 	public void execute() throws Exception {
 		IVector xuEst =  null;
-		IVector xuNew = null;
-		IVector xuNew2 = null;
+		double uPrevious = 0.0;
+		
+		DisplacementControl disControl = (DisplacementControl) this.getIterativeStrategy()[0]; // 07/11
+		double dispStep = disControl.getLoadFactor();
+		
+		DisplacementControl disControlLocal = (DisplacementControl) this.getIterativeStrategyLocal()[0];
 
-		//����������������������������������������������������������������
+		//%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 		// INICIO DO EXECUTE
 
-		//����������������������������������������������������������������
+	  //%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 		// LACO "for" UTILIZADO PARA EXECUTAR O BLOCO DE INTRUCAO DA ANALISE GLOBAL-LOCAL NAO-LINEAR ENQUANTO A CONDICAO DE QUE O CONTADOR stpNum ESTIVER SENDO SATISFEITA
 
@@ -272,7 +278,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 				//*****************************************************************
 
-				// ETAPA GLOBAL INICIAL - getC(Element e) - MATRIZ EL�STICA
+				// ETAPA GLOBAL INICIAL - getC(Element e) - MATRIZ ELÁSTICA
 
 				//*****************************************************************
 
@@ -356,32 +362,24 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					sel.subFromBVector(globalAssembler.getNu());
 					globalAssembler.setNu(sel.getBVector());
 					globalAssembler.setXp();
-					globalAssembler.update();
+				//	globalAssembler.update(); // TESTE 11/11 TIRAR
 
-					// MODIFICAR AQUI 05/11
+					// MODIFICAR AQUI 07/11
+					//---------------------------------------------------------------------------------------------------------------------
+					IVector x = this.getAssembler().getXu();
+					
+					int eqNumber = this.getAssembler().getModel().getNode(disControl.getNodeControl()).getNodeValues(Node.EQUATIONS)
+					        .getIntPointValue(disControl.getDirectionControl() - 1);
 
-					DisplacementControl it = (DisplacementControl) this.getIterativeStrategy()[0];
-						  
-					int eqNumber = this.getAssembler().getModel().getNode(it.getNodeControl()).getNodeValues(Node.EQUATIONS)
-					        .getIntPointValue(it.getDirectionControl() - 1);
+					double uCurrent = uPrevious + dispStep;  // uPrevious foi inicializado 0.0
+					double lambda = uCurrent / x.getElement(eqNumber-1);
+			//		System.out.println("\nLambda = " + lambda + "\n");
+					x.scale(lambda); 
 
-					IVector x = this.getAssembler().getX();
-
-				    double uPrevious = x.getElement(eqNumber-1);
-				    
-				    double loadFactor = it.getLoadFactor();
-
-					double uCurrent = uPrevious + loadFactor;
-
-					double lambda = uCurrent / uPrevious;
-
-
-					xuNew = globalAssembler.getXu();
-
-					xuNew.scale(lambda); // scale mesmo
-
-					globalAssembler.setXu(xuNew);
-
+					globalAssembler.setXu(x);
+					globalAssembler.update(); // TESTE 11/11 COLOCAR
+					//---------------------------------------------------------------------------------------------------------------------
+					
 					IVector desl = globalAssembler.getXu();
 
 					IVector forc = globalAssembler.getFp();
@@ -480,6 +478,16 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 				System.out.println("\nXUEstimado = " + xuEst + "\n");
 			}
+			
+			// MODIFICAR AQUI 07/11 - LOADFACTORLOCAL depende do deslocamento do nó de controle local (seu valor correspondente no global)/nUm. steps local
+			//--------------------------------------------------------------------------------------------------------------------------------------------------
+			int eqNumberLocal = this.getAssembler().getModel().getNode(disControlLocal.getNodeControl()).getNodeValues(Node.EQUATIONS)
+			        .getIntPointValue(disControlLocal.getDirectionControl() - 1); // pegou no Assembler global o deslocamento na direçãoo 1 ou 2 do nó local equivalente ao global
+			IVector xLocal = this.getAssembler().getXu();
+			double dispStepLocal = xLocal.getElement(eqNumberLocal-1) / numMaxStepsLocal;
+			System.out.println("\nDispStepLocal = " + dispStepLocal + "\n");
+			disControlLocal.setLoadFactor(dispStepLocal);
+			//--------------------------------------------------------------------------------------------------------------------------------------------------
 
 			   //********************************************
 
@@ -593,6 +601,11 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 						}
 
+						 if (localAssembler instanceof MfreeAssembler){
+	              
+	              this.loadGlobalResultsIntoLocalModel(localAssembler);
+	              
+	            }
 			            //no crack propagation in the 2nd step of global-local analysis
 
 			            if (((GFemModel) this.getLocalAssembler().getModel()).isWithCrackPropagation()) {
@@ -688,7 +701,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 								double strainEnergyLocal = (desloc.dot(force)) / 2;
 
-								System.out.println("\nEnergia de Deforma��o, Etapa Local = " + strainEnergyLocal + "\n");
+								System.out.println("\nEnergia de Deformaçãoo, Etapa Local = " + strainEnergyLocal + "\n");
 
 							} else {
 
@@ -889,30 +902,22 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					globalAssembler.setNu(sel.getBVector());
 
 					globalAssembler.setXp();
+				//	globalAssembler.update(); // TESTE 11/11 TIRAR
 					
-					globalAssembler.update();
-					
+					//--------------------------------------------------------------------------------------------------------------------------------------------------
 					// MODIFICAR AQUI 05/11
+					IVector x = this.getAssembler().getXu(); // AQUI ESTÁ GUARDANDO O PRIMEIRO VALOR DAS VARIVEIS
+					
+					int eqNumber = this.getAssembler().getModel().getNode(disControl.getNodeControl()).getNodeValues(Node.EQUATIONS)
+					        .getIntPointValue(disControl.getDirectionControl() - 1);
+					double uCurrent = uPrevious + dispStep;
+					double lambda = uCurrent / x.getElement(eqNumber-1);	
+					System.out.println("\nLambdaEnriquecido = " + lambda + "\n");
 
-					DisplacementControl it = (DisplacementControl) this.getIterativeStrategy()[0];
-						  
-					int eqNumber = this.getAssembler().getModel().getNode(it.getNodeControl()).getNodeValues(Node.EQUATIONS)
-					        .getIntPointValue(it.getDirectionControl() - 1);
-
-					IVector x = this.getAssembler().getX();
-
-				    double uPrevious = x.getElement(eqNumber-1);
-				    
-				    double loadFactor = it.getLoadFactor();
-
-					double uCurrent = uPrevious + loadFactor;
-
-					double lambda = uCurrent / uPrevious;
-
-
-					xuNew2 = globalAssembler.getXu();
-
-					xuNew2.scale(lambda);
+					x.scale(lambda); // TERIA QUE IMPRIMIR ESSE VALOR NA SAÍDA
+					globalAssembler.setXu(x);
+					globalAssembler.update(); // TESTE 11/11 COLOCAR
+					uPrevious = uCurrent;
 					
 
 					this.setCurrentStep(this.getCurrentStep() + 1);
@@ -925,10 +930,10 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 					double strainEnergy = (desl.dot(forcint)) / 2;
 
-					System.out.println("\nEnergia de Deforma��o, Etapa Global Enriquecida = " + strainEnergy + "\n");
+					System.out.println("\nEnergia de Deformação, Etapa Global Enriquecida = " + strainEnergy + "\n");
 
 
-// VERIFICAR SE ESSE IF � NECESS�RIO
+					// VERIFICAR SE ESSE IF É NECESSÁRIO
 
 					if (this.getNumMaxSteps() > 1) {
 
@@ -1018,6 +1023,105 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 	//����������������������������������������������������������������
 
+	
+	 private void loadGlobalResultsIntoLocalModel(Assembler localAssembler){
+	    
+	    ArrayList<Element> bcElements = ((MfreeModel) localAssembler.getModel()).getMfreeBoundaryElementsList("ESSENTIAL_BOUNDARIES");  
+	   
+	    Iterator<Element> bcElementsIterator = bcElements.listIterator();
+	    
+	    while(bcElementsIterator.hasNext()){
+	      Element bcElem = bcElementsIterator.next();
+	      
+	      //For now, the bcElem has the same name as the element that contains it as a border. 
+	      //It will not work if a element has 2 bcElem or if the local element is not the same as the global element
+	      //(ex. 1 global element with four local elements). 
+	      //this is not used 
+	      //globalAssembler.getModel().getElement(bcElem.getLabel());
+	        
+	        for(int i=0;i<bcElem.getIncidence().size();i++){
+	    
+	          //Debora - 18-12-17 - this will work only for the  example I'm currently working with, 
+	          //where the global and local models share the same coordinate system. 
+	          //It is necessary to transform coordinates.
+	          
+	          Node n = globalAssembler.getModel().getNode(bcElem.getIncidence().get(i).getX(), bcElem.getIncidence().get(i).getY());
+	         // System.out.println("bcElem node: " + bcElem.getIncidence().get(i).getX() + " " + bcElem.getIncidence().get(i).getY() + "**************************************");
+	          
+	          //if the local node is not also a global node
+	          if (n == (null)){
+	            //Existe um método que checa se um elemento contém um dado nó? 
+	            //Acho que tenho que usar o método isPointInsinePolygon 
+	                        
+	            //Finding a global element that contains the Local Boundary Node 
+	            ParametricElement globalElem;
+	            
+	            for(int j = 0; j < globalAssembler.getModel().getElementsList().size(); j++){ 
+	              
+	             ArrayList<IPoint3d> vertices = new   ArrayList<IPoint3d>();
+	             ParametricElement currentElem = (ParametricElement) globalAssembler.getModel().getElementsList().get(j);
+	              
+	          //   System.out.println("Element label: " + currentElem.getLabel());
+	             
+	             for(int k = 0; k < currentElem.getIncidence().size(); k++){
+	               
+	                vertices.add( currentElem.getIncidence().get(k).getPoint());
+	        //      System.out.println("Incidence: " + currentElem.getIncidence().get(k).getLabel());
+	                
+	             }
+	          
+	              if (ComputationalGeometry.isPointInOrOnPolygon(bcElem.getIncidence().get(i), vertices)) {
+	               
+	                //Global Element that contains the current point
+	                globalElem = currentElem; 
+	            //    System.out.println("Global Element label: " + globalElem.getLabel());
+	                
+	                //Shape 
+	                EnrichedShape shape = (EnrichedShape) globalElem.getShape();
+	                
+	                //I have a local real coordinate, I need a global natural coordinate 
+	                
+	                double[] natCoordFromMasterElem = globalElem.getNaturalCoords(bcElem.getIncidence().get(i)).getCoords();
+	                IMatrix cartesianNodalCoordsMatrix = globalElem.getLocalCartesianNodalCoordsMatrix();
+	                
+	          
+	                //Shape Functions
+	                IMatrix shapeFunction = shape.getShapeFunction(natCoordFromMasterElem, globalElem);
+	                
+	                IMatrix shapeFunc = globalElem.getAnalysisModel().getStateVariablesOperator(shapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+	                               
+	                //Displacements 
+	                double[] nodalDisplacementOnDouble = globalElem.getStateVariables();
+	                IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+	                IVector functionDisplacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+	                
+	                //Node displacements 
+	                DoublePointValues displacement = new DoublePointValues();
+	                for (int m = 0; m < functionDisplacement.getSize(); m++){
+	                  displacement.addDoublePointValue(m,functionDisplacement.getElement(m));
+	                }
+	                
+	                bcElem.getIncidence().get(i).setNodeValues(Node.PRE_STATE_VARIABLE, displacement);
+	             //   System.out.println("displ: " + functionDisplacement.toString()); 
+	       //         System.out.println("displ: " + functionDisplacement.toString()); 
+	              } 
+	                        
+	            }
+	            
+	          } else {
+	            
+	            DoublePointValues displacement = (DoublePointValues) n.getNodeValues(Node.STATE_VARIABLE);
+	            bcElem.getIncidence().get(i).setNodeValues(Node.PRE_STATE_VARIABLE, displacement);
+	       //     System.out.println("Global Node displ: " + displacement.getDoublePointValue(0) + " " + displacement.getDoublePointValue(1)); 
+	          }
+	          
+	        }
+	      
+	   }
+
+	  }
+	
+	
 		/**
 
 		 * Returns the Cup*Xp of global Assembler FemModel.

@@ -390,7 +390,7 @@ import org.apache.axiom.om.impl.builder.StAXOMBuilder;
  * Class ValidateSAXStream, validates the xml file against the Insane XML Schema
  * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara,
  *         Anderson Wolenski, Mohammad Malekan
- * @since September 2003.
+ * @since September 2003
  * @version 14/11/2012, last modified June 2017
   *         Anderson Wolenski, Mohammad Malekan
  */ 
@@ -1000,7 +1000,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         ((GlobalLocalQuasiStatic) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(GlobalLocalNonLinearNew.class.getSimpleName())) {
         solution = new GlobalLocalNonLinearNew();
-        ((GlobalLocalQuasiStatic) solution).setGlobalPath(fileName);
+        ((GlobalLocalNonLinearNew) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(GlobalLocalNonLinear.class.getSimpleName())) {
         solution = new GlobalLocalNonLinear();
         ((GlobalLocalNonLinear) solution).setGlobalPath(fileName);
@@ -1068,7 +1068,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalIterations"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        ((GlobalLocal) solution).setGlobalLocalIterations(Integer.parseInt(text));
+        if (solution instanceof GlobalLocal) {
+          ((GlobalLocal) solution).setGlobalLocalIterations(Integer.parseInt(text));
+        } else if (solution instanceof GlobalLocalNonLinearNew) {
+          ((GlobalLocalNonLinearNew) solution).setGlobalLocalIterations(Integer.parseInt(text));
+        }
+
       }
 
       // Read "<GlobalEnrichedNodes ...>"
