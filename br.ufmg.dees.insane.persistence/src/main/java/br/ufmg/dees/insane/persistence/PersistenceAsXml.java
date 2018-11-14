@@ -1366,6 +1366,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       //**********************************************************************************************
       //Fill step and IterativeStrategy for Local problem, as a part of GlobalLocalNonLinear analysis
       //**********************************************************************************************
+      // Read "<NumMaxStepsLocal ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxStepsLocal"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (solution instanceof GlobalLocalNonLinearNew) {
+          ((GlobalLocalNonLinearNew) solution).setNumMaxStepsLocal(Integer.parseInt(text));
+        }
+      }
+      
       // Read "<StepLocal ...>"
       stepElement = solElement.getFirstChildWithName(new QName(ns, "StepLocal"));
       if (!(stepElement == null)) {
@@ -1457,7 +1466,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       toleranceControlElement = solElement.getFirstChildWithName(new QName(ns, "ToleranceControlLocal"));
       if (!(toleranceControlElement == null)) {
         toleranceControl = new ToleranceControl();
-        toleranceControl.setCurrentTolerance(((GlobalLocalNonLinear) solution).getStepLocal().getTolerance());
+        if (solution instanceof GlobalLocalNonLinearNew) {
+          toleranceControl.setCurrentTolerance(((GlobalLocalNonLinearNew) solution).getStepLocal().getTolerance());
+        }  
         toleranceControl.setControled(true);
 
         // Read "<IncrementalFactor ...>"
@@ -1480,7 +1491,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           text = xmlElement.getText().trim();
           toleranceControl.setToleranceLimit(Double.parseDouble(text));
         }
-
+//!!!!!! no código na ane esta c o cohesive 
         ((GlobalLocalNonLinear) solution).getStepLocal().setToleranceControl(toleranceControl);
       } // end of reading step
 
@@ -1561,7 +1572,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         for (int i = 0; i < isList.size(); i++) {
           isVector[i] = isList.get(i);
         }
-        ((GlobalLocalNonLinear) solution).setIterativeStrategyLocal(isVector);
+        if (solution instanceof GlobalLocalNonLinearNew) {
+          ((GlobalLocalNonLinearNew) solution).setIterativeStrategyLocal(isVector);
+        }
       }
       //End of "Fill step and IterativeStrategy ....
       //************************************************************************************
