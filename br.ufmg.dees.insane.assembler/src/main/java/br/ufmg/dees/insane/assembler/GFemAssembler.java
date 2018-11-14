@@ -221,7 +221,7 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
-    System.out.println("\nKrElastico = " + kr); 
+ //   System.out.println("\nKrElastico = " + kr); 
     return (kr);
 
   }
@@ -284,7 +284,7 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
-    System.out.println("\nKrInc = " + kr); 
+  //  System.out.println("\nKrInc = " + kr); 
     return (kr);
   }
 
@@ -396,12 +396,12 @@ public class GFemAssembler extends FemAssembler {
 
       }
       IVector result = cpmExpanded.mul(this.getXu());
-      System.out.println("\nResult = " + result); 
+//      System.out.println("\nResult = " + result); 
       efv.add(result);
-      System.out.println("\nEfv1 = " + efv); 
+//      System.out.println("\nEfv1 = " + efv); 
     }
 
-    System.out.println("\nFP = " + efv); 
+  //  System.out.println("\nFP = " + efv); 
     return (efv);
   }
 
@@ -437,7 +437,7 @@ public class GFemAssembler extends FemAssembler {
         pr.scale(penaltyFactor);
       }
     }
-    System.out.println("\nNP = " + pr); 
+//    System.out.println("\nNP = " + pr); 
     return (pr);
   }
 
@@ -497,8 +497,8 @@ public class GFemAssembler extends FemAssembler {
         IVector rpm = ((GFemElement) element).getRpm();
         IVector epm = ((GFemElement) element).getE();
         rpm.scale(penaltyFactor);
-        System.out.println("\nrpmAssem = " + rpm); 
-        System.out.println("\nepmAssem = " + epm); 
+   //     System.out.println("\nrpmAssem = " + rpm); 
+   //     System.out.println("\nepmAssem = " + epm); 
         // Adding elements' equivalent DualVariable vector to model's
         // equivalent DualVariable vector
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
@@ -532,7 +532,7 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
-    System.out.println("\nEP = " + efv); 
+//    System.out.println("\nEP = " + efv); 
     return (efv);
   }
 
