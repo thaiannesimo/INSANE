@@ -275,6 +275,7 @@ import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.GlobalLocalNonLinear;
+import br.ufmg.dees.insane.solution.GlobalLocalNonLinearNew;
 import br.ufmg.dees.insane.solution.GlobalLocalQuasiStatic;
 import br.ufmg.dees.insane.solution.InfluenceLine;
 import br.ufmg.dees.insane.solution.ModalSolution;
@@ -997,6 +998,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(GlobalLocalQuasiStatic.class.getSimpleName())) {
         solution = new GlobalLocalQuasiStatic();
         ((GlobalLocalQuasiStatic) solution).setGlobalPath(fileName);
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(GlobalLocalNonLinearNew.class.getSimpleName())) {
+        solution = new GlobalLocalNonLinearNew();
+        ((GlobalLocalQuasiStatic) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(GlobalLocalNonLinear.class.getSimpleName())) {
         solution = new GlobalLocalNonLinear();
         ((GlobalLocalNonLinear) solution).setGlobalPath(fileName);
@@ -1005,7 +1009,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } else {
         throw new Exception("Invalid Solution Class");
       }
-
+		
       String text;
 
       // Read "<NumMaxSteps ...>"
@@ -1028,35 +1032,37 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         solution.setSolverType(Integer.parseInt(text));
       }
 
-      // Information for Global-Local analysis
-      // Read "<GlobalSolverType ...>"
-      xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalSolverType"));
-      if (!(xmlElement == null)) {
-        text = xmlElement.getText().trim();
-        if (solution instanceof GlobalLocal) {
-          ((GlobalLocal) solution).setGlobalSolverType(Integer.parseInt(text));
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setGlobalSolverType(Integer.parseInt(text));
-        }
-      }
+			// Information for Global-Local analysis
+			// Read "<GlobalSolverType ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalSolverType"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				if (solution instanceof GlobalLocal) {
+					((GlobalLocal) solution).setGlobalSolverType(Integer.parseInt(text));
+				} else if (solution instanceof GlobalLocalNonLinearNew) {
+					((GlobalLocalNonLinearNew) solution).setGlobalSolverType(Integer.parseInt(text));
+				}
+			}
 
-      // Read "<LocalSolverType ...>"
-      xmlElement = solElement.getFirstChildWithName(new QName(ns, "LocalSolverType"));
-      if (!(xmlElement == null)) {
-        text = xmlElement.getText().trim();
-        if (solution instanceof GlobalLocal) {
-          ((GlobalLocal) solution).setLocalSolverType(Integer.parseInt(text));
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setLocalSolverType(Integer.parseInt(text));
-        }
-      }
+			// Read "<LocalSolverType ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "LocalSolverType"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				if (solution instanceof GlobalLocal) {
+					((GlobalLocal) solution).setLocalSolverType(Integer.parseInt(text));
+				} 
+			}
 
-      // Read "<GlobalLocalSolverType ...>"
-      xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalSolverType"));
-      if (!(xmlElement == null)) {
-        text = xmlElement.getText().trim();
-        ((GlobalLocal) solution).setGlobalLocalSolverType(Integer.parseInt(text));
-      }
+			// Read "<GlobalLocalSolverType ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalSolverType"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				if (solution instanceof GlobalLocal) {
+					((GlobalLocal) solution).setGlobalLocalSolverType(Integer.parseInt(text));
+				} else if (solution instanceof GlobalLocalNonLinearNew) {
+					((GlobalLocalNonLinearNew) solution).setGlobalLocalSolverType(Integer.parseInt(text));
+				}
+			}
 
       // Read "<GlobalLocalIterations ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalIterations"));
@@ -1077,8 +1083,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
         if (solution instanceof GlobalLocal) {
           ((GlobalLocal) solution).setGlobalEnrichedNodes(gen);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setGlobalEnrichedNodes(gen);
+        } else if (solution instanceof GlobalLocalNonLinearNew) {
+          ((GlobalLocalNonLinearNew) solution).setGlobalEnrichedNodes(gen);
         }
       }
 
@@ -1094,8 +1100,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
         if (solution instanceof GlobalLocal) {
           ((GlobalLocal) solution).setLocalEnricher(gen);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setLocalEnricher(gen);
+        } else if (solution instanceof GlobalLocalNonLinearNew) {
+          ((GlobalLocalNonLinearNew) solution).setLocalEnricher(gen);
         }
       }
 
@@ -1111,8 +1117,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
         if (solution instanceof GlobalLocal) {
           ((GlobalLocal) solution).setLocalPath(gen);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setLocalPath(gen);
+        } else if (solution instanceof GlobalLocalNonLinearNew) {
+          ((GlobalLocalNonLinearNew) solution).setLocalPath(gen);
         }
       }
 
@@ -1122,8 +1128,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         text = xmlElement.getText().trim();
         if (solution instanceof GlobalLocal) {
           ((GlobalLocal) solution).setEnrichmentType(text);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setEnrichmentType(text);
+        } else if (solution instanceof GlobalLocalNonLinearNew) {
+          ((GlobalLocalNonLinearNew) solution).setEnrichmentType(text);
         }
       }
 
@@ -1136,94 +1142,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         printSteps = 1;
       }
 
-      // //Implementations for the SIF calculations
-      // crackData crackData;
-      // crackData = new crackData();
-      // // Read "<crackTipPoint ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "crackTipPoint"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // ArrayList<Double> crackTipPointCoordinates = new ArrayList<Double>();
-      // StringTokenizer stk = new StringTokenizer(text, " ");
-      // int cont = stk.countTokens();
-      // for (int i = 0; i < cont; i++) {
-      // crackTipPointCoordinates.add(Double.parseDouble(stk.nextToken()));
-      // }
-      // ((crackData) crackData).setCrackTipPoint(crackTipPointCoordinates);
-      // }
-      //
-      // // Read "<numberOfElementLayers ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "numberOfElementLayers"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // ((J_integralPath)
-      // J_path).setNumberOfElementLayers(Integer.parseInt(text));
-      // }
-      //
-      // // Read "<crackDirectionAngle ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "crackDirectionAngle"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // ((crackData)
-      // crackData).setCrackDirectionAngle(Double.parseDouble(text));
-      // }
-      //
-      // Read "<elementsIntersectedByCrack ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "elementsIntersectedByCrack"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // ArrayList<String> elementsPassedByCrack = new ArrayList<String>();
-      // StringTokenizer stk = new StringTokenizer(text, " ");
-      // int cont = stk.countTokens();
-      // for (int i = 0; i < cont; i++) {
-      // elementsPassedByCrack.add(stk.nextToken());
-      // }
-      // ((crackData)
-      // crackData).setElemIntersectedByCrack(elementsPassedByCrack);
-      // }
-      //
-      // // Read "<crackModes ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "crackModes"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // StringTokenizer stk = new StringTokenizer(text, " ");
-      // int cont = stk.countTokens();
-      // int[] crackModes = new int[cont];
-      // for (int i = 0; i < cont; i++) {
-      // crackModes[i] = Integer.parseInt(stk.nextToken());
-      // }
-      // ((crackData) crackData).setCrackModes(crackModes);
-      // }
-      //
-      // // Read "<analyticKI ...>"
-      // xmlElement = solElement.getFirstChildWithName(new QName(ns,
-      // "InteractIntegRadiusMultiplier"));
-      // if (!(xmlElement == null)) {
-      // text = xmlElement.getText().trim();
-      // ((crackData)
-      // crackData).setIntegralRadiusMultiplier(Double.parseDouble(text));
-      // }
-      //
-      // stressMethod stressMethod = new stressMethod();
-      // stressMethod.setCrackData(crackData);
-      // stressMethod.setModel(this.model);
-      //
-      // interacInteg = new computeInteractionIntegral();
-      // interacInteg.setModel(this.model);
-      // interacInteg.setCrackData(crackData);
-      // if ((solElement.getAttributeValue(new QName(null,
-      // "class"))).trim().equals("LEFMcrackPropagationEquilibriumPath")) {
-      // ((LEFMcrackPropagationEquilibriumPath)
-      // solution).setStressMethod(stressMethod);
-      // ((LEFMcrackPropagationEquilibriumPath)
-      // solution).setInteracIntegral(interacInteg);
-      // }
-      // end of Implementations for the SIF calculations
+
 
       // Read "<Step ...>"
       OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));
@@ -1433,11 +1352,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         for (int i = 0; i < isList.size(); i++) {
           isVector[i] = isList.get(i);
         }
-        
+        //!!!!verificar com anelize se preciso fazer isso (Débora)
         if (solution instanceof StaticEquilibriumPath) {
           ((StaticEquilibriumPath) solution).setIterativeStrategy(isVector);
-        } else if (solution instanceof GlobalLocalNonLinear) {
-          ((GlobalLocalNonLinear) solution).setIterativeStrategy(isVector);
+        } else if (solution instanceof GlobalLocalNonLinearNew) {
+          ((GlobalLocalNonLinearNew) solution).setIterativeStrategy(isVector);
         }
         
         // }
@@ -1529,7 +1448,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step.setLoadFactorMultiplier(1.0);
         }
         
-        ((GlobalLocalNonLinear) solution).setStepLocal(step);
+        if (solution instanceof GlobalLocalNonLinearNew) {
+          ((GlobalLocalNonLinearNew) solution).setStepLocal(step);
+        } 
       } // end of reading step
 
       // Read "<ToleranceControl ...>"
@@ -8292,6 +8213,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             elmIterativeStrategy.addChild(elmDirectionControl);
           }
         }
+        
 
         // Creating element "StepNumber"
         OMElement elmStepNumber = fac.createOMElement("StepNumber", "http://www.dees.ufmg.br", null);
@@ -8303,6 +8225,50 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmFinalLoadFactor.addChild(fac.createOMText(String.valueOf((((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal()))));
         elmSolution.addChild(elmFinalLoadFactor);
 
+} else if (solution instanceof GlobalLocalNonLinearNew) {
+        
+        // Creating element "IterativeStrategyList"
+        OMElement elmIterativeStrategyList = fac.createOMElement("IterativeStrategyList", "http://www.dees.ufmg.br",
+            null);
+        elmSolution.addChild(elmIterativeStrategyList);
+
+        // Creating elements "IterativeStrategy"
+        for (int i = 0; i < ((GlobalLocalNonLinearNew) solution).getIterativeStrategy().length; i++) {
+          OMElement elmIterativeStrategy = fac.createOMElement("IterativeStrategy", "http://www.dees.ufmg.br", null);
+          elmIterativeStrategy.addAttribute("class",
+              "" + ((GlobalLocalNonLinearNew) solution).getIterativeStrategy()[i].getClass().getSimpleName(), null);
+          elmIterativeStrategy.addAttribute("LoadFactor",
+              "" + ((GlobalLocalNonLinearNew) solution).getIterativeStrategy()[i].getLoadFactor(), null);
+          elmIterativeStrategyList.addChild(elmIterativeStrategy);
+
+          if (((GlobalLocalNonLinearNew) solution).getIterativeStrategy()[i].getClass().getSimpleName()
+              .equals("DisplacementControl")) {
+
+            // Creating element "NodeControl"
+            OMElement elmNodeControl = fac.createOMElement("NodeControl", "http://www.dees.ufmg.br", null);
+            elmNodeControl.addChild(fac.createOMText(
+                String.valueOf(((DisplacementControl) ((GlobalLocalNonLinearNew) solution).getIterativeStrategy()[i])
+                    .getNodeControl())));
+            elmIterativeStrategy.addChild(elmNodeControl);
+
+            // Creating element "DirectionControl"
+            OMElement elmDirectionControl = fac.createOMElement("DirectionControl", "http://www.dees.ufmg.br", null);
+            int direction = ((DisplacementControl) ((GlobalLocalNonLinearNew) solution).getIterativeStrategy()[i])
+                .getDirectionControl();
+            if (direction == DisplacementControl.DIRECTION_X) {
+              elmDirectionControl.addChild(fac.createOMText("x"));
+            } else if (direction == DisplacementControl.DIRECTION_Y) {
+              elmDirectionControl.addChild(fac.createOMText("y"));
+            } else if (direction == DisplacementControl.DIRECTION_Z) {
+              elmDirectionControl.addChild(fac.createOMText("z"));
+            }
+            elmIterativeStrategy.addChild(elmDirectionControl);
+          }
+        }
+
+        
+        
+        
       } else if (solution instanceof DynamicEquilibriumPath) {
         // Creating element "StepStartTime"
         OMElement elmStepStartTime = fac.createOMElement("StepStartTime", "http://www.dees.ufmg.br", null);
@@ -14958,119 +14924,141 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   } // end of serializeTreeIntoXMLDocument
 
   /**
-   * This method is actioned by Observable class when any insane parameters changes. The "newdir" indicates the full
-   * path to the result file.
-   * @param o observable
-   * @param arg object
+   * This method is actioned by Observable class when any insane parameters
+   * changes. The "newdir" indicates the full path to the result file.
+   * 
+   * @param o
+   *          observable
+   * @param arg
+   *          object
    */
   public void update(Observable o, Object arg) {
-    this.init();
-    if (path.equals("")) {
-      File newdir0 = new File("RESULTS");
-      if (newdir0.mkdir()) {
-        //TODO
-      }
-      File newdir = new File(newdir0.getAbsolutePath() + File.separator + model.getLabel());
-      if (newdir.mkdir()) {
-        //TODO
-      }
 
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
+      this.init();
+      if (path.equals("")) {
+        File newdir0 = new File("RESULTS");
+        if (newdir0.mkdir()) {
+        }
+        File newdir = new File(newdir0.getAbsolutePath() + File.separator + model.getLabel());
+        if (newdir.mkdir()) {
+        }
 
-      this.fillFileFromModelOutputData();
+        DecimalFormat fmt = new DecimalFormat();
+        fmt.applyPattern("000");
 
-      if (solution instanceof StaticEquilibriumPath) {
-        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
-      } else if (solution instanceof DynamicEquilibriumPath) {
-        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
-      } else if (solution instanceof SteadyState) {
-        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-        q++;
-      } else if (solution instanceof ModalVibration) {
-        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
-      } else if (solution instanceof GlobalLocal) {
-        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel()
-            + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-      } else if (solution instanceof GlobalLocalNonLinear) {
-        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-"
-            + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + "-LOAD_COMBINATION-" +
-            fmt.format((q + 1)) + ".xml");
-      }
-      
-    } else {
+        this.fillFileFromModelOutputData();
 
-      File newdirPath = new File(path);
-      if (newdirPath.mkdir()) {
-        //TODO
-      }
-      File newdir0 = new File(newdirPath.getAbsolutePath() + File.separator + "RESULTS");
-      if (newdir0.mkdir()) {
-        //TODO
-      }
-      File newdir1;
-      if (subPath != null) {
-        newdir1 = new File(newdir0.getAbsolutePath() + File.separator + subPath);
+        if (solution instanceof StaticEquilibriumPath) {
+          this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-"
+              + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
+        } else if (solution instanceof DynamicEquilibriumPath) {
+          this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-"
+              + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
+        } else if (solution instanceof SteadyState) {
+          this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel()
+              + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+          q++;
+        } else if (solution instanceof ModalVibration) {
+          this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-MODE-"
+              + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
+        } else if (solution instanceof GlobalLocal) {
+          this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel()
+              + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+        
+        } else if (solution instanceof GlobalLocalNonLinearNew) {
+            this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-"
+                  + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + "-LOAD_COMBINATION-" +
+                  fmt.format((q + 1)) + ".xml");
+        }
+        
       } else {
-        newdir1 = new File(newdir0.getAbsolutePath() + File.separator);
-      }
-      if (newdir1.mkdir()) {
-        //TODO
-      }
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
-      File newdir2;
 
-      if (solution instanceof DynamicEquilibriumPath) {
-        int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath) solution).getLoadCombination().getLabel());
-        newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
-      } else {
-        newdir2 = newdir1;
-      }
-      if (newdir2.mkdir()) {
-        //TODO
-      }
-      this.fillFileFromModelOutputData();
-      if (solution instanceof StaticEquilibriumPath) {
-        if (((StaticEquilibriumPath) solution).getStep().getLabel() == cont) {
+        File newdirPath = new File(path);
+        if (newdirPath.mkdir()) {
+        }
+        File newdir0 = new File(newdirPath.getAbsolutePath() + File.separator + "RESULTS");
+        if (newdir0.mkdir()) {
+        }
+        File newdir1;
+        if (subPath != null) {
+          newdir1 = new File(newdir0.getAbsolutePath() + File.separator + subPath);
+        } else {
+          newdir1 = new File(newdir0.getAbsolutePath() + File.separator);
+        }
+        if (newdir1.mkdir()) {
+        }
+        DecimalFormat fmt = new DecimalFormat();
+        fmt.applyPattern("000");
+        File newdir2;
+
+        if (solution instanceof DynamicEquilibriumPath) {
+          int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath) solution).getLoadCombination().getLabel());
+          newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
+        } else {
+          newdir2 = newdir1;
+        }
+        if (newdir2.mkdir()) {
+        }
+        this.fillFileFromModelOutputData();
+        if (solution instanceof GlobalLocalNonLinearNew) {
+            fmt = new DecimalFormat();
+            fmt.applyPattern("000");
+            this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-"
+                + fmt.format(((GlobalLocalNonLinearNew) solution).getCurrentStep()) + ".xml");
+            //step 3 of global-Local analysis
+            this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-GlobalEnriched" + 
+                "-LOAD_COMBINATION-" + "001-STEP-" +  fmt.format(((GlobalLocalNonLinearNew) solution).getCurrentStep()) + ".xml");
+
+          q++;                
+          
+  } else if (solution instanceof DynamicEquilibriumPath) {
           fmt = new DecimalFormat();
           fmt.applyPattern("000");
-          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
-          cont += printSteps;
-        }
-      } else if (solution instanceof DynamicEquilibriumPath) {
-        fmt = new DecimalFormat();
-        fmt.applyPattern("000");
-        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
-      } else if (solution instanceof SteadyState || solution instanceof BemSteadyState) {
-        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-        q++;
-      } else if (solution instanceof ModalVibration) {
-        fmt = new DecimalFormat();
-        fmt.applyPattern("000");
-        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-MODE-"
-            + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
-        
-      } else if (solution instanceof GlobalLocalQuasiStatic) {
-        //for quasi-static globalLocal analysis, as a part of two-scale crack propagation
-        if (q % 2 == 0) {
-          //step 1 of global-Local analysis
+          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-"
+              + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
+        } else if (solution instanceof SteadyState || solution instanceof BemSteadyState) {
           this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-"
-              + "001-STEP-" + fmt.format((step_GL_counter + 1)) + ".xml");
-          step_GL_counter++;
-        } else {
-          //step 3 of global-Local analysis
-          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-GlobalEnriched" + 
-              "-LOAD_COMBINATION-" + "001-STEP-" + fmt.format((step_GL_counter)) + ".xml");
-        }
-        q++;
-      } else if (solution instanceof GlobalLocal) {
-        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-        fileName += "-GlobalEnriched";
-      } 
-      this.setChanged();
-      this.notifyObservers();
-    } // end of else
+              + fmt.format((q + 1)) + ".xml");
+          q++;
+        } else if (solution instanceof ModalVibration) {
+          fmt = new DecimalFormat();
+          fmt.applyPattern("000");
+          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-MODE-"
+              + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
+          
+        } else if (solution instanceof GlobalLocalQuasiStatic) {
+          //for quasi-static globalLocal analysis, as a part of two-scale crack propagation
+          if (q % 2 == 0) {
+            //step 1 of global-Local analysis
+            this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-"
+                + "001-STEP-" + fmt.format((step_GL_counter + 1)) + ".xml");
+            step_GL_counter++;
+          } else {
+            //step 3 of global-Local analysis
+            this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-GlobalEnriched" + 
+                "-LOAD_COMBINATION-" + "001-STEP-" + fmt.format((step_GL_counter)) + ".xml");
+          }
+          q++;        
+               }  else if (solution instanceof StaticEquilibriumPath) {
+                 if (((StaticEquilibriumPath) solution).getStep().getLabel() == cont) {
+                   fmt = new DecimalFormat();
+                   fmt.applyPattern("000");
+                   this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-"
+                       + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
+                   cont += printSteps;
+                 }
+               }
+        else if (solution instanceof GlobalLocal) {
+          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-"
+              + fmt.format((q + 1)) + ".xml");
+          fileName += "-GlobalEnriched";
+        } 
+        this.setChanged();
+        this.notifyObservers();
+      } // end of else
+
+
+
   } // end of update
 
   /**
