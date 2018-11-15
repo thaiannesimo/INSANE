@@ -87,8 +87,7 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     
     // dissimulation for take shape with localElementPU
     // storing the original local elements
-    ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) localElement
-        .getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS"));
+    ArrayList<Element> tempLocalElements = ((ArrayList<Element>) ((Element) localElement.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS"));
     ArrayList<Element> tempLocalElements2 = new ArrayList<Element>(); // creating
                                                                       // an
                                                                       // ArrayList

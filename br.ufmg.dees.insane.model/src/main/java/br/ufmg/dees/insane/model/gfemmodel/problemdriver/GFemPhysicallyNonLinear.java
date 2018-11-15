@@ -201,8 +201,9 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
     while (le.hasNext()) {
       Element aux = le.next();
       ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
-      GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
-      EnrichedShape shape = (EnrichedShape) aux.getShape();
+      AnalysisModel analysisModel = e.getAnalysisModel();  
+      EnrichedShape shape = (EnrichedShape) e.getShape();
+      
       IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
   		while (gns.hasNext()) {
   			Degeneration degeneration = gns.next();
@@ -211,7 +212,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
   			IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
   			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, aux);
   			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-  			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+  			IMatrix matrixB = ((GFemAnalysisModel) analysisModel).getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
   			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
   			IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
   			IMatrix matrixC = degeneration.mountCs();
