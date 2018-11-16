@@ -26,6 +26,26 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.Locale;
+import java.util.Observable;
+import java.util.ResourceBundle;
+
+import javax.swing.ImageIcon;
+import javax.swing.JMenu;
+import javax.swing.JTextField;
+import javax.swing.JToolBar;
+import javax.swing.KeyStroke;
+import javax.swing.event.InternalFrameEvent;
+import javax.swing.event.InternalFrameListener;
+
 import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.InsaneConstants;
@@ -97,6 +117,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshJoglController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglViewState;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.BreakMeshInInterfaceElementsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideAndCreateMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.GenerateGridBasedMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.GenerateRandomMeshCommand;
@@ -107,26 +128,6 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.PointBasedMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetDivisionsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetNodalDistanceCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetTransfiniteReferenceCommand;
-
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.event.ActionEvent;
-import java.awt.event.KeyEvent;
-import java.text.DecimalFormat;
-import java.text.NumberFormat;
-import java.util.ArrayList;
-import java.util.Locale;
-import java.util.Observable;
-import java.util.ResourceBundle;
-
-import javax.swing.ImageIcon;
-import javax.swing.JMenu;
-import javax.swing.JTextField;
-import javax.swing.JToolBar;
-import javax.swing.KeyStroke;
-import javax.swing.event.InternalFrameEvent;
-import javax.swing.event.InternalFrameListener;
 
 /**
  * Class represents a Internal Internal frame for generate mesh in plane
@@ -221,6 +222,8 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
   private Command cmdRefinement = new MeshRefinementCommand(this);
   private Command cmdLineBased = new LineBasedMeshCommand(this);
   private Command cmdPointBased = new PointBasedMeshCommand(this);
+  
+  private Command cmdBreakMeshInInterfaceElements = new BreakMeshInInterfaceElementsCommand(this);
 
   // Inquiry Commands
   private Command cmdDistance = new ShowDistanceBetweenVerticesCommand(this);
@@ -538,6 +541,9 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/grd25.gif")));
   private static CmdButton btnRefinement = new CmdButton(
       new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ref25.gif")));
+  
+  private static CmdButton btnBreakMesh = new CmdButton("B");
+  
 
   // ToolBar OnOff
   private static JToolBar onOffToolBar = new JToolBar();
@@ -904,7 +910,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
 
     btnRefinement.setToolTipText("Mesh Refinement");
     itemRefinement.setText("Mesh Refinement");
-
+    
     // Menu Window
     menuWindow.setText(bundle.getString("uiMnuWindow"));
     itemCascade.setText(bundle.getString("uiCascade"));
@@ -1621,6 +1627,14 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
     btnRefinement.setCommand(cmdRefinement);
     btnRefinement.addActionListener(this);
 
+    meshToolBar.addSeparator();
+    
+    meshToolBar.add(btnBreakMesh);
+    setDimensionButtons(btnBreakMesh);
+    btnBreakMesh.removeListeners();
+    btnBreakMesh.setCommand(cmdBreakMeshInInterfaceElements);
+    btnBreakMesh.addActionListener(this);
+    
     meshToolBar.addSeparator();
 
     return meshToolBar;

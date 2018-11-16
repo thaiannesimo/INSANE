@@ -170,55 +170,56 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
 
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    Tensor strainEigenvalues = new Tensor(2);
-    double eqvStrain = 0.0;
-    if (!((Boolean) cv.get(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE))) {
-      IMatrix aux = am.getActiveInternalVariablesTensor(e);
-      aux.trim(2, 2);
-      IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
-      IMatrix values = ievd.getD();
+	  Tensor strainEigenvalues = new Tensor(2);
+		double eqvStrain = 0.0;
+		if (!((Boolean) cv.get(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE))) {
+			IMatrix aux = am.getActiveInternalVariablesTensor(e);
+			aux.trim(2, 2);
+			IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+			IMatrix values = ievd.getD();
 
-      strainEigenvalues = new Tensor(2);
-      strainEigenvalues.setTensor(values);
-      cv.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, strainEigenvalues);
-      IMatrix ev = new IMatrix(ievd.getV());
-      ev.transpose();
-      IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
+			strainEigenvalues = new Tensor(2);
+			strainEigenvalues.setTensor(values);
+			cv.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, strainEigenvalues);
+			IMatrix ev = new IMatrix(ievd.getV());
+			ev.transpose();
+			IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
 
-      eqvStrain = this.getEquivalentStrain(strainEigenvalues);
-      cv.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, eqvStrain);
+			eqvStrain = this.getEquivalentStrain(strainEigenvalues);
+			cv.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, eqvStrain);
 
-      // Computing the crack limit
-      double et = ((DeBorstMaterial) mat).getDamageLaw().getKappa0();
+			// Computing the crack limit
+			double et = ((DeBorstMaterial) mat).getDamageLaw().getKappa0();
 
-      // Checking if starts cracking
-      if (Math.abs(et) - Math.abs(eqvStrain) < SlfoCmSoDamageDeBorstFilter.ZERO && eqvStrain > 0.0) {
-        cv.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, new Boolean(true));
-        previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, transMatrix);
-      }
-    } else {
-      cv.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, previous.get(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX));
-      IVector localStrain = ((IMatrix) cv.get(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX)).mul(e);
+			// Checking if starts cracking
+			if (Math.abs(et) - Math.abs(eqvStrain) < SlfoCmSoDamageDeBorstFilter.ZERO && eqvStrain > 0.0) {
+				cv.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, new Boolean(true));
+				previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, transMatrix);
+			}
+		} else {
+			cv.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX,
+					previous.get(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX));
+			IVector localStrain = ((IMatrix) cv.get(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX)).mul(e);
 
-      IMatrix values = am.getActiveInternalVariablesTensor(localStrain);
-      values.trim(2, 2);
-      strainEigenvalues = new Tensor(2);
-      strainEigenvalues.setTensor(values);
+			IMatrix values = am.getActiveInternalVariablesTensor(localStrain);
+			values.trim(2, 2);
+			strainEigenvalues = new Tensor(2);
+			strainEigenvalues.setTensor(values);
 
-      cv.put(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES, strainEigenvalues);
+			cv.put(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES, strainEigenvalues);
 
-      eqvStrain = this.getEquivalentStrain(strainEigenvalues);
-      cv.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, eqvStrain);
-    }
+			eqvStrain = this.getEquivalentStrain(strainEigenvalues);
+			cv.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, eqvStrain);
+		}
 
-    // Computing the historical variable.
-    double preMaxStrain = (Double) previous.get(SlfoCmSoDamageDeBorstFilter.KAPPA);
-    if (preMaxStrain <= eqvStrain) {
-      cv.put(SlfoCmSoDamageDeBorstFilter.KAPPA, eqvStrain);
-    } else {
-      cv.put(SlfoCmSoDamageDeBorstFilter.KAPPA, preMaxStrain);
-    }
-    this.unLoadLaw(e, am, mat, cv, previous);
+		// Computing the historical variable.
+		double preMaxStrain = (Double) previous.get(SlfoCmSoDamageDeBorstFilter.KAPPA);
+		if (preMaxStrain <= eqvStrain) {
+			cv.put(SlfoCmSoDamageDeBorstFilter.KAPPA, eqvStrain);
+		} else {
+			cv.put(SlfoCmSoDamageDeBorstFilter.KAPPA, preMaxStrain);
+		}
+		this.unLoadLaw(e, am, mat, cv, previous);
   }
 
   /**

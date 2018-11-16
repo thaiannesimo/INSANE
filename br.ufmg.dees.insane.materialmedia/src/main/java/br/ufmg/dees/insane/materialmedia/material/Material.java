@@ -115,7 +115,8 @@ public abstract class Material implements Serializable, Documentable {
 
   /** The emissivity of this Material. */
   public static final String EMISSIVITY = "EMISSIVITY";
-
+  
+ 
   /**
    * Returns a matrix with the tangent material properties at zero internal variable.
    * @return a matrix with the tangent material properties at zero internal variable.
