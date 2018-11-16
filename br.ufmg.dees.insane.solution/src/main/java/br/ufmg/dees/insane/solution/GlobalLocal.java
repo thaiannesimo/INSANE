@@ -1478,7 +1478,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             }
           }
 
-          ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS")).listIterator();
+          //ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS")).listIterator();
+          ListIterator<ParametricElement> le = ((ArrayList<ParametricElement>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS")).listIterator();
           stop = false;
           ParametricElement auxElement = null;
           do {
@@ -1495,10 +1496,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             }
           } while (le.hasNext() && !stop);
 
-
-          if(currentNode.getLabel().equals("155")){
-            System.out.println("GlobalLocal currentNode"); 
-          }
           
           IVector nodalDispFromLocalElement = this.giveMeDisplacement(currentNode.getCoords(), auxElement);
           int numberOfNodalDofLabels = currentNode.getNumberOfDegreesOfFreedom();

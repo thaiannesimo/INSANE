@@ -99,9 +99,9 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 
  *
 
- * @author Anelize Monteiro, Mohammad Malekan, Felicio Bruzzi
+ * @author Anelize Monteiro, Mohammad Malekan, Felicio Bruzzi, Debora Cordeiro
 
- * @since September 2018, last modified September 2018, 14
+ * @since September 2018, last modified November 2018, 16
 
  */
 
@@ -1692,40 +1692,6 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 	}
 
-
-
-//	/**
-
-//	 * Returns iterative strategy array.
-//
-//	 * @return iterative strategy array
-//
-//	 */
-
-//	public IterativeStrategy[] getIterativeStrategy() {
-
-//		return iterativeStrategy;
-
-//	}
-
-
-
-//	/**
-
-//	 * Sets iterative strategy array.
-
-//	 * @param itestr the iterative strategy array.
-
-//	 */
-
-//	public void setIterativeStrategy(IterativeStrategy[] itestr) {
-
-//		iterativeStrategy = itestr;
-
-//	}
-
-
-
 	/**
 
 	 * Sets the maximum number of iterations.
@@ -2564,10 +2530,6 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 		int problemDimension = cN.getNumCol();
 
-		//    listOfElement = new ArrayList<GFemElement>();
-
-
-
 		// GL step number
 
 		String glStep = "-" + String.format("%02d", ((int) this.stepNumber - 1));
@@ -2593,8 +2555,6 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					// matrix
 
 					int numberOfEnrichTypes = enrichmentArray.size();
-
-
 
 					GFemElement auxElemGlobal = null;
 
@@ -2628,9 +2588,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 
 
-					ListIterator<GFemElement> le = ((ArrayList<GFemElement>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS"))
-
-							.listIterator();
+					ListIterator<ParametricElement> le = ((ArrayList<ParametricElement>) auxElemGlobal.getElementValues("LOCAL_ELEMENTS")).listIterator();
 
 					stop = false;
 
@@ -2933,11 +2891,8 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	public void updateGLNodalDisplacement() {
 
 		GFemElement e = (GFemElement) globalAssembler.getModel().getElementsList().get(0);
-
 		IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
-
 		int problemDimension = cN.getNumCol();
-
 
 
 		for (int i = 0; i < this.globalAssembler.getModel().getNumberOfNodes(); i++) {
@@ -2947,8 +2902,6 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 				if (this.globalAssembler.getModel().getNodesList().get(i).getLabel().equals(this.globalEnrichedNodes.get(j))) {
 
 					Node currentNode = this.getAssembler().getModel().getNode(this.globalEnrichedNodes.get(j));
-
-
 
 					GFemElement auxElemGlobal = null;
 
@@ -3270,9 +3223,9 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 
 
-						// depois de descobrir o label dos filhos eu busco os filhos atrav�s
+						// depois de descobrir o label dos filhos eu busco os filhos através
 
-						// dos v�rios modelos locais
+						// dos vários modelos locais
 
 						ArrayList<String> sonListString = fatherInfo.get(j);
 
@@ -3419,30 +3372,36 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 
 	public ArrayList<Element> stringToElement(ArrayList<String> sonListString) {
+    ArrayList<Element> sonListElement = new ArrayList<Element>();
+    for (int i = 0; i < sonListString.size(); i++) {
+      for (int j = 0; j < this.localAssemblerList.size(); j++) {
+        
+        if (this.localAssemblerList.get(j).getModel() instanceof MfreeModel){ 
+        for (int k = 0; k < ((MfreeModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().size(); k++) {
+        
+         if (sonListString.get(i) == ((MfreeModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k).getLabel()) {
+           //   Element e = ((HpCloudModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k);
+          //    System.out.println("GlobalLocal StringToElement: incidence " + e.getIncidence());
+          //    System.out.println("GlobalLocal StringToElement: globalanalysismodel " + e.getGlobalAnalysisModel());
+              
+              sonListElement.add(((MfreeModel) this.localAssemblerList.get(j).getModel()).getMfreeElementsList().get(k));
+            
+          }
+        }
+        
+        }else{
+        for (int k = 0; k < this.localAssemblerList.get(j).getModel().getElementsList().size(); k++) {
+         if (sonListString.get(i) == this.localAssemblerList.get(j).getModel().getElementsList().get(k).getLabel()) {
+              sonListElement.add(this.localAssemblerList.get(j).getModel().getElementsList().get(k));
+          //    System.out.println("GlobalLocal StringToElement:" + this.localAssemblerList.get(j).getModel().getElementsList().get(k).getGlobalAnalysisModel());
+          }
+        }
+        } 
+      }
+    }
+    return sonListElement;
+  }
 
-		ArrayList<Element> sonListElement = new ArrayList<Element>();
-
-		for (int i = 0; i < sonListString.size(); i++) {
-
-			for (int j = 0; j < this.localAssemblerList.size(); j++) {
-
-				for (int k = 0; k < this.localAssemblerList.get(j).getModel().getElementsList().size(); k++) {
-
-					if (sonListString.get(i) == this.localAssemblerList.get(j).getModel().getElementsList().get(k).getLabel()) {
-
-						sonListElement.add(this.localAssemblerList.get(j).getModel().getElementsList().get(k));
-
-					}
-
-				}
-
-			}
-
-		}
-
-		return sonListElement;
-
-	}
 
 
 
