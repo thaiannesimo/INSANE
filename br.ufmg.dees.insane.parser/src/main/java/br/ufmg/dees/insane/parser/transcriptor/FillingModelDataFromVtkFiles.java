@@ -99,7 +99,6 @@ public class FillingModelDataFromVtkFiles {
           StringTokenizer st = new StringTokenizer(line);
           while (st.hasMoreTokens()) {
             String aux = st.nextToken();
-            aux = capitalizeString(aux);
             auxBuilder.append(aux);
           }
           modelClass = auxBuilder.toString().substring(11, auxBuilder.length());
@@ -133,7 +132,6 @@ public class FillingModelDataFromVtkFiles {
           StringTokenizer st = new StringTokenizer(line);
           while (st.hasMoreTokens()) {
             String aux = st.nextToken();
-            aux = capitalizeString(aux);
             auxBuilder.append(aux);
           }
           pDriver = auxBuilder.toString().substring(14, auxBuilder.length());
@@ -167,7 +165,6 @@ public class FillingModelDataFromVtkFiles {
           StringTokenizer st = new StringTokenizer(line);
           while (st.hasMoreTokens()) {
             String aux = st.nextToken();
-            aux = capitalizeString(aux);
             auxBuilder.append(aux);
           }
           analysisModel = auxBuilder.toString().substring(14, auxBuilder.length());
@@ -1322,25 +1319,6 @@ public class FillingModelDataFromVtkFiles {
       }
     }
     return elmId;
-  }
-  
-  /**
-   * The following method converts all the letters into upper/lower case, depending on their position near a space or other special chars.
-   * @param string the String to be capitalized
-   * @return the capitalized String
-   */
-  private static String capitalizeString(String string) {
-    char[] chars = string.toLowerCase().toCharArray();
-    boolean found = false;
-    for (int i = 0; i < chars.length; i++) {
-      if (!found && Character.isLetter(chars[i])) {
-        chars[i] = Character.toUpperCase(chars[i]);
-        found = true;
-      } else if (Character.isWhitespace(chars[i]) || chars[i] == '.' || chars[i] == '\'') { // You can add other chars here
-        found = false;
-      }
-    }
-    return String.valueOf(chars);
   }
   
 }
