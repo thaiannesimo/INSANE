@@ -79,6 +79,8 @@ import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -540,7 +542,8 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					Assembler localAssembler = localAssemblerList.get(j);
 								
 					this.stepLocal.setLocalAssembler(localAssembler, this.localStepCounter);
-
+			//	  IVector p = ((StandardNewtonRaphson) this.stepLocal).getP();
+				 
 					// INICIALIZACAO DO PROBLEMA LOCAL
 
 					if (this.stepLocal.getAssembler().getSizeOfXu() != 0) {
@@ -619,27 +622,30 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			            }
 			            
 						 }
-
+					//	 p = ((StandardNewtonRaphson) this.stepLocal).getP();
 						if (this.getCurrentStepLocal() == 0) {
 
 							stepLocal.getAssembler().setXp();
-
+							//p = ((StandardNewtonRaphson) this.stepLocal).getP();
 							this.setCurrentStepLocal(0);
-
+						//	p = ((StandardNewtonRaphson) this.stepLocal).getP();
 							stepLocal.setLabel(this.getCurrentStepLocal());
-
+						//	p = ((StandardNewtonRaphson) this.stepLocal).getP();
 							stepLocal.update();
-
+						//	p = ((StandardNewtonRaphson) this.stepLocal).getP();
+							//Teste Débora 
+							stepLocal.getAssembler().update();
+							//p = ((StandardNewtonRaphson) this.stepLocal).getP();
 							this.setCurrentStepLocal(1);
-
+						//	p = ((StandardNewtonRaphson) this.stepLocal).getP();
 						}
 
 						if (this.getCurrentStepLocal() == 1) { 
 
 							stepLocal.setProportionalLoad(this.getLocalAssembler().setProportionalLoad());
-
+						//	p = ((StandardNewtonRaphson) this.stepLocal).getP();
 							stepLocal.setConstantLoad(this.getLocalAssembler().setConstantLoad());
-
+					//		p = ((StandardNewtonRaphson) this.stepLocal).getP();
 						}
 
 						//****************************************************
@@ -657,7 +663,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 								System.out.println("Resolvendo a Etapa Local Não Linear com StandardNewtonRaphson " + String.format("%02d", this.currentStepLocal));
 
 								System.out.println("******************************************************************");
-
+							//  p = ((StandardNewtonRaphson) this.stepLocal).getP();
 
 								 if (localAssembler instanceof GFemAssembler){
 				                if (((GFemModel) stepLocal.getAssembler().getModel()).isWithCrackPropagation()) {
@@ -669,18 +675,20 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 				                  }
 								 }
 								int cont = 0;
-
+							 // p = ((StandardNewtonRaphson) this.stepLocal).getP();
 								stepLocal.addObserver(this);
-
-								stepLocal.setIterativeStrategy(iterativeStrategyLocal[cont]);
+		          //   p = ((StandardNewtonRaphson) this.stepLocal).getP();
+		            
+		             stepLocal.setIterativeStrategy(iterativeStrategyLocal[cont]);
 
 								iterativeStrategyLocal[cont].setStep(stepLocal);
-
-
+		             //p = ((StandardNewtonRaphson) this.stepLocal).getP();
+		             
 								stepLocal.setLabel(this.getCurrentStepLocal());
 
 								stepLocal.execute();
-
+		             //p = ((StandardNewtonRaphson) this.stepLocal).getP();
+		             
 								stepLocal.getAssembler().setIterationEnd();
 
 								if (!(stepLocal.getConvergence())) {
@@ -1052,7 +1060,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	          //It is necessary to transform coordinates.
 	          
 	          Node n = globalAssembler.getModel().getNode(bcElem.getIncidence().get(i).getX(), bcElem.getIncidence().get(i).getY());
-	         // System.out.println("bcElem node: " + bcElem.getIncidence().get(i).getX() + " " + bcElem.getIncidence().get(i).getY() + "**************************************");
+	          System.out.println("bcElem node: " + bcElem.getIncidence().get(i).getX() + " " + bcElem.getIncidence().get(i).getY() + "**************************************");
 	          
 	          //if the local node is not also a global node
 	          if (n == (null)){
@@ -1067,12 +1075,12 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	             ArrayList<IPoint3d> vertices = new   ArrayList<IPoint3d>();
 	             ParametricElement currentElem = (ParametricElement) globalAssembler.getModel().getElementsList().get(j);
 	              
-	          //   System.out.println("Element label: " + currentElem.getLabel());
+	             System.out.println("Element label: " + currentElem.getLabel());
 	             
 	             for(int k = 0; k < currentElem.getIncidence().size(); k++){
 	               
 	                vertices.add( currentElem.getIncidence().get(k).getPoint());
-	        //      System.out.println("Incidence: " + currentElem.getIncidence().get(k).getLabel());
+	              System.out.println("Incidence: " + currentElem.getIncidence().get(k).getLabel());
 	                
 	             }
 	          
@@ -1080,7 +1088,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	               
 	                //Global Element that contains the current point
 	                globalElem = currentElem; 
-	            //    System.out.println("Global Element label: " + globalElem.getLabel());
+	                System.out.println("Global Element label: " + globalElem.getLabel());
 	                
 	                //Shape 
 	                EnrichedShape shape = (EnrichedShape) globalElem.getShape();
@@ -1108,8 +1116,8 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	                }
 	                
 	                bcElem.getIncidence().get(i).setNodeValues(Node.PRE_STATE_VARIABLE, displacement);
-	             //   System.out.println("displ: " + functionDisplacement.toString()); 
-	       //         System.out.println("displ: " + functionDisplacement.toString()); 
+	                System.out.println("displ: " + functionDisplacement.toString()); 
+	                
 	              } 
 	                        
 	            }
@@ -1118,7 +1126,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	            
 	            DoublePointValues displacement = (DoublePointValues) n.getNodeValues(Node.STATE_VARIABLE);
 	            bcElem.getIncidence().get(i).setNodeValues(Node.PRE_STATE_VARIABLE, displacement);
-	       //     System.out.println("Global Node displ: " + displacement.getDoublePointValue(0) + " " + displacement.getDoublePointValue(1)); 
+	            System.out.println("Global Node displ: " + displacement.getDoublePointValue(0) + " " + displacement.getDoublePointValue(1)); 
 	          }
 	          
 	        }
