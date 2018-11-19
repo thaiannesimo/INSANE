@@ -488,6 +488,14 @@ public class MfreeAssembler extends FemAssembler {
         }
       }
     }
+    
+    //Teste - Débora 19-11-18
+    try {
+      efv.add(getRpm());
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
 
     return (efv);
   }

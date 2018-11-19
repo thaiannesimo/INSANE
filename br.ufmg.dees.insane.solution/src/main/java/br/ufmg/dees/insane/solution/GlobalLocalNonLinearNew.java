@@ -1060,7 +1060,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	          //It is necessary to transform coordinates.
 	          
 	          Node n = globalAssembler.getModel().getNode(bcElem.getIncidence().get(i).getX(), bcElem.getIncidence().get(i).getY());
-	          System.out.println("bcElem node: " + bcElem.getIncidence().get(i).getX() + " " + bcElem.getIncidence().get(i).getY() + "**************************************");
+	     //     System.out.println("bcElem node: " + bcElem.getIncidence().get(i).getX() + " " + bcElem.getIncidence().get(i).getY() + "**************************************");
 	          
 	          //if the local node is not also a global node
 	          if (n == (null)){
@@ -1075,12 +1075,12 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	             ArrayList<IPoint3d> vertices = new   ArrayList<IPoint3d>();
 	             ParametricElement currentElem = (ParametricElement) globalAssembler.getModel().getElementsList().get(j);
 	              
-	             System.out.println("Element label: " + currentElem.getLabel());
+	     //        System.out.println("Element label: " + currentElem.getLabel());
 	             
 	             for(int k = 0; k < currentElem.getIncidence().size(); k++){
 	               
 	                vertices.add( currentElem.getIncidence().get(k).getPoint());
-	              System.out.println("Incidence: " + currentElem.getIncidence().get(k).getLabel());
+	     //         System.out.println("Incidence: " + currentElem.getIncidence().get(k).getLabel());
 	                
 	             }
 	          
@@ -1088,7 +1088,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	               
 	                //Global Element that contains the current point
 	                globalElem = currentElem; 
-	                System.out.println("Global Element label: " + globalElem.getLabel());
+	 //               System.out.println("Global Element label: " + globalElem.getLabel());
 	                
 	                //Shape 
 	                EnrichedShape shape = (EnrichedShape) globalElem.getShape();
@@ -1116,7 +1116,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	                }
 	                
 	                bcElem.getIncidence().get(i).setNodeValues(Node.PRE_STATE_VARIABLE, displacement);
-	                System.out.println("displ: " + functionDisplacement.toString()); 
+	 //               System.out.println("displ: " + functionDisplacement.toString()); 
 	                
 	              } 
 	                        
@@ -1126,7 +1126,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	            
 	            DoublePointValues displacement = (DoublePointValues) n.getNodeValues(Node.STATE_VARIABLE);
 	            bcElem.getIncidence().get(i).setNodeValues(Node.PRE_STATE_VARIABLE, displacement);
-	            System.out.println("Global Node displ: " + displacement.getDoublePointValue(0) + " " + displacement.getDoublePointValue(1)); 
+	//            System.out.println("Global Node displ: " + displacement.getDoublePointValue(0) + " " + displacement.getDoublePointValue(1)); 
 	          }
 	          
 	        }
