@@ -68,7 +68,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
   private InternalInterfacePlaneMesh intFrame;
   private Controller controller;
   private DrawingArea da;
-  private double h;
+  private double h = 0.1;
 
   /**
    * Constructor.
@@ -88,6 +88,11 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
    */
   public void execute() {
 
+    long tempoI = System.currentTimeMillis();
+    
+    
+    
+    
     // boolean isOk=false;
     // while(!isOk){
     // JFrame frameH = new JFrame("Setting H");
@@ -126,11 +131,15 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
     HalfEdgeDataStructure model = this.intFrame.getView().getController().getModel();
     LinkedList<Face> faces = model.getFacesList();
+    //ArrayList<Face> faces = intFrame.getController().getSelectedFacesList();
     LinkedList<Edge> edges = model.getEdgesList();
     LinkedList<Vertex> vertices = model.getVerticesList();
     ArrayList<Edge> edgesToReplace = new ArrayList<Edge>();
     ArrayList<Vertex> verticesToReplace = new ArrayList<Vertex>();
 
+    
+    long t0i = System.currentTimeMillis();
+    
     for (int i = 0; i < faces.size(); i++) {
 
       Face face = faces.get(i);
@@ -143,6 +152,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
           Edge edge = edges.get(j);
 
+//          ArrayList<Face> aux = model.getFacesWithTheEdge(faces, edge);
           ArrayList<Face> aux = model.getFacesWithTheEdge(edge);
 
           for (int k = 0; k < aux.size(); k++) {
@@ -156,8 +166,8 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
               face.getFacesVizinhas().add(vizinha);
               face.getOldEdgesVizinhas().add(edge);
               edgesToReplace.add(edge);
-              verticesToReplace.add(edge.getVEnd());
-              verticesToReplace.add(edge.getVStart());
+//              verticesToReplace.add(edge.getVEnd());
+ //             verticesToReplace.add(edge.getVStart());
 
               IVector coordLocal = this.transformaCoordGlobalLocal(edge);
 
@@ -212,7 +222,11 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
       }
 
     }
-
+    long t0f = System.currentTimeMillis();
+    System.out.println("Tempo 0 total: "+(t0f-t0i));
+    
+    
+    long t1i = System.currentTimeMillis();
     for (int i = 0; i < faces.size(); i++) {
       Face face = faces.get(i);
       ArrayList<Face> viz = face.getFacesVizinhas();
@@ -228,34 +242,45 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
       }
 
     }
-
+    long t1f = System.currentTimeMillis();
+    System.out.println("Tempo 1 total: "+(t1f-t1i));
+    
+    long t2i = System.currentTimeMillis();
     for (int k = 0; k < edgesToReplace.size(); k++) {
-
       Edge edge = edgesToReplace.get(k);
-      System.out.println("Removeu:" + edge.getId());
+      //System.out.println("Removeu:" + edge.getId());
       model.removeEdge(edge);
     }
+    long t2f = System.currentTimeMillis();
+    System.out.println("Tempo 2 total: "+(t2f-t2i));
+    
+    
+    long t3i = System.currentTimeMillis();
     for (int t = 0; t < verticesToReplace.size(); t++) {
       Vertex v = verticesToReplace.get(t);
-      
-      for (int i = 0; i < faces.size(); i++) {
-        Face face = faces.get(i);
-        for (int h = 0; h < face.getLoopList().get(0).getHalfEdgeList().size(); h++) {
-          Edge edgeAux = face.getLoopList().get(0).getHalfEdgeList().get(h).getEdge();
-          if(!edgeAux.getVStart().equals(v) && !edgeAux.getVEnd().equals(v)){
-            model.removeVertexList(v);
-          }
-        }
-      }
+//      for (int i = 0; i < faces.size(); i++) {
+//        Face face = faces.get(i);
+//          for (int j = 0; j < face.getLoopList().get(0).getHalfEdgeList().size(); j++) {
+//            Edge edgeAux = face.getLoopList().get(0).getHalfEdgeList().get(j).getEdge();
+//            if (!edgeAux.getVStart().equals(v) && !edgeAux.getVEnd().equals(v)) {
+              model.removeVertexList(v);
+//            }
+//          }
+//      }
     }
-
+    long t3f= System.currentTimeMillis();
+    System.out.println("Tempo 3 total: "+(t3f-t3i));
+    
+    
+    
+    long t4i = System.currentTimeMillis();
     for (int i = 0; i < faces.size(); i++) {
       Face face = faces.get(i);
       ArrayList<Face> vizList = face.getFacesVizinhas();
       for (int j = 0; j < vizList.size(); j++) {
         Face viz = vizList.get(j);
-        for (int h = 0; h < face.getLoopList().get(0).getHalfEdgeList().size(); h++) {
-          Edge face1Edge = face.getLoopList().get(0).getHalfEdgeList().get(h).getEdge();
+        for (int k = 0; k < face.getLoopList().get(0).getHalfEdgeList().size(); k++) {
+          Edge face1Edge = face.getLoopList().get(0).getHalfEdgeList().get(k).getEdge();
 
           for (int l = 0; l < viz.getLoopList().get(0).getHalfEdgeList().size(); l++) {
             Edge face2Edge = viz.getLoopList().get(0).getHalfEdgeList().get(l).getEdge();
@@ -264,15 +289,15 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
             double coordXs2 = face2Edge.getVStart().getCoords().getX();
             double coordXe1 = face1Edge.getVEnd().getCoords().getX();
             double coordXe2 = face2Edge.getVEnd().getCoords().getX();
-            double a = coordXs1 + 0.1;
-            double b = coordXe1 + 0.1;
+            double a = coordXs1 + h;
+            double b = coordXe1 + h;
 
             double coordYs1 = face1Edge.getVStart().getCoords().getY();
             double coordYs2 = face2Edge.getVStart().getCoords().getY();
             double coordYe1 = face1Edge.getVEnd().getCoords().getY();
             double coordYe2 = face2Edge.getVEnd().getCoords().getY();
-            double c = coordYs1 + 0.1;
-            double d = coordYe1 + 0.1;
+            double c = coordYs1 + h;
+            double d = coordYe1 + h;
 
             double tol = 0.0000000001;
             if (Math.abs(a - coordXs2) <= tol && Math.abs(b - coordXe2) <= tol && !face.getValues().containsKey("OK")) {
@@ -317,7 +342,18 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
       face.getValues().put("OK", true);
 
     }
-
+    long t4f= System.currentTimeMillis();
+    System.out.println("Tempo 4 total: "+(t4f-t4i));
+    
+    
+    
+    
+    
+    long tempoF = System.currentTimeMillis();
+    
+    System.out.println("Tempo total: "+(tempoF-tempoI));
+    
+    
     this.intFrame.getView().getController().setModel(model);
     this.intFrame.getView().getDrawingArea().recompose();
     this.intFrame.getView().getDrawingArea().display();
@@ -604,8 +640,8 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     coordLocaltoAdd.setElement(5, coordLocal.getElement(5));
 
     IVector somaH = new IVector(6);
-    somaH.setElement(1, (0.1) / 2.0);
-    somaH.setElement(4, (0.1) / 2.0);
+    somaH.setElement(1, (h) / 2.0);
+    somaH.setElement(4, (h) / 2.0);
 
     IVector coordLocalAdicionado = coordLocaltoAdd.add2(somaH);
 
@@ -625,8 +661,8 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     coordLocaltoSub.setElement(5, coordLocal.getElement(5));
 
     IVector subtraiH = new IVector(6);
-    subtraiH.setElement(1, (-0.1) / 2.0);
-    subtraiH.setElement(4, (-0.1) / 2.0);
+    subtraiH.setElement(1, (-h) / 2.0);
+    subtraiH.setElement(4, (-h) / 2.0);
 
     IVector coordLocalSubtraido = coordLocaltoSub.add2(subtraiH);
 
