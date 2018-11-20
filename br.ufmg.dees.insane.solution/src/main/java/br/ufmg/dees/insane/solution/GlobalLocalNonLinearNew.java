@@ -1010,7 +1010,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 			System.out.println("\n----------------------------------------------------------------------------");
 
-			System.out.println("     FIM DO BLOCO DE AN�LISE GLOBAL-LOCAL " + String.format("%02d", (int) this.stepNumber) );
+			System.out.println("     FIM DO BLOCO DE ANÁLISE GLOBAL-LOCAL " + String.format("%02d", (int) this.stepNumber) );
 
 			System.out.println("----------------------------------------------------------------------------");
 
@@ -3505,13 +3505,23 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	        IPoint3d nodeCoords = localIncidence.get(i).getPoint();
 	      
 	        System.out.println("nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
+	    
+	        //Débora - 20-11-2018 - To void NaN
+	         if (b[0]==0.0){
+	            b[0]=0.000000001;
+	          }
+	        
+	        if (b[1]==0.0){
+	          b[1]=0.000000001;
+	        }
+	        
 	        
 	        if (Math.abs(nodeCoords.getX() - b[0]) < tol &&
 	            (nodeCoords.getX()/b[0]) >= 0.0 && 
 	           (Math.abs(nodeCoords.getY() - b[1]) < tol &&
 	            (nodeCoords.getY()/b[1]) >= 0.0)) {
 
-	         //   System.out.println("In " + naturalCoordsInGlobalCoords.toString()); 
+	            System.out.println("In "); 
 	          
 	            MfreeNode n = (MfreeNode) localIncidence.get(i).getNode();
 	            

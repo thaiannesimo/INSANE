@@ -2119,6 +2119,16 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       
         System.out.println("nodeCoords: " + nodeCoords.getX() + " " + nodeCoords.getY()); 
         
+        
+        //Débora - 20-11-2018 - To void NaN
+        if (b[0]==0.0){
+           b[0]=0.000000001;
+         }
+       
+       if (b[1]==0.0){
+         b[1]=0.000000001;
+       }
+       
         if (Math.abs(nodeCoords.getX() - b[0]) < tol &&
             (nodeCoords.getX()/b[0]) >= 0.0 && 
            (Math.abs(nodeCoords.getY() - b[1]) < tol &&

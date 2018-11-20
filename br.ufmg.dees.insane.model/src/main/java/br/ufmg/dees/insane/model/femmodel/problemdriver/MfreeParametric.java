@@ -1721,8 +1721,7 @@ public class MfreeParametric extends SolidMech {
       IVector prescribedForces = new IVector(boundaryElementAnalysisModel.getDominion());
       prescribedForces.mult(shapeFunction, prescribedT);
       IMatrix derivedShapeFunction = shapeFEM.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues()
-          .get(Degeneration.SUPPORT_DOMAIN);
+      ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       IVector phi = new IVector(aux.getNumCol());
       IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
