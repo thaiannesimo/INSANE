@@ -5,7 +5,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.Random;
 
-public class NonLinearNewtonSolverMicroPolar {
+public class NonLinearNewtonSolverMicroPolarSphericalPar {
   
   private int n_iterations = 500;
   private double a;
@@ -16,7 +16,7 @@ public class NonLinearNewtonSolverMicroPolar {
   private double f;
   private double g;
   
-  public NonLinearNewtonSolverMicroPolar(double[]array) {
+  public NonLinearNewtonSolverMicroPolarSphericalPar(double[]array) {
     this.a = array[0];
     this.b = array[1];
     this.c = array[2];
