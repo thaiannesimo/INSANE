@@ -64,6 +64,7 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.model.femmodel.element.BarCell;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -98,13 +99,9 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 /**
 
  * A class representing a Non-Linear Solver using a Global-Local strategy.
-
  *
-
  * @author Anelize Monteiro, Mohammad Malekan, Felicio Bruzzi, Debora Cordeiro
-
  * @since September 2018, last modified November 2018, 16
-
  */
 
 public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Observer, Serializable {
@@ -540,7 +537,14 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					this.localStepCounter++;
 					
 					Assembler localAssembler = localAssemblerList.get(j);
-								
+					
+					//Teste Débora 21/11-2018
+//					 ListIterator<Element> jmr = ((MfreeModel) localAssembler.getModel()).getMfreeBoundaryElementsList("NATURAL_BOUNDARIES").listIterator();
+//				    while (jmr.hasNext()) {
+//				      Element boundaryCell = jmr.next();
+//				      ((BarCell) boundaryCell).getDegenerations().clear();
+//				     }
+				    
 					this.stepLocal.setLocalAssembler(localAssembler, this.localStepCounter);
 			//	  IVector p = ((StandardNewtonRaphson) this.stepLocal).getP();
 				 

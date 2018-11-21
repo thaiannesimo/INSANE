@@ -1677,6 +1677,10 @@ public class MfreeParametric extends SolidMech {
    */
   @SuppressWarnings("unchecked")
   protected IVector getN(Element e) {
+  
+    System.out.println("MfreeParametric  getN()" + e.getLabel());
+
+  
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
     AnalysisModel globalAnalysisModel = e.getGlobalAnalysisModel();
     AnalysisModel boundaryElementAnalysisModel = e.getAnalysisModel();
@@ -1694,6 +1698,7 @@ public class MfreeParametric extends SolidMech {
       }
     }
 
+    System.out.println("MfreeParametric  getN() e.getDeg()" + e.getDegenerations().size());
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     Iterator<MfreeNode> sdNodes = sd.iterator();
     IVector cellN = new IVector(numberOfDegreesOfFreedom);
@@ -1717,6 +1722,9 @@ public class MfreeParametric extends SolidMech {
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      
+      System.out.println("MfreeParametric  getN()" + naturalCoords[0] + " " + naturalCoords[1]);
+      
       IVector shapeFunction = shapeFEM.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector prescribedForces = new IVector(boundaryElementAnalysisModel.getDominion());
       prescribedForces.mult(shapeFunction, prescribedT);

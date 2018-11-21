@@ -505,9 +505,13 @@ public class BarCell extends Bar {
    */
   public void preInitDegenerations() {
     int dgNumber = this.getIntegrationOrder()[0];
-    for (int i = 1; i < dgNumber; i++) {
-      this.addDegeneration(this.getDegenerations().get(0));
+   
+    if(this.getDegenerations().size()<dgNumber) {
+      for (int i = 1; i < dgNumber; i++) {
+        this.addDegeneration(this.getDegenerations().get(0));
+      }
     }
+   
     int k = 1;
     IntegrationPoint ip = new GaussPoint();
     for (int i = 0; i < (this.getIntegrationOrder()[0]); i++) {
