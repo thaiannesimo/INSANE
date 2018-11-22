@@ -252,8 +252,11 @@ public abstract class ParametricElement extends Element {
     if (this.integrationOrder[2] != 0) {
       dgNumber = dgNumber * this.integrationOrder[2];
     }
+    
+    if(this.getDegenerations().size()<dgNumber) {
     for (int i = 1; i < dgNumber; i++) {
       this.addDegeneration(this.getDegenerations().get(0));
+    }
     }
     super.init();
   }
