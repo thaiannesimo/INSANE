@@ -744,6 +744,7 @@ public final class ComputationalGeometry {
 
       double tolerance = 1.0e-6;
 
+      
       // Checks whether the straight line formed by "pInitial" and "pFinal"
       // belongs to one of the planes formed by basis vectors and, if so,
       // whether the "point" is outside of this plane.

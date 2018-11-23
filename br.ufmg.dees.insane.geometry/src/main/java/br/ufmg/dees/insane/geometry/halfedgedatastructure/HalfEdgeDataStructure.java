@@ -174,6 +174,7 @@ public class HalfEdgeDataStructure implements Serializable {
       } else {
         this.getVerticesList().add(vertices.get(i));
       }
+      
       // Starts creeating the data structure
       if ((i + 1) == vertices.size()) {
         // A edge is create.

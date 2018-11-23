@@ -299,7 +299,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
               verticesAux.add(face1Edge.getVEnd());
               model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
               model.getFacesList().getLast().getValues().put("Interface", true);
-
+            
               verticesAux = new LinkedList<Vertex>();
               verticesAux.add(face2Edge.getVStart());
               verticesAux.add(face2Edge.getVEnd());

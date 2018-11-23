@@ -39,6 +39,7 @@ import java.util.LinkedList;
  */
 public class Face implements Serializable {
 
+  
   private static final long serialVersionUID = 1L;
 
   private LinkedList<Loop> loopList = new LinkedList<Loop>();
