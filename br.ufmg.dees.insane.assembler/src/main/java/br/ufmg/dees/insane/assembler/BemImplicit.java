@@ -814,8 +814,10 @@ public class BemImplicit extends BemAssembler {
           if(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getDiscontActiveStatus()){
             
             ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).updateBandwidthFromInelasticLaw(bn);
-            ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).updateDisplacementJump();
-            
+            //((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).updateDisplacementJump();
+            //-------------------------------------------------------------------------------------------------------------------------
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).updateDisplacementJumpNew();
+            //-------------------------------------------------------------------------------------------------------------------------
             IVector ujump = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getDisplacementJumpVector();
             double discontBandwidth = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getDiscontinuityBandwidth();
             
