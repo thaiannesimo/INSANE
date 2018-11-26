@@ -122,13 +122,12 @@ public class HalfEdgeDataStructure implements Serializable {
       if ((i + 1) == vertices.size()) {
         // A edge is create.
         edge = new Edge(vertices.get(i), vertices.getFirst());
-        edge.getLeftHalfEdge().setLoop(loop);
         // Check if the edge exist. If it does, search the respective edge and
         // put it on the list.
         // If it doesn't create the edge and put it on the list.
         if (this.checkEdge(edge, this.getEdgesList())) {
           edge = this.searchEdge(edge, this.getEdgesList());
-          he = edge.getRightHalfEdge();
+          he = new HalfEdge(vertices.get(i), loop, edge);
           // The halfEdegs are created and add in the loop list of this face.
           loop.getHalfEdgeList().add(he);
         } else {
@@ -139,10 +138,9 @@ public class HalfEdgeDataStructure implements Serializable {
         }
       } else {
         edge = new Edge(vertices.get(i), vertices.get(i + 1));
-        edge.getLeftHalfEdge().setLoop(loop);
         if (this.checkEdge(edge, this.getEdgesList())) {
           edge = this.searchEdge(edge, this.getEdgesList());
-          he = edge.getRightHalfEdge();
+          he = new HalfEdge(vertices.get(i), loop, edge);
           loop.getHalfEdgeList().add(he);
         } else {
           he = new HalfEdge(vertices.get(i), loop, edge);
