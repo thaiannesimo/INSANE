@@ -511,7 +511,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
             if (face1Edge.equals(face2Edge) && !face.getValues().containsKey("OK") && !face1Edge.getValues().containsKey("OK") && !face2Edge.getValues().containsKey("OK")) {
 
-             if(face.getNewEdgesVizinhas().get(k).getRightHalfEdge().getVertex().equals(v1Start) ) {
+             if(face.getLoopList().get(0).getHalfEdgeList().size()==4) {
                
                LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
 
