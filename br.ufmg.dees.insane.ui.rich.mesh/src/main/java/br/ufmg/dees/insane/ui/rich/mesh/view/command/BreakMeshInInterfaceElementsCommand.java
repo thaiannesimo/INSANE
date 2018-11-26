@@ -26,23 +26,11 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
 import java.util.LinkedList;
-import java.util.ListIterator;
-import java.util.Vector;
-
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.controller.Controller;
-import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
@@ -50,7 +38,6 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -168,7 +155,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
               IVector coordLocal = this.transformaCoordGlobalLocal(edge);
 
-              HalfEdge hEAux = edge.getRightHalfEdge();
+              HalfEdge hEAux = edge.getLeftHalfEdge();
               if (face.getLoopList().get(0).getHalfEdgeList().contains(hEAux)) {
 
                 IVector coordLocalAdicionado = this.addH(coordLocal);
@@ -465,7 +452,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
       Face face = faces.get(i);
       for (int j = 0; j < face.getNewEdgesVizinhas().size(); j++) {
         Edge face1Edge = face.getNewEdgesVizinhas().get(j);
-        HalfEdge hEAux = face1Edge.getRightHalfEdge();
+        HalfEdge hEAux = face1Edge.getLeftHalfEdge();
         IVector coordLocal = this.transformaCoordGlobalLocal(face1Edge);
         if (face.getLoopList().get(0).getHalfEdgeList().contains(hEAux)) {
 

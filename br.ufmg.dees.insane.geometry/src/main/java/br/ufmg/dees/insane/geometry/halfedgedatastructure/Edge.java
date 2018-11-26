@@ -55,83 +55,42 @@ public class Edge implements Serializable, Comparable<Edge> {
   private boolean isOuterEdge = false;
 
   /**
-   * Returns the isOuterEdge.
-   * 
-   * @return the isOuterEdge
-   */
-  public boolean isOuterEdge() {
-    return isOuterEdge;
-  }
-
-  /**
-   * Sets the isOuterEdge.
-   * 
-   * @param isOuterEdge
-   *          the isOuterEdge to set
-   */
-  public void setOuterEdge(boolean isOuterEdge) {
-    this.isOuterEdge = isOuterEdge;
-  }
-
-  /**
    * The constructor default.
    */
   public Edge() {
     this.values = new HashMap<String, Object>();
   }
 
-  /**
-   * The constructor of this class.
-   * 
-   * @param heR
-   *          The right halfedge.
-   * @param heL
-   *          The left halfedge.
-   */
-  public Edge(HalfEdge heR, HalfEdge heL) {
-    this.values = new HashMap<String, Object>();
-    this.rightHalfEdge = heR;
-    this.leftHalfEdge = heL;
-    this.vStart = rightHalfEdge.getVertex();
-    this.vEnd = leftHalfEdge.getVertex();
-    this.id = vStart.getId() + "-" + vEnd.getId();
-  }
-
-  /**
-   * The constructor of this class.
-   * 
-   * @param v1
-   *          The first vertex.
-   * @param v2
-   *          The second vertex.
-   */
+	/**
+	 * The constructor of this class.
+	 * 
+	 * @param v1 The first vertex.
+	 * @param v2 The second vertex.
+	 */
   public Edge(Vertex v1, Vertex v2) {
     this.values = new HashMap<String, Object>();
     this.vStart = v1;
     this.vEnd = v2;
-    this.rightHalfEdge = new HalfEdge(v1, this);
-    this.leftHalfEdge = new HalfEdge(v2, this);
+    this.leftHalfEdge = new HalfEdge(v1, this);
+    this.rightHalfEdge = new HalfEdge(v2, this);
     this.id = vStart.getId() + "-" + vEnd.getId();
   }
 
-  /**
-   * The constructor of this class.
-   * 
-   * @param v1
-   *          The first vertex.
-   * @param v2
-   *          The second vertex.
-   * @param iD
-   *          The vertex id.
-   */
-  public Edge(String iD, Vertex v1, Vertex v2) {
-    this.vStart = v1;
-    this.vEnd = v2;
-    this.rightHalfEdge = new HalfEdge(v1, this);
-    this.leftHalfEdge = new HalfEdge(v2, this);
-    this.id = iD;
-    this.values = new HashMap<String, Object>();
-  }
+	/**
+	 * The constructor of this class.
+	 * 
+	 * @param v1 The first vertex.
+	 * @param v2 The second vertex.
+	 * @param iD The vertex id.
+	 */
+	public Edge(String iD, Vertex v1, Vertex v2) {
+		this.values = new HashMap<String, Object>();
+		this.vStart = v1;
+		this.vEnd = v2;
+		this.leftHalfEdge = new HalfEdge(v1, this);
+		this.rightHalfEdge = new HalfEdge(v2, this);
+		this.id = iD;
+	}
 
   /**
    * getLeftHalfEdge.
@@ -345,6 +304,26 @@ public class Edge implements Serializable, Comparable<Edge> {
   public void setValue(String key, Object value) {
     this.values.put(key, value);
   }
+  
+  /**
+   * Returns the isOuterEdge.
+   * 
+   * @return the isOuterEdge
+   */
+  public boolean isOuterEdge() {
+    return isOuterEdge;
+  }
+
+  /**
+   * Sets the isOuterEdge.
+   * 
+   * @param isOuterEdge
+   *          the isOuterEdge to set
+   */
+  public void setOuterEdge(boolean isOuterEdge) {
+    this.isOuterEdge = isOuterEdge;
+  }
+
 
   /**
    * The method to get the edge length.

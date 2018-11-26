@@ -1763,8 +1763,8 @@ public class FillHedsFromElementsData {
       // vertex and put it
       // on the list.
       // If it doesn't just put it on the list.
-      if (checkVertex(vertices.get(i), solid.getVerticesList())) {
-        Vertex v = (searchVertex(vertices.get(i), solid.getVerticesList()));
+      if (checkVertex(vertices.get(i), heModel.getVerticesList())) {
+        Vertex v = (searchVertex(vertices.get(i), heModel.getVerticesList()));
         // this.addVertex(v);
         // Vertex v = this.verticesMap.get(vertices.get(i).getId());
         int cont = vertices.indexOf(vertices.get(i));
@@ -1772,20 +1772,20 @@ public class FillHedsFromElementsData {
         vertices.add(cont, v);
       } else {
         solid.getVerticesList().add(vertices.get(i));
+        heModel.getVerticesList().add(vertices.get(i));
       }
       // Starts creating the data structure
       if ((i + 1) == vertices.size()) {
         // A edge is create.
         edge = new Edge(vertices.get(i), vertices.getFirst());
-        edge.getRightHalfEdge().setLoop(loop);
         edge.getLeftHalfEdge().setLoop(loop);
         // Check if the edge exist. If it does, search the respective
         // edge and put it on the
         // list.
         // If it doesn't create the edge and put it on the list.
-        if (checkEdge(edge, solid.getEdgesList())) {
-          edge = searchEdge(edge, solid.getEdgesList());
-          he = new HalfEdge(vertices.get(i), loop, edge);
+        if (checkEdge(edge, heModel.getEdgesList())) {
+          edge = searchEdge(edge, heModel.getEdgesList());
+          he = edge.getRightHalfEdge();
           // The halfEdegs are created and add in the loop list of
           // this face.
           loop.getHalfEdgeList().add(he);
@@ -1797,11 +1797,10 @@ public class FillHedsFromElementsData {
         }
       } else {
         edge = new Edge(vertices.get(i), vertices.get(i + 1));
-        edge.getRightHalfEdge().setLoop(loop);
         edge.getLeftHalfEdge().setLoop(loop);
-        if (checkEdge(edge, solid.getEdgesList())) {
-          edge = searchEdge(edge, solid.getEdgesList());
-          he = new HalfEdge(vertices.get(i), loop, edge);
+        if (checkEdge(edge, heModel.getEdgesList())) {
+          edge = searchEdge(edge, heModel.getEdgesList());
+          he = edge.getRightHalfEdge();
           loop.getHalfEdgeList().add(he);
         } else {
           he = new HalfEdge(vertices.get(i), loop, edge);
