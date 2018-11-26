@@ -55,7 +55,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
   private InternalInterfacePlaneMesh intFrame;
   private Controller controller;
   private DrawingArea da;
-  private double h = 0.001;
+  private double h = 0.01;
 
   /**
    * Constructor.
