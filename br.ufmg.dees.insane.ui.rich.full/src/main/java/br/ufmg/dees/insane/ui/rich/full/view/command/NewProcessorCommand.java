@@ -24,7 +24,13 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.full;
+package br.ufmg.dees.insane.ui.rich.full.view.command;
+
+import java.io.File;
+import java.text.DecimalFormat;
+import java.util.ResourceBundle;
+
+import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.InsaneConstants;
@@ -37,13 +43,9 @@ import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.BuildFemModelCommand;
+import br.ufmg.dees.insane.ui.rich.full.InnerSolver;
+import br.ufmg.dees.insane.ui.rich.full.view.dialog.NewProcessorDialog;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
-
-import java.io.File;
-import java.text.DecimalFormat;
-import java.util.ResourceBundle;
-
-import javax.swing.JOptionPane;
 
 /**
  * This command calls a dialog to set processor parameters.
