@@ -61,7 +61,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
-    System.out.println("MfreePhyssicallyNL  getIncrementalC() " + e.getLabel());
+  //  System.out.println("MfreePhyssicallyNL  getIncrementalC() " + e.getLabel());
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     IMatrix cellStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
@@ -109,7 +109,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
       // IPoint3d(e.getCartesianPointCoords(naturalCoords).toDoubleArray());
       // Find degeneration's support domain
       // ArrayList<MfreeNode> degsd = e.findPointSupportDomain(xq, sd);
-      System.out.println("MfreePhyssicallyNL  getIncrementalC() " + naturalCoords[0] + " " + naturalCoords[1]);
+  //    System.out.println("MfreePhyssicallyNL  getIncrementalC() " + naturalCoords[0] + " " + naturalCoords[1]);
       ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
       
       
