@@ -50,6 +50,7 @@ public class Face implements Serializable {
   private ArrayList<Face> facesVizinhas = new ArrayList<Face>(); 
   private ArrayList<Edge> oldEdgesVizinhas = new ArrayList<Edge>();
   private ArrayList<Edge> newEdgesVizinhas = new ArrayList<Edge>();
+  private ArrayList<Edge> oldOldEdgesVizinhas = new ArrayList<Edge>();
 
   /**
    * The constructor of this class.
@@ -238,4 +239,13 @@ public class Face implements Serializable {
   public void setNewEdgesVizinhas(ArrayList<Edge> newEdgesVizinhas) {
     this.newEdgesVizinhas = newEdgesVizinhas;
   }
+
+  public ArrayList<Edge> getOldOldEdgesVizinhas() {
+    return oldOldEdgesVizinhas;
+  }
+
+  public void setOldOldEdgesVizinhas(ArrayList<Edge> oldOldEdgesVizinhas) {
+    this.oldOldEdgesVizinhas = oldOldEdgesVizinhas;
+  }
+  
 }
