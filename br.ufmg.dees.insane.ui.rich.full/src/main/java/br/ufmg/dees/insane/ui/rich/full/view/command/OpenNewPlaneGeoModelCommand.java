@@ -24,18 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.full;
-
-import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJogl;
-import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
-import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglViewState;
+package br.ufmg.dees.insane.ui.rich.full.view.command;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -48,6 +37,18 @@ import java.util.ResourceBundle;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
+
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.ModelList;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.full.view.dialog.NewStartMenuDialog;
+import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJogl;
+import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
+import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglViewState;
 
 /**
  * OpenNewPlaneGeoModelCommand class.

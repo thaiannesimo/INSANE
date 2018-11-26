@@ -24,7 +24,17 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.full;
+package br.ufmg.dees.insane.ui.rich.full.view.command;
+
+import java.awt.Toolkit;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
+import java.util.ResourceBundle;
+
+import javax.swing.JFileChooser;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.InsaneProperties;
@@ -37,16 +47,6 @@ import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJog
 import br.ufmg.dees.insane.ui.rich.geo.InternalInterfaceGeoJogl;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglViewState;
-
-import java.awt.Toolkit;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.ObjectOutputStream;
-import java.util.ResourceBundle;
-
-import javax.swing.JFileChooser;
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
 
 /**
  * NewJoglFrameModelCommand class.
