@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.util.linearalgebra;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.util.eigenvaluesolver.JacobiMethod;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 
 /**
  * A class representing a linear equation system.
@@ -590,7 +590,48 @@ public class LinearEquationSystems implements Serializable {
 
     ke.normPrincDiag(tij, k); 
     kn.set(ke);
-    System.out.println("Condition number is: " + kn.cond2norm());
+    
+    //Trying to get Condition Number by eigenvalues of a Matrix
+   
+    IEigenvalueDecomposition iEigen = new IEigenvalueDecomposition(kn);
+    IMatrix eigenvaluesMatrix = iEigen.getD();
+    IVector eigenvalues = new IVector(eigenvaluesMatrix.getNumRow());
+    for (int i = 0; i < eigenvaluesMatrix.getNumRow(); i++){
+      for (int j = 0; j < eigenvaluesMatrix.getNumCol(); j++){
+        if (i == j){
+          eigenvalues.addElement(i, eigenvaluesMatrix.getElement(i, j));
+        }
+      }
+    }
+    double minorLambda =  0.0;
+    
+    // Finding the first non-zero eigenvalue
+    
+    double tolerance = 1.0e-100;
+    
+    for (int i = 0; i < eigenvalues.getSize(); i++){
+       if (Math.abs(eigenvalues.getElement(i)) > tolerance){
+        minorLambda = eigenvalues.getElement(i);
+        break;
+      }
+    }
+    
+    double majorLambda = eigenvalues.getElement(0);
+    
+    // Searching for the smallest and the biggest eingenvalue
+    
+    for (int i = 0; i < eigenvalues.getSize(); i++){
+      if (Math.abs(minorLambda) > Math.abs(eigenvalues.getElement(i))){
+        minorLambda = Math.abs(eigenvalues.getElement(i));
+      }
+      if (Math.abs(majorLambda) < Math.abs(eigenvalues.getElement(i))){
+        majorLambda = Math.abs(eigenvalues.getElement(i));
+      }
+    }
+    
+    System.out.println("Condition number by eigenvalues is: " + majorLambda/minorLambda);
+    
+//    System.out.println("Condition number is: " + kn.cond2norm());
     
     babuskaPerturb = 1e-10;
     ke.addPerturbDiag(babuskaPerturb);
