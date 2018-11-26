@@ -72,6 +72,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
+import br.ufmg.dees.insane.model.femmodel.element.TriangularInterfaceElement;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
@@ -653,7 +654,11 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         ParametricElement element = null;
 
         if (face.getLoopList().get(0).getHalfEdgeList().size() == 3) {
-          element = new Triangular();
+        	if(face.getValues().containsKey("Interface")) {
+        		 element = new TriangularInterfaceElement();
+        	} else {
+        		 element = new Triangular();
+        	}
         } else {
           element = new Quadrilateral();
         }
@@ -866,7 +871,11 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         ParametricElement element = null;
 
         if (face.getLoopList().get(0).getHalfEdgeList().size() == 3) {
-          element = new Triangular();
+        	if(face.getValues().containsKey("Interface")) {
+       		 element = new TriangularInterfaceElement();
+       	} else {
+       		 element = new Triangular();
+       	}
         } else {
           element = new Quadrilateral();
         }
