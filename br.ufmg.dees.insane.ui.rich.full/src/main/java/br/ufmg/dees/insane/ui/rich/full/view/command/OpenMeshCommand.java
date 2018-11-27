@@ -80,50 +80,6 @@ public class OpenMeshCommand implements Command {
     fileChooser.setFileFilter(filter);
   }
 
-//  /**
-//   * Calls the file chooser and opens a stored model.
-//   * 
-//   * @see gui.command.Command#execute()
-//   */
-//  public void execute2() {
-//    fileChooser.setFileFilter(filter);
-//    if (parent != null && parent.isVisible()) {
-//      int returnVal = fileChooser.showOpenDialog(parent);
-//      if (returnVal == JFileChooser.APPROVE_OPTION) {
-//        File newdirPath = fileChooser.getSelectedFile();
-//
-//        HedsPersistence hedsP = new HedsPersistence();
-//        heds = hedsP.fillInsaneFromFile(newdirPath);
-//
-//        (((IView) parent.getView()).getController()).setModel(heds);
-//        (((IView) parent.getView()).getController()).fit();
-//        ((IView) parent.getView()).getDrawingArea().recompose();
-//        ((IView) parent.getView()).getDrawingArea().display();
-//
-//      }
-//    } else {
-//      int returnVal = fileChooser.showOpenDialog(owner);
-//      if (returnVal == JFileChooser.APPROVE_OPTION) {
-//        File newdirPath = fileChooser.getSelectedFile();
-//
-//        HedsPersistence hedsP = new HedsPersistence();
-//        heds = hedsP.fillInsaneFromFile(newdirPath);
-//
-//        this.parent = new InternalInterfacePlaneMesh();
-//        this.owner.addInternalFrame(parent);
-//        this.parent.setPath(newdirPath.getParent());
-//        this.parent.setModelName(newdirPath.getName().replaceFirst(".xml", ""));
-//        (((IView) parent.getView()).getController()).setModel(heds);
-//        (((IView) parent.getView()).getController()).fit();
-//        ((IView) parent.getView()).getDrawingArea().recompose();
-//        ((IView) parent.getView()).getDrawingArea().display();
-//      }
-//    }
-//  }
-
-  
-  
-  
   /**
    * Calls the file chooser an encode the fem model as a XML file.
    * 
@@ -153,8 +109,12 @@ public class OpenMeshCommand implements Command {
     PersistenceHalfEdgeAsXml p = new PersistenceHalfEdgeAsXml();
     HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
     String pathFile = "";
+    String path = "";
+    String modelName = "";
     try {
       pathFile = fileChooser.getSelectedFile().getAbsolutePath();
+      path = fileChooser.getSelectedFile().getParent();
+      modelName = fileChooser.getSelectedFile().getName();
       p.fillInsaneFromFile(pathFile);
       hemodel = p.getHeModel();
     } catch (Exception e) {
@@ -164,8 +124,8 @@ public class OpenMeshCommand implements Command {
 
     this.parent = new InternalInterfacePlaneMesh();
     this.owner.addInternalFrame(parent);
-    this.parent.setPath(pathFile);
-    this.parent.setModelName(pathFile.replaceFirst(".xml", ""));
+    this.parent.setPath(path);
+    this.parent.setModelName(modelName.replaceFirst(".xml", ""));
     (((IView) parent.getView()).getController()).setModel(hemodel);
     (((IView) parent.getView()).getController()).fit();
     ((IView) parent.getView()).getDrawingArea().recompose();

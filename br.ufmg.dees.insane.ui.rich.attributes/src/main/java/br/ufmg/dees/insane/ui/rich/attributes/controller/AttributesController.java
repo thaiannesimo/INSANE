@@ -337,4 +337,12 @@ public class AttributesController extends Controller {
     composer.selectAll();
   }
 
+public FacesComposer getFacesComposer() {
+	return facesComposer;
+}
+
+public void setFacesComposer(FacesComposer facesComposer) {
+	this.facesComposer = facesComposer;
+}
+
 }

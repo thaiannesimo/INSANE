@@ -55,7 +55,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
   private InternalInterfacePlaneMesh intFrame;
   private Controller controller;
   private DrawingArea da;
-  private double h = 0.01;
+  private double h = 0.001;
 
   /**
    * Constructor.
@@ -498,7 +498,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
             if (face1Edge.equals(face2Edge) && !face.getValues().containsKey("OK") && !face1Edge.getValues().containsKey("OK") && !face2Edge.getValues().containsKey("OK")) {
 
-             if(face.getLoopList().get(0).getHalfEdgeList().size()==4) {
+//             if(face.getLoopList().get(0).getHalfEdgeList().size()==4) {
                
                LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
 
@@ -518,27 +518,27 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
                model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
                model.getFacesList().getLast().getValues().put("Interface", true);
                
-             }else {
-               
-               LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
-
-               verticesAux.add(v1End);
-               verticesAux.add(v2Start);
-               verticesAux.add(v1Start);
-               
-               model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
-               model.getFacesList().getLast().getValues().put("Interface", true);
-
-               verticesAux = new LinkedList<Vertex>();
-
-               verticesAux.add(v1End);
-               verticesAux.add(v2End);
-               verticesAux.add(v2Start);
-
-               model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
-               model.getFacesList().getLast().getValues().put("Interface", true);
-                             
-             }
+//             }else {
+//               
+//               LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
+//
+//               verticesAux.add(v1End);
+//               verticesAux.add(v2Start);
+//               verticesAux.add(v1Start);
+//               
+//               model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
+//               model.getFacesList().getLast().getValues().put("Interface", true);
+//
+//               verticesAux = new LinkedList<Vertex>();
+//
+//               verticesAux.add(v1End);
+//               verticesAux.add(v2End);
+//               verticesAux.add(v2Start);
+//
+//               model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
+//               model.getFacesList().getLast().getValues().put("Interface", true);
+//                             
+//             }
               
              face1Edge.getValues().put("OK", true);
              face2Edge.getValues().put("OK", true);
