@@ -226,6 +226,7 @@
     <xs:complexType>
       <xs:all>
         <xs:element minOccurs="0" ref="NonLocalParameters" />
+		<xs:element minOccurs="0" ref="LocalizationAnalysis" />
         <xs:element ref="ProblemDriver" />
         <xs:element ref="GlobalAnalysisModel" />
         <xs:element ref="MaterialList" />
@@ -316,6 +317,11 @@
   <xs:element name="DimL" type="xs:double" />
   <xs:element name="Constant" type="xs:double" />
 
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for LOCALIZATION_ANALYSIS -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="LocalizationAnalysis" type="xs:string" />
+  
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for PROBLEM_DRIVER -->
   <!-- ************************************************************************************************************************** -->
