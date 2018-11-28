@@ -64,7 +64,7 @@ public class BemCsdaSimpleBendingTest extends BemModelInstance {
   private static double dE = 100.0;
   private static double dNu = 0.0;
 
-  private static double ft = 8.0;
+  private static double ft = 1.0;
   private static double gf = 0.0035;
 
   private static Double a = 5.0;
@@ -81,7 +81,7 @@ public class BemCsdaSimpleBendingTest extends BemModelInstance {
 
   private static double q = 1.0;
 
-  private static Double[] dispCtrlParameters = new Double[] { 7., 2., -0.3 };
+  private static Double[] dispCtrlParameters = new Double[] { 7., 2., -0.03 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------

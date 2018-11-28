@@ -70,6 +70,8 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   
   private IMatrix jMatrix;
   
+  private IMatrix dFdU;
+  
   private double mFunction;
   
   // --------------------------------------------------------------------
@@ -88,6 +90,14 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   
   public IMatrix getMmatrix() {
     return this.mMatrix;
+  }
+  
+  public void setDfDuMatrix(IMatrix dFdU) {
+    this.dFdU = dFdU;
+  }
+  
+  public IMatrix getDfDuMatrix() {
+    return this.dFdU;
   }
   
   public void setMgradMatrix(IMatrix MgradMatrix) {

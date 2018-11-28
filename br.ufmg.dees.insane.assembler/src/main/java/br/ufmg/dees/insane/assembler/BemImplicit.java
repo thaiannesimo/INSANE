@@ -807,43 +807,39 @@ public class BemImplicit extends BemAssembler {
         BemElement be = (BemElement) e;
         
         if(be instanceof BemElementWithEmbeddedDiscontLinearDisplacements){
-          if(((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActiveStatus()){
-          IVector ujump = null;
-          double discontBandwidth = 0.0;
-          int aux = 0;
           
-          for(Node n : be.getIncidence()){
-
-            BemNode bn = (BemNode) n;
+          if(((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActiveStatus()){
             
-            aux += 1;
+            int aux1 = 0;
+            IVector ujump = null;
+            double discontBandwidth = 0.0;
             
-            if(((BemDegenerationForCsda) bn.getDgn()).getDiscontActiveStatus() == false){
-              ((BemDegenerationForCsda) bn.getDgn()).setDiscontActiveStatus(true);
-            }
+            for(ElementNode n : be.getIncidence()){
+              
+              aux1 += 1;
             
-            if(aux == 1){
-              ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateBandwidthFromInelasticLaw(bn);
-              ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateDisplacementJump();
-              ujump = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDisplacementJumpVector();
-              discontBandwidth = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidth();
-            }
+              BemNode bn = (BemNode) n.getNode();
             
-            ((BemDegenerationForCsda) bn.getDgn()).setDisplacementJumpVector(ujump);
-            ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth(discontBandwidth);
+              if(aux1 == 1){
+                ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateBandwidthFromInelasticLaw(bn);
+                ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateDisplacementJump();
+                ujump = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDisplacementJumpVector();
+                discontBandwidth = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidth();
+              }
+              
+              ((BemDegenerationForCsda) bn.getDgn()).setDisplacementJumpVector(ujump);
+              ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth(discontBandwidth);
 
           }
           
          }
         
-        for(Node n : be.getIncidence()){
+        for(int i = 0; i < be.getIncidence().size(); i++){
           
-          BemNode bn = (BemNode) n;
-
-        if (model.nodeActiveInitialField(bn)) {
+          ElementNode n = be.getIncidence().get(i);
           
-          //ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
-
+          BemNode bn = (BemNode) n.getNode();
+          
           IMatrix nodalC = getModel().getGlobalAnalysisModel()
               .getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
           IVector nodalE = new IVector((IVector) bn.getDgn()
@@ -852,50 +848,69 @@ public class BemImplicit extends BemAssembler {
 
           // ------------------
 
-          if ( be instanceof BemElementWithEmbeddedDiscontLinearDisplacements
-              && (!((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActiveStatus())) {
-
-            ((BemElementWithEmbeddedDiscontLinearDisplacements) be).checkAndActivateDiscontinuity(bn);
+          if (!((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActiveStatus()) {
+            
+              ((BemElementWithEmbeddedDiscontLinearDisplacements) be).checkAndActivateDiscontinuity(bn);
 
             if (((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActiveStatus()) {
-              
+
               System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " 
                   + be.getLabel() + " ***");
               
               ((BemElementWithEmbeddedDiscontLinearDisplacements) be)
               .trackDiscontinuity();
-                
-               ((BemDegenerationForCsda) bn.getDgn()).setDiscontActiveStatus(true);
-               
-               ((BemDegenerationForCsda) bn.getDgn()).
-               setDiscontinuityNormalVector(((BemElementWithEmbeddedDiscontLinearDisplacements) be).
-                   getDiscontinuityNormalVector());
-               
-               IPoint3d pCartCoord = bn.getPoint();
-               
-               ((BemElementWithEmbeddedDiscontLinearDisplacements) be).setShape(new BQ4());
-               
-               IPoint3d pNatCoord = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getNaturalCoords(pCartCoord);
-               
-               ((BemElementWithEmbeddedDiscontLinearDisplacements) be).setShape(new BQ1Other());
-               
-               IVector geomGradVector = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getGradPhiVector(pNatCoord);
-               
-               IMatrix mMatrix = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).calcMmatrix(pCartCoord);
-               
-               IMatrix jMatrix = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).calcJmatrix();
-               
-               double mFunction = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).calcMfunction(pNatCoord);
-               
-               ((BemDegenerationForCsda) bn.getDgn()).setGeometricGradientVector(geomGradVector);
-               
-               ((BemDegenerationForCsda) bn.getDgn()).setMmatrix(mMatrix);
-               
-               ((BemDegenerationForCsda) bn.getDgn()).setJmatrix(jMatrix);
-               
-               ((BemDegenerationForCsda) bn.getDgn()).setMfunction(mFunction);
-       
               
+               //------------------------------------------------------------------------------------------------------------------------
+              
+               for(int j = 0; j < be.getIncidence().size(); j++){
+                 
+                 ElementNode nAux = be.getIncidence().get(j);
+                 
+                 BemNode bnAux = (BemNode) nAux.getNode();
+                
+                 ((BemDegenerationForCsda) bnAux.getDgn()).setDiscontActiveStatus(true);
+               
+                 ((BemDegenerationForCsda) bnAux.getDgn()).
+                 setDiscontinuityNormalVector(((BemElementWithEmbeddedDiscontLinearDisplacements) be).
+                     getDiscontinuityNormalVector());
+               
+                 IPoint3d pCartCoord = bnAux.getPoint();
+               
+                 ((BemElementWithEmbeddedDiscontLinearDisplacements) be).setShape(new BQ4());
+               
+                 IPoint3d pNatCoord = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getNaturalCoords(pCartCoord);
+               
+                 ((BemElementWithEmbeddedDiscontLinearDisplacements) be).setShape(new BQ1Other());
+               
+                 IVector geomGradVector = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getGradPhiVector(pNatCoord);
+               
+                 IMatrix mMatrix = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).calcMmatrix(pCartCoord);
+               
+                 IMatrix jMatrix = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).calcJmatrix();
+               
+                 double mFunction = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).calcMfunction(pNatCoord);
+               
+                 ((BemDegenerationForCsda) bnAux.getDgn()).setGeometricGradientVector(geomGradVector);
+               
+                 ((BemDegenerationForCsda) bnAux.getDgn()).setMmatrix(mMatrix);
+               
+                 ((BemDegenerationForCsda) bnAux.getDgn()).setJmatrix(jMatrix);
+               
+                 ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(mFunction);
+                 
+                 if(i == 0 && j == 1){
+                   ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateBandwidthFromInelasticLaw(bn);
+                   ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateDisplacementJump();
+                   IVector ujump = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDisplacementJumpVector();
+                   double discontBandwidth = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidth();
+                   ((BemDegenerationForCsda) bnAux.getDgn()).setDisplacementJumpVector(ujump);
+                   ((BemDegenerationForCsda) bnAux.getDgn()).setDiscontinuityBandwidth(discontBandwidth);
+                 }
+               
+               }
+               
+               //------------------------------------------------------------------------------------------------------------------------
+       
             }
 
           }
@@ -905,9 +920,7 @@ public class BemImplicit extends BemAssembler {
           vSo.add2((nodalC.mul(nodalE)).sub2(nodalS), 
               bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
 
-        }
-
-      }
+       }
         
      }
       
@@ -944,6 +957,8 @@ public class BemImplicit extends BemAssembler {
           if(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getDiscontActiveStatus()){
             double discontBandwidth = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getDiscontinuityBandwidth();
             ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth(discontBandwidth);
+            IMatrix dFdU = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getTangOpForInterfaceEquilibriumEqEvaluation();
+            ((BemDegenerationForCsda) bn.getDgn()).setDfDuMatrix(dFdU);
           }
           
           IMatrix nodaldSde = bn.getDgn().mountCt();
