@@ -945,7 +945,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					System.out.println("\nDeslocamento global, Etapa Global Enriquecida = " + desl + "\n");
 
 					IVector forcint = globalAssembler.getE();
-
+					forcint.add(globalAssembler.getN());                                    
 					double strainEnergy = (desl.dot(forcint)) / 2;
 
 					System.out.println("\nEnergia de Deformação, Etapa Global Enriquecida = " + strainEnergy + "\n");
