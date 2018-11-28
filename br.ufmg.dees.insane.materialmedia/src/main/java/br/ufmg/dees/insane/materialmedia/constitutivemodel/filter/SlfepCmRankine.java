@@ -285,9 +285,9 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
     h.setElement(0, 0, 3.0 * hsModulus);
 
     h.add(dH);
-    if (hsModulus < 0.0) {
+    /*if (hsModulus < 0.0) {
       h.scale(-1.0);
-    }
+    }*/
 
     if (h.getElement(0, 0) != 0) {
       h.setElement(0, 0, 1.0 / h.getElement(0, 0));

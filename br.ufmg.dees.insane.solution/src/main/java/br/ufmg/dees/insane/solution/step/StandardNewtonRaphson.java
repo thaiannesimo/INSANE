@@ -271,13 +271,12 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
             
             CartesianParametrization cp = new CartesianParametrization();
                         
-            boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator);
-            
+            boolean incipientWeakDiscontinuity = cp.checkStrainLocalization2(tangentOperator);
             //boolean incipientWeakDiscontinuity = cp.checkPlaneElementOrtiz1987(tangentOperator);
-            
             //boolean incipientWeakDiscontinuity = cp.checkPlaneElement(tangentOperator);
             //boolean incipientWeakDiscontinuity2 = cp.checkPlaneElementAdapted(tangentOperator);
             
+            //degen.setDiscontinuitySurface("DISCONTINUITY_SURFACE", new IVector(3));
             if(incipientWeakDiscontinuity) {
               System.out.println("Localização detectada!!");
               System.out.println("Passo: "+stepCount);
@@ -294,51 +293,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
               System.out.println("Elemento: "+elm.getLabel());
               System.out.println("Ponto de integração: "+degen.getLabel());
             }*/
-          }
-            
-            //======BEGIN_MICROPLANES=========
-            
-          /*ListIterator<MaterialPoint> it_mp = degen.getMaterialPoints().listIterator();
-          while(it_mp.hasNext()) {
-            MaterialPoint mp = it_mp.next();
-            UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) mp.getCm();
-            Material mat = mp.getMaterial();
-            HashMap<Object, Object> cv = mp.getConstitutiveVariables();
-            ContinuousPointModel cpm = mp.getContinuousPointModel();
-            Tensor tangentOperator = cm.mountCtTensor(cpm, mat, cv);
-            CartesianParametrization cp = new CartesianParametrization();
-            boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator);*/
-             
-             //========END_MICROPLANES=======
-            
-          //======BEGIN_PLANE_FORMULATION======
-          
-            /*if(incipientWeakDiscontinuity) {
-              System.out.println("=====Método Tradicional======");
-              System.out.println("Localização detectada!!");
-              System.out.println("Passo: "+stepCount);
-              System.out.println("Elemento: "+elm.getLabel());
-              System.out.println("Ponto de integração: "+degen.getLabel());
-              //System.out.println("Direção normal à superfície de descontinuidade: "+cp.getSurfaceDirection());
-              System.out.println("Direção normal à superfície de descontinuidade: "+cp.getAuxDirection());
-            }*/
-            
-           /* if(incipientWeakDiscontinuity2) {
-              System.out.println("=====Método Leandro======");
-              System.out.println("Localização detectada!!");
-              System.out.println("Passo: "+stepCount);
-              System.out.println("Elemento: "+elm.getLabel());
-              System.out.println("Ponto de integração: "+degen.getLabel());
-              //System.out.println("Direção normal à superfície de descontinuidade: "+cp.getSurfaceDirection());
-              double norm = cp.getAuxDirection().norm();
-              IVector n = cp.getAuxDirection().scale2(1/norm);
-              System.out.println("Direção normal à superfície de descontinuidade: "+n);
-              double x = Math.acos(n.getElement(0));
-              double y = Math.asin(n.getElement(1));   
-              System.out.println("Direção normal à superfície de descontinuidade: "+x+" "+y);
-            }*/
-          
-          //========END_PLANE_FORMULATION=====*/
+          }           
         }
         return;
       }
