@@ -796,8 +796,6 @@ public class BemImplicit extends BemAssembler {
    */
   public IVector getSo() {
 
-    BemModel model = ((BemModel) getModel());
-
     IVector vSo = new IVector(getSizeOfS());
 
     try {
@@ -857,8 +855,7 @@ public class BemImplicit extends BemAssembler {
               System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " 
                   + be.getLabel() + " ***");
               
-              ((BemElementWithEmbeddedDiscontLinearDisplacements) be)
-              .trackDiscontinuity();
+              ((BemElementWithEmbeddedDiscontLinearDisplacements) be).trackDiscontinuity();
               
                //------------------------------------------------------------------------------------------------------------------------
               
@@ -959,6 +956,21 @@ public class BemImplicit extends BemAssembler {
             ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth(discontBandwidth);
             IMatrix dFdU = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getTangOpForInterfaceEquilibriumEqEvaluation();
             ((BemDegenerationForCsda) bn.getDgn()).setDfDuMatrix(dFdU);
+            
+            for(int i = 0; i< ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getIncidence().size(); i++){
+              ElementNode en = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getIncidence().get(i);
+              BemNode bnEn = (BemNode) en.getNode();
+              IMatrix mInterfaceEt = bnEn.getDgn().getRepresentation().getCm().mountCt(bnEn.getDgn().getRepresentation().getAnalysisModel(), bnEn.getDgn().getMaterial(), bnEn.getDgn().getRepresentation().getConstitutiveVariables());
+              mInterfaceEt = bnEn.getDgn().getRepresentation().getAnalysisModel().modifyDualInternalVariablesOperator(mInterfaceEt, bnEn.getDgn().getGeometricProperties());
+              
+              if(i == 0){
+                ((BemDegenerationForCsda) bn.getDgn()).setMinterfaceEt1matrix(mInterfaceEt);
+              }else{
+                ((BemDegenerationForCsda) bn.getDgn()).setMinterfaceEt2matrix(mInterfaceEt);
+              }
+
+            }
+
           }
           
           IMatrix nodaldSde = bn.getDgn().mountCt();

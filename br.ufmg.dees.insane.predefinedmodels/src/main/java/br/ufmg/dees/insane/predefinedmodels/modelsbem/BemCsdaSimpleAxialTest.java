@@ -62,6 +62,12 @@ import java.util.ArrayList;
  * */
 public class BemCsdaSimpleAxialTest extends BemModelInstance {
 
+  //private static double dE = 30000.0;
+  //private static double dNu = 0.2;
+
+  //private static double ft = 3.33;
+  //private static double gf = 0.124;
+  
   private static double dE = 100.0;
   private static double dNu = 0.0;
 
@@ -75,13 +81,13 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
 
   //private static int neA = 4; // original
   //private static int neH = 4; // original
-  private static int neA = 1;
-  private static int neH = 1;
+  private static int neA = 10;
+  private static int neH = 10;
   private static int neW = 1;
 
-  private static double q = 1.0;
+  private static double q = 0.1;
 
-  private static Double[] dispCtrlParameters = new Double[] { 4., 1., +0.9 };
+  private static Double[] dispCtrlParameters = new Double[] { 31., 1., +0.05 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------

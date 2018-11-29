@@ -74,7 +74,28 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   
   private double mFunction;
   
+  private IMatrix mInterfaceEt1;
+  
+  private IMatrix mInterfaceEt2;
+  
   // --------------------------------------------------------------------
+  
+  public void setMinterfaceEt1matrix(IMatrix mInterfaceEt1) {
+    this.mInterfaceEt1 = mInterfaceEt1;
+  }
+  
+  public IMatrix getMinterfaceEt1matrix() {
+    return this.mInterfaceEt1;
+  }
+  
+  public void setMinterfaceEt2matrix(IMatrix mInterfaceEt2) {
+    this.mInterfaceEt2 = mInterfaceEt2;
+  }
+  
+  public IMatrix getMinterfaceEt2matrix() {
+    return this.mInterfaceEt2;
+  }
+  
   
   public void setGeometricGradientVector(IVector geometricGradientVector) {
     this.geometricGradientVector = geometricGradientVector;
@@ -453,23 +474,33 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       IMatrix dEdU = mDPhi.mul2(mMatrix);
       dEdU.add(jMatrix.scale2(-mFunction));
       //------------------------------------------------------------------------------------------------------
-      IMatrix dFdEaux1 = mEo.add2(mInterfaceEt.scale2(-1.0));
-      IMatrix dFdE = mbNcT.mul2(dFdEaux1);
+      IMatrix dFdEaux1 = mEo.add2(mInterfaceEt1.scale2(-1.0));
+      IMatrix dFdE1 = mbNcT.mul2(dFdEaux1);
+      
+      IMatrix dFdEaux2 = mEo.add2(mInterfaceEt2.scale2(-1.0));
+      IMatrix dFdE2 = mbNcT.mul2(dFdEaux2);
+      
+      
+      
+      IMatrix dFdEtotal = new IMatrix(4,3);
+      dFdEtotal.setElement(0, 0, dFdE1.getElement(0, 0));
+      dFdEtotal.setElement(0, 1, dFdE1.getElement(0, 1));
+      dFdEtotal.setElement(0, 2, dFdE1.getElement(0, 2));
+      dFdEtotal.setElement(1, 0, dFdE1.getElement(1, 0));
+      dFdEtotal.setElement(1, 1, dFdE1.getElement(1, 1));
+      dFdEtotal.setElement(1, 2, dFdE1.getElement(1, 2));
+      
+      dFdEtotal.setElement(2, 0, dFdE2.getElement(0, 0));
+      dFdEtotal.setElement(2, 1, dFdE2.getElement(0, 1));
+      dFdEtotal.setElement(2, 2, dFdE2.getElement(0, 2));
+      dFdEtotal.setElement(3, 0, dFdE2.getElement(1, 0));
+      dFdEtotal.setElement(3, 1, dFdE2.getElement(1, 1));
+      dFdEtotal.setElement(3, 2, dFdE2.getElement(1, 2));
       //------------------------------------------------------------------------------------------------------
-      IMatrix dFdUaux1 = mDPhi.mul2(mMatrix);
-      dFdUaux1.scale(-1.0);
-      dFdUaux1.add2(jMatrix.scale2(mFunction));
-      IMatrix dFdUaux2 = dFdUaux1.add2((matrixNc.mul2(mMatrix)).scale2(1/discontBandwidth));
-      IMatrix dFdUaux3 = mEo.mul2(dFdUaux1);
-      dFdUaux3.add2((mInterfaceEt.mul2(dFdUaux2)).scale2(-1.0));
-      IMatrix dFdU = mbNcT.mul2(dFdUaux3);
+
       //------------------------------------------------------------------------------------------------------
-      IMatrix invDfDuAux1 = dFdU.mul2(dFdU.transpose3());
-      IMatrix invDfDuAux2 = invDfDuAux1.inverse();    
-      IMatrix invDfDu = (dFdU.transpose3()).mul2(invDfDuAux2);
-      //------------------------------------------------------------------------------------------------------
-      IMatrix aux = (dEdU.mul2(invDfDu));
-      aux.mul(dFdE);
+      IMatrix aux = (dEdU.mul2(dFdU.inverse()));
+      aux.mul(dFdEtotal);
       aux.scale(-1.0);
       IMatrix mI = new IMatrix(aux.getNumRow(), aux.getNumCol());
       mI.setIdentity();

@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
 import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
@@ -65,7 +66,7 @@ public class BemCsdaSimpleBendingTest extends BemModelInstance {
   private static double dNu = 0.0;
 
   private static double ft = 1.0;
-  private static double gf = 0.0035;
+  private static double gf = 0.00035;
 
   private static Double a = 5.0;
   private static Double h = 1.0;
@@ -74,12 +75,12 @@ public class BemCsdaSimpleBendingTest extends BemModelInstance {
   
   //private static int neA = 4; // original
   //private static int neH = 4; // original
-  private static int neA = 50;
-  private static int neH = 50;
+  private static int neA = 10;
+  private static int neH = 10;
   private static int neH2 = neH/2;
   private static int neW = 1;
 
-  private static double q = 1.0;
+  private static double q = 10.0;
 
   private static Double[] dispCtrlParameters = new Double[] { 7., 2., -0.03 };
 
@@ -267,7 +268,7 @@ public class BemCsdaSimpleBendingTest extends BemModelInstance {
             ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
           }
 
-          if (elem instanceof BemElementWithEmbeddedDiscont) {
+          if (elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
             ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
             if (lastInc == 0) {
               initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
@@ -275,8 +276,8 @@ public class BemCsdaSimpleBendingTest extends BemModelInstance {
               initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
             }
             initDiscontEdge.add(elem.getIncidence().get(lastInc));
-            ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
-            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
           }
 
         }
