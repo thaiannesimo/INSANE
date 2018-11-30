@@ -1184,6 +1184,19 @@ public class FillHedsFromElementsData {
               createFace(heModel, vList, label, solid);
 
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
+                .equals("BemElement.BemCell.BQ1Other") 
+                || elementNode.getAttributeValue(new QName(null, "class")).trim()
+                .equals("BemConstantElement2.BemCell.BQ1Other")){
+              solid.setValue("Shape", "BQ1Other");
+              LinkedList<Vertex> vList = new LinkedList<Vertex>();
+              for (int i = 0; i < incidence.size(); i++) {
+                Vertex v = verticesMap.get(incidence.get(i));
+                v.getFacesID().add(label);
+                vList.add(v);
+              }
+              createFace(heModel, vList, label, solid);
+
+            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim()
                 .equals("ParametricElement.BemElement.BT3")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim()
                     .equals("ParametricElement.BemCell.BT3")) {

@@ -84,10 +84,11 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
   private static int neA = 10;
   private static int neH = 10;
   private static int neW = 1;
+  private static int neHaux = 1;
 
   private static double q = 0.1;
 
-  private static Double[] dispCtrlParameters = new Double[] { 31., 1., +0.05 };
+  private static Double[] dispCtrlParameters = new Double[] { 3., 1., +0.05 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -124,6 +125,9 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
     
     GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_TT, new IPoint3d(0.0, h)); 
     cornersGeometryI.add(c08);
+    
+    GeometryCorner c09 = new GeometryCorner("c09", Mesh.BPV_FF, new IPoint3d(2*a + w, h/2)); 
+    cornersGeometryI.add(c09);
 
     // Instantiating geometry edges:
 
@@ -141,9 +145,17 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
         Shapes.LINEAR);
     edgesGeometryI.add(edgeC03C04);
     
-    GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_FF, c04, c05, neH, 
+    //GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_FF, c04, c05, neH, 
+      //  Shapes.LINEAR);
+    //edgesGeometryI.add(edgeC04C05);
+    
+    GeometryEdge edgeC04C09 = new GeometryLine("edgeC04C09", Mesh.BPV_FF, c04, c09, neHaux, 
         Shapes.LINEAR);
-    edgesGeometryI.add(edgeC04C05);
+    edgesGeometryI.add(edgeC04C09);
+    
+    GeometryEdge edgeC09C05 = new GeometryLine("edgeC09C05", Mesh.BPV_FF, c09, c05, neHaux, 
+        Shapes.LINEAR);
+    edgesGeometryI.add(edgeC09C05);
     
     GeometryEdge edgeC05C06 = new GeometryLine("edgeC05C06", Mesh.BPV_FF, c05, c06, neA, 
         Shapes.LINEAR);
@@ -196,10 +208,22 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
         model, new IPoint3d(0.0, 0.0), Mesh.BPV_TT);
     
     BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
+        model, new IPoint3d(a, 0.0), Mesh.BPV_FT);
+    
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
+        model, new IPoint3d(a + w, 0.0), Mesh.BPV_FT);
+    
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
         model, new IPoint3d(2*a + w, 0.0), Mesh.BPV_FT);
     
     BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
         model, new IPoint3d(2*a + w, h), Mesh.BPV_FT);
+    
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
+        model, new IPoint3d(a, h), Mesh.BPV_FT);
+    
+    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
+        model, new IPoint3d(a + w, h), Mesh.BPV_FT);
     
    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
         model, new IPoint3d(0.0, h), Mesh.BPV_TT);
@@ -211,11 +235,17 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
 
     BemModel model = mesh.get(0).getModel();
 
-    double force = q / (h * t);
-    double[] dload = new double[] {+1.0 * force, 0.0};
+    double force1 = q / (h * t);
+    double[] dload1 = new double[] {+1.0 * force1, 0.0};
+
+    BemLoadings.applyConstantLoad(dload1, 
+        Geometry.getGeometryEdge("edgeC04C09", mesh.get(0).getEdgesGeometry()), model);
     
-    BemLoadings.applyConstantLoad(dload, 
-        Geometry.getGeometryEdge("edgeC04C05", mesh.get(0).getEdgesGeometry()), model);
+    double force2 = 2*q / (h * t);
+    double[] dload2 = new double[] {+1.0 * force2, 0.0};
+
+    BemLoadings.applyConstantLoad(dload2, 
+        Geometry.getGeometryEdge("edgeC09C05", mesh.get(0).getEdgesGeometry()), model);
 
   }
 

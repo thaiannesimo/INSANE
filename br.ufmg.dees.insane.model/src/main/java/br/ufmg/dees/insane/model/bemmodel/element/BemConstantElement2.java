@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.BL1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.model.femmodel.shape.BT1;
 import br.ufmg.dees.insane.model.femmodel.shape.BT3;
@@ -57,7 +58,9 @@ public class BemConstantElement2 extends BemElement {
 
   private static final long serialVersionUID = 1L;
 
-  private ArrayList<ElementNode> elmNodes = new ArrayList<ElementNode>();
+  private ElementNode elmNode1;
+
+  private ElementNode elmNode2;
 
   /** The incidences which determines the geometric corners of the constant element. */
   private ArrayList<ElementNode> geometricIncidences = new ArrayList<ElementNode>();
@@ -211,16 +214,14 @@ public class BemConstantElement2 extends BemElement {
       setGeometricIncidences(this.getIncidence());
       this.getIncidence().clear();
 
-      ElementNode elmNode1 = new ElementNode();
+      elmNode1 = new ElementNode();
       elmNode1.setNode(node1);
       this.getIncidence().add(elmNode1);
-      elmNodes.add(elmNode1);
       
-      ElementNode elmNode2 = new ElementNode();
+      elmNode2 = new ElementNode();
       elmNode2.setNode(node2);
       this.getIncidence().add(elmNode2);
-      elmNodes.add(elmNode2);
-
+      
     }
 
     // --------------------------------
@@ -253,6 +254,10 @@ public class BemConstantElement2 extends BemElement {
     }
     
     if (getShape() instanceof BQ4) {
+      setGeometricShape(new BQ4());
+    }
+    
+    if (getShape() instanceof BQ1Other) {
       setGeometricShape(new BQ4());
     }
 

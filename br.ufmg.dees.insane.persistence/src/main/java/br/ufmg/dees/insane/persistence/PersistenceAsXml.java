@@ -198,6 +198,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.automaticnodaldistribution.AutomaticNodalDistribution;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
+import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement2;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
@@ -12181,6 +12182,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             elementNodes = ((CompositeElement) elm).getParentIncidence().listIterator();
           } else if (elm instanceof BemConstantElement) {
             elementNodes = ((BemConstantElement) elm).getGeometricIncidences().listIterator();
+          } else if (elm instanceof BemConstantElement2) {
+            elementNodes = ((BemConstantElement2) elm).getGeometricIncidences().listIterator(); 
           } else if (elm instanceof HpCloudMfreeCell) {
             elementNodes = ((HpCloudMfreeCell) elm).getParametricElm().getIncidence().listIterator();
           } else {
