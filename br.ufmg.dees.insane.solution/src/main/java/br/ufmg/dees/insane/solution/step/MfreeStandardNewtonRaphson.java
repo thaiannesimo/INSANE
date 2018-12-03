@@ -688,7 +688,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
       if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
         v = ((MfreeAssembler) this.assembler).getQlm();
       } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
-        v = ((MfreeAssembler) this.assembler).getRpm();
+     //   v = ((MfreeAssembler) this.assembler).getRpm();
       } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
         v = ((MfreeAssembler) this.assembler).getRNm();
         if (equilibriumType == (byte) 1) {
@@ -705,7 +705,8 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
           v.add(((MfreeAssembler) this.assembler).getRNmComplementary());
         }
       }
-      this.r.add(v);
+      //Débora - 03-12-18 Teste para que o vetor da penalidad enão seja calculado 2x
+  //    this.r.add(v);
     }
 
     this.rPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.r);
