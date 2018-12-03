@@ -1,0 +1,813 @@
+package br.ufmg.dees.insane.assembler.datamanager;
+
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
+import br.ufmg.dees.insane.model.femmodel.element.Triangular;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.io.Serializable;
+import java.rmi.RemoteException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.ListIterator;
+import java.util.TreeSet;
+
+public class DataManager implements RemoteDataManager, Serializable {
+  
+  private static final long serialVersionUID = 1L;
+  
+  public int sizeOfXp;
+  
+  public int sizeOfXu;
+  
+  public int xuLocal;
+  
+  public int xuNonLocal;
+  
+  private int nnzLocal;
+  
+  private int nnzNonLocal;
+  
+  private int numProcesses;
+  
+  private int[] mappingLocal;
+  
+  private int[] localDof;
+  
+  public double[] ax;
+  
+  public int[] ai;
+  
+  public int[] ap;
+  
+  public int nnz;
+  
+  private ArrayList<byte[]> data;
+
+  private ArrayList<Element> elementList = new ArrayList<Element>();
+  
+  private ArrayList<Node> nodeList = new ArrayList<Node>();
+  
+  private ArrayList<Node> localNodeList = new ArrayList<Node>();
+  
+  private ProblemDriver problemDriver;
+  
+  private AnalysisModel globalAnalysisModel;
+  
+  private ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+  
+  private ArrayList<Shape> shapes = new ArrayList<Shape>();
+  
+  private ArrayList<Material> materials = new ArrayList<Material>();
+  
+  
+  public ArrayList<byte[]> getData() {
+    return this.data;
+  }
+  
+  public void setData(ArrayList<byte[]> data) {
+    this.data = data;
+  }
+  
+  public ArrayList<Node> getNodeList() {
+    return nodeList;
+  }
+
+  public void setNodeList(ArrayList<Node> nodeList) {
+    this.nodeList = nodeList;
+  }
+
+  public ArrayList<Element> getElementList() {
+    return elementList;
+  }
+
+  public void setElementList(ArrayList<Element> elementList) {
+    this.elementList = elementList;
+  }
+  
+  public ArrayList<Node> getLocalNodeList() {
+    return localNodeList;
+  }
+
+  public void setLocalNodeList(ArrayList<Node> localNodeList) {
+    this.localNodeList = localNodeList;
+  }
+
+  public int getNumProcesses() {
+    return numProcesses;
+  }
+
+  public void setNumProcesses(int numProcesses) {
+    this.numProcesses = numProcesses;
+  }
+  
+  public AnalysisModel getGlobalAnalysisModel() {
+    return globalAnalysisModel;
+  }
+
+  public void setGlobalAnalysisModel(AnalysisModel globalAnalysisModel) {
+    this.globalAnalysisModel = globalAnalysisModel;
+  }
+
+  @Override
+  public ArrayList<byte[]> sendRemoteByte() throws RemoteException {
+    return this.data;
+  }
+
+  public ProblemDriver getProblemDriver() {
+    return problemDriver;
+  }
+
+  public void setProblemDriver(ProblemDriver problemDriver) {
+    this.problemDriver = problemDriver;
+  }
+  
+  /**Performs a search through DataManager's node list 
+   * @param a node's label
+   * @return node with label equals to a
+   */
+  public Node getNode(String a) {
+    Node node;
+    ListIterator<Node> nds = this.nodeList.listIterator();
+    while (nds.hasNext()) {
+      node = nds.next();
+      if (node.getLabel().equals(a)) {
+        return (node);
+      }
+    }
+    return (null);
+  }  
+
+  /**Performs the serialization.
+   * @param model model
+   * @param rankNodeList arraylist containing nodes for 
+   * @param rankElementList arraylist containing elemetos for each rank
+   * @throws IOException Exception in IO
+   */
+  public void writeData(Model model, HashMap<Integer, ArrayList<Node>> rankNodeList , 
+      HashMap<Integer, ArrayList<Element>> rankElementList) throws IOException {
+    
+    this.data = new ArrayList<byte[]>(this.numProcesses);
+    ByteArrayOutputStream iS = new ByteArrayOutputStream();
+    DataOutputStream dS = new DataOutputStream(iS);
+
+    for (int j = 0; j < this.numProcesses; j++) {
+      //Writing Global Analysis Model
+      this.writeAnalysisModel(dS, model.getGlobalAnalysisModel());
+      
+      //Writing Problem Driver
+      this.writeProblemDriver(dS, model.getProblemDriver());
+      
+      //Writing Material List
+      ArrayList<Material> materialList = model.getMaterialsList();
+      dS.writeInt(materialList.size());
+      for (int i = 0; i < materialList.size(); i++) {
+        this.writeMaterial(dS, materialList.get(i));
+      }
+      
+      //Writing Degeneration List
+      ArrayList<Degeneration> degenerationList = model.getDegenerationsList();
+      dS.writeInt(degenerationList.size());
+      for (int i = 0; i < degenerationList.size(); i++) {
+        this.writeDegeneration(dS, (PrescribedDegeneration) degenerationList.get(i));
+      }
+      
+      //Writing Shape List
+      ArrayList<Shape> shapeList = model.getShapesList();
+      dS.writeInt(shapeList.size());
+      for (int i = 0; i < shapeList.size(); i++) {
+        this.writeElementShape(dS, shapeList.get(i));
+      }
+      
+      //Writing Node List
+      ArrayList<Node> nodeList = rankNodeList.get(j);
+      dS.writeInt(nodeList.size());
+      for (int i = 0; i < nodeList.size(); i++) {
+        this.writeNode(dS, nodeList.get(i));
+      }
+   
+      //Writing Element List
+      ArrayList<Element> elementList = rankElementList.get(j);
+      dS.writeInt(elementList.size());
+      for (int i = 0; i < elementList.size(); i++) {
+        this.writeElement(dS, elementList.get(i));
+      }
+      this.data.add(iS.toByteArray());
+      iS.reset();
+    }
+  }
+  
+  /**Performs the deserialization.
+   * @param data array of bytes containing the serialized problem
+   * @throws IOException Exception in IO
+   */
+  public void readData(byte[] data) throws IOException {
+    ByteArrayInputStream iS = new ByteArrayInputStream(data);
+    DataInputStream dS = new DataInputStream(iS);
+    
+    //Global Analysis Model
+    this.globalAnalysisModel = this.readAnalysisModel(dS);
+    
+    //Problem Driver
+    this.setProblemDriver(this.readProblemDriver(dS));
+    
+    //Material List
+    int materialSize = dS.readInt();
+    for (int i = 0; i < materialSize; i++) {
+      this.materials.add(this.readMaterial(dS));
+    }
+    
+    //Degeneration List
+    int degenerationSize = dS.readInt();
+    for (int i = 0; i < degenerationSize; i++) {
+      this.degenerations.add(this.readDegeneration(dS, this.materials));
+    }
+    
+    //Shape List
+    int shapeSize = dS.readInt();
+    for (int i = 0; i < shapeSize; i++) {
+      this.shapes.add(this.readElementShape(dS));
+    }
+    
+    //Node List
+    int nodeSize = dS.readInt();
+    for (int i = 0; i < nodeSize; i++) {
+      this.nodeList.add(this.readNode(dS));
+    }
+    
+    //Element List
+    int elementSize = dS.readInt();
+    for (int i = 0; i < elementSize; i++) {
+      this.elementList.add(this.readElement(dS));
+    }
+    
+  }
+  
+  
+  /**Serialize node in to bytes.
+   * @param dS DataOutputStream
+   * @param n node
+   * @throws IOException Exception in IO
+   */
+  private void writeNode(DataOutputStream dS, Node n) throws IOException {
+    //Node Label
+    dS.writeUTF(n.getLabel());
+    
+    //Node Coordinates
+    double[] coord = n.getCoords();
+    dS.writeDouble(coord[0]);
+    dS.writeDouble(coord[1]);
+    dS.writeDouble(coord[2]);
+    
+    //Node Angle
+    dS.writeDouble(n.getAngle());
+    
+    HashMap<String, Object> nodeValues = n.getNodeValues();
+    
+    //Node DOF Labels
+    StringPointValues spv = (StringPointValues) nodeValues.get(Node.DOF_LABELS);
+    ArrayList<String> stringPointValue = spv.getStringPointValue();
+    dS.writeInt(stringPointValue.size());
+    Iterator<String> iterSpv = stringPointValue.iterator();
+    while (iterSpv.hasNext()) {
+      dS.writeUTF(iterSpv.next());
+    }
+    
+    
+    //Node Restraints
+    BooleanPointValues bpv = (BooleanPointValues) nodeValues.get(Node.RESTRAINTS);
+    ArrayList<Boolean> booleanPointValue = bpv.getBooleanPointValue();
+    Iterator<Boolean> iterBpv = booleanPointValue.iterator();
+    while (iterBpv.hasNext()) {
+      Boolean restraint = iterBpv.next();
+      dS.writeBoolean(restraint);
+    }
+    
+    //Node Equations
+    IntPointValues ipv = (IntPointValues) n.getNodeValues(Node.EQUATIONS);
+    for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
+      dS.writeInt(ipv.getIntPointValue(i));
+    }
+    
+    //Node Rank
+    dS.writeInt((int) n.getNodeValuesObject("RANK"));
+    
+    
+//    if(nodeValues.containsKey(Node.COEFFICIENTS_C)) {
+//      dS.writeInt(8);
+//      DoublePointValues dpv = (DoublePointValues) nodeValues.get(Node.COEFFICIENTS_C);
+//      ArrayList<Double> doublePointValue = dpv.getDoublePointValue();
+//      Iterator<Double> iterDPV = doublePointValue.iterator();
+//      while(iterDPV.hasNext()) {
+//        double coef = iterDPV.next();
+//        dS.writeDouble(coef);
+//      }
+//    }
+  }
+  
+  private Node readNode(DataInputStream dS) throws IOException {
+    Node n = new Node();
+    //Node Label
+    n.setLabel(dS.readUTF());
+    
+    //Node Coordinates
+    IPoint3d coord = new IPoint3d();
+    coord.setX(dS.readDouble());
+    coord.setY(dS.readDouble());
+    coord.setZ(dS.readDouble());
+    n.setPoint(coord);
+    
+    //Node Angle
+    n.setAngle(dS.readDouble());
+    
+    //Node DOF Label
+    int nDoF = dS.readInt();
+    StringPointValues spv = new StringPointValues();
+    for (int i = 0; i < nDoF; i++) {
+      String dofLabel = dS.readUTF();
+      spv.addPointValue(dofLabel);
+    }
+    n.setNodeValues(Node.DOF_LABELS, spv);
+    
+    //Node Restraints
+    BooleanPointValues bpv = new BooleanPointValues();
+    for (int i = 0; i < nDoF;i++) {
+      Boolean restraint = dS.readBoolean();
+      bpv.addPointValue(restraint);
+    }
+    n.setNodeValues(Node.RESTRAINTS, bpv);
+    
+    //Node Equations
+    IntPointValues ipv = new IntPointValues();
+    for (int i = 0; i < nDoF; i++) {
+      int eq = dS.readInt();
+      ipv.addPointValue(eq);
+    }
+    n.setNodeValues("OLD_EQUATIONS", ipv);
+    //Node Rank
+    int rank = dS.readInt();
+    n.setNodeValues("RANK", rank);
+    
+    
+    
+//    dS.readInt();
+//    
+//    DoublePointValues dpv = new DoublePointValues();
+//    for (int i = 0; i < nDoF; i++) {
+//      dpv.addPointValue(dS.readDouble());
+//    }
+//    n.setNodeValues(Node.COEFFICIENTS_C, dpv);
+//    
+    return n;
+  }
+  
+  
+  private void writeElement(DataOutputStream dS, Element e) throws IOException {
+    //Element Type
+    dS.writeUTF(e.getClass().getSimpleName());//Triangular
+    
+    //Element Label
+    dS.writeUTF(e.getLabel());
+    
+    //Element Shape
+    dS.writeUTF(e.getShape().getClass().getSimpleName()); //br.ufmg.dees.insane.model.femmodel.shape.T3@378b02df
+ 
+    //Element's Analysis Model 
+    dS.writeUTF(e.getAnalysisModel().getClass().getSimpleName());
+    
+    //Element's Constitutive Model
+    dS.writeUTF(e.getConstitutiveModel().getClass().getSimpleName());
+       
+    ArrayList<ElementNode> nodeList = e.getIncidence();
+    Iterator<ElementNode> iterNode = nodeList.listIterator();
+    dS.writeInt(nodeList.size());
+    while (iterNode.hasNext()) {
+      ElementNode node = iterNode.next();
+      dS.writeUTF(node.getNode().getLabel());
+    }
+
+    ArrayList<Degeneration> degenList =  e.getDegenerations();
+    Degeneration degen = degenList.get(0);
+    dS.writeUTF(degen.getOriginalLabel()); //degenerations label
+
+  }
+    
+  private Element readElement(DataInputStream dS) throws IOException {
+    Element e = null;
+    String type = dS.readUTF();
+    String label = dS.readUTF();
+    switch (type) {
+      case "Quadrilateral":
+        e = new Quadrilateral();
+        break;
+      case "Triangular":
+        e = new Triangular();
+        break;
+    }
+    //Element Label
+    e.setLabel(label);
+    
+    //Element Shape
+    String shape = dS.readUTF();
+    Iterator<Shape> iterShape = this.shapes.iterator();
+    while (iterShape.hasNext()) {
+      Shape s = iterShape.next();
+      if (s.getClass().getSimpleName().equals(shape)) {
+        e.setShape(s);
+        break;
+      }
+    }
+    
+    //Settig Global Analysis Model
+    e.setGlobalAnalysisModel(this.globalAnalysisModel);
+    
+    //Setting Element Problem Driver
+    e.setProblemDriver(this.problemDriver);
+    
+    
+    //Setting Element Analysis Model
+    String elementAnalysisModel = dS.readUTF();
+    e.setAnalysisModel(AnalysisModel.createInstance(elementAnalysisModel));
+    
+    //Setting Element Constitutive Model
+    String elementConstitutiveModel = dS.readUTF();
+    ConstitutiveModel cm = ConstitutiveModel.createInstance(elementConstitutiveModel, this.globalAnalysisModel.getLabel());
+    e.setConstitutiveModel(cm);
+
+    //Setting Incidence
+    int nodeSize = dS.readInt();
+    for (int i = 0; i < nodeSize; i++) {
+      String nodeLabel = dS.readUTF();
+      Node n = this.getNode(nodeLabel);
+      e.addNode(n);
+    }
+    
+    //Setting Element Degenerations
+    String degenLabel = dS.readUTF();
+    Iterator<Degeneration> iterDegen = this.degenerations.iterator();
+    while (iterDegen.hasNext()) {
+      Degeneration degen = iterDegen.next();
+      if (degen.getOriginalLabel().equals(degenLabel)) {
+        e.addDegeneration(degen);
+        break;
+      }
+    }
+    return e;
+  }
+  
+  /**Material's serialization.
+   * @param dS
+   * @param mat
+   * @throws IOException
+   */
+  private void writeMaterial(DataOutputStream dS, Material mat) throws IOException {
+    dS.writeUTF(mat.getLabel());
+    dS.writeUTF(mat.getClass().getSimpleName());
+    dS.writeDouble(mat.getMaterialValues(Material.ELASTICITY));
+    dS.writeDouble(mat.getMaterialValues(Material.POISSON));
+  }
+  
+  /**Material's deserialization.
+   * @param dS
+   * @return
+   * @throws IOException
+   */
+  private Material readMaterial(DataInputStream dS) throws IOException {
+    String label = dS.readUTF();
+    Material mat = Material.createInstance(dS.readUTF());
+    mat.setLabel(label);
+    mat.setMaterialValues(Material.ELASTICITY, dS.readDouble());
+    mat.setMaterialValues(Material.POISSON, dS.readDouble());
+    
+    return mat; 
+  }
+  
+  
+  private ProblemDriver readProblemDriver(DataInputStream dS) throws IOException {
+    String label = dS.readUTF();
+    return ProblemDriver.createInstance(label);
+  }
+  
+  private void writeProblemDriver(DataOutputStream dS, ProblemDriver problemDriver) throws IOException {
+    dS.writeUTF(problemDriver.getLabel());
+  }
+ 
+  private Shape readElementShape(DataInputStream dS) throws IOException {
+    String type = dS.readUTF();
+    return Shape.createInstance(type);
+  }
+  
+  private void writeElementShape(DataOutputStream dS, Shape shp) throws IOException {
+    dS.writeUTF(shp.getType());
+  }
+  
+  private AnalysisModel readAnalysisModel(DataInputStream dS) throws IOException {
+    String type = dS.readUTF();
+    return AnalysisModel.createInstance(type);
+  }
+  
+  private void writeAnalysisModel(DataOutputStream dS, AnalysisModel aM) throws IOException {
+    dS.writeUTF(aM.getClass().getSimpleName());
+  }
+  
+  private ConstitutiveModel readConstitutiveModel(DataInputStream dS, String anlModel) throws IOException {
+    String type = dS.readUTF();
+    return ConstitutiveModel.createInstance(type, anlModel);
+  }
+  
+  private void writeConstitutiveModel(DataOutputStream dS, ConstitutiveModel cM) throws IOException {
+    dS.writeUTF(cM.getLabel());
+    //dS.writeUTF(str); escrever analysisModel?
+  }
+  
+  
+  private void writeDegeneration(DataOutputStream dS, PrescribedDegeneration degen) throws IOException {
+    dS.writeUTF(degen.getOriginalLabel());
+    dS.writeUTF(degen.getMaterial().getLabel());
+    dS.writeDouble(degen.getHeight());
+    dS.writeDouble(degen.getThickness());
+  }
+  
+  private PrescribedDegeneration readDegeneration(DataInputStream dS, ArrayList<Material> materialList) throws IOException {
+    PrescribedDegeneration pdg = new PrescribedDegeneration();
+    pdg.setOriginalLabel(dS.readUTF());;
+    String matLabel = dS.readUTF();
+    
+    Iterator<Material> iterMaterial = materialList.listIterator();
+    while (iterMaterial.hasNext()) {
+      Material mat = iterMaterial.next();
+      if (mat.getLabel().equals(matLabel)) {
+        pdg.setMaterial(mat);
+        break;
+      }
+    }
+    pdg.setHeight(dS.readDouble());
+    pdg.setThickness(dS.readDouble());
+    return pdg;
+  }
+
+  
+  /**
+   * 
+   */
+  public void newEquations(int rank) {
+    
+    Iterator<Element> iterElm = this.elementList.iterator();
+    while (iterElm.hasNext()) {
+      iterElm.next().init();
+    }
+    
+    Node n;
+    IntPointValues newEquations;
+    IntPointValues oldEquations;
+    int rankOwner;
+    int numberEquation;
+    this.xuLocal = 0;
+    this.xuNonLocal = 0;
+    this.sizeOfXu = 0;
+    
+    
+    //Numbering Local Nodes
+    Iterator<Node> iterNode = this.nodeList.iterator();
+    while (iterNode.hasNext()) {
+      n = iterNode.next();
+      rankOwner = (int) n.getNodeValuesObject("RANK");
+        
+      newEquations = new IntPointValues();
+      oldEquations = (IntPointValues) n.getNodeValues("OLD_EQUATIONS");
+      for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
+        numberEquation = oldEquations.getIntPointValue(i);
+        if (numberEquation > 0) {
+          newEquations.addPointValue(++this.sizeOfXu);
+          
+          if (rankOwner == rank) {
+            this.xuLocal++;
+          } else {
+            this.xuNonLocal++;
+          }
+        } else {
+          newEquations.addPointValue(--this.sizeOfXp);
+          
+        }
+      }
+      n.setNodeValues(Node.EQUATIONS, newEquations);
+    }  
+    
+    this.mappingLocal = new int[this.sizeOfXu];
+    this.localDof = new int[this.xuLocal];
+    int j = 0;
+    
+    iterNode = this.nodeList.iterator();
+    while (iterNode.hasNext()) {
+      n = iterNode.next();
+      rankOwner = (int) n.getNodeValuesObject("RANK");
+      newEquations = (IntPointValues) n.getNodeValues(Node.EQUATIONS);
+      oldEquations = (IntPointValues) n.getNodeValues("OLD_EQUATIONS");
+      for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
+        numberEquation = newEquations.getIntPointValue(i);
+        if (numberEquation > 0) {
+          mappingLocal[numberEquation - 1] = oldEquations.getIntPointValue(i);
+          if(rankOwner == rank) {
+            this.localDof[j++] = mappingLocal[numberEquation - 1];
+          }
+        }
+      }
+    }  
+    
+  }
+  
+  public void setSparseDs(int rank) {
+
+    // Auxiliary variables
+    Iterator<Element> elements = this.elementList.iterator();
+    int n = this.sizeOfXu; // number of equations
+    Element e; // auxiliary
+    int[] elmEqs; // Element's equation numbers
+    boolean[] localEqs;
+    int nd; // Number of equations
+    int a;
+    int b; // auxiliary variables holding equations numbers
+    this.nnz = 0; // Number of non zeros
+    this.nnzLocal = 0;
+    this.nnzNonLocal = 0;
+    // An entry in this array list refers to a column, which stores the number
+    // all equations related to it.
+    ArrayList<TreeSet<Integer>> graph = new ArrayList<TreeSet<Integer>>(n);
+
+    // Init each row with a new Tree Set. A tree is a dynamic data structure
+    // which avoids inserting repeated elements.
+    for (int i = 0; i < n; i++) {
+      graph.add(i, new TreeSet<Integer>());
+    }
+
+    // Loop over elements' DOF's
+    while (elements.hasNext()) {
+      e = elements.next();
+      elmEqs = this.getElementEquations(e);
+      localEqs = this.getElementLocalEquations(e, rank);
+      nd = elmEqs.length;
+      // Loop over element's equations
+      for (int i = 0; i < nd; i++) {
+        a = elmEqs[i];
+        for (int j = 0; j < nd; j++) {
+          b = elmEqs[j];
+          if (a > 0 && b > 0) {
+            if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown b (or vice-versa)
+              nnz++; // counts only if it's a new coupling
+              if (localEqs[i]) {
+                this.nnzLocal++;
+              } else {
+                this.nnzNonLocal++;
+              }
+            }
+          } // end if
+        } // end for j
+      } // end for i
+    } // end while
+
+    this.ai = new int[nnz]; // Row pointers of the sparse data structure
+    this.ap = new int[n + 1]; // Column pointers of the sparse data structure
+
+    int count = 0; // counter
+    // Loop over equations to build vectors Ap and Ai of the SDS
+    for (int i = 0; i < n; i++) {
+      // Copy the list of unknowns coupled to equation i
+      while (!graph.get(i).isEmpty()) {
+        ai[count] = graph.get(i).pollFirst();
+        count++;
+      }
+      ap[i + 1] = count;
+    }
+
+    this.ax = new double[this.nnz];
+    
+    double ratio = (n + 1.0) * 4.0 + nnz * 12.0;
+    ratio = ratio / (n * n * 8.0) * 100.0;
+    System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
+    System.out.printf("     NUMBER OF NODES . . . . . . . . . . . . . . . . (N) = ");
+    System.out.printf("%6d\n\n", this.nodeList.size());
+    System.out.printf("     NUMBER OF EQUATIONS . . . . . . . . . . . . . (NEQ) = ");
+    System.out.printf("%6d\n\n", n);
+    System.out.printf("     FULL STORAGE. . . . . . . . . . . . . . (NEQ x NEQ) = ");
+    System.out.printf("%6d\n\n", (n * n));
+    System.out.printf("     NUMBER OF NON ZERO MATRIX ELEMENTS  . . . . . (NNZ) = ");
+    System.out.printf("%6d\n\n", nnz);
+    System.out.printf("     STORAGE RATIO . . . . . . . . . . . . . . . . . (%%) = ");
+    System.out.printf("%6.1f\n\n", ratio);
+
+  }
+  
+  protected int[] getElementEquations(Element e) {
+    int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
+    ElementNode node;
+    ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
+    int i = 0;
+    while (nodes.hasNext()) {
+      node = nodes.next();
+      int nDof = node.getDofLables().getSize();
+      for (int j = 0; j < nDof; j++) {
+        if (nDof == this.globalAnalysisModel.getNumberOfDof(1)) {
+          equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDofIndexes().getIntPointValue(j));
+        } else {
+          equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
+        }
+      }
+      i += nDof;
+    }
+    return equations;
+  }
+  
+  private boolean[] getElementLocalEquations(Element e, int rank) {
+    boolean localEquations[] = new boolean[e.getNumberOfDegreesOfFreedom()];
+    ElementNode node;
+    ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
+    int rankOwner;
+    int i = 0;
+    while (nodes.hasNext()) {
+      node = nodes.next();
+      rankOwner = (int) node.getNode().getNodeValuesObject("RANK");
+      int nDof = node.getDofLables().getSize();
+      for (int j = 0; j < nDof; j++) {
+        if (rankOwner == rank) {
+          localEquations[i] = true;
+        } else {
+          localEquations[i] = false;
+        }
+        i++;
+      }
+    }
+    return localEquations;
+  }
+  
+  public IMatrix getCuu() throws Exception {
+    IMatrix kr = new SparseMatrix(this.ap, this.ai);
+    
+    for(Element element:this.elementList) {
+      int[] redEquations = this.getElementEquations(element);
+      IMatrix c = element.getC();
+      // Adding elements' stiffness matrix to model's stiffness matrix
+      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+        int a = redEquations[i];
+        for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+          int b = redEquations[j];
+          if (a > 0 && b > 0) {
+            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+          }
+        }
+      }
+    }
+    
+    // Adding nodal stiffness to model's stiffness matrix
+    ListIterator<Node> nodes = this.localNodeList.listIterator();
+    while (nodes.hasNext()) {
+      Node node = nodes.next();
+      if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (pos > 0) {
+            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+          }
+        }
+      }
+    }
+    DataManager.printMatrix(kr.getMatrix());
+    return (kr);
+  }
+  
+  
+  static void printMatrix(double[][] matrix) {
+    int a = matrix.length;
+    int b = matrix[0].length;
+
+    for (int i = 0; i < a; i++) {
+      String line = "";
+      for (int j = 0; j < b; j++) {
+        line = line + matrix[i][j] + " ";
+      }
+      System.out.println(line);
+    }
+  }
+  
+}
