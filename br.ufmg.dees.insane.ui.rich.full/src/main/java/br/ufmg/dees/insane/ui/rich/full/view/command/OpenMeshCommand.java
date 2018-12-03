@@ -32,12 +32,8 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.persistence.HedsPersistence;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXml;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 import java.io.File;
 
@@ -58,7 +54,7 @@ public class OpenMeshCommand implements Command {
   private InsaneInternalInterface parent;
   private JFileChooser fileChooser = new JFileChooser();
   private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
- /// private HalfEdgeDataStructure heds;
+  // private HalfEdgeDataStructure heds;
   private boolean validFile;
 
   /**

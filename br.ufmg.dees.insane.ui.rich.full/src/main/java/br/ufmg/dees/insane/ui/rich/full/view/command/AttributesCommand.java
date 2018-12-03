@@ -26,10 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.full.view.command;
 
-import java.util.ArrayList;
-
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.Plate;
 import br.ufmg.dees.insane.commons.InsaneConstants;
@@ -51,6 +47,10 @@ import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceFramedStaticLinearMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NewAnalysisModelDialog;
+
+import java.util.ArrayList;
+
+import javax.swing.JOptionPane;
 
 /**
  * This command makes a new AttributesModel using a copy of Planar Subdivision

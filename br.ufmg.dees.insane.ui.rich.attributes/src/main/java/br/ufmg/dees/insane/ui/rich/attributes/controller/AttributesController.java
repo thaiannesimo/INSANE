@@ -51,7 +51,8 @@ import java.util.ListIterator;
 /**
  * The mesh/attributes controller for the model.
  * 
- * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho, Tulio Antunes
+ * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho, Tulio
+ *         Antunes
  * @since 24 July 2009 Last Update: December 2012
  */
 public class AttributesController extends Controller {
@@ -143,8 +144,7 @@ public class AttributesController extends Controller {
     Iterator<Composable> it = this.getComposers().iterator();
     while (it.hasNext()) {
       Composable composable = it.next();
-      if (composable.getVisualizable().isOn()
-          || (composable instanceof VerticesComposer && this.getSelectedVerticesList().size() != 0)) {
+      if (composable.getVisualizable().isOn() || (composable instanceof VerticesComposer && this.getSelectedVerticesList().size() != 0)) {
         composable.compose();
       }
     }
@@ -160,8 +160,7 @@ public class AttributesController extends Controller {
     Iterator<Composable> it = this.getComposers().iterator();
     while (it.hasNext()) {
       Composable composable = it.next();
-      if (composable.getVisualizable().isOn()
-          || (composable instanceof VerticesComposer && this.getSelectedVerticesList().size() != 0)) {
+      if (composable.getVisualizable().isOn() || (composable instanceof VerticesComposer && this.getSelectedVerticesList().size() != 0)) {
         composable.display(dr);
       }
     }
@@ -305,6 +304,7 @@ public class AttributesController extends Controller {
 
   /**
    * Returns the intFrame.
+   * 
    * @return the intFrame
    */
   public InternalInterfaceAttributes getIntFrame() {
@@ -313,6 +313,7 @@ public class AttributesController extends Controller {
 
   /**
    * Sets the intFrame.
+   * 
    * @param intFrame the intFrame to set
    */
   public void setIntFrame(InternalInterfaceAttributes intFrame) {
@@ -337,12 +338,12 @@ public class AttributesController extends Controller {
     composer.selectAll();
   }
 
-public FacesComposer getFacesComposer() {
-	return facesComposer;
-}
+  public FacesComposer getFacesComposer() {
+    return facesComposer;
+  }
 
-public void setFacesComposer(FacesComposer facesComposer) {
-	this.facesComposer = facesComposer;
-}
+  public void setFacesComposer(FacesComposer facesComposer) {
+    this.facesComposer = facesComposer;
+  }
 
 }

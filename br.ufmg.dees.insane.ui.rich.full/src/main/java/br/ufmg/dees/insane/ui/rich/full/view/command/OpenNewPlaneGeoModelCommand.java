@@ -26,18 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.full.view.command;
 
-import java.awt.Toolkit;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.util.ResourceBundle;
-
-import javax.swing.JFileChooser;
-import javax.swing.JOptionPane;
-import javax.swing.WindowConstants;
-
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -49,6 +37,18 @@ import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJog
 import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglViewState;
+
+import java.awt.Toolkit;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.util.ResourceBundle;
+
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+import javax.swing.WindowConstants;
 
 /**
  * OpenNewPlaneGeoModelCommand class.

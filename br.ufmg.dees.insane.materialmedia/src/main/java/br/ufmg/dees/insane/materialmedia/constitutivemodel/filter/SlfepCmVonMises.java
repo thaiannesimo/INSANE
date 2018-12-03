@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
-import java.io.Serializable;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -39,8 +36,12 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
+import java.io.Serializable;
+import java.util.HashMap;
+
 /**
  * This class represents a ElastoPlastic VonMises constitutive model.
+ * 
  * @author Samuel Silva Penna
  * @since 13/09/2010
  */
@@ -73,6 +74,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * Associated plasticity the inelastic gradient n=m.
+   * 
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -125,6 +127,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * getJ2.
+   * 
    * @param cv cv.
    * @return j2.
    */
@@ -241,6 +244,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * getD2fDs2.
+   * 
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -294,6 +298,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * getD2fDq2.
+   * 
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -307,6 +312,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * getD2fDsDq.
+   * 
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -320,6 +326,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * getD2fDqDs.
+   * 
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -344,6 +351,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * getTangentConsistent1.
+   * 
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -430,14 +438,6 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
   @Override
   public IMatrix getP(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-    double qvm = Math.sqrt(3.0 * this.getJ2(cv));
-
-    Tensor m = this.getInelasticGrad(am, mat, cv);
-
-    double normM = Math.sqrt(m.ijdotij(m).getElement(0, 0));
-
-    Tensor a = m.scale2(1.0 / normM);
-
     Tensor d = new Tensor(2);
     d.getTensor().setIdentity();
     Tensor i = new Tensor(4);
@@ -445,20 +445,22 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
     i.setTensor((d.ikvecjl(d)).getTensor());
     Tensor aux = d.ijveckl(d);
     Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
-    
-		if (am instanceof PlaneStress) {
-			Tensor p = new Tensor(4);
-			p.setValue(1, 1, 1, 1, 2.0 / 3.0);
-			p.setValue(1, 2, 1, 2, -1.0 / 3.0);
-			p.setValue(2, 1, 2, 1, -1.0 / 3.0);
-			p.setValue(2, 2, 2, 2, 2.0 / 3.0);
-			p.setValue(3, 3, 3, 3, 2.0);
-			aux1 = p;
-		}
-    
 
-    // aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
-    // -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
+    if (am instanceof PlaneStress) {
+      Tensor p = new Tensor(4);
+      p.setValue(1, 1, 1, 1, 2.0 / 3.0);
+      p.setValue(1, 2, 1, 2, -1.0 / 3.0);
+      p.setValue(2, 1, 2, 1, -1.0 / 3.0);
+      p.setValue(2, 2, 2, 2, 2.0 / 3.0);
+      p.setValue(3, 3, 3, 3, 2.0);
+      aux1 = p;
+    }
+
+    Tensor m = this.getInelasticGrad(am, mat, cv);
+    double qvm = Math.sqrt(3.0 * this.getJ2(cv));
+    double normM = Math.sqrt(m.ijdotij(m).getElement(0, 0));
+    Tensor a = m.scale2(1.0 / normM);
+
     Tensor aux2 = aux1.sub3(a.ijveckl(a));
     Tensor d2fds2 = new Tensor(4);
     double dGamma = (Double) cv.get(SlfepCmVonMises.PLASTIC_MULTIPLIER);
@@ -517,6 +519,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * The method computes the unload law.
+   * 
    * @param e strain eigenvalues.
    * @param am analysis model.
    * @param mat material.
@@ -539,6 +542,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * getNumHardeningInternalVariables.
+   * 
    * @return Return the number of hardening internal variables.
    */
   public int getNumHardeningInternalVariables() {
@@ -547,6 +551,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * Returns the constitutive variables labels.
+   * 
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {

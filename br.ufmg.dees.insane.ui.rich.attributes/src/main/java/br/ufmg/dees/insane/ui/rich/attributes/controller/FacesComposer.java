@@ -74,6 +74,7 @@ public class FacesComposer implements Composable {
 
   /**
    * Constructor.
+   * 
    * @param view the view
    * @param dataStructure the data structure
    */
@@ -268,6 +269,7 @@ public class FacesComposer implements Composable {
 
   /**
    * Returns the data structure.
+   * 
    * @return the data structure
    */
   public HalfEdgeDataStructure getDataStructure() {
@@ -276,6 +278,7 @@ public class FacesComposer implements Composable {
 
   /**
    * Sets the data structure.
+   * 
    * @param dataStructure the data structure to set
    */
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
@@ -311,6 +314,7 @@ public class FacesComposer implements Composable {
 
     /**
      * Constructor.
+     * 
      * @param gl gl
      * @param glu glu
      */
@@ -320,6 +324,7 @@ public class FacesComposer implements Composable {
 
     /**
      * Begin method.
+     * 
      * @param type type
      */
     public void begin(int type) {
@@ -335,6 +340,7 @@ public class FacesComposer implements Composable {
 
     /**
      * Vertex method.
+     * 
      * @param vertexData vertexData
      */
     public void vertex(Object vertexData) {
@@ -351,6 +357,7 @@ public class FacesComposer implements Composable {
 
     /**
      * vertexData method.
+     * 
      * @param vertexData vertexData
      * @param polygonData polygonData
      */
@@ -377,8 +384,7 @@ public class FacesComposer implements Composable {
       vertex[2] = coords[2];
 
       for (int i = 3; i < 6; i++) {
-        vertex[i] = weight[0] * ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i]
-            + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
+        vertex[i] = weight[0] * ((double[]) data[0])[i] + weight[1] * ((double[]) data[1])[i] + weight[2] * ((double[]) data[2])[i] + weight[3] * ((double[]) data[3])[i];
       }
       outData[0] = vertex;
 
@@ -386,6 +392,7 @@ public class FacesComposer implements Composable {
 
     /**
      * combineData method.
+     * 
      * @param coords coords
      * @param data Object[] data
      * @param weight weight
@@ -398,6 +405,7 @@ public class FacesComposer implements Composable {
 
     /**
      * error method.
+     * 
      * @param errnum the number of the error
      */
     public void error(int errnum) {
@@ -405,6 +413,7 @@ public class FacesComposer implements Composable {
 
     /**
      * beginData method.
+     * 
      * @param type type
      * @param polygonData polygonData
      */
@@ -414,6 +423,7 @@ public class FacesComposer implements Composable {
 
     /**
      * endData method.
+     * 
      * @param polygonData polygonData
      */
     public void endData(Object polygonData) {
@@ -421,6 +431,7 @@ public class FacesComposer implements Composable {
 
     /**
      * edgeFlag method.
+     * 
      * @param boundaryEdge the boundary edge
      */
     public void edgeFlag(boolean boundaryEdge) {
@@ -428,6 +439,7 @@ public class FacesComposer implements Composable {
 
     /**
      * edgeFlagData method.
+     * 
      * @param boundaryEdge the boundary edge
      * @param polygonData polygonData
      */
@@ -436,6 +448,7 @@ public class FacesComposer implements Composable {
 
     /**
      * errorData method.
+     * 
      * @param errnum the number of the error
      * @param polygonData polygonData
      */
@@ -448,12 +461,12 @@ public class FacesComposer implements Composable {
     // TODO Auto-generated method stub
   }
 
-public ArrayList<FaceDraw> getFacesList() {
-	return facesList;
-}
+  public ArrayList<FaceDraw> getFacesList() {
+    return facesList;
+  }
 
-public void setFacesList(ArrayList<FaceDraw> facesList) {
-	this.facesList = facesList;
-}
+  public void setFacesList(ArrayList<FaceDraw> facesList) {
+    this.facesList = facesList;
+  }
 
 }

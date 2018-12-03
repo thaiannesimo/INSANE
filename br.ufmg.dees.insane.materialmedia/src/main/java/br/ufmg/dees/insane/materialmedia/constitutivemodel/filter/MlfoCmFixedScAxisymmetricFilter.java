@@ -168,87 +168,26 @@ public class MlfoCmFixedScAxisymmetricFilter extends MlfConstitutiveModelFilter 
     double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
     double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
 
-    double den = -(2.0 * (v * v * v) / (e0 * e0 * e0)) + ((v * v) / ((e0 * e0 * e0) * nfi1)) + ((v * v) / ((e0 * e0 * e0) * nfi2)) + ((v * v) / ((e0 * e0 * e0) * nfi3))
-        - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3));
+    double den = -(2.0 * (v * v * v) / (e0 * e0 * e0)) + ((v * v) / ((e0 * e0 * e0) * nfi1)) + ((v * v) / ((e0 * e0 * e0) * nfi2)) + ((v * v) / ((e0 * e0 * e0) * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3));
     double den2 = den * den;
-
-    double dE1111Dw1 = -((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi2 * nfi3))))
-        / den2;
-    double dE1111Dw2 = -((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi2 * nfi3)))) / den2
-        - (1.0 / ((e0 * e0) * nfi2 * nfi2 * nfi3 * den));
-    double dE1111Dw3 = -((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi2 * nfi3)))) / den2
-        - (1.0 / ((e0 * e0) * nfi2 * nfi3 * nfi3 * den));
-
-    double dE1122Dw1 = ((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi3)))) / den2;
-    double dE1122Dw2 = ((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi3)))) / den2;
-    double dE1122Dw3 = ((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi3)))) / den2
-        + (v / ((e0 * e0) * nfi3 * nfi3 * den));
-
-    double dE1133Dw1 = ((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi2)))) / den2;
-    double dE1133Dw2 = ((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi2)))) / den2
-        + (v / ((e0 * e0) * nfi2 * nfi2 * den));
-    double dE1133Dw3 = ((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi2)))) / den2;
-
-    double dE2222Dw1 = -((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi3)))) / den2
-        - (1.0 / ((e0 * e0) * nfi1 * nfi1 * nfi3 * den));
-    double dE2222Dw2 = -((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi3))))
-        / den2;
-    double dE2222Dw3 = -((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi3)))) / den2
-        - (1.0 / ((e0 * e0) * nfi1 * nfi3 * nfi3 * den));
-
-    double dE2211Dw1 = dE1122Dw1;
-    double dE2211Dw2 = dE1122Dw2;
-    double dE2211Dw3 = dE1122Dw3;
-
-    double dE2233Dw1 = ((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi1)))) / den2
-        + (v / ((e0 * e0) * nfi1 * nfi1 * den));
-    double dE2233Dw2 = ((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi1)))) / den2;
-    double dE2233Dw3 = ((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi1)))) / den2;
-
-    double dE3311Dw1 = dE1133Dw1;
-    double dE3311Dw2 = dE1133Dw2;
-    double dE3311Dw3 = dE1133Dw3;
-
-    double dE3322Dw1 = dE2233Dw1;
-    double dE3322Dw2 = dE2233Dw2;
-    double dE3322Dw3 = dE2233Dw3;
-
-    double dE3333Dw1 = -((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi2)))) / den2
-        - (1.0 / ((e0 * e0) * nfi1 * nfi1 * nfi2 * den));
-    double dE3333Dw2 = -((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi2)))) / den2
-        - (1.0 / ((e0 * e0) * nfi1 * nfi2 * nfi2 * den));
-    double dE3333Dw3 = -((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi2))))
-        / den2;
-
     double coef = (e0 * nfi1) + (e0 * nfi2) - (2.0 * (e0 * e0) * v * nfi1 * nfi2);
     double coef2 = coef * coef;
-
-    double dE1212Dw1 = (((e0 * e0 * e0) * nfi1 * nfi2) * (e0 - 2.0 * (e0 * e0) * v * nfi2) / coef2) - ((e0 * e0 * e0 * nfi2) / coef);
-    double dE1212Dw2 = (((e0 * e0 * e0) * nfi1 * nfi2) * (e0 - 2.0 * (e0 * e0) * v * nfi1) / coef2) - ((e0 * e0 * e0 * nfi1) / coef);
-    double dE1212Dw3 = 0.0;
-
-    // coef = (e0*nfi1)+(e0*nfi3)-(2.0*(e0*e0)*v*nfi1*nfi3);
-    // coef2 = coef*coef;
-    //
-    // double dE1313Dw1 =
-    // (((e0*e0*e0)*nfi1*nfi3)*(e0-2.0*(e0*e0)*v*nfi3)/coef2)-((e0*e0*e0*nfi3)/coef);
-    // double dE1313Dw2 = 0.0;
-    // double dE1313Dw3 =
-    // (((e0*e0*e0)*nfi1*nfi3)*(e0-2.0*(e0*e0)*v*nfi1)/coef2)-((e0*e0*e0*nfi1)/coef);
-    //
-    // coef = (e0*nfi2)+(e0*nfi3)-(2.0*(e0*e0)*v*nfi3*nfi3);
-    // coef2 = coef*coef;
-    //
-    // double dE2323Dw1 = 0.0;
-    // double dE2323Dw2 =
-    // (((e0*e0*e0)*nfi2*nfi3)*(e0-2.0*(e0*e0)*v*nfi3)/coef2)-((e0*e0*e0*nfi3)/coef);
-    // double dE2323Dw3 =
-    // (((e0*e0*e0)*nfi2*nfi3)*(e0-2.0*(e0*e0)*v*nfi2)/coef2)-((e0*e0*e0*nfi2)/coef);
 
     Tensor mnc = new Tensor(3);
     mnc.setElement(0, 0, 1.0);
     mnc.setElement(1, 4, 1.0);
     mnc.setElement(2, 8, 1.0);
+    
+    double dE1111Dw1 = -((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi2 * nfi3)))) / den2;
+    double dE1122Dw1 = ((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi3)))) / den2;
+    double dE1133Dw1 = ((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi2)))) / den2;
+    double dE2222Dw1 = -((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi3)))) / den2 - (1.0 / ((e0 * e0) * nfi1 * nfi1 * nfi3 * den));
+    double dE2211Dw1 = dE1122Dw1;
+    double dE2233Dw1 = ((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi1)))) / den2 + (v / ((e0 * e0) * nfi1 * nfi1 * den));
+    double dE3311Dw1 = dE1133Dw1;
+    double dE3322Dw1 = dE2233Dw1;
+    double dE3333Dw1 = -((((v * v) / ((e0 * e0 * e0) * nfi1 * nfi1)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi2)))) / den2 - (1.0 / ((e0 * e0) * nfi1 * nfi1 * nfi2 * den));
+    double dE1212Dw1 = (((e0 * e0 * e0) * nfi1 * nfi2) * (e0 - 2.0 * (e0 * e0) * v * nfi2) / coef2) - ((e0 * e0 * e0 * nfi2) / coef);
 
     Tensor mm = new Tensor(5);
     mm.setElement(0, 0, dE1111Dw1 * mnc.getElement(0, 0));
@@ -263,7 +202,18 @@ public class MlfoCmFixedScAxisymmetricFilter extends MlfConstitutiveModelFilter 
     mm.setElement(0, 4, dE1212Dw1 * mnc.getElement(0, 0));
     // mm.setElement(0, 8, dE1313Dw1*mnc.getElement(0, 0));
     // mm.setElement(4, 8, dE2323Dw1*mnc.getElement(0, 0));
-
+    
+    double dE1111Dw2 = -((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi2 * nfi3)))) / den2 - (1.0 / ((e0 * e0) * nfi2 * nfi2 * nfi3 * den));
+    double dE1122Dw2 = ((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi3)))) / den2;
+    double dE1133Dw2 = ((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi2)))) / den2 + (v / ((e0 * e0) * nfi2 * nfi2 * den));
+    double dE2222Dw2 = -((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi3)))) / den2;
+    double dE2211Dw2 = dE1122Dw2;
+    double dE2233Dw2 = ((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi1)))) / den2;
+    double dE3311Dw2 = dE1133Dw2;
+    double dE3322Dw2 = dE2233Dw2;
+    double dE3333Dw2 = -((((v * v) / ((e0 * e0 * e0) * nfi2 * nfi2)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi2 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi2)))) / den2 - (1.0 / ((e0 * e0) * nfi1 * nfi2 * nfi2 * den));
+    double dE1212Dw2 = (((e0 * e0 * e0) * nfi1 * nfi2) * (e0 - 2.0 * (e0 * e0) * v * nfi1) / coef2) - ((e0 * e0 * e0 * nfi1) / coef);
+    
     mm.setElement(0, 9, dE1111Dw2 * mnc.getElement(1, 4));
     mm.setElement(1, 10, dE1122Dw2 * mnc.getElement(1, 4));
     mm.setElement(2, 11, dE1133Dw2 * mnc.getElement(1, 4));
@@ -276,6 +226,17 @@ public class MlfoCmFixedScAxisymmetricFilter extends MlfConstitutiveModelFilter 
     mm.setElement(0, 13, dE1212Dw2 * mnc.getElement(1, 4));
     // mm.setElement(0, 17, dE1313Dw2*mnc.getElement(1, 4));
     // mm.setElement(4, 17, dE2323Dw2*mnc.getElement(1, 4));
+
+    double dE1111Dw3 = -((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi2 * nfi3)))) / den2 - (1.0 / ((e0 * e0) * nfi2 * nfi3 * nfi3 * den));
+    double dE1122Dw3 = ((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi3)))) / den2 + (v / ((e0 * e0) * nfi3 * nfi3 * den));
+    double dE1133Dw3 = ((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi2)))) / den2;
+    double dE2222Dw3 = -((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi3)))) / den2 - (1.0 / ((e0 * e0) * nfi1 * nfi3 * nfi3 * den));
+    double dE2211Dw3 = dE1122Dw3;
+    double dE2233Dw3 = ((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi2 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (v / ((e0 * e0) * nfi1)))) / den2;
+    double dE3311Dw3 = dE1133Dw3;
+    double dE3322Dw3 = dE2233Dw3;
+    double dE3333Dw3 = -((((v * v) / ((e0 * e0 * e0) * nfi3 * nfi3)) - (1.0 / ((e0 * e0 * e0) * nfi1 * nfi1 * nfi3 * nfi3))) * (((v * v) / (e0 * e0)) - (1.0 / ((e0 * e0) * nfi1 * nfi2)))) / den2;
+    double dE1212Dw3 = 0.0;
 
     mm.setElement(0, 18, dE1111Dw3 * mnc.getElement(2, 8));
     mm.setElement(1, 19, dE1122Dw3 * mnc.getElement(2, 8));

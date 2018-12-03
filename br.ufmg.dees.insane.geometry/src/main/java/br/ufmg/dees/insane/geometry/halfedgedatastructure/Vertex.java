@@ -77,9 +77,8 @@ public class Vertex implements Serializable {
   
   /**
    * The constructor of this class.
-   * 
    * @param id The vertex identification.
-   * @param coords The coordinates of this vertex.
+   * @param point a point
    */
   public Vertex(String id, IPoint3d point) {
     this.id = id;
