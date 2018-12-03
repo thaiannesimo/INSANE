@@ -198,8 +198,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
             + "\nTotal load factor = " + this.loadFactorTotal + "\n");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
-
-        //this.getAssembler().getModel().getLocalizationDataManager().compute();
         return;
       }
     }

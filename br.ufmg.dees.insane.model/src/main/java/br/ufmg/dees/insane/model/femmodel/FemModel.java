@@ -100,6 +100,7 @@ public class FemModel extends Model implements java.io.Serializable {
       Element elm = elements.next();
       elm.update();
     }
+    this.getLocalizationDataManager().compute();
   }
 
   /**

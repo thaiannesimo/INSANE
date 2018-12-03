@@ -87,7 +87,7 @@ public class DirectionDraw extends Draw {
 
 	@Override
 	public void draw(GL2 gl) {
-		double delta = 2.5 * this.getDelta();
+		double delta = 5 * this.getDelta();
 
 		gl.glEnable(GL2.GL_DEPTH_TEST);
 		// gl.glPointSize(size);
