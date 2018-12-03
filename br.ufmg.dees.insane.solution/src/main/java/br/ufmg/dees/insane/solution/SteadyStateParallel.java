@@ -52,8 +52,11 @@ import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.FemAssemblerParallel;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.assembler.datamanager.DataManager;
+import br.ufmg.dees.insane.assembler.datamanager.RemoteDataManager;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
@@ -71,9 +74,22 @@ import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.PrintStream;
 import java.io.Serializable;
+import java.rmi.NotBoundException;
+import java.rmi.RemoteException;
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
+import java.rmi.server.UnicastRemoteObject;
+import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
+import java.util.Scanner;
+
+import mpi.*;
+
 
 /**
  * A class representing a Linear Solver.
@@ -88,11 +104,25 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
   private Assembler assembler;
   private LoadCombination loadCombination;
   private ValueCombination restraintCombination;
-
-  public static void main(String[] args) {
+  
+  private static Registry registry;
+  
+  public static void main(String[] args) throws Exception {
+    MPI.Init(args);
+    int rank = MPI.COMM_WORLD.Rank();
+    int size = MPI.COMM_WORLD.Size();
+    SteadyStateParallel solution = new SteadyStateParallel();
+    FemAssemblerParallel asb = new FemAssemblerParallel();
+    if (rank == 0) {
+      asb.getDataManager().setData(solution.getRemoteAssembler());
+      solution.scatterDataManager(asb, rank, size);
+    } else {
+      solution.scatterDataManager(asb, rank, size);  
+    }
+    solution.setAssemblerParallel(asb);
+    solution.executeParallel(rank);
     
   }
-  
   
   @Override
   public Assembler getAssembler() {
@@ -103,6 +133,10 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
   public void setAssembler(Assembler asb) {
     this.assembler = asb;
     asb.init();
+  }
+
+  public void setAssemblerParallel(Assembler asb) {
+    this.assembler = asb;
   }
 
   /**
@@ -122,9 +156,49 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
     this.setChanged();
     this.notifyObservers(this);
   }
+  
+  private static void inheritIO(final InputStream src, final PrintStream dest) {
+    new Thread(new Runnable() {
+      public void run() {
+        @SuppressWarnings("resource")
+        Scanner sc = new Scanner(src);
+        while (sc.hasNextLine()) {
+          dest.println(sc.nextLine());
+        }
+      }
+    }).start();
+  }
 
+  public void executeParallel(int rank) throws Exception {
+    ((FemAssemblerParallel) assembler).getDataManager().newEquations(rank);
+    ((FemAssemblerParallel) assembler).getDataManager().setSparseDs(rank);
+    ((FemAssemblerParallel) assembler).getDataManager().getCuu();
+  }
+  
+  
   @Override
   public void execute() throws Exception {
+    int cores = ((FemAssemblerParallel) assembler).getDataManager().getNumProcesses();
+    
+    this.sendRemoteAssembler(((FemAssemblerParallel) assembler).getDataManager());
+    
+    try {
+      ProcessBuilder pb = new ProcessBuilder()
+          .command("/usr/lib/jvm/java-10-oracle/bin/java",
+             "-jar", "/home/gabriela/Programas/MPJ/lib/starter.jar",
+             "-np", "" + cores, "-Djava.library.path=/home/gabriela/git/insane/br.ufmg.dees.insane.solution/src/main/resources/br/ufmg/dees/insane/solution/libies_linux_x64",
+             "-Dfile.encoding=UTF-8", 
+             "-classpath /home/gabriela/git/insane/br.ufmg.dees.insane.solution/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.analysismodel/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.analysismodel/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.util/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.util/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.images/target/classes:/home/gabriela/.m2/repository/net/sourceforge/parallelcolt/parallelcolt/0.10.0/parallelcolt-0.10.0.jar:/home/gabriela/.m2/repository/net/sourceforge/jplasma/jplasma/1.2.0/jplasma-1.2.0.jar:/home/gabriela/.m2/repository/net/sourceforge/jplasma/core-lapack/0.1/core-lapack-0.1.jar:/home/gabriela/.m2/repository/net/sourceforge/f2j/arpack_combined_all/0.1/arpack_combined_all-0.1.jar:/home/gabriela/.m2/repository/net/sourceforge/jtransforms/jtransforms/2.4.0/jtransforms-2.4.0.jar:/home/gabriela/.m2/repository/junit/junit/4.12/junit-4.12.jar:/home/gabriela/.m2/repository/net/sourceforge/csparsej/csparsej/1.1.1/csparsej-1.1.1.jar:/home/gabriela/.m2/repository/net/sourceforge/parallelcolt/optimization/1.0/optimization-1.0.jar:/home/gabriela/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/gabriela/.m2/repository/com/googlecode/netlib-java/netlib-java/0.9.3/netlib-java-0.9.3.jar:/home/gabriela/.m2/repository/com/github/rwl/JKLU/1.0.0/JKLU-1.0.0.jar:/home/gabriela/.m2/repository/com/github/rwl/BTFJ/1.0.1/BTFJ-1.0.1.jar:/home/gabriela/.m2/repository/com/github/rwl/AMDJ/1.0.1/AMDJ-1.0.1.jar:/home/gabriela/.m2/repository/com/github/rwl/COLAMDJ/1.0.1/COLAMDJ-1.0.1.jar:/home/gabriela/.m2/repository/net/java/dev/jna/jna/5.0.0/jna-5.0.0.jar:/home/gabriela/git/insane/br.ufmg.dees.insane.assembler/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.assembler/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.materialmedia/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.materialmedia/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.continuouspointmodel/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.continuouspointmodel/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.model/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.model/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.geometry/target/classes br.ufmg.dees.insane.solution.SteadyStateParallel")
+          .redirectErrorStream(true);
+      Process p = pb.start();
+      inheritIO(p.getInputStream(), System.out);
+      inheritIO(p.getErrorStream(), System.err);
+    } catch (Exception e) {
+      String err = "Erro de Leitura de Dados.\n" + e.getMessage();
+      System.out.println(err);
+    }   
+    
+    
     if (assembler.getSizeOfXu() != 0) {
       sel.setBVector(new IVector(assembler.getSizeOfXu()));
       assembler.addLoading(loadCombination);
@@ -382,5 +456,63 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
     }
     return despilacement;
   }
-
+  
+  /**
+   * @param dataManager
+   */
+  public void sendRemoteAssembler(DataManager dataManager) {
+    try {
+      registry = LocateRegistry.createRegistry(5099);
+      RemoteDataManager stub = (RemoteDataManager) UnicastRemoteObject.exportObject(dataManager, 5099);
+      registry.bind("solution", stub);
+    } catch (Exception err) {
+      System.out.println(err);
+    }
+  }
+  
+  /**
+   * @return
+   */
+  public ArrayList<byte[]> getRemoteAssembler() {
+    try {
+      registry = LocateRegistry.getRegistry("localhost", 5099);
+    } catch (RemoteException e) {
+      e.printStackTrace();
+    }
+    try {
+      for (String bindingName : registry.list()) {
+        if (bindingName.equals("solution")) {
+          RemoteDataManager stub = (RemoteDataManager) registry.lookup(bindingName);
+          ArrayList<byte[]> rcv = stub.sendRemoteByte();
+          return rcv;
+        }
+      }
+    } catch (RemoteException | NotBoundException e) {
+      e.printStackTrace();
+    }
+    return null;
+  }
+  
+  public void scatterDataManager(FemAssemblerParallel asb, int rank, int size) throws IOException {
+    
+    if (rank == 0) {
+      for (int i = 1; i < size; i++) {
+        byte[] send = asb.getDataManager().getData().get(i);
+        MPI.COMM_WORLD.Send(send, 0, send.length, MPI.BYTE, i, 1000);
+      }
+      asb.getDataManager().readData(asb.getDataManager().getData().get(0));
+      
+    } else {
+      Status status = MPI.COMM_WORLD.Probe(0, 1000);
+      int length = status.Get_count(MPI.BYTE);
+      byte[] data = new byte[length];
+      MPI.COMM_WORLD.Recv(data, 0, data.length, MPI.BYTE, 0, 1000);
+      asb.getDataManager().readData(data);
+    }
+    
+    
+   
+    
+  }
+  
 }
