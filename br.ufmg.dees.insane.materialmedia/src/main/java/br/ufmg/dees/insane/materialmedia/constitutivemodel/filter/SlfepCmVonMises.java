@@ -26,7 +26,11 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
+import java.io.Serializable;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
@@ -34,9 +38,6 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Hardenable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
-import java.io.Serializable;
-import java.util.HashMap;
 
 /**
  * This class represents a ElastoPlastic VonMises constitutive model.
@@ -444,11 +445,17 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
     i.setTensor((d.ikvecjl(d)).getTensor());
     Tensor aux = d.ijveckl(d);
     Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
-    /*
-     * if (am instanceof PlaneStress) { Tensor p = new Tensor(4); p.setValue(1, 1, 1, 1, 2.0 / 3.0); p.setValue(1, 2, 1,
-     * 2, -1.0 / 3.0); p.setValue(2, 1, 2, 1, -1.0 / 3.0); p.setValue(2, 2, 2, 2, 2.0 / 3.0); p.setValue(3, 3, 3, 3,
-     * 2.0); aux1 = p; }
-     */
+    
+		if (am instanceof PlaneStress) {
+			Tensor p = new Tensor(4);
+			p.setValue(1, 1, 1, 1, 2.0 / 3.0);
+			p.setValue(1, 2, 1, 2, -1.0 / 3.0);
+			p.setValue(2, 1, 2, 1, -1.0 / 3.0);
+			p.setValue(2, 2, 2, 2, 2.0 / 3.0);
+			p.setValue(3, 3, 3, 3, 2.0);
+			aux1 = p;
+		}
+    
 
     // aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
     // -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]

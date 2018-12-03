@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
 
 /**
@@ -65,7 +66,8 @@ public class ConstructFace {
    * 
    * @param heList the list of half-edges of the loop
    */
-  public void addFace(LinkedList<HalfEdge> heList) {
+  @SuppressWarnings("unchecked")
+public void addFace(LinkedList<HalfEdge> heList) {
     this.loop = new Loop();
     this.loop.setHalfEdgeList(heList);
 
@@ -73,7 +75,9 @@ public class ConstructFace {
       heList.get(i).setLoop(loop);
     }
 
+    //HashMap<String, Object> values = (HashMap<String, Object>)face.getValues().clone();
     this.face = new Face((dataStructure.getFacesList().size() + 1) + "", loop);
+   // this.face.setValues(values);
     this.loop.setFace(face);
     this.dataStructure.getFacesList().add(face);
   }

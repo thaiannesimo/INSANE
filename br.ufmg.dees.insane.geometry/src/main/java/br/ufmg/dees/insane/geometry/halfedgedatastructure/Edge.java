@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.geometry.halfedgedatastructure;
 
 import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.Serializable;
 import java.util.HashMap;
@@ -54,76 +55,46 @@ public class Edge implements Serializable, Comparable<Edge> {
   private boolean isOuterEdge = false;
 
   /**
-   * Returns the isOuterEdge.
-   * @return the isOuterEdge
-   */
-  public boolean isOuterEdge() {
-    return isOuterEdge;
-  }
-
-  /**
-   * Sets the isOuterEdge.
-   * @param isOuterEdge the isOuterEdge to set
-   */
-  public void setOuterEdge(boolean isOuterEdge) {
-    this.isOuterEdge = isOuterEdge;
-  }
-
-  /**
    * The constructor default.
    */
   public Edge() {
     this.values = new HashMap<String, Object>();
   }
 
-  /**
-   * The constructor of this class.
-   * 
-   * @param heR The right halfedge.
-   * @param heL The left halfedge.
-   */
-  public Edge(HalfEdge heR, HalfEdge heL) {
-    this.values = new HashMap<String, Object>();
-    this.rightHalfEdge = heR;
-    this.leftHalfEdge = heL;
-    this.vStart = rightHalfEdge.getVertex();
-    this.vEnd = leftHalfEdge.getVertex();
-    this.id = vStart.getId() + "-" + vEnd.getId();
-  }
-
-  /**
-   * The constructor of this class.
-   * 
-   * @param v1 The first vertex.
-   * @param v2 The second vertex.
-   */
+	/**
+	 * The constructor of this class.
+	 * 
+	 * @param v1 The first vertex.
+	 * @param v2 The second vertex.
+	 */
   public Edge(Vertex v1, Vertex v2) {
     this.values = new HashMap<String, Object>();
     this.vStart = v1;
     this.vEnd = v2;
-    this.rightHalfEdge = new HalfEdge(v1, this);
-    this.leftHalfEdge = new HalfEdge(v2, this);
+    this.leftHalfEdge = new HalfEdge(v1, this);
+    this.rightHalfEdge = new HalfEdge(v2, this);
     this.id = vStart.getId() + "-" + vEnd.getId();
   }
 
-  /**
-   * The constructor of this class.
-   * 
-   * @param v1 The first vertex.
-   * @param v2 The second vertex.
-   * @param iD The vertex id.
-   */
-  public Edge(String iD, Vertex v1, Vertex v2) {
-    this.vStart = v1;
-    this.vEnd = v2;
-    this.rightHalfEdge = new HalfEdge(v1, this);
-    this.leftHalfEdge = new HalfEdge(v2, this);
-    this.id = iD;
-    this.values = new HashMap<String, Object>();
-  }
+	/**
+	 * The constructor of this class.
+	 * 
+	 * @param v1 The first vertex.
+	 * @param v2 The second vertex.
+	 * @param iD The vertex id.
+	 */
+	public Edge(String iD, Vertex v1, Vertex v2) {
+		this.values = new HashMap<String, Object>();
+		this.vStart = v1;
+		this.vEnd = v2;
+		this.leftHalfEdge = new HalfEdge(v1, this);
+		this.rightHalfEdge = new HalfEdge(v2, this);
+		this.id = iD;
+	}
 
   /**
    * getLeftHalfEdge.
+   * 
    * @return Returns the leftHalfEdge.
    */
   public HalfEdge getLeftHalfEdge() {
@@ -132,7 +103,9 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * setLeftHalfEdge.
-   * @param leftHalfEdge The leftHalfEdge to set.
+   * 
+   * @param leftHalfEdge
+   *          The leftHalfEdge to set.
    */
   public void setLeftHalfEdge(HalfEdge leftHalfEdge) {
     this.leftHalfEdge = leftHalfEdge;
@@ -140,6 +113,7 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * getRightHalfEdge.
+   * 
    * @return Returns the rightHalfEdge.
    */
   public HalfEdge getRightHalfEdge() {
@@ -148,7 +122,9 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * setRightHalfEdge.
-   * @param rightHalfEdge The rightHalfEdge to set.
+   * 
+   * @param rightHalfEdge
+   *          The rightHalfEdge to set.
    */
   public void setRightHalfEdge(HalfEdge rightHalfEdge) {
     this.rightHalfEdge = rightHalfEdge;
@@ -156,6 +132,7 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * getVEnd.
+   * 
    * @return Returns the vEnd.
    */
   public Vertex getVEnd() {
@@ -164,7 +141,9 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * setVEnd.
-   * @param end The vEnd to set.
+   * 
+   * @param end
+   *          The vEnd to set.
    */
   public void setVEnd(Vertex end) {
     vEnd = end;
@@ -172,6 +151,7 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * getVStart.
+   * 
    * @return Returns the vStart.
    */
   public Vertex getVStart() {
@@ -180,7 +160,9 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * setVStart.
-   * @param start The vStart to set.
+   * 
+   * @param start
+   *          The vStart to set.
    */
   public void setVStart(Vertex start) {
     vStart = start;
@@ -188,6 +170,7 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * getCenter.
+   * 
    * @return Returns the center of control.
    */
   public Vertex getCenter() {
@@ -196,7 +179,9 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * setCenter.
-   * @param v The center to set.
+   * 
+   * @param v
+   *          The center to set.
    */
   public void setCenter(Vertex v) {
     center = v;
@@ -204,6 +189,7 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * getControl1.
+   * 
    * @return Returns the vertex of control.
    */
   public Vertex getControl1() {
@@ -212,7 +198,9 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * setControl1.
-   * @param control The control to set.
+   * 
+   * @param control
+   *          The control to set.
    */
   public void setControl1(Vertex control) {
     control1 = control;
@@ -220,6 +208,7 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * getControl2.
+   * 
    * @return Returns the vertex of control 2.
    */
   public Vertex getControl2() {
@@ -228,7 +217,9 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * setControl2.
-   * @param control The vertex of control 2 to set.
+   * 
+   * @param control
+   *          The vertex of control 2 to set.
    */
   public void setControl2(Vertex control) {
     control2 = control;
@@ -236,6 +227,7 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * getId.
+   * 
    * @return Returns the id.
    */
   public String getId() {
@@ -244,7 +236,9 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * setId.
-   * @param id The id to set.
+   * 
+   * @param id
+   *          The id to set.
    */
   public void setId(String id) {
     this.id = id;
@@ -252,6 +246,7 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * Returns the shapeCurve.
+   * 
    * @return the shapeCurve
    */
   public Curve getShapeCurve() {
@@ -260,7 +255,9 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * Sets the shapeCurve.
-   * @param shapeCurve the shapeCurve to set
+   * 
+   * @param shapeCurve
+   *          the shapeCurve to set
    */
   public void setShapeCurve(Curve shapeCurve) {
     this.shapeCurve = shapeCurve;
@@ -268,6 +265,7 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * Returns the values.
+   * 
    * @return the values
    */
   public HashMap<String, Object> getValues() {
@@ -277,7 +275,8 @@ public class Edge implements Serializable, Comparable<Edge> {
   /**
    * Returns a value.
    * 
-   * @param key The key of the value.
+   * @param key
+   *          The key of the value.
    * @return The vertex value.
    */
   public Object getValue(String key) {
@@ -286,7 +285,9 @@ public class Edge implements Serializable, Comparable<Edge> {
 
   /**
    * Sets the values.
-   * @param values the values to set
+   * 
+   * @param values
+   *          the values to set
    */
   public void setValues(HashMap<String, Object> values) {
     this.values = values;
@@ -295,12 +296,34 @@ public class Edge implements Serializable, Comparable<Edge> {
   /**
    * The method set a value at a key of the edge values.
    * 
-   * @param key The key of the value.
-   * @param value The value.
+   * @param key
+   *          The key of the value.
+   * @param value
+   *          The value.
    */
   public void setValue(String key, Object value) {
     this.values.put(key, value);
   }
+  
+  /**
+   * Returns the isOuterEdge.
+   * 
+   * @return the isOuterEdge
+   */
+  public boolean isOuterEdge() {
+    return isOuterEdge;
+  }
+
+  /**
+   * Sets the isOuterEdge.
+   * 
+   * @param isOuterEdge
+   *          the isOuterEdge to set
+   */
+  public void setOuterEdge(boolean isOuterEdge) {
+    this.isOuterEdge = isOuterEdge;
+  }
+
 
   /**
    * The method to get the edge length.
@@ -318,7 +341,8 @@ public class Edge implements Serializable, Comparable<Edge> {
    * A method to turn the Edges comparable, just to be possible a TreeSet of
    * Edges.
    * 
-   * @param edge The Edge to be compared with this.
+   * @param edge
+   *          The Edge to be compared with this.
    * @return 1
    */
   public int compareTo(Edge edge) {
@@ -331,13 +355,57 @@ public class Edge implements Serializable, Comparable<Edge> {
   /**
    * A method to analyze if two edges are similar.
    * 
-   * @param edge The edge to be compared to this.
+   * @param edge
+   *          The edge to be compared to this.
    * @return true if both edges have the same vertices. False otherwise.
    */
   public boolean isSimilarTo(Edge edge) {
-    boolean isSimilar = (this.getVStart().isTheSame(edge.getVStart()) && this.getVEnd().isTheSame(edge.getVEnd()))
-        || (this.getVStart().isTheSame(edge.getVEnd()) && this.getVEnd().isTheSame(edge.getVStart()));
+    boolean isSimilar = (this.getVStart().isTheSame(edge.getVStart()) && this.getVEnd().isTheSame(edge.getVEnd())) || (this.getVStart().isTheSame(edge.getVEnd()) && this.getVEnd().isTheSame(edge.getVStart()));
 
     return isSimilar;
+  }
+
+  public IPoint3d intersec(Edge edge) {
+
+    double x1i = this.getVStart().getCoords().getX();
+    double y1i = this.getVStart().getCoords().getY();
+    double z1i = this.getVStart().getCoords().getZ();
+    
+    double x1f = this.getVEnd().getCoords().getX();
+    double y1f = this.getVEnd().getCoords().getY();
+    double z1f = this.getVEnd().getCoords().getZ();
+    
+    double a1 = (y1f-y1i)/(x1f-x1i);
+    double b1 = y1f - (a1*x1f);
+    
+    double x2i = edge.getVStart().getCoords().getX();
+    double y2i = edge.getVStart().getCoords().getY();
+    double z2i = edge.getVStart().getCoords().getZ();
+    
+    double x2f = edge.getVEnd().getCoords().getX();
+    double y2f = edge.getVEnd().getCoords().getY();
+    double z2f = edge.getVEnd().getCoords().getZ();
+    
+    double a2 = (y2f-y2i)/(x2f-x2i);
+    double b2 = y2f - (a2*x2f);
+
+    /*
+     * Temos duas retas com as equações: y = a1 * x + b1 y = a2 * x + b2 Como
+     * queremos verificar a intersecção, fazemos y(reta1) = y(reta2) onde
+     * teremos: a1 * x + b1 = a2 * x + b2 Isolando o valor de x temos: x = ( b2
+     * - b1 ) / (a1 - a2) Se a1 == a2 teremos um erro (divisão por zero), o que
+     * indica que as retas são paralelas (não têm intersecção). Utilizaremos o
+     * valor de x em alguma das equações acima: y = a1 * x + b1
+     */
+
+    IPoint3d intersec = new IPoint3d();
+
+      double x = (b2 - b1) / (a2 - a1);
+      double y = (a1 * x) + b1;
+      intersec.setX(x);
+      intersec.setY(y);
+      intersec.setZ(z1f);
+
+    return intersec;
   }
 }

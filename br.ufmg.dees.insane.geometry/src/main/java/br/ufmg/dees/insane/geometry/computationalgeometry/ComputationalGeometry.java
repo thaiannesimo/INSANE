@@ -955,6 +955,37 @@ public final class ComputationalGeometry {
       return null;
     }
   }
+  
+  public static IPoint3d intersec2d(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
+    if (intersects(pInitialL1, pFinalL1, pInitialL2, pFinalL2)) {
+      
+      double x1i = pInitialL1.getX();
+      double y1i = pInitialL1.getY();
+      double x1f = pFinalL1.getX();
+      double y1f = pFinalL1.getY();
+      double x2i = pInitialL2.getX();
+      double y2i = pInitialL2.getY();
+      double x2f = pFinalL2.getX();
+      double y2f = pFinalL2.getY();
+      
+      double a1 = (y1f - y1i)/(x1f-x1i);
+      double b1 = (x1f*y1i - x1i*y1f)/(x1f-x1i);
+      double a2 = (y2f - y2i)/(x2f-x2i);
+      double b2 = (x2f*y2i - x2i*y2f)/(x2f-x2i);
+ 
+     
+      double x = (b2-b1)/(a1-a2);
+      double y = (a1*x)+b1;
+      
+      IPoint3d iPoint = new IPoint3d(x, y);
+    
+
+      return iPoint;
+    }else {
+      return null;
+    }
+    
+  }
 
   /**
    * Returns the intersection point between the straight line defined by
@@ -1006,3 +1037,4 @@ public final class ComputationalGeometry {
   }
 
 } // end of this class
+

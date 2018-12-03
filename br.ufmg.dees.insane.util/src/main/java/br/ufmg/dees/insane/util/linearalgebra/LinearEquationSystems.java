@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.util.linearalgebra;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
 /**
  * A class representing a linear equation system.
@@ -761,4 +762,57 @@ public class LinearEquationSystems implements Serializable {
     roots.setElement(2, y3 - a / 3.0);
     return roots;
   }
+  
+  public static ArrayList<String> getValidSolverTypesFromInsane() {
+	  ArrayList<String> solverTypesId = new ArrayList<>();
+	  solverTypesId.add("Sparse");
+	  solverTypesId.add("Flame");
+	  solverTypesId.add("Skyline");
+	  solverTypesId.add("Cholesky");
+	  solverTypesId.add("Crout");
+	  return solverTypesId;
+  }
+  
+  public static int getSolverType(String label) {
+	  int solverType = 200;
+	  if(label.equals("Sparse")) {
+		  solverType = 200;
+	  }
+	  if(label.equals("Flame")) {
+		  solverType = 100;
+	  }
+	  if(label.equals("Skyline")) {
+		  solverType = 9;
+	  }
+	  if(label.equals("Cholesky")) {
+		  solverType = 5;
+	  }
+	  if(label.equals("Crout")) {
+		  solverType = 6;
+	  }
+	  return solverType;
+  }
+  
+  public static String getSolverTypeLabel(int index) {
+	  String label = "Sparse";
+	  if(index==200) {
+		  label = "Sparse";
+	  }
+	  if(index==100) {
+		  label = "Flame";
+	  }
+	  if(index==9) {
+		  label = "Skyline";
+	  }
+	  if(index==5) {
+		  label = "Cholesky";
+	  }
+	  if(index==6) {
+		  label = "Crout";
+	  }
+	  return label;
+  }
+  
+  
+  
 }

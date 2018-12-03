@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -84,6 +85,28 @@ public abstract class EquilibriumPath extends Solution implements Observer, Seri
    */
   public void setCurrentStep(int cStep) {
     this.currentStep = cStep;
+  }
+  
+  public static ArrayList<String> getValidEquilibriumTypesFromInsane(){
+	  ArrayList<String>eqTypesId = new ArrayList<>();
+	  eqTypesId.add("Tangent");
+	  eqTypesId.add("Secant");
+	  eqTypesId.add("Elastic");
+	  return eqTypesId;
+  }
+  
+  public static int getEquilibriumType(String label) {
+	  int eqType = 1;
+	  if(label.equals("Tangent")) {
+		  eqType = 1;
+	  }
+	  if(label.equals("Secant")) {
+		  eqType = 2;
+	  }
+	  if(label.equals("Elastic")) {
+		  eqType = 3;
+	  }
+	  return eqType;
   }
 
 }

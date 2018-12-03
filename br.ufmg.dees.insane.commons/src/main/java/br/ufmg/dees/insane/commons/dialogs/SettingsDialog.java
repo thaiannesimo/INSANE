@@ -149,8 +149,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
     this.intFrame = parent;
     this.state = (ViewState) ((IView) this.intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",
-        intFrame.getOwner().getLocale());
+    this.bundle = ResourceBundle.getBundle("DrawingAreaJogl",intFrame.getOwner().getLocale());
 
     this.vertexVisualizable = state.getVertexVisualizable();
     this.edgeVisualizable = state.getEdgeVisualizable();
@@ -429,12 +428,12 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
     JPanel idPanel = new JPanel();
     idPanel.setLayout(null);
-    idPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSId"),
+    idPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSID"),
         TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     Dimension dim3 = new Dimension(width - 20, 74);
     this.setDimensionComponent(idPanel, dim3);
 
-    idOn.setText(bundle.getString("dlgSIdOnOff"));
+    idOn.setText(bundle.getString("dlgSIDOnOff"));
     idOn.setFont(new Font("Arial", Font.PLAIN, 11));
     idOn.setBounds(10, 15, width - 50, 25);
     idOn.addActionListener(new ActionListener() {
@@ -746,12 +745,12 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
     JPanel idPanel = new JPanel();
     idPanel.setLayout(null);
-    idPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSId"),
+    idPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSID"),
         TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     Dimension dim3 = new Dimension(width - 20, 74);
     this.setDimensionComponent(idPanel, dim3);
 
-    idOn.setText(bundle.getString("dlgSIdOnOff"));
+    idOn.setText(bundle.getString("dlgSIDOnOff"));
     idOn.setFont(new Font("Arial", Font.PLAIN, 11));
     idOn.setBounds(10, 15, width - 50, 25);
     idOn.addActionListener(new ActionListener() {
@@ -1089,12 +1088,12 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
     JPanel idPanel = new JPanel();
     idPanel.setLayout(null);
-    idPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSId"),
+    idPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSID"),
         TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     Dimension dim3 = new Dimension(width - 20, 74);
     this.setDimensionComponent(idPanel, dim3);
 
-    idOn.setText(bundle.getString("dlgSIdOnOff"));
+    idOn.setText(bundle.getString("dlgSIDOnOff"));
     idOn.setFont(new Font("Arial", Font.PLAIN, 11));
     idOn.setBounds(10, 15, width - 50, 25);
     idOn.addActionListener(new ActionListener() {

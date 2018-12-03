@@ -24,7 +24,15 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.full;
+package br.ufmg.dees.insane.ui.rich.full.view.command;
+
+import java.awt.Toolkit;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.ObjectInputStream;
+
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -35,14 +43,6 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglFile;
 
-import java.awt.Toolkit;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
-
-import javax.swing.JFileChooser;
-import javax.swing.JOptionPane;
-
 /**
  * This class is an implementation of the interface Command. It's unabled to
  * undo or redo. Its "execute" opens a mesh model calling a file chooser to get
@@ -52,7 +52,7 @@ import javax.swing.JOptionPane;
  * @since 20/11/2011
  * @see gui.command.Command
  */
-public class OpenMeshCommand implements Command {
+public class OpenMeshHedsObjCommand implements Command {
 
   private InsaneInterface parent;
   private JFileChooser fileChooser = new JFileChooser();
@@ -64,7 +64,7 @@ public class OpenMeshCommand implements Command {
    * 
    * @param parent The JFrame parent.
    */
-  public OpenMeshCommand(InsaneInterface parent) {
+  public OpenMeshHedsObjCommand(InsaneInterface parent) {
     this.parent = parent;
     fileChooser.setFileFilter(filter);
   }

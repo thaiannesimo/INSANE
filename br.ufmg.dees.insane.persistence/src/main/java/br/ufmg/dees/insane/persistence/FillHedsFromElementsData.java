@@ -583,6 +583,15 @@ public class FillHedsFromElementsData {
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
+            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Triangular.TriangularInterfaceElement.T3")) {
+              solid.setValue("Shape", "T3");
+              LinkedList<Vertex> vList = new LinkedList<Vertex>();
+              for (int i = 0; i < incidence.size(); i++) {
+                Vertex v = verticesMap.get(incidence.get(i));
+                v.getFacesId().add(label);
+                vList.add(v);
+              }
+              createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T6")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6")) {
               solid.setValue("Shape", "T6");
@@ -1755,7 +1764,7 @@ public class FillHedsFromElementsData {
       // on the list.
       // If it doesn't just put it on the list.
       if (checkVertex(vertices.get(i), solid.getVerticesList())) {
-        Vertex v = (searchVertex(vertices.get(i), solid.getVerticesList()));
+        Vertex v = (searchVertex(vertices.get(i), heModel.getVerticesList()));
         // this.addVertex(v);
         // Vertex v = this.verticesMap.get(vertices.get(i).getId());
         int cont = vertices.indexOf(vertices.get(i));
@@ -1768,34 +1777,39 @@ public class FillHedsFromElementsData {
       if ((i + 1) == vertices.size()) {
         // A edge is create.
         edge = new Edge(vertices.get(i), vertices.getFirst());
-        edge.getRightHalfEdge().setLoop(loop);
+        //edge.getRightHalfEdge().setLoop(loop);
         edge.getLeftHalfEdge().setLoop(loop);
+       
         // Check if the edge exist. If it does, search the respective
         // edge and put it on the
         // list.
         // If it doesn't create the edge and put it on the list.
-        if (checkEdge(edge, solid.getEdgesList())) {
-          edge = searchEdge(edge, solid.getEdgesList());
-          he = new HalfEdge(vertices.get(i), loop, edge);
+        if (checkEdge(edge, heModel.getEdgesList())) {
+          edge = searchEdge(edge, heModel.getEdgesList());
+          he = edge.getRightHalfEdge();
+          //he = new HalfEdge(vertices.get(i), loop, edge);
           // The halfEdegs are created and add in the loop list of
           // this face.
           loop.getHalfEdgeList().add(he);
         } else {
-          he = new HalfEdge(vertices.get(i), loop, edge);
+        	 he = edge.getLeftHalfEdge();
+         // he = new HalfEdge(vertices.get(i), loop, edge);
           loop.getHalfEdgeList().add(he);
           solid.getEdgesList().add(edge);
           edges.add(edge);
         }
       } else {
         edge = new Edge(vertices.get(i), vertices.get(i + 1));
-        edge.getRightHalfEdge().setLoop(loop);
+       // edge.getRightHalfEdge().setLoop(loop);
         edge.getLeftHalfEdge().setLoop(loop);
-        if (checkEdge(edge, solid.getEdgesList())) {
-          edge = searchEdge(edge, solid.getEdgesList());
-          he = new HalfEdge(vertices.get(i), loop, edge);
+        if (checkEdge(edge, heModel.getEdgesList())) {
+          edge = searchEdge(edge, heModel.getEdgesList());
+         // he = new HalfEdge(vertices.get(i), loop, edge);
+          he = edge.getRightHalfEdge();
           loop.getHalfEdgeList().add(he);
         } else {
-          he = new HalfEdge(vertices.get(i), loop, edge);
+        	 he = edge.getLeftHalfEdge();
+             //he = new HalfEdge(vertices.get(i), loop, edge);
           loop.getHalfEdgeList().add(he);
           solid.getEdgesList().add(edge);
           edges.add(edge);

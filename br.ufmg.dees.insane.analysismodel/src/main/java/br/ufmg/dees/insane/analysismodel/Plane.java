@@ -172,32 +172,34 @@ public abstract class Plane extends AnalysisModel {
     double exy = s.getElement(2);
     double angle = 0.0;
 
-    if (Math.abs(ex) < Plane.ZERO) {
-      ex = 0.0;
-    }
-    if (Math.abs(ey) < Plane.ZERO) {
-      ey = 0.0;
-    }
-    if (Math.abs(exy) < Plane.ZERO) {
-      exy = 0.0;
-    }
+//    if (Math.abs(ex) < Plane.ZERO) {
+//      ex = 0.0;
+//    }
+//    if (Math.abs(ey) < Plane.ZERO) {
+//      ey = 0.0;
+//    }
+//    if (Math.abs(exy) < Plane.ZERO) {
+//      exy = 0.0;
+//    }
+//
+//    if (exy > 0.0 && ex > ey) {
+//      angle = 0.5 * Math.atan(exy / (ex - ey));
+//    } else if (exy < 0.0 && ex > ey) {
+//      angle = -0.5 * Math.atan(exy / (ex - ey));
+//    } else if (exy > 0.0 && ex < ey) {
+//      angle = 0.5 * Math.atan(exy / (ex - ey));
+//    } else if (exy == 0.0 && ex < ey) {
+//      angle = 0.5 * Math.PI;
+//    } else if (exy == 0.0 && ex > ey) {
+//      angle = 0.0;
+//    } else if (exy == 0.0 && ex < ey) {
+//      angle = 0.5 * Math.PI;
+//    } else if (exy < 0.0 && ex < ey) {
+//      angle = -0.5 * Math.atan(exy / (ex - ey));
+//    }
 
-    if (exy > 0.0 && ex > ey) {
-      angle = 0.5 * Math.atan(exy / (ex - ey));
-    } else if (exy < 0.0 && ex > ey) {
-      angle = -0.5 * Math.atan(exy / (ex - ey));
-    } else if (exy > 0.0 && ex < ey) {
-      angle = 0.5 * Math.atan(exy / (ex - ey));
-    } else if (exy == 0.0 && ex < ey) {
-      angle = 0.5 * Math.PI;
-    } else if (exy == 0.0 && ex > ey) {
-      angle = 0.0;
-    } else if (exy == 0.0 && ex < ey) {
-      angle = 0.5 * Math.PI;
-    } else if (exy < 0.0 && ex < ey) {
-      angle = -0.5 * Math.atan(exy / (ex - ey));
-    }
-
+    angle = 0.5 * Math.atan2(exy,(ex - ey));
+    
     return angle;
   }
 

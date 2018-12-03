@@ -105,6 +105,8 @@ public class OpenMeshCommand implements Command {
 
         this.parent = new InternalInterfacePlaneMesh();
         this.owner.addInternalFrame(parent);
+        this.parent.setPath(newdirPath.getParent());
+        this.parent.setModelName(newdirPath.getName().replaceFirst(".imesh", ""));
         (((IView) parent.getView()).getController()).setModel(heds);
         (((IView) parent.getView()).getController()).fit();
         ((IView) parent.getView()).getDrawingArea().recompose();

@@ -448,4 +448,12 @@ public class FacesComposer implements Composable {
     // TODO Auto-generated method stub
   }
 
+public ArrayList<FaceDraw> getFacesList() {
+	return facesList;
+}
+
+public void setFacesList(ArrayList<FaceDraw> facesList) {
+	this.facesList = facesList;
+}
+
 }
