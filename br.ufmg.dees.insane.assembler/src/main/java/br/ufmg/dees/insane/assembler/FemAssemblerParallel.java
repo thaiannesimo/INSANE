@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.assembler;
 
+import br.ufmg.dees.insane.assembler.datamanager.DataManager;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaInitialStrainLoad;
@@ -96,12 +97,12 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   /** The FemModel of this Assembler. */
   private Model femmodel;
   
-//  private FemParDataManager dataManager;
-  
-  private HashMap<Integer, ArrayList<Element>> rankElementValues;
-  
-  private static Registry registry;
-
+  private HashMap<Integer, ArrayList<Element>> rankElementList;
+  private HashMap<Integer, ArrayList<Node>> rankNodeList;
+  private int nProcess;
+  private DataManager dataManager = new DataManager();
+  private int rank;
+  private int size;
   
   /**
    * The size of the vector Xu It is the same of the number of unknown degrees of freedom of the FemModel.
@@ -131,14 +132,6 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     this.femmodel = a;
   }
   
-//  public FemParDataManager getDataManager() {
-//    return this.dataManager;
-//  }
-//  
-//  public void setDataManager(FemParDataManager dataManager) {
-//    this.dataManager = dataManager;
-//  }
-
   @Override
   public int getSizeOfX() {
     return this.sizeOfX;
@@ -179,7 +172,40 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     return isSingular;
   }
   
-
+  public DataManager getDataManager() {
+    return this.dataManager;
+  }
+  
+  public void writeVectors() throws FileNotFoundException {
+    File fold = new File("/home/gabriela/Documents/vectors");
+    fold.delete();
+    File fnew = new File("/home/gabriela/Documents/vectors");
+    PrintWriter pW = null;
+//    try {
+//      for(int a = 0; a < this.nProcess; a++) {
+//        Iterator<Element> iterElm = this.rankElementValues.get(a).iterator();
+//        while(iterElm.hasNext()) {
+//          Element e = 
+//        }
+//      }
+//      pW = new PrintWriter(fnew);
+//      pW.println(eptr.length);
+//      int[] newPtr = new int[eptr.length + 1];
+//      System.arraycopy(eptr, 0, newPtr, 0, eptr.length);
+//      newPtr[newPtr.length - 1] = eind.length;
+//      int size =  newPtr.length;
+//      for (int i = 0; i < size - 1; i++) {
+//        StringBuilder ln = new StringBuilder();
+//        for (int j = newPtr[i]; j < newPtr[i + 1]; j++) {
+//          ln.append(eind[j] + " ");
+//        }
+//        pW.println(ln);
+//      }
+//    } finally {
+//      pW.close();
+//    }
+  }
+  
   @Override
   public IMatrix getC() throws Exception {
     IMatrix k = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
@@ -449,18 +475,22 @@ public class FemAssemblerParallel implements Assembler, Serializable {
 
   @Override
   public IVector getNp() {
-    IVector pr = new IVector(this.getSizeOfXu());
-    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+    ListIterator<Node> nodes = this.getDataManager().getNodeList().listIterator();
+    IVector pr = new IVector(this.getDataManager().xuLocal + this.getDataManager().xuNonLocal);
+   
     while (nodes.hasNext()) {
       Node node = nodes.next();
-      if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
-        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
-            pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
-                pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
-          }
+      if ((int) node.getNodeValuesObject("RANK") == this.rank) {
+        if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+          for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+            if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+              pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
+                  pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+            }
+          }      
         }
       }
+        
     }
     return (pr);
   }
@@ -526,18 +556,19 @@ public class FemAssemblerParallel implements Assembler, Serializable {
 
   @Override
   public IVector getEp() {
-    IVector efv = new IVector(this.getSizeOfXu());
-    efv.zero();
+    IVector efv = new IVector(this.getDataManager().xuLocal + this.getDataManager().xuNonLocal);
+    
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
-      Element element = elements.next();
+      Element element = elements.next();   
       int[] redEquations = this.getElementEquations(element);
+      boolean[] localEquations = this.readLocalEquations(element);
       IVector e = element.getE();
       // Adding elements' equivalent DualVariable vector to model's equivalent
       // DualVariable vector
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         int a = redEquations[i];
-        if (a > 0) {
+        if (a > 0 && localEquations[i]) {
           efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
         }
       }
@@ -936,21 +967,18 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       this.writeMetis(eptr, eind);
       this.startProcBuilder(cores);
       this.readMetisElements(cores);
+      this.readMetisNodes(cores);
     } catch (FileNotFoundException e) {
       e.printStackTrace();
     }
+    this.dataManager.setNumProcesses(this.rankElementList.size());
+    try {
+      this.dataManager.writeData(this.femmodel, this.rankNodeList, this.rankElementList);
+    } catch (IOException e) {
+      e.printStackTrace();
+    }    
     
-//    int nProc = this.dataManager.getRankElementValues().size();
-//    this.dataManager.setNProc(nProc);
-//    //Creating list to send 
-//    Object[] elementArray = new Object[nProc];
-//   
-//    for (int i = 0; i < nProc; i++) {    
-//      ArrayList<Element> elements = this.rankElementValues.get(i);
-//      elementArray[i] = elements;
-//    }
-//    this.dataManager.setElementArray(elementArray);
-    this.initLoading();
+    //this.initLoading();
   }  
 
   @Override
@@ -1007,6 +1035,29 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       i += nDof;
     }
     return equations;
+  }
+  
+  private boolean[] readLocalEquations(Element e) {
+    boolean[] localEquations = new boolean[e.getNumberOfDegreesOfFreedom()];
+    int i = 0;
+    ElementNode node;
+    int nodeRank;
+    int nDof;
+    ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
+    while(nodes.hasNext()) {
+      node = nodes.next();
+      nodeRank = (int) node.getNode().getNodeValuesObject("RANK");
+      nDof = node.getDofLables().getSize();
+      for (int j = 0; j < nDof; j++) {
+        if(nodeRank == this.rank) {
+          localEquations[i] = true;
+        } else {
+          localEquations[i] = false;
+        }
+        i++;
+      }
+    }
+    return localEquations;
   }
 
   @Override
@@ -2863,12 +2914,16 @@ public class FemAssemblerParallel implements Assembler, Serializable {
    * @param cores number of processors
    */
   public void readMetisElements(int cores) {
-    rankElementValues = new HashMap<Integer, ArrayList<Element>>(cores);
+    rankElementList = new HashMap<Integer, ArrayList<Element>>(cores);
+    rankNodeList = new HashMap<Integer, ArrayList<Node>>(cores);
     ArrayList<Element> elements = this.femmodel.getElementsList();
+    
     //Creating keys according to the number of processes
     for (int i = 0; i < cores; i++) {
       ArrayList<Element> rankElements = new ArrayList<Element>();
-      rankElementValues.put(i, rankElements);
+      rankElementList.put(i, rankElements);
+      ArrayList<Node> rankNodes = new ArrayList<Node>();
+      this.rankNodeList.put(i, rankNodes);
     }
     
     //Reading Metis results and filling the HashMap
@@ -2884,36 +2939,39 @@ public class FemAssemblerParallel implements Assembler, Serializable {
         ln = in.readLine();
         if (ln != null) {
           rank = Integer.parseInt(ln);
-          ArrayList<Element> rankElements = rankElementValues.get(rank);
+          ArrayList<Element> rankElements = rankElementList.get(rank);
           rankElements.add(elements.get(i));
-//          for (int a = 0;a < elements.get(i).getVertices().size(); a++) {
-//            Node n = elements.get(i).getVertices().get(a).getNode(); 
-//            if(n.nodeValuesContainsKey("rank")) {
-//              ArrayList<Integer> listRanks = (ArrayList<Integer>) n.getNodeValuesObject("rank");
-//              if(!listRanks.contains(rank)) {
-//                listRanks.add(rank);
-//              }
-//            } else {
-//              ArrayList<Integer> listRanks = new ArrayList<Integer>();
-//              listRanks.add(rank);
-//              n.setNodeValues("rank", listRanks);
-//            }
-//         }
-          
+          for (int a = 0;a < elements.get(i).getVertices().size(); a++) {
+            Node n = elements.get(i).getVertices().get(a).getNode(); 
+            if (n.nodeValuesContainsKey("rank")) {
+              ArrayList<Integer> listRanks = (ArrayList<Integer>) n.getNodeValuesObject("rank");
+              if (!listRanks.contains(rank)) {
+                listRanks.add(rank);
+                ArrayList<Node> rankNode = this.rankNodeList.get(rank);
+                rankNode.add(n);
+              }
+            } else {
+              ArrayList<Integer> listRanks = new ArrayList<Integer>();
+              listRanks.add(rank);
+              n.setNodeValues("rank", listRanks);
+              ArrayList<Node> rankNode = this.rankNodeList.get(rank);
+              rankNode.add(n);
+            }
+          }
           i++;
         }
       } while (ln != null);
       
       
       //Deleting HashMap's keys without values (processes not needed)
-      for (int j = 0; j < rankElementValues.size(); j++) { 
-        if (rankElementValues.containsKey(j)) {
-          if (rankElementValues.get(j).isEmpty()) {
-            rankElementValues.remove(j);
+      for (int j = 0; j < rankElementList.size(); j++) { 
+        if (rankElementList.containsKey(j)) {
+          if (rankElementList.get(j).isEmpty()) {
+            rankElementList.remove(j);
             for (int k = j + 1; k < cores; k++) {
-              if (rankElementValues.containsKey(k)) {
-                rankElementValues.put(k - 1, rankElementValues.get(k));
-                rankElementValues.remove(k);
+              if (rankElementList.containsKey(k)) {
+                rankElementList.put(k - 1, rankElementList.get(k));
+                rankElementList.remove(k);
               }
             }
             j = -1;
@@ -2930,35 +2988,29 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   /**
    * @param cores
    */
-//  public void readMetisNodes(int cores) {
-//    
-//    for (int i = 0; i < cores; i++) {
-//      ArrayList<Node> nArray = new ArrayList<Node>();
-//      this.rankNodeValues.put(i, nArray);
-//    }
-//    
-//    FileReader fnew = null;
-//    try {
-//      fnew = new FileReader("/home/gabriela/Documents/mesh.npart." + cores);
-//      @SuppressWarnings("resource")
-//      BufferedReader in = new BufferedReader(fnew);
-//      String ln = in.readLine();
-//      int i = 1;
-//      do {
-//        ln = in.readLine();
-//        if (ln != null) {
-//          ArrayList<Node> rankNodes = this.rankNodeValues.get(Integer.parseInt(ln));
-//          rankNodes.add(femmodel.getNode(Integer.toString(i)));
-//          i++;
-//        }
-//
-//      } while (ln != null);
-//    } catch (FileNotFoundException e) {
-//      e.printStackTrace();
-//    } catch (IOException e) {
-//      e.printStackTrace();
-//    }
-//  }
+  public void readMetisNodes(int cores) {    
+    FileReader fnew = null;
+    try {
+      fnew = new FileReader("/home/gabriela/Documents/mesh.npart." + cores);
+      @SuppressWarnings("resource")
+      BufferedReader in = new BufferedReader(fnew);
+      String ln = null;
+      int i = 1;
+      do {
+        ln = in.readLine();
+        if (ln != null) {
+          Node n = femmodel.getNode(Integer.toString(i));
+          n.setNodeValues("RANK", Integer.parseInt(ln));
+          i++;
+        }
+
+      } while (ln != null);
+    } catch (FileNotFoundException e) {
+      e.printStackTrace();
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+  }
   
   /**Start Metis routine for mesh partitioning.
    */
@@ -3036,80 +3088,6 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       }
     }).start();
   }
-  
-//  public void startProcBuilderAssembler(int cores) {
-//    try {
-//      ProcessBuilder pb = new ProcessBuilder();
-//      pb.command("/usr/lib/jvm/java-10-oracle/bin/java",
-//          "-jar",
-//          "/home/gabriela/MPJ/lib/starter.jar",
-//          "-np",
-//          "" + cores,
-//          "-Dfile.encoding=UTF-8",
-//          "-classpath",
-//          "/home/gabriela/git/insane/br.ufmg.dees.insane.assembler/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.assembler/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.analysismodel/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.analysismodel/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.util/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.util/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.images/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.materialmedia/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.materialmedia/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.continuouspointmodel/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.continuouspointmodel/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.model/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.model/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.geometry/target/classes:/home/gabriela/.m2/repository/junit/junit/4.12/junit-4.12.jar:/home/gabriela/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/gabriela/MPJ/lib/log4j-1.2.11.jar:/home/gabriela/MPJ/lib/mpi.jar:/home/gabriela/MPJ/lib/mpj.jar br.ufmg.dees.insane.assembler.FemAssemblerPar")
-//        .redirectErrorStream(true);
-//      Process p = pb.start();
-//      inheritIO(p.getInputStream(), System.out);
-//      inheritIO(p.getErrorStream(), System.err);
-//      p.waitFor();
-//    } catch (Exception e) {
-//      String err = "Erro de Leitura de Dados.\n" + e.getMessage();
-//      System.out.println(err);
-//    }   
-//  }
-  
-  
 
 
-  
-  
-  /**Performs the scatter MPI operation to distribute local element list
-   * @param myRank rank number at newComm
-   * @param size size number at newComm
-   * @param newComm new communicator
-   */
-//  @SuppressWarnings("unchecked")
-//  private void scatterElementList(int myRank, int size) {
-//    Object[] rcv1  = new Object[1];
-//    Object[] send1 = new Object[size];
-//    Object[] model = new Object[1];
-//    int[] xu = new int[1];
-//    if (myRank == 0) {
-//      send1 = this.elementArray;
-//      model[0] = this.femmodel;
-//      xu[0] = this.sizeOfXu;
-//    }
-//    MPI.COMM_WORLD.Scatter(send1, 0, 1, MPI.OBJECT, rcv1, 0, 1, MPI.OBJECT, 0);
-//    MPI.COMM_WORLD.Bcast(model, 0, 1, MPI.OBJECT, 0);
-//    MPI.COMM_WORLD.Bcast(xu, 0, 1, MPI.INT, 0);
-//    this.setModel((Model) model[0]);
-//    this.elementList = (ArrayList<Element>) rcv1[0];
-//    this.sizeOfXu = xu[0];
-//  }
-  
-  
-  
-//  public static <E> void writeSerializable(E obj) throws IOException {
-//    FileOutputStream fout = new FileOutputStream("/home/gabriela/metis/array.ser", false);
-//    ObjectOutputStream oos = new ObjectOutputStream(fout);
-//    oos.writeObject(obj);
-//    oos.close();
-//    fout.close();  
-//  }
-//
-//  public static <E> E readSerializable() throws IOException, ClassNotFoundException {
-//    FileInputStream fi = new FileInputStream(new File("/home/gabriela/metis/array.ser"));
-//    ObjectInputStream oi = new ObjectInputStream(fi);
-//  
-//    // Read objects
-//    @SuppressWarnings("unchecked")
-//    E obj = (E) oi.readObject();
-//    oi.close();
-//    fi.close();
-//    return (E) obj;
-//  }
-
-
-  
 }
