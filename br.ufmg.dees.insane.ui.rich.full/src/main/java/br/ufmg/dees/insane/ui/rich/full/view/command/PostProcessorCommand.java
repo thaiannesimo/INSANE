@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.full.view.command;
 
-import java.io.File;
-import java.text.DecimalFormat;
-
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -42,6 +39,9 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.LoadXmlFileDialog;
+
+import java.io.File;
+import java.text.DecimalFormat;
 
 /**
  * This command load the post-processor module.

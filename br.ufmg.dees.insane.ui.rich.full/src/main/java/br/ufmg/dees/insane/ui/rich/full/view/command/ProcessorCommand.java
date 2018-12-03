@@ -26,10 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.full.view.command;
 
-import java.util.ResourceBundle;
-
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -41,6 +37,10 @@ import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes
 import br.ufmg.dees.insane.ui.rich.full.InnerSolver;
 import br.ufmg.dees.insane.ui.rich.full.view.dialog.ProcessorFullDialog;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
+
+import java.util.ResourceBundle;
+
+import javax.swing.JOptionPane;
 
 /**
  * This command calls a dialog to set processor parameters.

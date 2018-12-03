@@ -26,15 +26,15 @@
 
 package br.ufmg.dees.insane.ui.rich.full.view.command;
 
-import java.io.File;
-
-import javax.swing.JFileChooser;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.DrawBuiltUpFrameDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
+
+import java.io.File;
+
+import javax.swing.JFileChooser;
 
 /**
  * PlaneFrameCommand class.

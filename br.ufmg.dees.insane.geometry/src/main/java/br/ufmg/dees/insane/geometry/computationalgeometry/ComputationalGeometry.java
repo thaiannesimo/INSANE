@@ -174,8 +174,7 @@ public final class ComputationalGeometry {
           angleCur = map.get(map.keySet().toArray()[i]);
           vCur = (Vertex) map.keySet().toArray()[i];
         } else if (angleCur == map.get(map.keySet().toArray()[i])) {
-          if (ov.getCoords().distanceSquared(vCur.getCoords()) > ov.getCoords()
-              .distanceSquared(((Vertex) map.keySet().toArray()[i]).getCoords())) {
+          if (ov.getCoords().distanceSquared(vCur.getCoords()) > ov.getCoords().distanceSquared(((Vertex) map.keySet().toArray()[i]).getCoords())) {
             continue;
           } else {
             angleCur = map.get(map.keySet().toArray()[i]);
@@ -245,11 +244,9 @@ public final class ComputationalGeometry {
    * @return The angle in degrees.
    */
   public static double angle(Vertex vrt1, Vertex vrt2, Vertex vrt3) {
-    double[] vector1 = { (vrt1.getCoords().getX() - vrt2.getCoords().getX()),
-        (vrt1.getCoords().getY() - vrt2.getCoords().getY()) };
+    double[] vector1 = { (vrt1.getCoords().getX() - vrt2.getCoords().getX()), (vrt1.getCoords().getY() - vrt2.getCoords().getY()) };
     IVector v1 = new IVector(vector1);
-    double[] vector2 = { (vrt3.getCoords().getX() - vrt2.getCoords().getX()),
-        (vrt3.getCoords().getY() - vrt2.getCoords().getY()) };
+    double[] vector2 = { (vrt3.getCoords().getX() - vrt2.getCoords().getX()), (vrt3.getCoords().getY() - vrt2.getCoords().getY()) };
     IVector v2 = new IVector(vector2);
     if (v2.getElement(1) >= 0) {
       double dot = v1.dot(v2);
@@ -298,11 +295,9 @@ public final class ComputationalGeometry {
    * @return the pseudo angle in rad.
    */
   public static double pseudoAngle(Vertex vrt1, Vertex vrt2, Vertex vrt3) {
-    double[] vector1 = { (vrt1.getCoords().getX() - vrt2.getCoords().getX()),
-        (vrt1.getCoords().getY() - vrt2.getCoords().getY()) };
+    double[] vector1 = { (vrt1.getCoords().getX() - vrt2.getCoords().getX()), (vrt1.getCoords().getY() - vrt2.getCoords().getY()) };
     IVector v1 = new IVector(vector1);
-    double[] vector2 = { (vrt3.getCoords().getX() - vrt2.getCoords().getX()),
-        (vrt3.getCoords().getY() - vrt2.getCoords().getY()) };
+    double[] vector2 = { (vrt3.getCoords().getX() - vrt2.getCoords().getX()), (vrt3.getCoords().getY() - vrt2.getCoords().getY()) };
     IVector v2 = new IVector(vector2);
     if (v2.getElement(1) >= 0) {
       double dot = v1.dot(v2);
@@ -365,7 +360,7 @@ public final class ComputationalGeometry {
     Vertex o = new Vertex("o", new IPoint3d(x / vertices.size(), y / vertices.size(), z / vertices.size()));
     return o;
   }
-  
+
   /**
    * The method return the Barycentre of a set of vertices.
    * 
@@ -412,10 +407,8 @@ public final class ComputationalGeometry {
 
       for (int j = 0; j < sortY.size(); j++) {
         if (!convex.contains(next) && sortY.get(j) != next) {
-          if (angle >= angle(new Vertex("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o,
-              sortY.get(j))) {
-            angle = angle(new Vertex("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o,
-                sortY.get(j));
+          if (angle >= angle(new Vertex("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o, sortY.get(j))) {
+            angle = angle(new Vertex("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o, sortY.get(j));
             vHull = sortY.get(j);
           }
         }
@@ -601,8 +594,7 @@ public final class ComputationalGeometry {
   }
 
   /**
-   * Returns the cross product on the plane formed by the vectors
-   * v1v2 and v2v3.
+   * Returns the cross product on the plane formed by the vectors v1v2 and v2v3.
    * 
    * @param v1 The vertex v1.
    * @param v2 The vertex v2.
@@ -661,8 +653,7 @@ public final class ComputationalGeometry {
     boolean c = false;
     for (i = 0, j = xp.length - 2; i < xp.length - 1; j = i++) {
 
-      if ((((yp[i] <= y) && (y < yp[j])) || ((yp[j] <= y) && (y < yp[i])))
-          && (x < (xp[j] - xp[i]) * (y - yp[i]) / (yp[j] - yp[i]) + xp[i])) {
+      if ((((yp[i] <= y) && (y < yp[j])) || ((yp[j] <= y) && (y < yp[i]))) && (x < (xp[j] - xp[i]) * (y - yp[i]) / (yp[j] - yp[i]) + xp[i])) {
         c = !c;
       }
     }
@@ -674,9 +665,8 @@ public final class ComputationalGeometry {
    * 
    * @param p The point to be analyzed
    * @param shape The polygon that may contain the point
-   * @return A boolean according if the point is in or out of the polygon
-   * 
-   *         Stolen from
+   * @return A boolean according if the point is in or out of the polygon Stolen
+   *         from
    *         http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
    */
   public static boolean pointInPolygon(Point p, Polygon shape) {
@@ -704,9 +694,7 @@ public final class ComputationalGeometry {
    * @param ya ya
    * @param xe xe
    * @param ye ye
-   * @return true or false
-   * 
-   *         Stolen from
+   * @return true or false Stolen from
    *         http://wwwisg.cs.uni-magdeburg.de/graphik/algdat/dateien/winter/
    */
   private static boolean steigungs(int x, int y, int xa, int ya, int xe, int ye) {
@@ -738,8 +726,7 @@ public final class ComputationalGeometry {
     if (pFinal.getX() == pInitial.getX() && pFinal.getY() == pInitial.getY() && pFinal.getZ() == pInitial.getZ()) {
       return false;
     } else {
-      double[] v1 = { pFinal.getX() - pInitial.getX(), pFinal.getY() - pInitial.getY(),
-          pFinal.getZ() - pInitial.getZ() };
+      double[] v1 = { pFinal.getX() - pInitial.getX(), pFinal.getY() - pInitial.getY(), pFinal.getZ() - pInitial.getZ() };
       double[] v2 = { point.getX() - pInitial.getX(), point.getY() - pInitial.getY(), point.getZ() - pInitial.getZ() };
 
       double tolerance = 1.0e-6;
@@ -747,8 +734,7 @@ public final class ComputationalGeometry {
       // Checks whether the straight line formed by "pInitial" and "pFinal"
       // belongs to one of the planes formed by basis vectors and, if so,
       // whether the "point" is outside of this plane.
-      if ((Math.abs(v1[0]) < tolerance && Math.abs(v2[0]) > tolerance)
-          || (Math.abs(v1[1]) < tolerance && Math.abs(v2[1]) > tolerance)
+      if ((Math.abs(v1[0]) < tolerance && Math.abs(v2[0]) > tolerance) || (Math.abs(v1[1]) < tolerance && Math.abs(v2[1]) > tolerance)
           || (Math.abs(v1[2]) < tolerance && Math.abs(v2[2]) > tolerance)) {
         return false;
       } else {
@@ -879,23 +865,16 @@ public final class ComputationalGeometry {
    *         Carvalho)
    */
   public static boolean intersects(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
-    if (isPointOnStraightLine(pInitialL1, pInitialL2, pFinalL2)
-        || isPointOnStraightLine(pFinalL1, pInitialL2, pFinalL2)) {
+    if (isPointOnStraightLine(pInitialL1, pInitialL2, pFinalL2) || isPointOnStraightLine(pFinalL1, pInitialL2, pFinalL2)) {
       return false;
     }
-    IPoint3d ab = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(),
-        pFinalL1.getZ() - pInitialL1.getZ());
-    IPoint3d ac = new IPoint3d(pInitialL2.getX() - pInitialL1.getX(), pInitialL2.getY() - pInitialL1.getY(),
-        pInitialL2.getZ() - pInitialL1.getZ());
-    IPoint3d ad = new IPoint3d(pFinalL2.getX() - pInitialL1.getX(), pFinalL2.getY() - pInitialL1.getY(),
-        pFinalL2.getZ() - pInitialL1.getZ());
+    IPoint3d ab = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(), pFinalL1.getZ() - pInitialL1.getZ());
+    IPoint3d ac = new IPoint3d(pInitialL2.getX() - pInitialL1.getX(), pInitialL2.getY() - pInitialL1.getY(), pInitialL2.getZ() - pInitialL1.getZ());
+    IPoint3d ad = new IPoint3d(pFinalL2.getX() - pInitialL1.getX(), pFinalL2.getY() - pInitialL1.getY(), pFinalL2.getZ() - pInitialL1.getZ());
 
-    IPoint3d cd = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(),
-        pFinalL2.getZ() - pInitialL2.getZ());
-    IPoint3d ca = new IPoint3d(pInitialL1.getX() - pInitialL2.getX(), pInitialL1.getY() - pInitialL2.getY(),
-        pInitialL1.getZ() - pInitialL2.getZ());
-    IPoint3d cb = new IPoint3d(pFinalL1.getX() - pInitialL2.getX(), pFinalL1.getY() - pInitialL2.getY(),
-        pFinalL1.getZ() - pInitialL2.getZ());
+    IPoint3d cd = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(), pFinalL2.getZ() - pInitialL2.getZ());
+    IPoint3d ca = new IPoint3d(pInitialL1.getX() - pInitialL2.getX(), pInitialL1.getY() - pInitialL2.getY(), pInitialL1.getZ() - pInitialL2.getZ());
+    IPoint3d cb = new IPoint3d(pFinalL1.getX() - pInitialL2.getX(), pFinalL1.getY() - pInitialL2.getY(), pFinalL1.getZ() - pInitialL2.getZ());
 
     double abxac = ab.getX() * ac.getY() - ab.getY() * ac.getX();
     double abxad = ab.getX() * ad.getY() - ab.getY() * ad.getX();
@@ -926,17 +905,15 @@ public final class ComputationalGeometry {
    */
   public static IPoint3d intersection(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
     if (intersects(pInitialL1, pFinalL1, pInitialL2, pFinalL2)) {
-      IPoint3d vectorL1 = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(),
-          pFinalL1.getZ() - pInitialL1.getZ());
-      IPoint3d vectorL2 = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(),
-          pFinalL2.getZ() - pInitialL2.getZ());
+      IPoint3d vectorL1 = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(), pFinalL1.getZ() - pInitialL1.getZ());
+      IPoint3d vectorL2 = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(), pFinalL2.getZ() - pInitialL2.getZ());
 
       IMatrix m = new IMatrix(2, 2);
       m.setElement(0, 0, vectorL1.getX());
       m.setElement(0, 1, -vectorL2.getX());
       m.setElement(1, 0, vectorL1.getY());
       m.setElement(1, 1, -vectorL2.getY());
-      
+
       IVector v = new IVector(2);
       v.setElement(0, pInitialL2.getX() - pInitialL1.getX());
       v.setElement(1, pInitialL2.getY() - pInitialL1.getY());
@@ -955,10 +932,18 @@ public final class ComputationalGeometry {
       return null;
     }
   }
-  
+
+  /**
+   * intersec2d.
+   * @param pInitialL1 pInitialL1
+   * @param pFinalL1 pFinalL1
+   * @param pInitialL2 pInitialL2
+   * @param pFinalL2 pFinalL2
+   * @return IPoint3d
+   */
   public static IPoint3d intersec2d(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
     if (intersects(pInitialL1, pFinalL1, pInitialL2, pFinalL2)) {
-      
+
       double x1i = pInitialL1.getX();
       double y1i = pInitialL1.getY();
       double x1f = pFinalL1.getX();
@@ -967,24 +952,22 @@ public final class ComputationalGeometry {
       double y2i = pInitialL2.getY();
       double x2f = pFinalL2.getX();
       double y2f = pFinalL2.getY();
-      
-      double a1 = (y1f - y1i)/(x1f-x1i);
-      double b1 = (x1f*y1i - x1i*y1f)/(x1f-x1i);
-      double a2 = (y2f - y2i)/(x2f-x2i);
-      double b2 = (x2f*y2i - x2i*y2f)/(x2f-x2i);
- 
-     
-      double x = (b2-b1)/(a1-a2);
-      double y = (a1*x)+b1;
-      
+
+      double a1 = (y1f - y1i) / (x1f - x1i);
+      double b1 = (x1f * y1i - x1i * y1f) / (x1f - x1i);
+      double a2 = (y2f - y2i) / (x2f - x2i);
+      double b2 = (x2f * y2i - x2i * y2f) / (x2f - x2i);
+
+      double x = (b2 - b1) / (a1 - a2);
+      double y = (a1 * x) + b1;
+
       IPoint3d iPoint = new IPoint3d(x, y);
-    
 
       return iPoint;
-    }else {
+    } else {
       return null;
     }
-    
+
   }
 
   /**
@@ -1002,12 +985,9 @@ public final class ComputationalGeometry {
    *         and pFinalL2, including intersection in the extension, if exists
    *         intersection between them. Adapted from the class Segment.
    */
-  public static IPoint3d intersectionIncludingExtension(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2,
-      IPoint3d pFinalL2) {
-    IPoint3d vectorL1 = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(),
-        pFinalL1.getZ() - pInitialL1.getZ());
-    IPoint3d vectorL2 = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(),
-        pFinalL2.getZ() - pInitialL2.getZ());
+  public static IPoint3d intersectionIncludingExtension(IPoint3d pInitialL1, IPoint3d pFinalL1, IPoint3d pInitialL2, IPoint3d pFinalL2) {
+    IPoint3d vectorL1 = new IPoint3d(pFinalL1.getX() - pInitialL1.getX(), pFinalL1.getY() - pInitialL1.getY(), pFinalL1.getZ() - pInitialL1.getZ());
+    IPoint3d vectorL2 = new IPoint3d(pFinalL2.getX() - pInitialL2.getX(), pFinalL2.getY() - pInitialL2.getY(), pFinalL2.getZ() - pInitialL2.getZ());
 
     IMatrix m = new IMatrix(2, 2);
     IVector v = new IVector(2);
@@ -1037,4 +1017,3 @@ public final class ComputationalGeometry {
   }
 
 } // end of this class
-

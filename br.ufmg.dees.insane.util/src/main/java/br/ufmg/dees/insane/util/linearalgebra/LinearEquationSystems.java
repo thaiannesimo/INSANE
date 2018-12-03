@@ -31,8 +31,9 @@ import java.util.ArrayList;
 
 /**
  * A class representing a linear equation system.
- * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Felipe Felix, Alexandre Lopes, Anderson Wolenski, Felicio
- *         Bruzzi
+ * 
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Felipe Felix,
+ *         Alexandre Lopes, Anderson Wolenski, Felicio Bruzzi
  * @since September 2003, last modified August 2014
  */
 public class LinearEquationSystems implements Serializable {
@@ -62,6 +63,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Returns the A IMatrix of this Solution.
+   * 
    * @return The A IMatrix of this Solution.
    */
   public IMatrix getAMatrix() {
@@ -70,6 +72,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Sets the A IMatrix of this Solution.
+   * 
    * @param aux The A IMatrix of this Solution.
    */
   public void setAMatrix(IMatrix aux) {
@@ -78,6 +81,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Returns the B IVector of this Solution.
+   * 
    * @return The B IVector of this Solution.
    */
   public IVector getBVector() {
@@ -86,6 +90,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Sets the B IVector of this Solution.
+   * 
    * @param aux The B IVector of this Solution.
    */
   public void setBVector(IVector aux) {
@@ -94,6 +99,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Adds the given IVector to the B IVector of this Solution. B = B + a
+   * 
    * @param a The IVector to be added to the B IVector of this Solution.
    */
   public void addToBVector(IVector a) {
@@ -102,6 +108,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Subtracts the given IVector from the B IVector of this Solution. B = B - a
+   * 
    * @param a The IVector to be subtracted from the B IVector of this Solution.
    */
   public void subFromBVector(IVector a) {
@@ -110,6 +117,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Returns the X IVector of this Solution.
+   * 
    * @return The X IVector of this Solution.
    */
   public IVector getXVector() {
@@ -118,6 +126,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Sets the X IVector of this Solution.
+   * 
    * @param aux The X IVector of this Solution.
    */
   public void setXVector(IVector aux) {
@@ -126,6 +135,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * getBabuskaTol.
+   * 
    * @return The tolerance used on the Babuska procedure.
    */
   public double getBabuskaTol() {
@@ -134,6 +144,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * setBabuskaTol.
+   * 
    * @param tol Tolerance used on the Babuska procedure.
    */
   public void setBabuskaTol(double tol) {
@@ -142,6 +153,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * getBabuskaPerturb.
+   * 
    * @return The perturbation used on the Babuska procedure.
    */
   public double getBabuskaPerturb() {
@@ -150,6 +162,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * setBabuskaPerturb.
+   * 
    * @param perturb The perturbation used on the Babuska procedure.
    */
   public void setBabuskaPerturb(double perturb) {
@@ -158,6 +171,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * getGradTol.
+   * 
    * @return The tolerance used on the Conjugated Gradients method.
    */
   public double getGradTol() {
@@ -166,6 +180,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * setGradTol.
+   * 
    * @param gradTol The tolerance used on the Conjugated Gradients method.
    */
   public void setGradTol(double gradTol) {
@@ -174,6 +189,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Returns the iterations.
+   * 
    * @return the iterations
    */
   public int getIterations() {
@@ -182,6 +198,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Sets the iterations.
+   * 
    * @param iterations the iterations to set
    */
   public void setIterations(int iterations) {
@@ -205,6 +222,7 @@ public class LinearEquationSystems implements Serializable {
    * Solves the system for the variable X given the parameter lu.<br>
    * Solves the linear equations system <i>A*X=B</i><br>
    * A and B must have been previously set.
+   * 
    * @param lu Given matrix LU
    */
   public void croutSolver(IMatrix lu) {
@@ -216,6 +234,7 @@ public class LinearEquationSystems implements Serializable {
   /**
    * Solves the system for the variable X.<br>
    * Solves the linear equations system <i>M*X=V</i>
+   * 
    * @param m matrix
    * @param v vector
    * @return unknown vector
@@ -232,6 +251,7 @@ public class LinearEquationSystems implements Serializable {
   /**
    * Solves the system for the variable X.<br>
    * Solves the linear equations system <i>M*X=V</i>
+   * 
    * @param m matrix
    * @param v vector
    * @param lu Given matrix LU
@@ -245,8 +265,8 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * Solves the system for the variable X Solves the linear equations system A*X=B by the Cholesky Method A and B must
-   * have been previously set.
+   * Solves the system for the variable X Solves the linear equations system
+   * A*X=B by the Cholesky Method A and B must have been previously set.
    */
   public void choleskySolver() {
     x = new IVector(a.getNumRow());
@@ -256,8 +276,10 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * Solves the system for the variable X Solves the linear equations system A*X=B by the Cholesky Method, given the L
-   * matrix A and B must have been previously set.
+   * Solves the system for the variable X Solves the linear equations system
+   * A*X=B by the Cholesky Method, given the L matrix A and B must have been
+   * previously set.
+   * 
    * @param l given matrix L
    */
   public void choleskySolver(IMatrix l) {
@@ -268,6 +290,7 @@ public class LinearEquationSystems implements Serializable {
   /**
    * Solves the system for the variable X by the Cholesky Method.<br>
    * Solves the linear equations system <i>M*X=V</i>
+   * 
    * @param m matrix
    * @param v vector
    * @return unknown vector
@@ -282,8 +305,10 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * Solves the system for the variable X by the Cholesky Method, given the L matrix.<br>
+   * Solves the system for the variable X by the Cholesky Method, given the L
+   * matrix.<br>
    * Solves the linear equations system <i>M*X=V</i>
+   * 
    * @param m matrix
    * @param v vector
    * @param l given matrix L
@@ -308,6 +333,7 @@ public class LinearEquationSystems implements Serializable {
   /**
    * Solves the system for the variable X.<br>
    * Solves the linear equations system <i>M*X=V</i>
+   * 
    * @param m matrix
    * @param v vector
    * @param lu returns the LU matrix
@@ -322,8 +348,10 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * This method solves a linear system by the Pre-Conditioned Conjugate Gradients. The preconditioner used is the
-   * Jacobi (or diagonal) preconditioner Ax = b. The A matrix must be symmetric.
+   * This method solves a linear system by the Pre-Conditioned Conjugate
+   * Gradients. The preconditioner used is the Jacobi (or diagonal)
+   * preconditioner Ax = b. The A matrix must be symmetric.
+   * 
    * @param a Matrix a
    * @param b Matrix b
    * @return Vector x, the result
@@ -386,8 +414,9 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * This method solves a linear system by the Pre-Conditioned Conjugate Gradients. Ax = b The A IMatrix must be
-   * symmetric
+   * This method solves a linear system by the Pre-Conditioned Conjugate
+   * Gradients. Ax = b The A IMatrix must be symmetric
+   * 
    * @return Vector x, the result
    */
   public IVector preconditionedConjugateGradientsSolver() {
@@ -395,8 +424,10 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * This method solves a linear system by the Pre-Conditioned Conjugate Gradients. The preconditioner used is the
-   * Incomplete Cholesky Preconditioner (here called ICP) Ax = b The A matrix must be symmetric
+   * This method solves a linear system by the Pre-Conditioned Conjugate
+   * Gradients. The preconditioner used is the Incomplete Cholesky
+   * Preconditioner (here called ICP) Ax = b The A matrix must be symmetric
+   * 
    * @param a The A matrix of the system Ax = b;
    * @param b The b vector of the system Ax = b;
    * @return The vector x, the result of the system.
@@ -457,9 +488,12 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * This method solves a linear system by the Pre-Conditioned Conjugate Gradients. The preconditioner used is the
-   * Incomplete Cholesky Preconditioner (here called ICP). A preconditioner matrix is needed to use this method. This
-   * matrix can be generated using the method incompleteCholeskyPreconditioner and making the inversion of this matrix.
+   * This method solves a linear system by the Pre-Conditioned Conjugate
+   * Gradients. The preconditioner used is the Incomplete Cholesky
+   * Preconditioner (here called ICP). A preconditioner matrix is needed to use
+   * this method. This matrix can be generated using the method
+   * incompleteCholeskyPreconditioner and making the inversion of this matrix.
+   * 
    * @param a The A matrix of the system Ax = b;
    * @param b The b vector of the system Ax = b;
    * @param m The preconditioner matrix.
@@ -516,8 +550,10 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * This method solves a linear system by the Babuska procedure KU = F. The internal linear systems are solved by the
-   * Pre-Conditioned Conjugate Gradients procedure.
+   * This method solves a linear system by the Babuska procedure KU = F. The
+   * internal linear systems are solved by the Pre-Conditioned Conjugate
+   * Gradients procedure.
+   * 
    * @param k Matrix K
    * @param f Vector F
    * @return Vector U, the result
@@ -574,8 +610,10 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * This method solves a linear system by the Babuska procedure KU = F. The internal linear systems are solved by the
-   * Pre-Conditioned Conjugate Gradients procedure and Matrix Preconditioned.
+   * This method solves a linear system by the Babuska procedure KU = F. The
+   * internal linear systems are solved by the Pre-Conditioned Conjugate
+   * Gradients procedure and Matrix Preconditioned.
+   * 
    * @param k Matrix K
    * @param f Vector F
    * @return Vector U, the result
@@ -630,8 +668,9 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * This method solves a linear system by the Babuska procedure KU = F. The internal linear systems are solved by the
-   * Cholesky procedure
+   * This method solves a linear system by the Babuska procedure KU = F. The
+   * internal linear systems are solved by the Cholesky procedure
+   * 
    * @param k Matrix K
    * @param f Vector F
    * @return Vector U, the result
@@ -684,8 +723,9 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * This method solves a linear system by the Babuska procedure KU = F. The internal linear systems are solved by the
-   * Crout method
+   * This method solves a linear system by the Babuska procedure KU = F. The
+   * internal linear systems are solved by the Crout method
+   * 
    * @param k Matrix K
    * @param f Vector F
    * @return Vector U, the result
@@ -744,9 +784,13 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * cardanMethod.
-   * @param a The degree second term coefficient of the degree third equation to be resolved.
-   * @param b The degree first term coefficient of the degree third equation to be resolved.
-   * @param c The degree zero term coefficient of the degree third equation to be resolved.
+   * 
+   * @param a The degree second term coefficient of the degree third equation to
+   *          be resolved.
+   * @param b The degree first term coefficient of the degree third equation to
+   *          be resolved.
+   * @param c The degree zero term coefficient of the degree third equation to
+   *          be resolved.
    * @return The roots of the degree third equation.
    */
   public IVector cardanMethod(double a, double b, double c) {
@@ -762,57 +806,69 @@ public class LinearEquationSystems implements Serializable {
     roots.setElement(2, y3 - a / 3.0);
     return roots;
   }
-  
+
+  /**
+   * Returns a list with all the valid solver types.
+   * @return a list with all the valid solver types.
+   */
   public static ArrayList<String> getValidSolverTypesFromInsane() {
-	  ArrayList<String> solverTypesId = new ArrayList<>();
-	  solverTypesId.add("Sparse");
-	  solverTypesId.add("Flame");
-	  solverTypesId.add("Skyline");
-	  solverTypesId.add("Cholesky");
-	  solverTypesId.add("Crout");
-	  return solverTypesId;
+    ArrayList<String> solverTypesId = new ArrayList<>();
+    solverTypesId.add("Sparse");
+    solverTypesId.add("Flame");
+    solverTypesId.add("Skyline");
+    solverTypesId.add("Cholesky");
+    solverTypesId.add("Crout");
+    return solverTypesId;
   }
-  
+
+  /**
+   * Returns the solver type int associated to the specified label.
+   * @param label the solver type label
+   * @return the solver type int associated to the specified label
+   */
   public static int getSolverType(String label) {
-	  int solverType = 200;
-	  if(label.equals("Sparse")) {
-		  solverType = 200;
-	  }
-	  if(label.equals("Flame")) {
-		  solverType = 100;
-	  }
-	  if(label.equals("Skyline")) {
-		  solverType = 9;
-	  }
-	  if(label.equals("Cholesky")) {
-		  solverType = 5;
-	  }
-	  if(label.equals("Crout")) {
-		  solverType = 6;
-	  }
-	  return solverType;
+    int solverType = 200;
+    if (label.equals("Sparse")) {
+      solverType = 200;
+    }
+    if (label.equals("Flame")) {
+      solverType = 100;
+    }
+    if (label.equals("Skyline")) {
+      solverType = 9;
+    }
+    if (label.equals("Cholesky")) {
+      solverType = 5;
+    }
+    if (label.equals("Crout")) {
+      solverType = 6;
+    }
+    return solverType;
   }
-  
+
+  /**
+   * Returns the solver type label associated to the specified int.
+   * @param index the solver type int
+   * @return the solver type label associated to the specified int
+   */
   public static String getSolverTypeLabel(int index) {
-	  String label = "Sparse";
-	  if(index==200) {
-		  label = "Sparse";
-	  }
-	  if(index==100) {
-		  label = "Flame";
-	  }
-	  if(index==9) {
-		  label = "Skyline";
-	  }
-	  if(index==5) {
-		  label = "Cholesky";
-	  }
-	  if(index==6) {
-		  label = "Crout";
-	  }
-	  return label;
+    String label = "Sparse";
+    if (index == 200) {
+      label = "Sparse";
+    }
+    if (index == 100) {
+      label = "Flame";
+    }
+    if (index == 9) {
+      label = "Skyline";
+    }
+    if (index == 5) {
+      label = "Cholesky";
+    }
+    if (index == 6) {
+      label = "Crout";
+    }
+    return label;
   }
-  
-  
-  
+
 }

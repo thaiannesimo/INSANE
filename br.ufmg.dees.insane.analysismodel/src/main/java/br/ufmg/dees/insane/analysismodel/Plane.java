@@ -172,32 +172,6 @@ public abstract class Plane extends AnalysisModel {
     double exy = s.getElement(2);
     double angle = 0.0;
 
-//    if (Math.abs(ex) < Plane.ZERO) {
-//      ex = 0.0;
-//    }
-//    if (Math.abs(ey) < Plane.ZERO) {
-//      ey = 0.0;
-//    }
-//    if (Math.abs(exy) < Plane.ZERO) {
-//      exy = 0.0;
-//    }
-//
-//    if (exy > 0.0 && ex > ey) {
-//      angle = 0.5 * Math.atan(exy / (ex - ey));
-//    } else if (exy < 0.0 && ex > ey) {
-//      angle = -0.5 * Math.atan(exy / (ex - ey));
-//    } else if (exy > 0.0 && ex < ey) {
-//      angle = 0.5 * Math.atan(exy / (ex - ey));
-//    } else if (exy == 0.0 && ex < ey) {
-//      angle = 0.5 * Math.PI;
-//    } else if (exy == 0.0 && ex > ey) {
-//      angle = 0.0;
-//    } else if (exy == 0.0 && ex < ey) {
-//      angle = 0.5 * Math.PI;
-//    } else if (exy < 0.0 && ex < ey) {
-//      angle = -0.5 * Math.atan(exy / (ex - ey));
-//    }
-
     angle = 0.5 * Math.atan2(exy,(ex - ey));
     
     return angle;
@@ -205,14 +179,6 @@ public abstract class Plane extends AnalysisModel {
 
   @Override
   public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
-
-    // [ l1 m1 n1 ] eigenvector 1
-    // eigenVectors = [ l2 m2 n2 ] eigenvector 2
-    // [ l3 m3 n3 ] eigenvector 3
-
-    // [ l1*l1 m1*m1 l1*m1 ]
-    // transfomation = [ l2*l2 m2*m2 l2*m2 ]
-    // [ 2*l1*l2 2*m1*m2 l1*m2+l2*m1 ]
 
     IMatrix te = new IMatrix(3, 3);
     te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
@@ -232,10 +198,6 @@ public abstract class Plane extends AnalysisModel {
 
   @Override
   public IMatrix getStressTransformationMatrix(IMatrix eigenVectors) {
-
-    // [ l1*l1 m1*m1 l1*m1 ]
-    // eigenvectors = [ l2*l2 m2*m2 l2*m2 ]
-    // [ 2*l1*l2 2*m1*m2 l1*m2+l2*m1 ]
 
     IMatrix ts = new IMatrix(3, 3);
     ts.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
