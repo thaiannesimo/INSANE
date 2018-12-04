@@ -85,7 +85,7 @@ public class ElementAreaTemperatureVariationLoad extends ElementLoad implements 
       case 10:
         this.setShape(new T10());
         break;
-      case 11:
+      case 16:
         this.setShape(new Q16());
         break;
       default:
