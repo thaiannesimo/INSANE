@@ -828,7 +828,7 @@ public class BemImplicit extends BemAssembler {
               ((BemDegenerationForCsda) bn.getDgn()).setDisplacementJumpVector(ujump);
               ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth(discontBandwidth);
 
-          }
+           }
           
          }
         
@@ -952,6 +952,7 @@ public class BemImplicit extends BemAssembler {
           ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
           
           if(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getDiscontActiveStatus()){
+            
             double discontBandwidth = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getDiscontinuityBandwidth();
             ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth(discontBandwidth);
             IMatrix dFdU = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getTangOpForInterfaceEquilibriumEqEvaluation();

@@ -141,13 +141,13 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 
     for (BemElement ae : activeElems) {
 
-      if (ae.isInternal() && ae instanceof BemElementWithEmbeddedDiscont) {
-        if (((BemElementWithEmbeddedDiscont) ae).getGeomIncOfDiscontFinalEdge().size() != 0) {
+      if (ae.isInternal() && ae instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
+        if (((BemElementWithEmbeddedDiscontLinearDisplacements) ae).getGeomIncOfDiscontFinalEdge().size() != 0) {
 
           for (int i = 0; 
-              i < ((BemElementWithEmbeddedDiscont) ae).getGeomIncOfDiscontFinalEdge().size(); i++) {
+              i < ((BemElementWithEmbeddedDiscontLinearDisplacements) ae).getGeomIncOfDiscontFinalEdge().size(); i++) {
 
-            BemNode node = new BemNode(((BemElementWithEmbeddedDiscont) ae)
+            BemNode node = new BemNode(((BemElementWithEmbeddedDiscontLinearDisplacements) ae)
                 .getGeomIncOfDiscontFinalEdge().get(i).getNode().getPoint());
 
             int count = 0;
@@ -181,7 +181,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
   private static ArrayList<BemElement> createNewInternalElements(BemModel model, BemNode node) {    
 
     ArrayList<BemElement> nie = model.getNodeInternalElements(node);
-    BemElementWithEmbeddedDiscont refElem = (BemElementWithEmbeddedDiscont) nie.get(0);
+    BemElementWithEmbeddedDiscontLinearDisplacements refElem = (BemElementWithEmbeddedDiscontLinearDisplacements) nie.get(0);
 
     IVector refDirection = refElem.getDiscontinuityDirection();
 
@@ -218,7 +218,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     n2.setLabel("GN" + (model.getGeometricNodesList().size() + 1)); 
     model.getGeometricNodesList().add(n2);
 
-    BemElementWithEmbeddedDiscont newElem = new BemElementWithEmbeddedDiscont();
+    BemElementWithEmbeddedDiscontLinearDisplacements newElem = new BemElementWithEmbeddedDiscontLinearDisplacements();
     ((BemNode) refElem.getGeomIncOfDiscontFinalEdge().get(1).getNode()).setDgn(null);
     ((BemNode) refElem.getGeomIncOfDiscontFinalEdge().get(0).getNode()).setDgn(null);
     newElem.addNode(refElem.getGeomIncOfDiscontFinalEdge().get(1).getNode());
@@ -273,8 +273,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 
     IVector prevNormal = ((BemDegenerationForCsda) ((BemNode) refElem
         .getIncidence().get(0).getNode()).getDgn()).getDiscontinuityNormalVector();
-    ((BemDegenerationForCsda) ((BemNode) newElem
-        .getIncidence().get(0).getNode()).getDgn()).setPrevDiscontinuityNormalVector(prevNormal);
+    ((BemElementWithEmbeddedDiscontLinearDisplacements) newElem).setPrevDiscontinuityNormalVector(prevNormal);
     
     ArrayList<BemElement> aiiElems = new ArrayList<BemElement>();
 

@@ -465,23 +465,21 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
       IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
       mbNcT.transpose();
+      
       IMatrix mInterfaceEt = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
       mInterfaceEt = am.modifyDualInternalVariablesOperator(mInterfaceEt, this.getGeometricProperties());
-      IMatrix matrixNc = ((BemAnalysisModel) am)
-          .getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
       
       //------------------------------------------------------------------------------------------------------
       IMatrix dEdU = mDPhi.mul2(mMatrix);
       dEdU.add(jMatrix.scale2(-mFunction));
       //------------------------------------------------------------------------------------------------------
+      
       IMatrix dFdEaux1 = mEo.add2(mInterfaceEt1.scale2(-1.0));
       IMatrix dFdE1 = mbNcT.mul2(dFdEaux1);
       
       IMatrix dFdEaux2 = mEo.add2(mInterfaceEt2.scale2(-1.0));
       IMatrix dFdE2 = mbNcT.mul2(dFdEaux2);
-      
-      
-      
+
       IMatrix dFdEtotal = new IMatrix(4,3);
       dFdEtotal.setElement(0, 0, dFdE1.getElement(0, 0));
       dFdEtotal.setElement(0, 1, dFdE1.getElement(0, 1));

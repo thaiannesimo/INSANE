@@ -289,20 +289,22 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
       this.setShape(new BQ4());
       
-      IPoint3d incidencePoint = this.getNaturalCoords(elementNode.getNode().getPoint());
+      IPoint3d incidPointCartCoord = elementNode.getNode().getPoint();
+      
+      IPoint3d incidPointNatCoord = this.getNaturalCoords(incidPointCartCoord);
       
       this.setShape(new BQ1Other());
 
-      double mFunctionValue = this.calcMfunction(incidencePoint);
+      double mFunctionValue = this.calcMfunction(incidPointNatCoord);
       
-      IVector graPhiVector = this.getGradPhiVector(incidencePoint);
+      IVector graPhiVector = this.getGradPhiVector(incidPointNatCoord);
     
     //-----------------------------------------------------------------------------------
         
       IMatrix gradPhiMatrix = ((BemAnalysisModel) am)
           .getSymmetricPartOfAGradientVectorAsMatrix(graPhiVector);
     
-      IMatrix mMatrix = this.calcMmatrix(elementNode.getNode().getPoint());
+      IMatrix mMatrix = this.calcMmatrix(incidPointCartCoord);
     
       IMatrix jMatrix = this.calcJmatrix();
     
@@ -399,20 +401,22 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       
       this.setShape(new BQ4());
       
-      IPoint3d incidencePoint = this.getNaturalCoords(elementNode.getNode().getPoint());
+      IPoint3d incidPointCartCoord = elementNode.getNode().getPoint();
+      
+      IPoint3d incidPointNatCoord = this.getNaturalCoords(incidPointCartCoord);
       
       this.setShape(new BQ1Other());
       
-      double mFunctionValue = this.calcMfunction(incidencePoint);
+      double mFunctionValue = this.calcMfunction(incidPointNatCoord);
       
-      IVector graPhiVector = this.getGradPhiVector(incidencePoint);
+      IVector graPhiVector = this.getGradPhiVector(incidPointNatCoord);
     
     //-----------------------------------------------------------------------------------
         
     IMatrix gradPhiMatrix = ((BemAnalysisModel) am)
         .getSymmetricPartOfAGradientVectorAsMatrix(graPhiVector);
     
-    IMatrix mMatrix = this.calcMmatrix(elementNode.getNode().getPoint());
+    IMatrix mMatrix = this.calcMmatrix(incidPointCartCoord);
     
     IMatrix jMatrix = this.calcJmatrix();
     

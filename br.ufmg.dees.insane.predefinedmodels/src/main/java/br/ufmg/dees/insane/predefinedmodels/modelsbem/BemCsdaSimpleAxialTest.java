@@ -81,14 +81,14 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
 
   //private static int neA = 4; // original
   //private static int neH = 4; // original
-  private static int neA = 10;
-  private static int neH = 10;
+  private static int neA = 1;
+  private static int neH = 1;
   private static int neW = 1;
   private static int neHaux = 1;
 
-  private static double q = 0.1;
+  private static double q = 1.0;
 
-  private static Double[] dispCtrlParameters = new Double[] { 3., 1., +0.05 };
+  private static Double[] dispCtrlParameters = new Double[] { 5., 1., +0.05 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -242,7 +242,7 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
         Geometry.getGeometryEdge("edgeC04C09", mesh.get(0).getEdgesGeometry()), model);
     
     double force2 = 2*q / (h * t);
-    double[] dload2 = new double[] {+1.0 * force2, 0.0};
+    double[] dload2 = new double[] {+1.0 * force1, 0.0};
 
     BemLoadings.applyConstantLoad(dload2, 
         Geometry.getGeometryEdge("edgeC09C05", mesh.get(0).getEdgesGeometry()), model);

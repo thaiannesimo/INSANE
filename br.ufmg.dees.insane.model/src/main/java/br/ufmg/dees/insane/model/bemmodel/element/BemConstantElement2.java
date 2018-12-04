@@ -123,14 +123,14 @@ public class BemConstantElement2 extends BemElement {
            this.getIncidence().get(0).getNode().getCoords()[0])/2) +
            this.getIncidence().get(0).getNode().getCoords()[0];
       
-      nodeCoords1[1] = (this.getIncidence().get(2).getNode().getCoords()[1] - this.getIncidence().get(1).getNode().getCoords()[1])/3;
+      nodeCoords1[1] = ((this.getIncidence().get(2).getNode().getCoords()[1] - this.getIncidence().get(1).getNode().getCoords()[1])/9)*4;
       
       
       nodeCoords2[0] = ((this.getIncidence().get(1).getNode().getCoords()[0] - 
           this.getIncidence().get(0).getNode().getCoords()[0])/2) +
           this.getIncidence().get(0).getNode().getCoords()[0];
       
-      nodeCoords2[1] = ((this.getIncidence().get(2).getNode().getCoords()[1] - this.getIncidence().get(1).getNode().getCoords()[1])/3)*2;
+      nodeCoords2[1] = ((this.getIncidence().get(2).getNode().getCoords()[1] - this.getIncidence().get(1).getNode().getCoords()[1])/9)*5;
 
       node1.setPoint(new IPoint3d(nodeCoords1));
       node2.setPoint(new IPoint3d(nodeCoords2));
