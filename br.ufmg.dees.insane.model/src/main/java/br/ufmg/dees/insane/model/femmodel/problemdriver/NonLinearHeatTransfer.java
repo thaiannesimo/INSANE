@@ -26,20 +26,28 @@
 
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.HeatTransfer;
+import br.ufmg.dees.insane.analysismodel.HeatTransferAxisymmetric;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.TemperatureDependable;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.load.AreaEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femmodel.load.EquivalentNodalValue;
+import br.ufmg.dees.insane.model.femmodel.load.LineEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.loads.PointLoad;
 
 /**
  * A class defining a non-linear heat transfer problem driver.
@@ -140,7 +148,99 @@ public class NonLinearHeatTransfer extends HeatTransferPd {
       tangentStiffnessMatrix.mul(stateVarTimesN);
       finalSecantStiffnessMatrix.add(secantStiffnessMatrix);
       finalTangentStiffnessMatrix.add(tangentStiffnessMatrix);
-    }   
+    }
+    
+    EquivalentNodalValue equivalenteNodalValues = null;
+
+    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
+      ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
+      Iterator<PointLoad> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        PointLoad pl = it.next();
+        if (pl.getLoads().getSize() > 1) {
+          IMatrix convStiff = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+          // point load natural coordinates in the parent element system
+          double[] rst = e.getNaturalCoords(pl.getCoord()).getCoords();    
+          IMatrix loadDerivedShapeFunc = shape.getDerivedShapeFunction(rst, cartesianNodalCoordsMatrix);
+          IVector loadShapeFunction = shape.getShapeFunction(rst, cartesianNodalCoordsMatrix);
+          IMatrix matrixN = analysisModel.getStateVariablesOperator(loadDerivedShapeFunc, loadShapeFunction, cartesianNodalCoordsMatrix);
+          IMatrix Ntransp = new IMatrix (matrixN);
+          Ntransp.transpose(matrixN);
+          convStiff.mul(Ntransp, matrixN);
+          convStiff.scale(pl.getLoad(1));
+          finalSecantStiffnessMatrix.add(convStiff);
+        }
+      }
+    }
+    
+    
+    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+      IMatrix convStiff = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+
+      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
+      Iterator<ElementLoad> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        ElementLoad el = it.next();
+        equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
+
+        IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsNaturalCoords();
+        IVector integrationPointsWeights = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsWeights();
+
+        for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+          double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+          double[] rst = equivalenteNodalValues.getParentElementNaturalCoords(naturalCoords); // natural coordinates in the parent element system
+          IMatrix n = equivalenteNodalValues.getStateVariableFunctionMatrix(rst);
+          IVector shapeFunctionAxisymmetric = shape.getShapeFunction(rst, cartesianNodalCoordsMatrix);
+          double h = this.getConvectionCoef(naturalCoords, el); // Load vector as an interpolation of the load function
+
+          IMatrix convStiffI = new IMatrix(n);
+          convStiffI.transpose();
+          convStiffI.mul(n);
+          convStiffI.scale(h);
+          double axisymmetricIntegrationFactor;
+          if (analysisModel instanceof HeatTransferAxisymmetric) {
+            axisymmetricIntegrationFactor = analysisModel.getIntegrationFactor(shapeFunctionAxisymmetric, cartesianNodalCoordsMatrix, null);
+          } else {
+            axisymmetricIntegrationFactor = 1.0;
+          }
+          double j = equivalenteNodalValues.getTransformationFactor(naturalCoords); // The transformation factor between global and load naturalsystem
+          convStiffI.scale(integrationPointsWeights.getElement(i) * (j) * axisymmetricIntegrationFactor);
+
+          convStiff.add(convStiffI); // adds the contribution of each Gauss point
+        }
+      }
+      finalSecantStiffnessMatrix.add(convStiff);
+    }
+
+    if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
+      IMatrix convStiff = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
+      Iterator<ElementLoad> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        ElementLoad el = it.next();
+
+        equivalenteNodalValues = new AreaEquivalentNodalValue(e, el);
+
+        IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsNaturalCoords();
+        IVector integrationPointsWeights = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsWeights();
+
+        for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+          double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+          double[] rst = equivalenteNodalValues.getParentElementNaturalCoords(naturalCoords); // natural coordinates in the parent element system
+          IMatrix n = equivalenteNodalValues.getStateVariableFunctionMatrix(rst);
+          double h = this.getConvectionCoef(naturalCoords, el); // Load vector as an interpolation of the load function
+          double j = equivalenteNodalValues.getTransformationFactor(naturalCoords); // The transformation factor between global and load natural system
+
+          IMatrix convStiffI = new IMatrix(n);
+          convStiffI.transpose();
+          convStiffI.mul(n);
+          convStiffI.scale(h);
+          convStiffI.scale(integrationPointsWeights.getElement(i) * (j));
+          convStiff.add(convStiffI); // adds the contribution of each Gauss point
+        }
+      }
+      finalSecantStiffnessMatrix.add(convStiff);
+    }
     IMatrix iterativeMatrix = new IMatrix(finalSecantStiffnessMatrix);
     iterativeMatrix.add(finalTangentStiffnessMatrix);    
     return iterativeMatrix;
@@ -184,6 +284,97 @@ public class NonLinearHeatTransfer extends HeatTransferPd {
       f.scale(integrationCoef);
       internalForce.add(f);
     }
+    //Adding the contribution from convective loads to the stiffness:
+    EquivalentNodalValue equivalenteNodalValues = null;
+    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
+      ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
+      Iterator<PointLoad> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        PointLoad pl = it.next();
+        if (pl.getLoads().getSize() > 1) {
+          IMatrix convStiff = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+          // point load natural coordinates in the parent element system
+          double[] rst = e.getNaturalCoords(pl.getCoord()).getCoords();    
+          IMatrix loadDerivedShapeFunc = shape.getDerivedShapeFunction(rst, cartesianNodalCoordsMatrix);
+          IVector loadShapeFunction = shape.getShapeFunction(rst, cartesianNodalCoordsMatrix);
+          IMatrix matrixN = analysisModel.getStateVariablesOperator(loadDerivedShapeFunc, loadShapeFunction, cartesianNodalCoordsMatrix);
+          IMatrix Ntransp = new IMatrix (matrixN);
+          Ntransp.transpose(matrixN);
+          convStiff.mul(Ntransp, matrixN);
+          convStiff.scale(pl.getLoad(1));
+          internalForce.add(convStiff.mul(new IVector(e.getStateVariables())));
+        }
+      }
+    }
+    
+    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+      IMatrix convStiff = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+
+      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
+      Iterator<ElementLoad> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        ElementLoad el = it.next();
+        equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
+
+        IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsNaturalCoords();
+        IVector integrationPointsWeights = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsWeights();
+
+        for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+          double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+          double[] rst = equivalenteNodalValues.getParentElementNaturalCoords(naturalCoords); // natural coordinates in the parent element system
+          IMatrix n = equivalenteNodalValues.getStateVariableFunctionMatrix(rst);
+          IVector shapeFunctionAxisymmetric = shape.getShapeFunction(rst, cartesianNodalCoordsMatrix);
+          double h = this.getConvectionCoef(naturalCoords, el); // Load vector as an interpolation of the load function
+
+          IMatrix convStiffI = new IMatrix(n);
+          convStiffI.transpose();
+          convStiffI.mul(n);
+          convStiffI.scale(h);
+          double axisymmetricIntegrationFactor;
+          if (analysisModel instanceof HeatTransferAxisymmetric) {
+            axisymmetricIntegrationFactor = analysisModel.getIntegrationFactor(shapeFunctionAxisymmetric, cartesianNodalCoordsMatrix, null);
+          } else {
+            axisymmetricIntegrationFactor = 1.0;
+          }
+          double j = equivalenteNodalValues.getTransformationFactor(naturalCoords); // The transformation factor between global and load naturalsystem
+          convStiffI.scale(integrationPointsWeights.getElement(i) * (j) * axisymmetricIntegrationFactor);
+
+          convStiff.add(convStiffI); // adds the contribution of each Gauss point
+        }
+      }
+      internalForce.add(convStiff.mul(new IVector(e.getStateVariables())));
+      
+    }
+
+    if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
+      IMatrix convStiff = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
+      Iterator<ElementLoad> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        ElementLoad el = it.next();
+
+        equivalenteNodalValues = new AreaEquivalentNodalValue(e, el);
+
+        IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsNaturalCoords();
+        IVector integrationPointsWeights = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsWeights();
+
+        for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+          double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+          double[] rst = equivalenteNodalValues.getParentElementNaturalCoords(naturalCoords); // natural coordinates in the parent element system
+          IMatrix n = equivalenteNodalValues.getStateVariableFunctionMatrix(rst);
+          double h = this.getConvectionCoef(naturalCoords, el); // Load vector as an interpolation of the load function
+          double j = equivalenteNodalValues.getTransformationFactor(naturalCoords); // The transformation factor between global and load natural system
+
+          IMatrix convStiffI = new IMatrix(n);
+          convStiffI.transpose();
+          convStiffI.mul(n);
+          convStiffI.scale(h);
+          convStiffI.scale(integrationPointsWeights.getElement(i) * (j));
+          convStiff.add(convStiffI); // adds the contribution of each Gauss point
+        }
+      }
+      internalForce.add(convStiff.mul(new IVector(e.getStateVariables())));
+    }
     return internalForce;
   }
   
@@ -220,6 +411,95 @@ public class NonLinearHeatTransfer extends HeatTransferPd {
       double coeff = e.getElmCoefficient();
       secantStiffnessMatrix.setScale(weight * jac * intFactor * coeff);     
       finalSecantStiffnessMatrix.add(secantStiffnessMatrix);      
+    }
+    EquivalentNodalValue equivalenteNodalValues = null;
+    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
+      ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
+      Iterator<PointLoad> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        PointLoad pl = it.next();
+        if (pl.getLoads().getSize() > 1) {
+        IMatrix convStiff = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+        // point load natural coordinates in the parent element system
+        double[] rst = e.getNaturalCoords(pl.getCoord()).getCoords();    
+        IMatrix loadDerivedShapeFunc = shape.getDerivedShapeFunction(rst, cartesianNodalCoordsMatrix);
+        IVector loadShapeFunction = shape.getShapeFunction(rst, cartesianNodalCoordsMatrix);
+        IMatrix matrixN = analysisModel.getStateVariablesOperator(loadDerivedShapeFunc, loadShapeFunction, cartesianNodalCoordsMatrix);
+        IMatrix Ntransp = new IMatrix (matrixN);
+        Ntransp.transpose(matrixN);
+        convStiff.mul(Ntransp, matrixN);
+        convStiff.scale(pl.getLoad(1));
+        finalSecantStiffnessMatrix.add(convStiff);
+        }
+      }
+    }
+    
+    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+      IMatrix convStiff = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+
+      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
+      Iterator<ElementLoad> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        ElementLoad el = it.next();
+        equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
+
+        IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsNaturalCoords();
+        IVector integrationPointsWeights = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsWeights();
+
+        for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+          double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+          double[] rst = equivalenteNodalValues.getParentElementNaturalCoords(naturalCoords); // natural coordinates in the parent element system
+          IMatrix n = equivalenteNodalValues.getStateVariableFunctionMatrix(rst);
+          IVector shapeFunctionAxisymmetric = shape.getShapeFunction(rst, cartesianNodalCoordsMatrix);
+          double h = this.getConvectionCoef(naturalCoords, el); // Load vector as an interpolation of the load function
+
+          IMatrix convStiffI = new IMatrix(n);
+          convStiffI.transpose();
+          convStiffI.mul(n);
+          convStiffI.scale(h);
+          double axisymmetricIntegrationFactor;
+          if (analysisModel instanceof HeatTransferAxisymmetric) {
+            axisymmetricIntegrationFactor = analysisModel.getIntegrationFactor(shapeFunctionAxisymmetric, cartesianNodalCoordsMatrix, null);
+          } else {
+            axisymmetricIntegrationFactor = 1.0;
+          }
+          double j = equivalenteNodalValues.getTransformationFactor(naturalCoords); // The transformation factor between global and load naturalsystem
+          convStiffI.scale(integrationPointsWeights.getElement(i) * (j) * axisymmetricIntegrationFactor);
+
+          convStiff.add(convStiffI); // adds the contribution of each Gauss point
+        }
+      }
+      finalSecantStiffnessMatrix.add(convStiff);
+    }
+
+    if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
+      IMatrix convStiff = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
+      Iterator<ElementLoad> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        ElementLoad el = it.next();
+
+        equivalenteNodalValues = new AreaEquivalentNodalValue(e, el);
+
+        IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsNaturalCoords();
+        IVector integrationPointsWeights = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsWeights();
+
+        for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+          double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+          double[] rst = equivalenteNodalValues.getParentElementNaturalCoords(naturalCoords); // natural coordinates in the parent element system
+          IMatrix n = equivalenteNodalValues.getStateVariableFunctionMatrix(rst);
+          double h = this.getConvectionCoef(naturalCoords, el); // Load vector as an interpolation of the load function
+          double j = equivalenteNodalValues.getTransformationFactor(naturalCoords); // The transformation factor between global and load natural system
+
+          IMatrix convStiffI = new IMatrix(n);
+          convStiffI.transpose();
+          convStiffI.mul(n);
+          convStiffI.scale(h);
+          convStiffI.scale(integrationPointsWeights.getElement(i) * (j));
+          convStiff.add(convStiffI); // adds the contribution of each Gauss point
+        }
+      }
+      finalSecantStiffnessMatrix.add(convStiff);
     }
     return finalSecantStiffnessMatrix;
   }
@@ -263,6 +543,96 @@ public class NonLinearHeatTransfer extends HeatTransferPd {
       double coeff = e.getElmCoefficient();
       stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
       finalStiffnessMatrix.add(stiffnessMatrix);
+    }
+    
+    EquivalentNodalValue equivalenteNodalValues = null;
+    if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {      
+      ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
+      Iterator<PointLoad> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        PointLoad pl = it.next();
+        if (pl.getLoads().getSize() > 1) {
+          IMatrix convStiff = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+          // point load natural coordinates in the parent element system
+          double[] rst = e.getNaturalCoords(pl.getCoord()).getCoords();    
+          IMatrix loadDerivedShapeFunc = shape.getDerivedShapeFunction(rst, cartesianNodalCoordsMatrix);
+          IVector loadShapeFunction = shape.getShapeFunction(rst, cartesianNodalCoordsMatrix);
+          IMatrix matrixN = analysisModel.getStateVariablesOperator(loadDerivedShapeFunc, loadShapeFunction, cartesianNodalCoordsMatrix);
+          IMatrix Ntransp = new IMatrix (matrixN);
+          Ntransp.transpose(matrixN);
+          convStiff.mul(Ntransp, matrixN);
+          convStiff.scale(pl.getLoad(1));
+          finalStiffnessMatrix.add(convStiff);
+        }
+      }
+    }
+    
+    if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+      IMatrix convStiff = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+
+      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
+      Iterator<ElementLoad> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        ElementLoad el = it.next();
+        equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
+
+        IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsNaturalCoords();
+        IVector integrationPointsWeights = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsWeights();
+
+        for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+          double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+          double[] rst = equivalenteNodalValues.getParentElementNaturalCoords(naturalCoords); // natural coordinates in the parent element system
+          IMatrix n = equivalenteNodalValues.getStateVariableFunctionMatrix(rst);
+          IVector shapeFunctionAxisymmetric = shape.getShapeFunction(rst, cartesianNodalCoordsMatrix);
+          double h = this.getConvectionCoef(naturalCoords, el); // Load vector as an interpolation of the load function
+
+          IMatrix convStiffI = new IMatrix(n);
+          convStiffI.transpose();
+          convStiffI.mul(n);
+          convStiffI.scale(h);
+          double axisymmetricIntegrationFactor;
+          if (analysisModel instanceof HeatTransferAxisymmetric) {
+            axisymmetricIntegrationFactor = analysisModel.getIntegrationFactor(shapeFunctionAxisymmetric, cartesianNodalCoordsMatrix, null);
+          } else {
+            axisymmetricIntegrationFactor = 1.0;
+          }
+          double j = equivalenteNodalValues.getTransformationFactor(naturalCoords); // The transformation factor between global and load naturalsystem
+          convStiffI.scale(integrationPointsWeights.getElement(i) * (j) * axisymmetricIntegrationFactor);
+
+          convStiff.add(convStiffI); // adds the contribution of each Gauss point
+        }
+      }
+      finalStiffnessMatrix.add(convStiff);
+    }
+
+    if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
+      IMatrix convStiff = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
+      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
+      Iterator<ElementLoad> it = dualVariables.iterator();
+      while (it.hasNext()) {
+        ElementLoad el = it.next();
+
+        equivalenteNodalValues = new AreaEquivalentNodalValue(e, el);
+
+        IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsNaturalCoords();
+        IVector integrationPointsWeights = ((NaturalCoordsShape) el.getShape()).getIntegrationPointsWeights();
+
+        for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+          double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+          double[] rst = equivalenteNodalValues.getParentElementNaturalCoords(naturalCoords); // natural coordinates in the parent element system
+          IMatrix n = equivalenteNodalValues.getStateVariableFunctionMatrix(rst);
+          double h = this.getConvectionCoef(naturalCoords, el); // Load vector as an interpolation of the load function
+          double j = equivalenteNodalValues.getTransformationFactor(naturalCoords); // The transformation factor between global and load natural system
+
+          IMatrix convStiffI = new IMatrix(n);
+          convStiffI.transpose();
+          convStiffI.mul(n);
+          convStiffI.scale(h);
+          convStiffI.scale(integrationPointsWeights.getElement(i) * (j));
+          convStiff.add(convStiffI); // adds the contribution of each Gauss point
+        }
+      }
+      finalStiffnessMatrix.add(convStiff);
     }
     return (finalStiffnessMatrix);
   }

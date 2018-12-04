@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
  */
 public class PointEquivalentNodalValue extends EquivalentNodalValue {
 
-  private final PointLoad load;
+  protected final PointLoad load;
 
   /**
    * The Constructor.
@@ -61,7 +61,7 @@ public class PointEquivalentNodalValue extends EquivalentNodalValue {
     } else {
       n = this.getStateVariableFunctionMatrix(rst, this.getElement().getIncidence());
     }
-    IVector p = getLoad();
+    IVector p = this.getLoad();
     n.transpose();
     return n.mul(p);
   }
@@ -70,7 +70,7 @@ public class PointEquivalentNodalValue extends EquivalentNodalValue {
    * Putting the double values into a vector.
    * @return vector
    */
-  private IVector getLoad() {
+  protected IVector getLoad() {
     DoublePointValues loadArray = this.load.getLoads();
     IVector p = new IVector(loadArray.getSize());
     for (int j = 0; j < loadArray.getSize(); j++) {
