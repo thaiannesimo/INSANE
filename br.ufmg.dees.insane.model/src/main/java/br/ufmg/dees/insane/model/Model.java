@@ -351,7 +351,11 @@ public abstract class Model extends Observable {
    * @param mat The material of this Model.
    */
   public void add(Material mat) {
-    this.materials.add(mat);
+    //check if the material passed as parameter does not exist
+    if (!(this.materials.contains(mat))) {
+      this.materials.add(mat);
+    }
+    
   }
 
   /**
