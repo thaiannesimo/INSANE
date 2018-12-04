@@ -971,7 +971,7 @@ public class DrawingArea extends PrintableGridCanvas {
     }
 
     gl.glPopMatrix();
-    gl.glFlush();
+    //gl.glFlush();
 
     // Capturing and computing new limits for zoom command.
     gl.glPushMatrix();
@@ -995,7 +995,7 @@ public class DrawingArea extends PrintableGridCanvas {
     }
     gl.glPopMatrix();
 
-    gl.glFlush();
+   //gl.glFlush();
   }
 
   public void displayChanged(GLAutoDrawable drawable, boolean arg1, boolean arg2) {
@@ -1218,7 +1218,7 @@ public class DrawingArea extends PrintableGridCanvas {
     gl.glMultMatrixf(matrix, 0);
 
     gl.glPopMatrix();
-    gl.glFlush();
+    //gl.glFlush();
 
     int[] selectBuf = new int[4];
     gl.glRenderMode(GL2.GL_RENDER);

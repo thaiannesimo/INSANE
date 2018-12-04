@@ -253,7 +253,7 @@ public class ContoursElementResultsComposer implements Composable {
           gl.glVertex3d(p.getX(), p.getY(), p.getZ());
         }
         gl.glEnd();
-        gl.glFlush();
+       // gl.glFlush();
         gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
         inc -= 0.01;
       }
@@ -279,7 +279,7 @@ public class ContoursElementResultsComposer implements Composable {
             gl.glVertex3d(p.getX(), p.getY(), p.getZ());
           }
           gl.glEnd();
-          gl.glFlush();
+     //     gl.glFlush();
           gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
           inc -= 0.01;
         }
