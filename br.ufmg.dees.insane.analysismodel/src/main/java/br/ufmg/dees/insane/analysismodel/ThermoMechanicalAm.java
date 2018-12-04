@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
  * @author Guilherme Botelho, Rodrigo Peixoto, Roque Pitangueira
  * @since November 2017
  */
-public class ThermoMechanicalAm extends AnalysisModel {
+public class ThermoMechanicalAm extends MultiphysicsAnalysisModel {
   
   private static final long serialVersionUID = 1L;
   
@@ -65,10 +65,10 @@ public class ThermoMechanicalAm extends AnalysisModel {
    * The complete constructor.
    */
   public ThermoMechanicalAm(AnalysisModel thermalAnalysisModel,
-      AnalysisModel structuralAnalysisModel) {
+      AnalysisModel mechanicalAnalysisModel) {
     super();
     this.thermalAnalysisModel = thermalAnalysisModel;
-    this.mechanicalAnalysisModel = structuralAnalysisModel;
+    this.mechanicalAnalysisModel = mechanicalAnalysisModel;
     this.activePhysics = THERMAL;
   }  
   
@@ -221,11 +221,6 @@ public class ThermoMechanicalAm extends AnalysisModel {
     } else {
       return mechanicalAnalysisModel.getDualInternalVariablesLabels();
     }
-  }
-
-  @Override
-  public String getLabel() {
-    return "ThermoMechanicalAm";
   }
 
   @Override

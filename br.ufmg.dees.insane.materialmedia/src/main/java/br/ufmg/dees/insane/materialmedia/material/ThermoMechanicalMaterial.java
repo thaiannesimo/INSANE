@@ -31,8 +31,6 @@ public class ThermoMechanicalMaterial extends MultiphysicsMaterial implements Te
     this.thermalMaterial = thermalMaterial;
   }
 
-
-
   /**
    * Inform the user the active physics as a String.
    * @return The active physics.
@@ -57,8 +55,6 @@ public class ThermoMechanicalMaterial extends MultiphysicsMaterial implements Te
    * Constructs a empty Thermo-mechanical Material.
    */
   public ThermoMechanicalMaterial() {
-    String label = this.getClass().getSimpleName();
-    this.setLabel(label);
     activePhysics = THERMAL;
   }
 

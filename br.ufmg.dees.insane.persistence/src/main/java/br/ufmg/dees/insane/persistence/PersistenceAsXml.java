@@ -64,6 +64,7 @@ import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysismodel.Grid;
+import br.ufmg.dees.insane.analysismodel.MultiphysicsAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
@@ -100,6 +101,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelM
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelMicrostretchSimo;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelMicrostretchVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelOzbolt;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.MultiphysicsConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ThermoMechanicalCm;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
@@ -163,6 +166,7 @@ import br.ufmg.dees.insane.materialmedia.material.MazarsModifiedDamage;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MomentCurvatureMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MultiphysicsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Ottosen;
 import br.ufmg.dees.insane.materialmedia.material.PolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialmedia.material.PolarVonMises;
@@ -244,7 +248,9 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.MultiphysicsProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ThermoMechanicalPd;
 import br.ufmg.dees.insane.model.femmodel.shape.Q8QP1;
 import br.ufmg.dees.insane.model.femmodel.shape.Q8QP2;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -339,6 +345,7 @@ import br.ufmg.dees.insane.solution.InfluenceLine;
 import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
+import br.ufmg.dees.insane.solution.MultiphysicsSolution;
 import br.ufmg.dees.insane.solution.NewmarkBeta;
 import br.ufmg.dees.insane.solution.NonIncrementalEqPath;
 import br.ufmg.dees.insane.solution.NonLinearNewmarkBeta;
@@ -346,6 +353,7 @@ import br.ufmg.dees.insane.solution.NonLinearWilsonTheta;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.ThermoMechanicalSolution;
 import br.ufmg.dees.insane.solution.WilsonTheta;
 import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
@@ -530,8 +538,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     
     if (model instanceof RandomDegenerationModel) {
       fillRandomDegenerationModelParametersFromFile(fileName);
-    } 
-    
+    }
+    fillMultiphysicsEntitiesFromFile(fileName);
     fillSolutionFromFile(fileName);
     
     if (model instanceof NonLocalFemModel) {
@@ -549,7 +557,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fillGlobalAnalysisModelFromFile(fileName);
     fillConstraintImpositionMethodFromFile(fileName);
     fillNodalDistributionType(fileName);
-
     if (model instanceof BemModel) {
       fillBemNodesListFromFile(fileName);
     } else {
@@ -670,85 +677,105 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           ((ThermoMechanicalSimulationManager) simulationManager).getDataManager().setModel(model);
           //Set the reference to the conditions
           ((ThermoMechanicalSimulationManager) simulationManager).getDataManager().setConditions(conditions);
-
-          OMElement analysisModelsElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "GlobaAnalysisModels"));
-          if (!(analysisModelsElement == null)) {
-            //Read <ThermoMechanicalAnalysisModel>
-            OMElement mainAnalysisModelElement = analysisModelsElement.getFirstChildWithName(new QName(ns, "ThermoMechanicalAnalysisModel"));
-            if (!(mainAnalysisModelElement == null)) {
-              text = mainAnalysisModelElement.getText().trim();
-              //Check for the existence of the referred analysis model. Otherwise create it.
-              if (model.getAnalysisModel(text) == null) {
-                model.add(AnalysisModel.createInstance(text));
-              }
-              ((ThermoMechanicalSimulationManager)simulationManager).setThermoMechanicalAnalysisModel(model.getAnalysisModel(text));
-              model.setGlobalAnalysisModel(model.getAnalysisModel(text));  
-            }
-            //Read <ThermalAnalysisModel>
-            OMElement thermalAnalysisModelElement = analysisModelsElement
-                .getFirstChildWithName(new QName(ns, "ThermalAnalysisModel"));
-            if (!(thermalAnalysisModelElement == null)) {
-              text = thermalAnalysisModelElement.getText().trim();
-              //Check for the existence of the referred analysis model. Otherwise create it.
-              if (model.getAnalysisModel(text) == null) {
-                model.add(AnalysisModel.createInstance(text));              
-              }
-              ((ThermoMechanicalSimulationManager)simulationManager).setThermalGlobalAnalysisModel(model.getAnalysisModel(text));              
-            }
-            //Read <StructuralAnalysisModel>
-            OMElement structuralAnalysisModelElement = analysisModelsElement
-                .getFirstChildWithName(new QName(ns, "StructuralAnalysisModel"));
-            if (!(structuralAnalysisModelElement == null)) {
-              text = structuralAnalysisModelElement.getText().trim();
-              //Check for the existence of the referred analysis model. Otherwise create it.
-              if (model.getAnalysisModel(text) == null) {
-                model.add(AnalysisModel.createInstance(text));
-              }
-              ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalGlobalAnalysisModel(model.getAnalysisModel(text));  
-            }
-          }        
-          //Fill the ProblemDrivers list:
-          OMElement problemDriversElement = simulationManagerElement
-              .getFirstChildWithName(new QName(ns, "ProblemDrivers"));
-          if ((!(problemDriversElement == null)) && simulationManager
-              instanceof ThermoMechanicalSimulationManager) {
-            //Read <ThermalProblemDriver>
-            OMElement thermalProblemDriverElement = problemDriversElement
-                .getFirstChildWithName(new QName(ns, "ThermalProblemDriver"));
-            if (!(thermalProblemDriverElement == null)) {
-              text = thermalProblemDriverElement.getText().trim();
-              ((ThermoMechanicalSimulationManager)simulationManager).setThermalProblemDriver(ProblemDriver.createInstance(text));  
-            }
-            //Read <MechanicalProblemDriver>
-            OMElement structuralProblemDriverElement = problemDriversElement
-                .getFirstChildWithName(new QName(ns, "MechanicalProblemDriver"));
-            if (!(structuralProblemDriverElement == null)) {
-              text = structuralProblemDriverElement.getText().trim();
-              ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalProblemDriver(ProblemDriver.createInstance(text));  
-            }                   
-          }
           
+          //Set the analysis models
+          AnalysisModel thermalAnalysisModel = ((ThermoMechanicalAm)(model.getGlobalAnalysisModel())).getThermalAnalysisModel();          
+          AnalysisModel mechanicalAnalysisModel = ((ThermoMechanicalAm)(model.getGlobalAnalysisModel())).getMechanicalAnalysisModel();                    
+          ((ThermoMechanicalSimulationManager)simulationManager).setThermalGlobalAnalysisModel(thermalAnalysisModel);
+          ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalGlobalAnalysisModel(mechanicalAnalysisModel);
+
+//          OMElement analysisModelsElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "GlobaAnalysisModels"));
+//          if (!(analysisModelsElement == null)) {
+//            //Read <ThermoMechanicalAnalysisModel>
+//            OMElement mainAnalysisModelElement = analysisModelsElement.getFirstChildWithName(new QName(ns, "ThermoMechanicalAnalysisModel"));
+//            if (!(mainAnalysisModelElement == null)) {
+//              text = mainAnalysisModelElement.getText().trim();
+//              //Check for the existence of the referred analysis model. Otherwise create it.
+//              if (model.getAnalysisModel(text) == null) {
+//                model.add(AnalysisModel.createInstance(text));
+//              }
+//              ((ThermoMechanicalSimulationManager)simulationManager).setThermoMechanicalAnalysisModel(model.getAnalysisModel(text));
+//              model.setGlobalAnalysisModel(model.getAnalysisModel(text));  
+//            }
+//            //Read <ThermalAnalysisModel>
+//            OMElement thermalAnalysisModelElement = analysisModelsElement
+//                .getFirstChildWithName(new QName(ns, "ThermalAnalysisModel"));
+//            if (!(thermalAnalysisModelElement == null)) {
+//              text = thermalAnalysisModelElement.getText().trim();
+//              //Check for the existence of the referred analysis model. Otherwise create it.
+//              if (model.getAnalysisModel(text) == null) {
+//                model.add(AnalysisModel.createInstance(text));              
+//              }
+//              ((ThermoMechanicalSimulationManager)simulationManager).setThermalGlobalAnalysisModel(model.getAnalysisModel(text));              
+//            }
+//            //Read <StructuralAnalysisModel>
+//            OMElement structuralAnalysisModelElement = analysisModelsElement
+//                .getFirstChildWithName(new QName(ns, "StructuralAnalysisModel"));
+//            if (!(structuralAnalysisModelElement == null)) {
+//              text = structuralAnalysisModelElement.getText().trim();
+//              //Check for the existence of the referred analysis model. Otherwise create it.
+//              if (model.getAnalysisModel(text) == null) {
+//                model.add(AnalysisModel.createInstance(text));
+//              }
+//              ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalGlobalAnalysisModel(model.getAnalysisModel(text));  
+//            }
+//          }  
+          
+          //Set the problem drivers
+          ProblemDriver thermalProblemDriver = ((ThermoMechanicalPd)(model.getProblemDriver())).getThermalProblemDriver();          
+          ProblemDriver mechanicalProblemDriver = ((ThermoMechanicalPd)(model.getProblemDriver())).getMechanicalProblemDriver();
+          ((ThermoMechanicalSimulationManager)simulationManager).setThermalProblemDriver(thermalProblemDriver);
+          ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalProblemDriver(mechanicalProblemDriver);
+          
+          //Fill the ProblemDrivers list:
+//          OMElement problemDriversElement = simulationManagerElement
+//              .getFirstChildWithName(new QName(ns, "ProblemDrivers"));
+//          if ((!(problemDriversElement == null)) && simulationManager
+//              instanceof ThermoMechanicalSimulationManager) {
+//            //Read <ThermalProblemDriver>
+//            OMElement thermalProblemDriverElement = problemDriversElement
+//                .getFirstChildWithName(new QName(ns, "ThermalProblemDriver"));
+//            if (!(thermalProblemDriverElement == null)) {
+//              text = thermalProblemDriverElement.getText().trim();
+//              ((ThermoMechanicalSimulationManager)simulationManager).setThermalProblemDriver(ProblemDriver.createInstance(text));  
+//            }
+//            //Read <MechanicalProblemDriver>
+//            OMElement structuralProblemDriverElement = problemDriversElement
+//                .getFirstChildWithName(new QName(ns, "MechanicalProblemDriver"));
+//            if (!(structuralProblemDriverElement == null)) {
+//              text = structuralProblemDriverElement.getText().trim();
+//              ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalProblemDriver(ProblemDriver.createInstance(text));  
+//            }                   
+//          }
+          
+          Solution thermoMechanicalSolver = this.getSolution();
+          //Set the solvers
+          Solution thermalSolver = ((ThermoMechanicalSolution)thermoMechanicalSolver).getThermalSolution();
+          Solution mechanicalSolver = ((ThermoMechanicalSolution)thermoMechanicalSolver).getMechanicalSolution();
+          ((ThermoMechanicalSimulationManager)simulationManager).setThermalSolution(thermalSolver); 
+          ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalSolution(mechanicalSolver);
+   
           //Set the solution
-          OMElement solversElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "Solvers"));   
-          if ((!(solversElement == null)) && simulationManager
-              instanceof ThermoMechanicalSimulationManager) {
-            //Read <ThermalSolver>
-            OMElement thermalSolverElement = solversElement
-                .getFirstChildWithName(new QName(ns, "ThermalSolver"));
-            if (!(thermalSolverElement == null)) {
-              OMElement thermalSolutionElement = thermalSolverElement.getFirstChildWithName(new QName(ns, "Solution"));
-              Solution thermalSolution = getSolutionFromOMElement(thermalSolutionElement, ns);
-              ((ThermoMechanicalSimulationManager)simulationManager).setThermalSolution(thermalSolution);  
-            }
-            //Read <MechanicalSolver>
-            OMElement mechanicalSolverElement = solversElement
-                .getFirstChildWithName(new QName(ns, "MechanicalSolver"));
-            if (!(mechanicalSolverElement == null)) {
-              OMElement mechanicalSolutionElement = mechanicalSolverElement.getFirstChildWithName(new QName(ns, "Solution"));
-              Solution mechanicalSolution = getSolutionFromOMElement(mechanicalSolutionElement, ns);
-              ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalSolution(mechanicalSolution);  
-            }                   
-          }        
+//          OMElement solversElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "Solvers"));   
+//          if ((!(solversElement == null)) && simulationManager
+//              instanceof ThermoMechanicalSimulationManager) {
+//            //Read <ThermalSolver>
+//            OMElement thermalSolverElement = solversElement
+//                .getFirstChildWithName(new QName(ns, "ThermalSolver"));
+//            if (!(thermalSolverElement == null)) {
+//              OMElement thermalSolutionElement = thermalSolverElement.getFirstChildWithName(new QName(ns, "Solution"));
+//              Solution thermalSolution = getSolutionFromOMElement(thermalSolutionElement, ns);
+//              ((ThermoMechanicalSimulationManager)simulationManager).setThermalSolution(thermalSolution);  
+//            }
+//            //Read <MechanicalSolver>
+//            OMElement mechanicalSolverElement = solversElement
+//                .getFirstChildWithName(new QName(ns, "MechanicalSolver"));
+//            if (!(mechanicalSolverElement == null)) {
+//              OMElement mechanicalSolutionElement = mechanicalSolverElement.getFirstChildWithName(new QName(ns, "Solution"));
+//              Solution mechanicalSolution = getSolutionFromOMElement(mechanicalSolutionElement, ns);
+//              ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalSolution(mechanicalSolution);  
+//            }                   
+//          }        
 
           //Fill the combinations list
           OMElement combSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
@@ -1469,6 +1496,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         ((GlobalLocal) solution).setGlobalPath(fileName);
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(BemSteadyState.class.getSimpleName())) {
         solution = new BemSteadyState();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("MultiphysicsSolution")) {
+        String label = solElement.getAttributeValue(new QName(null, "label")).trim();
+        if (!(label == null)) {
+          if (((MultiphysicsSolution)this.solution).getLabel().contentEquals(label)) {
+            return this.solution;
+          } else {
+            throw new Exception("Invalid Solution Label");
+          }          
+        }        
       } else {
         throw new Exception("Invalid Solution Class");
       }
@@ -2284,29 +2320,36 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @throws Exception The exception.
    */
   public void fillProblemDriverFromFile(String fileName) throws Exception {
-    ProblemDriver probDriver;
-    try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
-      String text;
+    ProblemDriver probDriver;    
+    OMElement root = readXmlFile(fileName);
+    String ns = root.getNamespace().getNamespaceURI();
+    String text;
 
-      // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+    // Read "<Model ...>"
+    OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 
-      // Read "<ProblemDriver ...>"
-      OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
-      if (!(xmlElement == null)) {
-        text = xmlElement.getText().trim();
-        probDriver = ProblemDriver.createInstance(text);
-        if (probDriver == null) {
-          throw new Exception("Invalid ProblemDriver");
+    // Read "<ProblemDriver ...>"
+    OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
+    if (!(xmlElement == null)) {
+      text = xmlElement.getText().trim();
+      if (!(model.getProblemDriver() == null)) {
+        if (model.getProblemDriver().getLabel().contentEquals(text)) {
+          return;
         }
-        model.setProblemDriver(probDriver);
-      } // end of if (!(xmlElement==null))
-    } catch (Exception e) {
-      System.out.println("Error fill Problem Driver!");
-      System.out.println(e.getLocalizedMessage());
-      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+      } else {
+        try {
+          probDriver = ProblemDriver.createInstance(text);
+          if (probDriver == null) {
+            throw new Exception("Invalid ProblemDriver");
+          }
+          model.setProblemDriver(probDriver);
+          // end of if (!(xmlElement==null))
+        } catch (Exception e) {
+          System.out.println("Error fill Problem Driver!");
+          System.out.println(e.getLocalizedMessage());
+          throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+        }
+      }
     }
   }
 
@@ -2329,11 +2372,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        globalAnalysisModel = AnalysisModel.createInstance(text);
-        if (globalAnalysisModel == null) {
-          throw new Exception("Invalid ProblemDriver");
-        }
-        model.setGlobalAnalysisModel(globalAnalysisModel);
+        //Check if the AnalysisModel is already in the list
+        globalAnalysisModel = model.getAnalysisModel(text);
+        if (!(globalAnalysisModel == null)) {
+        //set the existing instance
+          model.setGlobalAnalysisModel(globalAnalysisModel);          
+        } else {
+          //Try to create an instance
+          globalAnalysisModel = AnalysisModel.createInstance(text);
+          if (globalAnalysisModel == null) {
+            throw new Exception("Invalid Global Analysis Model");
+          }
+          //set the created instance
+          model.setGlobalAnalysisModel(globalAnalysisModel);
+        } 
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
       System.out.println("Error fill Global Analysis Model!");
@@ -2341,6 +2393,363 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
   }
+  
+  
+  /**
+   * This method fill the multiphysics entities.
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillMultiphysicsEntitiesFromFile(String fileName) throws Exception {
+    fillMultiphysicsSolversListFromFile(fileName);
+    fillMultiphysicsProblemDriversListFromFile(fileName);
+    fillMultiphysicsAnalysisModelsListFromFile(fileName);
+    fillMultiphysicsConstitutiveModelsListFromFile(fileName);
+    fillMultiphysicsMaterialsListFromFile(fileName);
+  }
+  
+  
+  /**
+   * This method fill the multiphysics solvers list.
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillMultiphysicsSolversListFromFile(String fileName) throws Exception {
+    MultiphysicsSolution multiphysicsSolution = null;
+    Solution thermalSolution = null;
+    Solution mechanicalSolution = null;
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      // Read "<MultiphysicsEntities ...>"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "MultiphysicsEntities"));
+      // Read "<MultiphysicsSolversList ...>"
+      OMElement multiphysicsSolversListElement = modelElement.getFirstChildWithName(new QName(ns, "MultiphysicsSolversList"));
+      if (!(multiphysicsSolversListElement == null)) {
+        Iterator<OMElement> multiphysicsSolversListIter = multiphysicsSolversListElement.getChildElements();
+        while (multiphysicsSolversListIter.hasNext()) {
+          OMElement multiphysicsSolverNode = multiphysicsSolversListIter.next();
+          // read each Multiphysics Solver
+          if (!(multiphysicsSolverNode == null) && (multiphysicsSolverNode.getLocalName().trim().equals("ThermoMechanicalSolver"))) {
+            //Initialize the multiphysics solver
+            multiphysicsSolution = new ThermoMechanicalSolution();
+            //Get the label of this thermo-mechanical solution
+            String label = multiphysicsSolverNode.getAttributeValue(new QName(null, "label"));
+            multiphysicsSolution.setLabel(label);
+            //Get the thermal solution object
+            OMElement thermalSolverElement = multiphysicsSolverNode.getFirstChildWithName(new QName(ns, "ThermalSolver"));
+            if (!(thermalSolverElement == null)) {
+              OMElement thermalSolutionsElement = thermalSolverElement.getFirstChildWithName(new QName(ns, "Solution"));
+              thermalSolution = getSolutionFromOMElement(thermalSolutionsElement, ns);
+              if (thermalSolution == null) {
+                throw new Exception("Invalid Thermal Solver");
+              } else {
+                ((ThermoMechanicalSolution)multiphysicsSolution).setThermalMultiphysicsSolution(thermalSolution);
+              }
+              
+            }
+            //Read <MechanicalSolver>
+            OMElement mechanicalSolverElement = multiphysicsSolverNode.getFirstChildWithName(new QName(ns, "MechanicalSolver"));
+            if (!(mechanicalSolverElement == null)) {
+              OMElement mechanicalSolutionElement = mechanicalSolverElement.getFirstChildWithName(new QName(ns, "Solution"));
+              mechanicalSolution = getSolutionFromOMElement(mechanicalSolutionElement, ns);
+              if (mechanicalSolution == null) {
+                throw new Exception("Invalid Mechanical Solver");
+              } else {
+                ((ThermoMechanicalSolution)multiphysicsSolution).setMechanicalMultiphysicsSolution(mechanicalSolution);
+              }              
+            }           
+          }          
+        }
+        if (multiphysicsSolution == null) {
+          throw new Exception("Invalid Multiphysics Solver");
+        } else {
+          this.setSolution(multiphysicsSolution);
+        }       
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill Multiphysics Solvers List!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }
+  }
+  
+  /**
+   * This method fill the multiphysics analysis models list.
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillMultiphysicsAnalysisModelsListFromFile(String fileName) throws Exception {
+    MultiphysicsAnalysisModel multiphysicsAnalysisModel = null;
+    AnalysisModel thermalAnalysisModel = null;
+    AnalysisModel mechanicalAnalysisModel = null;
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      String text;
+
+      // Read "<MultiphysicsEntities ...>"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "MultiphysicsEntities"));
+
+      // Read "<MultiphysicsAnalysisModelsList ...>"
+      OMElement multiphysicsAnalysisModelsListElement = modelElement.getFirstChildWithName(new QName(ns, "MultiphysicsAnalysisModelsList"));
+      if (!(multiphysicsAnalysisModelsListElement == null)) {
+        Iterator<OMElement> multiphysicsAnModelsListIter = multiphysicsAnalysisModelsListElement.getChildElements();
+        while (multiphysicsAnModelsListIter.hasNext()) {
+          OMElement multiphysicsAnModelsNode = multiphysicsAnModelsListIter.next();
+          // read each Multiphysics Analysis Model
+          if (!(multiphysicsAnModelsNode == null) && (multiphysicsAnModelsNode.getLocalName().trim().equals("ThermoMechanicalAnalysisModel"))) {
+            //Initialize the multiphysics analysis model
+            multiphysicsAnalysisModel = new ThermoMechanicalAm();
+            //Get the label of this thermo-mechanical analysis model
+            String label = multiphysicsAnModelsNode.getAttributeValue(new QName(null, "label"));
+            multiphysicsAnalysisModel.setLabel(label);
+            //Get the thermal analysis model object
+            OMElement thermalAnalysisModelElement = multiphysicsAnModelsNode.getFirstChildWithName(new QName(ns, "ThermalAnalysisModel"));
+            if (!(thermalAnalysisModelElement == null)) {
+              text = thermalAnalysisModelElement.getText().trim();                        
+              //Check if this analysis model has been already created
+              thermalAnalysisModel = model.getAnalysisModel(text);
+              //If not, create a new instance
+              if (thermalAnalysisModel == null) {
+                thermalAnalysisModel = AnalysisModel.createInstance(text);
+              }
+              if (thermalAnalysisModel == null) {
+                throw new Exception("Invalid Thermal Analysis Model");
+              }
+              //Set the thermal analysis model
+              ((ThermoMechanicalAm)multiphysicsAnalysisModel).setThermalMultiphysicsAnalysisModel(thermalAnalysisModel);
+            }
+            //Get the mechanical analysis model object
+            OMElement mechanicalAnalysisModelElement = multiphysicsAnModelsNode.getFirstChildWithName(new QName(ns, "MechanicalAnalysisModel"));
+            if (!(mechanicalAnalysisModelElement == null)) {
+              text = mechanicalAnalysisModelElement.getText().trim();            
+              //Check if this analysis model has been already created
+              mechanicalAnalysisModel = model.getAnalysisModel(text);
+              //If not, create a new instance
+              if (mechanicalAnalysisModel == null) {
+                mechanicalAnalysisModel = AnalysisModel.createInstance(text);
+              }
+              if (mechanicalAnalysisModel == null) {
+                throw new Exception("Invalid Mechanical Analysis Model");
+              }
+              //Set the mechanical analysis model
+              ((ThermoMechanicalAm)multiphysicsAnalysisModel).setMechanicalMultiphysicsAnalysisModel(mechanicalAnalysisModel);
+            }           
+          }
+          if (multiphysicsAnalysisModel == null) {
+            throw new Exception("Invalid Multiphysics Analysis Model");
+          }
+          model.getAnalysisModelsList().add(multiphysicsAnalysisModel);
+        }
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill Multiphysics Analysis Models List!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }
+  }
+
+  /**
+   * This method fill the multiphysics problem drivers list.
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillMultiphysicsProblemDriversListFromFile(String fileName) throws Exception {
+    MultiphysicsProblemDriver multiphysicsProblemDriver = null;
+    ProblemDriver thermalProblemDriver = null;
+    ProblemDriver mechanicalProblemDriver = null;
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      String text;
+
+      // Read "<MultiphysicsEntities ...>"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "MultiphysicsEntities"));
+
+      // Read "<MultiphysicsProblemDriversList ...>"
+      OMElement multiphysicsProblemDriversListElement = modelElement.getFirstChildWithName(new QName(ns, "MultiphysicsProblemDriversList"));
+      if (!(multiphysicsProblemDriversListElement == null)) {
+        Iterator<OMElement> multiphysicsProblemDriverListIter = multiphysicsProblemDriversListElement.getChildElements();
+        while (multiphysicsProblemDriverListIter.hasNext()) {
+          OMElement multiphysicsProblemDriverNode = multiphysicsProblemDriverListIter.next();
+          // read each Multiphysics Problem Driver
+          if (!(multiphysicsProblemDriverNode == null) && (multiphysicsProblemDriverNode.getLocalName().trim().equals("ThermoMechanicalProblemDriver"))) {
+            //Initialize the multiphysics problem driver
+            multiphysicsProblemDriver = new ThermoMechanicalPd();
+            //Get the label of this thermo-mechanical problem driver
+            String label = multiphysicsProblemDriverNode.getAttributeValue(new QName(null, "label"));
+            multiphysicsProblemDriver.setLabel(label);
+            //Get the thermal problem driver object
+            OMElement thermalProblemDriverlElement = multiphysicsProblemDriverNode.getFirstChildWithName(new QName(ns, "ThermalProblemDriver"));
+            if (!(thermalProblemDriverlElement == null)) {
+              text = thermalProblemDriverlElement.getText().trim();                        
+              //Create a new instance              
+              thermalProblemDriver = ProblemDriver.createInstance(text);              
+              if (thermalProblemDriver == null) {
+                throw new Exception("Invalid Thermal Problem Driver");
+              }
+              //Set the thermal problem driver
+              ((ThermoMechanicalPd)multiphysicsProblemDriver).setThermalMultiphysicsProblemDriver(thermalProblemDriver);
+            }
+            //Get the mechanical problem driver object
+            OMElement mechanicalProblemDriverElement = multiphysicsProblemDriverNode.getFirstChildWithName(new QName(ns, "MechanicalProblemDriver"));
+            if (!(mechanicalProblemDriverElement == null)) {
+              text = mechanicalProblemDriverElement.getText().trim();            
+              //Create a new instance
+              mechanicalProblemDriver = ProblemDriver.createInstance(text);
+              if (mechanicalProblemDriver == null) {
+                throw new Exception("Invalid Mechanical Problem Driver");
+              }
+              //Set the mechanical problem driver
+              ((ThermoMechanicalPd)multiphysicsProblemDriver).setMechanicalMultiphysicsProblemDriver(mechanicalProblemDriver);
+            }           
+          }
+          if (multiphysicsProblemDriver == null) {
+            throw new Exception("Invalid Multiphysics Problem Driver");
+          }
+          model.setProblemDriver(multiphysicsProblemDriver);
+        }
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill Multiphysics Problem Driver List!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }
+  }
+  
+  /**
+   * This method fill the multiphysics constitutive models list.
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillMultiphysicsConstitutiveModelsListFromFile(String fileName) throws Exception {
+    MultiphysicsConstitutiveModel multiphysicsConstitutiveModel = null;
+    ConstitutiveModel thermalConstitutiveModel = null;
+    ConstitutiveModel mechanicalConstitutiveModel = null;
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      String text;
+
+      // Read "<MultiphysicsEntities ...>"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "MultiphysicsEntities"));
+
+      // Read "<MultiphysicsConstitutiveModelsList ...>"
+      OMElement multiphysicsConstitutiveModelsListElement = modelElement.getFirstChildWithName(new QName(ns, "MultiphysicsConstitutiveModelsList"));
+      if (!(multiphysicsConstitutiveModelsListElement == null)) {
+        Iterator<OMElement> multiphysicsCmListIter = multiphysicsConstitutiveModelsListElement.getChildElements();
+        while (multiphysicsCmListIter.hasNext()) {
+          OMElement multiphysicsCmNode = multiphysicsCmListIter.next();
+          // read each Multiphysics Constitutive Model
+          if (!(multiphysicsCmNode == null) && (multiphysicsCmNode.getLocalName().trim().equals("ThermoMechanicalConstitutiveModel"))) {
+            //Initialize the multiphysics constitutive model
+            multiphysicsConstitutiveModel = new ThermoMechanicalCm();
+            //Get the label of this thermo-mechanical constitutive model
+            String label = multiphysicsCmNode.getAttributeValue(new QName(null, "label"));
+            multiphysicsConstitutiveModel.setLabel(label);
+            //Get the thermal constitutive model object
+            OMElement thermalConstitutiveModelElement = multiphysicsCmNode.getFirstChildWithName(new QName(ns, "ThermalConstitutiveModel"));
+            if (!(thermalConstitutiveModelElement == null)) {
+              String constModelClass = thermalConstitutiveModelElement.getAttributeValue(new QName(null, "class"));
+              String constModelAm = thermalConstitutiveModelElement.getAttributeValue(new QName(null, "analysisModel"));
+              thermalConstitutiveModel = ConstitutiveModel.createInstance(constModelClass, constModelAm);
+              if (thermalConstitutiveModel == null) {
+                throw new Exception("Invalid Thermal Constitutive Model");
+              }            
+              //Set the thermal constitutive model
+              ((ThermoMechanicalCm)multiphysicsConstitutiveModel).setThermalMultiphysicsConstitutiveModel(thermalConstitutiveModel);
+            }
+            OMElement mechanicalConstitutiveModelElement = multiphysicsCmNode.getFirstChildWithName(new QName(ns, "MechanicalConstitutiveModel"));
+            if (!(mechanicalConstitutiveModelElement == null)) {
+              String constModelClass = mechanicalConstitutiveModelElement.getAttributeValue(new QName(null, "class"));
+              String constModelAm = mechanicalConstitutiveModelElement.getAttributeValue(new QName(null, "analysisModel"));
+              mechanicalConstitutiveModel = ConstitutiveModel.createInstance(constModelClass, constModelAm);
+              if (mechanicalConstitutiveModel == null) {
+                throw new Exception("Invalid Mechanical Constitutive Model");
+              }
+              //Set the mechanical constitutive model
+              ((ThermoMechanicalCm)multiphysicsConstitutiveModel).setMechanicalMultiphysicsConstitutiveModel(mechanicalConstitutiveModel);
+            }
+          }
+          if (multiphysicsConstitutiveModel == null) {
+            throw new Exception("Invalid Multiphysics Constitutive Model");
+          }
+          model.getConstitutiveModelsList().add(multiphysicsConstitutiveModel);
+        }
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill Multiphysics Constitutive Models List!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }    
+  }
+  
+  /**
+   * This method fill the multiphysics materials list.
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillMultiphysicsMaterialsListFromFile(String fileName) throws Exception {
+    MultiphysicsMaterial multiphysicsMaterial = null;
+    Material thermalMaterial = null;
+    Material mechanicalMaterial = null;
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      // Read "<MultiphysicsEntities ...>"
+      OMElement multiphysicsEntitiesElement = root.getFirstChildWithName(new QName(ns, "MultiphysicsEntities"));
+      // Read "<MultiphysicsMaterialsList ...>"
+      OMElement multiphysicsMaterialsListElement = multiphysicsEntitiesElement.getFirstChildWithName(new QName(ns, "MultiphysicsMaterialsList"));
+      if (!(multiphysicsMaterialsListElement == null)) {
+        Iterator<OMElement> multiphysicsMaterialsListIter = multiphysicsMaterialsListElement.getChildElements();
+        while (multiphysicsMaterialsListIter.hasNext()) {
+          OMElement multiphysicsMaterialNode = multiphysicsMaterialsListIter.next();
+          // read each Multiphysics Material
+          if (!(multiphysicsMaterialNode == null) && (multiphysicsMaterialNode.getLocalName().trim().equals("ThermoMechanicalMaterial"))) {
+            //Initialize the multiphysics material
+            multiphysicsMaterial = new ThermoMechanicalMaterial();
+            //Get the label of this thermo-mechanical material
+            String label = multiphysicsMaterialNode.getAttributeValue(new QName(null, "label"));
+            multiphysicsMaterial.setLabel(label);
+            //Get the thermal material object
+            OMElement thermalMatXMLElement = multiphysicsMaterialNode.getFirstChildWithName(new QName(ns, "ThermalMaterial"));
+            if (!(thermalMatXMLElement == null)) {
+              OMElement thermalMaterialElement = thermalMatXMLElement.getFirstChildWithName(new QName(ns, "Material"));
+              thermalMaterial = getMaterialFromOMElement(thermalMaterialElement, ns);
+              if (thermalMaterial == null) {
+                throw new Exception("Invalid Thermal Material");
+              } else {
+                ((ThermoMechanicalMaterial)multiphysicsMaterial).setThermalMaterial(thermalMaterial);
+              }
+              
+            }
+            //Read <MechanicalMaterial>
+            OMElement mechanicalMaterialElement = multiphysicsMaterialNode.getFirstChildWithName(new QName(ns, "MechanicalMaterial"));
+            if (!(mechanicalMaterialElement == null)) {
+              OMElement mechanicalMatXMLElement = mechanicalMaterialElement.getFirstChildWithName(new QName(ns, "Material"));
+              mechanicalMaterial = getMaterialFromOMElement(mechanicalMatXMLElement, ns);
+              if (mechanicalMaterial == null) {
+                throw new Exception("Invalid Mechanical Material");
+              } else {
+                ((ThermoMechanicalMaterial)multiphysicsMaterial).setMechanicalMaterial(mechanicalMaterial);
+              }              
+            }           
+          }          
+        }
+        if (multiphysicsMaterial == null) {
+          throw new Exception("Invalid Multiphysics Material");
+        } else {
+          model.add(multiphysicsMaterial);          
+        }       
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill Multiphysics Materials List!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }
+  }
+
 
   /**
    * This method fill the nodes list.
@@ -3085,12 +3494,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     OMElement xmlElement;
     String text;
     
-    // Read Attribute "<Material class=...>"
-    String material = materialNode.getAttributeValue(new QName(null, "class")).trim();
-    mat = Material.createInstance(material);
 
     // Read Attribute "<Material label=...>"
-    mat.setLabel(materialNode.getAttributeValue(new QName(null, "label")).trim());
+    String label = materialNode.getAttributeValue(new QName(null, "label")).trim();
+    Material checkMat = model.getMaterial(label);
+    if (!(checkMat == null)) {
+      return checkMat;
+    }
+
+    // Read Attribute "<Material class=...>"
+    String material = materialNode.getAttributeValue(new QName(null, "class")).trim();        
+    mat = Material.createInstance(material);
+    mat.setLabel(label);
 
     // Read Material elements
     // Read "<Elasticity ...>"
@@ -4170,32 +4585,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
       }
     }
-    
-    //keys for thermo-mechanical materials:
-    
-    // Read "<ThermalMaterial ...>"
-    Material thermalMat = null;
-    OMElement thermalMatXmlElement = materialNode.getFirstChildWithName(new QName(ns, "ThermalMaterial"));
-    if (!(thermalMatXmlElement == null)) {
-      OMElement innerMatXmlElement = thermalMatXmlElement.getFirstChildWithName(new QName(ns, "Material"));
-      if (!(innerMatXmlElement == null)) {
-        //Read the property Material
-        thermalMat = getMaterialFromOMElement(innerMatXmlElement, ns);
-        ((ThermoMechanicalMaterial)mat).setThermalMaterial(thermalMat);
-      }
-    }
-    
-    // Read "<MechanicalMaterial ...>"
-    Material mecMat = null;
-    OMElement mechMatXmlElement = materialNode.getFirstChildWithName(new QName(ns, "MechanicalMaterial"));
-    if (!(mechMatXmlElement == null)) {
-      OMElement innerMatXmlElement = mechMatXmlElement.getFirstChildWithName(new QName(ns, "Material"));
-      if (!(innerMatXmlElement == null)) {
-        //Read the property Material
-        mecMat = getMaterialFromOMElement(innerMatXmlElement, ns);
-        ((ThermoMechanicalMaterial)mat).setMechanicalMaterial(mecMat);
-      }
-    }    
     
     //keys for temperature dependent materials:
     
@@ -6055,20 +6444,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               } else {
                 anlModel = model.getGlobalAnalysisModel().getLabel();
               }
-
-              cm = ConstitutiveModel.createInstance(text, anlModel);
-              if (cm instanceof UnifiedConstitutiveModel) {
-                if (((UnifiedConstitutiveModel) cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
-                  ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(returnMappingAlgorithm);
-                }
-              }
-              if (cm != null) {
-                model.add(cm);
-              } else {
-                throw new Exception("Invalid ConstitutiveModel");
-              }
+              //Try to get the constitutive model from the list
               cm = model.getConstitutiveModel(text);
-              elm.setConstitutiveModel(cm);
+              if (!(cm == null)) {
+                elm.setConstitutiveModel(cm);
+              } else {
+                cm = ConstitutiveModel.createInstance(text, anlModel);
+                if (cm instanceof UnifiedConstitutiveModel) {
+                  if (((UnifiedConstitutiveModel) cm).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
+                    ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(returnMappingAlgorithm);
+                  }
+                }
+                if (cm != null) {
+                  model.add(cm);
+                } else {                                
+                  throw new Exception("Invalid ConstitutiveModel");
+                }
+                cm = model.getConstitutiveModel(text);
+                elm.setConstitutiveModel(cm);
+              }     
             } // end of Read "<ConstitutiveModel...>"
 
             // Read "<ElmDegenerations>"
@@ -6086,27 +6480,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 model.add(AnalysisModel.createInstance(text));
               }
               elm.setAnalysisModel(model.getAnalysisModel(text));
-              
-              if ((elm.getAnalysisModel()) instanceof ThermoMechanicalAm) {
-                // Read "<ThermalMultiphysicsAnalysisModel...>"
-                xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ThermalMultiphysicsAnalysisModel"));
-                text = xmlElement.getText().trim();
-                if (model.getAnalysisModel(text) == null) {
-                  model.add(AnalysisModel.createInstance(text));
-                }
-                ((ThermoMechanicalAm)elm.getAnalysisModel()).setThermalMultiphysicsAnalysisModel(model.getAnalysisModel(text));
-                // end of Read "<ThermalMultiphysicsAnalysisModel...>"
-
-                // Read "<MechanicalMultiphysicsAnalysisModel...>"
-                xmlElement = elementNode.getFirstChildWithName(new QName(ns, "MechanicalMultiphysicsAnalysisModel"));
-                text = xmlElement.getText().trim();
-                if (model.getAnalysisModel(text) == null) {
-                  model.add(AnalysisModel.createInstance(text));
-                }
-                ((ThermoMechanicalAm)elm.getAnalysisModel()).setMechanicalMultiphysicsAnalysisModel(model.getAnalysisModel(text));
-                // end of Read "<MechanicalMultiphysicsAnalysisModel...>"
-              } 
-              
             } // end of Read "<AnalysisModel...>"
 
             // Leitura da orientacao dos elementos de mola end a Read "<angle>"

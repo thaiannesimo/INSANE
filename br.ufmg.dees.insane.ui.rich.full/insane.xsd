@@ -8,6 +8,7 @@
   <xs:element name="Insane">
     <xs:complexType>
       <xs:all>
+	    <xs:element minOccurs="0" ref="MultiphysicsEntities" />
         <xs:element minOccurs="1" ref="Solution" />
         <xs:element minOccurs="1" ref="Model" />
         <xs:element minOccurs="0" ref="LoadingList" />
@@ -78,7 +79,8 @@
         <xs:element minOccurs="0" ref="crackModes" />
         <xs:element minOccurs="0" ref="InteractIntegRadiusMultiplier" />
       </xs:all>
-      <xs:attribute name="class" type="xs:NCName" use="required" />
+      <xs:attribute name="class" type="xs:NCName" use="required"/>
+	  <xs:attribute name="label" type="xs:string" />
     </xs:complexType>
   </xs:element>
 
@@ -231,7 +233,7 @@
       <xs:all>
         <xs:element minOccurs="0" ref="NonLocalParameters" />
         <xs:element ref="ProblemDriver" />
-        <xs:element ref="GlobalAnalysisModel" />
+        <xs:element ref="GlobalAnalysisModel" />		
         <xs:element ref="MaterialList" />
         <xs:element ref="DegenerationList" />
         <xs:element minOccurs="0" ref="EnrichmentList" />
@@ -524,8 +526,6 @@
         <xs:element minOccurs="0" ref="Conductivity" />
         <xs:element minOccurs="0" ref="SpecificHeat" />
         <xs:element minOccurs="0" ref="Emissivity" />
-		<xs:element minOccurs="0" ref="ThermalMaterial" />
-		<xs:element minOccurs="0" ref="MechanicalMaterial" />
 		<xs:element minOccurs="0" ref="ReferenceMaterial" />
 		<xs:element minOccurs="0" ref="TemperatureDependentProperties" /> 
       </xs:choice>
@@ -663,26 +663,6 @@
   <xs:element name="Conductivity" type="xs:double" />
   <xs:element name="SpecificHeat" type="xs:double" />
   <xs:element name="Emissivity" type="xs:double" />
-  
-  <!-- ThermalMaterial begin -->  
-  <xs:element name="ThermalMaterial">
-    <xs:complexType>
-      <xs:all>
-        <xs:element ref="Material" />
-      </xs:all>
-    </xs:complexType>
-  </xs:element>
-  <!-- ThermalMaterial end -->  
-
-  <!-- MechanicalMaterial begin -->  
-  <xs:element name="MechanicalMaterial">
-    <xs:complexType>
-      <xs:all>
-        <xs:element ref="Material" />
-      </xs:all>
-    </xs:complexType>
-  </xs:element>
-  <!-- MechanicalMaterial end -->    
 
   <xs:element name="ShearProperties">
     <xs:complexType>
@@ -2619,10 +2599,7 @@
   <!-- ************************************************************************************************************************** -->  
     <xs:element name="SimulationManager">
       <xs:complexType>
-	    <xs:all>
-	      <xs:element minOccurs="0" ref="GlobaAnalysisModels" />
-		  <xs:element minOccurs="0" ref="ProblemDrivers" />		
-		  <xs:element minOccurs="0" ref="Solvers" />
+	    <xs:all>	
 		  <xs:element minOccurs="1" ref="CombinationsList" />
 		  <xs:element minOccurs="0" ref="MultiphysicsCombinationsList" />	            
       </xs:all>	  
@@ -2630,35 +2607,6 @@
 	  </xs:complexType>    	  
     </xs:element>
   
-  <!-- ************************************************************************************************************************** -->
-  <!-- Solvers begin -->
-  <!-- XML Schema for Solvers -->
-  <!-- ************************************************************************************************************************** -->   
-    <xs:element name="Solvers">
-	  <xs:complexType>
-	    <xs:all>
-	      <xs:element minOccurs="0" ref="ThermalSolver" />
-		  <xs:element minOccurs="0" ref="MechanicalSolver" />
-	    </xs:all>  
-	  </xs:complexType>
-    </xs:element>
-	
-	<xs:element name="ThermalSolver">
-	  <xs:complexType>
-	    <xs:all>
-	      <xs:element ref="Solution" />   
-		</xs:all>
-      </xs:complexType>		  
-    </xs:element>
-	
-    <xs:element name="MechanicalSolver">
-	  <xs:complexType>
-	    <xs:all>
-	      <xs:element ref="Solution" />   
-		</xs:all>
-      </xs:complexType>	         	  
-    </xs:element>
-
   <!-- ************************************************************************************************************************** -->
   <!-- CombinationsList begin -->
   <!-- XML Schema for CombinationsList -->
@@ -2708,47 +2656,6 @@
     </xs:element>
 			
   <!-- CombinationsList end -->  
-
-  <!-- ************************************************************************************************************************** -->
-  <!-- GlobaAnalysisModels to be reffered by the simulation manager begin -->
-  <!-- XML Schema for GlobaAnalysisModels -->
-  <!-- ************************************************************************************************************************** -->    
-  
-  <xs:element name="GlobaAnalysisModels">
-  <xs:complexType>
-  <xs:all>
-    <xs:element minOccurs="0" ref="ThermoMechanicalAnalysisModel" />
-	<xs:element minOccurs="0" ref="ThermalAnalysisModel" />
-	<xs:element minOccurs="0" ref="StructuralAnalysisModel" />
-  </xs:all>
-  </xs:complexType>
-  </xs:element>
-  
-  <xs:element name="ThermoMechanicalAnalysisModel" type="xs:string" />
-  <xs:element name="ThermalAnalysisModel" type="xs:string" />
-  <xs:element name="StructuralAnalysisModel" type="xs:string" />
-  
-  <!-- GlobaAnalysisModels end -->  
-  
-
-  <!-- ************************************************************************************************************************** -->
-  <!-- ProblemDrivers to be reffered by the simulation manager begin -->
-  <!-- XML Schema for ProblemDrivers -->
-  <!-- ************************************************************************************************************************** -->    
-  
-  <xs:element name="ProblemDrivers">
-  <xs:complexType>
-  <xs:all>
-	<xs:element minOccurs="0" ref="ThermalProblemDriver" />
-	<xs:element minOccurs="0" ref="MechanicalProblemDriver" />
-  </xs:all>
-  </xs:complexType>
-  </xs:element>
-  
-  <xs:element name="ThermalProblemDriver" type="xs:string" />
-  <xs:element name="MechanicalProblemDriver" type="xs:string" />
-  
-  <!-- ProblemDrivers end -->
   
   <!-- ************************************************************************************************************************** -->
   <!-- Multiphysics Boundary Conditions to be reffered by the simulation manager begin -->
@@ -2812,10 +2719,184 @@
   <xs:element name="PolynomialCoefficients" type="xs:string" />
   <!-- Temperature dependent property end -->   
   
-  
-  
-  
+    <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIPHYSICS_ENTITIES -->
+  <!-- ************************************************************************************************************************** -->	
+		
+    <xs:element name="MultiphysicsEntities">
+      <xs:complexType>
+        <xs:all>
+		  <xs:element minOccurs="1" ref="MultiphysicsMaterialsList" />
+		  <xs:element minOccurs="1" ref="MultiphysicsSolversList" />
+		  <xs:element minOccurs="1" ref="MultiphysicsAnalysisModelsList" />
+		  <xs:element minOccurs="1" ref="MultiphysicsConstitutiveModelsList" />
+		  <xs:element minOccurs="1" ref="MultiphysicsProblemDriversList" />
+        </xs:all>
+      </xs:complexType>	
+    </xs:element>
+	
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIPHYSICS_MATERIALS -->
+  <!-- ************************************************************************************************************************** -->
+    <xs:element name="MultiphysicsMaterialsList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="ThermoMechanicalMaterial"/>
+      </xs:sequence>
+  </xs:complexType>
+  </xs:element>
 
+  
+  <xs:element name="ThermoMechanicalMaterial">
+    <xs:complexType>
+    <xs:all>
+	  <xs:element minOccurs="0" ref="ThermalMaterial" />
+	  <xs:element minOccurs="0" ref="MechanicalMaterial" />
+    </xs:all>
+	<xs:attribute name="label" type="xs:string" use="required" />
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="ThermalMaterial">
+  	  <xs:complexType>
+	    <xs:all>
+	      <xs:element ref="Material" />   
+		</xs:all>
+      </xs:complexType>		  
+    </xs:element>
+ 
+  <xs:element name="MechanicalMaterial">
+  	  <xs:complexType>
+	    <xs:all>
+	      <xs:element ref="Material" />   
+		</xs:all>
+      </xs:complexType>		  
+    </xs:element> 	
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIPHYSICS_SOLVERS -->
+  <!-- ************************************************************************************************************************** -->
+    <xs:element name="MultiphysicsSolversList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="ThermoMechanicalSolver"/>
+      </xs:sequence>
+  </xs:complexType>
+  </xs:element>
+
+  
+  <xs:element name="ThermoMechanicalSolver">
+    <xs:complexType>
+	    <xs:all>
+	      <xs:element minOccurs="0" ref="ThermalSolver" />
+		  <xs:element minOccurs="0" ref="MechanicalSolver" />
+	    </xs:all>
+		<xs:attribute name="label" type="xs:string" use="required" />
+	  </xs:complexType>
+    </xs:element>
+	
+	<xs:element name="ThermalSolver">
+	  <xs:complexType>
+	    <xs:all>
+	      <xs:element ref="Solution" />   
+		</xs:all>
+      </xs:complexType>		  
+    </xs:element>
+	
+    <xs:element name="MechanicalSolver">
+	  <xs:complexType>
+	    <xs:all>
+	      <xs:element ref="Solution" />   
+		</xs:all>
+      </xs:complexType>	         	  
+    </xs:element>
+	
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIPHYSICS_ANALYSIS_MODELS -->
+  <!-- ************************************************************************************************************************** -->
+    <xs:element name="MultiphysicsAnalysisModelsList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="ThermoMechanicalAnalysisModel"/>
+      </xs:sequence>
+  </xs:complexType>
+  </xs:element>
+
+  
+  <xs:element name="ThermoMechanicalAnalysisModel">
+    <xs:complexType>
+    <xs:all>
+	  <xs:element minOccurs="0" ref="ThermalAnalysisModel" />
+	  <xs:element minOccurs="0" ref="MechanicalAnalysisModel" />
+    </xs:all>
+	<xs:attribute name="label" type="xs:string" use="required" />
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="ThermalAnalysisModel" type="xs:string" />
+  <xs:element name="MechanicalAnalysisModel" type="xs:string" />
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIPHYSICS_CONSTITUTIVE_MODELS -->
+  <!-- ************************************************************************************************************************** -->
+    <xs:element name="MultiphysicsConstitutiveModelsList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="ThermoMechanicalConstitutiveModel"/>
+      </xs:sequence>
+  </xs:complexType>
+  </xs:element>
+
+  
+  <xs:element name="ThermoMechanicalConstitutiveModel">
+    <xs:complexType>
+    <xs:all>
+	  <xs:element minOccurs="0" ref="ThermalConstitutiveModel" />
+	  <xs:element minOccurs="0" ref="MechanicalConstitutiveModel" />
+    </xs:all>
+	<xs:attribute name="label" type="xs:string" use="required" />
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="ThermalConstitutiveModel">
+  <xs:complexType>
+    <xs:attribute name="class" type="xs:string" use="required" />
+    <xs:attribute name="analysisModel" type="xs:string" />
+  </xs:complexType>
+  </xs:element>
+
+  <xs:element name="MechanicalConstitutiveModel">
+  <xs:complexType>
+    <xs:attribute name="class" type="xs:string" use="required" />
+    <xs:attribute name="analysisModel" type="xs:string"/>
+  </xs:complexType>
+  </xs:element> 
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIPHYSICS_PROBLEM_DRIVERS -->
+  <!-- ************************************************************************************************************************** -->
+    <xs:element name="MultiphysicsProblemDriversList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="ThermoMechanicalProblemDriver"/>
+      </xs:sequence>
+  </xs:complexType>
+  </xs:element>
+
+  
+  <xs:element name="ThermoMechanicalProblemDriver">
+    <xs:complexType>
+    <xs:all>
+	  <xs:element minOccurs="0" ref="ThermalProblemDriver" />
+	  <xs:element minOccurs="0" ref="MechanicalProblemDriver" />
+    </xs:all>
+	<xs:attribute name="label" type="xs:string" use="required" />
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="ThermalProblemDriver" type="xs:string" />
+  <xs:element name="MechanicalProblemDriver" type="xs:string" /> 
+  
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for PARTICLE_PARAMETERS -->
   <!-- ************************************************************************************************************************** -->
