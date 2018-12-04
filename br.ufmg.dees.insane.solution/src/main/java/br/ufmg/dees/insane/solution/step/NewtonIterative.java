@@ -42,7 +42,7 @@ import java.io.Serializable;
 import java.util.Observable;
 
 /**
- * A class defining Newton's Iterative Method
+ * A class defining Newton's Iterative Method.
  * @author Guilherme Botelho, Roque Pitangueira, Rodrigo Peixoto
  * @since September 2018
  */
