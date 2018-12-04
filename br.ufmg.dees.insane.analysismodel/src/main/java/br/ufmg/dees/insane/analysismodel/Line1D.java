@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
@@ -48,7 +49,7 @@ public class Line1D extends Line {
 
   @Override
   public String getLabel() {
-    return "Line_1D";
+    return "Line1D";
   }
 
   @Override
@@ -115,6 +116,13 @@ public class Line1D extends Line {
     b.scale(1 / jacobian);
 
     return b;
+  }
+  
+  @Override
+  public BooleanPointValues getTemperatureAffectedInternalVariables() {
+    BooleanPointValues temperatureAffectedInternalVariables = new BooleanPointValues();
+      temperatureAffectedInternalVariables.addPointValue(true);
+    return temperatureAffectedInternalVariables;
   }
 
 }

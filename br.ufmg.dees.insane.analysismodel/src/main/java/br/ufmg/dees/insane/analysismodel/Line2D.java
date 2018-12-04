@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.analysismodel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
@@ -258,6 +259,13 @@ public class Line2D extends Line {
 
     return linearIntVar;
 
+  }
+  
+  @Override
+  public BooleanPointValues getTemperatureAffectedInternalVariables() {
+    BooleanPointValues temperatureAffectedInternalVariables = new BooleanPointValues();
+      temperatureAffectedInternalVariables.addPointValue(true);
+    return temperatureAffectedInternalVariables;
   }
 
 }
