@@ -838,7 +838,7 @@ public class MfreeModel extends FemModel {
           } // endif
         } while (j.hasNext() && !foundElement);
       }
-      
+      //System.out.println("MfreeModel: cell" + cell.getLabel() );
       cell.init();
 
       // System.out.println();
