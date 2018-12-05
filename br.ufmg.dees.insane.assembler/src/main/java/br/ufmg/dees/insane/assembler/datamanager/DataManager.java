@@ -25,7 +25,10 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
@@ -762,7 +765,7 @@ public class DataManager implements RemoteDataManager, Serializable {
   }
   
   public IMatrix getCuu() throws Exception {
-    IMatrix kr = new SparseMatrix(this.ap, this.ai);
+    SparseMatrix kr = new SparseMatrix(this.ap, this.ai);
     
     for(Element element:this.elementList) {
       int[] redEquations = this.getElementEquations(element);
@@ -792,7 +795,7 @@ public class DataManager implements RemoteDataManager, Serializable {
         }
       }
     }
-    DataManager.printMatrix(kr.getMatrix());
+    this.ax = kr.getAx();
     return (kr);
   }
   
@@ -807,6 +810,34 @@ public class DataManager implements RemoteDataManager, Serializable {
         line = line + matrix[i][j] + " ";
       }
       System.out.println(line);
+    }
+  }
+  
+  public void writeVectors(int rank) throws FileNotFoundException {
+    File fold = new File("/home/gabriela/Documents/vectors" + rank);
+    fold.delete();
+    File fnew = new File("/home/gabriela/Documents/vectors" + rank);
+    PrintWriter pW = null;
+    try {
+      
+      
+      pW = new PrintWriter(fnew);
+      pW.println(ap.length);
+      for (int i = 0; i < ap.length; i++) {
+        pW.println(ap[i]);
+      }
+      
+      pW.println(ai.length);
+      for (int i = 0; i < ai.length; i++) {
+        pW.println(ai[i]);
+      }
+      
+      pW.println(ax.length);
+      for (int i = 0; i < ax.length; i++) {
+        pW.println(ax[i]);
+      }
+    } finally {
+      pW.close();
     }
   }
   

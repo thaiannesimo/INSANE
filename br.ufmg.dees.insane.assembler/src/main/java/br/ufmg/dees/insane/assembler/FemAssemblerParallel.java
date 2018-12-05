@@ -176,35 +176,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     return this.dataManager;
   }
   
-  public void writeVectors() throws FileNotFoundException {
-    File fold = new File("/home/gabriela/Documents/vectors");
-    fold.delete();
-    File fnew = new File("/home/gabriela/Documents/vectors");
-    PrintWriter pW = null;
-//    try {
-//      for(int a = 0; a < this.nProcess; a++) {
-//        Iterator<Element> iterElm = this.rankElementValues.get(a).iterator();
-//        while(iterElm.hasNext()) {
-//          Element e = 
-//        }
-//      }
-//      pW = new PrintWriter(fnew);
-//      pW.println(eptr.length);
-//      int[] newPtr = new int[eptr.length + 1];
-//      System.arraycopy(eptr, 0, newPtr, 0, eptr.length);
-//      newPtr[newPtr.length - 1] = eind.length;
-//      int size =  newPtr.length;
-//      for (int i = 0; i < size - 1; i++) {
-//        StringBuilder ln = new StringBuilder();
-//        for (int j = newPtr[i]; j < newPtr[i + 1]; j++) {
-//          ln.append(eind[j] + " ");
-//        }
-//        pW.println(ln);
-//      }
-//    } finally {
-//      pW.close();
-//    }
-  }
+  
   
   @Override
   public IMatrix getC() throws Exception {

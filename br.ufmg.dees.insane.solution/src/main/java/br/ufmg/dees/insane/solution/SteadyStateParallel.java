@@ -170,9 +170,11 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
   }
 
   public void executeParallel(int rank) throws Exception {
-    ((FemAssemblerParallel) assembler).getDataManager().newEquations(rank);
-    ((FemAssemblerParallel) assembler).getDataManager().setSparseDs(rank);
-    ((FemAssemblerParallel) assembler).getDataManager().getCuu();
+    DataManager dataManager = ((FemAssemblerParallel) assembler).getDataManager();
+    dataManager.newEquations(rank);
+    dataManager.setSparseDs(rank);
+    dataManager.getCuu();
+    dataManager.writeVectors(rank);
   }
   
   
