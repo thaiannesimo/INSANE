@@ -1538,6 +1538,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
     if (s.equals("ParametricElement.TriangularCell")) {
       return new TriangularCell();
     }
+    if (s.equals("Triangular.TriangularInterfaceElement")) {
+      return new TriangularInterfaceElement();
+    }
     if (s.equals("ParametricElement.Triangular")) {
       return new Triangular();
     }

@@ -1093,46 +1093,6 @@ public abstract class Combinable implements Serializable {
   public FemAssembler initAssembler(FemModel femModel, String solverType) {
     int index = Solver.getSolverType(solverType);
     FemAssembler femAssembler = (FemAssembler) Assembler.AssemblerFactory.createInstance(femModel, index);
-//    if (femModel instanceof XFemModel) {
-//      femAssembler = new XFemAssembler();
-//    } else if (femModel instanceof NonLocalFemModel) {
-//      switch (solverType) {
-//        case "Sparse":
-//          femAssembler = new NonLocalFemAssemblerSparce();
-//          break;
-//        case "Flame":
-//          femAssembler = new NonLocalFemAssemblerSparce();
-//          break;
-//        case "Skyline":
-//          femAssembler = new NonLocalFemAssemblerSparce();
-//          break;
-//        default:
-//          femAssembler = new NonLocalFemAssembler();
-//      }
-//    } else if (femModel instanceof FemModel) {
-//      switch (solverType) {
-//        case "Sparse":
-//          femAssembler = new FemAssemblerSparse();
-//          break;
-//        case "Flame":
-//          femAssembler = new FemAssemblerFlameMatrix();
-//          break;
-//        case "Skyline":
-//          femAssembler = new FemAssemblerSkyline();
-//          break;
-//        case "Preconditioned BiConjugate Gradient":
-//          femAssembler = new FemAssemblerParColt();
-//          break;
-//        case "ColtLuDecompostition":  
-//          femAssembler = new FemAssemblerParColt();
-//          break;
-//        default:
-//          femAssembler = new FemAssembler();
-//          break;
-//      } 
-//    } else {
-//      femAssembler = new FemAssembler();
-//    }
     return femAssembler;
   }
   

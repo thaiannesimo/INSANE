@@ -29,14 +29,12 @@ package br.ufmg.dees.insane.util.linearalgebra;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Arrays;
-
 
 /**
  * A class representing a linear equation system.
- * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Felipe Felix, Alexandre Lopes, Anderson Wolenski, Felicio
- *         Bruzzi
+ * 
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Felipe Felix,
+    Alexandre Lopes, Anderson Wolenski, Felicio Bruzzi
  * @since September 2003, last modified August 2014
  */
 public class LinearEquationSystems implements Serializable {
@@ -53,28 +51,30 @@ public class LinearEquationSystems implements Serializable {
   private IVector b;
 
   private int solverType;
-  
+
   private Solver solver;
-  
+
   /**
-   * Default Constructor for Linear Equation System with Crout as default Solver.
+   * Default Constructor for Linear Equation System with Crout as default
+   * Solver.
    */
   public LinearEquationSystems() {
     this.solverType = 6;
     this.solver = Solver.createInstance(solverType);
   }
-  
-  /**Constructor .
-   * @param solverType integer value for 
+
+  /**
+   * Constructor .
+   * @param solverType integer value for
    */
   public LinearEquationSystems(int solverType) {
     this.setSolverType(solverType);
     this.solver = Solver.createInstance(solverType);
   }
-  
-  
+
   /**
    * Returns the A IMatrix of this Solution.
+   * 
    * @return The A IMatrix of this Solution.
    */
   public IMatrix getAMatrix() {
@@ -83,6 +83,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Sets the A IMatrix of this Solution.
+   * 
    * @param aux The A IMatrix of this Solution.
    */
   public void setAMatrix(IMatrix aux) {
@@ -91,6 +92,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Returns the B IVector of this Solution.
+   * 
    * @return The B IVector of this Solution.
    */
   public IVector getBVector() {
@@ -99,6 +101,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Sets the B IVector of this Solution.
+   * 
    * @param aux The B IVector of this Solution.
    */
   public void setBVector(IVector aux) {
@@ -107,6 +110,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Adds the given IVector to the B IVector of this Solution. B = B + a
+   * 
    * @param a The IVector to be added to the B IVector of this Solution.
    */
   public void addToBVector(IVector a) {
@@ -115,6 +119,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Subtracts the given IVector from the B IVector of this Solution. B = B - a
+   * 
    * @param a The IVector to be subtracted from the B IVector of this Solution.
    */
   public void subFromBVector(IVector a) {
@@ -123,6 +128,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Returns the X IVector of this Solution.
+   * 
    * @return The X IVector of this Solution.
    */
   public IVector getXVector() {
@@ -131,6 +137,7 @@ public class LinearEquationSystems implements Serializable {
 
   /**
    * Sets the X IVector of this Solution.
+   * 
    * @param aux The X IVector of this Solution.
    */
   public void setXVector(IVector aux) {
@@ -144,35 +151,34 @@ public class LinearEquationSystems implements Serializable {
   public void setSolverType(int solverType) {
     this.solverType = solverType;
   }
-  
+
   public Solver getSolver() {
     return this.solver;
   }
-  
+
   public void setSolver(Solver solver) {
     this.solver = solver;
   }
 
-  /**Sets System's A matrix and B vector.
+  /**
+   * Sets System's A matrix and B vector.
    * @param a matrix of variables' coefficients
-   * @param b right hand vector of the system
+   * @param b right hand vector of the system ======= /** getBabuskaPerturb.
    */
   public void setSystem(IMatrix a, IVector b) {
     this.a = a;
     this.b = b;
   }
-  
-  
+
   /**
-   * Call for solver's method.
+   * Solves the linear system A*x=b
    */
   public void solveEquations() {
-    
     this.solver.setAMatrix(this.a);
     this.solver.setBVector(this.b);
     this.x = this.solver.solveX();
   }
-  
+
   /**
    * Solves the system for the variable B.<br>
    * Calculates the the product A*X=B<br>
@@ -184,10 +190,14 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * cardanMethod.
-   * @param a The degree second term coefficient of the degree third equation to be resolved.
-   * @param b The degree first term coefficient of the degree third equation to be resolved.
-   * @param c The degree zero term coefficient of the degree third equation to be resolved.
+   * CardanMethod.
+   * 
+   * @param a The degree second term coefficient of the degree third equation to
+   * be resolved.
+   * @param b The degree first term coefficient of the degree third equation to
+   * be resolved.
+   * @param c The degree zero term coefficient of the degree third equation to
+   * be resolved.
    * @return The roots of the degree third equation.
    */
   public IVector cardanMethod(double a, double b, double c) {
@@ -203,5 +213,4 @@ public class LinearEquationSystems implements Serializable {
     roots.setElement(2, y3 - a / 3.0);
     return roots;
   }
-
 }

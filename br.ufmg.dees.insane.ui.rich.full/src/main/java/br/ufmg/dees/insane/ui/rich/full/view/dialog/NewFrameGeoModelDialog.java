@@ -24,13 +24,15 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.full;
+package br.ufmg.dees.insane.ui.rich.full.view.dialog;
 
 import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.ui.rich.full.view.command.BuiltUpChooseCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.NewJoglModelCommand;
 
 import java.awt.Color;
 import java.awt.Component;

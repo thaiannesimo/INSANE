@@ -29,9 +29,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialmedia.material.MazarsMisesDruckerPragerMaterial;
-import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -42,6 +40,7 @@ import java.util.HashMap;
 
 /**
  * This class represents a isotropic Mazars-Drucker-Prager constitutive model. '
+ * 
  * @author Rodrigo Garcia Ribeiro
  * @since 04/09/2018
  */
@@ -58,10 +57,8 @@ public class SlfiCmMazarsDruckerPrager extends IsotropicConstitutiveModelFilter 
   public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
- 
+
   public static final String HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
-  
-  
 
   /** Constructs this Constitutive Model. */
   public SlfiCmMazarsDruckerPrager() {
@@ -77,10 +74,6 @@ public class SlfiCmMazarsDruckerPrager extends IsotropicConstitutiveModelFilter 
     return m;
   }
 
-  
-  
-  //editado a partir daqui por Rodrigo Garcia
-  
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor strainEigenvalues = (Tensor) cv.get(SlfiCmMazarsDruckerPrager.STRAIN_EIGENVALUES);
@@ -95,9 +88,9 @@ public class SlfiCmMazarsDruckerPrager extends IsotropicConstitutiveModelFilter 
       l.transpose();
       IVector eg = l.mul(am.getActiveInternalVariablesVector(pEv.getTensor()));
       rot.setTensor(am.getActiveInternalVariablesTensor(eg));
-      
-      //FALTA INTRODUZIR O PARÂMETRO K DE MATERIAL
-      double k=mat.getMaterialValues(MazarsMisesDruckerPragerMaterial.K);
+
+      // FALTA INTRODUZIR O PARÂMETRO K DE MATERIAL
+      double k = mat.getMaterialValues(MazarsMisesDruckerPragerMaterial.K);
       n = rot.scale(c).add2(Tensor.secondOrdId().scale(k));
     } else {
       n = new Tensor(2);
@@ -109,27 +102,24 @@ public class SlfiCmMazarsDruckerPrager extends IsotropicConstitutiveModelFilter 
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(0);
     double dwdk = ((Double) cv.get(SlfiCmMazarsDruckerPrager.TDAMAGE));
-    cv.put(SlfiCmMazarsDruckerPrager.HARDENING_SOFTENING_POTENTIAL,dwdk);
+    cv.put(SlfiCmMazarsDruckerPrager.HARDENING_SOFTENING_POTENTIAL, dwdk);
     h.setElement(0, 0, dwdk);
     return h;
   }
 
   /**
    * getEquivalentStrain.
+   * 
    * @param strainTensor strain.
    * @return eqv strain.
    */
-  
-  
-  
-  //editado a partir daqui por Rodrigo Garcia  
-  
   protected double getEquivalentStrain(Tensor strainTensor, Material mat) {
     double es = this.getMazarsEquivalentStrain(strainTensor);
-    double k=mat.getMaterialValues(MazarsMisesDruckerPragerMaterial.K);
-    double eq = es+ strainTensor.trace()*k;
+    double k = mat.getMaterialValues(MazarsMisesDruckerPragerMaterial.K);
+    double eq = es + strainTensor.trace() * k;
     return eq;
   }
+
   protected double getMazarsEquivalentStrain(Tensor strainTensor) {
     double es = 0.0;
     for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
@@ -148,6 +138,7 @@ public class SlfiCmMazarsDruckerPrager extends IsotropicConstitutiveModelFilter 
 
   /**
    * getPositiveStrainsEigenvalues.
+   * 
    * @param strainEigenvalues strain.
    * @return tensor.
    */
@@ -182,7 +173,7 @@ public class SlfiCmMazarsDruckerPrager extends IsotropicConstitutiveModelFilter 
     eigenvectors.transpose();
     cv.put(SlfiCmMazarsDruckerPrager.STRAIN_EIGENVECTORS, eigenvectors);
 
-    double eqvs = this.getEquivalentStrain(strainEigenvalues,mat);
+    double eqvs = this.getEquivalentStrain(strainEigenvalues, mat);
     cv.put(SlfiCmMazarsDruckerPrager.EQUIVALENT_STRAIN, eqvs);
 
     // Computing the historical variable.
@@ -197,6 +188,7 @@ public class SlfiCmMazarsDruckerPrager extends IsotropicConstitutiveModelFilter 
 
   /**
    * The method computes the unload law.
+   * 
    * @param e strain eigenvalues.
    * @param am analysis model.
    * @param mat material.
@@ -251,8 +243,6 @@ public class SlfiCmMazarsDruckerPrager extends IsotropicConstitutiveModelFilter 
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
 
-  
-  
   @Override
   public int getNumberOfPreviousVariables() {
     return 5;
@@ -265,6 +255,7 @@ public class SlfiCmMazarsDruckerPrager extends IsotropicConstitutiveModelFilter 
 
   /**
    * Returns the constitutive variables labels.
+   * 
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {

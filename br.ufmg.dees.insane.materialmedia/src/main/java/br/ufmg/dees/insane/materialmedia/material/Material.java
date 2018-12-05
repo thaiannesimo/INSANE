@@ -38,6 +38,7 @@ import java.util.HashMap;
 
 /**
  * A class representing Material.
+ * 
  * @author Marcos Fonseca, Jamile Fuina, Flavio Fonseca, Samuel Silva Penna
  * @since 04/05/2005, last modified 27/11/2015
  */
@@ -117,34 +118,46 @@ public abstract class Material implements Serializable, Documentable {
   public static final String EMISSIVITY = "EMISSIVITY";
 
   /**
-   * Returns a matrix with the tangent material properties at zero internal variable.
-   * @return a matrix with the tangent material properties at zero internal variable.
+   * Returns a matrix with the tangent material properties at zero internal
+   * variable.
+   * 
+   * @return a matrix with the tangent material properties at zero internal
+   *         variable.
    */
   public IMatrix getPt() {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * Returns a matrix with the tangent material properties at the informed internal variable e.
+   * Returns a matrix with the tangent material properties at the informed
+   * internal variable e.
+   * 
    * @param e a matrix representing the material point internal variable.
-   * @return a matrix with the tangent material properties at the informed internal variable e.
+   * @return a matrix with the tangent material properties at the informed
+   *         internal variable e.
    */
   public IMatrix getPt(IMatrix e) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * Returns a matrix with the secant material properties at the informed internal variable e.
+   * Returns a matrix with the secant material properties at the informed
+   * internal variable e.
+   * 
    * @param e a matrix representing the material point internal variable.
-   * @return a matrix with the secant material properties at the informed internal variable e.
+   * @return a matrix with the secant material properties at the informed
+   *         internal variable e.
    */
   public IMatrix getPs(IMatrix e) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
-   * Returns a matrix with the secant material properties at zero internal variable.
-   * @return a matrix with the secant material properties at zero internal variable.
+   * Returns a matrix with the secant material properties at zero internal
+   * variable.
+   * 
+   * @return a matrix with the secant material properties at zero internal
+   *         variable.
    */
   public IMatrix getPs() {
     return this.getPt();
@@ -152,12 +165,14 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Returns an instance of Constitutive Model corresponding to this material.
+   * 
    * @return An instance of Constitutive Model corresponding to this material.
    */
   public abstract ArrayList<ConstitutiveModel> getConstitutiveModels();
 
   /**
    * Returns the material value.
+   * 
    * @param key The key of the material value.
    * @return The material value.
    */
@@ -167,6 +182,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Returns the material values.
+   * 
    * @return The material values.
    */
   public HashMap<String, Double> getMaterialValues() {
@@ -175,6 +191,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Returns the material values applicable to a given analysis model.
+   * 
    * @param am The analysis model.
    * @return The material values.
    */
@@ -184,6 +201,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Returns true if the material has the material values for the key.
+   * 
    * @param key The key of the material values.
    * @return True if the material has the material values for the key.
    */
@@ -193,6 +211,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Sets a material value at a key of material Values.
+   * 
    * @param key The key to set the material values.
    * @param d The values to set.
    */
@@ -203,6 +222,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Sets MaterialValues.
+   * 
    * @param materialValues the materialValues to set
    */
   public void setMaterialValues(HashMap<String, Double> materialValues) {
@@ -211,6 +231,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Returns the label of this Material.
+   * 
    * @return a The label of this Material.
    */
   public String getLabel() {
@@ -219,6 +240,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Sets the label of this Material.
+   * 
    * @param m The label of this Material.
    */
   public void setLabel(String m) {
@@ -227,6 +249,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Returns the shear modulus of this Material.
+   * 
    * @return The shear modulus.
    */
   public double getShearModulus() {
@@ -241,17 +264,21 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Checks if an given analysisModel is combinable with this material.
+   * 
    * @param constModel The Constitutive model to be checked.
    * @param am am.
-   * @return Returns true if the analysis model is combinable with this material.
+   * @return Returns true if the analysis model is combinable with this
+   *         material.
    */
   public abstract boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am);
 
   /**
    * Generates a list of the materials that combine with a given analysis model.
+   * 
    * @param constModel The given Constitutive model
    * @param am am.
-   * @return An array with the materials that combine with the given analysis model
+   * @return An array with the materials that combine with the given analysis
+   *         model
    */
   public static ArrayList<Material> getCombinables(ConstitutiveModel constModel, AnalysisModel am) {
     ArrayList<Material> materialList = new ArrayList<Material>();
@@ -267,6 +294,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Returns a list with all instanciable materials.
+   * 
    * @return A list with all instanciable materials.
    */
   public static ArrayList<Material> getInstanciables() {
@@ -334,8 +362,11 @@ public abstract class Material implements Serializable, Documentable {
   }
 
   /**
-   * Returns a list with all documentable (that implements interface Documentable) materials.
-   * @return A list with all instanciable (that implements interface Documentable) materials.
+   * Returns a list with all documentable (that implements interface
+   * Documentable) materials.
+   * 
+   * @return A list with all instanciable (that implements interface
+   *         Documentable) materials.
    */
   public static ArrayList<Material> getDocumentables() {
     ArrayList<Material> dmats = new ArrayList<Material>();
@@ -351,6 +382,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Creates a instance of Material according with its label.
+   * 
    * @param mat The string label of the material to be created
    * @return A instance of Material according with its label
    */
@@ -543,13 +575,14 @@ public abstract class Material implements Serializable, Documentable {
       material = new MomentCurvatureMaterial();
     }
     if (MazarsMisesDruckerPragerMaterial.class.getSimpleName().equals(mat)) {
-        material = new MazarsMisesDruckerPragerMaterial();
-      }
+      material = new MazarsMisesDruckerPragerMaterial();
+    }
     return material;
   }
 
   /**
    * Get the name of instance of the material.
+   * 
    * @param mat The material whose instance is required.
    * @return The name of instance of the material
    */
@@ -732,14 +765,16 @@ public abstract class Material implements Serializable, Documentable {
       return MomentCurvatureMaterial.class.getSimpleName();
     }
     if (mat instanceof MazarsMisesDruckerPragerMaterial) {
-        return MazarsMisesDruckerPragerMaterial.class.getSimpleName();
-      }
+      return MazarsMisesDruckerPragerMaterial.class.getSimpleName();
+    }
     return null;
   }
 
   /**
    * Return if the material requires damage law.
-   * @param mat The material to which it is determined whether damage law is required.
+   * 
+   * @param mat The material to which it is determined whether damage law is
+   *          required.
    * @return If damage law is required
    */
   public static boolean requiresDamageLaw(Material mat) {
@@ -921,13 +956,14 @@ public abstract class Material implements Serializable, Documentable {
       return false;
     }
     if (mat instanceof MazarsMisesDruckerPragerMaterial) {
-        return true;
-      }
+      return true;
+    }
     return false;
   }
 
   /**
    * Return the DamageLaw.
+   * 
    * @return the damageLaw the DamageLaw.
    */
   public InelasticLaw getDamageLaw() {
@@ -936,6 +972,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Set the DamageLaw to damageLaw.
+   * 
    * @param damageLaw the damageLaw to set
    */
   public void setDamageLaw(InelasticLaw damageLaw) {
@@ -944,6 +981,7 @@ public abstract class Material implements Serializable, Documentable {
 
   /**
    * Return the bulk modulus of this material according to the analysis model.
+   * 
    * @param am The analysis model
    * @return the bulk modulus
    */

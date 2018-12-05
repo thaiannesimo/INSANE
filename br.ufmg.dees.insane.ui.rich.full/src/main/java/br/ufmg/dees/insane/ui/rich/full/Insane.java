@@ -33,9 +33,15 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAnsysFilesComma
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGfemXmlCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGmshMeshFileCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportMeshlessNodesCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.AttributesCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.MeshModelCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.NewProcessorCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.NewStartMenuCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.OpenCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.OpenMeshCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.PostProcessorCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.dialog.NewStartMenuDialog;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeoCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportPostpXmlCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXmlCommand;
 
