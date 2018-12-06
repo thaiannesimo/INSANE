@@ -1,12 +1,46 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.solution;
 
+import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
-import br.ufmg.dees.insane.util.values.ValueCombination;
-import java.util.HashMap;
 
-public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
+/**
+ * This class solves the time-dependent heat transfer linear problem
+ * by direct integration using the method Newmark-Beta.
+ * The methodology follows the one presented by Logan in his book:
+ * A First Course in the Finite Element Method. The algorithm is
+ * available in the chapter Time-Dependent Heat Transfer.
+ * @author gg_bo
+ *
+ */
+public abstract class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
 
 
   private static final long serialVersionUID = 1L;
@@ -19,12 +53,12 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
   /**
    * The temperature of actual integration step of this solution.
    */
-  private IVector actualTemp;
+  private IVector actualUnknownTemp;
   
   /**
    * The temperature of next integration step of this solution.
    */
-  private IVector nextTemp;
+  private IVector nextUnknownTemp;
   
   /**
    * The prescribed temperatures of actual integration step of this solution.
@@ -37,36 +71,57 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
   private IVector nextPrescTemp;
   
   /**
-   * The temperature of previous integration step of this solution.
+   * The temperature time derivative of previous integration step of this solution.
    */
   private IVector actualUnknownFirstTimeDerivTemp;
   
   /**
-   * The temperature of actual integration step of this solution.
+   * The temperature time derivative of previous integration step of this solution.
+   */
+  private IVector actualPrescFirstTimeDerivTemp;
+  
+  /**
+   * The temperature time derivative of actual integration step of this solution.
    */
   private IVector nextUnknownFirstTimeDerivTemp;
   
   /**
+   * The temperature time derivative of actual integration step of this solution.
+   */
+  private IVector nextPrescFirstTimeDerivTemp;
+  
+  /**
    * The thermal fluxes of previous integration step of this solution.
    */
-  private IVector actualFluxes;
+  private IVector actualUnknownFluxes;
   
   /**
    * The thermal fluxes of actual integration step of this solution.
    */
-  private IVector nextFluxes;
+  private IVector nextUnknownFluxes;
+    
+//  /**
+//   * The prescribed thermal fluxes of previous integration step of this solution.
+//   */
+//  private IVector actualPrescFluxes;
+//  
+//  /**
+//   * The prescribed thermal fluxes of actual integration step of this solution.
+//   */
+//  private IVector nextPrescFluxes; 
+  
   
   /**
-   * A LinearEquationSystems instance to enable heatTransferSolver() to use different methods.
+   * A LinearEquationSystems instance to enable different solution methods.
    */
   private final LinearEquationSystems sel = new LinearEquationSystems();
 
-  /**
-   * Initializes the solution from a map.
-   * @param map map
-   */
-  public void setThermalEquilibriumPath(HashMap<String, Object> map) {
-  }
+  ///**
+   //* Initializes the solution from a map.
+   //* @param map map
+   //*/
+  //public void setThermalEquilibriumPath(HashMap<String, Object> map) {
+  //}
   
   /**
    * A matrix representing a equivalent thermal stiffness.
@@ -115,14 +170,33 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
 
       System.out.println("Solving for Load Combination " + this.getLoadCombination().getLabel());
 
-      // Persisting initial conditions
+      // Initializing
       this.setCurrentStep(0);
-      this.getTimeVector()[0] = 0.0; //TODO: is this line necessary?
-      //Check on debug if values are already zero.
-      this.getTimeVector()[1] = 0.0; //TODO: is this line necessary?
-      //this.getAssembler().initLoading();
-      //this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[0]);
+      this.getTimeVector()[0] = 0.0;
+      this.getTimeVector()[1] = 0.0;
       
+      //Add the loading corresponding to the initial state (Fp)
+      this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[0]);
+      
+      // The initial condition  (Xu and Xp)
+      this.actualUnknownTemp = this.getAssembler().getXu();
+      this.actualPrescTemp = this.getAssembler().getXp();
+      
+      // The first derivative initial condition (dXu/dt and dXp/dt)
+      this.actualUnknownFirstTimeDerivTemp = this.getAssembler().getDerivedXu();
+      this.actualPrescFirstTimeDerivTemp = this.getAssembler().getDerivedXp();
+      
+      //The fluxes on the boundary where the temperatures were prescribed (Fu)
+      this.actualUnknownFluxes = this.getAssembler().getNu();      
+      
+      //Persist the initial condition at time t=0s
+      this.getAssembler().update();
+      this.hasChanged();
+      this.setChanged();
+      this.notifyObservers(this); //write the output file
+      
+      //Conductivity matrix and Capacitance matrix
+      //These matrices remain unchanged during the calculation
       this.setCuu(this.getAssembler().getCuu());      
       this.setCup(this.getAssembler().getCup());
       this.setCpu(this.getAssembler().getCpu());
@@ -131,13 +205,8 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
       this.setBup(this.getAssembler().getBup());
       this.setBpu(this.getAssembler().getBpu());
       this.setBpp(this.getAssembler().getBpp());
-         
-      this.getAssembler().update();
-      this.hasChanged();
-      this.setChanged();
-      this.notifyObservers(this);
-      
-      // Calculates equivalent matrices to be used during the solution process
+              
+      //Calculates equivalent matrices to be used during the solution process
       ktildeUu = ktildeUu(this.getTimeStepLength());
       ktildeUp = ktildeUp(this.getTimeStepLength());
       ktildePu = ktildePu(this.getTimeStepLength());
@@ -148,33 +217,18 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
       ftildePu = ftildePu(this.getTimeStepLength());
       ftildePp = ftildePp(this.getTimeStepLength());
       
-      //Allocates memory for the auxiliary force vectors
-      this.setForces(new IMatrix(this.getAssembler().getSizeOfXu(), 2));
-      //Auxiliary vector for mounting the loadings on each time step
-      IVector aux = new IVector(this.getAssembler().getSizeOfXu());
-      
-      // Initializes the initial condition
-      //TODO: A null temperature distribution and null temperature variation
-      //along time are being considered at the initial state      
-      this.actualTemp = this.getAssembler().getXu();
-      this.actualUnknownFirstTimeDerivTemp = this.getAssembler().getDerivedXu();
-      this.actualFluxes = this.getAssembler().getNu();
-      //TODO: Change the line below when general initial conditions were implemented.
-      //TODO: The vector is being initialized null to reflect a unifor null temp. distrib.
-      this.actualPrescTemp = new IVector(this.getAssembler().getSizeOfXp());
+      //Allocate memory for the auxiliary external actions
+      //this.setExternalActions(new IMatrix(this.getAssembler().getSizeOfXu(), 2));
+
       //Allocates memory for vector X and its derivative
-      this.setX(new IVector(actualTemp));
-      this.setDerivedX(new IVector(actualUnknownFirstTimeDerivTemp));
+      //this.setXu(new IVector(actualTemp));
+      //this.setDerivedXu(new IVector(actualUnknownFirstTimeDerivTemp));
       
       //Allocates memory for the next time step results
-      this.nextTemp = new IVector(actualTemp.getSize());
-      this.nextUnknownFirstTimeDerivTemp = new IVector(actualUnknownFirstTimeDerivTemp.getSize());
-      this.nextFluxes = new IVector(actualFluxes.getSize());
-      
-      //Applies the boundary condition related to the first time-step
-      //TODO:Move the line below inside the for loop in order to update
-      //     boundary conditions changes along time.
-      this.nextPrescTemp = this.getAssembler().getXp();
+      //this.nextUnknownTemp = new IVector(actualUnknownTemp.getSize());
+      //this.nextUnknownFirstTimeDerivTemp = new IVector(actualUnknownFirstTimeDerivTemp.getSize());
+      //this.nextPrescFirstTimeDerivTemp = new IVector(actualPrescFirstTimeDerivTemp.getSize());
+      //this.nextUnknownFluxes = new IVector(actualUnknownFluxes.getSize());
 
       //Number of steps to be performed in this solution
       this.setNumMaxSteps((int) (this.getEndTime() / this.getTimeStepLength()));
@@ -184,9 +238,12 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
            this.setCurrentStep(this.getCurrentStep() + 1)) {
         this.getTimeVector()[0] = this.getTimeVector()[1];
         this.getTimeVector()[1] = this.getCurrentStep() * this.getTimeStepLength();
+        
+        //Applies the prescribed boundary condition
+        this.nextPrescTemp = ((FemAssembler)(this.getAssembler())).getXp(this.getStateVarBcCombination(), this.getTimeVector()[1]);
 
         //Set the force vector in both time-steps
-        this.setForcingVectors(aux);
+        this.setExternalActionsVectors();
 
         //Calculates the temperature distribution
         this.temperatureSolver();
@@ -200,31 +257,32 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
         this.notifyObservers(this);
         
         //Updates the vector for the next iteration        
-        this.actualTemp.set(this.nextTemp);
+        this.actualUnknownTemp.set(this.nextUnknownTemp);
         this.actualPrescTemp.set(this.nextPrescTemp);
-        this.actualFluxes.set(this.nextFluxes);
+        this.actualUnknownFluxes.set(this.nextUnknownFluxes);
+        //this.actualPrescFluxes.set(this.nextPrescFluxes);
         this.actualUnknownFirstTimeDerivTemp.set(this.nextUnknownFirstTimeDerivTemp);
+        this.actualPrescFirstTimeDerivTemp.set(this.nextPrescFirstTimeDerivTemp);
       }
     } 
   }
-  
+
   /**
    * An auxiliary method for setting the loading.
    */
-  private void setForcingVectors(IVector aux) {
+  private void setExternalActionsVectors() {
+    IVector aux;
     //Set the values for the actual time-step   
-    this.getAssembler().initLoading();
     this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[0]);
     aux = this.getAssembler().getNp();
     aux.add(this.getAssembler().getEp());
-    this.getForces().setColumn(0, aux);
+    this.getExternalActions().setColumn(0, aux);
     
     //Set the values for the next time-step   
-    this.getAssembler().initLoading();
     this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[1]);
     aux = this.getAssembler().getNp();
     aux.add(this.getAssembler().getEp());
-    this.getForces().setColumn(1, aux);
+    this.getExternalActions().setColumn(1, aux);
   }
 
   /**
@@ -232,57 +290,55 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
    * @throws Exception An Exception can be thrown.
    */
   protected void temperatureSolver() throws Exception {
-    //The thermal forces on the next step
-    IVector forceVectorNextStep = new IVector(getForces().getColumn(1));
-    forceVectorNextStep.scale(newmarkFactor);
-    //The thermal forces on the actual step
-    IVector forceVectorActualStep = new IVector(getForces().getColumn(0));
-    forceVectorActualStep.scale(1.0 - newmarkFactor);
-    //Right hand side of the equation:
-    IVector forceVector = new IVector(forceVectorActualStep);
-    forceVector.add(forceVectorNextStep);
-    
-    //double deltaT = this.getTimeVector()[1] - this.getTimeVector()[0];
-    
-    IVector ftildeUuTimesActualXu = this.ftildeUu.mul(actualTemp);
+    //The thermal external actions on the next step
+    IVector scaledExternalActionsNextStep = new IVector(getExternalActions().getColumn(1));
+    scaledExternalActionsNextStep.scale(newmarkFactor);
+    //The thermal external actions on the actual step
+    IVector scaledExternalActionsActualStep = new IVector(getExternalActions().getColumn(0));
+    scaledExternalActionsActualStep.scale(1.0 - newmarkFactor);
+        
+    //The matrix-vector products on the right-hand side of the equation    
+    IVector ftildeUuTimesActualXu = this.ftildeUu.mul(actualUnknownTemp);
     IVector ftildeUpTimesActualXp = this.ftildeUp.mul(actualPrescTemp);
     IVector ktildeUpTimesNextXp = this.ktildeUp.mul(nextPrescTemp);
     
-    //Combine the vectors
-    forceVector.add(ftildeUuTimesActualXu);
-    forceVector.add(ftildeUpTimesActualXp);
-    forceVector.sub(ktildeUpTimesNextXp);
+    //Right hand side of the equation:
+    IVector independentVector = new IVector(scaledExternalActionsActualStep);
+    independentVector.add(scaledExternalActionsNextStep);
+    independentVector.add(ftildeUuTimesActualXu);
+    independentVector.add(ftildeUpTimesActualXp);
+    independentVector.sub(ktildeUpTimesNextXp);
 
     //Set the linear system
     sel.setAMatrix(ktildeUu);
-    sel.setBVector(forceVector);
+    sel.setBVector(independentVector);
 
     // Calculating temperatures
     // Choice of the solver:
     if (this.getSolverType() == 1) { // Cholesky method
-      sel.choleskySolver(ktildeUu, forceVector);
-      nextTemp = sel.getXVector();
+      sel.choleskySolver(ktildeUu, independentVector);
+      nextUnknownTemp = sel.getXVector();
 
     } else if (this.getSolverType() == 2) { // Crout method
-      sel.croutSolver(ktildeUu, forceVector);
-      nextTemp = sel.getXVector();
+      sel.croutSolver(ktildeUu, independentVector);
+      nextUnknownTemp = sel.getXVector();
 
     } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-      sel.preconditionedConjugateGradientsSolver(ktildeUu, forceVector);
-      nextTemp = sel.getXVector();
+      sel.preconditionedConjugateGradientsSolver(ktildeUu, independentVector);
+      nextUnknownTemp = sel.getXVector();
 
     } else if (this.getSolverType() == 4) { // Babuska Method
-      sel.babuskaSolverWithPccgDiag(ktildeUu, forceVector);
-      nextTemp = sel.getXVector();
+      sel.babuskaSolverWithPccgDiag(ktildeUu, independentVector);
+      nextUnknownTemp = sel.getXVector();
 
     } else {
       IMatrix lu = new IMatrix(ktildeUu.getNumRow(), ktildeUu.getNumCol());
       IVector p = new IVector(ktildeUu.getNumRow());
       ktildeUu.lud(lu, p);
-      nextTemp.ludBackSolve(lu, forceVector, p);
+      nextUnknownTemp.ludBackSolve(lu, independentVector, p);
     }
-    this.getX().set(nextTemp);
-    this.getAssembler().setXu(nextTemp);
+    //this.getXu().set(nextUnknownTemp);
+    this.getAssembler().setXu(nextUnknownTemp);    
   }
   
   /**
@@ -290,49 +346,67 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
    * and the derivative at the previous time-step
    * @throws Exception An Exception can be thrown.
    */
-  protected void temperatureFirstTimeDerivativeSolver() throws Exception {    
+  protected void temperatureFirstTimeDerivativeSolver() throws Exception {
+    
+    //Solve for the unknowns:
+    
     //Scale the actual temp. first time derivative by the proper factor
-    actualUnknownFirstTimeDerivTemp.scale((newmarkFactor - 1.0) / (newmarkFactor));
+    actualUnknownFirstTimeDerivTemp.scale((1.0 - newmarkFactor ) / (newmarkFactor));
     //Take the temperature difference between the two time-steps
-    nextUnknownFirstTimeDerivTemp = nextTemp.sub2(actualTemp);
+    nextUnknownFirstTimeDerivTemp = nextUnknownTemp.sub2(actualUnknownTemp);
     //Scale the temperature difference
     nextUnknownFirstTimeDerivTemp.scale(1.0 / (newmarkFactor * getTimeStepLength()));
     //Add the scaled temp. dif. to the scaled derivative
-    nextUnknownFirstTimeDerivTemp.add(actualUnknownFirstTimeDerivTemp);
+    nextUnknownFirstTimeDerivTemp.sub(actualUnknownFirstTimeDerivTemp);
     //Set the result on the desired variable
-    this.getDerivedX().set(nextUnknownFirstTimeDerivTemp);
+    //this.getDerivedXu().set(nextUnknownFirstTimeDerivTemp);
     //Register the change inside the assembler
-    this.getAssembler().setDerivedXu(this.getDerivedX());
-    //Update the variables
-    actualUnknownFirstTimeDerivTemp.set(nextUnknownFirstTimeDerivTemp);    
-  }
-  
-  
+    this.getAssembler().setDerivedXu(nextUnknownFirstTimeDerivTemp);
+    
+    //Solve for the prescribed values:
+    
+    //Scale the actual temp. first time derivative by the proper factor
+    actualPrescFirstTimeDerivTemp.scale((1.0 - newmarkFactor ) / (newmarkFactor));
+    //Take the temperature difference between the two time-steps
+    nextPrescFirstTimeDerivTemp = nextPrescTemp.sub2(actualPrescTemp);
+    //Scale the temperature difference
+    nextPrescFirstTimeDerivTemp.scale(1.0 / (newmarkFactor * getTimeStepLength()));
+    //Add the scaled temp. dif. to the scaled derivative
+    nextPrescFirstTimeDerivTemp.sub(actualPrescFirstTimeDerivTemp);
+    //Register the change inside the assembler
+    ((FemAssembler)this.getAssembler()).setDerivedXp(nextPrescFirstTimeDerivTemp);
+  }  
   
   /**
    * Calculates the fluxes given the temperatures.
    * @throws Exception An Exception can be thrown.
    */
   protected void thermalFluxesSolver() throws Exception {
-    nextFluxes = new IVector(actualFluxes);
-    nextFluxes.scale(newmarkFactor - 1.0);
     
-    IVector ktildePuTimesXu = ktildePu.mul(nextTemp);   
+    //Calculate the constributions of each term
+    IVector ktildePuTimesXu = ktildePu.mul(nextUnknownTemp);   
     IVector ktildePpTimesXp = ktildePp.mul(nextPrescTemp);
-    IVector ftildePuTimesXu = ftildePu.mul(actualTemp);
-    IVector ftildePpTimesXp = ftildePp.mul(actualPrescTemp);    
+    IVector ftildePuTimesXu = ftildePu.mul(actualUnknownTemp);
+    IVector ftildePpTimesXp = ftildePp.mul(actualPrescTemp);
     
-    nextFluxes.add(ktildePuTimesXu);
-    nextFluxes.add(ktildePpTimesXp);    
-    nextFluxes.sub(ftildePuTimesXu);
-    nextFluxes.sub(ftildePpTimesXp);
-    nextFluxes.scale(1.0 / newmarkFactor);
+    //equivalent to : -(1-beta)*{Fu}i
+    nextUnknownFluxes = new IVector(actualUnknownFluxes);
+    nextUnknownFluxes.scale(newmarkFactor - 1.0);
+    
+    //add / subtract the remaining components:
+    nextUnknownFluxes.add(ktildePuTimesXu);
+    nextUnknownFluxes.add(ktildePpTimesXp);    
+    nextUnknownFluxes.sub(ftildePuTimesXu);
+    nextUnknownFluxes.sub(ftildePpTimesXp);
+    
+    //divide the result by beta:
+    nextUnknownFluxes.scale(1.0 / newmarkFactor);
     
     //Removes the equivalent nodal loading from elements
-    nextFluxes.sub(this.getAssembler().getEu());
+    nextUnknownFluxes.sub(this.getAssembler().getEu());
     
     //Register the change inside the Assembler
-    this.getAssembler().setNu(nextFluxes);
+    this.getAssembler().setNu(nextUnknownFluxes);
   }
 
 
@@ -342,12 +416,12 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
    * @return The kTilde matrix
    */
   protected IMatrix ktildeUu(double deltaT) {
-    IMatrix ktilde = new IMatrix(this.getCuu());
-    ktilde.scale(newmarkFactor);
+    IMatrix ktildeUu = new IMatrix(this.getCuu());
+    ktildeUu.scale(newmarkFactor);
     IMatrix aux = new IMatrix(this.getBuu());
     aux.scale(1.0 / deltaT);
-    ktilde.add(aux);
-    return ktilde;
+    ktildeUu.add(aux);
+    return ktildeUu;
   }
  
   /**
@@ -462,18 +536,6 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
    */
   public void setNewmarkFactor(double newmarkFactor) {
     this.newmarkFactor = newmarkFactor;
-  }
-
-  @Override
-  public ValueCombination getRestraintCombination() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public void setRestraintCombination(ValueCombination rc) {
-    // TODO Auto-generated method stub
-
   }
 
   /**
