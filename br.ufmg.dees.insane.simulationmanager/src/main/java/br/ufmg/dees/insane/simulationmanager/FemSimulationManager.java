@@ -48,9 +48,9 @@ public class FemSimulationManager extends SimulationManager {
 
 
   //Local references
-  private Solution solution;
-  private FemSetuper setuper;
-  private GeneralDataManager dataManager;
+  protected Solution solution;
+  protected FemSetuper setuper;
+  protected GeneralDataManager dataManager;
 
   //Public keys
   public static final String SOLUTION = "SOLUTION";
