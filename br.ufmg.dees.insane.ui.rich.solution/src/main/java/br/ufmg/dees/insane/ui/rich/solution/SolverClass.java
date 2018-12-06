@@ -71,7 +71,6 @@ public class SolverClass implements Runnable {
       p.setId("Main");
       p.init();
       SimulationManager sm = p.getSimulationManager();
-      //p.getModel().addObserver(p);
       sm.addObserver(p);
           
       if (isSynchSolver) {
