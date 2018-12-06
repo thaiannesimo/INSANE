@@ -55,13 +55,13 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_AXIAL_TEST;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_OPEN_TEST;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
-  private static int threadsToAssembly = 1;
+  private static int threadsToAssembly = 8;
 
   // -------------------------------------------------------------------------------
 
@@ -135,7 +135,7 @@ public class Solver {
 
   private static boolean domainDiscretization = true;
 
-  private static boolean progressiveCellActivation = false;
+  private static boolean progressiveCellActivation = true;
 
   private static boolean allowStrayNodes = false;
 
@@ -1317,7 +1317,8 @@ public class Solver {
     BEM_CSDA_ARREAINGRAFFEA1982,
     BEM_CSDA_SHI2000,
     BEM_CSDA_SIMPLE_AXIAL_TEST,
-    BEM_CSDA_SIMPLE_BENDING_TEST
+    BEM_CSDA_SIMPLE_BENDING_TEST,
+    BEM_CSDA_SIMPLE_OPEN_TEST
 
   }
 

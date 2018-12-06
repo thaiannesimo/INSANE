@@ -302,7 +302,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
 
       BemElement elem = (BemElement) model.getElementsList().get(i);
 
-      if (elem.isInternal() && !elem.isActive()) {
+      if (elem.isInternal()) {
 
         int count = 0;
         int lastInc = 0;

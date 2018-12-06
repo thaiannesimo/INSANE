@@ -504,6 +504,11 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     a = -(y1+y2)/((x1*y2) - (x2*y1));
     b = (x1 + x2)/((x1*y2) - (x2*y1));
     
+    //a = 0.0;
+    //b = 6;
+    
+    //a = (2*(Math.pow(x2, 2)*y2 + x2*(- Math.pow(x2, 4) + 2*Math.pow(x2, 2)*Math.pow(y2, 2) + Math.pow(x2, 2) - Math.pow(y2, 4) + Math.pow(y2, 2))^(1/2) - Math.pow(y2, 3)))/(Math.pow(x2, 2)*(- Math.pow(x2, 4) + 2*Math.pow(a, b)x2^2*Math.pow(a, b)y2^2 + Math.pow(a, b)x2^2 - Math.pow(a, b)y2^4 + Math.pow(a, b)y2^2)^(1/2) - Math.pow(a, b)y2^2*(- Math.pow(a, b)x2^4 + 2*Math.pow(a, b)x2^2*Math.pow(a, b)y2^2 + Math.pow(a, b)x2^2 - Math.pow(a, b)y2^4 + Math.pow(a, b)y2^2)^(1/2) + x1*Math.pow(a, b)y2^3 - Math.pow(a, b)x2^3*y1 - 2*x2*Math.pow(a, b)y2^3 + 2*Math.pow(a, b)x2^3*y2 - x1*x2^2*y2 + x2*y1*y2^2 - x1*x2*(- x2^4 + 2*x2^2*y2^2 + x2^2 - y2^4 + y2^2)^(1/2) + y1*y2*(- x2^4 + 2*x2^2*y2^2 + x2^2 - y2^4 + y2^2)^(1/2))
+    
     e = (a*pCartCoord.getX()) + (b*pCartCoord.getY());
     
     m1 = (1-e)/2;
@@ -578,6 +583,9 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     y1 = p1.getY();
     y2 = p2.getY();
     
+    //a = 0.0;
+    //b = 6;
+    
     a = -(y1+y2)/((x1*y2) - (x2*y1));
     b = (x1 + x2)/((x1*y2) - (x2*y1));
     
@@ -645,7 +653,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     IVector normal = new IVector(am.getDominion());
     //normal.setElement(0, n1);
-    //normal.setElement(1, n2);
+   // normal.setElement(1, n2);
     //---------------------------------
     normal.setElement(0, +1.0);
     normal.setElement(1, 0.0);

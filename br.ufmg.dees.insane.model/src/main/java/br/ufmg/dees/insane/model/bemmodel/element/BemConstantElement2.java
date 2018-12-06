@@ -123,14 +123,14 @@ public class BemConstantElement2 extends BemElement {
            this.getIncidence().get(0).getNode().getCoords()[0])/2) +
            this.getIncidence().get(0).getNode().getCoords()[0];
       
-      nodeCoords1[1] = ((this.getIncidence().get(2).getNode().getCoords()[1] - this.getIncidence().get(1).getNode().getCoords()[1])/9)*4;
+      nodeCoords1[1] = ((this.getIncidence().get(2).getNode().getCoords()[1] - this.getIncidence().get(1).getNode().getCoords()[1])/3) + this.getIncidence().get(1).getNode().getCoords()[1];
       
       
       nodeCoords2[0] = ((this.getIncidence().get(1).getNode().getCoords()[0] - 
           this.getIncidence().get(0).getNode().getCoords()[0])/2) +
           this.getIncidence().get(0).getNode().getCoords()[0];
       
-      nodeCoords2[1] = ((this.getIncidence().get(2).getNode().getCoords()[1] - this.getIncidence().get(1).getNode().getCoords()[1])/9)*5;
+      nodeCoords2[1] = ((this.getIncidence().get(2).getNode().getCoords()[1] - this.getIncidence().get(1).getNode().getCoords()[1])/3)*2 + this.getIncidence().get(1).getNode().getCoords()[1];
 
       node1.setPoint(new IPoint3d(nodeCoords1));
       node2.setPoint(new IPoint3d(nodeCoords2));
@@ -493,6 +493,37 @@ public class BemConstantElement2 extends BemElement {
   public IVector getElementLength() {
 
     if (getShape() instanceof BQ1) {
+
+      double distance1 = 0.0;
+      double distance2 = 0.0;
+
+      IVector vlength = new IVector(2);
+
+      distance1 = geometricIncidences.get(0).getNode().getPoint()
+          .distance(geometricIncidences.get(1).getNode().getPoint());
+      distance2 = geometricIncidences.get(3).getNode().getPoint()
+          .distance(geometricIncidences.get(2).getNode().getPoint());
+
+      if (distance1 > distance2) {
+        vlength.setElement(0, distance1);
+      } else {
+        vlength.setElement(0, distance2);
+      }
+
+      distance1 = geometricIncidences.get(0).getNode().getPoint()
+          .distance(geometricIncidences.get(3).getNode().getPoint());
+      distance2 = geometricIncidences.get(1).getNode().getPoint()
+          .distance(geometricIncidences.get(2).getNode().getPoint());
+
+      if (distance1 > distance2) {
+        vlength.setElement(1, distance1);
+      } else {
+        vlength.setElement(1, distance2);
+      }
+
+      return vlength;
+      
+    } else if (getShape() instanceof BQ1Other) {
 
       double distance1 = 0.0;
       double distance2 = 0.0;

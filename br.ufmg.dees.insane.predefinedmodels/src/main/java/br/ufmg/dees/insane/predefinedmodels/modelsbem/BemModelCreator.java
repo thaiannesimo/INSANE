@@ -164,6 +164,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_SIMPLE_BENDING_TEST)) {
       modI = new BemCsdaSimpleBendingTest();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_SIMPLE_OPEN_TEST)) {
+      modI = new BemCsdaSimpleOpenTest();
+    }
 
 
     // ----------------------------------------------------------------
