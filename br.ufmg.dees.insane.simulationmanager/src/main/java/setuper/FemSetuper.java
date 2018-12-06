@@ -85,7 +85,7 @@ public class FemSetuper extends Setuper {
   /**
    * Auxiliary method to apply the current dual variable boundary condition.
    */
-  private void applyDualVarBoundaryCondition(Model model, Solution solution,
+  protected void applyDualVarBoundaryCondition(Model model, Solution solution,
       String dualVarBcId) {
     LoadCombination lc = model.getLoadCombination(dualVarBcId);    
     solution.setLoadCombination(lc);
@@ -94,9 +94,15 @@ public class FemSetuper extends Setuper {
   /**
    * Auxiliary method to apply the current state variable boundary condition.
    */
-  private void applyStateVarBoundaryCondition(
+  protected void applyStateVarBoundaryCondition(
       Model model,
       StateVariableBoundaryConditionCombination svbcc) {
+      this.applyStateVarBoundaryCondition(model, svbcc, 0.0);
+  }
+  
+  protected void applyStateVarBoundaryCondition(
+      Model model,
+      StateVariableBoundaryConditionCombination svbcc, double time) {
     Iterator<StateVariableBoundaryConditionCase> cases = 
         svbcc.getStateVariableBoundaryConditionCases().iterator();
     StateVariableBoundaryConditionCase bcCase;
@@ -106,6 +112,7 @@ public class FemSetuper extends Setuper {
       StateVariableBoundaryCondition stateVarBc = bcCase.getStateVariableBoundaryCondition();
       BooleanPointValues affectedDofs = stateVarBc.getAffectedDofs();
       DoublePointValues prescribedValues = stateVarBc.getPrescribedValues();
+      prescribedValues.scale(bcCase.getValue(time));
       Iterator<String> nodeListIterator = stateVarBc.getEntitiesList()
           .getStringPointValue().iterator();
       while (nodeListIterator.hasNext()) {
