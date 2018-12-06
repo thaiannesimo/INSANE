@@ -26,6 +26,13 @@
 
 package br.ufmg.dees.insane.assembler;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.ListIterator;
+import java.util.Set;
+
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaInitialStrainLoad;
@@ -41,21 +48,18 @@ import br.ufmg.dees.insane.model.femmodel.load.ElementVolumeTemperatureVariation
 import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCase;
+import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCombination;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
-
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.ListIterator;
-import java.util.Set;
 
 /**
  * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>
@@ -1951,6 +1955,7 @@ public class FemAssembler implements Assembler, Serializable {
     }
   }
 
+
   @Override
   public void setDerivedXu(IVector xu) {
     Node node;
@@ -1960,6 +1965,20 @@ public class FemAssembler implements Assembler, Serializable {
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
         if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
           node.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+        }
+      }
+    }
+  }
+  
+
+  public void setDerivedXp(IVector xp) {
+    Node node;
+    ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
+    while (nodes.hasNext()) {
+      node = nodes.next();
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
+          node.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, xp.getElement(-1*(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)) - 1));
         }
       }
     }
@@ -2755,4 +2774,71 @@ public class FemAssembler implements Assembler, Serializable {
       element.setIterationEnd();
     }
   }
+  
+  public IVector getXp(StateVariableBoundaryConditionCombination svbcc) {
+    return this.getXp(svbcc, 0.0);
+  }
+  
+  public IVector getXp(StateVariableBoundaryConditionCombination svbcc, double time) {
+    //Update the values of the boundary condition on the state variable
+    Iterator<StateVariableBoundaryConditionCase> cases = 
+        svbcc.getStateVariableBoundaryConditionCases().iterator();
+    StateVariableBoundaryConditionCase bcCase;
+    while (cases.hasNext()) {
+      //Apply the boundary conditions
+      bcCase = cases.next();
+      StateVariableBoundaryCondition stateVarBc = bcCase.getStateVariableBoundaryCondition();
+      BooleanPointValues affectedDofs = stateVarBc.getAffectedDofs();
+      DoublePointValues prescribedValues = stateVarBc.getPrescribedValues();
+      prescribedValues.scale(bcCase.getValue(time));
+      Iterator<String> nodeListIterator = stateVarBc.getEntitiesList()
+          .getStringPointValue().iterator();
+      while (nodeListIterator.hasNext()) {
+        Node auxNode = femmodel.getNode(nodeListIterator.next());
+        //check whether the node has been previously initialized.
+        if (auxNode.getNodeValues().containsKey(Node.RESTRAINTS)
+            && auxNode.getNodeValues().containsKey(Node.PRE_STATE_VARIABLE)) {
+          BooleanPointValues rest = (BooleanPointValues)auxNode
+              .getNodeValues(Node.RESTRAINTS);           
+          DoublePointValues preValues = (DoublePointValues)auxNode
+              .getNodeValues(Node.PRE_STATE_VARIABLE);
+          //check whether the actual restraint contains any dof restrained          
+          boolean containsRestrainedDof = false;
+          for (int i = 0; i < rest.getSize(); i++) {
+            if (rest.getBooleanPointValue(i) == true) {
+              containsRestrainedDof = true;
+            }
+          }
+          if (containsRestrainedDof == false) {
+            auxNode.setNodeValues(Node.RESTRAINTS, affectedDofs);
+            auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, prescribedValues);
+          } else { //Manage the conflict           
+            if (svbcc.getConfictSolutionStrategy().equalsIgnoreCase(
+                StateVariableBoundaryConditionCombination.REPLACE_STRATEGY)) {
+              auxNode.setNodeValues(Node.RESTRAINTS, affectedDofs);
+              auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, prescribedValues);
+            }
+            if (svbcc.getConfictSolutionStrategy().equalsIgnoreCase(
+                StateVariableBoundaryConditionCombination.COMBINE_STRATEGY)) {
+              BooleanPointValues combined = stateVarBc.combineConditions(rest);
+              auxNode.setNodeValues(Node.RESTRAINTS, combined);
+              //Redefines the prescribed values based on the latest bc
+              for (int i = 0; i < combined.getSize(); i++) {
+                if (combined.getBooleanPointValue(i) == true) {
+                  preValues.setPointValueAsDouble(i, prescribedValues.getDoublePointValue(i));
+                }
+              }
+              auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, preValues);
+            } //End of solution of conflict by combine strategy
+          } //End of conflict management
+        } else {          
+          auxNode.setNodeValues(Node.RESTRAINTS, affectedDofs);
+          auxNode.setNodeValues(Node.PRE_STATE_VARIABLE, prescribedValues);
+        }          
+      } // End of node list iterator
+    } //End of cases to be combined 
+    //get the Xp vector after the update
+    return this.getXp();
+  }
+  
 }
