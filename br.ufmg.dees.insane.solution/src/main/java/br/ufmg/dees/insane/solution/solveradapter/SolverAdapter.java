@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.solution.solveradapter;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 /**
  * A class defining a solution form for Newton Raphson Scheme.
@@ -38,7 +39,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 public abstract class SolverAdapter {
 
   private Assembler assembler;
-  private int solverType;
+  private SolverType solverType;
 
   /**
    * Evaluates and returns the xp vector.
@@ -94,11 +95,11 @@ public abstract class SolverAdapter {
     this.assembler = assembler;
   }
   
-  public void setSolverType(int solverType) {
+  public void setSolverType(SolverType solverType) {
     this.solverType = solverType;
   }
 
-  public int getSolverType() {
+  public SolverType getSolverType() {
     return this.solverType;
   }
   

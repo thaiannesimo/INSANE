@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.BufferedWriter;
@@ -80,7 +80,7 @@ public class SequenceOutput {
    */
   public static void printBoundarySequences(BemModel model, String subPath) {
 
-    if (Solver.getWrite()) {
+    if (SolverPreDefinedModel.getWrite()) {
 
       // sequenceOutputFilesInformation.clear();
 
@@ -90,8 +90,8 @@ public class SequenceOutput {
 
         try {
 
-          (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "Sequences" + "\\")).mkdirs();
-          File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "Sequences" + "\\", s + ".txts");
+          (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "Sequences" + "\\")).mkdirs();
+          File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "Sequences" + "\\", s + ".txts");
           setFileInformation(file, subPath);
 
           FileWriter fstream;
@@ -188,9 +188,9 @@ public class SequenceOutput {
   private static void setFileInformation(File file, String subPath) {
 
     if (!file.exists()) {
-      sequenceOutputFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      sequenceOutputFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
     } else {
-      sequenceOutputFilesInformation.add("[SEQUENCE ADDED TO] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      sequenceOutputFilesInformation.add("[SEQUENCE ADDED TO] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
     }
 
   }

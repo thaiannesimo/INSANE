@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.predefinedmodels.selectors;
 
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
@@ -62,19 +62,19 @@ public class IterativeStrategySelector {
 
     IterativeStrategy[] its = new IterativeStrategy[1];
 
-    if (Solver.getIterativeStrategy().equals(LOAD_CONTROL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(LOAD_CONTROL)) {
       its[0] = new LoadControl(loadFactor / solution.getNumMaxSteps());
     }
 
-    if (Solver.getIterativeStrategy().equals(DISPLACEMENT_GENERALIZED_CONTROL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(DISPLACEMENT_GENERALIZED_CONTROL)) {
       its[0] = new GeneralizedDisplacementControl(loadFactor / solution.getNumMaxSteps());
     }
 
-    if (Solver.getIterativeStrategy().equals(ARC_LENGHT_CYLINDRICAL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(ARC_LENGHT_CYLINDRICAL)) {
       its[0] = new CilindricalArcLengthControl(loadFactor / solution.getNumMaxSteps());
     }
 
-    if (Solver.getIterativeStrategy().equals(ARC_LENGHT_INITIAL_ORTHOGONAL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(ARC_LENGHT_INITIAL_ORTHOGONAL)) {
       its[0] = new InitialOrthogonalArcLengthControl(loadFactor / solution.getNumMaxSteps());
     }
 

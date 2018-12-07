@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 
 /**
  * A class representing a BemNode Degeneration for Continuum Strong Discontinuity Approach.
@@ -302,7 +303,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     int j = 0;
     IVector duJump = new IVector(displJump.getSize());
     this.setConvergence(false);
-    LinearEquationSystems sel = new LinearEquationSystems(6);
+    LinearEquationSystems sel = new LinearEquationSystems(Solver.SolverType.Crout);
     do {
       j++;
       if (j > maxIter) {

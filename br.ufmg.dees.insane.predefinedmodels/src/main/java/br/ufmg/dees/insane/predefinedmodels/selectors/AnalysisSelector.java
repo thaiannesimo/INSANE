@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.predefinedmodels.selectors;
 
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.MethodSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.MethodSelector;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.*;
 
 /**
  * AnalysisSelector class.
@@ -60,42 +61,42 @@ public abstract class AnalysisSelector {
    */
   public static Solution create(int currentNumberOfSteps) {
 
-    if (Solver.getAnalysis().equals(STEADY_STATE)) {
+    if (SolverPreDefinedModel.getAnalysis().equals(STEADY_STATE)) {
 
-      if (Solver.getMethod().equals(MethodSelector.FEM)) {
+      if (SolverPreDefinedModel.getMethod().equals(MethodSelector.FEM)) {
         SteadyState solution = new SteadyState();
-        solution.setSolverType(selectSolver());
+        //solution.setSolverType(selectSolver());
         return solution;
       }
 
-      if (Solver.getMethod().equals(MethodSelector.BEM)) {
+      if (SolverPreDefinedModel.getMethod().equals(MethodSelector.BEM)) {
         BemSteadyState solution = new BemSteadyState();
-        solution.setSolverType(selectSolver());
+        //solution.setSolverType(selectSolver());
         return solution;
       }
 
     }
 
-    if (Solver.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
+    if (SolverPreDefinedModel.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
 
       StandardNewtonRaphsonBem step = new StandardNewtonRaphsonBem();
 
-      step.setTolerance(Solver.getConvergenceTolerance());
-      step.setConvType((byte) Solver.getConvergenceType());
-      step.setNumMaxIterations(Solver.getMaxNumberOfIterations());
+      step.setTolerance(SolverPreDefinedModel.getConvergenceTolerance());
+      step.setConvType((byte) SolverPreDefinedModel.getConvergenceType());
+      step.setNumMaxIterations(SolverPreDefinedModel.getMaxNumberOfIterations());
 
-      if (Solver.getToleranceControl()) {
-        step.getToleranceControl().setCurrentTolerance(Solver.getConvergenceTolerance());
-        step.getToleranceControl().setControled(Solver.getToleranceControl());
-        step.getToleranceControl().setIterationControl(Solver.getNumberOfIterationsToChangeTolerance());
-        step.getToleranceControl().setIncFactor(Solver.getToleranceIncrementFactor());
-        step.getToleranceControl().setToleranceLimit(Solver.getToleranceLimit());
+      if (SolverPreDefinedModel.getToleranceControl()) {
+        step.getToleranceControl().setCurrentTolerance(SolverPreDefinedModel.getConvergenceTolerance());
+        step.getToleranceControl().setControled(SolverPreDefinedModel.getToleranceControl());
+        step.getToleranceControl().setIterationControl(SolverPreDefinedModel.getNumberOfIterationsToChangeTolerance());
+        step.getToleranceControl().setIncFactor(SolverPreDefinedModel.getToleranceIncrementFactor());
+        step.getToleranceControl().setToleranceLimit(SolverPreDefinedModel.getToleranceLimit());
       }
 
-      if (Solver.getMethod().equals(MethodSelector.FEM)) {
+      if (SolverPreDefinedModel.getMethod().equals(MethodSelector.FEM)) {
         step.setSolverAdapter(new FemSolverAdapter());
       }
-      if (Solver.getMethod().equals(MethodSelector.BEM)) {
+      if (SolverPreDefinedModel.getMethod().equals(MethodSelector.BEM)) {
         step.setSolverAdapter(new BemSolverAdapter());
       }
 
@@ -116,24 +117,25 @@ public abstract class AnalysisSelector {
    * Defines the solver type for evaluation of linear algebraic systems.
    * @return An integer.
    */
-  public static int selectSolver() {
+  public static SolverType selectSolver() {
 
-    int sType = 0;
+    SolverType solverType = null;
 
-    if (Solver.getSolverType().equals(CROUT)) {
-      sType = 0;
+    if (SolverPreDefinedModel.getSolverType().equals(CROUT)) {
+      solverType = SolverType.Crout;
     }
-    if (Solver.getSolverType().equals(CHOLESKY)) {
-      sType = 1;
+    if (SolverPreDefinedModel.getSolverType().equals(CHOLESKY)) {
+      solverType = SolverType.Cholesky;
     }
-    if (Solver.getSolverType().equals(PRE_CONDITIONED_CONJUGATE_GRADIENTS)) {
-      sType = 3;
+    if (SolverPreDefinedModel.getSolverType().equals(PRE_CONDITIONED_CONJUGATE_GRADIENTS)) {
+      solverType = SolverType.PreConditionedConjugateGradient;
     }
-    if (Solver.getSolverType().equals(BABUSKA)) {
-      sType = 4;
+    if (SolverPreDefinedModel.getSolverType().equals(BABUSKA)) {
+      //TODO: verify if BABUSKA refers to BabuskaPccgDiag
+      solverType = SolverType.BabuskaPccgDiag;
     }
 
-    return sType;
+    return solverType;
 
   }
 
@@ -144,7 +146,7 @@ public abstract class AnalysisSelector {
    */
   public static void changeModelDueToChosenSolution(BemModel model, boolean progressiveCellActivation) {
 
-    if (Solver.getAnalysis().equals(STEADY_STATE)) {
+    if (SolverPreDefinedModel.getAnalysis().equals(STEADY_STATE)) {
 
       // (* Deactivating all automatic generated internal elements.
       // They are still used to interpolate nodal evaluated
@@ -153,7 +155,7 @@ public abstract class AnalysisSelector {
 
     }
 
-    if (Solver.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
+    if (SolverPreDefinedModel.getAnalysis().equals(STATIC_EQUILIBRIUM_PATH)) {
       if (progressiveCellActivation) {
         model.deactivateAllInternalElementsAndItsIncidences();
       }
@@ -166,45 +168,45 @@ public abstract class AnalysisSelector {
    */
   public static void checkAnalysisType() {
 
-    if (Solver.getAnalysis().equals(AnalysisSelector.AUTO)) {
-      if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
-        Solver.setAnalysisType(STEADY_STATE);
+    if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.AUTO)) {
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+        SolverPreDefinedModel.setAnalysisType(STEADY_STATE);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
-        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+        SolverPreDefinedModel.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) {
-        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS)) {
+        SolverPreDefinedModel.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
-        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
+        SolverPreDefinedModel.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_JU)) {
-        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_JU)) {
+        SolverPreDefinedModel.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
-        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
+        SolverPreDefinedModel.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) {
-        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_OLIVER)) {
+        SolverPreDefinedModel.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) {
-        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) {
+        SolverPreDefinedModel.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) {
-        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) {
+        SolverPreDefinedModel.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) {
-        Solver.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) {
+        SolverPreDefinedModel.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
         return;
       }
       System.out.print("\n\nCould not defined analysis type by using the problem materials. \n\n");
@@ -218,13 +220,13 @@ public abstract class AnalysisSelector {
    */
   public static void checkMethodType() {
 
-    if (Solver.getMethod().equals(MethodSelector.AUTO)) {
-      if (Solver.getProblem().toString().split("_")[0].equals("BEM")) {
-        Solver.setMethod(MethodSelector.BEM);
+    if (SolverPreDefinedModel.getMethod().equals(MethodSelector.AUTO)) {
+      if (SolverPreDefinedModel.getProblem().toString().split("_")[0].equals("BEM")) {
+        SolverPreDefinedModel.setMethod(MethodSelector.BEM);
         return;
       }
-      if (Solver.getProblem().toString().split("_")[0].equals("FEM")) {
-        Solver.setMethod(MethodSelector.FEM);
+      if (SolverPreDefinedModel.getProblem().toString().split("_")[0].equals("FEM")) {
+        SolverPreDefinedModel.setMethod(MethodSelector.FEM);
         return;
       }
       System.out.print("\n\nCould not defined method by using problem name. \n\n");

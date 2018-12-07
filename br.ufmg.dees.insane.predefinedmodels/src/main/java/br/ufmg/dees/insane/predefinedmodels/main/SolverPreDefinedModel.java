@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.predefinedmodels.selectors.ShapeTypeSelector;
 /**
  * Class Solver.
  */
-public class Solver {
+public class SolverPreDefinedModel {
 
   // -------------------------------------------------------------------------------
 
@@ -154,7 +154,7 @@ public class Solver {
    */
   public static void main(String[] args) {
 
-    Solver.execute();
+    SolverPreDefinedModel.execute();
 
   }
 
@@ -1203,19 +1203,19 @@ public class Solver {
      */
     public static BemAssembler create() {
 
-      if (Solver.getBemAssembler().equals(POTENTIAL)) {
+      if (SolverPreDefinedModel.getBemAssembler().equals(POTENTIAL)) {
         return new BemAssemblerPotential();
       }
-      if (Solver.getBemAssembler().equals(EXPLICIT)) {
+      if (SolverPreDefinedModel.getBemAssembler().equals(EXPLICIT)) {
         return new BemExplicit();
       }
-      if (Solver.getBemAssembler().equals(IMPLICIT)) {
+      if (SolverPreDefinedModel.getBemAssembler().equals(IMPLICIT)) {
         return new BemImplicit(new BemImplicitAdapterStandard());
       }
-      if (Solver.getBemAssembler().equals(IMPLICITR)) {
+      if (SolverPreDefinedModel.getBemAssembler().equals(IMPLICITR)) {
         return new BemImplicit(new BemImplicitAdapterMukherjee());
       }
-      if (Solver.getBemAssembler().equals(NONLOCAL_IMPLICIT)) {
+      if (SolverPreDefinedModel.getBemAssembler().equals(NONLOCAL_IMPLICIT)) {
         return new NonLocalBemImplicit();
       }
 

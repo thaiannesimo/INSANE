@@ -31,12 +31,12 @@ import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
-import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.SkylineMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 import java.io.Serializable;
 import java.util.Observable;
@@ -82,7 +82,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   public static final byte BOTH = 3;
   private ToleranceControl toleranceControl = new ToleranceControl();
   private double loadFactorMultiplier;
-  private int solverType;
+  private SolverType solverType;
 
   /**
    * Constructor method.
@@ -783,12 +783,12 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
   }
 
   @Override
-  public void setSolverType(int solverType) {
+  public void setSolverType(SolverType solverType) {
     this.solverType = solverType;
   }
 
   @Override
-  public int getSolverType() {
+  public SolverType getSolverType() {
     return this.solverType;
   }
 

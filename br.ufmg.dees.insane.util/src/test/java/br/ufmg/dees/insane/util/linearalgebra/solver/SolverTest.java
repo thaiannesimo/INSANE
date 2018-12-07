@@ -6,6 +6,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.SparseColtMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 import org.junit.Test;
 
@@ -26,7 +27,7 @@ public class SolverTest {
   
   @Test
   public void babuskaPccgDiagTest() {
-    LinearEquationSystems sel = new LinearEquationSystems(1);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.BabuskaPccgDiag);
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
@@ -36,7 +37,7 @@ public class SolverTest {
   
   @Test
   public void babuskaCroutTest() {
-    LinearEquationSystems sel = new LinearEquationSystems(2);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.BabuskaCrout);
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
@@ -46,7 +47,7 @@ public class SolverTest {
   
   @Test
   public void babuskaCholeskyTest() {
-    LinearEquationSystems sel = new LinearEquationSystems(3);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.BabuskaCholesky);
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
@@ -56,7 +57,7 @@ public class SolverTest {
   
   @Test
   public void babuskaPccgIncompleteCholeskyTest() {
-    LinearEquationSystems sel = new LinearEquationSystems(4);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.BabuskaPccgIncompleteCholesky);
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
@@ -66,7 +67,7 @@ public class SolverTest {
   
   @Test
   public void choleskyTest() {
-    LinearEquationSystems sel = new LinearEquationSystems(5);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.Cholesky);
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
@@ -76,7 +77,7 @@ public class SolverTest {
   
   @Test
   public void croutTest() {
-    LinearEquationSystems sel = new LinearEquationSystems(6);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.Crout);
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
@@ -96,7 +97,7 @@ public class SolverTest {
   
   @Test
   public void preConditionedConjugateGradientTest() {
-    LinearEquationSystems sel = new LinearEquationSystems(7);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.PreConditionedConjugateGradient);
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
@@ -106,7 +107,7 @@ public class SolverTest {
   
   @Test
   public void preConditionedConjugateGradientIncompleteCholeskyTest() {
-    LinearEquationSystems sel = new LinearEquationSystems(8);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.PreConditionedConjugateGradientIncompleteCholesky);
     sel.setAMatrix(a);
     sel.setBVector(b);
     sel.solveEquations();
@@ -115,7 +116,7 @@ public class SolverTest {
   
   @Test
   public void coltLuDecomposition() {
-    LinearEquationSystems sel = new LinearEquationSystems(11);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.SparseColtLuDecomposition);
     sel.setAMatrix(coltA);
     sel.setBVector(b);
     sel.solveEquations();
@@ -137,7 +138,7 @@ public class SolverTest {
   
   @Test
   public void coltCholeskyDecomposition() {
-    LinearEquationSystems sel = new LinearEquationSystems(12);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.SparseColtCholeskyDecomposition);
     sel.setAMatrix(coltA);
     sel.setBVector(b);
     sel.solveEquations();
@@ -157,7 +158,7 @@ public class SolverTest {
   
   @Test
   public void coltQrDecomposition() {
-    LinearEquationSystems sel = new LinearEquationSystems(13);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.SparseColtQrDecomposition);
     sel.setAMatrix(coltA);
     sel.setBVector(b);
     sel.solveEquations();

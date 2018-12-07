@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 import java.io.Serializable;
 import java.util.Observable;
@@ -74,7 +75,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   protected byte convType;
   protected byte equilibriumType = 1;
   protected int label;
-  protected int solverType;
+  protected SolverType solverType;
 
   protected ToleranceControl toleranceControl = new ToleranceControl();
   protected SolverAdapter solverAdapter;
@@ -645,12 +646,12 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   @Override
-  public void setSolverType(int solverType) {
+  public void setSolverType(SolverType solverType) {
     this.solverType = solverType;
   }
 
   @Override
-  public int getSolverType() {
+  public SolverType getSolverType() {
     return this.solverType;
   }
 

@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 
 /**
  * A BemImplicitAdapter.
@@ -46,7 +47,7 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
 
     int[] eqNumE = getElasticDivEqNum(assembler);
     int[] eqNumI = getInelasticDivEqNum(assembler);
-    LinearEquationSystems sel = new LinearEquationSystems(6); //crout solver
+    LinearEquationSystems sel = new LinearEquationSystems(Solver.SolverType.Crout); //crout solver
     
     if (eqNumE.length == 0 || eqNumI.length == 0) {
       
@@ -85,7 +86,7 @@ public class BemImplicitAdapterMukherjee extends BemImplicitAdapter {
 
     int[] eqNumE = getElasticDivEqNum(assembler);
     int[] eqNumI = getInelasticDivEqNum(assembler);
-    LinearEquationSystems sel = new LinearEquationSystems(6);
+    LinearEquationSystems sel = new LinearEquationSystems(Solver.SolverType.Crout);
     
     if (eqNumE.length == 0 || eqNumI.length == 0) {
       sel.setAMatrix(c);

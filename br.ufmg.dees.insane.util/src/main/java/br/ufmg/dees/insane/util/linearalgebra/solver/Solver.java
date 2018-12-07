@@ -63,9 +63,14 @@ public abstract class Solver {
    * @param label
    * @return
    */
-  public static int getSolverType(String label) {
+//  public static int getSolverType(String label) {
+//    SolverType sT = SolverType.getSolverTypeFromId(label);
+//    return sT.index;
+//  }
+  
+  public static SolverType getSolverType(String label) {
     SolverType sT = SolverType.getSolverTypeFromId(label);
-    return sT.index;
+    return sT;
   }
   
   public static SolverType getSolverType(int index) {
@@ -82,10 +87,8 @@ public abstract class Solver {
    * @param type integer value for Solver's type
    * @return a new Solver corresponding to the input parameters
    */
-  public static Solver createInstance(int type) {
-    SolverType sT = Solver.SolverType.getSolverTypeFromNumber(type);
-
-    switch (sT) {  
+  public static Solver createInstance(SolverType solverType) {
+    switch (solverType) {  
       case BabuskaPccgDiag:
         return new BabuskaPccgDiag();
       case BabuskaCrout:
@@ -122,10 +125,14 @@ public abstract class Solver {
         return new ColtDenseQrDecomposition();
       case Flame:
         return new Flame();
-      case SuitSparse:
+      case SuiteSparse:
         return new SuiteSparse();
-      case BabuskaSuitSparse:
+      case BabuskaSuiteSparse:
         return new BabuskaSuitSparse();
+      case SuiteSparseGlobalLocal:
+        return new SuiteSparse();
+      case BabuskaSuiteSparseGlobalLocal:
+        return new SuiteSparse();
       default:
         return new Crout();
     }
@@ -154,8 +161,10 @@ public abstract class Solver {
     DenseColtCholeskyDecomposition(16, "Dense Cholesky Decomposition", MatrixType.DenseColtMatrix),
     DenseColtQrDecomposition(17, "Dense QR Decomposition", MatrixType.DenseColtMatrix),
     Flame(100, "Flame", MatrixType.Flame),
-    SuitSparse(200, "SuitSparse", MatrixType.Sparse),
-    BabuskaSuitSparse(201, "Babuska SuitSparse", MatrixType.Sparse)
+    SuiteSparse(200, "SuiteSparse", MatrixType.Sparse),
+    BabuskaSuiteSparse(201, "Babuska SuiteSparse", MatrixType.Sparse),
+    SuiteSparseGlobalLocal(210, "SuiteSparse for Global-Local", MatrixType.Sparse),
+    BabuskaSuiteSparseGlobalLocal(211, "Babuska SuiteSparse for Global-Local", MatrixType.Sparse)
     ;
     
     private final int index;

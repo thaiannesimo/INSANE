@@ -8,7 +8,7 @@ public class BabuskaCrout extends Solver {
 
   private final double babuskaPerturb = 1e-10;
   private final double babuskaTol = 1e-10;
-  private LinearEquationSystems sel = new LinearEquationSystems(6);
+  private LinearEquationSystems sel = new LinearEquationSystems(SolverType.Crout);
   
   @Override
   public IVector solveX() {

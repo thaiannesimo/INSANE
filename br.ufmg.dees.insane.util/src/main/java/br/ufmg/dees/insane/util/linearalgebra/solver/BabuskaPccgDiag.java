@@ -7,7 +7,7 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 public class BabuskaPccgDiag  extends Solver {
   private final double babuskaPerturb = 1e-10;
   private final double babuskaTol = 1e-10;
-  private LinearEquationSystems sel = new LinearEquationSystems(7);
+  private LinearEquationSystems sel = new LinearEquationSystems(SolverType.PreConditionedConjugateGradient);
   
   @Override
   public IVector solveX() { 

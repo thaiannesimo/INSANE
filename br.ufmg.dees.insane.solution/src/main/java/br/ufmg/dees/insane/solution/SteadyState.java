@@ -96,7 +96,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
   @Override
   public void setAssembler(Assembler asb) {
     this.assembler = asb;
-    this.assembler.setSolverType(this.getSolverType2());
+    this.assembler.setSolverType(this.getSolverType());
     asb.init();
   }
 

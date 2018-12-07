@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 import java.util.Observer;
 
@@ -309,7 +309,7 @@ public interface Step {
    */
   public void setLoadFactorMultiplier(double loadFactorMultiplier);
   
-  public void setSolverType(int solverType);
+  public void setSolverType(SolverType solverType);
   
-  public int getSolverType();
+  public SolverType getSolverType();
 }

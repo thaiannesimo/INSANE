@@ -129,51 +129,51 @@ public class StandaloneSolver {
     // ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     // Tip: Keep this try block in sync with SolverClass.java --rps
     try {
-      Assembler a = null;
+      Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType());
       ArrayList<Assembler> al = new ArrayList<Assembler>();
-      if (p.getModel() instanceof XFemModel) {
-        a = new XFemAssembler();
-      } else if (p.getModel() instanceof NonLocalFemModel) {
-        a = new NonLocalFemAssembler();
-      } else if (p.getModel() instanceof GFemModel) {
-        if (p.getSolution().getSolverType() == 100) {
-          a = new GFemAssemblerFlameMatrix();
-        } else if (p.getSolution().getSolverType() == 9) {
-          a = new GFemAssemblerSkyline();
-        } else if (p.getSolution().getSolverType() == 200) {
-          a = new GFemAssemblerSparse();
-        } else {
-          a = new GFemAssembler();
-        }
-      } else if (p.getModel() instanceof HpCloudModel) {
-        a = new HpCloudAssembler();
-      } else if (p.getModel() instanceof MfreeModel) {
-        if (p.getSolution().getSolverType() == 9) {
-          a = new MfreeAssemblerSkyline();
-        } else if (p.getSolution().getSolverType() == 100) {
-          a = new MfreeAssemblerFlameMatrix();
-        } else if (p.getSolution().getSolverType() == 200) {
-          a = new MfreeAssemblerSparse();
-        } else {
-          a = new MfreeAssembler();
-        }
-      } else if (p.getModel() instanceof BemModel) {
-        if (p.getSolution() instanceof BemSteadyState) {
-          a = new BemExplicit();
-        } else {
-          a = new BemImplicit();
-        }
-      } else if (p.getModel() instanceof FemModel) {
-        if (p.getSolution().getSolverType() == 9) {
-          a = new FemAssemblerSkyline();
-        } else if (p.getSolution().getSolverType() == 100) {
-          a = new FemAssemblerFlameMatrix();
-        } else if (p.getSolution().getSolverType() == 200) {
-          a = new FemAssemblerSparse();
-        } else {
-          a = new FemAssembler();
-        }
-      }
+//      if (p.getModel() instanceof XFemModel) {
+//        a = new XFemAssembler();
+//      } else if (p.getModel() instanceof NonLocalFemModel) {
+//        a = new NonLocalFemAssembler();
+//      } else if (p.getModel() instanceof GFemModel) {
+//        if (p.getSolution().getSolverType() == 100) {
+//          a = new GFemAssemblerFlameMatrix();
+//        } else if (p.getSolution().getSolverType() == 9) {
+//          a = new GFemAssemblerSkyline();
+//        } else if (p.getSolution().getSolverType() == 200) {
+//          a = new GFemAssemblerSparse();
+//        } else {
+//          a = new GFemAssembler();
+//        }
+//      } else if (p.getModel() instanceof HpCloudModel) {
+//        a = new HpCloudAssembler();
+//      } else if (p.getModel() instanceof MfreeModel) {
+//        if (p.getSolution().getSolverType() == 9) {
+//          a = new MfreeAssemblerSkyline();
+//        } else if (p.getSolution().getSolverType() == 100) {
+//          a = new MfreeAssemblerFlameMatrix();
+//        } else if (p.getSolution().getSolverType() == 200) {
+//          a = new MfreeAssemblerSparse();
+//        } else {
+//          a = new MfreeAssembler();
+//        }
+//      } else if (p.getModel() instanceof BemModel) {
+//        if (p.getSolution() instanceof BemSteadyState) {
+//          a = new BemExplicit();
+//        } else {
+//          a = new BemImplicit();
+//        }
+//      } else if (p.getModel() instanceof FemModel) {
+//        if (p.getSolution().getSolverType() == 9) {
+//          a = new FemAssemblerSkyline();
+//        } else if (p.getSolution().getSolverType() == 100) {
+//          a = new FemAssemblerFlameMatrix();
+//        } else if (p.getSolution().getSolverType() == 200) {
+//          a = new FemAssemblerSparse();
+//        } else {
+//          a = new FemAssembler();
+//        }
+//      }
 
       p.setId("Main");
       p.init();

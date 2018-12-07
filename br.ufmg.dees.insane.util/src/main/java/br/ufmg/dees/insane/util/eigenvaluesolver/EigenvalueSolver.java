@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.util.eigenvaluesolver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 import java.io.Serializable;
 
@@ -82,7 +83,7 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
    * 3: Pre-Conditioned Conjugated Gradients method<br>
    * 4: Babuska method
    */
-  private int solverType;
+  private SolverType solverType;
 
   /** A LinearEquationSystems instance. */
   private final LinearEquationSystems sel = new LinearEquationSystems(solverType);
@@ -362,7 +363,7 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
    * Returns the solverType.
    * @return the solverType
    */
-  public int getSolverType() {
+  public SolverType getSolverType() {
     return solverType;
   }
 
@@ -370,7 +371,7 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
    * Sets the solverType.
    * @param solverType the int related to the solver type
    */
-  public void setSolverType(int solverType) {
+  public void setSolverType(SolverType solverType) {
     this.solverType = solverType;
   }
 

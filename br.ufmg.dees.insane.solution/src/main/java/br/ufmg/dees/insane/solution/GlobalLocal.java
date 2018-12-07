@@ -65,7 +65,8 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
-import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -99,9 +100,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
   private ValueCombination restraintCombination;
   private ArrayList<ValueCombination> restraintCombinationList = new ArrayList<ValueCombination>();
-  private int GlobalSolverType;
-  private int LocalSolverType;
-  private int GlobalLocalSolverType;
+  private SolverType GlobalSolverType;
+  private SolverType LocalSolverType;
+  private SolverType GlobalLocalSolverType;
   private int GlobalLocalIterations;
   // private ArrayList<Integer> localElements;
   private ArrayList<String> globalEnrichedNodes;
@@ -586,7 +587,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    * Returns GlobalSolvertupe.
    * @return GlobalSolvertupe
    */
-  public int getGlobalSolverType() {
+  public SolverType getGlobalSolverType() {
     return GlobalSolverType;
   }
 
@@ -594,7 +595,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    * Sets GlobalSolvertupe.
    * @param globalSolverType GlobalSolverType
    */
-  public void setGlobalSolverType(int globalSolverType) {
+  public void setGlobalSolverType(SolverType globalSolverType) {
     this.GlobalSolverType = globalSolverType;
   }
 
@@ -602,7 +603,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    * Returns LocalSolvertupe.
    * @return LocalSolvertupe
    */
-  public int getLocalSolverType() {
+  public SolverType getLocalSolverType() {
     return LocalSolverType;
   }
 
@@ -610,7 +611,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    * Sets LocalSolvertupe.
    * @param localSolverType LocalSolverType
    */
-  public void setLocalSolverType(int localSolverType) {
+  public void setLocalSolverType(SolverType localSolverType) {
     this.LocalSolverType = localSolverType;
   }
 
@@ -618,7 +619,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    * Returns GlobalLocalSolvertype.
    * @return GlobalLocalSolvertype
    */
-  public int getGlobalLocalSolverType() {
+  public SolverType getGlobalLocalSolverType() {
     return GlobalLocalSolverType;
   }
 
@@ -626,7 +627,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
    * Sets GlobalLocalSolvertype.
    * @param globalLocalSolverType globalLocalSolverType
    */
-  public void setGlobalLocalSolverType(int globalLocalSolverType) {
+  public void setGlobalLocalSolverType(SolverType globalLocalSolverType) {
     this.GlobalLocalSolverType = globalLocalSolverType;
   }
 

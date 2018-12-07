@@ -67,6 +67,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -1071,7 +1072,7 @@ public abstract class Combinable implements Serializable {
    * @return m the string array list
    */
   @SuppressWarnings("unchecked")
-  public int getSolverType(String label) {
+  public SolverType getSolverType(String label) {
     return Solver.getSolverType(label);
   }
   
@@ -1090,9 +1091,9 @@ public abstract class Combinable implements Serializable {
    * @return m the string array list
    */
   @SuppressWarnings("unchecked")
-  public FemAssembler initAssembler(FemModel femModel, String solverType) {
-    int index = Solver.getSolverType(solverType);
-    FemAssembler femAssembler = (FemAssembler) Assembler.AssemblerFactory.createInstance(femModel, index);
+  public FemAssembler initAssembler(FemModel femModel, String solverTypeLabel) {
+    SolverType solverType = Solver.getSolverType(solverTypeLabel);
+    FemAssembler femAssembler = (FemAssembler) Assembler.AssemblerFactory.createInstance(femModel, solverType);
     return femAssembler;
   }
   

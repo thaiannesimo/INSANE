@@ -50,7 +50,7 @@ public class LinearEquationSystems implements Serializable {
   /** The IVector B of <i>A*X=B</i>. */
   private IVector b;
 
-  private int solverType;
+  private Solver.SolverType solverType;
 
   private Solver solver;
 
@@ -59,7 +59,7 @@ public class LinearEquationSystems implements Serializable {
    * Solver.
    */
   public LinearEquationSystems() {
-    this.solverType = 6;
+    this.solverType = Solver.SolverType.Crout;
     this.solver = Solver.createInstance(solverType);
   }
 
@@ -67,8 +67,12 @@ public class LinearEquationSystems implements Serializable {
    * Constructor .
    * @param solverType integer value for
    */
-  public LinearEquationSystems(int solverType) {
-    this.setSolverType(solverType);
+//  public LinearEquationSystems(int solverType) {
+//    this.setSolverType(solverType);
+//    this.solver = Solver.createInstance(solverType);
+//  }
+//  
+  public LinearEquationSystems(Solver.SolverType solverType) {
     this.solver = Solver.createInstance(solverType);
   }
 
@@ -144,11 +148,11 @@ public class LinearEquationSystems implements Serializable {
     x = aux;
   }
 
-  public int getSolverType() {
+  public Solver.SolverType getSolverType() {
     return solverType;
   }
 
-  public void setSolverType(int solverType) {
+  public void setSolverType(Solver.SolverType solverType) {
     this.solverType = solverType;
   }
 

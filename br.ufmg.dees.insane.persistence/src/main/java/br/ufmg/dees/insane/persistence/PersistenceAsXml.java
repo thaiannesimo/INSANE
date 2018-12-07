@@ -321,6 +321,7 @@ import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -373,8 +374,6 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -388,6 +387,8 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
+
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and
@@ -1031,8 +1032,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "SolverType"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        solution.setSolverType(Integer.parseInt(text));
-        solution.setSolverType(Solver.SolverType.getSolverTypeFromNumber(solution.getSolverType()));
+        SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
+        solution.setSolverType(solverType);
       }
 
       // Information for Global-Local analysis
@@ -1040,22 +1041,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalSolverType"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        solution.setGlobalSolverType(Integer.parseInt(text));
+        SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
+        solution.setGlobalSolverType(solverType);
       }
 
       // Read "<LocalSolverType ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "LocalSolverType"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        solution.setLocalSolverType(Integer.parseInt(text));
-        solution.setSolverType(Solver.getSolverType(solution.getSolverType()));
+        SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
+        solution.setSolverType(solverType);
       }
 
       // Read "<GlobalLocalSolverType ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalSolverType"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        solution.setGlobalLocalSolverType(Integer.parseInt(text));
+        SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
+        solution.setGlobalLocalSolverType(solverType);
       }
 
       // Read "<GlobalLocalIterations ...>"
@@ -7765,7 +7768,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       elmSolution.addAttribute("class", "" + solution.getClass().getSimpleName(), null);
       root.addChild(elmSolution);
 
-      if (solution.getSolverType() != 0) {
+      if (solution.getSolverType() == null) {
         // Creating element "SolverType"
         OMElement elmSolverType = fac.createOMElement("SolverType", omNs);
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getSolverType())));
@@ -7773,21 +7776,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
 
       // Information for Global-Local Analysis
-      if (solution.getGlobalSolverType() != 0) {
+      if (solution.getGlobalSolverType() == null) {
         // Creating element "GlobalSolverType"
         OMElement elmSolverType = fac.createOMElement("GlobalSolverType", omNs);
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalSolverType())));
         elmSolution.addChild(elmSolverType);
       }
 
-      if (solution.getLocalSolverType() != 0) {
+      if (solution.getLocalSolverType() == null) {
         // Creating element "LocalSolverType"
         OMElement elmSolverType = fac.createOMElement("LocalSolverType", omNs);
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getLocalSolverType())));
         elmSolution.addChild(elmSolverType);
       }
 
-      if (solution.getGlobalLocalSolverType() != 0) {
+      if (solution.getGlobalLocalSolverType() == null) {
         // Creating element "GlobalLocalSolverType"
         OMElement elmSolverType = fac.createOMElement("GlobalLocalSolverType", omNs);
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalLocalSolverType())));

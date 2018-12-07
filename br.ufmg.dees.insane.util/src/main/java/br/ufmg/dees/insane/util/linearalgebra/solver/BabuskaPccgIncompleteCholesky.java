@@ -8,7 +8,7 @@ public class BabuskaPccgIncompleteCholesky extends Solver {
 
   private final double babuskaTol = 1e-10;
   private final double babuskaPert = 1e-10;
-  private LinearEquationSystems sel = new LinearEquationSystems(8);
+  private LinearEquationSystems sel = new LinearEquationSystems(SolverType.PreConditionedConjugateGradientIncompleteCholesky);
   
   @Override
   public IVector solveX() {
