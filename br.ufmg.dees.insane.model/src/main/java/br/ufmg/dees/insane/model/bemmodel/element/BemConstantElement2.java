@@ -59,7 +59,6 @@ public class BemConstantElement2 extends BemElement {
   private static final long serialVersionUID = 1L;
 
   private ElementNode elmNode1;
-
   private ElementNode elmNode2;
 
   /** The incidences which determines the geometric corners of the constant element. */
@@ -112,25 +111,26 @@ public class BemConstantElement2 extends BemElement {
       double[][] geometricNodeCoords = 
           new double[this.getIncidence().size()][this.getAnalysisModel().getDominion()];
 
-      //for (int i = 0; i < this.getIncidence().size(); i++) {
-      //  for (int k = 0; k < nodeCoords.length; k++) {
-      //    geometricNodeCoords[i][k] = this.getIncidence().get(i).getNode().getCoords()[k];
-      //    nodeCoords[k] = nodeCoords[k] + (geometricNodeCoords[i][k] / this.getIncidence().size());
-      //  }
-      //}
+     // for (int i = 0; i < this.getIncidence().size(); i++) {
+     //   for (int k = 0; k < nodeCoords.length; k++) {
+     //     geometricNodeCoords[i][k] = this.getIncidence().get(i).getNode().getCoords()[k];
+     //     nodeCoords[k] = nodeCoords[k] + (geometricNodeCoords[i][k] / this.getIncidence().size());
+     //   }
+     // }
       
       nodeCoords1[0] = ((this.getIncidence().get(1).getNode().getCoords()[0] - 
-           this.getIncidence().get(0).getNode().getCoords()[0])/2) +
-           this.getIncidence().get(0).getNode().getCoords()[0];
-      
-      nodeCoords1[1] = ((this.getIncidence().get(2).getNode().getCoords()[1] - this.getIncidence().get(1).getNode().getCoords()[1])/3) + this.getIncidence().get(1).getNode().getCoords()[1];
-      
-      
-      nodeCoords2[0] = ((this.getIncidence().get(1).getNode().getCoords()[0] - 
           this.getIncidence().get(0).getNode().getCoords()[0])/2) +
           this.getIncidence().get(0).getNode().getCoords()[0];
-      
-      nodeCoords2[1] = ((this.getIncidence().get(2).getNode().getCoords()[1] - this.getIncidence().get(1).getNode().getCoords()[1])/3)*2 + this.getIncidence().get(1).getNode().getCoords()[1];
+     
+     nodeCoords1[1] = ((this.getIncidence().get(2).getNode().getCoords()[1] - this.getIncidence().get(1).getNode().getCoords()[1])/3) + this.getIncidence().get(1).getNode().getCoords()[1];
+     
+     
+     nodeCoords2[0] = ((this.getIncidence().get(1).getNode().getCoords()[0] - 
+         this.getIncidence().get(0).getNode().getCoords()[0])/2) +
+         this.getIncidence().get(0).getNode().getCoords()[0];
+     
+     nodeCoords2[1] = ((this.getIncidence().get(2).getNode().getCoords()[1] - this.getIncidence().get(1).getNode().getCoords()[1])/3)*2 + this.getIncidence().get(1).getNode().getCoords()[1];
+
 
       node1.setPoint(new IPoint3d(nodeCoords1));
       node2.setPoint(new IPoint3d(nodeCoords2));
@@ -200,7 +200,6 @@ public class BemConstantElement2 extends BemElement {
       }
       if (count != 0) {
         node1.setDgn(((BemNode) this.getIncidence().get(inc).getNode()).getDgn());
-        node2.setDgn(((BemNode) this.getIncidence().get(inc).getNode()).getDgn());
         for (int i = 0; i < this.getIncidence().size(); i++) {
           if (!((BemNode) this.getIncidence().get(i).getNode()).isInternal()) {
             ((BemNode) this.getIncidence().get(i).getNode()).setDgn(null);
@@ -221,7 +220,7 @@ public class BemConstantElement2 extends BemElement {
       elmNode2 = new ElementNode();
       elmNode2.setNode(node2);
       this.getIncidence().add(elmNode2);
-      
+
     }
 
     // --------------------------------
@@ -250,10 +249,6 @@ public class BemConstantElement2 extends BemElement {
     }
 
     if (getShape() instanceof BQ1) {
-      setGeometricShape(new BQ4());
-    }
-    
-    if (getShape() instanceof BQ4) {
       setGeometricShape(new BQ4());
     }
     
@@ -523,69 +518,7 @@ public class BemConstantElement2 extends BemElement {
 
       return vlength;
       
-    } else if (getShape() instanceof BQ1Other) {
-
-      double distance1 = 0.0;
-      double distance2 = 0.0;
-
-      IVector vlength = new IVector(2);
-
-      distance1 = geometricIncidences.get(0).getNode().getPoint()
-          .distance(geometricIncidences.get(1).getNode().getPoint());
-      distance2 = geometricIncidences.get(3).getNode().getPoint()
-          .distance(geometricIncidences.get(2).getNode().getPoint());
-
-      if (distance1 > distance2) {
-        vlength.setElement(0, distance1);
-      } else {
-        vlength.setElement(0, distance2);
-      }
-
-      distance1 = geometricIncidences.get(0).getNode().getPoint()
-          .distance(geometricIncidences.get(3).getNode().getPoint());
-      distance2 = geometricIncidences.get(1).getNode().getPoint()
-          .distance(geometricIncidences.get(2).getNode().getPoint());
-
-      if (distance1 > distance2) {
-        vlength.setElement(1, distance1);
-      } else {
-        vlength.setElement(1, distance2);
-      }
-
-      return vlength;
-      
-    } else if (getShape() instanceof BQ4) {
-
-      double distance1 = 0.0;
-      double distance2 = 0.0;
-
-      IVector vlength = new IVector(2);
-
-      distance1 = geometricIncidences.get(0).getNode().getPoint()
-          .distance(geometricIncidences.get(1).getNode().getPoint());
-      distance2 = geometricIncidences.get(3).getNode().getPoint()
-          .distance(geometricIncidences.get(2).getNode().getPoint());
-
-      if (distance1 > distance2) {
-        vlength.setElement(0, distance1);
-      } else {
-        vlength.setElement(0, distance2);
-      }
-
-      distance1 = geometricIncidences.get(0).getNode().getPoint()
-          .distance(geometricIncidences.get(3).getNode().getPoint());
-      distance2 = geometricIncidences.get(1).getNode().getPoint()
-          .distance(geometricIncidences.get(2).getNode().getPoint());
-
-      if (distance1 > distance2) {
-        vlength.setElement(1, distance1);
-      } else {
-        vlength.setElement(1, distance2);
-      }
-
-      return vlength;
-      
-    }else if (getShape() instanceof BL1) {
+    } else if (getShape() instanceof BL1) {
       
       IVector vlength = new IVector(1);
       

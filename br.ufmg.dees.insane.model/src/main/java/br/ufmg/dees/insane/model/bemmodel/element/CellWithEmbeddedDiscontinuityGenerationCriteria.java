@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -229,7 +230,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     newElem.setAnalysisModel(model.getGlobalAnalysisModel());
     newElem.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
     newElem.setProblemDriver(model.getProblemDriver());
-    newElem.setShape(new BQ1());
+    newElem.setShape(new BQ1Other()); // modificado Tiago
     newElem.setLabel("E" + (model.getElementsList().size() + 1));
     newElem.initDefaultLambdaValues();
     newElem.setActive(true);
@@ -252,14 +253,17 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     mat.setDamageLaw(new DamageLawExponentialForCsda(gf, ro, kparam, beta, sd));
     model.add(mat);
 
-    //---------------------
-
+    //-------------------------------------------------------------------------------------------------------- Modified - Tiago 06/12/2018
     newElem.init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
-    ((BemNode) newElem.getIncidence().get(0).getNode())
+    
+    for (int i = 0; i < newElem.getIncidence().size(); i++) {
+    ((BemNode) newElem.getIncidence().get(i).getNode())
       .init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
-    newElem.addDegeneration(((BemNode) newElem.getIncidence().get(0).getNode()).getDgn());
-    model.add(newElem.getIncidence().get(0).getNode());
-
+    newElem.addDegeneration(((BemNode) newElem.getIncidence().get(i).getNode()).getDgn());
+    model.add(newElem.getIncidence().get(i).getNode());
+    }
+    //--------------------------------------------------------------------------------------------------------
+    
     for (int i = 0; i < newElem.getGeometricIncidences().size(); i++) {
       ((BemNode) newElem.getGeometricIncidences().get(i).getNode())
         .init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
