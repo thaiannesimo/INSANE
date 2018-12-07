@@ -65,7 +65,6 @@ public class LocalizationAnalysislDataManager extends ModelDataManager {
 
  
   public void compute() {
-	  //checking strain localization
       ListIterator<Element> it_elem = this.getModel().getElementsList().listIterator();
       while(it_elem.hasNext()) {
         Element elm = it_elem.next();
@@ -108,31 +107,12 @@ public class LocalizationAnalysislDataManager extends ModelDataManager {
           /*IMatrix ct = degen.mountCt();
           boolean incipientWeakDiscontinuity2 = am.checksStrainLocalization(ct);*/
           
-          Tensor tangentOperator;
-          
-          if(cm instanceof UcmMultipleLoadingFunction) {
-            Tensor loadingGrad = new Tensor(cm_filter.getLoadingFunctionPotential(am, mat, cv));
-            Tensor damageGrad = new Tensor(cm_filter.getInelasticPotential(am, mat, cv));
-            Tensor hardSoft = cm_filter.getHardeningSofteningPotential(am, mat, cv);
-            Tensor delta = new Tensor(damageGrad.mijvecnkl(loadingGrad));
-            Tensor deltaL = new Tensor(hardSoft.nmdotnmijkl(delta));
-            tangentOperator = new Tensor(secantOperator.add2(deltaL));
-          } else {
-            Tensor loadingGrad = new Tensor(cm_filter.getLoadingFunctionPotential(am, mat, cv));
-            Tensor damageGrad = new Tensor(cm_filter.getInelasticPotential(am, mat, cv));
-            double hardSoft = cm_filter.getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);
-            Tensor delta = new Tensor(damageGrad.ijveckl(loadingGrad));
-            if (cm_filter instanceof ElastoPlasticConstitutiveModelFilter) {
-              if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) == 0.0) {
-                tangentOperator = new Tensor(secantOperator);
-              } else {
-                Tensor aux = delta.scale2(hardSoft);
-                Tensor aux1 = secantOperator.add2(aux);
-                tangentOperator = new Tensor(aux1);
-              }
-            } else {
-              tangentOperator = new Tensor(secantOperator.add2(delta.scale2(hardSoft)));
-            }
+          Tensor tangentOperator = null;
+          try {
+            tangentOperator = cm.mountCtTensor(am, mat, cv);
+          } catch (Exception e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
           }
           
           CartesianParametrization cp = new CartesianParametrization();
