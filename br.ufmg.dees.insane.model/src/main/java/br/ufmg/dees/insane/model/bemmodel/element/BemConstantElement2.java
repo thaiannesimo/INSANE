@@ -95,7 +95,7 @@ public class BemConstantElement2 extends BemElement {
   @Override
   public void init() {
 
-    if (this.getIncidence().size() != 1) {
+    if (this.getIncidence().size() != 2) {
 
       // (* Store geometric coords and create new node *)
 

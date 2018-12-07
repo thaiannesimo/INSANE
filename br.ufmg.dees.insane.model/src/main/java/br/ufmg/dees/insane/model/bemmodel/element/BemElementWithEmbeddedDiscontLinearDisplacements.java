@@ -582,12 +582,12 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     x2 = p2.getX();
     y1 = p1.getY();
     y2 = p2.getY();
+
+    a = -(y1+y2)/((x1*y2) - (x2*y1));
+    b = (x1 + x2)/((x1*y2) - (x2*y1));
     
     //a = 0.0;
     //b = 6;
-    
-    a = -(y1+y2)/((x1*y2) - (x2*y1));
-    b = (x1 + x2)/((x1*y2) - (x2*y1));
     
     IMatrix jMatrix = new IMatrix(3,4);
     
@@ -626,7 +626,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       }
     } 
     
-    mFunction = 1.5 - phiFunction;
+    mFunction = 0.5 - phiFunction;
     //mFunction = 1.0 - phiFunction;
 
     return 1.0;

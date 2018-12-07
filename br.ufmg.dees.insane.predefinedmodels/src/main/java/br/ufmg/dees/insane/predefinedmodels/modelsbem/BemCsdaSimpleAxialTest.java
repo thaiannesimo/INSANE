@@ -241,8 +241,8 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
     BemLoadings.applyConstantLoad(dload1, 
         Geometry.getGeometryEdge("edgeC04C09", mesh.get(0).getEdgesGeometry()), model);
     
-    double force2 = 2*q / (h * t);
-    double[] dload2 = new double[] {+1.0 * force1, 0.0};
+    double force2 = q / (h * t);
+    double[] dload2 = new double[] {+1.0 * force2, 0.0};
 
     BemLoadings.applyConstantLoad(dload2, 
         Geometry.getGeometryEdge("edgeC09C05", mesh.get(0).getEdgesGeometry()), model);

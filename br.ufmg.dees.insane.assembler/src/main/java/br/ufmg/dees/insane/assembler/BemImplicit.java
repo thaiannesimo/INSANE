@@ -846,7 +846,7 @@ public class BemImplicit extends BemAssembler {
 
           // ------------------
 
-          if (!((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActiveStatus()) {
+          if (!((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActiveStatus() && i==0) {
             
               ((BemElementWithEmbeddedDiscontLinearDisplacements) be).checkAndActivateDiscontinuity(bn);
 
