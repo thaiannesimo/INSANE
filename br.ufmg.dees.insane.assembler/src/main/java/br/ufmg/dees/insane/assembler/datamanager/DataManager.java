@@ -57,6 +57,8 @@ public class DataManager implements RemoteDataManager, Serializable {
   
   private int[] mappingLocal;
   
+  private boolean[] doFLocation;
+  
   private int[] localDof;
   
   public double[] ax;
@@ -818,10 +820,10 @@ public class DataManager implements RemoteDataManager, Serializable {
     fold.delete();
     File fnew = new File("/home/gabriela/Documents/vectors" + rank);
     PrintWriter pW = null;
-    try {
-      
-      
+    try {     
       pW = new PrintWriter(fnew);
+      
+      
       pW.println(ap.length);
       for (int i = 0; i < ap.length; i++) {
         pW.println(ap[i]);
