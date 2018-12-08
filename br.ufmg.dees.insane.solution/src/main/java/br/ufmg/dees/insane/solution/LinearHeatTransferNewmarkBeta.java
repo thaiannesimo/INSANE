@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * This class solves the time-dependent heat transfer linear problem
@@ -40,7 +41,7 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
  * @author gg_bo
  *
  */
-public abstract class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
+public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
 
 
   private static final long serialVersionUID = 1L;
@@ -218,17 +219,17 @@ public abstract class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegra
       ftildePp = ftildePp(this.getTimeStepLength());
       
       //Allocate memory for the auxiliary external actions
-      //this.setExternalActions(new IMatrix(this.getAssembler().getSizeOfXu(), 2));
+      this.setExternalActions(new IMatrix(this.getAssembler().getSizeOfXu(), 2));
 
       //Allocates memory for vector X and its derivative
       //this.setXu(new IVector(actualTemp));
       //this.setDerivedXu(new IVector(actualUnknownFirstTimeDerivTemp));
       
       //Allocates memory for the next time step results
-      //this.nextUnknownTemp = new IVector(actualUnknownTemp.getSize());
-      //this.nextUnknownFirstTimeDerivTemp = new IVector(actualUnknownFirstTimeDerivTemp.getSize());
-      //this.nextPrescFirstTimeDerivTemp = new IVector(actualPrescFirstTimeDerivTemp.getSize());
-      //this.nextUnknownFluxes = new IVector(actualUnknownFluxes.getSize());
+      this.nextUnknownTemp = new IVector(actualUnknownTemp.getSize());
+      this.nextUnknownFirstTimeDerivTemp = new IVector(actualUnknownFirstTimeDerivTemp.getSize());
+      this.nextPrescFirstTimeDerivTemp = new IVector(actualPrescFirstTimeDerivTemp.getSize());
+      this.nextUnknownFluxes = new IVector(actualUnknownFluxes.getSize());
 
       //Number of steps to be performed in this solution
       this.setNumMaxSteps((int) (this.getEndTime() / this.getTimeStepLength()));
@@ -544,6 +545,18 @@ public abstract class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegra
    */
   public LinearEquationSystems getSel() {
     return sel;
+  }
+
+  @Override
+  public ValueCombination getRestraintCombination() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public void setRestraintCombination(ValueCombination rc) {
+    // TODO Auto-generated method stub
+    
   }
 
 

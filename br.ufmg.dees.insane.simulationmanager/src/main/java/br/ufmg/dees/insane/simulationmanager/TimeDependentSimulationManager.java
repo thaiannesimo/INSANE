@@ -43,21 +43,26 @@ import setuper.TimeDepHeatTransfSetuper;
  */
 public class TimeDependentSimulationManager extends FemSimulationManager implements Observer {
 
-  private TimeDepHeatTransfSetuper setuper;
-  private GeneralDataManager dataManager;
+  //private TimeDepHeatTransfSetuper setuper;
 
   public static String getClassName() {
-    return "FemSimulationManager";
+    return "TimeDependentSimulationManager";
   }
 
   /**
    * Constructor.
    */
   public TimeDependentSimulationManager() {    
-    super();
-    solution.addObserver(this);
+    super();    
   }
   
+  @Override
+  public void solve() {
+    this.solution.addObserver(this);
+    super.solve();
+  }
+  
+  @Override
   protected void initSetupers() {
     //Instantiate the setuper
     this.setuper = new TimeDepHeatTransfSetuper();

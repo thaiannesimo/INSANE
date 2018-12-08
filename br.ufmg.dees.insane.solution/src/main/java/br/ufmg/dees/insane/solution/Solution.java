@@ -119,6 +119,7 @@ public abstract class Solution extends Observable {
     iss.add(new NewmarkBeta());
     iss.add(new WilsonTheta());
     iss.add(new GlobalLocal());
+    iss.add(new LinearHeatTransferNewmarkBeta());
     return iss;
   }
 
