@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
+import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement2;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.CellGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.integration.BemIntegrationCriterionBeer;
@@ -769,7 +770,9 @@ public class BemModel extends Model implements java.io.Serializable {
 
 			if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && !(e instanceof BemConstantElement)) {
 				nie.add(e);
-			}
+			} //else if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && !(e instanceof BemConstantElement2)) {
+        //nie.add(e);
+      //}
 
 		}
 
@@ -789,7 +792,9 @@ public class BemModel extends Model implements java.io.Serializable {
 
 			if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && (e instanceof BemConstantElement)) {
 				nie.add(e);
-			}
+			} else if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && (e instanceof BemConstantElement2)) {
+        nie.add(e);
+      }
 
 		}
 
@@ -820,8 +825,14 @@ public class BemModel extends Model implements java.io.Serializable {
 				
 					double[] pointNaturalCoords = new double[element.getShape().getNumberOfNaturalCoords()];
 				
-					double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
-				
+					double dR = 0.0;
+					    
+					if(element instanceof BemElement){
+					  dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+					}else{ // modified - Tiago
+					  dR = node.getPoint().distance(element.getIncidence().get(1).getNode().getPoint()); // modified - Tiago
+					} // modified - Tiago
+					
 					avrgR = avrgR + dR;
 
 					exIvar.add(element.getExtrapolatedInternalVariable(pointNaturalCoords).scale2(dR));
@@ -863,8 +874,14 @@ public class BemModel extends Model implements java.io.Serializable {
 				
 				if (element.isActive()) {
 							
-					double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
-				
+				  double dR = 0.0;
+				  
+				  if(element instanceof BemElement){
+				    dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+				  }else {
+				    dR = node.getPoint().distance(element.getIncidence().get(1).getNode().getPoint());
+				  }
+				  
 					avrgR = avrgR + dR;
 				
 					for (int i = 0; i < exDispl.getSize(); i++) {					

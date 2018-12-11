@@ -846,7 +846,7 @@ public class BemImplicit extends BemAssembler {
 
           // ------------------
 
-          if (!((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActiveStatus() && i==0) {
+          if ((!((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActiveStatus()) && (i==0)) {
             
               ((BemElementWithEmbeddedDiscontLinearDisplacements) be).checkAndActivateDiscontinuity(bn);
 
@@ -897,7 +897,8 @@ public class BemImplicit extends BemAssembler {
                  
                  if(i == 0 && j == 1){
                    ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateBandwidthFromInelasticLaw(bn);
-                   ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateDisplacementJump();
+                   ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateDisplacementJump(); 
+                   
                    IVector ujump = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDisplacementJumpVector();
                    double discontBandwidth = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidth();
                    ((BemDegenerationForCsda) bnAux.getDgn()).setDisplacementJumpVector(ujump);
@@ -931,9 +932,9 @@ public class BemImplicit extends BemAssembler {
 
   }
 
-  /** 
+/*  *//** 
    * @return The matrix (mC - mdSde). The elastic matrix minus the tangent operator matrix.
-   */
+   *//*
   public IMatrix getmCdSde() {
 
     BemModel model = ((BemModel) getModel());
@@ -964,19 +965,68 @@ public class BemImplicit extends BemAssembler {
               IMatrix mInterfaceEt = bnEn.getDgn().getRepresentation().getCm().mountCt(bnEn.getDgn().getRepresentation().getAnalysisModel(), bnEn.getDgn().getMaterial(), bnEn.getDgn().getRepresentation().getConstitutiveVariables());
               mInterfaceEt = bnEn.getDgn().getRepresentation().getAnalysisModel().modifyDualInternalVariablesOperator(mInterfaceEt, bnEn.getDgn().getGeometricProperties());
               
-              if(i == 0){
-                ((BemDegenerationForCsda) bn.getDgn()).setMinterfaceEt1matrix(mInterfaceEt);
-              }else{
+             if(i == 0){
+              ((BemDegenerationForCsda) bn.getDgn()).setMinterfaceEt1matrix(mInterfaceEt);
+             }else{
                 ((BemDegenerationForCsda) bn.getDgn()).setMinterfaceEt2matrix(mInterfaceEt);
-              }
+             }
 
             }
 
           }
           
-          IMatrix nodaldSde = bn.getDgn().mountCt();
+         IMatrix nodaldSde = bn.getDgn().mountCt();
           
           mCdSde.add(initialElastic.sub2(nodaldSde), 
+              bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, 
+              bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+
+        }
+     }
+
+    } catch (Exception excep) { 
+      excep.printStackTrace(); 
+    }
+
+    return mCdSde;
+
+  }*/
+  
+  /** 
+   * @return The matrix (mC - mdSde). The elastic matrix minus the tangent operator matrix.
+   */
+  public IMatrix getmCdSde() {
+
+    BemModel model = ((BemModel) getModel());
+
+    IMatrix mCdSde = new IMatrix(getSizeOfS(), getSizeOfS());
+
+    try {
+
+      for (Node n : getModel().getNodesList()) {
+        BemNode bn = (BemNode) n;
+        if (model.nodeActiveInitialField(bn)) {
+
+          IMatrix initialElastic = getModel().getGlobalAnalysisModel()
+              .getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
+          
+          ArrayList<BemElement> nodeElements = model.getNodeElements(bn);
+          
+          if(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getDiscontActiveStatus()){
+            
+            double discontBandwidth = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getDiscontinuityBandwidth();
+            ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth(discontBandwidth);
+            IMatrix dFdU = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getTangOpForInterfaceEquilibriumEqEvaluationAux(bn);
+            ((BemDegenerationForCsda) bn.getDgn()).setDfDuMatrix(dFdU);
+
+            IMatrix mInterfaceEt = bn.getDgn().getRepresentation().getCm().mountCt(bn.getDgn().getRepresentation().getAnalysisModel(), bn.getDgn().getMaterial(), bn.getDgn().getRepresentation().getConstitutiveVariables());
+            mInterfaceEt = bn.getDgn().getRepresentation().getAnalysisModel().modifyDualInternalVariablesOperator(mInterfaceEt, bn.getDgn().getGeometricProperties());
+            ((BemDegenerationForCsda) bn.getDgn()).setMinterfaceEtmatrix(mInterfaceEt);
+
+          }
+          
+            IMatrix nodaldSde = bn.getDgn().mountCt();
+            mCdSde.add(initialElastic.sub2(nodaldSde), 
               bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, 
               bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
 
