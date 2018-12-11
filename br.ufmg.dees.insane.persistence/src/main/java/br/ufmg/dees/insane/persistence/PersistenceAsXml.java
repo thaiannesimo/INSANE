@@ -120,10 +120,12 @@ import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicr
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretchSimo;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretchVree;
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbolt;
+import br.ufmg.dees.insane.materialmedia.degeneration.MultiphysicsDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.NonLinearPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.RandomDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.ThermoMechanicalDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
@@ -333,7 +335,7 @@ import br.ufmg.dees.insane.simulationmanager.CompatibilitySimulationManager;
 import br.ufmg.dees.insane.simulationmanager.FemSimulationManager;
 import br.ufmg.dees.insane.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.simulationmanager.ThermoMechanicalSimulationManager;
-import br.ufmg.dees.insane.simulationmanager.TimeDependentSimulationManager;
+import br.ufmg.dees.insane.simulationmanager.TimeDependentHeatTransferSimulationManager;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.CentralDifference;
@@ -675,13 +677,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         //********************************************************************** 
         // BEGIN <<  TimeDependentSimulationManager >>        
         //**********************************************************************
-          if ((simulationManager.getClass().getSimpleName()).equalsIgnoreCase(TimeDependentSimulationManager.getClassName())) {
+          if ((simulationManager.getClass().getSimpleName()).equalsIgnoreCase(TimeDependentHeatTransferSimulationManager.getClassName())) {
             //Set the reference to the model
-            ((TimeDependentSimulationManager) simulationManager).getDataManager().setModel(model);
+            ((TimeDependentHeatTransferSimulationManager) simulationManager).getDataManager().setModel(model);
             //Set the reference to the conditions
-            ((TimeDependentSimulationManager) simulationManager).getDataManager().setConditions(conditions);
+            ((TimeDependentHeatTransferSimulationManager) simulationManager).getDataManager().setConditions(conditions);
             //Set the reference to solution
-            ((TimeDependentSimulationManager) simulationManager).setSolution(solution);
+            ((TimeDependentHeatTransferSimulationManager) simulationManager).setSolution(solution);
          
           
           //Fill the combinations list
@@ -2477,8 +2479,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fillMultiphysicsSolversListFromFile(fileName);
         fillMultiphysicsProblemDriversListFromFile(fileName);
         fillMultiphysicsAnalysisModelsListFromFile(fileName);
-        fillMultiphysicsConstitutiveModelsListFromFile(fileName);
+        fillMultiphysicsConstitutiveModelsListFromFile(fileName);        
         fillMultiphysicsMaterialsListFromFile(fileName);
+        fillMultiphysicsDegenerationsFromFrile(fileName);
       }
     } catch (Exception e) {
       System.out.println("Error fill Multiphysics Solvers List!");
@@ -2486,6 +2489,88 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
   }
+  
+  /**
+   * This method fill the multiphysics degenerations list.
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillMultiphysicsDegenerationsFromFrile(String fileName) throws Exception {
+    MultiphysicsDegeneration multiphysicsDegeneration = null;
+    Degeneration thermalDegeneration = null;
+    Degeneration mechanicalDegeneration = null;
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      String text;
+
+      // Read "<MultiphysicsEntities ...>"
+      OMElement multiphysicsElement = root.getFirstChildWithName(new QName(ns, "MultiphysicsEntities"));
+
+      // Read "<MultiphysicsDegenerationsList ...>"
+      OMElement multiphysicsDegenerationsListElement = multiphysicsElement.getFirstChildWithName(new QName(ns, "MultiphysicsDegenerationsList"));
+      if (!(multiphysicsDegenerationsListElement == null)) {
+        Iterator<OMElement> multiphysicsDegenerationsListIter = multiphysicsDegenerationsListElement.getChildElements();
+        while (multiphysicsDegenerationsListIter.hasNext()) {
+          OMElement multiphysicsDegenerationNode = multiphysicsDegenerationsListIter.next();
+          // read each Multiphysics Degeneration
+          if (!(multiphysicsDegenerationNode == null) && (multiphysicsDegenerationNode.getLocalName().trim().equals("ThermoMechanicalDegeneration"))) {
+            //Initialize the multiphysics degeneration
+            multiphysicsDegeneration = new ThermoMechanicalDegeneration();
+            //Get the label of this thermo-mechanical degeneration
+            String label = multiphysicsDegenerationNode.getAttributeValue(new QName(null, "label"));
+            multiphysicsDegeneration.setLabel(label);
+            //Get the thermal degeneration object
+            OMElement thermalDegenerationXMLElement = multiphysicsDegenerationNode.getFirstChildWithName(new QName(ns, "ThermalDegeneration"));
+            if (!(thermalDegenerationXMLElement == null)) {
+              OMElement thermalDegenerationElement = thermalDegenerationXMLElement.getFirstChildWithName(new QName(ns, "Degeneration"));
+              thermalDegeneration = getDegenerationFromOMElement(thermalDegenerationElement, ns);
+              if (thermalDegeneration == null) {
+                throw new Exception("Invalid Thermal Degeneration");
+              } else {
+                //Set the thermal degeneration
+                ((ThermoMechanicalDegeneration)multiphysicsDegeneration).setThermalDegeneration(thermalDegeneration);
+              }              
+            }
+            //Get the mechanical degeneration object
+            OMElement mechanicalDegenerationXMLElement = multiphysicsDegenerationNode.getFirstChildWithName(new QName(ns, "MechanicalDegeneration"));
+            if (!(mechanicalDegenerationXMLElement == null)) {
+              OMElement mechanicalDegenerationElement = mechanicalDegenerationXMLElement.getFirstChildWithName(new QName(ns, "Degeneration"));
+              thermalDegeneration = getDegenerationFromOMElement(mechanicalDegenerationElement, ns);
+              if (mechanicalDegeneration == null) {
+                throw new Exception("Invalid Mechanical Degeneration");
+              } else {
+                //Set the thermal degeneration
+                ((ThermoMechanicalDegeneration)multiphysicsDegeneration).setMechanicalDegeneration(mechanicalDegeneration);
+              }
+            }           
+          }
+          if (multiphysicsDegeneration == null) {
+            throw new Exception("Invalid Multiphysics Degeneration");
+          }
+          //Add this degeneration to the degenerations list
+          model.add(multiphysicsDegeneration);         
+        }
+      }
+    } catch (Exception e) {
+      System.out.println("Error fill Multiphysics Degeneration List!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }
+  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   /**
@@ -5850,7 +5935,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     }
   }
-
+  
+  
+  
+  
   /**
    * This method fill the Degeneration list.
    * @param fileName the with data.
@@ -5858,24 +5946,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   @SuppressWarnings("unchecked")
   public void fillDegenerationListFromFile(String fileName) throws Exception {
-    // All the classes which will be instantiated are declared here
-    ContinuousPointModel cpm;
-
-    MaterialPoint degenerationPoint;
-
     Degeneration dg;
-
-    ConstitutiveModel cm;
-
-    IVolume area;
 
     try {
       OMElement root = readXmlFile(fileName);
       String ns = root.getNamespace().getNamespaceURI();
-      String text;
-
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-      OMElement xmlElement;
 
       // ***TAGS FOR DEGENERATION DATA INPUT***
       // Read "<DegenerationList ...>"
@@ -5886,461 +5962,494 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement degenerationNode = degenerationListIter.next();
           // read each Degeneration
           if (!(degenerationNode == null) && (degenerationNode.getLocalName().trim().equals("Degeneration"))) {
-            if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
-              PrescribedDegeneration pdg = new PrescribedDegeneration();
-              dg = pdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("NonLinearPrescribedDegeneration")) {
-              NonLinearPrescribedDegeneration pdg = new NonLinearPrescribedDegeneration();
-              dg = pdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("UnifiedMicroplaneDegeneration")) {
-              UnifiedMicroplaneDegeneration unifMicDg = new UnifiedMicroplaneDegeneration();
-              dg = unifMicDg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationOzbolt")) {
-              MicroplaneDegenerationOzbolt mdg = new MicroplaneDegenerationOzbolt();
-              dg = mdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationLeukartVree")) {
-              MicroplaneDegenerationLeukart mdg = new MicroplaneDegenerationLeukartVree();
-              dg = mdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationLeukartSimo")) {
-              MicroplaneDegenerationLeukart mdg = new MicroplaneDegenerationLeukartSimo();
-              dg = mdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicrostretchVree")) {
-              MicroplaneDegenerationMicrostretch mdg = new MicroplaneDegenerationMicrostretchVree();
-              dg = mdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicrostretchSimo")) {
-              MicroplaneDegenerationMicrostretch mdg = new MicroplaneDegenerationMicrostretchSimo();
-              dg = mdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicropolarVree")) {
-              MicroplaneDegenerationMicropolar mdg = new MicroplaneDegenerationMicropolarVree();
-              dg = mdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicropolarSimo")) {
-              MicroplaneDegenerationMicropolar mdg = new MicroplaneDegenerationMicropolarSimo();
-              dg = mdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("CrossSection")) {
-              CrossSection csdg = new CrossSection();
-              dg = csdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("Thickness")) {
-              Thickness csdg = new Thickness();
-              dg = csdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PlaneShellThickness")) {
-              PlaneShellThickness csdg = new PlaneShellThickness();
-              dg = csdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
-              PrescribedDegeneration xFemPdg = new XfemPrescribedDegeneration();
-              dg = xFemPdg;
-            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals(RandomDegeneration.class.getSimpleName())) {
-              RandomDegeneration randPdg = new RandomDegeneration();
-              dg = randPdg;
-            } else {
-              throw new Exception("Invalid Degeneration Class");
-            }
-            dg.setOriginalLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
-            dg.setLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
-
-            // Read all the "<UnifiedMicroplaneDegeneration ...>"
-            if (dg instanceof UnifiedMicroplaneDegeneration) {
-              // Read all the "<DegenerationMicroplanePoint ...>"
-              Iterator<OMElement> degenerationMicroplanePointListIter = degenerationNode.getChildElements();
-              while (degenerationMicroplanePointListIter.hasNext()) {
-                OMElement dgMpElement = degenerationMicroplanePointListIter.next();
-                // Read each DegenerationMicroplanePoint
-                if (!(dgMpElement == null) && (dgMpElement.getLocalName().trim().equals("MicroplaneDegenerationPoint"))) {
-
-                  int numMicroplane = Integer.parseInt(dgMpElement.getAttributeValue(new QName(null, "numMicroplanes")));
-                  ((UnifiedMicroplaneDegeneration) dg).setNumMaxMicroplanes(numMicroplane);
-
-                  boolean symmetric = Boolean.parseBoolean(dgMpElement.getAttributeValue(new QName(null, "symmetric")));
-                  ((UnifiedMicroplaneDegeneration) dg).setSymmetric(symmetric);
-
-                  String label = dgMpElement.getAttributeValue(new QName(null, "label")).trim();
-                  ((UnifiedMicroplaneDegeneration) dg).setLabel(label);
-
-                  xmlElement = dgMpElement.getFirstChildWithName(new QName(ns, "radius"));
-                  if (!(xmlElement == null)) {
-                    text = xmlElement.getText().trim();
-                    ((UnifiedMicroplaneDegeneration) dg).setRadius(Double.parseDouble(text));
-                  }
-                  xmlElement = dgMpElement.getFirstChildWithName(new QName(ns, "Thickness"));
-                  if (!(xmlElement == null)) {
-                    text = xmlElement.getText().trim();
-                    ((UnifiedMicroplaneDegeneration) dg).setThickness(Double.parseDouble(text));
-                  }
-                  xmlElement = dgMpElement.getFirstChildWithName(new QName(ns, "MicroplaneMaterial"));
-                  if (!(xmlElement == null)) {
-                    ((UnifiedMicroplaneDegeneration) dg).setMaterial(this.model.getMaterial(xmlElement.getText().trim()));
-                  }
-                  xmlElement = dgMpElement.getFirstChildWithName(new QName(ns, "MicroplaneContinuousPointModel"));
-                  String microplaneContinuousPointModel = "";
-                  if (!(xmlElement == null)) {
-                    microplaneContinuousPointModel = xmlElement.getText().trim();
-                  }
-                  xmlElement = dgMpElement.getFirstChildWithName(new QName(ns, "MicroplaneConstitutiveModel"));
-                  String microplaneConstitutiveModel = "";
-                  if (!(xmlElement == null)) {
-                    microplaneConstitutiveModel = xmlElement.getText().trim();
-                  }
-                  boolean sym = dg.isSymmetricMicroplanes();
-                  int nMaxMatPoint = dg.getNumberOfPoints();
-                  for (int i = 0; i < nMaxMatPoint; i++) {
-                    ContinuousPointModel continuousPm = ContinuousPointModel.createInstance(microplaneContinuousPointModel);
-                    ConstitutiveModel constModel = ConstitutiveModel.createInstance(microplaneConstitutiveModel, this.model.getGlobalAnalysisModel().getClass().getSimpleName());
-                    dg.add(new MicroplaneMaterialPoint(nMaxMatPoint, sym, i, dg.getMaterial(), constModel, continuousPm));
-                  } // end of Read "<nMaxMatPoint...>"
-                } // end of Read "<DegenerationMicroplanePoint...>"
-              } // end of while (degenerationMicroplanePointListIter.hasNext())
-            } // end of Read "<UnifiedMicroplaneDegeneration ...>"
-
-            // Read all the "<DegenerationPoint ...>"
-            Iterator<OMElement> degenerationPointListIter = degenerationNode.getChildElements();
-            while (degenerationPointListIter.hasNext()) {
-              OMElement dpElement = degenerationPointListIter.next();
-              // read each Degeneration Point
-              if (!(dpElement == null) && (dpElement.getLocalName().trim().equals("DegenerationPoint"))) {
-                text = dpElement.getText().trim();
-                degenerationPoint = new MaterialPoint();
-                degenerationPoint.setLabel("MP-" + dpElement.getAttributeValue(new QName(null, "label")).trim());
-                StringTokenizer stk = new StringTokenizer(dpElement.getAttributeValue(new QName(null, "SectionCoord")).trim(), " ");
-                degenerationPoint.setPoint(Double.parseDouble(stk.nextToken()), Double.parseDouble(stk.nextToken()));
-
-                // Read "<PointConstitutiveModel>"
-                xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointConstitutiveModel"));
-                if (!(xmlElement == null)) {
-                  text = xmlElement.getText().trim();
-                  String anlModel = model.getGlobalAnalysisModel().getLabel();
-                  cm = ConstitutiveModel.createInstance(text, anlModel);
-                  if (cm != null) {
-                    model.add(cm);
-                  } else {
-                    throw new Exception("Invalid ConstitutiveModel");
-                  }
-                  degenerationPoint.setCm(model.getConstitutiveModel(text));
-                } // end of Read "<PointConstitutiveModel...>"
-
-                // Read "<PointAnalysisModel ...>"
-                xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointAnalysisModel"));
-                if (!(xmlElement == null)) {
-                  text = xmlElement.getText().trim();
-                  if (text.equals("TimoshenkoPoint")) {
-                    if (model.getContinuousPointModel(text) == null) {
-                      cpm = new TimoPoint();
-                      model.add(cpm);
-                    }
-                  } else if (text.equals("EulerPoint")) {
-                    if (model.getContinuousPointModel(text) == null) {
-                      cpm = new EulerPoint();
-                      model.add(cpm);
-                    }
-                  } else if (text.equals("ReissnerMindlinPlatePoint")) {
-                    if (model.getContinuousPointModel(text) == null) {
-                      cpm = new ReissnerMindlinPlatePoint();
-                      model.add(cpm);
-                    }
-                  } else if (text.equals("KirchhoffPlatePoint")) {
-                    if (model.getContinuousPointModel(text) == null) {
-                      cpm = new KirchhoffPlatePoint();
-                      model.add(cpm);
-                    }
-                  } else if (text.equals("MembranePoint")) {
-                    if (model.getContinuousPointModel(text) == null) {
-                      cpm = new MembranePoint();
-                      model.add(cpm);
-                    }
-                  } else if (text.equals("ReissnerMindlinPlaneShellPoint")) {
-                    if (model.getContinuousPointModel(text) == null) {
-                      cpm = new ReissnerMindlinPlaneShellPoint();
-                      model.add(cpm);
-                    }
-                  } else if (text.equals("KirchhoffPlaneShellPoint")) {
-                    if (model.getContinuousPointModel(text) == null) {
-                      cpm = new KirchhoffPlaneShellPoint();
-                      model.add(cpm);
-                    }
-                  } else {
-                    throw new Exception("Invalid PointAnalysisModel");
-                  }
-                  degenerationPoint.setContinuousPointModel(model.getContinuousPointModel(text));
-                } // end of Read "<PointAnalysisModel ...>"
-
-                // Read "<PointMaterial ...>"
-                xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointMaterial"));
-                if (!(xmlElement == null)) {
-                  text = xmlElement.getText().trim();
-                  degenerationPoint.setMaterial(model.getMaterial(text));
-                } // end of Read "<PointMaterial ...>"
-
-                // Read "<Angle ...>"
-                xmlElement = dpElement.getFirstChildWithName(new QName(ns, "Angle"));
-                if (!(xmlElement == null)) {
-                  text = xmlElement.getText().trim();
-                  degenerationPoint.setAngle(Double.parseDouble(text));
-                } // end of Read "<Angle ...>"
-
-                // Read "<Area ...>"
-                xmlElement = dpElement.getFirstChildWithName(new QName(ns, "Area"));
-                if (!(xmlElement == null)) {
-                  text = xmlElement.getText().trim();
-                  StringTokenizer stk1 = new StringTokenizer(text, " ");
-                  double dy = Double.parseDouble(stk1.nextToken());
-                  double dz = Double.parseDouble(stk1.nextToken());
-                  area = new IVolume(dy, dz);
-                  degenerationPoint.setVolume(area);
-                } // end of Read "<Area ...>"
-                dg.add(degenerationPoint);
-              } // end of Read each "<DegenerationPoint ...>"
-            } // end of while (DegenerationPointListIter.hasNext())
-
-            // Read "<Area ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Area"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (dg instanceof PrescribedDegeneration) {
-                ((PrescribedDegeneration) dg).setArea(Double.parseDouble(text));
-              } else if (dg instanceof XfemPrescribedDegeneration) {
-                ((XfemPrescribedDegeneration) dg).setArea(Double.parseDouble(text));
-              }
-            } // end of Read "<Area ...>"
-
-            // Read "<Ix ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Ix"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (dg instanceof PrescribedDegeneration) {
-                ((PrescribedDegeneration) dg).setIx(Double.parseDouble(text));
-              } else if (dg instanceof XfemPrescribedDegeneration) {
-                ((XfemPrescribedDegeneration) dg).setIx(Double.parseDouble(text));
-              }
-            } // end of Read "<Ix ...>"
-
-            // Read "<Iy ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Iy"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (dg instanceof PrescribedDegeneration) {
-                ((PrescribedDegeneration) dg).setIy(Double.parseDouble(text));
-              } else if (dg instanceof XfemPrescribedDegeneration) {
-                ((XfemPrescribedDegeneration) dg).setIy(Double.parseDouble(text));
-              }
-            } // end of Read "<Iy ...>"
-
-            // Read "<Iz ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Iz"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (dg instanceof PrescribedDegeneration) {
-                ((PrescribedDegeneration) dg).setIz(Double.parseDouble(text));
-              } else if (dg instanceof XfemPrescribedDegeneration) {
-                ((XfemPrescribedDegeneration) dg).setIz(Double.parseDouble(text));
-              }
-            } // end of Read "<Iz ...>"
-
-            // Read "<Height ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Height"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (dg instanceof PrescribedDegeneration) {
-                ((PrescribedDegeneration) dg).setHeight(Double.parseDouble(text));
-              } else if (dg instanceof XfemPrescribedDegeneration) {
-                ((XfemPrescribedDegeneration) dg).setHeight(Double.parseDouble(text));
-              }
-            } // end of Read "<Height ...>"
-
-            // Read "<Thickness ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Thickness"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (dg instanceof PrescribedDegeneration) {
-                ((PrescribedDegeneration) dg).setThickness(Double.parseDouble(text));
-              } else if (dg instanceof XfemPrescribedDegeneration) {
-                ((XfemPrescribedDegeneration) dg).setThickness(Double.parseDouble(text));
-              }
-            } // end of Read "<Thickness ...>"
-
-            // Read "<CSMaterial ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "CSMaterial"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (dg instanceof PrescribedDegeneration) {
-                ((PrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
-              } else if (dg instanceof NonLinearPrescribedDegeneration) {
-                ((NonLinearPrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
-              } else if (dg instanceof XfemPrescribedDegeneration) {
-                ((XfemPrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
-              }
-            } // end of Read "<CSMaterial ...>"
-
-            // Read "<FormFactorY ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "FormFactorY"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (dg instanceof PrescribedDegeneration) {
-                ((PrescribedDegeneration) dg).setFormFactorY(Double.parseDouble(text));
-              } else if (dg instanceof XfemPrescribedDegeneration) {
-                ((XfemPrescribedDegeneration) dg).setFormFactorY(Double.parseDouble(text));
-              }
-            } // end of Read "<FormFactorY ...>"
-
-            // Read "<FormFactorZ ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "FormFactorZ"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (dg instanceof PrescribedDegeneration) {
-                ((PrescribedDegeneration) dg).setFormFactorZ(Double.parseDouble(text));
-              } else if (dg instanceof XfemPrescribedDegeneration) {
-                ((XfemPrescribedDegeneration) dg).setFormFactorZ(Double.parseDouble(text));
-              }
-            } // end of Read "<FormFactorZ ...>"
-
-            // Read "<Position ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Position"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (dg instanceof XfemPrescribedDegeneration) {
-                ((XfemPrescribedDegeneration) dg).setPosition(Integer.parseInt(text));
-              }
-            } // end of Read "<Position ...>"
-
-            // Read "<numMaxMicroplanes ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "numMaxMicroplanes"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (dg instanceof MicroplaneDegenerationOzbolt) {
-                ((MicroplaneDegenerationOzbolt) dg).setNumMaxMicroplanes(Integer.parseInt(text));
-              }
-              if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
-                ((MicroplaneDegenerationLeukart) dg).setNumMaxMicroplanes(Integer.parseInt(text));
-              }
-              if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
-                ((MicroplaneDegenerationMicrostretch) dg).setNumMaxMicroplanes(Integer.parseInt(text));
-              }
-              if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
-                ((MicroplaneDegenerationMicropolar) dg).setNumMaxMicroplanes(Integer.parseInt(text));
-              }
-            } // end of Read "<numMaxMicroplanes ...>"
-
-            // Read "<symmetric ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "symmetric"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (Boolean.parseBoolean(text)) {
-                if (dg instanceof MicroplaneDegenerationOzbolt) {
-                  ((MicroplaneDegenerationOzbolt) dg).setSymmetric(true);
-                }
-                if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
-                  ((MicroplaneDegenerationLeukart) dg).setSymmetric(true);
-                }
-                if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
-                  ((MicroplaneDegenerationMicrostretch) dg).setSymmetric(true);
-                }
-                if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
-                  ((MicroplaneDegenerationMicropolar) dg).setSymmetric(true);
-                }
-              }
-            } // end of Read "<symmetric ...>"
-
-            // Read "<radius ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "radius"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (dg instanceof MicroplaneDegenerationOzbolt) {
-                ((MicroplaneDegenerationOzbolt) dg).setRadius(Double.parseDouble(text));
-              }
-              if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
-                ((MicroplaneDegenerationLeukart) dg).setRadius(Double.parseDouble(text));
-              }
-              if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
-                ((MicroplaneDegenerationMicrostretch) dg).setRadius(Double.parseDouble(text));
-              }
-              if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
-                ((MicroplaneDegenerationMicropolar) dg).setRadius(Double.parseDouble(text));
-              }
-            } // end of Read "<radius ...>"
-
-            // Read "<thickness ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Thickness"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (dg instanceof MicroplaneDegenerationOzbolt) {
-                ((MicroplaneDegenerationOzbolt) dg).setThickness(Double.parseDouble(text));
-              }
-              if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
-                ((MicroplaneDegenerationLeukart) dg).setThickness(Double.parseDouble(text));
-              }
-              if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
-                ((MicroplaneDegenerationMicrostretch) dg).setThickness(Double.parseDouble(text));
-              }
-              if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
-                ((MicroplaneDegenerationMicropolar) dg).setThickness(Double.parseDouble(text));
-              }
-            } // end of Read "<thickness ...>"
-
-            // Read "<pmaterial ...>"
-            xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "MPmaterial"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (dg instanceof MicroplaneDegenerationOzbolt) {
-                ((MicroplaneDegenerationOzbolt) dg).setMaterial(model.getMaterial(text));
-                int nmp = dg.getNumberOfPoints();
-                boolean sym = dg.isSymmetricMicroplanes();
-                for (int i = 0; i < nmp; i++) {
-                  dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelOzbolt(), new MicroplanePointOzbolt()));
-                }
-              }
-              if (dg instanceof MicroplaneDegenerationLeukartVree) {
-                ((MicroplaneDegenerationLeukartVree) dg).setMaterial(model.getMaterial(text));
-                int nmp = dg.getNumberOfPoints();
-                boolean sym = dg.isSymmetricMicroplanes();
-                for (int i = 0; i < nmp; i++) {
-                  dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelLeukartVree(), new MicroplanePointLeukart()));
-                }
-              }
-              if (dg instanceof MicroplaneDegenerationLeukartSimo) {
-                ((MicroplaneDegenerationLeukartSimo) dg).setMaterial(model.getMaterial(text));
-                int nmp = dg.getNumberOfPoints();
-                boolean sym = dg.isSymmetricMicroplanes();
-                for (int i = 0; i < nmp; i++) {
-                  dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelLeukartSimo(), new MicroplanePointLeukart()));
-                }
-              }
-              if (dg instanceof MicroplaneDegenerationMicrostretchVree) {
-                ((MicroplaneDegenerationMicrostretchVree) dg).setMaterial(model.getMaterial(text));
-                int nmp = dg.getNumberOfPoints();
-                boolean sym = dg.isSymmetricMicroplanes();
-                for (int i = 0; i < nmp; i++) {
-                  dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelMicrostretchVree(), new MicroplanePointMicrostretch()));
-                }
-              }
-              if (dg instanceof MicroplaneDegenerationMicrostretchSimo) {
-                ((MicroplaneDegenerationMicrostretchSimo) dg).setMaterial(model.getMaterial(text));
-                int nmp = dg.getNumberOfPoints();
-                boolean sym = dg.isSymmetricMicroplanes();
-                for (int i = 0; i < nmp; i++) {
-                  dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelMicrostretchSimo(), new MicroplanePointMicrostretch()));
-                }
-              }
-              if (dg instanceof MicroplaneDegenerationMicropolarVree) {
-                ((MicroplaneDegenerationMicropolarVree) dg).setMaterial(model.getMaterial(text));
-                int nmp = dg.getNumberOfPoints();
-                boolean sym = dg.isSymmetricMicroplanes();
-                for (int i = 0; i < nmp; i++) {
-                  dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelMicropolarVree(), new MicroplanePointMicropolar()));
-                }
-              }
-              if (dg instanceof MicroplaneDegenerationMicropolarSimo) {
-                ((MicroplaneDegenerationMicropolarSimo) dg).setMaterial(model.getMaterial(text));
-                int nmp = dg.getNumberOfPoints();
-                boolean sym = dg.isSymmetricMicroplanes();
-                for (int i = 0; i < nmp; i++) {
-                  dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelMicropolarSimo(), new MicroplanePointMicropolar()));
-                }
-              }
-            } // end of Read "<pmaterial ...>"
+            dg = getDegenerationFromOMElement(degenerationNode, ns);
             model.add(dg);
-          } // end of each Degeneration
+          } // end of each Degeneration 
         } // end of while (DegenerationListIter.hasNext())
       }
     } catch (Exception e) {
       System.out.println("Error fill Degenerations List");
     }
+  }
+  
+  
+  
+  /**
+   * This method instantiate and fill a degeneration component.
+   * @param dgNode The OMElement pointing to the delment element in a XML file
+   * @param ns The XML file name space.
+   * @return An instance of Degeneration class. 
+   * @throws Exception The exception.
+   */
+  @SuppressWarnings("unchecked")
+  public Degeneration getDegenerationFromOMElement(OMElement degenerationNode, String ns) throws Exception {
+ // All the classes which will be instantiated are declared here
+    ContinuousPointModel cpm;
+
+    MaterialPoint degenerationPoint;
+
+    Degeneration dg = null;
+
+    ConstitutiveModel cm;
+
+    IVolume area;
+    
+    String text;
+
+    OMElement xmlElement;
+    
+    // read each Degeneration
+    if (!(degenerationNode == null) && (degenerationNode.getLocalName().trim().equals("Degeneration"))) {
+      if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
+        PrescribedDegeneration pdg = new PrescribedDegeneration();
+        dg = pdg;
+      } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("NonLinearPrescribedDegeneration")) {
+        NonLinearPrescribedDegeneration pdg = new NonLinearPrescribedDegeneration();
+        dg = pdg;
+      } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("UnifiedMicroplaneDegeneration")) {
+        UnifiedMicroplaneDegeneration unifMicDg = new UnifiedMicroplaneDegeneration();
+        dg = unifMicDg;
+      } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationOzbolt")) {
+        MicroplaneDegenerationOzbolt mdg = new MicroplaneDegenerationOzbolt();
+        dg = mdg;
+      } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationLeukartVree")) {
+        MicroplaneDegenerationLeukart mdg = new MicroplaneDegenerationLeukartVree();
+        dg = mdg;
+      } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationLeukartSimo")) {
+        MicroplaneDegenerationLeukart mdg = new MicroplaneDegenerationLeukartSimo();
+        dg = mdg;
+      } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicrostretchVree")) {
+        MicroplaneDegenerationMicrostretch mdg = new MicroplaneDegenerationMicrostretchVree();
+        dg = mdg;
+      } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicrostretchSimo")) {
+        MicroplaneDegenerationMicrostretch mdg = new MicroplaneDegenerationMicrostretchSimo();
+        dg = mdg;
+      } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicropolarVree")) {
+        MicroplaneDegenerationMicropolar mdg = new MicroplaneDegenerationMicropolarVree();
+        dg = mdg;
+      } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicropolarSimo")) {
+        MicroplaneDegenerationMicropolar mdg = new MicroplaneDegenerationMicropolarSimo();
+        dg = mdg;
+      } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("CrossSection")) {
+        CrossSection csdg = new CrossSection();
+        dg = csdg;
+      } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("Thickness")) {
+        Thickness csdg = new Thickness();
+        dg = csdg;
+      } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PlaneShellThickness")) {
+        PlaneShellThickness csdg = new PlaneShellThickness();
+        dg = csdg;
+      } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
+        PrescribedDegeneration xFemPdg = new XfemPrescribedDegeneration();
+        dg = xFemPdg;
+      } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals(RandomDegeneration.class.getSimpleName())) {
+        RandomDegeneration randPdg = new RandomDegeneration();
+        dg = randPdg;
+      } else {
+        throw new Exception("Invalid Degeneration Class");
+      }
+      dg.setOriginalLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
+      dg.setLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
+
+      // Read all the "<UnifiedMicroplaneDegeneration ...>"
+      if (dg instanceof UnifiedMicroplaneDegeneration) {
+        // Read all the "<DegenerationMicroplanePoint ...>"
+        Iterator<OMElement> degenerationMicroplanePointListIter = degenerationNode.getChildElements();
+        while (degenerationMicroplanePointListIter.hasNext()) {
+          OMElement dgMpElement = degenerationMicroplanePointListIter.next();
+          // Read each DegenerationMicroplanePoint
+          if (!(dgMpElement == null) && (dgMpElement.getLocalName().trim().equals("MicroplaneDegenerationPoint"))) {
+
+            int numMicroplane = Integer.parseInt(dgMpElement.getAttributeValue(new QName(null, "numMicroplanes")));
+            ((UnifiedMicroplaneDegeneration) dg).setNumMaxMicroplanes(numMicroplane);
+
+            boolean symmetric = Boolean.parseBoolean(dgMpElement.getAttributeValue(new QName(null, "symmetric")));
+            ((UnifiedMicroplaneDegeneration) dg).setSymmetric(symmetric);
+
+            String label = dgMpElement.getAttributeValue(new QName(null, "label")).trim();
+            ((UnifiedMicroplaneDegeneration) dg).setLabel(label);
+
+            xmlElement = dgMpElement.getFirstChildWithName(new QName(ns, "radius"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((UnifiedMicroplaneDegeneration) dg).setRadius(Double.parseDouble(text));
+            }
+            xmlElement = dgMpElement.getFirstChildWithName(new QName(ns, "Thickness"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              ((UnifiedMicroplaneDegeneration) dg).setThickness(Double.parseDouble(text));
+            }
+            xmlElement = dgMpElement.getFirstChildWithName(new QName(ns, "MicroplaneMaterial"));
+            if (!(xmlElement == null)) {
+              ((UnifiedMicroplaneDegeneration) dg).setMaterial(this.model.getMaterial(xmlElement.getText().trim()));
+            }
+            xmlElement = dgMpElement.getFirstChildWithName(new QName(ns, "MicroplaneContinuousPointModel"));
+            String microplaneContinuousPointModel = "";
+            if (!(xmlElement == null)) {
+              microplaneContinuousPointModel = xmlElement.getText().trim();
+            }
+            xmlElement = dgMpElement.getFirstChildWithName(new QName(ns, "MicroplaneConstitutiveModel"));
+            String microplaneConstitutiveModel = "";
+            if (!(xmlElement == null)) {
+              microplaneConstitutiveModel = xmlElement.getText().trim();
+            }
+            boolean sym = dg.isSymmetricMicroplanes();
+            int nMaxMatPoint = dg.getNumberOfPoints();
+            for (int i = 0; i < nMaxMatPoint; i++) {
+              ContinuousPointModel continuousPm = ContinuousPointModel.createInstance(microplaneContinuousPointModel);
+              ConstitutiveModel constModel = ConstitutiveModel.createInstance(microplaneConstitutiveModel, this.model.getGlobalAnalysisModel().getClass().getSimpleName());
+              dg.add(new MicroplaneMaterialPoint(nMaxMatPoint, sym, i, dg.getMaterial(), constModel, continuousPm));
+            } // end of Read "<nMaxMatPoint...>"
+          } // end of Read "<DegenerationMicroplanePoint...>"
+        } // end of while (degenerationMicroplanePointListIter.hasNext())
+      } // end of Read "<UnifiedMicroplaneDegeneration ...>"
+
+      // Read all the "<DegenerationPoint ...>"
+      Iterator<OMElement> degenerationPointListIter = degenerationNode.getChildElements();
+      while (degenerationPointListIter.hasNext()) {
+        OMElement dpElement = degenerationPointListIter.next();
+        // read each Degeneration Point
+        if (!(dpElement == null) && (dpElement.getLocalName().trim().equals("DegenerationPoint"))) {
+          text = dpElement.getText().trim();
+          degenerationPoint = new MaterialPoint();
+          degenerationPoint.setLabel("MP-" + dpElement.getAttributeValue(new QName(null, "label")).trim());
+          StringTokenizer stk = new StringTokenizer(dpElement.getAttributeValue(new QName(null, "SectionCoord")).trim(), " ");
+          degenerationPoint.setPoint(Double.parseDouble(stk.nextToken()), Double.parseDouble(stk.nextToken()));
+
+          // Read "<PointConstitutiveModel>"
+          xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointConstitutiveModel"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            String anlModel = model.getGlobalAnalysisModel().getLabel();
+            cm = ConstitutiveModel.createInstance(text, anlModel);
+            if (cm != null) {
+              model.add(cm);
+            } else {
+              throw new Exception("Invalid ConstitutiveModel");
+            }
+            degenerationPoint.setCm(model.getConstitutiveModel(text));
+          } // end of Read "<PointConstitutiveModel...>"
+
+          // Read "<PointAnalysisModel ...>"
+          xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointAnalysisModel"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            if (text.equals("TimoshenkoPoint")) {
+              if (model.getContinuousPointModel(text) == null) {
+                cpm = new TimoPoint();
+                model.add(cpm);
+              }
+            } else if (text.equals("EulerPoint")) {
+              if (model.getContinuousPointModel(text) == null) {
+                cpm = new EulerPoint();
+                model.add(cpm);
+              }
+            } else if (text.equals("ReissnerMindlinPlatePoint")) {
+              if (model.getContinuousPointModel(text) == null) {
+                cpm = new ReissnerMindlinPlatePoint();
+                model.add(cpm);
+              }
+            } else if (text.equals("KirchhoffPlatePoint")) {
+              if (model.getContinuousPointModel(text) == null) {
+                cpm = new KirchhoffPlatePoint();
+                model.add(cpm);
+              }
+            } else if (text.equals("MembranePoint")) {
+              if (model.getContinuousPointModel(text) == null) {
+                cpm = new MembranePoint();
+                model.add(cpm);
+              }
+            } else if (text.equals("ReissnerMindlinPlaneShellPoint")) {
+              if (model.getContinuousPointModel(text) == null) {
+                cpm = new ReissnerMindlinPlaneShellPoint();
+                model.add(cpm);
+              }
+            } else if (text.equals("KirchhoffPlaneShellPoint")) {
+              if (model.getContinuousPointModel(text) == null) {
+                cpm = new KirchhoffPlaneShellPoint();
+                model.add(cpm);
+              }
+            } else {
+              throw new Exception("Invalid PointAnalysisModel");
+            }
+            degenerationPoint.setContinuousPointModel(model.getContinuousPointModel(text));
+          } // end of Read "<PointAnalysisModel ...>"
+
+          // Read "<PointMaterial ...>"
+          xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointMaterial"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            degenerationPoint.setMaterial(model.getMaterial(text));
+          } // end of Read "<PointMaterial ...>"
+
+          // Read "<Angle ...>"
+          xmlElement = dpElement.getFirstChildWithName(new QName(ns, "Angle"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            degenerationPoint.setAngle(Double.parseDouble(text));
+          } // end of Read "<Angle ...>"
+
+          // Read "<Area ...>"
+          xmlElement = dpElement.getFirstChildWithName(new QName(ns, "Area"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            StringTokenizer stk1 = new StringTokenizer(text, " ");
+            double dy = Double.parseDouble(stk1.nextToken());
+            double dz = Double.parseDouble(stk1.nextToken());
+            area = new IVolume(dy, dz);
+            degenerationPoint.setVolume(area);
+          } // end of Read "<Area ...>"
+          dg.add(degenerationPoint);
+        } // end of Read each "<DegenerationPoint ...>"
+      } // end of while (DegenerationPointListIter.hasNext())
+
+      // Read "<Area ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Area"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (dg instanceof PrescribedDegeneration) {
+          ((PrescribedDegeneration) dg).setArea(Double.parseDouble(text));
+        } else if (dg instanceof XfemPrescribedDegeneration) {
+          ((XfemPrescribedDegeneration) dg).setArea(Double.parseDouble(text));
+        }
+      } // end of Read "<Area ...>"
+
+      // Read "<Ix ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Ix"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (dg instanceof PrescribedDegeneration) {
+          ((PrescribedDegeneration) dg).setIx(Double.parseDouble(text));
+        } else if (dg instanceof XfemPrescribedDegeneration) {
+          ((XfemPrescribedDegeneration) dg).setIx(Double.parseDouble(text));
+        }
+      } // end of Read "<Ix ...>"
+
+      // Read "<Iy ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Iy"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (dg instanceof PrescribedDegeneration) {
+          ((PrescribedDegeneration) dg).setIy(Double.parseDouble(text));
+        } else if (dg instanceof XfemPrescribedDegeneration) {
+          ((XfemPrescribedDegeneration) dg).setIy(Double.parseDouble(text));
+        }
+      } // end of Read "<Iy ...>"
+
+      // Read "<Iz ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Iz"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (dg instanceof PrescribedDegeneration) {
+          ((PrescribedDegeneration) dg).setIz(Double.parseDouble(text));
+        } else if (dg instanceof XfemPrescribedDegeneration) {
+          ((XfemPrescribedDegeneration) dg).setIz(Double.parseDouble(text));
+        }
+      } // end of Read "<Iz ...>"
+
+      // Read "<Height ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Height"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (dg instanceof PrescribedDegeneration) {
+          ((PrescribedDegeneration) dg).setHeight(Double.parseDouble(text));
+        } else if (dg instanceof XfemPrescribedDegeneration) {
+          ((XfemPrescribedDegeneration) dg).setHeight(Double.parseDouble(text));
+        }
+      } // end of Read "<Height ...>"
+
+      // Read "<Thickness ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Thickness"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (dg instanceof PrescribedDegeneration) {
+          ((PrescribedDegeneration) dg).setThickness(Double.parseDouble(text));
+        } else if (dg instanceof XfemPrescribedDegeneration) {
+          ((XfemPrescribedDegeneration) dg).setThickness(Double.parseDouble(text));
+        }
+      } // end of Read "<Thickness ...>"
+
+      // Read "<CSMaterial ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "CSMaterial"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (dg instanceof PrescribedDegeneration) {
+          ((PrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
+        } else if (dg instanceof NonLinearPrescribedDegeneration) {
+          ((NonLinearPrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
+        } else if (dg instanceof XfemPrescribedDegeneration) {
+          ((XfemPrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
+        }
+      } // end of Read "<CSMaterial ...>"
+
+      // Read "<FormFactorY ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "FormFactorY"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (dg instanceof PrescribedDegeneration) {
+          ((PrescribedDegeneration) dg).setFormFactorY(Double.parseDouble(text));
+        } else if (dg instanceof XfemPrescribedDegeneration) {
+          ((XfemPrescribedDegeneration) dg).setFormFactorY(Double.parseDouble(text));
+        }
+      } // end of Read "<FormFactorY ...>"
+
+      // Read "<FormFactorZ ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "FormFactorZ"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (dg instanceof PrescribedDegeneration) {
+          ((PrescribedDegeneration) dg).setFormFactorZ(Double.parseDouble(text));
+        } else if (dg instanceof XfemPrescribedDegeneration) {
+          ((XfemPrescribedDegeneration) dg).setFormFactorZ(Double.parseDouble(text));
+        }
+      } // end of Read "<FormFactorZ ...>"
+
+      // Read "<Position ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Position"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (dg instanceof XfemPrescribedDegeneration) {
+          ((XfemPrescribedDegeneration) dg).setPosition(Integer.parseInt(text));
+        }
+      } // end of Read "<Position ...>"
+
+      // Read "<numMaxMicroplanes ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "numMaxMicroplanes"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (dg instanceof MicroplaneDegenerationOzbolt) {
+          ((MicroplaneDegenerationOzbolt) dg).setNumMaxMicroplanes(Integer.parseInt(text));
+        }
+        if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
+          ((MicroplaneDegenerationLeukart) dg).setNumMaxMicroplanes(Integer.parseInt(text));
+        }
+        if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
+          ((MicroplaneDegenerationMicrostretch) dg).setNumMaxMicroplanes(Integer.parseInt(text));
+        }
+        if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
+          ((MicroplaneDegenerationMicropolar) dg).setNumMaxMicroplanes(Integer.parseInt(text));
+        }
+      } // end of Read "<numMaxMicroplanes ...>"
+
+      // Read "<symmetric ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "symmetric"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (Boolean.parseBoolean(text)) {
+          if (dg instanceof MicroplaneDegenerationOzbolt) {
+            ((MicroplaneDegenerationOzbolt) dg).setSymmetric(true);
+          }
+          if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
+            ((MicroplaneDegenerationLeukart) dg).setSymmetric(true);
+          }
+          if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
+            ((MicroplaneDegenerationMicrostretch) dg).setSymmetric(true);
+          }
+          if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
+            ((MicroplaneDegenerationMicropolar) dg).setSymmetric(true);
+          }
+        }
+      } // end of Read "<symmetric ...>"
+
+      // Read "<radius ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "radius"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (dg instanceof MicroplaneDegenerationOzbolt) {
+          ((MicroplaneDegenerationOzbolt) dg).setRadius(Double.parseDouble(text));
+        }
+        if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
+          ((MicroplaneDegenerationLeukart) dg).setRadius(Double.parseDouble(text));
+        }
+        if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
+          ((MicroplaneDegenerationMicrostretch) dg).setRadius(Double.parseDouble(text));
+        }
+        if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
+          ((MicroplaneDegenerationMicropolar) dg).setRadius(Double.parseDouble(text));
+        }
+      } // end of Read "<radius ...>"
+
+      // Read "<thickness ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Thickness"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (dg instanceof MicroplaneDegenerationOzbolt) {
+          ((MicroplaneDegenerationOzbolt) dg).setThickness(Double.parseDouble(text));
+        }
+        if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
+          ((MicroplaneDegenerationLeukart) dg).setThickness(Double.parseDouble(text));
+        }
+        if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
+          ((MicroplaneDegenerationMicrostretch) dg).setThickness(Double.parseDouble(text));
+        }
+        if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
+          ((MicroplaneDegenerationMicropolar) dg).setThickness(Double.parseDouble(text));
+        }
+      } // end of Read "<thickness ...>"
+
+      // Read "<pmaterial ...>"
+      xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "MPmaterial"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        if (dg instanceof MicroplaneDegenerationOzbolt) {
+          ((MicroplaneDegenerationOzbolt) dg).setMaterial(model.getMaterial(text));
+          int nmp = dg.getNumberOfPoints();
+          boolean sym = dg.isSymmetricMicroplanes();
+          for (int i = 0; i < nmp; i++) {
+            dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelOzbolt(), new MicroplanePointOzbolt()));
+          }
+        }
+        if (dg instanceof MicroplaneDegenerationLeukartVree) {
+          ((MicroplaneDegenerationLeukartVree) dg).setMaterial(model.getMaterial(text));
+          int nmp = dg.getNumberOfPoints();
+          boolean sym = dg.isSymmetricMicroplanes();
+          for (int i = 0; i < nmp; i++) {
+            dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelLeukartVree(), new MicroplanePointLeukart()));
+          }
+        }
+        if (dg instanceof MicroplaneDegenerationLeukartSimo) {
+          ((MicroplaneDegenerationLeukartSimo) dg).setMaterial(model.getMaterial(text));
+          int nmp = dg.getNumberOfPoints();
+          boolean sym = dg.isSymmetricMicroplanes();
+          for (int i = 0; i < nmp; i++) {
+            dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelLeukartSimo(), new MicroplanePointLeukart()));
+          }
+        }
+        if (dg instanceof MicroplaneDegenerationMicrostretchVree) {
+          ((MicroplaneDegenerationMicrostretchVree) dg).setMaterial(model.getMaterial(text));
+          int nmp = dg.getNumberOfPoints();
+          boolean sym = dg.isSymmetricMicroplanes();
+          for (int i = 0; i < nmp; i++) {
+            dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelMicrostretchVree(), new MicroplanePointMicrostretch()));
+          }
+        }
+        if (dg instanceof MicroplaneDegenerationMicrostretchSimo) {
+          ((MicroplaneDegenerationMicrostretchSimo) dg).setMaterial(model.getMaterial(text));
+          int nmp = dg.getNumberOfPoints();
+          boolean sym = dg.isSymmetricMicroplanes();
+          for (int i = 0; i < nmp; i++) {
+            dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelMicrostretchSimo(), new MicroplanePointMicrostretch()));
+          }
+        }
+        if (dg instanceof MicroplaneDegenerationMicropolarVree) {
+          ((MicroplaneDegenerationMicropolarVree) dg).setMaterial(model.getMaterial(text));
+          int nmp = dg.getNumberOfPoints();
+          boolean sym = dg.isSymmetricMicroplanes();
+          for (int i = 0; i < nmp; i++) {
+            dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelMicropolarVree(), new MicroplanePointMicropolar()));
+          }
+        }
+        if (dg instanceof MicroplaneDegenerationMicropolarSimo) {
+          ((MicroplaneDegenerationMicropolarSimo) dg).setMaterial(model.getMaterial(text));
+          int nmp = dg.getNumberOfPoints();
+          boolean sym = dg.isSymmetricMicroplanes();
+          for (int i = 0; i < nmp; i++) {
+            dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstModelMicropolarSimo(), new MicroplanePointMicropolar()));
+          }
+        }
+      } // end of Read "<pmaterial ...>"
+    }
+    return dg;
   }
 
   /**

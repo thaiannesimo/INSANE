@@ -2725,7 +2725,8 @@
 		
     <xs:element name="MultiphysicsEntities">
       <xs:complexType>
-        <xs:all>
+        <xs:all>		
+		  <xs:element minOccurs="1" ref="MultiphysicsDegenerationsList" />
 		  <xs:element minOccurs="1" ref="MultiphysicsMaterialsList" />
 		  <xs:element minOccurs="1" ref="MultiphysicsSolversList" />
 		  <xs:element minOccurs="1" ref="MultiphysicsAnalysisModelsList" />
@@ -2895,7 +2896,46 @@
   </xs:element>
   
   <xs:element name="ThermalProblemDriver" type="xs:string" />
-  <xs:element name="MechanicalProblemDriver" type="xs:string" /> 
+  <xs:element name="MechanicalProblemDriver" type="xs:string" />
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for MULTIPHYSICS_DEGENERATION -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="MultiphysicsDegenerationsList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="ThermoMechanicalDegeneration"/>
+      </xs:sequence>
+  </xs:complexType>
+  </xs:element>
+
+  
+  <xs:element name="ThermoMechanicalDegeneration">
+    <xs:complexType>
+    <xs:all>
+	  <xs:element minOccurs="0" ref="ThermalDegeneration" />
+	  <xs:element minOccurs="0" ref="MechanicalDegeneration" />
+    </xs:all>
+	<xs:attribute name="label" type="xs:string" use="required" />
+  </xs:complexType>
+  </xs:element>
+  
+    <xs:element name="ThermalDegeneration">
+  	  <xs:complexType>
+	    <xs:all>
+	      <xs:element ref="Degeneration" />   
+		</xs:all>
+      </xs:complexType>		  
+    </xs:element>
+ 
+  <xs:element name="MechanicalDegeneration">
+  	  <xs:complexType>
+	    <xs:all>
+	      <xs:element ref="Degeneration" />   
+		</xs:all>
+      </xs:complexType>		  
+    </xs:element> 
+
   
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for PARTICLE_PARAMETERS -->
