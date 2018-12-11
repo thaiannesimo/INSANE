@@ -1646,7 +1646,7 @@ public class MfreeAssembler extends FemAssembler {
       }
     }
     rpm.scale(((MfreeModel) this.getModel()).getPenaltyParameter());
-    System.out.println("rpm: " + rpm.toString());
+   // System.out.println("rpm: " + rpm.toString());
     return (rpm);
   }
 

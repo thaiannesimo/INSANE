@@ -730,11 +730,11 @@ public class MfreeModel extends FemModel {
       ((MfreeNode) node).setSupportDomain(((MfreeNode) node).findNodeSupportDomain(this.mfNodes, this.listOfSegments));
       // begin debug
        ArrayList<MfreeNode> nsd = ((MfreeNode) node).getSupportDomain();
-       System.out.print("Support domain for node " + node.getLabel() + ": [");
-       for (int is = 0; is < nsd.size(); is++) {
-       System.out.print(nsd.get(is).getLabel() + " ");
-       }
-       System.out.println("]");
+     //  System.out.print("Support domain for node " + node.getLabel() + ": [");
+     //  for (int is = 0; is < nsd.size(); is++) {
+     //  System.out.print(nsd.get(is).getLabel() + " ");
+     //  }
+     //  System.out.println("]");
       // end debug
       // node.setSupportDomain(node.findNodeSupportDomain(mfNodes));
     }

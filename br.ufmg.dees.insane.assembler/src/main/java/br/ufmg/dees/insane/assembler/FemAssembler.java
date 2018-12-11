@@ -313,7 +313,7 @@ public class FemAssembler implements Assembler, Serializable {
       aux.setElement(cont, xp.getElement(i));
       cont++;
     }
-    System.out.println("\nXfemass = " + aux); 
+  //  System.out.println("\nXfemass = " + aux); 
     return (aux);
   }
 

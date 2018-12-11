@@ -2331,7 +2331,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               node.setNodeValues(XfemElementNode.XFEM_NODE_VALUES, xfemNodeValues);
             }
             model.add(node);
-            System.out.println(node.getLabel() + " " + node.getX() + " " + node.getY());
+        //    System.out.println(node.getLabel() + " " + node.getX() + " " + node.getY());
           } // end of each node
         } // end of node list
       }
@@ -14893,7 +14893,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       docOutput = root;
 
     } catch (Exception e) {
-      System.out.println("Fill file from Loadings");
+//      System.out.println("Fill file from Loadings");
     }
   }
 
