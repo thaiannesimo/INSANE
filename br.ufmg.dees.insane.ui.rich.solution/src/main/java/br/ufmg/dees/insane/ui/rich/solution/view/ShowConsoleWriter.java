@@ -29,6 +29,8 @@ package br.ufmg.dees.insane.ui.rich.solution.view;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
+import br.ufmg.dees.insane.solution.GlobalLocal;
+import br.ufmg.dees.insane.solution.GlobalLocalNonLinearNew;
 import br.ufmg.dees.insane.solution.ModalVibration;
 
 import java.util.ResourceBundle;
@@ -69,6 +71,8 @@ public class ShowConsoleWriter implements Runnable {
       console.validate();
       console.setVisible(true);
       if ((this.p.getSolution() instanceof EquilibriumPath) || (this.p.getSolution() instanceof ModalVibration)) {
+        this.p.getSolution().addObserver(console);
+      } else if ((this.p.getSolution() instanceof GlobalLocal) || (this.p.getSolution() instanceof GlobalLocalNonLinearNew)) {
         this.p.getSolution().addObserver(console);
       } else {
         this.p.getModel().addObserver(console);

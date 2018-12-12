@@ -687,6 +687,7 @@ public class FemAssembler implements Assembler, Serializable {
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
+      //System.out.println("E:" + element.getLabel());
       int[] redEquations = this.getElementEquations(element);
       IMatrix totalC = element.getTotalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
