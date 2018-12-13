@@ -109,23 +109,35 @@ public class TriangularInterfaceElement extends Triangular {
     epsilonHat.setElement(2, ehns);
     
     IVector epsilonLocal = epsilonTilde.add2(epsilonHat);
-    dg.getRepresentation().setConstitutiveVariables("LOCAL_STRAINS", epsilonLocal);
+    dg.getRepresentation().getConstitutiveVariables().put("LOCAL_STRAINS", epsilonLocal);
 
     //Tepsilon inversa
-    IMatrix aux = new IMatrix(3, 3);
-    aux.setElement(0, 0, Math.pow(cosTeta, 2.0));
-    aux.setElement(0, 1, Math.pow(senTeta, 2.0));
-    aux.setElement(0, 2,  -senTeta * cosTeta);
-    aux.setElement(1, 0, Math.pow(senTeta, 2.0));
-    aux.setElement(1, 1, Math.pow(cosTeta, 2.0));
-    aux.setElement(1, 2,  senTeta * cosTeta);
-    aux.setElement(2, 0, 2.0 * senTeta * cosTeta);
-    aux.setElement(2, 1, -2.0 * senTeta * cosTeta);
-    aux.setElement(2, 2, (Math.pow(cosTeta, 2.0) - Math.pow(senTeta, 2.0)));
+    IMatrix teinv = new IMatrix(3, 3);
+    teinv.setElement(0, 0, Math.pow(cosTeta, 2.0));
+    teinv.setElement(0, 1, Math.pow(senTeta, 2.0));
+    teinv.setElement(0, 2,  -senTeta * cosTeta);
+    teinv.setElement(1, 0, Math.pow(senTeta, 2.0));
+    teinv.setElement(1, 1, Math.pow(cosTeta, 2.0));
+    teinv.setElement(1, 2,  senTeta * cosTeta);
+    teinv.setElement(2, 0, 2.0 * senTeta * cosTeta);
+    teinv.setElement(2, 1, -2.0 * senTeta * cosTeta);
+    teinv.setElement(2, 2, (Math.pow(cosTeta, 2.0) - Math.pow(senTeta, 2.0)));
     
-    dg.getRepresentation().setConstitutiveVariables("TRANSFORMATION_MATRIX", aux);
+    
+     //Tepsilon used in constitutive model 
+    IMatrix te = new IMatrix(3, 3);
+    te.setElement(0, 0, Math.pow(cosTeta, 2.0));
+    te.setElement(0, 1, Math.pow(senTeta, 2.0));
+    te.setElement(0, 2,  senTeta * cosTeta);
+    te.setElement(1, 0, Math.pow(senTeta, 2.0));
+    te.setElement(1, 1, Math.pow(cosTeta, 2.0));
+    te.setElement(1, 2,  -senTeta * cosTeta);
+    te.setElement(2, 0, -2.0 * senTeta * cosTeta);
+    te.setElement(2, 1, 2.0 * senTeta * cosTeta);
+    te.setElement(2, 2, (Math.pow(cosTeta, 2.0) - Math.pow(senTeta, 2.0)));
+    dg.getRepresentation().getConstitutiveVariables().put("TRANSFORMATION_MATRIX", te);
 
-    IVector epsilonGlobal = aux.mul(epsilonLocal);
+    IVector epsilonGlobal = teinv.mul(epsilonLocal);
     
     return epsilonGlobal;
   }
