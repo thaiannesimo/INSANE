@@ -93,9 +93,11 @@ public class LinearElasticConstModel extends ConstitutiveModel implements Serial
 
   @Override
   public void check(Material mat) throws MaterialNotValid {
-    if (!(mat instanceof LinearElasticIsotropic || mat instanceof LinearElasticOrthotropic || mat instanceof PolarLinearElasticIsotropic)) {
-      throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
-    }
+//    if (!(mat instanceof LinearElasticIsotropic || mat instanceof LinearElasticOrthotropic || mat instanceof PolarLinearElasticIsotropic)) {
+//      throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
+//    }
+   
+    
   }
 
   /**

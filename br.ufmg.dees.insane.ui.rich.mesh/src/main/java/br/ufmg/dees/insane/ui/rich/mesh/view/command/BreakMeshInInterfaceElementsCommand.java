@@ -139,7 +139,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     System.out.println("Tempo 0 total: " + (t0f - t0i));
 
     long t1i = System.currentTimeMillis();
-     faces = new LinkedList<Face>(intFrame.getController().getSelectedFacesList());
+    //faces = new LinkedList<Face>(intFrame.getController().getSelectedFacesList());
     for (int i = 0; i < faces.size(); i++) {
       Face face = faces.get(i);
       ArrayList<Face> viz = face.getFacesVizinhas();

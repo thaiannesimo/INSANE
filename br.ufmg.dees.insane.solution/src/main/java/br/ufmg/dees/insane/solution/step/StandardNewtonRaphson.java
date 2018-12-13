@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
@@ -133,7 +134,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
     currentIteration = 1;
     for (int j = 0; j < numMaxIterations; j++) {
-      System.out.print(".");
+     // System.out.print(".");
 
       if (toleranceControl.isControled()) {
         tolerance = toleranceControl.getTolerance(tolerance, j);
@@ -175,13 +176,34 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       if (!convResult) {
         if (tempCount == 50) {
           tempCount = 0;
-          System.out.println("\nStep = " + stepCount + "; Iter. = " + currentIteration + "; Error = " + currentError);
+          //System.out.println("\nStep = " + stepCount + "; Iter. = " + currentIteration + "; Error = " + currentError);
         }
         currentIteration++;
         tempCount++;
       } else {
-        System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter." + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor)
-            + "\nTotal load factor = " + this.loadFactorTotal + "\n");
+        
+        
+        
+        //System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter." + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor)
+           // + "\nTotal load factor = " + this.loadFactorTotal + "\n");
+         // System.out.println( "\n" + this.loadFactorTotal + "\n");
+          
+          
+          int directionControl = 1;
+          String nodeControl = "2" ;
+          int eqNumber = this.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+          double displ = x.getElement(eqNumber - 1);
+          
+          
+
+          int directionControl2 = 1;
+          String nodeControl2 = "3" ;
+          int eqNumber2 = this.getAssembler().getModel().getNode(nodeControl2).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl2 - 1);
+          double displ2 = x.getElement(eqNumber2 - 1);
+          
+          System.out.println(this.loadFactorTotal + "    "+displ+"    "+displ2);
+          
+          
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         return;

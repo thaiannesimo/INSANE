@@ -109,6 +109,7 @@ public class TriangularInterfaceElement extends Triangular {
     epsilonHat.setElement(2, ehns);
     
     IVector epsilonLocal = epsilonTilde.add2(epsilonHat);
+    dg.getRepresentation().setConstitutiveVariables("LOCAL_STRAINS", epsilonLocal);
 
     //Tepsilon inversa
     IMatrix aux = new IMatrix(3, 3);
@@ -121,6 +122,8 @@ public class TriangularInterfaceElement extends Triangular {
     aux.setElement(2, 0, 2.0 * senTeta * cosTeta);
     aux.setElement(2, 1, -2.0 * senTeta * cosTeta);
     aux.setElement(2, 2, (Math.pow(cosTeta, 2.0) - Math.pow(senTeta, 2.0)));
+    
+    dg.getRepresentation().setConstitutiveVariables("TRANSFORMATION_MATRIX", aux);
 
     IVector epsilonGlobal = aux.mul(epsilonLocal);
     
