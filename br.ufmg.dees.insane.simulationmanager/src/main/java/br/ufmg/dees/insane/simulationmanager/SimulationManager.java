@@ -129,8 +129,8 @@ public abstract class SimulationManager extends Observable {
     if (s.equals(FemSimulationManager.class.getSimpleName())) {    
       return new FemSimulationManager();    
     }
-    if (s.equals(TimeDependentSimulationManager.class.getSimpleName())) {    
-      return new TimeDependentSimulationManager();    
+    if (s.equals(TimeDependentHeatTransferSimulationManager.class.getSimpleName())) {    
+      return new TimeDependentHeatTransferSimulationManager();    
     } 
     if (s.equals(ThermoMechanicalSimulationManager.class.getSimpleName())) {    
       return new ThermoMechanicalSimulationManager();    

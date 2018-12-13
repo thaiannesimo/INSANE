@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.model.Model;
  * @since October 2017
  * @modified June 2018
  */
-public class DataManager {
+public abstract class DataManager {
 
   protected HashMap<String, Assembler> assemblers;
   protected HashMap<String, Model> models;
@@ -50,6 +50,10 @@ public class DataManager {
     this.models = new HashMap<String, Model>();
     this.conditions = new HashMap<String, Conditions>();
   }
+  
+  public abstract Assembler getAssembler();
+  
+  public abstract void setAssembler(Assembler assembler);
   
   /* Begin of Assemblers' list auxiliary methods */  
   public void addAssembler(String key, Assembler a) {
@@ -70,6 +74,12 @@ public class DataManager {
   public Model getModel(String key) {
     return models.get(key);
   }
+  
+  public abstract Model getModel();
+ 
+  
+  public abstract void setModel(Model model);
+  
   /* End of Models' list auxiliary methods */
   
   /* Begin of Conditions' list auxiliary methods */  
@@ -80,6 +90,14 @@ public class DataManager {
   public Conditions getConditions(String key) {
     return conditions.get(key);
   }
-  /* End of Conditions' list auxiliary methods */  
+  
+  public abstract Conditions getConditions();
+  
+  public abstract void setConditions(Conditions conditions);
+  /* End of Conditions' list auxiliary methods */
+  
+  
+  
+  
 
 }

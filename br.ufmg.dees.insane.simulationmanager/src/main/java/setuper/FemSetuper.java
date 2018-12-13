@@ -52,12 +52,14 @@ import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
  * @since June 2018
  */
 public class FemSetuper extends Setuper {
-
-
+  
+  public FemSetuper(SimulationManager simulationManager) {
+    super(simulationManager);
+  }
 
   @Override
-  public void setUp(SimulationManager s) {
-    FemSimulationManager sm = (FemSimulationManager)s;    
+  public void setUp() {
+    FemSimulationManager sm = (FemSimulationManager)simulationManager;    
     Model model =  sm.getDataManager().getModel();    
     Solution solution = sm.getSolution();    
     //initAssembler(model, solution);
@@ -76,8 +78,8 @@ public class FemSetuper extends Setuper {
   }
 
   @Override
-  public void applyBoundaryConditions(
-      SimulationManager sm, String stateVarBcId, String dualVarBcId) {
+  public void applyBoundaryConditions(String stateVarBcId, String dualVarBcId) {
+    FemSimulationManager sm = (FemSimulationManager)simulationManager;
     this.applyStateVarBoundaryCondition(sm.getCurrentModel(), sm.getCurrentConditions().getStateVarBcCombination(stateVarBcId));
     this.applyDualVarBoundaryCondition(sm.getCurrentModel(), sm.getCurrentSolution(), dualVarBcId);
   }
@@ -167,13 +169,14 @@ public class FemSetuper extends Setuper {
   /**
    * Return the model to the default condition.
    */
-  public void resetToDefaultValues(SimulationManager sm) {
+  public void resetToDefaultValues() {
+    FemSimulationManager sm = (FemSimulationManager)simulationManager;
     Iterator<Node> nodeIterator = 
         ((FemSimulationManager)sm).getDataManager().getModel().getNodesList().iterator();
     while (nodeIterator.hasNext()) {
       Node node = nodeIterator.next();
       node.assignInitialState();
-      //Reset the restraints to its default values
+      //Reset the restraints to their default values
       PointValues restraints = node.getNodeValues(Node.RESTRAINTS);
       if (restraints != null) {
         for (int i = 0; i < restraints.getSize(); i++) {
@@ -181,7 +184,7 @@ public class FemSetuper extends Setuper {
         }
       }
 
-      //Reset the prescribed state variable to its default values; 
+      //Reset the prescribed state variable to their default values; 
       PointValues preStateVar = node.getNodeValues(Node.PRE_STATE_VARIABLE);
       if (preStateVar != null) {
         for (int i = 0; i < preStateVar.getSize(); i++) {
@@ -192,7 +195,8 @@ public class FemSetuper extends Setuper {
   }
 
   @Override
-  public void applyInitialCondition(SimulationManager sm, String initialCondSetId) {
+  public void applyInitialCondition(String initialCondSetId) {
+    FemSimulationManager sm = (FemSimulationManager)simulationManager;    
     //Get the current model
     Model model = sm.getCurrentModel();
     //Get the initial condition list

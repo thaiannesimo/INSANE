@@ -75,11 +75,22 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
  */
 public abstract class Setuper {
   
+  protected SimulationManager simulationManager;
+  
+  public Setuper(SimulationManager simulationManager) {
+    this.simulationManager = simulationManager;
+  }
+  
   /**
    * Configures the analysis.
    * @param sm A reference to the Simulation Manager
    */
-  public abstract void setUp(SimulationManager sm);
+  public abstract void setUp();
+  
+  /**
+   * Reset the analysis.
+   */
+  public abstract void resetToDefaultValues();
   
   
   /**
@@ -88,22 +99,14 @@ public abstract class Setuper {
    * @param stateVarBcId The label of the state variable boundary condition combination;
    * @param dualVarBcId The label of the dual variable boundary condition combination.
    */
-  public abstract void applyBoundaryConditions(SimulationManager sm,
-      String stateVarBcId, String dualVarBcId);
+  public abstract void applyBoundaryConditions(String stateVarBcId, String dualVarBcId);
   
   /**
    * Applies the initial condition.
    * @param sm A reference to the Simulation Manager;
    * @param initialCondId The label of the initial condition.
    */
-  public abstract void applyInitialCondition(SimulationManager sm, String initialCondId);  
-  
-  
-  
-  /**
-   * Reset the model to a predefined state. Applicable to multiphysics problems. 
-   */
-  public abstract void resetToDefaultValues(SimulationManager sm);
+  public abstract void applyInitialCondition(String initialCondId);  
   
   
   /**

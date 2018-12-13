@@ -30,7 +30,7 @@ import java.util.Observable;
 import java.util.Observer;
 
 import datamanager.GeneralDataManager;
-import setuper.TimeDepHeatTransfSetuper;
+import setuper.TimeDepSinglePhysicsHeatTransferSetuper;
 
 /**
  * Simulation manager for singly physics/scale time-dependent FEM analysis.
@@ -41,18 +41,18 @@ import setuper.TimeDepHeatTransfSetuper;
  * @author Guilherme Botelho, Roque Pitangueira, Rodrigo Peixoto
  * @since December 2018
  */
-public class TimeDependentSimulationManager extends FemSimulationManager implements Observer {
+public class TimeDependentHeatTransferSimulationManager extends FemSimulationManager implements Observer {
 
   //private TimeDepHeatTransfSetuper setuper;
 
   public static String getClassName() {
-    return "TimeDependentSimulationManager";
+    return "TimeDependentHeatTransferSimulationManager";
   }
 
   /**
    * Constructor.
    */
-  public TimeDependentSimulationManager() {    
+  public TimeDependentHeatTransferSimulationManager() {    
     super();    
   }
   
@@ -65,7 +65,7 @@ public class TimeDependentSimulationManager extends FemSimulationManager impleme
   @Override
   protected void initSetupers() {
     //Instantiate the setuper
-    this.setuper = new TimeDepHeatTransfSetuper();
+    this.setuper = new TimeDepSinglePhysicsHeatTransferSetuper(this);
     super.addSetuper(SETUPER, setuper);
   }
 

@@ -64,7 +64,7 @@ public class CompatibilitySimulationManager extends SimulationManager {
     super();
 
     //Instantiate the compatibility setuper
-    this.setuper = new CompatibilitySetuper();
+    this.setuper = new CompatibilitySetuper(this);
     super.addSetuper(SETUPER, setuper);
     //Instantiate the data manager
     this.dataManager = new GeneralDataManager();
@@ -97,7 +97,7 @@ public class CompatibilitySimulationManager extends SimulationManager {
    * Solve the problem for its load combinations.
    */
   public void solve() {    
-    setuper.setUp(this);
+    setuper.setUp();
     this.solveLoadCombinations();
   }
 
@@ -108,7 +108,7 @@ public class CompatibilitySimulationManager extends SimulationManager {
     ArrayList<LoadCombination> lcs = dataManager.getModel().getLoadCombinationsList();
     for (int i = 0; i < lcs.size(); i++) {
       LoadCombination lc = lcs.get(i);
-      setuper.applyBoundaryConditions(this, null, lc.getLabel());
+      setuper.applyBoundaryConditions(null, lc.getLabel());
       try {        
         solution.execute();
         generateOutput(dataManager.getModel(),solution,lc);

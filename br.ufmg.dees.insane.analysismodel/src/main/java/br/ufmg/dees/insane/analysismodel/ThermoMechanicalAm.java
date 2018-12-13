@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 /**
- * A class representing a thermo-structural analysis model.
+ * A class representing a thermo-mechanical analysis model.
  * @author Guilherme Botelho, Rodrigo Peixoto, Roque Pitangueira
  * @since November 2017
  */

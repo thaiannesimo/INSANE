@@ -68,16 +68,19 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
  */
 public class CompatibilitySetuper extends Setuper {
   
-  public void applyBoundaryConditions(SimulationManager sm,
-      String stateVarBcId, String dualVarBcId) {
-    this.applyDualVarBoundaryCondition((CompatibilitySimulationManager)sm, dualVarBcId);    
+  public CompatibilitySetuper(SimulationManager simulationManager) {
+    super(simulationManager);
+  }
+  
+  public void applyBoundaryConditions(String stateVarBcId, String dualVarBcId) {
+    this.applyDualVarBoundaryCondition(dualVarBcId);    
   }
   
   /**
    * Auxiliary method to apply the current dual variable boundary condition.
    */
-  private void applyDualVarBoundaryCondition(CompatibilitySimulationManager sm,
-      String dualVarBcId) {
+  private void applyDualVarBoundaryCondition(String dualVarBcId) {
+    CompatibilitySimulationManager sm = (CompatibilitySimulationManager)simulationManager;
     LoadCombination lc = sm.getDataManager().getModel().getLoadCombination(dualVarBcId);
     sm.getSolution().setLoadCombination(lc);
   }
@@ -86,8 +89,8 @@ public class CompatibilitySetuper extends Setuper {
   /**
    * Auxiliary method for initializing the Assembler.
    */
-  public void setUp(SimulationManager s) {    
-    CompatibilitySimulationManager sm = (CompatibilitySimulationManager)s;
+  public void setUp() {
+    CompatibilitySimulationManager sm = (CompatibilitySimulationManager)simulationManager;
     Assembler assembler = null;
     Model model =  sm.getDataManager().getModel();    
     Solution solution = sm.getSolution();
@@ -162,11 +165,11 @@ public class CompatibilitySetuper extends Setuper {
   }
 
   @Override
-  public void resetToDefaultValues(SimulationManager sm) {    
+  public void resetToDefaultValues() {
   }
 
   @Override
-  public void applyInitialCondition(SimulationManager sm, String initialCondId) {   
+  public void applyInitialCondition(String initialCondId) {
   }
   
 }

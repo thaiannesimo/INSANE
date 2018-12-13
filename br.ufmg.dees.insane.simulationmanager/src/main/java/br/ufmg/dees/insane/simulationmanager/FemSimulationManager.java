@@ -34,8 +34,10 @@ import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import datamanager.DataManager;
 import datamanager.GeneralDataManager;
 import setuper.FemSetuper;
+import setuper.Setuper;
 import simulationManagerMessages.SolutionOutputMessage;
 
 /**
@@ -49,8 +51,8 @@ public class FemSimulationManager extends SimulationManager {
 
   //Local references
   protected Solution solution;
-  protected FemSetuper setuper;
-  protected GeneralDataManager dataManager;
+  protected Setuper setuper;
+  protected DataManager dataManager;
 
   //Public keys
   public static final String SOLUTION = "SOLUTION";
@@ -73,19 +75,19 @@ public class FemSimulationManager extends SimulationManager {
   
   protected void initSetupers() {
     //Instantiate the setuper
-    this.setuper = new FemSetuper();
-    super.addSetuper(SETUPER, setuper);
+    this.setuper = new FemSetuper(this);
+    this.addSetuper(SETUPER, setuper);
   }
   
   protected void initDataManagers() {
     //Instantiate the data manager
     this.dataManager = new GeneralDataManager();
-    super.addDataManager(DATA_MANAGER, dataManager);
+    this.addDataManager(DATA_MANAGER, dataManager);
   }
 
   @Override
   public void solve() {
-    setuper.setUp(this);
+    setuper.setUp();
     this.solveCombinations();
   }
 
@@ -99,7 +101,7 @@ public class FemSimulationManager extends SimulationManager {
       CombinationSet activeCombSet = combSetsListIterator.next();
       solveforBcsCombinationsSet(activeCombSet);
       if (combSetsListIterator.hasNext()) {
-        setuper.resetToDefaultValues(this);
+        setuper.resetToDefaultValues();
       }
     }
   }
@@ -115,10 +117,10 @@ public class FemSimulationManager extends SimulationManager {
     String stateVarBcId = bcSet.getStateVarBcId();
     String dualVarBcId = bcSet.getDualVarBcId();
 
-    setuper.applyBoundaryConditions(this, stateVarBcId, dualVarBcId);
+    setuper.applyBoundaryConditions(stateVarBcId, dualVarBcId);
     try {
       solution.getAssembler().numberEquations();
-      setuper.applyInitialCondition(this,initialConditionId);
+      setuper.applyInitialCondition(initialConditionId);
       solution.execute();
       generateOutput(
           dataManager.getModel(),
@@ -130,7 +132,7 @@ public class FemSimulationManager extends SimulationManager {
 
   }
   
-  public GeneralDataManager getDataManager() {
+  public DataManager getDataManager() {
     return dataManager;
   }
 

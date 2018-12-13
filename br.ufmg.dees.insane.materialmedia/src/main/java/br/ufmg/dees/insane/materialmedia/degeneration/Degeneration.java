@@ -26,6 +26,11 @@
 
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
@@ -34,11 +39,6 @@ import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometricproperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.ListIterator;
 
 /**
  * Class representing Degeneration.
@@ -423,6 +423,7 @@ public abstract class Degeneration implements Serializable {
     idgs.add(new PrescribedDegeneration());
     idgs.add(new Solid());
     idgs.add(new Thickness());
+    idgs.add(new ThermoMechanicalDegeneration());
     return idgs;
   }
 

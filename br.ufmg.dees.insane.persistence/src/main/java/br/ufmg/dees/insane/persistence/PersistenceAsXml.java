@@ -730,10 +730,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           ((ThermoMechanicalSimulationManager) simulationManager).getDataManager().setConditions(conditions);
           
           //Set the analysis models
-          AnalysisModel thermalAnalysisModel = ((ThermoMechanicalAm)(model.getGlobalAnalysisModel())).getThermalAnalysisModel();          
-          AnalysisModel mechanicalAnalysisModel = ((ThermoMechanicalAm)(model.getGlobalAnalysisModel())).getMechanicalAnalysisModel();                    
-          ((ThermoMechanicalSimulationManager)simulationManager).setThermalGlobalAnalysisModel(thermalAnalysisModel);
-          ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalGlobalAnalysisModel(mechanicalAnalysisModel);
+          //AnalysisModel thermalAnalysisModel = ((ThermoMechanicalAm)(model.getGlobalAnalysisModel())).getThermalAnalysisModel();          
+          //AnalysisModel mechanicalAnalysisModel = ((ThermoMechanicalAm)(model.getGlobalAnalysisModel())).getMechanicalAnalysisModel();                    
+          //((ThermoMechanicalSimulationManager)simulationManager).setThermalGlobalAnalysisModel(thermalAnalysisModel);
+          //((ThermoMechanicalSimulationManager)simulationManager).setMechanicalGlobalAnalysisModel(mechanicalAnalysisModel);
 
 //          OMElement analysisModelsElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "GlobaAnalysisModels"));
 //          if (!(analysisModelsElement == null)) {
@@ -773,10 +773,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 //          }  
           
           //Set the problem drivers
-          ProblemDriver thermalProblemDriver = ((ThermoMechanicalPd)(model.getProblemDriver())).getThermalProblemDriver();          
-          ProblemDriver mechanicalProblemDriver = ((ThermoMechanicalPd)(model.getProblemDriver())).getMechanicalProblemDriver();
-          ((ThermoMechanicalSimulationManager)simulationManager).setThermalProblemDriver(thermalProblemDriver);
-          ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalProblemDriver(mechanicalProblemDriver);
+          //ProblemDriver thermalProblemDriver = ((ThermoMechanicalPd)(model.getProblemDriver())).getThermalProblemDriver();          
+          //ProblemDriver mechanicalProblemDriver = ((ThermoMechanicalPd)(model.getProblemDriver())).getMechanicalProblemDriver();
+          //((ThermoMechanicalSimulationManager)simulationManager).setThermalProblemDriver(thermalProblemDriver);
+          //((ThermoMechanicalSimulationManager)simulationManager).setMechanicalProblemDriver(mechanicalProblemDriver);
           
           //Fill the ProblemDrivers list:
 //          OMElement problemDriversElement = simulationManagerElement
@@ -801,10 +801,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           
           Solution thermoMechanicalSolver = this.getSolution();
           //Set the solvers
-          Solution thermalSolver = ((ThermoMechanicalSolution)thermoMechanicalSolver).getThermalSolution();
-          Solution mechanicalSolver = ((ThermoMechanicalSolution)thermoMechanicalSolver).getMechanicalSolution();
-          ((ThermoMechanicalSimulationManager)simulationManager).setThermalSolution(thermalSolver); 
-          ((ThermoMechanicalSimulationManager)simulationManager).setMechanicalSolution(mechanicalSolver);
+          ((ThermoMechanicalSimulationManager)simulationManager).setSolution(thermoMechanicalSolver);
+          //Solution thermalSolver = ((ThermoMechanicalSolution)thermoMechanicalSolver).getThermalSolution();
+          //Solution mechanicalSolver = ((ThermoMechanicalSolution)thermoMechanicalSolver).getMechanicalSolution();
+          //((ThermoMechanicalSimulationManager)simulationManager).setThermalSolution(thermalSolver); 
+          //((ThermoMechanicalSimulationManager)simulationManager).setMechanicalSolution(mechanicalSolver);
    
           //Set the solution
 //          OMElement solversElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "Solvers"));   
@@ -2515,8 +2516,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement multiphysicsDegenerationNode = multiphysicsDegenerationsListIter.next();
           // read each Multiphysics Degeneration
           if (!(multiphysicsDegenerationNode == null) && (multiphysicsDegenerationNode.getLocalName().trim().equals("ThermoMechanicalDegeneration"))) {
+            text = multiphysicsDegenerationNode.getLocalName().trim();
             //Initialize the multiphysics degeneration
-            multiphysicsDegeneration = new ThermoMechanicalDegeneration();
+            multiphysicsDegeneration = (MultiphysicsDegeneration)(Degeneration.createInstance(text));
             //Get the label of this thermo-mechanical degeneration
             String label = multiphysicsDegenerationNode.getAttributeValue(new QName(null, "label"));
             multiphysicsDegeneration.setLabel(label);

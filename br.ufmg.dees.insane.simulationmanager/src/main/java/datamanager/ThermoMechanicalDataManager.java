@@ -54,7 +54,33 @@ public class ThermoMechanicalDataManager extends GeneralDataManager {
    * @return A String containing the label of the auxiliary
    *     load created and added to the mechanical Load Combination.
    */
-  public String generateTempVarLoads(String mechanicalBcSetId) {
+  public LoadCase generateTempVarLoadCase(FemLoading loading) {
+    //Get the automatic generated label
+    String loadingLabel = loading.getLabel();
+    //Create a new load case containing the temperature variation loading
+    ScalarFunction scalarfunction = new ConstantFunction();
+    scalarfunction.setAmplitude(1.0);
+    LoadCase lcase = new LoadCase();      
+    lcase.setLabel(loadingLabel);
+    lcase.setIsIncremental(false);      
+    lcase.setScalarFunction(scalarfunction);    
+    return lcase;
+  }
+  
+  public void addTempVarLoadCaseToLoadCombination(String mechanicalBcSetId, LoadCase lcase) {
+  //Add the load case to the load combination
+    BoundaryConditionsSet activeMechanicalBcSet = conditions
+        .getBoundaryConditionSet(mechanicalBcSetId);
+
+    String dualVarBcCombinationId = activeMechanicalBcSet.getDualVarBcId();
+    LoadCombination lc = model.getLoadCombination(dualVarBcCombinationId);
+
+    //Add the temperature variation to the load combination
+    lc.add(lcase);
+  }
+  
+  public FemLoading generateTempVarLoading() {
+    //The auxiliary loading
     FemLoading loading = new FemLoading();
 
     //Auxiliary fields
@@ -106,7 +132,7 @@ public class ThermoMechanicalDataManager extends GeneralDataManager {
       default: break;
       }  
     }
-
+    
     //Check if the default label is available, otherwise try a new label.
     //The numbers of trials were limited to 999 to prevent overflow.
     String refLabel = "tempVarLd";
@@ -124,27 +150,8 @@ public class ThermoMechanicalDataManager extends GeneralDataManager {
     //Set the label.
     loading.setLabel(ldLabel);
     model.getLoadingList().add(loading);
-
-    //Create a new load case containing the temperature variation loading
-    ScalarFunction scalarfunction = new ConstantFunction();
-    scalarfunction.setAmplitude(1.0);
-    LoadCase lcase = new LoadCase();      
-    lcase.setLabel(ldLabel);
-    lcase.setIsIncremental(false);      
-    lcase.setScalarFunction(scalarfunction);
-
-    //Add the load case to the load combination
-    BoundaryConditionsSet activeMechanicalBcSet = conditions
-        .getBoundaryConditionSet(mechanicalBcSetId);
-
-    String dualVarBcCombinationId = activeMechanicalBcSet.getDualVarBcId();
-    LoadCombination lc = model.getLoadCombination(dualVarBcCombinationId);
-
-    //Add the temperature variation to the load combination
-    lc.add(lcase);
-
-    //Return the label of the auxiliary load case for further use
-    return ldLabel;
+    
+    return loading;
   }
 
 
