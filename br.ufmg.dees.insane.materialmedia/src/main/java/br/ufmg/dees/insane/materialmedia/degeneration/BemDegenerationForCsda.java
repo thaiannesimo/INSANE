@@ -524,7 +524,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       //------------------------------------------------------------------------------------------------ Teste - Tiago
 
       //------------------------------------------------------------------------------------------------ Original - Tiago
-      /*IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
+      IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
       IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
       mbNcT.transpose();
       
@@ -564,9 +564,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       aux.scale(-1.0);
       IMatrix mI = new IMatrix(aux.getNumRow(), aux.getNumCol());
       mI.setIdentity();
-      mEo.mul(mI.add2(aux));*/
+      mEo.mul(mI.add2(aux));
       //------------------------------------------------------------------------------------------------ Original - Tiago
-      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
+/*      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
       mbNcT.transpose();
       IMatrix aux1 = dFdU.mul2(dFdU.transpose3());
       aux1.inverse();
@@ -585,7 +585,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       aux.scale(-1.0);
       IMatrix mI = new IMatrix(aux.getNumRow(), aux.getNumCol());
       mI.setIdentity();
-      mEo.mul(mI.add2(aux));
+      mEo.mul(mI.add2(aux));*/
 
     }
 

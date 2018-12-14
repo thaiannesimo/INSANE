@@ -806,8 +806,12 @@ public class CompactOutput {
                 + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ")\n");
           }
 
-          out.write("\n  Discontinuity activated = "
-              + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getDiscontActiveStatus()
+          out.write("\n  Discontinuity activated EN1 = "
+              + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getDiscontActiveEN1Status()
+              + "\n");
+          
+          out.write("\n  Discontinuity activated EN2 = "
+              + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getDiscontActiveEN2Status()
               + "\n");
 
           out.write("\n  Discontinuity bandwidth = "
@@ -869,8 +873,12 @@ public class CompactOutput {
                   + ((BemConstantElement2) elem).getGeometricIncidences().get(j).getNode().getY() + ")\n");
             }
 
-            out.write("\n  Discontinuity activated = "
-                + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getDiscontActiveStatus()
+            out.write("\n  Discontinuity activated EN1 = "
+                + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getDiscontActiveEN1Status()
+                + "\n");
+            
+            out.write("\n  Discontinuity activated EN2 = "
+                + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getDiscontActiveEN2Status()
                 + "\n");
 
             out.write("\n  Discontinuity bandwidth = "

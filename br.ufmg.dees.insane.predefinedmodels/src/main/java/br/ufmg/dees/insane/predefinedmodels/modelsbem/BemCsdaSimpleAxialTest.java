@@ -88,7 +88,7 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
 
   private static double q = 1.0;
 
-  private static Double[] dispCtrlParameters = new Double[] { 5., 1., +0.1 };
+  private static Double[] dispCtrlParameters = new Double[] { 5., 1., +0.05 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
