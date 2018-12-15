@@ -93,8 +93,14 @@ public class IVector implements Serializable, Cloneable {
    * @param length the number of elements in this IVector.
    */
   public IVector(int length) {
-    size = length;
-    this.vector = new double[length];
+    if (! (length == 0)) {
+      size = length;
+      this.vector = new double[length];
+    } else {
+      size = length;
+      this.vector = null;
+    }
+
   }
 
   /**

@@ -241,7 +241,8 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
         this.getTimeVector()[1] = this.getCurrentStep() * this.getTimeStepLength();
         
         //Applies the prescribed boundary condition
-        this.nextPrescTemp = ((FemAssembler)(this.getAssembler())).getXp(this.getStateVarBcCombination(), this.getTimeVector()[1]);
+        FemAssembler assembler = (FemAssembler)(this.getAssembler());
+        this.nextPrescTemp = assembler.getXp(this.getStateVarBcCombination(), this.getTimeVector()[1]);
 
         //Set the force vector in both time-steps
         this.setExternalActionsVectors();
@@ -385,7 +386,7 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
   protected void thermalFluxesSolver() throws Exception {
     
     //Calculate the constributions of each term
-    IVector ktildePuTimesXu = ktildePu.mul(nextUnknownTemp);   
+    IVector ktildePuTimesXu = ktildePu.mul(nextUnknownTemp);
     IVector ktildePpTimesXp = ktildePp.mul(nextPrescTemp);
     IVector ftildePuTimesXu = ftildePu.mul(actualUnknownTemp);
     IVector ftildePpTimesXp = ftildePp.mul(actualPrescTemp);
@@ -395,10 +396,15 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
     nextUnknownFluxes.scale(newmarkFactor - 1.0);
     
     //add / subtract the remaining components:
-    nextUnknownFluxes.add(ktildePuTimesXu);
-    nextUnknownFluxes.add(ktildePpTimesXp);    
-    nextUnknownFluxes.sub(ftildePuTimesXu);
-    nextUnknownFluxes.sub(ftildePpTimesXp);
+    if (ktildePuTimesXu.getSize() > 0 &&
+        ktildePpTimesXp.getSize() > 0 &&
+        ftildePuTimesXu.getSize() > 0 &&
+        ftildePpTimesXp.getSize() > 0) {
+      nextUnknownFluxes.add(ktildePuTimesXu);
+      nextUnknownFluxes.add(ktildePpTimesXp);    
+      nextUnknownFluxes.sub(ftildePuTimesXu);
+      nextUnknownFluxes.sub(ftildePpTimesXp);
+    }
     
     //divide the result by beta:
     nextUnknownFluxes.scale(1.0 / newmarkFactor);
