@@ -138,7 +138,7 @@ public class HeatTransferConstitutiveModel extends ThermalConstitutiveModels {
     this.check(am, mat);
     IVector s = new IVector(e.getSize());
     s.mul(this.mountCs(am, mat, cv), e);
-    //s.scale(-1.0); // Including the negative factor from constitutive law
+    s.scale(-1.0); // Including the negative factor from constitutive law
     return s;
   }
 
