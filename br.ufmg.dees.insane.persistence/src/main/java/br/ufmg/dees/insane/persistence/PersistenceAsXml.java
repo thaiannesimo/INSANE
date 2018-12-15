@@ -2485,7 +2485,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fillMultiphysicsDegenerationsFromFrile(fileName);
       }
     } catch (Exception e) {
-      System.out.println("Error fill Multiphysics Solvers List!");
+      System.out.println("Error fill Multiphysics Entities List!");
       System.out.println(e.getLocalizedMessage());
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
@@ -2503,7 +2503,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     try {
       OMElement root = readXmlFile(fileName);
       String ns = root.getNamespace().getNamespaceURI();
-      String text;
 
       // Read "<MultiphysicsEntities ...>"
       OMElement multiphysicsElement = root.getFirstChildWithName(new QName(ns, "MultiphysicsEntities"));
@@ -2516,12 +2515,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement multiphysicsDegenerationNode = multiphysicsDegenerationsListIter.next();
           // read each Multiphysics Degeneration
           if (!(multiphysicsDegenerationNode == null) && (multiphysicsDegenerationNode.getLocalName().trim().equals("ThermoMechanicalDegeneration"))) {
-            text = multiphysicsDegenerationNode.getLocalName().trim();
+            //text = multiphysicsDegenerationNode.getLocalName().trim();
             //Initialize the multiphysics degeneration
-            multiphysicsDegeneration = (MultiphysicsDegeneration)(Degeneration.createInstance(text));
+            multiphysicsDegeneration = new ThermoMechanicalDegeneration();
             //Get the label of this thermo-mechanical degeneration
             String label = multiphysicsDegenerationNode.getAttributeValue(new QName(null, "label"));
             multiphysicsDegeneration.setLabel(label);
+            multiphysicsDegeneration.setOriginalLabel(label);
             //Get the thermal degeneration object
             OMElement thermalDegenerationXMLElement = multiphysicsDegenerationNode.getFirstChildWithName(new QName(ns, "ThermalDegeneration"));
             if (!(thermalDegenerationXMLElement == null)) {
@@ -2538,11 +2538,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             OMElement mechanicalDegenerationXMLElement = multiphysicsDegenerationNode.getFirstChildWithName(new QName(ns, "MechanicalDegeneration"));
             if (!(mechanicalDegenerationXMLElement == null)) {
               OMElement mechanicalDegenerationElement = mechanicalDegenerationXMLElement.getFirstChildWithName(new QName(ns, "Degeneration"));
-              thermalDegeneration = getDegenerationFromOMElement(mechanicalDegenerationElement, ns);
+              mechanicalDegeneration = getDegenerationFromOMElement(mechanicalDegenerationElement, ns);
               if (mechanicalDegeneration == null) {
                 throw new Exception("Invalid Mechanical Degeneration");
               } else {
-                //Set the thermal degeneration
+                //Set the mechanical degeneration
                 ((ThermoMechanicalDegeneration)multiphysicsDegeneration).setMechanicalDegeneration(mechanicalDegeneration);
               }
             }           
@@ -2560,20 +2560,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
   }
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+
   
   /**
    * This method fill the multiphysics solvers list.
@@ -6002,6 +5989,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     
     // read each Degeneration
     if (!(degenerationNode == null) && (degenerationNode.getLocalName().trim().equals("Degeneration"))) {
+      
+      //Check if the degeneration already exists in the degenerations list:
+      // Read Attribute "<Degeneration label=...>"
+      String checkLabel = degenerationNode.getAttributeValue(new QName(null, "label")).trim();
+      Degeneration checkDegen = model.getDegeneration(checkLabel);
+      if (!(checkDegen == null)) {
+        return checkDegen;
+      }
+      
+      //Otherwise, instantiate it:
       if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
         PrescribedDegeneration pdg = new PrescribedDegeneration();
         dg = pdg;

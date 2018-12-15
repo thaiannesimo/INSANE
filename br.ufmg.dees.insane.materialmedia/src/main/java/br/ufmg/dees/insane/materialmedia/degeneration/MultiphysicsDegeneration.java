@@ -26,24 +26,47 @@
 
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
+import java.util.HashMap;
+
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+
 /**
  * A class representing a multiphysics degeneration
  * @author Guilherme Botelho, Rodrigo Peixoto, Roque Pitangueira
  * @since December 2018
  */
 public class MultiphysicsDegeneration extends PrescribedDegeneration {
-  
+
+  private static final long serialVersionUID = 1L;
+
   public MultiphysicsDegeneration() {
     super();
   }
-  
-  private String label;
-  
-  public void setLabel(String label) {
-    this.label = label;
+
+  @Override
+  public HashMap<String, Double> getDegenerationValues() {
+    return super.getDegenerationValues();
   }
-  
-  public String getLabel() {
-    return this.label;
+
+  @Override
+  public HashMap<String, Double> getDegenerationValues(AnalysisModel am) {
+    return super.getDegenerationValues(am);
+  }
+
+  @Override
+  public void setDegenerationValues(String key, double d) {
+    super.setDegenerationValues(key, d);
+  }
+
+  public void setDegenerationValues(HashMap<String, Double> map) {
+    super.setDegenerationValues(map);
+  }
+
+  public void setDegenerationValues2(HashMap<String, Double> map) {
+    super.setDegenerationValues2(map);
+  }
+
+  public void setDegenerationValues2(String s, Double value) {
+    super.setDegenerationValues2(s, value);
   }
 }

@@ -343,7 +343,11 @@ public abstract class Model extends Observable {
    * @param dg The degeneration of this Model.
    */
   public void add(Degeneration dg) {
-    this.degenerations.add(dg);
+    //check if the degeneration passed as parameter does not exist
+    if (!(this.degenerations.contains(dg))) {
+      this.degenerations.add(dg);
+    }
+    
   }
 
   /**

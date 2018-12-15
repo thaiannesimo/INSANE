@@ -17,6 +17,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ThermoMechanicalPd;
 import br.ufmg.dees.insane.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.simulationmanager.ThermoMechanicalSimulationManager;
+import br.ufmg.dees.insane.solution.ThermoMechanicalSolution;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -63,6 +64,7 @@ public class MultiphysicsSetuper extends FemSetuper {
     ((ThermoMechanicalPd)model.getProblemDriver()).setActivePhysics(activePhysics);
     ((ThermoMechanicalAm)model.getGlobalAnalysisModel()).setActivePhysics(activePhysics);
 
+    ((ThermoMechanicalSolution)sm.getSolution()).setActivePhysics(activePhysics);
     this.setPhysicsOnAnalysisModels(model);
     this.setPhysicsOnConstitutiveModels(model);
     this.setPhysicsOnMaterials(model);
@@ -105,13 +107,17 @@ public class MultiphysicsSetuper extends FemSetuper {
     ((ThermoMechanicalPd)model.getProblemDriver()).setActivePhysics(activePhysics);
     ((ThermoMechanicalAm)model.getGlobalAnalysisModel()).setActivePhysics(activePhysics);
 
+    
+    ((ThermoMechanicalSolution)sm.getSolution()).setActivePhysics(activePhysics);
     this.setPhysicsOnAnalysisModels(model);
     this.setPhysicsOnConstitutiveModels(model);
     this.setPhysicsOnMaterials(model);
     this.setPhysicsOnDegenerations(model);
+    
 
     //Setup the model to the current physics
-    model.init();
+    //sm.getCurrentSolution().getAssembler().init();
+    ((FemModel)model).init();
         
     //Set the active physics key
     this.activePhysics = THERMAL;
@@ -120,13 +126,14 @@ public class MultiphysicsSetuper extends FemSetuper {
     ((ThermoMechanicalPd)model.getProblemDriver()).setActivePhysics(activePhysics);
     ((ThermoMechanicalAm)model.getGlobalAnalysisModel()).setActivePhysics(activePhysics);
 
+    ((ThermoMechanicalSolution)sm.getSolution()).setActivePhysics(activePhysics);
     this.setPhysicsOnAnalysisModels(model);
     this.setPhysicsOnConstitutiveModels(model);
     this.setPhysicsOnMaterials(model);
     this.setPhysicsOnDegenerations(model);
 
     //Init the model in the current physics, number equations
-    sm.getSolution().getAssembler().init();
+    sm.getCurrentSolution().getAssembler().init();
   }
   
   /**
@@ -134,6 +141,7 @@ public class MultiphysicsSetuper extends FemSetuper {
    * @param model
    */
   private void setPhysicsOnDegenerations(Model model) {
+    //update degenerations in the models list
     Degeneration aux;
     Iterator<Degeneration> degenerationsListIerator = model.getDegenerationsList().iterator();
     while (degenerationsListIerator.hasNext()) {
@@ -142,6 +150,21 @@ public class MultiphysicsSetuper extends FemSetuper {
         ((ThermoMechanicalDegeneration) aux).setActivePhysics(activePhysics);               
       }
     }
+    
+    //update cloned degenerations
+    Iterator<Element> elementListIterator = model.getElementsList().iterator();
+    Element auxElement;
+    Degeneration auxDegen;
+    while (elementListIterator.hasNext()) {
+      auxElement = elementListIterator.next();
+      Iterator<Degeneration> elemDegenIterator = auxElement.getDegenerations().iterator();      
+      while (elemDegenIterator.hasNext()) {
+        auxDegen = elemDegenIterator.next();
+        if (auxDegen instanceof ThermoMechanicalDegeneration) {
+          ((ThermoMechanicalDegeneration) auxDegen).setActivePhysics(activePhysics);               
+        }
+      }
+    }    
   }
 
   /**

@@ -65,6 +65,7 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
   @Override
   public void solve() {
     setuper.setUp();
+    this.activePhysics = THERMAL;
     this.solveCombinations();
   }
 
@@ -114,7 +115,7 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
   
   
   private void setEnvironmentToThermal() {
-  //Set physics key to thermal
+    //Set physics key to thermal
     this.activePhysics = THERMAL;
     ((MultiphysicsSetuper)setuper).setActivePhysics(MultiphysicsSetuper.THERMAL);
   }
@@ -143,7 +144,7 @@ public class ThermoMechanicalSimulationManager extends FemSimulationManager {
     this.applyInitialCondition(setuper, thermalSetId);
 
     //Solve the thermal problem
-    this.solveBcSet(thermalSetId, solution);     
+    this.solveBcSet(thermalSetId, solution);
   }
   
   private String transferData(MultiphysicsSet activeMultiphysicsBcSet) {

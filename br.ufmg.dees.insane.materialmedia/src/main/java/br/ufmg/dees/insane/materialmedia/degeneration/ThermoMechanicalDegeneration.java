@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
  */
 public class ThermoMechanicalDegeneration extends MultiphysicsDegeneration {
   
-private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
   
   //Keys to change the active behavior
   public static boolean THERMAL = true;
@@ -66,16 +66,16 @@ private static final long serialVersionUID = 1L;
     this.activePhysics = THERMAL;
   }
 
-  /**
-   * The complete constructor.
-   */
-  public ThermoMechanicalDegeneration(PrescribedDegeneration thermalDegeneration,
-      PrescribedDegeneration mechanicalDegeneration) {
-    super();
-    this.thermalDegeneration = thermalDegeneration;
-    this.mechanicalDegeneration = mechanicalDegeneration;
-    this.activePhysics = THERMAL;
-  }  
+//  /**
+//   * The complete constructor.
+//   */
+//  public ThermoMecDegeneration(PrescribedDegeneration thermalDegeneration,
+//      PrescribedDegeneration mechanicalDegeneration) {
+//    super();
+//    this.thermalDegeneration = thermalDegeneration;
+//    this.mechanicalDegeneration = mechanicalDegeneration;
+//    this.activePhysics = THERMAL;
+//  }  
   
   /**
    * Set the mechanical degeneration of this degeneration object.
@@ -138,7 +138,6 @@ private static final long serialVersionUID = 1L;
     this.activePhysics = activePhysics;
   }
   
-  @Override
   public double getArea() {
     if (activePhysics == THERMAL) {
       return thermalDegeneration.getArea();
@@ -147,7 +146,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public void setArea(double a) {
     if (activePhysics == THERMAL) {
       thermalDegeneration.setArea(a);
@@ -156,7 +154,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public double getIx() {
     if (activePhysics == THERMAL) {
       return thermalDegeneration.getIx();
@@ -165,7 +162,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public void setIx(double a) {
     if (activePhysics == THERMAL) {
       thermalDegeneration.setIx(a);
@@ -174,7 +170,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public double getIy() {
     if (activePhysics == THERMAL) {
       return thermalDegeneration.getIy();
@@ -183,7 +178,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public void setIy(double a) {
     if (activePhysics == THERMAL) {
       thermalDegeneration.setIy(a);
@@ -192,7 +186,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public double getIz() {
     if (activePhysics == THERMAL) {
       return thermalDegeneration.getIz();
@@ -201,7 +194,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public void setIz(double a) {
     if (activePhysics == THERMAL) {
       thermalDegeneration.setIz(a);
@@ -210,7 +202,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public double getHeight() {
     if (activePhysics == THERMAL) {
       return thermalDegeneration.getHeight();
@@ -219,7 +210,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public void setHeight(double a) {
     if (activePhysics == THERMAL) {
       thermalDegeneration.setHeight(a);
@@ -228,7 +218,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public double getFormFactorY() {
     if (activePhysics == THERMAL) {
       return thermalDegeneration.getFormFactorY();
@@ -237,7 +226,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public void setFormFactorY(double a) {
     if (activePhysics == THERMAL) {
       thermalDegeneration.setFormFactorY(a);
@@ -246,7 +234,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public double getFormFactorZ() {
     if (activePhysics == THERMAL) {
       return thermalDegeneration.getFormFactorZ();
@@ -255,7 +242,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public void setFormFactorZ(double a) {
     if (activePhysics == THERMAL) {
       thermalDegeneration.setFormFactorZ(a);
@@ -264,7 +250,7 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
+
   public Material getMaterial() {
     if (activePhysics == THERMAL) {
       return thermalDegeneration.getMaterial();
@@ -273,7 +259,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public void setMaterial(Material a) {
     if (activePhysics == THERMAL) {
       thermalDegeneration.setMaterial(a);
@@ -282,7 +267,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public double getThickness() {
     if (activePhysics == THERMAL) {
       return thermalDegeneration.getThickness();
@@ -291,7 +275,6 @@ private static final long serialVersionUID = 1L;
     }
   }
 
-  @Override
   public void setThickness(double thickness) {
     if (activePhysics == THERMAL) {
       thermalDegeneration.setThickness(thickness);
@@ -366,6 +349,9 @@ private static final long serialVersionUID = 1L;
   @Override
   public Object clone() throws CloneNotSupportedException {
     ThermoMechanicalDegeneration tmg = new ThermoMechanicalDegeneration();
+    tmg.setLabel(this.getLabel());
+    tmg.setOriginalLabel(this.getOriginalLabel());
+    tmg.setActivePhysics(this.activePhysics);
     PrescribedDegeneration thermalCloned = (PrescribedDegeneration)(thermalDegeneration.clone());
     PrescribedDegeneration mechanicalCloned = (PrescribedDegeneration)(mechanicalDegeneration.clone());
     tmg.setThermalDegeneration(thermalCloned);
@@ -402,75 +388,96 @@ private static final long serialVersionUID = 1L;
 
   @Override
   public HashMap<String, Double> getDegenerationValues() {
-    if (activePhysics == THERMAL) {
-      return thermalDegeneration.getDegenerationValues();
+    if (thermalDegeneration == null && mechanicalDegeneration == null) {
+      return super.getDegenerationValues();
     } else {
-      return mechanicalDegeneration.getDegenerationValues();
+      if (activePhysics == THERMAL) {
+        return thermalDegeneration.getDegenerationValues();
+      } else {
+        return mechanicalDegeneration.getDegenerationValues();
+      }
     }
   }
 
   @Override
   public HashMap<String, Double> getDegenerationValues(AnalysisModel am) {
-    if (activePhysics == THERMAL) {
-      return thermalDegeneration.getDegenerationValues(am);
+    if (thermalDegeneration == null && mechanicalDegeneration == null) {
+      return super.getDegenerationValues(am);
     } else {
-      return mechanicalDegeneration.getDegenerationValues(am);
+      if (activePhysics == THERMAL) {
+        return thermalDegeneration.getDegenerationValues(am);
+      } else {
+        return mechanicalDegeneration.getDegenerationValues(am);
+      }
     }
   }
 
   @Override
   public void setDegenerationValues(String key, double d) {
-    if (activePhysics == THERMAL) {
-      thermalDegeneration.setDegenerationValues(key, d);
+    if (thermalDegeneration == null && mechanicalDegeneration == null) {
+      super.setDegenerationValues(key, d);
     } else {
-      mechanicalDegeneration.setDegenerationValues(key, d);
+      if (activePhysics == THERMAL) {
+        thermalDegeneration.setDegenerationValues(key, d);
+      } else {
+        mechanicalDegeneration.setDegenerationValues(key, d);
+      }
     }
   }
 
-  @Override
   public void setDegenerationValues(HashMap<String, Double> map) {
-    if (activePhysics == THERMAL) {
-      thermalDegeneration.setDegenerationValues(map);
+    if (thermalDegeneration == null && mechanicalDegeneration == null) {
+      super.setDegenerationValues(map);
     } else {
-      mechanicalDegeneration.setDegenerationValues(map);
+      if (activePhysics == THERMAL) {
+        thermalDegeneration.setDegenerationValues(map);
+      } else {
+        mechanicalDegeneration.setDegenerationValues(map);
+      }
     }
   }
 
-  @Override
   public void setDegenerationValues2(HashMap<String, Double> map) {
-    if (activePhysics == THERMAL) {
-      thermalDegeneration.setDegenerationValues(map);
-    } else {
-      mechanicalDegeneration.setDegenerationValues(map);
+    if (thermalDegeneration == null && mechanicalDegeneration == null) {
+      super.setDegenerationValues2(map);
+    } else {    
+      if (activePhysics == THERMAL) {
+        thermalDegeneration.setDegenerationValues(map);
+      } else {
+        mechanicalDegeneration.setDegenerationValues(map);
+      }
     }
   }
 
-  @Override
   public void setDegenerationValues2(String s, Double value) {
-    if (activePhysics == THERMAL) {
-      thermalDegeneration.setDegenerationValues(s, value);
-    } else {
-      mechanicalDegeneration.setDegenerationValues(s, value);
+    if (thermalDegeneration == null && mechanicalDegeneration == null) {
+      super.setDegenerationValues2(s, value);
+    } else { 
+      if (activePhysics == THERMAL) {
+        thermalDegeneration.setDegenerationValues(s, value);
+      } else {
+        mechanicalDegeneration.setDegenerationValues(s, value);
+      }
     }
   }
 
-  @Override
-  public String getOriginalLabel() {
-    if (activePhysics == THERMAL) {
-      return thermalDegeneration.getOriginalLabel();
-    } else {
-      return mechanicalDegeneration.getOriginalLabel();
-    }
-  }
+//  @Override
+//  public String getOriginalLabel() {
+//    if (activePhysics == THERMAL) {
+//      return thermalDegeneration.getOriginalLabel();
+//    } else {
+//      return mechanicalDegeneration.getOriginalLabel();
+//    }
+//  }
 
-  @Override
-  public void setOriginalLabel(String a) {
-    if (activePhysics == THERMAL) {
-      thermalDegeneration.setOriginalLabel(a);
-    } else {
-      mechanicalDegeneration.setOriginalLabel(a);
-    }
-  }
+//  @Override
+//  public void setOriginalLabel(String a) {
+//    if (activePhysics == THERMAL) {
+//      thermalDegeneration.setOriginalLabel(a);
+//    } else {
+//      mechanicalDegeneration.setOriginalLabel(a);
+//    }
+//  }
 
   @Override
   public Representation getRepresentation() {
@@ -651,5 +658,4 @@ private static final long serialVersionUID = 1L;
       mechanicalDegeneration.setPhaseOfThisDgn(phaseOfThisDgn);
     }
   }
-
 }
