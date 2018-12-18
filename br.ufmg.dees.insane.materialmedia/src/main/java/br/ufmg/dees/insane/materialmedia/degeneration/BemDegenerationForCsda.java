@@ -297,12 +297,14 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       IVector regStrain = new IVector(strain);
       IMatrix mdPhi = ((BemAnalysisModel) am)
           .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
-      IVector aux1 = (mdPhi.mul2(mMatrix)).mul(displJump);
-      aux1.scale(-1.0);
-      IVector aux2 = (jMatrix.mul(displJump)).scale2(mFunction);
-      regStrain.add(aux1);
-      regStrain.add(aux2);
-      IVector stress = matrixEo.mul(regStrain);
+      IMatrix aux1 = mdPhi.mul2(mMatrix);
+      IMatrix aux2 = jMatrix.scale2(mFunction);
+      aux2.scale(-1.0);
+      IMatrix aux3 = aux1.add2(aux2);
+      IVector aux4 = aux3.mul(displJump);
+      aux4.scale(-1.0);
+      IVector totalStrain = regStrain.add2(aux4);
+      IVector stress = matrixEo.mul(totalStrain);
       stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
       repr.getConstitutiveVariables().put(Degeneration.IVAR, strain);
       repr.getConstitutiveVariables().put(Degeneration.DIVAR, stress);
@@ -530,11 +532,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       IMatrix mInterfaceEt = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
       mInterfaceEt = am.modifyDualInternalVariablesOperator(mInterfaceEt, this.getGeometricProperties());
-      
-      //------------------------------------------------------------------------------------------------------
+
       IMatrix dEdU = mDPhi.mul2(mMatrix);
       dEdU.add(jMatrix.scale2(-mFunction));
-      //------------------------------------------------------------------------------------------------------
       
       IMatrix dFdEaux1 = mEo.add2(mInterfaceEt1.scale2(-1.0));
       IMatrix dFdE1 = mbNcT.mul2(dFdEaux1);
@@ -556,9 +556,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       dFdEtotal.setElement(3, 0, dFdE2.getElement(1, 0));
       dFdEtotal.setElement(3, 1, dFdE2.getElement(1, 1));
       dFdEtotal.setElement(3, 2, dFdE2.getElement(1, 2));
-      //------------------------------------------------------------------------------------------------------
 
-      //------------------------------------------------------------------------------------------------------
       IMatrix aux = (dEdU.mul2(dFdU.inverse()));
       aux.mul(dFdEtotal);
       aux.scale(-1.0);
