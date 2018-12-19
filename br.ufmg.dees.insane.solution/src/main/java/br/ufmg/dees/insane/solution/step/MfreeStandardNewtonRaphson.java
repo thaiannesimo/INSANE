@@ -89,6 +89,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
   private ToleranceControl toleranceControl = new ToleranceControl();
   private double loadFactorMultiplier;
 
+  protected int stepCount = 0;
   /**
    * Constructor method.
    */
@@ -665,6 +666,8 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 
   @Override
   public void execute() throws Exception {
+    int tempCount = 1;
+    
     this.numEq = assembler.getSizeOfXu();
     this.dxq = new IVector(numEq);
     this.dxp = new IVector(numEq);
@@ -680,6 +683,8 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     this.x = this.assembler.getXu();
     this.initialX = this.x;
 
+    stepCount++;
+    
     this.r.scale(this.loadFactorTotal, this.getProportionalLoad());
     this.r.add(this.getConstantLoad());
 
@@ -729,7 +734,6 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
         this.cuu = assembler.getIncrementalCuu();
       }
 
-      // this.setXPXQ();
       this.getXpAndXq();
 
       double lf;
@@ -754,9 +758,20 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
+      if(convResult){
+        System.out.println("MfreeStandardNR: currentIteration" + currentIteration);
+      }
+      
       if (!convResult) {
+        if (tempCount == 50) {
+          tempCount = 0;
+          System.out.println("\nStep = " + stepCount + "; Iter. = " + currentIteration + "; Error = " + currentError);
+          tempCount++;
+        }
         currentIteration++;
       } else {
+        System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter." + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor)
+            + "\nTotal load factor = " + this.loadFactorTotal + "\n");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         this.initialXMfree = this.xMfree;

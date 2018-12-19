@@ -13046,11 +13046,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         0.0);
                   }
                 }
-              } else if (this.getSolution() instanceof GlobalLocalNonLinear) {
+              } else if (this.getSolution() instanceof GlobalLocalNonLinearNew) {
                 int nRows;
                 nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
                 
-                ListIterator<GFemElement> le = ((ArrayList<GFemElement>) elm.getElementValues("LOCAL_ELEMENTS")).listIterator();
+                ListIterator<ParametricElement> le = ((ArrayList<ParametricElement>) elm.getElementValues("LOCAL_ELEMENTS")).listIterator();
                 int colCounter = 0;
                 while (le.hasNext()) {
                   Element locElement = le.next();                
@@ -13061,7 +13061,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 intVar = new IMatrix(nRows, colCounter);
                 intDualVar = new IMatrix(nRows, colCounter);
                 int counter = 0;
-                le = ((ArrayList<GFemElement>) elm.getElementValues("LOCAL_ELEMENTS")).listIterator();
+                le = ((ArrayList<ParametricElement>) elm.getElementValues("LOCAL_ELEMENTS")).listIterator();
                 while (le.hasNext()) {
                   Element locElement = le.next();                
                   IMatrix intVarLoc = null;
@@ -14068,11 +14068,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 constVar = elm.getExtrapolatedValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0);
               }
 
-            } else if (this.getSolution() instanceof GlobalLocalNonLinear) {
+            } else if (this.getSolution() instanceof GlobalLocalNonLinearNew) {
               int nRows;
               nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
               
-              ListIterator<GFemElement> le = ((ArrayList<GFemElement>) elm.getElementValues("LOCAL_ELEMENTS")).listIterator();
+              ListIterator<ParametricElement> le = ((ArrayList<ParametricElement>) elm.getElementValues("LOCAL_ELEMENTS")).listIterator();
               int colCounter = 0;
               while (le.hasNext()) {
                 Element locElement = le.next();                
@@ -14083,7 +14083,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               intVar = new IMatrix(nRows, colCounter);
               intDualVar = new IMatrix(nRows, colCounter);
               int counter = 0;
-              le = ((ArrayList<GFemElement>) elm.getElementValues("LOCAL_ELEMENTS")).listIterator();
+              le = ((ArrayList<ParametricElement>) elm.getElementValues("LOCAL_ELEMENTS")).listIterator();
               while (le.hasNext()) {
                 Element locElement = le.next();                
                 IMatrix intVarLoc = null;
