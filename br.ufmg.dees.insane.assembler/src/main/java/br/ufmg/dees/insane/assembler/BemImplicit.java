@@ -811,6 +811,7 @@ public class BemImplicit extends BemAssembler {
             
             int aux1 = 0;
             IVector ujump = null;
+            IVector coefficientsJump = null;
             double discontBandwidth = 0.0;
             
             for(ElementNode n : be.getIncidence()){
@@ -823,9 +824,14 @@ public class BemImplicit extends BemAssembler {
                 ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateBandwidthFromInelasticLaw(bn);
                 ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateDisplacementJump();
                 ujump = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDisplacementJumpVector();
+                //----Teste
+                coefficientsJump = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getCoefficientesDisplacementJumpVector();
+                //--Teste
                 discontBandwidth = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidth();
               }
-              
+              //Teste
+              ((BemDegenerationForCsda) bn.getDgn()).setCoefficientesDisplacementJumpVector(coefficientsJump);
+              //Teste
               ((BemDegenerationForCsda) bn.getDgn()).setDisplacementJumpVector(ujump);
               ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth(discontBandwidth);
 
@@ -943,7 +949,12 @@ public class BemImplicit extends BemAssembler {
                 IVector geomGradVector = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getGradPhiVector(pNatCoord);
               
                 IMatrix mMatrix = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).calcMmatrix(pCartCoord);
-              
+                
+                //Teste
+                IMatrix xMatrix = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).calcXmatrix(pCartCoord);
+                IMatrix coefficientsMatrix = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).calcConstantMatrix();
+                //Teste
+                
                 IMatrix jMatrix = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).calcJmatrix();
               
                 double mFunction = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).calcMfunction(pNatCoord);
@@ -955,6 +966,11 @@ public class BemImplicit extends BemAssembler {
                 ((BemDegenerationForCsda) bnAux.getDgn()).setJmatrix(jMatrix);
               
                 ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(mFunction);
+                
+                //Teste
+                ((BemDegenerationForCsda) bnAux.getDgn()).setXmatrix(xMatrix);
+                ((BemDegenerationForCsda) bnAux.getDgn()).setCoefficientsMatrix(coefficientsMatrix);
+                //Teste
                 
                 //if(i == 0 && j == 1){
                   //((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateBandwidthFromInelasticLaw(bn);
