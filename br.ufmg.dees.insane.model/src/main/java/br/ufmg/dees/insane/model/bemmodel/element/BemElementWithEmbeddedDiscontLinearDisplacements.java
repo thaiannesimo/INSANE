@@ -562,11 +562,11 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     IPoint3d p1CartCoord = this.getIncidence().get(0).getNode().getPoint();
     IPoint3d p2CartCoord = this.getIncidence().get(1).getNode().getPoint();
     
-    double u1_1 = (coefficientsDisplJump.getElement(0)*p1CartCoord.getX()) + (coefficientsDisplJump.getElement(1)*p1CartCoord.getY());
-    double u1_2 = (coefficientsDisplJump.getElement(0)*p2CartCoord.getX()) + (coefficientsDisplJump.getElement(1)*p2CartCoord.getY());
+    double u1_1 = (coefficientsDisplJump.getElement(0)*p1CartCoord.getY()) + coefficientsDisplJump.getElement(2);
+    double u1_2 = (coefficientsDisplJump.getElement(0)*p2CartCoord.getY()) + coefficientsDisplJump.getElement(2);
     
-    double u2_1 = (coefficientsDisplJump.getElement(2)*p1CartCoord.getX()) + (coefficientsDisplJump.getElement(3)*p1CartCoord.getY());
-    double u2_2 = (coefficientsDisplJump.getElement(2)*p2CartCoord.getX()) + (coefficientsDisplJump.getElement(3)*p2CartCoord.getY());
+    double u2_1 = (coefficientsDisplJump.getElement(1)*p1CartCoord.getY()) + coefficientsDisplJump.getElement(3);
+    double u2_2 = (coefficientsDisplJump.getElement(1)*p2CartCoord.getY()) + coefficientsDisplJump.getElement(3);
     
     displJump.setElement(0, u1_1);
     displJump.setElement(1, u2_1);
@@ -823,11 +823,11 @@ public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation() throws Exception {
     
     IMatrix xMatrix = new IMatrix(2,4);
     
-    xMatrix.setElement(0, 0, x);
-    xMatrix.setElement(0, 1, y);
+    xMatrix.setElement(0, 0, y);
+    xMatrix.setElement(0, 2, 1);
     
-    xMatrix.setElement(1, 2, x);
-    xMatrix.setElement(1, 3, y);
+    xMatrix.setElement(1, 1, y);
+    xMatrix.setElement(1, 3, 1);
     
     return xMatrix; 
   }
@@ -836,11 +836,8 @@ public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation() throws Exception {
     
     IMatrix constantMatrix = new IMatrix(3,4);
     
-    constantMatrix.setElement(0, 0, 1.0);
-    constantMatrix.setElement(1, 3, 1.0);
-    
-    constantMatrix.setElement(2, 1, 0.5);
-    constantMatrix.setElement(2, 2, 0.5);
+    constantMatrix.setElement(1, 2, 1.0);
+    constantMatrix.setElement(2, 0, 0.5);
     
     return constantMatrix;
     
