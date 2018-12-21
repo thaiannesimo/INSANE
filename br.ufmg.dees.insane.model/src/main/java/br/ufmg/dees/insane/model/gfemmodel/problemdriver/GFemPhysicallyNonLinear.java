@@ -39,6 +39,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstMod
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
@@ -200,6 +202,14 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     while (le.hasNext()) {
       Element aux = le.next();
+      
+   //   System.out.println("Local Element" + " " + aux.getLabel() + " " + aux.getClass());
+      
+   //   if(aux instanceof QuadrilateralCell) {
+        
+   //     System.out.println("Local Element at local model");
+   //   }
+      
       ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
       AnalysisModel analysisModel = e.getAnalysisModel();  
       EnrichedShape shape = (EnrichedShape) e.getShape();

@@ -504,6 +504,24 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			disControlLocal.setLoadFactor(dispStepLocal);
 			//--------------------------------------------------------------------------------------------------------------------------------------------------
 
+			// Para malha 192 elementos (getNode 109)
+			 eqNumberLocal = this.getAssembler().getModel().getNode("109").getNodeValues(Node.EQUATIONS)
+           .getIntPointValue(disControlLocal.getDirectionControl() - 1); // pegou no Assembler global o deslocamento na direçãoo 1 ou 2 do nó local equivalente ao global
+			 xLocal = this.getAssembler().getXu();
+			 dispStepLocal = xLocal.getElement(eqNumberLocal-1) / numMaxStepsLocal;
+			
+			 if(print){  
+			     System.out.println("\nDispStepLocal = " + dispStepLocal + "\n");
+			 }
+  
+			 disControlLocal.setLoadFactor(dispStepLocal);
+
+			
+			
+			
+			
+			
+			
 			   //********************************************
 
 			   // FIM DA ETAPA GLOBAL ESTIMADA
@@ -947,6 +965,8 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					double lambda = uCurrent / x.getElement(eqNumber-1);	
 					
 					
+					int eqNumber1 = this.getAssembler().getModel().getNode("1").getNodeValues(Node.EQUATIONS)
+              .getIntPointValue(disControl.getDirectionControl() - 1);
 
 					x.scale(lambda); // TERIA QUE IMPRIMIR ESSE VALOR NA SAÍDA
 					globalAssembler.setXu(x);
@@ -957,6 +977,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					
 	        System.out.println("\n.....................................................................");
 					System.out.println(lambda + " " + x.getElement(eqNumber-1));
+				//	System.out.println(lambda + " " + x.getElement(eqNumber1-1) + " Nó 1");
           System.out.println("\n.....................................................................");
           
 					this.setCurrentStep(this.getCurrentStep() + 1);
@@ -3255,7 +3276,8 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 					//        if (this.getNumMaxSteps() == 1) {
 
-					if (this.iterNumber == 1) {
+					//Débora - 21-12-18 test to fix the gl nonlinear analisis 
+		//			if (this.iterNumber == 1) {
 
 						((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
 
@@ -3277,10 +3299,10 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 						}
 
-					}
+				//	}
 
 
-
+// System.out.println("PRINT");
 				}
 
 			}

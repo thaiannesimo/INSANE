@@ -551,9 +551,9 @@ public class MLFOCMFixedSCPlaneStressFilter extends MLFConstitutiveModelFilter i
     previous.put(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX,
         cv.get(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX));
     previous.put(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE, cv.get(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE));
-   if((boolean) cv.get(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE)) {
-    System.out.println("MLFOCMFixedSCP IS_DAMAGE " + cv.get(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE));
-   }
+ //  if((boolean) cv.get(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE)) {
+   // System.out.println("MLFOCMFixedSCP IS_DAMAGE " + cv.get(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE));
+ //  }
     previous.put(MLFOCMFixedSCPlaneStressFilter.KAPPA_1, cv.get(MLFOCMFixedSCPlaneStressFilter.KAPPA_1));
     previous.put(MLFOCMFixedSCPlaneStressFilter.KAPPA_2, cv.get(MLFOCMFixedSCPlaneStressFilter.KAPPA_2));
     previous.put(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_1,
