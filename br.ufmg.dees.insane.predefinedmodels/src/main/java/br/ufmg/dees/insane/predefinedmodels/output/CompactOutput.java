@@ -928,6 +928,13 @@ public class CompactOutput {
                 + " \t" + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem)
                     .getDisplacementJumpVector().getElement(3))
                 + "\n");
+            
+            out.write("\n\n  Displacement jump vector (" + (((BemElementWithEmbeddedDiscontLinearDisplacements) elem)).getIncidence().get(1).getLabel() + ") = "
+                + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem)
+                    .getDisplacementJumpVector().getElement(4))
+                + " \t" + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem)
+                    .getDisplacementJumpVector().getElement(5))
+                + "\n");
 
           }
 
