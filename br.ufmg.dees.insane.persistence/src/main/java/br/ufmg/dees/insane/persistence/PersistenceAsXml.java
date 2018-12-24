@@ -25,6 +25,37 @@
  */
 package br.ufmg.dees.insane.persistence;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.impl.builder.StAXOMBuilder;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -149,8 +180,8 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawPotentia
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawPotentialSimplified;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Hardenable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawExponential;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawPotential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawPotential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawSouza;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureAxialLaw;
@@ -201,6 +232,7 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.MfreePhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Q8QP1;
 import br.ufmg.dees.insane.model.femmodel.shape.Q8QP2;
@@ -351,39 +383,7 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to handle xml files. The
@@ -13047,7 +13047,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         0.0);
                   }
                 }
-              } else if (this.getSolution() instanceof GlobalLocalNonLinearNew) {
+              } else if (this.getSolution() instanceof GlobalLocalNonLinearNew||this.getModel().getProblemDriver() instanceof MfreePhysicallyNonLinear) {
                 int nRows;
                 nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
                 
@@ -13125,6 +13125,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
                 } else {
                   intVar = elm.getNodalPointInternalVariables();
+
                   intDualVar = elm.getNodalPointDualInternalVariables();
                 }
               }

@@ -13,7 +13,7 @@
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ *  
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
@@ -281,7 +281,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 			//.......................................................................
 
-			if (this.getCurrentStep() == 0){ // se o passo corrente e igual a 0, estamos na ETAPA GLOBAL INICIAL e passara aqui somente essa vez, solucionando linearmente
+			if(this.getCurrentStep() == 0){ // se o passo corrente e igual a 0, estamos na ETAPA GLOBAL INICIAL e passara aqui somente essa vez, solucionando linearmente
 
 				//*****************************************************************
 
@@ -648,17 +648,17 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 						
 							//Teste Débora 
 							stepLocal.getAssembler().update();
-							//p = ((StandardNewtonRaphson) this.stepLocal).getP();
+						
 							this.setCurrentStepLocal(1);
-						//	p = ((StandardNewtonRaphson) this.stepLocal).getP();
+						
 						}
 
 						if (this.getCurrentStepLocal() == 1) { 
 
 							stepLocal.setProportionalLoad(this.getLocalAssembler().setProportionalLoad());
-						//	p = ((StandardNewtonRaphson) this.stepLocal).getP();
+
 							stepLocal.setConstantLoad(this.getLocalAssembler().setConstantLoad());
-					//		p = ((StandardNewtonRaphson) this.stepLocal).getP();
+
 						}
 
 						//****************************************************
