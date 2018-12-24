@@ -230,7 +230,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	@Override
 	public void execute() throws Exception {
 	  
-	  boolean print = true; 
+	  boolean print = false; 
 	  
 	  System.out.println("LambdaEnriquecido disp");
 		IVector xuEst =  null;
