@@ -546,6 +546,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 								IVector desloc = stepLocal.getAssembler().getXu();
 								System.out.println("\nDESLOC = " + desloc + "\n");
 								IVector force = stepLocal.getAssembler().getFp();
+                System.out.println("\nFORCE = " + force + "\n");
 								double strainEnergyLocal = (desloc.dot(force)) / 2;
 								System.out.println("\nEnergia de Deforma��o, Etapa Local = " + strainEnergyLocal + "\n");
 
