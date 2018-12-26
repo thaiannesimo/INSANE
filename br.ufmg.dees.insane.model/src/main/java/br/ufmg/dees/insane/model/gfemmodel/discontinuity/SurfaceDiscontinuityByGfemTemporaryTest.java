@@ -26,6 +26,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.Tetra4;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.SurfaceDiscontinuityByGfem.PolygonSignedArea;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -315,6 +316,29 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     
     System.out.println("////////////////////////////////////////////////////////");
   }
+  
+  private static void testPolygonSignedArea() {
+    List<double[]> poly = new ArrayList<double[]>();
+    poly.add(new double[]{0, 0, 0});
+    poly.add(new double[]{10.0, 0, 0});
+    poly.add(new double[]{10.0, 3.0, 4.0});
+    poly.add(new double[]{0, 3.0, 4.0});
+    
+    List<double[]> polyTranslated = new ArrayList<double[]>();
+    polyTranslated.add(new double[]{5.0, 5.0, 5.0});
+    polyTranslated.add(new double[]{15.0, 5.0, 5.0});
+    polyTranslated.add(new double[]{15.0, 8.0, 9.0});
+    polyTranslated.add(new double[]{5.0, 8.0, 9.0});
+    
+    PolygonSignedArea a1 = new PolygonSignedArea();
+    double area1 = a1.area(poly);
+    
+    PolygonSignedArea a2 = new PolygonSignedArea();
+    double area2 = a2.area(polyTranslated);
+    
+    System.out.println("Area of polygon = " + area1);
+    System.out.println("Area of polygon translated = " + area2);
+  }
 
   /**
    * The main method of this class.
@@ -327,7 +351,9 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
 
     // testIsInsideTetrahedron();
     
-    testPointLiesInsideMe();
+    // testPointLiesInsideMe();
+    
+    testPolygonSignedArea();
   }
 
 }

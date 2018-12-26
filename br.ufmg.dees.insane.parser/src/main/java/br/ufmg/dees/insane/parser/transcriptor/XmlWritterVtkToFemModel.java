@@ -172,6 +172,7 @@ public class XmlWritterVtkToFemModel {
       text.println("        <NumberOfAdditionalBranchEnrichedLayers>" + new Integer(0) + "</NumberOfAdditionalBranchEnrichedLayers>");
       text.println("        <DiscardBranchEnrichedElementsOnDCMComputations>" + "false" + "</DiscardBranchEnrichedElementsOnDCMComputations>");
       text.println("        <TreatBlendingElements>" + "false" + "</TreatBlendingElements>");
+      text.println("        <OffsetSurfaceDiscontinuity>" + "false" + "</OffsetSurfaceDiscontinuity>");
       text.println("      </Discontinuity>");
       text.println("    </DiscontinuityList>");
     }

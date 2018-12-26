@@ -461,7 +461,7 @@ public class Vertex {
       totalArea += areaFacet;
       numberOfFacets++;
     }
-    return Math.sqrt(totalArea / numberOfFacets);
+    return (1.0 * Math.sqrt(totalArea / numberOfFacets));
   }
 
   /**

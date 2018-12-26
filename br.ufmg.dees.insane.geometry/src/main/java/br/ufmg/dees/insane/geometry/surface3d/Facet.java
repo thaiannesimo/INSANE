@@ -213,7 +213,7 @@ public class Facet {
       IVector v = this.getSecondVector();
       v.negate();
       IVector crossProduct = u.cross(v);
-      area = 0.5 * (crossProduct.norm());
+      area = Math.abs(0.5 * (crossProduct.norm()));
     } else {
       System.out.println("The facet has to be a triangle");
     }

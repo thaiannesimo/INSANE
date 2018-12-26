@@ -40,7 +40,6 @@ public class FemModel1DSurfaceDiscontinuityTip {
   public void init(List<FacetEdge> tipEdges, List<Vertex> tipVertices) { 
     int nodeCounter = 0;
     ListIterator<Vertex> orderedVerticesIterator = tipVertices.listIterator();
-    //ListIterator<Vertex> orderedVerticesIterator = orderedVertices.listIterator();
     while (orderedVerticesIterator.hasNext()) {
       Vertex orderedVertex = orderedVerticesIterator.next();
       FemModel1DNode node = new FemModel1DNode();
@@ -52,6 +51,7 @@ public class FemModel1DSurfaceDiscontinuityTip {
       }
     }
     int elmCounter = 0;
+    int edgeCounter = 0;
     ListIterator<FacetEdge> orderedEdgesIterator = tipEdges.listIterator();
     while (orderedEdgesIterator.hasNext()) {
       FacetEdge orderedEdge = orderedEdgesIterator.next();
@@ -64,26 +64,22 @@ public class FemModel1DSurfaceDiscontinuityTip {
         }
       }
       if (numberOfValidVertices > 1) {
-        FemModel1DElement element = new FemModel1DElement();
-        element.setLabel(elmCounter);
-        element.setMyEdge(orderedEdge);
-        this.elements.add(element);
-        elmCounter++;
-      }
-    }
-    ListIterator<FemModel1DElement> elms = this.elements.listIterator();
-    while (elms.hasNext()) {
-      FemModel1DElement elm = elms.next();
-      ListIterator<FemModel1DNode> nodes = this.nodes.listIterator();
-      while (nodes.hasNext()) {
-        FemModel1DNode node = nodes.next();
-        ListIterator<Vertex> vertices = elm.getMyEdge().getMyVertices().listIterator();
-        while (vertices.hasNext()) {
-          Vertex vtx = vertices.next();
-          if (node.getVertex().equals(vtx)) {
-            elm.addNode(node);
-          }
-        } 
+        for (int i = 0; i < numberOfValidVertices - 1; i++) {
+          FemModel1DElement element = new FemModel1DElement();
+          element.addNode(nodes.get(edgeCounter + i));
+          element.addNode(nodes.get(edgeCounter + i + 1));
+          List<Vertex> newVertices = new ArrayList<Vertex>();
+          newVertices.add(nodes.get(edgeCounter + i).getVertex());
+          newVertices.add(nodes.get(edgeCounter + i + 1).getVertex());
+          element.setLabel(elmCounter);
+          FacetEdge newEdge = new FacetEdge();
+          newEdge.setMyVertices(newVertices);
+          newEdge.setTipFacetEdge(orderedEdge.isTipFacetEdge());
+          element.setMyEdge(newEdge);
+          this.elements.add(element);
+          elmCounter++;
+        }
+        edgeCounter++;
       }
     }
   }

@@ -151,6 +151,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
               int numAddBranchEnrLayers = 0;
               boolean discardBranchEnrichedElementsOnDcmComputations = false;
               boolean treatBlendingElements = false;
+              boolean offsetSurfaceDiscontinuity = false;
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
@@ -211,16 +212,24 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                 StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                 treatBlendingElements = Boolean.parseBoolean(stk.nextToken());
               } // end of Read "<TreatBlendingElements ...>"
+              
+              // Read "<OffsetSurfaceDiscontinuity ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "OffsetSurfaceDiscontinuity"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                offsetSurfaceDiscontinuity = Boolean.parseBoolean(stk.nextToken());
+              } // end of Read "<OffsetSurfaceDiscontinuity ...>"
 
               if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
                 if (crackTipVertices == null) {
                   ((GFemModel) super.getModel()).getDiscontinuities2()
                       .add(new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, numAddBranchEnrLayers, 
-                      discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements));
+                      discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity));
                 } else {
                   ((GFemModel) super.getModel()).getDiscontinuities2()
                       .add(new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, crackTipVertices, 
-                      numAddBranchEnrLayers, discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements));
+                      numAddBranchEnrLayers, discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity));
                 }
 
                 ((GFemModel) super.getModel()).setDiscontinuityType(DiscontinuityType);
@@ -629,21 +638,30 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       fmt.applyPattern("000");
       StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename1.append("STEP-").append(fmt.format(((StaticEquilibriumPath) super.getSolution()).getStep().getLabel())); 
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        if (nStep > 0) {
+          completeFilename1.append("STEP-").append(fmt.format(nStep - 1));
+        }
       }
       completeFilename1.append("-Tip_Normal_Vectors");
       completeFilename1.append(".vtk");
       
       StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename2.append("STEP-").append(fmt.format(((StaticEquilibriumPath) super.getSolution()).getStep().getLabel())); 
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        if (nStep > 0) {
+          completeFilename2.append("STEP-").append(fmt.format(nStep - 1));
+        } 
       }
       completeFilename2.append("-Tip_Tangent_Vectors");
       completeFilename2.append(".vtk");
       
       StringBuilder completeFilename3 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename3.append("STEP-").append(fmt.format(((StaticEquilibriumPath) super.getSolution()).getStep().getLabel())); 
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        if (nStep > 0) {
+          completeFilename3.append("STEP-").append(fmt.format(nStep - 1));
+        } 
       }
       completeFilename3.append("-Tip_Conormal_Vectors");
       completeFilename3.append(".vtk");
@@ -704,14 +722,20 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       fmt.applyPattern("000");
       StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename1.append("STEP-").append(fmt.format(((StaticEquilibriumPath) super.getSolution()).getStep().getLabel())); 
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        if (nStep > 0) {
+          completeFilename1.append("STEP-").append(fmt.format(nStep - 1));
+        }
       }
       completeFilename1.append("-Surface_Normal_Vectors");
       completeFilename1.append(".vtk");
       
       StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename2.append("STEP-").append(fmt.format(((StaticEquilibriumPath) super.getSolution()).getStep().getLabel())); 
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        if (nStep > 0) {
+          completeFilename2.append("STEP-").append(fmt.format(nStep - 1));
+        }
       }
       completeFilename2.append("-Facets_Normal_Vectors");
       completeFilename2.append(".vtk");
@@ -741,21 +765,30 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       fmt.applyPattern("000");
       StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename1.append("STEP-").append(fmt.format(((StaticEquilibriumPath) super.getSolution()).getStep().getLabel())); 
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        if (nStep > 0) {
+          completeFilename1.append("STEP-").append(fmt.format(nStep - 1));
+        }
       }
       completeFilename1.append("-Branch_Enriched_Nodes");
       completeFilename1.append(".vtk");
       
       StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename2.append("STEP-").append(fmt.format(((StaticEquilibriumPath) super.getSolution()).getStep().getLabel())); 
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        if (nStep > 0) {
+          completeFilename2.append("STEP-").append(fmt.format(nStep - 1));
+        } 
       }
       completeFilename2.append("-Sign_Enriched_Nodes");
       completeFilename2.append(".vtk");
       
       StringBuilder completeFilename3 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename3.append("STEP-").append(fmt.format(((StaticEquilibriumPath) super.getSolution()).getStep().getLabel())); 
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        if (nStep > 0) {
+          completeFilename3.append("STEP-").append(fmt.format(nStep - 1));
+        }; 
       }
       completeFilename3.append("-Blend_Branch_Enriched_Nodes");
       completeFilename3.append(".vtk");
@@ -819,8 +852,9 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
       StringBuilder completeFilename2 = new StringBuilder(sbBaseFileName);
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename1.append("STEP-").append(fmt.format(((StaticEquilibriumPath) super.getSolution()).getStep().getLabel())); 
-        completeFilename2.append("STEP-").append(fmt.format(((StaticEquilibriumPath) super.getSolution()).getStep().getLabel()));
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        completeFilename1.append("STEP-").append(fmt.format(nStep)); 
+        completeFilename2.append("STEP-").append(fmt.format(nStep));
       }
       completeFilename1.append("-Crack_2D_Front_Inside_Boundaries");
       completeFilename1.append(".vtk");
