@@ -79,8 +79,12 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
 		while (le.hasNext()) {
 		  Element aux = le.next();
 		  ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
-      GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
-      EnrichedShape shape = (EnrichedShape) aux.getShape();
+      //GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
+      //EnrichedShape shape = (EnrichedShape) aux.getShape();
+      
+		  GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();  
+      EnrichedShape shape = (EnrichedShape) e.getShape();
+      
       IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
   		while (gns.hasNext()) {
   			Degeneration degeneration = gns.next();

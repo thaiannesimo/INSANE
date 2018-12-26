@@ -232,7 +232,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	  
 	  boolean print = true; 
 	  
-	  System.out.println("LambdaEnriquecido disp");
+	  IConsole.println("LambdaEnriquecido disp");
 		IVector xuEst =  null;
 		double uPrevious = 0.0;
 		
@@ -504,17 +504,17 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			disControlLocal.setLoadFactor(dispStepLocal);
 			//--------------------------------------------------------------------------------------------------------------------------------------------------
 
-			// Para malha 192 elementos (getNode 109)
-			 eqNumberLocal = this.getAssembler().getModel().getNode("109").getNodeValues(Node.EQUATIONS)
-           .getIntPointValue(disControlLocal.getDirectionControl() - 1); // pegou no Assembler global o deslocamento na direçãoo 1 ou 2 do nó local equivalente ao global
-			 xLocal = this.getAssembler().getXu();
-			 dispStepLocal = xLocal.getElement(eqNumberLocal-1) / numMaxStepsLocal;
-			
-			 if(print){  
-			     System.out.println("\nDispStepLocal = " + dispStepLocal + "\n");
-			 }
-  
-			 disControlLocal.setLoadFactor(dispStepLocal);
+//			// Para malha 192 elementos (getNode 109)
+//			 eqNumberLocal = this.getAssembler().getModel().getNode("109").getNodeValues(Node.EQUATIONS)
+//           .getIntPointValue(disControlLocal.getDirectionControl() - 1); // pegou no Assembler global o deslocamento na direçãoo 1 ou 2 do nó local equivalente ao global
+//			 xLocal = this.getAssembler().getXu();
+//			 dispStepLocal = xLocal.getElement(eqNumberLocal-1) / numMaxStepsLocal;
+//			
+//			 if(print){  
+//			     System.out.println("\nDispStepLocal = " + dispStepLocal + "\n");
+//			 }
+//  
+//			 disControlLocal.setLoadFactor(dispStepLocal);
 
 			
 			
@@ -824,19 +824,14 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 				ArrayList<ArrayList<String>> fatherInfo = new ArrayList<ArrayList<String>>();
 
 				fatherInfo = this.getFatherInfo();
-
 				this.setLocalInGlobal(fatherInfo);
-
 				this.createGLDofs();
-
 				globalAssembler.numberEquations();
 
 				// rps
 
 				if (globalAssembler instanceof GFemAssemblerSparse) { // createGLDofs() changes the sparse pattern. Thus, rebuild it.
-
 					((GFemAssemblerSparse) globalAssembler).setSparseDs();
-
 				}
 
 				// Back to global solution
@@ -844,89 +839,54 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 				if (globalAssembler.getSizeOfXu() != 0) {
 				  if(print){
 					System.out.println("\n.....................................................................");
-
 					System.out.println("Resolvendo a Etapa Global Linear Enriquecida " + String.format("%02d", (int) this.stepNumber));
-
 					System.out.println(".....................................................................");
 				  }
 					sel.setBVector(new IVector(globalAssembler.getSizeOfXu()));
-
 					globalAssembler.addLoading(loadCombination);
 
 					if ((globalAssembler instanceof GFemAssembler) && (this.restraintCombination != null)) {
-
 						((GFemAssembler) globalAssembler).addRestraints(restraintCombination);
-
 					}
 
 
 			          //crack propagation is active in the 3rd step of global-local analysis
-
 			          if (isWithCrackPropagation) {
-
 			            ((GFemModel) this.getAssembler().getModel()).setWithCrackPropagation(true);
-
 			          }
 
 
 					IVector v = globalAssembler.getNp();
-
 					sel.addToBVector(v);
-
 					sel.addToBVector(globalAssembler.getEp());
-
 					sel.getBVector(); // sel.getBVector().scale(mult);
-
 					sel.addToBVector(this.getTotalCupXp());
-
 					IMatrix totalCuu = globalAssembler.getTotalCuu();
-
 					sel.setAMatrix(totalCuu);
 
 					// Choice of the solver:
 
 					long startTime = System.currentTimeMillis();
-
 					if (this.GlobalLocalSolverType == 1) { // Cholesky method
-
 						sel.choleskySolver(totalCuu, sel.getBVector());
-
 					} else if (this.GlobalLocalSolverType == 2) { // Crout method
-
 						sel.croutSolver(totalCuu, sel.getBVector());
-
 					} else if (this.GlobalLocalSolverType == 3) { // Pre-Conditioned
-
 						// Conjugate Gradients method
-
 						sel.preconditionedConjugateGradientsSolver(totalCuu, sel.getBVector());
-
 					} else if (this.GlobalLocalSolverType == 4) { // Babuska Method with
-
 						// PCCG
-
 						sel.babuskaSolverWithPccgDiag(totalCuu, sel.getBVector());
-
 					} else if (this.GlobalLocalSolverType == 200) { // SuiteSparse
-
 						double[] w = new double[sel.getBVector().getSize()];
-
 						w = ((SparseMatrix) totalCuu).sparseSolver(sel.getBVector().getVector(), w);
-
 						sel.setXVector(new IVector(w));
-
 					} else if (this.GlobalLocalSolverType == 201) { // SuiteSparse with Babuska solver
-
 						double[] w = new double[sel.getBVector().getSize()];
-
 						w = ((SparseMatrix) totalCuu).babuskaSparseSolver(sel.getBVector().getVector(), w);
-
 						sel.setXVector(new IVector(w));
-
 					} else {
-
 						sel.croutSolver();
-
 					}
 
 					long endTime = System.currentTimeMillis();
@@ -935,23 +895,15 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					}
 
 					globalAssembler.setXu(sel.getXVector());
-
 					sel.setAMatrix(globalAssembler.getTotalCpu());
-
 					sel.setXVector(globalAssembler.getXu());
-
 					sel.solverB();
-
 					sel.subFromBVector(globalAssembler.getEu());
-
 					sel.addToBVector(this.getTotalCppXp());
 
 					// Subtracting possibles dual variables previously set.
-
 					sel.subFromBVector(globalAssembler.getNu());
-
 					globalAssembler.setNu(sel.getBVector());
-
 					globalAssembler.setXp();
 				//	globalAssembler.update(); // TESTE 11/11 TIRAR
 					
@@ -980,13 +932,16 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 				//	System.out.println(lambda + " " + x.getElement(eqNumber1-1) + " Nó 1");
           System.out.println("\n.....................................................................");
           
-					this.setCurrentStep(this.getCurrentStep() + 1);
+          
+          IConsole.println(lambda + " " + x.getElement(eqNumber-1));
+					
+          this.setCurrentStep(this.getCurrentStep() + 1);
 
 					IVector desl = globalAssembler.getX();
 					if(print){
 					  System.out.println("\nDeslocamento global, Etapa Global Enriquecida = " + desl + "\n");
 					}
-
+					
 					IVector forcint = globalAssembler.getE();
 					forcint.add(globalAssembler.getN());                                    
 					double strainEnergy = (desl.dot(forcint)) / 2;
@@ -998,14 +953,10 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					// VERIFICAR SE ESSE IF É NECESSÁRIO
 
 					if (this.getNumMaxSteps() > 1) {
-
 						for (int i = 0; i < stepLocal.getAssembler().getModel().getElementsList().size(); i++) {
-
 							GFemElement fatherElem = (GFemElement)
-
-									stepLocal.getAssembler().getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
-
-							fatherElem.setElementValues(fatherElem.STEP_GL, 2);
+							stepLocal.getAssembler().getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
+					    fatherElem.setElementValues(fatherElem.STEP_GL, 2);
 						}
 
 					}
@@ -1013,46 +964,32 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 				} else {
 
 					Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
-
 					while (it.hasNext()) {
-
 						globalAssembler.initLoading();
 						if(print){ 
 						  System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 						}
 
 						sel.setBVector(new IVector(globalAssembler.getSizeOfXp()));
-
 						sel.setAMatrix(globalAssembler.getTotalCpu());
-
 						sel.setXVector(globalAssembler.getXu());
-
 						sel.solverB();
-
 						sel.subFromBVector(globalAssembler.getEu());
-
 						sel.addToBVector(this.getTotalCppXp());
 
 						// Subtracting possibles dual variables previously set.
 
 						sel.subFromBVector(globalAssembler.getNu());
-
 						globalAssembler.setNu(sel.getBVector());
-
 						globalAssembler.setXp();
-
 						globalAssembler.update(); // atualizacao so aqui, para imprimir a resposta correta
 
 					}
-
 				}
-
 			} 
 
 			//................................................................
-
 			//FIM DA ETAPA LOCAL NAO LINEAR + ENRIQUECIMENTO DO GLOBAL
-
 			//................................................................
 
 			//atualizar o u de controle
@@ -1074,19 +1011,15 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 		if(print){
 		  System.out.println("\n----------------------------------------------------------------------------");
-
 		  System.out.println("----------------         FIM DO EXECUTE " + String.format("%02d", (int) this.stepNumber) + "        ----------");
-
 		  System.out.println("----------------------------------------------------------------------------");
 		}
 	}
 
 
-	//����������������������������������������������������������������
-
+	//****************************************************************
 	// FIM DO EXECUTE
-
-	//����������������������������������������������������������������
+	//****************************************************************
 
 	
 	 private void loadGlobalResultsIntoLocalModel(Assembler localAssembler){
@@ -1188,7 +1121,6 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	
 	
 		/**
-
 		 * Returns the Cup*Xp of global Assembler FemModel.
 	 	 * <p>
 		 * The data is stored in the same order of equations.<br>
