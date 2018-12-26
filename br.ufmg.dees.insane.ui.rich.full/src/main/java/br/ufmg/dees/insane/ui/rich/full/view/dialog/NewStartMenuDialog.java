@@ -24,13 +24,15 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.full;
+package br.ufmg.dees.insane.ui.rich.full.view.dialog;
 
 import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuiltUpCommand;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.command.OpenCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.NewJoglFrameModelCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.OpenNewPlaneGeoModelCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXmlCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.LoadXyzPlotCommand;

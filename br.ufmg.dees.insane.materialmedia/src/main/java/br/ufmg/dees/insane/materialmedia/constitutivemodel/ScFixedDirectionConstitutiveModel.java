@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -38,6 +37,7 @@ import java.util.HashMap;
 
 /**
  * This class represents a seared constitutive model.
+ * 
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
@@ -91,21 +91,9 @@ public class ScFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 
     if (!((Boolean) previous.get(SmearedCrackingConstitutiveModel.IS_CRACKED)).booleanValue()) {
 
-//    	IMatrix aux = am.getActiveInternalVariablesTensor(e);
-//      aux.trim(2, 2);
-//      IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
-//      IMatrix values = ievd.getD();
-//      IVector eigenvalues = new IVector(values.getNumCol());
-//      for (int i = 0; i < 2; i++) {
-//        eigenvalues.setElement(i, values.getElement(i, i));
-//      }
-//      IMatrix ev = new IMatrix(ievd.getV());
-//      ev.transpose();
-//      IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
-
-	  IVector eigenvalues = am.getPrincipalValues(e);
-	  double angle = am.getPrincipalDirection(e);
-	  IMatrix transMatrix = am.getStrainTransformationMatrix(angle);
+      IVector eigenvalues = am.getPrincipalValues(e);
+      double angle = am.getPrincipalDirection(e);
+      IMatrix transMatrix = am.getStrainTransformationMatrix(angle);
 
       cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
       cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);

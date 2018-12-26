@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.full;
+package br.ufmg.dees.insane.ui.rich.full.view.command;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -32,7 +32,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.full.view.dialog.NewStartMenuDialog;
 import br.ufmg.dees.insane.ui.rich.geo.FramedStaticLinearInternalInterfaceGeoJogl;
+import br.ufmg.dees.insane.ui.rich.geo.PlaneInternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglViewState;
 
@@ -49,10 +51,10 @@ import javax.swing.JOptionPane;
 import javax.swing.WindowConstants;
 
 /**
- * OpenNewFrameGeoModelCommand class.
+ * OpenNewPlaneGeoModelCommand class.
  * @author Jale
  */
-public class OpenNewFrameGeoModelCommand implements Command {
+public class OpenNewPlaneGeoModelCommand implements Command {
 
   private InsaneInterface frame;
   private JFileChooser fileChooser;
@@ -65,7 +67,7 @@ public class OpenNewFrameGeoModelCommand implements Command {
    * Constructor.
    * @param parent The InternalInterface
    */
-  public OpenNewFrameGeoModelCommand(InsaneInterface parent) {
+  public OpenNewPlaneGeoModelCommand(InsaneInterface parent) {
     this.frame = parent;
     bundle = ResourceBundle.getBundle("UiRichPrep", frame.getLocale());
   }
@@ -75,7 +77,7 @@ public class OpenNewFrameGeoModelCommand implements Command {
    * @param parent The InternalInterface
    * @param dialog The NewStartMenuDialog
    */
-  public OpenNewFrameGeoModelCommand(InsaneInterface parent, NewStartMenuDialog dialog) {
+  public OpenNewPlaneGeoModelCommand(InsaneInterface parent, NewStartMenuDialog dialog) {
     this.frame = parent;
     bundle = ResourceBundle.getBundle("UiRichPrep", frame.getLocale());
     this.dialog = dialog;
@@ -87,36 +89,40 @@ public class OpenNewFrameGeoModelCommand implements Command {
    */
   public void execute() {
 
-    if (ModelList.getModelList().size() == 0) {
-      fileChooser = new JFileChooser();
-      String s = bundle.getString("dlgModelName_msg1");
-      fileChooser.setSelectedFile(new File(s));
-      fileChooser.setFileFilter(new ExtensionFileFilter("igeo", "INSANE-PREP Files"));
-      fileChooser.setDialogTitle(bundle.getString("dlgModelName_msg0"));
-      fileChooser.setApproveButtonText(bundle.getString("btnOk"));
+    // if (ModelList.getModelList().size() == 0) {
+    fileChooser = new JFileChooser();
+    String s = bundle.getString("dlgModelName_msg1");
+    fileChooser.setSelectedFile(new File(s));
+    fileChooser.setFileFilter(new ExtensionFileFilter("igeo", "INSANE-PREP Files"));
+    fileChooser.setDialogTitle(bundle.getString("dlgModelName_msg0"));
+    fileChooser.setApproveButtonText(bundle.getString("btnOk"));
 
-      int optionButton = fileChooser.showDialog(frame, null);
+    int optionButton = fileChooser.showDialog(frame, null);
 
-      if (optionButton == JFileChooser.APPROVE_OPTION) {
-        String modelName = fileChooser.getSelectedFile().getName();
-        String path = fileChooser.getSelectedFile().getPath();
-        frame.setPath(path);
+    if (optionButton == JFileChooser.APPROVE_OPTION) {
+      String modelName = fileChooser.getSelectedFile().getName();
+      String path = fileChooser.getSelectedFile().getPath();
+      frame.setPath(path);
 
-        FramedStaticLinearInternalInterfaceGeoJogl intFrame = new FramedStaticLinearInternalInterfaceGeoJogl();
-        intFrame.setPath(path);
-        intFrame.setModelName(modelName);
+      PlaneInternalInterfaceGeo intFrame = new PlaneInternalInterfaceGeo();
+      intFrame.setPath(path);
+      intFrame.setModelName(modelName);
 
-        ((FramedStaticLinearInternalInterfaceGeoJogl) intFrame).getModel().setId(modelName);
+      ((PlaneInternalInterfaceGeo) intFrame).getModel().setId(modelName);
 
-        // Saving the model.
-        save(intFrame, path, modelName);
+      // Saving the model.
+      save(intFrame, path, modelName);
 
-        // Opening a dialog to set the limits.
-        // GridSettingsDialog dlg = new GridSettingsDialog(intFrame);
-        // dlg.setVisible(true);
+      // Opening a dialog to set the limits.
+      // GridSettingsDialog dlg = new GridSettingsDialog(intFrame);
+      // dlg.setVisible(true);
 
-      } else {
-        this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
+      // } else {
+      // this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
+      // }
+
+      if (hasDialog) {
+        this.dialog.dispose();
       }
     }
   }
@@ -128,8 +134,8 @@ public class OpenNewFrameGeoModelCommand implements Command {
    * @param path path
    * @param label label
    */
-  private void save(FramedStaticLinearInternalInterfaceGeoJogl parent, String path, String label) {
-    if (parent instanceof FramedStaticLinearInternalInterfaceGeoJogl) {
+  private void save(PlaneInternalInterfaceGeo parent, String path, String label) {
+    if (parent instanceof PlaneInternalInterfaceGeo) {
       Object objAux = new Object();
       try {
         ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
@@ -247,7 +253,7 @@ public class OpenNewFrameGeoModelCommand implements Command {
   }
 
   /**
-   * Sets the frame.
+   * Sets frame.
    * @param frame the frame to set
    */
   public void setFrame(InsaneInterface frame) {
