@@ -12916,6 +12916,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                               elmIPCoord.addChild(fac.createOMText(" "));
                             }
                           }
+                          
                           elmElmDegeneration.addChild(elmIPCoord);
 
                           elmElmDegenerationList.addChild(elmElmDegeneration);

@@ -667,6 +667,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
   @Override
   public void execute() throws Exception {
     int tempCount = 1;
+    boolean print = false; 
     
     this.numEq = assembler.getSizeOfXu();
     this.dxq = new IVector(numEq);
@@ -758,20 +759,26 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
-      if(convResult){
-        System.out.println("MfreeStandardNR: currentIteration" + currentIteration);
-      }
       
+      if(print){
+        if(convResult){
+          System.out.println("MfreeStandardNR: currentIteration " + currentIteration);
+        }
+      }
       if (!convResult) {
         if (tempCount == 50) {
           tempCount = 0;
-          System.out.println("\nStep = " + stepCount + "; Iter. = " + currentIteration + "; Error = " + currentError);
+          if (print){
+            System.out.println("\nStep = " + stepCount + "; Iter. = " + currentIteration + "; Error = " + currentError);
+          }
           tempCount++;
         }
         currentIteration++;
       } else {
-        System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter." + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor)
+        if (print){
+          System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter." + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor)
             + "\nTotal load factor = " + this.loadFactorTotal + "\n");
+        }
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         this.initialXMfree = this.xMfree;
@@ -779,6 +786,8 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
       }
     }
   }
+  
+  
 
   @Override
   public int getLabel() {
