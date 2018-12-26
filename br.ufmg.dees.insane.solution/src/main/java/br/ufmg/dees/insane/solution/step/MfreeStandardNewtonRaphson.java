@@ -694,26 +694,26 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
       if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
         v = ((MfreeAssembler) this.assembler).getQlm();
       } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
-     //   v = ((MfreeAssembler) this.assembler).getRpm();
+        v = ((MfreeAssembler) this.assembler).getRpm();
       } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
         v = ((MfreeAssembler) this.assembler).getRNm();
         if (equilibriumType == (byte) 1) {
-          // v.add(((MfreeAssembler)
-          // this.assembler).getIncrementalRNmComplementary());
+           v.add(((MfreeAssembler)
+           this.assembler).getIncrementalRNmComplementary());
           v.add(((MfreeAssembler) this.assembler).getRNmComplementary());
         } else if (equilibriumType == (byte) 2) {
-          // v.add(((MfreeAssembler)
-          // this.assembler).getTotalRNmComplementary());
+           v.add(((MfreeAssembler)
+           this.assembler).getTotalRNmComplementary());
           v.add(((MfreeAssembler) this.assembler).getRNmComplementary());
         } else {
-          // v.add(((MfreeAssembler)
-          // this.assembler).getIncrementalRNmComplementary());
+           v.add(((MfreeAssembler)
+           this.assembler).getIncrementalRNmComplementary());
           v.add(((MfreeAssembler) this.assembler).getRNmComplementary());
         }
       }
 
       //Débora - 03-12-18 Teste para que o vetor da penalidad enão seja calculado 2x
-  //    this.r.add(v);
+   //   this.r.add(v);
     }
 
     this.rPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.r);

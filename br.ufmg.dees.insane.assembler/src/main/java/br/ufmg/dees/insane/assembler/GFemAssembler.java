@@ -341,6 +341,41 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
+
+    // Adding stiffness related with penalty method - Anelize
+    double penaltyFactor = this.getModel().getPenaltyParameter(); // taking
+    // penalty
+    // factor
+    // from
+    // model
+    if (penaltyFactor != 0) {
+      IMatrix cpmExpanded = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+      cpmExpanded.setZero();
+      elements = this.getModel().getElementsList().listIterator();
+      while (elements.hasNext()) {
+        Element element = elements.next();
+        int[] redEquations = this.getElementEquations(element);
+        IMatrix cpm = element.getCpm();
+        cpm.scale(penaltyFactor);
+        // Adding elements' stiffness matrix to model's stiffness matrix
+        for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+            int a = redEquations[i];
+            int b = redEquations[j];
+            if (a > 0 && b > 0) {
+              cpmExpanded.setElement(a - 1, b - 1, cpmExpanded.getElement(a - 1, b - 1) + cpm.getElement(i, j));
+            }
+          }
+        }
+
+      }
+      IVector result = cpmExpanded.mul(this.getXu());
+//      System.out.println("\nResult = " + result); 
+      efv.add(result);
+//      System.out.println("\nEfv1 = " + efv); 
+    }
+
+  //  System.out.println("\nFP = " + efv); 
     return (efv);
   }
 
@@ -418,6 +453,7 @@ public class GFemAssembler extends FemAssembler {
         }
       }
     }
+    
     // Adding forces related with penalty method
     double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); // taking penalty factor from model
     if (penaltyFactor != 0) {
