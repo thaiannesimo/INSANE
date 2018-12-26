@@ -1,0 +1,1197 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x00007f4c8472b51f, pid=17349, tid=0x00007f4c56e9f700
+#
+# JRE version: OpenJDK Runtime Environment (8.0_131-b11) (build 1.8.0_131-8u131-b11-2ubuntu1.16.04.3-b11)
+# Java VM: OpenJDK 64-Bit Server VM (25.131-b11 mixed mode linux-amd64 compressed oops)
+# Problematic frame:
+# V  [libjvm.so+0x67251f]
+#
+# Failed to write core dump. Core dumps have been disabled. To enable core dumping, try "ulimit -c unlimited" before starting Java again
+#
+# If you would like to submit a bug report, please visit:
+#   http://bugreport.java.com/bugreport/crash.jsp
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007f4c7c324800):  JavaThread "AWT-XAWT" daemon [_thread_in_vm, id=17384, stack(0x00007f4c56d9f000,0x00007f4c56ea0000)]
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000000
+
+Registers:
+RAX=0x0000000000000000, RBX=0x00007f4c7c324800, RCX=0x0000000000000000, RDX=0x00007f4c84fd29a9
+RSP=0x00007f4c56e9e810, RBP=0x00007f4c56e9e830, RSI=0x0000000000000000, RDI=0x00007f4c7c324800
+R8 =0x00000006c6c00400, R9 =0x00000006c6d738b0, R10=0x00007f4c6d5e12c4, R11=0x00007f4c6d5e1298
+R12=0x00007f4c7c3249e0, R13=0x0000000000000000, R14=0x0000000000000042, R15=0x00007f4c7c324800
+RIP=0x00007f4c8472b51f, EFLAGS=0x0000000000010202, CSGSFS=0x002b000000000033, ERR=0x0000000000000004
+  TRAPNO=0x000000000000000e
+
+Top of Stack: (sp=0x00007f4c56e9e810)
+0x00007f4c56e9e810:   00007f4c7c3249e0 00007f4bf00185c0
+0x00007f4c56e9e820:   0000000000000000 00007f4c64fd2b00
+0x00007f4c56e9e830:   00007f4c56e9e860 00007f4c64daff74
+0x00007f4c56e9e840:   00007f4c6cc28bb8 00007f4bf00185c0
+0x00007f4c56e9e850:   00007f4c56e9e910 00007f4c56e9e8e0
+0x00007f4c56e9e860:   0000000000000000 00007f4c648783c0
+0x00007f4c56e9e870:   00007f4c6cc28bb8 00007f4c56e9e8a0
+0x00007f4c56e9e880:   0000000000000000 00007f4c6486ff93
+0x00007f4c56e9e890:   00007f4c56e9e910 00007f4c64da7cef
+0x00007f4c56e9e8a0:   00007f4c56e9e8f0 00007f4c6d5e1336
+0x00007f4c56e9e8b0:   0000000000000000 00007f4c6d412476
+0x00007f4c56e9e8c0:   00000006c6c07630 00007f4c6d06b26c
+0x00007f4c56e9e8d0:   0000000000000007 000000076ef12d88
+0x00007f4c56e9e8e0:   00000006c6c00100 0000000000000000
+0x00007f4c56e9e8f0:   00007f4c56e9e970 00007f4c6d007850
+0x00007f4c56e9e900:   00007f4c56e9e970 00007f4c6d007850
+0x00007f4c56e9e910:   0000000000000000 00007f4c6d007b90
+0x00007f4c56e9e920:   00007f4bf4001270 00000006c6c07630
+0x00007f4c56e9e930:   00007f4c56e9e930 00007f4c6cd25774
+0x00007f4c56e9e940:   00007f4c56e9e9b8 00007f4c6cd2f220
+0x00007f4c56e9e950:   0000000000000000 00007f4c6cd258b0
+0x00007f4c56e9e960:   00007f4c56e9e910 00007f4c56e9e9b0
+0x00007f4c56e9e970:   00007f4c56e9ea00 00007f4c6d00807d
+0x00007f4c56e9e980:   0000000000000000 00000007717ad828
+0x00007f4c56e9e990:   0000000000000000 0000000000000000
+0x00007f4c56e9e9a0:   0000000000000000 00000006c6c07630
+0x00007f4c56e9e9b0:   0000000000000000 00000006c6c075d8
+0x00007f4c56e9e9c0:   00007f4c56e9e9c0 00007f4c6cd255b5
+0x00007f4c56e9e9d0:   00007f4c56e9ea10 00007f4c6cd2f220
+0x00007f4c56e9e9e0:   0000000000000000 00007f4c6cd255c0
+0x00007f4c56e9e9f0:   00007f4c56e9e9b0 00007f4c56e9ea10
+0x00007f4c56e9ea00:   00007f4c56e9ea58 00007f4c6d0080c2 
+
+Instructions: (pc=0x00007f4c8472b51f)
+0x00007f4c8472b4ff:   ac de 00 00 74 0a 48 89 df 31 db e8 21 6d 39 00
+0x00007f4c8472b50f:   48 89 df e8 b9 f5 ff ff 90 48 8d 15 8a 74 8a 00
+0x00007f4c8472b51f:   49 8b 45 00 80 3a 00 74 60 48 8d 35 b1 94 88 00
+0x00007f4c8472b52f:   8b 50 08 8b 4e 08 48 d3 e2 48 89 d1 48 03 0e 48 
+
+Register to memory mapping:
+
+RAX=0x0000000000000000 is an unknown value
+RBX=0x00007f4c7c324800 is a thread
+RCX=0x0000000000000000 is an unknown value
+RDX=0x00007f4c84fd29a9: <offset 0xf199a9> in /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/libjvm.so at 0x00007f4c840b9000
+RSP=0x00007f4c56e9e810 is pointing into the stack for thread: 0x00007f4c7c324800
+RBP=0x00007f4c56e9e830 is pointing into the stack for thread: 0x00007f4c7c324800
+RSI=0x0000000000000000 is an unknown value
+RDI=0x00007f4c7c324800 is a thread
+R8 =0x00000006c6c00400 is an oop
+[I 
+ - klass: {type array int}
+ - length: 9
+R9 =0x00000006c6d738b0 is an oop
+sun.util.logging.PlatformLogger$DefaultLoggerProxy 
+ - klass: 'sun/util/logging/PlatformLogger$DefaultLoggerProxy'
+R10=0x00007f4c6d5e12c4 is at entry_point+68 in (nmethod*)0x00007f4c6d5e1110
+R11=0x00007f4c6d5e1298 is at entry_point+24 in (nmethod*)0x00007f4c6d5e1110
+R12=0x00007f4c7c3249e0 is an unknown value
+R13=0x0000000000000000 is an unknown value
+R14=0x0000000000000042 is an unknown value
+R15=0x00007f4c7c324800 is a thread
+
+
+Stack: [0x00007f4c56d9f000,0x00007f4c56ea0000],  sp=0x00007f4c56e9e810,  free space=1022k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [libjvm.so+0x67251f]
+C  [libawt_xawt.so+0x35f74]
+C  [libX11.so.6+0x643c0]  _XimServerDestroy+0x70
+
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+J 1728  sun.awt.X11.XlibWrapper.XFilterEvent(JJ)Z (0 bytes) @ 0x00007f4c6d5e12c4 [0x00007f4c6d5e1280+0x44]
+j  sun.awt.X11.XToolkit.run(Z)V+300
+j  sun.awt.X11.XToolkit.run()V+5
+j  java.lang.Thread.run()V+11
+v  ~StubRoutines::call_stub
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+  0x00007f4bf0313000 JavaThread "Thread-3" [_thread_blocked, id=17481, stack(0x00007f4c5525e000,0x00007f4c5535f000)]
+  0x00007f4bf0312000 JavaThread "Thread-2" [_thread_blocked, id=17480, stack(0x00007f4c5515d000,0x00007f4c5525e000)]
+  0x00007f4c7c00f800 JavaThread "DestroyJavaVM" [_thread_blocked, id=17350, stack(0x00007f4c85d10000,0x00007f4c85e11000)]
+  0x00007f4c7c9d2800 JavaThread "TimerQueue" daemon [_thread_blocked, id=17388, stack(0x00007f4c55a64000,0x00007f4c55b65000)]
+  0x00007f4c7c962000 JavaThread "AWT-EventQueue-0" [_thread_blocked, id=17387, stack(0x00007f4c55e50000,0x00007f4c55f51000)]
+  0x00007f4c7c95d800 JavaThread "AWT-Shutdown" [_thread_blocked, id=17386, stack(0x00007f4c5672f000,0x00007f4c56830000)]
+=>0x00007f4c7c324800 JavaThread "AWT-XAWT" daemon [_thread_in_vm, id=17384, stack(0x00007f4c56d9f000,0x00007f4c56ea0000)]
+  0x00007f4c7c300800 JavaThread "Java2D Disposer" daemon [_thread_blocked, id=17383, stack(0x00007f4c640f3000,0x00007f4c641f4000)]
+  0x00007f4c7c0dc800 JavaThread "Service Thread" daemon [_thread_blocked, id=17381, stack(0x00007f4c653f8000,0x00007f4c654f9000)]
+  0x00007f4c7c0d7000 JavaThread "C1 CompilerThread3" daemon [_thread_blocked, id=17380, stack(0x00007f4c654f9000,0x00007f4c655fa000)]
+  0x00007f4c7c0d5000 JavaThread "C2 CompilerThread2" daemon [_thread_blocked, id=17379, stack(0x00007f4c655fa000,0x00007f4c656fb000)]
+  0x00007f4c7c0d3000 JavaThread "C2 CompilerThread1" daemon [_thread_blocked, id=17378, stack(0x00007f4c656fb000,0x00007f4c657fc000)]
+  0x00007f4c7c0d0800 JavaThread "C2 CompilerThread0" daemon [_thread_blocked, id=17377, stack(0x00007f4c657fc000,0x00007f4c658fd000)]
+  0x00007f4c1c001000 JavaThread "JDWP Command Reader" daemon [_thread_blocked, id=17373, stack(0x00007f4c658fd000,0x00007f4c659fe000)]
+  0x00007f4c7c0ce000 JavaThread "JDWP Event Helper Thread" daemon [_thread_blocked, id=17372, stack(0x00007f4c659fe000,0x00007f4c65aff000)]
+  0x00007f4c7c0ca800 JavaThread "JDWP Transport Listener: dt_socket" daemon [_thread_blocked, id=17371, stack(0x00007f4c65aff000,0x00007f4c65c00000)]
+  0x00007f4c7c0b7800 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=17369, stack(0x00007f4c66600000,0x00007f4c66701000)]
+  0x00007f4c7c091800 JavaThread "Finalizer" daemon [_thread_blocked, id=17368, stack(0x00007f4c66701000,0x00007f4c66802000)]
+  0x00007f4c7c08c800 JavaThread "Reference Handler" daemon [_thread_blocked, id=17367, stack(0x00007f4c66802000,0x00007f4c66903000)]
+
+Other Threads:
+  0x00007f4c7c085000 VMThread [stack: 0x00007f4c66903000,0x00007f4c66a04000] [id=17366]
+  0x00007f4c7c0de800 WatcherThread [stack: 0x00007f4c652f7000,0x00007f4c653f8000] [id=17382]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap:
+ PSYoungGen      total 70144K, used 37185K [0x000000076cf00000, 0x0000000772000000, 0x00000007c0000000)
+  eden space 61440K, 55% used [0x000000076cf00000,0x000000076f020588,0x0000000770b00000)
+  from space 8704K, 37% used [0x0000000771780000,0x0000000771ab0020,0x0000000772000000)
+  to   space 10752K, 0% used [0x0000000770b00000,0x0000000770b00000,0x0000000771580000)
+ ParOldGen       total 72192K, used 7591K [0x00000006c6c00000, 0x00000006cb280000, 0x000000076cf00000)
+  object space 72192K, 10% used [0x00000006c6c00000,0x00000006c7369c28,0x00000006cb280000)
+ Metaspace       used 29103K, capacity 29430K, committed 29696K, reserved 1075200K
+  class space    used 3190K, capacity 3299K, committed 3328K, reserved 1048576K
+
+Card table byte_map: [0x00007f4c8163d000,0x00007f4c81e08000] byte_map_base: 0x00007f4c7e007000
+
+Marking Bits: (ParMarkBitMap*) 0x00007f4c84fdc2c0
+ Begin Bits: [0x00007f4c30360000, 0x00007f4c341b0000)
+ End Bits:   [0x00007f4c341b0000, 0x00007f4c38000000)
+
+Polling page: 0x00007f4c85e2f000
+
+CodeCache: size=245760Kb used=15250Kb max_used=15282Kb free=230510Kb
+ bounds [0x00007f4c6d000000, 0x00007f4c6df10000, 0x00007f4c7c000000]
+ total_blobs=4149 nmethods=3541 adapters=528
+ compilation: enabled
+
+Compilation events (10 events):
+Event: 12762,405 Thread 0x00007f4c7c0d3000 4149   !   4       sun.awt.X11.XToolkit::notifyListeners (100 bytes)
+Event: 12762,406 Thread 0x00007f4c7c0d3000 nmethod 4149 0x00007f4c6d75e7d0 code [0x00007f4c6d75e920, 0x00007f4c6d75ec78]
+Event: 12762,418 Thread 0x00007f4c7c0d5000 nmethod 4147 0x00007f4c6dee4bd0 code [0x00007f4c6dee5020, 0x00007f4c6dee6eb0]
+Event: 12762,537 Thread 0x00007f4c7c0d0800 nmethod 4148 0x00007f4c6def3350 code [0x00007f4c6def3d40, 0x00007f4c6defb168]
+Event: 13087,505 Thread 0x00007f4c7c0d0800 4150       4       sun.awt.X11.XDragSourceContextPeer::processProxyModeEvent (120 bytes)
+Event: 13087,505 Thread 0x00007f4c7c0d0800 nmethod 4150 0x00007f4c6d202c50 code [0x00007f4c6d202da0, 0x00007f4c6d202e38]
+Event: 18186,190 Thread 0x00007f4c7c0d7000 4151       3       sun.awt.X11.XWindowPeer::isModalBlocked (13 bytes)
+Event: 18186,190 Thread 0x00007f4c7c0d7000 nmethod 4151 0x00007f4c6d42af50 code [0x00007f4c6d42b0c0, 0x00007f4c6d42b270]
+Event: 18186,751 Thread 0x00007f4c7c0d7000 4152       3       sun.awt.X11.XCrossingEvent::get_type (18 bytes)
+Event: 18186,751 Thread 0x00007f4c7c0d7000 nmethod 4152 0x00007f4c6d75fcd0 code [0x00007f4c6d75fe60, 0x00007f4c6d7601a8]
+
+GC Heap History (10 events):
+Event: 46,250 GC heap before
+{Heap before GC invocations=3 (full 1):
+ PSYoungGen      total 74752K, used 9465K [0x000000076cf00000, 0x0000000772200000, 0x00000007c0000000)
+  eden space 64512K, 0% used [0x000000076cf00000,0x000000076cf00000,0x0000000770e00000)
+  from space 10240K, 92% used [0x0000000771800000,0x000000077213e5a0,0x0000000772200000)
+  to   space 10240K, 0% used [0x0000000770e00000,0x0000000770e00000,0x0000000771800000)
+ ParOldGen       total 171008K, used 32K [0x00000006c6c00000, 0x00000006d1300000, 0x000000076cf00000)
+  object space 171008K, 0% used [0x00000006c6c00000,0x00000006c6c08000,0x00000006d1300000)
+ Metaspace       used 20864K, capacity 21132K, committed 21248K, reserved 1069056K
+  class space    used 2434K, capacity 2524K, committed 2560K, reserved 1048576K
+Event: 46,268 GC heap after
+Heap after GC invocations=3 (full 1):
+ PSYoungGen      total 74752K, used 0K [0x000000076cf00000, 0x0000000772200000, 0x00000007c0000000)
+  eden space 64512K, 0% used [0x000000076cf00000,0x000000076cf00000,0x0000000770e00000)
+  from space 10240K, 0% used [0x0000000771800000,0x0000000771800000,0x0000000772200000)
+  to   space 10240K, 0% used [0x0000000770e00000,0x0000000770e00000,0x0000000771800000)
+ ParOldGen       total 72192K, used 7439K [0x00000006c6c00000, 0x00000006cb280000, 0x000000076cf00000)
+  object space 72192K, 10% used [0x00000006c6c00000,0x00000006c7343c08,0x00000006cb280000)
+ Metaspace       used 20864K, capacity 21132K, committed 21248K, reserved 1069056K
+  class space    used 2434K, capacity 2524K, committed 2560K, reserved 1048576K
+}
+Event: 46,808 GC heap before
+{Heap before GC invocations=4 (full 1):
+ PSYoungGen      total 74752K, used 64512K [0x000000076cf00000, 0x0000000772200000, 0x00000007c0000000)
+  eden space 64512K, 100% used [0x000000076cf00000,0x0000000770e00000,0x0000000770e00000)
+  from space 10240K, 0% used [0x0000000771800000,0x0000000771800000,0x0000000772200000)
+  to   space 10240K, 0% used [0x0000000770e00000,0x0000000770e00000,0x0000000771800000)
+ ParOldGen       total 72192K, used 7439K [0x00000006c6c00000, 0x00000006cb280000, 0x000000076cf00000)
+  object space 72192K, 10% used [0x00000006c6c00000,0x00000006c7343c08,0x00000006cb280000)
+ Metaspace       used 24271K, capacity 24588K, committed 24960K, reserved 1071104K
+  class space    used 2761K, capacity 2844K, committed 2944K, reserved 1048576K
+Event: 46,810 GC heap after
+Heap after GC invocations=4 (full 1):
+ PSYoungGen      total 74752K, used 2472K [0x000000076cf00000, 0x0000000772200000, 0x00000007c0000000)
+  eden space 64512K, 0% used [0x000000076cf00000,0x000000076cf00000,0x0000000770e00000)
+  from space 10240K, 24% used [0x0000000770e00000,0x000000077106a280,0x0000000771800000)
+  to   space 10240K, 0% used [0x0000000771800000,0x0000000771800000,0x0000000772200000)
+ ParOldGen       total 72192K, used 7575K [0x00000006c6c00000, 0x00000006cb280000, 0x000000076cf00000)
+  object space 72192K, 10% used [0x00000006c6c00000,0x00000006c7365c28,0x00000006cb280000)
+ Metaspace       used 24271K, capacity 24588K, committed 24960K, reserved 1071104K
+  class space    used 2761K, capacity 2844K, committed 2944K, reserved 1048576K
+}
+Event: 110,166 GC heap before
+{Heap before GC invocations=5 (full 1):
+ PSYoungGen      total 74752K, used 66984K [0x000000076cf00000, 0x0000000772200000, 0x00000007c0000000)
+  eden space 64512K, 100% used [0x000000076cf00000,0x0000000770e00000,0x0000000770e00000)
+  from space 10240K, 24% used [0x0000000770e00000,0x000000077106a280,0x0000000771800000)
+  to   space 10240K, 0% used [0x0000000771800000,0x0000000771800000,0x0000000772200000)
+ ParOldGen       total 72192K, used 7575K [0x00000006c6c00000, 0x00000006cb280000, 0x000000076cf00000)
+  object space 72192K, 10% used [0x00000006c6c00000,0x00000006c7365c28,0x00000006cb280000)
+ Metaspace       used 27560K, capacity 27890K, committed 28032K, reserved 1075200K
+  class space    used 3113K, capacity 3197K, committed 3200K, reserved 1048576K
+Event: 110,169 GC heap after
+Heap after GC invocations=5 (full 1):
+ PSYoungGen      total 74752K, used 2192K [0x000000076cf00000, 0x0000000772200000, 0x00000007c0000000)
+  eden space 64512K, 0% used [0x000000076cf00000,0x000000076cf00000,0x0000000770e00000)
+  from space 10240K, 21% used [0x0000000771800000,0x0000000771a24010,0x0000000772200000)
+  to   space 10240K, 0% used [0x0000000770e00000,0x0000000770e00000,0x0000000771800000)
+ ParOldGen       total 72192K, used 7583K [0x00000006c6c00000, 0x00000006cb280000, 0x000000076cf00000)
+  object space 72192K, 10% used [0x00000006c6c00000,0x00000006c7367c28,0x00000006cb280000)
+ Metaspace       used 27560K, capacity 27890K, committed 28032K, reserved 1075200K
+  class space    used 3113K, capacity 3197K, committed 3200K, reserved 1048576K
+}
+Event: 115,689 GC heap before
+{Heap before GC invocations=6 (full 1):
+ PSYoungGen      total 74752K, used 66704K [0x000000076cf00000, 0x0000000772200000, 0x00000007c0000000)
+  eden space 64512K, 100% used [0x000000076cf00000,0x0000000770e00000,0x0000000770e00000)
+  from space 10240K, 21% used [0x0000000771800000,0x0000000771a24010,0x0000000772200000)
+  to   space 10240K, 0% used [0x0000000770e00000,0x0000000770e00000,0x0000000771800000)
+ ParOldGen       total 72192K, used 7583K [0x00000006c6c00000, 0x00000006cb280000, 0x000000076cf00000)
+  object space 72192K, 10% used [0x00000006c6c00000,0x00000006c7367c28,0x00000006cb280000)
+ Metaspace       used 28064K, capacity 28400K, committed 28672K, reserved 1075200K
+  class space    used 3147K, capacity 3234K, committed 3328K, reserved 1048576K
+Event: 115,699 GC heap after
+Heap after GC invocations=6 (full 1):
+ PSYoungGen      total 66560K, used 3104K [0x000000076cf00000, 0x0000000772280000, 0x00000007c0000000)
+  eden space 62976K, 0% used [0x000000076cf00000,0x000000076cf00000,0x0000000770c80000)
+  from space 3584K, 86% used [0x0000000770e00000,0x0000000771108040,0x0000000771180000)
+  to   space 11264K, 0% used [0x0000000771780000,0x0000000771780000,0x0000000772280000)
+ ParOldGen       total 72192K, used 7583K [0x00000006c6c00000, 0x00000006cb280000, 0x000000076cf00000)
+  object space 72192K, 10% used [0x00000006c6c00000,0x00000006c7367c28,0x00000006cb280000)
+ Metaspace       used 28064K, capacity 28400K, committed 28672K, reserved 1075200K
+  class space    used 3147K, capacity 3234K, committed 3328K, reserved 1048576K
+}
+Event: 268,732 GC heap before
+{Heap before GC invocations=7 (full 1):
+ PSYoungGen      total 66560K, used 66080K [0x000000076cf00000, 0x0000000772280000, 0x00000007c0000000)
+  eden space 62976K, 100% used [0x000000076cf00000,0x0000000770c80000,0x0000000770c80000)
+  from space 3584K, 86% used [0x0000000770e00000,0x0000000771108040,0x0000000771180000)
+  to   space 11264K, 0% used [0x0000000771780000,0x0000000771780000,0x0000000772280000)
+ ParOldGen       total 72192K, used 7583K [0x00000006c6c00000, 0x00000006cb280000, 0x000000076cf00000)
+  object space 72192K, 10% used [0x00000006c6c00000,0x00000006c7367c28,0x00000006cb280000)
+ Metaspace       used 28880K, capacity 29232K, committed 29440K, reserved 1075200K
+  class space    used 3187K, capacity 3298K, committed 3328K, reserved 1048576K
+Event: 268,740 GC heap after
+Heap after GC invocations=7 (full 1):
+ PSYoungGen      total 70144K, used 3264K [0x000000076cf00000, 0x0000000772000000, 0x00000007c0000000)
+  eden space 61440K, 0% used [0x000000076cf00000,0x000000076cf00000,0x0000000770b00000)
+  from space 8704K, 37% used [0x0000000771780000,0x0000000771ab0020,0x0000000772000000)
+  to   space 10752K, 0% used [0x0000000770b00000,0x0000000770b00000,0x0000000771580000)
+ ParOldGen       total 72192K, used 7591K [0x00000006c6c00000, 0x00000006cb280000, 0x000000076cf00000)
+  object space 72192K, 10% used [0x00000006c6c00000,0x00000006c7369c28,0x00000006cb280000)
+ Metaspace       used 28880K, capacity 29232K, committed 29440K, reserved 1075200K
+  class space    used 3187K, capacity 3298K, committed 3328K, reserved 1048576K
+}
+
+Deoptimization events (10 events):
+Event: 257,669 Thread 0x00007f4bf0312000 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007f4c6d51b778 method=br.ufmg.dees.insane.analysismodel.AnalysisModel.getGeometricDominion()I @ 1
+Event: 257,669 Thread 0x00007f4bf0312000 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007f4c6d51b778 method=br.ufmg.dees.insane.analysismodel.AnalysisModel.getGeometricDominion()I @ 1
+Event: 257,669 Thread 0x00007f4bf0312000 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00007f4c6d51b778 method=br.ufmg.dees.insane.analysismodel.AnalysisModel.getGeometricDominion()I @ 1
+Event: 271,462 Thread 0x00007f4bf0312000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x00007f4c6dd1a428 method=sun.misc.FloatingDecimal$BinaryToASCIIBuffer.dtoa(IJIZ)V @ 1159
+Event: 271,462 Thread 0x00007f4bf0312000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x00007f4c6d8c4624 method=sun.misc.FDBigInteger.addAndCmp(Lsun/misc/FDBigInteger;Lsun/misc/FDBigInteger;)I @ 175
+Event: 271,462 Thread 0x00007f4bf0312000 Uncommon trap: reason=unstable_if action=reinterpret pc=0x00007f4c6da47348 method=sun.misc.FDBigInteger.quoRemIteration(Lsun/misc/FDBigInteger;)I @ 35
+Event: 271,470 Thread 0x00007f4bf0312000 Uncommon trap: reason=bimorphic action=maybe_recompile pc=0x00007f4c6d2a3b04 method=br.ufmg.dees.insane.analysismodel.AnalysisModel.getGeometricDominion()I @ 1
+Event: 271,470 Thread 0x00007f4bf0312000 Uncommon trap: reason=bimorphic action=maybe_recompile pc=0x00007f4c6d2a3b04 method=br.ufmg.dees.insane.analysismodel.AnalysisModel.getGeometricDominion()I @ 1
+Event: 271,470 Thread 0x00007f4bf0312000 Uncommon trap: reason=bimorphic action=maybe_recompile pc=0x00007f4c6d2a3b04 method=br.ufmg.dees.insane.analysismodel.AnalysisModel.getGeometricDominion()I @ 1
+Event: 271,470 Thread 0x00007f4bf0312000 Uncommon trap: reason=bimorphic action=maybe_recompile pc=0x00007f4c6d2a3b04 method=br.ufmg.dees.insane.analysismodel.AnalysisModel.getGeometricDominion()I @ 1
+
+Internal exceptions (10 events):
+Event: 3,338 Thread 0x00007f4c7c00f800 Implicit null exception at 0x00007f4c6d3c7766 to 0x00007f4c6d3c90b9
+Event: 3,507 Thread 0x00007f4c7c962000 Exception <a 'java/lang/UnsupportedOperationException': > (0x0000000770ccc9a8) thrown at [/build/openjdk-8-pZyJp3/openjdk-8-8u131-b11/src/hotspot/src/share/vm/prims/jni.cpp, line 735]
+Event: 12,103 Thread 0x00007f4c7c962000 Exception <a 'java/lang/UnsupportedOperationException': > (0x000000076f334300) thrown at [/build/openjdk-8-pZyJp3/openjdk-8-8u131-b11/src/hotspot/src/share/vm/prims/jni.cpp, line 735]
+Event: 13,294 Thread 0x00007f4c7c962000 Exception <a 'java/lang/UnsupportedOperationException': > (0x000000076f3d4568) thrown at [/build/openjdk-8-pZyJp3/openjdk-8-8u131-b11/src/hotspot/src/share/vm/prims/jni.cpp, line 735]
+Event: 110,242 Thread 0x00007f4c7c962000 Implicit null exception at 0x00007f4c6d9739d2 to 0x00007f4c6d976525
+Event: 115,512 Thread 0x00007f4bf0312000 Implicit null exception at 0x00007f4c6daead2f to 0x00007f4c6daeba75
+Event: 115,556 Thread 0x00007f4c7c962000 Exception <a 'java/lang/UnsupportedOperationException': > (0x000000076e136468) thrown at [/build/openjdk-8-pZyJp3/openjdk-8-8u131-b11/src/hotspot/src/share/vm/prims/jni.cpp, line 735]
+Event: 115,671 Thread 0x00007f4bf0312000 Exception <a 'java/lang/ClassCastException': br.ufmg.dees.insane.model.mfreemodel.influencedomain.Rectangle cannot be cast to br.ufmg.dees.insane.model.mfreemodel.influencedomain.Polygonal> (0x000000077078c750) thrown at [/build/openjdk-8-pZyJp3/openjdk-8
+Event: 115,743 Thread 0x00007f4bf0312000 Exception <a 'java/lang/ClassCastException': br.ufmg.dees.insane.model.femmodel.element.QuadrilateralCell cannot be cast to br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement> (0x000000076da12808) thrown at [/build/openjdk-8-pZyJp3/openjdk-8-8u13
+Event: 257,619 Thread 0x00007f4bf0312000 Implicit null exception at 0x00007f4c6d76551a to 0x00007f4c6d7658a8
+
+Events (10 events):
+Event: 290,217 Executing VM operation: GetOrSetLocal done
+Event: 318,590 loading class sun/misc/Signal$1
+Event: 318,590 loading class sun/misc/Signal$1 done
+Event: 11092,618 Thread 0x00007f4bf0313000 DEOPT PACKING pc=0x00007f4c6deb44be sp=0x00007f4c5535d860
+Event: 11092,618 Thread 0x00007f4bf0313000 DEOPT UNPACKING pc=0x00007f4c6d047373 sp=0x00007f4c5535d730 mode 0
+Event: 12443,959 Thread 0x00007f4c7c0d7000 flushing nmethod 0x00007f4c6d42af50
+Event: 12572,104 Thread 0x00007f4c7c0d7000 flushing nmethod 0x00007f4c6d75e290
+Event: 12572,104 Thread 0x00007f4c7c0d7000 flushing nmethod 0x00007f4c6d789910
+Event: 12572,104 Thread 0x00007f4c7c0d7000 flushing nmethod 0x00007f4c6d790f10
+Event: 12762,537 Thread 0x00007f4c7c0d0800 flushing nmethod 0x00007f4c6d977550
+
+
+Dynamic libraries:
+00400000-00401000 r-xp 00000000 08:03 18879519                           /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java
+00600000-00601000 r--p 00000000 08:03 18879519                           /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java
+00601000-00602000 rw-p 00001000 08:03 18879519                           /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java
+009fa000-00a1b000 rw-p 00000000 00:00 0                                  [heap]
+6c6c00000-6cb280000 rw-p 00000000 00:00 0 
+6cb280000-76cf00000 ---p 00000000 00:00 0 
+76cf00000-772000000 rw-p 00000000 00:00 0 
+772000000-7c0000000 ---p 00000000 00:00 0 
+7c0000000-7c0340000 rw-p 00000000 00:00 0 
+7c0340000-800000000 ---p 00000000 00:00 0 
+7f4bc4000000-7f4bc4021000 rw-p 00000000 00:00 0 
+7f4bc4021000-7f4bc8000000 ---p 00000000 00:00 0 
+7f4bcc000000-7f4bcc021000 rw-p 00000000 00:00 0 
+7f4bcc021000-7f4bd0000000 ---p 00000000 00:00 0 
+7f4bd0000000-7f4bd00c7000 rw-p 00000000 00:00 0 
+7f4bd00c7000-7f4bd4000000 ---p 00000000 00:00 0 
+7f4bd4000000-7f4bd4021000 rw-p 00000000 00:00 0 
+7f4bd4021000-7f4bd8000000 ---p 00000000 00:00 0 
+7f4bd8000000-7f4bd8021000 rw-p 00000000 00:00 0 
+7f4bd8021000-7f4bdc000000 ---p 00000000 00:00 0 
+7f4bdc000000-7f4bdc021000 rw-p 00000000 00:00 0 
+7f4bdc021000-7f4be0000000 ---p 00000000 00:00 0 
+7f4be0000000-7f4be0021000 rw-p 00000000 00:00 0 
+7f4be0021000-7f4be4000000 ---p 00000000 00:00 0 
+7f4be4000000-7f4be4021000 rw-p 00000000 00:00 0 
+7f4be4021000-7f4be8000000 ---p 00000000 00:00 0 
+7f4be8000000-7f4be8021000 rw-p 00000000 00:00 0 
+7f4be8021000-7f4bec000000 ---p 00000000 00:00 0 
+7f4bec000000-7f4bec021000 rw-p 00000000 00:00 0 
+7f4bec021000-7f4bf0000000 ---p 00000000 00:00 0 
+7f4bf0000000-7f4bf0330000 rw-p 00000000 00:00 0 
+7f4bf0330000-7f4bf4000000 ---p 00000000 00:00 0 
+7f4bf4000000-7f4bf4023000 rw-p 00000000 00:00 0 
+7f4bf4023000-7f4bf8000000 ---p 00000000 00:00 0 
+7f4bf8000000-7f4bf8034000 rw-p 00000000 00:00 0 
+7f4bf8034000-7f4bfc000000 ---p 00000000 00:00 0 
+7f4bfc000000-7f4bfc021000 rw-p 00000000 00:00 0 
+7f4bfc021000-7f4c00000000 ---p 00000000 00:00 0 
+7f4c00000000-7f4c00021000 rw-p 00000000 00:00 0 
+7f4c00021000-7f4c04000000 ---p 00000000 00:00 0 
+7f4c04000000-7f4c0543c000 rw-p 00000000 00:00 0 
+7f4c0543c000-7f4c08000000 ---p 00000000 00:00 0 
+7f4c08000000-7f4c08021000 rw-p 00000000 00:00 0 
+7f4c08021000-7f4c0c000000 ---p 00000000 00:00 0 
+7f4c0c000000-7f4c0f24e000 rw-p 00000000 00:00 0 
+7f4c0f24e000-7f4c10000000 ---p 00000000 00:00 0 
+7f4c10000000-7f4c11a70000 rw-p 00000000 00:00 0 
+7f4c11a70000-7f4c14000000 ---p 00000000 00:00 0 
+7f4c14000000-7f4c14021000 rw-p 00000000 00:00 0 
+7f4c14021000-7f4c18000000 ---p 00000000 00:00 0 
+7f4c18000000-7f4c194b4000 rw-p 00000000 00:00 0 
+7f4c194b4000-7f4c1c000000 ---p 00000000 00:00 0 
+7f4c1c000000-7f4c1c04c000 rw-p 00000000 00:00 0 
+7f4c1c04c000-7f4c20000000 ---p 00000000 00:00 0 
+7f4c20000000-7f4c20021000 rw-p 00000000 00:00 0 
+7f4c20021000-7f4c24000000 ---p 00000000 00:00 0 
+7f4c24000000-7f4c24021000 rw-p 00000000 00:00 0 
+7f4c24021000-7f4c28000000 ---p 00000000 00:00 0 
+7f4c28000000-7f4c28021000 rw-p 00000000 00:00 0 
+7f4c28021000-7f4c2c000000 ---p 00000000 00:00 0 
+7f4c2c000000-7f4c2c021000 rw-p 00000000 00:00 0 
+7f4c2c021000-7f4c30000000 ---p 00000000 00:00 0 
+7f4c30360000-7f4c38000000 rw-p 00000000 00:00 0 
+7f4c38000000-7f4c38021000 rw-p 00000000 00:00 0 
+7f4c38021000-7f4c3c000000 ---p 00000000 00:00 0 
+7f4c3c000000-7f4c3c039000 rw-p 00000000 00:00 0 
+7f4c3c039000-7f4c40000000 ---p 00000000 00:00 0 
+7f4c40000000-7f4c40021000 rw-p 00000000 00:00 0 
+7f4c40021000-7f4c44000000 ---p 00000000 00:00 0 
+7f4c48000000-7f4c48021000 rw-p 00000000 00:00 0 
+7f4c48021000-7f4c4c000000 ---p 00000000 00:00 0 
+7f4c4cdd6000-7f4c4cfd6000 rw-p 00000000 00:00 0 
+7f4c4cfff000-7f4c50000000 rw-p 00000000 00:00 0 
+7f4c50000000-7f4c50021000 rw-p 00000000 00:00 0 
+7f4c50021000-7f4c54000000 ---p 00000000 00:00 0 
+7f4c545b9000-7f4c54779000 rw-p 00000000 00:00 0 
+7f4c54779000-7f4c547b9000 ---p 00000000 00:00 0 
+7f4c547b9000-7f4c547c0000 r--s 00000000 08:03 41429890                   /var/cache/fontconfig/4be9850f182b35c1350b6bbf2e42601c-le64.cache-6
+7f4c547c0000-7f4c547c2000 r--s 00000000 08:03 41429889                   /var/cache/fontconfig/30a99c4256905863f7aa12b5e873c27c-le64.cache-6
+7f4c547c2000-7f4c547c3000 r--s 00000000 08:03 41429887                   /var/cache/fontconfig/087e1975ba9a574b140bb1df193bf770-le64.cache-6
+7f4c547c3000-7f4c547c7000 r--s 00000000 08:03 41429989                   /var/cache/fontconfig/6aa41aa22e18b8fa06a12da28ea9c28b-le64.cache-6
+7f4c547c7000-7f4c547d2000 r--s 00000000 08:03 41418846                   /var/cache/fontconfig/945677eb7aeaf62f1d50efc3fb3ec7d8-le64.cache-6
+7f4c547d2000-7f4c547d8000 r--s 00000000 08:03 41418828                   /var/cache/fontconfig/2cd17615ca594fa2959ae173292e504c-le64.cache-6
+7f4c547d8000-7f4c547d9000 r--s 00000000 08:03 41418825                   /var/cache/fontconfig/0d8c3b2ac0904cb8a57a757ad11a4a08-le64.cache-6
+7f4c547d9000-7f4c547ee000 r--s 00000000 08:03 41418822                   /var/cache/fontconfig/04aabc0a78ac019cf9454389977116d2-le64.cache-6
+7f4c547ee000-7f4c547ef000 r--s 00000000 08:03 41418827                   /var/cache/fontconfig/1ac9eb803944fde146138c791f5cc56a-le64.cache-6
+7f4c547ef000-7f4c547f0000 r--s 00000000 08:03 41429886                   /var/cache/fontconfig/b95bc8ffbebda2bbdae4265e45b8178d-le64.cache-6
+7f4c5485c000-7f4c54a5c000 rw-p 00000000 00:00 0 
+7f4c54a5c000-7f4c54c5c000 rw-p 00000000 00:00 0 
+7f4c54c5c000-7f4c54e5c000 rw-p 00000000 00:00 0 
+7f4c54e5c000-7f4c5505c000 rw-p 00000000 00:00 0 
+7f4c5505c000-7f4c5505f000 ---p 00000000 00:00 0 
+7f4c5505f000-7f4c5515d000 rw-p 00000000 00:00 0 
+7f4c5515d000-7f4c55160000 ---p 00000000 00:00 0 
+7f4c55160000-7f4c5525e000 rw-p 00000000 00:00 0 
+7f4c5525e000-7f4c55261000 ---p 00000000 00:00 0 
+7f4c55261000-7f4c5535f000 rw-p 00000000 00:00 0 
+7f4c5535f000-7f4c55362000 ---p 00000000 00:00 0 
+7f4c55362000-7f4c55460000 rw-p 00000000 00:00 0 
+7f4c55460000-7f4c55463000 ---p 00000000 00:00 0 
+7f4c55463000-7f4c55561000 rw-p 00000000 00:00 0 
+7f4c55561000-7f4c55564000 ---p 00000000 00:00 0 
+7f4c55564000-7f4c55662000 rw-p 00000000 00:00 0 
+7f4c55662000-7f4c55665000 ---p 00000000 00:00 0 
+7f4c55665000-7f4c55763000 rw-p 00000000 00:00 0 
+7f4c55763000-7f4c55766000 ---p 00000000 00:00 0 
+7f4c55766000-7f4c55a64000 rw-p 00000000 00:00 0 
+7f4c55a64000-7f4c55a67000 ---p 00000000 00:00 0 
+7f4c55a67000-7f4c55d65000 rw-p 00000000 00:00 0 
+7f4c55d65000-7f4c55d69000 r--s 00000000 08:03 41418832                   /var/cache/fontconfig/385c0604a188198f04d133e54aba7fe7-le64.cache-6
+7f4c55d69000-7f4c55d6a000 r--s 00000000 08:03 41429885                   /var/cache/fontconfig/9c956a7723ca69a44b382d9179c9802f-le64.cache-6
+7f4c55d6a000-7f4c55d6b000 r--s 00000000 08:03 41418859                   /var/cache/fontconfig/dc05db6664285cc2f12bf69c139ae4c3-le64.cache-6
+7f4c55d6b000-7f4c55d6c000 r--s 00000000 08:03 41429883                   /var/cache/fontconfig/5d1cca7074f29429a8d18692746c2426-le64.cache-6
+7f4c55d6c000-7f4c55d6f000 r--s 00000000 08:03 41418842                   /var/cache/fontconfig/767a8244fc0220cfb567a839d0392e0b-le64.cache-6
+7f4c55d6f000-7f4c55d70000 r--s 00000000 08:03 41418833                   /var/cache/fontconfig/4794a0821666d79190d59a36cb4f44b5-le64.cache-6
+7f4c55d70000-7f4c55d71000 r--s 00000000 08:03 41429882                   /var/cache/fontconfig/9eae20f1ff8cc0a7d125749e875856bd-le64.cache-6
+7f4c55d71000-7f4c55d74000 r--s 00000000 08:03 41429881                   /var/cache/fontconfig/bf2c1853a9e9b00bb02fe2e9bcf1e201-le64.cache-6
+7f4c55d74000-7f4c55d79000 r--s 00000000 08:03 41418845                   /var/cache/fontconfig/8801497958630a81b71ace7c5f9b32a8-le64.cache-6
+7f4c55d79000-7f4c55d7a000 r--s 00000000 08:03 41418852                   /var/cache/fontconfig/bab58bb527bb656aaa9f116d68a48d89-le64.cache-6
+7f4c55d7a000-7f4c55d81000 r--s 00000000 08:03 41418829                   /var/cache/fontconfig/3047814df9a2f067bd2d96a2b9c36e5a-le64.cache-6
+7f4c55d81000-7f4c55d89000 r--s 00000000 08:03 41429383                   /var/cache/fontconfig/bf3b770c553c462765856025a94f1ce6-le64.cache-6
+7f4c55d89000-7f4c55d8a000 r--s 00000000 08:03 41418836                   /var/cache/fontconfig/56cf4f4769d0f4abc89a4895d7bd3ae1-le64.cache-6
+7f4c55d8a000-7f4c55d8b000 r--s 00000000 08:03 41418851                   /var/cache/fontconfig/b9d506c9ac06c20b433354fa67a72993-le64.cache-6
+7f4c55d8b000-7f4c55d91000 r--s 00000000 08:03 41418850                   /var/cache/fontconfig/b47c4e1ecd0709278f4910c18777a504-le64.cache-6
+7f4c55d91000-7f4c55d94000 r--s 00000000 08:03 41429880                   /var/cache/fontconfig/14d493b97896515cad3840ba4896e372-le64.cache-6
+7f4c55d94000-7f4c55d97000 r--s 00000000 08:03 41429879                   /var/cache/fontconfig/e49e89034d371f0f9de17aab02136486-le64.cache-6
+7f4c55d97000-7f4c55d99000 r--s 00000000 08:03 41429878                   /var/cache/fontconfig/4b14b093aebc79c320de5e86ae1d3314-le64.cache-6
+7f4c55d99000-7f4c55d9a000 r--s 00000000 08:03 41429877                   /var/cache/fontconfig/8aec10f4cc8391dcef22ca549f1e4354-le64.cache-6
+7f4c55d9a000-7f4c55dad000 r--s 00000000 08:03 41418856                   /var/cache/fontconfig/d52a8644073d54c13679302ca1180695-le64.cache-6
+7f4c55dad000-7f4c55dae000 r--s 00000000 08:03 41418835                   /var/cache/fontconfig/551ecf3b0e8b0bca0f25c0944f561853-le64.cache-6
+7f4c55dae000-7f4c55daf000 r--s 00000000 08:03 41429876                   /var/cache/fontconfig/8a687c406b77f27d99abfeeba937fcce-le64.cache-6
+7f4c55daf000-7f4c55db4000 r--s 00000000 08:03 41429875                   /var/cache/fontconfig/75ad6aa2358a85f0de2c8ee4837e8227-le64.cache-6
+7f4c55db4000-7f4c55db5000 r--s 00000000 08:03 41429874                   /var/cache/fontconfig/ac2cf712d852da827a87a9baf682f5b9-le64.cache-6
+7f4c55db5000-7f4c55db7000 r--s 00000000 08:03 41429873                   /var/cache/fontconfig/65f976e5259cbe6dc7697b8648396239-le64.cache-6
+7f4c55db7000-7f4c55dc2000 r--s 00000000 08:03 41429872                   /var/cache/fontconfig/d589a48862398ed80a3d6066f4f56f4c-le64.cache-6
+7f4c55dc2000-7f4c55dc6000 r--s 00000000 08:03 41429866                   /var/cache/fontconfig/246184dc75a16901ca37d96895904249-le64.cache-6
+7f4c55dc6000-7f4c55dc7000 r--s 00000000 08:03 41429865                   /var/cache/fontconfig/94f7fe9bd33aadfac165873bd010d595-le64.cache-6
+7f4c55dc7000-7f4c55dc9000 r--s 00000000 08:03 41429864                   /var/cache/fontconfig/423767150eb258c59035de29db6fca84-le64.cache-6
+7f4c55dc9000-7f4c55dca000 r--s 00000000 08:03 41429863                   /var/cache/fontconfig/845c20fd2c4814bcec78e05d37a63ccc-le64.cache-6
+7f4c55dca000-7f4c55dcb000 r--s 00000000 08:03 41429862                   /var/cache/fontconfig/e7de81b01590fb7e12b38e274e17d0db-le64.cache-6
+7f4c55dcb000-7f4c55dcc000 r--s 00000000 08:03 41429861                   /var/cache/fontconfig/406a1d2d2bf3ed7664fbadefac0b2f66-le64.cache-6
+7f4c55dcc000-7f4c55dce000 r--s 00000000 08:03 41429860                   /var/cache/fontconfig/67709b7835c0f764c1135060c9575660-le64.cache-6
+7f4c55dce000-7f4c55dcf000 r--s 00000000 08:03 41418830                   /var/cache/fontconfig/30829fa25452a46451e813d634d7f916-le64.cache-6
+7f4c55dcf000-7f4c55ddd000 r--s 00000000 08:03 41429960                   /var/cache/fontconfig/198d8fcf01c96d0cf813f74fd759bdb7-le64.cache-6
+7f4c55ddd000-7f4c55dde000 r--s 00000000 08:03 41418824                   /var/cache/fontconfig/0c9eb80ebd1c36541ebe2852d3bb0c49-le64.cache-6
+7f4c55dde000-7f4c55de1000 r--s 00000000 08:03 41418841                   /var/cache/fontconfig/75114ca45c98e8a441da0ff356701271-le64.cache-6
+7f4c55de1000-7f4c55dec000 r--s 00000000 08:03 41418844                   /var/cache/fontconfig/83bf95040141907cd45bb53cf7c1c148-le64.cache-6
+7f4c55dec000-7f4c55dfe000 r--s 00000000 08:03 41418848                   /var/cache/fontconfig/9b89f8e3dae116d678bbf48e5f21f69b-le64.cache-6
+7f4c55dfe000-7f4c55e00000 r--s 00000000 08:03 41429858                   /var/cache/fontconfig/6e6b34ae150a7ad95e82fb4a522f0bda-le64.cache-6
+7f4c55e00000-7f4c55e01000 r--s 00000000 08:03 41429857                   /var/cache/fontconfig/3334a778d104e76d188e9df399bc24d2-le64.cache-6
+7f4c55e01000-7f4c55e08000 r--s 00000000 08:03 41429856                   /var/cache/fontconfig/53d14c92082a93e67d5078324eb314ca-le64.cache-6
+7f4c55e08000-7f4c55e0c000 r--s 00000000 08:03 41429382                   /var/cache/fontconfig/6c08beecf0dac481ec92e759e0c2e6d7-le64.cache-6
+7f4c55e0c000-7f4c55e10000 r--s 00000000 08:03 41429380                   /var/cache/fontconfig/4d6aee6d44eccb37054d3216e945f618-le64.cache-6
+7f4c55e10000-7f4c55e14000 r--s 00000000 08:03 41429379                   /var/cache/fontconfig/d6c6df98c3df5faf9bd0f8ef4d91efe5-le64.cache-6
+7f4c55e14000-7f4c55e18000 r--s 00000000 08:03 41429378                   /var/cache/fontconfig/9fb319ef52839f11ee26ab8b4cffa12b-le64.cache-6
+7f4c55e18000-7f4c55e1a000 r--s 00000000 08:03 41429855                   /var/cache/fontconfig/43bfe21a9e1edebcf703d79ee2950b06-le64.cache-6
+7f4c55e1a000-7f4c55e2d000 r--s 00000000 08:03 41429854                   /var/cache/fontconfig/4ac51e5cfbc76fc3f983e470323a16d3-le64.cache-6
+7f4c55e2d000-7f4c55e30000 r--s 00000000 08:03 41429851                   /var/cache/fontconfig/c19b55eb3b4c5b40ea175e31682068a5-le64.cache-6
+7f4c55e30000-7f4c55e31000 r--s 00000000 08:03 41429850                   /var/cache/fontconfig/c277e94e32b20404286a1ddafa5a80f0-le64.cache-6
+7f4c55e31000-7f4c55e35000 r--s 00000000 08:03 41429849                   /var/cache/fontconfig/3629f2adf904f9a612908891fae71ceb-le64.cache-6
+7f4c55e35000-7f4c55e4b000 r--s 00000000 08:03 41429606                   /var/cache/fontconfig/e13b20fdb08344e0e664864cc2ede53d-le64.cache-6
+7f4c55e4b000-7f4c55e50000 r--s 00000000 08:03 41429910                   /var/cache/fontconfig/7ef2298fde41cc6eeb7af42e48b7d293-le64.cache-6
+7f4c55e50000-7f4c55e53000 ---p 00000000 00:00 0 
+7f4c55e53000-7f4c56151000 rw-p 00000000 00:00 0 
+7f4c56151000-7f4c561a8000 r-xp 00000000 08:03 16130502                   /usr/lib/x86_64-linux-gnu/libjpeg.so.8.0.2
+7f4c561a8000-7f4c563a8000 ---p 00057000 08:03 16130502                   /usr/lib/x86_64-linux-gnu/libjpeg.so.8.0.2
+7f4c563a8000-7f4c563a9000 r--p 00057000 08:03 16130502                   /usr/lib/x86_64-linux-gnu/libjpeg.so.8.0.2
+7f4c563a9000-7f4c563aa000 rw-p 00058000 08:03 16130502                   /usr/lib/x86_64-linux-gnu/libjpeg.so.8.0.2
+7f4c563aa000-7f4c563b4000 r-xp 00000000 08:03 17842839                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjavajpeg.so
+7f4c563b4000-7f4c565b3000 ---p 0000a000 08:03 17842839                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjavajpeg.so
+7f4c565b3000-7f4c565b4000 r--p 00009000 08:03 17842839                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjavajpeg.so
+7f4c565b4000-7f4c565b5000 rw-p 0000a000 08:03 17842839                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjavajpeg.so
+7f4c565b5000-7f4c565bc000 r--s 00000000 08:03 41429890                   /var/cache/fontconfig/4be9850f182b35c1350b6bbf2e42601c-le64.cache-6
+7f4c565bc000-7f4c565be000 r--s 00000000 08:03 41429889                   /var/cache/fontconfig/30a99c4256905863f7aa12b5e873c27c-le64.cache-6
+7f4c565be000-7f4c565bf000 r--s 00000000 08:03 41429887                   /var/cache/fontconfig/087e1975ba9a574b140bb1df193bf770-le64.cache-6
+7f4c565bf000-7f4c565c3000 r--s 00000000 08:03 41429989                   /var/cache/fontconfig/6aa41aa22e18b8fa06a12da28ea9c28b-le64.cache-6
+7f4c565c3000-7f4c565ce000 r--s 00000000 08:03 41418846                   /var/cache/fontconfig/945677eb7aeaf62f1d50efc3fb3ec7d8-le64.cache-6
+7f4c565ce000-7f4c565d4000 r--s 00000000 08:03 41418828                   /var/cache/fontconfig/2cd17615ca594fa2959ae173292e504c-le64.cache-6
+7f4c565d4000-7f4c565d5000 r--s 00000000 08:03 41418825                   /var/cache/fontconfig/0d8c3b2ac0904cb8a57a757ad11a4a08-le64.cache-6
+7f4c565d5000-7f4c565ea000 r--s 00000000 08:03 41418822                   /var/cache/fontconfig/04aabc0a78ac019cf9454389977116d2-le64.cache-6
+7f4c565ea000-7f4c565eb000 r--s 00000000 08:03 41418827                   /var/cache/fontconfig/1ac9eb803944fde146138c791f5cc56a-le64.cache-6
+7f4c565eb000-7f4c565ec000 r--s 00000000 08:03 41429886                   /var/cache/fontconfig/b95bc8ffbebda2bbdae4265e45b8178d-le64.cache-6
+7f4c565ec000-7f4c565f0000 r--s 00000000 08:03 41418832                   /var/cache/fontconfig/385c0604a188198f04d133e54aba7fe7-le64.cache-6
+7f4c565f0000-7f4c565f1000 r--s 00000000 08:03 41429885                   /var/cache/fontconfig/9c956a7723ca69a44b382d9179c9802f-le64.cache-6
+7f4c565f1000-7f4c565f2000 r--s 00000000 08:03 41418859                   /var/cache/fontconfig/dc05db6664285cc2f12bf69c139ae4c3-le64.cache-6
+7f4c565f2000-7f4c565f3000 r--s 00000000 08:03 41429883                   /var/cache/fontconfig/5d1cca7074f29429a8d18692746c2426-le64.cache-6
+7f4c565f3000-7f4c565f6000 r--s 00000000 08:03 41418842                   /var/cache/fontconfig/767a8244fc0220cfb567a839d0392e0b-le64.cache-6
+7f4c565f6000-7f4c565f7000 r--s 00000000 08:03 41418833                   /var/cache/fontconfig/4794a0821666d79190d59a36cb4f44b5-le64.cache-6
+7f4c565f7000-7f4c565f8000 r--s 00000000 08:03 41429882                   /var/cache/fontconfig/9eae20f1ff8cc0a7d125749e875856bd-le64.cache-6
+7f4c565f8000-7f4c565fb000 r--s 00000000 08:03 41429881                   /var/cache/fontconfig/bf2c1853a9e9b00bb02fe2e9bcf1e201-le64.cache-6
+7f4c565fb000-7f4c56600000 r--s 00000000 08:03 41418845                   /var/cache/fontconfig/8801497958630a81b71ace7c5f9b32a8-le64.cache-6
+7f4c56600000-7f4c56601000 r--s 00000000 08:03 41418852                   /var/cache/fontconfig/bab58bb527bb656aaa9f116d68a48d89-le64.cache-6
+7f4c56601000-7f4c56608000 r--s 00000000 08:03 41418829                   /var/cache/fontconfig/3047814df9a2f067bd2d96a2b9c36e5a-le64.cache-6
+7f4c56608000-7f4c56610000 r--s 00000000 08:03 41429383                   /var/cache/fontconfig/bf3b770c553c462765856025a94f1ce6-le64.cache-6
+7f4c56610000-7f4c56611000 r--s 00000000 08:03 41418836                   /var/cache/fontconfig/56cf4f4769d0f4abc89a4895d7bd3ae1-le64.cache-6
+7f4c56611000-7f4c56612000 r--s 00000000 08:03 41418851                   /var/cache/fontconfig/b9d506c9ac06c20b433354fa67a72993-le64.cache-6
+7f4c56612000-7f4c56618000 r--s 00000000 08:03 41418850                   /var/cache/fontconfig/b47c4e1ecd0709278f4910c18777a504-le64.cache-6
+7f4c56618000-7f4c5661b000 r--s 00000000 08:03 41429880                   /var/cache/fontconfig/14d493b97896515cad3840ba4896e372-le64.cache-6
+7f4c5661b000-7f4c5661e000 r--s 00000000 08:03 41429879                   /var/cache/fontconfig/e49e89034d371f0f9de17aab02136486-le64.cache-6
+7f4c5661e000-7f4c56620000 r--s 00000000 08:03 41429878                   /var/cache/fontconfig/4b14b093aebc79c320de5e86ae1d3314-le64.cache-6
+7f4c56620000-7f4c56621000 r--s 00000000 08:03 41429877                   /var/cache/fontconfig/8aec10f4cc8391dcef22ca549f1e4354-le64.cache-6
+7f4c56621000-7f4c56634000 r--s 00000000 08:03 41418856                   /var/cache/fontconfig/d52a8644073d54c13679302ca1180695-le64.cache-6
+7f4c56634000-7f4c56635000 r--s 00000000 08:03 41418835                   /var/cache/fontconfig/551ecf3b0e8b0bca0f25c0944f561853-le64.cache-6
+7f4c56635000-7f4c56636000 r--s 00000000 08:03 41429876                   /var/cache/fontconfig/8a687c406b77f27d99abfeeba937fcce-le64.cache-6
+7f4c56636000-7f4c5663b000 r--s 00000000 08:03 41429875                   /var/cache/fontconfig/75ad6aa2358a85f0de2c8ee4837e8227-le64.cache-6
+7f4c5663b000-7f4c5663c000 r--s 00000000 08:03 41429874                   /var/cache/fontconfig/ac2cf712d852da827a87a9baf682f5b9-le64.cache-6
+7f4c5663c000-7f4c5663e000 r--s 00000000 08:03 41429873                   /var/cache/fontconfig/65f976e5259cbe6dc7697b8648396239-le64.cache-6
+7f4c5663e000-7f4c56649000 r--s 00000000 08:03 41429872                   /var/cache/fontconfig/d589a48862398ed80a3d6066f4f56f4c-le64.cache-6
+7f4c56649000-7f4c5664d000 r--s 00000000 08:03 41429866                   /var/cache/fontconfig/246184dc75a16901ca37d96895904249-le64.cache-6
+7f4c5664d000-7f4c5664e000 r--s 00000000 08:03 41429865                   /var/cache/fontconfig/94f7fe9bd33aadfac165873bd010d595-le64.cache-6
+7f4c5664e000-7f4c56650000 r--s 00000000 08:03 41429864                   /var/cache/fontconfig/423767150eb258c59035de29db6fca84-le64.cache-6
+7f4c56650000-7f4c56651000 r--s 00000000 08:03 41429863                   /var/cache/fontconfig/845c20fd2c4814bcec78e05d37a63ccc-le64.cache-6
+7f4c56651000-7f4c56652000 r--s 00000000 08:03 41429862                   /var/cache/fontconfig/e7de81b01590fb7e12b38e274e17d0db-le64.cache-6
+7f4c56652000-7f4c56653000 r--s 00000000 08:03 41429861                   /var/cache/fontconfig/406a1d2d2bf3ed7664fbadefac0b2f66-le64.cache-6
+7f4c56653000-7f4c56655000 r--s 00000000 08:03 41429860                   /var/cache/fontconfig/67709b7835c0f764c1135060c9575660-le64.cache-6
+7f4c56655000-7f4c56656000 r--s 00000000 08:03 41418830                   /var/cache/fontconfig/30829fa25452a46451e813d634d7f916-le64.cache-6
+7f4c56656000-7f4c56664000 r--s 00000000 08:03 41429960                   /var/cache/fontconfig/198d8fcf01c96d0cf813f74fd759bdb7-le64.cache-6
+7f4c56664000-7f4c56665000 r--s 00000000 08:03 41418824                   /var/cache/fontconfig/0c9eb80ebd1c36541ebe2852d3bb0c49-le64.cache-6
+7f4c56665000-7f4c56668000 r--s 00000000 08:03 41418841                   /var/cache/fontconfig/75114ca45c98e8a441da0ff356701271-le64.cache-6
+7f4c56668000-7f4c56673000 r--s 00000000 08:03 41418844                   /var/cache/fontconfig/83bf95040141907cd45bb53cf7c1c148-le64.cache-6
+7f4c56673000-7f4c56685000 r--s 00000000 08:03 41418848                   /var/cache/fontconfig/9b89f8e3dae116d678bbf48e5f21f69b-le64.cache-6
+7f4c56685000-7f4c56687000 r--s 00000000 08:03 41429858                   /var/cache/fontconfig/6e6b34ae150a7ad95e82fb4a522f0bda-le64.cache-6
+7f4c56687000-7f4c56688000 r--s 00000000 08:03 41429857                   /var/cache/fontconfig/3334a778d104e76d188e9df399bc24d2-le64.cache-6
+7f4c56688000-7f4c5668f000 r--s 00000000 08:03 41429856                   /var/cache/fontconfig/53d14c92082a93e67d5078324eb314ca-le64.cache-6
+7f4c5668f000-7f4c56693000 r--s 00000000 08:03 41429382                   /var/cache/fontconfig/6c08beecf0dac481ec92e759e0c2e6d7-le64.cache-6
+7f4c56693000-7f4c566a6000 r--s 00000000 08:03 41429854                   /var/cache/fontconfig/4ac51e5cfbc76fc3f983e470323a16d3-le64.cache-6
+7f4c566a6000-7f4c566bc000 r--s 00000000 08:03 41429606                   /var/cache/fontconfig/e13b20fdb08344e0e664864cc2ede53d-le64.cache-6
+7f4c566bc000-7f4c566dd000 r--s 00000000 08:03 41429548                   /var/cache/fontconfig/467c019e582ee353435ea5c21d137ef6-le64.cache-6
+7f4c566dd000-7f4c566e0000 r--s 00000000 08:03 41429848                   /var/cache/fontconfig/de83a0a961185c8bd1f159015d56c039-le64.cache-6
+7f4c566e0000-7f4c566e2000 r--s 00000000 08:03 41431008                   /var/cache/fontconfig/16326683038b281783a0ef8c680e3a10-le64.cache-6
+7f4c566e2000-7f4c566ef000 r--s 00000000 08:03 41430952                   /var/cache/fontconfig/8f02d4cb045bd6ce15663e43f347c9f8-le64.cache-6
+7f4c566ef000-7f4c566f0000 r--s 00000000 08:03 41430570                   /var/cache/fontconfig/e0aa53bcfa504e64f87823c16bc01eb6-le64.cache-6
+7f4c566f0000-7f4c56711000 r--s 00000000 08:03 41429548                   /var/cache/fontconfig/467c019e582ee353435ea5c21d137ef6-le64.cache-6
+7f4c56729000-7f4c5672f000 rw-s 00000000 00:05 18579484                   /SYSV00000000 (deleted)
+7f4c5672f000-7f4c56732000 ---p 00000000 00:00 0 
+7f4c56732000-7f4c56830000 rw-p 00000000 00:00 0 
+7f4c56830000-7f4c56833000 ---p 00000000 00:00 0 
+7f4c56833000-7f4c56931000 rw-p 00000000 00:00 0 
+7f4c56931000-7f4c56936000 r--s 0009a000 08:03 17589153                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/jsse.jar
+7f4c56936000-7f4c56947000 r-xp 00000000 08:03 17842811                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnio.so
+7f4c56947000-7f4c56b47000 ---p 00011000 08:03 17842811                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnio.so
+7f4c56b47000-7f4c56b48000 r--p 00011000 08:03 17842811                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnio.so
+7f4c56b48000-7f4c56b49000 rw-p 00012000 08:03 17842811                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnio.so
+7f4c56b49000-7f4c56b4d000 r--s 00000000 08:03 41429380                   /var/cache/fontconfig/4d6aee6d44eccb37054d3216e945f618-le64.cache-6
+7f4c56b4d000-7f4c56b51000 r--s 00000000 08:03 41429379                   /var/cache/fontconfig/d6c6df98c3df5faf9bd0f8ef4d91efe5-le64.cache-6
+7f4c56b51000-7f4c56b55000 r--s 00000000 08:03 41429378                   /var/cache/fontconfig/9fb319ef52839f11ee26ab8b4cffa12b-le64.cache-6
+7f4c56b55000-7f4c56b57000 r--s 00000000 08:03 41429855                   /var/cache/fontconfig/43bfe21a9e1edebcf703d79ee2950b06-le64.cache-6
+7f4c56b57000-7f4c56b5a000 r--s 00000000 08:03 41429851                   /var/cache/fontconfig/c19b55eb3b4c5b40ea175e31682068a5-le64.cache-6
+7f4c56b5a000-7f4c56b5e000 r--s 00000000 08:03 41429849                   /var/cache/fontconfig/3629f2adf904f9a612908891fae71ceb-le64.cache-6
+7f4c56b5e000-7f4c56b63000 r--s 00000000 08:03 41429910                   /var/cache/fontconfig/7ef2298fde41cc6eeb7af42e48b7d293-le64.cache-6
+7f4c56b63000-7f4c56b7a000 r-xp 00000000 08:03 17842826                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnet.so
+7f4c56b7a000-7f4c56d79000 ---p 00017000 08:03 17842826                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnet.so
+7f4c56d79000-7f4c56d7a000 r--p 00016000 08:03 17842826                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnet.so
+7f4c56d7a000-7f4c56d7b000 rw-p 00017000 08:03 17842826                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnet.so
+7f4c56d7b000-7f4c56d9f000 r--s 0031e000 00:2d 8650840                    /home/users/insane/debora/.m2/repository/org/jogamp/jogl/jogl-all/2.3.2/jogl-all-2.3.2.jar
+7f4c56d9f000-7f4c56da2000 ---p 00000000 00:00 0 
+7f4c56da2000-7f4c56ea0000 rw-p 00000000 00:00 0 
+7f4c56ea0000-7f4c56ea5000 r-xp 00000000 08:03 16129765                   /usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0
+7f4c56ea5000-7f4c570a4000 ---p 00005000 08:03 16129765                   /usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0
+7f4c570a4000-7f4c570a5000 r--p 00004000 08:03 16129765                   /usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0
+7f4c570a5000-7f4c570a6000 rw-p 00005000 08:03 16129765                   /usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0
+7f4c570a6000-7f4c570af000 r-xp 00000000 08:03 16129757                   /usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2
+7f4c570af000-7f4c572ae000 ---p 00009000 08:03 16129757                   /usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2
+7f4c572ae000-7f4c572af000 r--p 00008000 08:03 16129757                   /usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2
+7f4c572af000-7f4c572b0000 rw-p 00009000 08:03 16129757                   /usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2
+7f4c572b0000-7f4c572d4000 r-xp 00000000 08:03 528967                     /lib/x86_64-linux-gnu/libpng12.so.0.54.0
+7f4c572d4000-7f4c574d3000 ---p 00024000 08:03 528967                     /lib/x86_64-linux-gnu/libpng12.so.0.54.0
+7f4c574d3000-7f4c574d4000 r--p 00023000 08:03 528967                     /lib/x86_64-linux-gnu/libpng12.so.0.54.0
+7f4c574d4000-7f4c574d5000 rw-p 00024000 08:03 528967                     /lib/x86_64-linux-gnu/libpng12.so.0.54.0
+7f4c574d5000-7f4c57579000 r-xp 00000000 08:03 16130188                   /usr/lib/x86_64-linux-gnu/libfreetype.so.6.12.1
+7f4c57579000-7f4c57778000 ---p 000a4000 08:03 16130188                   /usr/lib/x86_64-linux-gnu/libfreetype.so.6.12.1
+7f4c57778000-7f4c5777e000 r--p 000a3000 08:03 16130188                   /usr/lib/x86_64-linux-gnu/libfreetype.so.6.12.1
+7f4c5777e000-7f4c5777f000 rw-p 000a9000 08:03 16130188                   /usr/lib/x86_64-linux-gnu/libfreetype.so.6.12.1
+7f4c5777f000-7f4c577d1000 r-xp 00000000 08:03 17842810                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libfontmanager.so
+7f4c577d1000-7f4c579d1000 ---p 00052000 08:03 17842810                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libfontmanager.so
+7f4c579d1000-7f4c579d3000 r--p 00052000 08:03 17842810                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libfontmanager.so
+7f4c579d3000-7f4c579d4000 rw-p 00054000 08:03 17842810                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libfontmanager.so
+7f4c579d4000-7f4c579d9000 r-xp 00000000 08:03 16129761                   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+7f4c579d9000-7f4c57bd8000 ---p 00005000 08:03 16129761                   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+7f4c57bd8000-7f4c57bd9000 r--p 00004000 08:03 16129761                   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+7f4c57bd9000-7f4c57bda000 rw-p 00005000 08:03 16129761                   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+7f4c57bda000-7f4c57bdc000 r-xp 00000000 08:03 16129750                   /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+7f4c57bdc000-7f4c57ddc000 ---p 00002000 08:03 16129750                   /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+7f4c57ddc000-7f4c57ddd000 r--p 00002000 08:03 16129750                   /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+7f4c57ddd000-7f4c57dde000 rw-p 00003000 08:03 16129750                   /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+7f4c57dde000-7f4c57dff000 r-xp 00000000 08:03 16131168                   /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+7f4c57dff000-7f4c57ffe000 ---p 00021000 08:03 16131168                   /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+7f4c57ffe000-7f4c57fff000 r--p 00020000 08:03 16131168                   /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+7f4c57fff000-7f4c58000000 rw-p 00021000 08:03 16131168                   /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+7f4c58000000-7f4c58041000 rw-p 00000000 00:00 0 
+7f4c58041000-7f4c5c000000 ---p 00000000 00:00 0 
+7f4c5c000000-7f4c5c021000 rw-p 00000000 00:00 0 
+7f4c5c021000-7f4c60000000 ---p 00000000 00:00 0 
+7f4c60000000-7f4c60021000 rw-p 00000000 00:00 0 
+7f4c60021000-7f4c64000000 ---p 00000000 00:00 0 
+7f4c64000000-7f4c64001000 r--s 00000000 08:03 41429850                   /var/cache/fontconfig/c277e94e32b20404286a1ddafa5a80f0-le64.cache-6
+7f4c64001000-7f4c64004000 r--s 00000000 08:03 41429848                   /var/cache/fontconfig/de83a0a961185c8bd1f159015d56c039-le64.cache-6
+7f4c64004000-7f4c64006000 r--s 00000000 08:03 41431008                   /var/cache/fontconfig/16326683038b281783a0ef8c680e3a10-le64.cache-6
+7f4c64006000-7f4c64013000 r--s 00000000 08:03 41430952                   /var/cache/fontconfig/8f02d4cb045bd6ce15663e43f347c9f8-le64.cache-6
+7f4c64013000-7f4c64014000 r--s 00000000 08:03 41430570                   /var/cache/fontconfig/e0aa53bcfa504e64f87823c16bc01eb6-le64.cache-6
+7f4c64014000-7f4c6401a000 r--s 0004f000 00:2d 8650984                    /home/users/insane/debora/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.3.2/gluegen-rt-2.3.2.jar
+7f4c6401a000-7f4c64032000 r--s 0021c000 00:2d 8653676                    /home/users/insane/debora/.m2/repository/com/itextpdf/itextpdf/5.5.11/itextpdf-5.5.11.jar
+7f4c64032000-7f4c64033000 r--s 00005000 00:2d 8652424                    /home/users/insane/debora/.m2/repository/org/bouncycastle/bctsp-jdk14/1.38/bctsp-jdk14-1.38.jar
+7f4c64033000-7f4c64054000 r--s 0015a000 00:2d 8652432                    /home/users/insane/debora/.m2/repository/org/bouncycastle/bcprov-jdk14/1.38/bcprov-jdk14-1.38.jar
+7f4c64054000-7f4c64058000 r--s 0002b000 00:2d 8652420                    /home/users/insane/debora/.m2/repository/org/bouncycastle/bcmail-jdk14/1.38/bcmail-jdk14-1.38.jar
+7f4c64058000-7f4c64067000 r--s 0017b000 00:2d 8653680                    /home/users/insane/debora/.m2/repository/com/itextpdf/itextpdf/5.0.6/itextpdf-5.0.6.jar
+7f4c64067000-7f4c6406a000 r--s 0001d000 00:2d 8653233                    /home/users/insane/debora/.m2/repository/net/java/dev/stax-utils/stax-utils/20060502/stax-utils-20060502.jar
+7f4c6406a000-7f4c6406d000 r--s 0000d000 00:2d 8653544                    /home/users/insane/debora/.m2/repository/avalon-framework/avalon-framework/4.1.3/avalon-framework-4.1.3.jar
+7f4c6406d000-7f4c64070000 r--s 0000f000 00:2d 8653574                    /home/users/insane/debora/.m2/repository/logkit/logkit/1.0.1/logkit-1.0.1.jar
+7f4c64070000-7f4c64077000 r--s 00051000 00:2d 8653602                    /home/users/insane/debora/.m2/repository/log4j/log4j/1.2.12/log4j-1.2.12.jar
+7f4c64077000-7f4c64079000 r--s 00023000 00:2d 8653636                    /home/users/insane/debora/.m2/repository/com/bea/xml/jsr173-ri/1.0/jsr173-ri-1.0.jar
+7f4c64079000-7f4c6407b000 r--s 00005000 00:2d 8523695                    /home/users/insane/debora/.m2/repository/stax/stax-api/1.0.1/stax-api-1.0.1.jar
+7f4c6407b000-7f4c64083000 r--s 00028000 00:2d 8523642                    /home/users/insane/debora/.m2/repository/xml-apis/xml-apis/1.3.03/xml-apis-1.3.03.jar
+7f4c64083000-7f4c64097000 r--s 000e3000 00:2d 8650758                    /home/users/insane/debora/.m2/repository/xerces/xercesImpl/2.6.2/xercesImpl-2.6.2.jar
+7f4c64097000-7f4c6409b000 r--s 0002a000 00:2d 8651144                    /home/users/insane/debora/.m2/repository/org/apache/woden/woden-impl-commons/1.0M9/woden-impl-commons-1.0M9.jar
+7f4c6409b000-7f4c6409c000 r--s 0000b000 00:2d 8651138                    /home/users/insane/debora/.m2/repository/org/apache/woden/woden-impl-dom/1.0M9/woden-impl-dom-1.0M9.jar
+7f4c6409c000-7f4c640a1000 r--s 00020000 00:2d 8651152                    /home/users/insane/debora/.m2/repository/org/apache/woden/woden-api/1.0M9/woden-api-1.0M9.jar
+7f4c640a1000-7f4c640a4000 r--s 0000f000 00:2d 8651124                    /home/users/insane/debora/.m2/repository/org/apache/neethi/neethi/3.0.1/neethi-3.0.1.jar
+7f4c640a4000-7f4c640a8000 r--s 00021000 00:2d 8651450                    /home/users/insane/debora/.m2/repository/org/apache/ws/commons/schema/XmlSchema/1.4.7/XmlSchema-1.4.7.jar
+7f4c640a8000-7f4c640ad000 r--s 00020000 00:2d 8653276                    /home/users/insane/debora/.m2/repository/wsdl4j/wsdl4j/1.6.2/wsdl4j-1.6.2.jar
+7f4c640ad000-7f4c640af000 r--s 0000b000 00:2d 8653284                    /home/users/insane/debora/.m2/repository/commons-fileupload/commons-fileupload/1.2/commons-fileupload-1.2.jar
+7f4c640af000-7f4c640b1000 r--s 00006000 00:2d 8653204                    /home/users/insane/debora/.m2/repository/commons-codec/commons-codec/1.2/commons-codec-1.2.jar
+7f4c640b1000-7f4c640b7000 r--s 00045000 00:2d 8653177                    /home/users/insane/debora/.m2/repository/commons-httpclient/commons-httpclient/3.1/commons-httpclient-3.1.jar
+7f4c640b7000-7f4c640b8000 r--s 00003000 00:2d 8651192                    /home/users/insane/debora/.m2/repository/org/apache/geronimo/specs/geronimo-jta_1.1_spec/1.1/geronimo-jta_1.1_spec-1.1.jar
+7f4c640b8000-7f4c640b9000 r--s 00003000 00:2d 8651222                    /home/users/insane/debora/.m2/repository/org/apache/geronimo/specs/geronimo-ws-metadata_2.0_spec/1.1.2/geronimo-ws-metadata_2.0_spec-1.1.2.jar
+7f4c640b9000-7f4c640bc000 r--s 00019000 00:2d 8651418                    /home/users/insane/debora/.m2/repository/org/apache/ws/commons/axiom/axiom-impl/1.2.4/axiom-impl-1.2.4.jar
+7f4c640bc000-7f4c640c2000 r--s 00033000 00:2d 8523575                    /home/users/insane/debora/.m2/repository/jaxen/jaxen/1.1-beta-9/jaxen-1.1-beta-9.jar
+7f4c640c2000-7f4c640cf000 r--s 000f1000 00:2d 8651345                    /home/users/insane/debora/.m2/repository/org/apache/axis2/axis2-kernel/1.6.1/axis2-kernel-1.6.1.jar
+7f4c640cf000-7f4c640d8000 r--s 000a0000 00:2d 8651361                    /home/users/insane/debora/.m2/repository/org/apache/axis2/axis2-adb/1.6.1/axis2-adb-1.6.1.jar
+7f4c640d8000-7f4c640f3000 r--s 00213000 00:2d 8651353                    /home/users/insane/debora/.m2/repository/org/apache/axis2/axis2/1.6.1/axis2-1.6.1.jar
+7f4c640f3000-7f4c640f6000 ---p 00000000 00:00 0 
+7f4c640f6000-7f4c641f4000 rw-p 00000000 00:00 0 
+7f4c641f4000-7f4c64203000 r-xp 00000000 08:03 16129773                   /usr/lib/x86_64-linux-gnu/libXi.so.6.1.0
+7f4c64203000-7f4c64402000 ---p 0000f000 08:03 16129773                   /usr/lib/x86_64-linux-gnu/libXi.so.6.1.0
+7f4c64402000-7f4c64403000 r--p 0000e000 08:03 16129773                   /usr/lib/x86_64-linux-gnu/libXi.so.6.1.0
+7f4c64403000-7f4c64404000 rw-p 0000f000 08:03 16129773                   /usr/lib/x86_64-linux-gnu/libXi.so.6.1.0
+7f4c64404000-7f4c64409000 r-xp 00000000 08:03 16129791                   /usr/lib/x86_64-linux-gnu/libXtst.so.6.1.0
+7f4c64409000-7f4c64608000 ---p 00005000 08:03 16129791                   /usr/lib/x86_64-linux-gnu/libXtst.so.6.1.0
+7f4c64608000-7f4c64609000 r--p 00004000 08:03 16129791                   /usr/lib/x86_64-linux-gnu/libXtst.so.6.1.0
+7f4c64609000-7f4c6460a000 rw-p 00005000 08:03 16129791                   /usr/lib/x86_64-linux-gnu/libXtst.so.6.1.0
+7f4c6460a000-7f4c64613000 r-xp 00000000 08:03 16129785                   /usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0
+7f4c64613000-7f4c64812000 ---p 00009000 08:03 16129785                   /usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0
+7f4c64812000-7f4c64813000 r--p 00008000 08:03 16129785                   /usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0
+7f4c64813000-7f4c64814000 rw-p 00009000 08:03 16129785                   /usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0
+7f4c64814000-7f4c64949000 r-xp 00000000 08:03 16129746                   /usr/lib/x86_64-linux-gnu/libX11.so.6.3.0
+7f4c64949000-7f4c64b49000 ---p 00135000 08:03 16129746                   /usr/lib/x86_64-linux-gnu/libX11.so.6.3.0
+7f4c64b49000-7f4c64b4a000 r--p 00135000 08:03 16129746                   /usr/lib/x86_64-linux-gnu/libX11.so.6.3.0
+7f4c64b4a000-7f4c64b4e000 rw-p 00136000 08:03 16129746                   /usr/lib/x86_64-linux-gnu/libX11.so.6.3.0
+7f4c64b4e000-7f4c64b5f000 r-xp 00000000 08:03 16129763                   /usr/lib/x86_64-linux-gnu/libXext.so.6.4.0
+7f4c64b5f000-7f4c64d5e000 ---p 00011000 08:03 16129763                   /usr/lib/x86_64-linux-gnu/libXext.so.6.4.0
+7f4c64d5e000-7f4c64d5f000 r--p 00010000 08:03 16129763                   /usr/lib/x86_64-linux-gnu/libXext.so.6.4.0
+7f4c64d5f000-7f4c64d60000 rw-p 00011000 08:03 16129763                   /usr/lib/x86_64-linux-gnu/libXext.so.6.4.0
+7f4c64d60000-7f4c64d61000 r--s 0000c000 00:2d 8523656                    /home/users/insane/debora/.m2/repository/commons-logging/commons-logging/1.1/commons-logging-1.1.jar
+7f4c64d61000-7f4c64d63000 r--s 00007000 00:2d 8651203                    /home/users/insane/debora/.m2/repository/org/apache/geronimo/specs/geronimo-activation_1.1_spec/1.0.2/geronimo-activation_1.1_spec-1.0.2.jar
+7f4c64d63000-7f4c64d67000 r--s 0001e000 00:2d 8651430                    /home/users/insane/debora/.m2/repository/org/apache/ws/commons/axiom/axiom-api/1.2.4/axiom-api-1.2.4.jar
+7f4c64d67000-7f4c64d7a000 r--s 00346000 08:03 17589154                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/resources.jar
+7f4c64d7a000-7f4c64dce000 r-xp 00000000 08:03 17842833                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libawt_xawt.so
+7f4c64dce000-7f4c64fce000 ---p 00054000 08:03 17842833                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libawt_xawt.so
+7f4c64fce000-7f4c64fcf000 r--p 00054000 08:03 17842833                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libawt_xawt.so
+7f4c64fcf000-7f4c64fd2000 rw-p 00055000 08:03 17842833                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libawt_xawt.so
+7f4c64fd2000-7f4c64fd3000 rw-p 00000000 00:00 0 
+7f4c64fd3000-7f4c65073000 r-xp 00000000 08:03 17842827                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libawt.so
+7f4c65073000-7f4c65273000 ---p 000a0000 08:03 17842827                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libawt.so
+7f4c65273000-7f4c65274000 r--p 000a0000 08:03 17842827                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libawt.so
+7f4c65274000-7f4c6527f000 rw-p 000a1000 08:03 17842827                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libawt.so
+7f4c6527f000-7f4c652a4000 rw-p 00000000 00:00 0 
+7f4c652a4000-7f4c652a6000 r--s 00088000 00:2d 8653758                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/netlib-native_system-win-i686/1.1/netlib-native_system-win-i686-1.1-natives.jar
+7f4c652a6000-7f4c652a7000 r--s 0009b000 00:2d 8653773                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/netlib-native_system-win-x86_64/1.1/netlib-native_system-win-x86_64-1.1-natives.jar
+7f4c652a7000-7f4c652a8000 r--s 0004b000 00:2d 8653806                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/netlib-native_system-linux-armhf/1.1/netlib-native_system-linux-armhf-1.1-natives.jar
+7f4c652a8000-7f4c652a9000 r--s 0006a000 00:2d 8653697                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/netlib-native_system-linux-i686/1.1/netlib-native_system-linux-i686-1.1-natives.jar
+7f4c652a9000-7f4c652aa000 r--s 0006f000 00:2d 8653753                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/netlib-native_system-linux-x86_64/1.1/netlib-native_system-linux-x86_64-1.1-natives.jar
+7f4c652aa000-7f4c652ab000 r--s 0000d000 00:2d 8653788                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/native_system-java/1.1/native_system-java-1.1.jar
+7f4c652ab000-7f4c652ac000 r--s 00087000 00:2d 8653733                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/netlib-native_system-osx-x86_64/1.1/netlib-native_system-osx-x86_64-1.1-natives.jar
+7f4c652ac000-7f4c652ad000 r--s 00126000 00:2d 8653724                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/netlib-native_ref-linux-armhf/1.1/netlib-native_ref-linux-armhf-1.1-natives.jar
+7f4c652ad000-7f4c652ae000 r--s 001bd000 00:2d 8653703                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/netlib-native_ref-win-i686/1.1/netlib-native_ref-win-i686-1.1-natives.jar
+7f4c652ae000-7f4c652af000 r--s 00232000 00:2d 8653816                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/netlib-native_ref-win-x86_64/1.1/netlib-native_ref-win-x86_64-1.1-natives.jar
+7f4c652af000-7f4c652c1000 r--s 00112000 00:2d 8653238                    /home/users/insane/debora/.m2/repository/net/sourceforge/f2j/arpack_combined_all/0.1/arpack_combined_all-0.1.jar
+7f4c652c1000-7f4c652dc000 r--s 001d6000 08:03 17708379                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/nashorn.jar
+7f4c652dc000-7f4c652f7000 r--s 00394000 08:03 17708378                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/cldrdata.jar
+7f4c652f7000-7f4c652f8000 ---p 00000000 00:00 0 
+7f4c652f8000-7f4c653f8000 rw-p 00000000 00:00 0 
+7f4c653f8000-7f4c653fb000 ---p 00000000 00:00 0 
+7f4c653fb000-7f4c654f9000 rw-p 00000000 00:00 0 
+7f4c654f9000-7f4c654fc000 ---p 00000000 00:00 0 
+7f4c654fc000-7f4c655fa000 rw-p 00000000 00:00 0 
+7f4c655fa000-7f4c655fd000 ---p 00000000 00:00 0 
+7f4c655fd000-7f4c656fb000 rw-p 00000000 00:00 0 
+7f4c656fb000-7f4c656fe000 ---p 00000000 00:00 0 
+7f4c656fe000-7f4c657fc000 rw-p 00000000 00:00 0 
+7f4c657fc000-7f4c657ff000 ---p 00000000 00:00 0 
+7f4c657ff000-7f4c658fd000 rw-p 00000000 00:00 0 
+7f4c658fd000-7f4c65900000 ---p 00000000 00:00 0 
+7f4c65900000-7f4c659fe000 rw-p 00000000 00:00 0 
+7f4c659fe000-7f4c65a01000 ---p 00000000 00:00 0 
+7f4c65a01000-7f4c65aff000 rw-p 00000000 00:00 0 
+7f4c65aff000-7f4c65b02000 ---p 00000000 00:00 0 
+7f4c65b02000-7f4c65c00000 rw-p 00000000 00:00 0 
+7f4c65c00000-7f4c65da6000 r-xp 00000000 08:03 16130012                   /usr/lib/x86_64-linux-gnu/libdb-5.3.so
+7f4c65da6000-7f4c65fa5000 ---p 001a6000 08:03 16130012                   /usr/lib/x86_64-linux-gnu/libdb-5.3.so
+7f4c65fa5000-7f4c65fac000 r--p 001a5000 08:03 16130012                   /usr/lib/x86_64-linux-gnu/libdb-5.3.so
+7f4c65fac000-7f4c65fad000 rw-p 001ac000 08:03 16130012                   /usr/lib/x86_64-linux-gnu/libdb-5.3.so
+7f4c65fad000-7f4c65fb8000 r-xp 00000000 08:03 528925                     /lib/x86_64-linux-gnu/libnss_files-2.23.so
+7f4c65fb8000-7f4c661b7000 ---p 0000b000 08:03 528925                     /lib/x86_64-linux-gnu/libnss_files-2.23.so
+7f4c661b7000-7f4c661b8000 r--p 0000a000 08:03 528925                     /lib/x86_64-linux-gnu/libnss_files-2.23.so
+7f4c661b8000-7f4c661b9000 rw-p 0000b000 08:03 528925                     /lib/x86_64-linux-gnu/libnss_files-2.23.so
+7f4c661b9000-7f4c661bf000 rw-p 00000000 00:00 0 
+7f4c661bf000-7f4c661c5000 r-xp 00000000 08:03 16124640                   /usr/lib/libnss_db-2.2.3.so
+7f4c661c5000-7f4c663c4000 ---p 00006000 08:03 16124640                   /usr/lib/libnss_db-2.2.3.so
+7f4c663c4000-7f4c663c5000 r--p 00005000 08:03 16124640                   /usr/lib/libnss_db-2.2.3.so
+7f4c663c5000-7f4c663c6000 rw-p 00006000 08:03 16124640                   /usr/lib/libnss_db-2.2.3.so
+7f4c663c6000-7f4c663fb000 r--s 00000000 08:03 41429087                   /var/cache/nscd/hosts
+7f4c663fb000-7f4c663ff000 r-xp 00000000 08:03 17842831                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libdt_socket.so
+7f4c663ff000-7f4c665fe000 ---p 00004000 08:03 17842831                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libdt_socket.so
+7f4c665fe000-7f4c665ff000 r--p 00003000 08:03 17842831                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libdt_socket.so
+7f4c665ff000-7f4c66600000 rw-p 00004000 08:03 17842831                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libdt_socket.so
+7f4c66600000-7f4c66603000 ---p 00000000 00:00 0 
+7f4c66603000-7f4c66701000 rw-p 00000000 00:00 0 
+7f4c66701000-7f4c66704000 ---p 00000000 00:00 0 
+7f4c66704000-7f4c66802000 rw-p 00000000 00:00 0 
+7f4c66802000-7f4c66805000 ---p 00000000 00:00 0 
+7f4c66805000-7f4c66903000 rw-p 00000000 00:00 0 
+7f4c66903000-7f4c66904000 ---p 00000000 00:00 0 
+7f4c66904000-7f4c68000000 rw-p 00000000 00:00 0 
+7f4c68000000-7f4c68021000 rw-p 00000000 00:00 0 
+7f4c68021000-7f4c6c000000 ---p 00000000 00:00 0 
+7f4c6c000000-7f4c6c001000 r--s 0016b000 00:2d 8653742                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/netlib-native_ref-linux-i686/1.1/netlib-native_ref-linux-i686-1.1-natives.jar
+7f4c6c001000-7f4c6c003000 r--s 001aa000 00:2d 8653693                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/netlib-native_ref-linux-x86_64/1.1/netlib-native_ref-linux-x86_64-1.1-natives.jar
+7f4c6c003000-7f4c6c005000 r--s 00001000 00:2d 8653828                    /home/users/insane/debora/.m2/repository/com/github/fommil/jniloader/1.1/jniloader-1.1.jar
+7f4c6c005000-7f4c6c006000 r--s 0000d000 00:2d 8653769                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/native_ref-java/1.1/native_ref-java-1.1.jar
+7f4c6c006000-7f4c6c00b000 r--s 0003d000 00:2d 8653626                    /home/users/insane/debora/.m2/repository/com/googlecode/matrix-toolkits-java/mtj/1.0.4/mtj-1.0.4.jar
+7f4c6c00b000-7f4c6c632000 rw-p 00000000 00:00 0 
+7f4c6c632000-7f4c6c800000 r--s 03c13000 08:03 17589152                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/rt.jar
+7f4c6c800000-7f4c6d000000 rw-p 00000000 00:00 0 
+7f4c6d000000-7f4c6df10000 rwxp 00000000 00:00 0 
+7f4c6df10000-7f4c7c000000 ---p 00000000 00:00 0 
+7f4c7c000000-7f4c7ca9e000 rw-p 00000000 00:00 0 
+7f4c7ca9e000-7f4c80000000 ---p 00000000 00:00 0 
+7f4c80000000-7f4c80002000 r--s 001c0000 00:2d 8653824                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/netlib-native_ref-osx-x86_64/1.1/netlib-native_ref-osx-x86_64-1.1-natives.jar
+7f4c80002000-7f4c80004000 r--s 00027000 00:2d 8653791                    /home/users/insane/debora/.m2/repository/com/github/fommil/netlib/core/1.1.2/core-1.1.2.jar
+7f4c80004000-7f4c80006000 r--s 00009000 00:2d 8650791                    /home/users/insane/debora/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar
+7f4c80006000-7f4c8000e000 r--s 00045000 00:2d 8523597                    /home/users/insane/debora/.m2/repository/junit/junit/4.12/junit-4.12.jar
+7f4c8000e000-7f4c80010000 r--s 0000a000 00:2d 8653156                    /home/users/insane/debora/.m2/repository/javax/xml/jsr173/1.0/jsr173-1.0.jar
+7f4c80010000-7f4c80012000 r--s 0000b000 00:2d 8653162                    /home/users/insane/debora/.m2/repository/javax/xml/bind/jsr173_api/1.0/jsr173_api-1.0.jar
+7f4c80012000-7f4c80014000 r--s 0000e000 00:2d 8653119                    /home/users/insane/debora/.m2/repository/javax/activation/activation/1.1/activation-1.1.jar
+7f4c80014000-7f4c8001a000 r--s 00059000 00:2d 8653138                    /home/users/insane/debora/.m2/repository/javax/mail/mail/1.4/mail-1.4.jar
+7f4c8001a000-7f4c80903000 rw-p 00000000 00:00 0 
+7f4c80903000-7f4c80904000 ---p 00000000 00:00 0 
+7f4c80904000-7f4c80a04000 rw-p 00000000 00:00 0 
+7f4c80a04000-7f4c80a05000 ---p 00000000 00:00 0 
+7f4c80a05000-7f4c80b05000 rw-p 00000000 00:00 0 
+7f4c80b05000-7f4c80b06000 ---p 00000000 00:00 0 
+7f4c80b06000-7f4c80c06000 rw-p 00000000 00:00 0 
+7f4c80c06000-7f4c80c07000 ---p 00000000 00:00 0 
+7f4c80c07000-7f4c80d07000 rw-p 00000000 00:00 0 
+7f4c80d07000-7f4c80d08000 ---p 00000000 00:00 0 
+7f4c80d08000-7f4c80e08000 rw-p 00000000 00:00 0 
+7f4c80e08000-7f4c80e09000 ---p 00000000 00:00 0 
+7f4c80e09000-7f4c80f09000 rw-p 00000000 00:00 0 
+7f4c80f09000-7f4c80f0a000 ---p 00000000 00:00 0 
+7f4c80f0a000-7f4c8100a000 rw-p 00000000 00:00 0 
+7f4c8100a000-7f4c8100b000 ---p 00000000 00:00 0 
+7f4c8100b000-7f4c8112f000 rw-p 00000000 00:00 0 
+7f4c8112f000-7f4c8163d000 ---p 00000000 00:00 0 
+7f4c8163d000-7f4c81661000 rw-p 00000000 00:00 0 
+7f4c81661000-7f4c81b6e000 ---p 00000000 00:00 0 
+7f4c81b6e000-7f4c81b97000 rw-p 00000000 00:00 0 
+7f4c81b97000-7f4c81e07000 ---p 00000000 00:00 0 
+7f4c81e07000-7f4c81e45000 rw-p 00000000 00:00 0 
+7f4c81e45000-7f4c821c8000 ---p 00000000 00:00 0 
+7f4c821c8000-7f4c821d0000 r-xp 00000000 08:03 17842817                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libzip.so
+7f4c821d0000-7f4c823cf000 ---p 00008000 08:03 17842817                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libzip.so
+7f4c823cf000-7f4c823d0000 r--p 00007000 08:03 17842817                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libzip.so
+7f4c823d0000-7f4c823d1000 rw-p 00008000 08:03 17842817                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libzip.so
+7f4c823d1000-7f4c82d90000 r--p 00000000 08:03 16128808                   /usr/lib/locale/locale-archive
+7f4c82d90000-7f4c82d92000 r-xp 00000000 08:03 17842828                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnpt.so
+7f4c82d92000-7f4c82f92000 ---p 00002000 08:03 17842828                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnpt.so
+7f4c82f92000-7f4c82f93000 r--p 00002000 08:03 17842828                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnpt.so
+7f4c82f93000-7f4c82f94000 rw-p 00003000 08:03 17842828                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnpt.so
+7f4c82f94000-7f4c82fcf000 r-xp 00000000 08:03 17842821                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjdwp.so
+7f4c82fcf000-7f4c831ce000 ---p 0003b000 08:03 17842821                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjdwp.so
+7f4c831ce000-7f4c831cf000 r--p 0003a000 08:03 17842821                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjdwp.so
+7f4c831cf000-7f4c831d0000 rw-p 0003b000 08:03 17842821                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjdwp.so
+7f4c831d0000-7f4c831fd000 r-xp 00000000 08:03 17842832                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjava.so
+7f4c831fd000-7f4c833fc000 ---p 0002d000 08:03 17842832                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjava.so
+7f4c833fc000-7f4c833fd000 r--p 0002c000 08:03 17842832                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjava.so
+7f4c833fd000-7f4c833ff000 rw-p 0002d000 08:03 17842832                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjava.so
+7f4c833ff000-7f4c8340e000 r-xp 00000000 08:03 17842813                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libverify.so
+7f4c8340e000-7f4c8360d000 ---p 0000f000 08:03 17842813                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libverify.so
+7f4c8360d000-7f4c8360f000 r--p 0000e000 08:03 17842813                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libverify.so
+7f4c8360f000-7f4c83610000 rw-p 00010000 08:03 17842813                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libverify.so
+7f4c83610000-7f4c83617000 r-xp 00000000 08:03 528980                     /lib/x86_64-linux-gnu/librt-2.23.so
+7f4c83617000-7f4c83816000 ---p 00007000 08:03 528980                     /lib/x86_64-linux-gnu/librt-2.23.so
+7f4c83816000-7f4c83817000 r--p 00006000 08:03 528980                     /lib/x86_64-linux-gnu/librt-2.23.so
+7f4c83817000-7f4c83818000 rw-p 00007000 08:03 528980                     /lib/x86_64-linux-gnu/librt-2.23.so
+7f4c83818000-7f4c8382e000 r-xp 00000000 08:03 528864                     /lib/x86_64-linux-gnu/libgcc_s.so.1
+7f4c8382e000-7f4c83a2d000 ---p 00016000 08:03 528864                     /lib/x86_64-linux-gnu/libgcc_s.so.1
+7f4c83a2d000-7f4c83a2e000 rw-p 00015000 08:03 528864                     /lib/x86_64-linux-gnu/libgcc_s.so.1
+7f4c83a2e000-7f4c83b36000 r-xp 00000000 08:03 528896                     /lib/x86_64-linux-gnu/libm-2.23.so
+7f4c83b36000-7f4c83d35000 ---p 00108000 08:03 528896                     /lib/x86_64-linux-gnu/libm-2.23.so
+7f4c83d35000-7f4c83d36000 r--p 00107000 08:03 528896                     /lib/x86_64-linux-gnu/libm-2.23.so
+7f4c83d36000-7f4c83d37000 rw-p 00108000 08:03 528896                     /lib/x86_64-linux-gnu/libm-2.23.so
+7f4c83d37000-7f4c83ea9000 r-xp 00000000 08:03 16130919                   /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21
+7f4c83ea9000-7f4c840a9000 ---p 00172000 08:03 16130919                   /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21
+7f4c840a9000-7f4c840b3000 r--p 00172000 08:03 16130919                   /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21
+7f4c840b3000-7f4c840b5000 rw-p 0017c000 08:03 16130919                   /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21
+7f4c840b5000-7f4c840b9000 rw-p 00000000 00:00 0 
+7f4c840b9000-7f4c84d0d000 r-xp 00000000 08:03 18103236                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/libjvm.so
+7f4c84d0d000-7f4c84f0d000 ---p 00c54000 08:03 18103236                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/libjvm.so
+7f4c84f0d000-7f4c84fa0000 r--p 00c54000 08:03 18103236                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/libjvm.so
+7f4c84fa0000-7f4c84fc9000 rw-p 00ce7000 08:03 18103236                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/libjvm.so
+7f4c84fc9000-7f4c84ff9000 rw-p 00000000 00:00 0 
+7f4c84ff9000-7f4c85011000 r-xp 00000000 08:03 528972                     /lib/x86_64-linux-gnu/libpthread-2.23.so
+7f4c85011000-7f4c85210000 ---p 00018000 08:03 528972                     /lib/x86_64-linux-gnu/libpthread-2.23.so
+7f4c85210000-7f4c85211000 r--p 00017000 08:03 528972                     /lib/x86_64-linux-gnu/libpthread-2.23.so
+7f4c85211000-7f4c85212000 rw-p 00018000 08:03 528972                     /lib/x86_64-linux-gnu/libpthread-2.23.so
+7f4c85212000-7f4c85216000 rw-p 00000000 00:00 0 
+7f4c85216000-7f4c85219000 r-xp 00000000 08:03 528850                     /lib/x86_64-linux-gnu/libdl-2.23.so
+7f4c85219000-7f4c85418000 ---p 00003000 08:03 528850                     /lib/x86_64-linux-gnu/libdl-2.23.so
+7f4c85418000-7f4c85419000 r--p 00002000 08:03 528850                     /lib/x86_64-linux-gnu/libdl-2.23.so
+7f4c85419000-7f4c8541a000 rw-p 00003000 08:03 528850                     /lib/x86_64-linux-gnu/libdl-2.23.so
+7f4c8541a000-7f4c85433000 r-xp 00000000 08:03 529017                     /lib/x86_64-linux-gnu/libz.so.1.2.8
+7f4c85433000-7f4c85632000 ---p 00019000 08:03 529017                     /lib/x86_64-linux-gnu/libz.so.1.2.8
+7f4c85632000-7f4c85633000 r--p 00018000 08:03 529017                     /lib/x86_64-linux-gnu/libz.so.1.2.8
+7f4c85633000-7f4c85634000 rw-p 00019000 08:03 529017                     /lib/x86_64-linux-gnu/libz.so.1.2.8
+7f4c85634000-7f4c857f4000 r-xp 00000000 08:03 528826                     /lib/x86_64-linux-gnu/libc-2.23.so
+7f4c857f4000-7f4c859f4000 ---p 001c0000 08:03 528826                     /lib/x86_64-linux-gnu/libc-2.23.so
+7f4c859f4000-7f4c859f8000 r--p 001c0000 08:03 528826                     /lib/x86_64-linux-gnu/libc-2.23.so
+7f4c859f8000-7f4c859fa000 rw-p 001c4000 08:03 528826                     /lib/x86_64-linux-gnu/libc-2.23.so
+7f4c859fa000-7f4c859fe000 rw-p 00000000 00:00 0 
+7f4c859fe000-7f4c85a0b000 r-xp 00000000 08:03 17963802                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/jli/libjli.so
+7f4c85a0b000-7f4c85c0b000 ---p 0000d000 08:03 17963802                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/jli/libjli.so
+7f4c85c0b000-7f4c85c0c000 r--p 0000d000 08:03 17963802                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/jli/libjli.so
+7f4c85c0c000-7f4c85c0d000 rw-p 0000e000 08:03 17963802                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/jli/libjli.so
+7f4c85c0d000-7f4c85c33000 r-xp 00000000 08:03 528798                     /lib/x86_64-linux-gnu/ld-2.23.so
+7f4c85c33000-7f4c85c35000 r--s 00009000 00:2d 8653147                    /home/users/insane/debora/.m2/repository/javax/ws/rs/jsr311-api/1.0/jsr311-api-1.0.jar
+7f4c85c35000-7f4c85c38000 r--s 00011000 00:2d 8653128                    /home/users/insane/debora/.m2/repository/javax/servlet/servlet-api/2.3/servlet-api-2.3.jar
+7f4c85c38000-7f4c85c42000 r--s 00116000 08:03 17708380                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/localedata.jar
+7f4c85c42000-7f4c85c43000 r--s 00010000 08:03 17708387                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/zipfs.jar
+7f4c85c43000-7f4c85c44000 r--s 0000a000 08:03 17708383                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/jaccess.jar
+7f4c85c44000-7f4c85cdb000 rw-p 00000000 00:00 0 
+7f4c85cdb000-7f4c85d10000 r--s 00000000 08:03 41429083                   /var/cache/nscd/passwd
+7f4c85d10000-7f4c85d13000 ---p 00000000 00:00 0 
+7f4c85d13000-7f4c85e16000 rw-p 00000000 00:00 0 
+7f4c85e16000-7f4c85e18000 r--s 00008000 08:03 17708386                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/sunec.jar
+7f4c85e18000-7f4c85e1c000 r--s 00037000 08:03 17708381                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/sunpkcs11.jar
+7f4c85e1c000-7f4c85e21000 r--s 0003b000 08:03 17708384                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/sunjce_provider.jar
+7f4c85e21000-7f4c85e23000 r--s 00001000 08:03 17708382                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/dnsns.jar
+7f4c85e23000-7f4c85e26000 r--s 0000f000 08:03 17708385                   /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/icedtea-sound.jar
+7f4c85e26000-7f4c85e2e000 rw-s 00000000 08:03 44171293                   /tmp/hsperfdata_debora/17349
+7f4c85e2e000-7f4c85e2f000 rw-p 00000000 00:00 0 
+7f4c85e2f000-7f4c85e30000 r--p 00000000 00:00 0 
+7f4c85e30000-7f4c85e32000 rw-p 00000000 00:00 0 
+7f4c85e32000-7f4c85e33000 r--p 00025000 08:03 528798                     /lib/x86_64-linux-gnu/ld-2.23.so
+7f4c85e33000-7f4c85e34000 rw-p 00026000 08:03 528798                     /lib/x86_64-linux-gnu/ld-2.23.so
+7f4c85e34000-7f4c85e35000 rw-p 00000000 00:00 0 
+7ffd213c1000-7ffd213e4000 rw-p 00000000 00:00 0                          [stack]
+7ffd213ed000-7ffd213ef000 r--p 00000000 00:00 0                          [vvar]
+7ffd213ef000-7ffd213f1000 r-xp 00000000 00:00 0                          [vdso]
+ffffffffff600000-ffffffffff601000 r-xp 00000000 00:00 0                  [vsyscall]
+
+VM Arguments:
+jvm_args: -agentlib:jdwp=transport=dt_socket,suspend=y,address=localhost:37197 -Djava.library.path=/home/users/insane/debora/git/insane/br.ufmg.dees.insane.ui.rich.full/src/main/resources/br/ufmg/dees/insane/ui/rich/full/jogl_2.3.0/linux-amd64 -Dfile.encoding=UTF-8 
+java_command: br.ufmg.dees.insane.ui.rich.full.Insane
+java_class_path (initial): /home/users/insane/debora/git/insane/br.ufmg.dees.insane.ui.rich.full/target/classes:/home/users/insane/debora/.m2/repository/javax/servlet/servlet-api/2.3/servlet-api-2.3.jar:/home/users/insane/debora/.m2/repository/javax/ws/rs/jsr311-api/1.0/jsr311-api-1.0.jar:/home/users/insane/debora/.m2/repository/javax/mail/mail/1.4/mail-1.4.jar:/home/users/insane/debora/.m2/repository/javax/activation/activation/1.1/activation-1.1.jar:/home/users/insane/debora/.m2/repository/javax/xml/bind/jsr173_api/1.0/jsr173_api-1.0.jar:/home/users/insane/debora/.m2/repository/javax/xml/jsr173/1.0/jsr173-1.0.jar:/home/users/insane/debora/git/insane/br.ufmg.dees.insane.analysismodel/target/test-classes:/home/users/insane/debora/git/insane/br.ufmg.dees.insane.analysismodel/target/classes:/home/users/insane/debora/git/insane/br.ufmg.dees.insane.util/target/test-classes:/home/users/insane/debora/git/insane/br.ufmg.dees.insane.util/target/classes:/home/users/insane/debora/git/insane/br.ufmg.dees.insane.images/target/classes:/home/users/insane/debora/.m2/repository/junit/junit/4.12/junit-4.12.jar:/home/users/insane/debora/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/users/insane/debora/.m2/repository/com/googlecode/matrix-toolkits-java/mtj/1.0.4/mtj-1.0.4.jar:/home/users/insane/debora/.m2/repository/net/sourceforge/f2j/arpack_combined_all/0.1/arpack_combined_all-0.1.jar:/home/users/insane/debora/.m2/repository/com/github/fommil/netlib/core/1.1.2/core-1.1.2.jar:/home/users/insane/debora/.m2/repository/com/github/fommil/netlib/netlib-native_ref-osx-x86_64/1.1/netlib-native_ref-osx-x86_64-1.1-natives.jar:/home/users/insane/debora/.m2/repository/com/github/fommil/netlib/native_ref-java/1.1/native_ref-java-1.1.jar:/home/users/insane/debora/.m2/repository/com/github/fommil/jniloader/1.1/jniloader-1.1.jar:/home/users/insane/debora/.m2/repository/com/github/fommil/netlib/netlib-native_ref-linux-x86_64/1.1/netlib-native_ref-linux-x86_64-1.1-native
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+JAVA_HOME=/usr/local/jdk1.8.0_144
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/local/jdk1.8.0_144/bin:/usr/local/eclipse-java-oxygen-R-linux-gtk-x86_64:/usr/local/apache-maven-3.5.0/bin:/usr/local/apache-ant-1.7.0/bin:/snap/bin
+SHELL=/bin/bash
+DISPLAY=:0
+
+Signal Handlers:
+SIGSEGV: [libjvm.so+0xa6ad10], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGBUS: [libjvm.so+0xa6ad10], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGFPE: [libjvm.so+0x8b3bc0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGPIPE: [libjvm.so+0x8b3bc0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGXFSZ: [libjvm.so+0x8b3bc0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGILL: [libjvm.so+0x8b3bc0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGUSR1: SIG_DFL, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+SIGUSR2: [libjvm.so+0x8b3a70], sa_mask[0]=00100000000000000000000000000000, sa_flags=SA_RESTART|SA_SIGINFO
+SIGHUP: [libjvm.so+0x8b3f40], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGINT: [libjvm.so+0x8b3f40], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGTERM: [libjvm.so+0x8b3f40], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGQUIT: [libjvm.so+0x8b3f40], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+
+
+---------------  S Y S T E M  ---------------
+
+OS:DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=16.04
+DISTRIB_CODENAME=xenial
+DISTRIB_DESCRIPTION="Ubuntu 16.04.3 LTS"
+
+uname:Linux 4.10.0-37-generic #41~16.04.1-Ubuntu SMP Fri Oct 6 22:42:59 UTC 2017 x86_64
+libc:glibc 2.23 NPTL 2.23 
+rlimit: STACK 8192k, CORE 0k, NPROC 62583, NOFILE 1048576, AS infinity
+load average:0,28 0,65 0,85
+
+/proc/meminfo:
+MemTotal:       16329396 kB
+MemFree:        11410900 kB
+MemAvailable:   15340536 kB
+Buffers:           95864 kB
+Cached:          4025460 kB
+SwapCached:            0 kB
+Active:          2151828 kB
+Inactive:        2475548 kB
+Active(anon):     507280 kB
+Inactive(anon):     9508 kB
+Active(file):    1644548 kB
+Inactive(file):  2466040 kB
+Unevictable:          32 kB
+Mlocked:              32 kB
+SwapTotal:       9764860 kB
+SwapFree:        9764860 kB
+Dirty:                80 kB
+Writeback:             0 kB
+AnonPages:        499572 kB
+Mapped:           103484 kB
+Shmem:             10972 kB
+Slab:             204060 kB
+SReclaimable:     153684 kB
+SUnreclaim:        50376 kB
+KernelStack:        4848 kB
+PageTables:         7916 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    17929556 kB
+Committed_AS:    1231980 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:           0 kB
+VmallocChunk:          0 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:    589824 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+CmaTotal:              0 kB
+CmaFree:               0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+DirectMap4k:      159908 kB
+DirectMap2M:     7079936 kB
+DirectMap1G:     9437184 kB
+
+
+CPU:total 8 (initial active 8) (4 cores per cpu, 2 threads per core) family 6 model 158 stepping 9, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, erms, rtm, 3dnowpref, lzcnt, ht, tsc, tscinvbit, bmi1, bmi2, adx
+
+/proc/cpuinfo:
+processor	: 0
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 158
+model name	: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+stepping	: 9
+microcode	: 0x48
+cpu MHz		: 3818.627
+cache size	: 8192 KB
+physical id	: 0
+siblings	: 8
+core id		: 0
+cpu cores	: 4
+apicid		: 0
+initial apicid	: 0
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb intel_pt tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp
+bugs		:
+bogomips	: 7200.00
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 1
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 158
+model name	: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+stepping	: 9
+microcode	: 0x48
+cpu MHz		: 1366.699
+cache size	: 8192 KB
+physical id	: 0
+siblings	: 8
+core id		: 1
+cpu cores	: 4
+apicid		: 2
+initial apicid	: 2
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb intel_pt tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp
+bugs		:
+bogomips	: 7200.00
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 2
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 158
+model name	: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+stepping	: 9
+microcode	: 0x48
+cpu MHz		: 1442.724
+cache size	: 8192 KB
+physical id	: 0
+siblings	: 8
+core id		: 2
+cpu cores	: 4
+apicid		: 4
+initial apicid	: 4
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb intel_pt tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp
+bugs		:
+bogomips	: 7200.00
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 3
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 158
+model name	: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+stepping	: 9
+microcode	: 0x48
+cpu MHz		: 1087.207
+cache size	: 8192 KB
+physical id	: 0
+siblings	: 8
+core id		: 3
+cpu cores	: 4
+apicid		: 6
+initial apicid	: 6
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb intel_pt tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp
+bugs		:
+bogomips	: 7200.00
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 4
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 158
+model name	: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+stepping	: 9
+microcode	: 0x48
+cpu MHz		: 3217.236
+cache size	: 8192 KB
+physical id	: 0
+siblings	: 8
+core id		: 0
+cpu cores	: 4
+apicid		: 1
+initial apicid	: 1
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb intel_pt tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp
+bugs		:
+bogomips	: 7200.00
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 5
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 158
+model name	: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+stepping	: 9
+microcode	: 0x48
+cpu MHz		: 1509.082
+cache size	: 8192 KB
+physical id	: 0
+siblings	: 8
+core id		: 1
+cpu cores	: 4
+apicid		: 3
+initial apicid	: 3
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb intel_pt tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp
+bugs		:
+bogomips	: 7200.00
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 6
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 158
+model name	: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+stepping	: 9
+microcode	: 0x48
+cpu MHz		: 1505.346
+cache size	: 8192 KB
+physical id	: 0
+siblings	: 8
+core id		: 2
+cpu cores	: 4
+apicid		: 5
+initial apicid	: 5
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb intel_pt tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp
+bugs		:
+bogomips	: 7200.00
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 7
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 158
+model name	: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+stepping	: 9
+microcode	: 0x48
+cpu MHz		: 3188.671
+cache size	: 8192 KB
+physical id	: 0
+siblings	: 8
+core id		: 3
+cpu cores	: 4
+apicid		: 7
+initial apicid	: 7
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb intel_pt tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp
+bugs		:
+bogomips	: 7200.00
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+
+
+Memory: 4k page, physical 16329396k(11410900k free), swap 9764860k(9764860k free)
+
+vm_info: OpenJDK 64-Bit Server VM (25.131-b11) for linux-amd64 JRE (1.8.0_131-8u131-b11-2ubuntu1.16.04.3-b11), built on Jul 28 2017 01:23:32 by "buildd" with gcc 5.4.0 20160609
+
+time: Mon Oct 16 20:19:56 2017
+elapsed time: 18249 seconds (0d 5h 4m 9s)
+
