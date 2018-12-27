@@ -40,53 +40,11 @@ public class MfreeDisplacementControl extends DisplacementControl implements Ite
 
   private static final long serialVersionUID = 1L;
 
-  // public static final int DIRECTION_X = 1;
-  // public static final int DIRECTION_Y = 2;
-  // public static final int DIRECTION_Z = 3;
-  // public static final String LOAD_FACTOR = "LOAD_FACTOR";
-  // public static final String NODE_CONTROL = "NODE_CONTROL";
-  // public static final String DIRECTION_CONTROL = "DIRECTION_CONTROL";
-  //
-  // private Step step;
-  // private double loadFactor;
-  // private String nodeControl;
-  // private int directionControl;
-  // private int eqCtrl;
-  // private double lambda;
-
   /**
    * Constructor method.
    */
   public MfreeDisplacementControl() {
   }
-
-  // /**
-  // * (non-Javadoc).
-  // * @see
-  // br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
-  // * @param map map
-  // */
-  // public void setIterativeStrategy(HashMap<String, Object> map) {
-  // this.loadFactor = (Double) map.get(MfreeDisplacementControl.LOAD_FACTOR);
-  // this.nodeControl = (String) map.get(MfreeDisplacementControl.NODE_CONTROL);
-  // this.directionControl = (Integer)
-  // map.get(MfreeDisplacementControl.DIRECTION_CONTROL);
-  // }
-  //
-  // /**
-  // * (non-Javadoc).
-  // * @see
-  // br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#getKeys()
-  // * @return keys
-  // */
-  // public String[] getKeys() {
-  // String[] keys = new String[3];
-  // keys[0] = MfreeDisplacementControl.LOAD_FACTOR;
-  // keys[1] = MfreeDisplacementControl.NODE_CONTROL;
-  // keys[2] = MfreeDisplacementControl.DIRECTION_CONTROL;
-  //
-  // return keys;
-  // }
 
   /**
    * Creates new Displacement Control with given attributes.

@@ -713,7 +713,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
       }
 
       //Débora - 03-12-18 Teste para que o vetor da penalidad enão seja calculado 2x
-   //   this.r.add(v);
+     // this.r.add(v);
     }
 
     this.rPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.r);
@@ -728,8 +728,10 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
       }
 
       if (equilibriumType == (byte) 1) {
+        //tangent
         this.cuu = assembler.getIncrementalCuu();
       } else if (equilibriumType == (byte) 2) {
+        //elastic
         this.cuu = assembler.getCuu();
       } else {
         this.cuu = assembler.getIncrementalCuu();
