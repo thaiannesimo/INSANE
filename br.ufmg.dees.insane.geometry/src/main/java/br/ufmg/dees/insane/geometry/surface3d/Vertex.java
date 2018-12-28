@@ -151,6 +151,12 @@ public class Vertex {
   private List<IPoint3d> dcmPoints;
   
   /**
+   * The prescribed crack front advance used for propagation's computation.
+   */
+  public static double prescribedCrackFrontAdvance;
+  
+  
+  /**
    * The default constructor of the Vertex class.
    */
   public Vertex() {
@@ -452,16 +458,28 @@ public class Vertex {
    * @return the prescribed crack front advance
    */
   public double getPrescribedCrackFrontAdvance() {
-    double totalArea = 0;
-    int numberOfFacets = 0;
-    ListIterator<Facet> facets = this.getFacetsIbelongTo().listIterator();
-    while (facets.hasNext()) {
-      Facet facet = facets.next();
-      double areaFacet = facet.getMyArea();
-      totalArea += areaFacet;
-      numberOfFacets++;
+    if (Vertex.prescribedCrackFrontAdvance != 0) {
+      return Vertex.prescribedCrackFrontAdvance;
+    } else {
+      double totalArea = 0;
+      int numberOfFacets = 0;
+      ListIterator<Facet> facets = this.getFacetsIbelongTo().listIterator();
+      while (facets.hasNext()) {
+        Facet facet = facets.next();
+        double areaFacet = facet.getMyArea();
+        totalArea += areaFacet;
+        numberOfFacets++;
+      }
+      return (1.0 * Math.sqrt(totalArea / numberOfFacets));
     }
-    return (1.0 * Math.sqrt(totalArea / numberOfFacets));
+  }
+
+  /**
+   * Set the prescribed crack front advance used for propagation's computation.
+   * @param prescribedCrackFrontAdvance the prescribedCrackFrontAdvance to set
+   */
+  public void setPrescribedCrackFrontAdvance(double prescribedCrackFrontAdvance) {
+    Vertex.prescribedCrackFrontAdvance = prescribedCrackFrontAdvance;
   }
 
   /**

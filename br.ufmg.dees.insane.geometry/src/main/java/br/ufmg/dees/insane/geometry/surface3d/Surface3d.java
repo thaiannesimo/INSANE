@@ -276,23 +276,24 @@ public class Surface3d {
       IMatrix pj = identity.sub2(outerProduct);
       
       IVector t0 = null;
-      if (vtxTipEdges.size() == 1) {
-        t0 = vtxTipEdges.get(0).toVector();
-      } else if (vtxTipEdges.size() == 2) {
-        IVector vj0 = vtxTipEdges.get(0).toVector();
-        IVector vj1 = vtxTipEdges.get(1).toVector();
-        t0 = vj0.add2(vj1);
+      if (!vtxTipEdges.isEmpty()) {
+        if (vtxTipEdges.size() == 1) {
+          t0 = vtxTipEdges.get(0).toVector();
+        } else if (vtxTipEdges.size() == 2) {
+          IVector vj0 = vtxTipEdges.get(0).toVector();
+          IVector vj1 = vtxTipEdges.get(1).toVector();
+          t0 = vj0.add2(vj1);
+        } else {
+          IVector vj0 = vtxTipEdges.get(0).toVector();
+          IVector vj1 = vtxTipEdges.get(1).toVector();
+          t0 = vj0.add2(vj1);
+        }
+        IVector t1 = pj.mul(t0);
+        IVector tj = t1.scale2(-1.0 / t1.norm());
+        vtx.setTangentVector(tj);
       } else {
-        IVector vj0 = vtxTipEdges.get(0).toVector();
-        IVector vj1 = vtxTipEdges.get(1).toVector();
-        t0 = vj0.add2(vj1);
+        System.out.println("The vertex " + vtx.getLabel() + " has no tangent vector!!!");
       }
-      
-      
-      IVector t1 = pj.mul(t0);
-      IVector tj = t1.scale2(-1.0 / t1.norm());
-      
-      vtx.setTangentVector(tj);
     }
   }
   

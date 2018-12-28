@@ -77,14 +77,12 @@ import br.ufmg.dees.insane.util.movingleastsquaresmethod.CubicSplineWeightingFun
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.MovingLeastSquaresApproximation;
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.PolynomialsBasisFunction1D;
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.WeightingFunction;
-import br.ufmg.dees.insane.util.plotmodel.XySeriesApplication;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.io.BufferedWriter;
-import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.text.DecimalFormat;
@@ -233,6 +231,11 @@ public class SurfaceDiscontinuityByGfem {
   private Map<Vertex, double[]> sIFsAtVertices;
   
   /**
+   * The list of DCM data, used for SIF computation, for each vertex belonging to the tip of this surface discontinuity.
+   */
+  private Map<Integer, List<IPoint3d>> dataPoints;
+  
+  /**
    * Option for using or discarding the elements enriched with branch functions on
    * DCM (Displacement Correlation Method) computations. The default value is false.
    */
@@ -312,6 +315,7 @@ public class SurfaceDiscontinuityByGfem {
     this.surfaceTipPointsInsideBoundaries = new ArrayList<Point_3>();
     this.surfaceTipVerticesCoords = new ArrayList<double[]>();
     this.sIFsAtVertices = new HashMap<Vertex, double[]>();
+    this.dataPoints = new HashMap<Integer, List<IPoint3d>>();
     this.normalRef = new IVector(3);
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
@@ -351,6 +355,7 @@ public class SurfaceDiscontinuityByGfem {
     this.surfaceTipPointsInsideBoundaries = new ArrayList<Point_3>();
     this.surfaceTipVerticesCoords = new ArrayList<double[]>();
     this.sIFsAtVertices = new HashMap<Vertex, double[]>();
+    this.dataPoints = new HashMap<Integer, List<IPoint3d>>();
     this.normalRef = new IVector(3);
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
@@ -582,7 +587,7 @@ public class SurfaceDiscontinuityByGfem {
   private int[] findCrackTipVerticesLabels(List<double[]> tipVtxCoords) {
     int[] tipVtxLabels = new int[tipVtxCoords.size()];
     int i = 0;
-    double epsilon = 0.0001;
+    double epsilon = 1.0e-6;
     ListIterator<Vertex> vertices = this.surfaceGeometry.getMyVertices().listIterator();
     while (vertices.hasNext()) {
       Vertex vtx = vertices.next();
@@ -616,8 +621,9 @@ public class SurfaceDiscontinuityByGfem {
     } else {
       this.surfaceTip.clear();
     }
-    
+
     if (crackTipVertices == null || crackTipVertices.length == 0) {
+      double epsilon = 1.0e-6;
       Vector<Segment_3> mCutBoundary = this.geometryHandler.getM_cutBoundary();
       Iterator<Segment_3> tipSegments = mCutBoundary.iterator();
       while (tipSegments.hasNext()) {
@@ -634,10 +640,10 @@ public class SurfaceDiscontinuityByGfem {
           double x = vtx.getCoords().getX();
           double y = vtx.getCoords().getY();
           double z = vtx.getCoords().getZ();
-          if (x0 == x && y0 == y && z0 == z && !this.surfaceTip.contains(vtx)) {
+          if (Math.abs(x0 - x) < epsilon && Math.abs(y0 - y) < epsilon && Math.abs(z0 - z) < epsilon && !this.surfaceTip.contains(vtx)) {
             this.surfaceTip.add(vtx);
             vtx.setTipVertex(true);
-          } else if (x1 == x && y1 == y && z1 == z && !this.surfaceTip.contains(vtx)) {
+          } else if (Math.abs(x1 - x) < epsilon && Math.abs(y1 - y) < epsilon && Math.abs(z1 - z) < epsilon && !this.surfaceTip.contains(vtx)) {
             this.surfaceTip.add(vtx);
             vtx.setTipVertex(true);
           }
@@ -657,7 +663,7 @@ public class SurfaceDiscontinuityByGfem {
         }
       }
     }
-    
+
     // for each vertex on surface discontinuity tip verifies if vertex is on, inside or outside the solid boundaries
     ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
     while (tipVertices.hasNext()) {
@@ -685,14 +691,14 @@ public class SurfaceDiscontinuityByGfem {
         tipVertex.setOnBoundary(false);
       }
     }
-    
+
     // computes normal vector at vertices belonging to the surface tip
     this.surfaceGeometry.computeOffsetQuadricNormalVectors(this.surfaceTip); 
     // computes tangent vector at vertices belonging to the surface tip
     this.surfaceGeometry.computeTangentVectors(this.surfaceTip);
     // computes conormal vector at vertices belonging to the surface tip
     this.surfaceGeometry.computeConormalVectors(this.surfaceTip);
-    
+
     // Finds the tip facet edges of this surface discontinuity
     List<FacetEdge> myTipFacetEdges = new ArrayList<FacetEdge>();
     tipVertices = this.surfaceTip.listIterator();
@@ -711,8 +717,7 @@ public class SurfaceDiscontinuityByGfem {
       }
     }
     this.setSurfaceTipEdges(myTipFacetEdges);
-    
-    if (this.offsetSurfaceDiscontinuity == true) {
+
     // Finds the tip facet edges that are total or partially outside the solid boundaries
     List<FacetEdge> myTipFacetEdgesOutsideBoundaries = new ArrayList<FacetEdge>();
     ListIterator<FacetEdge> myTipFacetEdgesIterator = myTipFacetEdges.listIterator();
@@ -728,132 +733,131 @@ public class SurfaceDiscontinuityByGfem {
     }
     // Computes the intersection between tip facet edges that are partially outside the solid boundaries and the solid
     // and creates a new vertex on boundary
-      int borderVertexCounter = 0;
-      ListIterator<FacetEdge> myTipFacetEdgesOutsideBoundariesIterator = myTipFacetEdgesOutsideBoundaries.listIterator();
-      while (myTipFacetEdgesOutsideBoundariesIterator.hasNext()) {
-        FacetEdge tipFacetEdgeOutsideBoundaries = myTipFacetEdgesOutsideBoundariesIterator.next();
-        ListIterator<IPoint3d> points = tipFacetEdgeOutsideBoundaries.getAlignedPointsOnMe(20).listIterator();
-        List<Element> elms = new ArrayList<Element>();
-        while (points.hasNext()) {
-          IPoint3d point = points.next();
-          Element elm = this.getElementThatOwnsPoint(point.getCoords());
-          if (elm != null && !elms.contains(elm)) {
-            elms.add(elm);
+    int borderVertexCounter = 0;
+    ListIterator<FacetEdge> myTipFacetEdgesOutsideBoundariesIterator = myTipFacetEdgesOutsideBoundaries.listIterator();
+    while (myTipFacetEdgesOutsideBoundariesIterator.hasNext()) {
+      FacetEdge tipFacetEdgeOutsideBoundaries = myTipFacetEdgesOutsideBoundariesIterator.next();
+      ListIterator<IPoint3d> points = tipFacetEdgeOutsideBoundaries.getAlignedPointsOnMe(20).listIterator();
+      List<Element> elms = new ArrayList<Element>();
+      while (points.hasNext()) {
+        IPoint3d point = points.next();
+        Element elm = this.getElementThatOwnsPoint(point.getCoords());
+        if (elm != null && !elms.contains(elm)) {
+          elms.add(elm);
+        }
+      }
+      Vector<Triangle_3> objectTriangles = this.geometryHandler.getM_objectTriangles();
+      ListIterator<Element> elements = elms.listIterator();
+      while (elements.hasNext()) {
+        Element elm = elements.next();
+        int elmIndex = this.model.getElementsList().indexOf(elm);
+        int elmTriangleStartIndex = elmIndex * 4;
+        int elmTriangleEndIndex = elmTriangleStartIndex + 4;
+        List<Triangle_3> elmTriangles = new ArrayList<Triangle_3>();
+        for (int i = elmTriangleStartIndex; i < elmTriangleEndIndex; i++) {
+          elmTriangles.add(objectTriangles.get(i));
+        }
+        List<Triangle_3> elmBorderTriangles = new ArrayList<Triangle_3>();
+        elmBorderTriangles.addAll(elmTriangles);
+
+        ListIterator<Element> neighbors = this.getNeighborsOf(elm).listIterator();
+        while (neighbors.hasNext()) {
+          Element neighbor = neighbors.next();
+          int neighborIndex = this.model.getElementsList().indexOf(neighbor);
+          int neighborTriangleStartIndex = neighborIndex * 4;
+          int neighborTriangleEndIndex = neighborTriangleStartIndex + 4;
+          List<Triangle_3> neighborTriangles = new ArrayList<Triangle_3>();
+          for (int j = neighborTriangleStartIndex; j < neighborTriangleEndIndex; j++) {
+            neighborTriangles.add(objectTriangles.get(j));
+          }
+          ListIterator<Triangle_3> elmTrianglesIterator = elmTriangles.listIterator();
+          while (elmTrianglesIterator.hasNext()) {
+            Triangle_3 elmTriangle = elmTrianglesIterator.next();
+            Point_3 pe0 = elmTriangle.vertex(0);
+            Point_3 pe1 = elmTriangle.vertex(1);
+            Point_3 pe2 = elmTriangle.vertex(2);
+            List<Node> elmPoints = new ArrayList<Node>();
+            elmPoints.add(this.model.getNode(pe0.x(), pe0.y(), pe0.z()));
+            elmPoints.add(this.model.getNode(pe1.x(), pe1.y(), pe1.z()));
+            elmPoints.add(this.model.getNode(pe2.x(), pe2.y(), pe2.z()));
+            ListIterator<Triangle_3> neighborTrianglesIterator = neighborTriangles.listIterator();
+            while (neighborTrianglesIterator.hasNext()) {
+              Triangle_3 neighborTriangle = neighborTrianglesIterator.next();
+              Point_3 pn0 = neighborTriangle.vertex(0);
+              Point_3 pn1 = neighborTriangle.vertex(1);
+              Point_3 pn2 = neighborTriangle.vertex(2);
+              List<Node> neighborPoints = new ArrayList<Node>();
+              neighborPoints.add(this.model.getNode(pn0.x(), pn0.y(), pn0.z()));
+              neighborPoints.add(this.model.getNode(pn1.x(), pn1.y(), pn1.z()));
+              neighborPoints.add(this.model.getNode(pn2.x(), pn2.y(), pn2.z()));
+              if (neighborPoints.containsAll(elmPoints)) {
+                elmBorderTriangles.remove(elmTriangle);
+              }
+            }
           }
         }
-        Vector<Triangle_3> objectTriangles = this.geometryHandler.getM_objectTriangles();
-        ListIterator<Element> elements = elms.listIterator();
-        while (elements.hasNext()) {
-          Element elm = elements.next();
-          int elmIndex = this.model.getElementsList().indexOf(elm);
-          int elmTriangleStartIndex = elmIndex * 4;
-          int elmTriangleEndIndex = elmTriangleStartIndex + 4;
-          List<Triangle_3> elmTriangles = new ArrayList<Triangle_3>();
-          for (int i = elmTriangleStartIndex; i < elmTriangleEndIndex; i++) {
-            elmTriangles.add(objectTriangles.get(i));
-          }
-          List<Triangle_3> elmBorderTriangles = new ArrayList<Triangle_3>();
-          elmBorderTriangles.addAll(elmTriangles);
-          
-          ListIterator<Element> neighbors = this.getNeighborsOf(elm).listIterator();
-          while (neighbors.hasNext()) {
-            Element neighbor = neighbors.next();
-            int neighborIndex = this.model.getElementsList().indexOf(neighbor);
-            int neighborTriangleStartIndex = neighborIndex * 4;
-            int neighborTriangleEndIndex = neighborTriangleStartIndex + 4;
-            List<Triangle_3> neighborTriangles = new ArrayList<Triangle_3>();
-            for (int j = neighborTriangleStartIndex; j < neighborTriangleEndIndex; j++) {
-              neighborTriangles.add(objectTriangles.get(j));
+        ListIterator<Triangle_3> elmBorderTrianglesIterator = elmBorderTriangles.listIterator();
+        while (elmBorderTrianglesIterator.hasNext()) {
+          Triangle_3 elmBorderTriangle = elmBorderTrianglesIterator.next();
+          double xA = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).getCoords().getX();
+          double yA = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).getCoords().getY();
+          double zA = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).getCoords().getZ();
+          Point_3 pointA = new Point_3(xA, yA, zA);
+          double xB = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1).getCoords().getX();
+          double yB = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1).getCoords().getY();
+          double zB = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1).getCoords().getZ();
+          Point_3 pointB = new Point_3(xB, yB, zB);
+          Line_3 tipBorderLine = new Line_3(pointA, pointB);
+          Object intersection = CGAL.Kernel.CGAL_Kernel.intersection(tipBorderLine, elmBorderTriangle);
+          if (intersection.is_Point_3()) {
+            Point_3 intersectionPoint = intersection.get_Point_3();
+            Vertex boundaryVertex = new Vertex();
+            boundaryVertex.setLabel(9999900 + borderVertexCounter); 
+            boundaryVertex.setCoords(new IPoint3d(intersectionPoint.x(), intersectionPoint.y(), intersectionPoint.z()));
+            boundaryVertex.setInsideBoundaries(true);
+            boundaryVertex.setOutsideBoundaries(false);
+            boundaryVertex.setOnBoundary(true);
+            boundaryVertex.setTipVertex(true);
+            boundaryVertex.setMySurface(this.getSurfaceGeometry());
+            Vertex neighborVertexInsideBoundary = null;
+            if (tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).isInsideBoundaries()) {
+              neighborVertexInsideBoundary = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0);
+            } else {
+              neighborVertexInsideBoundary = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1);
             }
-            ListIterator<Triangle_3> elmTrianglesIterator = elmTriangles.listIterator();
-            while (elmTrianglesIterator.hasNext()) {
-              Triangle_3 elmTriangle = elmTrianglesIterator.next();
-              Point_3 pe0 = elmTriangle.vertex(0);
-              Point_3 pe1 = elmTriangle.vertex(1);
-              Point_3 pe2 = elmTriangle.vertex(2);
-              List<Node> elmPoints = new ArrayList<Node>();
-              elmPoints.add(this.model.getNode(pe0.x(), pe0.y(), pe0.z()));
-              elmPoints.add(this.model.getNode(pe1.x(), pe1.y(), pe1.z()));
-              elmPoints.add(this.model.getNode(pe2.x(), pe2.y(), pe2.z()));
-              ListIterator<Triangle_3> neighborTrianglesIterator = neighborTriangles.listIterator();
-              while (neighborTrianglesIterator.hasNext()) {
-                Triangle_3 neighborTriangle = neighborTrianglesIterator.next();
-                Point_3 pn0 = neighborTriangle.vertex(0);
-                Point_3 pn1 = neighborTriangle.vertex(1);
-                Point_3 pn2 = neighborTriangle.vertex(2);
-                List<Node> neighborPoints = new ArrayList<Node>();
-                neighborPoints.add(this.model.getNode(pn0.x(), pn0.y(), pn0.z()));
-                neighborPoints.add(this.model.getNode(pn1.x(), pn1.y(), pn1.z()));
-                neighborPoints.add(this.model.getNode(pn2.x(), pn2.y(), pn2.z()));
-                if (neighborPoints.containsAll(elmPoints)) {
-                  elmBorderTriangles.remove(elmTriangle);
-                }
+            IVector normal = neighborVertexInsideBoundary.getNormalVector();
+            IVector tangent = tipFacetEdgeOutsideBoundaries.getMyNormalizedVector();
+            if (neighborVertexInsideBoundary.getTangentVector().dot(tangent) < 0) {
+              tangent.scale(-1.0); 
+            }
+            IVector conormal = normal.cross(tangent);
+            boundaryVertex.setNormalVector(normal);
+            boundaryVertex.setTangentVector(tangent);
+            boundaryVertex.setConormalVector(conormal);
+            List<Facet> facetsA = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).getFacetsIbelongTo();
+            List<Facet> facetsB = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1).getFacetsIbelongTo();
+            List<Facet> facetsAb = new ArrayList<Facet>();
+            facetsAb.addAll(facetsA);
+            facetsAb.addAll(facetsB);
+            final Set<Facet> setToReturn = new HashSet<Facet>();
+            final Set<Facet> set1 = new HashSet<Facet>();
+            for (Facet currentFacet : facetsAb) {
+              if (!set1.add(currentFacet)) {
+                setToReturn.add(currentFacet);
               }
             }
-          }
-          ListIterator<Triangle_3> elmBorderTrianglesIterator = elmBorderTriangles.listIterator();
-          while (elmBorderTrianglesIterator.hasNext()) {
-            Triangle_3 elmBorderTriangle = elmBorderTrianglesIterator.next();
-            double xA = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).getCoords().getX();
-            double yA = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).getCoords().getY();
-            double zA = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).getCoords().getZ();
-            Point_3 pointA = new Point_3(xA, yA, zA);
-            double xB = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1).getCoords().getX();
-            double yB = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1).getCoords().getY();
-            double zB = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1).getCoords().getZ();
-            Point_3 pointB = new Point_3(xB, yB, zB);
-            Line_3 tipBorderLine = new Line_3(pointA, pointB);
-            Object intersection = CGAL.Kernel.CGAL_Kernel.intersection(tipBorderLine, elmBorderTriangle);
-            if (intersection.is_Point_3()) {
-              Point_3 intersectionPoint = intersection.get_Point_3();
-              Vertex boundaryVertex = new Vertex();
-              boundaryVertex.setLabel(9999900 + borderVertexCounter); 
-              boundaryVertex.setCoords(new IPoint3d(intersectionPoint.x(), intersectionPoint.y(), intersectionPoint.z()));
-              boundaryVertex.setInsideBoundaries(true);
-              boundaryVertex.setOutsideBoundaries(false);
-              boundaryVertex.setOnBoundary(true);
-              boundaryVertex.setTipVertex(true);
-              boundaryVertex.setMySurface(this.getSurfaceGeometry());
-              Vertex neighborVertexInsideBoundary = null;
-              if (tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).isInsideBoundaries()) {
-                neighborVertexInsideBoundary = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0);
-              } else {
-                neighborVertexInsideBoundary = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1);
+            List<Facet> facetsThatOwnsBoundaryVertex = new ArrayList<Facet>(setToReturn);
+            boundaryVertex.setFacetsIbelongTo(facetsThatOwnsBoundaryVertex);
+            ListIterator<Facet> facetsThatOwnsBoundaryVertexIterator = facetsThatOwnsBoundaryVertex.listIterator();
+            while (facetsThatOwnsBoundaryVertexIterator.hasNext()) {
+              Facet facetThatOwnsBoundaryVertex = facetsThatOwnsBoundaryVertexIterator.next();
+              if (!facetThatOwnsBoundaryVertex.getMyVertices().contains(boundaryVertex)) {
+                facetThatOwnsBoundaryVertex.addVertex(boundaryVertex);
               }
-              IVector normal = neighborVertexInsideBoundary.getNormalVector();
-              IVector tangent = tipFacetEdgeOutsideBoundaries.getMyNormalizedVector();
-              if (neighborVertexInsideBoundary.getTangentVector().dot(tangent) < 0) {
-                tangent.scale(-1.0); 
-              }
-              IVector conormal = normal.cross(tangent);
-              boundaryVertex.setNormalVector(normal);
-              boundaryVertex.setTangentVector(tangent);
-              boundaryVertex.setConormalVector(conormal);
-              List<Facet> facetsA = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).getFacetsIbelongTo();
-              List<Facet> facetsB = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1).getFacetsIbelongTo();
-              List<Facet> facetsAb = new ArrayList<Facet>();
-              facetsAb.addAll(facetsA);
-              facetsAb.addAll(facetsB);
-              final Set<Facet> setToReturn = new HashSet<Facet>();
-              final Set<Facet> set1 = new HashSet<Facet>();
-              for (Facet currentFacet : facetsAb) {
-                if (!set1.add(currentFacet)) {
-                  setToReturn.add(currentFacet);
-                }
-              }
-              List<Facet> facetsThatOwnsBoundaryVertex = new ArrayList<Facet>(setToReturn);
-              boundaryVertex.setFacetsIbelongTo(facetsThatOwnsBoundaryVertex);
-              ListIterator<Facet> facetsThatOwnsBoundaryVertexIterator = facetsThatOwnsBoundaryVertex.listIterator();
-              while (facetsThatOwnsBoundaryVertexIterator.hasNext()) {
-                Facet facetThatOwnsBoundaryVertex = facetsThatOwnsBoundaryVertexIterator.next();
-                if (!facetThatOwnsBoundaryVertex.getMyVertices().contains(boundaryVertex)) {
-                  facetThatOwnsBoundaryVertex.addVertex(boundaryVertex);
-                }
-              }
-              tipFacetEdgeOutsideBoundaries.addVertex(boundaryVertex);
-              this.surfaceTip.add(boundaryVertex);
-              borderVertexCounter++;
             }
+            tipFacetEdgeOutsideBoundaries.addVertex(boundaryVertex);
+            this.surfaceTip.add(boundaryVertex);
+            borderVertexCounter++;
           }
         }
       }
@@ -3364,6 +3368,69 @@ public class SurfaceDiscontinuityByGfem {
   public void addVerticesDisplacementCorrelationMethodPoint(double[] point) {
     this.verticesDisplacementCorrelationMethodPoints.add(point);
   }
+  
+  /**
+   * Clears the List of the points used for DCM (Displacement Correlation Method) computations for 
+   * each vertex located at the tip of this surface discontinuity.
+   */
+  public void clearVerticesDisplacementCorrelationMethodPoints() {
+    this.verticesDisplacementCorrelationMethodPoints.clear();
+  }
+
+  /**
+   * Returns the coordinates of this surface discontinuity's tip vertices.
+   * @return the coordinates of this surface discontinuity's tip vertices.
+   */
+  public List<double[]> getSurfaceTipVerticesCoords() {
+    return surfaceTipVerticesCoords;
+  }
+
+  /**
+   * Sets the coordinates of this surface discontinuity's tip vertices.
+   * @param surfaceTipVerticesCoords the coordinates of this surface discontinuity's tip vertices to set
+   */
+  public void setSurfaceTipVerticesCoords(List<double[]> surfaceTipVerticesCoords) {
+    this.surfaceTipVerticesCoords = surfaceTipVerticesCoords;
+  }
+  
+  /**
+   * Clears the list containing the coordinates of this surface discontinuity's tip vertices.
+   */
+  public void clearSurfaceTipVerticesCoords() {
+    this.surfaceTipVerticesCoords.clear();
+  }
+
+  /**
+   * Returns the list of DCM data, used for SIF computation, for each vertex belonging to the tip of this surface discontinuity.
+   * @return the the list of DCM data, used for SIF computation, for each vertex belonging to the tip of this surface discontinuity
+   */
+  public Map<Integer, List<IPoint3d>> getDataPoints() {
+    return dataPoints;
+  }
+
+  /**
+   * Sets the list of DCM data, used for SIF computation, for each vertex belonging to the tip of this surface discontinuity.
+   * @param dataPoints the dataPoints to set
+   */
+  public void setDataPoints(Map<Integer, List<IPoint3d>> dataPoints) {
+    this.dataPoints = dataPoints;
+  }
+  
+  /**
+   * Adds DCM data, used for SIF computation, to the provided vertex belonging to the tip of this surface discontinuity.
+   * @param vertexLabel the provided vertex label
+   * @param dataPoint the DCM data point
+   */
+  public void addDataPoints(int vertexLabel, List<IPoint3d> dataPoint) {
+    this.dataPoints.put(vertexLabel, dataPoint);
+  }
+  
+  /**
+   * Clears the list of DCM data, used for SIF computation, for each vertex belonging to the tip of this surface discontinuity.
+   */
+  public void clearDataPoints() {
+    this.dataPoints.clear();
+  }
 
   /**
    * Returns the list of the Stress Intensity Factors computed at the tip of this surface discontinuity.
@@ -4069,7 +4136,7 @@ public class SurfaceDiscontinuityByGfem {
           } 
         }
         if (!dataPoints.isEmpty()) {
-          this.writeDcmTipVertices(vertex, dataPoints);
+          this.addDataPoints(Integer.valueOf(vertex.getLabel()), dataPoints);
         }
         dcm.computeSiFs();
         double k1 = dcm.getK1();
@@ -4083,8 +4150,6 @@ public class SurfaceDiscontinuityByGfem {
         vertex.clearDcmPoints();
       }
     }
-    this.writeDcmPoints(this.getVerticesDisplacementCorrelationMethodPoints());
-    this.verticesDisplacementCorrelationMethodPoints.clear();
   }
   
   /**
@@ -4135,88 +4200,6 @@ public class SurfaceDiscontinuityByGfem {
     return volume;
   }
   
-  private void writeDcmTipVertices(Vertex vtx, List<IPoint3d> dataPoints) {
-    // define output filename
-    StringBuilder sbBaseFileName = new StringBuilder();
-    String initialPath = this.solid.substring(0, this.solid.length() - 11);
-    sbBaseFileName.append(initialPath).append(File.separator).append("RESULTS").append(File.separator).append("DCM").append(File.separator);
-    File directory = new File(String.valueOf(sbBaseFileName));
-    if (!directory.exists()) {
-      directory.mkdir();
-    }
-    DecimalFormat fmt = new DecimalFormat();
-    fmt.applyPattern("000");
-    StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
-    completeFilename.append("STEP-").append(fmt.format(this.nStep)); 
-
-    completeFilename.append("-Vertex-");
-    completeFilename.append(vtx.getLabel());
-    completeFilename.append(".png");
-
-    XySeriesApplication demo = new XySeriesApplication("DCM Plot");
-    demo.saveChartAsPng(completeFilename.toString(), "Vertex-" + vtx.getLabel(), "DCM data", dataPoints);
-  }
-  
-  private void writeDcmPoints(List<double[]> points) { 
-    // define output filename
-    StringBuilder sbBaseFileName = new StringBuilder();
-    String initialPath = this.solid.substring(0, this.solid.length() - 11);
-    sbBaseFileName.append(initialPath).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
-    File directory = new File(String.valueOf(sbBaseFileName));
-    if (!directory.exists()) {
-      directory.mkdir();
-    }
-    DecimalFormat fmt = new DecimalFormat();
-    fmt.applyPattern("000");
-    StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
-    completeFilename.append("STEP-").append(fmt.format(this.nStep));
-    
-    completeFilename.append("-Vertices_DCM_Points");
-    completeFilename.append(".vtk");
-    
-    this.writeVertexPointToVtkFile(completeFilename.toString(), points);
-  }
-  
-  private void writeUpdatedCrackTipPointsAll(List<double[]> points) { 
-    // define output filename
-    StringBuilder sbBaseFileName = new StringBuilder();
-    String initialPath = this.solid.substring(0, this.solid.length() - 11);
-    sbBaseFileName.append(initialPath).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
-    File directory = new File(String.valueOf(sbBaseFileName));
-    if (!directory.exists()) {
-      directory.mkdir();
-    }
-    DecimalFormat fmt = new DecimalFormat();
-    fmt.applyPattern("000");
-    StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
-    completeFilename.append("STEP-").append(fmt.format(this.nStep));
-    
-    completeFilename.append("-Updated_Crack_Tip_Points_All");
-    completeFilename.append(".vtk");
-    
-    this.writeVertexPointToVtkFile(completeFilename.toString(), points);
-  }
-  
-  private void writeUpdatedCrackTipPointsInside(List<double[]> points) { 
-    // define output filename
-    StringBuilder sbBaseFileName = new StringBuilder();
-    String initialPath = this.solid.substring(0, this.solid.length() - 11);
-    sbBaseFileName.append(initialPath).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
-    File directory = new File(String.valueOf(sbBaseFileName));
-    if (!directory.exists()) {
-      directory.mkdir();
-    }
-    DecimalFormat fmt = new DecimalFormat();
-    fmt.applyPattern("000");
-    StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
-    completeFilename.append("STEP-").append(fmt.format(this.nStep));
-    
-    completeFilename.append("-Updated_Crack_Tip_Points_Inside");
-    completeFilename.append(".vtk");
-    
-    this.writeVertexPointToVtkFile(completeFilename.toString(), points);
-  }
-  
   /**
    * Computes the resultant point located on the intersection of two provided planes. The provided planes are
    * defined by a point and a normal. The resultant point will be as near as possible of the provided point p0.
@@ -4257,7 +4240,8 @@ public class SurfaceDiscontinuityByGfem {
     
     IPoint3d pointResultant = null;
     
-    if (a1 == a2 && b1 == b2 && c1 == c2) {
+    double tolerance = 1.0e-6;
+    if (Math.abs(a1 - a2) < tolerance && Math.abs(b1 - b2) < tolerance && Math.abs(c1 - c2) < tolerance) {
       System.out.println("*** ERROR: The Planes are parallel or coincident!!! ***");
     } else {
       IMatrix m = new IMatrix(5,5);
@@ -4476,9 +4460,9 @@ public class SurfaceDiscontinuityByGfem {
         int vtx2Number = vIndex.get(vtx2Coords);
         // Sets the id vtk triangles CCW 
         vtkTriangle tri = new vtkTriangle();
-        tri.GetPointIds().SetId(0, vtx2Number); 
+        tri.GetPointIds().SetId(0, vtx0Number); 
         tri.GetPointIds().SetId(1, vtx1Number);
-        tri.GetPointIds().SetId(2, vtx0Number);
+        tri.GetPointIds().SetId(2, vtx2Number);
         
         boolean includeFacet = true;
         IVector normal = triangleUnitNormal(vtx0, vtx1, vtx2);
@@ -4495,7 +4479,7 @@ public class SurfaceDiscontinuityByGfem {
         double l1 = Math.sqrt(CGAL_Kernel.squared_distance(vtx1, vtx2));
         double l2 = Math.sqrt(CGAL_Kernel.squared_distance(vtx2, vtx0));
         Vector_3 u = vtx1.minus(vtx0);
-        Vector_3 v = vtx2.minus(vtx0);
+        Vector_3 v = vtx2.minus(vtx1);
         Vector_3 crossProduct = CGAL_Kernel.cross_product(u, v);
         double area = 0.5 * Math.sqrt(crossProduct.squared_length());
         double shapeQuality = 4.0 * Math.sqrt(3) * area / (Math.pow(l0, 2.0) + Math.pow(l1, 2.0) + Math.pow(l2, 2.0));
@@ -4769,19 +4753,21 @@ public class SurfaceDiscontinuityByGfem {
           redistributedSAll.add((2.0 * dist));
         }
       } else if (nodes.size() >= 4) {
+        int nVertices = (nodes.size() - outsideVerticesCounter);
+        dist = s / (nVertices - 1);
         if (this.offsetSurfaceDiscontinuity == true && outsideVerticesCounter <= 4) {
           redistributedSAll.add(-(0.5 * dist));
           redistributedSAll.add((0.5 * dist));
-          double dist2 = (s - dist) / (nodes.size() - 3);
+          double dist2 = (s - dist) / (nVertices - 3);
           double newS = 0.5 * dist;
-          for (int i = 0; i < (nodes.size() - 3); i++) {
+          for (int i = 0; i < (nVertices - 3); i++) {
             newS = newS + (dist2);
             redistributedSAll.add(newS);
           }
           redistributedSAll.add(newS + dist);
         } else {
           double newS = 0.0;
-          for (int i = 0; i < nodes.size(); i++) {
+          for (int i = 0; i < nVertices; i++) {
             redistributedSAll.add(newS);
             newS = newS + dist;
           }
@@ -4819,7 +4805,6 @@ public class SurfaceDiscontinuityByGfem {
             points.add(point);
           }
         }
-        this.writeUpdatedCrackTipPointsAll(points);
         this.surfaceTipPointsAll.addAll(newCrackFrontAll);
         this.surfaceTipVerticesCoords.clear();
         this.surfaceTipVerticesCoords.addAll(points);
@@ -5186,12 +5171,12 @@ public class SurfaceDiscontinuityByGfem {
   public static class PolygonSignedArea {
 
     private double det(double[][] p) {
-      return (p[0][0]*p[1][1]*p[2][2] + p[0][1]*p[1][2]*p[2][0] + p[0][2]*p[1][0]*p[2][1] - 
-          p[0][2]*p[1][1]*p[2][0] - p[0][1]*p[1][0]*p[2][2] - p[0][0]*p[1][2]*p[2][1]);
+      return (p[0][0] * p[1][1] * p[2][2] + p[0][1] * p[1][2] * p[2][0] + p[0][2] * p[1][0] * p[2][1] 
+          - p[0][2] * p[1][1] * p[2][0] - p[0][1] * p[1][0] * p[2][2] - p[0][0] * p[1][2] * p[2][1]);
     }
 
     /**
-     * Returns the unit normal vector of plane defined by points a, b, and c
+     * Returns the unit normal vector of plane defined by points a, b, and c.
      * @param a point a
      * @param b point b
      * @param c point c
@@ -5216,7 +5201,7 @@ public class SurfaceDiscontinuityByGfem {
     }
 
     private double dot(double[] a, double[] b) {
-      return (a[0]*b[0] + a[1]*b[1] + a[2]*b[2]);
+      return (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]);
     }
 
     private double[] cross(double[] a, double[] b) {
@@ -5227,6 +5212,11 @@ public class SurfaceDiscontinuityByGfem {
       return result;
     }
 
+    /**
+     * Returns the area of the provided polygon.
+     * @param poly the provided polygon
+     * @return the area of the provided polygon
+     */
     public double area(List<double[]> poly) {
       double result = 0;
       if (poly.size() < 3) {

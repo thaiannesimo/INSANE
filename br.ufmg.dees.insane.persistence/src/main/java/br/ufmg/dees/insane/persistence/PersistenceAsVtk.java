@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.persistence;
 
 import br.ufmg.dees.insane.geometry.surface3d.Facet;
 import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
+import br.ufmg.dees.insane.geometry.surface3d.Vertex;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -38,9 +39,11 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.plotmodel.XySeriesApplication;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.xfem.NodeDisplacement;
 import br.ufmg.dees.insane.util.xfem.NodeDof;
@@ -52,6 +55,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
+import java.util.Map;
+import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
@@ -114,6 +119,9 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       fillVtkSurfaceFrontFileFromSurfaceDiscontinuity();
       fillVtkSurfaceFileFromSurfaceDiscontinuity();
       fillSifsFileFromSurfaceDiscontinuity();
+      fillVtkDcmPointsFileFromSurfaceDiscontinuity();
+      fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity();
+      fillVtkUpdatedTipPointsFileFromSurfaceDiscontinuity();
     }
   }
   
@@ -222,15 +230,18 @@ public class PersistenceAsVtk extends PersistenceAsXml {
               } // end of Read "<OffsetSurfaceDiscontinuity ...>"
 
               if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
+                SurfaceDiscontinuityByGfem sd = null;
                 if (crackTipVertices == null) {
-                  ((GFemModel) super.getModel()).getDiscontinuities2()
-                      .add(new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, numAddBranchEnrLayers, 
-                      discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity));
+                  sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, numAddBranchEnrLayers, 
+                      discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity);
                 } else {
-                  ((GFemModel) super.getModel()).getDiscontinuities2()
-                      .add(new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, crackTipVertices, 
-                      numAddBranchEnrLayers, discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity));
+                  sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, crackTipVertices, 
+                      numAddBranchEnrLayers, discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity);
                 }
+                ((GFemModel) super.getModel()).getDiscontinuities2().add(sd);
+                Surface3d surf = sd.getSurfaceGeometry();
+                Facet facet = surf.getMyFacets().get(0);
+                Vertex.prescribedCrackFrontAdvance = 1.0 * Math.sqrt(facet.getMyArea());
 
                 ((GFemModel) super.getModel()).setDiscontinuityType(DiscontinuityType);
                 ListIterator<Element> elms = ((GFemModel) super.getModel()).getElementsList().listIterator();
@@ -788,7 +799,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
         int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
         if (nStep > 0) {
           completeFilename3.append("STEP-").append(fmt.format(nStep - 1));
-        }; 
+        }
       }
       completeFilename3.append("-Blend_Branch_Enriched_Nodes");
       completeFilename3.append(".vtk");
@@ -977,6 +988,113 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       }
       
       surfaceDiscontinuity.writeSifsFile(completeFilename.toString(), load);
+    }
+  }
+  
+  /**
+   * This method fills a VTK file with the Displacement Correlation Method (DCM) points used for Stress Intensity Factor's (SIF's) computation.
+   */
+  public void fillVtkDcmPointsFileFromSurfaceDiscontinuity() {
+    if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
+      // define output filename
+      StringBuilder sbBaseFileName = new StringBuilder();
+      sbBaseFileName.append(super.getPath()).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
+      File directory = new File(String.valueOf(sbBaseFileName));
+      if (!directory.exists()) {
+        directory.mkdir();
+      }
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) { 
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        if (nStep > 0) {
+          completeFilename1.append("STEP-").append(fmt.format(nStep - 1));
+        }
+      }
+      completeFilename1.append("-Vertices_DCM_Points");
+      completeFilename1.append(".vtk");
+      
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
+      
+      List<double[]> points = surfaceDiscontinuity.getVerticesDisplacementCorrelationMethodPoints();
+      surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename1.toString(), points);
+      surfaceDiscontinuity.clearVerticesDisplacementCorrelationMethodPoints();
+    }
+  }
+  
+  /**
+   * This method fills a VTK file with the Displacement Correlation Method (DCM) data used for Stress Intensity Factor's (SIF's) computation at each vertex tip.
+   */
+  public void fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity() {
+    if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
+      // define output filename
+      StringBuilder sbBaseFileName = new StringBuilder();
+      sbBaseFileName.append(super.getPath()).append(File.separator).append("RESULTS").append(File.separator).append("DCM").append(File.separator);
+      File directory = new File(String.valueOf(sbBaseFileName));
+      if (!directory.exists()) {
+        directory.mkdir();
+      }
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) { 
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        completeFilename1.append("STEP-").append(fmt.format(nStep));
+      }
+      
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
+      
+      Map<Integer, List<IPoint3d>> map = surfaceDiscontinuity.getDataPoints();
+      Set<Integer> keys = map.keySet();
+      for (Integer key: keys) {
+        StringBuilder completeFilename2 = new StringBuilder(completeFilename1);
+        completeFilename2.append("-Vertex-");
+        completeFilename2.append(key);
+        completeFilename2.append(".png");
+        
+        StringBuilder title = new StringBuilder();
+        title.append("Vertex-").append(key);
+        XySeriesApplication demo = new XySeriesApplication("DCM Plot");
+        demo.saveChartAsPng(completeFilename2.toString(), title.toString(), "DCM data", map.get(key));
+      }
+      
+      surfaceDiscontinuity.clearDataPoints();
+    }
+  }
+  
+  /**
+   * This method fills a VTK file with the updated surface discontinuity tip points.
+   */
+  public void fillVtkUpdatedTipPointsFileFromSurfaceDiscontinuity() {
+    if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
+      // define output filename
+      StringBuilder sbBaseFileName = new StringBuilder();
+      sbBaseFileName.append(super.getPath()).append(File.separator).append("RESULTS").append(File.separator).append("SURFACE_DISCONTINUITY").append(File.separator);
+      File directory = new File(String.valueOf(sbBaseFileName));
+      if (!directory.exists()) {
+        directory.mkdir();
+      }
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) { 
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        if (nStep > 0) {
+          completeFilename1.append("STEP-").append(fmt.format(nStep - 1));
+        }
+      }
+      completeFilename1.append("-Updated_Crack_Tip_Points");
+      completeFilename1.append(".vtk");
+      
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
+      
+      List<double[]> points = surfaceDiscontinuity.getSurfaceTipVerticesCoords();
+      surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename1.toString(), points);
+      surfaceDiscontinuity.clearSurfaceTipVerticesCoords();
     }
   }
   
