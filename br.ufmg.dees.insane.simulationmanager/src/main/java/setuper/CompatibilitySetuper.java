@@ -26,37 +26,9 @@
 
 package setuper;
 
-import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.BemExplicit;
-import br.ufmg.dees.insane.assembler.BemImplicit;
-import br.ufmg.dees.insane.assembler.FemAssembler;
-import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
-import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
-import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.assembler.GFemAssemblerFlameMatrix;
-import br.ufmg.dees.insane.assembler.GFemAssemblerSkyline;
-import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
-import br.ufmg.dees.insane.assembler.HpCloudAssembler;
-import br.ufmg.dees.insane.assembler.MfreeAssembler;
-import br.ufmg.dees.insane.assembler.MfreeAssemblerFlameMatrix;
-import br.ufmg.dees.insane.assembler.MfreeAssemblerSkyline;
-import br.ufmg.dees.insane.assembler.MfreeAssemblerSparse;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerSparce;
-import br.ufmg.dees.insane.assembler.XFemAssembler;
+import br.ufmg.dees.insane.conditions.Conditions;
+import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.bemmodel.BemModel;
-import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
-import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
-import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
-import br.ufmg.dees.insane.simulationmanager.CompatibilitySimulationManager;
-import br.ufmg.dees.insane.simulationmanager.SimulationManager;
-import br.ufmg.dees.insane.solution.BemSteadyState;
-import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -66,110 +38,34 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
  * @author Guilherme Botelho, Roque Pitangueira, Rodrigo Peixoto, Humberto Monteiro
  * @since June 2018
  */
-public class CompatibilitySetuper extends Setuper {
+public final class CompatibilitySetuper extends Setuper {
   
-  public CompatibilitySetuper(SimulationManager simulationManager) {
-    super(simulationManager);
+  private static final long serialVersionUID = 1L;
+
+
+  public CompatibilitySetuper() {
   }
   
-  public void applyBoundaryConditions(String stateVarBcId, String dualVarBcId) {
-    this.applyDualVarBoundaryCondition(dualVarBcId);    
+  
+  @Override
+  public void applyBoundaryConditions(Model model, Solution solution, Conditions conditions, String stateVarBcId, String dualVarBcId) {
+    this.applyDualVarBoundaryCondition(model, solution, dualVarBcId);
   }
   
   /**
    * Auxiliary method to apply the current dual variable boundary condition.
    */
-  private void applyDualVarBoundaryCondition(String dualVarBcId) {
-    CompatibilitySimulationManager sm = (CompatibilitySimulationManager)simulationManager;
-    LoadCombination lc = sm.getDataManager().getModel().getLoadCombination(dualVarBcId);
-    sm.getSolution().setLoadCombination(lc);
-  }
-
-
-  /**
-   * Auxiliary method for initializing the Assembler.
-   */
-  public void setUp() {
-    CompatibilitySimulationManager sm = (CompatibilitySimulationManager)simulationManager;
-    Assembler assembler = null;
-    Model model =  sm.getDataManager().getModel();    
-    Solution solution = sm.getSolution();
-
-    if (model instanceof XFemModel) {
-      assembler = new XFemAssembler();
-    } else if (model instanceof NonLocalFemModel) {
-      if (solution.getSolverType() == 200) {
-        assembler = new NonLocalFemAssemblerSparce();
-      } else {
-        assembler = new NonLocalFemAssembler();
-      }
-    } else if (model instanceof GFemModel) {
-      if (solution instanceof GlobalLocal) {
-        if (solution.getGlobalSolverType() == 200 || solution.getGlobalSolverType() == 201
-            || solution.getLocalSolverType() == 200 || solution.getLocalSolverType() == 201
-            || solution.getGlobalLocalSolverType() == 200
-            || solution.getGlobalLocalSolverType() == 201) {
-          assembler = new GFemAssemblerSparse();
-        } else {
-          assembler = new GFemAssembler();
-        }
-      } else {
-        if (solution.getSolverType() == 100) {
-          assembler = new GFemAssemblerFlameMatrix();
-        } else if (solution.getSolverType() == 9) {
-          assembler = new GFemAssemblerSkyline();
-        } else if (solution.getSolverType() == 200 || solution.getSolverType() == 201) {
-          assembler = new GFemAssemblerSparse();
-        } else {
-          assembler = new GFemAssembler();
-        }
-      }
-    } else if (model instanceof HpCloudModel) {
-      assembler = new HpCloudAssembler();
-    } else if (model instanceof MfreeModel) {
-      if (solution.getSolverType() == 9) {
-        assembler = new MfreeAssemblerSkyline();
-      } else if (solution.getSolverType() == 100) {
-        assembler = new MfreeAssemblerFlameMatrix();
-      } else if (solution.getSolverType() == 200) {
-        assembler = new MfreeAssemblerSparse();
-      } else {
-        assembler = new MfreeAssembler();
-      }
-    } else if (model instanceof BemModel) {
-      if (solution instanceof BemSteadyState) {
-        assembler = new BemExplicit();
-      } else {
-        assembler = new BemImplicit();
-      }
-    } else if (model instanceof FemModel) {
-      if (solution.getSolverType() == 9) {
-        assembler = new FemAssemblerSkyline();
-      } else if (solution.getSolverType() == 100) {
-        assembler = new FemAssemblerFlameMatrix();
-      } else if (solution.getSolverType() == 200) {
-        assembler = new FemAssemblerSparse();
-      } else {
-        assembler = new FemAssembler();
-      }
-    }
-    
-    //Set the assembler on the Simulation Manager
-    sm.getDataManager().setAssembler(assembler);
-    
-    //Set the model on the assembler
-    assembler.setModel(model);
-    
-    //Set the solution on the assembler:
-    solution.setAssembler(assembler);
+  private void applyDualVarBoundaryCondition(Model model, Solution solution, String dualVarBcId) {
+    LoadCombination lc = model.getLoadCombination(dualVarBcId);
+    solution.setLoadCombination(lc);
   }
 
   @Override
-  public void resetToDefaultValues() {
+  public void resetToDefaultValues(Model model) {
   }
-
+  
   @Override
-  public void applyInitialCondition(String initialCondId) {
-  }
+  public void applyInitialCondition(Model model, InitialConditionSet ics) {
+  } 
   
 }

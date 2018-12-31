@@ -620,4 +620,11 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
     this.loadFactorMultiplier = loadFactorMultiplier;
   }
 
+  @Override
+  public void resetStep() {
+    this.loadFactorTotal = 0.0;
+    this.convResult = false;
+    this.loadFactorMultiplier = 1.0;
+  }
+
 }

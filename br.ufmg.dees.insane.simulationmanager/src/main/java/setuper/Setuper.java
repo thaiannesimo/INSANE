@@ -26,7 +26,7 @@
 
 package setuper;
 
-import java.util.Iterator;
+import java.io.Serializable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.BemExplicit;
@@ -47,50 +47,46 @@ import br.ufmg.dees.insane.assembler.MfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerSparce;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
+import br.ufmg.dees.insane.conditions.Conditions;
+import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
-import br.ufmg.dees.insane.simulationmanager.SimulationManager;
 import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
-import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCase;
-import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCombination;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * The Setuper is responsible for setting up the analysis parameters.
  * @author Guilherme Botelho, Roque Pitangueira, Rodrigo Peixoto, Humberto Monteiro
  * @since June 2018
  */
-public abstract class Setuper {
+public abstract class Setuper  implements Serializable {
   
-  protected SimulationManager simulationManager;
-  
-  public Setuper(SimulationManager simulationManager) {
-    this.simulationManager = simulationManager;
-  }
+  private static final long serialVersionUID = 1L;
   
   /**
    * Configures the analysis.
    * @param sm A reference to the Simulation Manager
    */
-  public abstract void setUp();
+  public void setUpAssembler(Model model, Solution solution) {
+    Assembler assembler = initAssembler(model, solution);
+    //Set the model on the assembler
+    assembler.setModel(model);   
+    //Set the solution on the assembler:
+    solution.setAssembler(assembler);
+  }
   
   /**
    * Reset the analysis.
    */
-  public abstract void resetToDefaultValues();
+  public abstract void resetToDefaultValues(Model model);
+  
   
   
   /**
@@ -99,15 +95,13 @@ public abstract class Setuper {
    * @param stateVarBcId The label of the state variable boundary condition combination;
    * @param dualVarBcId The label of the dual variable boundary condition combination.
    */
-  public abstract void applyBoundaryConditions(String stateVarBcId, String dualVarBcId);
+  public abstract void applyBoundaryConditions(Model model, Solution solution, Conditions conditions, String stateVarBcId, String dualVarBcId);
   
   /**
    * Applies the initial condition.
-   * @param sm A reference to the Simulation Manager;
    * @param initialCondId The label of the initial condition.
    */
-  public abstract void applyInitialCondition(String initialCondId);  
-  
+  public abstract void applyInitialCondition(Model model, InitialConditionSet ics);
   
   /**
    * Returns the appropriate assembler depending on the Model and the Solution classes.

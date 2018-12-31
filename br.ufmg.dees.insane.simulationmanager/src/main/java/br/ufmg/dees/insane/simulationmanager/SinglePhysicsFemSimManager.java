@@ -27,18 +27,15 @@
 package br.ufmg.dees.insane.simulationmanager;
 
 import java.util.Iterator;
+import java.util.Observable;
 
 import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
 import br.ufmg.dees.insane.conditions.CombinationSet;
-import br.ufmg.dees.insane.conditions.Conditions;
-import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
-import datamanager.DataManager;
-import datamanager.GeneralDataManager;
-import setuper.FemSetuper;
+import datamanager.SinglePhysicsDataManager;
 import setuper.Setuper;
-import simulationManagerMessages.SolutionOutputMessage;
+import setuper.SinglePhysicsFemSetuper;
 
 /**
  * Simulation manager for singly physics/scale FEM analysis.
@@ -46,13 +43,12 @@ import simulationManagerMessages.SolutionOutputMessage;
  * @since October 2017
  * @modified June 2018
  */
-public class FemSimulationManager extends SimulationManager {
-
+public final class SinglePhysicsFemSimManager extends FemSimulationManager {
 
   //Local references
-  protected Solution solution;
-  protected Setuper setuper;
-  protected DataManager dataManager;
+  private Solution solution;
+  private SinglePhysicsFemSetuper setuper;
+  private SinglePhysicsDataManager dataManager;
 
   //Public keys
   public static final String SOLUTION = "SOLUTION";
@@ -61,82 +57,78 @@ public class FemSimulationManager extends SimulationManager {
   
   
   public static String getClassName() {
-    return "FemSimulationManager";
+    return "SinglePhysicsFemSimManager";
   }
 
   /**
    * Constructor.
    */
-  public FemSimulationManager() {
+  public SinglePhysicsFemSimManager() {
     super();
-    this.initSetupers();
-    this.initDataManagers();
+    this.initDataManager();
   }
   
-  protected void initSetupers() {
-    //Instantiate the setuper
-    this.setuper = new FemSetuper(this);
+  /**
+   * Set the setuper on this simulation manager object
+   * @param setuper
+   */
+  public void setSetuper(Setuper setuper) {
+    this.setuper = (SinglePhysicsFemSetuper)setuper;
     this.addSetuper(SETUPER, setuper);
   }
   
-  protected void initDataManagers() {
+  /**
+   * Get the setuper on this simulation manager object
+   * @param setuper
+   */
+  public SinglePhysicsFemSetuper getSetuper() {
+    return this.setuper;
+  }  
+  
+  /**
+   * Instantiate a default data manager for singly physics problems.
+   */
+  protected void initDataManager() {
     //Instantiate the data manager
-    this.dataManager = new GeneralDataManager();
+    this.dataManager = new SinglePhysicsDataManager();
     this.addDataManager(DATA_MANAGER, dataManager);
   }
 
   @Override
   public void solve() {
-    setuper.setUp();
-    this.solveCombinations();
+    //Register itself to hear the events dispatched by the solution object
+    this.solution.addObserver(this);
+    //Call the solve method implemented on the superclass
+    super.solve();
   }
 
   /**
-   * Auxiliary method for looping through the combinations solving each one.
+   * Auxiliary method for looping over the combinations, solving each one.
    */
   protected void solveCombinations() {
+    //Get the combinations sets
     Iterator<CombinationSet> combSetsListIterator = dataManager.getConditions()
         .getCombinationsSetsList().iterator();
+    //Loop over the combinations sets
     while (combSetsListIterator.hasNext()) {
-      CombinationSet activeCombSet = combSetsListIterator.next();
-      solveforBcsCombinationsSet(activeCombSet);
+      //For each combination set (BC + IC):
+      CombinationSet activeCombSet = combSetsListIterator.next();      
+            
+      //Solve the set
+      this.solveBoundaryAndInitialConditionsSet(activeCombSet, setuper, dataManager.getModel(), solution, dataManager.getConditions());
+      
+      //Reset the model for the next combination set, if necessary
       if (combSetsListIterator.hasNext()) {
-        setuper.resetToDefaultValues();
+        setuper.resetToDefaultValues(dataManager.getModel());
       }
     }
   }
-
-  /**
-   * Solves the model for a specific set of boundary conditions .
-   * @param bcSet The Boundary conditions set.
-   */
-  protected void solveforBcsCombinationsSet(CombinationSet combSet) {
-    String bcSetId = combSet.getBoundaryConditionSetId();
-    String initialConditionId = combSet.getInitialConditionSetId();      
-    BoundaryConditionsSet bcSet = dataManager.getConditions().getBoundaryConditionSet(bcSetId);
-    String stateVarBcId = bcSet.getStateVarBcId();
-    String dualVarBcId = bcSet.getDualVarBcId();
-
-    setuper.applyBoundaryConditions(stateVarBcId, dualVarBcId);
-    try {
-      solution.getAssembler().numberEquations();
-      setuper.applyInitialCondition(initialConditionId);
-      solution.execute();
-      generateOutput(
-          dataManager.getModel(),
-          solution,
-          dataManager.getModel().getLoadCombination(dualVarBcId));
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-
-  }
   
-  public DataManager getDataManager() {
+  public SinglePhysicsDataManager getDataManager() {
     return dataManager;
   }
 
-  public void setDataManager(GeneralDataManager dataManager) {
+  public void setDataManager(SinglePhysicsDataManager dataManager) {
     this.dataManager = dataManager;
     super.addDataManager(DATA_MANAGER, dataManager);
   }
@@ -151,27 +143,30 @@ public class FemSimulationManager extends SimulationManager {
   }
 
   @Override
-  public void generateOutput(Model currentModel, Solution currentSolution, LoadCombination currentLc) {
-    this.setChanged();
-    this.notifyObservers(new SolutionOutputMessage(currentModel, currentSolution, currentLc));    
+  public void update(Observable o, Object arg) {
+    generateOutput(
+        dataManager.getModel(),
+        solution,
+        solution.getLoadCombination());
   }
 
   @Override
-  public Model getCurrentModel() {
-    return this.dataManager.getModel();
+  protected BoundaryConditionsSet getBoundaryConditionsSet(String bcSetId) {
+    return this.dataManager.getConditions().getBoundaryConditionSet(bcSetId);
   }
-
-  @Override
-  public Conditions getCurrentConditions() {
-    return this.dataManager.getConditions();
-  }
-
-  @Override
-  public Solution getCurrentSolution() {
-    return this.solution;
-  }  
   
-  
+  @Override
+  protected InitialConditionSet getInitialConditionSet(String initialConditionId) {
+    return this.dataManager.getConditions().getInitialConditionSet(initialConditionId);
+  }
+
+  @Override
+  protected void setUp() {
+    this.setuper.setUpAssembler(dataManager.getModel(), solution);
+    this.dataManager.setAssembler(solution.getAssembler());
+  }
+
+
   
 
 }

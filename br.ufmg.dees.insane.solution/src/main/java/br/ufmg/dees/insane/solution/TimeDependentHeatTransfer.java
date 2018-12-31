@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.solution;
 
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.HeatTransfer;
 import br.ufmg.dees.insane.assembler.Assembler;

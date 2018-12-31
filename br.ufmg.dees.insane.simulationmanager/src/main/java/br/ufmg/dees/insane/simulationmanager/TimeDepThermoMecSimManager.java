@@ -26,52 +26,329 @@
 
 package br.ufmg.dees.insane.simulationmanager;
 
+import java.util.Iterator;
 import java.util.Observable;
-import java.util.Observer;
 
-import br.ufmg.dees.insane.solution.ThermoMechanicalSolution;
-import setuper.TimeDepThermalSetuper;
+import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
+import br.ufmg.dees.insane.conditions.CombinationSet;
+import br.ufmg.dees.insane.conditions.MultiphysicsSet;
+import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.solution.QuasiStaticEquilibriumPath;
+import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.ThermalDirectIntegration;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
+import br.ufmg.dees.insane.util.scalarfunction.ScaledAndShiftedFunction;
+import datamanager.ClonedModelsThermoMecDataManager;
+import setuper.Setuper;
+import simulationManagerMessages.SolutionOutputMessage;
 
 /**
- * Simulation manager for singly physics/scale time-dependent FEM analysis.
- * This class differs from its parent class by using a different setuper,
- * this one responsible for setting the state variable boundary conditions
- * combination in the solution object and by observing the solution object
- * to generate output files at the end of each time-step.
+ * Simulation manager for singly physics/scale time-dependent thermomechanical FEM analysis.
+ * This class triggers a mechanical solution between the time-steps of the time-dependent
+ * thermal analysis.
  * @author Guilherme Botelho, Roque Pitangueira, Rodrigo Peixoto
  * @since December 2018
  */
-public class LinearTimeDepThermoMecSimulationManager extends ThermoMechanicalSimulationManager implements Observer {
-
-  //private TimeDepHeatTransfSetuper setuper;
+public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManager{
+  
+  private Setuper thermalSetuper;
+  private Setuper mechanicalSetuper;
+  protected ThermalDirectIntegration thermalSolution;
+  protected QuasiStaticEquilibriumPath mechanicalSolution;
+  protected ClonedModelsThermoMecDataManager dataManager;
+  private double currentTime;
+  private String originalLabel;
+  private LoadCombination auxLc;
+  
+  public static final String THERMAL_SOLUTION = "THERMAL_SOLUTION";
+  public static final String MECHANICAL_SOLUTION = "MECHANICAL_SOLUTION";
+  public static final String THERMAL_SETUPER = "THERMAL_SETUPER";
+  public static final String MECHANICAL_SETUPER = "MECHANICAL_SETUPER";
+  public static final String DATA_MANAGER = "DATA_MANAGER";
+  
   public static String getClassName() {
-    return "LinearTimeDepThermoMecSimulationManager";
+    return "TimeDepThermoMecSimManager";
+    
+  }
+  
+//  public void SetThermalSolution(Solution thermalSolution) {
+//    this.thermalSolution = thermalSolution;
+//    this.addSolution(THERMAL_SOLUTION, thermalSolution);
+//  }
+//  
+//  public void SetMechanicalSolution(Solution mechanicalSolution) {
+//    this.mechanicalSolution = mechanicalSolution;
+//    this.addSolution(MECHANICAL_SOLUTION, mechanicalSolution);
+//  }
+  
+  public Solution getThermalSolution() {
+    return this.thermalSolution;
+  }
+  
+  public Solution getMechanicalSolution() {
+    return this.mechanicalSolution;
+  }
+  
+  public void setThermalSetuper(Setuper setuper) {
+    this.thermalSetuper = setuper;
+    super.addSetuper(THERMAL_SETUPER, setuper);
+  }
+  
+  public void setMechanicalSetuper(Setuper setuper) {
+    this.mechanicalSetuper = setuper;
+    super.addSetuper(MECHANICAL_SETUPER, setuper);
+  }
+  
+  public ClonedModelsThermoMecDataManager getDataManager() {
+    return this.dataManager;
   }
 
   /**
    * Constructor.
    */
-  public LinearTimeDepThermoMecSimulationManager() {    
-    super();    
+  public TimeDepThermoMecSimManager() {    
+    super();
+    this.initDataManager();
+    currentTime = 0;
   }
   
-  @Override
-  public void solve() {
-    ((ThermoMechanicalSolution)solution).getThermalSolution().addObserver(this);
-    super.solve();
-  }
-  
-  protected void initSetupers() {
-    //Instantiate the setuper
-    this.setuper = new TimeDepThermalSetuper(this);
-    this.addSetuper(SETUPER, setuper);  
-  }
+  protected void initDataManager() {
+    //Instantiate the data manager
+    this.dataManager = new ClonedModelsThermoMecDataManager();
+    this.addDataManager(DATA_MANAGER, dataManager);
+  }  
 
   @Override
   public void update(Observable o, Object arg) {
-    generateOutput(
-        dataManager.getModel(),
-        solution,
-        solution.getLoadCombination());    
+    //this method might be useful
+  }
+  
+  private String getMechanicalCombinationLabel(MultiphysicsSet activeMultiphysicsBcSe) {
+    //Get the mechanical combinations set label from the active multiphysics set
+    String mechanicalCombSetId = activeMultiphysicsBcSet.getMechanicalSetId();
+    
+    //Get the mechanical combinations set (boundary + initial conditions)
+    CombinationSet mechanicalCombinationSet = dataManager.getConditions().getCombinationSet(mechanicalCombSetId);
+    
+    //Get the mechanical boundary conditions Id
+    String mecBcId = mechanicalCombinationSet.getBoundaryConditionSetId();
+    
+    //Get the boundary condition set
+    BoundaryConditionsSet mecBcSet = dataManager.getConditions().getBoundaryConditionSet(mecBcId);
+    
+    //Get the dual var boundary condition id:
+    return mecBcSet.getDualVarBcId();    
+  }
+
+  @Override //subir metodo ?
+  protected void performThermoMechanicalSolution(MultiphysicsSet activeMultiphysicsBcSet) {
+    //implementacao igual a da classe steady state. verificar se o metodo pode subir
+    
+    //This label will be used further to name the mechanical output files
+    this.originalLabel = getMechanicalCombinationLabel(activeMultiphysicsBcSet);
+    
+    //Substitute the mechanical load combination by an equivalent where
+    //the loadings can be automatically separated into constant and proportional loadingss.
+    String mechanicalSetId = activeMultiphysicsBcSet.getMechanicalSetId();    
+    CombinationSet mechanicalCombinationSet = dataManager.getConditions().getCombinationSet(mechanicalSetId);    
+    this.mountAuxiliaryLoadCombination(mechanicalCombinationSet);    
+    
+    //Set the current time on the mechanical solution
+    mechanicalSolution.setTime(currentTime);
+
+    // Start the thermomechanical by the thermal analysis.
+    // The mechanical solution will be called automatically after the thermal analysis
+    // by the thermal solution observer.
+    this.solveThermalProblem(activeMultiphysicsBcSet);   
+  }
+
+  @Override
+  protected void resetEnvironment() {
+     thermalSetuper.resetToDefaultValues(dataManager.getThermalModel());
+     mechanicalSetuper.resetToDefaultValues(dataManager.getMechanicalModel());
+     
+     //remove the auxiliary mechanical load combination
+     dataManager.getMechanicalModel().remove(auxLc);
+  }
+
+  
+  //subir metodo!!! modificar o metodo da classe thermo-mechanical SM para atender a ambas as classes
+  //ajustar parametros para unificar os métodos.
+  @Override
+  protected void solveThermalProblem(MultiphysicsSet activeMultiphysicsBcSet) {
+  //Get the thermal boundary condition set label from the multiphysics set
+    String thermalSetId = activeMultiphysicsBcSet.getThermalSetId();   
+    
+    //Get the thermal conditions set (boundary conditions + initial conditions)
+    CombinationSet thermalCombSet = dataManager.getConditions().getCombinationSet(thermalSetId);
+    
+    //Start the thermo-mechanical soltion by the thermal analysis
+    this.solveBoundaryAndInitialConditionsSet(thermalCombSet, thermalSetuper, dataManager.getThermalModel(), thermalSolution, dataManager.getConditions());
+  }
+  
+  
+  private void mountAuxiliaryLoadCombination(CombinationSet mechanicalCombinationSet) {
+    //Get the mechanical boundary conditions Id
+    String mecBcId = mechanicalCombinationSet.getBoundaryConditionSetId();
+    
+    //Get the boundary condition set
+    BoundaryConditionsSet mecBcSet = dataManager.getConditions().getBoundaryConditionSet(mecBcId);
+    
+    LoadCombination lc = dataManager.getMechanicalModel().getLoadCombination(mecBcSet.getDualVarBcId());
+    
+    auxLc = new LoadCombination();
+    LoadCase auxLoadcase;
+    
+    Iterator<LoadCase> loadCasesList = lc.getLoadCasesList().iterator();
+    while (loadCasesList.hasNext()) {
+      //Get the next load case
+      auxLoadcase = loadCasesList.next();
+      
+      //Get the load case loading and the label
+      Loading refLoading = auxLoadcase.getLoading();
+      String reflabel = auxLoadcase.getLabel();
+      
+      //Total loading (t) = const (t) + prop(t)
+      //where: const(t) = total (t - shift)
+      //       prop (t) = total(t) - total(t- sift)
+      //thus it is necessary to create three load cases:
+      // total (t)
+      // -1*total(t-shift)
+      // total(t-shift)
+        
+      //Instantiate the equivalent load cases
+      LoadCase endPropLoading = new LoadCase();
+      LoadCase beginPropLoading = new LoadCase();
+      LoadCase constantLoading = new LoadCase();
+      
+      //Set the loading on the auxiliary load cases
+      endPropLoading.setLoading(refLoading);
+      beginPropLoading.setLoading(refLoading);
+      constantLoading.setLoading(refLoading);
+      
+      //Set the label on the auxiliary load cases
+      endPropLoading.setLabel(reflabel + "endProp");
+      beginPropLoading.setLabel(reflabel + "beginProp");
+      constantLoading.setLabel(reflabel + "const");
+      
+      //Separate the proportional from the constant load
+      endPropLoading.setIsIncremental(true);
+      beginPropLoading.setIsIncremental(true);
+      constantLoading.setIsIncremental(false);
+      
+      //The auxiliary scalar functions
+      ScaledAndShiftedFunction shifted = new ScaledAndShiftedFunction();
+      ScaledAndShiftedFunction opositeOfShifted = new ScaledAndShiftedFunction();
+      
+      //Get the current load case scalar function
+      ScalarFunction sf = auxLoadcase.getScalarFunction();
+      
+      //Calculate the time difference
+      double timeShift = thermalSolution.getTimeStepLength();  
+      
+      //Set the reference to the original scalar function on the shifted scalar functions
+      shifted.setScalarFunction(sf);
+      opositeOfShifted.setScalarFunction(sf);
+
+      //Set the time shift to separate the proportional load from the constant load
+      shifted.setTimeShift(timeShift);
+      opositeOfShifted.setTimeShift(timeShift);
+      
+      //Set the scaling factors
+      shifted.setScalingFactor(1.0);
+      opositeOfShifted.setScalingFactor(-1.0);
+      
+      //Add the load cases to the auxiliary load combination
+      auxLc.add(endPropLoading);
+      auxLc.add(beginPropLoading);
+      auxLc.add(constantLoading);
+    }
+    auxLc.setLabel(originalLabel + "_mechanical_time_" + currentTime);
+    dataManager.getMechanicalModel().add(auxLc);    
+    mecBcSet.setDualVarBcId(auxLc.getLabel());
+  }
+
+  @Override
+  protected String solveMechanicalProblem(MultiphysicsSet activeMultiphysicsBcSet) {
+    
+    //Update the time auxiliary variables
+    double[] timeVector = thermalSolution.getTimeVector();
+    this.currentTime = timeVector[1];
+    
+    //Set the current time on the mechanical solution
+    mechanicalSolution.setTime(currentTime);
+    
+    //Get the mechanical combinations set label from the active multiphysics set
+    String mechanicalCombSetId = activeMultiphysicsBcSet.getMechanicalSetId();
+    
+    //Get the mechanical combinations set (boundary + initial conditions)
+    CombinationSet mechanicalCombinationSet = dataManager.getConditions().getCombinationSet(mechanicalCombSetId);
+ 
+    //solve the mechanical set
+    this.solveBoundaryAndInitialConditionsSet(mechanicalCombinationSet, thermalSetuper, dataManager.getThermalModel(), thermalSolution, dataManager.getConditions());
+    
+    //Return the string of the mechanical set solved to aid in
+    //the removal of the auxiliary load case created to contain
+    //the temperature variation loading
+    return mechanicalCombSetId;
+  }
+
+  @Override //SUBIR !!!
+  protected void generateThermalOutputFile(Model thermalModel, Solution thermalSolution, LoadCombination thermaLc) {
+    this.setChanged();
+    SolutionOutputMessage solutionOutMes = new SolutionOutputMessage(thermalModel, thermalSolution, thermaLc);    
+    solutionOutMes.setOutputFileTypeString("-THERMAL-LOAD_COMBINATION-");
+    this.notifyObservers(solutionOutMes);  
+  }
+
+  @Override //SUBIR !!!
+  protected void generateMechanicalOutputFile(Model mechanicalModel, Solution mechanicalSolution,
+      LoadCombination mechanicalLc) {
+    this.setChanged();
+    SolutionOutputMessage solutionOutMes = new SolutionOutputMessage(mechanicalModel, mechanicalSolution, mechanicalLc);    
+    solutionOutMes.setOutputFileTypeString("-MECHANICAL-LOAD_COMBINATION-");
+    this.notifyObservers(solutionOutMes); 
+  }
+
+  @Override //SUBIR
+  protected void removeAuxiliaryTempVarLoadCase(String tempVarLoadCaseLabel, String mechanicalBcSetId) {
+    dataManager.removeTempVarLoadFromLoadComb(dataManager.getMechanicalModel(), tempVarLoadCaseLabel, mechanicalBcSetId);
+    
+  }
+
+  @Override //SUBIR METODO !!!
+  protected BoundaryConditionsSet getBoundaryConditionsSet(String bcSetId) {
+    return dataManager.getConditions().getBoundaryConditionSet(bcSetId);
+  }
+
+  @Override //subir metodo
+  protected InitialConditionSet getInitialConditionSet(String initialConditionId) {
+    return dataManager.getConditions().getInitialConditionSet(initialConditionId);
+  }
+
+  @Override
+  protected void setUp() {
+    
+    Model thermalModel = dataManager.getThermalModel();
+    Model mechanicalModel = dataManager.getMechanicalModel();
+    
+    //Substitute each dual physics entity on each model by its
+    //correspondent
+    dataManager.removeDuality();
+    
+    //Setup the thermal problem
+    this.thermalSetuper.setUpAssembler(thermalModel, thermalSolution);
+    dataManager.setThermalAssembler(thermalSolution.getAssembler());
+
+    //Setup the mechanical model
+    this.mechanicalSetuper.setUpAssembler(mechanicalModel, thermalSolution);
+    dataManager.setMechanicalAssembler(mechanicalSolution.getAssembler());
   }  
+
+  
+
 }

@@ -1,260 +1,243 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.simulationmanager;
 
-import java.util.Iterator;
-
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
-import br.ufmg.dees.insane.conditions.Conditions;
+import br.ufmg.dees.insane.conditions.CombinationSet;
 import br.ufmg.dees.insane.conditions.MultiphysicsSet;
+import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.ThermoMechanicalSolution;
-import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-import datamanager.ThermoMechanicalDataManager;
-import setuper.MultiphysicsSetuper;
-import setuper.Setuper;
+import datamanager.SharedModelThermoMecDataManager;
+import setuper.SharedModelSteadyStateTermoMecSetuper;
 import simulationManagerMessages.SolutionOutputMessage;
 
-public class ThermoMechanicalSimulationManager extends FemSimulationManager {
+/**
+ * A class representing a simulation manager intended for the solution of
+ * thermomechanical problems in the steady state regime
+ * @author Guilherme Botelho, Rodrigo Peixoto, Roque Pitangueira
+ * @since December 2018
+ */
+public class SteadyStateThermoMecSimManager extends ThermoMechanicalSimulationManager {
 
+  private ThermoMechanicalSolution solution;
+  private SharedModelSteadyStateTermoMecSetuper setuper;
+  private Model model;
+  
+  public static final String DATA_MANAGER = "DATA_MANAGER";
+  public static final String SETUPER = "SETUPER";
+  
   private boolean activePhysics;
   private static final boolean THERMAL = true;
   private static final boolean MECHANICAL = false;
+  
 
-  public ThermoMechanicalSimulationManager() {
+  /**
+   * The constructor.
+   */
+  public SteadyStateThermoMecSimManager() {
     super();
+    this.initSetupers();
+    this.initDataManager();
   }
+  
 
-  public static String getClassName() {
-    return "ThermoMechanicalSimulationManager";
+  public void setSolution(ThermoMechanicalSolution solution) {
+    this.solution = solution;
+    super.setSolution(solution);
   }
 
   /**
-   * Init the assembler and set it on both solutions classes.
-   * The solver type must be the same for all solutions classes.
+   * Return this class name as a String
+   * @return the name of this class
    */
-  public void initAssemblerAndSetOnSolutions() {
-    ThermoMechanicalSolution themoMecSolution = (ThermoMechanicalSolution)solution;
-    Solution thermalSolution = themoMecSolution.getThermalSolution();
-    Solution mechanicalSolution = themoMecSolution.getMechanicalSolution();
-    
-    if (thermalSolution.getSolverType() == mechanicalSolution.getSolverType()) {
-      Model model = dataManager.getModel();    
-      Assembler assembler = Setuper.initAssembler(model, thermalSolution);
-      thermalSolution.setAssemblerWithoutInit(assembler);
-      dataManager.setAssembler(assembler);
-      mechanicalSolution.setAssemblerWithoutInit(assembler);
-    }
+  public static String getClassName() {
+    return "SteadyStateThermoMecSimManager";
   }
 
-
+  /**
+   * Initi the defaut setuper for this simulation manager
+   */
   protected void initSetupers() {
     //Instantiate the setuper
-    this.setuper = new MultiphysicsSetuper(this);
+    this.setuper = new SharedModelSteadyStateTermoMecSetuper();
     this.addSetuper(SETUPER, setuper);
   }
 
-  protected void initDataManagers() {
+  /**
+   * Initi the defaut data manager for this simulation manager
+   */
+  protected void initDataManager() {
     //Instantiate the data manager
-    this.dataManager = new ThermoMechanicalDataManager();
+    this.dataManager = new SharedModelThermoMecDataManager();
     super.addDataManager(DATA_MANAGER, dataManager);
+    this.model = dataManager.getModel(SharedModelThermoMecDataManager.MODEL);    
   }
-
+  
   @Override
-  public void solve() {
-    setuper.setUp();
+  protected void setUp() {
+    setuper.setUpAssembler(model, solution);
+    //Begin the solution by the thermal analysis
     this.activePhysics = THERMAL;
-    this.solveCombinations();
-  }
-
-
-  protected void solveCombinations() {
-
-    MultiphysicsSet activeMultiphysicsBcSet;
-
-    Iterator<MultiphysicsSet> multiphysicsBcSetIterator = dataManager.getConditions()
-        .getBoundaryConditionsSetsList(Conditions.multiphysicsBcs).iterator();        
-
-    while (multiphysicsBcSetIterator.hasNext()) {
-      //Get the current multiphysics set
-      activeMultiphysicsBcSet = multiphysicsBcSetIterator.next();
-      
-      //Solve the thermal problem
-      this.solveThermalProblem(activeMultiphysicsBcSet);
-      
-      //Transfer information from the thermal analysis to the mechanical analysis
-      String tempVarLoadCaseLabel = this.transferData(activeMultiphysicsBcSet);
-      
-      //Set the environment to mechanical
-      this.setEnvironmentToMechanical();
-      
-      //Solve the mechanical problem
-      String mechanicalBcSetId = this.solveMechanicalProblem(activeMultiphysicsBcSet);
-      
-      //Remove the auxiliary temp var load case
-      this.removeAuxiliaryTempVarLoadCase(tempVarLoadCaseLabel , mechanicalBcSetId);
-      
-      //Prepare the environment to thermal if there are more combinations to solve
-      if (multiphysicsBcSetIterator.hasNext()) {
-        
-        //set the environment
-        this.setEnvironmentToThermal();
-        
-        //reset the data in the model
-        this.resetValues();
-      }  
-    } //end of multiphysics combinations loop
+    dataManager.setThermalAssembler(thermalSolution.getAssembler());
+    dataManager.setMechanicalAssembler(mechanicalSolution.getAssembler());
   }
   
-  private void removeAuxiliaryTempVarLoadCase(String tempVarLoadCaseLabel, String mechanicalBcSetId) {    
+  @Override
+  protected void removeAuxiliaryTempVarLoadCase(String tempVarLoadCaseLabel, String mechanicalBcSetId) {
     //Remove the automatically created temperature variation load
-    ((ThermoMechanicalDataManager)dataManager).removeTempVarLoadFromLoadComb(tempVarLoadCaseLabel, mechanicalBcSetId);
+    ((SharedModelThermoMecDataManager)dataManager).removeTempVarLoadFromLoadComb(model, tempVarLoadCaseLabel, mechanicalBcSetId);
   }
   
-  
+  /**
+   * Auxiliary method to change the behavior to thermal
+   */
   private void setEnvironmentToThermal() {
     //Set physics key to thermal
     this.activePhysics = THERMAL;
-    ((MultiphysicsSetuper)setuper).setActivePhysics(MultiphysicsSetuper.THERMAL);
+    ((SharedModelSteadyStateTermoMecSetuper)setuper).setActivePhysics(SharedModelSteadyStateTermoMecSetuper.THERMAL, model, solution);
   }
   
+  /**
+   * Auxiliary method to change the behavior to mechanical
+   */
   private void setEnvironmentToMechanical() {
   //Set physics key to mechanical
     this.activePhysics = MECHANICAL;
 
     //Set the environment to mechanical
-    ((MultiphysicsSetuper)setuper).setActivePhysics(MECHANICAL);
+    ((SharedModelSteadyStateTermoMecSetuper)setuper).setActivePhysics(SharedModelSteadyStateTermoMecSetuper.MECHANICAL, model, solution);
   }
   
-  private void resetValues() {
-    //Reset the model before applying boundary conditions
-    setuper.resetToDefaultValues();
-  }
-  
-  private void solveThermalProblem(MultiphysicsSet activeMultiphysicsBcSet) {
-    //Get the thermal boundary condition set from the multiphysics set
+  @Override
+  protected void solveThermalProblem(MultiphysicsSet activeMultiphysicsBcSet) {
+    //Get the thermal boundary condition set label from the multiphysics set
     String thermalSetId = activeMultiphysicsBcSet.getThermalSetId();   
-
-    //Apply the thermal boundary conditions
-    this.applyBoundaryCondition(setuper, thermalSetId);
     
-    //Apply the thermal initial conditions
-    this.applyInitialCondition(setuper, thermalSetId);
-
-    //Solve the thermal problem
-    this.solveBcSet(thermalSetId, solution);
+    //Get the thermal conditions set (boundary conditions + initial conditions)
+    CombinationSet thermalCombSet = dataManager.getConditions().getCombinationSet(thermalSetId);
+    
+    //Solve the thermal set
+    this.solveBoundaryAndInitialConditionsSet(thermalCombSet, setuper, model, solution, dataManager.getConditions());
   }
   
-  private String transferData(MultiphysicsSet activeMultiphysicsBcSet) {
-    //Get the mechanical boundary condition set from the multiphysics set
-    String mechanicalBcSetId = activeMultiphysicsBcSet.getMechanicalSetId();
+  @Override
+  protected String solveMechanicalProblem(MultiphysicsSet activeMultiphysicsBcSet) {
+    //Reset the keys on the dual physics classes
+    this.setEnvironmentToMechanical();
     
-    //Get the temperature variation loads
-    FemLoading loading = ((ThermoMechanicalDataManager)dataManager).generateTempVarLoading();
+    //Get the mechanical combinations set label from the active multiphysics set
+    String mechanicalCombSetId = activeMultiphysicsBcSet.getMechanicalSetId();
     
-    //Create a load case containing the temperature variation loads
-    LoadCase lcase = ((ThermoMechanicalDataManager)dataManager).generateTempVarLoadCase(loading);
+    //Get the mechanical combinations set (boundary + initial conditions)
+    CombinationSet mechanicalCombinationSet = dataManager.getConditions().getCombinationSet(mechanicalCombSetId);
     
-    //Add the load case to the current mechanical load combination
-    ((ThermoMechanicalDataManager)dataManager).addTempVarLoadCaseToLoadCombination(mechanicalBcSetId, lcase);    
+    //Reset the model before applying the initial and boundary conditions
+    ((SharedModelSteadyStateTermoMecSetuper)setuper).resetToDefaultValues(model);
     
-    //Fill the temperature into the element node maps
-    ((ThermoMechanicalDataManager)dataManager).fillTemperatureOnElementNodes();
-    
-    //Return the label of this auxiliary load case for further removal
-    return lcase.getLabel();       
-  }
-  
-  private String solveMechanicalProblem(MultiphysicsSet activeMultiphysicsBcSet) {
-    //Get the mechanical boundary condition set from the multiphysics set
-    String mechanicalBcSetId = activeMultiphysicsBcSet.getMechanicalSetId();    
-    
-    //Reset the model before applying boundary conditions
-    ((MultiphysicsSetuper)setuper).resetToDefaultValues();
-
-    //Apply the mechanical boundary conditions
-    this.applyBoundaryCondition(setuper, mechanicalBcSetId);
-
-    //Solve the mechanical problem
-    this.solveBcSet(mechanicalBcSetId, solution);  
+    //solve the mechanical set
+    this.solveBoundaryAndInitialConditionsSet(mechanicalCombinationSet, setuper, model, solution, dataManager.getConditions());
     
     //Return the string of the mechanical set solved to aid in
     //the removal of the auxiliary load case created to contain
     //the temperature variation loading
-    return mechanicalBcSetId;
-  }
-  
-  private void applyInitialCondition(Setuper setuper, String thermalSetId) {
-    String initialConditionSetId = dataManager.getConditions().getCombinationSet(thermalSetId).getInitialConditionSetId();
-    setuper.applyInitialCondition(initialConditionSetId);
-  }
+    return mechanicalCombSetId;
+  } 
 
-  private void applyBoundaryCondition(Setuper setuper, String thermalSetId) {
-    String boundaryConditionSetId = dataManager.getConditions().getCombinationSet(thermalSetId).getBoundaryConditionSetId();
-    BoundaryConditionsSet activeBcSet = dataManager.getConditions().getBoundaryConditionSet(boundaryConditionSetId);
-    setuper.applyBoundaryConditions(
-        activeBcSet.getStateVarBcId(),
-        activeBcSet.getDualVarBcId());
-  }
 
-  private void solveBcSet(String boundaryConditionLabel, Solution solution) {    
-    BoundaryConditionsSet boundaryCondSet = 
-        dataManager.getConditions().getBoundaryConditionSet(boundaryConditionLabel);
-    LoadCombination lc = dataManager.getModel().getLoadCombination(boundaryCondSet.getDualVarBcId());
-    solution.getAssembler().numberEquations();
-    solution.setLoadCombination(lc);
-    try {
-      solution.execute();
-      generateOutput(dataManager.getModel(),solution,lc);
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-  }
-
+  /**
+   * Auxiliary method to inform the active physics
+   * @return A boolean indicating if the active physics is thermal or not.
+   */
   public boolean isActivePhysicsThermal() {
     return activePhysics;
   }
 
-  public ThermoMechanicalDataManager getDataManager() {
-    return (ThermoMechanicalDataManager)dataManager;
+  /**
+   * Get the data manager
+   * @return the data manager
+   */
+  public SharedModelThermoMecDataManager getDataManager() {
+    return (SharedModelThermoMecDataManager)dataManager;
   }
 
-  public void setDataManager(ThermoMechanicalDataManager dataManager) {
+  /**
+   * Set the data manager on this simulation manager.
+   * @param dataManager the data manager to be set on this simulation manager.
+   */
+  public void setDataManager(SharedModelThermoMecDataManager dataManager) {
     this.dataManager = dataManager;
     super.addDataManager(DATA_MANAGER, dataManager);
   }
   
-  public Solution getCurrentSolution() {
-    if (activePhysics == THERMAL) {
-      return ((ThermoMechanicalSolution)solution).getThermalSolution();
-    } else {
-      return ((ThermoMechanicalSolution)solution).getMechanicalSolution();
-    } 
+  public ThermoMechanicalSolution getSolution() {
+    return this.solution;
   }  
 
   @Override
-  public Model getCurrentModel() {
-    return this.dataManager.getModel();
+  protected BoundaryConditionsSet getBoundaryConditionsSet(String bcSetId) {
+    return this.dataManager.getConditions().getBoundaryConditionSet(bcSetId);
+  }
+  
+  @Override
+  protected InitialConditionSet getInitialConditionSet(String initialConditionId) {
+    return this.dataManager.getConditions().getInitialConditionSet(initialConditionId);
   }
 
   @Override
-  public Conditions getCurrentConditions() {
-    return this.dataManager.getConditions();
+  protected void performThermoMechanicalSolution(MultiphysicsSet activeMultiphysicsBcSet) {
+
+    // Start the thermomechanical by the thermal analysis.
+    // The mechanical solution will be called automatically after the thermal analysis
+    // by the thermal solution observer.
+    this.solveThermalProblem(activeMultiphysicsBcSet);    
   }
 
   @Override
-  public void generateOutput(Model currentModel, Solution currentSolution, LoadCombination currentLc) {
+  protected void resetEnvironment() {
+   this.setEnvironmentToThermal();
+   setuper.resetToDefaultValues(model);
+  }
+
+  @Override
+  protected void generateThermalOutputFile(Model thermalModel, Solution thermalSolution, LoadCombination thermaLc) {
     this.setChanged();
-    SolutionOutputMessage solutionOutMes = new SolutionOutputMessage(currentModel, currentSolution, currentLc);
-    if(activePhysics == THERMAL) {
-      solutionOutMes.setOutputFileTypeString("-THERMAL-LOAD_COMBINATION-");
-    } else {
-      solutionOutMes.setOutputFileTypeString("-MECHANICAL-LOAD_COMBINATION-");
-    }
-    this.notifyObservers(solutionOutMes);   
+    SolutionOutputMessage solutionOutMes = new SolutionOutputMessage(thermalModel, thermalSolution, thermaLc);    
+    solutionOutMes.setOutputFileTypeString("-THERMAL-LOAD_COMBINATION-");
+    this.notifyObservers(solutionOutMes);  
   }
 
-
+  @Override
+  protected void generateMechanicalOutputFile(Model mechanicalModel, Solution mechanicalSolution, LoadCombination mechanicalLc) {
+    this.setChanged();
+    SolutionOutputMessage solutionOutMes = new SolutionOutputMessage(mechanicalModel, mechanicalSolution, mechanicalLc);    
+    solutionOutMes.setOutputFileTypeString("-MECHANICAL-LOAD_COMBINATION-");
+    this.notifyObservers(solutionOutMes); 
+    
+  }
 }

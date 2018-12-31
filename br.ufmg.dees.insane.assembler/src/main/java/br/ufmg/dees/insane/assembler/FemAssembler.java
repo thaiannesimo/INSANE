@@ -1453,8 +1453,7 @@ public class FemAssembler implements Assembler, Serializable {
   public IVector setProportionalLoad() throws Exception {
     return this.setProportionalLoad(0.0);
   }
-
-  @Override
+  
   public IVector setProportionalLoad(double time) throws Exception {
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
@@ -1473,16 +1472,51 @@ public class FemAssembler implements Assembler, Serializable {
     return efv;
   }
 
+  public IVector setProportionalLoad(LoadCombination lcomb, double time) throws Exception {
+    IVector efv = new IVector(this.getSizeOfXu());
+    efv.zero();
+    //LoadCombination lcomb = this.getModel().getLoadCombinationsList().get(0);
+    Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+    while (ite.hasNext()) {
+      LoadCase lcase = ite.next();
+      if (lcase.isIncremental()) {
+        this.setLoading(lcase, time);
+        efv = this.getEp();
+        IVector aux = new IVector(this.getSizeOfXu());
+        aux.sub(this.getNp(), this.getCupXp());
+        efv.add(aux);
+      }
+    }
+    return efv;
+  }
+
   @Override
   public IVector setConstantLoad() throws Exception {
     return this.setConstantLoad(0.0);
   }
-
-  @Override
+  
   public IVector setConstantLoad(double time) throws Exception {
     IVector efv = new IVector(this.getSizeOfXu());
     efv.zero();
     LoadCombination lcomb = this.getModel().getLoadCombinationsList().get(0);
+    Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+    while (ite.hasNext()) {
+      LoadCase lcase = ite.next();
+      if (!lcase.isIncremental()) {
+        this.setLoading(lcase, time);
+        efv = this.getEp();
+        IVector aux = new IVector(this.getSizeOfXu());
+        aux.sub(this.getNp(), this.getCupXp());
+        efv.add(aux);
+      }
+    }
+    return efv;
+  }
+
+  public IVector setConstantLoad(LoadCombination lcomb, double time) throws Exception {
+    IVector efv = new IVector(this.getSizeOfXu());
+    efv.zero();
+    //LoadCombination lcomb = this.getModel().getLoadCombinationsList().get(0);
     Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
     while (ite.hasNext()) {
       LoadCase lcase = ite.next();

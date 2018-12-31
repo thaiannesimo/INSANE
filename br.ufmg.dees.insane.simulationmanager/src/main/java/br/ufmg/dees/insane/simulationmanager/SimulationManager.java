@@ -28,9 +28,8 @@ package br.ufmg.dees.insane.simulationmanager;
 
 import java.util.HashMap;
 import java.util.Observable;
+import java.util.Observer;
 
-import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.conditions.Conditions;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -44,7 +43,7 @@ import simulationManagerMessages.SolutionOutputMessage;
  * @since October 2017
  * @modified June 2018
  */
-public abstract class SimulationManager extends Observable {
+public abstract class SimulationManager extends Observable implements Observer {
 
   protected HashMap<String, Solution> solutions;
   protected HashMap<String, DataManager> dataManagers;
@@ -67,26 +66,23 @@ public abstract class SimulationManager extends Observable {
   /**
    * Start the solution process.
    */
-  public abstract void solve();  
+  public void solve() {
+    this.setUp();
+    this.solveCombinations();
+  }  
   
   /**
    * Create the output file by asking the persistence to generate it.
-   * @param currentModel The model analyzed;
-   * @param currentSolution The solution class employed for solving the problem;
-   * @param currentLc The load combination relative to the output being generated.
+   * @param model The model analyzed;
+   * @param solution The solution class employed for solving the problem;
+   * @param loadCombination The load combination relative to the output being generated.
    */
-  public abstract void generateOutput(
-      Model currentModel,
-      Solution currentSolution,
-      LoadCombination currentLc);
+  public void generateOutput(Model model, Solution solution, LoadCombination loadCombination) {
+    this.setChanged();
+    notifyObservers(new SolutionOutputMessage(model, solution, loadCombination));
+  }
 
-  public abstract Model getCurrentModel();
-  
-  public abstract Conditions getCurrentConditions();
-  
-  public abstract Solution getCurrentSolution();
-
-  /* Begin of Solutions' list auxiliary methods */  
+  /* Begin of Solutions' list of auxiliary methods */  
   public void addSolution(String key, Solution s) {
     this.solutions.put(key,s);
   }
@@ -94,10 +90,10 @@ public abstract class SimulationManager extends Observable {
   public Solution getSolution(String key) {
     return solutions.get(key);
   }
-  /* End of Solutions' list auxiliary methods */
+  /* End of Solutions' list of auxiliary methods */
 
   
-  /* Begin of DataManagers' list auxiliary methods */  
+  /* Begin of DataManagers' list of auxiliary methods */  
   public void addDataManager(String key, DataManager dm) {
     this.dataManagers.put(key,dm);
   }
@@ -105,9 +101,9 @@ public abstract class SimulationManager extends Observable {
   public DataManager getDataManager(String key) {
     return dataManagers.get(key);
   }
-  /* End of DataManagers' list auxiliary methods */    
+  /* End of DataManagers' list of auxiliary methods */    
 
-  /* Begin of Setupers' list auxiliary methods */  
+  /* Begin of Setupers' list of auxiliary methods */  
   public void addSetuper(String key, Setuper s) {
     this.setupers.put(key,s);
   }
@@ -115,8 +111,12 @@ public abstract class SimulationManager extends Observable {
   public Setuper getSetuper(String key) {
     return setupers.get(key);
   }
-  /* End of Setupers' list auxiliary methods */    
+  /* End of Setupers' list of auxiliary methods */    
 
+  protected abstract void solveCombinations();
+  
+  protected abstract void setUp();
+  
   /**
    * The method is a factory of the INSANE Simulation Manager.
    * @param s an string Identifying an Simulation Manager.
@@ -126,17 +126,25 @@ public abstract class SimulationManager extends Observable {
     if (s.equals(CompatibilitySimulationManager.class.getSimpleName())) {
       return new CompatibilitySimulationManager();    
     }     
-    if (s.equals(FemSimulationManager.class.getSimpleName())) {    
-      return new FemSimulationManager();    
+    if (s.equals(SinglePhysicsFemSimManager.class.getSimpleName())) {    
+      return new SinglePhysicsFemSimManager();    
     }
-    if (s.equals(TimeDependentHeatTransferSimulationManager.class.getSimpleName())) {    
-      return new TimeDependentHeatTransferSimulationManager();    
+    if (s.equals(TimeDepThermoMecSimManager.class.getSimpleName())) {    
+      return new TimeDepThermoMecSimManager();    
     } 
-    if (s.equals(ThermoMechanicalSimulationManager.class.getSimpleName())) {    
-      return new ThermoMechanicalSimulationManager();    
+    if (s.equals(SteadyStateThermoMecSimManager.class.getSimpleName())) {    
+      return new SteadyStateThermoMecSimManager();    
     } else {    
       return null;
     }
+  }
+  
+  /**
+   * Performs the desired operations every time the simulation manager
+   * is notified. This method should be overloaded when necessary in
+   * the child classes.
+   */
+  public void update(Observable o, Object arg) {
   }
 
 }

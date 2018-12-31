@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -969,6 +970,18 @@ public class BemExplicit extends BemAssembler {
 
     return vNu;
 
+  }
+
+  @Override
+  public IVector setProportionalLoad(LoadCombination lcomb, double time) throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IVector setConstantLoad(LoadCombination lcomb, double time) throws Exception {
+    // TODO Auto-generated method stub
+    return null;
   }
 
 }

@@ -51,10 +51,6 @@ public abstract class DataManager {
     this.conditions = new HashMap<String, Conditions>();
   }
   
-  public abstract Assembler getAssembler();
-  
-  public abstract void setAssembler(Assembler assembler);
-  
   /* Begin of Assemblers' list auxiliary methods */  
   public void addAssembler(String key, Assembler a) {
     this.assemblers.put(key,a);
@@ -75,11 +71,6 @@ public abstract class DataManager {
     return models.get(key);
   }
   
-  public abstract Model getModel();
- 
-  
-  public abstract void setModel(Model model);
-  
   /* End of Models' list auxiliary methods */
   
   /* Begin of Conditions' list auxiliary methods */  
@@ -90,14 +81,6 @@ public abstract class DataManager {
   public Conditions getConditions(String key) {
     return conditions.get(key);
   }
-  
-  public abstract Conditions getConditions();
-  
-  public abstract void setConditions(Conditions conditions);
-  /* End of Conditions' list auxiliary methods */
-  
-  
-  
-  
+
 
 }

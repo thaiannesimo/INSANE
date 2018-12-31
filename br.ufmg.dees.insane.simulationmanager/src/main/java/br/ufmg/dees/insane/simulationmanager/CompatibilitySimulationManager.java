@@ -28,14 +28,10 @@ package br.ufmg.dees.insane.simulationmanager;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.conditions.Conditions;
-import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-import datamanager.GeneralDataManager;
+import datamanager.SinglePhysicsDataManager;
 import setuper.CompatibilitySetuper;
-import simulationManagerMessages.SolutionOutputMessage;
 
 /**
  * Compatibility Simulation Manager automatically filled to allow the analysis of
@@ -43,13 +39,13 @@ import simulationManagerMessages.SolutionOutputMessage;
  * @author Guilherme Botelho, Roque Pitangueira, Rodrigo Peixoto, Humberto Monteiro
  * @since June 2018
  */
-public class CompatibilitySimulationManager extends SimulationManager {
+public final class CompatibilitySimulationManager extends SimulationManager {
 
 
   //Local fields
   private Solution solution;
   private CompatibilitySetuper setuper;
-  private GeneralDataManager dataManager;
+  private SinglePhysicsDataManager dataManager;
 
   //Public keys
   public static final String SOLUTION = "SOLUTION";
@@ -64,27 +60,11 @@ public class CompatibilitySimulationManager extends SimulationManager {
     super();
 
     //Instantiate the compatibility setuper
-    this.setuper = new CompatibilitySetuper(this);
+    this.setuper = new CompatibilitySetuper();
     super.addSetuper(SETUPER, setuper);
     //Instantiate the data manager
-    this.dataManager = new GeneralDataManager();
+    this.dataManager = new SinglePhysicsDataManager();
     super.addDataManager(DATA_MANAGER, dataManager);
-  }
-
-  /* Begin of DataManager's auxiliary methods */
-  public GeneralDataManager getDataManager() {
-    return dataManager;
-  }
-
-  public void setDataManager(GeneralDataManager dataManager) {
-    this.dataManager = dataManager;
-    super.addDataManager(DATA_MANAGER, dataManager);
-  }
-  /* End of DataManager's auxiliary methods */
-
-  /* Begin of Solution's auxiliary methods */
-  public Solution getSolution() {
-    return solution;
   }
 
   public void setSolution(Solution solution) {
@@ -93,22 +73,15 @@ public class CompatibilitySimulationManager extends SimulationManager {
   }  
   /* End of Solution's auxiliary methods */
 
-  /**
-   * Solve the problem for its load combinations.
-   */
-  public void solve() {    
-    setuper.setUp();
-    this.solveLoadCombinations();
-  }
 
   /**
    * Solve the problem for each load combination.
    */
-  protected void solveLoadCombinations() {
+  protected void solveCombinations() {
     ArrayList<LoadCombination> lcs = dataManager.getModel().getLoadCombinationsList();
     for (int i = 0; i < lcs.size(); i++) {
       LoadCombination lc = lcs.get(i);
-      setuper.applyBoundaryConditions(null, lc.getLabel());
+      setuper.applyBoundaryConditions(dataManager.getModel(), solution , null, null, lc.getLabel());
       try {        
         solution.execute();
         generateOutput(dataManager.getModel(),solution,lc);
@@ -120,27 +93,12 @@ public class CompatibilitySimulationManager extends SimulationManager {
   }
 
   @Override
-  public void generateOutput(
-      Model currentModel,
-      Solution currentSolution,
-      LoadCombination currentLc) {
-    this.setChanged();
-    notifyObservers(new SolutionOutputMessage(currentModel, currentSolution, currentLc));    
+  protected void setUp() {
+    setuper.setUpAssembler(dataManager.getModel(), solution);    
   }
-
-  @Override
-  public Model getCurrentModel() {
-    return this.dataManager.getModel();
-  }
-
-  @Override
-  public Conditions getCurrentConditions() {
-    return this.dataManager.getConditions();
-  }
-
-  @Override
-  public Solution getCurrentSolution() {
-    return this.solution;
+  
+  public SinglePhysicsDataManager getDataManager() {
+    return this.dataManager;
   }
 
 }

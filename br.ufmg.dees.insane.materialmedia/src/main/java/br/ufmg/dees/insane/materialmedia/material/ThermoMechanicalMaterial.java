@@ -23,6 +23,15 @@ public class ThermoMechanicalMaterial extends MultiphysicsMaterial implements Te
   private Material thermalMaterial;
   private Material mechanicalMaterial;
 
+  
+  public Material getThermalMaterial() {
+    return thermalMaterial;
+  }
+  
+  public Material getMechanicalMaterial() {
+    return mechanicalMaterial;
+  } 
+  
   public void setMechanicalMaterial(Material mechanicalMaterial) {
     this.mechanicalMaterial = mechanicalMaterial;
   }

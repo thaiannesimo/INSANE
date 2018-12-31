@@ -1,21 +1,23 @@
 package setuper;
 
-import br.ufmg.dees.insane.simulationmanager.SimulationManager;
-import br.ufmg.dees.insane.simulationmanager.TimeDependentHeatTransferSimulationManager;
+import br.ufmg.dees.insane.conditions.Conditions;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.TimeDependentHeatTransfer;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCombination;
 
-public class TimeDepThermalSetuper extends MultiphysicsSetuper {
+public class TimeDepThermalSetuper extends SharedModelSteadyStateTermoMecSetuper {
   
-  public TimeDepThermalSetuper(SimulationManager simulationManager) {
-    super(simulationManager);
+  private static final long serialVersionUID = 1L;
+
+  public TimeDepThermalSetuper() {
+    super();
   }
 
-  public void applyBoundaryConditions(String stateVarBcId, String dualVarBcId) {
-    TimeDependentHeatTransferSimulationManager sm = (TimeDependentHeatTransferSimulationManager)simulationManager;
-    super.applyBoundaryConditions(stateVarBcId, dualVarBcId);
+  public void applyBoundaryConditions(Model model, Solution solution, Conditions conditions, String stateVarBcId, String dualVarBcId) {
+    super.applyBoundaryConditions(model, solution, conditions, stateVarBcId, dualVarBcId);
     //Set the current state variable boundary condition combination
-    StateVariableBoundaryConditionCombination stateVarBcCombination = sm.getCurrentConditions().getStateVarBcCombination(stateVarBcId);
-    ((TimeDependentHeatTransfer)(sm.getCurrentSolution())).setStateVarBcCombination(stateVarBcCombination);    
+    StateVariableBoundaryConditionCombination stateVarBcCombination = conditions.getStateVarBcCombination(stateVarBcId);
+    ((TimeDependentHeatTransfer)solution).setStateVarBcCombination(stateVarBcCombination);    
   }
 }

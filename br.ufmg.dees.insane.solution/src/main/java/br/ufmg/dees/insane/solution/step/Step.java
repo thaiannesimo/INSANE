@@ -315,4 +315,9 @@ public interface Step {
    * @param loadFactorMultiplier the load factor multiplier to set.
    */
   public void setLoadFactorMultiplier(double loadFactorMultiplier);
+  
+  /**
+   * Resets the main variables to their default values.
+   */
+  public void resetStep();
 }

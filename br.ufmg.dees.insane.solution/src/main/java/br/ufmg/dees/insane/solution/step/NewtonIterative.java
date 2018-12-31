@@ -538,4 +538,10 @@ public class NewtonIterative extends Observable implements Step, Cloneable, Seri
     // TODO Auto-generated method stub
     
   }
+
+  @Override
+  public void resetStep() {
+    // TODO Auto-generated method stub
+    
+  }
 }

@@ -161,6 +161,13 @@ public class Node extends IPoint3d implements java.io.Serializable {
   
   /** The local problem of this node (Global-Local Analysis) - HM.*/
   public static final String MY_LOCAL_MODEL = "MY_LOCAL_MODEL";
+  
+  /**The temperature employed on thermo-mechanical calculations*/
+  public static final String TEMPERATURE = "TEMPERATURE";
+  
+  /**The initial temperature employed on thermo-mechanical calculations*/
+  public static final String INITIAL_TEMPERATURE = "INITIAL_TEMPERATURE";
+
 
   /**
    * The key for possible master-slave restraints of this Node. False indicates the there is no master-slave relation

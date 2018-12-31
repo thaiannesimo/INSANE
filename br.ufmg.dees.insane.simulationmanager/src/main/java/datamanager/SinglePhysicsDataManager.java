@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.model.Model;
  * @since October 2017
  * @modified June 2018
  */
-public class GeneralDataManager extends DataManager {
+public final class SinglePhysicsDataManager extends DataManager {
 
   protected Assembler assembler;
   protected Model model;

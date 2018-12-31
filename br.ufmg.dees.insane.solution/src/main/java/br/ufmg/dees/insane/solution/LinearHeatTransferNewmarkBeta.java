@@ -244,7 +244,7 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
         FemAssembler assembler = (FemAssembler)(this.getAssembler());
         this.nextPrescTemp = assembler.getXp(this.getStateVarBcCombination(), this.getTimeVector()[1]);
 
-        //Set the force vector in both time-steps
+        //Set the external actions in both time-steps
         this.setExternalActionsVectors();
 
         //Calculates the temperature distribution

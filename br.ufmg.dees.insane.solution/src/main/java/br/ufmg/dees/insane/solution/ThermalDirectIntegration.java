@@ -27,16 +27,16 @@
 package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 public abstract class ThermalDirectIntegration extends TimeDependentHeatTransfer {
   
+  private static final long serialVersionUID = 1L;
 
   /** The time step length of this solution. */
   private double timeStepLength;
 
-  /** The current time step length of this solution. */
-  private double actualDeltaTime;
+//  /** The current time step length of this solution. */
+//  private double actualDeltaTime;
 
   /** The time vector of this solution. */
   private double[] timeVector = new double[2];
@@ -57,21 +57,21 @@ public abstract class ThermalDirectIntegration extends TimeDependentHeatTransfer
   //private IVector derivedXu;
   private IMatrix externalActions;
   
-  /**
-   * Returns the actualDeltaTime.
-   * @return the actualDeltaTime
-   */
-  public double getActualDeltaTime() {
-    return actualDeltaTime;
-  }
+//  /**
+//   * Returns the actualDeltaTime.
+//   * @return the actualDeltaTime
+//   */
+//  public double getActualDeltaTime() {
+//    return actualDeltaTime;
+//  }
 
-  /**
-   * Sets the actualDeltaTime.
-   * @param actualDeltaTime the actualDeltaTime to set
-   */
-  public void setActualDeltaTime(double actualDeltaTime) {
-    this.actualDeltaTime = actualDeltaTime;
-  }
+//  /**
+//   * Sets the actualDeltaTime.
+//   * @param actualDeltaTime the actualDeltaTime to set
+//   */
+//  public void setActualDeltaTime(double actualDeltaTime) {
+//    this.actualDeltaTime = actualDeltaTime;
+//  }
 
   /**
    * Returns the timeVector.

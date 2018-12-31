@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.solution;
 
 import java.util.HashMap;
@@ -7,7 +33,6 @@ import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.Grid;
-import br.ufmg.dees.insane.analysismodel.HeatTransfer;
 import br.ufmg.dees.insane.analysismodel.Line1D;
 import br.ufmg.dees.insane.analysismodel.Line2D;
 import br.ufmg.dees.insane.analysismodel.Line3D;
@@ -22,22 +47,27 @@ import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
-public class StaticEqPathWithInitialConditions extends StaticEquilibriumPath {
+/**
+ * A class defining a Static Equilibrium Path.
+ * @author Guilherme Botelho, Roque Pitangueira, Rodrigo Peixoto
+ * @since December 2018
+ */
+public class QuasiStaticEquilibriumPath extends StaticEquilibriumPath {
+  
 
   private static final long serialVersionUID = 1L;
   private Step step;
   private IterativeStrategy[] iterativeStrategy;
   private LoadCombination loadCombination;
+  private double time;
 
   public static final String STEP = "STEP";
   public static final String NUM_MAX_STEPS = "NUM_MAX_STEPS";
@@ -49,7 +79,7 @@ public class StaticEqPathWithInitialConditions extends StaticEquilibriumPath {
   /**
    * The constructor of this class.
    */
-  public StaticEqPathWithInitialConditions()  {
+  public QuasiStaticEquilibriumPath() {
 
   }
 
@@ -79,41 +109,45 @@ public class StaticEqPathWithInitialConditions extends StaticEquilibriumPath {
 
     return keys;
   }
-
-  @Override
+  
+  public void setTime(double time) {
+    this.time = time;
+  }
+  
   public void execute() throws Exception {
-    int cont = 0;
+    this.execute(time);
+  }
+
+  public void execute(double time) throws Exception {
+    int cont = 0; 
+    step.resetStep();  
     step.addObserver(this);
     step.setIterativeStrategy(iterativeStrategy[cont]);
 
     System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 
     // Persisting initial conditions
-    //step.getAssembler().setXp();
+    step.getAssembler().setXp();
     this.setCurrentStep(0);
     step.setLabel(this.getCurrentStep());
     step.update();
     step.getAssembler().update();
     this.setCurrentStep(1);
 
-    step.getAssembler().addLoading(loadCombination);
+    //A chamada parece ser redundante
+    //step.getAssembler().addLoading(loadCombination, time);
 
-    
-    IVector proportinalLoad = this.getAssembler().setProportionalLoad();
-    //IVector cupXp = ((FemAssembler)(this.getAssembler())).getCupXpVector();
-    //proportinalLoad.add(cupXp);
-    
-    this.step.setProportionalLoad(proportinalLoad);
-    this.step.setConstantLoad(this.getAssembler().setConstantLoad());
+    this.step.setProportionalLoad(this.getAssembler().setProportionalLoad(loadCombination, time));
+    this.step.setConstantLoad(this.getAssembler().setConstantLoad(loadCombination, time));
 
     do {
       if (step.getAssembler() instanceof XFemAssembler) {
-        this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
-        this.step.setConstantLoad(this.getAssembler().setConstantLoad());
+        this.step.setProportionalLoad(this.getAssembler().setProportionalLoad(loadCombination, time));
+        this.step.setConstantLoad(this.getAssembler().setConstantLoad(loadCombination, time));
       } else if (step.getAssembler() instanceof GFemAssembler) {
         if (((GFemModel) step.getAssembler().getModel()).isWithCrackPropagation()) {
-          this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
-          this.step.setConstantLoad(this.getAssembler().setConstantLoad());
+          this.step.setProportionalLoad(this.getAssembler().setProportionalLoad(loadCombination, time));
+          this.step.setConstantLoad(this.getAssembler().setConstantLoad(loadCombination, time));
         }
       }
 
@@ -126,9 +160,11 @@ public class StaticEqPathWithInitialConditions extends StaticEquilibriumPath {
       if (!(step.getConvergence())) {
         break;
       } else {
-        LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
-        step.getAssembler().addLoading(lcomb);
-        step.getAssembler().update();
+        //Entender por quê o carregamento é readicionado no assembler.
+        //Aparentemente eh para escrita correta no arquivo de saida
+        //LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
+        //step.getAssembler().addLoading(lcomb);
+        //step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);
       }
     } while (this.getCurrentStep() <= this.getNumMaxSteps());
@@ -191,6 +227,11 @@ public class StaticEqPathWithInitialConditions extends StaticEquilibriumPath {
   public void setAssembler(Assembler assembler) {
     this.step.setAssembler(assembler);
   }
+  
+  @Override
+  public void setAssemblerWithoutInit(Assembler assembler) {
+    this.step.setAssemblerWithoutInit(assembler);
+  }
 
   @Override
   public LoadCombination getLoadCombination() {
@@ -207,7 +248,7 @@ public class StaticEqPathWithInitialConditions extends StaticEquilibriumPath {
   public boolean isCombinable(AnalysisModel am) {
     if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof Axisymmetric || am instanceof Beam || am instanceof Grid || am instanceof Line1D || am instanceof Line2D
         || am instanceof Line3D || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof Solid || am instanceof SpaceFrame
-        || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame || am instanceof HeatTransfer) {
+        || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame) {
       return true;
     }
     return false;
@@ -223,5 +264,7 @@ public class StaticEqPathWithInitialConditions extends StaticEquilibriumPath {
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
   }
+  
+  
 
 }

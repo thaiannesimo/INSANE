@@ -277,7 +277,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
    * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
    *           substitution of system.exit)
    */
-  private IVector getCupXp() throws Exception {
+  protected IVector getCupXp() throws Exception {
     IMatrix cup = assembler.getCup();
     IVector fed = new IVector(cup.getNumRow());
     fed.mul(cup, assembler.getXp());
@@ -294,7 +294,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
    * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
    *           substitution of system.exit)
    */
-  private IVector getCppXp() throws Exception {
+  protected IVector getCppXp() throws Exception {
     IMatrix cpp = assembler.getCpp();
     IVector fed = new IVector(cpp.getNumRow());
     fed.mul(cpp, assembler.getXp());

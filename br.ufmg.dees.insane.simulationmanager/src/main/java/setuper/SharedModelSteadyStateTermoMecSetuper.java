@@ -6,8 +6,6 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.ThermoMechanicalAm;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ThermoMechanicalCm;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.ThermoMechanicalDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.ThermoMechanicalMaterial;
 import br.ufmg.dees.insane.model.Model;
@@ -15,14 +13,13 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ThermoMechanicalPd;
-import br.ufmg.dees.insane.simulationmanager.SimulationManager;
-import br.ufmg.dees.insane.simulationmanager.ThermoMechanicalSimulationManager;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.ThermoMechanicalSolution;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
-public class MultiphysicsSetuper extends FemSetuper {
+public class SharedModelSteadyStateTermoMecSetuper extends SinglePhysicsFemSetuper {
 
   private static final long serialVersionUID = 1L;
   
@@ -44,45 +41,41 @@ public class MultiphysicsSetuper extends FemSetuper {
     }
   }
   
-  public MultiphysicsSetuper(SimulationManager simulationManager) {
-    super(simulationManager);
+  public SharedModelSteadyStateTermoMecSetuper() {
+    super();
   }
 
   /**
    * Set the active physics. Use one of the static variables of this class as the parameter.
    * @param activePhysics The physics to be activated. 
    */
-  public void setActivePhysics(boolean activePhysics) {
+  public void setActivePhysics(boolean activePhysics, Model model, Solution solution) {
     //Update the active physics key
-    this.activePhysics = MECHANICAL;
-    
-    //Cast the simulation manager
-    ThermoMechanicalSimulationManager sm = (ThermoMechanicalSimulationManager)simulationManager;
-
+    this.activePhysics = activePhysics;   
+       
     //Set the physics on the problemDriver and the globalAnalysisModel on the model
-    Model model = sm.getDataManager().getModel();
     ((ThermoMechanicalPd)model.getProblemDriver()).setActivePhysics(activePhysics);
     ((ThermoMechanicalAm)model.getGlobalAnalysisModel()).setActivePhysics(activePhysics);
-
-    ((ThermoMechanicalSolution)sm.getSolution()).setActivePhysics(activePhysics);
+    
+    
+    ((ThermoMechanicalSolution)solution).setActivePhysics(activePhysics);
     this.setPhysicsOnAnalysisModels(model);
     this.setPhysicsOnConstitutiveModels(model);
     this.setPhysicsOnMaterials(model);
-    this.setPhysicsOnDegenerations(model);
 
     //Setup the model to the current physics
-    this.setupModel();
+    this.setupModelToCurrentPhysics((FemModel)model);
   }
   
-  private void setupModel() {
-    ((FemModel)(simulationManager.getCurrentModel())).initKeys();
-    Iterator<Node> nodeListIterator = simulationManager.getCurrentModel().getNodesList().iterator();
+  private void setupModelToCurrentPhysics(FemModel model) {
+    model.initKeys();
+    Iterator<Node> nodeListIterator = model.getNodesList().iterator();
     Node aux;
     while(nodeListIterator.hasNext()) {
       aux = nodeListIterator.next();
       aux.clearDofLables();      
     }
-    Iterator<Element> elementListIterator = simulationManager.getCurrentModel().getElementsList().iterator();
+    Iterator<Element> elementListIterator = model.getElementsList().iterator();
     Element auxElement;
     while (elementListIterator.hasNext()) {
       auxElement = elementListIterator.next();
@@ -90,35 +83,31 @@ public class MultiphysicsSetuper extends FemSetuper {
       auxElement.setElementGlobalIndexes();
     }
   }
-
-  /**
-   * 
-   */
-  public void setUp() {
+  
+  
+  public void setUpAssembler(Model model, Solution solution) { 
+    
+    //get the solution for each physics
+    Solution thermalSolution = ((ThermoMechanicalSolution)solution).getThermalSolution();
+    Solution mechanicalSolution = ((ThermoMechanicalSolution)solution).getMechanicalSolution();
     
     //Set the active physics key
     this.activePhysics = MECHANICAL;
     
-    //Cast the simulation manager
-    ThermoMechanicalSimulationManager sm = (ThermoMechanicalSimulationManager)simulationManager;
-
     //Set the physics on the problemDriver and the globalAnalysisModel on the model
-    Model model = sm.getDataManager().getModel();
+    //the same model is shared between the thermal and the mechanical analyzes
     ((ThermoMechanicalPd)model.getProblemDriver()).setActivePhysics(activePhysics);
     ((ThermoMechanicalAm)model.getGlobalAnalysisModel()).setActivePhysics(activePhysics);
 
-    
-    ((ThermoMechanicalSolution)sm.getSolution()).setActivePhysics(activePhysics);
+    //Set the physics on the multiphysics entities
+    ((ThermoMechanicalSolution)solution).setActivePhysics(activePhysics);
     this.setPhysicsOnAnalysisModels(model);
     this.setPhysicsOnConstitutiveModels(model);
     this.setPhysicsOnMaterials(model);
-    this.setPhysicsOnDegenerations(model);
     
+    //init the assembler using the mechanical solution class
+    this.setUpAssembler(model, mechanicalSolution);
 
-    //Setup the model to the current physics
-    //sm.getCurrentSolution().getAssembler().init();
-    ((FemModel)model).init();
-        
     //Set the active physics key
     this.activePhysics = THERMAL;
 
@@ -126,45 +115,14 @@ public class MultiphysicsSetuper extends FemSetuper {
     ((ThermoMechanicalPd)model.getProblemDriver()).setActivePhysics(activePhysics);
     ((ThermoMechanicalAm)model.getGlobalAnalysisModel()).setActivePhysics(activePhysics);
 
-    ((ThermoMechanicalSolution)sm.getSolution()).setActivePhysics(activePhysics);
+    ((ThermoMechanicalSolution)solution).setActivePhysics(activePhysics);
     this.setPhysicsOnAnalysisModels(model);
     this.setPhysicsOnConstitutiveModels(model);
     this.setPhysicsOnMaterials(model);
-    this.setPhysicsOnDegenerations(model);
 
-    //Init the model in the current physics, number equations
-    sm.getCurrentSolution().getAssembler().init();
-  }
-  
-  /**
-   * 
-   * @param model
-   */
-  private void setPhysicsOnDegenerations(Model model) {
-    //update degenerations in the models list
-    Degeneration aux;
-    Iterator<Degeneration> degenerationsListIerator = model.getDegenerationsList().iterator();
-    while (degenerationsListIerator.hasNext()) {
-      aux = degenerationsListIerator.next();
-      if (aux instanceof ThermoMechanicalDegeneration) {
-        ((ThermoMechanicalDegeneration) aux).setActivePhysics(activePhysics);               
-      }
-    }
-    
-    //update cloned degenerations
-    Iterator<Element> elementListIterator = model.getElementsList().iterator();
-    Element auxElement;
-    Degeneration auxDegen;
-    while (elementListIterator.hasNext()) {
-      auxElement = elementListIterator.next();
-      Iterator<Degeneration> elemDegenIterator = auxElement.getDegenerations().iterator();      
-      while (elemDegenIterator.hasNext()) {
-        auxDegen = elemDegenIterator.next();
-        if (auxDegen instanceof ThermoMechanicalDegeneration) {
-          ((ThermoMechanicalDegeneration) auxDegen).setActivePhysics(activePhysics);               
-        }
-      }
-    }    
+    //Once the same assembler is shared by both solution classes, set
+    //it on the thermal solution:
+    thermalSolution.setAssembler(mechanicalSolution.getAssembler());    
   }
 
   /**
@@ -213,11 +171,9 @@ public class MultiphysicsSetuper extends FemSetuper {
   }
 
   @Override
-  public void resetToDefaultValues() {
-    ThermoMechanicalSimulationManager sm = (ThermoMechanicalSimulationManager)simulationManager;
+  public void resetToDefaultValues(Model model) {
     
     if (activePhysics == THERMAL) {
-      Model model = ((ThermoMechanicalSimulationManager)sm).getDataManager().getModel();
       Iterator<Node> nodeIterator = model.getNodesList().iterator();        
       while (nodeIterator.hasNext()) {
 
@@ -247,7 +203,6 @@ public class MultiphysicsSetuper extends FemSetuper {
       }
       //Otherwise, reset for a mechanical analysis
     } else {
-      Model model = ((ThermoMechanicalSimulationManager)sm).getDataManager().getModel();
       Iterator<Node> nodeIterator = model.getNodesList().iterator();        
       while (nodeIterator.hasNext()) {
 

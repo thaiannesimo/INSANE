@@ -778,4 +778,11 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
     this.loadFactorMultiplier = loadFactorMultiplier;
   }
 
+  @Override
+  public void resetStep() {
+    this.loadFactorTotal = 0.0;
+    this.convResult = false;
+    this.loadFactorMultiplier = 1.0;
+  }
+
 }

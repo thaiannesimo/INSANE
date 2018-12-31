@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 import java.util.ArrayList;
@@ -625,6 +626,18 @@ public class BemAssemblerPotential extends BemAssembler {
   @Override
   public boolean getCollocationPointCondition(BemNode ccp) {
     return (!ccp.isInternal() && ccp.isActive());
+  }
+
+  @Override
+  public IVector setProportionalLoad(LoadCombination lcomb, double time) throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IVector setConstantLoad(LoadCombination lcomb, double time) throws Exception {
+    // TODO Auto-generated method stub
+    return null;
   }
 
 }

@@ -709,6 +709,15 @@ public interface Assembler {
    * @throws Exception An exception can be thrown
    */
   public abstract IVector setProportionalLoad(double time) throws Exception;
+  
+  /**
+   * Sets a proportional load evaluated in the specified time.
+   * @param lcomb The load combination
+   * @param time The time
+   * @return The proportional load
+   * @throws Exception An exception can be thrown
+   */
+  public abstract IVector setProportionalLoad(LoadCombination lcomb, double time) throws Exception;
 
   /**
    * Sets a constant load.
@@ -724,6 +733,15 @@ public interface Assembler {
    * @throws Exception An exception can be thrown
    */
   public abstract IVector setConstantLoad(double time) throws Exception;
+  
+  /**
+   * Sets a constant load evaluated in the specified time.
+   * @param lcomb The load combination
+   * @param time The time
+   * @return The constant load.
+   * @throws Exception An exception can be thrown
+   */
+  public abstract IVector setConstantLoad(LoadCombination lcomb, double time) throws Exception;
 
   /**
    * Updates all variables of Model of this Assembler.
