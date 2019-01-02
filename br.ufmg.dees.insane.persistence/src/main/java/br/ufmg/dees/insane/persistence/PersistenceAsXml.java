@@ -352,6 +352,7 @@ import br.ufmg.dees.insane.solution.NewmarkBeta;
 import br.ufmg.dees.insane.solution.NonIncrementalEqPath;
 import br.ufmg.dees.insane.solution.NonLinearNewmarkBeta;
 import br.ufmg.dees.insane.solution.NonLinearWilsonTheta;
+import br.ufmg.dees.insane.solution.QuasiStaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -618,8 +619,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * The objects solution and conditions are shared among the models.
    * @throws Exception
    */
-  private Model cloneModel(String filename) throws Exception{
-    fillModelFromFile(filename);
+  private Model cloneModel(String fileName) throws Exception{
+    fillModelFromFile(fileName);
     if (model instanceof RandomParticleDistributionModel) {
       isRandomParticleModel = true;
       fillRandomParticleParametersFromFile(fileName);
@@ -779,12 +780,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             
             //Set the reference to the thermal model
             cmdm.setThermalModel(model);
-            //Set the reference to the conditions
-            cmdm.setConditions(conditions);
-            //Set the reference to solution
-            sm.setSolution((ThermoMechanicalSolution)solution);
             //Set the reference to the mechanical model
             cmdm.setMechanicalModel(this.cloneModel(fileName));
+            //Set the reference to solution
+            sm.setSolution((ThermoMechanicalSolution)solution);
             
             //Fill the setupers
             OMElement setupersList = simulationManagerElement.getFirstChildWithName(new QName(ns, "SetupersList"));
@@ -837,8 +836,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               } // end of while (combSetsListIter.hasNext()) {       
               //Read <MultiphysicsCombinationsList>
               OMElement multiphysicsCombElement = simulationManagerElement.getFirstChildWithName(new QName(ns, "MultiphysicsCombinationsList"));
-              if ((!(multiphysicsCombElement == null)) && simulationManager
-                  instanceof SteadyStateThermoMecSimManager) {
+              if ((!(multiphysicsCombElement == null)) && ( simulationManager
+                  instanceof SteadyStateThermoMecSimManager || simulationManager instanceof TimeDepThermoMecSimManager)) {
                 Iterator<OMElement> multiphysicsCombListIter = multiphysicsCombElement.getChildElements();
                 while (multiphysicsCombListIter.hasNext()) {
                   // Read each "<MultiphysicsBcSet ...>"
@@ -854,6 +853,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 } // end of while (bcSetsListIter.hasNext()) {
               }
             }
+            //Set the reference to the conditions
+            cmdm.setConditions(conditions);
 
         }
           //********************************************************************** 
@@ -1573,6 +1574,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         solution = new InfluenceLine();
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("StaticEquilibriumPath")) {
         solution = new StaticEquilibriumPath();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("QuasiStaticEquilibriumPath")) {
+        solution = new QuasiStaticEquilibriumPath();
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonIncrementalEqPath")) {
         solution = new NonIncrementalEqPath();       
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModalVibration")) {

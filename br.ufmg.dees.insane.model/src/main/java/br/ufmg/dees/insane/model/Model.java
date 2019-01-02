@@ -233,7 +233,11 @@ public abstract class Model extends Observable {
    * @param a The ScalarFunction to be added to the ScalarFunctions list.
    */
   public void add(ScalarFunction a) {
-    scalarFunctions.add(a);
+    if (this.getScalarFunction(a.getLabel()) == null) {
+      scalarFunctions.add(a);
+    } else {
+      return;
+    }    
   }
 
   /**

@@ -9,8 +9,7 @@ public class ScaledAndShiftedFunction extends ScalarFunction {
   private ScalarFunction scalarFunction;
   
   
-  public ScaledAndShiftedFunction() {
-    this.setLabel(scalarFunction.getLabel());
+  public ScaledAndShiftedFunction() {    
   }
   
   @Override
@@ -31,6 +30,7 @@ public class ScaledAndShiftedFunction extends ScalarFunction {
 
   public void setScalarFunction(ScalarFunction scalarFunction) {
     this.scalarFunction = scalarFunction;
+    this.setLabel(scalarFunction.getLabel());
   }
 
 }

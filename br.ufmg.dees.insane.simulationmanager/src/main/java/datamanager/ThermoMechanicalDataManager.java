@@ -177,8 +177,10 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
       //For each node, set the initial temperature:
       for (int i=0; i < spv.getSize() ; i++) {
         String nodeId = spv.getPointValue(i);
-        mechanicalModel.getNode(nodeId).getNodeValues().put(Node.INITIAL_TEMPERATURE, initialTemperature);
-        mechanicalModel.getNode(nodeId).getNodeValues().put(Node.TEMPERATURE, initialTemperature);
+        DoublePointValues dpvInitialTemp = new DoublePointValues();
+        dpvInitialTemp.addPointValue(initialTemperature);
+        mechanicalModel.getNode(nodeId).getNodeValues().put(Node.INITIAL_TEMPERATURE, dpvInitialTemp);
+        mechanicalModel.getNode(nodeId).getNodeValues().put(Node.TEMPERATURE, dpvInitialTemp);
       }      
     }
     
@@ -195,7 +197,9 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
     
     for(int i=0; i<thermalModelNodesList.size(); i++) {
       double temperature = thermalModelNodesList.get(i).getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-      mechanicalModelNodesList.get(i).getNodeValues().put(Node.TEMPERATURE,temperature);
+      DoublePointValues dpvTemp = new DoublePointValues();
+      dpvTemp.addPointValue(temperature);
+      mechanicalModelNodesList.get(i).getNodeValues().put(Node.TEMPERATURE, dpvTemp);
     }
   }
 
@@ -210,7 +214,9 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
     String loadingLabel = loading.getLabel();
     //Create a new load case containing the temperature variation loading
     ScalarFunction scalarfunction = new ConstantFunction();
+    scalarfunction.setLabel("ConstantAux");
     scalarfunction.setAmplitude(1.0);
+    this.getMechanicalModel().add(scalarfunction);
     LoadCase lcase = new LoadCase();      
     lcase.setLabel(loadingLabel);
     lcase.setIsIncremental(false);      
@@ -228,7 +234,9 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
     String loadingLabel = loading.getLabel();
     //Create a new load case containing the temperature variation loading
     ScalarFunction scalarfunction = new ConstantFunction();
+    scalarfunction.setLabel("ConstantAux");
     scalarfunction.setAmplitude(1.0);
+    this.getMechanicalModel().add(scalarfunction);
     LoadCase lcase = new LoadCase();      
     lcase.setLabel(loadingLabel);
     lcase.setIsIncremental(true);      

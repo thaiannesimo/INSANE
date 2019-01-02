@@ -6,7 +6,7 @@ import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.TimeDependentHeatTransfer;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryConditionCombination;
 
-public class TimeDepThermalSetuper extends SharedModelSteadyStateTermoMecSetuper {
+public class TimeDepThermalSetuper extends SinglePhysicsFemSetuper {
   
   private static final long serialVersionUID = 1L;
 

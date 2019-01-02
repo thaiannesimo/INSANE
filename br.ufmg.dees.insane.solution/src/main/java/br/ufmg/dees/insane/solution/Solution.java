@@ -120,6 +120,8 @@ public abstract class Solution extends Observable {
     iss.add(new WilsonTheta());
     iss.add(new GlobalLocal());
     iss.add(new LinearHeatTransferNewmarkBeta());
+    iss.add(new ThermoMechanicalSolution());
+    iss.add(new QuasiStaticEquilibriumPath());    
     return iss;
   }
 

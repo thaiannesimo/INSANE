@@ -2602,9 +2602,7 @@
 	    <xs:all>	
 		  <xs:element minOccurs="1" ref="CombinationsList" />
 		  <xs:element minOccurs="0" ref="MultiphysicsCombinationsList" />
-          <xs:element minOccurs="0" ref="SolversList" />
 		  <xs:element minOccurs="0" ref="SetupersList" />
-		  <xs:element minOccurs="0" ref="DataManagersList" />
       </xs:all>	  
       <xs:attribute name="class" type="xs:NCName"  use="required"/>
 	  </xs:complexType>    	  
@@ -2642,19 +2640,6 @@
 	  </xs:complexType>
     </xs:element>	
 	
-  
-  <!-- ************************************************************************************************************************** -->
-  <!-- SolversList begin -->
-  <!-- XML Schema for SolversList -->
-  <!-- ************************************************************************************************************************** -->   
-    <xs:element name="SolversList">
-	  <xs:complexType>
-	    <xs:sequence>
-	      <xs:element minOccurs="0" maxOccurs="unbounded" ref="Solver" />
-		</xs:sequence>
-	  </xs:complexType>
-    </xs:element>  
-  
   <!-- ************************************************************************************************************************** -->
   <!-- CombinationsList begin -->
   <!-- XML Schema for CombinationsList -->

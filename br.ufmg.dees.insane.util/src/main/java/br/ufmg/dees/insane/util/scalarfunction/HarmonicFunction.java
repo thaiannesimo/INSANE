@@ -44,8 +44,10 @@ public class HarmonicFunction extends ScalarFunction implements java.io.Serializ
     boolean isInValidInterval = (aux >= this.getStart() && (aux <= this.getEnd() || this.getEnd() == 0));
     if (isInValidInterval) {
       return (this.getAmplitude() * Math.sin(frequency * aux + this.getPhaseAngle()));
+    } else if (aux < this.getStart()) {
+      return getValue(0.0);
     } else {
-      return 0.0;
+      return getValue(this.getEnd());
     }
   }
 
