@@ -357,7 +357,8 @@ public class FemAssembler implements Assembler, Serializable {
       Node node = nodes.next();
       if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE) && node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          double value = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i) + node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i);
+          //double value = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i) + node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i);
+          double value = node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i);
           ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).setPointValueAsDouble(i, value);
         }
       }
@@ -1003,12 +1004,14 @@ public class FemAssembler implements Assembler, Serializable {
       while (elmIter.hasNext()) {
         Element elm = elmIter.next();
         ArrayList<PointLoad> plList = plmap.get(elm);
+        ArrayList<PointLoad> scaledPlList = new ArrayList<PointLoad>();
         ListIterator<PointLoad> plIter = plList.listIterator();
         while (plIter.hasNext()) {
           PointLoad pl = new PointLoad(plIter.next());
           pl.scale(lcase.getValue(time));
+          scaledPlList.add(pl);
         }
-        elm.getElementValues().put(Element.POINT_DUAL_VARIABLE, plList);
+        elm.getElementValues().put(Element.POINT_DUAL_VARIABLE, scaledPlList);
       }
       // Setting element line loads
       HashMap<Element, ArrayList<ElementLoad>> elmap = this.getModel().getLoading(lcase.getLabel()).getElmLineLoads();
@@ -1208,15 +1211,17 @@ public class FemAssembler implements Assembler, Serializable {
     HashMap<Element, ArrayList<PointLoad>> plmap = this.getModel().getLoading(lcase.getLabel()).getElmPointLoads();
     Set<Element> elmKeys = plmap.keySet();
     Iterator<Element> elmIter = elmKeys.iterator();
-    while (elmIter.hasNext()) {
-      Element elm = elmIter.next();
-      ArrayList<PointLoad> plList = plmap.get(elm);
-      ListIterator<PointLoad> plIter = plList.listIterator();
-      while (plIter.hasNext()) {
-        PointLoad pl = new PointLoad(plIter.next());
-        pl.scale(lcase.getValue(time));
-      }
-      elm.getElementValues().put(Element.POINT_DUAL_VARIABLE, plList);
+      while (elmIter.hasNext()) {
+        Element elm = elmIter.next();
+        ArrayList<PointLoad> plList = plmap.get(elm);
+        ArrayList<PointLoad> scaledPlList = new ArrayList<PointLoad>();
+        ListIterator<PointLoad> plIter = plList.listIterator();
+        while (plIter.hasNext()) {
+          PointLoad pl = new PointLoad(plIter.next());
+          pl.scale(lcase.getValue(time));
+          scaledPlList.add(pl);
+        }  
+      elm.getElementValues().put(Element.POINT_DUAL_VARIABLE, scaledPlList);
     }
     // Setting element line loads
     HashMap<Element, ArrayList<ElementLoad>> elmap = this.getModel().getLoading(lcase.getLabel()).getElmLineLoads();
@@ -1473,9 +1478,9 @@ public class FemAssembler implements Assembler, Serializable {
   }
 
   public IVector setProportionalLoad(LoadCombination lcomb, double time) throws Exception {
+    IVector propLoading = new IVector(this.getSizeOfXu());
     IVector efv = new IVector(this.getSizeOfXu());
-    efv.zero();
-    //LoadCombination lcomb = this.getModel().getLoadCombinationsList().get(0);
+    propLoading.zero();
     Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
     while (ite.hasNext()) {
       LoadCase lcase = ite.next();
@@ -1485,9 +1490,10 @@ public class FemAssembler implements Assembler, Serializable {
         IVector aux = new IVector(this.getSizeOfXu());
         aux.sub(this.getNp(), this.getCupXp());
         efv.add(aux);
+        propLoading.add(efv);
       }
     }
-    return efv;
+    return propLoading;
   }
 
   @Override
@@ -1514,9 +1520,9 @@ public class FemAssembler implements Assembler, Serializable {
   }
 
   public IVector setConstantLoad(LoadCombination lcomb, double time) throws Exception {
+    IVector constLoading = new IVector(this.getSizeOfXu());
     IVector efv = new IVector(this.getSizeOfXu());
-    efv.zero();
-    //LoadCombination lcomb = this.getModel().getLoadCombinationsList().get(0);
+    constLoading.zero();
     Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
     while (ite.hasNext()) {
       LoadCase lcase = ite.next();
@@ -1526,9 +1532,10 @@ public class FemAssembler implements Assembler, Serializable {
         IVector aux = new IVector(this.getSizeOfXu());
         aux.sub(this.getNp(), this.getCupXp());
         efv.add(aux);
+        constLoading.add(efv);
       }
     }
-    return efv;
+    return constLoading;
   }
 
   @Override
@@ -2823,7 +2830,7 @@ public class FemAssembler implements Assembler, Serializable {
       bcCase = cases.next();
       StateVariableBoundaryCondition stateVarBc = bcCase.getStateVariableBoundaryCondition();
       BooleanPointValues affectedDofs = stateVarBc.getAffectedDofs();
-      DoublePointValues prescribedValues = stateVarBc.getPrescribedValues();
+      DoublePointValues prescribedValues = new DoublePointValues(stateVarBc.getPrescribedValues());
       prescribedValues.scale(bcCase.getValue(time));
       Iterator<String> nodeListIterator = stateVarBc.getEntitiesList()
           .getStringPointValue().iterator();
