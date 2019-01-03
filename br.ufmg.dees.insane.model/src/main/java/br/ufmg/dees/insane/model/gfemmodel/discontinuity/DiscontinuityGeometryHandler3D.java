@@ -43,6 +43,10 @@ import br.ufmg.dees.insane.geometry.surface3d.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
+import java.io.BufferedInputStream;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -142,7 +146,7 @@ public class DiscontinuityGeometryHandler3D {
    * @param surface The name of the vtk file containing the cutter surface
    * @param numAddBranchEnrLayers Number of additional  branch enriched layers to be applied on branch enrichment
    */
-  public void init(String solid, String surface, int numAddBranchEnrLayers) {
+  public void init(String solid, String surface, int numAddBranchEnrLayers) throws IOException {
     
     this.numAddBranchEnrLayers = numAddBranchEnrLayers;
     /*INTERNAL DATA*/
@@ -254,13 +258,30 @@ public class DiscontinuityGeometryHandler3D {
     /*GET CUT*/
 
     // define the reader, the grid, the points and the array, to receive information read from the vtk file
-    vtkUnstructuredGridReader reader2 = new vtkUnstructuredGridReader();
-    reader2.SetFileName(surface.toString());
-    reader2.Update();
-    myGrid = reader2.GetOutput();
-    myPoints = myGrid.GetPoints();
-    myArray = myGrid.GetCells();
-
+    vtkUnstructuredGridReader reader2 = null;
+    try {
+      BufferedInputStream readerAux = new BufferedInputStream(new FileInputStream(surface.toString()));
+      if (readerAux.available() > 0) {
+        reader2 = new vtkUnstructuredGridReader();
+        reader2.SetFileName(surface.toString());
+        reader2.Update();
+        myGrid = reader2.GetOutput();
+        myPoints = myGrid.GetPoints();
+        myArray = myGrid.GetCells();
+      } else {
+        try {
+          readerAux.wait(1000);
+          System.out.println("=== The surface discontinuity file reader was woken after sleeping for 1 second ===");
+        } catch (InterruptedException ex) {
+          System.out.println("Error reading the surface discontinuity from vtk file");
+        }
+      }
+      readerAux.close();
+    } catch (FileNotFoundException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+    
     // get the connect of the cut in triangles
     numberOfCells = myGrid.GetNumberOfCells();
     int[][] cutConnectTriangle = new int[numberOfCells][3];

@@ -247,23 +247,42 @@ public class Surface3d {
     while (tipVertices.hasNext()) {
       Vertex vtx = tipVertices.next();
       List<FacetEdge> vtxTipEdges = new ArrayList<FacetEdge>();
-      ListIterator<Facet> facets = vtx.getFacetsIbelongTo().listIterator();
-      while (facets.hasNext()) {
-        Facet facet = facets.next();
-        ListIterator<FacetEdge> edges = facet.getMyEdges().listIterator();
-        while (edges.hasNext()) {
-          FacetEdge edge = edges.next();
-          int countTipVertices = 0;
-          ListIterator<Vertex> verticesList = edge.getMyVertices().listIterator();
-          while (verticesList.hasNext()) {
-            Vertex vertex = verticesList.next();
-            if (vertex.isTipVertex()) {
-              countTipVertices++;
+      List<FacetEdge> vtxNonTipEdges = new ArrayList<FacetEdge>();
+      if (vtx.isTipVertex()) {
+        ListIterator<Facet> facets = vtx.getFacetsIbelongTo().listIterator();
+        while (facets.hasNext()) {
+          Facet facet = facets.next();
+          ListIterator<FacetEdge> edges = facet.getMyEdges().listIterator();
+          while (edges.hasNext()) {
+            FacetEdge edge = edges.next();
+            int countTipVertices = 0;
+            ListIterator<Vertex> verticesList = edge.getMyVertices().listIterator();
+            while (verticesList.hasNext()) {
+              Vertex vertex = verticesList.next();
+              if (vertex.isTipVertex()) {
+                countTipVertices++;
+              }
+            }
+            if (countTipVertices == edge.getMyVertices().size()) {
+              edge.setTipFacetEdge(true);
+              vtxTipEdges.add(edge);
             }
           }
-          if (countTipVertices == edge.getMyVertices().size()) {
-            edge.setTipFacetEdge(true);
-            vtxTipEdges.add(edge);
+        }
+      } else {
+        ListIterator<Facet> facets = vtx.getFacetsIbelongTo().listIterator();
+        while (facets.hasNext()) {
+          Facet facet = facets.next();
+          ListIterator<FacetEdge> edges = facet.getMyEdges().listIterator();
+          while (edges.hasNext()) {
+            FacetEdge edge = edges.next();
+            ListIterator<Vertex> verticesList = edge.getMyVertices().listIterator();
+            while (verticesList.hasNext()) {
+              Vertex vertex = verticesList.next();
+              if (vertex.getLabel() == vtx.getLabel() && !vtxNonTipEdges.contains(edge)) {
+                vtxNonTipEdges.add(edge);
+              }
+            }
           }
         }
       }
@@ -279,20 +298,27 @@ public class Surface3d {
       if (!vtxTipEdges.isEmpty()) {
         if (vtxTipEdges.size() == 1) {
           t0 = vtxTipEdges.get(0).toVector();
-        } else if (vtxTipEdges.size() == 2) {
+        } else if (vtxTipEdges.size() >= 2) {
           IVector vj0 = vtxTipEdges.get(0).toVector();
           IVector vj1 = vtxTipEdges.get(1).toVector();
           t0 = vj0.add2(vj1);
-        } else {
-          IVector vj0 = vtxTipEdges.get(0).toVector();
-          IVector vj1 = vtxTipEdges.get(1).toVector();
-          t0 = vj0.add2(vj1);
-        }
+        } 
         IVector t1 = pj.mul(t0);
         IVector tj = t1.scale2(-1.0 / t1.norm());
         vtx.setTangentVector(tj);
-      } else {
-        System.out.println("The vertex " + vtx.getLabel() + " has no tangent vector!!!");
+      }
+      
+      if (!vtxNonTipEdges.isEmpty()) {
+        if (vtxNonTipEdges.size() == 1) {
+          t0 = vtxNonTipEdges.get(0).toVector();
+        } else if (vtxNonTipEdges.size() >= 2) {
+          IVector vj0 = vtxNonTipEdges.get(0).toVector();
+          IVector vj1 = vtxNonTipEdges.get(1).toVector();
+          t0 = vj0.add2(vj1);
+        } 
+        IVector t1 = pj.mul(t0);
+        IVector tj = t1.scale2(-1.0 / t1.norm());
+        vtx.setTangentVector(tj);
       }
     }
   }

@@ -110,18 +110,20 @@ public class PersistenceAsVtk extends PersistenceAsXml {
     super.fillFileFromModelOutputData();
     if (super.getModel() instanceof GFemModel) {
       if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0) {
+        computeSifs();
         fillFileFromSurfaceDiscontinuitiesByGfemOutputData();
+        fillVtkFilesFromDisplacedMesh();
+        //fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity();
+        //fillVtkEnrichedNodesFileFromSurfaceDiscontinuity();
+        //fillVtkNormalVectorsFileFromSurfaceDiscontinuity();
+        fillVtkSurfaceFrontFileFromSurfaceDiscontinuity();
+        fillVtkSurfaceFileFromSurfaceDiscontinuity();
+        fillSifsFileFromSurfaceDiscontinuity();
+        //fillVtkDcmPointsFileFromSurfaceDiscontinuity();
+        //fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity();
+        //fillVtkUpdatedTipPointsFileFromSurfaceDiscontinuity();
       }
-      fillVtkFilesFromDisplacedMesh();
-      fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity();
-      fillVtkEnrichedNodesFileFromSurfaceDiscontinuity();
-      fillVtkNormalVectorsFileFromSurfaceDiscontinuity();
-      fillVtkSurfaceFrontFileFromSurfaceDiscontinuity();
-      fillVtkSurfaceFileFromSurfaceDiscontinuity();
-      fillSifsFileFromSurfaceDiscontinuity();
-      fillVtkDcmPointsFileFromSurfaceDiscontinuity();
-      fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity();
-      fillVtkUpdatedTipPointsFileFromSurfaceDiscontinuity();
+      
     }
   }
   
@@ -704,23 +706,12 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       if (!tipVertices.isEmpty()) {
         nonTipVertices.removeAll(tipVertices);
       }
-      ListIterator<br.ufmg.dees.insane.geometry.surface3d.Vertex> vts = nonTipVertices.listIterator();
-      while (vts.hasNext()) {
-        br.ufmg.dees.insane.geometry.surface3d.Vertex vt = vts.next();
-        vt.setTipVertex(true);
-      }
       
       surfaceGeometry.computeOffsetQuadricNormalVectors(nonTipVertices); 
       // computes tangent vector at vertices belonging to the surface tip
       surfaceGeometry.computeTangentVectors(nonTipVertices);
       // computes conormal vector at vertices belonging to the surface tip
       surfaceGeometry.computeConormalVectors(nonTipVertices);
-      
-      vts = nonTipVertices.listIterator();
-      while (vts.hasNext()) {
-        br.ufmg.dees.insane.geometry.surface3d.Vertex vt = vts.next();
-        vt.setTipVertex(false);
-      }
       
       // define output filename
       StringBuilder sbBaseFileName = new StringBuilder();
@@ -934,10 +925,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       }
       completeFilename.append("-SIFs");
       completeFilename.append(".txt");
-      
-      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
-      surfaceDiscontinuity.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
-      
+       
       double load = 0;
       if (this.getSolution() instanceof StaticEquilibriumPath) {
         try {
@@ -987,6 +975,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
         System.out.println("Load = " + load);
       }
       
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
       surfaceDiscontinuity.writeSifsFile(completeFilename.toString(), load);
     }
   }
@@ -1173,6 +1162,15 @@ public class PersistenceAsVtk extends PersistenceAsXml {
 
     } catch (Exception e) {
       System.out.println("Error fill file from Surface Discontinuities by GFEM output data");
+    }
+  }
+  
+  private void computeSifs() {
+    if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
+      surfaceDiscontinuity.clearsIFsAtVertices();
+      surfaceDiscontinuity.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
     }
   }
 

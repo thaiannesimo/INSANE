@@ -265,6 +265,11 @@ public class SurfaceDiscontinuityByGfem {
   private int nStep;
   
   /**
+   * The number of vertices located at this surface discontinuity tip.
+   */
+  private int nTipVertices;
+  
+  /**
    * The coordinates of this surface discontinuity's tip vertices.
    */
   private List<double[]> surfaceTipVerticesCoords;
@@ -301,10 +306,16 @@ public class SurfaceDiscontinuityByGfem {
     this.model = model;
     this.numAddBranchEnrLayers = numAddBranchEnrLayers;
     this.nStep = 0;
+    this.nTipVertices = 0;
     this.elements = model.getElementsList();
     this.numberOfIntegrationPoints = numIntPoint;
     this.geometryHandler = new DiscontinuityGeometryHandler3D();
-    this.geometryHandler.init(this.solid, this.initialSurface, numAddBranchEnrLayers);
+    try {
+      this.geometryHandler.init(this.solid, this.initialSurface, numAddBranchEnrLayers);
+    } catch (IOException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
     this.surfaceGeometry = this.geometryHandler.getSurface3d();
     this.signEnrichment.setDiscontinuity(this);
     this.branchEnrichment.setDiscontinuity(this);
@@ -341,10 +352,16 @@ public class SurfaceDiscontinuityByGfem {
     this.model = model;
     this.numAddBranchEnrLayers = numAddBranchEnrLayers;
     this.nStep = 0;
+    this.nTipVertices = 0;
     this.elements = model.getElementsList();
     this.numberOfIntegrationPoints = numIntPoint;
     this.geometryHandler = new DiscontinuityGeometryHandler3D();
-    this.geometryHandler.init(this.solid, this.initialSurface, numAddBranchEnrLayers);
+    try {
+      this.geometryHandler.init(this.solid, this.initialSurface, numAddBranchEnrLayers);
+    } catch (IOException e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
     this.surfaceGeometry = this.geometryHandler.getSurface3d();
     this.signEnrichment.setDiscontinuity(this);
     this.branchEnrichment.setDiscontinuity(this);
@@ -587,7 +604,7 @@ public class SurfaceDiscontinuityByGfem {
   private int[] findCrackTipVerticesLabels(List<double[]> tipVtxCoords) {
     int[] tipVtxLabels = new int[tipVtxCoords.size()];
     int i = 0;
-    double epsilon = 1.0e-6;
+    double epsilon = 0.0001;
     ListIterator<Vertex> vertices = this.surfaceGeometry.getMyVertices().listIterator();
     while (vertices.hasNext()) {
       Vertex vtx = vertices.next();
@@ -623,7 +640,7 @@ public class SurfaceDiscontinuityByGfem {
     }
 
     if (crackTipVertices == null || crackTipVertices.length == 0) {
-      double epsilon = 1.0e-6;
+      double epsilon = 0.0001;
       Vector<Segment_3> mCutBoundary = this.geometryHandler.getM_cutBoundary();
       Iterator<Segment_3> tipSegments = mCutBoundary.iterator();
       while (tipSegments.hasNext()) {
@@ -2475,7 +2492,10 @@ public class SurfaceDiscontinuityByGfem {
         double ft = this.elemDiscontinuity.get(0).getDegenerations().get(0).getMaterial().getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
         if (verifiesPropagationCriterion(ft)) {
           // Computation of SIFs
-          //computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip(); // this method's calling was moved to PersistenceAsVtk class
+          /*if (!this.sIFsAtVertices.isEmpty()) {
+            this.sIFsAtVertices.clear();
+          }
+          computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();*/
           // Crack propagation
           double initialBeta = 0;
           int numberOfInitialBeta = 0;
@@ -2507,20 +2527,30 @@ public class SurfaceDiscontinuityByGfem {
               outsideVerticesCounter++;
             }
           }
+          
+          System.out.println("=== There was crack propagation at step " + this.nStep + " !!! ===");
+          System.out.print("Current surface tip vertices labels: ");
+          currentTipVertices = this.getSurfaceTip().listIterator();
+          while (currentTipVertices.hasNext()) {
+            Vertex currentTipVertex = currentTipVertices.next();
+            System.out.print(currentTipVertex.getLabel() + " ");
+          }
+          System.out.println();
+          
           double initialBetaAveraged = initialBeta / numberOfInitialBeta;
           orderingSurfaceTipVertices();
-          if (this.offsetSurfaceDiscontinuity == true && outsideVerticesCounter <= 4) {
+          if (this.offsetSurfaceDiscontinuity == true && outsideVerticesCounter < 2) {
             offsetSurfaceDiscontinuityFront();
             System.out.println("The Surface Discontinuity was moved out (offset)");
           }
           FemModel1DSurfaceDiscontinuityTip femModel1D = new FemModel1DSurfaceDiscontinuityTip(initialBetaAveraged);
           femModel1D.init(this.getSurfaceTipEdges(), this.getSurfaceTip());
           femModel1D.solve();
-          
+
           // updates this.surface - the surface geometry
           computeAdvanceVectors();
           updateCrackFrontPosition(femModel1D.getNodes());
-          
+
           List<Point_3> updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
           ListIterator<Vertex> currentSurfaceVertices = this.surfaceGeometry.getMyVertices().listIterator();
           while (currentSurfaceVertices.hasNext()) {
@@ -2533,13 +2563,14 @@ public class SurfaceDiscontinuityByGfem {
           updatedSurfaceVerticesOutside.addAll(this.surfaceTipPointsAll);
           Polyhedron_3 newSurfaceOutside = advancingFrontSurfaceReconstruction(updatedSurfaceVerticesOutside);
           writePolyhedronToVtkFile(newSurfaceOutside, this.totalUpdatedSurfaceOutsideBoundaries, 0.3);
-          
+
           this.geometryHandler.init(this.solid, this.getTotalUpdatedSurfaceOutsideBoundaries(), this.numAddBranchEnrLayers);
           this.setSurfaceGeometry(this.geometryHandler.getSurface3d());
           this.unenrichingNodes();
           this.buildCrack();
           int[] cTipLabels = this.findCrackTipVerticesLabels(this.surfaceTipVerticesCoords);
           this.buildSurfaceDiscontinuityTip(cTipLabels);
+          this.updateVerticesStatus();
           
           List<Point_3> crackTipPointsInside = new ArrayList<Point_3>();
           crackTipPointsInside.addAll(currentCrackTipPointsInside);
@@ -2558,7 +2589,7 @@ public class SurfaceDiscontinuityByGfem {
           }
           Polyhedron_3 newCrackFrontInside = advancingFrontSurfaceReconstruction(crackTipPointsInside);
           writePolyhedronToVtkFile(newCrackFrontInside, this.partialSurfaceFrontInsideBoundaries, 0.05);
-          
+
           List<Point_3> updatedSurfaceVerticesInside = new ArrayList<Point_3>();
           if (this.nStep == 1) {
             this.surfaceTipPointsInsideBoundaries.addAll(currentCrackTipPointsInside);
@@ -2566,8 +2597,14 @@ public class SurfaceDiscontinuityByGfem {
           updatedSurfaceVerticesInside.addAll(this.surfaceTipPointsInsideBoundaries);
           Polyhedron_3 newSurface = advancingFrontSurfaceReconstruction(updatedSurfaceVerticesInside);
           writePolyhedronToVtkFile(newSurface, this.totalUpdatedSurfaceInsideBoundaries, 0.05);
-          
-          System.out.println("=== There was crack propagation at step " + this.nStep + " !!! ===");
+
+          System.out.print("Updated surface tip vertices labels: ");
+          currentTipVertices = this.getSurfaceTip().listIterator();
+          while (currentTipVertices.hasNext()) {
+            Vertex currentTipVertex = currentTipVertices.next();
+            System.out.print(currentTipVertex.getLabel() + " ");
+          }
+          System.out.println();
         } else {
           propagation = false;
         }
@@ -3439,6 +3476,13 @@ public class SurfaceDiscontinuityByGfem {
   public Map<Vertex, double[]> getsIFsAtVertices() {
     return sIFsAtVertices;
   }
+  
+  /**
+   * Clears the list of the Stress Intensity Factors computed at the tip of this surface discontinuity.
+   */
+  public void clearsIFsAtVertices() {
+    sIFsAtVertices.clear();
+  }
 
   /**
    * Option for using or discarding the elements enriched with branch functions on
@@ -4240,7 +4284,7 @@ public class SurfaceDiscontinuityByGfem {
     
     IPoint3d pointResultant = null;
     
-    double tolerance = 1.0e-6;
+    double tolerance = 0.0001;
     if (Math.abs(a1 - a2) < tolerance && Math.abs(b1 - b2) < tolerance && Math.abs(c1 - c2) < tolerance) {
       System.out.println("*** ERROR: The Planes are parallel or coincident!!! ***");
     } else {
@@ -4338,6 +4382,10 @@ public class SurfaceDiscontinuityByGfem {
     FileWriter fw = null;
 
     try {
+      
+      /*if (this.getsIFsAtVertices().isEmpty()) {
+        this.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
+      }*/
       
       StringBuilder content = new StringBuilder();
       content.append("SIF's at surface discontinuity vertices:\r\n");
@@ -4466,10 +4514,25 @@ public class SurfaceDiscontinuityByGfem {
         
         boolean includeFacet = true;
         IVector normal = triangleUnitNormal(vtx0, vtx1, vtx2);
+        double angle = 0;
         if (i == 0) {
           normalRef.zero();
+        } else {
+          double a = normalRef.norm();
+          double b = normal.norm();
+          if (a != 0 && b != 0) {
+            double cosAngle = (normalRef.dot(normal)) / (a * b);
+            angle = Math.acos(cosAngle);
+            double tolerance = 0.0001;
+            if (Math.abs(Math.PI - angle) < tolerance) {
+              angle = 0;
+            }
+          } else {
+            System.out.println("Division by zero in computation of angle between vectors: verify it!!!");
+          }
         }
-        if (normalRef.dot(normal) >= 0) {
+        double maxAngle = Math.PI / 3.0;
+        if (normalRef.dot(normal) >= 0 && angle <= maxAngle) {
           normalRef.set(normal);
         } else {
           includeFacet = false;
@@ -4690,8 +4753,14 @@ public class SurfaceDiscontinuityByGfem {
    */
   private void updateCrackFrontPosition(List<FemModel1DNode> nodes) {
     // creates new vertices from the updated coordinates of the current crack tip vertices
+    int nVertices = nodes.size();
+    if (this.nStep == 1) {
+      this.nTipVertices = nodes.size();
+    } else if (nVertices > this.nTipVertices) {
+      nVertices = this.nTipVertices;
+    }
     List<IPoint3d> newVertices = new ArrayList<IPoint3d>();
-    int outsideVerticesCounter = 0;
+    int numberOfOutsideVertices = 0;
     for (int i = 0; i < nodes.size(); i++) {
       Vertex currentVertex = nodes.get(i).getVertex();
       IVector p = currentVertex.getCoords().toVector();
@@ -4699,7 +4768,7 @@ public class SurfaceDiscontinuityByGfem {
       IVector newPosition = p.add2(dj);
       newVertices.add(new IPoint3d(newPosition.getElement(0), newPosition.getElement(1), newPosition.getElement(2)));
       if (currentVertex.isOutsideBoundaries()) {
-        outsideVerticesCounter++;
+        numberOfOutsideVertices++;
       }
     }
     
@@ -4733,7 +4802,7 @@ public class SurfaceDiscontinuityByGfem {
     if (nodes.size() >= 2) {
       double dist = s / (nodes.size() - 1);
       if (nodes.size() == 2) {
-        if (this.offsetSurfaceDiscontinuity == true && outsideVerticesCounter <= 2) {
+        if (this.offsetSurfaceDiscontinuity == true && numberOfOutsideVertices < 2) {
           redistributedSAll.add(-(0.5 * dist));
           redistributedSAll.add((0.5 * dist));
           redistributedSAll.add((1.5 * dist));
@@ -4742,7 +4811,7 @@ public class SurfaceDiscontinuityByGfem {
           redistributedSAll.add((1.0 * dist));
         }
       } else if (nodes.size() == 3) {
-        if (this.offsetSurfaceDiscontinuity == true && outsideVerticesCounter <= 2) {
+        if (this.offsetSurfaceDiscontinuity == true && numberOfOutsideVertices < 2) {
           redistributedSAll.add(-(0.5 * dist));
           redistributedSAll.add((0.5 * dist));
           redistributedSAll.add((1.5 * dist));
@@ -4753,9 +4822,8 @@ public class SurfaceDiscontinuityByGfem {
           redistributedSAll.add((2.0 * dist));
         }
       } else if (nodes.size() >= 4) {
-        int nVertices = (nodes.size() - outsideVerticesCounter);
         dist = s / (nVertices - 1);
-        if (this.offsetSurfaceDiscontinuity == true && outsideVerticesCounter <= 4) {
+        if (this.offsetSurfaceDiscontinuity == true && numberOfOutsideVertices < 2) {
           redistributedSAll.add(-(0.5 * dist));
           redistributedSAll.add((0.5 * dist));
           double dist2 = (s - dist) / (nVertices - 3);
@@ -5153,7 +5221,7 @@ public class SurfaceDiscontinuityByGfem {
   /**
    * Returns true if the provided point is inside the provided points defining a polygon and false if it isn't.
    * @param points the provided points defining a polygon
-   * @param point the provided point to be tested if lies inside of polygon
+   * @param point the provided point to be tested if it lies inside of polygon
    * @return true if the provided point is inside the provided points defining a polygon and false if it isn't
    */
   private boolean pointIsInsidePolygon(List<Point_3> points, Point_3 point) {
@@ -5267,6 +5335,22 @@ public class SurfaceDiscontinuityByGfem {
     double norm = crossProduct1.norm();
     IVector result = crossProduct1.scaleVector(1.0 / norm);
     return result;
+  }
+  
+  private void updateVerticesStatus() {
+    Surface3d surfaceGeometry = this.getSurfaceGeometry();
+    List<Vertex> vertices = surfaceGeometry.getMyVertices();
+    List<Vertex> nonTipVertices = new ArrayList<Vertex>();
+    nonTipVertices.addAll(vertices);
+    List<Vertex> tipVertices = this.getSurfaceTip();
+    if (!tipVertices.isEmpty()) {
+      nonTipVertices.removeAll(tipVertices);
+    }
+    ListIterator<Vertex> vts = nonTipVertices.listIterator();
+    while (vts.hasNext()) {
+      Vertex vt = vts.next();
+      vt.setTipVertex(false);
+    }
   }
   
 }
