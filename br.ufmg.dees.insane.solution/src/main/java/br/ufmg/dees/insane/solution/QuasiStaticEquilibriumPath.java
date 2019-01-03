@@ -64,7 +64,7 @@ public class QuasiStaticEquilibriumPath extends StaticEquilibriumPath {
   
 
   private static final long serialVersionUID = 1L;
-  private Step step;
+  //private Step step;
   private IterativeStrategy[] iterativeStrategy;
   private LoadCombination loadCombination;
   private double time;
@@ -119,7 +119,9 @@ public class QuasiStaticEquilibriumPath extends StaticEquilibriumPath {
   }
 
   public void execute(double time) throws Exception {
-    int cont = 0; 
+    
+    
+    int cont = 0;
     step.resetStep();  
     step.addObserver(this);
     step.setIterativeStrategy(iterativeStrategy[cont]);
@@ -127,7 +129,7 @@ public class QuasiStaticEquilibriumPath extends StaticEquilibriumPath {
     System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 
     // Persisting initial conditions
-    step.getAssembler().setXp();
+    //step.getAssembler().setXp();
     this.setCurrentStep(0);
     step.setLabel(this.getCurrentStep());
     step.update();
@@ -163,11 +165,11 @@ public class QuasiStaticEquilibriumPath extends StaticEquilibriumPath {
         //Entender por quê o carregamento é readicionado no assembler.
         //Aparentemente eh para escrita correta no arquivo de saida
         //LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
-        //step.getAssembler().addLoading(lcomb);
+        //step.getAssembler().addLoading(loadCombination, time);
         //step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);
       }
-    } while (this.getCurrentStep() <= this.getNumMaxSteps());
+    } while (this.getCurrentStep() <= this.getNumMaxSteps());    
   }
 
   /**

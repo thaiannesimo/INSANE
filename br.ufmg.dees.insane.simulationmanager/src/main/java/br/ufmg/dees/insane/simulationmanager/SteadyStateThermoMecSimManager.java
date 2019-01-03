@@ -143,7 +143,12 @@ public class SteadyStateThermoMecSimManager extends ThermoMechanicalSimulationMa
     CombinationSet thermalCombSet = dataManager.getConditions().getCombinationSet(thermalSetId);
     
     //Solve the thermal set
-    this.solveBoundaryAndInitialConditionsSet(thermalCombSet, setuper, model, solution, dataManager.getConditions());
+    try {
+      this.solveBoundaryAndInitialConditionsSet(thermalCombSet, setuper, model, solution, dataManager.getConditions());
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
   }
   
   @Override
@@ -161,7 +166,12 @@ public class SteadyStateThermoMecSimManager extends ThermoMechanicalSimulationMa
     ((SharedModelSteadyStateTermoMecSetuper)setuper).resetToDefaultValues(model);
     
     //solve the mechanical set
-    this.solveBoundaryAndInitialConditionsSet(mechanicalCombinationSet, setuper, model, solution, dataManager.getConditions());
+    try {
+      this.solveBoundaryAndInitialConditionsSet(mechanicalCombinationSet, setuper, model, solution, dataManager.getConditions());
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
     
     //Return the string of the mechanical set solved to aid in
     //the removal of the auxiliary load case created to contain

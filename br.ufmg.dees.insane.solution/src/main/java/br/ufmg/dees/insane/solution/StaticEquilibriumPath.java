@@ -63,7 +63,7 @@ import java.util.HashMap;
 public class StaticEquilibriumPath extends EquilibriumPath {
 
   private static final long serialVersionUID = 1L;
-  private Step step;
+  protected Step step;
   private IterativeStrategy[] iterativeStrategy;
   private LoadCombination loadCombination;
 

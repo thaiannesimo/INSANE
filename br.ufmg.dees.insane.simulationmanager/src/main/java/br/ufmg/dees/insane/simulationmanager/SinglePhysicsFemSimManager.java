@@ -115,7 +115,12 @@ public final class SinglePhysicsFemSimManager extends FemSimulationManager {
       CombinationSet activeCombSet = combSetsListIterator.next();      
             
       //Solve the set
-      this.solveBoundaryAndInitialConditionsSet(activeCombSet, setuper, dataManager.getModel(), solution, dataManager.getConditions());
+      try {
+        this.solveBoundaryAndInitialConditionsSet(activeCombSet, setuper, dataManager.getModel(), solution, dataManager.getConditions());
+      } catch (Exception e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
       
       //Reset the model for the next combination set, if necessary
       if (combSetsListIterator.hasNext()) {

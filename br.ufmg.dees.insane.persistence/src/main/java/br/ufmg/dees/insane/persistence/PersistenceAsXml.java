@@ -803,7 +803,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 sm.setMechanicalSetuper(mechanicalSetuper);
               }
             }
-          
             //Fill the combinations list
             OMElement combSetsList = simulationManagerElement.getFirstChildWithName(new QName(ns, "CombinationsList"));
             if (!(combSetsList == null)) {
@@ -1106,7 +1105,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 stateVarBcCase = new StateVariableBoundaryConditionCase();
                 int stateVarBcId = Integer.parseInt(xmlElement.getAttributeValue(new QName(null, "NodeStateVarBc")).trim());                
                 ArrayList<StateVariableBoundaryCondition> bcs = conditions.getStateVarBcs();
-                StateVariableBoundaryCondition svbc = bcs.get(stateVarBcId - 1);
+                StateVariableBoundaryCondition svbc = bcs.get(stateVarBcId - 1); //TODO: improve the way of getting a StateVariableBoundaryCondition
                 stateVarBcCase.setStateVariableBoundaryCondition(svbc);
                 stateVarBcCase.setIsIncremental(Boolean.parseBoolean(xmlElement.getAttributeValue(new QName(null, "inc")).trim()));
                 stateVarBcCase.setScalarFunction(model.getScalarFunction(xmlElement.getAttributeValue(new QName(null, "scalarFunction")).trim()));
@@ -15405,9 +15404,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fmt = new DecimalFormat();
       fmt.applyPattern("000");      
       if (solution instanceof StaticEquilibriumPath) {
-        if (((StaticEquilibriumPath) solution).getStep().getLabel() == cont) {
+        if(solution instanceof QuasiStaticEquilibriumPath) {
           this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + outputFileType + fmt.format(solution.getOutputSeqNumber()) + ".xml");
-          cont += printSteps;
+        } else {
+        if (((StaticEquilibriumPath) solution).getStep().getLabel() == cont) {                                
+            this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + outputFileType + fmt.format(solution.getOutputSeqNumber()) + ".xml");
+            cont += printSteps;
+          }
+          
         }
       } else {
         this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + outputFileType + fmt.format(solution.getOutputSeqNumber()) + ".xml");

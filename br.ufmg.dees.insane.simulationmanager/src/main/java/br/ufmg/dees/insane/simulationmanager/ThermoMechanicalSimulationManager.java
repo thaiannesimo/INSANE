@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.simulationmanager;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Observable;
 import java.util.Observer;
@@ -204,7 +205,14 @@ public abstract class ThermoMechanicalSimulationManager extends FemSimulationMan
     dataManager.addTempVarLoadCaseToLoadCombination(dataManager.getThermalModel(), dataManager.getMechanicalModel(), activeMultiphysicsBcSet.getMechanicalSetId(), lcase);    
   }
   
-  //protected abstract void addTemperatureVariationLoading();
+  /**
+   * Removes a temperature variation loading from the mechanical
+   * model's loading list.
+   * @param loadingLabel The label of the temperature variation loading.
+   */
+  private void removeTemperatureVariationLoading(String loadingLabel) {
+    dataManager.removeTemperatureVariationLoading(loadingLabel);
+  }
 
   /**
    * Inner class to observe the mechanical solution object and perform
@@ -228,15 +236,15 @@ public abstract class ThermoMechanicalSimulationManager extends FemSimulationMan
       generateThermalOutputFile(dataManager.getThermalModel(), thermalSolution, thermalSolution.getLoadCombination());
       
       if (continueAnalysis) {
-      //Add the temperature variation relative to the initial temperatures
+        //Add the temperature variation relative to the initial temperatures
         addConstantTempVarLoading();
         
         //Add the temperature variation relative to the previous values
         addProportionalTempVarLoading();
-              
+        
         //Set the recently calculated temperatures on the mechanical model
         setCurrentTemperaturesOnMechanicalModel();
-        
+              
         //Solve the mechanical problem
         solveMechanicalProblem(activeMultiphysicsBcSet);
         
@@ -245,6 +253,12 @@ public abstract class ThermoMechanicalSimulationManager extends FemSimulationMan
         
         //Remove the auxiliary proportional temperature variation loading
         removeAuxiliaryTempVarLoadCase(propTempVarLoading.getLabel(), activeMultiphysicsBcSet.getMechanicalSetId());
+        
+        //Remove the constant temperature variation loading from the mechanical model loading list
+        removeTemperatureVariationLoading(constTempVarLoading.getLabel());
+        
+        //Remove the proportional temperature variation loading from the mechanical model loading list
+        removeTemperatureVariationLoading(propTempVarLoading.getLabel());        
       }     
     }
 
@@ -264,8 +278,7 @@ public abstract class ThermoMechanicalSimulationManager extends FemSimulationMan
       //Generate the mechanical output file
       generateMechanicalOutputFile(dataManager.getMechanicalModel(), mechanicalSolution, mechanicalSolution.getLoadCombination());   
 
-      //In the case of a non-linear mechanical solution, check
-      //if it converged
+      //In the case of a non-linear mechanical solution, check if it converged
       if (o instanceof StaticEquilibriumPath) {
         continueAnalysis = ((StaticEquilibriumPath) o).getStep().getConvergence();
       }

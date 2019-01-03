@@ -70,8 +70,9 @@ public abstract class FemSimulationManager extends SimulationManager {
    * @param setuper The setuper associated with the problem to be solved
    * @param model The model to be analyzed
    * @param solution The solution class that will perform the calculations.
+   * @throws Exception 
    */
-  protected void solveBoundaryAndInitialConditionsSet(CombinationSet combSet, Setuper setuper, Model model, Solution solution, Conditions conditions) {
+  protected void solveBoundaryAndInitialConditionsSet(CombinationSet combSet, Setuper setuper, Model model, Solution solution, Conditions conditions) throws Exception {
         
     //Get the boundary conditions set from the active CombinationSet
     String bcSetId = combSet.getBoundaryConditionSetId();
@@ -88,12 +89,12 @@ public abstract class FemSimulationManager extends SimulationManager {
     this.applyInitialCondition(model, initialConditionSet, setuper);
     
     //Solve the set
-    try {
+    //try {
       solution.getAssembler().numberEquations();
       solution.execute();      
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
+    //} catch (Exception e) {
+    //  e.printStackTrace();
+    //}
   }
   
   /**

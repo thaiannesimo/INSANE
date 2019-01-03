@@ -34,12 +34,12 @@ import br.ufmg.dees.insane.conditions.CombinationSet;
 import br.ufmg.dees.insane.conditions.MultiphysicsSet;
 import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.solution.QuasiStaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.ThermalDirectIntegration;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScaledAndShiftedFunction;
 import datamanager.ClonedModelsThermoMecDataManager;
@@ -60,9 +60,10 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
   //protected ThermalDirectIntegration thermalSolution;
   //protected QuasiStaticEquilibriumPath mechanicalSolution;
   //protected ClonedModelsThermoMecDataManager dataManager;
-  private double currentTime;
+  private double currentTime, previousTime;
   private String originalLabel;
   private LoadCombination auxLc;
+  private int contMec;
   
   public static final String THERMAL_SOLUTION = "THERMAL_SOLUTION";
   public static final String MECHANICAL_SOLUTION = "MECHANICAL_SOLUTION";
@@ -114,6 +115,8 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
     super();
     this.initDataManager();
     currentTime = 0;
+    previousTime = 0;
+    contMec = 0;
   }
   
   protected void initDataManager() {
@@ -187,7 +190,12 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
     CombinationSet thermalCombSet = dataManager.getConditions().getCombinationSet(thermalSetId);
     
     //Start the thermo-mechanical soltion by the thermal analysis
-    this.solveBoundaryAndInitialConditionsSet(thermalCombSet, thermalSetuper, dataManager.getThermalModel(), thermalSolution, dataManager.getConditions());
+    try {
+      this.solveBoundaryAndInitialConditionsSet(thermalCombSet, thermalSetuper, dataManager.getThermalModel(), thermalSolution, dataManager.getConditions());
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
   }
   
   
@@ -209,8 +217,9 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
       auxLoadcase = loadCasesList.next();
       
       //Get the load case loading and the label
-      Loading refLoading = auxLoadcase.getLoading();
-      String reflabel = auxLoadcase.getLabel();
+      
+      String refLoadinglabel = auxLoadcase.getLabel();
+      //FemLoading refLoading = dataManager.getMechanicalModel().getLoading(refLoadinglabel);
       
       //Total loading (t) = const (t) + prop(t)
       //where: const(t) = total (t - shift)
@@ -226,14 +235,14 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
       LoadCase constantLoading = new LoadCase();
       
       //Set the loading on the auxiliary load cases
-      endPropLoading.setLoading(refLoading);
-      beginPropLoading.setLoading(refLoading);
-      constantLoading.setLoading(refLoading);
+      //endPropLoading.setLoading(refLoading);
+      //beginPropLoading.setLoading(refLoading);
+      //constantLoading.setLoading(refLoading);
       
       //Set the label on the auxiliary load cases
-      endPropLoading.setLabel(reflabel);
-      beginPropLoading.setLabel(reflabel);
-      constantLoading.setLabel(reflabel);
+      endPropLoading.setLabel(refLoadinglabel);
+      beginPropLoading.setLabel(refLoadinglabel);
+      constantLoading.setLabel(refLoadinglabel);
       
       //Separate the proportional from the constant load
       endPropLoading.setIsIncremental(true);
@@ -272,18 +281,14 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
       auxLc.add(beginPropLoading);
       auxLc.add(constantLoading);
     }
-    auxLc.setLabel(originalLabel + "_mechanical_time_" + currentTime);
+    auxLc.setLabel(originalLabel + "_auxiliary");
     dataManager.getMechanicalModel().add(auxLc);    
     mecBcSet.setDualVarBcId(auxLc.getLabel());
   }
 
   @Override
   protected String solveMechanicalProblem(MultiphysicsSet activeMultiphysicsBcSet) {
-    
-    //Update the time auxiliary variables
-    double[] timeVector = ((ThermalDirectIntegration)thermalSolution).getTimeVector();
-    this.currentTime = timeVector[1];
-    
+
     //Set the current time on the mechanical solution
     ((QuasiStaticEquilibriumPath)mechanicalSolution).setTime(currentTime);
     
@@ -293,8 +298,31 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
     //Get the mechanical combinations set (boundary + initial conditions)
     CombinationSet mechanicalCombinationSet = dataManager.getConditions().getCombinationSet(mechanicalCombSetId);
  
+    if(contMec > 0) {        
+        System.out.println();
+        System.out.println(contMec + "chamada direta:");
+        System.out.println();
+        try {
+          ((QuasiStaticEquilibriumPath)mechanicalSolution).execute(currentTime);
+          contMec++;
+        } catch (Exception e) {
+          // TODO Auto-generated catch block
+          e.printStackTrace();
+        }
+    } else {
     //solve the mechanical set
-    this.solveBoundaryAndInitialConditionsSet(mechanicalCombinationSet, mechanicalSetuper, dataManager.getMechanicalModel(), mechanicalSolution, dataManager.getConditions());
+      try {
+        System.out.println();
+        System.out.println(contMec + "chamada via setuper:");
+        System.out.println();
+        this.solveBoundaryAndInitialConditionsSet(mechanicalCombinationSet, mechanicalSetuper, dataManager.getMechanicalModel(), mechanicalSolution, dataManager.getConditions());
+        contMec++;
+      } catch (Exception e) {
+        // TODO Auto-generated catch block
+        e.printStackTrace();
+      }
+    }
+    
     
     //Return the string of the mechanical set solved to aid in
     //the removal of the auxiliary load case created to contain
@@ -304,9 +332,17 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
 
   @Override //SUBIR !!!
   protected void generateThermalOutputFile(Model thermalModel, Solution thermalSolution, LoadCombination thermaLc) {
+    
+    //Update the time auxiliary variables
+    double[] timeVector = ((ThermalDirectIntegration)thermalSolution).getTimeVector();
+    this.previousTime = timeVector[0];
+    this.currentTime = timeVector[1];
+    
     this.setChanged();
-    SolutionOutputMessage solutionOutMes = new SolutionOutputMessage(thermalModel, thermalSolution, thermaLc);    
-    solutionOutMes.setOutputFileTypeString("-THERMAL-LOAD_COMBINATION-");
+    SolutionOutputMessage solutionOutMes = new SolutionOutputMessage(thermalModel, thermalSolution, thermaLc);
+    String timeString = String.valueOf(this.currentTime);
+    timeString = timeString.replace('.','_');
+    solutionOutMes.setOutputFileTypeString("-THERMAL-LOAD_COMBINATION_TIME_" + timeString + "-STEP-");
     this.notifyObservers(solutionOutMes);  
   }
 
@@ -314,8 +350,10 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
   protected void generateMechanicalOutputFile(Model mechanicalModel, Solution mechanicalSolution,
       LoadCombination mechanicalLc) {
     this.setChanged();
-    SolutionOutputMessage solutionOutMes = new SolutionOutputMessage(mechanicalModel, mechanicalSolution, mechanicalLc);    
-    solutionOutMes.setOutputFileTypeString("-MECHANICAL-LOAD_COMBINATION-");
+    SolutionOutputMessage solutionOutMes = new SolutionOutputMessage(mechanicalModel, mechanicalSolution, mechanicalLc);
+    String timeString = String.valueOf(this.currentTime);
+    timeString = timeString.replace('.','_');
+    solutionOutMes.setOutputFileTypeString("-MECHANICAL-LOAD_COMBINATION_TIME_" + timeString + "-STEP-");
     this.notifyObservers(solutionOutMes); 
   }
 

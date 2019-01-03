@@ -696,10 +696,12 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
   @Override
   public void resetStep() {
+    this.currentIteration = 0;
     this.loadFactorTotal = 0.0;
+    this.initialLoadFactor = 0.0;
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
-    this.stepCount = 0;  
+    this.stepCount = 0;
   }
 
 }

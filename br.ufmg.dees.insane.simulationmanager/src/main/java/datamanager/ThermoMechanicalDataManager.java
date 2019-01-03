@@ -196,7 +196,19 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
     ArrayList<Node> mechanicalModelNodesList = mechanicalModel.getNodesList();
     
     for(int i=0; i<thermalModelNodesList.size(); i++) {
-      double temperature = thermalModelNodesList.get(i).getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+      Node auxNode = thermalModelNodesList.get(i);
+      double temperature;
+      boolean isTemperaturePrescribed;
+      if (auxNode.getNodeValues().containsKey(Node.RESTRAINTS)) {
+        isTemperaturePrescribed = auxNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(0);
+      } else {
+        isTemperaturePrescribed = false;
+      }
+      if (isTemperaturePrescribed) {
+        temperature = auxNode.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(0);
+      } else {
+        temperature = auxNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+      }
       DoublePointValues dpvTemp = new DoublePointValues();
       dpvTemp.addPointValue(temperature);
       mechanicalModelNodesList.get(i).getNodeValues().put(Node.TEMPERATURE, dpvTemp);
@@ -217,7 +229,7 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
     scalarfunction.setLabel("ConstantAux");
     scalarfunction.setAmplitude(1.0);
     this.getMechanicalModel().add(scalarfunction);
-    LoadCase lcase = new LoadCase();      
+    LoadCase lcase = new LoadCase();
     lcase.setLabel(loadingLabel);
     lcase.setIsIncremental(false);      
     lcase.setScalarFunction(scalarfunction);    
@@ -289,7 +301,8 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
         auxMechanicalNode = auxMechanicalElementNode.getNode();     
         PointLoad ptLoad = new PointLoad();
         ptLoad.setCoord(auxMechanicalNode.getPoint());
-        DoublePointValues dpv = new DoublePointValues();                     
+        DoublePointValues dpv = new DoublePointValues();
+        
         double actualTemp = auxMechanicalNode.getNodeValues(Node.TEMPERATURE).getDoublePointValue(0);
         double previousTemp = auxMechanicalNode.getNodeValues(Node.INITIAL_TEMPERATURE).getDoublePointValue(0);
         
@@ -371,9 +384,19 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
         auxThermalNode = thermalModel.getNode(auxMechanicalNode.getLabel());        
         PointLoad ptLoad = new PointLoad();
         ptLoad.setCoord(auxMechanicalNode.getPoint());
-        DoublePointValues dpv = new DoublePointValues();        
-        PointValues nodeValues = auxThermalNode.getNodeValues(ElementNode.STATE_VARIABLE);              
-        double actualTemp = nodeValues.getDoublePointValue().get(0);
+        DoublePointValues dpv = new DoublePointValues();
+        double actualTemp;
+        boolean isTemperaturePrescribed;
+        if (auxThermalNode.getNodeValues().containsKey(Node.RESTRAINTS)) {
+          isTemperaturePrescribed = auxThermalNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(0);
+        } else {
+          isTemperaturePrescribed = false;
+        }
+        if (isTemperaturePrescribed) {
+          actualTemp = auxThermalNode.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(0);
+        } else {
+          actualTemp = auxThermalNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+        }
         double previousTemp = auxMechanicalNode.getNodeValues(Node.TEMPERATURE).getDoublePointValue(0);
         
         double temperatureVariation = actualTemp - previousTemp;
@@ -417,6 +440,20 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
   }
 
 
+  public void removeTemperatureVariationLoading(String loadingLabel) {
+    ArrayList<FemLoading> loadingList = this.getMechanicalModel().getLoadingList();
+    int index = -1;
+    for (int i = 0; i < loadingList.size(); i++) {
+      if (loadingList.get(i).getLabel().equalsIgnoreCase(loadingLabel)) {
+        index = i;
+      }
+    }
+    if (index >= 0) {
+      loadingList.remove(index);
+    }
+  }
+  
+  
   /**
    * Removes the automatically created temperature variation load from the
    *     mechanical load combination.

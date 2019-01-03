@@ -39,7 +39,7 @@ public abstract class FemSetuper extends Setuper {
       bcCase = cases.next();
       StateVariableBoundaryCondition stateVarBc = bcCase.getStateVariableBoundaryCondition();
       BooleanPointValues affectedDofs = stateVarBc.getAffectedDofs();
-      DoublePointValues prescribedValues = stateVarBc.getPrescribedValues();
+      DoublePointValues prescribedValues = new DoublePointValues(stateVarBc.getPrescribedValues());
       prescribedValues.scale(bcCase.getValue(time));
       Iterator<String> nodeListIterator = stateVarBc.getEntitiesList()
           .getStringPointValue().iterator();
