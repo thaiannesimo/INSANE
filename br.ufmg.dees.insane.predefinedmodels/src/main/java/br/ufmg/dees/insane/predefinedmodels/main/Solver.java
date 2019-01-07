@@ -55,7 +55,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_AXIAL_TEST;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_OPEN_TEST;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -65,7 +65,7 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static String material = MaterialSelector.M_SIMO_JU;
+  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   private static String analysis = AnalysisSelector.AUTO;
 
@@ -122,7 +122,7 @@ public class Solver {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.CONSTANT2;
+  private static String shapeType2D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 
   private static ElementsGeometry2DSelector elementsGeometry2D = 
@@ -135,7 +135,7 @@ public class Solver {
 
   private static boolean domainDiscretization = true;
 
-  private static boolean progressiveCellActivation = false;
+  private static boolean progressiveCellActivation = true;
 
   private static boolean allowStrayNodes = false;
 

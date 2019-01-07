@@ -806,12 +806,8 @@ public class CompactOutput {
                 + ((BemConstantElement) elem).getGeometricIncidences().get(j).getNode().getY() + ")\n");
           }
 
-          out.write("\n  Discontinuity activated EN1 = "
-              + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getDiscontActiveEN1Status()
-              + "\n");
-          
-          out.write("\n  Discontinuity activated EN2 = "
-              + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getDiscontActiveEN2Status()
+          out.write("\n  Discontinuity activated = "
+              + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getDiscontActive()
               + "\n");
 
           out.write("\n  Discontinuity bandwidth = "
@@ -873,12 +869,8 @@ public class CompactOutput {
                   + ((BemConstantElement2) elem).getGeometricIncidences().get(j).getNode().getY() + ")\n");
             }
 
-            out.write("\n  Discontinuity activated EN1 = "
-                + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getDiscontActiveEN1Status()
-                + "\n");
-            
-            out.write("\n  Discontinuity activated EN2 = "
-                + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getDiscontActiveEN2Status()
+            out.write("\n  Discontinuity activated = "
+                + ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).getDiscontActive()
                 + "\n");
 
             out.write("\n  Discontinuity bandwidth = "
@@ -927,13 +919,6 @@ public class CompactOutput {
                     .getDisplacementJumpVector().getElement(2))
                 + " \t" + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem)
                     .getDisplacementJumpVector().getElement(3))
-                + "\n");
-            
-            out.write("\n\n  Displacement jump vector (" + (((BemElementWithEmbeddedDiscontLinearDisplacements) elem)).getIncidence().get(1).getLabel() + ") = "
-                + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem)
-                    .getDisplacementJumpVector().getElement(4))
-                + " \t" + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem)
-                    .getDisplacementJumpVector().getElement(5))
                 + "\n");
 
           }

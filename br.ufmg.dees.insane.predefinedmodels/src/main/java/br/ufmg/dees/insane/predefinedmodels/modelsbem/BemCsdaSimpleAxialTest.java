@@ -1,4 +1,4 @@
-                                                                                                                                     /*
+                                                                                                                                       /*
  * INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
@@ -62,17 +62,17 @@ import java.util.ArrayList;
  * */
 public class BemCsdaSimpleAxialTest extends BemModelInstance {
 
-  //private static double dE = 30000.0;
-  //private static double dNu = 0.2;
-
-  //private static double ft = 3.33;
-  //private static double gf = 0.124;
-  
   private static double dE = 100.0;
   private static double dNu = 0.0;
 
-  private static double ft = 1.0;
+  private static double ft = 1.00;
   private static double gf = 0.035;
+  
+  /*private static double dE = 1000.0;
+  private static double dNu = 0.3;
+
+  private static double ft = 1.0;
+  private static double gf = 0.35;*/
 
   private static Double a = 1.0;
   private static Double h = 1.0;
@@ -86,9 +86,9 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
   private static int neW = 1;
   private static int neHaux = 1;
 
-  private static double q = 1.0;
+  private static double q = 1.00;
 
-  private static Double[] dispCtrlParameters = new Double[] { 5., 1., +0.05 };
+  private static Double[] dispCtrlParameters = new Double[] { 9., 1., +0.1 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -241,8 +241,8 @@ public class BemCsdaSimpleAxialTest extends BemModelInstance {
     BemLoadings.applyConstantLoad(dload1, 
         Geometry.getGeometryEdge("edgeC04C09", mesh.get(0).getEdgesGeometry()), model);
     
-    double force2 = q / (h * t);
-    double[] dload2 = new double[] {+1.0 * force2, 0.0};
+    double force2 = 2*q / (h * t);
+    double[] dload2 = new double[] {+1.0 * force1, 0.0};
 
     BemLoadings.applyConstantLoad(dload2, 
         Geometry.getGeometryEdge("edgeC09C05", mesh.get(0).getEdgesGeometry()), model);
