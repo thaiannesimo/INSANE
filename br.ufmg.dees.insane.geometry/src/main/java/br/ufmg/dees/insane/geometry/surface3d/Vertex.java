@@ -478,7 +478,7 @@ public class Vertex {
    * Set the prescribed crack front advance used for propagation's computation.
    * @param prescribedCrackFrontAdvance the prescribedCrackFrontAdvance to set
    */
-  public void setPrescribedCrackFrontAdvance(double prescribedCrackFrontAdvance) {
+  public static void setPrescribedCrackFrontAdvance(double prescribedCrackFrontAdvance) {
     Vertex.prescribedCrackFrontAdvance = prescribedCrackFrontAdvance;
   }
 

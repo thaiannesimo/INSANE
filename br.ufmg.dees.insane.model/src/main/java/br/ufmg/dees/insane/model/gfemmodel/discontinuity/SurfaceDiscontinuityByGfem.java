@@ -328,6 +328,7 @@ public class SurfaceDiscontinuityByGfem {
     this.sIFsAtVertices = new HashMap<Vertex, double[]>();
     this.dataPoints = new HashMap<Integer, List<IPoint3d>>();
     this.normalRef = new IVector(3);
+    this.surfaceTipPointsAll = new ArrayList<Point_3>();
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(crackTipVertices);
@@ -374,6 +375,7 @@ public class SurfaceDiscontinuityByGfem {
     this.sIFsAtVertices = new HashMap<Vertex, double[]>();
     this.dataPoints = new HashMap<Integer, List<IPoint3d>>();
     this.normalRef = new IVector(3);
+    this.surfaceTipPointsAll = new ArrayList<Point_3>();
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(null);
@@ -2502,9 +2504,10 @@ public class SurfaceDiscontinuityByGfem {
           int outsideVerticesCounter = 0;
           List<Point_3> currentCrackTipPointsInside = new ArrayList<Point_3>();
           List<Point_3> currentCrackTipPointsOutside = new ArrayList<Point_3>();
-          ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
-          while (currentTipVertices.hasNext()) {
-            Vertex currentTipVertex = currentTipVertices.next();
+          List<Vertex> currentTipVertices = this.getSurfaceTip();
+          ListIterator<Vertex> currentTipVerticesIt = currentTipVertices.listIterator();
+          while (currentTipVerticesIt.hasNext()) {
+            Vertex currentTipVertex = currentTipVerticesIt.next();
             if (!currentTipVertex.isOutsideBoundaries()) {
               Point_3 curentTipPoint = new Point_3(currentTipVertex.getCoords().getX(), currentTipVertex.getCoords().getY(), currentTipVertex.getCoords().getZ());
               currentCrackTipPointsInside.add(curentTipPoint);
@@ -2530,9 +2533,9 @@ public class SurfaceDiscontinuityByGfem {
           
           System.out.println("=== There was crack propagation at step " + this.nStep + " !!! ===");
           System.out.print("Current surface tip vertices labels: ");
-          currentTipVertices = this.getSurfaceTip().listIterator();
-          while (currentTipVertices.hasNext()) {
-            Vertex currentTipVertex = currentTipVertices.next();
+          currentTipVerticesIt = currentTipVertices.listIterator();
+          while (currentTipVerticesIt.hasNext()) {
+            Vertex currentTipVertex = currentTipVerticesIt.next();
             System.out.print(currentTipVertex.getLabel() + " ");
           }
           System.out.println();
@@ -2543,28 +2546,43 @@ public class SurfaceDiscontinuityByGfem {
             offsetSurfaceDiscontinuityFront();
             System.out.println("The Surface Discontinuity was moved out (offset)");
           }
+          List<FacetEdge> currentSurfaceTipEdges = this.getSurfaceTipEdges();
           FemModel1DSurfaceDiscontinuityTip femModel1D = new FemModel1DSurfaceDiscontinuityTip(initialBetaAveraged);
-          femModel1D.init(this.getSurfaceTipEdges(), this.getSurfaceTip());
-          femModel1D.solve();
+          femModel1D.init(currentSurfaceTipEdges, currentTipVertices);
+          double currentPrescribedCrackFrontAdvance = Vertex.prescribedCrackFrontAdvance;
+          
+          // updates this surface geometry
+          do {
+            femModel1D.solve(currentPrescribedCrackFrontAdvance);
+           
+            List<Point_3> previousSurfaceTipPoints = new ArrayList<Point_3>();
+            previousSurfaceTipPoints.addAll(this.surfaceTipPointsAll);
+            computeAdvanceVectors(currentPrescribedCrackFrontAdvance);
+            updateCrackFrontPosition(femModel1D.getNodes());
 
-          // updates this.surface - the surface geometry
-          computeAdvanceVectors();
-          updateCrackFrontPosition(femModel1D.getNodes());
+            List<Point_3> updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
+            ListIterator<Vertex> currentSurfaceVertices = this.surfaceGeometry.getMyVertices().listIterator();
+            while (currentSurfaceVertices.hasNext()) {
+              Vertex currentSurfaceVertex = currentSurfaceVertices.next();
+              Point_3 newSurfaceVertex = new Point_3(currentSurfaceVertex.getCoords().getX(), 
+                  currentSurfaceVertex.getCoords().getY(), 
+                  currentSurfaceVertex.getCoords().getZ());
+              updatedSurfaceVerticesOutside.add(newSurfaceVertex);
+            }
+            if (this.geometryHandler.treatGeometry()) {
+              this.removePointsFromList(updatedSurfaceVerticesOutside, previousSurfaceTipPoints);
+            }
+            updatedSurfaceVerticesOutside.addAll(this.surfaceTipPointsAll);
+            Polyhedron_3 newSurfaceOutside = advancingFrontSurfaceReconstruction(updatedSurfaceVerticesOutside);
+            writePolyhedronToVtkFile(newSurfaceOutside, this.totalUpdatedSurfaceOutsideBoundaries, 0.1);
 
-          List<Point_3> updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
-          ListIterator<Vertex> currentSurfaceVertices = this.surfaceGeometry.getMyVertices().listIterator();
-          while (currentSurfaceVertices.hasNext()) {
-            Vertex currentSurfaceVertex = currentSurfaceVertices.next();
-            Point_3 newSurfaceVertex = new Point_3(currentSurfaceVertex.getCoords().getX(), 
-                currentSurfaceVertex.getCoords().getY(), 
-                currentSurfaceVertex.getCoords().getZ());
-            updatedSurfaceVerticesOutside.add(newSurfaceVertex);
-          }
-          updatedSurfaceVerticesOutside.addAll(this.surfaceTipPointsAll);
-          Polyhedron_3 newSurfaceOutside = advancingFrontSurfaceReconstruction(updatedSurfaceVerticesOutside);
-          writePolyhedronToVtkFile(newSurfaceOutside, this.totalUpdatedSurfaceOutsideBoundaries, 0.3);
-
-          this.geometryHandler.init(this.solid, this.getTotalUpdatedSurfaceOutsideBoundaries(), this.numAddBranchEnrLayers);
+            this.geometryHandler.init(this.solid, this.getTotalUpdatedSurfaceOutsideBoundaries(), this.numAddBranchEnrLayers);
+            
+            if (this.geometryHandler.treatGeometry()) {
+              currentPrescribedCrackFrontAdvance = 1.5 * currentPrescribedCrackFrontAdvance;
+            } 
+          } while (this.geometryHandler.treatGeometry());
+          
           this.setSurfaceGeometry(this.geometryHandler.getSurface3d());
           this.unenrichingNodes();
           this.buildCrack();
@@ -2599,9 +2617,9 @@ public class SurfaceDiscontinuityByGfem {
           writePolyhedronToVtkFile(newSurface, this.totalUpdatedSurfaceInsideBoundaries, 0.05);
 
           System.out.print("Updated surface tip vertices labels: ");
-          currentTipVertices = this.getSurfaceTip().listIterator();
-          while (currentTipVertices.hasNext()) {
-            Vertex currentTipVertex = currentTipVertices.next();
+          currentTipVerticesIt = this.getSurfaceTip().listIterator();
+          while (currentTipVerticesIt.hasNext()) {
+            Vertex currentTipVertex = currentTipVerticesIt.next();
             System.out.print(currentTipVertex.getLabel() + " ");
           }
           System.out.println();
@@ -4612,12 +4630,18 @@ public class SurfaceDiscontinuityByGfem {
   
   /**
    * Computes the advance vector dj for each vertex at the tip of this surface discontinuity.
+   * @param prescribedAdvance the prescribed surface discontinuity front advance
    */
-  private void computeAdvanceVectors() {
+  private void computeAdvanceVectors(double prescribedAdvance) {
     ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
     while (currentTipVertices.hasNext()) {
       Vertex currentTipVertex = currentTipVertices.next();
-      double deltaAj = currentTipVertex.getPrescribedCrackFrontAdvance();
+      double deltaAj;
+      if (prescribedAdvance == 0) {
+        deltaAj = currentTipVertex.getPrescribedCrackFrontAdvance();
+      } else {
+        deltaAj = prescribedAdvance;
+      } 
       double wj = currentTipVertex.getVerticalDisplacementW();
       double phij = currentTipVertex.getCrackDeflectionAnglePhi();
       double dj1 = (deltaAj * Math.cos(phij)) -  (wj * Math.sin(phij));
@@ -5350,6 +5374,29 @@ public class SurfaceDiscontinuityByGfem {
     while (vts.hasNext()) {
       Vertex vt = vts.next();
       vt.setTipVertex(false);
+    }
+  }
+  
+  /**
+   * Remove the "points to remove" from provided list of points.
+   * @param providedList the provided list of points
+   * @param pointsToRemove the points to remove
+   */
+  private void removePointsFromList(List<Point_3> providedList, List<Point_3> pointsToRemove) {
+    double tolerance = 0.0001;
+    List<Point_3> auxiliarList = new ArrayList<Point_3>();
+    auxiliarList.addAll(providedList);
+    ListIterator<Point_3> points = auxiliarList.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      ListIterator<Point_3> pointsToRemoveIt = pointsToRemove.listIterator();
+      while (pointsToRemoveIt.hasNext()) {
+        Point_3 pointToRemove = pointsToRemoveIt.next();
+        if (Math.abs(point.x() - pointToRemove.x()) < tolerance && Math.abs(point.y() - pointToRemove.y()) < tolerance
+            && Math.abs(point.z() - pointToRemove.z()) < tolerance) {
+          providedList.remove(point);
+        }
+      }
     }
   }
   

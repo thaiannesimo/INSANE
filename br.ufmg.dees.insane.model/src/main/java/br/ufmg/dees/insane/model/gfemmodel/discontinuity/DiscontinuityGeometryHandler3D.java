@@ -114,6 +114,11 @@ public class DiscontinuityGeometryHandler3D {
   private Surface3d surface3d;
   /** Number of additional  branch enriched layers to be applied on branch enrichment. */
   private int numAddBranchEnrLayers;
+  /**
+   * The parameter used for assess the quality of the geometric interaction between the cut and the solid.
+   * It is set to false if the computational geometry computations between the cut and the solid are fine and true if it isn't.
+   */
+  private boolean treatGeometry;
   
   /**
    * The CGAL AABB_Tree tool for geometric computations of the
@@ -148,6 +153,7 @@ public class DiscontinuityGeometryHandler3D {
    */
   public void init(String solid, String surface, int numAddBranchEnrLayers) throws IOException {
     
+    this.setTreatGeometry(false);
     this.numAddBranchEnrLayers = numAddBranchEnrLayers;
     /*INTERNAL DATA*/
     // define properties of the tetrahedra and triangles
@@ -749,9 +755,13 @@ public class DiscontinuityGeometryHandler3D {
             Triangle_3 objectTriangle = objectTriangles.get(objectTrianglePrimitiveId);
             int objectTriangleId = objectTriangles.indexOf(objectTriangle);
 
-            if ((objectTriangleIsSeparated[objectTriangleId / 4][objectTriangleId % 4] != 1) && (objectTrianglePartiallySeparated[objectTriangleId / 4][objectTriangleId % 4] != 1)) {
+            if ((objectTriangleIsSeparated[objectTriangleId / 4][objectTriangleId % 4] != 1) 
+                && (objectTrianglePartiallySeparated[objectTriangleId / 4][objectTriangleId % 4] != 1)) {
               System.out.println("Object Triangle " + objectTriangleId
-                  + " intersects with cut but none of its edges are split - Code can't handle this, consider to work with smaller tetrahedra!");
+                  + " intersects with cut but none of its edges are split - Code will try handle this, consider to work with smaller tetrahedra.");
+              System.out.println("The cut front will be updated in order to solve this issue. The cut front triangles will be larger at current step.");
+              this.setTreatGeometry(true);
+              return;
             }
 
             int objectTetrahedronId = objectTriangleId / 4;
@@ -2833,6 +2843,24 @@ public class DiscontinuityGeometryHandler3D {
    */
   public Vector<Triangle_3> getM_objectTriangles() {
     return m_objectTriangles;
+  }
+
+  /**
+   * Returns the parameter used for assess the quality of the geometric interaction between the cut and the solid.
+   * Returns false if the computational geometry computations between the cut and the solid are fine and true if it isn't.
+   * @return false if the computational geometry computations between the cut and the solid are fine and true if it isn't
+   */
+  public boolean treatGeometry() {
+    return treatGeometry;
+  }
+
+  /**
+   * Sets the parameter used for assess the quality of the geometric interaction between the cut and the solid.
+   * It is set to false if the computational geometry computations between the cut and the solid are fine and true if it isn't.
+   * @param treatGeometry the treatGeometry to set
+   */
+  public void setTreatGeometry(boolean treatGeometry) {
+    this.treatGeometry = treatGeometry;
   }
   
 }
