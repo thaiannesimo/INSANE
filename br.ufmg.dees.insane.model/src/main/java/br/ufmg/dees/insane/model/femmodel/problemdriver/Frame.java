@@ -587,4 +587,10 @@ public class Frame extends SolidMech {
     return null;
   }
 
+  @Override
+  public IVector getH(Element e, double factor) throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 }

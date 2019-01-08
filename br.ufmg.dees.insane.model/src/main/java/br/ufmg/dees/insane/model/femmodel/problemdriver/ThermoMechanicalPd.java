@@ -146,6 +146,22 @@ public class ThermoMechanicalPd extends MultiphysicsProblemDriver {
       return mechanicalProblemDriver.getF(e);
     }
   }
+  
+  public IVector getH(Element e) throws Exception{
+    if (activePhysics == THERMAL) {
+      return thermalProblemDriver.getH(e);
+    } else {
+      return mechanicalProblemDriver.getH(e);
+    }
+  }
+  
+  public IVector getH(Element e, double factor) throws Exception{
+    if (activePhysics == THERMAL) {
+      return thermalProblemDriver.getH(e, factor);
+    } else {
+      return mechanicalProblemDriver.getH(e, factor);
+    }
+  }
 
   public IVector getRpm(Element e) {
     if (activePhysics == THERMAL) {
