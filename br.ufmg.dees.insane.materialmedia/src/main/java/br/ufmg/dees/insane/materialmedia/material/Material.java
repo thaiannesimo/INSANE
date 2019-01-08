@@ -164,6 +164,15 @@ public abstract class Material implements Serializable, Documentable {
   public Double getMaterialValues(String key) {
     return materialValues.get(key);
   }
+  
+  /**
+   * Returns the coefficients of this material value.
+   * @param key The key of the material value.
+   * @return The material value.
+   */
+  public double[] getMaterialValueAsVector(String key) {    
+    return new double[]{materialValues.get(key)};    
+ }
 
   /**
    * Returns the material values.
@@ -190,6 +199,8 @@ public abstract class Material implements Serializable, Documentable {
   public boolean materialValuesContainsKey(String key) {
     return materialValues.containsKey(key);
   }
+  
+
 
   /**
    * Sets a material value at a key of material Values.

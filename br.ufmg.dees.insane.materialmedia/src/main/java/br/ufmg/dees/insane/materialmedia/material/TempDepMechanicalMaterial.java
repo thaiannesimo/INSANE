@@ -1,12 +1,8 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 public class TempDepMechanicalMaterial extends PolynomialTempDepMaterial {

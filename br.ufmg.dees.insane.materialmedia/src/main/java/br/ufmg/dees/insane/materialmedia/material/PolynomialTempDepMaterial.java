@@ -154,5 +154,10 @@ public class PolynomialTempDepMaterial extends TempDependableMaterial {
   public int getTemperatureDependenceIntegrationOrder() {
     return this.getMaxPolinomialDegree();
   }
+  
+  @Override
+  public double[] getMaterialValueAsVector(String key) {    
+    return materialValuesPolyCoef.get(key); 
+ }
 
 }
