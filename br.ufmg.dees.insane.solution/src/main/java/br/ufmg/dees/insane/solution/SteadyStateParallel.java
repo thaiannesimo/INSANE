@@ -171,8 +171,8 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
 
   public void executeParallel(int rank) throws Exception {
     DataManager dataManager = ((FemAssemblerParallel) assembler).getDataManager();
-    dataManager.newEquations(rank);
-    dataManager.setSparseDs(rank);
+    dataManager.newEquations2(rank);
+    dataManager.setSparseDs2(rank);
     dataManager.getCuu();
     dataManager.writeVectors(rank);
   }
@@ -184,21 +184,21 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
     
     this.sendRemoteAssembler(((FemAssemblerParallel) assembler).getDataManager());
     
-    try {
-      ProcessBuilder pb = new ProcessBuilder()
-          .command("/usr/lib/jvm/java-10-oracle/bin/java",
-             "-jar", "/home/gabriela/Programas/MPJ/lib/starter.jar",
-             "-np", "" + cores, "-Djava.library.path=/home/gabriela/git/insane/br.ufmg.dees.insane.solution/src/main/resources/br/ufmg/dees/insane/solution/libies_linux_x64",
-             "-Dfile.encoding=UTF-8", 
-             "-classpath /home/gabriela/git/insane/br.ufmg.dees.insane.solution/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.analysismodel/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.analysismodel/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.util/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.util/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.images/target/classes:/home/gabriela/.m2/repository/net/sourceforge/parallelcolt/parallelcolt/0.10.0/parallelcolt-0.10.0.jar:/home/gabriela/.m2/repository/net/sourceforge/jplasma/jplasma/1.2.0/jplasma-1.2.0.jar:/home/gabriela/.m2/repository/net/sourceforge/jplasma/core-lapack/0.1/core-lapack-0.1.jar:/home/gabriela/.m2/repository/net/sourceforge/f2j/arpack_combined_all/0.1/arpack_combined_all-0.1.jar:/home/gabriela/.m2/repository/net/sourceforge/jtransforms/jtransforms/2.4.0/jtransforms-2.4.0.jar:/home/gabriela/.m2/repository/junit/junit/4.12/junit-4.12.jar:/home/gabriela/.m2/repository/net/sourceforge/csparsej/csparsej/1.1.1/csparsej-1.1.1.jar:/home/gabriela/.m2/repository/net/sourceforge/parallelcolt/optimization/1.0/optimization-1.0.jar:/home/gabriela/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/gabriela/.m2/repository/com/googlecode/netlib-java/netlib-java/0.9.3/netlib-java-0.9.3.jar:/home/gabriela/.m2/repository/com/github/rwl/JKLU/1.0.0/JKLU-1.0.0.jar:/home/gabriela/.m2/repository/com/github/rwl/BTFJ/1.0.1/BTFJ-1.0.1.jar:/home/gabriela/.m2/repository/com/github/rwl/AMDJ/1.0.1/AMDJ-1.0.1.jar:/home/gabriela/.m2/repository/com/github/rwl/COLAMDJ/1.0.1/COLAMDJ-1.0.1.jar:/home/gabriela/.m2/repository/net/java/dev/jna/jna/5.0.0/jna-5.0.0.jar:/home/gabriela/git/insane/br.ufmg.dees.insane.assembler/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.assembler/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.materialmedia/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.materialmedia/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.continuouspointmodel/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.continuouspointmodel/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.model/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.model/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.geometry/target/classes br.ufmg.dees.insane.solution.SteadyStateParallel")
-          .redirectErrorStream(true);
-      Process p = pb.start();
-      inheritIO(p.getInputStream(), System.out);
-      inheritIO(p.getErrorStream(), System.err);
-    } catch (Exception e) {
-      String err = "Erro de Leitura de Dados.\n" + e.getMessage();
-      System.out.println(err);
-    }   
+//    try {
+//      ProcessBuilder pb = new ProcessBuilder()
+//          .command("/usr/lib/jvm/java-10-oracle/bin/java",
+//             "-jar", "/home/gabriela/Programas/MPJ/lib/starter.jar",
+//             "-np", "" + cores, "-Djava.library.path=/home/gabriela/git/insane/br.ufmg.dees.insane.solution/src/main/resources/br/ufmg/dees/insane/solution/libies_linux_x64",
+//             "-Dfile.encoding=UTF-8", 
+//             "-classpath /home/gabriela/git/insane/br.ufmg.dees.insane.solution/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.analysismodel/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.analysismodel/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.util/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.util/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.images/target/classes:/home/gabriela/.m2/repository/net/sourceforge/parallelcolt/parallelcolt/0.10.0/parallelcolt-0.10.0.jar:/home/gabriela/.m2/repository/net/sourceforge/jplasma/jplasma/1.2.0/jplasma-1.2.0.jar:/home/gabriela/.m2/repository/net/sourceforge/jplasma/core-lapack/0.1/core-lapack-0.1.jar:/home/gabriela/.m2/repository/net/sourceforge/f2j/arpack_combined_all/0.1/arpack_combined_all-0.1.jar:/home/gabriela/.m2/repository/net/sourceforge/jtransforms/jtransforms/2.4.0/jtransforms-2.4.0.jar:/home/gabriela/.m2/repository/junit/junit/4.12/junit-4.12.jar:/home/gabriela/.m2/repository/net/sourceforge/csparsej/csparsej/1.1.1/csparsej-1.1.1.jar:/home/gabriela/.m2/repository/net/sourceforge/parallelcolt/optimization/1.0/optimization-1.0.jar:/home/gabriela/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/gabriela/.m2/repository/com/googlecode/netlib-java/netlib-java/0.9.3/netlib-java-0.9.3.jar:/home/gabriela/.m2/repository/com/github/rwl/JKLU/1.0.0/JKLU-1.0.0.jar:/home/gabriela/.m2/repository/com/github/rwl/BTFJ/1.0.1/BTFJ-1.0.1.jar:/home/gabriela/.m2/repository/com/github/rwl/AMDJ/1.0.1/AMDJ-1.0.1.jar:/home/gabriela/.m2/repository/com/github/rwl/COLAMDJ/1.0.1/COLAMDJ-1.0.1.jar:/home/gabriela/.m2/repository/net/java/dev/jna/jna/5.0.0/jna-5.0.0.jar:/home/gabriela/git/insane/br.ufmg.dees.insane.assembler/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.assembler/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.materialmedia/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.materialmedia/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.continuouspointmodel/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.continuouspointmodel/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.model/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.model/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.geometry/target/classes br.ufmg.dees.insane.solution.SteadyStateParallel")
+//          .redirectErrorStream(true);
+//      Process p = pb.start();
+//      inheritIO(p.getInputStream(), System.out);
+//      inheritIO(p.getErrorStream(), System.err);
+//    } catch (Exception e) {
+//      String err = "Erro de Leitura de Dados.\n" + e.getMessage();
+//      System.out.println(err);
+//    }   
     
     
     if (assembler.getSizeOfXu() != 0) {
@@ -207,25 +207,25 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
       if ((assembler instanceof GFemAssembler) && (this.restraintCombination != null)) {
         ((GFemAssembler) assembler).addRestraints(restraintCombination);
       }
-      IVector v = assembler.getNp();
-      sel.addToBVector(v);
-      sel.addToBVector(assembler.getEp());
-      sel.addToBVector(this.getCupXp());
-
-      if (this.assembler.getModel() instanceof MfreeModel || this.assembler.getModel() instanceof HpCloudModel) {
-        if (!this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
-          IVector f = null;
-          if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-            f = ((MfreeAssembler) this.assembler).getQlm();
-          } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
-            f = ((MfreeAssembler) this.assembler).getRpm();
-          } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
-            f = ((MfreeAssembler) this.assembler).getRNm();
-            f.add(((MfreeAssembler) this.assembler).getRNmComplementary());
-          }
-          sel.addToBVector(f);
-        }
-      }
+//      IVector v = assembler.getNp();
+//      sel.addToBVector(v);
+//      sel.addToBVector(assembler.getEp());
+//      sel.addToBVector(this.getCupXp());
+//
+//      if (this.assembler.getModel() instanceof MfreeModel || this.assembler.getModel() instanceof HpCloudModel) {
+//        if (!this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
+//          IVector f = null;
+//          if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
+//            f = ((MfreeAssembler) this.assembler).getQlm();
+//          } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
+//            f = ((MfreeAssembler) this.assembler).getRpm();
+//          } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
+//            f = ((MfreeAssembler) this.assembler).getRNm();
+//            f.add(((MfreeAssembler) this.assembler).getRNmComplementary());
+//          }
+//          sel.addToBVector(f);
+//        }
+//      }
 
       long startTime = System.currentTimeMillis();
       IMatrix cuu = assembler.getCuu();
