@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.simulationmanager;
 
 import java.util.ArrayList;
+import java.util.Observable;
 
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -46,6 +47,7 @@ public final class CompatibilitySimulationManager extends SimulationManager {
   private Solution solution;
   private CompatibilitySetuper setuper;
   private SinglePhysicsDataManager dataManager;
+  private LoadCombination lc;
 
   //Public keys
   public static final String SOLUTION = "SOLUTION";
@@ -69,7 +71,10 @@ public final class CompatibilitySimulationManager extends SimulationManager {
 
   public void setSolution(Solution solution) {
     this.solution = solution;
+    this.dataManager.getModel().addObserver(this);
+    //this.solution.addObserver(this);
     super.addSolution(SOLUTION,solution);
+    
   }  
   /* End of Solution's auxiliary methods */
 
@@ -80,11 +85,10 @@ public final class CompatibilitySimulationManager extends SimulationManager {
   protected void solveCombinations() {
     ArrayList<LoadCombination> lcs = dataManager.getModel().getLoadCombinationsList();
     for (int i = 0; i < lcs.size(); i++) {
-      LoadCombination lc = lcs.get(i);
+      lc = lcs.get(i);
       setuper.applyBoundaryConditions(dataManager.getModel(), solution , null, null, lc.getLabel());
       try {        
-        solution.execute();
-        generateOutput(dataManager.getModel(),solution,lc);
+        solution.execute();        
       } catch (Exception e) {
         e.printStackTrace();
       }
@@ -99,6 +103,11 @@ public final class CompatibilitySimulationManager extends SimulationManager {
   
   public SinglePhysicsDataManager getDataManager() {
     return this.dataManager;
+  }
+  
+  @Override
+  public void update(Observable o, Object arg) {
+    generateOutput(dataManager.getModel(),solution,lc);
   }
 
 }
