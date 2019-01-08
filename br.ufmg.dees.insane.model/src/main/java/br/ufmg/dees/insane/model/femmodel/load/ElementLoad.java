@@ -26,21 +26,15 @@
 
 package br.ufmg.dees.insane.model.femmodel.load;
 
-import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementAreaInitialStrainValue;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementAreaTemperatureVariationValue;
+import java.util.ArrayList;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementAreaValue;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementLineInitialStrainValue;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementLineTemperatureVariationValue;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementLineValue;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementValue;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementVolumeInitialStrainValue;
-import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementVolumeTemperatureVariationValue;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.ElementVolumeValue;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.loads.PointLoad;
-
-import java.util.ArrayList;
-import java.util.ListIterator;
 
 /**
  * A class representing a distributed load.<br>
@@ -147,31 +141,15 @@ public abstract class ElementLoad implements java.io.Serializable {
     if (this instanceof ElementLineLoad) {
       elmValue = new ElementLineValue(this);
     }
-    if (this instanceof ElementLineInitialStrainLoad) {
-      elmValue = new ElementLineInitialStrainValue(this);
-    }
-    if (this instanceof ElementLineTemperatureVariationLoad) {
-      elmValue = new ElementLineTemperatureVariationValue(this);
-    }
     if (this instanceof ElementAreaLoad) {
       elmValue = new ElementAreaValue(this);
-    }
-    if (this instanceof ElementAreaInitialStrainLoad) {
-      elmValue = new ElementAreaInitialStrainValue(this);
-    }
-    if (this instanceof ElementAreaTemperatureVariationLoad) {
-      elmValue = new ElementAreaTemperatureVariationValue(this);
     }
     if (this instanceof ElementVolumeLoad) {
       elmValue = new ElementVolumeValue(this);
     }
-    if (this instanceof ElementVolumeInitialStrainLoad) {
-      elmValue = new ElementVolumeInitialStrainValue(this);
-    }
-    if (this instanceof ElementVolumeTemperatureVariationLoad) {
-      elmValue = new ElementVolumeTemperatureVariationValue(this);
-    }
     return elmValue;
   }
+  
+  public abstract int getGeometricDominion();
 
 }

@@ -79,4 +79,9 @@ public class ElementVolumeLoad extends ElementLoad implements java.io.Serializab
     }
   }
 
+  @Override
+  public int getGeometricDominion() {
+    return 3;
+  }
+
 }

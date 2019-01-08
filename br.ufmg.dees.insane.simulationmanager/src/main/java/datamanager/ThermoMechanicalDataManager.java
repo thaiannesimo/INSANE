@@ -12,10 +12,7 @@ import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
 import br.ufmg.dees.insane.initialconditions.StateVariableInitialCondition;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.load.ElementAreaTemperatureVariationLoad;
-import br.ufmg.dees.insane.model.femmodel.load.ElementLineTemperatureVariationLoad;
-import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femmodel.load.ElementVolumeTemperatureVariationLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementTemperatureVariationLoad;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -23,7 +20,6 @@ import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
@@ -283,17 +279,9 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
     Iterator<Element> elementListIterator = mechanicalModel.getElementsList().iterator();  
     while (elementListIterator.hasNext()) {
       auxElement = elementListIterator.next();
-      elementGeometricDominion = auxElement.getAnalysisModel().getDominion();
-      ElementLoad elementLoad = null;
-      switch (elementGeometricDominion) {
-      case(1): elementLoad = new ElementLineTemperatureVariationLoad();
-      break;
-      case(2): elementLoad = new ElementAreaTemperatureVariationLoad(); 
-      break;
-      case(3): elementLoad = new ElementVolumeTemperatureVariationLoad(); 
-      break;
-      default: break;
-      }      
+      elementGeometricDominion = auxElement.getAnalysisModel().getDominion();      
+      ElementTemperatureVariationLoad elementLoad = new ElementTemperatureVariationLoad(elementGeometricDominion);
+   
       //Fill the element load
       incidenceIterator = auxElement.getIncidence().iterator(); 
       while (incidenceIterator.hasNext()) {
@@ -301,28 +289,19 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
         auxMechanicalNode = auxMechanicalElementNode.getNode();     
         PointLoad ptLoad = new PointLoad();
         ptLoad.setCoord(auxMechanicalNode.getPoint());
-        DoublePointValues dpv = new DoublePointValues();
-        
+        DoublePointValues dpv = new DoublePointValues();        
         double actualTemp = auxMechanicalNode.getNodeValues(Node.TEMPERATURE).getDoublePointValue(0);
-        double previousTemp = auxMechanicalNode.getNodeValues(Node.INITIAL_TEMPERATURE).getDoublePointValue(0);
-        
-        double temperatureVariation = actualTemp - previousTemp;
-        dpv.addPointValue(temperatureVariation);
+        double previousTemp = auxMechanicalNode.getNodeValues(Node.INITIAL_TEMPERATURE).getDoublePointValue(0);      
+        //double temperatureVariation = actualTemp - previousTemp;
+        dpv.addPointValue(previousTemp);
+        dpv.addPointValue(actualTemp);
         dpv.setPoint(auxMechanicalNode.getPoint());
         ptLoad.setLoad(dpv);
         elementLoad.add(ptLoad);
       }
       elementLoad.initShape();
-
-      switch (elementGeometricDominion) {
-      case(1): loading.addLineTempVarLoad(auxElement, elementLoad);
-      break;
-      case(2): loading.addAreaTempVarLoad(auxElement, elementLoad);
-      break;
-      case(3): loading.addVolumeTempVarLoad(auxElement, elementLoad);
-      break;
-      default: break;
-      }  
+      
+      loading.addTempVarLoad(auxElement, elementLoad); 
     }
     
     //Check if the default label is available, otherwise try a new label.
@@ -364,17 +343,8 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
     Iterator<Element> elementListIterator = mechanicalModel.getElementsList().iterator();  
     while (elementListIterator.hasNext()) {
       auxElement = elementListIterator.next();
-      elementGeometricDominion = auxElement.getAnalysisModel().getDominion();
-      ElementLoad elementLoad = null;
-      switch (elementGeometricDominion) {
-      case(1): elementLoad = new ElementLineTemperatureVariationLoad();
-      break;
-      case(2): elementLoad = new ElementAreaTemperatureVariationLoad(); 
-      break;
-      case(3): elementLoad = new ElementVolumeTemperatureVariationLoad(); 
-      break;
-      default: break;
-      }      
+      elementGeometricDominion = auxElement.getAnalysisModel().getDominion();      
+      ElementTemperatureVariationLoad elementLoad = new ElementTemperatureVariationLoad(elementGeometricDominion);     
       //Fill the element load
       incidenceIterator = auxElement.getIncidence().iterator(); 
       while (incidenceIterator.hasNext()) {
@@ -397,25 +367,17 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
         } else {
           actualTemp = auxThermalNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
         }
-        double previousTemp = auxMechanicalNode.getNodeValues(Node.TEMPERATURE).getDoublePointValue(0);
-        
-        double temperatureVariation = actualTemp - previousTemp;
-        dpv.addPointValue(temperatureVariation);
+        double previousTemp = auxMechanicalNode.getNodeValues(Node.TEMPERATURE).getDoublePointValue(0);        
+        //double temperatureVariation = actualTemp - previousTemp;
+        dpv.addPointValue(previousTemp);
+        dpv.addPointValue(actualTemp);
         dpv.setPoint(auxMechanicalNode.getPoint());
         ptLoad.setLoad(dpv);
         elementLoad.add(ptLoad);
       }
       elementLoad.initShape();
-
-      switch (elementGeometricDominion) {
-      case(1): loading.addLineTempVarLoad(auxElement, elementLoad);
-      break;
-      case(2): loading.addAreaTempVarLoad(auxElement, elementLoad);
-      break;
-      case(3): loading.addVolumeTempVarLoad(auxElement, elementLoad);
-      break;
-      default: break;
-      }  
+      
+      loading.addTempVarLoad(auxElement, elementLoad);  
     }
     
     //Check if the default label is available, otherwise try a new label.

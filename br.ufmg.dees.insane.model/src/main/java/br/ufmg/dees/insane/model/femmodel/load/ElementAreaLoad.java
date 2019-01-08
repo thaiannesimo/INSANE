@@ -91,4 +91,9 @@ public class ElementAreaLoad extends ElementLoad implements java.io.Serializable
     }
   }
 
+  @Override
+  public int getGeometricDominion() {    
+    return 2;
+  }
+
 }

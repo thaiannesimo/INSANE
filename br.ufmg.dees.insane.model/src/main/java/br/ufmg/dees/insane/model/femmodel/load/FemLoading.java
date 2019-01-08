@@ -26,15 +26,15 @@
 
 package br.ufmg.dees.insane.model.femmodel.load;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
-
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
 
 /**
  * A class representing a set of loadings.
@@ -52,12 +52,8 @@ public class FemLoading implements Serializable {
   private HashMap<Element, ArrayList<ElementLoad>> elmLineLoads;
   private HashMap<Element, ArrayList<ElementLoad>> elmAreaLoads;
   private HashMap<Element, ArrayList<ElementLoad>> elmVolumeLoads;
-  private HashMap<Element, ArrayList<ElementLoad>> elmLineIniIntVarLoads;
-  private HashMap<Element, ArrayList<ElementLoad>> elmAreaIniIntVarLoads;
-  private HashMap<Element, ArrayList<ElementLoad>> elmVolumeIniIntVarLoads;
-  private HashMap<Element, ArrayList<ElementLoad>> elmLineTempVarLoads;
-  private HashMap<Element, ArrayList<ElementLoad>> elmAreaTempVarLoads;
-  private HashMap<Element, ArrayList<ElementLoad>> elmVolumeTempVarLoads;
+  private HashMap<Element, ArrayList<ElementLoad>> elmIniIntVarLoads;
+  private HashMap<Element, ArrayList<ElementLoad>> elmTempVarLoads;
   private HashMap<Element, DoublePointValues> elmThermalLoad;
 
   /**
@@ -70,12 +66,8 @@ public class FemLoading implements Serializable {
     this.elmLineLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
     this.elmAreaLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
     this.elmVolumeLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
-    this.elmLineIniIntVarLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
-    this.elmAreaIniIntVarLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
-    this.elmVolumeIniIntVarLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
-    this.elmLineTempVarLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
-    this.elmAreaTempVarLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
-    this.elmVolumeTempVarLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
+    this.elmIniIntVarLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
+    this.elmTempVarLoads = new HashMap<Element, ArrayList<ElementLoad>>(2);
     this.elmThermalLoad = new HashMap<Element, DoublePointValues>(2);
   }
 
@@ -249,8 +241,8 @@ public class FemLoading implements Serializable {
    * The method returns the nodalValues.
    * @return Returns the nodalValues.
    */
-  public HashMap<Element, ArrayList<ElementLoad>> getElmLineIniIntVarLoads() {
-    return this.elmLineIniIntVarLoads;
+  public HashMap<Element, ArrayList<ElementLoad>> getElmIniIntVarLoads() {
+    return this.elmIniIntVarLoads;
   }
 
   /**
@@ -258,50 +250,16 @@ public class FemLoading implements Serializable {
    * @param key An element.
    * @return The corresponding Volume loads list.
    */
-  public ArrayList<ElementLoad> getElmLineIniIntVarLoads(Element key) {
-    return elmLineIniIntVarLoads.get(key);
+  public ArrayList<ElementLoad> getElmIniIntVarLoads(Element key) {
+    return elmIniIntVarLoads.get(key);
   }
 
   /**
    * The method returns the nodalValues.
    * @return Returns the nodalValues.
    */
-  public HashMap<Element, ArrayList<ElementLoad>> getElmAreaIniIntVarLoads() {
-    return this.elmAreaIniIntVarLoads;
-  }
-
-  /**
-   * Returns the element Initial Internal Variable loads list.
-   * @param key An element.
-   * @return The corresponding Volume loads list.
-   */
-  public ArrayList<ElementLoad> getElmAreaIniIntVarLoads(Element key) {
-    return elmAreaIniIntVarLoads.get(key);
-  }
-
-  /**
-   * The method returns the nodalValues.
-   * @return Returns the nodalValues.
-   */
-  public HashMap<Element, ArrayList<ElementLoad>> getElmVolumeIniIntVarLoads() {
-    return this.elmVolumeIniIntVarLoads;
-  }
-
-  /**
-   * Returns the element Initial Internal Variable loads list.
-   * @param key An element.
-   * @return The corresponding Volume loads list.
-   */
-  public ArrayList<ElementLoad> getElmVolumeIniIntVarLoads(Element key) {
-    return elmVolumeIniIntVarLoads.get(key);
-  }
-
-  /**
-   * The method returns the nodalValues.
-   * @return Returns the nodalValues.
-   */
-  public HashMap<Element, ArrayList<ElementLoad>> getElmLineTempVarLoads() {
-    return this.elmLineTempVarLoads;
+  public HashMap<Element, ArrayList<ElementLoad>> getElmTempVarLoads() {
+    return this.elmTempVarLoads;
   }
 
   /**
@@ -309,42 +267,8 @@ public class FemLoading implements Serializable {
    * @param key An element.
    * @return The corresponding Temperature Variation loads list.
    */
-  public ArrayList<ElementLoad> getElmLineTempVarLoads(Element key) {
-    return elmLineTempVarLoads.get(key);
-  }
-
-  /**
-   * The method returns the nodalValues.
-   * @return Returns the nodalValues.
-   */
-  public HashMap<Element, ArrayList<ElementLoad>> getElmAreaTempVarLoads() {
-    return this.elmAreaTempVarLoads;
-  }
-
-  /**
-   * Returns the element Temperature Variation loads list.
-   * @param key An element.
-   * @return The corresponding Temperature Variation loads list.
-   */
-  public ArrayList<ElementLoad> getElmAreaTempVarLoads(Element key) {
-    return elmAreaTempVarLoads.get(key);
-  }
-
-  /**
-   * The method returns the nodalValues.
-   * @return Returns the nodalValues.
-   */
-  public HashMap<Element, ArrayList<ElementLoad>> getElmVolumeTempVarLoads() {
-    return this.elmVolumeTempVarLoads;
-  }
-
-  /**
-   * Returns the element Temperature Variation loads list.
-   * @param key An element.
-   * @return The corresponding Temperature Variation loads list.
-   */
-  public ArrayList<ElementLoad> getElmVolumeTempVarLoads(Element key) {
-    return elmVolumeTempVarLoads.get(key);
+  public ArrayList<ElementLoad> getElmTempVarLoads(Element key) {
+    return elmTempVarLoads.get(key);
   }
 
   /**
@@ -502,26 +426,10 @@ public class FemLoading implements Serializable {
 
   /**
    * The method set the field elmIniIntVarLoads from the parameter elmIniIntVarLoads.
-   * @param elmLineIniIntVarLoads The elmIniIntVarLoads to set.
+   * @param elmIniIntVarLoads The elmIniIntVarLoads to set.
    */
-  public void setElmLineIniIntVarLoads(HashMap<Element, ArrayList<ElementLoad>> elmLineIniIntVarLoads) {
-    this.elmLineIniIntVarLoads = elmLineIniIntVarLoads;
-  }
-
-  /**
-   * The method set the field elmIniIntVarLoads from the parameter elmIniIntVarLoads.
-   * @param elmAreaIniIntVarLoads The elmIniIntVarLoads to set.
-   */
-  public void setElmAreaIniIntVarLoads(HashMap<Element, ArrayList<ElementLoad>> elmAreaIniIntVarLoads) {
-    this.elmAreaIniIntVarLoads = elmAreaIniIntVarLoads;
-  }
-
-  /**
-   * The method set the field elmIniIntVarLoads from the parameter elmIniIntVarLoads.
-   * @param elmVolumeIniIntVarLoads The elmIniIntVarLoads to set.
-   */
-  public void setElmVolumeIniIntVarLoads(HashMap<Element, ArrayList<ElementLoad>> elmVolumeIniIntVarLoads) {
-    this.elmVolumeIniIntVarLoads = elmVolumeIniIntVarLoads;
+  public void setElmLineIniIntVarLoads(HashMap<Element, ArrayList<ElementLoad>> elmIniIntVarLoads) {
+    this.elmIniIntVarLoads = elmIniIntVarLoads;
   }
 
   /**
@@ -529,26 +437,8 @@ public class FemLoading implements Serializable {
    * @param key An element.
    * @return True if the map has the element as key.
    */
-  public boolean elmLineIniIntVarLoadsContainsKey(Element key) {
-    return elmLineIniIntVarLoads.containsKey(key);
-  }
-
-  /**
-   * Returns true if the elmIniIntVarLoads has the element as key.
-   * @param key An element.
-   * @return True if the map has the element as key.
-   */
-  public boolean elmAreaIniIntVarLoadsContainsKey(Element key) {
-    return elmAreaIniIntVarLoads.containsKey(key);
-  }
-
-  /**
-   * Returns true if the elmIniIntVarLoads has the element as key.
-   * @param key An element.
-   * @return True if the map has the element as key.
-   */
-  public boolean elmVolumeIniIntVarLoadsContainsKey(Element key) {
-    return elmVolumeIniIntVarLoads.containsKey(key);
+  public boolean elmIniIntVarLoadsContainsKey(Element key) {
+    return elmIniIntVarLoads.containsKey(key);
   }
 
   /**
@@ -556,26 +446,8 @@ public class FemLoading implements Serializable {
    * @param key An element.
    * @param obj The ArrayList of ElementLoad to set.
    */
-  public void setLineIniIntVarLoad(Element key, ArrayList<ElementLoad> obj) {
-    this.elmLineIniIntVarLoads.put(key, obj);
-  }
-
-  /**
-   * Sets an ArrayList of ElementLoad at a key of elmValues.
-   * @param key An element.
-   * @param obj The ArrayList of ElementLoad to set.
-   */
-  public void setAreaIniIntVarLoad(Element key, ArrayList<ElementLoad> obj) {
-    this.elmAreaIniIntVarLoads.put(key, obj);
-  }
-
-  /**
-   * Sets an ArrayList of ElementLoad at a key of elmValues.
-   * @param key An element.
-   * @param obj The ArrayList of ElementLoad to set.
-   */
-  public void setVolumeIniIntVarLoad(Element key, ArrayList<ElementLoad> obj) {
-    this.elmVolumeIniIntVarLoads.put(key, obj);
+  public void setIniIntVarLoad(Element key, ArrayList<ElementLoad> obj) {
+    this.elmIniIntVarLoads.put(key, obj);
   }
 
   /**
@@ -583,71 +455,23 @@ public class FemLoading implements Serializable {
    * @param key The key corresponding to the ArrayList in ElementValues.
    * @param value The object to be added to the ArrayList.
    */
-  public void addLineIniIntVarLoad(Element key, ElementLoad value) {
+  public void addIniIntVarLoad(Element key, ElementLoad value) {
     ArrayList<ElementLoad> list;
-    if (elmLineIniIntVarLoads.containsKey(key)) {
-      list = elmLineIniIntVarLoads.get(key);
+    if (elmIniIntVarLoads.containsKey(key)) {
+      list = elmIniIntVarLoads.get(key);
     } else {
       list = new ArrayList<ElementLoad>();
     }
     list.add(value);
-    elmLineIniIntVarLoads.put(key, list);
+    elmIniIntVarLoads.put(key, list);
   }
 
   /**
-   * This method adds an object to an ArrayList stored in the HashMap ElementValues.
-   * @param key The key corresponding to the ArrayList in ElementValues.
-   * @param value The object to be added to the ArrayList.
+   * The method set the field elmIniIntVarLoads from the parameter elmElmTempVarLoads.
+   * @param elmIniIntVarLoads The elmIniIntVarLoads to set.
    */
-  public void addAreaIniIntVarLoad(Element key, ElementLoad value) {
-    ArrayList<ElementLoad> list;
-    if (elmAreaIniIntVarLoads.containsKey(key)) {
-      list = elmAreaIniIntVarLoads.get(key);
-    } else {
-      list = new ArrayList<ElementLoad>();
-    }
-    list.add(value);
-    elmAreaIniIntVarLoads.put(key, list);
-  }
-
-  /**
-   * This method adds an object to an ArrayList stored in the HashMap ElementValues.
-   * @param key The key corresponding to the ArrayList in ElementValues.
-   * @param value The object to be added to the ArrayList.
-   */
-  public void addVolumeIniIntVarLoad(Element key, ElementLoad value) {
-    ArrayList<ElementLoad> list;
-    if (elmVolumeIniIntVarLoads.containsKey(key)) {
-      list = elmVolumeIniIntVarLoads.get(key);
-    } else {
-      list = new ArrayList<ElementLoad>();
-    }
-    list.add(value);
-    elmVolumeIniIntVarLoads.put(key, list);
-  }
-
-  /**
-   * The method set the field elmLineIniIntVarLoads from the parameter elmElmTempVarLoads.
-   * @param elmLineIniIntVarLoads The elmLineIniIntVarLoads to set.
-   */
-  public void setLineElmTempVarLoads(HashMap<Element, ArrayList<ElementLoad>> elmLineIniIntVarLoads) {
-    this.elmLineTempVarLoads = elmLineIniIntVarLoads;
-  }
-
-  /**
-   * The method set the field elmAreaIniIntVarLoads from the parameter elmElmTempVarLoads.
-   * @param elmAreaIniIntVarLoads The elmAreaIniIntVarLoads to set.
-   */
-  public void setAreaElmTempVarLoads(HashMap<Element, ArrayList<ElementLoad>> elmAreaIniIntVarLoads) {
-    this.elmAreaTempVarLoads = elmAreaIniIntVarLoads;
-  }
-
-  /**
-   * The method set the field elmVolumeIniIntVarLoads from the parameter elmElmTempVarLoads.
-   * @param elmVolumeIniIntVarLoads The elmVolumeIniIntVarLoads to set.
-   */
-  public void setVolumeElmTempVarLoads(HashMap<Element, ArrayList<ElementLoad>> elmVolumeIniIntVarLoads) {
-    this.elmVolumeTempVarLoads = elmVolumeIniIntVarLoads;
+  public void setElmTempVarLoads(HashMap<Element, ArrayList<ElementLoad>> elmIniIntVarLoads) {
+    this.elmTempVarLoads = elmIniIntVarLoads;
   }
 
   /**
@@ -655,26 +479,8 @@ public class FemLoading implements Serializable {
    * @param key An element.
    * @return True if the map has the element as key.
    */
-  public boolean elmLineTempVarLoadsContainsKey(Element key) {
-    return elmLineTempVarLoads.containsKey(key);
-  }
-
-  /**
-   * Returns true if the elmTempVarLoads has the element as key.
-   * @param key An element.
-   * @return True if the map has the element as key.
-   */
-  public boolean elmAreaTempVarLoadsContainsKey(Element key) {
-    return elmAreaTempVarLoads.containsKey(key);
-  }
-
-  /**
-   * Returns true if the elmTempVarLoads has the element as key.
-   * @param key An element.
-   * @return True if the map has the element as key.
-   */
-  public boolean elmVolumeTempVarLoadsContainsKey(Element key) {
-    return elmVolumeTempVarLoads.containsKey(key);
+  public boolean elmTempVarLoadsContainsKey(Element key) {
+    return elmTempVarLoads.containsKey(key);
   }
 
   /**
@@ -682,26 +488,8 @@ public class FemLoading implements Serializable {
    * @param key An element.
    * @param obj The ArrayList of ElementLoad to set.
    */
-  public void setLineTempVarLoad(Element key, ArrayList<ElementLoad> obj) {
-    this.elmLineTempVarLoads.put(key, obj);
-  }
-
-  /**
-   * Sets an ArrayList of ElementLoad at a key of elmValues.
-   * @param key An element.
-   * @param obj The ArrayList of ElementLoad to set.
-   */
-  public void setAreaTempVarLoad(Element key, ArrayList<ElementLoad> obj) {
-    this.elmAreaTempVarLoads.put(key, obj);
-  }
-
-  /**
-   * Sets an ArrayList of ElementLoad at a key of elmValues.
-   * @param key An element.
-   * @param obj The ArrayList of ElementLoad to set.
-   */
-  public void setVolumeTempVarLoad(Element key, ArrayList<ElementLoad> obj) {
-    this.elmVolumeTempVarLoads.put(key, obj);
+  public void setTempVarLoad(Element key, ArrayList<ElementLoad> obj) {
+    this.elmTempVarLoads.put(key, obj);
   }
 
   /**
@@ -709,47 +497,15 @@ public class FemLoading implements Serializable {
    * @param key The key corresponding to the ArrayList in ElementValues.
    * @param value The object to be added to the ArrayList.
    */
-  public void addLineTempVarLoad(Element key, ElementLoad value) {
+  public void addTempVarLoad(Element key, ElementLoad value) {
     ArrayList<ElementLoad> list;
-    if (elmLineTempVarLoads.containsKey(key)) {
-      list = elmLineTempVarLoads.get(key);
+    if (elmTempVarLoads.containsKey(key)) {
+      list = elmTempVarLoads.get(key);
     } else {
       list = new ArrayList<ElementLoad>();
     }
     list.add(value);
-    elmLineTempVarLoads.put(key, list);
-  }
-
-  /**
-   * This method adds an object to an ArrayList stored in the HashMap ElementValues.
-   * @param key The key corresponding to the ArrayList in ElementValues.
-   * @param value The object to be added to the ArrayList.
-   */
-  public void addAreaTempVarLoad(Element key, ElementLoad value) {
-    ArrayList<ElementLoad> list;
-    if (elmAreaTempVarLoads.containsKey(key)) {
-      list = elmAreaTempVarLoads.get(key);
-    } else {
-      list = new ArrayList<ElementLoad>();
-    }
-    list.add(value);
-    elmAreaTempVarLoads.put(key, list);
-  }
-
-  /**
-   * This method adds an object to an ArrayList stored in the HashMap ElementValues.
-   * @param key The key corresponding to the ArrayList in ElementValues.
-   * @param value The object to be added to the ArrayList.
-   */
-  public void addVolumeTempVarLoad(Element key, ElementLoad value) {
-    ArrayList<ElementLoad> list;
-    if (elmVolumeTempVarLoads.containsKey(key)) {
-      list = elmVolumeTempVarLoads.get(key);
-    } else {
-      list = new ArrayList<ElementLoad>();
-    }
-    list.add(value);
-    elmVolumeTempVarLoads.put(key, list);
+    elmTempVarLoads.put(key, list);
   }
 
   /**
