@@ -128,7 +128,7 @@ public abstract class Solver {
       case SuiteSparse:
         return new SuiteSparse();
       case BabuskaSuiteSparse:
-        return new BabuskaSuitSparse();
+        return new BabuskaSuiteSparse();
       case SuiteSparseGlobalLocal:
         return new SuiteSparse();
       case BabuskaSuiteSparseGlobalLocal:

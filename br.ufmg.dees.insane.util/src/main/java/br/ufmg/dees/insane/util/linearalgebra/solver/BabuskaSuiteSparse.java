@@ -3,7 +3,7 @@ package br.ufmg.dees.insane.util.linearalgebra.solver;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 
-public class BabuskaSuitSparse extends Solver {
+public class BabuskaSuiteSparse extends Solver {
 
   @Override
   public IVector solveX() {
