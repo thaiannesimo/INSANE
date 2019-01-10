@@ -50,16 +50,12 @@ import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.assembler.XFemAssembler;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
- * A class defining a Non-incremental Equilibrium Path.
+ * A class defining a Non-incremental Equilibrium Path. This class is useful for thermal analysis.
  * @author Guilherme Botelho, Roque Pitangueira, Rodrigo Peixoto
  * @since September 2018
  */
@@ -68,8 +64,6 @@ public class NonIncrementalEqPath extends Solution implements Observer, Serializ
   private static final long serialVersionUID = 1L;
   private LoadCombination loadCombination;
   private Step step;
-  private final int numMaxSteps = 1;
-  private final int currentStep = 1;
   public static final String NUM_MAX_ITERATIONS = "NUM_MAX_ITERATIONS";
   public static final String TOLERANCE = "TOLERANCE";
   public static final String CONVERGENCE_TYPE = "CONVERGENCE_TYPE";
