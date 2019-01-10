@@ -26,11 +26,15 @@
 
 package br.ufmg.dees.insane.model.femmodel.load;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 /**
@@ -62,6 +66,24 @@ public class ElementTemperatureVariationLoad extends ElementInitialStrainLoad {
    */
   public ElementTemperatureVariationLoad(ElementLoad el) {
     super(el);    
+  }
+  
+  /**
+   * Scales the final value of the temperature in this vector of PointLoad values.
+   * @param factor The scaling factor.
+   */
+  public void scale(double factor) {
+    ArrayList<PointLoad> pointLoads = this.getPointLoadsList();
+    ListIterator<PointLoad> pls = pointLoads.listIterator();
+    while (pls.hasNext()) {
+      PointLoad pl = pls.next();
+      if (pl.getSize() == 2) {
+        double referenceTemp = pl.getLoad(0);
+        double finalTemp = pl.getLoad(1);
+        //Scale the final temperature value keeping the temperature reference
+        pl.setLoad(1, referenceTemp + factor * (finalTemp - referenceTemp));
+      }
+    }
   }
 
   

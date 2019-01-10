@@ -1084,8 +1084,15 @@ public class FemAssembler implements Assembler, Serializable {
         ArrayList<ElementLoad> elList = eltvmap.get(elm);
         ListIterator<ElementLoad> elIter = elList.listIterator();
         ArrayList<ElementLoad> elTempVarList = new ArrayList<ElementLoad>();
-        while (elIter.hasNext()) {
+        while (elIter.hasNext()) {        
           ElementTemperatureVariationLoad el = new ElementTemperatureVariationLoad(elIter.next());
+          //Temperature variations are scaled in a specific way.
+          //The scaling factor keeps constant the reference temperature and
+          //then modify the final temperature to increase or diminish the
+          //temperature variation. " Tf = Ti + factor * (Tf - Ti) ".
+          //Also, special attention should be given to this type of loading because
+          //temperature variations cause a non-linear loading  
+          //in a non-linear thermo-mechanical analysis.
           el.scale(lcase.getValue(time));
           elTempVarList.add(el);
         }
