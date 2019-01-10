@@ -83,6 +83,7 @@ import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
@@ -298,6 +299,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       strainEnergy = (desl.dot(forc)) / 2;
      System.out.println("\nStrain Energy, 1st step X*(E+N)= " + strainEnergy + "\n");
      
+     IConsole.println("Strain Energy, 1st step X*(E+N)= " + strainEnergy);
       //    interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
   //    KI = interacIntegral.getInteractionIntegral().get(0);
   //    KII = interacIntegral.getInteractionIntegral().get(1);
@@ -509,7 +511,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           System.out.println("globalocal: forc: " + forc);
           double strainEnergy = (desl.dot(forc)) / 2;
           System.out.println("\n Strain Energy, 2nd step Xu*Fp= " + strainEnergy);
-          
+          IConsole.println("Strain Energy, 2nd step Xu*Fp= " + strainEnergy);
           
           IVector desl2 = localAssembler.getX();
           System.out.println("globalocal: desl: " + desl2);
@@ -688,6 +690,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         forc.add(globalAssembler.getN());
         strainEnergy = (desl.dot(forc)) / 2;
        System.out.println("\nStrain Energy, 3rd step X*(E+N)= " + strainEnergy + "\n");
+       IConsole.println("Strain Energy, 3rd step X*(E+N)= " + strainEnergy);
       } else {
         Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
         while (it.hasNext()) {
