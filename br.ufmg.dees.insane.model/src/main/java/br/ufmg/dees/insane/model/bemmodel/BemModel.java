@@ -768,7 +768,7 @@ public class BemModel extends Model implements java.io.Serializable {
 		for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
 			BemElement e = (BemElement) el.next();
 
-			if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && !(e instanceof BemConstantElement)) {
+			if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && !((e instanceof BemConstantElement) || (e instanceof BemConstantElement2))) {
 				nie.add(e);
 			} //else if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && !(e instanceof BemConstantElement2)) {
         //nie.add(e);
@@ -829,9 +829,9 @@ public class BemModel extends Model implements java.io.Serializable {
 					    
 					if(element instanceof BemElement){
 					  dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
-					}else{ // modified - Tiago
-					  dR = node.getPoint().distance(element.getIncidence().get(1).getNode().getPoint()); // modified - Tiago
-					} // modified - Tiago
+					}//else{ // modified - Tiago
+					  //dR = node.getPoint().distance(element.getIncidence().get(1).getNode().getPoint()); // modified - Tiago
+					//} // modified - Tiago
 					
 					avrgR = avrgR + dR;
 
@@ -878,9 +878,9 @@ public class BemModel extends Model implements java.io.Serializable {
 				  
 				  if(element instanceof BemElement){
 				    dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
-				  }else {
-				    dR = node.getPoint().distance(element.getIncidence().get(1).getNode().getPoint());
-				  }
+				  }//else {
+				   // dR = node.getPoint().distance(element.getIncidence().get(1).getNode().getPoint());
+				 // }
 				  
 					avrgR = avrgR + dR;
 				

@@ -834,7 +834,7 @@ public class BemImplicit extends BemAssembler {
           
          }
           
-        int aux = 0;
+        //int aux = 0;
 
         for(int i = 0; i < be.getIncidence().size(); i++){
 
@@ -846,15 +846,15 @@ public class BemImplicit extends BemAssembler {
               .getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
           IVector nodalE = new IVector((IVector) bn.getDgn()
               .getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
-          IVector nodalS;
+          IVector nodalS =  new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE));
           
-          if((aux == 1) && (i == 1)){
+/*          if((aux == 1) && (i == 1)){
             ((BemDegenerationForCsda) bn.getDgn()).setDiscontActiveStatus(false);
             nodalS =  new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE));
             ((BemDegenerationForCsda) bn.getDgn()).setDiscontActiveStatus(true);
           } else{
             nodalS =  new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE));
-          }
+          }*/
           
           // ------------------
 
@@ -864,7 +864,7 @@ public class BemImplicit extends BemAssembler {
 
             if ((((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActive())) {
               
-              aux = 1;
+              //aux = 1;
 
               System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " 
                   + be.getLabel() + " ***");
@@ -907,7 +907,7 @@ public class BemImplicit extends BemAssembler {
               
                 ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(mFunction);
                 
-/*                if(i == 0 && j == 1){
+               if(i == 0 && j == 1){
                   ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateBandwidthFromInelasticLaw(bn);
                   ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateDisplacementJump(); 
                   
@@ -915,7 +915,7 @@ public class BemImplicit extends BemAssembler {
                   double discontBandwidth = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidth();
                   ((BemDegenerationForCsda) bnAux.getDgn()).setDisplacementJumpVector(ujump);
                   ((BemDegenerationForCsda) bnAux.getDgn()).setDiscontinuityBandwidth(discontBandwidth);
-                }*/
+                }
               
               }
        

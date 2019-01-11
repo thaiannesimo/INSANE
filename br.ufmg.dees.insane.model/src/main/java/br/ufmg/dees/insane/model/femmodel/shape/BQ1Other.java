@@ -48,10 +48,9 @@ public class BQ1Other extends BQ4 implements SubElementable, Serializable {
   @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
 
-    IVector n = new IVector(2);
+    IVector n = new IVector(1);
 
-    n.setElement(0, 0.5);
-    n.setElement(1, 0.5);
+    n.setElement(0, 1.0);
     
     return (n);
 
@@ -104,7 +103,7 @@ public class BQ1Other extends BQ4 implements SubElementable, Serializable {
 
   @Override
   public int getNumberOfNodes() {
-    return 2;
+    return 1;
   }
 
 }
