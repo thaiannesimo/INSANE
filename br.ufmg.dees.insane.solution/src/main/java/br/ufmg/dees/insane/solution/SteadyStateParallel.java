@@ -174,6 +174,7 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
     dataManager.newEquations2(rank);
     dataManager.setSparseDs2(rank);
     dataManager.getCuu();
+    dataManager.getB();
     dataManager.writeVectors(rank);
   }
   
