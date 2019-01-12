@@ -9,6 +9,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
@@ -17,8 +18,12 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.io.ByteArrayInputStream;
@@ -65,6 +70,8 @@ public class DataManager implements RemoteDataManager, Serializable {
   
   public int[] ap;
   
+  public double[] f;
+  
   public int[] localAi;
   
   public int[] localAp;
@@ -93,6 +100,10 @@ public class DataManager implements RemoteDataManager, Serializable {
   private ArrayList<Shape> shapes = new ArrayList<Shape>();
   
   private ArrayList<Material> materials = new ArrayList<Material>();
+  
+  private ArrayList<LoadCombination> loadCombinationList = new ArrayList<LoadCombination>();
+  
+  private ArrayList<FemLoading> loadingList = new ArrayList<FemLoading>();
   
   
   public ArrayList<byte[]> getData() {
@@ -227,6 +238,19 @@ public class DataManager implements RemoteDataManager, Serializable {
         this.writeElement(dS, elementList.get(i));
       }
       
+      //Writing LoadCombination
+      dS.writeInt(model.getLoadCombinationsList().size());
+      for (int i = 0; i < model.getLoadCombinationsList().size(); i++) {
+        this.writeLoadCombination(dS, model.getLoadCombinationsList().get(i));
+      }
+      
+      //Writing Loadings
+      dS.writeInt(model.getNumberOfLoading());
+      for (int i = 0; i < model.getNumberOfLoading(); i++) {
+        this.writeLoading(dS, model.getLoadingList().get(i), j);
+      }
+      
+      
       //Writing Size of Xu
       dS.writeInt(sizeOfXu);
      
@@ -277,6 +301,18 @@ public class DataManager implements RemoteDataManager, Serializable {
     int elementSize = dS.readInt();
     for (int i = 0; i < elementSize; i++) {
       this.elementList.add(this.readElement(dS));
+    }
+    
+    //Reading LoadCombination
+    int loadCombinationSize = dS.readInt();
+    for (int i = 0; i < loadCombinationSize; i++) {
+      this.loadCombinationList.add(this.readLoadCombination(dS));
+    }
+    
+    //Reading Loadings
+    int loadingSize = dS.readInt();
+    for (int i = 0; i < loadingSize; i++) {
+      this.loadingList.add(this.readLoading(dS));
     }
     
     //Reading Size of Xu
@@ -344,24 +380,6 @@ public class DataManager implements RemoteDataManager, Serializable {
 //        dS.writeDouble(coef);
 //      }
 //    }
-  }
-  
-  public IVector getEp() {
-    IVector efv = new IVector(this.xuLocal);
-    efv.zero();
-    for(Element element: this.elementList) {
-      int[] redEquations = this.getElementEquations(element);
-      IVector e = element.getE();
-      // Adding elements' equivalent DualVariable vector to model's equivalent
-      // DualVariable vector
-      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-        int a = redEquations[i];
-        if (a > 0 && this.dofLocation[a-1]) {
-          efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
-        }
-      }
-    }
-    return (efv);
   }
   
   private Node readNode(DataInputStream dS) throws IOException {
@@ -573,7 +591,7 @@ public class DataManager implements RemoteDataManager, Serializable {
     String type = dS.readUTF();
     return ConstitutiveModel.createInstance(type, anlModel);
   }
-  
+    
   private void writeConstitutiveModel(DataOutputStream dS, ConstitutiveModel cM) throws IOException {
     dS.writeUTF(cM.getLabel());
     //dS.writeUTF(str); escrever analysisModel?
@@ -604,7 +622,103 @@ public class DataManager implements RemoteDataManager, Serializable {
     pdg.setThickness(dS.readDouble());
     return pdg;
   }
+  
+  private void writeLoadCombination(DataOutputStream dS, LoadCombination loadCombination) throws IOException {
+    //Writing LoadCombination's Label
+    dS.writeUTF(loadCombination.getLabel());
+    
+    //Writing LoadCombination's LoadCases
+    dS.writeInt(loadCombination.getNumberOfLoadCases());
+    for (LoadCase loadCase : loadCombination.getLoadCasesList()) {
+      this.writeLoadCase(dS, loadCase);
+    }
+    
+  }
+  
+  private LoadCombination readLoadCombination(DataInputStream dS) throws IOException {
+    LoadCombination loadCombination = new LoadCombination();
+    loadCombination.setLabel(dS.readUTF());
+    int loadCaseSize = dS.readInt();
+    for (int i = 0; i < loadCaseSize; i++) {
+      loadCombination.add(this.readLoadCase(dS));
+    }
+    return loadCombination;
+  }
+  
+  
+  
+  private void writeLoadCase(DataOutputStream dS, LoadCase loadCase) throws IOException {
+    //Writing LoadCase Label
+    dS.writeUTF(loadCase.getLabel());
+    
+    //Writing LoadCase's Incremental Type
+    dS.writeBoolean(loadCase.isIncremental());
+    
+    //Writing LoadCase's Function
+   
+  }
+  
+  private LoadCase readLoadCase(DataInputStream dS) throws IOException {
+    LoadCase loadCase = new LoadCase();
+    
+    //Reading LoadCase Label
+    loadCase.setLabel(dS.readUTF());
+    
+    //Reading LoadCase's Incremental Type
+    loadCase.setIsIncremental(dS.readBoolean());
+    
+    //Read LoadCase's Function
+    
+    return loadCase;
+  }
 
+  private void writeLoading(DataOutputStream dS, FemLoading loading, int rank) throws IOException {
+    //Writing Loading Label
+    dS.writeUTF(loading.getLabel());
+    
+    //Writing Loading Nodal Loads
+    HashMap<Node, PointValues> lmap = loading.getNodalValues();
+    ByteArrayOutputStream iS2 = new ByteArrayOutputStream();
+    DataOutputStream dS2 = new DataOutputStream(iS2);
+    int count = 0;
+    for (HashMap.Entry<Node, PointValues> entry: lmap.entrySet()) {
+      Node node = entry.getKey();
+      if ((Integer) node.getNodeValuesObject(Node.RANK) == rank) {
+        dS2.writeUTF(node.getLabel());
+        DoublePointValues dpv = (DoublePointValues) entry.getValue();
+        for (int i = 0; i < dpv.getSize(); i++) {
+          dS2.writeDouble(dpv.getDoublePointValue(i));
+        }
+        count++;
+      }
+    }
+    dS.writeInt(count);
+    dS.write(iS2.toByteArray());  
+  }
+  
+  private FemLoading readLoading(DataInputStream dS) throws IOException {
+    FemLoading loading = new FemLoading();
+    
+    //Reading Loading Label
+    loading.setLabel(dS.readUTF());
+    
+    //Reading Loading Nodal Loads
+    int size = dS.readInt();
+    for (int i = 0; i < size; i++) {
+      String nodeLabel = dS.readUTF();
+      Node node = this.getNode(nodeLabel);
+      int nDOF = ((StringPointValues) node.getNodeValuesObject(Node.DOF_LABELS)).getSize();
+      DoublePointValues dpv = new DoublePointValues();
+      for (int j = 0 ; j < nDOF; j++) {
+        dpv.addPointValue(dS.readDouble());
+      }
+      loading.setNodalValues(node, dpv);
+      
+    }
+    return loading;
+  }
+  
+  
   public void newEquations2(int rank) {
     IntPointValues newEquations;
     IntPointValues oldEquations;
@@ -939,6 +1053,47 @@ public class DataManager implements RemoteDataManager, Serializable {
     return (kr);
   }
   
+  public IVector getEp() {
+    IVector efv = new IVector(this.xuLocal);
+    efv.zero();
+    for(Element element: this.elementList) {
+      int[] redEquations = this.getElementEquations(element);
+      IVector e = element.getE();
+      // Adding elements' equivalent DualVariable vector to model's equivalent
+      // DualVariable vector
+      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+        int a = redEquations[i];
+        if (a > 0 && this.dofLocation[a-1]) {
+          efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
+        }
+      }
+    }
+    return (efv);
+  }
+  
+  public IVector getNp() {
+    IVector pr = new IVector(this.xuLocal);
+    for(Node node : this.nodeList) {
+      if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (a > 0 && this.dofLocation[a -1]) {
+            pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
+                pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+          }
+        }
+      }
+    }
+    return (pr);
+  }
+  
+  
+  public IVector getB() {
+    IVector v = this.getNp();
+    v.add(this.getEp());
+    this.f = v.getVector();
+    return v;
+  }
   
   static void printMatrix(double[][] matrix) {
     int a = matrix.length;
@@ -1000,6 +1155,12 @@ public class DataManager implements RemoteDataManager, Serializable {
       pW.println(this.onnz.length);
       for(int i = 0; i < onnz.length; i++) {
         pW.println(onnz[i]);
+      }
+      
+      //Printing Force Vector
+      pW.println(this.f.length);
+      for(int i = 0; i < this.f.length; i++) {
+        pW.println(this.f[i]);
       }
       
       //Printing Global Xu
