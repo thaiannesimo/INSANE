@@ -861,7 +861,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
   public void update() {
     this.hasChanged();
     this.setChanged();
-    this.notifyObservers();
+    this.notifyObservers(this);
   }
 
   @Override

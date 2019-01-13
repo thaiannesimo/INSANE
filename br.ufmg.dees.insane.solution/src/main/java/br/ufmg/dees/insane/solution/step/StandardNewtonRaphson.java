@@ -647,7 +647,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   public void update() {
     this.hasChanged();
     this.setChanged();
-    this.notifyObservers();
+    this.notifyObservers(this);
   }
 
   @Override
