@@ -58,8 +58,8 @@ public class BemConstantElement2 extends BemElement {
 
   private static final long serialVersionUID = 1L;
 
-  private ElementNode elmNode;
-
+  private ElementNode elmNode1;
+  
   /** The incidences which determines the geometric corners of the constant element. */
   private ArrayList<ElementNode> geometricIncidences = new ArrayList<ElementNode>();
 
@@ -98,22 +98,22 @@ public class BemConstantElement2 extends BemElement {
 
       // (* Store geometric coords and create new node *)
 
-      BemNode node = new BemNode();
+      BemNode node1 = new BemNode();
 
-      node.setLabel("N" + this.getLabel());
+      node1.setLabel("N1" + this.getLabel());
 
-      double[] nodeCoords = new double[this.getAnalysisModel().getDominion()];
-      double[][] geometricNodeCoords = 
+      double[] nodeCoords1 = new double[this.getAnalysisModel().getDominion()];
+      double[][] geometricNodeCoords1 = 
           new double[this.getIncidence().size()][this.getAnalysisModel().getDominion()];
 
       for (int i = 0; i < this.getIncidence().size(); i++) {
-        for (int k = 0; k < nodeCoords.length; k++) {
-          geometricNodeCoords[i][k] = this.getIncidence().get(i).getNode().getCoords()[k];
-          nodeCoords[k] = nodeCoords[k] + (geometricNodeCoords[i][k] / this.getIncidence().size());
+        for (int k = 0; k < nodeCoords1.length; k++) {
+          geometricNodeCoords1[i][k] = this.getIncidence().get(i).getNode().getCoords()[k];
+          nodeCoords1[k] = nodeCoords1[k] + (geometricNodeCoords1[i][k] / this.getIncidence().size());
         }
       }
 
-      node.setPoint(new IPoint3d(nodeCoords));
+      node1.setPoint(new IPoint3d(nodeCoords1));
       
       // (* NEXT CODE NEEDS GENERALIZATION FOR 3D CASE. IT ALSO NEEDS TO BE REVIWED:
       //    HERE IS NOT A GOOD PLACE TO DEFINE THE BOUNDARY CONDITIONS.
@@ -122,7 +122,7 @@ public class BemConstantElement2 extends BemElement {
         
         // Constant cells:
         
-        node.setInternal(true);
+        node1.setInternal(true);
         
       } else {
         
@@ -148,7 +148,7 @@ public class BemConstantElement2 extends BemElement {
           bpvN.addPointValue(false);
         }
         
-        node.setNodeValues(Node.RESTRAINTS, bpv1);
+        node1.setNodeValues(Node.RESTRAINTS, bpv1);
         
       }
       
@@ -158,7 +158,7 @@ public class BemConstantElement2 extends BemElement {
       
       for (int i = 0; i < this.getIncidence().size(); i++) {
         if (!((BemNode) this.getIncidence().get(i).getNode()).isActive() || !this.isActive()) {
-          node.setActive(false);
+          node1.setActive(false);
         }
       }
 
@@ -176,7 +176,7 @@ public class BemConstantElement2 extends BemElement {
         }
       }
       if (count != 0) {
-        node.setDgn(((BemNode) this.getIncidence().get(inc).getNode()).getDgn());
+        node1.setDgn(((BemNode) this.getIncidence().get(inc).getNode()).getDgn());
         for (int i = 0; i < this.getIncidence().size(); i++) {
           if (!((BemNode) this.getIncidence().get(i).getNode()).isInternal()) {
             ((BemNode) this.getIncidence().get(i).getNode()).setDgn(null);
@@ -190,9 +190,9 @@ public class BemConstantElement2 extends BemElement {
       setGeometricIncidences(this.getIncidence());
       this.getIncidence().clear();
 
-      elmNode = new ElementNode();
-      elmNode.setNode(node);
-      this.getIncidence().add(elmNode);
+      elmNode1 = new ElementNode();
+      elmNode1.setNode(node1);
+      this.getIncidence().add(elmNode1);
 
     }
 

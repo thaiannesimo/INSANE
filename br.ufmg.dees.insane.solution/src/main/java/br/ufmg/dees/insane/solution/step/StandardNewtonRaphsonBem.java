@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.solution.step;
 
+import br.ufmg.dees.insane.assembler.BemImplicit;
 import br.ufmg.dees.insane.solution.iterativestrategy.ArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -120,6 +121,10 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
         lf = is.getCorrector();
       }
       this.assignStepState(lf);
+      
+      //------------------------------------------------------------------------------------- insertion by Tiago - 14/01/2019
+      ((BemImplicit) this.getAssembler()).setLoadFactorTotal(loadFactorTotal);
+      //------------------------------------------------------------------------------------- insertion by Tiago - 14/01/2019
 
       this.f = assembler.getFp();
 
