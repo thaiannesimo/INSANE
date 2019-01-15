@@ -112,13 +112,21 @@ public class DiscontinuityGeometryHandler3D {
   private Vector<Integer> m_TriangleOfTriangulationInObjectTriangleId;
   private Vector<Integer> m_TriangleOfTriangulationInObjectTetrahedronId;
   private Surface3d surface3d;
+  
   /** Number of additional  branch enriched layers to be applied on branch enrichment. */
   private int numAddBranchEnrLayers;
+  
   /**
-   * The parameter used for assess the quality of the geometric interaction between the cut and the solid.
+   * The parameter 1 used for assess the quality of the geometric interaction between the cut and the solid.
    * It is set to false if the computational geometry computations between the cut and the solid are fine and true if it isn't.
    */
-  private boolean treatGeometry;
+  private boolean treatGeometry1;
+  
+  /**
+   * The parameter 2 used for assess the quality of the geometric interaction between the cut and the solid.
+   * It is set to false if the computational geometry computations between the cut and the solid are fine and true if it isn't.
+   */
+  private boolean treatGeometry2;
   
   /**
    * The CGAL AABB_Tree tool for geometric computations of the
@@ -153,7 +161,9 @@ public class DiscontinuityGeometryHandler3D {
    */
   public void init(String solid, String surface, int numAddBranchEnrLayers) throws IOException {
     
-    this.setTreatGeometry(false);
+    this.setTreatGeometry1(false);
+    this.setTreatGeometry2(false);
+    
     this.numAddBranchEnrLayers = numAddBranchEnrLayers;
     /*INTERNAL DATA*/
     // define properties of the tetrahedra and triangles
@@ -439,6 +449,9 @@ public class DiscontinuityGeometryHandler3D {
         objectSegmentIsSplit, this.m_objectSplitSegmentIds,
         objectTriangleIsSeparated, objectTrianglePartiallySeparated, this.m_objectTriangleIdsThatIntersectWithCut,
         objectTetrahedronIsSeparated, objectTetrahedronPartiallySeparated, this.m_objectTetrahedraIdsThatIntersectWithCut);
+    if (this.treatGeometry2()) {
+      return;
+    }
     
     /*Get the object tetrahedron neighbors for each object tetrahedron*/
     List<List<Integer>> mObjectPointsTetrahedraIBelongToList = new ArrayList<List<Integer>>();
@@ -760,7 +773,7 @@ public class DiscontinuityGeometryHandler3D {
               System.out.println("Object Triangle " + objectTriangleId
                   + " intersects with cut but none of its edges are split - Code will try handle this, consider to work with smaller tetrahedra.");
               System.out.println("The cut front will be updated in order to solve this issue. The cut front triangles will be larger at current step.");
-              this.setTreatGeometry(true);
+              this.setTreatGeometry1(true);
               return;
             }
 
@@ -1843,7 +1856,7 @@ public class DiscontinuityGeometryHandler3D {
     normalOfTriangle.set_coordinates(aux.x(), aux.y(), aux.z());
   }
 
-  private static void getInformationAboutPartialAndCompleteCut(Vector<Segment_3> segments, AABB_tree_Triangle_3_soup cutAaBbTree, int[][] edgesOnTetrahedronFaces,
+  private void getInformationAboutPartialAndCompleteCut(Vector<Segment_3> segments, AABB_tree_Triangle_3_soup cutAaBbTree, int[][] edgesOnTetrahedronFaces,
       int[][] objectSegmentIsSplit, Vector<Integer> objectSplitSegmentIds, int[][] objectTriangleIsSeparated, int[][] objectTrianglePartiallySeparated,
       Vector<Integer> objectTriangleIdsThatIntersectWithCut,
       int[] objectTetrahedronIsSeparated, int[] objectTetrahedronPartiallySeparated,
@@ -1863,6 +1876,9 @@ public class DiscontinuityGeometryHandler3D {
         System.out.println("ObjectSegmentId " + globalEdgeId + " is intersected " + cutAaBbTree.number_of_intersected_primitives(currentSegment) + " times, the programm can't handle that!!");
         System.out.println(currentSegment.point(0).toString());
         System.out.println(currentSegment.point(1).toString());
+        System.out.println("The cut front will be updated in order to solve this issue. The number of vertices will be altered at current step.");
+        this.setTreatGeometry2(true);
+        break;
       }
       if (objectSegmentIsSplit[elementId][globalEdgeId - elementId * 6] != 0) {
         objectSplitSegmentIds.add(globalEdgeId);
@@ -2846,21 +2862,39 @@ public class DiscontinuityGeometryHandler3D {
   }
 
   /**
-   * Returns the parameter used for assess the quality of the geometric interaction between the cut and the solid.
+   * Returns the parameter 1 used for assess the quality of the geometric interaction between the cut and the solid.
    * Returns false if the computational geometry computations between the cut and the solid are fine and true if it isn't.
    * @return false if the computational geometry computations between the cut and the solid are fine and true if it isn't
    */
-  public boolean treatGeometry() {
-    return treatGeometry;
+  public boolean treatGeometry1() {
+    return treatGeometry1;
   }
 
   /**
-   * Sets the parameter used for assess the quality of the geometric interaction between the cut and the solid.
+   * Sets the parameter 1 used for assess the quality of the geometric interaction between the cut and the solid.
    * It is set to false if the computational geometry computations between the cut and the solid are fine and true if it isn't.
-   * @param treatGeometry the treatGeometry to set
+   * @param treatGeometry1 the treatGeometry1 to set
    */
-  public void setTreatGeometry(boolean treatGeometry) {
-    this.treatGeometry = treatGeometry;
+  public void setTreatGeometry1(boolean treatGeometry1) {
+    this.treatGeometry1 = treatGeometry1;
+  }
+  
+  /**
+   * Returns the parameter 2 used for assess the quality of the geometric interaction between the cut and the solid.
+   * Returns false if the computational geometry computations between the cut and the solid are fine and true if it isn't.
+   * @return false if the computational geometry computations between the cut and the solid are fine and true if it isn't
+   */
+  public boolean treatGeometry2() {
+    return treatGeometry2;
+  }
+
+  /**
+   * Sets the parameter 2 used for assess the quality of the geometric interaction between the cut and the solid.
+   * It is set to false if the computational geometry computations between the cut and the solid are fine and true if it isn't.
+   * @param treatGeometry2 the treatGeometry2 to set
+   */
+  public void setTreatGeometry2(boolean treatGeometry2) {
+    this.treatGeometry2 = treatGeometry2;
   }
   
 }
