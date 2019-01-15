@@ -280,7 +280,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     IMatrix mbNcTmatrixTotal = new IMatrix(4,6);
 
     
-    for(int i=0; i<this.getIncidence().size()-1; i++){
+    for(int i=0; i<(this.getIncidence().size()-1); i++){
       
       ElementNode elementNode = this.getIncidence().get(i+1);
       
@@ -305,7 +305,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       
       IPoint3d incidPointNatCoord = this.getNaturalCoords(incidPointCartCoord);
       
-      this.setShape(new BQ1Other());
+      this.setShape(new BQ1Other3());
 
       double mFunctionValue = this.calcMfunction(incidPointNatCoord);
       
@@ -446,7 +446,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       
       IPoint3d incidPointNatCoord = this.getNaturalCoords(incidPointCartCoord);
       
-      this.setShape(new BQ1Other());
+      this.setShape(new BQ1Other3());
       
       double mFunctionValue = this.calcMfunction(incidPointNatCoord);
       
@@ -797,12 +797,6 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     c = (Math.pow(x1, 2) - Math.pow(x2, 2) + Math.pow(y1, 2) - Math.pow(y2, 2))/(Math.pow(x1, 2) - (2*x1*x2) + Math.pow(x2, 2) + Math.pow(y1, 2) - (2*y1*y2) + Math.pow(y2, 2));
 
     e = (a*pCartCoord.getX()) + (b*pCartCoord.getY()) + c;
-    
-    if(e < 0){
-      e = -1.0;
-    } else if(e > 0){
-      e = 1.0;
-    }
     
     m1 = (1-e)/2;
     m2 = (1+e)/2;
@@ -1468,114 +1462,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     IPoint3d pfinal = getEdgeInterceptionPoint(pinit, discontNormal);
 
     setFinalDiscontPos(getEdgePoint1DCoord(geomIncOfDiscontFinalEdge, pfinal));
-    
-    //---------------------------------------------------------------------------------------------------------------------------------
-    insertionOfNewIncidences(pinit, pfinal, model);
 
-  }
-  
-  public void insertionOfNewIncidences(IPoint3d pinit, IPoint3d pfinal, BemModel model){
-
-    for(int i=0; i<numberOfNewIncidences; i++){
-      ElementNode elmNode = new ElementNode();
-      BemNode node = new BemNode();
-      node.setLabel("N" + (i+2) + this.getLabel());
-      double x, y;
-      x = (((pfinal.getX() - pinit.getX())*(i+1))/(numberOfNewIncidences+1)) + pinit.getX();
-      y = (((pfinal.getY() - pinit.getY())*(i+1))/(numberOfNewIncidences+1)) + pinit.getY();
-      node.setPoint(new IPoint3d(x,y));
-      node.setInternal(true);
-      elmNode.setNode(node);
-      this.getIncidence().add(elmNode);
-    }
-    
-    this.setShape(new BQ1Other3());
-    
-    initNewIncidences(model);
-    
-  }
-  
-
-  public void initNewIncidences(BemModel model) {
-
-    // (* Internal Element *)
-
-    String fieldLabel = null;
-    
-    if (this.getFieldLabel() == null) {
-      fieldLabel = INITIAL_FIELD;
-    }else {
-      fieldLabel = this.getFieldLabel();
-    }
-
-    int nSize = getNumberOfEquationsForInternalElementNodes();
-    for (int n = 1; n < getIncidence().size(); n++) {
-      IntPointValues equations = new IntPointValues();
-      IntPointValues divEquations = new IntPointValues();
-      for (int k = 0; k < nSize; k++) {
-        equations.addPointValue(0);
-        divEquations.addPointValue(0);
-      }
-      DoublePointValues fieldVar = new DoublePointValues();
-      for (int i = 0; i < getNumberOfEquationsForInternalElementNodes(); i++) {
-        fieldVar.addPointValue(0.0);
-      }
-      getIncidence().get(n).getElementNodeValues().put(ElementNode.EQUATIONS, equations);
-      getIncidence().get(n).getElementNodeValues().put(ElementNode.DIVEQUATIONS, divEquations);
-      getIncidence().get(n).getElementNodeValues().put(fieldLabel, fieldVar);
-    }
-    
-    initNewIncidencesDgn(model);
-
-  }
-  
-  public void initNewIncidencesDgn(BemModel model){
-    
-    Material mat = Material.createInstance(model.getMaterialsList().get(0).getLabel());
-    mat.setMaterialValues(model.getMaterialsList().get(0).getMaterialValues());
-    double gf = ((DamageLawExponentialForCsda) model
-        .getMaterialsList().get(0).getDamageLaw()).getGf();
-    double ro = ((DamageLawExponentialForCsda) model
-        .getMaterialsList().get(0).getDamageLaw()).getRo();
-    double kparam = ((DamageLawExponentialForCsda) model
-        .getMaterialsList().get(0).getDamageLaw()).getK();
-    double beta = ((DamageLawExponentialForCsda) model
-        .getMaterialsList().get(0).getDamageLaw()).getBeta();
-    boolean sd = ((DamageLawExponentialForCsda) model
-        .getMaterialsList().get(0).getDamageLaw()).getDirectStrongDiscontRegime();
-    mat.setDamageLaw(new DamageLawExponentialForCsda(gf, ro, kparam, beta, sd));
-    model.add(mat);
-    
-    AnalysisModel am = model.getGlobalAnalysisModel();
-
-    ConstitutiveModel cm = model.getConstitutiveModelsList().get(0);
-    
-    for(int i = 0; i < this.getIncidence().size(); i++){
-      
-      if (((BemNode) this.getIncidence().get(i).getNode()).getDgn() == null) {
-
-        BemDegenerationForCsda dgn = new BemDegenerationForCsda();
-        dgn.setOriginalLabel("BEMDegenerationForCSDA");
-        Representation rep = new Representation(cm, am);
-        dgn.setMaterial(mat);
-        rep.setCartesianCoords(this.getIncidence().get(i).getNode().getPoint());
-        dgn.setRepresentation(rep);
-        dgn.init(this.getInitialLocBandwidth());
-
-        ((BemNode) this.getIncidence().get(i).getNode()).setDgn(dgn);
-
-      }
-      
-    }
-    
-    for (int i = 1; i < getIncidence().size(); i++) {
-    ((BemNode) getIncidence().get(i).getNode())
-      .init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
-    addDegeneration(((BemNode) getIncidence().get(i).getNode()).getDgn());
-    model.add(getIncidence().get(i).getNode());
-    }
-   
-    
   }
 
   /**
@@ -1619,7 +1506,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
    * @param position A double with the 1D-coordinate.
    * @return A IPoint3d.
    */
-  private IPoint3d getEdgePoint(ArrayList<ElementNode> edgeNodes, double position) {
+  public IPoint3d getEdgePoint(ArrayList<ElementNode> edgeNodes, double position) {
 
     double[] p1 = edgeNodes.get(0).getPoint().getCoords();
     double[] p2 = edgeNodes.get(edgeNodes.size() - 1).getPoint().getCoords();
@@ -1665,7 +1552,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
    * @param vNormal An IVector with the normal direction to the discontinuity surface.
    * @return An IPoint with final point of the discontinuity segment inside the element.
    */
-  private IPoint3d getEdgeInterceptionPoint(IPoint3d dip, IVector normal) {
+  public IPoint3d getEdgeInterceptionPoint(IPoint3d dip, IVector normal) {
 
     double zero = +1.e-10;
 

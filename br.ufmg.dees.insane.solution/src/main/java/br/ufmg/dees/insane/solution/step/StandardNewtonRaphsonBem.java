@@ -121,10 +121,6 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
         lf = is.getCorrector();
       }
       this.assignStepState(lf);
-      
-      //------------------------------------------------------------------------------------- insertion by Tiago - 14/01/2019
-      ((BemImplicit) this.getAssembler()).setLoadFactorTotal(loadFactorTotal);
-      //------------------------------------------------------------------------------------- insertion by Tiago - 14/01/2019
 
       this.f = assembler.getFp();
 

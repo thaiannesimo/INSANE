@@ -206,8 +206,17 @@ public class BemSolverAdapter extends SolverAdapter {
   public boolean updateAssemblerForNewNodes(double factor) {
 
     BemModel model = (BemModel) ((BemImplicit) getAssembler()).getModel();
-
-    boolean updated = ((BemImplicit) getAssembler()).updateAssemblerForNewInternalElements(model, factor);
+    
+    //------------------------------------------------------------------------------------- insertion by Tiago - 15/01/2019
+    boolean updated = false;
+    
+    if(((BemImplicit) getAssembler()).updateAssemblerForNewInternalCellIncidences(model, factor) == true 
+        || ((BemImplicit) getAssembler()).updateAssemblerForNewInternalElements(model, factor) == true){
+      updated = true;
+    }
+    //------------------------------------------------------------------------------------- insertion by Tiago - 15/01/2019
+    
+    //boolean updated = ((BemImplicit) getAssembler()).updateAssemblerForNewInternalElements(model, factor); // Orignal
 
     b = ((BemImplicit) getAssembler()).getBoundarySolutionVector();
 

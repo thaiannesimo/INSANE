@@ -154,10 +154,6 @@ public class BemImplicit extends BemAssembler {
 
   private BemImplicitAdapter iAdapter;
   
-  //------------------------------------------------------------------------------------- insertion by Tiago - 14/01/2019
-  private double loadFactorTotal;
-  //------------------------------------------------------------------------------------- insertion by Tiago - 14/01/2019
-  
   /** The standard BemImplicit constructor. */
   public BemImplicit() {
     iAdapter =  new BemImplicitAdapterMukherjee();
@@ -168,12 +164,6 @@ public class BemImplicit extends BemAssembler {
   public BemImplicit(BemImplicitAdapter a) {
     iAdapter = a;
   }
-  
-  //------------------------------------------------------------------------------------- insertion by Tiago - 14/01/2019
-  public void setLoadFactorTotal(double loadFactorTotal){
-    this.loadFactorTotal = loadFactorTotal;
-  }
-  //------------------------------------------------------------------------------------- insertion by Tiago - 14/01/2019
   
   /**
    *  @return The sizeOfS.
@@ -843,8 +833,6 @@ public class BemImplicit extends BemAssembler {
            }
           
          }
-          
-        //int aux = 0;
 
         for(int i = 0; i < be.getIncidence().size(); i++){
 
@@ -858,14 +846,6 @@ public class BemImplicit extends BemAssembler {
               .getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
           IVector nodalS =  new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE));
           
-/*          if((aux == 1) && (i == 1)){
-            ((BemDegenerationForCsda) bn.getDgn()).setDiscontActiveStatus(false);
-            nodalS =  new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE));
-            ((BemDegenerationForCsda) bn.getDgn()).setDiscontActiveStatus(true);
-          } else{
-            nodalS =  new IVector(bn.getDgn().mountDualInternalVariableVector(nodalE));
-          }*/
-          
           // ------------------
 
           if ((!((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActive())) {
@@ -873,21 +853,13 @@ public class BemImplicit extends BemAssembler {
               ((BemElementWithEmbeddedDiscontLinearDisplacements) be).checkAndActivateDiscontinuity(bn);
 
             if ((((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActive())) {
-              
-              //aux = 1;
 
               System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " 
                   + be.getLabel() + " ***");
               
               ((BemElementWithEmbeddedDiscontLinearDisplacements) be).trackDiscontinuity(model);
-              
-              ArrayList<BemElement> newbes = new ArrayList<>();
-              
-              newbes.add(be);
-              
-              updateAssemblerForNewInternalIncidences(newbes);
   
-              for(int j = 1; j < be.getIncidence().size(); j++){
+/*              for(int j = 1; j < be.getIncidence().size(); j++){
                 
                 ElementNode nAux = be.getIncidence().get(j);
                 
@@ -923,7 +895,7 @@ public class BemImplicit extends BemAssembler {
               
                 ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(mFunction);
                 
-/*               if(i == 0 && j == 1){
+               if(i == 0 && j == 1){
                   ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateBandwidthFromInelasticLaw(bn);
                   ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateDisplacementJump(); 
                   
@@ -931,9 +903,9 @@ public class BemImplicit extends BemAssembler {
                   double discontBandwidth = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidth();
                   ((BemDegenerationForCsda) bnAux.getDgn()).setDisplacementJumpVector(ujump);
                   ((BemDegenerationForCsda) bnAux.getDgn()).setDiscontinuityBandwidth(discontBandwidth);
-                }*/
+                }
               
-              }
+              }*/
        
             }
 
@@ -2273,13 +2245,31 @@ public class BemImplicit extends BemAssembler {
    * @param factor A double.
    * @return updated A boolean.
    */
-  public void updateAssemblerForNewInternalIncidences(ArrayList<BemElement> newbes) {
+  public boolean updateAssemblerForNewInternalCellIncidences(BemModel model, double factor) {
+    
+    boolean updated = false;
 
-    ((BemModel) getModel()).activateGivenInternalElements(newbes); // Ok
-      numberEquationsForNewIncidences(newbes);
-      assembleMatricesForNewIncidences(newbes);
-      setInternalDisplacementSolutionOnNewNodes(newbes, loadFactorTotal);
-      setStrainSolutionOnNewNodes(newbes, loadFactorTotal);
+    //ArrayList<BemElement> newbes = CellActivatorCriteria.check(model);
+    if (model.getCellNewIncidencesGC() != null) {
+
+      ArrayList<BemElement> newbes = model.getCellNewIncidencesGC().check(model);
+
+      int elementListSize = model.getElementsList().size();
+      
+      if (newbes.size() != 0) {
+        ((BemModel) getModel()).activateGivenInternalElements(newbes); // Ok
+        numberEquationsForNewIncidences(newbes);
+        ((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getIncidence().get(0).getNode()).setActive(false);
+        assembleMatricesForNewIncidences(newbes);
+        ((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getIncidence().get(0).getNode()).setActive(true);
+        setInternalDisplacementSolutionOnNewNodes(newbes, factor);
+        setStrainSolutionOnNewNodes(newbes, factor);
+        updated = true;
+      }
+
+    }
+
+    return updated;
 
   }
   
