@@ -1966,17 +1966,9 @@
         <xs:element maxOccurs="unbounded" minOccurs="0"
           ref="VolumeLoad" />
         <xs:element maxOccurs="unbounded" minOccurs="0"
-          ref="LineInitialInternalVariableLoad" />
+          ref="ElementInitialInternalVariableLoad" />
         <xs:element maxOccurs="unbounded" minOccurs="0"
-          ref="AreaInitialInternalVariableLoad" />
-        <xs:element maxOccurs="unbounded" minOccurs="0"
-          ref="VolumeInitialInternalVariableLoad" />
-        <xs:element maxOccurs="unbounded" minOccurs="0"
-          ref="LineTemperatureVariationLoad" />
-        <xs:element maxOccurs="unbounded" minOccurs="0"
-          ref="AreaTemperatureVariationLoad" />
-        <xs:element maxOccurs="unbounded" minOccurs="0"
-          ref="VolumeTemperatureVariationLoad" />
+          ref="ElementTemperatureVariationLoad" />
         <xs:element maxOccurs="unbounded" minOccurs="0"
           ref="ThermalLoad" />
       </xs:sequence>
@@ -2041,7 +2033,7 @@
     </xs:complexType>
   </xs:element>
 
-  <xs:element name="LineInitialInternalVariableLoad">
+  <xs:element name="ElementInitialInternalVariableLoad">
     <xs:complexType>
       <xs:sequence>
         <xs:element maxOccurs="unbounded" minOccurs="0"
@@ -2051,47 +2043,7 @@
     </xs:complexType>
   </xs:element>
 
-  <xs:element name="AreaInitialInternalVariableLoad">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element maxOccurs="unbounded" minOccurs="0"
-          ref="PointLoad" />
-      </xs:sequence>
-      <xs:attribute name="elm" type="xs:string" use="required" />
-    </xs:complexType>
-  </xs:element>
-
-  <xs:element name="VolumeInitialInternalVariableLoad">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element maxOccurs="unbounded" minOccurs="0"
-          ref="PointLoad" />
-      </xs:sequence>
-      <xs:attribute name="elm" type="xs:string" use="required" />
-    </xs:complexType>
-  </xs:element>
-
-  <xs:element name="LineTemperatureVariationLoad">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element maxOccurs="unbounded" minOccurs="0"
-          ref="PointLoad" />
-      </xs:sequence>
-      <xs:attribute name="elm" type="xs:string" use="required" />
-    </xs:complexType>
-  </xs:element>
-
-  <xs:element name="AreaTemperatureVariationLoad">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element maxOccurs="unbounded" minOccurs="0"
-          ref="PointLoad" />
-      </xs:sequence>
-      <xs:attribute name="elm" type="xs:string" use="required" />
-    </xs:complexType>
-  </xs:element>
-
-  <xs:element name="VolumeTemperatureVariationLoad">
+  <xs:element name="ElementTemperatureVariationLoad">
     <xs:complexType>
       <xs:sequence>
         <xs:element maxOccurs="unbounded" minOccurs="0"
