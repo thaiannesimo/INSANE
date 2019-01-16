@@ -37,6 +37,7 @@ public class LinearQuasiStatic extends SteadyState {
       IVector v = assembler.getNp();
       sel.addToBVector(v);
       sel.addToBVector(assembler.getEp());
+      sel.addToBVector(assembler.getHp());
       sel.addToBVector(this.getCupXp());
 
       if (assembler.getModel() instanceof MfreeModel || assembler.getModel() instanceof HpCloudModel) {
@@ -161,6 +162,7 @@ public class LinearQuasiStatic extends SteadyState {
       sel.setBVector(new IVector(assembler.getSizeOfXp()));
 
       sel.subFromBVector(assembler.getEu());
+      sel.subFromBVector(assembler.getHu());
       sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
       sel.subFromBVector(assembler.getNu());
