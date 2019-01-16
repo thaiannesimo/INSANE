@@ -115,15 +115,9 @@ public abstract class ProblemDriver implements Serializable {
    * Mounts the problem equation's vector H.
    * This vector corresponds to the initial internal variable's loading
    * @param e The element for which the matrix will be mounted
-   * @param factor A proportionally factor
    * @return a vector with the H values
-   * @throws Exception An Exception can be thrown
    */  
-  public abstract IVector getH(Element e, double factor) throws Exception;
-  
-  public IVector getH(Element e) throws Exception {
-    return this.getH(e, 1.0);
-  }
+  public abstract IVector getH(Element e) ;
   
   /**
    * Mounts the problem equation's force vector R (force restraints' vector for penalty method).
@@ -285,6 +279,14 @@ public abstract class ProblemDriver implements Serializable {
    * @return a String with the State Variable
    */
   public abstract String getStateVariableLabel();
+  
+  /**
+   * A method to calculate the strain energy in an element
+   * @return e The finite element
+   */
+  public double getStrainEnergy(Element e) throws Exception {
+    return Double.NaN;
+  }
 
   /**
    * A method to obtain a descritive text for the derived state variable.

@@ -159,6 +159,17 @@ public class Parametric extends SolidMech {
         e1.add(equivalenteNodalValues.getEquivalentNodalValues());
       }
     }
+    
+    // add Line Initial Strain Equivalent Node Values
+    if (e.elementValuesContainsKey(Element.ELEMENT_INITIAL_INTERNAL_VARIABLE)) {
+      ArrayList<ElementInitialStrainLoad> initialVariables = (ArrayList<ElementInitialStrainLoad>) e.getElementValues().get(Element.ELEMENT_INITIAL_INTERNAL_VARIABLE);
+      Iterator<ElementInitialStrainLoad> it = initialVariables.iterator();
+      while (it.hasNext()) {
+        ElementLoad el = it.next();
+        InitialStrainEquivalentNodalValue equivalenteNodalValues = new InitialStrainEquivalentNodalValue(e, el);
+        e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+      }
+    }
     return e1;
   }
 
@@ -204,20 +215,8 @@ public class Parametric extends SolidMech {
   
   @SuppressWarnings("unchecked")
   @Override
-  public IVector getH(Element e, double loadFactor) {
+  public IVector getH(Element e) {
     IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
-
-    // add Line Initial Strain Equivalent Node Values
-    if (e.elementValuesContainsKey(Element.ELEMENT_INITIAL_INTERNAL_VARIABLE)) {
-      ArrayList<ElementInitialStrainLoad> initialVariables = (ArrayList<ElementInitialStrainLoad>) e.getElementValues().get(Element.ELEMENT_INITIAL_INTERNAL_VARIABLE);
-      Iterator<ElementInitialStrainLoad> it = initialVariables.iterator();
-      while (it.hasNext()) {
-        ElementLoad el = it.next();
-        ((ElementInitialStrainLoad)el).setLoadFactor(loadFactor);
-        InitialStrainEquivalentNodalValue equivalenteNodalValues = new InitialStrainEquivalentNodalValue(e, el);
-        e1.add(equivalenteNodalValues.getEquivalentNodalValues());
-      }
-    }
 
     // add Temperature Variation Equivalent Node Values
     if (e.elementValuesContainsKey(Element.ELEMENT_TEMPERATURE_VARIATION)) {
@@ -225,7 +224,6 @@ public class Parametric extends SolidMech {
       Iterator<ElementTemperatureVariationLoad> it = dualVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
-        ((ElementTemperatureVariationLoad)el).setLoadFactor(loadFactor);
         InitialStrainEquivalentNodalValue equivalenteNodalValues = new InitialStrainEquivalentNodalValue(e, el);
         e1.add(equivalenteNodalValues.getEquivalentNodalValues());
       }
@@ -303,6 +301,55 @@ public class Parametric extends SolidMech {
       finalDampMatrix.add(matrixT);
     }
     return finalDampMatrix;
+  }
+  
+  @Override
+  public double getStrainEnergy(Element e) throws Exception {
+    double strainEnergy = 0.0;
+    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
+    AnalysisModel analysisModel = e.getAnalysisModel();
+    Shape shape = e.getShape();
+    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+    while (gns.hasNext()) {
+      Degeneration degeneration = gns.next();
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      //get the mechanical strain
+      IVector totalStrain = e.getPointInternalVariables(degeneration);
+      //calculate the thermal strain
+      IVector thermalStrain = new IVector(e.getAnalysisModel().getNumberOfInternalVariables());
+      if (e.elementValuesContainsKey(Element.ELEMENT_TEMPERATURE_VARIATION)) {
+        ArrayList<ElementTemperatureVariationLoad> dualVariables = (ArrayList<ElementTemperatureVariationLoad>) e.getElementValues().get(Element.ELEMENT_TEMPERATURE_VARIATION);
+        Iterator<ElementTemperatureVariationLoad> it = dualVariables.iterator();
+        while (it.hasNext()) {
+          ElementLoad el = it.next();
+          thermalStrain.add(((ElementTemperatureVariationLoad)el).getInitialStrainAtElementNaturalCoordinate(naturalCoords, e, degeneration));
+        }
+      }
+      //calculate the mechanical strain
+      IVector mecStrain = totalStrain.sub2(thermalStrain);
+
+      //mount the tangent constitutive operator
+      IMatrix matrixCt = degeneration.mountCt();
+      
+      //multiply the constitutive operator by the mechanical strain
+      IVector CtEpsilon = matrixCt.mul(mecStrain);
+      
+      //calculate the strain energy associated to the integration point
+      double ipStrainEnergy = mecStrain.dot(CtEpsilon);
+      
+      //apply integration factors
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double weight = degeneration.getRepresentation().getWeight();
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double coeff = e.getElmCoefficient();
+      ipStrainEnergy = 0.5 * ipStrainEnergy * weight * jac * intFactor * coeff;
+      
+      //sum the contribution of the integration point
+      strainEnergy = strainEnergy + ipStrainEnergy;
+    }    
+    return strainEnergy;
   }
 
   @Override

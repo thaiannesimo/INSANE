@@ -1142,7 +1142,7 @@ public class GFemParametric extends SolidMech {
   }
 
   @Override
-  public IVector getH(Element e, double factor) throws Exception {
+  public IVector getH(Element e) {
     // TODO Auto-generated method stub
     return null;
   }
