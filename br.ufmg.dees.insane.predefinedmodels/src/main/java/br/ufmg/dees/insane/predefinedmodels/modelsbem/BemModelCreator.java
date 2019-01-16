@@ -161,6 +161,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_GARCIAALVAREZETAL2012)) {
       modI = new BemCsdaGarciaAlvarezetal2012();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_SIMPLE_OPEN_TEST)) {
+      modI = new BemCsdaSimpleOpenTest();
+    }
 
     // ----------------------------------------------------------------
 
