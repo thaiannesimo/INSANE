@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.solution;
 
 import java.util.HashMap;
+import java.util.Observable;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
@@ -47,11 +48,9 @@ import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.assembler.XFemAssembler;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -64,7 +63,6 @@ public class QuasiStaticEquilibriumPath extends StaticEquilibriumPath {
   
 
   private static final long serialVersionUID = 1L;
-  //private Step step;
   private IterativeStrategy[] iterativeStrategy;
   private LoadCombination loadCombination;
   private double time;
@@ -80,7 +78,6 @@ public class QuasiStaticEquilibriumPath extends StaticEquilibriumPath {
    * The constructor of this class.
    */
   public QuasiStaticEquilibriumPath() {
-
   }
 
   /**
@@ -129,44 +126,32 @@ public class QuasiStaticEquilibriumPath extends StaticEquilibriumPath {
     System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 
     // Persisting initial conditions
-    //step.getAssembler().setXp();
+    step.getAssembler().setXp();
     this.setCurrentStep(0);
     step.setLabel(this.getCurrentStep());
     step.update();
     step.getAssembler().update();
     this.setCurrentStep(1);
 
-    //A chamada parece ser redundante
-    //step.getAssembler().addLoading(loadCombination, time);
-
+    //Set the mechanical loading. The thermal loading will be set by the step object.
     this.step.setProportionalLoad(this.getAssembler().setProportionalLoad(loadCombination, time));
     this.step.setConstantLoad(this.getAssembler().setConstantLoad(loadCombination, time));
+    
+    //Set the loading combination on the step
+    step.setLoadCombination(loadCombination);
 
     do {
-      if (step.getAssembler() instanceof XFemAssembler) {
-        this.step.setProportionalLoad(this.getAssembler().setProportionalLoad(loadCombination, time));
-        this.step.setConstantLoad(this.getAssembler().setConstantLoad(loadCombination, time));
-      } else if (step.getAssembler() instanceof GFemAssembler) {
-        if (((GFemModel) step.getAssembler().getModel()).isWithCrackPropagation()) {
-          this.step.setProportionalLoad(this.getAssembler().setProportionalLoad(loadCombination, time));
-          this.step.setConstantLoad(this.getAssembler().setConstantLoad(loadCombination, time));
-        }
-      }
-
       System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
 
       iterativeStrategy[cont].setStep(step);
       step.setLabel(this.getCurrentStep());
+      
       step.execute();
       step.getAssembler().setIterationEnd();
       if (!(step.getConvergence())) {
         break;
       } else {
-        //Entender por quê o carregamento é readicionado no assembler.
-        //Aparentemente eh para escrita correta no arquivo de saida
-        //LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
-        //step.getAssembler().addLoading(loadCombination, time);
-        //step.getAssembler().update();
+        step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);
       }
     } while (this.getCurrentStep() <= this.getNumMaxSteps());    
@@ -266,7 +251,4 @@ public class QuasiStaticEquilibriumPath extends StaticEquilibriumPath {
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
   }
-  
-  
-
 }
