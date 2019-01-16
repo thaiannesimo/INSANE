@@ -377,6 +377,7 @@ import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.solution.step.ThermoMecSNR;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
 import br.ufmg.dees.insane.statevarboundaryconditions.NodalStateVariableBoundaryCondition;
 import br.ufmg.dees.insane.statevarboundaryconditions.StateVariableBoundaryCondition;
@@ -1795,7 +1796,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step = new MfreeStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
           step = new StandardNewtonRaphsonMls();
-        } else {
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("ThermoMecSNR")) {
+          step = new ThermoMecSNR();
+        } 
+        else {
           throw new Exception("Invalid Step Class");
         }
 
