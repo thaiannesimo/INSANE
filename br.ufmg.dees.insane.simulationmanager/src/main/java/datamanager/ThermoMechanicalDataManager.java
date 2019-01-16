@@ -101,45 +101,6 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
    * @param assembler the mechanical assembler to be set on this data manager
    */  
   public abstract void setMechanicalAssembler(Assembler assembler);
- 
-  /**
-   * Fill the key TEMPERATURE at each Node with the values
-   * calculated during the thermal analysis.
-   * This method presumes that the discretization is identical for both models.
-   */
-//  public void fillTemperatureOnNodes(Model thermalModel, Model mechanicalModel) {
-//    //Auxiliary fields
-//    DoublePointValues auxTemperature;    
-//    Element auxElementInThermalModel; 
-//    ElementNode auxNodeInThermalModel;    
-//    Element auxElementInMechanicalModel;
-//    ElementNode auxNodeInMechanicalModel;
-//    ArrayList<ElementNode> thermalAuxElementIncidence;
-//    ArrayList<ElementNode> mechanicalAuxElementIncidence;
-//    
-//    //Get the lists
-//    ArrayList<Element> thermalModelElementList = thermalModel.getElementsList();
-//    ArrayList<Element> mechanicalModelElementList = mechanicalModel.getElementsList();
-//    
-//    //Transfer the temperature from one element list to the other
-//    for (int i = 0; i < thermalModelElementList.size() ; i++) {
-//      //For each element in each list:
-//      auxElementInThermalModel = thermalModelElementList.get(i);
-//      auxElementInMechanicalModel = mechanicalModelElementList.get(i);
-//      //Get the incidences
-//      thermalAuxElementIncidence = auxElementInThermalModel.getIncidence();
-//      mechanicalAuxElementIncidence = auxElementInMechanicalModel.getIncidence();
-//      for (int j = 0; i < thermalAuxElementIncidence.size() ; i++) {
-//      //For each node in each element:
-//        auxNodeInThermalModel = thermalAuxElementIncidence.get(j);
-//        auxNodeInMechanicalModel = mechanicalAuxElementIncidence.get(j);
-//        //Get the temperature from the thermal analysis
-//        auxTemperature = (DoublePointValues)(auxNodeInThermalModel.getNode().getNodeValues(ElementNode.STATE_VARIABLE));
-//        //Set the temperature in the mechanical model
-//        auxNodeInMechanicalModel.getElementNodeValues().put(ElementNode.TEMPERATURE, auxTemperature);        
-//      }
-//    }
-//  }
   
   /**
    * This method sets the TEMPERATURE and the INITAL_TEMPERATURE on the
