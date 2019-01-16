@@ -223,6 +223,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       sel.setXVector(assembler.getXu());
       sel.solverB();
       sel.subFromBVector(assembler.getEu());
+      sel.subFromBVector(assembler.getHu());
       sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
       sel.subFromBVector(assembler.getNu());

@@ -219,6 +219,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       sel.setXVector(globalAssembler.getXu());
       sel.solverB();
       sel.subFromBVector(globalAssembler.getEu());
+      sel.subFromBVector(globalAssembler.getHu());
       sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
       sel.subFromBVector(globalAssembler.getNu());
@@ -249,6 +250,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         sel.setXVector(globalAssembler.getXu());
         sel.solverB();
         sel.subFromBVector(globalAssembler.getEu());
+        sel.subFromBVector(globalAssembler.getHu());
         sel.addToBVector(this.getCppXp());
         // Subtracting possibles dual variables previously set.
         sel.subFromBVector(globalAssembler.getNu());
@@ -351,6 +353,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           sel.setXVector(localAssembler.getXu());
           sel.solverB();
           sel.subFromBVector(localAssembler.getEu());
+          sel.subFromBVector(localAssembler.getHu());
           sel.addToBVector(this.getLocalCppXp());
           // Subtracting possibles dual variables previously set.
           sel.subFromBVector(localAssembler.getNu());
@@ -412,6 +415,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             sel.setXVector(localAssembler.getXu());
             sel.solverB();
             sel.subFromBVector(localAssembler.getEu());
+            sel.subFromBVector(localAssembler.getHu());
             sel.addToBVector(this.getCppXp());
             // Subtracting possibles dual variables previously set.
             sel.subFromBVector(localAssembler.getNu());
@@ -504,6 +508,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         sel.setXVector(globalAssembler.getXu());
         sel.solverB();
         sel.subFromBVector(globalAssembler.getEu());
+        sel.subFromBVector(globalAssembler.getHu());
         sel.addToBVector(this.getCppXp());
         // Subtracting possibles dual variables previously set.
         sel.subFromBVector(globalAssembler.getNu());
@@ -553,6 +558,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           sel.setXVector(globalAssembler.getXu());
           sel.solverB();
           sel.subFromBVector(globalAssembler.getEu());
+          sel.subFromBVector(globalAssembler.getHu());
           sel.addToBVector(this.getCppXp());
           // Subtracting possibles dual variables previously set.
           sel.subFromBVector(globalAssembler.getNu());
