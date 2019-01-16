@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.io.Serializable;
 import java.util.Observable;
@@ -625,6 +626,18 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
     this.loadFactorTotal = 0.0;
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
+  }
+
+  @Override
+  public LoadCombination getLoadCombination() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public void setLoadCombination(LoadCombination loadCombination) {
+    // TODO Auto-generated method stub
+    
   }
 
 }

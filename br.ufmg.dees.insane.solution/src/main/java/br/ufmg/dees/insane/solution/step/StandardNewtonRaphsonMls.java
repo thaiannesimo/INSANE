@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.SkylineMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.io.Serializable;
 import java.util.Observable;
@@ -783,6 +784,18 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
     this.loadFactorTotal = 0.0;
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
+  }
+
+  @Override
+  public LoadCombination getLoadCombination() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public void setLoadCombination(LoadCombination loadCombination) {
+    // TODO Auto-generated method stub
+    
   }
 
 }

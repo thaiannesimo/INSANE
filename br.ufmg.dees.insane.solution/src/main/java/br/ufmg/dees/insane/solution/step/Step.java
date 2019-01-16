@@ -26,14 +26,15 @@
 
 package br.ufmg.dees.insane.solution.step;
 
+import java.util.Observer;
+
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
-
-import java.util.Observer;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
  * A class defining a Step.
@@ -107,6 +108,11 @@ public interface Step {
    * @return current error
    */
   public double getCurrentError();
+  
+  /**
+   * Returns the load combination
+   */
+  public LoadCombination getLoadCombination();
 
   /**
    * Sets tolerance.
@@ -119,6 +125,13 @@ public interface Step {
    * @throws Exception An Exception can be thrown
    */
   public void execute() throws Exception;
+  
+  
+  /**
+   * Sets the load combination
+   * @param loadCombination the load combination
+   */
+  public void setLoadCombination(LoadCombination loadCombination);
 
   /**
    * Sets iterative strategy.

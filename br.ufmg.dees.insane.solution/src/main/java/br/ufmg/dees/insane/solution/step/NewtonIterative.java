@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.SkylineMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
  * A class defining Newton's Iterative Method.
@@ -540,6 +541,18 @@ public class NewtonIterative extends Observable implements Step, Cloneable, Seri
 
   @Override
   public void resetStep() {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public LoadCombination getLoadCombination() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public void setLoadCombination(LoadCombination loadCombination) {
     // TODO Auto-generated method stub
     
   }
