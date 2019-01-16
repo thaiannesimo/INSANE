@@ -171,7 +171,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
   private boolean isSplit = false;
 
   private int integrationPointType = 0;
-  
+
   /** Tag that indicates whether any dgn of this element had changed or not. */
   private boolean hasChangedDegeneration = false; //RandomParticleDistributionModel
 
@@ -446,13 +446,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public IVector getF() throws Exception {
     return this.problemDriver.getF(this);
   }
-  
-  public IVector getH() throws Exception {
-    return this.problemDriver.getH(this, 1.0);
-  }
-  
-  public IVector getH(double factor) throws Exception {
-    return this.problemDriver.getH(this, factor);
+
+  public IVector getH() {
+    return this.problemDriver.getH(this);
   }
 
   /**
@@ -794,8 +790,32 @@ public abstract class Element implements Serializable, Comparable<Element> {
     }
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     IVector res = (matrixB.mul(t.mul(displ)));
+        
+    // Verify if there are initial strains to be subtracted:
+    if (this.elementValuesContainsKey(ELEMENT_INITIAL_INTERNAL_VARIABLE)) {
+      // prescribed initial strain fields
+      ArrayList<ElementInitialStrainLoad> initialInternalVariables = (ArrayList<ElementInitialStrainLoad>) this.getElementValues().get(Element.ELEMENT_INITIAL_INTERNAL_VARIABLE);
+      Iterator<ElementInitialStrainLoad> it = initialInternalVariables.iterator();
+      while (it.hasNext()) {
+        ElementInitialStrainLoad el = it.next();
+        IVector initialInternalVar = el.getInitialStrainAtElementNaturalCoordinate(a, this, null);
+        res.sub(initialInternalVar);
+      }
+    }
+
+    if (this.elementValuesContainsKey(ELEMENT_TEMPERATURE_VARIATION)) {
+      // strain fields due to temperature variation
+      ArrayList<ElementTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementTemperatureVariationLoad>) this.getElementValues().get(Element.ELEMENT_TEMPERATURE_VARIATION);
+      Iterator<ElementTemperatureVariationLoad> iterator = temperatureVariation.iterator();
+      while (iterator.hasNext()) {
+        ElementTemperatureVariationLoad el = iterator.next();        
+        IVector initialStrainTempVar = el.getInitialStrainAtElementNaturalCoordinate(a, this, dg);
+        res.sub(initialStrainTempVar);
+      }
+    }
     return res;
   }
+
 
   /**
    * Return the Internal Variables in a provided point.
@@ -818,6 +838,29 @@ public abstract class Element implements Serializable, Comparable<Element> {
     }
     matrixB = this.degenerations.get(0).internalVariableOperatorModifier(matrixB);
     IVector res = (matrixB.mul(t.mul(displ)));
+    
+    // Verify if there are initial strains to be subtracted:
+    if (this.elementValuesContainsKey(ELEMENT_INITIAL_INTERNAL_VARIABLE)) {
+      // prescribed initial strain fields
+      ArrayList<ElementInitialStrainLoad> initialInternalVariables = (ArrayList<ElementInitialStrainLoad>) this.getElementValues().get(Element.ELEMENT_INITIAL_INTERNAL_VARIABLE);
+      Iterator<ElementInitialStrainLoad> it = initialInternalVariables.iterator();
+      while (it.hasNext()) {
+        ElementInitialStrainLoad el = it.next();
+        IVector initialInternalVar = el.getInitialStrainAtElementNaturalCoordinate(a, this, null);
+        res.sub(initialInternalVar);
+      }
+    }
+
+    if (this.elementValuesContainsKey(ELEMENT_TEMPERATURE_VARIATION)) {
+      // strain fields due to temperature variation
+      ArrayList<ElementTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementTemperatureVariationLoad>) this.getElementValues().get(Element.ELEMENT_TEMPERATURE_VARIATION);
+      Iterator<ElementTemperatureVariationLoad> iterator = temperatureVariation.iterator();
+      while (iterator.hasNext()) {
+        ElementTemperatureVariationLoad el = iterator.next();        
+        IVector initialStrainTempVar = el.getInitialStrainAtElementNaturalCoordinate(a, this, this.getDegenerations().get(0));
+        res.sub(initialStrainTempVar);
+      }
+    }    
     return res;
   }
 
@@ -878,6 +921,10 @@ public abstract class Element implements Serializable, Comparable<Element> {
     return (elmNodeStateVariables);
   }
 
+  public double getStrainEnergy() throws Exception {
+    return problemDriver.getStrainEnergy(this);
+  }
+
   /**
    * Return the Stresses in a provided point.
    * @param a The array containing the tree natural coordinates of point.
@@ -887,28 +934,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
   @SuppressWarnings("unchecked")
   public IVector getPointDualInternalVariables(double[] a) throws Exception {
     IVector pointInternalVariables = this.getPointInternalVariables(a);
-    // Verify if there are initial strains to be subtracted:
-    if (this.elementValuesContainsKey(ELEMENT_INITIAL_INTERNAL_VARIABLE)) {
-      // prescribed initial strain fields
-      ArrayList<ElementInitialStrainLoad> initialInternalVariables = (ArrayList<ElementInitialStrainLoad>) this.getElementValues().get(Element.ELEMENT_INITIAL_INTERNAL_VARIABLE);
-      Iterator<ElementInitialStrainLoad> it = initialInternalVariables.iterator();
-      while (it.hasNext()) {
-        ElementInitialStrainLoad el = it.next();
-        IVector initialInternalVar = el.getInitialStrainAtElementNaturalCoordinate(a, this, null);
-        pointInternalVariables.sub(initialInternalVar);
-      }
-    }
-
-    if (this.elementValuesContainsKey(ELEMENT_TEMPERATURE_VARIATION)) {
-      // strain fields due to temperature variation
-      ArrayList<ElementTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementTemperatureVariationLoad>) this.getElementValues().get(Element.ELEMENT_TEMPERATURE_VARIATION);
-      Iterator<ElementTemperatureVariationLoad> iterator = temperatureVariation.iterator();
-      while (iterator.hasNext()) {
-        ElementTemperatureVariationLoad el = iterator.next();        
-        IVector initialStrainTempVar = el.getInitialStrainAtElementNaturalCoordinate(a, this, this.getDegenerations().get(0));
-        pointInternalVariables.sub(initialStrainTempVar);
-      }
-    }
     return degenerations.get(0).mountDualInternalVariableVector(pointInternalVariables);
   }
 
@@ -1037,31 +1062,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * @return sigma The IVector containing the DualInternalVariables in a provided material point of a degeneration.
    * @throws Exception An Exception can be thrown
    */
-  @SuppressWarnings("unchecked")
   public IVector getMpDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
     IVector mpInternalVariables = this.getMpInternalVariables(dg, mplabel);
-    double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
-    // Verify if there are initial strains to be subtracted:
-    if (this.elementValuesContainsKey(ELEMENT_INITIAL_INTERNAL_VARIABLE)) {
-      // prescribed initial strain fields
-      ArrayList<ElementInitialStrainLoad> initialInternalVariables = (ArrayList<ElementInitialStrainLoad>) this.getElementValues().get(Element.ELEMENT_INITIAL_INTERNAL_VARIABLE);
-      Iterator<ElementInitialStrainLoad> it = initialInternalVariables.iterator();
-      while (it.hasNext()) {
-        ElementInitialStrainLoad el = it.next();
-        IVector initialStrainInternalVar = el.getInitialStrainAtElementNaturalCoordinate(a, this, dg);
-        mpInternalVariables.sub(initialStrainInternalVar);
-      }
-    }    
-    if (this.elementValuesContainsKey(ELEMENT_TEMPERATURE_VARIATION)) {
-      // strain fields due to temperature variation
-      ArrayList<ElementTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementTemperatureVariationLoad>) this.getElementValues().get(Element.ELEMENT_TEMPERATURE_VARIATION);
-      Iterator<ElementTemperatureVariationLoad> iterator = temperatureVariation.iterator();
-      while (iterator.hasNext()) {
-        ElementTemperatureVariationLoad el = iterator.next();      
-        IVector initialStrainTempVar = el.getInitialStrainAtElementNaturalCoordinate(a, this, dg);
-        mpInternalVariables.sub(initialStrainTempVar);
-      }
-    }
     return dg.getMpDualInternalVariables(mplabel, mpInternalVariables);
   }
 
@@ -1073,31 +1075,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * @return vector.
    * @throws Exception exception.
    */
-  @SuppressWarnings("unchecked")
   public IVector getMpDualInternalVariables(Degeneration dg, String mpLabel, MaterialPoint mp) throws Exception {
     IVector mpInternalVariables = this.getMpInternalVariables(dg, mpLabel, mp);
-    double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
-    // Verify if there are initial strains to be subtracted:
-    if (this.elementValuesContainsKey(ELEMENT_INITIAL_INTERNAL_VARIABLE)) {
-      // prescribed initial strain fields
-      ArrayList<ElementInitialStrainLoad> initialInternalVariables = (ArrayList<ElementInitialStrainLoad>) this.getElementValues().get(Element.ELEMENT_INITIAL_INTERNAL_VARIABLE);
-      Iterator<ElementInitialStrainLoad> it = initialInternalVariables.iterator();
-      while (it.hasNext()) {
-        ElementInitialStrainLoad el = it.next();        
-        IVector initialStrainInternalVar = el.getInitialStrainAtElementNaturalCoordinate(a, this, dg);
-        mpInternalVariables.sub(initialStrainInternalVar);
-      }
-    }
-    if (this.elementValuesContainsKey(ELEMENT_TEMPERATURE_VARIATION)) {
-      // strain fields due to temperature variation
-      ArrayList<ElementTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementTemperatureVariationLoad>) this.getElementValues().get(Element.ELEMENT_TEMPERATURE_VARIATION);
-      Iterator<ElementTemperatureVariationLoad> iterator = temperatureVariation.iterator();
-      while (iterator.hasNext()) {
-        ElementTemperatureVariationLoad el = iterator.next();
-        IVector initialStrainTempVar = el.getInitialStrainAtElementNaturalCoordinate(a, this, dg);
-        mpInternalVariables.sub(initialStrainTempVar);
-      }
-    }
     return dg.getMpDualInternalVariables(mpLabel, mpInternalVariables);
   }
 
@@ -1805,7 +1784,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public void setIntegrationPointType(int integrationPointType) {
     this.integrationPointType = integrationPointType;
   }
-  
+
 
   public boolean hasChangedDegeneration() {
     return hasChangedDegeneration;
@@ -1814,7 +1793,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public void setHasChangedDegeneration(boolean hasChangedDegeneration) {
     this.hasChangedDegeneration = hasChangedDegeneration;
   }
-  
+
   /**
    * Returns the volume of the element.
    * 
@@ -1836,15 +1815,15 @@ public abstract class Element implements Serializable, Comparable<Element> {
       double thick = this.getDegenerations().get(0).getDegenerationValues()
           .get(Degeneration.THICKNESS);
       volume = thick * ComputationalGeometry.getPolygonArea(elmPts);
-    
-    // 3D; intOrder = [x,x,x]
+
+      // 3D; intOrder = [x,x,x]
     } else if (integrationOrder.length == 3) {
       //TODO      
     } 
-    
+
     return volume;
   }
-  
+
   /**
    * Returns the vertices of this Element in a IPoint3d list
    * 
@@ -1859,16 +1838,16 @@ public abstract class Element implements Serializable, Comparable<Element> {
     for (int i = 0; i < edges.size(); i++) {
       verticesElementNode.add(edges.get(i).getNodes().get(0));
     }
-    
+
     // Changing ElmentNode to IPoint3d
     ArrayList<IPoint3d> verticesIPoint = new ArrayList<IPoint3d>();
     for (int i = 0; i < verticesElementNode.size(); i++) {
       verticesIPoint.add(verticesElementNode.get(i).getPoint());
     }
-    
+
     return verticesIPoint;
   }
-  
+
   /**
    * Returns the natural coordinates of a given point.
    * 
@@ -1898,7 +1877,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
     naturalCoords.setCsi3(naturalCoordsInPoint3d.getZ());
     return naturalCoords;
   }
-  
+
   /**
    * Removes all entries inside the list of degenerations, except the first.
    */

@@ -37,6 +37,8 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.model.femmodel.load.ElementInitialStrainLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementTemperatureVariationLoad;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation1D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -47,6 +49,7 @@ import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -223,6 +226,29 @@ public class Bar extends ParametricElement {
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     IVector displ = new IVector(this.getStateVariables());
     IVector res = (matrixB.mul(t.mul(displ)));
+    
+    // Verify if there are initial strains to be subtracted:
+    if (this.elementValuesContainsKey(ELEMENT_INITIAL_INTERNAL_VARIABLE)) {
+      // prescribed initial strain fields
+      ArrayList<ElementInitialStrainLoad> initialInternalVariables = (ArrayList<ElementInitialStrainLoad>) this.getElementValues().get(Element.ELEMENT_INITIAL_INTERNAL_VARIABLE);
+      Iterator<ElementInitialStrainLoad> it = initialInternalVariables.iterator();
+      while (it.hasNext()) {
+        ElementInitialStrainLoad el = it.next();
+        IVector initialInternalVar = el.getInitialStrainAtElementNaturalCoordinate(a, this, null);
+        res.sub(initialInternalVar);
+      }
+    }
+
+    if (this.elementValuesContainsKey(ELEMENT_TEMPERATURE_VARIATION)) {
+      // strain fields due to temperature variation
+      ArrayList<ElementTemperatureVariationLoad> temperatureVariation = (ArrayList<ElementTemperatureVariationLoad>) this.getElementValues().get(Element.ELEMENT_TEMPERATURE_VARIATION);
+      Iterator<ElementTemperatureVariationLoad> iterator = temperatureVariation.iterator();
+      while (iterator.hasNext()) {
+        ElementTemperatureVariationLoad el = iterator.next();        
+        IVector initialStrainTempVar = el.getInitialStrainAtElementNaturalCoordinate(a, this, dg);
+        res.sub(initialStrainTempVar);
+      }
+    }
     return res;
   }
 

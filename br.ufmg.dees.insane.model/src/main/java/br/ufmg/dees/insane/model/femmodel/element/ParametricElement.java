@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.model.femmodel.element;
 
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.util.ListIterator;
 
 /**
  * A class representing a parametric element.
@@ -149,8 +149,8 @@ public abstract class ParametricElement extends Element {
     pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
     return pointCoords;
   }
-  
-  
+
+
 
   @Override
   public void init() {
@@ -167,7 +167,7 @@ public abstract class ParametricElement extends Element {
     }
     //adjust the number of degenerations
     int actualNumberOfDegen = this.getDegenerations().size();
-    
+
     if (dgNumber > actualNumberOfDegen) {
       for (int i = 1; i <= (dgNumber - actualNumberOfDegen) ; i++ ) {
         this.addDegeneration(this.getDegenerations().get(0));
@@ -181,7 +181,7 @@ public abstract class ParametricElement extends Element {
     } else {
       super.init();
     }
-    
+
   }
 
   /**
