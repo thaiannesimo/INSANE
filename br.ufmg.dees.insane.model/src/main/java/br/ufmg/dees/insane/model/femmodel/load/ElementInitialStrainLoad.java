@@ -57,9 +57,6 @@ import br.ufmg.dees.insane.util.loads.PointLoad;
 public class ElementInitialStrainLoad extends ElementLoad {
   
   private static final long serialVersionUID = 1L;
-
-  /** The load factor multiplier to scale this element load*/
-  protected double loadFactor;
   
   /** The geometric dominion of this element load*/
   protected int geometricDominion;
@@ -69,7 +66,6 @@ public class ElementInitialStrainLoad extends ElementLoad {
    */
   public ElementInitialStrainLoad() {
     super();
-    this.loadFactor = 1.0;
   }
   
   /**
@@ -77,7 +73,6 @@ public class ElementInitialStrainLoad extends ElementLoad {
    */
   public ElementInitialStrainLoad(int geometricDominion) {
     super();
-    this.loadFactor = 1.0;
     this.geometricDominion = geometricDominion;
     this.initShape();
   }
@@ -99,28 +94,13 @@ public class ElementInitialStrainLoad extends ElementLoad {
    */
   public ElementInitialStrainLoad(ElementLoad el) {
     super(el);    
-    this.loadFactor = 1.0;
     this.geometricDominion = ((ElementInitialStrainLoad)el).getGeometricDominion();
     this.initShape();
   }
   
   
 
-  /**
-   * Returns the load factor
-   * @return the load factor
-   */
-  public double getLoadFactor() {
-    return loadFactor;
-  }
 
-  /**
-   * Sets the load factor
-   * @param the load factor
-   */
-  public void setLoadFactor(double loadFactor) {
-    this.loadFactor = loadFactor;
-  }
 
   /**
    * Returns the initial strain at the element's natural coordinate
@@ -129,9 +109,7 @@ public class ElementInitialStrainLoad extends ElementLoad {
    * @return
    */
   public IVector getInitialStrainAtElementNaturalCoordinate(double[] naturalCoords, Element e, Degeneration d) {
-    IVector initialStrain = this.getLoadAtNaturalCoordinate(e, naturalCoords);
-    initialStrain.scale(loadFactor);
-    return initialStrain;
+    return this.getLoadAtNaturalCoordinate(e, naturalCoords);
   }
   
   /**
