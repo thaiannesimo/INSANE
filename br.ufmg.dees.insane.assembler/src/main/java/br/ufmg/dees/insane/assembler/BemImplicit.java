@@ -2823,4 +2823,34 @@ public class BemImplicit extends BemAssembler {
     return null;
   }
 
+  @Override
+  public IVector getH() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IVector getHu() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public IVector getHp() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  @Override
+  public double getStrainEnergy() throws Exception {
+    // TODO Auto-generated method stub
+    return 0;
+  }
+
+  @Override
+  public void setTempVarLoading(LoadCombination loadCombination, double actualLoadFactor, double previousLoadFactor, IVector propTempVarLd, IVector constTempVarLd) {
+    // TODO Auto-generated method stub
+    
+  }
+
 }

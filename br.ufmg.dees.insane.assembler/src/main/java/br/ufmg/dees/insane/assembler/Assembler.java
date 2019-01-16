@@ -71,6 +71,13 @@ public interface Assembler {
    * @return The the size of the Xu vector.
    */
   public abstract int getSizeOfXu();
+  
+  /**
+   * Calculates the strain energy of the model
+   * @return The strain energy of the model
+   * @throws Exception
+   */
+  public abstract double getStrainEnergy() throws Exception;
 
   /**
    * Sets the size of the Xu vector.
@@ -238,6 +245,7 @@ public interface Assembler {
    * Adds the value of the prescribed X to the calculated ones.
    */
   public abstract void setXp();
+  
 
   /**
    * Returns the Xp of this Assembler Model.
@@ -397,6 +405,32 @@ public interface Assembler {
    * @throws Exception An exception can be thrown
    */
   public abstract IVector getFp() throws Exception;
+  
+  /**
+   * Returns the Ep of this Assembler Model.
+   * 
+   * <p>The data is stored in the same order of equations.<br>
+   * Ex.: Ep[0] is related to equation 1.
+   * @return The Ep of this Assembler Model.
+   */
+  public abstract IVector getH();
+
+  /**
+   * Returns the Eu vector necessary to calculate the Ru.
+   * @return The Eu vector necessary to calculate the Ru.
+   */
+  public abstract IVector getHu();
+
+  /**
+   * Returns the Hp of this Assembler Model.
+   * 
+   * <p>The data is stored in the same order of equations.<br>
+   * Ex.: Hp[0] is related to equation 1.
+   * @return The Hp of this Assembler Model.
+   * @throws Exception An exception can be thrown
+   */
+  public abstract IVector getHp() throws Exception;
+ 
 
   /**
    * Returns the matrix C of this Assembler Model.
@@ -719,6 +753,15 @@ public interface Assembler {
    */
   public abstract IVector setProportionalLoad(LoadCombination lcomb, double time) throws Exception;
 
+  /**
+   * Sets temperature variation constant and proportional loadings on the vectors passed by the parameters.
+   * @param lcomb The load combination
+   * @param loadFactor The load factor of the proportional loading
+   * @param propTempVarLd The proportional loading to be evaluated
+   * @param constTempVarLd The constant loading to be evaluated
+   */
+  public void setTempVarLoading(LoadCombination loadCombination, double actualLoadFactor, double previousLoadFactor, IVector propTempVarLd, IVector constTempVarLd);
+  
   /**
    * Sets a constant load.
    * @return The constant load.

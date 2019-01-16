@@ -460,6 +460,16 @@ public class FemAssembler implements Assembler, Serializable {
     }
     return (pr);
   }
+  
+  public double getStrainEnergy() throws Exception {
+    double strainEnergy = 0.0;
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      strainEnergy = strainEnergy + element.getStrainEnergy();
+    }
+    return strainEnergy;
+  }
 
   @Override
   public IVector getE() {
@@ -543,6 +553,69 @@ public class FemAssembler implements Assembler, Serializable {
       }
     }
     return (efv);
+  }
+  
+  @Override
+  public IVector getH() {
+    IVector h = new IVector(this.getSizeOfX());
+    h.zero();
+    IVector hp = this.getHp();
+    for (int i = 0; i < hp.getSize(); i++) {
+      h.setElement(i, hp.getElement(i));
+    }
+    IVector hu = this.getHu();
+    int cont = 0;
+    for (int i = hp.getSize(); i < h.getSize(); i++) {
+      h.setElement(i, hu.getElement(cont));
+      cont++;
+    }
+    return (h);
+  }
+
+  @Override
+  public IVector getHp() {
+    IVector efv = new IVector(this.getSizeOfXu());
+    efv.zero();
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      int[] redEquations = this.getElementEquations(element);
+      IVector h = element.getH();
+      // Adding elements' equivalent DualVariable vector to model's equivalent
+      // DualVariable vector
+      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+        int a = redEquations[i];
+        if (a > 0) {
+          efv.setElement(a - 1, efv.getElement(a - 1) + h.getElement(i));
+        }
+      }
+    }
+    return (efv);
+  }
+
+  @Override
+  public IVector getHu() {
+    if (this.getSizeOfXp() == 0) {
+      IVector refv0 = new IVector(1);
+      refv0.zero();
+      return refv0;
+    }
+    IVector refv = new IVector(this.getSizeOfXp());
+    refv.zero();
+    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      int[] redEquations = this.getElementEquations(element);
+      IVector h = element.getH();
+      // Adding elements' stiffness matrix to model's stiffness matrix
+      for (int i = 0; i < h.getSize(); i++) {
+        int a = redEquations[i];
+        if (a < 0) {
+          refv.setElement((-a) - 1, refv.getElement((-a) - 1) + h.getElement(i));
+        }
+      }
+    }
+    return (refv);
   }
 
   @Override
@@ -1169,7 +1242,6 @@ public class FemAssembler implements Assembler, Serializable {
       ArrayList<ElementLoad> elLineList = new ArrayList<ElementLoad>();
       while (elIter.hasNext()) {
         ElementLineLoad el = new ElementLineLoad(elIter.next());
-        // el.setShape(this.getLineLoadFunction(el.getNumberOfLoads()));
         el.scale(lcase.getValue(time));
         elLineList.add(el);
       }
@@ -1186,7 +1258,6 @@ public class FemAssembler implements Assembler, Serializable {
       ArrayList<ElementLoad> elAreaList = new ArrayList<ElementLoad>();
       while (elIter.hasNext()) {
         ElementAreaLoad el = new ElementAreaLoad(elIter.next());
-        // el.setShape(this.getAreaLoadFunction(el.getNumberOfLoads()));
         el.scale(lcase.getValue(time));
         elAreaList.add(el);
       }
@@ -1203,7 +1274,6 @@ public class FemAssembler implements Assembler, Serializable {
       ArrayList<ElementLoad> elVolumeList = new ArrayList<ElementLoad>();
       while (elIter.hasNext()) {
         ElementVolumeLoad el = new ElementVolumeLoad(elIter.next());
-        // el.setShape(this.getVolumeLoadFunction(el.getNumberOfLoads()));
         el.scale(lcase.getValue(time));
         elVolumeList.add(el);
       }
@@ -1227,23 +1297,6 @@ public class FemAssembler implements Assembler, Serializable {
       elm.getElementValues().put(Element.ELEMENT_INITIAL_INTERNAL_VARIABLE, elIniIntVarList);
     }
 
-    // Setting element temperature variation loads
-    HashMap<Element, ArrayList<ElementLoad>> eltvmap = this.getModel().getLoading(lcase.getLabel()).getElmTempVarLoads();
-    Set<Element> elmTempVarKeys = eltvmap.keySet();
-    Iterator<Element> elmTempVarIter = elmTempVarKeys.iterator();
-    while (elmTempVarIter.hasNext()) {
-      Element elm = elmTempVarIter.next();
-      ArrayList<ElementLoad> elList = eltvmap.get(elm);
-      ListIterator<ElementLoad> elIter = elList.listIterator();
-      ArrayList<ElementLoad> elTempVarList = new ArrayList<ElementLoad>();
-      while (elIter.hasNext()) {
-        ElementTemperatureVariationLoad el = new ElementTemperatureVariationLoad(elIter.next());
-        el.scale(lcase.getValue(time));
-        elTempVarList.add(el);
-      }
-      elm.getElementValues().put(Element.ELEMENT_TEMPERATURE_VARIATION, elTempVarList);
-    }
-
     // Setting thermal loads
     HashMap<Element, DoublePointValues> tlmap = this.getModel().getLoading(lcase.getLabel()).getThermalLoads();
     Set<Element> tlKeys = tlmap.keySet();
@@ -1254,9 +1307,146 @@ public class FemAssembler implements Assembler, Serializable {
       dpv.scale(lcase.getValue(time));
       elm.getElementValues().put(Element.TEMPERATURE_VARIATION, dpv);
     }
-
   }
 
+  
+  private void setTempVarLoading(LoadCase lcase) {
+    // Setting element temperature variation loads
+    HashMap<Element, ArrayList<ElementLoad>> eltvmap = this.getModel().getLoading(lcase.getLabel()).getElmTempVarLoads();
+    Set<Element> elmTempVarKeys = eltvmap.keySet();
+    Iterator<Element> elmTempVarIter = elmTempVarKeys.iterator();
+    while (elmTempVarIter.hasNext()) {
+      Element elm = elmTempVarIter.next();
+      ArrayList<ElementLoad> previousValues = (ArrayList<ElementLoad>)elm.getElementValues().get(Element.ELEMENT_TEMPERATURE_VARIATION);
+      ArrayList<ElementLoad> elList = eltvmap.get(elm);
+      ListIterator<ElementLoad> elIter = elList.listIterator();
+      ArrayList<ElementLoad> elTempVarList = new ArrayList<ElementLoad>();
+      while (elIter.hasNext()) {
+        ElementTemperatureVariationLoad el = new ElementTemperatureVariationLoad(elIter.next());
+        elTempVarList.add(el);
+      }
+      if (!(previousValues == null)) {
+        elTempVarList.addAll(previousValues);
+      }      
+      elm.getElementValues().put(Element.ELEMENT_TEMPERATURE_VARIATION, elTempVarList);
+    }
+  }
+  
+  @Override
+  public void setTempVarLoading(LoadCombination loadCombination, double actualLoadFactor, double previousLoadFactor, IVector propTempVarLd, IVector constTempVarLd) {
+    //Reinitializing the vectors for the calculations
+    propTempVarLd.zero();
+    constTempVarLd.zero();
+    
+    //Auxiliary vector
+    IVector efv;
+    
+    //Reinitialize the loading map
+    this.initLoading();
+    //Add the constant loading relative to each constant load case
+    Iterator<LoadCase> iteConst = loadCombination.getLoadCasesList().iterator();   
+    while (iteConst.hasNext()) {
+      LoadCase lcase = iteConst.next();
+      if (!(lcase.isIncremental())) {
+        this.setTempVarLoading(lcase);
+        efv = this.getHp();
+        constTempVarLd.add(efv);
+      }
+    }
+    
+    //Reinitialize the loading map
+    this.initLoading();
+    //Add the constant loading relative to the previous steps
+    Iterator<LoadCase> itePreviousProp = loadCombination.getLoadCasesList().iterator();   
+    while (itePreviousProp.hasNext()) {
+      LoadCase lcase = itePreviousProp.next();
+      if ((lcase.isIncremental())) {
+        this.setTempVarLoading(lcase, previousLoadFactor);
+        efv = this.getHp();
+        constTempVarLd.add(efv);
+      }
+    }
+        
+    //Reinitialize the loading map
+    this.initLoading();
+    //Add the proportional loading in the current step, relative to each proportional load case 
+    Iterator<LoadCase> iteProp = loadCombination.getLoadCasesList().iterator();   
+    while (iteProp.hasNext()) {
+      LoadCase lcase = iteProp.next();
+      if (lcase.isIncremental()) {
+        this.setTempVarLoading(lcase, previousLoadFactor, actualLoadFactor);
+        efv = this.getHp();
+        propTempVarLd.add(efv);
+      }
+    }
+    
+    //Refill the constant loading to the loading map, removed during the calculation
+    //of the proportional loading
+    Iterator<LoadCase> iteConst2 = loadCombination.getLoadCasesList().iterator();   
+    while (iteConst2.hasNext()) {
+      LoadCase lcase = iteConst2.next();
+      if (!(lcase.isIncremental())) {
+        this.setTempVarLoading(lcase);
+      }
+    }
+    
+    //Refill the constant loading relative to the previous steps of the proportional load
+    Iterator<LoadCase> itePreviousProp2 = loadCombination.getLoadCasesList().iterator();   
+    while (itePreviousProp2.hasNext()) {
+      LoadCase lcase = itePreviousProp2.next();
+      if ((lcase.isIncremental())) {
+        this.setTempVarLoading(lcase, previousLoadFactor);
+      }
+    }
+  }
+  
+  private void setTempVarLoading(LoadCase lcase, double previousLoadFactor, double actualLoadFactor) {    
+    // Setting element temperature variation loads
+    HashMap<Element, ArrayList<ElementLoad>> eltvmap = this.getModel().getLoading(lcase.getLabel()).getElmTempVarLoads();
+    Set<Element> elmTempVarKeys = eltvmap.keySet();
+    Iterator<Element> elmTempVarIter = elmTempVarKeys.iterator();
+    while (elmTempVarIter.hasNext()) {
+      Element elm = elmTempVarIter.next();
+      ArrayList<ElementLoad> previousValues = (ArrayList<ElementLoad>)elm.getElementValues().get(Element.ELEMENT_TEMPERATURE_VARIATION);
+      ArrayList<ElementLoad> elList = eltvmap.get(elm);
+      ListIterator<ElementLoad> elIter = elList.listIterator();
+      ArrayList<ElementLoad> elTempVarList = new ArrayList<ElementLoad>();
+      while (elIter.hasNext()) {
+        ElementTemperatureVariationLoad el = new ElementTemperatureVariationLoad(elIter.next());
+        el.scale(previousLoadFactor, actualLoadFactor);
+        elTempVarList.add(el);
+      }
+      if (!(previousValues == null)) {
+        elTempVarList.addAll(previousValues);
+      } 
+      elm.getElementValues().put(Element.ELEMENT_TEMPERATURE_VARIATION, elTempVarList);
+    }
+  }  
+  
+  private void setTempVarLoading(LoadCase lcase, double lf) {    
+    // Setting element temperature variation loads
+    HashMap<Element, ArrayList<ElementLoad>> eltvmap = this.getModel().getLoading(lcase.getLabel()).getElmTempVarLoads();
+    Set<Element> elmTempVarKeys = eltvmap.keySet();
+    Iterator<Element> elmTempVarIter = elmTempVarKeys.iterator();
+    while (elmTempVarIter.hasNext()) {
+      Element elm = elmTempVarIter.next();
+      ArrayList<ElementLoad> previousValues = (ArrayList<ElementLoad>)elm.getElementValues().get(Element.ELEMENT_TEMPERATURE_VARIATION);
+      ArrayList<ElementLoad> elList = eltvmap.get(elm);
+      ListIterator<ElementLoad> elIter = elList.listIterator();
+      ArrayList<ElementLoad> elTempVarList = new ArrayList<ElementLoad>();
+      while (elIter.hasNext()) {
+        ElementTemperatureVariationLoad el = new ElementTemperatureVariationLoad(elIter.next());
+        el.scale(lf);
+        elTempVarList.add(el);
+      }
+      if (!(previousValues == null)) {
+        elTempVarList.addAll(previousValues);
+      } 
+      elm.getElementValues().put(Element.ELEMENT_TEMPERATURE_VARIATION, elTempVarList);
+    }
+  }
+
+  
   @Override
   public void initLoading() {
     Iterator<Node> iterator = this.getModel().getNodesList().iterator();
@@ -1358,6 +1548,58 @@ public class FemAssembler implements Assembler, Serializable {
     }
     return propLoading;
   }
+  
+
+  
+  
+  private IVector setTempVarPropLoad(LoadCombination lcomb, double loadFactor) throws Exception {
+    IVector propTempVarLoading = new IVector(this.getSizeOfXu());
+    IVector efv = new IVector(this.getSizeOfXu());
+    propTempVarLoading.zero();
+    Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+    while (ite.hasNext()) {
+      LoadCase lcase = ite.next();
+      if (lcase.isIncremental()) {
+        this.setTempVarLoading(lcase, loadFactor);
+        efv = this.getHp();
+        propTempVarLoading.add(efv);
+      }
+    }
+    return propTempVarLoading;
+  }
+
+  private IVector setTempVarConstLoad(LoadCombination lcomb, double loadFactor) throws Exception {
+    IVector constTempVarLoading = new IVector(this.getSizeOfXu());
+    IVector efv = new IVector(this.getSizeOfXu());
+    constTempVarLoading.zero();
+    Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+    while (ite.hasNext()) {
+      LoadCase lcase = ite.next();
+      if (! lcase.isIncremental()) {
+        this.setTempVarLoading(lcase, loadFactor);
+        efv = this.getHp();
+        constTempVarLoading.add(efv);
+      }
+    }
+    return constTempVarLoading;
+  }
+  
+  private IVector setTempVarConstLoad(LoadCombination lcomb) throws Exception {
+    IVector constTempVarLoading = new IVector(this.getSizeOfXu());
+    IVector efv = new IVector(this.getSizeOfXu());
+    constTempVarLoading.zero();
+    Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+    while (ite.hasNext()) {
+      LoadCase lcase = ite.next();
+      if (! lcase.isIncremental()) {
+        this.setTempVarLoading(lcase);
+        efv = this.getHp();
+        constTempVarLoading.add(efv);
+      }
+    }
+    return constTempVarLoading;
+  }
+  
 
   @Override
   public IVector setConstantLoad() throws Exception {
