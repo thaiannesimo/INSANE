@@ -85,6 +85,30 @@ public class ElementTemperatureVariationLoad extends ElementInitialStrainLoad {
       }
     }
   }
+  
+  /**
+   * Scales this load so that it reflects a temperature variation inside the
+   * original interval.
+   * @param previousFactor The previous scaling factor.
+   * @param actualFactor The actual scaling factor.
+   */
+  public void scale(double previousFactor, double actualFactor) {
+    ArrayList<PointLoad> pointLoads = this.getPointLoadsList();
+    ListIterator<PointLoad> pls = pointLoads.listIterator();
+    while (pls.hasNext()) {
+      PointLoad pl = pls.next();
+      if (pl.getSize() == 2) {
+        double referenceTemp = pl.getLoad(0);
+        double finalTemp = pl.getLoad(1);
+        //Scale the reference temperature to a value in the interval, taking the
+        //beginning as a reference
+        pl.setLoad(0, referenceTemp + previousFactor * (finalTemp - referenceTemp));
+        
+        //Scale the final temperature relative to the beginning of the interval
+        pl.setLoad(1, referenceTemp + actualFactor * (finalTemp - referenceTemp));
+      }
+    }
+  } 
 
   
   @Override
@@ -100,11 +124,7 @@ public class ElementTemperatureVariationLoad extends ElementInitialStrainLoad {
       //the lower temperature
       ti = temperatureValues.getElement(0);      
       //the end temperature
-      tf = temperatureValues.getElement(1);
-      //the temperature difference before the scaling factor
-      double tempDiff = tf - ti;      
-      //scale the temperature difference
-      tf = ti + loadFactor*tempDiff;
+      tf = temperatureValues.getElement(1);  
       
       //get the thermal expansion coefficients:
       double[] coeff = d.getMaterial().getMaterialValueAsVector(Material.THERMAL_COEFF);
@@ -130,8 +150,7 @@ public class ElementTemperatureVariationLoad extends ElementInitialStrainLoad {
       return thermalStrainVector;
     } else {
       return null;
-    }
-    
+    }    
   }
 
   @Override
