@@ -38,7 +38,8 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
  * The methodology follows the one presented by Logan in his book:
  * A First Course in the Finite Element Method. The algorithm is
  * available in the chapter Time-Dependent Heat Transfer.
- * @author gg_bo
+ * @author Guilherme Botelho, Rodrigo Peixoto, Roque Pitangueira
+ * @since July 2017, last modified January 2019
  *
  */
 public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
@@ -101,28 +102,11 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
    */
   private IVector nextUnknownFluxes;
 
-  //  /**
-  //   * The prescribed thermal fluxes of previous integration step of this solution.
-  //   */
-  //  private IVector actualPrescFluxes;
-  //  
-  //  /**
-  //   * The prescribed thermal fluxes of actual integration step of this solution.
-  //   */
-  //  private IVector nextPrescFluxes; 
-
-
   /**
    * A LinearEquationSystems instance to enable different solution methods.
    */
   private final LinearEquationSystems sel = new LinearEquationSystems();
 
-  ///**
-  //* Initializes the solution from a map.
-  //* @param map map
-  //*/
-  //public void setThermalEquilibriumPath(HashMap<String, Object> map) {
-  //}
 
   /**
    * A matrix representing a equivalent thermal stiffness.
@@ -207,15 +191,15 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
     this.setBpp(this.getAssembler().getBpp());
 
     //Calculates equivalent matrices to be used during the solution process
-    ktildeUu = ktildeUu(this.getTimeStepLength());
-    ktildeUp = ktildeUp(this.getTimeStepLength());
-    ktildePu = ktildePu(this.getTimeStepLength());
-    ktildePp = ktildePp(this.getTimeStepLength());
+    ktildeUu = calculatektildeUu(this.getTimeStepLength());
+    ktildeUp = calculatektildeUp(this.getTimeStepLength());
+    ktildePu = calculatektildePu(this.getTimeStepLength());
+    ktildePp = calculateKtildePp(this.getTimeStepLength());
 
-    ftildeUu = ftildeUu(this.getTimeStepLength());
-    ftildeUp = ftildeUp(this.getTimeStepLength());
-    ftildePu = ftildePu(this.getTimeStepLength());
-    ftildePp = ftildePp(this.getTimeStepLength());
+    ftildeUu = calculateFtildeUu(this.getTimeStepLength());
+    ftildeUp = calculateFtildeUp(this.getTimeStepLength());
+    ftildePu = calculateFtildePu(this.getTimeStepLength());
+    ftildePp = calculateFtildePp(this.getTimeStepLength());
 
     //Allocate memory for the auxiliary external actions
     this.setExternalActions(new IMatrix(this.getAssembler().getSizeOfXu(), 2));
@@ -423,7 +407,7 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
    * @param deltaT the time length of the current integration step.
    * @return The kTilde matrix
    */
-  protected IMatrix ktildeUu(double deltaT) {
+  protected IMatrix calculatektildeUu(double deltaT) {
     IMatrix ktildeUu = new IMatrix(this.getCuu());
     ktildeUu.scale(newmarkFactor);
     IMatrix aux = new IMatrix(this.getBuu());
@@ -437,7 +421,7 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
    * @param deltaT the time length of the current integration step.
    * @return The kTildeUp matrix
    */
-  protected IMatrix ktildeUp(double deltaT) {
+  protected IMatrix calculatektildeUp(double deltaT) {
     IMatrix ktildeUp = new IMatrix(this.getCup());
     ktildeUp.scale(newmarkFactor);
     IMatrix aux = new IMatrix(this.getBup());
@@ -451,7 +435,7 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
    * @param deltaT the time length of the current integration step.
    * @return The kTildePu matrix
    */
-  protected IMatrix ktildePu(double deltaT) {
+  protected IMatrix calculatektildePu(double deltaT) {
     IMatrix ktildePu = new IMatrix(this.getCpu());
     ktildePu.scale(newmarkFactor);
     IMatrix aux = new IMatrix(this.getBpu());
@@ -465,7 +449,7 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
    * @param deltaT the time length of the current integration step.
    * @return The kTildePp matrix
    */
-  protected IMatrix ktildePp(double deltaT) {
+  protected IMatrix calculateKtildePp(double deltaT) {
     IMatrix ktildePp = new IMatrix(this.getCpp());
     ktildePp.scale(newmarkFactor);
     IMatrix aux = new IMatrix(this.getBpp());
@@ -479,7 +463,7 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
    * @param deltaT the time length of the current integration step.
    * @return The fTilde vector
    */
-  protected IMatrix ftildeUu(double deltaT) {
+  protected IMatrix calculateFtildeUu(double deltaT) {
     IMatrix ftilde = new IMatrix(this.getBuu());
     ftilde.scale(1.0 / deltaT);
     IMatrix aux = new IMatrix(this.getCuu());
@@ -493,7 +477,7 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
    * @param deltaT the time length of the current integration step.
    * @return The fTildeUp vector
    */
-  protected IMatrix ftildeUp(double deltaT) {
+  protected IMatrix calculateFtildeUp(double deltaT) {
     IMatrix ftildeUp = new IMatrix(this.getBup());
     ftildeUp.scale(1.0 / deltaT);
     IMatrix aux = new IMatrix(this.getCup());
@@ -507,7 +491,7 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
    * @param deltaT the time length of the current integration step.
    * @return The fTildePu vector
    */
-  protected IMatrix ftildePu(double deltaT) {
+  protected IMatrix calculateFtildePu(double deltaT) {
     IMatrix ftildePu = new IMatrix(this.getBpu());
     ftildePu.scale(1.0 / deltaT);
     IMatrix aux = new IMatrix(this.getCpu());
@@ -521,7 +505,7 @@ public class LinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
    * @param deltaT the time length of the current integration step.
    * @return The fTildePp vector
    */
-  protected IMatrix ftildePp(double deltaT) {
+  protected IMatrix calculateFtildePp(double deltaT) {
     IMatrix ftildePp = new IMatrix(this.getBpp());
     ftildePp.scale(1.0 / deltaT);
     IMatrix aux = new IMatrix(this.getCpp());
