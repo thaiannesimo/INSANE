@@ -147,6 +147,8 @@ public class CellNewIncidencesGenerationCriteria {
         dgn.init(be.getInitialLocBandwidth());
 
         ((BemNode) be.getIncidence().get(i).getNode()).setDgn(dgn);
+        
+        ((BemDegenerationForCsda) ((BemNode) be.getIncidence().get(i).getNode()).getDgn()).setIsNewNode(true);
 
       }
       

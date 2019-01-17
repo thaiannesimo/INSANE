@@ -2259,11 +2259,15 @@ public class BemImplicit extends BemAssembler {
       if (newbes.size() != 0) {
         ((BemModel) getModel()).activateGivenInternalElements(newbes); // Ok
         numberEquationsForNewIncidences(newbes);
-        ((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getIncidence().get(0).getNode()).setActive(false);
+        //((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getIncidence().get(0).getNode()).setActive(false);
         assembleMatricesForNewIncidences(newbes);
-        ((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getIncidence().get(0).getNode()).setActive(true);
         setInternalDisplacementSolutionOnNewNodes(newbes, factor);
         setStrainSolutionOnNewNodes(newbes, factor);
+        //((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getIncidence().get(0).getNode()).setActive(true);
+        
+        ((BemDegenerationForCsda) ((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIncidence().get(1).getNode()).getDgn()).setIsNewNode(false);
+        ((BemDegenerationForCsda) ((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIncidence().get(2).getNode()).getDgn()).setIsNewNode(false);
+        
         updated = true;
       }
 
@@ -2364,10 +2368,14 @@ public class BemImplicit extends BemAssembler {
         }
 
         assembleNewElementsForGivenOldOrNewNode(matrices, ccp, newbes);
+        
+        if (isNewNode(newbes, ccp) && ((BemDegenerationForCsda) ccp.getDgn()).getIsNewNode()) { // Inserted - Tiago 16-01-2019
+          assembleOldElementsForGivenNewNode(matrices, ccp, newbes); // Inserted - Tiago 16-01-2019
+        } // Inserted - Tiago 16-01-2019
 
-        if (isNewNode(newbes, ccp)) {
+/*        if (isNewNode(newbes, ccp)) {
           assembleOldElementsForGivenNewNode(matrices, ccp, newbes);
-        }
+        }*/
 
       }
     }
@@ -2879,7 +2887,7 @@ public class BemImplicit extends BemAssembler {
 
     for (Node n : model.getNodesList()) {
       BemNode bn = (BemNode) n;
-      if (isNewNode(newbes, bn)) {
+        if (isNewNode(newbes, bn)) {
         newNodes.add(bn);
       }
     }
@@ -2931,9 +2939,9 @@ public class BemImplicit extends BemAssembler {
    * @param newbes The list of new elements.
    */
   public void setStrainSolutionOnNewNodes(ArrayList<BemElement> newbes, double factor) {
-
+    
     IVector vectorEnn = getStrainSolutionVector();
-
+    
     IMatrix matNs = getmNs();
     IMatrix matMs = getmMs();
 
@@ -2979,7 +2987,7 @@ public class BemImplicit extends BemAssembler {
     // DOMAIN FIELD RECOVERY FOR NEW NODES
     //---------------------------------------------------------
     //---------------------------------------------------------
-
+      
     ArrayList<Integer> ccpDivEquations = ccp.getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
 
     ArrayList<BemElement> ccpDomainActiveElements = ((BemModel) getModel())
@@ -3081,6 +3089,7 @@ public class BemImplicit extends BemAssembler {
         }
       }
     }
+  
   }
 
   /** Adds the contribution of the free terms of the second BIE for new nodes.
@@ -3213,6 +3222,7 @@ public class BemImplicit extends BemAssembler {
         }
       }
     }
+    
   }
 
   //-------------------------------------------------------------------------------

@@ -80,7 +80,17 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   
   private IMatrix mInterfaceEt2;
   
+  boolean isNewNode = false;
+  
   // --------------------------------------------------------------------
+  
+  public void setIsNewNode(boolean isNewNode) {
+    this.isNewNode = isNewNode;
+  }
+  
+  public boolean getIsNewNode() {
+    return this.isNewNode;
+  }
 
   public void setMinterfaceEtmatrix(IMatrix mInterfaceEt) {
     this.mInterfaceEt = mInterfaceEt;
