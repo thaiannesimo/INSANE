@@ -112,6 +112,24 @@ public class DiscontinuityGeometryHandler3D {
   private Vector<Integer> m_TriangleOfTriangulationInObjectTriangleId;
   private Vector<Integer> m_TriangleOfTriangulationInObjectTetrahedronId;
   private Surface3d surface3d;
+  public Map<Integer, List<double[]>> trianglesError1 = new HashMap<Integer, List<double[]>>();
+  /*INTERNAL DATA*/
+  // define properties of the tetrahedra and triangles
+  private static int numberOfNodesTriangle = 3;
+  private static int numberOfNodesTetrahedron = 4;
+  private static int[][] nodesOnTriangleEdges = {{0, 1}, {1, 2}, {2, 0}};
+  private static int[][] edgesOnTriangleNodes = {{0, 2}, {0, 1}, {1, 2}};
+  /*SOLID DATA*/
+  private int[][] objectConnectTetrahedra;
+  private int numberOfObjectPoints;
+  private int numberOfObjectTetrahedra;
+  private AABB_tree_Triangle_3_soup objectAaBbTree;
+  private int [][] objectConnectTriangle;
+  private int [][] objectConnectSegment;
+  private Vector<Triangle_3> objectTriangles;
+  private Vector<Segment_3> objectSegments;
+  /*CUT DATA*/
+  public List<Point_3> cutPointsList;
   
   /** Number of additional  branch enriched layers to be applied on branch enrichment. */
   private int numAddBranchEnrLayers;
@@ -154,43 +172,29 @@ public class DiscontinuityGeometryHandler3D {
   }
   
   /**
-   * Initializes the internal parameters of class DiscontinuityGeometryHandler3D.
-   * @param solid The name of the vtk file containing the solid to be cut
-   * @param surface The name of the vtk file containing the cutter surface
-   * @param numAddBranchEnrLayers Number of additional  branch enriched layers to be applied on branch enrichment
+   * Initializes the internal parameters of the solid in class DiscontinuityGeometryHandler3D.
+   * @param solid the name of the vtk file containing the solid to be cut
    */
-  public void init(String solid, String surface, int numAddBranchEnrLayers) throws IOException {
-    
+  public void initSolid(String solid) throws IOException {
     this.setTreatGeometry1(false);
     this.setTreatGeometry2(false);
-    
-    this.numAddBranchEnrLayers = numAddBranchEnrLayers;
-    /*INTERNAL DATA*/
-    // define properties of the tetrahedra and triangles
-    int numberOfNodesTriangle = 3;
-    int numberOfNodesTetrahedron = 4;
-
-    int[][] nodesOnTriangleEdges = {{0, 1}, {1, 2}, {2, 0}};
-    int[][] edgesOnTriangleNodes = {{0, 2}, {0, 1}, {1, 2}};
-
     /*GET OBJECT*/
-
     // define the reader, the grid, the points and the array, to receive information read from the vtk file
     vtkUnstructuredGridReader reader = new vtkUnstructuredGridReader();
     reader.SetFileName(solid.toString());
     reader.Update();
     vtkUnstructuredGrid myGrid = reader.GetOutput();
-    vtkPoints myPoints = myGrid.GetPoints();
-    vtkCellArray myArray = myGrid.GetCells();
-
+    
     // get the connect of the tetrahedra grid
     int numberOfCells = myGrid.GetNumberOfCells();
-    int[][] objectConnectTetrahedra = new int[numberOfCells][numberOfNodesTetrahedron];
-    int numberOfObjectPoints = myGrid.GetNumberOfPoints();
+    objectConnectTetrahedra = new int[numberOfCells][numberOfNodesTetrahedron];
+    numberOfObjectPoints = myGrid.GetNumberOfPoints();
+    vtkCellArray myArray = myGrid.GetCells();
     getTetConnectFromVtkCellArray(myArray, numberOfNodesTetrahedron, objectConnectTetrahedra, numberOfCells, numberOfObjectPoints);
-    int numberOfObjectTetrahedra = numberOfCells;
+    numberOfObjectTetrahedra = numberOfCells;
 
     // receive the points of the tetrahedra grid
+    vtkPoints myPoints = myGrid.GetPoints();
     double[][] objectPointsDouble = new double [numberOfObjectPoints][3];
     getPointsFromVtkCellArray(numberOfObjectPoints, myPoints, 1, objectPointsDouble);
 
@@ -201,8 +205,8 @@ public class DiscontinuityGeometryHandler3D {
     final int[][] nodesOnTetrahedronEdges = {{0, 1}, {1, 2}, {0, 2}, {1, 3}, {0, 3}, {2, 3}};
     
     // write the connect of the object in two different ways - as triangle connect and segment connect
-    int [][] objectConnectTriangle = new int [numberOfObjectTetrahedra * 4][3];
-    int [][] objectConnectSegment = new int[numberOfObjectTetrahedra * 6][2];
+    objectConnectTriangle = new int [numberOfObjectTetrahedra * 4][3];
+    objectConnectSegment = new int[numberOfObjectTetrahedra * 6][2];
     getConnectTriangleOfConnectTet(numberOfObjectTetrahedra, objectConnectTetrahedra, nodesOnTetrahedronFaces, objectConnectTriangle);
     getConnectSegmentOfConnectTet(numberOfObjectTetrahedra, objectConnectTetrahedra, nodesOnTetrahedronEdges, objectConnectSegment);
 
@@ -257,8 +261,8 @@ public class DiscontinuityGeometryHandler3D {
     }
 
     // write the object as triangles and segments instead of tetrahedra
-    Vector<Triangle_3> objectTriangles = new Vector<Triangle_3>();
-    Vector<Segment_3> objectSegments = new Vector<Segment_3>();
+    objectTriangles = new Vector<Triangle_3>();
+    objectSegments = new Vector<Segment_3>();
     getTrianglesFromConnectTriangleAndPointsDouble(numberOfObjectTetrahedra * 4, objectConnectTriangle, objectPointsDouble, objectTriangles);
     getSegmentsFromConnectSegmentAndPointsDouble(numberOfObjectTetrahedra * 6, objectConnectSegment, objectPointsDouble, objectSegments);
     if (m_objectTriangles == null) {
@@ -269,10 +273,25 @@ public class DiscontinuityGeometryHandler3D {
     this.m_objectTriangles.addAll(objectTriangles);
 
     // constructs AABB tree
-    AABB_tree_Triangle_3_soup objectAaBbTree = new AABB_tree_Triangle_3_soup(objectTriangles.iterator());
-
+    objectAaBbTree = new AABB_tree_Triangle_3_soup(objectTriangles.iterator());
+  }
+  
+  /**
+   * Initializes the surface cut parameters of class DiscontinuityGeometryHandler3D.
+   * @param surface the name of the vtk file containing the cutter surface
+   * @param numAddBranchEnrLayers Number of additional  branch enriched layers to be applied on branch enrichment
+   */
+  public void initCut(String surface, int numAddBranchEnrLayers) throws IOException {
+    
+    this.setTreatGeometry1(false);
+    this.setTreatGeometry2(false);
+    
+    this.numAddBranchEnrLayers = numAddBranchEnrLayers;
+     
     /*GET CUT*/
-
+    vtkUnstructuredGrid myGrid = null;
+    vtkPoints myPoints = null;
+    vtkCellArray myArray = null;
     // define the reader, the grid, the points and the array, to receive information read from the vtk file
     vtkUnstructuredGridReader reader2 = null;
     try {
@@ -299,21 +318,26 @@ public class DiscontinuityGeometryHandler3D {
     }
     
     // get the connect of the cut in triangles
-    numberOfCells = myGrid.GetNumberOfCells();
+    int numberOfCells = myGrid.GetNumberOfCells();
     int[][] cutConnectTriangle = new int[numberOfCells][3];
     int ncutPoints = 0;
     int numberOfCutPoints = getTriangleConnectFromVtkCellArray(myArray, numberOfNodesTriangle, cutConnectTriangle, numberOfCells, ncutPoints);
-    int numberOfCutTriangles = numberOfCells;
-
+    
     // get the points of the cut
     Vector<Point_3> cutPoints = new Vector<Point_3>();
     double[][] cutGridPoints = new double[numberOfCutPoints][3];
+    if (cutPointsList == null) {
+      cutPointsList = new ArrayList<Point_3>();
+    } else {
+      cutPointsList.clear();
+    }
     getPointsFromVtkCellArray(numberOfCutPoints, myPoints, 1, cutGridPoints, cutPoints); 
 
     // clean up
     reader2.Delete();
 
     // write the triangle connect of the cut as segment connect
+    int numberOfCutTriangles = numberOfCells;
     int[][] cutConnectSegment = new int[numberOfCutTriangles * 3][2];
     getConnectSegmentOfConnectTriangle(numberOfCutTriangles, cutConnectTriangle, cutConnectSegment);
     
@@ -773,6 +797,17 @@ public class DiscontinuityGeometryHandler3D {
               System.out.println("Object Triangle " + objectTriangleId
                   + " intersects with cut but none of its edges are split - Code will try handle this, consider to work with smaller tetrahedra.");
               System.out.println("The cut front will be updated in order to solve this issue. The cut front triangles will be larger at current step.");
+              List<double[]> triangle = new ArrayList<double[]>();
+              double[] coords0 = {objectTriangle.vertex(0).x(), objectTriangle.vertex(0).y(), objectTriangle.vertex(0).z()};
+              double[] coords1 = {objectTriangle.vertex(1).x(), objectTriangle.vertex(1).y(), objectTriangle.vertex(1).z()};
+              double[] coords2 = {objectTriangle.vertex(2).x(), objectTriangle.vertex(2).y(), objectTriangle.vertex(2).z()};
+              triangle.add(coords0);
+              triangle.add(coords1);
+              triangle.add(coords2);
+              this.trianglesError1.put(objectTriangleId, triangle);
+              System.out.println("Vertex 0 coords: " + objectTriangle.vertex(0).x() + objectTriangle.vertex(0).y() + objectTriangle.vertex(0).z());
+              System.out.println("Vertex 1 coords: " + objectTriangle.vertex(1).x() + objectTriangle.vertex(1).y() + objectTriangle.vertex(1).z());
+              System.out.println("Vertex 2 coords: " + objectTriangle.vertex(2).x() + objectTriangle.vertex(2).y() + objectTriangle.vertex(2).z());
               this.setTreatGeometry1(true);
               return;
             }
@@ -1713,7 +1748,7 @@ public class DiscontinuityGeometryHandler3D {
     }
   }
   
-  private static void getPointsFromVtkCellArray(int numberOfPoints, vtkPoints myPoints, double factor, double[][] cutGridPoints, Vector<Point_3> cutPoints) {
+  private void getPointsFromVtkCellArray(int numberOfPoints, vtkPoints myPoints, double factor, double[][] cutGridPoints, Vector<Point_3> cutPoints) {
     double[] currentPointDouble = new double[3];
     for (int nodeId = 0; nodeId < numberOfPoints; nodeId++) {
       myPoints.GetPoint(nodeId, currentPointDouble);
@@ -1723,6 +1758,7 @@ public class DiscontinuityGeometryHandler3D {
       }
       Point_3 point = new Point_3(currentPointDouble[0], currentPointDouble[1], currentPointDouble[2]);
       cutPoints.add(point);
+      cutPointsList.add(point);
     }
   }
 

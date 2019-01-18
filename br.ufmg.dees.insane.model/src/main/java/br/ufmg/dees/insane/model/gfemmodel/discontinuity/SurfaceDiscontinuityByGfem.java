@@ -86,6 +86,8 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -113,6 +115,7 @@ import vtk.vtkActor;
 import vtk.vtkAppendPolyData;
 import vtk.vtkArrowSource;
 import vtk.vtkCellArray;
+import vtk.vtkIdList;
 import vtk.vtkMath;
 import vtk.vtkMatrix4x4;
 import vtk.vtkPoints;
@@ -314,7 +317,8 @@ public class SurfaceDiscontinuityByGfem {
     this.numberOfIntegrationPoints = numIntPoint;
     this.geometryHandler = new DiscontinuityGeometryHandler3D();
     try {
-      this.geometryHandler.init(this.solid, this.initialSurface, numAddBranchEnrLayers);
+      this.geometryHandler.initSolid(this.solid);
+      this.geometryHandler.initCut(this.initialSurface, numAddBranchEnrLayers);
     } catch (IOException e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
@@ -362,7 +366,8 @@ public class SurfaceDiscontinuityByGfem {
     this.numberOfIntegrationPoints = numIntPoint;
     this.geometryHandler = new DiscontinuityGeometryHandler3D();
     try {
-      this.geometryHandler.init(this.solid, this.initialSurface, numAddBranchEnrLayers);
+      this.geometryHandler.initSolid(this.solid);
+      this.geometryHandler.initCut(this.initialSurface, numAddBranchEnrLayers);
     } catch (IOException e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
@@ -678,7 +683,7 @@ public class SurfaceDiscontinuityByGfem {
     }
 
     if (crackTipVertices == null || crackTipVertices.length == 0) {
-      double epsilon = 0.0001;
+      double epsilon = 0.001;
       Vector<Segment_3> mCutBoundary = this.geometryHandler.getM_cutBoundary();
       Iterator<Segment_3> tipSegments = mCutBoundary.iterator();
       while (tipSegments.hasNext()) {
@@ -2604,14 +2609,7 @@ public class SurfaceDiscontinuityByGfem {
             this.surfaceTipPointsInsideBoundaries.addAll(currentCrackTipPointsInside);
           }
           if (this.updatedSurfaceVerticesOutside.isEmpty()) {
-            ListIterator<Vertex> currentSurfaceVertices = this.surfaceGeometry.getMyVertices().listIterator();
-            while (currentSurfaceVertices.hasNext()) {
-              Vertex currentSurfaceVertex = currentSurfaceVertices.next();
-              Point_3 newSurfaceVertex = new Point_3(currentSurfaceVertex.getCoords().getX(), 
-                  currentSurfaceVertex.getCoords().getY(), 
-                  currentSurfaceVertex.getCoords().getZ());
-              this.updatedSurfaceVerticesOutside.add(newSurfaceVertex);
-            }
+            this.updatedSurfaceVerticesOutside.addAll(this.geometryHandler.cutPointsList);
           }
           
           System.out.println("=== There was crack propagation at step " + this.nStep + " !!! ===");
@@ -2625,7 +2623,7 @@ public class SurfaceDiscontinuityByGfem {
           
           double initialBetaAveraged = initialBeta / numberOfInitialBeta;
           orderingSurfaceTipVertices();
-          if (this.offsetSurfaceDiscontinuity == true && outsideVerticesCounter < 2) {
+          if (this.offsetSurfaceDiscontinuity == true && outsideVerticesCounter <= 2) {
             offsetSurfaceDiscontinuityFront();
             System.out.println("The Surface Discontinuity was moved out (offset)");
           }
@@ -2649,11 +2647,28 @@ public class SurfaceDiscontinuityByGfem {
             this.updatedSurfaceVerticesOutside.addAll(this.surfaceTipPointsAll);
             Polyhedron_3 newSurfaceOutside = advancingFrontSurfaceReconstruction(this.updatedSurfaceVerticesOutside);
             writePolyhedronToVtkFile(newSurfaceOutside, this.totalUpdatedSurfaceOutsideBoundaries, 0.1);
-
-            this.geometryHandler.init(this.solid, this.getTotalUpdatedSurfaceOutsideBoundaries(), this.numAddBranchEnrLayers);
+            
+            this.geometryHandler.initCut(this.getTotalUpdatedSurfaceOutsideBoundaries(), this.numAddBranchEnrLayers);
             
             if (this.geometryHandler.treatGeometry1()) {
               currentPrescribedCrackFrontAdvance = 1.5 * currentPrescribedCrackFrontAdvance;
+              StringBuilder sbBaseFileName = new StringBuilder();
+              sbBaseFileName.append("C:").append(File.separator).append("Users").append(File.separator).append("Kelson Wolff").append(File.separator).append("Desktop").append(File.separator);
+              sbBaseFileName.append("INSANE").append(File.separator).append("INSANE ERRORS").append(File.separator);
+              File directory = new File(String.valueOf(sbBaseFileName));
+              if (!directory.exists()) {
+                directory.mkdir();
+              }
+              for (Integer key : this.geometryHandler.trianglesError1.keySet()) {
+                StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
+                completeFilename.append(this.nStep);
+                completeFilename.append("-Triangle_");
+                completeFilename.append(key.toString());
+                completeFilename.append(".vtk");
+                List<double[]> pointsList = this.geometryHandler.trianglesError1.get(key);
+                this.writeVertexPointToVtkFile(completeFilename.toString(), pointsList);
+              }
+              this.geometryHandler.trianglesError1.clear();
             } 
           } while (this.geometryHandler.treatGeometry1() || this.geometryHandler.treatGeometry2());
           
@@ -4397,7 +4412,7 @@ public class SurfaceDiscontinuityByGfem {
     
     IPoint3d pointResultant = null;
     
-    double tolerance = 0.0001;
+    double tolerance = 0.001;
     if (Math.abs(a1 - a2) < tolerance && Math.abs(b1 - b2) < tolerance && Math.abs(c1 - c2) < tolerance) {
       System.out.println("*** ERROR: The Planes are parallel or coincident!!! ***");
     } else {
@@ -4583,6 +4598,43 @@ public class SurfaceDiscontinuityByGfem {
     }
   }
   
+  private void writeVtkPolyDataToVtkFile(vtkPolyData mesh, String filename) {
+    vtkUnstructuredGrid grid = new vtkUnstructuredGrid();
+    grid.Allocate(1, 1);
+    
+    vtkPoints pointsMesh = mesh.GetPoints();
+    int numberOfFaces = mesh.GetNumberOfCells();
+    
+    for (int j = 0; j < numberOfFaces; j++) {
+      vtkIdList faceIndex = new vtkIdList();
+      mesh.GetCellPoints(j, faceIndex);
+      vtkTriangle tri = new vtkTriangle();
+      for (int k = 0; k < 3; k++) {
+        int vertexIndex = faceIndex.GetId(k);
+        // Sets the id vtk triangles CCW 
+        tri.GetPointIds().SetId(k, vertexIndex);
+        
+      }
+      grid.InsertNextCell(tri.GetCellType(), tri.GetPointIds());
+    }
+    grid.SetPoints(pointsMesh);
+    
+    // Write file
+    File file = new File(filename);
+    if (file.exists()) {
+      if (file.delete()) {
+        System.out.println("File " + filename + " was successfuly deleted");
+      } else {
+        System.out.println("File " + filename + " wasn't deleted");
+      }
+    }
+    vtkUnstructuredGridWriter writer = new vtkUnstructuredGridWriter();
+    writer.SetFileName(filename);
+    writer.SetInputData(grid);
+    writer.Update();
+    writer.Write();
+  }
+  
   private void writePolyhedronToVtkFile(Polyhedron_3 poly, String filename, double shapeQualityReference) {
     int numVertices = (int) poly.size_of_vertices();
     // vtk points
@@ -4635,8 +4687,9 @@ public class SurfaceDiscontinuityByGfem {
           double b = normal.norm();
           if (a != 0 && b != 0) {
             double cosAngle = (normalRef.dot(normal)) / (a * b);
-            angle = Math.acos(cosAngle);
-            double tolerance = 0.0001;
+            double cosAngleRounded = round(cosAngle, 1);
+            angle = Math.acos(cosAngleRounded);
+            double tolerance = 0.001;
             if (Math.abs(Math.PI - angle) < tolerance) {
               angle = 0;
             }
@@ -4649,6 +4702,7 @@ public class SurfaceDiscontinuityByGfem {
           normalRef.set(normal);
         } else {
           includeFacet = false;
+          System.out.println("Triangle excluded from polyhedron: angle = " + Math.toDegrees(angle) + " degrees");
         }
         
         double l0 = Math.sqrt(CGAL_Kernel.squared_distance(vtx0, vtx1));
@@ -4952,7 +5006,7 @@ public class SurfaceDiscontinuityByGfem {
           redistributedSAll.add((2.0 * dist));
         }
       } else if (nVertices >= 4) {
-        if (this.offsetSurfaceDiscontinuity == true && numberOfOutsideVertices < 2) {
+        if (this.offsetSurfaceDiscontinuity == true && numberOfOutsideVertices <= 2) {
           redistributedSAll.add(-(0.5 * dist));
           redistributedSAll.add((0.5 * dist));
           double dist2 = (s - dist) / (nVertices - 3);
@@ -5488,7 +5542,7 @@ public class SurfaceDiscontinuityByGfem {
    * @param pointsToRemove the points to remove
    */
   private void removePointsFromList(List<Point_3> providedList, List<Point_3> pointsToRemove) {
-    double tolerance = 0.0001;
+    double tolerance = 0.001;
     List<Point_3> auxiliarList = new ArrayList<Point_3>();
     auxiliarList.addAll(providedList);
     ListIterator<Point_3> points = auxiliarList.listIterator();
@@ -5503,6 +5557,16 @@ public class SurfaceDiscontinuityByGfem {
         }
       }
     }
+  }
+  
+  private static double round(double value, int places) {
+    if (places < 0) {
+      throw new IllegalArgumentException();
+    }
+
+    BigDecimal bd = new BigDecimal(Double.toString(value));
+    bd = bd.setScale(places, RoundingMode.HALF_UP);
+    return bd.doubleValue();
   }
   
 }
