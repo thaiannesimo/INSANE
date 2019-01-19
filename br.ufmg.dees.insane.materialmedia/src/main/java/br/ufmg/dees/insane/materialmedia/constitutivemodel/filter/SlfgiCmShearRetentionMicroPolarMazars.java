@@ -73,7 +73,7 @@ public class SlfgiCmShearRetentionMicroPolarMazars extends SlfGeneralIsotropicCo
     
     //Retention factors
     double shearRet = 1.0;
-    double microRotationRet = 0.8;
+    double microRotationRet = 0.5;
     
    
     // The generalized direction of degradation  
