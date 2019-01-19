@@ -61,10 +61,12 @@ public class ThermoMecSNR extends Observable implements Step, Cloneable, Seriali
   protected IVector dxp;
   protected IVector dxptv;
   protected IVector dxq;
+  protected IVector relativeDxpTv;
   protected IVector p;
   protected IVector propLoadTv;
   protected IVector constLoadTv;
   protected IVector r;
+  protected IVector rterm;
   protected IVector constantLoad;
   protected IMatrix cuu;
   protected IVector f;
@@ -78,15 +80,19 @@ public class ThermoMecSNR extends Observable implements Step, Cloneable, Seriali
   protected boolean convResult;
   protected byte convType;
   protected byte equilibriumType = 1;
-  protected int label;
-  
+  protected int label;  
   protected double previousLoadFactor , actualLoadFactor;
-
   protected ToleranceControl toleranceControl = new ToleranceControl();
   protected SolverAdapter solverAdapter;
   protected double loadFactorMultiplier;
-
+  
+  protected IVector previousDxptv;
+  protected IVector previousTempVarLoading;
+  protected IVector deltaTempVarLoading;
+  protected IVector totalTempVarLoading;
   protected int stepCount = 0;
+  
+  
 
   /**
    * Constructor method.
@@ -126,13 +132,21 @@ public class ThermoMecSNR extends Observable implements Step, Cloneable, Seriali
     dxp = new IVector(x.getSize());
     dxq = new IVector(x.getSize());
     dxptv = new IVector(x.getSize());
+    relativeDxpTv = new IVector(x.getSize());
+    previousDxptv = new IVector(x.getSize());
+    
     
     propLoadTv = new IVector(p.getSize());
     constLoadTv = new IVector(constantLoad.getSize());
+    previousTempVarLoading = new IVector(propLoadTv.getSize());
+    
+   
     
     r = new IVector(getProportionalLoad());
     r.scale(loadFactorTotal);
     r.add(getConstantLoad());
+    
+    rterm = new IVector(r.getSize());
 
     f = new IVector(r.getSize());
     q = new IVector(r.getSize());
@@ -141,12 +155,14 @@ public class ThermoMecSNR extends Observable implements Step, Cloneable, Seriali
     solverAdapter.initIterationSolverVariables();
 
     stepCount++;
+    
+    //Calculate the temperature variation loading
+    assembler.setTempVarLoading(loadCombination, actualLoadFactor, previousLoadFactor, propLoadTv, constLoadTv);
+    rterm.add(propLoadTv, constLoadTv);
 
     currentIteration = 1;
     for (int j = 0; j < numMaxIterations; j++) {
       System.out.print(".");
-       
-      this.applyTemperatureVarLoading();
       
       if (equilibriumType == (byte) 1) {
         this.cuu = assembler.getIncrementalCuu();
@@ -157,27 +173,42 @@ public class ThermoMecSNR extends Observable implements Step, Cloneable, Seriali
       } else {
         this.cuu = assembler.getIncrementalCuu();
       }
-      
-      //Remove to avoid accumulation of thermal displacements
-      this.removeTempVarDx();
 
       this.getXpAndXqAndXpTv();
 
       double lf;
+      double lfTv;
+      
       if (currentIteration == 1) {
         if (!(is instanceof LoadControl) && is.getStep().getLabel() == 1) {
           lf = is.getStep().getLoadFactorMultiplier() * is.getPredictor();
+          lfTv = 1.0;
         } else {
           lf = is.getPredictor();
+          lfTv = 1.0;
         }
       } else {
         lf = is.getCorrector();
+        lfTv = 0.0;
       }
-      this.assignStepState(lf);
+      this.assignStepState(lf, lfTv);
+      previousDxptv.set(dxptv);
+      
 
       this.f = assembler.getFp();
 
       q.sub(r, this.f);
+      
+      //update the loading
+      this.previousLoadFactor = actualLoadFactor;
+      this.actualLoadFactor = loadFactorTotal;
+      assembler.setTempVarLoading(loadCombination, actualLoadFactor, previousLoadFactor, propLoadTv, constLoadTv);
+      rterm.add(propLoadTv, constLoadTv);
+      
+      //get the variation on the loading for convergence check
+      deltaTempVarLoading = rterm.sub2(previousTempVarLoading);
+      previousTempVarLoading.set(rterm);
+      
       setConvergence();
       this.hasChanged();
       this.setChanged();
@@ -190,7 +221,6 @@ public class ThermoMecSNR extends Observable implements Step, Cloneable, Seriali
         }
         currentIteration++;
         tempCount++;
-        this.removeTempVarDx();
       } else {
         System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter." + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor)
             + "\nTotal load factor = " + this.loadFactorTotal + "\n");        
@@ -201,11 +231,6 @@ public class ThermoMecSNR extends Observable implements Step, Cloneable, Seriali
         return;
       }
     }
-  }
-  
-  private void applyTemperatureVarLoading() {
-    //Calculate the temperature variation loading
-    assembler.setTempVarLoading(loadCombination, actualLoadFactor, previousLoadFactor, propLoadTv, constLoadTv);
   }
 
   /**
@@ -266,12 +291,12 @@ public class ThermoMecSNR extends Observable implements Step, Cloneable, Seriali
     return dxq;
   }
 
-  @Override
-  public void assignStepState(double lambda) {
+  public void assignStepState(double lambda, double lambdaTv) {
     solverAdapter.assignAndUpdateSolverVariables(lambda);
     dx.add(dxp.scale2(lambda), dxq);
+    relativeDxpTv = dxptv.sub2(previousDxptv);
+    dx.add(relativeDxpTv.scale2(lambdaTv));
     x.add(dx);
-    x.add(dxptv);
     assembler.setXu(x);
     r.add(p.scale2(lambda));    
     loadFactorTotal += lambda;
@@ -301,11 +326,11 @@ public class ThermoMecSNR extends Observable implements Step, Cloneable, Seriali
   public void setConvergence() {
     Convergence conv = new Convergence(tolerance);
     if (convType == FORCE) {
-      convResult = conv.checkConvergence(q, r);
+      convResult = conv.checkConvergence(q, r.add2(rterm)) && conv.checkConvergence(deltaTempVarLoading, rterm);
     } else if (convType == DISPLACEMENT) {
       convResult = conv.checkConvergence(dx, x);
     } else if (convType == BOTH) {
-      convResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
+      convResult = conv.checkConvergence(q, r.add2(rterm)) && conv.checkConvergence(deltaTempVarLoading, rterm) && conv.checkConvergence(dx, x);
     }
     this.currentError = conv.getError();
   }
@@ -713,5 +738,11 @@ public class ThermoMecSNR extends Observable implements Step, Cloneable, Seriali
   @Override
   public void setLoadCombination(LoadCombination loadCombination) {
     this.loadCombination = loadCombination;
+  }
+
+  @Override
+  public void assignStepState(double lambda) {
+    // TODO Auto-generated method stub
+    
   }
 }

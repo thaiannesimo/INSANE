@@ -83,15 +83,9 @@ public class Convergence {
 
     aux1 = Math.sqrt(aux1);
     aux2 = Math.sqrt(aux2);
-    
-    if (aux1 <= Double.MIN_VALUE && aux2 <= Double.MIN_VALUE) {
-      return true;
-    } else {
-      this.error = aux1 / aux2;
 
-      return (aux1 < (aux2 * tolerance));
-    }
- 
+    this.error = aux1 / aux2;
+    return (aux1 < (aux2 * tolerance));
   }
 
 }

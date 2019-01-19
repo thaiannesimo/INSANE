@@ -47,7 +47,7 @@ public class ClosestPointProjection extends ReturnMappingAlgorithm {
   private final double tol1 = 0.00001;
   private final double tol2 = 0.00000001;
   /** The number maximum of iterations. */
-  private final int maxIte = 1000;
+  private final int maxIte = 10000;
   private boolean conv = false;
 
   /** Constructs this Return Mapping Algorithm. */
