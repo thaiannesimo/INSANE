@@ -56,6 +56,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidime
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmVMisesMixHardening;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmVonMises;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfgiCmDeviatoricVolumetricMicroPolarMazars;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfgiCmShearRetentionMicroPolarMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmDeVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmIfiDamage;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmJu;
@@ -558,6 +559,12 @@ public abstract class ConstitutiveModel {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFGICM_MixedDeviatoricVolumetricMicroPolarMazars");
       SlfgiCmDeviatoricVolumetricMicroPolarMazars filter = new SlfgiCmDeviatoricVolumetricMicroPolarMazars();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if (constModel.equals("SlfgiCmShearRetentionMicroPolarMazars")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfgiCmShearRetentionMicroPolarMazars");
+      SlfgiCmShearRetentionMicroPolarMazars filter = new SlfgiCmShearRetentionMicroPolarMazars();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFEPCM_Lemaitre")) {
