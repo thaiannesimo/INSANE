@@ -397,6 +397,11 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					  System.out.println("Energia de Deformação, Etapa Global Inicial = " + strainEnergy + "\n");
 					}
 
+					
+		      this.hasChanged();
+		      this.setChanged();
+		      this.notifyObservers();
+		      
 				} else {
 
 					Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
