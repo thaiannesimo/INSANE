@@ -741,10 +741,12 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 					IVector v = globalAssembler.getNp();
 					sel.addToBVector(v);
+
 					sel.addToBVector(globalAssembler.getEp());
 					sel.getBVector(); // sel.getBVector().scale(mult);
 					sel.addToBVector(this.getTotalCupXp());
 					IMatrix totalCuu = globalAssembler.getTotalCuu();
+					IConsole.println(totalCuu.toString());
 					sel.setAMatrix(totalCuu);
 
 					// Choice of the solver:
@@ -797,6 +799,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					        .getIntPointValue(disControl.getDirectionControl() - 1);
 					double uCurrent = uPrevious + dispStep;
 					double lambda = uCurrent / x.getElement(eqNumber-1);	
+					
 					
 					
 					int eqNumber1 = this.getAssembler().getModel().getNode("1").getNodeValues(Node.EQUATIONS)
