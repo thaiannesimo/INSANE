@@ -623,11 +623,18 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			          }
 
 					IVector v = globalAssembler.getNp();
+				//	System.out.println(" GlobalLocalNonLinearNew v " + v.toString());
+					
 					sel.addToBVector(v);
+					
+	      //   System.out.println(" GlobalLocalNonLinearNew Ep " + globalAssembler.getEp().toString());
 					sel.addToBVector(globalAssembler.getEp());
 					sel.getBVector(); // sel.getBVector().scale(mult);
 					sel.addToBVector(this.getTotalCupXp());
 					IMatrix totalCuu = globalAssembler.getTotalCuu();
+					
+					IConsole.println(totalCuu.toString());
+					
 					sel.setAMatrix(totalCuu);
 
 					// Choice of the solver:
@@ -676,6 +683,8 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					int eqNumber = this.getAssembler().getModel().getNode(disControl.getNodeControl()).getNodeValues(Node.EQUATIONS)
 					        .getIntPointValue(disControl.getDirectionControl() - 1);
 					double uCurrent = uPrevious + dispStep;
+					double disp = x.getElement(eqNumber-1);
+					
 					double lambda = uCurrent / x.getElement(eqNumber-1);	
 					System.out.println("\nLambdaEnriquecido = " + lambda + "\n");
 
