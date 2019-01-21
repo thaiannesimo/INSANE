@@ -89,6 +89,8 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
   // --------------------------------------------------------------------
   
+  private boolean fillAssemblerForNewIncidences = false;
+  
   private int numberOfNewIncidences = 2;
 
   private boolean discontActive = false;
@@ -114,6 +116,14 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   private final double zero = 1e-10;
   
   private boolean conv = false;
+  
+  public void setFillAssemblerForNewIncidences(boolean fillAssemblerForNewIncidences) {
+    this.fillAssemblerForNewIncidences = fillAssemblerForNewIncidences;
+  }
+  
+  public boolean getFillAssemblerForNewIncidences() {
+    return this.fillAssemblerForNewIncidences;
+  }
   
   public void setGeometricGradientVector(IVector geometricGradientVector) {
     this.geometricGradientVector = geometricGradientVector;

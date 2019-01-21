@@ -362,7 +362,7 @@ public abstract class BemAssembler implements Assembler {
    * @param sign A double.
    */
   public void assembleBIEClassicTerms(String bieKey, String eqs, IMatrix mA, IMatrix mB, IMatrix mQ, BemNode ccp,
-      BemElement element, ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients, double sign) {
+      BemElement element, ArrayList<BemElement> ccpElements, HashMap<String, IMatrix> coefficients, double sign) { 
 
     ArrayList<Integer> ccpEquations = ccp.getNodeValues(eqs).getIntPointValue();
 

@@ -2257,6 +2257,9 @@ public class BemImplicit extends BemAssembler {
       int elementListSize = model.getElementsList().size();
       
       if (newbes.size() != 0) {
+        
+        ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).setFillAssemblerForNewIncidences(true);
+        
         ((BemModel) getModel()).activateGivenInternalElements(newbes); // Ok
         numberEquationsForNewIncidences(newbes);
         //((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getIncidence().get(0).getNode()).setActive(false);
@@ -2264,6 +2267,8 @@ public class BemImplicit extends BemAssembler {
         setInternalDisplacementSolutionOnNewNodes(newbes, factor);
         setStrainSolutionOnNewNodes(newbes, factor);
         //((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getIncidence().get(0).getNode()).setActive(true);
+        
+        ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).setFillAssemblerForNewIncidences(false);
         
         ((BemDegenerationForCsda) ((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIncidence().get(1).getNode()).getDgn()).setIsNewNode(false);
         ((BemDegenerationForCsda) ((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIncidence().get(2).getNode()).getDgn()).setIsNewNode(false);
@@ -2275,6 +2280,77 @@ public class BemImplicit extends BemAssembler {
 
     return updated;
 
+  }
+  
+  public void fillMqMatrices(HashMap<String, IMatrix> matrices, ArrayList<BemElement> newbes) { // inserted by Tiago
+    
+    BemModel model = ((BemModel) getModel());
+    
+    IMatrix mQidisp = matrices.get("mQidisp");
+    IMatrix mQdisp = matrices.get("mQdisp");
+    IMatrix mQs = matrices.get("mQs");
+    
+    BemElementWithEmbeddedDiscontLinearDisplacements element = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0));
+    
+    ///fillmQdispMatrix(mQdisp, element);
+    mQdisp.setZero();
+    mQidisp.setZero();
+    mQs.setZero();
+
+
+  }
+  
+  public void fillmQdispMatrix(IMatrix mQdisp, BemElement element) { // inserted by Tiago
+    
+    BemModel model = ((BemModel) getModel());
+    
+    int ccpEquations = 0;
+    
+    for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+      BemNode ccp = (BemNode) nl.next();
+      if(!(ccp.isInternal())){
+        ccpEquations += 1;
+      }
+    }
+    
+    ccpEquations *= 2;
+
+    for (int i = 0; i < element.getIncidence().size(); i++) {
+      for (int k = 0; k < ccpEquations; k++) {
+
+        ArrayList<Integer> cenDIVEquations = element.getIncidence().get(i).getNode()
+            .getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
+        for (int r = 0; r < cenDIVEquations.size(); r++) {
+          mQdisp.setElement(k, cenDIVEquations.get(r) - 1, 0.0);
+        }
+
+      }
+    }
+    
+    
+  }
+  
+  public void fillmQidispMatrix(IMatrix mQidisp, BemElement element) { // inserted by Tiago
+    
+    mQidisp.setZero();
+    
+/*    for (int i = 0; i < element.getIncidence().size(); i++) {
+
+      ElementNode cen = element.getIncidence().get(i);
+
+      ArrayList<Integer> cenEquations = cen.getNode().getNodeValues(Node.EQUATIONS).getIntPointValue();
+
+      for (int k = 0; k < cenEquations.size(); k++) {
+
+        ArrayList<Integer> cenDIVEquations = element.getIncidence().get(i).getNode()
+            .getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
+        for (int r = 0; r < cenDIVEquations.size(); r++) {
+          mQidisp.setElement(k, cenDIVEquations.get(r) - 1, 0.0);
+          
+        }
+
+      }
+    }*/
   }
   
   /** Initiate and set equations numbers for new nodes.
@@ -2346,6 +2422,8 @@ public class BemImplicit extends BemAssembler {
   public void assembleMatricesForNewIncidences(ArrayList<BemElement> newbes) {
 
     final HashMap<String, IMatrix> matrices = expandMatricesSizesForNewNodes();
+    
+    fillMqMatrices(matrices, newbes);
 
     BemModel model = ((BemModel) getModel());
     BemProblemDriver pd = ((BemProblemDriver) model.getProblemDriver());
