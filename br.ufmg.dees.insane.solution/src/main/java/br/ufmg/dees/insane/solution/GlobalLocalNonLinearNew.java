@@ -231,7 +231,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	public void execute() throws Exception {
 	  
 	  boolean print = true; 
-	  
+	  boolean printEt3 = true; 
 	  IConsole.println("LambdaEnriquecido disp");
 		IVector xuEst =  null;
 		double uPrevious = 0.0;
@@ -740,13 +740,30 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			          }
 
 					IVector v = globalAssembler.getNp();
+					if(printEt3){
+					  IConsole.println("v: " + v.toString());
+					}
 					sel.addToBVector(v);
-
-					sel.addToBVector(globalAssembler.getEp());
+					
+					IVector ep = globalAssembler.getEp();
+				  if(printEt3){
+            IConsole.println("Ep: " + ep.toString());
+          }
+        
+					sel.addToBVector(ep);
+							     
 					sel.getBVector(); // sel.getBVector().scale(mult);
-					sel.addToBVector(this.getTotalCupXp());
+					
+					IVector cupxp = this.getTotalCupXp();
+					if(printEt3){
+            IConsole.println("cupxp: " + cupxp.toString());
+          }
+					sel.addToBVector(cupxp);
+					
 					IMatrix totalCuu = globalAssembler.getTotalCuu();
-					IConsole.println(totalCuu.toString());
+					if(printEt3){
+					  IConsole.println("totalCuu: " + totalCuu.toString());
+					}
 					sel.setAMatrix(totalCuu);
 
 					// Choice of the solver:
