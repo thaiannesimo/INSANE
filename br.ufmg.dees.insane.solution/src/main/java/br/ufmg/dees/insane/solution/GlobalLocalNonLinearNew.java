@@ -596,7 +596,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
    						stepLocal.setLabel(this.getCurrentStepLocal());
 							stepLocal.update();
 							//Teste Débora 
-					//		stepLocal.getAssembler().update(); //comentei esta linha em 26-12-18 para ver se é ela que está causando a diferença entre os resultados
+							stepLocal.getAssembler().update(); //comentei esta linha em 26-12-18 para ver se é ela que está causando a diferença entre os resultados
 							this.setCurrentStepLocal(1);
 						
 						}
@@ -1070,7 +1070,6 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 		return (fed);
 	}
 
-		
 	/**
 	 * Returns the Cup*Xp of global Assembler FemModel.
 	 * <p>
@@ -1088,7 +1087,6 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 		fed.mul(totalCup, globalAssembler.getXp());
 		fed.negate();
 		return (fed);
-
 	}
 
 	/**
@@ -1110,7 +1108,6 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 		return (fed);
 	}
 
-	
 
 	/**
 
@@ -1135,27 +1132,15 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	 */
 
 	private IVector getCppXp() throws Exception {
-
 		IMatrix cpp = globalAssembler.getCpp();
-
 		IVector fed = new IVector(cpp.getNumRow());
-
 		fed.mul(cpp, globalAssembler.getXp());
-
 		return (fed);
-
 	}
 
-
-
-
-
 	/** {@inheritDoc} */
-
 	@Override
-
 	public void addObserver(Observer arg0) {
-
 	}
 
 
@@ -1217,29 +1202,17 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	@Override
 
 	public boolean isCombinable(AnalysisModel am) {
-
 		if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BfsKirchhoffPlate
-
 				|| am instanceof CkzKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
-
 				|| am instanceof Grid || am instanceof Heterosis || am instanceof Line1D || am instanceof Line2D
-
 				|| am instanceof Line3D || am instanceof MzcKirchhoffPlate || am instanceof PlaneFrame
-
 				|| am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss
-
 				|| am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
-
 				|| am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
-
 				|| am instanceof TimoshenkoSpaceFrame) {
-
 			return true;
-
 		}
-
 		return false;
-
 	}
 
 
