@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -208,11 +209,12 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       Element aux = le.next();
       
    //   System.out.println("Local Element" + " " + aux.getLabel() + " " + aux.getClass());
-      
-   //   if(aux instanceof QuadrilateralCell) {
+      boolean print = false; 
+      if(aux.getLabel().equals("L1")) {
         
-   //     System.out.println("Local Element at local model");
-   //   }
+        System.out.println("Elemento Enriquecido");
+        print = true;
+      }
       
       ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
       AnalysisModel analysisModel = e.getAnalysisModel();  
@@ -243,6 +245,19 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
   			matrixT.transpose();
   			matrixT.mul(stiffnessMatrix);
   			finalStiffnessMatrix.add(matrixT);
+  			
+  			if (print){
+  			  
+  			  IConsole.println("natural coords:" + naturalCoords[0] + " " + naturalCoords[1]);
+  			  IConsole.println("shapeFunction:" + shapeFunction.toString());
+  			  IConsole.println("originalDerivedShapeFunction:" + originalDerivedShapeFunction.toString());
+  			  IConsole.println("derivedShapeFunction:" + derivedShapeFunction.toString());
+  			  //IConsole.println("secondDerivedShapeFunction:" + secondDerivedShapeFunction.toString());
+  			  IConsole.println("matrixB:" + matrixB.toString());
+  			  IConsole.println("matrixC:" + matrixC.toString());
+  			    			  
+  			}
+  			
   		}
     }
 		return (finalStiffnessMatrix);

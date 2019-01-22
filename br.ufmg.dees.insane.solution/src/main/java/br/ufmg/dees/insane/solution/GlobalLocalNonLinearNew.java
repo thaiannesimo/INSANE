@@ -231,7 +231,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	public void execute() throws Exception {
 	  
 	  boolean print = true; 
-	  boolean printEt3 = true; 
+	  boolean printEt3 = false; 
 	  IConsole.println("LambdaEnriquecido disp");
 		IVector xuEst =  null;
 		double uPrevious = 0.0;
@@ -722,12 +722,13 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 				// Back to global solution
 
-				if (globalAssembler.getSizeOfXu() != 0) {
+				if (globalAssembler.getSizeOfXu() != 0) {	  
 				  if(print){
-					System.out.println("\n.....................................................................");
-					System.out.println("Resolvendo a Etapa Global Linear Enriquecida " + String.format("%02d", (int) this.stepNumber));
-					System.out.println(".....................................................................");
+				    System.out.println("\n.....................................................................");
+				    System.out.println("Resolvendo a Etapa Global Linear Enriquecida " + String.format("%02d", (int) this.stepNumber));
+				    System.out.println(".....................................................................");
 				  }
+				  
 					sel.setBVector(new IVector(globalAssembler.getSizeOfXu()));
 					globalAssembler.addLoading(loadCombination);
 
@@ -796,14 +797,42 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					  System.out.println("\nSolver took:  " + (endTime - startTime) + "ms");
 					}
 					globalAssembler.setXu(sel.getXVector());
-					sel.setAMatrix(globalAssembler.getTotalCpu());
-					sel.setXVector(globalAssembler.getXu());
+					
+					IMatrix totalCpu = globalAssembler.getTotalCpu();
+	         if(printEt3){
+	            IConsole.println("totalCpu: " + totalCpu.toString());
+	          }
+					sel.setAMatrix(totalCpu);
+					
+		      IVector xu = globalAssembler.getXu();
+					if(printEt3){
+            IConsole.println("xu: " + xu.toString());
+          }
+					sel.setXVector(xu);
+					
 					sel.solverB();
-					sel.subFromBVector(globalAssembler.getEu());
-					sel.addToBVector(this.getTotalCppXp());
+					
+          IVector eu = globalAssembler.getEu();
+          if(printEt3){
+            IConsole.println("eu: " + eu.toString());
+          }
+					sel.subFromBVector(eu);
+					
+					 IVector cppxp = this.getTotalCppXp();
+	          if(printEt3){
+	            IConsole.println("cppxp: " + cppxp.toString());
+	          }
+	   
+					sel.addToBVector(cppxp);
 
 					// Subtracting possibles dual variables previously set.
-					sel.subFromBVector(globalAssembler.getNu());
+					
+          IVector nu = globalAssembler.getNu();
+          if(printEt3){
+            IConsole.println("nu: " + nu.toString());
+          }
+					sel.subFromBVector(nu);
+					
 					globalAssembler.setNu(sel.getBVector());
 					globalAssembler.setXp();
 				//	globalAssembler.update(); // TESTE 11/11 TIRAR
