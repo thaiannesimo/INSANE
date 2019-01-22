@@ -117,6 +117,14 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   
   private boolean conv = false;
   
+  public void setNumberOfNewIncidences(int numberOfNewIncidences) {
+    this.numberOfNewIncidences = numberOfNewIncidences;
+  }
+  
+  public int getNumberOfNewIncidences() {
+    return this.numberOfNewIncidences;
+  }
+  
   public void setFillAssemblerForNewIncidences(boolean fillAssemblerForNewIncidences) {
     this.fillAssemblerForNewIncidences = fillAssemblerForNewIncidences;
   }
@@ -290,7 +298,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     IMatrix mbNcTmatrixTotal = new IMatrix(4,6);
 
     
-    for(int i=0; i<(this.getIncidence().size()-1); i++){
+    for(int i=0; i<numberOfNewIncidences; i++){
       
       ElementNode elementNode = this.getIncidence().get(i+1);
       
@@ -434,7 +442,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
     //-----------------------------------------------------------------------------------
 
-    for(int i=0; i<this.getIncidence().size()-1 ; i++){
+    for(int i=0; i<numberOfNewIncidences; i++){
       
       ElementNode elementNode = this.getIncidence().get(i+1);
       
@@ -785,6 +793,47 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 }*/
   
   //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  
+  public void initDiscontParametersOfNewIncidences(){
+    
+    for(int j = 0; j < getIncidence().size(); j++){
+      
+      ElementNode nAux = getIncidence().get(j);
+      
+      BemNode bnAux = (BemNode) nAux.getNode();
+     
+      ((BemDegenerationForCsda) bnAux.getDgn()).setDiscontActiveStatus(true);
+    
+      ((BemDegenerationForCsda) bnAux.getDgn()).
+      setDiscontinuityNormalVector(getDiscontinuityNormalVector());
+    
+      IPoint3d pCartCoord = bnAux.getPoint();
+    
+      setShape(new BQ4());
+    
+      IPoint3d pNatCoord = getNaturalCoords(pCartCoord);
+    
+      setShape(new BQ1Other3());
+    
+      IVector geomGradVector = getGradPhiVector(pNatCoord);
+    
+      IMatrix mMatrix = calcMmatrix(pCartCoord);
+      
+      IMatrix jMatrix = calcJmatrix();
+    
+      double mFunction = calcMfunction(pNatCoord);
+    
+      ((BemDegenerationForCsda) bnAux.getDgn()).setGeometricGradientVector(geomGradVector);
+    
+      ((BemDegenerationForCsda) bnAux.getDgn()).setMmatrix(mMatrix);
+    
+      ((BemDegenerationForCsda) bnAux.getDgn()).setJmatrix(jMatrix);
+    
+      ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(mFunction);
+
+    }
+    
+  }
   
   public IMatrix calcMmatrix(IPoint3d pCartCoord){
     

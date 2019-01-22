@@ -11,21 +11,15 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponent
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
-import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other3;
-import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
 
 public class CellNewIncidencesGenerationCriteria {
-  
-  private int numberOfNewIncidences = 2;
-  
-  
+
   /** Returns the internal element that will contain the new incidences.
    * @param model A BemModel.
    * @return newbes A list of new internal elements. */
@@ -41,7 +35,7 @@ public class CellNewIncidencesGenerationCriteria {
       insertionOfNewIncidences(newbes);
       initNewIncidences(newbes);
       initNewIncidencesDgn(newbes, model);
-      initIncidencesDiscontParameters(newbes);
+      ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).initDiscontParametersOfNewIncidences();
     }
 
     return newbes;
@@ -59,6 +53,8 @@ public class CellNewIncidencesGenerationCriteria {
     IPoint3d pinit = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getEdgePoint(geomIncOfDiscontInitialEdge, initDiscontPos);
     
     IPoint3d pfinal = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getEdgeInterceptionPoint(pinit, discontNormal);
+    
+    int numberOfNewIncidences = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getNumberOfNewIncidences();
 
     for(int i=0; i<numberOfNewIncidences; i++){
       ElementNode elmNode = new ElementNode();
@@ -154,57 +150,15 @@ public class CellNewIncidencesGenerationCriteria {
       
     }
     
-    for (int i = 1; i < be.getIncidence().size(); i++) {
-    ((BemNode) be.getIncidence().get(i).getNode())
-      .init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
-    be.addDegeneration(((BemNode) be.getIncidence().get(i).getNode()).getDgn());
-    model.add(be.getIncidence().get(i).getNode());
+    for (int i = 0; i < be.getIncidence().size(); i++) {
+      if(((BemDegenerationForCsda) ((BemNode) be.getIncidence().get(i).getNode()).getDgn()).getIsNewNode() == true){
+        ((BemNode) be.getIncidence().get(i).getNode())
+        .init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
+        be.addDegeneration(((BemNode) be.getIncidence().get(i).getNode()).getDgn());
+        model.add(be.getIncidence().get(i).getNode());
+      }
     }
     
   }
   
-  public void initIncidencesDiscontParameters(ArrayList<BemElement> newbes){
-    
-    BemElementWithEmbeddedDiscontLinearDisplacements be = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0));
-    
-    for(int j = 0; j < be.getIncidence().size(); j++){
-      
-      ElementNode nAux = be.getIncidence().get(j);
-      
-      BemNode bnAux = (BemNode) nAux.getNode();
-     
-      ((BemDegenerationForCsda) bnAux.getDgn()).setDiscontActiveStatus(true);
-    
-      ((BemDegenerationForCsda) bnAux.getDgn()).
-      setDiscontinuityNormalVector(((BemElementWithEmbeddedDiscontLinearDisplacements) be).
-          getDiscontinuityNormalVector());
-    
-      IPoint3d pCartCoord = bnAux.getPoint();
-    
-      ((BemElementWithEmbeddedDiscontLinearDisplacements) be).setShape(new BQ4());
-    
-      IPoint3d pNatCoord = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getNaturalCoords(pCartCoord);
-    
-      ((BemElementWithEmbeddedDiscontLinearDisplacements) be).setShape(new BQ1Other3());
-    
-      IVector geomGradVector = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getGradPhiVector(pNatCoord);
-    
-      IMatrix mMatrix = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).calcMmatrix(pCartCoord);
-      
-      IMatrix jMatrix = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).calcJmatrix();
-    
-      double mFunction = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).calcMfunction(pNatCoord);
-    
-      ((BemDegenerationForCsda) bnAux.getDgn()).setGeometricGradientVector(geomGradVector);
-    
-      ((BemDegenerationForCsda) bnAux.getDgn()).setMmatrix(mMatrix);
-    
-      ((BemDegenerationForCsda) bnAux.getDgn()).setJmatrix(jMatrix);
-    
-      ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(mFunction);
-
-    }
-    
-  }
-
 }

@@ -2262,11 +2262,9 @@ public class BemImplicit extends BemAssembler {
         
         ((BemModel) getModel()).activateGivenInternalElements(newbes); // Ok
         numberEquationsForNewIncidences(newbes);
-        //((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getIncidence().get(0).getNode()).setActive(false);
         assembleMatricesForNewIncidences(newbes);
         setInternalDisplacementSolutionOnNewNodes(newbes, factor);
         setStrainSolutionOnNewNodes(newbes, factor);
-        //((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getIncidence().get(0).getNode()).setActive(true);
         
         ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).setFillAssemblerForNewIncidences(false);
         
