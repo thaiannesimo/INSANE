@@ -226,7 +226,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	public void execute() throws Exception {
 	  
 	  boolean print = true; 
-	  boolean printEt3 = true; 
+	  boolean printEt3 = false; 
 	  IConsole.println("LambdaEnriquecido disp");
 		IVector xuEst =  null;
 		double uPrevious = 0.0;
