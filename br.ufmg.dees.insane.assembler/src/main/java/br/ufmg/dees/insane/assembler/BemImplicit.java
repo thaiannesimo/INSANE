@@ -2284,19 +2284,17 @@ public class BemImplicit extends BemAssembler {
   
   public void fillMqMatrices(HashMap<String, IMatrix> matrices, ArrayList<BemElement> newbes) { // inserted by Tiago
     
-    BemModel model = ((BemModel) getModel());
-    
     IMatrix mQidisp = matrices.get("mQidisp");
     IMatrix mQdisp = matrices.get("mQdisp");
     IMatrix mQs = matrices.get("mQs");
     
     BemElementWithEmbeddedDiscontLinearDisplacements element = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0));
     
-    ///fillmQdispMatrix(mQdisp, element);
-    mQdisp.setZero();
-    mQidisp.setZero();
-    mQs.setZero();
-
+    fillmQdispMatrix(mQdisp, element);
+    
+    fillmQidispMatrix(mQidisp, element);
+    
+    fillmQsMatrix(mQs, element);
 
   }
   
@@ -2315,42 +2313,74 @@ public class BemImplicit extends BemAssembler {
     
     ccpEquations *= 2;
 
-    for (int i = 0; i < element.getIncidence().size(); i++) {
-      for (int k = 0; k < ccpEquations; k++) {
+    for (int k = 0; k < ccpEquations; k++) {
 
-        ArrayList<Integer> cenDIVEquations = element.getIncidence().get(i).getNode()
-            .getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
-        for (int r = 0; r < cenDIVEquations.size(); r++) {
-          mQdisp.setElement(k, cenDIVEquations.get(r) - 1, 0.0);
-        }
-
+      ArrayList<Integer> cenDIVEquations = element.getIncidence().get(0).getNode()
+          .getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
+      for (int r = 0; r < cenDIVEquations.size(); r++) {
+        mQdisp.setElement(k, cenDIVEquations.get(r) - 1, 0.0);
       }
+
     }
-    
     
   }
   
   public void fillmQidispMatrix(IMatrix mQidisp, BemElement element) { // inserted by Tiago
     
-    mQidisp.setZero();
+    BemModel model = ((BemModel) getModel());
     
-/*    for (int i = 0; i < element.getIncidence().size(); i++) {
-
-      ElementNode cen = element.getIncidence().get(i);
-
-      ArrayList<Integer> cenEquations = cen.getNode().getNodeValues(Node.EQUATIONS).getIntPointValue();
-
-      for (int k = 0; k < cenEquations.size(); k++) {
-
-        ArrayList<Integer> cenDIVEquations = element.getIncidence().get(i).getNode()
-            .getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
-        for (int r = 0; r < cenDIVEquations.size(); r++) {
-          mQidisp.setElement(k, cenDIVEquations.get(r) - 1, 0.0);
-          
-        }
-
+    int ccpEquations = 0;
+    
+    for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+      BemNode ccp = (BemNode) nl.next();
+      if((ccp.isInternal())){
+        ccpEquations += 1;
       }
-    }*/
+    }
+    
+    ccpEquations -= 2;
+    
+    ccpEquations *= 2;
+
+    for (int k = 0; k < ccpEquations; k++) {
+
+      ArrayList<Integer> cenDIVEquations = element.getIncidence().get(0).getNode()
+          .getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
+      for (int r = 0; r < cenDIVEquations.size(); r++) {
+        mQidisp.setElement(k, cenDIVEquations.get(r) - 1, 0.0);
+      }
+
+    }
+    
+  }
+  
+  public void fillmQsMatrix(IMatrix mQs, BemElement element) { // inserted by Tiago
+    
+    BemModel model = ((BemModel) getModel());
+    
+    int ccpEquations = 0;
+    
+    for (Iterator<Node> nl = model.getNodesList().iterator(); nl.hasNext();) {
+      BemNode ccp = (BemNode) nl.next();
+      if((ccp.isInternal())){
+        ccpEquations += 1;
+      }
+    }
+    
+    ccpEquations -= 2;
+    
+    ccpEquations *= 3;
+
+    for (int k = 0; k < ccpEquations; k++) {
+
+      ArrayList<Integer> cenDIVEquations = element.getIncidence().get(0).getNode()
+          .getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
+      for (int r = 0; r < cenDIVEquations.size(); r++) {
+        mQs.setElement(k, cenDIVEquations.get(r) - 1, 0.0);
+      }
+
+    }
+    
   }
   
   /** Initiate and set equations numbers for new nodes.
