@@ -254,6 +254,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
   			  IConsole.println("derivedShapeFunction:" + derivedShapeFunction.toString());
   			  //IConsole.println("secondDerivedShapeFunction:" + secondDerivedShapeFunction.toString());
   			  IConsole.println("matrixB:" + matrixB.toString());
+  			  IConsole.println("constitutive variables" + degeneration.getRepresentation().getConstitutiveVariables().toString());
   			  IConsole.println("matrixC:" + matrixC.toString());
   			    			  
   			}

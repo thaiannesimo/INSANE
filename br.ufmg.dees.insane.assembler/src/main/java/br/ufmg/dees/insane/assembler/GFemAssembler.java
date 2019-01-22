@@ -631,7 +631,6 @@ public class GFemAssembler extends FemAssembler {
     }
   }
 
-
   @Override
   public IVector getEu() {
     IVector refv = new IVector(this.getSizeOfXp());
