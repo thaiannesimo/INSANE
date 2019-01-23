@@ -596,7 +596,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
    						stepLocal.setLabel(this.getCurrentStepLocal());
 							stepLocal.update();
 							//Teste Débora 
-							stepLocal.getAssembler().update(); //comentei esta linha em 26-12-18 para ver se é ela que está causando a diferença entre os resultados -22-01-19 causa pouca diferença
+						//	stepLocal.getAssembler().update(); //comentei esta linha em 26-12-18 para ver se é ela que está causando a diferença entre os resultados -22-01-19 causa pouca diferença
 							this.setCurrentStepLocal(1);
 						
 						}
