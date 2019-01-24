@@ -81,6 +81,12 @@ public abstract class SolverAdapter {
   public boolean updateAssemblerForNewNodes(double factor) {
     return false;
   }
+  
+  //----------------------------------------------------------------------------------------------------- inserted by tiago
+  public boolean updateAssemblerForNewNodesInTheCell(double factor) {
+    return false;
+  }
+  //----------------------------------------------------------------------------------------------------- inserted by tiago
 
   /** @return the assembler */
   public Assembler getAssembler() {

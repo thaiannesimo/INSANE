@@ -123,10 +123,19 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
       this.assignStepState(lf);
 
       this.f = assembler.getFp();
-
-      boolean updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);
       
-      if (updatedAssembler) {
+      //----------------------------------------------------------------------------------------------------- inserted by tiago
+      //boolean updatedAssemblerForNewNodesInTheCell = solverAdapter.updateAssemblerForNewNodesInTheCell(loadFactorTotal);
+      //----------------------------------------------------------------------------------------------------- inserted by tiago
+
+      boolean updatedAssemblerForNewCell = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal);
+      
+      //boolean updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal); // Original
+      
+      //----------------------------------------------------------------------------------------------------- inserted by tiago
+      boolean updatedAssemblerForNewNodesInTheCellAgain = false;
+      //----------------------------------------------------------------------------------------------------- inserted by tiago
+      if (updatedAssemblerForNewCell) {
         this.setProportionalLoad(this.getAssembler().setProportionalLoad());
         this.setConstantLoad(this.getAssembler().setConstantLoad());
         this.setR(p.scale2(loadFactorTotal));
@@ -155,8 +164,46 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
           }
         }
         this.f = assembler.getFp();
+        
+        //----------------------------------------------------------------------------------------------------- inserted by tiago
+        updatedAssemblerForNewNodesInTheCellAgain = solverAdapter.updateAssemblerForNewNodesInTheCell(loadFactorTotal);
+        //----------------------------------------------------------------------------------------------------- inserted by tiago
       }
-
+      
+      //----------------------------------------------------------------------------------------------------- inserted by tiago
+      if (updatedAssemblerForNewNodesInTheCellAgain) {
+        this.setProportionalLoad(this.getAssembler().setProportionalLoad());
+        this.setConstantLoad(this.getAssembler().setConstantLoad());
+        this.setR(p.scale2(loadFactorTotal));
+        this.setX(assembler.getXu());
+        if (r.getSize() != f.getSize()) {
+          f.setSize(r.getSize());
+        }
+        if (r.getSize() != q.getSize()) {
+          q.setSize(r.getSize());
+        }
+        if (x.getSize() != dx.getSize()) {
+          dx.setSize(x.getSize());
+        }
+        if (x.getSize() != dxp.getSize()) {
+          dxp.setSize(x.getSize());
+        }
+        if (x.getSize() != dxq.getSize()) {
+          dxq.setSize(x.getSize());
+        }
+        if (is instanceof ArcLengthControl) {
+          if (((ArcLengthControl) is).getIncX().getSize() != x.getSize()) {
+            ((ArcLengthControl) is).getIncX().setSize(x.getSize());
+          }
+          if (((ArcLengthControl) is).getStepIncX().getSize() != x.getSize()) {
+            ((ArcLengthControl) is).getStepIncX().setSize(x.getSize());
+          }
+        }
+        this.f = assembler.getFp();
+      
+      }
+      //----------------------------------------------------------------------------------------------------- inserted by tiago
+      
       q.sub(r, this.f);
 
       setConvergence();
