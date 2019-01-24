@@ -808,7 +808,8 @@ public class BemImplicit extends BemAssembler {
 
         if(be instanceof BemElementWithEmbeddedDiscontLinearDisplacements){
           
-          if(((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActive()){
+          if(((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActive()
+              && ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getIncidence().size() == 3){
             
             int aux1 = 0;
             IVector ujump = null;
