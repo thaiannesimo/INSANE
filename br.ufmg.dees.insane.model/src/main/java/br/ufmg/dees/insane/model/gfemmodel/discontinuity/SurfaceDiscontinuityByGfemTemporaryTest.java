@@ -317,6 +317,93 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     System.out.println("////////////////////////////////////////////////////////");
   }
   
+  private static void testPointLiesInsideMeOnPlane() {
+    final IPoint3d vCoords1 = new IPoint3d(1.0, 0.0, 0.0);
+    final IPoint3d vCoords2 = new IPoint3d(0.0, 1.0, 0.0);
+    final IPoint3d vCoords3 = new IPoint3d(0.0, 0.0, 1.0);
+    
+    Vertex vtx1 = new Vertex();
+    vtx1.setLabel(0);
+    vtx1.setCoords(vCoords1);
+    Vertex vtx2 = new Vertex();
+    vtx2.setLabel(1);
+    vtx2.setCoords(vCoords2);
+    Vertex vtx3 = new Vertex();
+    vtx3.setLabel(2);
+    vtx3.setCoords(vCoords3);
+    
+    Facet facet1 = new Facet();
+    facet1.setLabel(0);
+    facet1.addVertex(vtx1);
+    facet1.addVertex(vtx2);
+    facet1.addVertex(vtx3);
+    FacetEdge edge12 = new FacetEdge();
+    edge12.addVertex(vtx1);
+    edge12.addVertex(vtx2);
+    FacetEdge edge23 = new FacetEdge();
+    edge23.addVertex(vtx2);
+    edge23.addVertex(vtx3);
+    FacetEdge edge31 = new FacetEdge();
+    edge31.addVertex(vtx3);
+    edge31.addVertex(vtx1);
+    facet1.addEdge(edge12);
+    facet1.addEdge(edge23);
+    facet1.addEdge(edge31);
+    
+    Point_3 pt1 = new Point_3();
+    pt1.set_coordinates(facet1.getMyVertices().get(0).getCoords().getX(), facet1.getMyVertices().get(0).getCoords().getY(), facet1.getMyVertices().get(0).getCoords().getZ());
+    Point_3 pt2 = new Point_3();
+    pt2.set_coordinates(facet1.getMyVertices().get(1).getCoords().getX(), facet1.getMyVertices().get(1).getCoords().getY(), facet1.getMyVertices().get(1).getCoords().getZ());
+    Point_3 pt3 = new Point_3();
+    pt3.set_coordinates(facet1.getMyVertices().get(2).getCoords().getX(), facet1.getMyVertices().get(2).getCoords().getY(), facet1.getMyVertices().get(2).getCoords().getZ());
+    Triangle_3 tri = new Triangle_3(pt1, pt2, pt3);
+    
+    double[] point1 = {0.5, 0, 0.5};
+    Point_3 point1A = new Point_3(point1[0], point1[1], point1[2]);
+    double[] point2 = {0, 0.5, 0.5};
+    Point_3 point2A = new Point_3(point2[0], point2[1], point2[2]);
+    double[] point3 = {0.25, 0.25, 0.0};
+    Point_3 point3A = new Point_3(point3[0], point3[1], point3[2]);
+    double[] point4 = {-1.0, 1.0, 1.0};
+    Point_3 point4A = new Point_3(point4[0], point4[1], point4[2]);
+    
+    boolean result1 = facet1.pointLiesInsideMeOnPlane(point1);
+    System.out.println("Test1 : The point 1 is inside the facet1 = " + result1); 
+    System.out.println("The distance between point 1 and facet1 = " + facet1.distanceFromMe(point1));
+    
+    boolean result2 = facet1.pointLiesInsideMeOnPlane(point2);
+    System.out.println("Test2 : The point 2 is inside the facet1 = " + result2);
+    System.out.println("The distance between point 2 and facet1 = " + facet1.distanceFromMe(point2));
+    
+    boolean result3 = facet1.pointLiesInsideMeOnPlane(point3);
+    System.out.println("Test3 : The point 3 is inside the facet1 = " + result3);
+    System.out.println("The distance between point 3 and facet1 = " + facet1.distanceFromMe(point3));
+    
+    boolean result4 = facet1.pointLiesInsideMeOnPlane(point4);
+    System.out.println("Test4 : The point 4 is inside the facet1 = " + result4);
+    System.out.println("The distance between point 4 and facet1 = " + facet1.distanceFromMe(point4));
+    
+    System.out.println("////////////////////////////////////////////////////////");
+    
+    boolean result1A = tri.has_on(point1A);
+    System.out.println("Test1A : The point 1A is inside the facet1 = " + result1A);
+    System.out.println("The distance between point 1A and facet1 = " + facet1.distanceFromMe(point1));
+    
+    boolean result2A = tri.has_on(point2A);
+    System.out.println("Test2A : The point 2A is inside the facet1 = " + result2A);
+    System.out.println("The distance between point 2A and facet1 = " + facet1.distanceFromMe(point2));
+    
+    boolean result3A = tri.has_on(point3A);
+    System.out.println("Test3A : The point 3A is inside the facet1 = " + result3A);
+    System.out.println("The distance between point 3A and facet1 = " + facet1.distanceFromMe(point3));
+    
+    boolean result4A = tri.has_on(point4A);
+    System.out.println("Test4A : The point 4A is inside the facet1 = " + result4A);
+    System.out.println("The distance between point 4A and facet1 = " + facet1.distanceFromMe(point4));
+    
+    System.out.println("////////////////////////////////////////////////////////");
+  }
+  
   private static void testPolygonSignedArea() {
     List<double[]> poly = new ArrayList<double[]>();
     poly.add(new double[]{0, 0, 0});
@@ -339,6 +426,124 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     System.out.println("Area of polygon = " + area1);
     System.out.println("Area of polygon translated = " + area2);
   }
+  
+  private static void testSetPointsInAscendingOrder() {
+    Point_3 point1 = new Point_3(1, 1, 1);
+    Point_3 point2 = new Point_3(2, 2, 2);
+    Point_3 point3 = new Point_3(3, 3, 3);
+    List<Point_3> listOfPoints1 = new ArrayList<Point_3>();
+    listOfPoints1.add(point3);
+    listOfPoints1.add(point2);
+    listOfPoints1.add(point1);
+    
+    List<Point_3> listOfPoints2 = new ArrayList<Point_3>();
+    listOfPoints2.add(point2);
+    listOfPoints2.add(point3);
+    listOfPoints2.add(point1);
+    
+    List<Point_3> listOfPoints3 = new ArrayList<Point_3>();
+    listOfPoints3.add(point1);
+    listOfPoints3.add(point3);
+    listOfPoints3.add(point2);
+    
+    List<Point_3> listOfPoints4 = new ArrayList<Point_3>();
+    listOfPoints4.add(point1);
+    listOfPoints4.add(point2);
+    listOfPoints4.add(point3);
+    
+    SurfaceDiscontinuityByGfem sd = new SurfaceDiscontinuityByGfem();
+    
+    sd.setPointsInAscendingOrder(listOfPoints1);
+    System.out.println("List of Points 1: ");
+    ListIterator<Point_3> points = listOfPoints1.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+    
+    sd.setPointsInAscendingOrder(listOfPoints2);
+    System.out.println("List of Points 2: ");
+    points = listOfPoints2.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+    
+    sd.setPointsInAscendingOrder(listOfPoints3);
+    System.out.println("List of Points 3: ");
+    points = listOfPoints3.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+    
+    sd.setPointsInAscendingOrder(listOfPoints4);
+    System.out.println("List of Points 4: ");
+    points = listOfPoints4.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+  }
+  
+  private static void testSetPointsInDescendingOrder() {
+    Point_3 point1 = new Point_3(1, 1, 1);
+    Point_3 point2 = new Point_3(2, 2, 2);
+    Point_3 point3 = new Point_3(3, 3, 3);
+    List<Point_3> listOfPoints1 = new ArrayList<Point_3>();
+    listOfPoints1.add(point3);
+    listOfPoints1.add(point2);
+    listOfPoints1.add(point1);
+    
+    List<Point_3> listOfPoints2 = new ArrayList<Point_3>();
+    listOfPoints2.add(point2);
+    listOfPoints2.add(point3);
+    listOfPoints2.add(point1);
+    
+    List<Point_3> listOfPoints3 = new ArrayList<Point_3>();
+    listOfPoints3.add(point1);
+    listOfPoints3.add(point3);
+    listOfPoints3.add(point2);
+    
+    List<Point_3> listOfPoints4 = new ArrayList<Point_3>();
+    listOfPoints4.add(point1);
+    listOfPoints4.add(point2);
+    listOfPoints4.add(point3);
+    
+    SurfaceDiscontinuityByGfem sd = new SurfaceDiscontinuityByGfem();
+    
+    sd.setPointsInDescendingOrder(listOfPoints1);
+    System.out.println("List of Points 1: ");
+    ListIterator<Point_3> points = listOfPoints1.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+    
+    sd.setPointsInDescendingOrder(listOfPoints2);
+    System.out.println("List of Points 2: ");
+    points = listOfPoints2.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+    
+    sd.setPointsInDescendingOrder(listOfPoints3);
+    System.out.println("List of Points 3: ");
+    points = listOfPoints3.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+    
+    sd.setPointsInDescendingOrder(listOfPoints4);
+    System.out.println("List of Points 4: ");
+    points = listOfPoints4.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      System.out.println(point.x() + " " + point.y() + " " + point.z());
+    }
+  }
 
   /**
    * The main method of this class.
@@ -349,11 +554,17 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     
     //testWriteTipNormalVectorsToVtkFile();
 
-    // testIsInsideTetrahedron();
+    //testIsInsideTetrahedron();
     
-    // testPointLiesInsideMe();
+    //testPointLiesInsideMe();
     
-    testPolygonSignedArea();
+    //testPointLiesInsideMeOnPlane();
+    
+    //testPolygonSignedArea();
+    
+    //testSetPointsInAscendingOrder();
+    
+    //testSetPointsInDescendingOrder();
   }
 
 }

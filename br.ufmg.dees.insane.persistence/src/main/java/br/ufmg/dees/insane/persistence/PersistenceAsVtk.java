@@ -122,7 +122,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
         //fillVtkDcmPointsFileFromSurfaceDiscontinuity();
         //fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity();
         //fillVtkUpdatedTipPointsFileFromSurfaceDiscontinuity();
-        fillVtkTriangleError1FileFromSurfaceDiscontinuity();
+        //fillVtkTriangleError1FileFromSurfaceDiscontinuity();
       }
       
     }
@@ -1094,34 +1094,38 @@ public class PersistenceAsVtk extends PersistenceAsXml {
   public void fillVtkTriangleError1FileFromSurfaceDiscontinuity() {
     if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0
         && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
-      // define output filename
-      StringBuilder sbBaseFileName = new StringBuilder();
-      sbBaseFileName.append(super.getPath()).append(File.separator).append("RESULTS").append(File.separator).append("TRIANGLE_ERROR").append(File.separator);
-      File directory = new File(String.valueOf(sbBaseFileName));
-      if (!directory.exists()) {
-        directory.mkdir();
-      }
-      DecimalFormat fmt = new DecimalFormat();
-      fmt.applyPattern("000");
       
       SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
-      
-      for (Integer key : surfaceDiscontinuity.getGeometryHandler().trianglesError1.keySet()) { 
-        StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
-        if (this.getSolution() instanceof StaticEquilibriumPath) { 
-          int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
-          if (nStep > 0) {
-            completeFilename1.append("STEP-").append(fmt.format(nStep - 1));
-          }
+      if (!surfaceDiscontinuity.getGeometryHandler().trianglesError1.isEmpty()) {
+        // define output filename
+        StringBuilder sbBaseFileName = new StringBuilder();
+        sbBaseFileName.append(super.getPath()).append(File.separator).append("RESULTS").append(File.separator).append("TRIANGLE_ERROR").append(File.separator);
+        File directory = new File(String.valueOf(sbBaseFileName));
+        if (!directory.exists()) {
+          directory.mkdir();
         }
-        completeFilename1.append("-Triangle_");
-        completeFilename1.append(key.toString());
-        completeFilename1.append(".vtk");
-        List<double[]> pointsList = surfaceDiscontinuity.getGeometryHandler().trianglesError1.get(key);
-        surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename1.toString(), pointsList);
+        DecimalFormat fmt = new DecimalFormat();
+        fmt.applyPattern("000");
+        
+        
+        
+        for (Integer key : surfaceDiscontinuity.getGeometryHandler().trianglesError1.keySet()) { 
+          StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+          if (this.getSolution() instanceof StaticEquilibriumPath) { 
+            int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+            if (nStep > 0) {
+              completeFilename1.append("STEP-").append(fmt.format(nStep - 1));
+            }
+          }
+          completeFilename1.append("-Triangle_");
+          completeFilename1.append(key.toString());
+          completeFilename1.append(".vtk");
+          List<double[]> pointsList = surfaceDiscontinuity.getGeometryHandler().trianglesError1.get(key);
+          surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename1.toString(), pointsList);
+        }
+        
+        surfaceDiscontinuity.getGeometryHandler().trianglesError1.clear();
       }
-      
-      surfaceDiscontinuity.getGeometryHandler().trianglesError1.clear();
     }
   }
   

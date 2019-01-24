@@ -48,6 +48,11 @@ public class FacetEdge {
    * The boolean flag that indicates if this straight facet edge is on the tip border of the 3D surface.
    */
   private boolean isTipFacetEdge;
+  
+  /**
+   * The boolean flag that indicates if this straight facet edge is on the boundary of the 3D surface.
+   */
+  private boolean isBoundaryFacetEdge;
 
   /**
    * The default constructor of the FacetEdge class.
@@ -97,6 +102,22 @@ public class FacetEdge {
     this.isTipFacetEdge = isTipFacetEdge;
   }
   
+  /**
+   * Returns true if this straight facet edge is on the boundary of the 3D surface and false if it isn't.
+   * @return the isBoundaryFacetEdge
+   */
+  public boolean isBoundaryFacetEdge() {
+    return isBoundaryFacetEdge;
+  }
+
+  /**
+   * Sets true if this straight facet edge is on the boundary of the 3D surface and false if it isn't.
+   * @param isBoundaryFacetEdge the isBoundaryFacetEdge to set
+   */
+  public void setBoundaryFacetEdge(boolean isBoundaryFacetEdge) {
+    this.isBoundaryFacetEdge = isBoundaryFacetEdge;
+  }
+
   /**
    * Returns the vector computed by the 2 vertices of this facet edge.
    * @return The vector computed by the 2 vertices of this facet edge.

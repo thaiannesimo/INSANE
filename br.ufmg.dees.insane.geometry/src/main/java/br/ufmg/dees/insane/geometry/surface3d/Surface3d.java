@@ -98,7 +98,7 @@ public class Surface3d {
    * @return the myFacets
    */
   public List<Facet> getMyFacets() {
-    return myFacets;
+    return this.myFacets;
   }
 
   /**
@@ -115,6 +115,16 @@ public class Surface3d {
    */
   public void addFacet(Facet facet) {
     this.myFacets.add(facet);
+  }
+  
+  /**
+   * If the provided facet belongs to the list of facets of this Surface3d, removes the provided facet from the list of facets.
+   * @param facet the provided facet to remove
+   */
+  public void removeFacet(Facet facet) {
+    if (this.myFacets.contains(facet)) {
+      this.myFacets.remove(facet);
+    }
   }
 
   /**
@@ -243,9 +253,9 @@ public class Surface3d {
    * @param vertices The provided list of vertices.
    */
   public void computeTangentVectors(List<Vertex> vertices) {
-    ListIterator<Vertex> tipVertices = vertices.listIterator();
-    while (tipVertices.hasNext()) {
-      Vertex vtx = tipVertices.next();
+    ListIterator<Vertex> verticesIt = vertices.listIterator();
+    while (verticesIt.hasNext()) {
+      Vertex vtx = verticesIt.next();
       List<FacetEdge> vtxTipEdges = new ArrayList<FacetEdge>();
       List<FacetEdge> vtxNonTipEdges = new ArrayList<FacetEdge>();
       if (vtx.isTipVertex()) {
@@ -491,4 +501,43 @@ public class Surface3d {
     return dj;
   }
   
+  /**
+   * Clears all the fields of this Surface3d instance.
+   */
+  public void clearAll() {
+    this.myFacets.clear();
+    this.myVertices.clear();
+    this.myTip.clear();
+  }
+  
+  /**
+   * Finds the edges and facets that are located at the boundaries of this 3D surface.
+   */
+  public void setMyBoundaries() {
+    ListIterator<Facet> facets = this.myFacets.listIterator();
+    while (facets.hasNext()) {
+      Facet facet = facets.next();
+      facet.setBoundaryFacet(false);
+      ListIterator<FacetEdge> edges = facet.getMyEdges().listIterator();
+      while (edges.hasNext()) {
+        FacetEdge edge = edges.next();
+        int numberOfNeighborsThatContainsBothEdgeVertices = 0;
+        ListIterator<Facet> neighbors = facet.getMyNeighbors().listIterator();
+        while (neighbors.hasNext()) {
+          Facet neighbor = neighbors.next();
+          List<Vertex> edgeVertices = edge.getMyVertices();
+          List<Vertex> neighborVertices = neighbor.getMyVertices();
+          if (neighborVertices.containsAll(edgeVertices)) {
+            numberOfNeighborsThatContainsBothEdgeVertices++;
+          }
+        }
+        if (numberOfNeighborsThatContainsBothEdgeVertices == 1) {
+          edge.setBoundaryFacetEdge(false);
+        } else if (numberOfNeighborsThatContainsBothEdgeVertices == 0) {
+          edge.setBoundaryFacetEdge(true);
+          facet.setBoundaryFacet(true);
+        }
+      }
+    }
+  }
 }

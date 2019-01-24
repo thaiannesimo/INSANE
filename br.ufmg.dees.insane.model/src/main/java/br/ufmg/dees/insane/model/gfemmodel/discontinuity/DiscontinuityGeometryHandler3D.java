@@ -31,25 +31,37 @@ import CGAL.AABB_tree.AABB_tree_Triangle_3_soup;
 import CGAL.AABB_tree.Object;
 import CGAL.AABB_tree.Object_and_Integer;
 import CGAL.AABB_tree.Point_and_Integer;
+import CGAL.Advancing_front_surface_reconstruction.CGAL_Advancing_front_surface_reconstruction;
+import CGAL.Kernel.Bounded_side;
 import CGAL.Kernel.CGAL_Kernel;
 import CGAL.Kernel.Point_3;
 import CGAL.Kernel.Segment_3;
 import CGAL.Kernel.Triangle_3;
 import CGAL.Kernel.Vector_3;
+import CGAL.Polygon_mesh_processing.Side_of_triangle_mesh;
+import CGAL.Polyhedron_3.Polyhedron_3;
+import CGAL.Polyhedron_3.Polyhedron_3_Facet_handle;
+import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_around_facet_circulator;
+import CGAL.Polyhedron_3.Polyhedron_3_Vertex_handle;
+
 import br.ufmg.dees.insane.geometry.surface3d.Facet;
 import br.ufmg.dees.insane.geometry.surface3d.FacetEdge;
 import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
 import br.ufmg.dees.insane.geometry.surface3d.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.BufferedInputStream;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.ListIterator;
@@ -2780,6 +2792,164 @@ public class DiscontinuityGeometryHandler3D {
   public Vector<IMatrix> getM_cutBoundaryTransformationMatrices() {
     return m_cutBoundaryTransformationMatrices;
   }
+  
+  /**
+   * Loads the provided Surface3d from the provided Polyhedron_3.
+   * @param surface the provided Surface3d to be loaded
+   * @param poly the provided Polyhedron_3
+   */
+  public void loadSurface3dFromPolyhedron(Surface3d surface, Polyhedron_3 poly) {
+    if (!surface.getMyVertices().isEmpty()) {
+      surface.clearAll();
+    }
+    
+    HashMap<String, Integer> vIndex = new HashMap<String, Integer>();
+    Iterator<Polyhedron_3_Vertex_handle> itVtx = poly.vertices().iterator();
+    Integer j = Integer.valueOf(0);
+    while (itVtx.hasNext()) {
+      Polyhedron_3_Vertex_handle vtx = itVtx.next();
+      double x = vtx.point().x();
+      double y = vtx.point().y();
+      double z = vtx.point().z();
+      Vertex vertex = new Vertex();
+      vertex.setLabel(j);
+      vertex.setCoords(new IPoint3d(x, y, z));
+      surface.addVertex(vertex);
+      vIndex.put(vtx.point().toString(), j);
+      j++;
+    }
+    
+    Iterator<Polyhedron_3_Facet_handle> itFacets = poly.facets().iterator();
+    int i = 0;
+    while (itFacets.hasNext()) {
+      Polyhedron_3_Facet_handle facetP = itFacets.next();
+      if (facetP.is_triangle()) {
+        Polyhedron_3_Halfedge_around_facet_circulator halfEdges = facetP.facet_begin();
+        Point_3 vtx0 = halfEdges.next().vertex().point();
+        String vtx0Coords = vtx0.toString();
+        int vtx0Number = vIndex.get(vtx0Coords);
+        Point_3 vtx1 = halfEdges.next().vertex().point();
+        String vtx1Coords = vtx1.toString();
+        int vtx1Number = vIndex.get(vtx1Coords);
+        Point_3 vtx2 = halfEdges.next().vertex().point();
+        String vtx2Coords = vtx2.toString();
+        int vtx2Number = vIndex.get(vtx2Coords);
+        
+        Facet facet = new Facet();
+        facet.setLabel(i);
+        Vertex a = surface.getMyVertices().get(vtx0Number);
+        Vertex b = surface.getMyVertices().get(vtx1Number);
+        Vertex c = surface.getMyVertices().get(vtx2Number);
+        facet.addVertex(a);
+        facet.addVertex(b);
+        facet.addVertex(c);
+        FacetEdge edgeAb = new FacetEdge();
+        edgeAb.addVertex(a);
+        edgeAb.addVertex(b);
+        FacetEdge edgeBc = new FacetEdge();
+        edgeBc.addVertex(b);
+        edgeBc.addVertex(c);
+        FacetEdge edgeCa = new FacetEdge();
+        edgeCa.addVertex(c);
+        edgeCa.addVertex(a);
+        facet.addEdge(edgeAb);
+        facet.addEdge(edgeBc);
+        facet.addEdge(edgeCa);
+        facet.computeNormalVector();
+        surface.addFacet(facet); 
+        if (!a.getFacetsIbelongTo().contains(facet)) {
+          a.addFacetIbelongTo(facet); 
+        }
+        if (!b.getFacetsIbelongTo().contains(facet)) {
+          b.addFacetIbelongTo(facet); 
+        }
+        if (!c.getFacetsIbelongTo().contains(facet)) {
+          c.addFacetIbelongTo(facet); 
+        }
+        i++;
+      } else {
+        System.out.println("Not triangle");
+      }
+    }
+  }
+  
+  /**
+   * Removes the imperfect triangles from the provided Surface3d.
+   * @param surface the provided Surface3d
+   * @param shapeQualityReference the shape quality reference used for the triangles
+   * @param maxAngle the maximum angle allowed between normal Triangles vectors'
+   * @param facetRef the triangular facet used as reference
+   */
+  public void purgeFaultyTrianglesFromSurface3d(Surface3d surface, double shapeQualityReference, double maxAngle, Facet facetRef) {
+    IVector normalRef = new IVector(3);
+    normalRef.zero();
+    if (facetRef != null) {
+      // try to find out the proper normal vector as initial reference
+      if (facetRef.getMyMeshShapeQualityParameter() >= 0.5) {
+        normalRef = facetRef.getNormalVector();
+      } else {
+        boolean find = false;
+        ListIterator<Facet> neighbors = facetRef.getMyNeighbors().listIterator();
+        while (neighbors.hasNext() && !find) {
+          Facet neighbor = neighbors.next();
+          if (neighbor.getMyMeshShapeQualityParameter() >= 0.5) {
+            normalRef = neighbor.getNormalVector();
+            find = true;
+          }
+        }
+      }
+    }
+    
+    ListIterator<Vertex> vertices = surface.getMyVertices().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vertex = vertices.next();
+      ListIterator<Facet> facets = vertex.getFacetsIbelongTo().listIterator();
+      while (facets.hasNext()) {
+        Facet facet = facets.next();
+        boolean excludeFacet = false;
+        // computes facet normal vector
+        IVector normal = facet.getNormalVector();
+        // computes facet shape quality
+        double shapeQuality = facet.getMyMeshShapeQualityParameter();
+        // computes angle between current facet normal vector and the reference normal vector
+        double angle = 0;
+        if (!normalRef.isZero(0.0001)) {
+          double a = normalRef.norm();
+          double b = normal.norm();
+          if (a * b > 0) {
+            double cosAngle = (normalRef.dot(normal)) / (a * b);
+            double cosAngleRounded = round(cosAngle, 1);
+            angle = Math.acos(cosAngleRounded);
+            if (-0.00001 <= angle && angle <= 0.00001) {
+              angle = 0;
+            }
+          } else {
+            System.out.println("The norm of vector normal used for reference is " + a);
+            System.out.println("The norm of the current vector normal is " + b);
+          }
+        }  
+        if (angle >= -0.00001 && angle <= maxAngle) {
+          if (!facet.isBoundaryFacet() && shapeQuality >= 0.5) {
+            normalRef.set(normal);
+          }
+        } else {
+          excludeFacet = true;
+          if (surface.getMyFacets().contains(facet)) {
+            System.out.println("Triangle " + facet.getLabel() + 1 + " will be excluded from polyhedron: angle out of range = " + Math.toDegrees(angle) + " degrees");
+          }
+        }
+        if (shapeQuality < shapeQualityReference) {
+          excludeFacet = true;
+          if (surface.getMyFacets().contains(facet)) {
+            System.out.println("Triangle " + facet.getLabel() + 1 + " will be excluded from polyhedron: poor shape quality = " + shapeQuality);
+          }
+        }
+        if (excludeFacet) {
+          surface.removeFacet(facet);
+        }
+      }
+    }
+  }
 
   /**
    * Returns the 3D surface geometry.
@@ -2931,6 +3101,120 @@ public class DiscontinuityGeometryHandler3D {
    */
   public void setTreatGeometry2(boolean treatGeometry2) {
     this.treatGeometry2 = treatGeometry2;
+  }
+  
+  /**
+   * Returns the normal of a plane defined for the three provided points.
+   * @param vtx0 the first provided point that defines a plane
+   * @param vtx1 the second provided point that defines a plane
+   * @param vtx2 the third provided point that defines a plane
+   * @return the normal of a plane defined for the three provided points
+   */
+  public IVector triangleUnitNormal(Point_3 vtx0,  Point_3 vtx1, Point_3 vtx2) {
+    double x1 = vtx1.x() - vtx0.x();
+    double y1 = vtx1.y() - vtx0.y();
+    double z1 = vtx1.z() - vtx0.z();
+    IVector firstVector = new IVector(3);
+    firstVector.setElement(0, x1);
+    firstVector.setElement(1, y1);
+    firstVector.setElement(2, z1);
+    
+    double x2 = vtx2.x() - vtx1.x();
+    double y2 = vtx2.y() - vtx1.y();
+    double z2 = vtx2.z() - vtx1.z();
+    IVector secondVector = new IVector(3);
+    secondVector.setElement(0, x2);
+    secondVector.setElement(1, y2);
+    secondVector.setElement(2, z2);
+    
+    IVector u1 = firstVector;
+    IVector v1 = secondVector;
+    IVector crossProduct1 = u1.cross(v1);
+    double norm = crossProduct1.norm();
+    IVector result = crossProduct1.scaleVector(1.0 / norm);
+    return result;
+  }
+  
+  private static double round(double value, int places) {
+    if (places < 0) {
+      throw new IllegalArgumentException();
+    }
+
+    BigDecimal bd = new BigDecimal(Double.toString(value));
+    bd = bd.setScale(places, RoundingMode.HALF_UP);
+    return bd.doubleValue();
+  }
+  
+  /**
+   * Generates a surface polyhedron 3D from a provided list of points.
+   * @param points the provided list of points
+   * @return a surface polyhedron 3D
+   */
+  public Polyhedron_3 advancingFrontSurfaceReconstruction(List<Point_3> points) {
+    Polyhedron_3 poly = new Polyhedron_3();
+    Iterator<Point_3> it = points.iterator();
+    //CGAL_Advancing_front_surface_reconstruction.advancing_front_surface_reconstruction(it, poly, 5.0, 0.52);
+    CGAL_Advancing_front_surface_reconstruction.advancing_front_surface_reconstruction(it, poly);
+    return poly;
+  }
+  
+  /**
+   * Returns true if the provided point is inside the provided points defining a polygon and false if it isn't.
+   * @param points the provided points defining a polygon
+   * @param point the provided point to be tested if it lies inside of polygon
+   * @return true if the provided point is inside the provided points defining a polygon and false if it isn't
+   */
+  public boolean pointIsInsidePolygon(List<Point_3> points, Point_3 point) {
+    Polyhedron_3 polyhedron = advancingFrontSurfaceReconstruction(points);
+    Side_of_triangle_mesh insideTester = new Side_of_triangle_mesh(polyhedron);
+    Bounded_side bs = insideTester.bounded_side(point);
+    return bs == Bounded_side.ON_BOUNDED_SIDE;
+  }
+  
+  /**
+   * Returns the centroid computed from the provided list of points.
+   * @param listOfpoints the provided list of poionts
+   * @return the centroid computed from the provided list of points
+   */
+  public double[] getCentroidOfPoints(List<Point_3> listOfpoints) {
+    double x = 0;
+    double y = 0;
+    double z = 0;
+    ListIterator<Point_3> points = listOfpoints.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      x = x + point.x();
+      y = y + point.y();
+      z = z + point.z();
+    }
+    double xm = x / ((double) listOfpoints.size());
+    double ym = y / ((double) listOfpoints.size());
+    double zm = z / ((double) listOfpoints.size());
+    double[] centroid = new double[3];
+    centroid[0] = xm;
+    centroid[1] = ym;
+    centroid[2] = zm;
+    return centroid;
+  }
+  
+  /**
+   * Returns the facet of the provided surface 3D that is nearest to the provided point.
+   * @param surface the provided surface 3D
+   * @param point the provided point
+   * @return the facet that is nearest to the provided point
+   */
+  public Facet getFacetNearestPoint(Surface3d surface, double[] point) {
+    Facet result = null;
+    double minorDist = Double.POSITIVE_INFINITY;
+    ListIterator<Facet> facets = surface.getMyFacets().listIterator();
+    while (facets.hasNext()) {
+      Facet facet = facets.next();
+      if (facet.distanceFromMe(point) < minorDist) {
+        minorDist = facet.distanceFromMe(point);
+        result = facet;
+      }
+    }
+    return result;
   }
   
 }

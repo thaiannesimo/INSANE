@@ -68,6 +68,11 @@ public class Facet {
   private List<Facet> myNeighbors;
   
   /**
+   * The boolean flag that indicates if this facet is on the boundary of the 3D surface.
+   */
+  private boolean isBoundaryFacet;
+  
+  /**
    * The default constructor of the Facet class.
    */
   public Facet() {
@@ -75,6 +80,7 @@ public class Facet {
     this.normalVector = new IVector(3);
     this.myNeighbors = new ArrayList<Facet>();
     this.myVertices = new ArrayList<Vertex>();
+    this.isBoundaryFacet = false;
   }
 
   /**
@@ -201,6 +207,22 @@ public class Facet {
     this.myNeighbors.add(neighbor);
   }
   
+  /**
+   * Returns true if this facet is on the boundary of the 3D surface and false if it isn't.
+   * @return the isBoundaryFacet
+   */
+  public boolean isBoundaryFacet() {
+    return isBoundaryFacet;
+  }
+
+  /**
+   * sets true if this facet is on the boundary of the 3D surface and false if it isn't.
+   * @param isBoundaryFacet the isBoundaryFacet to set
+   */
+  public void setBoundaryFacet(boolean isBoundaryFacet) {
+    this.isBoundaryFacet = isBoundaryFacet;
+  }
+
   /**
    * Returns the area of this facet. This method is implemented only for plane triangular facets which vertices are
    * defined in the CCW orientation.
@@ -540,6 +562,21 @@ public class Facet {
       result = true;
     }
     return result;
+  }
+  
+  /**
+   * Computes the parameter used for mesh shape-quality measurement. It computes
+   * the triangular facet quality with respect to the equilateral simplex. The equilateral triangle 
+   * quality is the reference and its parameter equals 1.
+   * @return the parameter used for mesh shape-quality measurement.
+   */
+  public double getMyMeshShapeQualityParameter() {
+    double l0 = this.getMyEdges().get(0).getMyLength();
+    double l1 = this.getMyEdges().get(1).getMyLength();
+    double l2 = this.getMyEdges().get(2).getMyLength();
+    double area = this.getMyArea();
+    double shapeQualityParameter = 4.0 * Math.sqrt(3) * area / (Math.pow(l0, 2.0) + Math.pow(l1, 2.0) + Math.pow(l2, 2.0));
+    return shapeQualityParameter;
   }
 
 }

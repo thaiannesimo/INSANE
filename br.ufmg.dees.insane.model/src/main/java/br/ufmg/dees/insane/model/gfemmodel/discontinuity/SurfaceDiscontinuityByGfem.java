@@ -28,8 +28,6 @@ package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
 import static jeigen.Shortcuts.eye;
 
-import CGAL.Advancing_front_surface_reconstruction.CGAL_Advancing_front_surface_reconstruction;
-import CGAL.Kernel.Bounded_side;
 import CGAL.Kernel.CGAL_Kernel;
 import CGAL.Kernel.Line_3;
 import CGAL.Kernel.Object;
@@ -37,7 +35,6 @@ import CGAL.Kernel.Point_3;
 import CGAL.Kernel.Segment_3;
 import CGAL.Kernel.Triangle_3;
 import CGAL.Kernel.Vector_3;
-import CGAL.Polygon_mesh_processing.Side_of_triangle_mesh;
 import CGAL.Polyhedron_3.Polyhedron_3;
 import CGAL.Polyhedron_3.Polyhedron_3_Facet_handle;
 import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_around_facet_circulator;
@@ -210,6 +207,11 @@ public class SurfaceDiscontinuityByGfem {
   private Surface3d surfaceGeometry;
   
   /**
+   * The 3D surface geometry used temporarily for propagation purpose.
+   */
+  private Surface3d surfaceAuxiliary;
+  
+  /**
    * The list of vertices located at the tip of this surface discontinuity.
    */
   private List<Vertex> surfaceTip;
@@ -284,6 +286,8 @@ public class SurfaceDiscontinuityByGfem {
    * The unit normal vector of this Surface Discontinuity used as reference.
    */
   private IVector normalRef;
+  
+  private int propagationCounter;
 
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
@@ -324,6 +328,7 @@ public class SurfaceDiscontinuityByGfem {
       e.printStackTrace();
     }
     this.surfaceGeometry = this.geometryHandler.getSurface3d();
+    this.surfaceAuxiliary = new Surface3d();
     this.signEnrichment.setDiscontinuity(this);
     this.branchEnrichment.setDiscontinuity(this);
     this.verticesDisplacementCorrelationMethodPoints = new ArrayList<double[]>();
@@ -337,6 +342,7 @@ public class SurfaceDiscontinuityByGfem {
     this.normalRef = new IVector(3);
     this.surfaceTipPointsAll = new ArrayList<Point_3>();
     this.updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
+    this.propagationCounter = 1;
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(crackTipVertices);
@@ -373,6 +379,7 @@ public class SurfaceDiscontinuityByGfem {
       e.printStackTrace();
     }
     this.surfaceGeometry = this.geometryHandler.getSurface3d();
+    this.surfaceAuxiliary = new Surface3d();
     this.signEnrichment.setDiscontinuity(this);
     this.branchEnrichment.setDiscontinuity(this);
     this.verticesDisplacementCorrelationMethodPoints = new ArrayList<double[]>();
@@ -386,6 +393,7 @@ public class SurfaceDiscontinuityByGfem {
     this.normalRef = new IVector(3);
     this.surfaceTipPointsAll = new ArrayList<Point_3>();
     this.updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
+    this.propagationCounter = 1;
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(null);
@@ -2631,7 +2639,7 @@ public class SurfaceDiscontinuityByGfem {
           FemModel1DSurfaceDiscontinuityTip femModel1D = new FemModel1DSurfaceDiscontinuityTip(initialBetaAveraged);
           femModel1D.init(currentSurfaceTipEdges, currentTipVertices);
           double currentPrescribedCrackFrontAdvance = Vertex.prescribedCrackFrontAdvance;
-          
+          int loopCounter = 0;
           // updates this surface geometry
           do {
             femModel1D.solve(currentPrescribedCrackFrontAdvance);
@@ -2645,32 +2653,20 @@ public class SurfaceDiscontinuityByGfem {
               this.removePointsFromList(this.updatedSurfaceVerticesOutside, previousSurfaceTipPoints);
             }
             this.updatedSurfaceVerticesOutside.addAll(this.surfaceTipPointsAll);
-            Polyhedron_3 newSurfaceOutside = advancingFrontSurfaceReconstruction(this.updatedSurfaceVerticesOutside);
-            writePolyhedronToVtkFile(newSurfaceOutside, this.totalUpdatedSurfaceOutsideBoundaries, 0.1);
+            Polyhedron_3 newSurfaceOutside = this.geometryHandler.advancingFrontSurfaceReconstruction(this.updatedSurfaceVerticesOutside);
+            this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newSurfaceOutside);
+            this.surfaceAuxiliary.setMyBoundaries();
+            this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
+            //writePolyhedronToVtkFile(newSurfaceOutside, this.totalUpdatedSurfaceOutsideBoundaries, 0.1);
+            this.writeSurface3dToVtkFile(surfaceAuxiliary, this.totalUpdatedSurfaceOutsideBoundaries);
             
             this.geometryHandler.initCut(this.getTotalUpdatedSurfaceOutsideBoundaries(), this.numAddBranchEnrLayers);
             
             if (this.geometryHandler.treatGeometry1()) {
               currentPrescribedCrackFrontAdvance = 1.5 * currentPrescribedCrackFrontAdvance;
-              StringBuilder sbBaseFileName = new StringBuilder();
-              sbBaseFileName.append("C:").append(File.separator).append("Users").append(File.separator).append("Kelson Wolff").append(File.separator).append("Desktop").append(File.separator);
-              sbBaseFileName.append("INSANE").append(File.separator).append("INSANE ERRORS").append(File.separator);
-              File directory = new File(String.valueOf(sbBaseFileName));
-              if (!directory.exists()) {
-                directory.mkdir();
-              }
-              for (Integer key : this.geometryHandler.trianglesError1.keySet()) {
-                StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
-                completeFilename.append(this.nStep);
-                completeFilename.append("-Triangle_");
-                completeFilename.append(key.toString());
-                completeFilename.append(".vtk");
-                List<double[]> pointsList = this.geometryHandler.trianglesError1.get(key);
-                this.writeVertexPointToVtkFile(completeFilename.toString(), pointsList);
-              }
-              this.geometryHandler.trianglesError1.clear();
-            } 
-          } while (this.geometryHandler.treatGeometry1() || this.geometryHandler.treatGeometry2());
+            }
+            loopCounter++;
+          } while ((this.geometryHandler.treatGeometry1() || this.geometryHandler.treatGeometry2()) && loopCounter <= 5);
           
           this.setSurfaceGeometry(this.geometryHandler.getSurface3d());
           this.unenrichingNodes();
@@ -2710,11 +2706,21 @@ public class SurfaceDiscontinuityByGfem {
               } 
             }
           }
-          Polyhedron_3 newCrackFrontInside = advancingFrontSurfaceReconstruction(crackTipPointsInside);
-          writePolyhedronToVtkFile(newCrackFrontInside, this.partialSurfaceFrontInsideBoundaries, 0.05);
-
-          Polyhedron_3 newSurfaceInside = advancingFrontSurfaceReconstruction(this.surfaceTipPointsInsideBoundaries);
-          writePolyhedronToVtkFile(newSurfaceInside, this.totalUpdatedSurfaceInsideBoundaries, 0.05);
+          Polyhedron_3 newCrackFrontInside = this.geometryHandler.advancingFrontSurfaceReconstruction(crackTipPointsInside);
+          this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newCrackFrontInside);
+          //double[] centroidOfPoints = this.geometryHandler.getCentroidOfPoints(crackTipPointsInside);
+          //Facet facetRef = this.geometryHandler.getFacetNearestPoint(surfaceAuxiliary, centroidOfPoints);
+          this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
+          //writePolyhedronToVtkFile(newCrackFrontInside, this.partialSurfaceFrontInsideBoundaries, 0.05);
+          writeSurface3dToVtkFile(surfaceAuxiliary, this.partialSurfaceFrontInsideBoundaries);
+          
+          /*Polyhedron_3 newSurfaceInside = this.geometryHandler.advancingFrontSurfaceReconstruction(this.surfaceTipPointsInsideBoundaries);
+          this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newSurfaceInside);
+          double[] centroidOfPoints = this.geometryHandler.getCentroidOfPoints(this.surfaceTipPointsInsideBoundaries);
+          Facet facetRef = this.geometryHandler.getFacetNearestPoint(surfaceAuxiliary, centroidOfPoints);
+          this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, facetRef);
+          //writePolyhedronToVtkFile(newSurfaceInside, this.totalUpdatedSurfaceInsideBoundaries, 0.05);
+          writeSurface3dToVtkFile(surfaceAuxiliary, this.totalUpdatedSurfaceInsideBoundaries);*/
 
           System.out.print("Updated surface tip vertices labels: ");
           currentTipVerticesIt = this.getSurfaceTip().listIterator();
@@ -2723,6 +2729,7 @@ public class SurfaceDiscontinuityByGfem {
             System.out.print(currentTipVertex.getLabel() + " ");
           }
           System.out.println();
+          this.propagationCounter++;
         } else {
           propagation = false;
         }
@@ -4279,7 +4286,7 @@ public class SurfaceDiscontinuityByGfem {
               dcm.addR(ra);
               this.addVerticesDisplacementCorrelationMethodPoint(pga); 
               IVector globalDispJumpRa = this.getGlobalDisplacementJumpOnSurfaceDiscontinuity(pga);
-              Facet currentFacet = this.getFacetThatContainsPoint(pga);
+              Facet currentFacet = getFacetThatContainsPoint(pga);
               IVector currentFacetNormalVector = null;
               if (currentFacet != null) {
                 currentFacetNormalVector = currentFacet.getNormalVector();
@@ -4635,6 +4642,56 @@ public class SurfaceDiscontinuityByGfem {
     writer.Write();
   }
   
+  private void writeSurface3dToVtkFile(Surface3d surface, String filename) {
+    int numVertices = surface.getMyVertices().size();
+    // vtk points
+    vtkPoints points = new vtkPoints();
+    points.SetNumberOfPoints(numVertices);
+    
+    ListIterator<Vertex> vertices = surface.getMyVertices().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vertex = vertices.next();
+      double x = vertex.getCoords().getX();
+      double y = vertex.getCoords().getY();
+      double z = vertex.getCoords().getZ();
+      points.InsertPoint(vertex.getLabel(), x, y, z);
+    }
+    // vtkUnstructuredGrid
+    vtkUnstructuredGrid grid = new vtkUnstructuredGrid();
+    grid.Allocate(1, 1);
+    
+    ListIterator<Facet> facets = surface.getMyFacets().listIterator();
+    while (facets.hasNext()) {
+      Facet facet = facets.next();
+      // Sets the id vtk triangles CCW 
+      int vtx0Number = facet.getMyVertices().get(0).getLabel();
+      int vtx1Number = facet.getMyVertices().get(1).getLabel();
+      int vtx2Number = facet.getMyVertices().get(2).getLabel();
+      vtkTriangle tri = new vtkTriangle();
+      tri.GetPointIds().SetId(0, vtx0Number); 
+      tri.GetPointIds().SetId(1, vtx1Number);
+      tri.GetPointIds().SetId(2, vtx2Number);
+      grid.InsertNextCell(tri.GetCellType(), tri.GetPointIds());
+    }
+    
+    grid.SetPoints(points);
+    
+    // Write file
+    File file = new File(filename);
+    if (file.exists()) {
+      if (file.delete()) {
+        System.out.println("File " + filename + " was successfuly deleted");
+      } else {
+        System.out.println("File " + filename + " wasn't deleted");
+      }
+    }
+    vtkUnstructuredGridWriter writer = new vtkUnstructuredGridWriter();
+    writer.SetFileName(filename);
+    writer.SetInputData(grid);
+    writer.Update();
+    writer.Write();
+  }
+  
   private void writePolyhedronToVtkFile(Polyhedron_3 poly, String filename, double shapeQualityReference) {
     int numVertices = (int) poly.size_of_vertices();
     // vtk points
@@ -4678,19 +4735,18 @@ public class SurfaceDiscontinuityByGfem {
         tri.GetPointIds().SetId(2, vtx2Number);
         
         boolean includeFacet = true;
-        IVector normal = triangleUnitNormal(vtx0, vtx1, vtx2);
+        IVector normal = this.geometryHandler.triangleUnitNormal(vtx0, vtx1, vtx2);
         double angle = 0;
         if (i == 0) {
           normalRef.zero();
         } else {
           double a = normalRef.norm();
           double b = normal.norm();
-          if (a != 0 && b != 0) {
+          if (a * b > 0) {
             double cosAngle = (normalRef.dot(normal)) / (a * b);
             double cosAngleRounded = round(cosAngle, 1);
             angle = Math.acos(cosAngleRounded);
-            double tolerance = 0.001;
-            if (Math.abs(Math.PI - angle) < tolerance) {
+            if (-0.00001 <= angle && angle <= 0.00001) {
               angle = 0;
             }
           } else {
@@ -4698,11 +4754,11 @@ public class SurfaceDiscontinuityByGfem {
           }
         }
         double maxAngle = Math.PI / 3.0;
-        if (normalRef.dot(normal) >= 0 && angle <= maxAngle) {
+        if (angle >= -0.00001 && angle <= maxAngle) {
           normalRef.set(normal);
         } else {
           includeFacet = false;
-          System.out.println("Triangle excluded from polyhedron: angle = " + Math.toDegrees(angle) + " degrees");
+          System.out.println("Triangle " + vtx0Number + 1 + " " + vtx1Number + 1 + " " + vtx2Number + 1 + " excluded from polyhedron: angle out of range = " + Math.toDegrees(angle) + " degrees");
         }
         
         double l0 = Math.sqrt(CGAL_Kernel.squared_distance(vtx0, vtx1));
@@ -4713,7 +4769,11 @@ public class SurfaceDiscontinuityByGfem {
         Vector_3 crossProduct = CGAL_Kernel.cross_product(u, v);
         double area = 0.5 * Math.sqrt(crossProduct.squared_length());
         double shapeQuality = 4.0 * Math.sqrt(3) * area / (Math.pow(l0, 2.0) + Math.pow(l1, 2.0) + Math.pow(l2, 2.0));
-        if (includeFacet && shapeQuality > shapeQualityReference) {
+        if (shapeQuality < shapeQualityReference) {
+          includeFacet = false;
+          System.out.println("Triangle " + vtx0Number + 1 + " " + vtx1Number + 1 + " " + vtx2Number + 1 + " excluded from polyhedron: poor shape quality = " + shapeQuality);
+        }
+        if (includeFacet) {
           grid.InsertNextCell(tri.GetCellType(), tri.GetPointIds());
         } 
         i++;
@@ -4737,14 +4797,6 @@ public class SurfaceDiscontinuityByGfem {
     writer.SetInputData(grid);
     writer.Update();
     writer.Write();
-  }
-  
-  private Polyhedron_3 advancingFrontSurfaceReconstruction(List<Point_3> points) {
-    Polyhedron_3 poly = new Polyhedron_3();
-    Iterator<Point_3> it = points.iterator();
-    //CGAL_Advancing_front_surface_reconstruction.advancing_front_surface_reconstruction(it, poly, 5.0, 0.52);
-    CGAL_Advancing_front_surface_reconstruction.advancing_front_surface_reconstruction(it, poly);
-    return poly;
   }
   
   private double getCrackDeflectionAnglePhi(double k1, double k2, double k3) {
@@ -5056,6 +5108,11 @@ public class SurfaceDiscontinuityByGfem {
             points.add(point);
           }
         }
+        if (this.propagationCounter % 2 == 0) {
+          this.setPointsInDescendingOrder(newCrackFrontAll);
+        } else {
+          this.setPointsInAscendingOrder(newCrackFrontAll);
+        }
         this.surfaceTipPointsAll.addAll(newCrackFrontAll);
         this.surfaceTipVerticesCoords.clear();
         this.surfaceTipVerticesCoords.addAll(points);
@@ -5253,8 +5310,62 @@ public class SurfaceDiscontinuityByGfem {
     }
   }
   
+  /**
+   * Sets the provided list of points in ascending order.
+   * @param listOfPoints the provided list of points
+   */
+  public void setPointsInAscendingOrder(List<Point_3> listOfPoints) {
+    Point_3 refPoint = new Point_3(-1.0e15, -1.0e15, -1.0e15);
+    
+    Set<Point_3> points = new HashSet<Point_3>();
+    points.addAll(listOfPoints);
+    // distances
+    final Map<Point_3, Double> distanceCache = new IdentityHashMap<Point_3, Double>();
+    for (Point_3 point : points) {
+      distanceCache.put(point, CGAL.Kernel.CGAL_Kernel.squared_distance(refPoint, point));
+    }
+    // sort
+    List<Point_3> tmp = new ArrayList<Point_3>(points);
+    Collections.sort(tmp, new Comparator<Point_3>() {
+      @Override
+      public int compare(Point_3 o1, Point_3 o2) {
+        return Double.compare(distanceCache.get(o1),
+            distanceCache.get(o2));
+      }
+    });
+    listOfPoints.clear();
+    listOfPoints.addAll(tmp);
+  }
+  
+  /**
+   * Sets the provided list of points in descending order.
+   * @param listOfPoints the provided list of points
+   */
+  public void setPointsInDescendingOrder(List<Point_3> listOfPoints) {
+    Point_3 refPoint = new Point_3(1.0e15, 1.0e15, 1.0e15);
+    
+    Set<Point_3> points = new HashSet<Point_3>();
+    points.addAll(listOfPoints);
+    // distances
+    final Map<Point_3, Double> distanceCache = new IdentityHashMap<Point_3, Double>();
+    for (Point_3 point : points) {
+      distanceCache.put(point, CGAL.Kernel.CGAL_Kernel.squared_distance(refPoint, point));
+    }
+    // sort
+    List<Point_3> tmp = new ArrayList<Point_3>(points);
+    Collections.sort(tmp, new Comparator<Point_3>() {
+      @Override
+      public int compare(Point_3 o1, Point_3 o2) {
+        return Double.compare(distanceCache.get(o1),
+            distanceCache.get(o2));
+      }
+    });
+    listOfPoints.clear();
+    listOfPoints.addAll(tmp);
+  }
+
   private void orderingSurfaceTipVertices() {
-    Vertex refVtx = getReferenceVertexAtSurfaceTip();
+    Vertex refVtx = getReferenceVertexFarFromSurfaceTipCentroid();
     
     Set<Vertex> points = new HashSet<Vertex>();
     points.addAll(this.getSurfaceTip());
@@ -5304,10 +5415,10 @@ public class SurfaceDiscontinuityByGfem {
   }
   
   /**
-   * Returns the vertex located far most from the centroid of the points belonging to the surface tip.
+   * Returns the vertex located far from the centroid of the points belonging to the surface tip.
    * @return the vertex located at beginning/end of the aligned path formed by the surface tip vertices.
    */
-  private Vertex getReferenceVertexAtSurfaceTip() {
+  private Vertex getReferenceVertexFarFromSurfaceTipCentroid() {
     double x = 0;
     double y = 0;
     double z = 0;
@@ -5402,19 +5513,6 @@ public class SurfaceDiscontinuityByGfem {
   }
   
   /**
-   * Returns true if the provided point is inside the provided points defining a polygon and false if it isn't.
-   * @param points the provided points defining a polygon
-   * @param point the provided point to be tested if it lies inside of polygon
-   * @return true if the provided point is inside the provided points defining a polygon and false if it isn't
-   */
-  private boolean pointIsInsidePolygon(List<Point_3> points, Point_3 point) {
-    Polyhedron_3 polyhedron = advancingFrontSurfaceReconstruction(points);
-    Side_of_triangle_mesh insideTester = new Side_of_triangle_mesh(polyhedron);
-    Bounded_side bs = insideTester.bounded_side(point);
-    return bs == Bounded_side.ON_BOUNDED_SIDE;
-  }
-  
-  /**
    * Calculates the signed area from a polygon with n vertices, where n >= 3.
    * @author Kelson Wolff
    *
@@ -5493,31 +5591,6 @@ public class SurfaceDiscontinuityByGfem {
         return (result / 2.0);
       }
     }
-  }
-  
-  private IVector triangleUnitNormal(Point_3 vtx0,  Point_3 vtx1, Point_3 vtx2) {
-    double x1 = vtx1.x() - vtx0.x();
-    double y1 = vtx1.y() - vtx0.y();
-    double z1 = vtx1.z() - vtx0.z();
-    IVector firstVector = new IVector(3);
-    firstVector.setElement(0, x1);
-    firstVector.setElement(1, y1);
-    firstVector.setElement(2, z1);
-    
-    double x2 = vtx2.x() - vtx1.x();
-    double y2 = vtx2.y() - vtx1.y();
-    double z2 = vtx2.z() - vtx1.z();
-    IVector secondVector = new IVector(3);
-    secondVector.setElement(0, x2);
-    secondVector.setElement(1, y2);
-    secondVector.setElement(2, z2);
-    
-    IVector u1 = firstVector;
-    IVector v1 = secondVector;
-    IVector crossProduct1 = u1.cross(v1);
-    double norm = crossProduct1.norm();
-    IVector result = crossProduct1.scaleVector(1.0 / norm);
-    return result;
   }
   
   private void updateVerticesStatus() {
