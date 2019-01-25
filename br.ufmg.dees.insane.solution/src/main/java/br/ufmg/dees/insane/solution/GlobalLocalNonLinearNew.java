@@ -402,7 +402,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 		      this.setChanged();
 		      this.notifyObservers();
 		      
-				} else {
+				} else { // else do if globalAssembler.getSizeOfXu() !=0
 
 					Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
 
@@ -437,7 +437,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 				//.......................................................................
 
 
-			} else {
+			} else { // else do if this.getCurrentStep() == 0
 
 				//********************************************
 
