@@ -208,7 +208,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       boolean print = false; 
       if(aux.getLabel().equals("L1")) {
         
-        System.out.println("Elemento Enriquecido");
+       // System.out.println("Elemento Enriquecido");
         print = true;
       }
       
