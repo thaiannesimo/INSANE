@@ -114,8 +114,10 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     int tempCount = 1;
 
     x = assembler.getXu();
+       System.out.println("\nx = " + this.x); 
     initialX = x;
     dx = new IVector(x.getSize());
+       System.out.println("\ndx = " + this.dx); 
     dxp = new IVector(x.getSize());
     dxq = new IVector(x.getSize());
 
@@ -149,6 +151,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
         this.cuu = assembler.getIncrementalCuu();
       }
 
+      System.out.println("\ncuu = " + this.cuu.toString());
       //Débora-18-11-18 - ao que parece, este método resolve o sistema
       // this.getXPXQ();
       this.getXpAndXq();
@@ -168,6 +171,12 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       this.f = assembler.getFp();
 
       q.sub(r, this.f);
+      System.out.println("\nR = " + this.r);
+      System.out.println("\nF = " + this.f);
+      System.out.println("\nQ = " + this.q);
+
+      System.out.println("\nP = " + this.p);
+
       setConvergence();
       this.hasChanged();
       this.setChanged();
