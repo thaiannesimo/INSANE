@@ -2451,6 +2451,8 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 					int numberOfEnrichTypes = enrichmentArray.size();
 
+
+
 					GFemElement auxElemGlobal = null;
 
 					boolean stop = false;
