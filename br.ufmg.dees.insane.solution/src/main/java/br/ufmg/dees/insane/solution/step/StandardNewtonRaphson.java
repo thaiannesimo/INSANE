@@ -116,10 +116,10 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     int tempCount = 1;
 
     x = assembler.getXu();
-  //     System.out.println("\nx = " + this.x); 
+       System.out.println("\nx = " + this.x); 
     initialX = x;
     dx = new IVector(x.getSize());
-  //     System.out.println("\ndx = " + this.dx); 
+       System.out.println("\ndx = " + this.dx); 
     dxp = new IVector(x.getSize());
     dxq = new IVector(x.getSize());
 
@@ -171,11 +171,11 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       this.f = assembler.getFp();
 
       q.sub(r, this.f);
-     // System.out.println("\nR = " + this.r);
-     // System.out.println("\nF = " + this.f);
-     // System.out.println("\nQ = " + this.q);
+      System.out.println("\nR = " + this.r);
+      System.out.println("\nF = " + this.f);
+      System.out.println("\nQ = " + this.q);
 
-   //   System.out.println("\nP = " + this.p);
+      System.out.println("\nP = " + this.p);
 
       setConvergence();
       this.hasChanged();
@@ -185,14 +185,14 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       if (!convResult) {
         if (tempCount == 50) {
           tempCount = 0;
-    //      System.out.println("\nStep = " + stepCount + "; Iter. = " + currentIteration + "; Error = " + currentError);
+       System.out.println("\nStep = " + stepCount + "; Iter. = " + currentIteration + "; Error = " + currentError);
         }
         currentIteration++;
         tempCount++;
       } else {
-   //     System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter."
-  //          + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor) + "\nTotal load factor = "
-  //          + this.loadFactorTotal + "\n");
+        System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter."
+            + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor) + "\nTotal load factor = "
+            + this.loadFactorTotal + "\n");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         return;

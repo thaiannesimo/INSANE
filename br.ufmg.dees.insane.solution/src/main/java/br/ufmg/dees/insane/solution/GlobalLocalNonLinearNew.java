@@ -493,7 +493,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 						}
 						if (this.iterNumber > 1) {
 							for (int i = 0; i < this.stepLocal.getAssembler().getModel().getElementsList().size(); i++) {
-								GFemElement fatherElem = (GFemElement)
+								GFemElement fatherElem = (GFemElement) 
 										this.stepLocal.getAssembler().getModel().getElementsList().get(i).getElementValues("GLOBAL_ELEMENT");
 								fatherElem.setElementValues(fatherElem.STEP_GL, 2);
 							}
