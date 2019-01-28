@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -78,8 +79,18 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
 		while (le.hasNext()) {
 		  Element aux = le.next();
 		  ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
-      GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
-      EnrichedShape shape = (EnrichedShape) aux.getShape();
+      //GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
+      //EnrichedShape shape = (EnrichedShape) aux.getShape();
+      boolean print = false; 
+      if(aux.getLabel().equals("L9")) {
+        
+        IConsole.println("Elemento Local L9**************************************************************");
+        print = true;
+      }
+		  
+		  GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();  
+      EnrichedShape shape = (EnrichedShape) e.getShape();
+      
       IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
   		while (gns.hasNext()) {
   			Degeneration degeneration = gns.next();
@@ -106,6 +117,20 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
   			matrixT.transpose();
   			matrixT.mul(stiffnessMatrix);
   			finalStiffnessMatrix.add(matrixT);
+  			
+       if (print){
+          
+          IConsole.println("natural coords:" + naturalCoords[0] + " " + naturalCoords[1]);
+          IConsole.println("shapeFunction:" + shapeFunction.toString());
+          IConsole.println("originalDerivedShapeFunction:" + originalDerivedShapeFunction.toString());
+          IConsole.println("derivedShapeFunction:" + derivedShapeFunction.toString());
+          //IConsole.println("secondDerivedShapeFunction:" + secondDerivedShapeFunction.toString());
+          IConsole.println("matrixB:" + matrixB.toString());
+          IConsole.println("constitutive variables" + degeneration.getRepresentation().getConstitutiveVariables().toString());
+          IConsole.println("matrixCt:" + matrixC.toString());
+                    
+        }
+  			
   		}
 		
   		ArrayList<String> keys = new ArrayList<String>();
@@ -202,6 +227,15 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     while (le.hasNext()) {
       Element aux = le.next();
+      
+   //   System.out.println("Local Element" + " " + aux.getLabel() + " " + aux.getClass());
+      boolean print = false; 
+      if(aux.getLabel().equals("L9")) {
+        
+        IConsole.println("Elemento enriquecido com solução GL - local - L9 ******************************************************");
+        print = true;
+      }
+      
       ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
       GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
       EnrichedShape shape = (EnrichedShape) aux.getShape();
@@ -230,6 +264,20 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
   			matrixT.transpose();
   			matrixT.mul(stiffnessMatrix);
   			finalStiffnessMatrix.add(matrixT);
+  			
+  			if (print){
+  			  
+  			  IConsole.println("natural coords:" + naturalCoords[0] + " " + naturalCoords[1]);
+  			  IConsole.println("shapeFunction:" + shapeFunction.toString());
+  			  IConsole.println("originalDerivedShapeFunction:" + originalDerivedShapeFunction.toString());
+  			  IConsole.println("derivedShapeFunction:" + derivedShapeFunction.toString());
+  			  //IConsole.println("secondDerivedShapeFunction:" + secondDerivedShapeFunction.toString());
+  			  IConsole.println("matrixB:" + matrixB.toString());
+  			  IConsole.println("constitutive variables" + degeneration.getRepresentation().getConstitutiveVariables().toString());
+  			  IConsole.println("matrixC:" + matrixC.toString());
+  			    			  
+  			}
+  			
   		}
     }
 		return (finalStiffnessMatrix);
