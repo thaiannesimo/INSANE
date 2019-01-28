@@ -2613,6 +2613,12 @@ public class SurfaceDiscontinuityByGfem {
             }
           }
           
+          if (this.propagationCounter % 2 == 0) {
+            this.setPointsInDescendingOrder(currentCrackTipPointsInside);
+          } else {
+            this.setPointsInAscendingOrder(currentCrackTipPointsInside);
+          }
+          
           if (this.surfaceTipPointsInsideBoundaries.isEmpty()) {
             this.surfaceTipPointsInsideBoundaries.addAll(currentCrackTipPointsInside);
           }
@@ -2657,7 +2663,6 @@ public class SurfaceDiscontinuityByGfem {
             this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newSurfaceOutside);
             this.surfaceAuxiliary.setMyBoundaries();
             this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
-            //writePolyhedronToVtkFile(newSurfaceOutside, this.totalUpdatedSurfaceOutsideBoundaries, 0.1);
             this.writeSurface3dToVtkFile(surfaceAuxiliary, this.totalUpdatedSurfaceOutsideBoundaries);
             
             this.geometryHandler.initCut(this.getTotalUpdatedSurfaceOutsideBoundaries(), this.numAddBranchEnrLayers);
@@ -2676,8 +2681,8 @@ public class SurfaceDiscontinuityByGfem {
           this.updateVerticesStatus();
           
           double epsilon = 0.001;
-          List<Point_3> crackTipPointsInside = new ArrayList<Point_3>();
-          crackTipPointsInside.addAll(currentCrackTipPointsInside);
+          List<Point_3> newCrackTipPointsInside = new ArrayList<Point_3>();
+          
           ListIterator<Vertex> updatedTipVertices = this.getSurfaceTip().listIterator();
           while (updatedTipVertices.hasNext()) {
             Vertex updatedTipVertex = updatedTipVertices.next();
@@ -2693,33 +2698,41 @@ public class SurfaceDiscontinuityByGfem {
                 double z = updatedSurfaceTipPoint.z();
                 if (Math.abs(xRef - x) < epsilon && Math.abs(yRef - y) < epsilon && Math.abs(zRef - z) < epsilon) {
                   if (!this.surfaceTipPointsInsideBoundaries.contains(updatedSurfaceTipPoint)) {
-                    this.surfaceTipPointsInsideBoundaries.add(updatedSurfaceTipPoint);
-                    crackTipPointsInside.add(updatedSurfaceTipPoint);
+                    newCrackTipPointsInside.add(updatedSurfaceTipPoint);
                   }
                 } else if (updatedTipVertex.isOnBoundary()) {
                   Point_3 boundaryTipPoint = new Point_3(xRef, yRef, zRef);
                   if (!this.surfaceTipPointsInsideBoundaries.contains(boundaryTipPoint)) {
-                    this.surfaceTipPointsInsideBoundaries.add(boundaryTipPoint);
-                    crackTipPointsInside.add(boundaryTipPoint);
+                    newCrackTipPointsInside.add(boundaryTipPoint);
                   }
                 }
               } 
             }
           }
-          Polyhedron_3 newCrackFrontInside = this.geometryHandler.advancingFrontSurfaceReconstruction(crackTipPointsInside);
+          
+          if (this.propagationCounter % 2 == 0) {
+            this.setPointsInAscendingOrder(newCrackTipPointsInside);
+          } else {
+            this.setPointsInDescendingOrder(newCrackTipPointsInside);
+          }
+          
+          List<Point_3> orderedCrackTipPointsInside = new ArrayList<Point_3>();
+          orderedCrackTipPointsInside.addAll(currentCrackTipPointsInside);
+          orderedCrackTipPointsInside.addAll(newCrackTipPointsInside);
+          
+          Polyhedron_3 newCrackFrontInside = this.geometryHandler.advancingFrontSurfaceReconstruction(orderedCrackTipPointsInside);
           this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newCrackFrontInside);
           //double[] centroidOfPoints = this.geometryHandler.getCentroidOfPoints(crackTipPointsInside);
           //Facet facetRef = this.geometryHandler.getFacetNearestPoint(surfaceAuxiliary, centroidOfPoints);
           this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
-          //writePolyhedronToVtkFile(newCrackFrontInside, this.partialSurfaceFrontInsideBoundaries, 0.05);
           writeSurface3dToVtkFile(surfaceAuxiliary, this.partialSurfaceFrontInsideBoundaries);
           
-          /*Polyhedron_3 newSurfaceInside = this.geometryHandler.advancingFrontSurfaceReconstruction(this.surfaceTipPointsInsideBoundaries);
+          /*this.surfaceTipPointsInsideBoundaries.addAll(newCrackTipPointsInside);
+          Polyhedron_3 newSurfaceInside = this.geometryHandler.advancingFrontSurfaceReconstruction(this.surfaceTipPointsInsideBoundaries);
           this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newSurfaceInside);
-          double[] centroidOfPoints = this.geometryHandler.getCentroidOfPoints(this.surfaceTipPointsInsideBoundaries);
-          Facet facetRef = this.geometryHandler.getFacetNearestPoint(surfaceAuxiliary, centroidOfPoints);
-          this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, facetRef);
-          //writePolyhedronToVtkFile(newSurfaceInside, this.totalUpdatedSurfaceInsideBoundaries, 0.05);
+          //double[] centroidOfPoints = this.geometryHandler.getCentroidOfPoints(this.surfaceTipPointsInsideBoundaries);
+          //Facet facetRef = this.geometryHandler.getFacetNearestPoint(surfaceAuxiliary, centroidOfPoints);
+          this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
           writeSurface3dToVtkFile(surfaceAuxiliary, this.totalUpdatedSurfaceInsideBoundaries);*/
 
           System.out.print("Updated surface tip vertices labels: ");
@@ -5315,7 +5328,40 @@ public class SurfaceDiscontinuityByGfem {
    * @param listOfPoints the provided list of points
    */
   public void setPointsInAscendingOrder(List<Point_3> listOfPoints) {
-    Point_3 refPoint = new Point_3(-1.0e15, -1.0e15, -1.0e15);
+    Point_3 endPoint1 = getReferencePointFurtherFromCentroid(listOfPoints);
+    Point_3 endPoint2 = getPointFurtherFromProvidedPoint(endPoint1, listOfPoints);
+    List<Point_3> endPoints = new ArrayList<Point_3>();
+    endPoints.add(endPoint1);
+    endPoints.add(endPoint2);
+    double minX = Double.MAX_VALUE;
+    double minY = Double.MAX_VALUE;
+    double minZ = Double.MAX_VALUE;
+    ListIterator<Point_3> endPointsIt = endPoints.listIterator();
+    while (endPointsIt.hasNext()) {
+      Point_3 endPoint = endPointsIt.next();
+      if (endPoint.x() < minX) {
+        minX = endPoint.x();
+      }
+      if (endPoint.y() < minY) {
+        minY = endPoint.y();
+      }
+      if (endPoint.z() < minZ) {
+        minZ = endPoint.z();
+      }
+    }
+    double tolerance = 1.0e-5;
+    Point_3 refPoint = new Point_3(-1.0e8, -1.0e8, -1.0e8);
+    endPointsIt = endPoints.listIterator();
+    while (endPointsIt.hasNext()) {
+      Point_3 endPoint = endPointsIt.next();
+      if (Math.abs(endPoint.x() - minX) < tolerance &&  Math.abs(endPoint.y() - minY) < tolerance && Math.abs(endPoint.z() - minZ) < tolerance) {
+        refPoint = endPoint;
+      } else if ((Math.abs(endPoint.x() - minX) < tolerance && Math.abs(endPoint.y() - minY) < tolerance) 
+          || (Math.abs(endPoint.x() - minX) < tolerance && Math.abs(endPoint.z() - minZ) < tolerance) 
+          || (Math.abs(endPoint.y() - minY) < tolerance && Math.abs(endPoint.z() - minZ) < tolerance)) {
+        refPoint = endPoint;
+      } 
+    }
     
     Set<Point_3> points = new HashSet<Point_3>();
     points.addAll(listOfPoints);
@@ -5342,7 +5388,40 @@ public class SurfaceDiscontinuityByGfem {
    * @param listOfPoints the provided list of points
    */
   public void setPointsInDescendingOrder(List<Point_3> listOfPoints) {
-    Point_3 refPoint = new Point_3(1.0e15, 1.0e15, 1.0e15);
+    Point_3 endPoint1 = getReferencePointFurtherFromCentroid(listOfPoints);
+    Point_3 endPoint2 = getPointFurtherFromProvidedPoint(endPoint1, listOfPoints);
+    List<Point_3> endPoints = new ArrayList<Point_3>();
+    endPoints.add(endPoint1);
+    endPoints.add(endPoint2);
+    double maxX = -1.0 * Double.MAX_VALUE;
+    double maxY = -1.0 * Double.MAX_VALUE;
+    double maxZ = -1.0 * Double.MAX_VALUE;
+    ListIterator<Point_3> endPointsIt = endPoints.listIterator();
+    while (endPointsIt.hasNext()) {
+      Point_3 endPoint = endPointsIt.next();
+      if (endPoint.x() > maxX) {
+        maxX = endPoint.x();
+      }
+      if (endPoint.y() > maxY) {
+        maxY = endPoint.y();
+      }
+      if (endPoint.z() > maxZ) {
+        maxZ = endPoint.z();
+      }
+    }
+    double tolerance = 1.0e-5;
+    Point_3 refPoint = new Point_3(1.0e8, 1.0e8, 1.0e8);
+    endPointsIt = endPoints.listIterator();
+    while (endPointsIt.hasNext()) {
+      Point_3 endPoint = endPointsIt.next();
+      if (Math.abs(endPoint.x() - maxX) < tolerance &&  Math.abs(endPoint.y() - maxY) < tolerance && Math.abs(endPoint.z() - maxZ) < tolerance) {
+        refPoint = endPoint;
+      } else if ((Math.abs(endPoint.x() - maxX) < tolerance && Math.abs(endPoint.y() - maxY) < tolerance) 
+          || (Math.abs(endPoint.x() - maxX) < tolerance && Math.abs(endPoint.z() - maxZ) < tolerance) 
+          || (Math.abs(endPoint.y() - maxY) < tolerance && Math.abs(endPoint.z() - maxZ) < tolerance)) {
+        refPoint = endPoint;
+      } 
+    }
     
     Set<Point_3> points = new HashSet<Point_3>();
     points.addAll(listOfPoints);
@@ -5441,6 +5520,67 @@ public class SurfaceDiscontinuityByGfem {
       if (centroid.distance(tipVertex.getCoords()) > maxDist) {
         result = tipVertex;
         maxDist = centroid.distance(tipVertex.getCoords());
+      }
+    }
+    return result;
+  }
+  
+  /**
+   * Returns the reference point further from centroid of the provided list of points.
+   * @param listOfPoints the provided list of points
+   * @return the reference point further from centroid of the provided list of points
+   */
+  private Point_3 getReferencePointFurtherFromCentroid(List<Point_3> listOfPoints) {
+    double x = 0;
+    double y = 0;
+    double z = 0;
+    ListIterator<Point_3> points = listOfPoints.listIterator();
+    while (points.hasNext()) {
+      Point_3 point = points.next();
+      x = x + point.x();
+      y = y + point.y();
+      z = z + point.z();
+    }
+    double xm = x / ((double) listOfPoints.size());
+    double ym = y / ((double) listOfPoints.size());
+    double zm = z / ((double) listOfPoints.size());
+    Point_3 centroid = new Point_3(xm, ym, zm);
+    double maxDist = 0;
+    Point_3 result = null;
+    if (listOfPoints.size() == 1) {
+      result = listOfPoints.get(0);
+    } else {
+      points = listOfPoints.listIterator();
+      while (points.hasNext()) {
+        Point_3 point = points.next();
+        if (CGAL.Kernel.CGAL_Kernel.squared_distance(centroid, point) > maxDist) {
+          result = point;
+          maxDist = CGAL.Kernel.CGAL_Kernel.squared_distance(centroid, point);
+        }
+      }
+    }
+    return result;
+  }
+  
+  /**
+   * Returns the point of the provided list of points further from provided reference point.
+   * @param pointRef the provided reference point
+   * @param listOfPoints the provided list of points
+   * @return the point of the provided list of points further from provided reference point
+   */
+  private Point_3 getPointFurtherFromProvidedPoint(Point_3 pointRef, List<Point_3> listOfPoints) {
+    double maxDist = 0;
+    Point_3 result = null;
+    if (listOfPoints.size() == 1) {
+      result = listOfPoints.get(0);
+    } else {
+      ListIterator<Point_3> points = listOfPoints.listIterator();
+      while (points.hasNext()) {
+        Point_3 point = points.next();
+        if (CGAL.Kernel.CGAL_Kernel.squared_distance(pointRef, point) > maxDist) {
+          result = point;
+          maxDist = CGAL.Kernel.CGAL_Kernel.squared_distance(pointRef, point);
+        }
       }
     }
     return result;

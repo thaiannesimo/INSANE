@@ -162,7 +162,7 @@ public class DiscontinuityGeometryHandler3D {
    * The CGAL AABB_Tree tool for geometric computations of the
    * Surface Discontinuity.
    */
-  private AABB_tree_Triangle_3_soup aabbTree;
+  private AABB_tree_Triangle_3_soup cutAaBbTree;
  
   /* Load VTK shared libraries (.dll) on startup, print message if not found */
   static {        
@@ -285,7 +285,13 @@ public class DiscontinuityGeometryHandler3D {
     this.m_objectTriangles.addAll(objectTriangles);
 
     // constructs AABB tree
-    objectAaBbTree = new AABB_tree_Triangle_3_soup(objectTriangles.iterator());
+    if (objectAaBbTree == null) {
+      objectAaBbTree = new AABB_tree_Triangle_3_soup(objectTriangles.iterator());
+    } else {
+      objectAaBbTree.clear();
+      objectAaBbTree.rebuild(objectTriangles.iterator());
+    }
+    
   }
   
   /**
@@ -439,8 +445,13 @@ public class DiscontinuityGeometryHandler3D {
     }
 
     // construct AABB tree for the cut
-    AABB_tree_Triangle_3_soup cutAaBbTree = new AABB_tree_Triangle_3_soup(cutTriangles.iterator());
-    this.setAabbTree(cutAaBbTree); 
+    if (this.cutAaBbTree == null) {
+      cutAaBbTree = new AABB_tree_Triangle_3_soup(cutTriangles.iterator());
+    } else {
+      cutAaBbTree.clear();
+      cutAaBbTree.rebuild(cutTriangles.iterator());
+    }
+    
 
     /*CHECK WHICH NODES ARE ABOVE*/
     int[] pointsAbove = new int[numberOfObjectPoints];
@@ -2055,8 +2066,8 @@ public class DiscontinuityGeometryHandler3D {
    * @param pointsAbove the points above surface discontinuity to set
    */
   public void pointsAbove(Vector<Point_3> points, Vector<Integer> pointsAbove) {
-    AABB_tree_Triangle_3_soup cutAaBbTree = new AABB_tree_Triangle_3_soup(m_cutTriangles.listIterator());
-
+    cutAaBbTree.clear();
+    cutAaBbTree.rebuild(m_cutTriangles.listIterator());
     ListIterator<Point_3> iter = points.listIterator();
     int currentPointId = 0;
     while (iter.hasNext()) {
@@ -2278,8 +2289,8 @@ public class DiscontinuityGeometryHandler3D {
    * @return 1 if the provided point is above the surface discontinuity and 0 if it isn't
    */
   public int pointAbove(Point_3 point) {
-    AABB_tree_Triangle_3_soup cutAaBbTree = new AABB_tree_Triangle_3_soup(m_cutTriangles.listIterator());
-
+    cutAaBbTree.clear();
+    cutAaBbTree.rebuild(m_cutTriangles.listIterator());
     Point_and_Integer closestPointOnCutAndIdOfClosestTriangleOfCut = cutAaBbTree.closest_point_and_primitive(point);
     int primitiveIdOfClosestTriangleOfCut = closestPointOnCutAndIdOfClosestTriangleOfCut.getSecond(); // closest primitive id
     Point_3 closestPointOnCut = closestPointOnCutAndIdOfClosestTriangleOfCut.getFirst();
@@ -3038,24 +3049,6 @@ public class DiscontinuityGeometryHandler3D {
         c.addFacetIbelongTo(facet); 
       }
     }
-  }
-  
-  /**
-   * Returns the CGAL AABB_Tree tool for geometric computations of the
-   * Surface Discontinuity.
-   * @return the aabbTree
-   */
-  public AABB_tree_Triangle_3_soup getAabbTree() {
-    return aabbTree;
-  }
-
-  /**
-   * Sets the CGAL AABB_Tree tool for geometric computations of the
-   * Surface Discontinuity.
-   * @param aabbTree the aabbTree to set
-   */
-  public void setAabbTree(AABB_tree_Triangle_3_soup aabbTree) {
-    this.aabbTree = aabbTree;
   }
 
   /**
