@@ -90,10 +90,10 @@ public class Convergence {
     aux1 = Math.sqrt(aux1);
     aux2 = Math.sqrt(aux2);
 
-    System.out.println("\ndxcon = " + aux1);
-    System.out.println("\nxcon = " + aux2);
+//    System.out.println("\ndxcon = " + aux1);
+//    System.out.println("\nxcon = " + aux2);
     this.error = aux1 / aux2;
-    System.out.println("\ncurrentError = " + this.error); 
+//    System.out.println("\ncurrentError = " + this.error); 
     return (aux1 < (aux2 * tolerance));
   }
 

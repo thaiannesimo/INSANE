@@ -137,7 +137,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
     currentIteration = 1;
     for (int j = 0; j < numMaxIterations; j++) {
-      System.out.print(".");
+   //   System.out.print(".");
 
       if (toleranceControl.isControled()) {
         tolerance = toleranceControl.getTolerance(tolerance, j);

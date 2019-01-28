@@ -424,7 +424,7 @@ public class LinearEquationSystems implements Serializable {
       p1 = (IVector) p.clone();
       z2 = (IVector) z1.clone();
     }
-    System.out.println("Iterations in the Conjugate Gradients: " + k);
+//    System.out.println("Iterations in the Conjugate Gradients: " + k);
     iterations = k;
     this.x = (IVector) x.clone();
     return this.x;
@@ -606,7 +606,7 @@ public class LinearEquationSystems implements Serializable {
     babuskaTol = 1e-10;
 
     double var = kn.mul(e0).dot(e0) / kn.mul(u0).dot(u0);
-    System.out.println("Tolerance outside the While loop: " + var);
+ //   System.out.println("Tolerance outside the While loop: " + var);
 
     int i = 1;
     while (Math.abs(var) > babuskaTol) {
@@ -614,11 +614,11 @@ public class LinearEquationSystems implements Serializable {
       ei = preconditionedConjugateGradientsSolver(ke, ri);
       ui.add(ei);
       var = (kn.mul(ei).dot(ei) / kn.mul(ui).dot(ui));
-      System.out.println("Tolerance inside the While loop: " + var);
+  //    System.out.println("Tolerance inside the While loop: " + var);
       i += 1;
     }
-    System.out.println("Iterations for Babuska with GRADIENTES: " + (i - 1));
-    System.out.println("Perturbations for Babuska: " + (babuskaPerturb) + " with Tolerance of " + babuskaTol);
+ //   System.out.println("Iterations for Babuska with GRADIENTES: " + (i - 1));
+//    System.out.println("Perturbations for Babuska: " + (babuskaPerturb) + " with Tolerance of " + babuskaTol);
     x = (IVector) tij.vecDotVec(ui);
     return x;
   }
@@ -796,10 +796,10 @@ public class LinearEquationSystems implements Serializable {
       ei = croutSolver(ke, ri, lu, permutation);
       ui.add(ei);
       var = (kn.mul(ei).dot(ei) / kn.mul(ui).dot(ui));
-      System.out.println(" Babuska= " + Math.abs(var));
+ //     System.out.println(" Babuska= " + Math.abs(var));
     }
     x = (IVector) tij.vecDotVec(ui);
-    System.out.println("\nXBABUSKA = " + x);
+ //   System.out.println("\nXBABUSKA = " + x);
     return x;
   }
 

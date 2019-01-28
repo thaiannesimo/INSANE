@@ -43,8 +43,6 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -182,8 +180,8 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawPotentia
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawPotentialSimplified;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Hardenable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawExponential;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawPotential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawPotential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawSouza;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureAxialLaw;
@@ -254,8 +252,8 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrich
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudMfreeCell;
@@ -308,8 +306,8 @@ import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.GlobalLocalNonLinearCohesive;
-import br.ufmg.dees.insane.solution.GlobalLocalNonLinearNew;
 import br.ufmg.dees.insane.solution.GlobalLocalNonLinearGlobal;
+import br.ufmg.dees.insane.solution.GlobalLocalNonLinearNew;
 import br.ufmg.dees.insane.solution.GlobalLocalNonLinearPlasticity;
 import br.ufmg.dees.insane.solution.GlobalLocalQuasiStatic;
 //import br.ufmg.dees.insane.solution.GlobalLocalThreeScale;
@@ -342,8 +340,8 @@ import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
-import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
 import br.ufmg.dees.insane.util.eigenvaluesolver.InverseIteration;
@@ -387,6 +385,7 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation and
@@ -14615,7 +14614,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 								counter += intVarLoc.getNumCol();
 							}
 							
-						} else if (this.getSolution() instanceof GlobalLocalNonLinearNew) {
+						} else if (this.getSolution() instanceof GlobalLocalNonLinearNew ||this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear) {
 							int nRows;
 							nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
 
@@ -15484,7 +15483,7 @@ public class PersistenceAsXML extends Observable implements Persistence, Observe
 			docOutput = root;
 
 		} catch (Exception e) {
-			System.out.println("Fill file from Loadings");
+	//		System.out.println("Fill file from Loadings");
 		}
 	}
 
