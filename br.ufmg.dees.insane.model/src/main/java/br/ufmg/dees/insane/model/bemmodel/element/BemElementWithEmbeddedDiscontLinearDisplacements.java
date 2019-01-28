@@ -245,7 +245,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   }
   
   //------------------------------------------------------------------------------------------------------------------------------------- \\ Test
-  public void updateDisplacementJump() throws Exception {
+  /*public void updateDisplacementJump() throws Exception {
     
     this.setShape(new BQ4());
     
@@ -320,7 +320,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     displJump.setElement(1, displJump1.getElement(1));
     displJump.setElement(2, displJump2.getElement(0));
     displJump.setElement(3, displJump2.getElement(1));
-  }
+  }*/
 
   /**
    * A method to evaluates the residual equilibrium vector in the discontinuity surface.
@@ -328,7 +328,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
    * @return resDiscontEqVector An IVector with the residual vector.
    * @throws Exception An Exception can be thrown.
    */
-  public IVector getResidualDiscontEquilibriumVector(BemDegenerationForCsda dgn, int i) throws Exception {
+ /* public IVector getResidualDiscontEquilibriumVector(BemDegenerationForCsda dgn, int i) throws Exception {
 
     Representation repr = dgn.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
@@ -385,14 +385,14 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     return resDiscontEqVector;
 
   }
-
+*/
   /**
    * A method to evaluates the tangential operator for linearization of the
    * discontinuity surface equilibrium equation, used in Newton's method.
    * @return An IMatrix.
    * @throws Exception An Exception can be thrown.
    */
-  public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation(BemDegenerationForCsda dgn) throws Exception {
+ /* public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation(BemDegenerationForCsda dgn) throws Exception {
 
     Representation repr = dgn.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
@@ -422,7 +422,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
     return mbNcT.mul2(matrixAux3);
 
-  }
+  }*/
   //------------------------------------------------------------------------------------------------------------------------------------- \\ Test
   
   //------------------------------------------------------------------------------------------------------------------------------------- \\ Original
@@ -431,7 +431,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
    * @param e An IVector with the current regular part of strain.
    * @throws Exception An exception can be thrown.
    */
-    /*public void updateDisplacementJump() throws Exception { //Original
+    public void updateDisplacementJump() throws Exception { //Original
 
     int j = 0;
     IVector duJump = new IVector(displJump.getSize());
@@ -461,7 +461,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       }
     } while (!conv);
 
-  }*/
+  }
   
     /**
    * A method to evaluates the residual equilibrium vector in the discontinuity surface.
@@ -469,7 +469,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
    * @return resDiscontEqVector An IVector with the residual vector.
    * @throws Exception An Exception can be thrown.
    */
-   /*public IVector getResidualDiscontEquilibriumVector() throws Exception { //Original
+   public IVector getResidualDiscontEquilibriumVector() throws Exception { //Original
     
     IVector akVectorTotal = new IVector(4);
     
@@ -482,7 +482,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     for(int i=0; i<numberOfNewIncidences; i++){
       
-      ElementNode elementNode = this.getIncidence().get(i+1);
+      ElementNode elementNode = this.getIncidence().get(i);
       
       Representation repr = ((BemNode) elementNode.getNode()).getDgn().getRepresentation();
       
@@ -604,7 +604,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     return fTotal;
 
-  }*/
+  }
   
   /**
    * A method to evaluates the tangential operator for linearization of the
@@ -612,7 +612,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
    * @return An IMatrix.
    * @throws Exception An Exception can be thrown.
    */
-  /*public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation() throws Exception { //Original
+  public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation() throws Exception { //Original
     
     IMatrix derivedStressMatrixTotal = new IMatrix(6,6);
     
@@ -626,7 +626,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
     for(int i=0; i<numberOfNewIncidences; i++){
       
-      ElementNode elementNode = this.getIncidence().get(i+1);
+      ElementNode elementNode = this.getIncidence().get(i);
       
       Representation repr = ((BemNode) elementNode.getNode()).getDgn().getRepresentation(); 
       
@@ -738,7 +738,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     return dfduTotal;
 
-  }*/
+  }
  
   //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- \\ Original
   
@@ -789,9 +789,9 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     double x1, x2, y1, y2, a, b, c, e, m1, m2;
     
-    p1 = this.getIncidence().get(1).getNode().getPoint();
+    p1 = this.getIncidence().get(0).getNode().getPoint();
     
-    p2 = this.getIncidence().get(2).getNode().getPoint();
+    p2 = this.getIncidence().get(1).getNode().getPoint();
     
     x1 = p1.getX();
     x2 = p2.getX();
@@ -868,9 +868,9 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     double x1, x2, y1, y2, a, b;
     
-    p1 = this.getIncidence().get(1).getNode().getPoint();
+    p1 = this.getIncidence().get(0).getNode().getPoint();
     
-    p2 = this.getIncidence().get(2).getNode().getPoint();
+    p2 = this.getIncidence().get(1).getNode().getPoint();
     
     x1 = p1.getX();
     x2 = p2.getX();
@@ -943,11 +943,11 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
     
     IVector normal = new IVector(am.getDominion());
-    normal.setElement(0, n1);
-    normal.setElement(1, n2);
+/*    normal.setElement(0, n1);
+    normal.setElement(1, n2);*/
     //---------------------------------
-    //normal.setElement(0, +1.0);
-    //normal.setElement(1, 0.0);
+    normal.setElement(0, +1.0);
+    normal.setElement(1, 0.0);
     //---------------------------------
     normal.scale(1.0 / normal.norm());
 

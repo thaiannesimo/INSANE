@@ -2397,6 +2397,9 @@ public class BemImplicit extends BemAssembler {
     int nunExpEqElementNodesDoF = getiSizeExpEqElementNodesDoF();
     int nunEqInternalDoF = getiSizeEqInternalDoF();
     int nunBoundaryAndInternalDiv = getSizeOfS();
+    
+    nunEqInternalDoF -= 2;
+    nunBoundaryAndInternalDiv-= 3;
 
     for (BemElement be : newbes) {
 
@@ -2450,7 +2453,7 @@ public class BemImplicit extends BemAssembler {
    */
   public void assembleMatricesForNewIncidences(ArrayList<BemElement> newbes) {
 
-    final HashMap<String, IMatrix> matrices = expandMatricesSizesForNewNodes();
+    final HashMap<String, IMatrix> matrices = expandMatricesSizesForNewIncidences();
     
     fillMqMatrices(matrices, newbes);
 
@@ -2488,6 +2491,68 @@ public class BemImplicit extends BemAssembler {
     }
 
     updateMatrices(matrices);
+
+  }
+  
+  /**
+   * Expand matrices for new nodes.
+   * @return matrices A HashMap of IMatrix.
+   */
+  public HashMap<String, IMatrix> expandMatricesSizesForNewIncidences() {
+
+    if (getiAddNumExpEqElementNodesDoF() != 0) {
+
+      IMatrix b = new IMatrix(mB.getNumRow(), getiAddNumExpEqElementNodesDoF());
+      mB.followedByAtRight(b);
+
+    }
+
+    if (getiAddNumOfEqInternalDoF() != 0) {
+
+      IMatrix au = new IMatrix(getiAddNumOfEqInternalDoF() - 2, mAu.getNumCol());
+      mAu.followedByBottom(au);
+
+      IMatrix bu = new IMatrix(getiAddNumOfEqInternalDoF() - 2, mBu.getNumCol());
+      mBu.followedByBottom(bu);
+
+      IMatrix quR = new IMatrix(getiAddNumOfEqInternalDoF() - 2, mQu.getNumCol());
+      mQu.followedByBottom(quR);
+
+    }
+
+    if (getiAddsizeOfS() != 0) {
+
+      IMatrix quC = new IMatrix(mQu.getNumRow(), getiAddsizeOfS() - 3);
+      mQu.followedByAtRight(quC);
+
+      IMatrix q = new IMatrix(mQ.getNumRow(), getiAddsizeOfS() - 3);
+      mQ.followedByAtRight(q);
+
+      IMatrix aif = new IMatrix(getiAddsizeOfS() - 3, mAif.getNumCol());
+      mAif.followedByBottom(aif);
+
+      IMatrix bif = new IMatrix(getiAddsizeOfS() - 3, mBif.getNumCol());
+      mBif.followedByBottom(bif);
+
+      IMatrix qifR = new IMatrix(getiAddsizeOfS() - 3, mQif.getNumCol());
+      mQif.followedByBottom(qifR);
+      IMatrix qifC = new IMatrix(mQif.getNumRow(), getiAddsizeOfS() - 3);
+      mQif.followedByAtRight(qifC);
+
+    }
+
+    HashMap<String, IMatrix> matrices = new HashMap<String, IMatrix>();
+    
+    matrices.put(mBdisp, mB);
+    matrices.put(mQdisp, mQ);
+    matrices.put(mAidisp, mAu);
+    matrices.put(mBidisp, mBu);
+    matrices.put(mQidisp, mQu);
+    matrices.put(mAs, mAif);
+    matrices.put(mBs, mBif);
+    matrices.put(mQs, mQif);
+
+    return matrices;
 
   }
   //------------------------------------------------------------------------------------------------------------------- Insertion by Tiago 14/01/2019

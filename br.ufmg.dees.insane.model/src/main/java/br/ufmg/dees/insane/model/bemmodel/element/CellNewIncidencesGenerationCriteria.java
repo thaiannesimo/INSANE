@@ -32,7 +32,7 @@ public class CellNewIncidencesGenerationCriteria {
     if(((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getDiscontActive() == true 
         && ((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getIncidence().size() == 1){
       newbes.add(((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)));
-      insertionOfNewIncidences(newbes);
+      insertionOfNewIncidences(newbes, model);
       initNewIncidences(newbes);
       initNewIncidencesDgn(newbes, model);
       ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).initDiscontParametersOfNewIncidences();
@@ -42,7 +42,11 @@ public class CellNewIncidencesGenerationCriteria {
 
   }
   
-  public void insertionOfNewIncidences(ArrayList<BemElement> newbes){
+  public void insertionOfNewIncidences(ArrayList<BemElement> newbes, BemModel model){
+    
+    ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIncidence().clear();
+    
+    model.getNodesList().remove(model.getNodesList().size()-1);
     
     ArrayList<ElementNode> geomIncOfDiscontInitialEdge = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getGeomIncOfDiscontInitialEdge();
     
