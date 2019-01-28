@@ -319,8 +319,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
   public IMatrix mountCs() throws Exception {
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
-    return am.modifyDualInternalVariablesOperator(
-        repr.getCm().mountCs(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
+    return am.modifyDualInternalVariablesOperator(repr.getCm().mountCs(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
   }
 
   @Override
