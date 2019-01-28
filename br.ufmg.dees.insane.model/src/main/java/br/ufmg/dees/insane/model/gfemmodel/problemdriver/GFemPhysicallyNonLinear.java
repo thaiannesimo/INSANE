@@ -82,7 +82,13 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
 		  ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
       //GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
       //EnrichedShape shape = (EnrichedShape) aux.getShape();
-      
+      boolean print = false; 
+      if(aux.getLabel().equals("L9")) {
+        
+        IConsole.println("Elemento Local L9**************************************************************");
+        print = true;
+      }
+		  
 		  GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();  
       EnrichedShape shape = (EnrichedShape) e.getShape();
       
@@ -112,6 +118,20 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
   			matrixT.transpose();
   			matrixT.mul(stiffnessMatrix);
   			finalStiffnessMatrix.add(matrixT);
+  			
+       if (print){
+          
+          IConsole.println("natural coords:" + naturalCoords[0] + " " + naturalCoords[1]);
+          IConsole.println("shapeFunction:" + shapeFunction.toString());
+          IConsole.println("originalDerivedShapeFunction:" + originalDerivedShapeFunction.toString());
+          IConsole.println("derivedShapeFunction:" + derivedShapeFunction.toString());
+          //IConsole.println("secondDerivedShapeFunction:" + secondDerivedShapeFunction.toString());
+          IConsole.println("matrixB:" + matrixB.toString());
+          IConsole.println("constitutive variables" + degeneration.getRepresentation().getConstitutiveVariables().toString());
+          IConsole.println("matrixCt:" + matrixC.toString());
+                    
+        }
+  			
   		}
 		
   		ArrayList<String> keys = new ArrayList<String>();
@@ -210,9 +230,9 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       
    //   System.out.println("Local Element" + " " + aux.getLabel() + " " + aux.getClass());
       boolean print = false; 
-      if(aux.getLabel().equals("L1")) {
+      if(aux.getLabel().equals("L9")) {
         
-        System.out.println("Elemento Enriquecido");
+        IConsole.println("Elemento enriquecido com solução GL - local - L9 ******************************************************");
         print = true;
       }
       

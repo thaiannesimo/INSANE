@@ -179,7 +179,6 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 		}
 	}
 
-
 	/**
 	 * Initializes the solution from a map.
 	 *
@@ -946,7 +945,6 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 		  System.out.println("----------------------------------------------------------------------------");
 		}
 	}
-
 
 	//****************************************************************
 	// FIM DO EXECUTE
