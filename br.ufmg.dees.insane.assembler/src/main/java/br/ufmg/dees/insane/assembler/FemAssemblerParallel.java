@@ -109,6 +109,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   private int[] ai;
   private double[] ax;
   private boolean[] dofLocation;
+  private int[] dofMapping;
   
   /**
    * The size of the vector Xu It is the same of the number of unknown degrees of freedom of the FemModel.
@@ -858,41 +859,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
 //    }
   }
   
-  public void numberEquationsParallel() {
-    IntPointValues newEquations;
-    IntPointValues oldEquations;
-    int rankOwner;
-    int eq;
-    this.dataManager.xuLocal = 0;
-    this.dataManager.xuNonLocal = 0;
-    this.dataManager.sizeOfXu = 0;
-    
-    //Initializing Elements
-    for (Element e: this.dataManager.getElementList()) {
-      e.init();
-    }
-
-    //Renumbering Nodes
-    for(Node n : this.dataManager.getNodeList()) {
-      newEquations = new IntPointValues();
-      oldEquations = (IntPointValues) n.getNodeValues("OLD_EQUATIONS");
-      rankOwner = (int) n.getNodeValuesObject("RANK");
-      for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
-        eq = oldEquations.getIntPointValue(i);
-        if (eq > 0 && rankOwner == this.dataManager.rank) {
-          newEquations.addPointValue(++this.sizeOfXu);
-          this.dataManager.xuLocal++;
-        } else if (eq > 0 && rankOwner != this.dataManager.rank) {
-          newEquations.addPointValue(++this.sizeOfXu);
-          this.dataManager.xuNonLocal++;
-        } else {
-          newEquations.addPointValue(--this.sizeOfXp);
-        }
-      }
-      n.setNodeValues(Node.EQUATIONS, newEquations); 
-    }
-    this.dataManager.mapEquations(this.dataManager.rank);
-  }
+  
 
   @Override
   public void numberEquations(Node node) {
@@ -957,6 +924,69 @@ public class FemAssemblerParallel implements Assembler, Serializable {
         ipv.addPointValue(0);
       }
       node.setNodeValues(Node.EQUATIONS, ipv);
+    }
+  }
+  
+  public void numberEquationsParallel() {
+    IntPointValues newEquations;
+    IntPointValues oldEquations;
+    int rankOwner;
+    int eq;
+    this.dataManager.xuLocal = 0;
+    this.dataManager.xuNonLocal = 0;
+    this.dataManager.sizeOfXu = 0;
+    
+    //Initializing Elements
+    for (Element e: this.dataManager.getElementList()) {
+      e.init();
+    }
+
+    //Renumbering Nodes
+    for (Node n : this.dataManager.getNodeList()) {
+      newEquations = new IntPointValues();
+      oldEquations = (IntPointValues) n.getNodeValues("OLD_EQUATIONS");
+      rankOwner = (int) n.getNodeValuesObject("RANK");
+      for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
+        eq = oldEquations.getIntPointValue(i);
+        if (eq > 0 && rankOwner == this.dataManager.rank) {
+          newEquations.addPointValue(++this.sizeOfXu);
+          this.dataManager.xuLocal++;
+        } else if (eq > 0 && rankOwner != this.dataManager.rank) {
+          newEquations.addPointValue(++this.sizeOfXu);
+          this.dataManager.xuNonLocal++;
+        } else {
+          newEquations.addPointValue(--this.sizeOfXp);
+        }
+      }
+      n.setNodeValues(Node.EQUATIONS, newEquations); 
+    }
+    this.mapEquations(this.dataManager.rank);
+  }
+  
+
+  private void mapEquations(int rank) {
+    IntPointValues newEquations;
+    IntPointValues oldEquations;
+    int eq;
+    int rankOwner;
+    this.dofMapping = new int[this.sizeOfXu];
+    this.dofLocation = new boolean[this.sizeOfXu];
+    
+    for (Node n: this.dataManager.getNodeList()) {
+      rankOwner = (int) n.getNodeValuesObject("RANK");
+      newEquations = (IntPointValues) n.getNodeValues(Node.EQUATIONS);
+      oldEquations = (IntPointValues) n.getNodeValues("OLD_EQUATIONS");
+      for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
+        eq = newEquations.getIntPointValue(i);
+        if (eq > 0) {
+          dofMapping[eq - 1] = oldEquations.getIntPointValue(i);
+          if (rankOwner == rank) {
+            dofLocation[eq - 1] = true;
+          } else {
+            dofLocation[eq - 1] = false;
+          }
+        }
+      }
     }
   }
   
@@ -2904,111 +2934,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     einc = eincList.stream().mapToInt(j -> j).toArray();
     return new Object[]{eptr, einc};
   }
-  
-  /**Generates file for Metis routine of mesh partitioning.
-   * @param eptr elements pointer
-   * @param eind elements incidence
-   * @throws FileNotFoundException exception in caso of file not found
-   */
-  public void writeMetis(int[] eptr, int [] eind) throws FileNotFoundException {
-    File fold = new File("/home/gabriela/Documents/mesh");
-    fold.delete();
-    File fnew = new File("/home/gabriela/Documents/mesh");
-    PrintWriter pW = null;
-    try {
-      pW = new PrintWriter(fnew);
-      pW.println(eptr.length);
-      int[] newPtr = new int[eptr.length + 1];
-      System.arraycopy(eptr, 0, newPtr, 0, eptr.length);
-      newPtr[newPtr.length - 1] = eind.length;
-      int size =  newPtr.length;
-      for (int i = 0; i < size - 1; i++) {
-        StringBuilder ln = new StringBuilder();
-        for (int j = newPtr[i]; j < newPtr[i + 1]; j++) {
-          ln.append(eind[j] + " ");
-        }
-        pW.println(ln);
-      }
-    } finally {
-      pW.close();
-    }
-  }
-  
 
-  /**
-   * @param cores number of processors
-   */
-  public void readMetisElements(int cores) {
-    rankElementList = new HashMap<Integer, ArrayList<Element>>(cores);
-    rankNodeList = new HashMap<Integer, ArrayList<Node>>(cores);
-    ArrayList<Element> elements = this.femmodel.getElementsList();
-    
-    //Creating keys according to the number of processes
-    for (int i = 0; i < cores; i++) {
-      ArrayList<Element> rankElements = new ArrayList<Element>();
-      rankElementList.put(i, rankElements);
-      ArrayList<Node> rankNodes = new ArrayList<Node>();
-      this.rankNodeList.put(i, rankNodes);
-    }
-    
-    //Reading Metis results and filling the HashMap
-    FileReader fnew = null;
-    try {
-      fnew = new FileReader("/home/gabriela/Documents/mesh.epart." + cores);
-      @SuppressWarnings("resource")
-      BufferedReader in = new BufferedReader(fnew);
-      String ln = null;
-      int i = 0;
-      int rank;
-      do {
-        ln = in.readLine();
-        if (ln != null) {
-          rank = Integer.parseInt(ln);
-          ArrayList<Element> rankElements = rankElementList.get(rank);
-          rankElements.add(elements.get(i));
-          for (int a = 0;a < elements.get(i).getVertices().size(); a++) {
-            Node n = elements.get(i).getVertices().get(a).getNode(); 
-            if (n.nodeValuesContainsKey("rank")) {
-              ArrayList<Integer> listRanks = (ArrayList<Integer>) n.getNodeValuesObject("rank");
-              if (!listRanks.contains(rank)) {
-                listRanks.add(rank);
-                ArrayList<Node> rankNode = this.rankNodeList.get(rank);
-                rankNode.add(n);
-              }
-            } else {
-              ArrayList<Integer> listRanks = new ArrayList<Integer>();
-              listRanks.add(rank);
-              n.setNodeValues("rank", listRanks);
-              ArrayList<Node> rankNode = this.rankNodeList.get(rank);
-              rankNode.add(n);
-            }
-          }
-          i++;
-        }
-      } while (ln != null);
-      
-      
-      //Deleting HashMap's keys without values (processes not needed)
-      for (int j = 0; j < rankElementList.size(); j++) { 
-        if (rankElementList.containsKey(j)) {
-          if (rankElementList.get(j).isEmpty()) {
-            rankElementList.remove(j);
-            for (int k = j + 1; k < cores; k++) {
-              if (rankElementList.containsKey(k)) {
-                rankElementList.put(k - 1, rankElementList.get(k));
-                rankElementList.remove(k);
-              }
-            }
-            j = -1;
-          }       
-        }
-      }
-    } catch (FileNotFoundException e) {
-      e.printStackTrace();
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
-  }
   
   public void readRankNodes(int[] npart, int cores) {    
     int nodeNumber = 1;
@@ -3049,81 +2975,6 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     this.dataManager.setNumProcesses(this.rankNodeList.size());
   }
   
-  /**
-   * @param cores
-   */
-  public void readMetisNodes2(int cores) {    
-    int rank;
-    FileReader fnew = null;
-    this.rankNodeList = new HashMap<Integer, ArrayList<Node>>();
-    
-    //Creating keys according to the number of processes
-    for (int i = 0; i < cores; i++) {
-      ArrayList<Node> rankNodes = new ArrayList<Node>();
-      this.rankNodeList.put(i, rankNodes);
-    }
-    
-    //Reading File Resulting from Metis
-    try {
-      fnew = new FileReader("/home/gabriela/Documents/mesh.npart." + cores);
-      @SuppressWarnings("resource")
-      BufferedReader in = new BufferedReader(fnew);
-      String ln = null;
-      int i = 1;
-      do {
-        ln = in.readLine();
-        if (ln != null) {
-          rank = Integer.parseInt(ln);
-          Node n = femmodel.getNode(Integer.toString(i));
-          this.rankNodeList.get(rank).add(n);
-          n.setNodeValues(Node.RANK, rank);
-          TreeSet<Integer> nodeRankControl = new TreeSet<Integer>();
-          nodeRankControl.add(rank);
-          n.setNodeValues(Node.RANK_CONTROL, nodeRankControl);
-          i++;
-        }
-      } while (ln != null);
-    } catch (FileNotFoundException e) {
-      e.printStackTrace();
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
-    //Deleting HashMap's keys without values (processes not needed)
-    for (int j = 0; j < rankNodeList.size(); j++) { 
-      if (rankNodeList.containsKey(j)) {
-        if (rankNodeList.get(j).isEmpty()) {
-          rankNodeList.remove(j);
-          for (int k = j + 1; k < cores; k++) {
-            if (rankNodeList.containsKey(k)) {
-              rankNodeList.put(k - 1, rankNodeList.get(k));
-              rankNodeList.remove(k);
-            }
-          }
-          j = -1;
-        }       
-      }
-    }
-    this.dataManager.setNumProcesses(this.rankNodeList.size());
-  }
-  
-  /**Start Metis routine for mesh partitioning.
-   */
-  public void startProcBuilder(int cores) {
-    try {
-      ProcessBuilder pb = new ProcessBuilder();
-      Map<String, String> env = pb.environment();
-      env.put("LD_LIBRARY_PATH", "$LD_LIBRARY_PATH:/home/gabriela/metis/lib");
-      pb.command("mpmetis","/home/gabriela/Documents/mesh","" + cores)
-        .redirectErrorStream(true);
-      Process p = pb.start();
-      inheritIO(p.getInputStream(), System.out);
-      inheritIO(p.getErrorStream(), System.err);
-      p.waitFor();
-    } catch (Exception e) {
-      String err = "Erro de Leitura de Dados.\n" + e.getMessage();
-      System.out.println(err);
-    }   
-  }
   
   public void readRankElements() {
     int countElement = 0;
@@ -3237,21 +3088,6 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     }
   }
   
-  /**Routine to get 
-   * @param src
-   * @param dest
-   */
-  private static void inheritIO(final InputStream src, final PrintStream dest) {
-    new Thread(new Runnable() {
-      public void run() {
-        @SuppressWarnings("resource")
-        Scanner sc = new Scanner(src);
-        while (sc.hasNextLine()) {
-          dest.println(sc.nextLine());
-        }
-      }
-    }).start();
-  }
 
 
 }
