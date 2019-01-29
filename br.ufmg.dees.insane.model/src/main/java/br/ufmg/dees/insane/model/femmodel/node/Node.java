@@ -170,6 +170,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public static final String RANK = "RANK";
   
   public static final String RANK_CONTROL = "RANK_CONTROL";
+  
+  public static final String OLD_EQUATIONS = "OLD_EQUATIONS";
 
   /**
    * The angle between the local X axis and the global X axis.
