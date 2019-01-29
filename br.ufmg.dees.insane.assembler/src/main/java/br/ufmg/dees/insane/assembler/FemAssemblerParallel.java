@@ -97,12 +97,18 @@ public class FemAssemblerParallel implements Assembler, Serializable {
 
   /** The FemModel of this Assembler. */
   private Model femmodel;
-  
   private HashMap<Integer, ArrayList<Element>> rankElementList;
   private HashMap<Integer, ArrayList<Node>> rankNodeList;
-  private int nProcess;
   private DataManager dataManager = new DataManager();
-  private int rank;
+  private int sizeOfXuLocal;
+  private int sizeOfXpLocal;
+  private int[] dnnz;
+  private int[] onnz;
+  private int nnz;
+  private int[] ap;
+  private int[] ai;
+  private double[] ax;
+  private boolean[] dofLocation;
   
   /**
    * The size of the vector Xu It is the same of the number of unknown degrees of freedom of the FemModel.
@@ -446,7 +452,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
    
     while (nodes.hasNext()) {
       Node node = nodes.next();
-      if ((int) node.getNodeValuesObject("RANK") == this.rank) {
+      if ((int) node.getNodeValuesObject(Node.RANK) == this.dataManager.rank) {
         if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
           for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
             if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
@@ -851,6 +857,42 @@ public class FemAssemblerParallel implements Assembler, Serializable {
 //      }
 //    }
   }
+  
+  public void numberEquationsParallel() {
+    IntPointValues newEquations;
+    IntPointValues oldEquations;
+    int rankOwner;
+    int eq;
+    this.dataManager.xuLocal = 0;
+    this.dataManager.xuNonLocal = 0;
+    this.dataManager.sizeOfXu = 0;
+    
+    //Initializing Elements
+    for (Element e: this.dataManager.getElementList()) {
+      e.init();
+    }
+
+    //Renumbering Nodes
+    for(Node n : this.dataManager.getNodeList()) {
+      newEquations = new IntPointValues();
+      oldEquations = (IntPointValues) n.getNodeValues("OLD_EQUATIONS");
+      rankOwner = (int) n.getNodeValuesObject("RANK");
+      for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
+        eq = oldEquations.getIntPointValue(i);
+        if (eq > 0 && rankOwner == this.dataManager.rank) {
+          newEquations.addPointValue(++this.sizeOfXu);
+          this.dataManager.xuLocal++;
+        } else if (eq > 0 && rankOwner != this.dataManager.rank) {
+          newEquations.addPointValue(++this.sizeOfXu);
+          this.dataManager.xuNonLocal++;
+        } else {
+          newEquations.addPointValue(--this.sizeOfXp);
+        }
+      }
+      n.setNodeValues(Node.EQUATIONS, newEquations); 
+    }
+    this.dataManager.mapEquations(this.dataManager.rank);
+  }
 
   @Override
   public void numberEquations(Node node) {
@@ -954,10 +996,8 @@ public class FemAssemblerParallel implements Assembler, Serializable {
 
   @Override
   public void init() {
-    //this.femmodel.init();
     int cores = Runtime.getRuntime().availableProcessors();
     int[] npart = this.callMetis(cores);
-    //this.readMetisNodes2(cores);
     this.readRankNodes(npart, cores);
     this.readRankElements();
     this.numberEquations();
@@ -968,8 +1008,6 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     } catch (IOException e) {
       e.printStackTrace();
     }    
-    
-    //this.initLoading();
   }  
 
   @Override
@@ -1040,7 +1078,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       nodeRank = (int) node.getNode().getNodeValuesObject("RANK");
       nDof = node.getDofLables().getSize();
       for (int j = 0; j < nDof; j++) {
-        if(nodeRank == this.rank) {
+        if(nodeRank == this.dataManager.rank) {
           localEquations[i] = true;
         } else {
           localEquations[i] = false;
@@ -3120,47 +3158,84 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     }
   }
   
-//  public void writeElementsRankFile() {
-//    File fold = new File("/home/gabriela/Documents/elementsRank");
-//    fold.delete();
-//    File fnew = new File("/home/gabriela/Documents/elementsRank");
-//    PrintWriter pW = null;
-//    try {
-//      pW = new PrintWriter(fnew);
-//      for(int i = 0; i < rankElementValues.size(); i++) {
-//        ArrayList<Element> elementsRank = rankElementValues.get(i);
-//        for(int j = 0; j < elementsRank.size(); j++) {
-//          String ln = elementsRank.get(j).getLabel() + " " + i;
-//          pW.println(ln);
-//        }
-//      }
-//    } catch (FileNotFoundException e) {
-//      e.printStackTrace();
-//    } finally {
-//      pW.close();
-//    }
-//  }
+  public void setSparseDs(int rank) {
+    // Auxiliary variables
+    int n = this.dataManager.xuLocal; // number of equations
+    int[] elmEqs; // Element's equation numbers
+    int nd; // Number of equations
+    int a;
+    int b; // auxiliary variables holding equations numbers
+    this.nnz = 0; // Number of non zeros
+    dnnz  = new int[this.sizeOfXuLocal];
+    onnz = new int[this.sizeOfXuLocal];
+    // An entry in this array list refers to a column, which stores the number
+    // all equations related to it.
+    ArrayList<TreeSet<Integer>> graph = new ArrayList<TreeSet<Integer>>(n);
+
+    // Init each row with a new Tree Set. A tree is a dynamic data structure
+    // which avoids inserting repeated elements.
+    for (int i = 0; i < n; i++) {
+      graph.add(i, new TreeSet<Integer>());
+    }
+
+    // Loop over elements' DOF's
+    for (Element e : this.dataManager.getElementList()) {
+      elmEqs = this.getElementEquations(e);
+      nd = elmEqs.length;
+      // Loop over element's equations
+      for (int i = 0; i < nd; i++) {
+        a = elmEqs[i];
+        for (int j = 0; j < nd; j++) {
+          b = elmEqs[j];
+          if (a > 0 && b > 0 && dofLocation[a - 1]) {
+            if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown b (or vice-versa)
+              nnz++; // counts only if it's a new coupling
+              this.setPetscMatrix(a, b);
+            }
+          }
+        }
+      }
+    }
+    
+    this.ap = new int[this.sizeOfXuLocal + 1]; // Row pointers of the sparse data structure
+    this.ai = new int[nnz]; // Column pointers of the sparse data structure
+
+    int count = 0; // counter
+    // Loop over equations to build vectors Ap and Ai of the SDS
+    for (int i = 0; i < n; i++) {
+      // Copy the list of unknowns coupled to equation i
+      while (!graph.get(i).isEmpty()) {
+        ai[count] = graph.get(i).pollFirst();
+        count++;
+      }
+      ap[i + 1] = count;
+    }
+
+    this.ax = new double[this.nnz];
+    
+    double ratio = (n + 1.0) * 4.0 + nnz * 12.0;
+    ratio = ratio / (n * n * 8.0) * 100.0;
+    System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
+    System.out.printf("     NUMBER OF NODES . . . . . . . . . . . . . . . . (N) = ");
+    System.out.printf("%6d\n\n", this.dataManager.getNodeList().size());
+    System.out.printf("     NUMBER OF EQUATIONS . . . . . . . . . . . . . (NEQ) = ");
+    System.out.printf("%6d\n\n", n);
+    System.out.printf("     FULL STORAGE. . . . . . . . . . . . . . (NEQ x NEQ) = ");
+    System.out.printf("%6d\n\n", (n * n));
+    System.out.printf("     NUMBER OF NON ZERO MATRIX ELEMENTS  . . . . . (NNZ) = ");
+    System.out.printf("%6d\n\n", nnz);
+    System.out.printf("     STORAGE RATIO . . . . . . . . . . . . . . . . . (%%) = ");
+    System.out.printf("%6.1f\n\n", ratio);
+
+  }
   
-//  public void writeNodesRankFile() {
-//    File fold = new File("/home/gabriela/Documents/nodesRank");
-//    fold.delete();
-//    File fnew = new File("/home/gabriela/Documents/nodesRank");
-//    PrintWriter pW = null;
-//    try {
-//      pW = new PrintWriter(fnew);
-//      for(int i = 0; i < rankNodeValues.size(); i++) {
-//        ArrayList<Node> nodesRank = rankNodeValues.get(i);
-//        for(int j = 0; j < nodesRank.size(); j++) {
-//          String ln = nodesRank.get(j).getLabel() + " " + i;
-//          pW.println(ln);
-//        }
-//      }
-//    } catch (FileNotFoundException e) {
-//      e.printStackTrace();
-//    } finally {
-//      pW.close();
-//    }
-//  }
+  private void setPetscMatrix(int a, int b) {
+    if(dofLocation[b-1]) {
+      this.dnnz[a-1]++;
+    } else {
+      this.onnz[a-1]++;
+    }
+  }
   
   /**Routine to get 
    * @param src
