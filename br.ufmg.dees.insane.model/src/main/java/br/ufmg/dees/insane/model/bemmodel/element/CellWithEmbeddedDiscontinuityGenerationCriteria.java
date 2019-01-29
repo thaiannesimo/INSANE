@@ -114,7 +114,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
       
       // ---------- Cells generation interruption: needs improvement ----------
 
-      if (node.getPoint().getY() > 190.0) { //node.getPoint().getY() > 290.0
+      if (node.getPoint().getY() > 290.0) { //node.getPoint().getY() > 290.0
         return false;
       }
       
