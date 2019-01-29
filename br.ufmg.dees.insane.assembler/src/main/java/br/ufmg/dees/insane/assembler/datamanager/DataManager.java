@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.assembler.datamanager;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.assembler.FemAssemblerParallel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -25,6 +26,8 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -165,6 +168,23 @@ public class DataManager implements RemoteDataManager, Serializable {
 
   public void setProblemDriver(ProblemDriver problemDriver) {
     this.problemDriver = problemDriver;
+  }
+  
+  public void setLoadCombinationList(ArrayList<LoadCombination> loadCombinationList) {
+    this.loadCombinationList = loadCombinationList;
+  }
+  
+  public ArrayList<LoadCombination> getLoadCombinationList() {
+    return this.loadCombinationList;
+  }
+  
+  public FemLoading getLoading(String label) {
+    for(FemLoading loading: this.loadingList) {
+      if (loading.getLabel().equals(label)) {
+        return loading;
+      }
+    }
+    return null;
   }
   
   /**Performs a search through DataManager's node list 
@@ -655,7 +675,7 @@ public class DataManager implements RemoteDataManager, Serializable {
     dS.writeBoolean(loadCase.isIncremental());
     
     //Writing LoadCase's Function
-   
+    this.writeScalarFunction(dS, loadCase.getScalarFunction());
   }
   
   private LoadCase readLoadCase(DataInputStream dS) throws IOException {
@@ -664,10 +684,11 @@ public class DataManager implements RemoteDataManager, Serializable {
     //Reading LoadCase Label
     loadCase.setLabel(dS.readUTF());
     
-    //Reading LoadCase's Incremental Type
+    //Reading LoadCase Incremental Type
     loadCase.setIsIncremental(dS.readBoolean());
     
-    //Read LoadCase's Function
+    //Reading LoadCase Function
+    loadCase.setScalarFunction(this.readScalarFunction(dS));
     
     return loadCase;
   }
@@ -716,6 +737,67 @@ public class DataManager implements RemoteDataManager, Serializable {
       
     }
     return loading;
+  }
+  
+  private void writeScalarFunction(DataOutputStream dS, ScalarFunction function) throws IOException {
+    //Writing Class Name
+    dS.writeUTF(function.getClass().getSimpleName());
+    
+    //Writing ScalarFunction Label
+    dS.writeUTF(function.getLabel());
+    
+    //Writing ScalarFunction Amplitude
+    dS.writeDouble(function.getAmplitude());
+    
+    //Writing ScalarFunction Phase Angle
+    dS.writeDouble(function.getPhaseAngle());
+    
+    //Writing ScalarFunction Period
+    dS.writeDouble(function.getPeriod());
+    
+    //Writing ScalarFunction Start
+    dS.writeDouble(function.getStart());
+    
+    //Writing ScalarFunction End
+    dS.writeDouble(function.getEnd());
+    
+  }
+  
+  private ScalarFunction readScalarFunction(DataInputStream dS) throws IOException {
+    ScalarFunction function = null;
+    
+    //Reading Class Name
+    String className = dS.readUTF();
+    
+    if (className.equals(ConstantFunction.class.getSimpleName())) {
+      function = new ConstantFunction();
+    }
+    
+    //Reading Function Label
+    String functionLabel = dS.readUTF();
+    function.setLabel(functionLabel);
+    
+    //Reading ScalarFunction Amplitude
+    double amplitude = dS.readDouble();
+    function.setAmplitude(amplitude);
+    
+    //Reading ScalarFunction Phase Angle
+    double phaseAngle = dS.readDouble();
+    function.setPhaseAngle(phaseAngle);
+    
+    //Reading ScalarFunction Period
+    double period = dS.readDouble();
+    function.setPeriod(period);
+    
+    //Reading ScalarFunction Start
+    double start = dS.readDouble();
+    function.setStart(start);
+    
+    //Reading ScalarFunction End
+    double end = dS.readDouble();
+    function.setEnd(end);
+    
+    return function;    
   }
   
   
