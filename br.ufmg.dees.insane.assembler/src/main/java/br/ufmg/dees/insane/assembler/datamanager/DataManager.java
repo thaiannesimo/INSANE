@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.assembler.datamanager;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.assembler.FemAssemblerParallel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -38,7 +37,11 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Serializable;
+import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
+import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -48,24 +51,22 @@ import java.util.TreeSet;
 public class DataManager implements RemoteDataManager, Serializable {
   
   private static final long serialVersionUID = 1L;
+  public int size;
+  public int rank;
   
   public int sizeOfXp;
   
   public int sizeOfXu;
+    
+  public int sizeOfXuLocal;
   
-  public int xuGlobal;
-  
-  public int xuLocal;
-  
-  public int xuNonLocal;
+  public int sizeOfXuNonLocal;
   
   private int numProcesses;
   
-  private int[] mappingLocal;
+  public int[] dofMapping;
   
-  private boolean[] dofLocation;
-  
-  private int[] localDof;
+  public boolean[] dofLocation;
   
   public double[] ax;
   
@@ -107,6 +108,8 @@ public class DataManager implements RemoteDataManager, Serializable {
   private ArrayList<LoadCombination> loadCombinationList = new ArrayList<LoadCombination>();
   
   private ArrayList<FemLoading> loadingList = new ArrayList<FemLoading>();
+  
+  private static Registry registry;
   
   
   public ArrayList<byte[]> getData() {
@@ -217,6 +220,7 @@ public class DataManager implements RemoteDataManager, Serializable {
     DataOutputStream dS = new DataOutputStream(iS);
 
     for (int j = 0; j < this.numProcesses; j++) {
+      
       //Writing Global Analysis Model
       this.writeAnalysisModel(dS, model.getGlobalAnalysisModel());
       
@@ -336,7 +340,7 @@ public class DataManager implements RemoteDataManager, Serializable {
     }
     
     //Reading Size of Xu
-    this.xuGlobal = dS.readInt();
+    this.sizeOfXu = dS.readInt();
     
   }
   
@@ -440,10 +444,10 @@ public class DataManager implements RemoteDataManager, Serializable {
       int eq = dS.readInt();
       ipv.addPointValue(eq);
     }
-    n.setNodeValues("OLD_EQUATIONS", ipv);
+    n.setNodeValues(Node.OLD_EQUATIONS, ipv);
     //Node Rank
     int rank = dS.readInt();
-    n.setNodeValues("RANK", rank);
+    n.setNodeValues(Node.RANK, rank);
     
     
     
@@ -801,263 +805,116 @@ public class DataManager implements RemoteDataManager, Serializable {
   }
   
   
-  public void newEquations2(int rank) {
-    IntPointValues newEquations;
-    IntPointValues oldEquations;
-    int rankOwner;
-    int eq;
-    this.xuLocal = 0;
-    this.xuNonLocal = 0;
-    this.sizeOfXu = 0;
-    
-    //Initializing Elements
-    for (Element e: this.elementList) {
-      e.init();
-    }
-
-    //Renumbering Nodes
-    for(Node n : this.nodeList) {
-      newEquations = new IntPointValues();
-      oldEquations = (IntPointValues) n.getNodeValues("OLD_EQUATIONS");
-      rankOwner = (int) n.getNodeValuesObject("RANK");
-      for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
-        eq = oldEquations.getIntPointValue(i);
-        if (eq > 0 && rankOwner == rank) {
-          newEquations.addPointValue(++this.sizeOfXu);
-          this.xuLocal++;
-        } else if (eq > 0 && rankOwner != rank) {
-          newEquations.addPointValue(++this.sizeOfXu);
-          this.xuNonLocal++;
-        } else {
-          newEquations.addPointValue(--this.sizeOfXp);
-        }
-      }
-      n.setNodeValues(Node.EQUATIONS, newEquations); 
-    }
-    this.mapEquations(rank);
-  }
+//  public void newEquations2(int rank) {
+//    IntPointValues newEquations;
+//    IntPointValues oldEquations;
+//    int rankOwner;
+//    int eq;
+//    this.sizeOfXuLocal = 0;
+//    this.sizeOfXuNonLocal = 0;
+//    this.sizeOfXu = 0;
+//    
+//    //Initializing Elements
+//    for (Element e: this.elementList) {
+//      e.init();
+//    }
+//
+//    //Renumbering Nodes
+//    for(Node n : this.nodeList) {
+//      newEquations = new IntPointValues();
+//      oldEquations = (IntPointValues) n.getNodeValues("OLD_EQUATIONS");
+//      rankOwner = (int) n.getNodeValuesObject("RANK");
+//      for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
+//        eq = oldEquations.getIntPointValue(i);
+//        if (eq > 0 && rankOwner == rank) {
+//          newEquations.addPointValue(++this.sizeOfXu);
+//          this.sizeOfXuLocal++;
+//        } else if (eq > 0 && rankOwner != rank) {
+//          newEquations.addPointValue(++this.sizeOfXu);
+//          this.sizeOfXuNonLocal++;
+//        } else {
+//          newEquations.addPointValue(--this.sizeOfXp);
+//        }
+//      }
+//      n.setNodeValues(Node.EQUATIONS, newEquations); 
+//    }
+//    this.mapEquations(rank);
+//  }
 
   /**
    * 
    */
-  public void newEquations(int rank) {  
-    Node n;
-    IntPointValues newEquations;
-    IntPointValues oldEquations;
-    int rankOwner;
-    int numberEquation;
-    this.xuLocal = 0;
-    this.xuNonLocal = 0;
-    this.xuGlobal = 0;
-    
-    //Initializing Elements
-    for (Element e: this.elementList) {
-      e.init();
-    }
-    
-    //Numbering Local Nodes
-    Iterator<Node> iterNode = this.nodeList.iterator();
-    while (iterNode.hasNext()) {
-      n = iterNode.next();
-      rankOwner = (int) n.getNodeValuesObject("RANK");
-        
-      newEquations = new IntPointValues();
-      oldEquations = (IntPointValues) n.getNodeValues("OLD_EQUATIONS");
-      for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
-        numberEquation = oldEquations.getIntPointValue(i);
-        if (numberEquation > 0) {
-          newEquations.addPointValue(++this.xuGlobal);
-          if (rankOwner == rank) {
-            this.xuLocal++;
-          } else {
-            this.xuNonLocal++;
-          }
-        } else {
-          newEquations.addPointValue(--this.sizeOfXp);
-          
-        }
-      }
-      n.setNodeValues(Node.EQUATIONS, newEquations);
-    }  
-    this.mapEquations(rank);
-  }
+//  public void newEquations(int rank) {  
+//    Node n;
+//    IntPointValues newEquations;
+//    IntPointValues oldEquations;
+//    int rankOwner;
+//    int numberEquation;
+//    this.sizeOfXuLocal = 0;
+//    this.sizeOfXuNonLocal = 0;
+//    this.sizeOfXu = 0;
+//    
+//    //Initializing Elements
+//    for (Element e: this.elementList) {
+//      e.init();
+//    }
+//    
+//    //Numbering Local Nodes
+//    Iterator<Node> iterNode = this.nodeList.iterator();
+//    while (iterNode.hasNext()) {
+//      n = iterNode.next();
+//      rankOwner = (int) n.getNodeValuesObject("RANK");
+//        
+//      newEquations = new IntPointValues();
+//      oldEquations = (IntPointValues) n.getNodeValues("OLD_EQUATIONS");
+//      for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
+//        numberEquation = oldEquations.getIntPointValue(i);
+//        if (numberEquation > 0) {
+//          newEquations.addPointValue(++this.sizeOfXu);
+//          if (rankOwner == rank) {
+//            this.sizeOfXuLocal++;
+//          } else {
+//            this.sizeOfXuNonLocal++;
+//          }
+//        } else {
+//          newEquations.addPointValue(--this.sizeOfXp);
+//          
+//        }
+//      }
+//      n.setNodeValues(Node.EQUATIONS, newEquations);
+//    }  
+//    this.mapEquations(rank);
+//  }
   
-  public void mapEquations(int rank) {
-    IntPointValues newEquations;
-    IntPointValues oldEquations;
-    int eq;
-    int j = 0;
-    int rankOwner;
-    this.mappingLocal = new int[this.xuGlobal];
-    this.localDof = new int[this.xuLocal];
-    this.dofLocation = new boolean[this.xuGlobal];
-    
-    for (Node n: this.nodeList) {
-      rankOwner = (int) n.getNodeValuesObject("RANK");
-      newEquations = (IntPointValues) n.getNodeValues(Node.EQUATIONS);
-      oldEquations = (IntPointValues) n.getNodeValues("OLD_EQUATIONS");
-      for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
-        eq = newEquations.getIntPointValue(i);
-        if (eq > 0) {
-          mappingLocal[eq - 1] = oldEquations.getIntPointValue(i);
-          if(rankOwner == rank) {
-            this.localDof[j++] = mappingLocal[eq - 1];
-            dofLocation[eq - 1] = true;
-          } else {
-            dofLocation[eq - 1] = false;
-          }
-        }
-      }
-    }
-  }
-  
-  public void setSparseDs2(int rank) {
-    // Auxiliary variables
-    int n = this.xuLocal; // number of equations
-    int[] elmEqs; // Element's equation numbers
-    int nd; // Number of equations
-    int a;
-    int b; // auxiliary variables holding equations numbers
-    this.nnz = 0; // Number of non zeros
-    dnnz  = new int[this.xuLocal];
-    onnz = new int[this.xuLocal];
-    // An entry in this array list refers to a column, which stores the number
-    // all equations related to it.
-    ArrayList<TreeSet<Integer>> graph = new ArrayList<TreeSet<Integer>>(n);
+//  public void mapEquations(int rank) {
+//    IntPointValues newEquations;
+//    IntPointValues oldEquations;
+//    int eq;
+//    int j = 0;
+//    int rankOwner;
+//    this.dofMapping = new int[this.sizeOfXu];
+//    this.localDof = new int[this.xuLocal];
+//    this.dofLocation = new boolean[this.xuGlobal];
+//    
+//    for (Node n: this.nodeList) {
+//      rankOwner = (int) n.getNodeValuesObject("RANK");
+//      newEquations = (IntPointValues) n.getNodeValues(Node.EQUATIONS);
+//      oldEquations = (IntPointValues) n.getNodeValues("OLD_EQUATIONS");
+//      for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
+//        eq = newEquations.getIntPointValue(i);
+//        if (eq > 0) {
+//          mappingLocal[eq - 1] = oldEquations.getIntPointValue(i);
+//          if(rankOwner == rank) {
+//            this.localDof[j++] = mappingLocal[eq - 1];
+//            dofLocation[eq - 1] = true;
+//          } else {
+//            dofLocation[eq - 1] = false;
+//          }
+//        }
+//      }
+//    }
+//  }
 
-    // Init each row with a new Tree Set. A tree is a dynamic data structure
-    // which avoids inserting repeated elements.
-    for (int i = 0; i < n; i++) {
-      graph.add(i, new TreeSet<Integer>());
-    }
-
-    // Loop over elements' DOF's
-    for (Element e : this.elementList) {
-      elmEqs = this.getElementEquations(e);
-      nd = elmEqs.length;
-      // Loop over element's equations
-      for (int i = 0; i < nd; i++) {
-        a = elmEqs[i];
-        for (int j = 0; j < nd; j++) {
-          b = elmEqs[j];
-          if (a > 0 && b > 0 && dofLocation[a - 1]) {
-            if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown b (or vice-versa)
-              nnz++; // counts only if it's a new coupling
-              this.setPetscMatrix(a, b);
-            }
-          }
-        }
-      }
-    }
-
-
-    this.ap = new int[this.xuLocal + 1]; // Row pointers of the sparse data structure
-    this.ai = new int[nnz]; // Column pointers of the sparse data structure
-
-    int count = 0; // counter
-    // Loop over equations to build vectors Ap and Ai of the SDS
-    for (int i = 0; i < n; i++) {
-      // Copy the list of unknowns coupled to equation i
-      while (!graph.get(i).isEmpty()) {
-        ai[count] = graph.get(i).pollFirst();
-        count++;
-      }
-      ap[i + 1] = count;
-    }
-
-    this.ax = new double[this.nnz];
-    
-    double ratio = (n + 1.0) * 4.0 + nnz * 12.0;
-    ratio = ratio / (n * n * 8.0) * 100.0;
-    System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
-    System.out.printf("     NUMBER OF NODES . . . . . . . . . . . . . . . . (N) = ");
-    System.out.printf("%6d\n\n", this.nodeList.size());
-    System.out.printf("     NUMBER OF EQUATIONS . . . . . . . . . . . . . (NEQ) = ");
-    System.out.printf("%6d\n\n", n);
-    System.out.printf("     FULL STORAGE. . . . . . . . . . . . . . (NEQ x NEQ) = ");
-    System.out.printf("%6d\n\n", (n * n));
-    System.out.printf("     NUMBER OF NON ZERO MATRIX ELEMENTS  . . . . . (NNZ) = ");
-    System.out.printf("%6d\n\n", nnz);
-    System.out.printf("     STORAGE RATIO . . . . . . . . . . . . . . . . . (%%) = ");
-    System.out.printf("%6.1f\n\n", ratio);
-
-  }
-  
-  public void setPetscMatrix(int a, int b) {
-    if(dofLocation[b-1]) {
-      this.dnnz[a-1]++;
-    } else {
-      this.onnz[a-1]++;
-    }
-  }
-  
-  public void setSparseDs(int rank) {
-
-    // Auxiliary variables
-    int n = this.xuGlobal; // number of equations
-    int[] elmEqs; // Element's equation numbers
-    int nd; // Number of equations
-    int a;
-    int b; // auxiliary variables holding equations numbers
-    this.nnz = 0; // Number of non zeros
-    // An entry in this array list refers to a column, which stores the number
-    // all equations related to it.
-    ArrayList<TreeSet<Integer>> graph = new ArrayList<TreeSet<Integer>>(n);
-
-    // Init each row with a new Tree Set. A tree is a dynamic data structure
-    // which avoids inserting repeated elements.
-    for (int i = 0; i < n; i++) {
-      graph.add(i, new TreeSet<Integer>());
-    }
-
-    for (Element e: this.elementList) {
-      elmEqs = this.getElementEquations(e);
-      nd = elmEqs.length;
-      // Loop over element's equations
-      for (int i = 0; i < nd; i++) {
-        a = elmEqs[i];
-        for (int j = 0; j < nd; j++) {
-          b = elmEqs[j];
-          if (a > 0 && b > 0) {
-            if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown b (or vice-versa)
-              nnz++; // counts only if it's a new coupling
-            }
-          } // end if
-        } // end for j
-      } // end for i
-    } // end while
-
-    this.ai = new int[nnz]; // Row pointers of the sparse data structure
-    this.ap = new int[n + 1]; // Column pointers of the sparse data structure
-
-    int count = 0; // counter
-    // Loop over equations to build vectors Ap and Ai of the SDS
-    for (int i = 0; i < n; i++) {
-      // Copy the list of unknowns coupled to equation i
-      while (!graph.get(i).isEmpty()) {
-        ai[count] = graph.get(i).pollFirst();
-        count++;
-      }
-      ap[i + 1] = count;
-    }
-
-    this.ax = new double[this.nnz];
-    
-    double ratio = (n + 1.0) * 4.0 + nnz * 12.0;
-    ratio = ratio / (n * n * 8.0) * 100.0;
-    System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
-    System.out.printf("     NUMBER OF NODES . . . . . . . . . . . . . . . . (N) = ");
-    System.out.printf("%6d\n\n", this.nodeList.size());
-    System.out.printf("     NUMBER OF EQUATIONS . . . . . . . . . . . . . (NEQ) = ");
-    System.out.printf("%6d\n\n", n);
-    System.out.printf("     FULL STORAGE. . . . . . . . . . . . . . (NEQ x NEQ) = ");
-    System.out.printf("%6d\n\n", (n * n));
-    System.out.printf("     NUMBER OF NON ZERO MATRIX ELEMENTS  . . . . . (NNZ) = ");
-    System.out.printf("%6d\n\n", nnz);
-    System.out.printf("     STORAGE RATIO . . . . . . . . . . . . . . . . . (%%) = ");
-    System.out.printf("%6.1f\n\n", ratio);
-
-  }
   
   protected int[] getElementEquations(Element e) {
     int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
@@ -1135,47 +992,47 @@ public class DataManager implements RemoteDataManager, Serializable {
     return (kr);
   }
   
-  public IVector getEp() {
-    IVector efv = new IVector(this.xuLocal);
-    efv.zero();
-    for(Element element: this.elementList) {
-      int[] redEquations = this.getElementEquations(element);
-      IVector e = element.getE();
-      // Adding elements' equivalent DualVariable vector to model's equivalent
-      // DualVariable vector
-      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-        int a = redEquations[i];
-        if (a > 0 && this.dofLocation[a-1]) {
-          efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
-        }
-      }
-    }
-    return (efv);
-  }
+//  public IVector getEp() {
+//    IVector efv = new IVector(this.xuLocal);
+//    efv.zero();
+//    for(Element element: this.elementList) {
+//      int[] redEquations = this.getElementEquations(element);
+//      IVector e = element.getE();
+//      // Adding elements' equivalent DualVariable vector to model's equivalent
+//      // DualVariable vector
+//      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+//        int a = redEquations[i];
+//        if (a > 0 && this.dofLocation[a-1]) {
+//          efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
+//        }
+//      }
+//    }
+//    return (efv);
+//  }
   
-  public IVector getNp() {
-    IVector pr = new IVector(this.xuLocal);
-    for(Node node : this.nodeList) {
-      if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
-        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-          if (a > 0 && this.dofLocation[a -1]) {
-            pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
-                pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
-          }
-        }
-      }
-    }
-    return (pr);
-  }
+//  public IVector getNp() {
+//    IVector pr = new IVector(this.xuLocal);
+//    for(Node node : this.nodeList) {
+//      if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+//        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+//          int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+//          if (a > 0 && this.dofLocation[a -1]) {
+//            pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
+//                pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+//          }
+//        }
+//      }
+//    }
+//    return (pr);
+//  }
   
   
-  public IVector getB() {
-    IVector v = this.getNp();
-    v.add(this.getEp());
-    this.f = v.getVector();
-    return v;
-  }
+//  public IVector getB() {
+//    IVector v = this.getNp();
+//    v.add(this.getEp());
+//    this.f = v.getVector();
+//    return v;
+//  }
   
   static void printMatrix(double[][] matrix) {
     int a = matrix.length;
@@ -1198,9 +1055,9 @@ public class DataManager implements RemoteDataManager, Serializable {
     try {     
       pW = new PrintWriter(fnew);
       //Printing DoF's maps to global index
-      pW.println(this.mappingLocal.length);
-      for (int i = 0; i < this.mappingLocal.length; i++) {
-        pW.println(this.mappingLocal[i]);
+      pW.println(this.dofMapping.length);
+      for (int i = 0; i < this.dofMapping.length; i++) {
+        pW.println(this.dofMapping[i]);
       }
       
       //Printing DoF's location
@@ -1246,17 +1103,53 @@ public class DataManager implements RemoteDataManager, Serializable {
       }
       
       //Printing Global Xu
-      pW.println(this.xuGlobal);
+      pW.println(this.sizeOfXu);
       
       //Printing Local Xu
-      pW.println(this.xuLocal);
+      pW.println(this.sizeOfXuLocal);
       
       //Printing Nonlocal Xu
-      pW.println(this.xuNonLocal);
+      pW.println(this.sizeOfXuNonLocal);
       
     } finally {
       pW.close();
     }
+  }
+  
+  /**
+   * @param dataManager
+   */
+  public void sendRemoteDataManager() {
+    try {
+      registry = LocateRegistry.createRegistry(5099);
+      RemoteDataManager stub = (RemoteDataManager) UnicastRemoteObject.exportObject(this, 5099);
+      registry.bind("dataManager", stub);
+    } catch (Exception err) {
+      System.out.println(err);
+    }
+  }
+  
+  /**
+   * @return
+   */
+  public ArrayList<byte[]> getRemoteDataManager() {
+    try {
+      registry = LocateRegistry.getRegistry("localhost", 5099);
+    } catch (RemoteException e) {
+      e.printStackTrace();
+    }
+    try {
+      for (String bindingName : registry.list()) {
+        if (bindingName.equals("dataManager")) {
+          RemoteDataManager stub = (RemoteDataManager) registry.lookup(bindingName);
+          ArrayList<byte[]> rcv = stub.sendRemoteByte();
+          return rcv;
+        }
+      }
+    } catch (RemoteException | NotBoundException e) {
+      e.printStackTrace();
+    }
+    return null;
   }
   
 }
