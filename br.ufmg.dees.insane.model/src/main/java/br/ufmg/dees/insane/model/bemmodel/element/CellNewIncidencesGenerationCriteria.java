@@ -63,7 +63,7 @@ public class CellNewIncidencesGenerationCriteria {
     for(int i=0; i<numberOfNewIncidences; i++){
       ElementNode elmNode = new ElementNode();
       BemNode node = new BemNode();
-      node.setLabel("N" + (i+2) + ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getLabel());
+      node.setLabel("N" + (i+1) + ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getLabel());
       double x, y;
       x = (((pfinal.getX() - pinit.getX())*(i+1))/(numberOfNewIncidences+1)) + pinit.getX();
       y = (((pfinal.getY() - pinit.getY())*(i+1))/(numberOfNewIncidences+1)) + pinit.getY();
@@ -92,7 +92,7 @@ public class CellNewIncidencesGenerationCriteria {
     }
 
     int nSize = be.getNumberOfEquationsForInternalElementNodes();
-    for (int n = 1; n < be.getIncidence().size(); n++) {
+    for (int n = 0; n < be.getIncidence().size(); n++) {
       IntPointValues equations = new IntPointValues();
       IntPointValues divEquations = new IntPointValues();
       for (int k = 0; k < nSize; k++) {
