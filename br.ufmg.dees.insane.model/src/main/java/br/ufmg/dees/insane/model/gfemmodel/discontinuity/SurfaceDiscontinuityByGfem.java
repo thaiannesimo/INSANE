@@ -2722,18 +2722,15 @@ public class SurfaceDiscontinuityByGfem {
           
           Polyhedron_3 newCrackFrontInside = this.geometryHandler.advancingFrontSurfaceReconstruction(orderedCrackTipPointsInside);
           this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newCrackFrontInside);
-          //double[] centroidOfPoints = this.geometryHandler.getCentroidOfPoints(crackTipPointsInside);
-          //Facet facetRef = this.geometryHandler.getFacetNearestPoint(surfaceAuxiliary, centroidOfPoints);
           this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
           writeSurface3dToVtkFile(surfaceAuxiliary, this.partialSurfaceFrontInsideBoundaries);
           
-          /*this.surfaceTipPointsInsideBoundaries.addAll(newCrackTipPointsInside);
+          this.surfaceTipPointsInsideBoundaries.addAll(newCrackTipPointsInside);
           Polyhedron_3 newSurfaceInside = this.geometryHandler.advancingFrontSurfaceReconstruction(this.surfaceTipPointsInsideBoundaries);
           this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newSurfaceInside);
-          //double[] centroidOfPoints = this.geometryHandler.getCentroidOfPoints(this.surfaceTipPointsInsideBoundaries);
-          //Facet facetRef = this.geometryHandler.getFacetNearestPoint(surfaceAuxiliary, centroidOfPoints);
+          this.surfaceAuxiliary.setMyBoundaries();
           this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
-          writeSurface3dToVtkFile(surfaceAuxiliary, this.totalUpdatedSurfaceInsideBoundaries);*/
+          writeSurface3dToVtkFile(surfaceAuxiliary, this.totalUpdatedSurfaceInsideBoundaries);
 
           System.out.print("Updated surface tip vertices labels: ");
           currentTipVerticesIt = this.getSurfaceTip().listIterator();
@@ -5081,6 +5078,14 @@ public class SurfaceDiscontinuityByGfem {
             redistributedSAll.add(newS);
           }
           redistributedSAll.add(newS + dist);
+        } else if (numberOfOutsideVertices >= 4) {
+          redistributedSAll.add(0.5 * dist);
+          double newS = 1.5 * dist;
+          for (int i = 0; i < (nVertices - 3); i++) {
+            redistributedSAll.add(newS);
+            newS = newS + dist;
+          }
+          redistributedSAll.add(newS);
         } else {
           double newS = 0.0;
           for (int i = 0; i < nVertices; i++) {

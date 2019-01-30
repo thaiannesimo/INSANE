@@ -2894,23 +2894,22 @@ public class DiscontinuityGeometryHandler3D {
   public void purgeFaultyTrianglesFromSurface3d(Surface3d surface, double shapeQualityReference, double maxAngle, Facet facetRef) {
     IVector normalRef = new IVector(3);
     normalRef.zero();
-    if (facetRef != null) {
+    if (facetRef == null) {
       // try to find out the proper normal vector as initial reference
-      if (facetRef.getMyMeshShapeQualityParameter() >= 0.5) {
-        normalRef = facetRef.getNormalVector();
-      } else {
-        boolean find = false;
-        ListIterator<Facet> neighbors = facetRef.getMyNeighbors().listIterator();
-        while (neighbors.hasNext() && !find) {
-          Facet neighbor = neighbors.next();
-          if (neighbor.getMyMeshShapeQualityParameter() >= 0.5) {
-            normalRef = neighbor.getNormalVector();
-            find = true;
-          }
+      facetRef = surface.getMyFacets().get(0);
+      List<Facet> facets = new ArrayList<Facet>();
+      facets.add(facetRef);
+      facets.addAll(facetRef.getMyNeighbors());
+      boolean find = false;
+      ListIterator<Facet> facetsIt = facets.listIterator();
+      while (facetsIt.hasNext() && !find) {
+        Facet facet = facetsIt.next();
+        if (!facet.isBoundaryFacet() && facet.getMyMeshShapeQualityParameter() >= 0.5) {
+          normalRef = facet.getNormalVector();
+          find = true;
         }
       }
     }
-    
     ListIterator<Vertex> vertices = surface.getMyVertices().listIterator();
     while (vertices.hasNext()) {
       Vertex vertex = vertices.next();
@@ -2934,9 +2933,6 @@ public class DiscontinuityGeometryHandler3D {
             if (-0.00001 <= angle && angle <= 0.00001) {
               angle = 0;
             }
-          } else {
-            System.out.println("The norm of vector normal used for reference is " + a);
-            System.out.println("The norm of the current vector normal is " + b);
           }
         }  
         if (angle >= -0.00001 && angle <= maxAngle) {
@@ -2945,15 +2941,9 @@ public class DiscontinuityGeometryHandler3D {
           }
         } else {
           excludeFacet = true;
-          if (surface.getMyFacets().contains(facet)) {
-            System.out.println("Triangle " + facet.getLabel() + 1 + " will be excluded from polyhedron: angle out of range = " + Math.toDegrees(angle) + " degrees");
-          }
         }
         if (shapeQuality < shapeQualityReference) {
           excludeFacet = true;
-          if (surface.getMyFacets().contains(facet)) {
-            System.out.println("Triangle " + facet.getLabel() + 1 + " will be excluded from polyhedron: poor shape quality = " + shapeQuality);
-          }
         }
         if (excludeFacet) {
           surface.removeFacet(facet);
