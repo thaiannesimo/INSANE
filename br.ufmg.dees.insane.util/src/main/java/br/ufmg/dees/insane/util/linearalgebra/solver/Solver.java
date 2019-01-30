@@ -164,8 +164,8 @@ public abstract class Solver {
     SuiteSparse(200, "SuiteSparse", MatrixType.Sparse),
     BabuskaSuiteSparse(201, "Babuska SuiteSparse", MatrixType.Sparse),
     SuiteSparseGlobalLocal(210, "SuiteSparse for Global-Local", MatrixType.Sparse),
-    BabuskaSuiteSparseGlobalLocal(211, "Babuska SuiteSparse for Global-Local", MatrixType.Sparse)
-    ;
+    BabuskaSuiteSparseGlobalLocal(211, "Babuska SuiteSparse for Global-Local", MatrixType.Sparse),
+    PetscBiConjugateGradient(400, "", MatrixType.Sparse);
     
     private final int index;
     private final String label;

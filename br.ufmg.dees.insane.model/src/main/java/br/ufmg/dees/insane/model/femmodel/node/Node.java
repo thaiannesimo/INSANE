@@ -164,6 +164,14 @@ public class Node extends IPoint3d implements java.io.Serializable {
    * for the considered dof. Otherwise, a string indicates which node is the master for the dof of the present node.
    */
   public static final String MASTER_SLAVE_DOF = "MASTER_SLAVE_DOF";
+  
+  public static final String INCIDENCE = "INCIDENCE";
+  
+  public static final String RANK = "RANK";
+  
+  public static final String RANK_CONTROL = "RANK_CONTROL";
+  
+  public static final String OLD_EQUATIONS = "OLD_EQUATIONS";
 
   /**
    * The angle between the local X axis and the global X axis.
@@ -249,6 +257,10 @@ public class Node extends IPoint3d implements java.io.Serializable {
    */
   public PointValues getNodeValues(String key) {
     return (PointValues) nodeValues.get(key);
+  }
+  
+  public Object getNodeValuesObject(String key) {
+    return nodeValues.get(key);
   }
 
   /**

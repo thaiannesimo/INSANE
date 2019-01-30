@@ -824,6 +824,7 @@ public interface Assembler {
             return new MfreeAssemblerFlameMatrix();
           case SuiteSparse:
             return new MfreeAssemblerSparse();
+
           default:
             return new MfreeAssembler();
         }
@@ -842,6 +843,8 @@ public interface Assembler {
             return new FemAssemblerFlameMatrix();
           case SuiteSparse:
             return new FemAssemblerSparse();
+          case PetscBiConjugateGradient:
+            return new FemAssemblerParallel();
           default:
             return new FemAssembler();
         }
