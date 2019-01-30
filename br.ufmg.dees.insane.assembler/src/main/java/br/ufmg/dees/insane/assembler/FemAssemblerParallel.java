@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -100,17 +101,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   private HashMap<Integer, ArrayList<Element>> rankElementList;
   private HashMap<Integer, ArrayList<Node>> rankNodeList;
   private DataManager dataManager = new DataManager();
-  private int sizeOfXuLocal;
-  private int sizeOfXpLocal;
-  private int[] dnnz;
-  private int[] onnz;
-  private int nnz;
-  private int[] ap;
-  private int[] ai;
-  private double[] ax;
-  private boolean[] dofLocation;
-  private int[] dofMapping;
-  
+
   /**
    * The size of the vector Xu It is the same of the number of unknown degrees of freedom of the FemModel.
    */
@@ -302,31 +293,27 @@ public class FemAssemblerParallel implements Assembler, Serializable {
 
   @Override
   public IMatrix getCuu() throws Exception {   
-    IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-    ListIterator<Element> elements = femmodel.getElementsList().listIterator();
-    while (elements.hasNext()) {
-      Element element = elements.next();
+    SparseMatrix kr = new SparseMatrix(this.dataManager.ap, this.dataManager.ai);
+    for (Element element : this.dataManager.getElementList()) {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-        int a = redEquations[i];
+        int a = redEquations[i];  
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
           int b = redEquations[j];
-          if (a > 0 && b > 0) {
+          if (a > 0 && b > 0 && this.dataManager.dofLocation[b - 1]) {
             kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
           }
         }
       }
     }
     // Adding nodal stiffness to model's stiffness matrix
-    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
-    while (nodes.hasNext()) {
-      Node node = nodes.next();
+    for(Node node : this.dataManager.getLocalNodeList()) {
       if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-          if (pos > 0) {
+          if (pos > 0 && this.dataManager.dofLocation[pos - 1]) {
             kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
           }
         }
@@ -447,23 +434,19 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   }
 
   @Override
+  //ARRUMAR!!!
   public IVector getNp() {
-    ListIterator<Node> nodes = this.getDataManager().getNodeList().listIterator();
-    IVector pr = new IVector(this.getDataManager().xuLocal + this.getDataManager().xuNonLocal);
-   
-    while (nodes.hasNext()) {
-      Node node = nodes.next();
-      if ((int) node.getNodeValuesObject(Node.RANK) == this.dataManager.rank) {
-        if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
-          for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-            if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
-              pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
-                  pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
-            }
-          }      
+    IVector pr = new IVector(this.dataManager.sizeOfXuLocal);
+    for(Node node : this.dataManager.getNodeList()) {
+      if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+          int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (a > 0 && this.dataManager.dofLocation[a -1]) {
+            pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
+                pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+          }
         }
       }
-        
     }
     return (pr);
   }
@@ -529,19 +512,16 @@ public class FemAssemblerParallel implements Assembler, Serializable {
 
   @Override
   public IVector getEp() {
-    IVector efv = new IVector(this.getDataManager().xuLocal + this.getDataManager().xuNonLocal);
-    
-    ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
-    while (elements.hasNext()) {
-      Element element = elements.next();   
+    IVector efv = new IVector(this.dataManager.sizeOfXuLocal);
+    efv.zero();
+    for(Element element: this.dataManager.getElementList()) {
       int[] redEquations = this.getElementEquations(element);
-      boolean[] localEquations = this.readLocalEquations(element);
       IVector e = element.getE();
       // Adding elements' equivalent DualVariable vector to model's equivalent
       // DualVariable vector
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         int a = redEquations[i];
-        if (a > 0 && localEquations[i]) {
+        if (a > 0 && this.dataManager.dofLocation[a-1]) {
           efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
         }
       }
@@ -932,8 +912,9 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     IntPointValues oldEquations;
     int rankOwner;
     int eq;
-    this.dataManager.xuLocal = 0;
-    this.dataManager.xuNonLocal = 0;
+    //ALTERAR!!!
+    this.dataManager.sizeOfXuLocal = 0;
+    this.dataManager.sizeOfXuNonLocal = 0;
     this.dataManager.sizeOfXu = 0;
     
     //Initializing Elements
@@ -950,10 +931,10 @@ public class FemAssemblerParallel implements Assembler, Serializable {
         eq = oldEquations.getIntPointValue(i);
         if (eq > 0 && rankOwner == this.dataManager.rank) {
           newEquations.addPointValue(++this.sizeOfXu);
-          this.dataManager.xuLocal++;
+          this.dataManager.sizeOfXuLocal++;
         } else if (eq > 0 && rankOwner != this.dataManager.rank) {
           newEquations.addPointValue(++this.sizeOfXu);
-          this.dataManager.xuNonLocal++;
+          this.dataManager.sizeOfXuNonLocal++;
         } else {
           newEquations.addPointValue(--this.sizeOfXp);
         }
@@ -969,8 +950,8 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     IntPointValues oldEquations;
     int eq;
     int rankOwner;
-    this.dofMapping = new int[this.sizeOfXu];
-    this.dofLocation = new boolean[this.sizeOfXu];
+    int[] dofMapping = new int[this.dataManager.sizeOfXuLocal];
+    boolean[] dofLocation = new boolean[this.dataManager.sizeOfXuLocal];
     
     for (Node n: this.dataManager.getNodeList()) {
       rankOwner = (int) n.getNodeValuesObject("RANK");
@@ -988,6 +969,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
         }
       }
     }
+    
   }
   
   private int[] callMetis(int cores) {
@@ -3011,14 +2993,14 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   
   public void setSparseDs(int rank) {
     // Auxiliary variables
-    int n = this.dataManager.xuLocal; // number of equations
+    int n = this.dataManager.sizeOfXuLocal; // number of equations
     int[] elmEqs; // Element's equation numbers
     int nd; // Number of equations
     int a;
     int b; // auxiliary variables holding equations numbers
-    this.nnz = 0; // Number of non zeros
-    dnnz  = new int[this.sizeOfXuLocal];
-    onnz = new int[this.sizeOfXuLocal];
+    int nnz = 0; // Number of non zeros
+    int[] dnnz  = new int[this.dataManager.sizeOfXuLocal];
+    int[] onnz = new int[this.dataManager.sizeOfXuLocal];
     // An entry in this array list refers to a column, which stores the number
     // all equations related to it.
     ArrayList<TreeSet<Integer>> graph = new ArrayList<TreeSet<Integer>>(n);
@@ -3038,18 +3020,22 @@ public class FemAssemblerParallel implements Assembler, Serializable {
         a = elmEqs[i];
         for (int j = 0; j < nd; j++) {
           b = elmEqs[j];
-          if (a > 0 && b > 0 && dofLocation[a - 1]) {
+          if (a > 0 && b > 0 && this.dataManager.dofLocation[a - 1]) {
             if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown b (or vice-versa)
               nnz++; // counts only if it's a new coupling
-              this.setPetscMatrix(a, b);
+              if (this.dataManager.dofLocation[b-1]) {
+                dnnz[a-1]++;
+              } else {
+                onnz[a-1]++;
+              }
             }
           }
         }
       }
     }
     
-    this.ap = new int[this.sizeOfXuLocal + 1]; // Row pointers of the sparse data structure
-    this.ai = new int[nnz]; // Column pointers of the sparse data structure
+    int[] ap = new int[this.dataManager.sizeOfXuLocal + 1]; // Row pointers of the sparse data structure
+    int[] ai = new int[nnz]; // Column pointers of the sparse data structure
 
     int count = 0; // counter
     // Loop over equations to build vectors Ap and Ai of the SDS
@@ -3062,7 +3048,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       ap[i + 1] = count;
     }
 
-    this.ax = new double[this.nnz];
+    double[] ax = new double[nnz];
     
     double ratio = (n + 1.0) * 4.0 + nnz * 12.0;
     ratio = ratio / (n * n * 8.0) * 100.0;
@@ -3079,15 +3065,4 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     System.out.printf("%6.1f\n\n", ratio);
 
   }
-  
-  private void setPetscMatrix(int a, int b) {
-    if(dofLocation[b-1]) {
-      this.dnnz[a-1]++;
-    } else {
-      this.onnz[a-1]++;
-    }
-  }
-  
-
-
 }
