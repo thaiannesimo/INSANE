@@ -1,5 +1,13 @@
 package br.ufmg.dees.insane.util.linearalgebra.solver;
 
-public class PetscBiConjugateGradient {
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+public class PetscBiConjugateGradient extends Solver {
+
+  @Override
+  public IVector solveX() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
 }
