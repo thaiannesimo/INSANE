@@ -245,7 +245,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   }
   
   //------------------------------------------------------------------------------------------------------------------------------------- \\ Test
-  /*public void updateDisplacementJump() throws Exception {
+/*  public void updateDisplacementJump() throws Exception {
     
     this.setShape(new BQ4());
     
@@ -328,7 +328,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
    * @return resDiscontEqVector An IVector with the residual vector.
    * @throws Exception An Exception can be thrown.
    */
- /* public IVector getResidualDiscontEquilibriumVector(BemDegenerationForCsda dgn, int i) throws Exception {
+/*  public IVector getResidualDiscontEquilibriumVector(BemDegenerationForCsda dgn, int i) throws Exception {
 
     Representation repr = dgn.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
@@ -384,15 +384,15 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
     return resDiscontEqVector;
 
-  }
-*/
+  }*/
+
   /**
    * A method to evaluates the tangential operator for linearization of the
    * discontinuity surface equilibrium equation, used in Newton's method.
    * @return An IMatrix.
    * @throws Exception An Exception can be thrown.
    */
- /* public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation(BemDegenerationForCsda dgn) throws Exception {
+/*  public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation(BemDegenerationForCsda dgn) throws Exception {
 
     Representation repr = dgn.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
