@@ -1035,8 +1035,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "SolverType"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
-        solution.setSolverType(solverType);
+        if (!text.equals("")) {
+          SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
+          solution.setSolverType(solverType);
+        } else {
+          SolverType solverType = Solver.getSolverType(-1);
+          solution.setSolverType(solverType);
+        }
       }
 
       // Information for Global-Local analysis
