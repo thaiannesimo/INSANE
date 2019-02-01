@@ -188,13 +188,12 @@ public abstract class Solver {
      * @return
      */
     public static SolverType getSolverTypeFromNumber(int index) {
-      for (int i = 0; i < SolverType.values().length; i++) {
-        if (SolverType.values()[i].index == index) {
-          return SolverType.values()[i];
+      for (SolverType solverType : SolverType.values()) {
+        if (solverType.index == index) {
+          return solverType;
         }
       }
-      
-      return null;
+      return SolverType.Crout;
     }
       
     /**Method that returns a SolverType object represented by a String.
