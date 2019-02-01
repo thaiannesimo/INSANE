@@ -5,13 +5,14 @@ import br.ufmg.dees.insane.assembler.datamanager.DataManager;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.io.IOException;
+import java.util.ArrayList;
 
 import mpi.MPI;
 import mpi.Status;
 
 public class ParallelSolutionApplication {
 
-  /**Main method to start parallel solutions
+  /**Main method to start parallel solutions.
    * @param args
    * @throws Exception
    * @throws IOException
@@ -20,43 +21,51 @@ public class ParallelSolutionApplication {
     MPI.Init(args);
     int rank = MPI.COMM_WORLD.Rank();
     int size = MPI.COMM_WORLD.Size();
-    SteadyStateParallel solution = new SteadyStateParallel();
+    
     FemAssemblerParallel asb = new FemAssemblerParallel();
     DataManager dataManager = asb.getDataManager();
+    dataManager.rank = rank;
+    dataManager.size = size;
     if (rank == 0) {
-      dataManager.getRemoteDataManager();
-      ParallelSolutionApplication.scatterData(dataManager, rank, size);
+      ArrayList<byte[]> dataToSend = dataManager.getRemoteDataManager();
+      ParallelSolutionApplication.scatterData(dataManager, dataToSend, rank, size);
     } else {
-      ParallelSolutionApplication.scatterData(dataManager, rank, size);
+      ArrayList<byte[]> dataToSend = null;
+      ParallelSolutionApplication.scatterData(dataManager,dataToSend, rank, size);
     }
-    asb.setSparseDs(rank);
     asb.numberEquationsParallel();
-    
+    asb.setSparseDs(rank);
+
+    SteadyStateParallel solution = new SteadyStateParallel();
     solution.setAssemblerParallel(asb);
-    for(LoadCombination loadCombination: dataManager.getLoadCombinationList()) {
+    for (LoadCombination loadCombination: dataManager.getLoadCombinationList()) {
       asb.addLoading(loadCombination);
-      solution.execute();
+      solution.executeParallel(rank);
     }
-    
-    
-    
-    solution.executeParallel(rank);
+
   }
   
-  public static void scatterData(DataManager dM, int rank, int size) throws IOException {
+  /**MPI method to send .
+   * @param dataManager Data Manager of the solution
+   * @param dataToSend ArrayList of bytes from the serialized problem.
+   * @param rank my process rank
+   * @param size size of processes
+   * @throws IOException exception of I/O from readData
+   */
+  public static void scatterData(DataManager dataManager, ArrayList<byte[]> dataToSend, int rank, int size) throws IOException {
     if (rank == 0) {
       for (int i = 1; i < size; i++) {
-        byte[] send = dM.getData().get(i);
+        byte[] send = dataToSend.get(i);
         MPI.COMM_WORLD.Send(send, 0, send.length, MPI.BYTE, i, 1000);
       }
-      dM.readData(dM.getData().get(0));
+      dataManager.readData(dataToSend.get(0));
       
     } else {
       Status status = MPI.COMM_WORLD.Probe(0, 1000);
       int length = status.Get_count(MPI.BYTE);
       byte[] data = new byte[length];
       MPI.COMM_WORLD.Recv(data, 0, data.length, MPI.BYTE, 0, 1000);
-      dM.readData(data);
+      dataManager.readData(data);
     }
     
   }
