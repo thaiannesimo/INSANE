@@ -2616,6 +2616,7 @@ public class BemImplicit extends BemAssembler {
     if(aux == 2) {
       this.prepareMatricesForNewIncidences(matrices);
     }else {
+      //updateMatrices(matrices);
       updateMatricesForNewIncidences(matrices);
     }
 
@@ -2707,19 +2708,23 @@ public class BemImplicit extends BemAssembler {
 
     IVector vectorY = getXp();
     IVector vectorSo = getvInitialStress();
+    
+    vectorSo = vectorSo.getVector(0, vectorSo.getSize()-3);
+    
+    this.setvInitialstress(vectorSo);
 
     IMatrix nu = matNu.getMatrix(matNu.getNumRow() - getiAddNumOfEqInternalDoF(), 
         0, matNu.getNumRow(), matNu.getNumCol());
     IMatrix muR = matMu.getMatrix(matMu.getNumRow() - getiAddNumOfEqInternalDoF(), 
-        0, matMu.getNumRow(), matMu.getNumCol() - getiAddsizeOfS() + 3);
+        0, matMu.getNumRow(), matMu.getNumCol() - getiAddsizeOfS());
 
     nu.scale(factor);
 
     IVector vectorNewDisp = evaluateSolutionVector(nu, vectorY, muR, vectorSo);
 
-    int difSize = vectorDisp.getSize() - vectorNewDisp.getSize();
+    int difSize = vectorDisp.getSize() - vectorNewDisp.getSize(); 
 
-    for (int i = difSize; i < vectorDisp.getSize(); i++) {
+    for (int i = difSize; i < vectorDisp.getSize(); i++) { 
       vectorDisp.setElement(i, vectorNewDisp.getElement(i - difSize));
     }
 
@@ -2743,11 +2748,13 @@ public class BemImplicit extends BemAssembler {
 
     IVector vectorY = getXp();
     IVector vectorSo = getvInitialStress();
+    
+    this.setvInitialstress(vectorSo);
 
     IMatrix ns = matNs.getMatrix(matNs.getNumRow() - getiAddsizeOfS(), 
         0, matNs.getNumRow(), matNs.getNumCol());
     IMatrix msR = matMs.getMatrix(matMs.getNumRow() - getiAddsizeOfS(), 
-        0, matMs.getNumRow(), matMs.getNumCol() - getiAddsizeOfS() + 3);
+        0, matMs.getNumRow(), matMs.getNumCol() - getiAddsizeOfS());
 
     ns.scale(factor);
 
