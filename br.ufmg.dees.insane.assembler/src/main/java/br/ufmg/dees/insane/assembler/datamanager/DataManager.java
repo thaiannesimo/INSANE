@@ -54,6 +54,10 @@ public class DataManager implements RemoteDataManager, Serializable {
   public int size;
   public int rank;
   
+  public int sizeOfXuGlobal;
+  
+  public int sizeOfXpGlobal;
+  
   public int sizeOfXp;
   
   public int sizeOfXu;
@@ -62,29 +66,24 @@ public class DataManager implements RemoteDataManager, Serializable {
   
   public int sizeOfXuNonLocal;
   
+  public int sizeOfXpLocal;
+  
+  public int sizeOfXpNonLocal;
+  
   private int numProcesses;
   
   public int[] dofMapping;
   
   public boolean[] dofLocation;
   
-  public double[] ax;
+  public int[] rowPtr;
   
-  public int[] ai;
-  
-  public int[] ap;
-  
-  public double[] f;
-  
-  public int[] localAi;
-  
-  public int[] localAp;
-  
-  public int[] localAx;
-  
+  public int[] colPtr;
+
   public int nnz;
   
   int[] dnnz;
+  
   int[] onnz;
   
   private ArrayList<byte[]> data;
@@ -213,7 +212,7 @@ public class DataManager implements RemoteDataManager, Serializable {
    * @throws IOException Exception in IO
    */
   public void writeData(Model model, HashMap<Integer, ArrayList<Node>> rankNodeList , 
-      HashMap<Integer, ArrayList<Element>> rankElementList, int sizeOfXu) throws IOException {
+      HashMap<Integer, ArrayList<Element>> rankElementList, int sizeOfXu, int sizeOfXp) throws IOException {
     
     this.data = new ArrayList<byte[]>(this.numProcesses);
     ByteArrayOutputStream iS = new ByteArrayOutputStream();
@@ -274,9 +273,11 @@ public class DataManager implements RemoteDataManager, Serializable {
         this.writeLoading(dS, model.getLoadingList().get(i), j);
       }
       
-      
       //Writing Size of Xu
       dS.writeInt(sizeOfXu);
+      
+      //Writing Size of Xp
+      dS.writeInt(sizeOfXp);
      
       this.data.add(iS.toByteArray());
       iS.reset();
@@ -341,6 +342,9 @@ public class DataManager implements RemoteDataManager, Serializable {
     
     //Reading Size of Xu
     this.sizeOfXu = dS.readInt();
+    
+    //Writing Size of Xp
+    this.sizeOfXp = dS.readInt();
     
   }
   
@@ -958,39 +962,39 @@ public class DataManager implements RemoteDataManager, Serializable {
 //    return localEquations;
 //  }
   
-  public IMatrix getCuu() throws Exception {
-    SparseMatrix kr = new SparseMatrix(this.ap, this.ai);
-    
-    for (Element element : this.elementList) {
-      int[] redEquations = this.getElementEquations(element);
-      IMatrix c = element.getC();
-      // Adding elements' stiffness matrix to model's stiffness matrix
-      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-        int a = redEquations[i];  
-        for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-          int b = redEquations[j];
-          if (a > 0 && b > 0 && dofLocation[b - 1]) {
-            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
-          }
-        }
-      }
-    }
-    // Adding nodal stiffness to model's stiffness matrix
-    ListIterator<Node> nodes = this.localNodeList.listIterator();
-    while (nodes.hasNext()) {
-      Node node = nodes.next();
-      if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-          if (pos > 0 && dofLocation[pos - 1]) {
-            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
-          }
-        }
-      }
-    }
-    this.ax = kr.getAx();
-    return (kr);
-  }
+//  public IMatrix getCuu() throws Exception {
+//    SparseMatrix kr = new SparseMatrix(this.ap, this.ai);
+//    
+//    for (Element element : this.elementList) {
+//      int[] redEquations = this.getElementEquations(element);
+//      IMatrix c = element.getC();
+//      // Adding elements' stiffness matrix to model's stiffness matrix
+//      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+//        int a = redEquations[i];  
+//        for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+//          int b = redEquations[j];
+//          if (a > 0 && b > 0 && dofLocation[b - 1]) {
+//            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+//          }
+//        }
+//      }
+//    }
+//    // Adding nodal stiffness to model's stiffness matrix
+//    ListIterator<Node> nodes = this.localNodeList.listIterator();
+//    while (nodes.hasNext()) {
+//      Node node = nodes.next();
+//      if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+//        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+//          int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+//          if (pos > 0 && dofLocation[pos - 1]) {
+//            kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
+//          }
+//        }
+//      }
+//    }
+//    this.ax = kr.getAx();
+//    return (kr);
+//  }
   
 //  public IVector getEp() {
 //    IVector efv = new IVector(this.xuLocal);
@@ -1046,75 +1050,75 @@ public class DataManager implements RemoteDataManager, Serializable {
       System.out.println(line);
     }
   }
-  
-  public void writeVectors(int rank) throws FileNotFoundException {
-    File fold = new File("/home/gabriela/Documents/vectors" + rank);
-    fold.delete();
-    File fnew = new File("/home/gabriela/Documents/vectors" + rank);
-    PrintWriter pW = null;
-    try {     
-      pW = new PrintWriter(fnew);
-      //Printing DoF's maps to global index
-      pW.println(this.dofMapping.length);
-      for (int i = 0; i < this.dofMapping.length; i++) {
-        pW.println(this.dofMapping[i]);
-      }
-      
-      //Printing DoF's location
-      for (int i = 0; i < this.dofLocation.length; i++) {
-        int c = this.dofLocation[i] ? 1 : 0;
-        pW.println(c);
-      }
-      
-      //Printing Rows' Pointer
-      pW.println(ap.length);
-      for (int i = 0; i < ap.length; i++) {
-        pW.println(ap[i]);
-      }
-      
-      //Printing Columns' Pointer
-      pW.println(ai.length);
-      for (int i = 0; i < ai.length; i++) {
-        pW.println(ai[i]);
-      }
-      
-      //Printing Matrix Values
-      pW.println(ax.length);
-      for (int i = 0; i < ax.length; i++) {
-        pW.println(ax[i]);
-      }
-      
-      //Printing diagonal number of nonzeros
-      pW.println(this.dnnz.length);
-      for (int i = 0; i < dnnz.length; i ++) {
-        pW.println(dnnz[i]);
-      }
-      
-      //Printing off-diagonal number of nonzeros
-      pW.println(this.onnz.length);
-      for(int i = 0; i < onnz.length; i++) {
-        pW.println(onnz[i]);
-      }
-      
-      //Printing Force Vector
-      pW.println(this.f.length);
-      for(int i = 0; i < this.f.length; i++) {
-        pW.println(this.f[i]);
-      }
-      
-      //Printing Global Xu
-      pW.println(this.sizeOfXu);
-      
-      //Printing Local Xu
-      pW.println(this.sizeOfXuLocal);
-      
-      //Printing Nonlocal Xu
-      pW.println(this.sizeOfXuNonLocal);
-      
-    } finally {
-      pW.close();
-    }
-  }
+//  
+//  public void writeVectors(int rank) throws FileNotFoundException {
+//    File fold = new File("/home/gabriela/Documents/vectors" + rank);
+//    fold.delete();
+//    File fnew = new File("/home/gabriela/Documents/vectors" + rank);
+//    PrintWriter pW = null;
+//    try {     
+//      pW = new PrintWriter(fnew);
+//      //Printing DoF's maps to global index
+//      pW.println(this.dofMapping.length);
+//      for (int i = 0; i < this.dofMapping.length; i++) {
+//        pW.println(this.dofMapping[i]);
+//      }
+//      
+//      //Printing DoF's location
+//      for (int i = 0; i < this.dofLocation.length; i++) {
+//        int c = this.dofLocation[i] ? 1 : 0;
+//        pW.println(c);
+//      }
+//      
+//      //Printing Rows' Pointer
+//      pW.println(ap.length);
+//      for (int i = 0; i < ap.length; i++) {
+//        pW.println(ap[i]);
+//      }
+//      
+//      //Printing Columns' Pointer
+//      pW.println(ai.length);
+//      for (int i = 0; i < ai.length; i++) {
+//        pW.println(ai[i]);
+//      }
+//      
+//      //Printing Matrix Values
+//      pW.println(ax.length);
+//      for (int i = 0; i < ax.length; i++) {
+//        pW.println(ax[i]);
+//      }
+//      
+//      //Printing diagonal number of nonzeros
+//      pW.println(this.dnnz.length);
+//      for (int i = 0; i < dnnz.length; i ++) {
+//        pW.println(dnnz[i]);
+//      }
+//      
+//      //Printing off-diagonal number of nonzeros
+//      pW.println(this.onnz.length);
+//      for(int i = 0; i < onnz.length; i++) {
+//        pW.println(onnz[i]);
+//      }
+//      
+//      //Printing Force Vector
+//      pW.println(this.f.length);
+//      for(int i = 0; i < this.f.length; i++) {
+//        pW.println(this.f[i]);
+//      }
+//      
+//      //Printing Global Xu
+//      pW.println(this.sizeOfXu);
+//      
+//      //Printing Local Xu
+//      pW.println(this.sizeOfXuLocal);
+//      
+//      //Printing Nonlocal Xu
+//      pW.println(this.sizeOfXuNonLocal);
+//      
+//    } finally {
+//      pW.close();
+//    }
+//  }
   
   /**
    * @param dataManager

@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.SparsePetscMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -53,31 +53,13 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.FileReader;
+
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.io.PrintStream;
-import java.io.PrintWriter;
 import java.io.Serializable;
-import java.rmi.AccessException;
-import java.rmi.NotBoundException;
-import java.rmi.RemoteException;
-import java.rmi.registry.LocateRegistry;
-import java.rmi.registry.Registry;
-import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
-import java.util.Map;
-import java.util.Scanner;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -175,7 +157,17 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     return this.dataManager;
   }
   
-  
+  @Override
+  public void setSolverType(SolverType st) {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public SolverType getSolverType() {
+    // TODO Auto-generated method stub
+    return null;
+  }
   
   @Override
   public IMatrix getC() throws Exception {
@@ -294,7 +286,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
 
   @Override
   public IMatrix getCuu() throws Exception {   
-    SparseMatrix kr = new SparseMatrix(this.dataManager.ap, this.dataManager.ai);
+    SparsePetscMatrix kr = new SparsePetscMatrix(this.dataManager.rowPtr, this.dataManager.colPtr);
     for (Element element : this.dataManager.getElementList()) {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
@@ -809,16 +801,20 @@ public class FemAssemblerParallel implements Assembler, Serializable {
              * the nodes, when all the other dofs have already been defined.
              */
             // TODO slave dofs are assumed to be externally unconstrained
-            if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF) || node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i).equals("false")) { // No master-slave
-              this.setSizeOfXu(this.getSizeOfXu() + 1);
-              node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
-              this.setSizeOfX(this.getSizeOfX() + 1);
+            if ((Integer) node.getNodeValuesObject(Node.RANK) == k) {
+              if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF) || node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i).equals("false")) { // No master-slave
+                this.setSizeOfXu(this.getSizeOfXu() + 1);
+                node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
+                this.setSizeOfX(this.getSizeOfX() + 1);
+              }
             }
             // Constrained dof
           } else {
-            this.setSizeOfXp(this.getSizeOfXp() + 1);
-            node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
-            this.setSizeOfX(this.getSizeOfX() + 1);
+            if ((Integer) node.getNodeValuesObject(Node.RANK) == k) {
+              this.setSizeOfXp(this.getSizeOfXp() + 1);
+              node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
+              this.setSizeOfX(this.getSizeOfX() + 1);
+            }
           }
         }
       }
@@ -908,58 +904,80 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     }
   }
   
+  /**
+   * Method to renumber the equations according to local nodes.
+   */
   public void numberEquationsParallel() {
     IntPointValues newEquations;
     IntPointValues oldEquations;
     int rankOwner;
-    int eq;
-    //ALTERAR!!!
-    this.dataManager.sizeOfXuLocal = 0;
-    this.dataManager.sizeOfXuNonLocal = 0;
-    this.dataManager.sizeOfXu = 0;
+    int rank = this.dataManager.rank;
+    int sizeOfXu = 0;
+    int sizeOfXuLocal = 0;
+    int sizeOfXuNonLocal = 0;
+    int sizeOfXp = 0;
+    int sizeOfXpLocal = 0;
+    int sizeOfXpNonLocal = 0;
     
     //Initializing Elements
     for (Element e: this.dataManager.getElementList()) {
       e.init();
     }
 
-    //Renumbering Nodes
+    //Renumbering Nodes Equations
     for (Node n : this.dataManager.getNodeList()) {
       newEquations = new IntPointValues();
-      oldEquations = (IntPointValues) n.getNodeValues("OLD_EQUATIONS");
-      rankOwner = (int) n.getNodeValuesObject("RANK");
-      for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
-        eq = oldEquations.getIntPointValue(i);
-        if (eq > 0 && rankOwner == this.dataManager.rank) {
-          newEquations.addPointValue(++this.sizeOfXu);
-          this.dataManager.sizeOfXuLocal++;
-        } else if (eq > 0 && rankOwner != this.dataManager.rank) {
-          newEquations.addPointValue(++this.sizeOfXu);
-          this.dataManager.sizeOfXuNonLocal++;
+      oldEquations = (IntPointValues) n.getNodeValues(Node.OLD_EQUATIONS);
+      rankOwner = (int) n.getNodeValuesObject(Node.RANK); 
+      
+      for (int eq : oldEquations.getIntPointValue()) {
+        if (eq > 0 && rankOwner == rank) {
+          newEquations.addPointValue(++sizeOfXu);
+          sizeOfXuLocal++;
+        } else if (eq > 0 && rankOwner != rank) {
+          newEquations.addPointValue(++sizeOfXu);
+          sizeOfXuNonLocal++;
+          
+        } else if (eq < 0 && rankOwner == rank) {
+          newEquations.addPointValue(--sizeOfXp);
+          sizeOfXpLocal--;
         } else {
-          newEquations.addPointValue(--this.sizeOfXp);
+          newEquations.addPointValue(--sizeOfXp);
+          sizeOfXpNonLocal--;
         }
       }
       n.setNodeValues(Node.EQUATIONS, newEquations); 
     }
-    this.mapEquations(this.dataManager.rank);
+    this.dataManager.sizeOfXu = sizeOfXu;
+    this.dataManager.sizeOfXuLocal = sizeOfXuLocal;
+    this.dataManager.sizeOfXuNonLocal = sizeOfXuNonLocal;
+    
+    this.dataManager.sizeOfXp = sizeOfXp;
+    this.dataManager.sizeOfXpLocal = sizeOfXpLocal;
+    this.dataManager.sizeOfXpNonLocal = sizeOfXpNonLocal;
+    
+    this.mapEquations();
   }
   
-
-  private void mapEquations(int rank) {
+  /**
+   * 
+   */
+  private void mapEquations() {
     IntPointValues newEquations;
     IntPointValues oldEquations;
-    int eq;
     int rankOwner;
-    int[] dofMapping = new int[this.dataManager.sizeOfXuLocal];
-    boolean[] dofLocation = new boolean[this.dataManager.sizeOfXuLocal];
+    int rank = this.dataManager.rank;
+    int[] dofMapping = new int[this.dataManager.sizeOfXu];
+    boolean[] dofLocation = new boolean[this.dataManager.sizeOfXu];
+    
     
     for (Node n: this.dataManager.getNodeList()) {
-      rankOwner = (int) n.getNodeValuesObject("RANK");
+      rankOwner = (int) n.getNodeValuesObject(Node.RANK);
       newEquations = (IntPointValues) n.getNodeValues(Node.EQUATIONS);
-      oldEquations = (IntPointValues) n.getNodeValues("OLD_EQUATIONS");
-      for (int i = 0; i < n.getNumberOfDegreesOfFreedom(); i++) {
-        eq = newEquations.getIntPointValue(i);
+      oldEquations = (IntPointValues) n.getNodeValues(Node.OLD_EQUATIONS);
+      
+      int i = 0;
+      for (int eq : newEquations.getIntPointValue()) {
         if (eq > 0) {
           dofMapping[eq - 1] = oldEquations.getIntPointValue(i);
           if (rankOwner == rank) {
@@ -968,27 +986,25 @@ public class FemAssemblerParallel implements Assembler, Serializable {
             dofLocation[eq - 1] = false;
           }
         }
+        i++;
       }
     }
-    
+    this.dataManager.dofMapping = dofMapping;
+    this.dataManager.dofLocation = dofLocation;
   }
   
   private int[] callMetis(int cores) {
-    System.setProperty("java.library.path", "/home/gabriela/git/insane/br.ufmg.dees.insane.util/src/resources/br/ufmg/dees/insane/util/libies_linux");
-    System.out.println(System.getProperty("java.library.path"));
-    int i = 0;
+    int i = 1;
+    int nnElm = 0;
     int nElm = femmodel.getElementsList().size();
-    int[] eptr = new int[nElm];
+    int[] eptr = new int[nElm + 1];
     ArrayList<Integer> eincList = new ArrayList<Integer>();  
-    Iterator<Element> iterElm = this.femmodel.getElementsList().iterator();
-    while (iterElm.hasNext()) {
-      eptr[i] = eincList.size();
-      Element e = iterElm.next();
-      Iterator<ElementNode> iterNode = e.getIncidence().iterator();
-      while (iterNode.hasNext()) {
-        ElementNode n = iterNode.next();
+    for (Element e : this.femmodel.getElementsList()) { 
+      for (ElementNode n : e.getIncidence()) {
         eincList.add(Integer.parseInt(n.getLabel()));
+        nnElm++;
       }
+      eptr[i] = nnElm;
       i++;
     }
     int[] einc = new int[eincList.size()];
@@ -1016,7 +1032,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     this.numberEquations();
     
     try {
-      this.dataManager.writeData(this.femmodel, this.rankNodeList, this.rankElementList, this.sizeOfXu);
+      this.dataManager.writeData(this.femmodel, this.rankNodeList, this.rankElementList, this.sizeOfXu, this.sizeOfXp);
       this.dataManager.readData(this.dataManager.getData().get(1));
     } catch (IOException e) {
       e.printStackTrace();
@@ -1068,7 +1084,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       node = nodes.next();
       int nDof = node.getDofLables().getSize();
       for (int j = 0; j < nDof; j++) {
-        if (nDof == this.getModel().getGlobalAnalysisModel().getNumberOfDof(1)) {
+        if (nDof == this.dataManager.getGlobalAnalysisModel().getNumberOfDof(1)) {
           equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDofIndexes().getIntPointValue(j));
         } else {
           equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
@@ -3035,22 +3051,21 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       }
     }
     
-    int[] ap = new int[this.dataManager.sizeOfXuLocal + 1]; // Row pointers of the sparse data structure
-    int[] ai = new int[nnz]; // Column pointers of the sparse data structure
+    int[] rowPtr = new int[this.dataManager.sizeOfXuLocal + 1]; // Row pointers of the sparse data structure
+    int[] colPtr = new int[nnz]; // Column pointers of the sparse data structure
 
     int count = 0; // counter
-    // Loop over equations to build vectors Ap and Ai of the SDS
+    // Loop over equations to build vectors rowPtr and colPtr of the SDS
     for (int i = 0; i < n; i++) {
       // Copy the list of unknowns coupled to equation i
       while (!graph.get(i).isEmpty()) {
-        ai[count] = graph.get(i).pollFirst();
+        colPtr[count] = this.dataManager.dofMapping[graph.get(i).pollFirst()];
         count++;
       }
-      ap[i + 1] = count;
+      rowPtr[i + 1] = count;
+    
     }
 
-    double[] ax = new double[nnz];
-    
     double ratio = (n + 1.0) * 4.0 + nnz * 12.0;
     ratio = ratio / (n * n * 8.0) * 100.0;
     System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
@@ -3065,17 +3080,9 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     System.out.printf("     STORAGE RATIO . . . . . . . . . . . . . . . . . (%%) = ");
     System.out.printf("%6.1f\n\n", ratio);
 
+    this.dataManager.rowPtr = rowPtr;
+    this.dataManager.colPtr = colPtr;
+    this.dataManager.nnz = nnz;
   }
 
-  @Override
-  public void setSolverType(SolverType st) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public SolverType getSolverType() {
-    // TODO Auto-generated method stub
-    return null;
-  }
 }
