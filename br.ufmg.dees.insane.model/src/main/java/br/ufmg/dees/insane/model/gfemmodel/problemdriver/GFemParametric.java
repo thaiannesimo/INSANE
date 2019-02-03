@@ -60,6 +60,7 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -516,6 +517,14 @@ public class GFemParametric extends SolidMech {
 		GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
 		while (le.hasNext()) {
       Element aux = le.next();
+      
+      boolean print = false; 
+      if(aux.getLabel().equals("E9")) {
+        
+       // System.out.println("Elemento Enriquecido");
+        print = true;
+      } 
+      
       ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
 //      GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
       // ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
@@ -549,6 +558,20 @@ public class GFemParametric extends SolidMech {
   			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
   			matrixT.transpose();
   			internalForce.add(matrixT.mul(f));
+  			
+
+        if (print){
+          
+          IConsole.println("natural coords:" + naturalCoords[0] + " " + naturalCoords[1]);
+          IConsole.println("shapeFunction:" + shapeFunction.toString());
+          IConsole.println("originalDerivedShapeFunction:" + originalDerivedShapeFunction.toString());
+          IConsole.println("derivedShapeFunction:" + derivedShapeFunction.toString());
+          //IConsole.println("secondDerivedShapeFunction:" + secondDerivedShapeFunction.toString());
+          IConsole.println("matrixB:" + matrixB.toString());
+          IConsole.println("internalForce:" + internalForce.toString());
+                    
+        }
+  			
   		}
 		}
 		

@@ -209,7 +209,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       if(aux.getLabel().equals("L1")) {
         
        // System.out.println("Elemento Enriquecido");
-        print = true;
+        print = false;
       }
       
       ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
