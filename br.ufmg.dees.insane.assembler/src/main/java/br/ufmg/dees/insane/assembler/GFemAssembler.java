@@ -342,6 +342,8 @@ public class GFemAssembler extends FemAssembler {
       }
     }
 
+    System.out.println("\n efv = " + efv); 
+    
     // Adding stiffness related with penalty method - Anelize
     double penaltyFactor = this.getModel().getPenaltyParameter(); // taking
     // penalty
@@ -370,9 +372,9 @@ public class GFemAssembler extends FemAssembler {
 
       }
       IVector result = cpmExpanded.mul(this.getXu());
-//      System.out.println("\nResult = " + result); 
+      System.out.println("\nResult = " + result); 
       efv.add(result);
-//      System.out.println("\nEfv1 = " + efv); 
+      System.out.println("\nEfv Tot = " + efv); 
     }
 
   //  System.out.println("\nFP = " + efv); 
