@@ -265,8 +265,10 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			System.out.println("----------------         BLOCO DE ANÁLISE GLOBAL-LOCAL " + String.format("%02d", (int) this.stepNumber) + "        -----------");
 			System.out.println("----------------------------------------------------------------------------");
 			}
-			//scale for crack propagation multiple steps
-			// double mult = this.stepNumber/this.getNumMaxSteps();
+			IConsole.println("\n----------------------------------------------------------------------------");
+			IConsole.println("----------------         BLOCO DE AN�LISE GLOBAL-LOCAL " + String.format("%02d", (int) this.stepNumber) + "        -----------");
+			IConsole.println("----------------------------------------------------------------------------");
+      
 
 			      if (this.stepNumber > 1) {
 			        this.eraseGFemGlobalDofs();
@@ -396,10 +398,10 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					  System.out.println("Energia de Deformação, Etapa Global Inicial = " + strainEnergy + "\n");
 					}
 
-					
-		      this.hasChanged();
-		      this.setChanged();
-		      this.notifyObservers();
+			// Débora - comentado dia 03-02-2019 - estava diferente do código da ane		
+		 //     this.hasChanged();
+		 //     this.setChanged();
+		 //     this.notifyObservers();
 		      
 				} else { // else do if globalAssembler.getSizeOfXu() !=0
 
@@ -448,6 +450,10 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			      System.out.println("Resolvendo a Etapa Global Linear Estimada  " + String.format("%02d", (int) this.stepNumber));
 			      System.out.println("---------------------------------------------------");
 			  }
+			  
+	       IConsole.println("\n---------------------------------------------------");
+	        IConsole.println("Resolvendo a Etapa Global Linear Estimada  " + String.format("%02d", (int) this.stepNumber));
+	        IConsole.println("---------------------------------------------------");
 			  
 				IVector XuInicial = globalAssembler.getXu();
 				if(print){
@@ -515,6 +521,11 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			    System.out.println("Resolvendo as Etapas Local Não Linear e Global Linear Enriquecida  " + String.format("%02d", (int) this.stepNumber));
 		      System.out.println("---------------------------------------------------------------");
 				}
+				
+			  IConsole.println("\n---------------------------------------------------------------");
+        IConsole.println("Resolvendo as Etapas Local N�o Linear e Global Linear Enriquecida  " + String.format("%02d", (int) this.stepNumber));
+        IConsole.println("---------------------------------------------------------------");
+
 
 				if (this.iterNumber > 1) {
 					this.eraseGFemGlobalDofs();
@@ -618,6 +629,11 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 							    System.out.println("******************************************************************");
 
 							  }
+							  
+	               IConsole.println("\n******************************************************************");
+	                IConsole.println("Resolvendo a Etapa Local Não Linear com StandardNewtonRaphson " + String.format("%02d", this.currentStepLocal));
+	                IConsole.println("******************************************************************");
+	                
 								 if (localAssembler instanceof GFemAssembler){
 				                if (((GFemModel) stepLocal.getAssembler().getModel()).isWithCrackPropagation()) {
 				                    stepLocal.setProportionalLoad(this.getAssembler().setProportionalLoad());
@@ -728,6 +744,9 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 				    System.out.println(".....................................................................");
 				  }
 				  
+				  IConsole.println("\n.....................................................................");
+          IConsole.println("Resolvendo a Etapa Global Linear Enriquecida " + String.format("%02d", (int) this.stepNumber));
+          IConsole.println(".....................................................................");
 					sel.setBVector(new IVector(globalAssembler.getSizeOfXu()));
 					globalAssembler.addLoading(loadCombination);
 

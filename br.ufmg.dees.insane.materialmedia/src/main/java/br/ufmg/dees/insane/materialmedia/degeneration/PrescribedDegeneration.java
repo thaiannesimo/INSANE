@@ -272,6 +272,8 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
+    
+    
     return stress;
   }
 

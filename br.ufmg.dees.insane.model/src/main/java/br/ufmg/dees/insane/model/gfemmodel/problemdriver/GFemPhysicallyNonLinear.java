@@ -233,7 +233,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       if(aux.getLabel().equals("L9")) {
         
         IConsole.println("Elemento enriquecido com solução GL - local - L9 ******************************************************");
-        print = true;
+        print = false;
       }
       
       ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
