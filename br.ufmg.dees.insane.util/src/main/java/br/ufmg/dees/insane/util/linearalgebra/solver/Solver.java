@@ -27,28 +27,44 @@ public abstract class Solver {
     return a;
   }
 
+  /**Set linear system's matrix.
+   * @param a matrix of the linear system
+   */
   public void setAMatrix(IMatrix a) {
     this.a = a;
   }
 
+  /**Set linear system's right side vector.
+   * @param b the right side vector of the linear system
+   */
+  public void setBVector(IVector b) {
+    this.b = b;
+  }
+  
+  /**Set linear system's solution vector.
+   * @param x solution vector of the linear system
+   */
+  public void setXVector(IVector x) {
+    this.x = x;
+  }
+  
+  /**Return linear system's right side vector.
+   * @return right side vector of the linear system
+   */
   public IVector getBVector() {
     return b;
   }
 
-  public void setBVector(IVector b) {
-    this.b = b;
-  }
-
+  /**Return linear system's solution vector
+   * @return solution vector of the linear system
+   */
   public IVector getXVector() {
     return x;
   }
 
-  public void setXVector(IVector x) {
-    this.x = x;
-  }
+  
  
-  /**
-   * @param index
+  /**Method 
    * @return
    */
   public static ArrayList<String> getValidSolverTypesFromInsane() {
@@ -58,25 +74,28 @@ public abstract class Solver {
     }  
     return solverTypesId;
   }
-  
-  /**
-   * @param label
+    
+  /**Returns a SolverType according to its name
+   * @param label name of the SolverType
    * @return
    */
-//  public static int getSolverType(String label) {
-//    SolverType sT = SolverType.getSolverTypeFromId(label);
-//    return sT.index;
-//  }
-  
   public static SolverType getSolverType(String label) {
-    SolverType sT = SolverType.getSolverTypeFromId(label);
-    return sT;
+    SolverType solverType = SolverType.getSolverTypeFromId(label);
+    return solverType;
   }
   
+  /**
+   * @param index
+   * @return
+   */
   public static SolverType getSolverType(int index) {
     return Solver.SolverType.getSolverTypeFromNumber(index);
   }
   
+  /**
+   * @param index
+   * @return
+   */
   public static String getSolverTypeLabel(int index) {
     SolverType sT = SolverType.getSolverTypeFromNumber(index);
     return sT.label;
@@ -84,8 +103,8 @@ public abstract class Solver {
   
   /**
    * The factory method to create a object Solver.
-   * @param type integer value for Solver's type
-   * @return a new Solver corresponding to the input parameters
+   * solverType type of solver to be created
+   * @return new Solver corresponding to the input parameters
    */
   public static Solver createInstance(SolverType solverType) {
     switch (solverType) {  
@@ -178,7 +197,7 @@ public abstract class Solver {
       this.matrixType = matrixType;
     }
     
-    public MatrixType getMatrixType(){
+    public MatrixType getMatrixType() {
       return this.matrixType;
     }
     
@@ -193,8 +212,7 @@ public abstract class Solver {
           return SolverType.values()[i];
         }
       }
-      
-      return null;
+      return SolverType.Crout;
     }
       
     /**Method that returns a SolverType object represented by a String.
@@ -207,7 +225,6 @@ public abstract class Solver {
           return SolverType.values()[i];
         }
       }
-
       return null;
     }
   }

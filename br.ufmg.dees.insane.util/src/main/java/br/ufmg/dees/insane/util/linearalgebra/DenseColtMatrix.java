@@ -19,6 +19,7 @@ public class DenseColtMatrix extends IMatrix implements Serializable, Cloneable 
   public DenseDoubleMatrix2D getMatrixColt() {
     return this.matrix;
   }
+  
   @Override
   public void setElement(int row, int column, double value) {
     this.matrix.setQuick(row, column, value);
