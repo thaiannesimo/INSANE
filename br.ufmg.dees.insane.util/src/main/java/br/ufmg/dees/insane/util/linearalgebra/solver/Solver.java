@@ -59,15 +59,6 @@ public abstract class Solver {
     return solverTypesId;
   }
   
-  /**
-   * @param label
-   * @return
-   */
-//  public static int getSolverType(String label) {
-//    SolverType sT = SolverType.getSolverTypeFromId(label);
-//    return sT.index;
-//  }
-  
   public static SolverType getSolverType(String label) {
     SolverType sT = SolverType.getSolverTypeFromId(label);
     return sT;
