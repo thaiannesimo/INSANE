@@ -240,10 +240,9 @@ public class FemAssemblerParallel implements Assembler, Serializable {
 
   @Override
   public IMatrix getCup() throws Exception {
-    IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
-    ListIterator<Element> elements = femmodel.getElementsList().listIterator();
-    while (elements.hasNext()) {
-      Element element = elements.next();
+    IMatrix k = new IMatrix(this.dataManager.sizeOfXuLocal, this.dataManager.sizeOfXp);
+
+    for (Element element : this.dataManager.getElementList()) {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
       // Adding elements' stiffness matrix to model's stiffness matrix
@@ -251,7 +250,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
           int a = redEquations[i];
           int b = redEquations[j];
-          if (a > 0 && b < 0) {
+          if (a > 0 && b < 0 &&  this.dataManager.dofLocation[a - 1]) {
             k.setElement(a - 1, (-b) - 1, k.getElement(a - 1, (-b) - 1) + c.getElement(i, j));
           }
         }
@@ -274,7 +273,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
           int a = redEquations[i];
           int b = redEquations[j];
-          if (a < 0 && b < 0) {
+          if (a < 0 && b < 0 ) {
             k.setElement((-a) - 1, (-b) - 1, k.getElement((-a) - 1, (-b) - 1) + c.getElement(i, j));
           }
         }
@@ -287,22 +286,30 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   @Override
   public IMatrix getCuu() throws Exception {   
     SparsePetscMatrix kr = new SparsePetscMatrix(this.dataManager.rowPtr, this.dataManager.colPtr);
+    kr.setDnnz(this.dataManager.dnnz);
+    kr.setOnnz(this.dataManager.onnz);
+    kr.setSizeOfXuGlobal(this.dataManager.sizeOfXuGlobal);
+    kr.setSizeOfXuLocal(this.dataManager.sizeOfXuLocal);
+    
+    //Element stiffness
     for (Element element : this.dataManager.getElementList()) {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-        int a = redEquations[i];  
-        for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-          int b = redEquations[j];
-          if (a > 0 && b > 0 && this.dataManager.dofLocation[b - 1]) {
-            kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+        int a = redEquations[i]; 
+        if (a > 0 && this.dataManager.dofLocation[a - 1]) {
+          for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+            int b = redEquations[j];
+            if (b > 0) {
+              kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+            }
           }
         }
       }
     }
     // Adding nodal stiffness to model's stiffness matrix
-    for(Node node : this.dataManager.getLocalNodeList()) {
+    for (Node node : this.dataManager.getLocalNodeList()) {
       if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
@@ -388,10 +395,9 @@ public class FemAssemblerParallel implements Assembler, Serializable {
 
   @Override
   public IVector getXp() {
-    IVector pdv = new IVector(this.getSizeOfXp());
-    ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
-    while (nodes.hasNext()) {
-      Node node = nodes.next();
+    IVector pdv = new IVector(this.dataManager.sizeOfXp);
+
+    for (Node node : this.dataManager.getNodeList()) {
       // Storing nodes' equivalent DualVariable vector to model's prescribed X
       // vector
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
@@ -939,11 +945,11 @@ public class FemAssemblerParallel implements Assembler, Serializable {
           sizeOfXuNonLocal++;
           
         } else if (eq < 0 && rankOwner == rank) {
-          newEquations.addPointValue(--sizeOfXp);
-          sizeOfXpLocal--;
+          newEquations.addPointValue(-(++sizeOfXp));
+          sizeOfXpLocal++;
         } else {
-          newEquations.addPointValue(--sizeOfXp);
-          sizeOfXpNonLocal--;
+          newEquations.addPointValue(-(++sizeOfXp));
+          sizeOfXpNonLocal++;
         }
       }
       n.setNodeValues(Node.EQUATIONS, newEquations); 
@@ -3040,10 +3046,10 @@ public class FemAssemblerParallel implements Assembler, Serializable {
           if (a > 0 && b > 0 && this.dataManager.dofLocation[a - 1]) {
             if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown b (or vice-versa)
               nnz++; // counts only if it's a new coupling
-              if (this.dataManager.dofLocation[b-1]) {
-                dnnz[a-1]++;
+              if (this.dataManager.dofLocation[b - 1]) {
+                dnnz[a - 1]++;
               } else {
-                onnz[a-1]++;
+                onnz[a - 1]++;
               }
             }
           }
@@ -3053,13 +3059,16 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     
     int[] rowPtr = new int[this.dataManager.sizeOfXuLocal + 1]; // Row pointers of the sparse data structure
     int[] colPtr = new int[nnz]; // Column pointers of the sparse data structure
+    int[] colPtrMapped = new int[nnz];
 
     int count = 0; // counter
     // Loop over equations to build vectors rowPtr and colPtr of the SDS
     for (int i = 0; i < n; i++) {
       // Copy the list of unknowns coupled to equation i
       while (!graph.get(i).isEmpty()) {
-        colPtr[count] = this.dataManager.dofMapping[graph.get(i).pollFirst()];
+        colPtr[count] = graph.get(i).pollFirst();
+        colPtrMapped[count] = this.dataManager.dofMapping[colPtr[count]];
+        //colPtr[count] = this.dataManager.dofMapping[graph.get(i).pollFirst()];
         count++;
       }
       rowPtr[i + 1] = count;
@@ -3082,7 +3091,10 @@ public class FemAssemblerParallel implements Assembler, Serializable {
 
     this.dataManager.rowPtr = rowPtr;
     this.dataManager.colPtr = colPtr;
+    this.dataManager.colPtrMapped = colPtrMapped;
     this.dataManager.nnz = nnz;
+    this.dataManager.dnnz = dnnz;
+    this.dataManager.onnz = onnz;
   }
 
 }
