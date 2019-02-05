@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.assembler.FemAssemblerParallel;
 import br.ufmg.dees.insane.assembler.datamanager.DataManager;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.io.IOException;
@@ -37,10 +38,14 @@ public class ParallelSolutionApplication {
     asb.setSparseDs(rank);
 
     SteadyStateParallel solution = new SteadyStateParallel();
+    SolverType solverType = SolverType.getSolverTypeFromNumber(400);
+    solution.setSolverType(solverType);
     solution.setAssemblerParallel(asb);
     for (LoadCombination loadCombination: dataManager.getLoadCombinationList()) {
       asb.addLoading(loadCombination);
-      solution.executeParallel(rank);
+      long comm = 1234;
+      //long comm = mpjdev.natmpjdev.Comm.WORLD.getHandle();
+      solution.executeParallel(rank, comm);
     }
 
   }
