@@ -79,12 +79,14 @@ public class DataManager implements RemoteDataManager, Serializable {
   public int[] rowPtr;
   
   public int[] colPtr;
+  
+  public int[] colPtrMapped;
 
   public int nnz;
   
-  int[] dnnz;
+  public int[] dnnz;
   
-  int[] onnz;
+  public int[] onnz;
   
   private ArrayList<byte[]> data;
 
@@ -341,10 +343,10 @@ public class DataManager implements RemoteDataManager, Serializable {
     }
     
     //Reading Size of Xu
-    this.sizeOfXu = dS.readInt();
+    this.sizeOfXuGlobal = dS.readInt();
     
     //Writing Size of Xp
-    this.sizeOfXp = dS.readInt();
+    this.sizeOfXpGlobal = dS.readInt();
     
   }
   
