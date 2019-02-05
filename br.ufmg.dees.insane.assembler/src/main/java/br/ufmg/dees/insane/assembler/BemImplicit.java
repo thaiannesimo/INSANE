@@ -2601,25 +2601,8 @@ public class BemImplicit extends BemAssembler {
       }
     }
     
-    int aux = 0;
-    
-    for(Node node : model.getNodesList()) {
-      
-      if(((BemNode) node).isInternal()) {
-        
-        aux+=1;
-        
-      }
-      
-    }
-    
-    if(aux == 2) {
-      this.prepareMatricesForNewIncidences(matrices);
-    }else {
-      //updateMatrices(matrices);
-      updateMatricesForNewIncidences(matrices);
-    }
-
+    //updateMatrices(matrices);
+    updateMatricesForNewIncidences(matrices);
 
   }
   
@@ -2909,268 +2892,409 @@ public class BemImplicit extends BemAssembler {
    */
   public void updateMatricesForNewIncidences(HashMap<String, IMatrix> matrices) {
     
-    //-----------------------------------------------------------------------------------------
-    setiAddsizeOfS(+6);
-    setiAddNumOfEqInternalDoF(+4);
-    setiAddNumExpEqElementNodesDoF(0);
-    //-----------------------------------------------------------------------------------------
-
-    boolean isStrainInitialField = false;
-
-    IMatrix iSubCnodesNew = null;
-    IMatrix iSubCnodesOld = null;
-
-    if (((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel() != null
-        && ((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel()
-        .equals(Degeneration.IVAR)) {
-
-      isStrainInitialField = true;
-
-      IMatrix c = getmC();
+    int aux = 0;
+    
+    for(Node node : ((BemModel) this.getModel()).getNodesList()) {
       
-      //-------------------------------------------------------------------------------------------------------
-      //c = c.inverse();
-      //-------------------------------------------------------------------------------------------------------
-      
-/*      int aux = 0;
-          
-      for(Node node : getModel().getNodesList()) {
+      if(((BemNode) node).isInternal()) {
         
-        if(((BemNode) node).isInternal()) {
-          aux += 1;
-        }
+        aux+=1;
         
       }
       
+    }
+    
+    if(aux == 2){
+      
+      boolean isStrainInitialField = false;
+
+      if (((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel() != null
+          && ((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel()
+          .equals(Degeneration.IVAR)) {
+
+        isStrainInitialField = true;
+
+        IMatrix c = getmC();
+
+        startSecondTimer("\n\nEvaluating [C-1] submatrix for new nodes... (IVAR as initial field)");
+        c.inverse();
+        endSecondTimer();
+
+        setmCinv(c);
+
+      }
+
+      final IMatrix ai = getmAinv();
+      final IMatrix mBdisp = matrices.get(this.mBdisp);
+      final IMatrix mQdisp = matrices.get(this.mQdisp);
+      final IMatrix mAidisp = matrices.get(this.mAidisp);
+      final IMatrix mBidisp = matrices.get(this.mBidisp);
+      final IMatrix mQidisp = matrices.get(this.mQidisp);
+      final IMatrix mAs = matrices.get(this.mAs);
+      final IMatrix mBs = matrices.get(this.mBs);
+      final IMatrix mQs = matrices.get(this.mQs);
+
+      setmB(mBdisp);
+      setmQ(mQdisp);
+      setmAu(mAidisp);
+      setmBu(mBidisp);
+      setmQu(mQidisp);
+      setmAif(mAs);
+      setmBif(mBs);
+      setmQif(mQs);
+
+      if (getiAddNumExpEqElementNodesDoF() != 0) {
+
+        int bInitCol = mBdisp.getNumCol() - getiAddNumExpEqElementNodesDoF();
+
+        IMatrix b = mBdisp.getMatrix(0, bInitCol, mBdisp.getNumRow(), mBdisp.getNumCol());
+
+        startSecondTimer("\nUpdating boundary values' Nx matrix...");
+        IMatrix nx = new IMatrix(ai.getNumRow(), ai.getNumCol());
+        nx.set(ai);
+        nx.mulInMultipleThreads(b);
+        IMatrix mNx = getmNx();
+        mNx.followedByAtRight(nx);
+        setmNx(mNx);
+        endSecondTimer();
+
+      }
+
+      startSecondTimer("Updating second BIE variables' Ns matrix...");
+      IMatrix mNs = new IMatrix(mAs.getNumRow(), mAs.getNumCol());
+      mNs.set(mAs);
+      mNs.mulInMultipleThreads(ai);
+      mNs.mulInMultipleThreads(mBdisp);
+      mNs.add(mBs);
+      setmNs(mNs);
+      endSecondTimer();
+      
+      startSecondTimer("Updating second BIE variables' Ms matrix...");
+      IMatrix mMs = new IMatrix(mAs.getNumRow(), mAs.getNumCol());
+      mMs.set(mAs);
+      mMs.mulInMultipleThreads(ai);
+      mMs.mulInMultipleThreads(mQdisp);
+      mMs.add(mQs);
+      IMatrix mMsinv = mMs.inverse();
+      // --------------
+      if (isStrainInitialField) {
+        mMs.mulInMultipleThreads(getmCinv());
+      }
+      setmMs(mMs);
+      endSecondTimer();
+
+      startSecondTimer("\nUpdating boundary values' Mx matrix...");
+      
+      IMatrix mMx = new IMatrix(ai.getNumRow(), ai.getNumCol());
+      mMx.set(ai);
+      mMx.mulInMultipleThreads(mQdisp);
+      
+      // --------------
+      mMxmMsinv = new IMatrix(mMx);
+      mMxmMsinv.mulInMultipleThreads(mMsinv);
+      // --------------
+      if (isStrainInitialField) {
+        mMx.mulInMultipleThreads(getmCinv());
+        mMxmMsinv.mulInMultipleThreads(getmCinv());
+      }
+      setmMx(mMx);
+      endSecondTimer();
+
+      startSecondTimer("Updating internal displacements' Nui matrix...");
+      IMatrix mNui = new IMatrix(mAidisp.getNumRow(), mAidisp.getNumCol());
+      mNui.set(mAidisp);
+      mNui.mulInMultipleThreads(ai);
+      mNui.mulInMultipleThreads(mBdisp);
+      mNui.add(mBidisp);
+      setmNui(mNui);
+      endSecondTimer();
+      
+      startSecondTimer("Allocating internal displacements' Mui matrix...");
+      IMatrix mMui = new IMatrix(mAidisp.getNumRow(), mAidisp.getNumCol());
+      mMui.set(mAidisp);
+      mMui.mulInMultipleThreads(ai);
+      mMui.mulInMultipleThreads(mQdisp);
+      mMui.add(mQidisp);
+
+      // --------------
+      mMuimMsinv = new IMatrix(mMui);
+      mMuimMsinv.mulInMultipleThreads(mMsinv);
+      // --------------
+      if (isStrainInitialField) {
+        mMui.mulInMultipleThreads(this.getmCinv());
+        mMuimMsinv.mulInMultipleThreads(getmCinv());
+      }
+      setmMui(mMui);
+      endSecondTimer();
+
+      print("\n");
+
+    } else {
+      
+      //-----------------------------------------------------------------------------------------
+      setiAddsizeOfS(+6);
+      setiAddNumOfEqInternalDoF(+4);
+      setiAddNumExpEqElementNodesDoF(0);
+      //-----------------------------------------------------------------------------------------
+
+      boolean isStrainInitialField = false;
+
+      IMatrix iSubCnodesNew = null;
+      IMatrix iSubCnodesOld = null;
+
+      if (((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel() != null
+          && ((BemProblemDriver) getModel().getProblemDriver()).getInitialFieldLabel()
+          .equals(Degeneration.IVAR)) {
+
+        isStrainInitialField = true;
+
+        IMatrix c = getmC();
+
+        //-------------------------------------------------------------------------------------------------------
+        //c = c.inverse();
+        //-------------------------------------------------------------------------------------------------------
+
+        /*      int aux = 0;
+
+      for(Node node : getModel().getNodesList()) {
+
+        if(((BemNode) node).isInternal()) {
+          aux += 1;
+        }
+
+      }
+
       if(aux == 2) {
-        
+
         iSubCnodesOld = c.getMatrix(getSizeOfS(), 
             getSizeOfS(), getSizeOfS(), getSizeOfS());
-        
+
       } else {
-        
+
         iSubCnodesOld = getmCinv();
-        
+
       }*/
-      
-      iSubCnodesOld = getmCinv().getMatrix(0, 0, getmCinv().getNumRow() - 3, getmCinv().getNumCol() - 3);
-      IMatrix subCnodesNew = c.getMatrix(getSizeOfS() - getiAddsizeOfS(), 
-          getSizeOfS() - getiAddsizeOfS(), getSizeOfS(), getSizeOfS());
-      startSecondTimer("\n\nEvaluating [C-1] submatrix for new nodes... (IVAR as initial field)");
-      iSubCnodesNew = subCnodesNew.inverse();
+
+        iSubCnodesOld = getmCinv().getMatrix(0, 0, getmCinv().getNumRow() - 3, getmCinv().getNumCol() - 3);
+        IMatrix subCnodesNew = c.getMatrix(getSizeOfS() - getiAddsizeOfS(), 
+            getSizeOfS() - getiAddsizeOfS(), getSizeOfS(), getSizeOfS());
+        startSecondTimer("\n\nEvaluating [C-1] submatrix for new nodes... (IVAR as initial field)");
+        iSubCnodesNew = subCnodesNew.inverse();
+        endSecondTimer();
+
+        IMatrix ic = new IMatrix(iSubCnodesOld.getNumRow(), iSubCnodesOld.getNumRow());
+        ic.set(iSubCnodesOld);
+        IMatrix zeroRows = new IMatrix(getiAddsizeOfS(), iSubCnodesOld.getNumCol());
+        IMatrix zeroCols = new IMatrix(iSubCnodesOld.getNumRow(), getiAddsizeOfS());
+        zeroCols.followedByBottom(iSubCnodesNew);
+        ic.followedByBottom(zeroRows);
+        ic.followedByAtRight(zeroCols);
+        //-------------------------------------------------------------------------------------------------------
+        //setmCinv(c);
+        //-------------------------------------------------------------------------------------------------------
+        setmCinv(ic); 
+
+      }
+
+      final IMatrix ai = getmAinv();
+      final IMatrix mBdisp = matrices.get(this.mBdisp);
+      final IMatrix mQdisp = matrices.get(this.mQdisp);
+      final IMatrix mAidisp = matrices.get(this.mAidisp);
+      final IMatrix mBidisp = matrices.get(this.mBidisp);
+      final IMatrix mQidisp = matrices.get(this.mQidisp);
+      final IMatrix mAs = matrices.get(this.mAs);
+      final IMatrix mBs = matrices.get(this.mBs);
+      final IMatrix mQs = matrices.get(this.mQs);
+
+      setmB(mBdisp);
+      setmQ(mQdisp);
+      setmAu(mAidisp);
+      setmBu(mBidisp);
+      setmQu(mQidisp);
+      setmAif(mAs);
+      setmBif(mBs);
+      setmQif(mQs);
+
+      if (getiAddNumExpEqElementNodesDoF() != 0) {
+
+        int bInitCol = mBdisp.getNumCol() - getiAddNumExpEqElementNodesDoF();
+
+        IMatrix b = mBdisp.getMatrix(0, bInitCol, mBdisp.getNumRow(), mBdisp.getNumCol());
+
+        startSecondTimer("\nUpdating boundary values' Nx matrix...");
+        IMatrix nx = new IMatrix(ai.getNumRow(), ai.getNumCol());
+        nx.set(ai);
+        nx.mulInMultipleThreads(b);
+        IMatrix mNx = getmNx();
+        mNx.followedByAtRight(nx);
+        setmNx(mNx);
+        endSecondTimer();
+
+      }
+
+      int qInitCol = mQdisp.getNumCol() - getiAddsizeOfS();
+
+      int auInitRow = mAidisp.getNumRow() - getiAddNumOfEqInternalDoF();
+      int buInitRow = mBidisp.getNumRow() - getiAddNumOfEqInternalDoF();
+      int quRInitRow = mQidisp.getNumRow() - getiAddNumOfEqInternalDoF();
+      int quCInitCol = mQidisp.getNumCol() - getiAddsizeOfS();
+
+      int asInitRow = mAs.getNumRow() - getiAddsizeOfS();
+      int bsInitRow = mBs.getNumRow() - getiAddsizeOfS();
+      int qsRInitRow = mQs.getNumRow() - getiAddsizeOfS();
+      int qsCInitCol = mQs.getNumCol() - getiAddsizeOfS();
+
+      IMatrix mQdispOld = mQdisp.getMatrix(0, 0, mQdisp.getNumRow(), qInitCol);
+      IMatrix q = mQdisp.getMatrix(0, qInitCol, mQdisp.getNumRow(), mQdisp.getNumCol());
+
+      IMatrix mAidispOld = mAidisp.getMatrix(0, 0, auInitRow, mAidisp.getNumCol());
+      IMatrix au = mAidisp.getMatrix(auInitRow, 0, mAidisp.getNumRow(), mAidisp.getNumCol());
+      IMatrix bu = mBidisp.getMatrix(buInitRow, 0, mBidisp.getNumRow(), mBidisp.getNumCol());
+
+      IMatrix mQuOld = mQidisp.getMatrix(0, 0, quRInitRow, quCInitCol);
+      IMatrix quR = mQidisp.getMatrix(quRInitRow, 0, mQidisp.getNumRow(), quCInitCol);
+      IMatrix quC = mQidisp.getMatrix(0, quCInitCol, quRInitRow, mQidisp.getNumCol());
+      IMatrix quRC = mQidisp.getMatrix(quRInitRow, quCInitCol, mQidisp.getNumRow(), mQidisp.getNumCol());
+
+      IMatrix mAsOld = mAs.getMatrix(0, 0, asInitRow, mAs.getNumCol());
+      IMatrix as = mAs.getMatrix(asInitRow, 0, mAs.getNumRow(), mAs.getNumCol());
+      IMatrix bs = mBs.getMatrix(bsInitRow, 0, mBs.getNumRow(), mBs.getNumCol());
+
+      IMatrix mQsOld = mQs.getMatrix(0, 0, qsRInitRow, qsCInitCol);
+      IMatrix qsR = mQs.getMatrix(qsRInitRow, 0, mQs.getNumRow(), qsCInitCol);
+      IMatrix qsC = mQs.getMatrix(0, qsCInitCol, qsRInitRow, mQs.getNumCol());
+      IMatrix qsRC = mQs.getMatrix(qsRInitRow, qsCInitCol, mQs.getNumRow(), mQs.getNumCol());
+
+      startSecondTimer("Updating second BIE variables' Ns matrix...");
+      IMatrix ns = new IMatrix(as.getNumRow(), as.getNumCol());
+      ns.set(as);
+      ns.mulInMultipleThreads(ai);
+      ns.mulInMultipleThreads(mBdisp);
+      ns.add(bs);
+      IMatrix mNs = getmNs().getMatrix(0, 0, getmNs().getNumRow() - 3, getmNs().getNumCol());
+
+      mNs.followedByBottom(ns);
+      setmNs(mNs);
       endSecondTimer();
-      
-      IMatrix ic = new IMatrix(iSubCnodesOld.getNumRow(), iSubCnodesOld.getNumRow());
-      ic.set(iSubCnodesOld);
-      IMatrix zeroRows = new IMatrix(getiAddsizeOfS(), iSubCnodesOld.getNumCol());
-      IMatrix zeroCols = new IMatrix(iSubCnodesOld.getNumRow(), getiAddsizeOfS());
-      zeroCols.followedByBottom(iSubCnodesNew);
-      ic.followedByBottom(zeroRows);
-      ic.followedByAtRight(zeroCols);
-      //-------------------------------------------------------------------------------------------------------
-      //setmCinv(c);
-      //-------------------------------------------------------------------------------------------------------
-      setmCinv(ic); 
 
-    }
-
-    final IMatrix ai = getmAinv();
-    final IMatrix mBdisp = matrices.get(this.mBdisp);
-    final IMatrix mQdisp = matrices.get(this.mQdisp);
-    final IMatrix mAidisp = matrices.get(this.mAidisp);
-    final IMatrix mBidisp = matrices.get(this.mBidisp);
-    final IMatrix mQidisp = matrices.get(this.mQidisp);
-    final IMatrix mAs = matrices.get(this.mAs);
-    final IMatrix mBs = matrices.get(this.mBs);
-    final IMatrix mQs = matrices.get(this.mQs);
-
-    setmB(mBdisp);
-    setmQ(mQdisp);
-    setmAu(mAidisp);
-    setmBu(mBidisp);
-    setmQu(mQidisp);
-    setmAif(mAs);
-    setmBif(mBs);
-    setmQif(mQs);
-
-    if (getiAddNumExpEqElementNodesDoF() != 0) {
-
-      int bInitCol = mBdisp.getNumCol() - getiAddNumExpEqElementNodesDoF();
-
-      IMatrix b = mBdisp.getMatrix(0, bInitCol, mBdisp.getNumRow(), mBdisp.getNumCol());
-
-      startSecondTimer("\nUpdating boundary values' Nx matrix...");
-      IMatrix nx = new IMatrix(ai.getNumRow(), ai.getNumCol());
-      nx.set(ai);
-      nx.mulInMultipleThreads(b);
-      IMatrix mNx = getmNx();
-      mNx.followedByAtRight(nx);
-      setmNx(mNx);
+      startSecondTimer("Updating second BIE variables' Ms matrix...");
+      IMatrix msR = new IMatrix(as.getNumRow(), as.getNumCol());
+      msR.set(as);
+      msR.mulInMultipleThreads(ai);
+      msR.mulInMultipleThreads(mQdispOld);
+      msR.add(qsR);
+      IMatrix msC = new IMatrix(mAsOld.getNumRow(), mAsOld.getNumCol());
+      msC.set(mAsOld);
+      msC.mulInMultipleThreads(ai);
+      msC.mulInMultipleThreads(q);
+      msC.add(qsC);
+      IMatrix msRC = new IMatrix(as.getNumRow(), as.getNumCol());
+      msRC.set(as);
+      msRC.mulInMultipleThreads(ai);
+      msRC.mulInMultipleThreads(q);
+      msRC.add(qsRC);
+      IMatrix mMs = new IMatrix(mAsOld.getNumRow(), mAsOld.getNumCol());
+      mMs.set(mAsOld);
+      mMs.mulInMultipleThreads(ai);
+      mMs.mulInMultipleThreads(mQdispOld);
+      mMs.add(mQsOld);
+      // --------------
+      IMatrix mMsLocal = new IMatrix(mMs);
+      IMatrix msCLocal = new IMatrix(msC);
+      mMsLocal.followedByBottom(msR);
+      msCLocal.followedByBottom(msRC);
+      mMsLocal.followedByAtRight(msCLocal);
+      IMatrix mMsinv = mMsLocal.inverse();
+      // --------------
+      if (isStrainInitialField) {
+        msR.mulInMultipleThreads(iSubCnodesOld);
+        msC.mulInMultipleThreads(iSubCnodesNew);
+        msRC.mulInMultipleThreads(iSubCnodesNew);
+        mMs.mulInMultipleThreads(iSubCnodesOld);
+      }
+      mMs.followedByBottom(msR);
+      msC.followedByBottom(msRC);
+      mMs.followedByAtRight(msC);
+      setmMs(mMs);
       endSecondTimer();
 
-    }
+      startSecondTimer("\nUpdating boundary values' Mx matrix...");
+      IMatrix mx = new IMatrix(ai.getNumRow(), ai.getNumCol());
+      mx.set(ai);
+      mx.mulInMultipleThreads(q);
+      IMatrix mMx = new IMatrix(ai.getNumRow(), ai.getNumCol());
+      mMx.set(ai);
+      mMx.mulInMultipleThreads(mQdispOld);
+      // --------------
+      mMxmMsinv = new IMatrix(mMx);
+      mMxmMsinv.followedByAtRight(mx);
+      mMxmMsinv.mulInMultipleThreads(mMsinv);
+      // --------------
+      if (isStrainInitialField) {
+        mx.mulInMultipleThreads(iSubCnodesNew);
+        mMx.mulInMultipleThreads(iSubCnodesOld);
+        mMxmMsinv.mulInMultipleThreads(getmCinv());
+      }
+      mMx.followedByAtRight(mx);
+      setmMx(mMx);
+      endSecondTimer();
 
-    int qInitCol = mQdisp.getNumCol() - getiAddsizeOfS();
+      startSecondTimer("Updating internal displacements' Nui matrix...");
+      IMatrix nui = new IMatrix(au.getNumRow(), au.getNumCol());
+      nui.set(au);
+      nui.mulInMultipleThreads(ai);
+      nui.mulInMultipleThreads(mBdisp);
+      nui.add(bu);
+      IMatrix mNui = getmNui();
+      mNui.followedByBottom(nui);
+      setmNui(mNui);
+      endSecondTimer();
 
-    int auInitRow = mAidisp.getNumRow() - getiAddNumOfEqInternalDoF();
-    int buInitRow = mBidisp.getNumRow() - getiAddNumOfEqInternalDoF();
-    int quRInitRow = mQidisp.getNumRow() - getiAddNumOfEqInternalDoF();
-    int quCInitCol = mQidisp.getNumCol() - getiAddsizeOfS();
+      startSecondTimer("Updating internal displacements' Mui matrix...");
+      IMatrix muiR = new IMatrix(au.getNumRow(), au.getNumCol());
+      muiR.set(au);
+      muiR.mulInMultipleThreads(ai);
+      muiR.mulInMultipleThreads(mQdispOld);
+      muiR.add(quR);
+      IMatrix muiC = new IMatrix(mAidispOld.getNumRow(), mAidispOld.getNumCol());
+      muiC.set(mAidispOld);
+      muiC.mulInMultipleThreads(ai);
+      muiC.mulInMultipleThreads(q);
+      muiC.add(quC);
+      IMatrix muiRC = new IMatrix(au.getNumRow(), au.getNumCol());
+      muiRC.set(au);
+      muiRC.mulInMultipleThreads(ai);
+      muiRC.mulInMultipleThreads(q);
+      muiRC.add(quRC);
+      IMatrix mMui = new IMatrix(mAidispOld.getNumRow(), mAidispOld.getNumCol());
+      mMui.set(mAidispOld);
+      mMui.mulInMultipleThreads(ai);
+      mMui.mulInMultipleThreads(mQdispOld);
+      mMui.add(mQuOld);
+      // --------------
+      mMuimMsinv = new IMatrix(mMui);
+      mMuimMsinv.followedByBottom(muiR);
+      IMatrix muiCLocal = new IMatrix(muiC);
+      muiCLocal.followedByBottom(muiRC);
+      mMuimMsinv.followedByAtRight(muiCLocal);
+      mMuimMsinv.mulInMultipleThreads(mMsinv);
+      // --------------
+      if (isStrainInitialField) {
+        muiR.mulInMultipleThreads(iSubCnodesOld);
+        muiC.mulInMultipleThreads(iSubCnodesNew);
+        muiRC.mulInMultipleThreads(iSubCnodesNew);
+        mMui.mulInMultipleThreads(iSubCnodesOld);
+        mMuimMsinv.mulInMultipleThreads(getmCinv());
+      }
+      mMui.followedByBottom(muiR);
+      muiC.followedByBottom(muiRC);
+      mMui.followedByAtRight(muiC);
+      setmMui(mMui);
+      endSecondTimer();
+
+      print("\n");
     
-    int asInitRow = mAs.getNumRow() - getiAddsizeOfS();
-    int bsInitRow = mBs.getNumRow() - getiAddsizeOfS();
-    int qsRInitRow = mQs.getNumRow() - getiAddsizeOfS();
-    int qsCInitCol = mQs.getNumCol() - getiAddsizeOfS();
-
-    IMatrix mQdispOld = mQdisp.getMatrix(0, 0, mQdisp.getNumRow(), qInitCol);
-    IMatrix q = mQdisp.getMatrix(0, qInitCol, mQdisp.getNumRow(), mQdisp.getNumCol());
-
-    IMatrix mAidispOld = mAidisp.getMatrix(0, 0, auInitRow, mAidisp.getNumCol());
-    IMatrix au = mAidisp.getMatrix(auInitRow, 0, mAidisp.getNumRow(), mAidisp.getNumCol());
-    IMatrix bu = mBidisp.getMatrix(buInitRow, 0, mBidisp.getNumRow(), mBidisp.getNumCol());
-    
-    IMatrix mQuOld = mQidisp.getMatrix(0, 0, quRInitRow, quCInitCol);
-    IMatrix quR = mQidisp.getMatrix(quRInitRow, 0, mQidisp.getNumRow(), quCInitCol);
-    IMatrix quC = mQidisp.getMatrix(0, quCInitCol, quRInitRow, mQidisp.getNumCol());
-    IMatrix quRC = mQidisp.getMatrix(quRInitRow, quCInitCol, mQidisp.getNumRow(), mQidisp.getNumCol());
-
-    IMatrix mAsOld = mAs.getMatrix(0, 0, asInitRow, mAs.getNumCol());
-    IMatrix as = mAs.getMatrix(asInitRow, 0, mAs.getNumRow(), mAs.getNumCol());
-    IMatrix bs = mBs.getMatrix(bsInitRow, 0, mBs.getNumRow(), mBs.getNumCol());
-
-    IMatrix mQsOld = mQs.getMatrix(0, 0, qsRInitRow, qsCInitCol);
-    IMatrix qsR = mQs.getMatrix(qsRInitRow, 0, mQs.getNumRow(), qsCInitCol);
-    IMatrix qsC = mQs.getMatrix(0, qsCInitCol, qsRInitRow, mQs.getNumCol());
-    IMatrix qsRC = mQs.getMatrix(qsRInitRow, qsCInitCol, mQs.getNumRow(), mQs.getNumCol());
-
-    startSecondTimer("Updating second BIE variables' Ns matrix...");
-    IMatrix ns = new IMatrix(as.getNumRow(), as.getNumCol());
-    ns.set(as);
-    ns.mulInMultipleThreads(ai);
-    ns.mulInMultipleThreads(mBdisp);
-    ns.add(bs);
-    IMatrix mNs = getmNs().getMatrix(0, 0, getmNs().getNumRow() - 3, getmNs().getNumCol());
-
-    mNs.followedByBottom(ns);
-    setmNs(mNs);
-    endSecondTimer();
-
-    startSecondTimer("Updating second BIE variables' Ms matrix...");
-    IMatrix msR = new IMatrix(as.getNumRow(), as.getNumCol());
-    msR.set(as);
-    msR.mulInMultipleThreads(ai);
-    msR.mulInMultipleThreads(mQdispOld);
-    msR.add(qsR);
-    IMatrix msC = new IMatrix(mAsOld.getNumRow(), mAsOld.getNumCol());
-    msC.set(mAsOld);
-    msC.mulInMultipleThreads(ai);
-    msC.mulInMultipleThreads(q);
-    msC.add(qsC);
-    IMatrix msRC = new IMatrix(as.getNumRow(), as.getNumCol());
-    msRC.set(as);
-    msRC.mulInMultipleThreads(ai);
-    msRC.mulInMultipleThreads(q);
-    msRC.add(qsRC);
-    IMatrix mMs = new IMatrix(mAsOld.getNumRow(), mAsOld.getNumCol());
-    mMs.set(mAsOld);
-    mMs.mulInMultipleThreads(ai);
-    mMs.mulInMultipleThreads(mQdispOld);
-    mMs.add(mQsOld);
-    // --------------
-    IMatrix mMsLocal = new IMatrix(mMs);
-    IMatrix msCLocal = new IMatrix(msC);
-    mMsLocal.followedByBottom(msR);
-    msCLocal.followedByBottom(msRC);
-    mMsLocal.followedByAtRight(msCLocal);
-    IMatrix mMsinv = mMsLocal.inverse();
-    // --------------
-    if (isStrainInitialField) {
-      msR.mulInMultipleThreads(iSubCnodesOld);
-      msC.mulInMultipleThreads(iSubCnodesNew);
-      msRC.mulInMultipleThreads(iSubCnodesNew);
-      mMs.mulInMultipleThreads(iSubCnodesOld);
     }
-    mMs.followedByBottom(msR);
-    msC.followedByBottom(msRC);
-    mMs.followedByAtRight(msC);
-    setmMs(mMs);
-    endSecondTimer();
-
-    startSecondTimer("\nUpdating boundary values' Mx matrix...");
-    IMatrix mx = new IMatrix(ai.getNumRow(), ai.getNumCol());
-    mx.set(ai);
-    mx.mulInMultipleThreads(q);
-    IMatrix mMx = new IMatrix(ai.getNumRow(), ai.getNumCol());
-    mMx.set(ai);
-    mMx.mulInMultipleThreads(mQdispOld);
-    // --------------
-    mMxmMsinv = new IMatrix(mMx);
-    mMxmMsinv.followedByAtRight(mx);
-    mMxmMsinv.mulInMultipleThreads(mMsinv);
-    // --------------
-    if (isStrainInitialField) {
-      mx.mulInMultipleThreads(iSubCnodesNew);
-      mMx.mulInMultipleThreads(iSubCnodesOld);
-      mMxmMsinv.mulInMultipleThreads(getmCinv());
-    }
-    mMx.followedByAtRight(mx);
-    setmMx(mMx);
-    endSecondTimer();
-
-    startSecondTimer("Updating internal displacements' Nui matrix...");
-    IMatrix nui = new IMatrix(au.getNumRow(), au.getNumCol());
-    nui.set(au);
-    nui.mulInMultipleThreads(ai);
-    nui.mulInMultipleThreads(mBdisp);
-    nui.add(bu);
-    IMatrix mNui = getmNui();
-    mNui.followedByBottom(nui);
-    setmNui(mNui);
-    endSecondTimer();
-
-    startSecondTimer("Updating internal displacements' Mui matrix...");
-    IMatrix muiR = new IMatrix(au.getNumRow(), au.getNumCol());
-    muiR.set(au);
-    muiR.mulInMultipleThreads(ai);
-    muiR.mulInMultipleThreads(mQdispOld);
-    muiR.add(quR);
-    IMatrix muiC = new IMatrix(mAidispOld.getNumRow(), mAidispOld.getNumCol());
-    muiC.set(mAidispOld);
-    muiC.mulInMultipleThreads(ai);
-    muiC.mulInMultipleThreads(q);
-    muiC.add(quC);
-    IMatrix muiRC = new IMatrix(au.getNumRow(), au.getNumCol());
-    muiRC.set(au);
-    muiRC.mulInMultipleThreads(ai);
-    muiRC.mulInMultipleThreads(q);
-    muiRC.add(quRC);
-    IMatrix mMui = new IMatrix(mAidispOld.getNumRow(), mAidispOld.getNumCol());
-    mMui.set(mAidispOld);
-    mMui.mulInMultipleThreads(ai);
-    mMui.mulInMultipleThreads(mQdispOld);
-    mMui.add(mQuOld);
-    // --------------
-    mMuimMsinv = new IMatrix(mMui);
-    mMuimMsinv.followedByBottom(muiR);
-    IMatrix muiCLocal = new IMatrix(muiC);
-    muiCLocal.followedByBottom(muiRC);
-    mMuimMsinv.followedByAtRight(muiCLocal);
-    mMuimMsinv.mulInMultipleThreads(mMsinv);
-    // --------------
-    if (isStrainInitialField) {
-      muiR.mulInMultipleThreads(iSubCnodesOld);
-      muiC.mulInMultipleThreads(iSubCnodesNew);
-      muiRC.mulInMultipleThreads(iSubCnodesNew);
-      mMui.mulInMultipleThreads(iSubCnodesOld);
-      mMuimMsinv.mulInMultipleThreads(getmCinv());
-    }
-    mMui.followedByBottom(muiR);
-    muiC.followedByBottom(muiRC);
-    mMui.followedByAtRight(muiC);
-    setmMui(mMui);
-    endSecondTimer();
-
-    print("\n");
 
   }
   //------------------------------------------------------------------------------------------------------------------- Insertion by Tiago 14/01/2019
