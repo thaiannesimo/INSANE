@@ -473,6 +473,7 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
             initDiscontEdge.add(elem.getIncidence().get(lastInc));
             ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
             ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
+            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setIsFirstElement(true);
           }
 
         }

@@ -86,6 +86,11 @@ public abstract class SolverAdapter {
   public boolean updateAssemblerForNewNodesInTheCell(double factor) {
     return false;
   }
+  
+  public boolean verifyDiscontInLastElement(double factor) {
+    // TODO Auto-generated method stub
+    return false;
+  }
   //----------------------------------------------------------------------------------------------------- inserted by tiago
 
   /** @return the assembler */

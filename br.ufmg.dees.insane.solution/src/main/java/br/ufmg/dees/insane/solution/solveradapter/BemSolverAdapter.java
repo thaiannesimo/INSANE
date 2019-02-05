@@ -296,6 +296,17 @@ public class BemSolverAdapter extends SolverAdapter {
     return updated;
 
   }
+  
+  @Override
+  public boolean verifyDiscontInLastElement(double factor) {
+
+    BemModel model = (BemModel) ((BemImplicit) getAssembler()).getModel();
+    
+    boolean updated = ((BemImplicit) getAssembler()).verifyDiscontInLastElement(model, factor); 
+
+    return updated;
+
+  }
   //----------------------------------------------------------------------------------------------------- inserted by tiago
 
   // *---------------------------------------------------------------------------------

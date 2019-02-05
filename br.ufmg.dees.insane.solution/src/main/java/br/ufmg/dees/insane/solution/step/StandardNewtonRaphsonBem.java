@@ -89,6 +89,9 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
 
     currentIteration = 1;
     
+    boolean newNodes = false;
+    boolean newCell = false;
+    
     for (int j = 0; j < numMaxIterations; j++) {
       
       System.out.print(".");
@@ -121,32 +124,38 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
         lf = is.getCorrector();
       }
       this.assignStepState(lf);
+      
+      if(solverAdapter.verifyDiscontInLastElement(loadFactorTotal) == false) {
+        
+        this.f = assembler.getFp();
+        
+      }
 
-      this.f = assembler.getFp();
-      
-      //boolean updatedAssembler = solverAdapter.updateAssemblerForNewNodes(loadFactorTotal); // Original
-      
-      //----------------------------------------------------------------------------------------------------- modified by tiago
-      boolean updatedAssemblerNewNodesInTheCell = false;
-      boolean updatedAssemblerNewCell = false;
-      
       if(solverAdapter.updateAssemblerForNewNodesInTheCell(loadFactorTotal) == true) {
         
-        updatedAssemblerNewNodesInTheCell = true;
+        newNodes = true;
 
+      } else {
+        
+        newNodes = false;
+        
       }
       
-      if(updatedAssemblerNewNodesInTheCell == false) {
+      if(newNodes == false) {
         
         if(solverAdapter.updateAssemblerForNewNodes(loadFactorTotal) == true) {
           
-          updatedAssemblerNewCell = true;
+          newCell = true;
               
+        } else {
+          
+          newCell = false;
+          
         }
         
       }
       
-      if (updatedAssemblerNewNodesInTheCell || updatedAssemblerNewCell) {
+      if (newNodes || newCell) {
         this.setProportionalLoad(this.getAssembler().setProportionalLoad());
         this.setConstantLoad(this.getAssembler().setConstantLoad());
         this.setR(p.scale2(loadFactorTotal));
@@ -174,42 +183,10 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
             ((ArcLengthControl) is).getStepIncX().setSize(x.getSize());
           }
         }
+        
         this.f = assembler.getFp();
         
-        if(solverAdapter.updateAssemblerForNewNodesInTheCell(loadFactorTotal) == true){
-          this.setProportionalLoad(this.getAssembler().setProportionalLoad());
-          this.setConstantLoad(this.getAssembler().setConstantLoad());
-          this.setR(p.scale2(loadFactorTotal));
-          this.setX(assembler.getXu());
-          if (r.getSize() != f.getSize()) {
-            f.setSize(r.getSize());
-          }
-          if (r.getSize() != q.getSize()) {
-            q.setSize(r.getSize());
-          }
-          if (x.getSize() != dx.getSize()) {
-            dx.setSize(x.getSize());
-          }
-          if (x.getSize() != dxp.getSize()) {
-            dxp.setSize(x.getSize());
-          }
-          if (x.getSize() != dxq.getSize()) {
-            dxq.setSize(x.getSize());
-          }
-          if (is instanceof ArcLengthControl) {
-            if (((ArcLengthControl) is).getIncX().getSize() != x.getSize()) {
-              ((ArcLengthControl) is).getIncX().setSize(x.getSize());
-            }
-            if (((ArcLengthControl) is).getStepIncX().getSize() != x.getSize()) {
-              ((ArcLengthControl) is).getStepIncX().setSize(x.getSize());
-            }
-          }
-          this.f = assembler.getFp();
-        }
-        
-        
       }
-
 
       //----------------------------------------------------------------------------------------------------- modified by tiago
       

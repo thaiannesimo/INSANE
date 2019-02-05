@@ -11,6 +11,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponent
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other3;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -28,7 +29,7 @@ public class CellNewIncidencesGenerationCriteria {
     ArrayList<BemElement> newbes = new ArrayList<BemElement>();
     
     int elementListSize = model.getElementsList().size();
-
+ 
     if(((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getDiscontActive() == true 
         && ((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getIncidence().size() == 1){
       newbes.add(((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)));
@@ -44,9 +45,13 @@ public class CellNewIncidencesGenerationCriteria {
   
   public void insertionOfNewIncidences(ArrayList<BemElement> newbes, BemModel model){
     
-    ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIncidence().clear();
-    
-    model.getNodesList().remove(model.getNodesList().size()-1);
+    if(((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIsFirstElement() == false) {
+      
+      ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIncidence().clear();
+      
+      model.getNodesList().remove(model.getNodesList().size()-1);
+      
+    }
     
     ArrayList<ElementNode> geomIncOfDiscontInitialEdge = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getGeomIncOfDiscontInitialEdge();
     
@@ -63,7 +68,13 @@ public class CellNewIncidencesGenerationCriteria {
     for(int i=0; i<numberOfNewIncidences; i++){
       ElementNode elmNode = new ElementNode();
       BemNode node = new BemNode();
-      node.setLabel("N" + (i+1) + ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getLabel());
+      
+      if(((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIsFirstElement() == true) {
+        node.setLabel("N" + (i+2) + ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getLabel());
+      }else {
+        node.setLabel("N" + (i+1) + ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getLabel());
+      }
+      
       double x, y;
       x = (((pfinal.getX() - pinit.getX())*(i+1))/(numberOfNewIncidences+1)) + pinit.getX();
       y = (((pfinal.getY() - pinit.getY())*(i+1))/(numberOfNewIncidences+1)) + pinit.getY();
@@ -73,7 +84,12 @@ public class CellNewIncidencesGenerationCriteria {
       ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIncidence().add(elmNode);
     }
     
-    ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).setShape(new BQ1Other3());
+    if(((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIsFirstElement() == true) {
+      ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).setShape(new BQ1Other3());
+    }else {
+      ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).setShape(new BQ1Other2());
+    }
+  
     
   }
   
@@ -92,7 +108,16 @@ public class CellNewIncidencesGenerationCriteria {
     }
 
     int nSize = be.getNumberOfEquationsForInternalElementNodes();
-    for (int n = 0; n < be.getIncidence().size(); n++) {
+    
+    int nAux;
+    
+    if(((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIsFirstElement() == true) {
+      nAux = 1;
+    }else {
+      nAux = 0;
+    }
+    
+    for (int n = nAux; n < be.getIncidence().size(); n++) {
       IntPointValues equations = new IntPointValues();
       IntPointValues divEquations = new IntPointValues();
       for (int k = 0; k < nSize; k++) {
