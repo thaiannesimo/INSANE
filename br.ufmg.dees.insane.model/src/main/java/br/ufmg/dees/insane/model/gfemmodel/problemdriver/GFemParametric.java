@@ -142,13 +142,14 @@ public class GFemParametric extends SolidMech {
 	public IMatrix getCpm(Element e) throws Exception {
 
 		ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
-
+		IConsole.println("Elemento Pai **********************" + e.getLabel());
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrixPM = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 
 		while (le.hasNext()) {
 
 			e = le.next();
+			 IConsole.println("Elemento Filho **********************" + e.getLabel());
 			if(e instanceof GFemElement){
 			// add Point Equivalent Node Values
 			if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
@@ -160,6 +161,8 @@ public class GFemParametric extends SolidMech {
 					finalStiffnessMatrixPM.add(equivalenteNodalValues.getStiffnessMatrixPM());
 				}
 			}
+		//	 IConsole.println("finalStiffnessMatrix: point " + finalStiffnessMatrixPM.toString());
+			
 
 			// add Line Equivalent Node Values
 			if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
@@ -172,6 +175,8 @@ public class GFemParametric extends SolidMech {
 				}
 			}
 
+		//	IConsole.println("finalStiffnessMatrix: line " + finalStiffnessMatrixPM.toString());
+			
 			// add Line Equivalent Node Values for Global Local solution
 			if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && !(((GFemElement) e).isStep3())) {
 				// ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) e.getElementValues("BOUNDARY_INFORMATION");
@@ -179,6 +184,7 @@ public class GFemParametric extends SolidMech {
 				finalStiffnessMatrixPM.add(equivalenteNodalValues.getStiffnessMatrixPMFromElement());
 			}
 
+			IConsole.println("finalStiffnessMatrix: gl " + finalStiffnessMatrixPM.toString());
 			// add Line Equivalent Node Values for Global Local solution
 			// if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && (((GFemElement) e).isStep3() == true)) {
 			// //ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) e.getElementValues("BOUNDARY_INFORMATION");

@@ -75,6 +75,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
 	@Override
 	public IMatrix getIncrementalC(Element e) throws Exception {
 	  ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
+	  IConsole.println("Elemento Pai **********************" + e.getLabel());
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		while (le.hasNext()) {
@@ -83,11 +84,11 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       //GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
       //EnrichedShape shape = (EnrichedShape) aux.getShape();
       boolean print = false; 
-      if(aux.getLabel().equals("L9")) {
+      //if(aux.getLabel().equals("L9")) {
         
-        IConsole.println("Elemento Local L9**************************************************************");
-        print = true;
-      }
+        IConsole.println("Elemento Filho **********************" + aux.getLabel());
+        //print = true;
+    //  }
 		  
 		  GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();  
       EnrichedShape shape = (EnrichedShape) e.getShape();
@@ -128,13 +129,17 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
           //IConsole.println("secondDerivedShapeFunction:" + secondDerivedShapeFunction.toString());
           IConsole.println("matrixB:" + matrixB.toString());
           IConsole.println("constitutive variables" + degeneration.getRepresentation().getConstitutiveVariables().toString());
-          IConsole.println("matrixCt:" + matrixC.toString());
-                    
+          IConsole.println("stiffnessMatrix:" + stiffnessMatrix.toString());
+          IConsole.println("matrixT:" + matrixT.toString());
+          
         }
   			
   		}
+  		
+  	//	IConsole.println("finalStiffnessMatrix:" + finalStiffnessMatrix.toString());
 		
-  		ArrayList<String> keys = new ArrayList<String>();
+  		//Comentei dia 05-02-2019 - débora
+  		/*ArrayList<String> keys = new ArrayList<String>();
   		keys.addAll(((GFemElement) aux).getCracksIntegrationPoints().keySet());
   		for (int i = 0; i < keys.size(); i++) {
   			IPoint3d pIni = null;
@@ -213,6 +218,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
   				finalStiffnessMatrix.add(stiffnessMatrix);
   			}	
   		}
+  		*/
 		} //end of while loop on local elements
 
 		return (finalStiffnessMatrix);
