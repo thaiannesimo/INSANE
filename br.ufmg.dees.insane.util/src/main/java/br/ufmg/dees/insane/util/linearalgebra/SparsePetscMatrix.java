@@ -16,6 +16,8 @@ public class SparsePetscMatrix extends IMatrix implements Serializable, Cloneabl
    */
   private int nrows;
   
+  public int rank;
+  
   /**
    * Values 
    */
