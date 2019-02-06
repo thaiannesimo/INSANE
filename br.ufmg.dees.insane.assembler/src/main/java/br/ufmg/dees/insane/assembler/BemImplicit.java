@@ -65,7 +65,7 @@ public class BemImplicit extends BemAssembler {
   private final String mAs = "mAs";
   private final String mBs = "mBs";
   private final String mQs = "mQs";
-
+ 
   /** The size of the vector S. */
   private int sizeOfS;
 
