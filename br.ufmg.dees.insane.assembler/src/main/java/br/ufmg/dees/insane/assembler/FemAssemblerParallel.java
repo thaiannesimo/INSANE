@@ -290,6 +290,9 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     kr.setOnnz(this.dataManager.onnz);
     kr.setSizeOfXuGlobal(this.dataManager.sizeOfXuGlobal);
     kr.setSizeOfXuLocal(this.dataManager.sizeOfXuLocal);
+    kr.setColPtrMapped(this.dataManager.colPtrMapped);
+    kr.setCommunicator(this.dataManager.comm);
+    kr.rank = this.dataManager.rank;
     
     //Element stiffness
     for (Element element : this.dataManager.getElementList()) {
@@ -513,7 +516,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   public IVector getEp() {
     IVector efv = new IVector(this.dataManager.sizeOfXuLocal);
     efv.zero();
-    for(Element element: this.dataManager.getElementList()) {
+    for (Element element: this.dataManager.getElementList()) {
       int[] redEquations = this.getElementEquations(element);
       IVector e = element.getE();
       // Adding elements' equivalent DualVariable vector to model's equivalent
@@ -1036,7 +1039,6 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     this.readRankNodes(npart, cores);
     this.readRankElements();
     this.numberEquations();
-    
     try {
       this.dataManager.writeData(this.femmodel, this.rankNodeList, this.rankElementList, this.sizeOfXu, this.sizeOfXp);
       this.dataManager.readData(this.dataManager.getData().get(1));
@@ -3075,19 +3077,19 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     
     }
 
-    double ratio = (n + 1.0) * 4.0 + nnz * 12.0;
-    ratio = ratio / (n * n * 8.0) * 100.0;
-    System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
-    System.out.printf("     NUMBER OF NODES . . . . . . . . . . . . . . . . (N) = ");
-    System.out.printf("%6d\n\n", this.dataManager.getNodeList().size());
-    System.out.printf("     NUMBER OF EQUATIONS . . . . . . . . . . . . . (NEQ) = ");
-    System.out.printf("%6d\n\n", n);
-    System.out.printf("     FULL STORAGE. . . . . . . . . . . . . . (NEQ x NEQ) = ");
-    System.out.printf("%6d\n\n", (n * n));
-    System.out.printf("     NUMBER OF NON ZERO MATRIX ELEMENTS  . . . . . (NNZ) = ");
-    System.out.printf("%6d\n\n", nnz);
-    System.out.printf("     STORAGE RATIO . . . . . . . . . . . . . . . . . (%%) = ");
-    System.out.printf("%6.1f\n\n", ratio);
+//    double ratio = (n + 1.0) * 4.0 + nnz * 12.0;
+//    ratio = ratio / (n * n * 8.0) * 100.0;
+//    System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
+//    System.out.printf("     NUMBER OF NODES . . . . . . . . . . . . . . . . (N) = ");
+//    System.out.printf("%6d\n\n", this.dataManager.getNodeList().size());
+//    System.out.printf("     NUMBER OF EQUATIONS . . . . . . . . . . . . . (NEQ) = ");
+//    System.out.printf("%6d\n\n", n);
+//    System.out.printf("     FULL STORAGE. . . . . . . . . . . . . . (NEQ x NEQ) = ");
+//    System.out.printf("%6d\n\n", (n * n));
+//    System.out.printf("     NUMBER OF NON ZERO MATRIX ELEMENTS  . . . . . (NNZ) = ");
+//    System.out.printf("%6d\n\n", nnz);
+//    System.out.printf("     STORAGE RATIO . . . . . . . . . . . . . . . . . (%%) = ");
+//    System.out.printf("%6.1f\n\n", ratio);
 
     this.dataManager.rowPtr = rowPtr;
     this.dataManager.colPtr = colPtr;
