@@ -124,6 +124,8 @@ public abstract class Solver {
         return new SuiteSparse();
       case BabuskaSuiteSparseGlobalLocal:
         return new SuiteSparse();
+      case PetscBiConjugateGradient:
+        return new PetscBiConjugateGradient();
       default:
         return new Crout();
     }
