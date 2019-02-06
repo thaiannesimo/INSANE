@@ -43,10 +43,14 @@ public class ParallelSolutionApplication {
     solution.setAssemblerParallel(asb);
     for (LoadCombination loadCombination: dataManager.getLoadCombinationList()) {
       asb.addLoading(loadCombination);
-      long comm = 1234;
-      //long comm = mpjdev.natmpjdev.Comm.WORLD.getHandle();
+//      long comm = 1234;
+      long comm = mpjdev.natmpjdev.Comm.WORLD.getHandle();
+      dataManager.comm = comm;
       solution.executeParallel(rank, comm);
     }
+    
+    System.out.println("Finalizing mpi");
+    MPI.Finalize();
 
   }
   
