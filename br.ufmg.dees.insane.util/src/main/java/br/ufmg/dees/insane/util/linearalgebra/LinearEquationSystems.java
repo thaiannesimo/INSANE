@@ -592,7 +592,7 @@ public class LinearEquationSystems implements Serializable {
     kn.set(ke);
     
     //Trying to get Condition Number by eigenvalues of a Matrix
-   
+  
     IEigenvalueDecomposition iEigen = new IEigenvalueDecomposition(kn);
     IMatrix eigenvaluesMatrix = iEigen.getD();
     IVector eigenvalues = new IVector(eigenvaluesMatrix.getNumRow());
@@ -600,15 +600,15 @@ public class LinearEquationSystems implements Serializable {
       for (int j = 0; j < eigenvaluesMatrix.getNumCol(); j++){
         if (i == j){
           eigenvalues.addElement(i, eigenvaluesMatrix.getElement(i, j));
-        }
+       }
       }
     }
     double minorLambda =  0.0;
     
     // Finding the first non-zero eigenvalue
-    
+   
     double tolerance = 1.0e-100;
-    
+   
     for (int i = 0; i < eigenvalues.getSize(); i++){
        if (Math.abs(eigenvalues.getElement(i)) > tolerance){
         minorLambda = eigenvalues.getElement(i);
@@ -625,7 +625,7 @@ public class LinearEquationSystems implements Serializable {
         minorLambda = Math.abs(eigenvalues.getElement(i));
       }
       if (Math.abs(majorLambda) < Math.abs(eigenvalues.getElement(i))){
-        majorLambda = Math.abs(eigenvalues.getElement(i));
+       majorLambda = Math.abs(eigenvalues.getElement(i));
       }
     }
     

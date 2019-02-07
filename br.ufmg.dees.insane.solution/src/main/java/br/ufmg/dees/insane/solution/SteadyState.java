@@ -296,10 +296,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
         System.out.println("Degrees of freedom = " + nGL);
         
         // SIF by JIntegral
-        double thetaCrack = 3.141592653589793; //5.497787144; //0.78539816300; 
+        double thetaCrack = 3.141592653589793; //0.78539816300; 5.497787144;  
         IPoint3d crackTipPoint = new IPoint3d();
         crackTipPoint.setX(3.5);
-        crackTipPoint.setY(8.0);
+        crackTipPoint.setY(0.0);
         crackTipPoint.setZ(0.0);
         double integRadius = 2.0;
         LefmCrackGrowthByGfem sif = new LefmCrackGrowthByGfem();
@@ -319,6 +319,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
           GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
           IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
           EnrichedShape shape = (EnrichedShape) aux.getShape();
+          double strainEnergyElement = 0;
           while (gns.hasNext()) {
             Degeneration degeneration = gns.next();
             double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
@@ -333,8 +334,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
             IVector strains = aux.getPointInternalVariables(naturalCoords);
             double u = stresses.getElement(0)*strains.getElement(0)+stresses.getElement(1)*strains.getElement(1)+stresses.getElement(2)*strains.getElement(2);
             u = u * 0.5 * jac * weight * coeff * integrationFactor;
-            strainEnergy2 += u;
+           strainEnergy2 += u;
+           strainEnergyElement +=u;
           }
+//          System.out.println("Strain Energy of Element " + aux.getLabel() + " " + strainEnergyElement);
         }
         System.out.println("Strain Energy new = " + strainEnergy2);
 
