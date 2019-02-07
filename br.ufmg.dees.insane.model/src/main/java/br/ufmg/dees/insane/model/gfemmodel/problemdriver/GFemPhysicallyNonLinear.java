@@ -86,8 +86,9 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       boolean print = false; 
       //if(aux.getLabel().equals("L9")) {
         
-        IConsole.println("Elemento Filho **********************" + aux.getLabel());
-        //print = true;
+        IConsole.println("Elemento Filho **********************" + aux.getLabel() + " size deg " +  aux.getDegenerations().size());
+       
+    //    print = true;
     //  }
 		  
 		  GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();  
