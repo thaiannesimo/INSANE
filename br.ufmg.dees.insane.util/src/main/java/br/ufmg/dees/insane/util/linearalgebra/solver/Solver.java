@@ -77,7 +77,7 @@ public abstract class Solver {
     
   /**Returns a SolverType according to its name
    * @param label name of the SolverType
-   * @return
+   * @return 
    */
   public static SolverType getSolverType(String label) {
     SolverType solverType = SolverType.getSolverTypeFromId(label);
@@ -186,9 +186,9 @@ public abstract class Solver {
     BabuskaSuiteSparseGlobalLocal(211, "Babuska SuiteSparse for Global-Local", MatrixType.Sparse)
     ;
     
-    private final int index;
-    private final String label;
-    private final MatrixType matrixType;
+    private int index;
+    private String label;
+    private MatrixType matrixType;
     
     
     private SolverType(int num, String name, MatrixType matrixType) {
