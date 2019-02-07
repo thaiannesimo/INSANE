@@ -44,18 +44,4 @@ public class SparseColtMatrix extends IMatrix implements Serializable, Cloneable
   public SparseDoubleMatrix2D getMatrixColt() {
     return this.matrix;
   }
-  
-  public static class SparseColtMatrixFactory implements MatrixFactory {
-
-    public SparseColtMatrixFactory() {
-      
-    }
-    
-    @Override
-    public IMatrix createMatrix(int nRow, int nCol) {
-      return new SparseColtMatrix(nRow, nCol);
-    }
-    
-  }
-  
 }

@@ -116,7 +116,7 @@ public class SolverTest {
   
   @Test
   public void coltLuDecomposition() {
-    LinearEquationSystems sel = new LinearEquationSystems(SolverType.SparseColtLuDecomposition);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.ColtSparseLuDecomposition);
     sel.setAMatrix(coltA);
     sel.setBVector(b);
     sel.solveEquations();
@@ -138,7 +138,7 @@ public class SolverTest {
   
   @Test
   public void coltCholeskyDecomposition() {
-    LinearEquationSystems sel = new LinearEquationSystems(SolverType.SparseColtCholeskyDecomposition);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.ColtSparseCholeskyDecomposition);
     sel.setAMatrix(coltA);
     sel.setBVector(b);
     sel.solveEquations();
@@ -158,7 +158,7 @@ public class SolverTest {
   
   @Test
   public void coltQrDecomposition() {
-    LinearEquationSystems sel = new LinearEquationSystems(SolverType.SparseColtQrDecomposition);
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.ColtSparseQrDecomposition);
     sel.setAMatrix(coltA);
     sel.setBVector(b);
     sel.solveEquations();

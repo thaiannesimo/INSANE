@@ -450,18 +450,4 @@ public class SkylineMatrix extends IMatrix implements Serializable, Cloneable {
       }
     }
   }
-  
-  public static class SkylineMatrixFactory implements MatrixFactory {
-
-    public SkylineMatrixFactory() {
-      
-    }
-    
-    @Override
-    public IMatrix createMatrix(int nRow, int nCol) {
-      return new IMatrix(nRow, nCol);
-    }
-    
-  }
-  
 }
