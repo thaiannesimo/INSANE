@@ -48,7 +48,6 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.solution.Solution.SolutionType;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -1062,7 +1061,8 @@ public abstract class Combinable implements Serializable {
    */
   public FemAssembler initAssembler(FemModel femModel, String solverTypeLabel, Solution solution) {
     SolverType solverType = Solver.getSolverType(solverTypeLabel);
-    FemAssembler femAssembler = (FemAssembler) AssemblerFactory.createInstance(femModel, solverType, SolutionType.getSolutionName(solution));
+    String solutionName = solution.getClass().getSimpleName();
+    FemAssembler femAssembler = (FemAssembler) AssemblerFactory.createInstance(femModel, solverType, solutionName);
 
     return femAssembler;
   }
