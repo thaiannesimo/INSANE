@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other3;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other4;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -94,7 +95,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   
   private boolean fillAssemblerForNewIncidences = false;
   
-  private int numberOfNewIncidences = 2;
+  private int numberOfNewIncidences = 4;
 
   private boolean discontActive = false;
   
@@ -256,7 +257,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   }
   
   //------------------------------------------------------------------------------------------------------------------------------------- \\ Test
-/*  public void updateDisplacementJump() throws Exception {
+  /*public void updateDisplacementJump() throws Exception {
     
     this.setShape(new BQ4());
     
@@ -339,7 +340,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
    * @return resDiscontEqVector An IVector with the residual vector.
    * @throws Exception An Exception can be thrown.
    */
-/*  public IVector getResidualDiscontEquilibriumVector(BemDegenerationForCsda dgn, int i) throws Exception {
+ /* public IVector getResidualDiscontEquilibriumVector(BemDegenerationForCsda dgn, int i) throws Exception {
 
     Representation repr = dgn.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
@@ -403,7 +404,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
    * @return An IMatrix.
    * @throws Exception An Exception can be thrown.
    */
-/*  public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation(BemDegenerationForCsda dgn) throws Exception {
+  /*public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation(BemDegenerationForCsda dgn) throws Exception {
 
     Representation repr = dgn.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
@@ -436,7 +437,421 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   }*/
   //------------------------------------------------------------------------------------------------------------------------------------- \\ Test
   
-  //------------------------------------------------------------------------------------------------------------------------------------- \\ Original
+  //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- \\ Original - 2 Points
+  /**
+   * A method to evaluates the displacement jump components using Newton's iterative method.
+   * @param e An IVector with the current regular part of strain.
+   * @throws Exception An exception can be thrown.
+   */
+/*    public void updateDisplacementJump() throws Exception { //Original
+
+    int j = 0;
+    IVector duJump = new IVector(displJump.getSize());
+    this.setConvergence(false);
+
+    do {
+      j++;
+      if (j > maxIter) {
+        System.out.print("\n Non-convergence during displacement jump evaluation. \n\n");
+        break;
+      }
+
+      IVector f = this.getResidualDiscontEquilibriumVector();
+      f.scale(-1.0);
+      IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
+      duJump.set(new LinearEquationSystems().croutSolver(dfdu, f));
+      displJump.add(duJump);
+
+      if (displJump.norm() > zero) {
+        if ((duJump.norm() / displJump.norm()) < tolerance) {
+          this.setConvergence(true);
+        }
+      } else {
+        if ((duJump.norm() / zero) < tolerance) {
+          this.setConvergence(true);
+        }
+      }
+    } while (!conv);
+
+  }*/
+  
+    /**
+   * A method to evaluates the residual equilibrium vector in the discontinuity surface.
+   * @param regStrain An IVector with the regular and continuous part of the strain.
+   * @return resDiscontEqVector An IVector with the residual vector.
+   * @throws Exception An Exception can be thrown.
+   */
+/*   public IVector getResidualDiscontEquilibriumVector() throws Exception { //Original
+    
+    IVector akVectorTotal = new IVector(4);
+    
+    IVector stressVectorTotal = new IVector(6);
+    
+    IMatrix ckMatrixTotal = new IMatrix(4,4);
+    
+    IMatrix mbNcTmatrixTotal = new IMatrix(4,6);
+
+    for(int i=0; i<numberOfNewIncidences; i++){
+      
+      ElementNode elementNode = this.getIncidence().get(i);
+      
+      Representation repr = ((BemNode) elementNode.getNode()).getDgn().getRepresentation();
+      
+      AnalysisModel am = repr.getAnalysisModel(); 
+      
+      IMatrix matrixNc = ((BemAnalysisModel) am)
+          .getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
+      
+      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
+      mbNcT.transpose();
+      
+      IVector regStrain = new IVector((IVector) ((BemNode) elementNode.getNode()).getDgn()
+          .getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+      
+      IMatrix matrixEo = am.getDualInternalVariablesOperator(((BemNode) elementNode.getNode()).getDgn().getMaterial().getPs());
+
+      this.setShape(new BQ4());
+      
+      IPoint3d incidPointCartCoord = elementNode.getNode().getPoint();
+      
+      IPoint3d incidPointNatCoord = this.getNaturalCoords(incidPointCartCoord);
+      
+      setShape(new BQ1Other2());
+      
+      double mFunctionValue = 0.0;
+      
+      if(i == 0) {
+        
+        mFunctionValue = +0.5;
+        
+      } else if (i == 1) {
+        
+        mFunctionValue = +0.5;
+        
+      }
+
+      //double mFunctionValue = this.calcMfunction(incidPointNatCoord);
+      
+      IVector graPhiVector = this.getGradPhiVector(incidPointNatCoord);
+    
+    //-----------------------------------------------------------------------------------
+      
+      IMatrix gradPhiMatrix = ((BemAnalysisModel) am)
+          .getSymmetricPartOfAGradientVectorAsMatrix(graPhiVector);
+    
+      IMatrix mMatrix = this.calcMmatrix(incidPointCartCoord);
+    
+      IMatrix jMatrix = this.calcJmatrix();
+    
+    //-----------------------------------------------------------------------------------
+      
+      IMatrix initialStrainAux1 = gradPhiMatrix.mul2(mMatrix);
+      
+      IMatrix initialStrainAux2 = jMatrix.scale2(mFunctionValue);
+      
+      initialStrainAux2.scale(-1.0);
+      
+      IMatrix initialStrainAux3 = initialStrainAux1.add2(initialStrainAux2);
+      
+      IVector initialStrain = initialStrainAux3.mul(displJump);
+      
+      initialStrain.scale(-1.0);
+
+    //-----------------------------------------------------------------------------------
+    
+      IVector interfaceStrain = new IVector(regStrain);
+      
+      interfaceStrain.add(initialStrain);
+      
+      IMatrix interfaceStrainAux1 = matrixNc.mul2(mMatrix);
+      
+      IVector interfaceStrainAux2 = interfaceStrainAux1.mul(displJump);
+      
+      IVector interfaceStrainAux3 = interfaceStrainAux2.scale2(1/discontBandwidth);
+    
+      interfaceStrain.add(interfaceStrainAux3);
+    
+      IVector interfaceStress = repr.getCm().mountDualInternalVariableVector(interfaceStrain, am,
+        ((BemNode) elementNode.getNode()).getDgn().getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
+    
+      interfaceStress = am.modifyDualInternalVariablesVector(interfaceStress,
+        ((BemNode) elementNode.getNode()).getDgn().getGeometricProperties());
+    
+    //-----------------------------------------------------------------------------------
+      
+      IVector akVector = (mbNcT.mul2(matrixEo)).mul(regStrain);
+      
+      IMatrix akMatrix = ((mbNcT.mul2(matrixEo)).mul2(gradPhiMatrix)).mul2(mMatrix);
+      
+      IMatrix bkMatrix = ((mbNcT.mul2(matrixEo)).mul2(jMatrix)).scale2(mFunctionValue);
+      
+      akMatrix.scale(-1.0);
+      
+      IMatrix ckMatrix = bkMatrix.add2(akMatrix);
+      
+    //-----------------------------------------------------------------------------------
+    
+      akVectorTotal.setElement(2*i, akVector.getElement(0));
+      akVectorTotal.setElement((2*i)+1, akVector.getElement(1));
+      
+      stressVectorTotal.setElement(3*i, interfaceStress.getElement(0));
+      stressVectorTotal.setElement((3*i)+1, interfaceStress.getElement(1));
+      stressVectorTotal.setElement((3*i)+2, interfaceStress.getElement(2));
+      
+      for(int j=0; j<4; j++){
+        ckMatrixTotal.setElement(2*i, j, ckMatrix.getElement(0, j));
+        ckMatrixTotal.setElement((2*i)+1, j, ckMatrix.getElement(1, j));
+      }
+      
+      mbNcTmatrixTotal.setElement(2*i, 3*i, mbNcT.getElement(0, 0));
+      mbNcTmatrixTotal.setElement(2*i, (3*i)+1, mbNcT.getElement(0, 1));
+      mbNcTmatrixTotal.setElement(2*i, (3*i)+2, mbNcT.getElement(0, 2));
+      
+      mbNcTmatrixTotal.setElement((2*i)+1, 3*i, mbNcT.getElement(1, 0));
+      mbNcTmatrixTotal.setElement((2*i)+1, (3*i)+1, mbNcT.getElement(1, 1));
+      mbNcTmatrixTotal.setElement((2*i)+1, (3*i)+2, mbNcT.getElement(1, 2));
+
+    }
+    
+    IVector fTotalAux1 = ckMatrixTotal.mul(displJump);
+    
+    IVector fTotalAux2 = mbNcTmatrixTotal.mul(stressVectorTotal);
+    
+    fTotalAux2.scale(-1.0);
+
+    IVector fTotal = new IVector(akVectorTotal);
+    
+    fTotal.add(fTotalAux1);
+    
+    fTotal.add(fTotalAux2);
+    
+    return fTotal;
+
+  }*/
+  
+  /**
+   * A method to evaluates the tangential operator for linearization of the
+   * discontinuity surface equilibrium equation, used in Newton's method.
+   * @return An IMatrix.
+   * @throws Exception An Exception can be thrown.
+   */
+/*  public IMatrix getTangOpForInterfaceEquilibriumEqEvaluation() throws Exception { //Original
+    
+    IMatrix derivedStressMatrixTotal = new IMatrix(6,6);
+    
+    IMatrix gammaMatrixTotal = new IMatrix(6,4);
+    
+    IMatrix ckMatrixTotal = new IMatrix(4,4);
+    
+    IMatrix mbNcTmatrixTotal = new IMatrix(4,6);
+
+    //-----------------------------------------------------------------------------------
+
+    for(int i=0; i<numberOfNewIncidences; i++){
+      
+      ElementNode elementNode = this.getIncidence().get(i);
+      
+      Representation repr = ((BemNode) elementNode.getNode()).getDgn().getRepresentation(); 
+      
+      AnalysisModel am = repr.getAnalysisModel(); 
+      
+      IMatrix matrixNc = ((BemAnalysisModel) am)
+          .getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
+      
+      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
+      mbNcT.transpose();
+
+      IMatrix matrixEo = am.getDualInternalVariablesOperator(((BemNode) elementNode.getNode()).getDgn().getMaterial().getPs());
+      
+      this.setShape(new BQ4());
+      
+      IPoint3d incidPointCartCoord = elementNode.getNode().getPoint();
+      
+      IPoint3d incidPointNatCoord = this.getNaturalCoords(incidPointCartCoord);
+      
+      setShape(new BQ1Other2());
+      
+      double mFunctionValue = 1.0;
+      
+      if(i == 0) {
+        
+        mFunctionValue = +0.5;
+        
+      } else if (i == 1) {
+        
+        mFunctionValue = +0.5;
+        
+      }
+      
+      //double mFunctionValue = this.calcMfunction(incidPointNatCoord);
+      
+      IVector graPhiVector = this.getGradPhiVector(incidPointNatCoord);
+    
+     //-----------------------------------------------------------------------------------
+        
+     IMatrix gradPhiMatrix = ((BemAnalysisModel) am)
+        .getSymmetricPartOfAGradientVectorAsMatrix(graPhiVector);
+    
+     IMatrix mMatrix = this.calcMmatrix(incidPointCartCoord);
+    
+     IMatrix jMatrix = this.calcJmatrix();
+     
+     //-----------------------------------------------------------------------------------
+    
+    IMatrix residualDerivedStressAux1 = jMatrix.scale2(mFunctionValue);
+    
+    IMatrix residualDerivedStressAux2 = matrixNc.mul2(mMatrix);
+    
+    IMatrix residualDerivedStressAux3 = residualDerivedStressAux2.scale2(1/discontBandwidth);
+    
+    IMatrix residualDerivedStressAux4 = gradPhiMatrix.mul2(mMatrix);
+    
+    residualDerivedStressAux4.scale(-1.0);
+    
+    IMatrix residualDerivedStress = residualDerivedStressAux1.add2(residualDerivedStressAux3);
+    
+    residualDerivedStress.add(residualDerivedStressAux4);
+
+    //------------------------------------------------------------------------------- 
+    
+    IMatrix matrixInterfaceEt = repr.getCm()
+        .mountCt(am, ((BemDegenerationForCsda) ((BemNode) elementNode.getNode()).getDgn()).getMaterial(), repr.getConstitutiveVariables()); 
+    
+    matrixInterfaceEt = am.modifyDualInternalVariablesOperator(matrixInterfaceEt, ((BemDegenerationForCsda) ((BemNode) elementNode.getNode()).getDgn()).getGeometricProperties());
+
+    //------------------------------------------------------------------------------- 
+    
+    IMatrix akMatrix = ((mbNcT.mul2(matrixEo)).mul2(gradPhiMatrix)).mul2(mMatrix);
+    
+    IMatrix bkMatrix = ((mbNcT.mul2(matrixEo)).mul2(jMatrix)).scale2(mFunctionValue);
+    
+    akMatrix.scale(-1.0);
+    
+    IMatrix ckMatrix = bkMatrix.add2(akMatrix);
+    
+  //-----------------------------------------------------------------------------------
+
+    derivedStressMatrixTotal.setElement(3*i, 3*i, matrixInterfaceEt.getElement(0, 0));
+    derivedStressMatrixTotal.setElement(3*i, (3*i)+1, matrixInterfaceEt.getElement(0, 1));
+    derivedStressMatrixTotal.setElement(3*i, (3*i)+2, matrixInterfaceEt.getElement(0, 2));
+    
+    derivedStressMatrixTotal.setElement((3*i)+1, 3*i, matrixInterfaceEt.getElement(1, 0));
+    derivedStressMatrixTotal.setElement((3*i)+1, (3*i)+1, matrixInterfaceEt.getElement(1, 1));
+    derivedStressMatrixTotal.setElement((3*i)+1, (3*i)+2, matrixInterfaceEt.getElement(1, 2));
+    
+    derivedStressMatrixTotal.setElement((3*i)+2, 3*i, matrixInterfaceEt.getElement(2, 0));
+    derivedStressMatrixTotal.setElement((3*i)+2, (3*i)+1, matrixInterfaceEt.getElement(2, 1));
+    derivedStressMatrixTotal.setElement((3*i)+2, (3*i)+2, matrixInterfaceEt.getElement(2, 2));
+    
+    for(int j=0; j<4; j++){
+      ckMatrixTotal.setElement(2*i, j, ckMatrix.getElement(0, j));
+      ckMatrixTotal.setElement((2*i)+1, j, ckMatrix.getElement(1, j));
+    }
+    
+    for(int j=0; j<4; j++){
+      gammaMatrixTotal.setElement(3*i, j, residualDerivedStress.getElement(0, j));
+      gammaMatrixTotal.setElement((3*i)+1, j, residualDerivedStress.getElement(1, j));
+      gammaMatrixTotal.setElement((3*i)+2, j, residualDerivedStress.getElement(2, j));
+    }
+    
+    mbNcTmatrixTotal.setElement(2*i, 3*i, mbNcT.getElement(0, 0));
+    mbNcTmatrixTotal.setElement(2*i, (3*i)+1, mbNcT.getElement(0, 1));
+    mbNcTmatrixTotal.setElement(2*i, (3*i)+2, mbNcT.getElement(0, 2));
+    mbNcTmatrixTotal.setElement((2*i)+1, 3*i, mbNcT.getElement(1, 0));
+    mbNcTmatrixTotal.setElement((2*i)+1, (3*i)+1, mbNcT.getElement(1, 1));
+    mbNcTmatrixTotal.setElement((2*i)+1, (3*i)+2, mbNcT.getElement(1, 2));
+
+    }
+    
+    IMatrix dfduTotalAux1 = (mbNcTmatrixTotal.mul2(derivedStressMatrixTotal)).mul2(gammaMatrixTotal);
+    
+    dfduTotalAux1.scale(-1.0);
+    
+    IMatrix dfduTotal = new IMatrix(ckMatrixTotal);
+    
+    dfduTotal.add(dfduTotalAux1);
+    
+    return dfduTotal;
+
+  }*/
+  
+/*  public IMatrix calcMmatrix(IPoint3d pCartCoord){
+    
+    IPoint3d p1, p2;
+    
+    double x1, x2, y1, y2, a, b, c, e, m1, m2;
+    
+    p1 = this.getIncidence().get(0).getNode().getPoint();
+    p2 = this.getIncidence().get(1).getNode().getPoint();
+    
+    x1 = p1.getX();
+    x2 = p2.getX();
+    y1 = p1.getY();
+    y2 = p2.getY();
+    
+    a = -((2*x1) - (2*x2))/(Math.pow(x1, 2) - (2*x1*x2) + Math.pow(x2, 2) + Math.pow(y1, 2) - (2*y1*y2) + Math.pow(y2, 2));
+    b = -((2*y1) - (2*y2))/(Math.pow(x1, 2) - (2*x1*x2) + Math.pow(x2, 2) + Math.pow(y1, 2) - (2*y1*y2) + Math.pow(y2, 2));
+
+    c = (Math.pow(x1, 2) - Math.pow(x2, 2) + Math.pow(y1, 2) - Math.pow(y2, 2))/(Math.pow(x1, 2) - (2*x1*x2) + Math.pow(x2, 2) + Math.pow(y1, 2) - (2*y1*y2) + Math.pow(y2, 2));
+
+    e = (a*pCartCoord.getX()) + (b*pCartCoord.getY()) + c;
+    
+    if(e < 0.0) {
+      e = -1.0;
+    } else {
+      e = 1.0;
+    }
+    
+    m1 = (1-e)/2;
+    m2 = (1+e)/2;
+    
+    IMatrix mMatrix = new IMatrix(2,4);
+    
+    mMatrix.setElement(0, 0, m1);
+    mMatrix.setElement(1, 1, m1);
+    mMatrix.setElement(0, 2, m2);
+    mMatrix.setElement(1, 3, m2);
+    
+    return mMatrix;
+    
+  }*/
+  
+/*  public IMatrix calcJmatrix(){
+    
+    IPoint3d p1, p2;
+    
+    double x1, x2, y1, y2, a, b;
+    
+    p1 = this.getIncidence().get(0).getNode().getPoint();
+    p2 = this.getIncidence().get(1).getNode().getPoint();
+    
+    x1 = p1.getX(); 
+    x2 = p2.getX();
+    y1 = p1.getY();
+    y2 = p2.getY();
+
+    a = -((2*x1) - (2*x2))/(Math.pow(x1, 2) - (2*x1*x2) + Math.pow(x2, 2) + Math.pow(y1, 2) - (2*y1*y2) + Math.pow(y2, 2));
+    b = -((2*y1) - (2*y2))/(Math.pow(x1, 2) - (2*x1*x2) + Math.pow(x2, 2) + Math.pow(y1, 2) - (2*y1*y2) + Math.pow(y2, 2));
+
+    IMatrix jMatrix = new IMatrix(3,4);
+    
+    jMatrix.setElement(0, 0, -0.5*a);
+    jMatrix.setElement(0, 2, +0.5*a);
+    jMatrix.setElement(1, 1, -0.5*b);
+    jMatrix.setElement(1, 3, +0.5*b);
+    jMatrix.setElement(2, 0, -0.25*b);
+    jMatrix.setElement(2, 1, -0.25*a);
+    jMatrix.setElement(2, 2, +0.25*b);
+    jMatrix.setElement(2, 3, +0.25*a);
+
+    return jMatrix;
+    
+  }*/
+ 
+  //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- \\ Original - 2 Points
+  
+  //---------------------------------------------------------------------------------- \\ Test - 4 Points
+  
   /**
    * A method to evaluates the displacement jump components using Newton's iterative method.
    * @param e An IVector with the current regular part of strain.
@@ -670,9 +1085,9 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       
       setShape(new BQ1Other2());
       
-      double mFunctionValue = 0.0;
+      double mFunctionValue = 1.0;
       
-      if(i == 0) {
+/*      if(i == 0) {
         
         mFunctionValue = +0.5;
         
@@ -680,7 +1095,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         
         mFunctionValue = +0.5;
         
-      }
+      }*/
       
       //double mFunctionValue = this.calcMfunction(incidPointNatCoord);
       
@@ -773,8 +1188,96 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     return dfduTotal;
 
   }
- 
-  //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- \\ Original
+  
+  public IMatrix calcMgradMatrix(IPoint3d pNatCoord){ 
+
+    double dM1dE, dM1dN, dM2dE, dM2dN, 
+    dM3dE, dM3dN, dM4dE, dM4dN, e, n;
+
+    e = pNatCoord.getX();
+    n = pNatCoord.getY();
+
+    dM1dE = (0.25)*(-1+n);
+    dM1dN = (0.25)*(-1+e);   
+
+    dM2dE = (0.25)*(1-n);
+    dM2dN = (0.25)*(-1-e);
+
+    dM3dE = (0.25)*(1+n);
+    dM3dN = (0.25)*(1+e);
+
+    dM4dE = (0.25)*(-1-n);
+    dM4dN = (0.25)*(1-e);
+
+    IMatrix mGradMatrix = new IMatrix(4,8);
+
+    mGradMatrix.setElement(0, 0, dM1dE);
+    mGradMatrix.setElement(1, 1, dM1dE);
+    mGradMatrix.setElement(0, 2, dM2dE);
+    mGradMatrix.setElement(1, 3, dM2dE);
+    mGradMatrix.setElement(0, 4, dM3dE);
+    mGradMatrix.setElement(1, 5, dM3dE);
+    mGradMatrix.setElement(0, 6, dM4dE);
+    mGradMatrix.setElement(1, 7, dM4dE);
+    mGradMatrix.setElement(2, 0, dM1dN);
+    mGradMatrix.setElement(3, 1, dM1dN);
+    mGradMatrix.setElement(2, 2, dM2dN);
+    mGradMatrix.setElement(3, 3, dM2dN);
+    mGradMatrix.setElement(2, 4, dM3dN);
+    mGradMatrix.setElement(3, 5, dM3dN);
+    mGradMatrix.setElement(2, 6, dM4dN);
+    mGradMatrix.setElement(3, 7, dM4dN);
+
+    return mGradMatrix;
+
+  }
+  
+  public IMatrix calcJMatrix(IPoint3d pNatCoord){
+    
+    IMatrix cartNodalCoord = this.getCartesianNodalCoordsMatrix();
+
+    double dM1dE, dM1dN, dM2dE, dM2dN, 
+    dM3dE, dM3dN, dM4dE, dM4dN, e, n;
+
+    e = pNatCoord.getX();
+    n = pNatCoord.getY();
+
+    dM1dE = (0.25)*(-1+n);
+    dM1dN = (0.25)*(-1+e);   
+
+    dM2dE = (0.25)*(1-n);
+    dM2dN = (0.25)*(-1-e);
+
+    dM3dE = (0.25)*(1+n);
+    dM3dN = (0.25)*(1+e);
+
+    dM4dE = (0.25)*(-1-n);
+    dM4dN = (0.25)*(1-e);
+
+    IMatrix mGradMatrix = new IMatrix(4,8);
+
+    mGradMatrix.setElement(0, 0, dM1dE);
+    mGradMatrix.setElement(1, 1, dM1dE);
+    mGradMatrix.setElement(0, 2, dM2dE);
+    mGradMatrix.setElement(1, 3, dM2dE);
+    mGradMatrix.setElement(0, 4, dM3dE);
+    mGradMatrix.setElement(1, 5, dM3dE);
+    mGradMatrix.setElement(0, 6, dM4dE);
+    mGradMatrix.setElement(1, 7, dM4dE);
+    mGradMatrix.setElement(2, 0, dM1dN);
+    mGradMatrix.setElement(3, 1, dM1dN);
+    mGradMatrix.setElement(2, 2, dM2dN);
+    mGradMatrix.setElement(3, 3, dM2dN);
+    mGradMatrix.setElement(2, 4, dM3dN);
+    mGradMatrix.setElement(3, 5, dM3dN);
+    mGradMatrix.setElement(2, 6, dM4dN);
+    mGradMatrix.setElement(3, 7, dM4dN);
+
+    return mGradMatrix;
+
+  }
+  
+  //---------------------------------------------------------------------------------- \\ Test - 4 Points
   
   public void initDiscontParametersOfNewIncidences(){
     
@@ -795,7 +1298,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
       IPoint3d pNatCoord = getNaturalCoords(pCartCoord);
       
-      setShape(new BQ1Other2());
+      setShape(new BQ1Other4());
     
       IVector geomGradVector = getGradPhiVector(pNatCoord);
     
@@ -803,9 +1306,9 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       
       IMatrix jMatrix = calcJmatrix();
       
-      double mFunction = 0.0;
+      double mFunction = 1.0;
       
-      if(j == 0) {
+/*      if(j == 0) {
         
         mFunction = +0.5;
         
@@ -813,7 +1316,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         
         mFunction = +0.5;
         
-      }
+      }*/
     
       //double mFunction = calcMfunction(pNatCoord);
     
@@ -829,121 +1332,11 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
   }
   
-  public IMatrix calcMmatrix(IPoint3d pCartCoord){
-    
-    IPoint3d p1, p2;
-    
-    double x1, x2, y1, y2, a, b, c, e, m1, m2;
-    
-    p1 = this.getIncidence().get(0).getNode().getPoint();
-    p2 = this.getIncidence().get(1).getNode().getPoint();
-    
-    x1 = p1.getX();
-    x2 = p2.getX();
-    y1 = p1.getY();
-    y2 = p2.getY();
-    
-    a = -((2*x1) - (2*x2))/(Math.pow(x1, 2) - (2*x1*x2) + Math.pow(x2, 2) + Math.pow(y1, 2) - (2*y1*y2) + Math.pow(y2, 2));
-    b = -((2*y1) - (2*y2))/(Math.pow(x1, 2) - (2*x1*x2) + Math.pow(x2, 2) + Math.pow(y1, 2) - (2*y1*y2) + Math.pow(y2, 2));
 
-    c = (Math.pow(x1, 2) - Math.pow(x2, 2) + Math.pow(y1, 2) - Math.pow(y2, 2))/(Math.pow(x1, 2) - (2*x1*x2) + Math.pow(x2, 2) + Math.pow(y1, 2) - (2*y1*y2) + Math.pow(y2, 2));
-
-    e = (a*pCartCoord.getX()) + (b*pCartCoord.getY()) + c;
-    
-    if(e < 0.0) {
-      e = -1.0;
-    } else {
-      e = 1.0;
-    }
-    
-    m1 = (1-e)/2;
-    m2 = (1+e)/2;
-    
-    IMatrix mMatrix = new IMatrix(2,4);
-    
-    mMatrix.setElement(0, 0, m1);
-    mMatrix.setElement(1, 1, m1);
-    mMatrix.setElement(0, 2, m2);
-    mMatrix.setElement(1, 3, m2);
-    
-    return mMatrix;
-    
-  }
   
-/*  public IMatrix calcMgradMatrix(IPoint3d pNatCoord){ 
-    
-    double dM1dE, dM1dN, dM2dE, dM2dN, 
-           dM3dE, dM3dN, dM4dE, dM4dN, e, n;
-    
-    e = pNatCoord.getX();
-    n = pNatCoord.getY();
-    
-    dM1dE = (0.25)*(-1+n);
-    dM1dN = (0.25)*(-1+e);   
-    
-    dM2dE = (0.25)*(1-n);
-    dM2dN = (0.25)*(-1-e);
-    
-    dM3dE = (0.25)*(1+n);
-    dM3dN = (0.25)*(1+e);
+
   
-    dM4dE = (0.25)*(-1-n);
-    dM4dN = (0.25)*(1-e);
-    
-    IMatrix mGradMatrix = new IMatrix(4,8);
-    
-    mGradMatrix.setElement(0, 0, dM1dE);
-    mGradMatrix.setElement(1, 1, dM1dE);
-    mGradMatrix.setElement(0, 2, dM2dE);
-    mGradMatrix.setElement(1, 3, dM2dE);
-    mGradMatrix.setElement(0, 4, dM3dE);
-    mGradMatrix.setElement(1, 5, dM3dE);
-    mGradMatrix.setElement(0, 6, dM4dE);
-    mGradMatrix.setElement(1, 7, dM4dE);
-    mGradMatrix.setElement(2, 0, dM1dN);
-    mGradMatrix.setElement(3, 1, dM1dN);
-    mGradMatrix.setElement(2, 2, dM2dN);
-    mGradMatrix.setElement(3, 3, dM2dN);
-    mGradMatrix.setElement(2, 4, dM3dN);
-    mGradMatrix.setElement(3, 5, dM3dN);
-    mGradMatrix.setElement(2, 6, dM4dN);
-    mGradMatrix.setElement(3, 7, dM4dN);
-    
-    return mGradMatrix;
-    
-  }*/
-  
-  public IMatrix calcJmatrix(){
-    
-    IPoint3d p1, p2;
-    
-    double x1, x2, y1, y2, a, b;
-    
-    p1 = this.getIncidence().get(0).getNode().getPoint();
-    p2 = this.getIncidence().get(1).getNode().getPoint();
-    
-    x1 = p1.getX(); 
-    x2 = p2.getX();
-    y1 = p1.getY();
-    y2 = p2.getY();
 
-    a = -((2*x1) - (2*x2))/(Math.pow(x1, 2) - (2*x1*x2) + Math.pow(x2, 2) + Math.pow(y1, 2) - (2*y1*y2) + Math.pow(y2, 2));
-    b = -((2*y1) - (2*y2))/(Math.pow(x1, 2) - (2*x1*x2) + Math.pow(x2, 2) + Math.pow(y1, 2) - (2*y1*y2) + Math.pow(y2, 2));
-
-    IMatrix jMatrix = new IMatrix(3,4);
-    
-    jMatrix.setElement(0, 0, -0.5*a);
-    jMatrix.setElement(0, 2, +0.5*a);
-    jMatrix.setElement(1, 1, -0.5*b);
-    jMatrix.setElement(1, 3, +0.5*b);
-    jMatrix.setElement(2, 0, -0.25*b);
-    jMatrix.setElement(2, 1, -0.25*a);
-    jMatrix.setElement(2, 2, +0.25*b);
-    jMatrix.setElement(2, 3, +0.25*a);
-
-    return jMatrix;
-    
-  }
   
   public double calcMfunction(IPoint3d pNatCoord){
     
@@ -993,11 +1386,11 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
     
     IVector normal = new IVector(am.getDominion());
-    //normal.setElement(0, n1);
-    //normal.setElement(1, n2);
+    normal.setElement(0, n1);
+    normal.setElement(1, n2);
     //---------------------------------
-    normal.setElement(0, +1.0); 
-    normal.setElement(1, 0.0);
+    //normal.setElement(0, +1.0); 
+    //normal.setElement(1, 0.0);
     //---------------------------------
     normal.scale(1.0 / normal.norm());
 

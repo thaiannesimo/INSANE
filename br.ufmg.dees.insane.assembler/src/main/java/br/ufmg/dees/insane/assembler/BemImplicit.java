@@ -909,7 +909,7 @@ public class BemImplicit extends BemAssembler {
               IMatrix dFdU = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getTangOpForInterfaceEquilibriumEqEvaluation();
               ((BemDegenerationForCsda) bn.getDgn()).setDfDuMatrix(dFdU);
 
-              for(int i = 0; i< ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getIncidence().size(); i++){
+/*              for(int i = 0; i< ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getIncidence().size(); i++){
                 ElementNode en = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getIncidence().get(i);
                 BemNode bnEn = (BemNode) en.getNode();
                 IMatrix mInterfaceEt = bnEn.getDgn().getRepresentation().getCm().mountCt(bnEn.getDgn().getRepresentation().getAnalysisModel(), bnEn.getDgn().getMaterial(), bnEn.getDgn().getRepresentation().getConstitutiveVariables());
@@ -921,7 +921,7 @@ public class BemImplicit extends BemAssembler {
                   ((BemDegenerationForCsda) bn.getDgn()).setMinterfaceEt2matrix(mInterfaceEt);
                 }
 
-              }
+              }*/
             }
             
             //-------------------------------------------------------------------------------------------------------------------------------------------------
@@ -2441,8 +2441,8 @@ public class BemImplicit extends BemAssembler {
    */
   public HashMap<String, IMatrix> expandMatricesSizesForNewIncidences(ArrayList<BemElement> newbes) {
     
-    setiAddsizeOfS(+3);
-    setiAddNumOfEqInternalDoF(+2);
+    setiAddsizeOfS(+9);
+    setiAddNumOfEqInternalDoF(+6);
     setiAddNumExpEqElementNodesDoF(0);
     
     if (getiAddNumExpEqElementNodesDoF() != 0) {
@@ -2732,7 +2732,7 @@ public class BemImplicit extends BemAssembler {
       
     }
     
-    if(aux == 2){
+    if(aux == 4){
       
       boolean isStrainInitialField = false;
 

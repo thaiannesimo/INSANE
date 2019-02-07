@@ -485,9 +485,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
     if (this.getDiscontActiveStatus()) {
       
-      if(isNewNode) {
+      if(isNewNode == false) {
         //------------------------------------------------------------------------------------------------ Original - Tiago
-        IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
+/*        IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
         IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
         mbNcT.transpose();
         
@@ -523,11 +523,11 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         aux.scale(-1.0);
         IMatrix mI = new IMatrix(aux.getNumRow(), aux.getNumCol());
         mI.setIdentity();
-        mEo.mul(mI.add2(aux));
+        mEo.mul(mI.add2(aux));*/
         //------------------------------------------------------------------------------------------------ Original - Tiago
       } else {
         
- /*       IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
+        IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
         
         IMatrix aux1 = mDPhi.mul2(mMatrix);
         aux1.scale(-1.0);
@@ -579,7 +579,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         aux.scale(-1.0);
         IMatrix mI = new IMatrix(aux.getNumRow(), aux.getNumCol());
         mI.setIdentity();
-        mEo.mul(mI.add2(aux));*/
+        mEo.mul(mI.add2(aux));
         
       }
 
