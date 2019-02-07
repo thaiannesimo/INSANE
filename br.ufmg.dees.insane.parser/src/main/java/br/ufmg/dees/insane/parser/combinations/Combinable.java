@@ -27,19 +27,8 @@
 package br.ufmg.dees.insane.parser.combinations;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.Assembler.AssemblerFactory;
 import br.ufmg.dees.insane.assembler.FemAssembler;
-import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
-import br.ufmg.dees.insane.assembler.FemAssemblerParColt;
-import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
-import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.assembler.GFemAssemblerFlameMatrix;
-import br.ufmg.dees.insane.assembler.GFemAssemblerSkyline;
-import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerSparce;
-import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -48,7 +37,6 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.CcsUnidimensional;
 import br.ufmg.dees.insane.model.femmodel.shape.NcsHexahedral;
@@ -58,14 +46,12 @@ import br.ufmg.dees.insane.model.femmodel.shape.NcsTriangular;
 import br.ufmg.dees.insane.model.femmodel.shape.NcsUnidimensional;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.Solution.SolutionType;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
@@ -133,17 +119,6 @@ public abstract class Combinable implements Serializable {
    */
   protected ArrayList<Shape> getValidShapesFromInsane() {
     throw new UnsupportedOperationException("Operation not supported");
-  }
-
-  @SuppressWarnings("rawtypes")
-  protected ArrayList getValidSolverTypesFromInsane() {
-	  ArrayList<String> solverTypesId = new ArrayList<>();
-	  solverTypesId.add("Sparse");
-	  solverTypesId.add("Flame");
-	  solverTypesId.add("SkyLine");
-	  solverTypesId.add("Cholesky");
-	  solverTypesId.add("Crout");
-	  return solverTypesId;
   }
   
   /**
@@ -1044,7 +1019,6 @@ public abstract class Combinable implements Serializable {
    * Returns a String array list with the equilibrium types possibilities.
    * @return m the string array list
    */
-  @SuppressWarnings("unchecked")
   public ArrayList<String> getValidEquilibriumTypes() {
     return EquilibriumPath.getValidEquilibriumTypesFromInsane();
   }
@@ -1053,7 +1027,6 @@ public abstract class Combinable implements Serializable {
    * Returns a String array list with the specified equilibrium type.
    * @return m the string array list
    */
-  @SuppressWarnings("unchecked")
   public int getEquilibriumType(String label) {
     return EquilibriumPath.getEquilibriumType(label);
   }
@@ -1062,7 +1035,6 @@ public abstract class Combinable implements Serializable {
    * Returns a String array list with the solver types possibilities.
    * @return m the string array list
    */
-  @SuppressWarnings("unchecked")
   public ArrayList<String> getValidSolverTypes() {
     return Solver.getValidSolverTypesFromInsane();
   }
@@ -1071,7 +1043,6 @@ public abstract class Combinable implements Serializable {
    * Returns a String array list with the solver types possibilities.
    * @return m the string array list
    */
-  @SuppressWarnings("unchecked")
   public SolverType getSolverType(String label) {
     return Solver.getSolverType(label);
   }
@@ -1080,7 +1051,6 @@ public abstract class Combinable implements Serializable {
    * Returns a String array list with the solver types possibilities.
    * @return m the string array list
    */
-  @SuppressWarnings("unchecked")
   public String getSolverType(int index) {
     return Solver.getSolverTypeLabel(index);
   }
@@ -1090,10 +1060,10 @@ public abstract class Combinable implements Serializable {
    * Returns a String array list with the solver types possibilities.
    * @return m the string array list
    */
-  @SuppressWarnings("unchecked")
-  public FemAssembler initAssembler(FemModel femModel, String solverTypeLabel) {
+  public FemAssembler initAssembler(FemModel femModel, String solverTypeLabel, Solution solution) {
     SolverType solverType = Solver.getSolverType(solverTypeLabel);
-    FemAssembler femAssembler = (FemAssembler) Assembler.AssemblerFactory.createInstance(femModel, solverType);
+    FemAssembler femAssembler = (FemAssembler) AssemblerFactory.createInstance(femModel, solverType, SolutionType.getSolutionName(solution));
+
     return femAssembler;
   }
   
@@ -1136,7 +1106,7 @@ public abstract class Combinable implements Serializable {
   }
 
   /**
-   * Returns a String array list with the instanciable material classes.
+   * Returns a String array list with the instantiable material classes.
    * @return m the string array list
    */
   @SuppressWarnings("unchecked")
