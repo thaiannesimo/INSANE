@@ -805,7 +805,7 @@ public class BemImplicit extends BemAssembler {
         if(be instanceof BemElementWithEmbeddedDiscontLinearDisplacements){
           
           if(((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActive()
-              && ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getIncidence().size() == 2){
+              && ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getIncidence().size() == 4){
             
             int aux1 = 0;
             IVector ujump = null;
@@ -905,9 +905,26 @@ public class BemImplicit extends BemAssembler {
 
             //-------------------------------------------------------------------------------------------------------------------------------------------------
 
-            if(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getIncidence().size() == 2) {
+            if(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getIncidence().size() == 4) {
               IMatrix dFdU = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getTangOpForInterfaceEquilibriumEqEvaluation();
               ((BemDegenerationForCsda) bn.getDgn()).setDfDuMatrix(dFdU);
+              
+//-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+              ArrayList<IMatrix> mInterfaceEtList = new ArrayList<IMatrix>();
+              
+              for(int i = 0; i< ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getIncidence().size(); i++){
+                ElementNode en = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getIncidence().get(i);
+                BemNode bnEn = (BemNode) en.getNode();
+                IMatrix mInterfaceEt = bnEn.getDgn().getRepresentation().getCm().mountCt(bnEn.getDgn().getRepresentation().getAnalysisModel(), bnEn.getDgn().getMaterial(), bnEn.getDgn().getRepresentation().getConstitutiveVariables());
+                mInterfaceEt = bnEn.getDgn().getRepresentation().getAnalysisModel().modifyDualInternalVariablesOperator(mInterfaceEt, bnEn.getDgn().getGeometricProperties());
+                mInterfaceEtList.add(mInterfaceEt);
+
+              }
+              
+              ((BemDegenerationForCsda) bn.getDgn())
+              .setMinterfaceEtList(mInterfaceEtList);
+                            
+//-------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 /*              for(int i = 0; i< ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getIncidence().size(); i++){
                 ElementNode en = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getIncidence().get(i);
