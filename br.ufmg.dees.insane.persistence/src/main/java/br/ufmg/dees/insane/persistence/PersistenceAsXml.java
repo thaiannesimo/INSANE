@@ -271,10 +271,7 @@ import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.CohesiveCrackPropag
 import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.PhenomenaDetector;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
-import br.ufmg.dees.insane.solution.AccelerationSuperposition;
 import br.ufmg.dees.insane.solution.BemSteadyState;
-import br.ufmg.dees.insane.solution.CentralDifference;
-import br.ufmg.dees.insane.solution.DisplacementSuperposition;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
@@ -284,14 +281,11 @@ import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
 import br.ufmg.dees.insane.solution.NewmarkBeta;
-import br.ufmg.dees.insane.solution.NonLinearNewmarkBeta;
-import br.ufmg.dees.insane.solution.NonLinearWilsonTheta;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.Solution.SolutionFactory;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.WilsonTheta;
-import br.ufmg.dees.insane.solution.Solution.SolutionFactory;
-import br.ufmg.dees.insane.solution.Solution.SolutionType;
 import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.GeneralizedDisplacementControl;
@@ -391,6 +385,7 @@ import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
 
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
+
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and
@@ -991,11 +986,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // Read "<Solution ...>"
       OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
       String solutionName = (solElement.getAttributeValue(new QName(null, "class"))).trim();
-      SolutionType solutionType = SolutionType.getSolutionType(solutionName);
-      solution = SolutionFactory.createInstance(solutionType);
-
+      solution = SolutionFactory.createInstance(solutionName);
       String text;
-
+      
+      if (solution instanceof GlobalLocal) {
+        ((GlobalLocal) solution).setGlobalPath(fileName);
+      }
+      
       // Read "<NumMaxSteps ...>"
       OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxSteps"));
       if (!(xmlElement == null)) {
