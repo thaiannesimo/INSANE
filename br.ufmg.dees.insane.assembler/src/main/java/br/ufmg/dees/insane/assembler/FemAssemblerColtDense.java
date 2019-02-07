@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.DenseColtMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
-import java.util.ListIterator;
 
 
 /**

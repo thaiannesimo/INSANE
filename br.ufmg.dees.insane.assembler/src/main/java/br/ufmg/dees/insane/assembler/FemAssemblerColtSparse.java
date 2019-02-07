@@ -48,7 +48,7 @@ public class FemAssemblerColtSparse extends FemAssembler {
   @Override
   public IMatrix getCuu() throws Exception {  
     IMatrix kr = new SparseColtMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-    for(Element element : this.getModel().getElementsList()) {
+    for (Element element : this.getModel().getElementsList()) {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
       // Adding elements' stiffness matrix to model's stiffness matrix
