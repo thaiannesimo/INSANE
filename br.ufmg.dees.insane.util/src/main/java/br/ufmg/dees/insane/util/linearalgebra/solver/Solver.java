@@ -124,6 +124,8 @@ public abstract class Solver {
         return new PreConditionedConjugateGradientIncompleteCholesky();
       case SkylineLdlt:
         return new SkylineLdlt();
+      case ColtSparseConjugateGradient:
+        return new ColtSparseConjugateGradient();
       case ColtSparseBiConjugateGradient:
         return new ColtSparseBiConjugateGradient();
       case ColtSparseLuDecomposition:
@@ -132,6 +134,8 @@ public abstract class Solver {
         return new ColtSparseCholeskyDecomposition();
       case ColtSparseQrDecomposition:
         return new ColtSparseQrDecomposition();
+      case ColtDenseConjugateGradient:
+        return new ColtDenseConjugateGradient();
       case ColtDenseBiConjugateGradient:
         return new ColtDenseBiConjugateGradient();
       case ColtDenseLuDecomposition:
@@ -169,14 +173,16 @@ public abstract class Solver {
     PreConditionedConjugateGradient(7, "Preconditioned Conjugate Gradient"),
     PreConditionedConjugateGradientIncompleteCholesky(8,"Preconditioned Conjugate Gradient with Incomplete Cholesky"),
     SkylineLdlt(9, "LDL^T Decomposition with Skyline"),
-    ColtSparseBiConjugateGradient(10, "Sparse Biconjugate Gradient"),
-    ColtSparseLuDecomposition(11, "Sparse LU Decomposition"),
-    ColtSparseCholeskyDecomposition(12, "Sparse Cholesky Decomposition"),
-    ColtSparseQrDecomposition(13, "Sparse QR Decomposition"),
-    ColtDenseBiConjugateGradient(14, "Dense Biconjugate Gradient"),
-    ColtDenseLuDecomposition(15, "Dense LU Decomposition"),
-    ColtDenseCholeskyDecomposition(16, "Dense Cholesky Decomposition"),
-    ColtDenseQrDecomposition(17, "Dense QR Decomposition"),
+    ColtSparseConjugateGradient(10, "Sparse Conjugate Gradient"),
+    ColtSparseBiConjugateGradient(11, "Sparse Biconjugate Gradient"),
+    ColtSparseLuDecomposition(12, "Sparse LU Decomposition"),
+    ColtSparseCholeskyDecomposition(13, "Sparse Cholesky Decomposition"),
+    ColtSparseQrDecomposition(14, "Sparse QR Decomposition"),
+    ColtDenseConjugateGradient(15, "Dense Conjugate Grandient"),
+    ColtDenseBiConjugateGradient(16, "Dense Biconjugate Gradient"),
+    ColtDenseLuDecomposition(17, "Dense LU Decomposition"),
+    ColtDenseCholeskyDecomposition(18, "Dense Cholesky Decomposition"),
+    ColtDenseQrDecomposition(19, "Dense QR Decomposition"),
     Flame(100, "Flame"),
     SuiteSparse(200, "SuiteSparse"),
     BabuskaSuiteSparse(201, "Babuska SuiteSparse"),
