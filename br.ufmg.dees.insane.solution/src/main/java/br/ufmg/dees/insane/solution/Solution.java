@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
@@ -236,6 +235,105 @@ public abstract class Solution extends Observable {
   public void setGlobalLocalIterations(int globalLocalIterations) {
     GlobalLocalIterations = globalLocalIterations;
   }
-
   
+  public enum SolutionType {
+    SteadyState("Steady State"),
+    InfluenceLine("Influence Line"),
+    StaticEquilibriumPath("Static Equilibrium Path"),
+    ModalVibration("Modal Vibration"),
+    NewmarkBeta("Newmark Beta"),
+    AccelerationSuperposition("Acceleration Superposition"),
+    DisplacementSuperposition("Displacement Superposition"),
+    CentralDifference("Central Difference"),
+    WilsonTheta("Wilson Theta"),
+    NonLinearNewmarkBeta("NonLinear Newmark Beta"),
+    NonLinearWilsonTheta("NonLinear Wilson Theta"),
+    GlobalLocal("Global Local"),
+    BemSteadyState("Bem Steady State")
+    ;
+    
+    private String label;
+    
+    private SolutionType(String name) {
+      this.setLabel(name);
+    }
+
+    public String getLabel() {
+      return label;
+    }
+
+    public void setLabel(String label) {
+      this.label = label;
+    }
+
+    /**
+     * @param name
+     * @return
+     */
+    public static SolutionType getSolutionType(String solutionName) {
+      for (SolutionType solutionType : SolutionType.values()) {
+        if (solutionType.name().equals(solutionName)) {
+          return solutionType;
+        }
+      }
+      return null;
+    }
+    
+    /**
+     * @param solution
+     * @return
+     */
+    public static String getSolutionName(Solution solution) {
+      for (SolutionType solutionType : SolutionType.values()) {
+        if (solutionType.getClass().getCanonicalName().equals(solution.getClass().getCanonicalName())) {
+          return solutionType.getClass().getName();
+        }
+      }
+      return null;
+    }
+  }
+  
+  public static class SolutionFactory {
+    
+    /**
+     * The factory method to create a object Assembler.
+     * @param solutionType 
+     * @return a new Assembler corresponding to the input parameters
+     * @throws Exception 
+     */
+    public static Solution createInstance(SolutionType solutionType) throws Exception {
+      switch (solutionType) {
+        case SteadyState:
+          return new SteadyState();
+        case InfluenceLine:
+          return new InfluenceLine();
+        case StaticEquilibriumPath:
+          return new StaticEquilibriumPath();
+        case ModalVibration:
+          return new ModalVibration();
+        case NewmarkBeta:
+          return new NewmarkBeta();
+        case AccelerationSuperposition:
+          return new AccelerationSuperposition();
+        case DisplacementSuperposition:
+          return new DisplacementSuperposition();
+        case CentralDifference:
+          return new CentralDifference();
+        case WilsonTheta:
+          return new WilsonTheta();
+        case NonLinearNewmarkBeta:
+          return new NonLinearNewmarkBeta();
+        case NonLinearWilsonTheta:
+          return new NonLinearWilsonTheta();
+        case GlobalLocal:
+          return new GlobalLocal();
+        case BemSteadyState:
+          return new BemSteadyState();
+        default:
+          throw new Exception("Invalid Solution Class");
+      }
+    }
+    
+  }
+ 
 }
