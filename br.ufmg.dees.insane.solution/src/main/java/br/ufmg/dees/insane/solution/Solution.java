@@ -236,104 +236,45 @@ public abstract class Solution extends Observable {
     GlobalLocalIterations = globalLocalIterations;
   }
   
-  public enum SolutionType {
-    SteadyState("Steady State"),
-    InfluenceLine("Influence Line"),
-    StaticEquilibriumPath("Static Equilibrium Path"),
-    ModalVibration("Modal Vibration"),
-    NewmarkBeta("Newmark Beta"),
-    AccelerationSuperposition("Acceleration Superposition"),
-    DisplacementSuperposition("Displacement Superposition"),
-    CentralDifference("Central Difference"),
-    WilsonTheta("Wilson Theta"),
-    NonLinearNewmarkBeta("NonLinear Newmark Beta"),
-    NonLinearWilsonTheta("NonLinear Wilson Theta"),
-    GlobalLocal("Global Local"),
-    BemSteadyState("Bem Steady State")
-    ;
-    
-    private String label;
-    
-    private SolutionType(String name) {
-      this.setLabel(name);
-    }
 
-    public String getLabel() {
-      return label;
-    }
-
-    public void setLabel(String label) {
-      this.label = label;
-    }
-
-    /**
-     * @param name
-     * @return
-     */
-    public static SolutionType getSolutionType(String solutionName) {
-      for (SolutionType solutionType : SolutionType.values()) {
-        if (solutionType.name().equals(solutionName)) {
-          return solutionType;
-        }
-      }
-      return null;
-    }
-    
-    /**
-     * @param solution
-     * @return
-     */
-    public static String getSolutionName(Solution solution) {
-      for (SolutionType solutionType : SolutionType.values()) {
-        if (solutionType.getClass().getCanonicalName().equals(solution.getClass().getCanonicalName())) {
-          return solutionType.getClass().getName();
-        }
-      }
-      return null;
-    }
-  }
-  
   public static class SolutionFactory {
     
     /**
      * The factory method to create a object Assembler.
-     * @param solutionType 
      * @return a new Assembler corresponding to the input parameters
-     * @throws Exception 
+     * @throws Exception If an invalid solution name is passed
      */
-    public static Solution createInstance(SolutionType solutionType) throws Exception {
-      switch (solutionType) {
-        case SteadyState:
-          return new SteadyState();
-        case InfluenceLine:
-          return new InfluenceLine();
-        case StaticEquilibriumPath:
-          return new StaticEquilibriumPath();
-        case ModalVibration:
-          return new ModalVibration();
-        case NewmarkBeta:
-          return new NewmarkBeta();
-        case AccelerationSuperposition:
-          return new AccelerationSuperposition();
-        case DisplacementSuperposition:
-          return new DisplacementSuperposition();
-        case CentralDifference:
-          return new CentralDifference();
-        case WilsonTheta:
-          return new WilsonTheta();
-        case NonLinearNewmarkBeta:
-          return new NonLinearNewmarkBeta();
-        case NonLinearWilsonTheta:
-          return new NonLinearWilsonTheta();
-        case GlobalLocal:
-          return new GlobalLocal();
-        case BemSteadyState:
-          return new BemSteadyState();
-        default:
-          throw new Exception("Invalid Solution Class");
+    public static Solution createInstance(String solutionName) throws Exception {
+    
+      if (solutionName.equals(SteadyState.class.getSimpleName())) {
+        return new SteadyState();
+      } else if (solutionName.equals(InfluenceLine.class.getSimpleName())) {
+        return new InfluenceLine();
+      } else if (solutionName.equals(StaticEquilibriumPath.class.getSimpleName())) {
+        return new StaticEquilibriumPath();
+      } else if (solutionName.equals(ModalVibration.class.getSimpleName())) {
+        return new ModalVibration();
+      } else if (solutionName.equals(NewmarkBeta.class.getSimpleName())) {
+        return new NewmarkBeta();
+      } else if (solutionName.equals(AccelerationSuperposition.class.getSimpleName())) {
+        return new AccelerationSuperposition();
+      } else if (solutionName.equals(DisplacementSuperposition.class.getName())) {
+        return new DisplacementSuperposition();
+      } else if (solutionName.equals(CentralDifference.class.getSimpleName())) {
+        return new CentralDifference();
+      } else if (solutionName.equals(WilsonTheta.class.getSimpleName())) {
+        return new WilsonTheta();
+      } else if (solutionName.equals(NonLinearNewmarkBeta.class.getSimpleName())) {
+        return new NonLinearNewmarkBeta();
+      } else if (solutionName.equals(NonLinearWilsonTheta.class.getSimpleName())) {
+        return new NonLinearWilsonTheta();
+      } else if (solutionName.equals(GlobalLocal.class.getSimpleName())) {
+        return new GlobalLocal();
+      } else if (solutionName.equals(BemSteadyState.class.getSimpleName())) {
+        return new BemSteadyState();
+      } else {
+        throw new Exception("Invalid Solution Class");
       }
     }
-    
   }
- 
 }
