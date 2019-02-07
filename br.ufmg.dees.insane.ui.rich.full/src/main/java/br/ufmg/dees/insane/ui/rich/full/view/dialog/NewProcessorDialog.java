@@ -460,7 +460,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
         }
 
         FemModel femModel = intFrame.getFemModel();
-        femAssembler = combinable.initAssembler(femModel, solverTypeLabel);
+        femAssembler = combinable.initAssembler(femModel, solverTypeLabel, solution);
         femAssembler.setModel(femModel);
         solution.setAssembler(femAssembler);
         intFrame.setSolution(solution);
