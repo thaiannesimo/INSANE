@@ -842,6 +842,26 @@ public interface Assembler {
             return new FemAssemblerFlameMatrix();
           case SuiteSparse:
             return new FemAssemblerSparse();
+          case ColtSparseConjugateGradient:
+            return new FemAssemblerColtSparse();
+          case ColtSparseBiConjugateGradient:
+            return new FemAssemblerColtSparse();
+          case ColtSparseLuDecomposition:
+            return new FemAssemblerColtSparse();
+          case ColtSparseCholeskyDecomposition:
+            return new FemAssemblerColtSparse();
+          case ColtSparseQrDecomposition:
+            return new FemAssemblerColtSparse();
+          case ColtDenseConjugateGradient:
+            return new FemAssemblerColtDense();
+          case ColtDenseBiConjugateGradient:
+            return new FemAssemblerColtDense();
+          case ColtDenseLuDecomposition:
+            return new FemAssemblerColtDense();
+          case ColtDenseCholeskyDecomposition:
+            return new FemAssemblerColtDense();
+          case ColtDenseQrDecomposition:
+            return new FemAssemblerColtDense();
           default:
             return new FemAssembler();
         }
