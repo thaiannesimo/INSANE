@@ -290,6 +290,8 @@ import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.WilsonTheta;
+import br.ufmg.dees.insane.solution.Solution.SolutionFactory;
+import br.ufmg.dees.insane.solution.Solution.SolutionType;
 import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.GeneralizedDisplacementControl;
@@ -988,36 +990,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // ***TAGS FOR SOLUTION DATA INPUT***
       // Read "<Solution ...>"
       OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
-      if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
-        solution = new SteadyState();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("InfluenceLine")) {
-        solution = new InfluenceLine();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("StaticEquilibriumPath")) {
-        solution = new StaticEquilibriumPath();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModalVibration")) {
-        solution = new ModalVibration();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NewmarkBeta")) {
-        solution = new NewmarkBeta();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("AccelerationSuperposition")) {
-        solution = new AccelerationSuperposition();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("DisplacementSuperposition")) {
-        solution = new DisplacementSuperposition();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("CentralDifference")) {
-        solution = new CentralDifference();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("WilsonTheta")) {
-        solution = new WilsonTheta();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLinearNewmarkBeta")) {
-        solution = new NonLinearNewmarkBeta();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLinearWilsonTheta")) {
-        solution = new NonLinearWilsonTheta();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocal")) {
-        solution = new GlobalLocal();
-        ((GlobalLocal) solution).setGlobalPath(fileName);
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(BemSteadyState.class.getSimpleName())) {
-        solution = new BemSteadyState();
-      } else {
-        throw new Exception("Invalid Solution Class");
-      }
+      String solutionName = (solElement.getAttributeValue(new QName(null, "class"))).trim();
+      SolutionType solutionType = SolutionType.getSolutionType(solutionName);
+      solution = SolutionFactory.createInstance(solutionType);
 
       String text;
 
