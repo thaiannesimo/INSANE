@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.util.linearalgebra.solver;
 
 import static org.junit.Assert.assertArrayEquals;
 
+import br.ufmg.dees.insane.util.linearalgebra.DenseColtMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
@@ -21,7 +22,8 @@ public class SolverTest {
   private final IMatrix a = new IMatrix(matrix);
   private final IVector b = new IVector(vector);
   private final IVector b2 = new IVector(vector2);
-  private final IMatrix coltA = new SparseColtMatrix(matrix);
+  private final IMatrix coltSparseMatrix = new SparseColtMatrix(matrix);
+  private final IMatrix coltDenseMatrix = new DenseColtMatrix(matrix);
   
   IVector x;
   
@@ -115,9 +117,9 @@ public class SolverTest {
   }
   
   @Test
-  public void coltLuDecomposition() {
+  public void coltSparseLuDecomposition() {
     LinearEquationSystems sel = new LinearEquationSystems(SolverType.ColtSparseLuDecomposition);
-    sel.setAMatrix(coltA);
+    sel.setAMatrix(coltSparseMatrix);
     sel.setBVector(b);
     sel.solveEquations();
     assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
@@ -137,9 +139,9 @@ public class SolverTest {
   }
   
   @Test
-  public void coltCholeskyDecomposition() {
+  public void coltSparseCholeskyDecomposition() {
     LinearEquationSystems sel = new LinearEquationSystems(SolverType.ColtSparseCholeskyDecomposition);
-    sel.setAMatrix(coltA);
+    sel.setAMatrix(coltSparseMatrix);
     sel.setBVector(b);
     sel.solveEquations();
     assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
@@ -157,9 +159,9 @@ public class SolverTest {
   }
   
   @Test
-  public void coltQrDecomposition() {
+  public void coltSparseQrDecomposition() {
     LinearEquationSystems sel = new LinearEquationSystems(SolverType.ColtSparseQrDecomposition);
-    sel.setAMatrix(coltA);
+    sel.setAMatrix(coltSparseMatrix);
     sel.setBVector(b);
     sel.solveEquations();
     assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
@@ -170,6 +172,147 @@ public class SolverTest {
     assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);
     
     IMatrix newA = new SparseColtMatrix(matrix);
+    sel.setAMatrix(newA);
+    sel.solveEquations();
+    
+    assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);    
+  }
+  
+  @Test
+  public void coltSparseConjugateGradient() {
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.ColtSparseConjugateGradient);
+    sel.setAMatrix(coltSparseMatrix);
+    sel.setBVector(b);
+    sel.solveEquations();
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
+    
+    //Testando aproveitamento da matriz QR já gerada
+    sel.setBVector(b2);
+    sel.solveEquations();
+    assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);
+    
+    IMatrix newA = new SparseColtMatrix(matrix);
+    sel.setAMatrix(newA);
+    sel.solveEquations();
+    
+    assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);    
+  }
+  
+  @Test
+  public void coltSparseBiConjugateGradient() {
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.ColtSparseBiConjugateGradient);
+    sel.setAMatrix(coltSparseMatrix);
+    sel.setBVector(b);
+    sel.solveEquations();
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
+    
+    //Testando aproveitamento da matriz QR já gerada
+    sel.setBVector(b2);
+    sel.solveEquations();
+    assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);
+    
+    IMatrix newA = new SparseColtMatrix(matrix);
+    sel.setAMatrix(newA);
+    sel.solveEquations();
+    
+    assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);    
+  }
+  
+  
+  @Test
+  public void coltDenseLuDecomposition() {
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.ColtDenseLuDecomposition);
+    sel.setAMatrix(coltDenseMatrix);
+    sel.setBVector(b);
+    sel.solveEquations();
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
+    
+    //Testando aproveitamento da matriz QR já gerada
+    sel.setBVector(b2);
+    sel.solveEquations();
+    assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);
+    
+    IMatrix newA = new DenseColtMatrix(matrix);
+    sel.setAMatrix(newA);
+    sel.solveEquations();
+    
+    assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);    
+  }
+  
+  @Test
+  public void coltDenseCholeskyDecomposition() {
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.ColtDenseCholeskyDecomposition);
+    sel.setAMatrix(coltDenseMatrix);
+    sel.setBVector(b);
+    sel.solveEquations();
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
+    
+    //Testando aproveitamento da matriz QR já gerada
+    sel.setBVector(b2);
+    sel.solveEquations();
+    assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);
+    
+    IMatrix newA = new DenseColtMatrix(matrix);
+    sel.setAMatrix(newA);
+    sel.solveEquations();
+    
+    assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);    
+  }
+  
+  @Test
+  public void coltDenseQrDecomposition() {
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.ColtDenseQrDecomposition);
+    sel.setAMatrix(coltDenseMatrix);
+    sel.setBVector(b);
+    sel.solveEquations();
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
+    
+    //Testando aproveitamento da matriz QR já gerada
+    sel.setBVector(b2);
+    sel.solveEquations();
+    assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);
+    
+    IMatrix newA = new DenseColtMatrix(matrix);
+    sel.setAMatrix(newA);
+    sel.solveEquations();
+    
+    assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);    
+  }
+  
+  @Test
+  public void coltDenseConjugateGradient() {
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.ColtDenseConjugateGradient);
+    sel.setAMatrix(coltDenseMatrix);
+    sel.setBVector(b);
+    sel.solveEquations();
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
+    
+    //Testando aproveitamento da matriz QR já gerada
+    sel.setBVector(b2);
+    sel.solveEquations();
+    assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);
+    
+    IMatrix newA = new DenseColtMatrix(matrix);
+    sel.setAMatrix(newA);
+    sel.solveEquations();
+    
+    assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);    
+  }
+  
+  @Test
+  public void coltDenseBiConjugateGradient() {
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.ColtDenseBiConjugateGradient);
+    sel.setAMatrix(coltDenseMatrix);
+    sel.setBVector(b);
+    sel.solveEquations();
+    assertArrayEquals(answer, sel.getXVector().getVector(), 1e-5);    
+    
+    //Testando aproveitamento da matriz QR já gerada
+    sel.setBVector(b2);
+    sel.solveEquations();
+    assertArrayEquals(answer2, sel.getXVector().getVector(), 1e-5);
+    
+    IMatrix newA = new DenseColtMatrix(matrix);
     sel.setAMatrix(newA);
     sel.solveEquations();
     
