@@ -26,12 +26,13 @@ public class ColtDenseLuDecomposition extends Solver {
   public IVector solveX() {
     DenseDoubleAlgebra sda = new DenseDoubleAlgebra();
     DoubleMatrix2D a = ((DenseColtMatrix) this.a).getMatrixColt();
-    DoubleMatrix1D aux = new DenseDoubleMatrix1D(this.b.getVector());
+    DoubleMatrix1D b = new DenseDoubleMatrix1D(this.b.getVector());
+    DoubleMatrix1D aux;
     if (this.lu == null) {
       this.lu = sda.lu(a);
-      this.lu.solve(aux);
+      aux = this.lu.solve(b);
     } else {
-      this.lu.solve(aux);
+      aux = this.lu.solve(b);
     }
     
     IVector x = new IVector(aux.toArray());
