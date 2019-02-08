@@ -88,8 +88,6 @@ public class DataManager implements RemoteDataManager, Serializable {
   
   public int[] onnz;
   
-  public long comm;
-  
   private ArrayList<byte[]> data;
 
   private ArrayList<Element> elementList = new ArrayList<Element>();

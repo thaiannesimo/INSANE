@@ -291,7 +291,6 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     kr.setSizeOfXuGlobal(this.dataManager.sizeOfXuGlobal);
     kr.setSizeOfXuLocal(this.dataManager.sizeOfXuLocal);
     kr.setColPtrMapped(this.dataManager.colPtrMapped);
-    kr.setCommunicator(this.dataManager.comm);
     kr.rank = this.dataManager.rank;
     
     //Element stiffness

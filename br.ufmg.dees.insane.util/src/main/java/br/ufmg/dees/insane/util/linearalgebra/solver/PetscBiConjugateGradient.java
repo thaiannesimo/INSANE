@@ -14,7 +14,7 @@ public class PetscBiConjugateGradient extends Solver {
 
     double[] y = PestcJni.solver(a.getRowPointer(), a.getColPtrMapped(), a.getAx(),
         a.getDnnz(), a.getOnnz(), this.getBVector().getVector(),
-        a.getSizeOfXuLocal(), a.getSizeOfXuGlobal(), a.getCommunicator(), x_petsc);
+        a.getSizeOfXuLocal(), a.getSizeOfXuGlobal(), x_petsc);
     
     this.x = new IVector(y);
     
