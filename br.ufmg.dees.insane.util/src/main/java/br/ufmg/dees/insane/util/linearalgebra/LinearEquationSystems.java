@@ -67,11 +67,6 @@ public class LinearEquationSystems implements Serializable {
    * Constructor .
    * @param solverType integer value for
    */
-//  public LinearEquationSystems(int solverType) {
-//    this.setSolverType(solverType);
-//    this.solver = Solver.createInstance(solverType);
-//  }
-//  
   public LinearEquationSystems(Solver.SolverType solverType) {
     this.solver = Solver.createInstance(solverType);
   }
@@ -175,7 +170,7 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * Solves the linear system A*x=b
+   * Solves the linear system A*x=b.
    */
   public void solveEquations() {
     this.solver.setAMatrix(this.a);
@@ -196,12 +191,9 @@ public class LinearEquationSystems implements Serializable {
   /**
    * CardanMethod.
    * 
-   * @param a The degree second term coefficient of the degree third equation to
-   * be resolved.
-   * @param b The degree first term coefficient of the degree third equation to
-   * be resolved.
-   * @param c The degree zero term coefficient of the degree third equation to
-   * be resolved.
+   * @param a The degree second term coefficient of the degree third equation to be resolved.
+   * @param b The degree first term coefficient of the degree third equation to be resolved.
+   * @param c The degree zero term coefficient of the degree third equation to be resolved.
    * @return The roots of the degree third equation.
    */
   public IVector cardanMethod(double a, double b, double c) {
