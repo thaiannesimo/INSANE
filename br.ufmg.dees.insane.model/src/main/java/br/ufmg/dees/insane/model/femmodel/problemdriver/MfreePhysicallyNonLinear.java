@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
@@ -62,6 +63,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
   //  System.out.println("MfreePhyssicallyNL  getIncrementalC() " + e.getLabel());
+  //  IConsole.println("Elemento Filho **********************" + e.getLabel() + " size deg " +  e.getDegenerations().size());
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     IMatrix cellStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);

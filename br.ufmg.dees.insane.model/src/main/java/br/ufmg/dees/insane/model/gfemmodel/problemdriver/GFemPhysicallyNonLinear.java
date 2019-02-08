@@ -75,7 +75,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
 	@Override
 	public IMatrix getIncrementalC(Element e) throws Exception {
 	  ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
-	  IConsole.println("Elemento Pai **********************" + e.getLabel());
+	 // IConsole.println("Elemento Pai **********************" + e.getLabel());
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		while (le.hasNext()) {
@@ -86,7 +86,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       boolean print = false; 
       //if(aux.getLabel().equals("L9")) {
         
-        IConsole.println("Elemento Filho **********************" + aux.getLabel() + " size deg " +  aux.getDegenerations().size());
+      //  IConsole.println("Elemento Filho **********************" + aux.getLabel() + " size deg " +  aux.getDegenerations().size());
        
     //    print = true;
     //  }
