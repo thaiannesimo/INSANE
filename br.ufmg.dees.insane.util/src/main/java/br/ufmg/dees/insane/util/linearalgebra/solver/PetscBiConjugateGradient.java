@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.util.linearalgebra.solver;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.SparsePetscMatrix;
 
+import cern.colt.Arrays;
 import insanepetsc.PestcJni;
 
 public class PetscBiConjugateGradient extends Solver {
@@ -16,7 +17,9 @@ public class PetscBiConjugateGradient extends Solver {
         a.getDnnz(), a.getOnnz(), this.getBVector().getVector(),
         a.getSizeOfXuLocal(), a.getSizeOfXuGlobal(), x_petsc);
     
-    this.x = new IVector(y);
+    System.out.println("Rank " + a.rank + " results: " + Arrays.toString(x_petsc));
+    
+    this.x = new IVector(x_petsc);
     
     return this.x;
   }
