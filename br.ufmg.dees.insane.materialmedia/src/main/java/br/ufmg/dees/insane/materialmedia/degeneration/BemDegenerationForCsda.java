@@ -84,10 +84,20 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   
   private IMatrix mInterfaceEt2;
   
-  boolean isNewNode = false;
+  private boolean isNewNode = false;
+  
+  int incidenceNumber;
   
   private ArrayList<IMatrix> mInterfaceEtList = new ArrayList<IMatrix>();
   // --------------------------------------------------------------------
+  
+  public void setIncidenceNumber(int incidenceNumber) {
+    this.incidenceNumber = incidenceNumber;
+  }
+
+  public int getIncidenceNumber() {
+    return this.incidenceNumber;
+  }
   
   public void setMinterfaceEtList(ArrayList<IMatrix> mInterfaceEtList) {
     this.mInterfaceEtList = mInterfaceEtList;
@@ -290,11 +300,36 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
     } else {
       
+      IVector displJumpAux = new IVector(2);
+      
+      if(incidenceNumber == 0){
+        
+        displJumpAux.setElement(0, displJump.getElement(0));
+        displJumpAux.setElement(1, displJump.getElement(1));
+        
+      } else if (incidenceNumber == 1) {
+        
+        displJumpAux.setElement(0, displJump.getElement(2));
+        displJumpAux.setElement(1, displJump.getElement(3));
+        
+      }
+      
       //updateBandwidthFromInelasticLaw();
       //this.updateDiplacementJump(strain);
       
-      //------------------------------------------------------------------------------------------------ Original - 2 Points
+
       IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
+      IVector regStrain = new IVector(strain);
+      IMatrix mdPhi = ((BemAnalysisModel) am)
+          .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
+      regStrain.add((mdPhi.mul(displJumpAux)).scale2(-1.0));
+      IVector stress = matrixEo.mul(regStrain);
+      stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
+      repr.getConstitutiveVariables().put(Degeneration.IVAR, strain);
+      repr.getConstitutiveVariables().put(Degeneration.DIVAR, stress);
+      
+      //------------------------------------------------------------------------------------------------ Original - 2 Points
+/*      IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
       IVector regStrain = new IVector(strain);
       IMatrix mdPhi = ((BemAnalysisModel) am)
           .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
@@ -308,7 +343,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       IVector stress = matrixEo.mul(totalStrain);
       stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
       repr.getConstitutiveVariables().put(Degeneration.IVAR, strain);
-      repr.getConstitutiveVariables().put(Degeneration.DIVAR, stress);
+      repr.getConstitutiveVariables().put(Degeneration.DIVAR, stress);*/
       //------------------------------------------------------------------------------------------------  Original - 2 Points
       
       
@@ -586,9 +621,29 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         
       } else {
         
+        
+        //IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
+        IMatrix invDfDu = this.dFdU.inverse();
+        IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
+        IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
+        mbNcT.transpose();
+        IMatrix mInterfaceEt = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
+        mInterfaceEt = am.modifyDualInternalVariablesOperator(mInterfaceEt, this.getGeometricProperties());
+
+        mInterfaceEt.scale(-1.0);
+        IMatrix mAux1 = new IMatrix(mEo.add2(mInterfaceEt));
+        IMatrix mAux2 = new IMatrix(mbNcT.mul2(mAux1));
+        IMatrix mAux3 = new IMatrix(invDfDu.mul2(mAux2));
+        IMatrix mAux4 = new IMatrix(mDPhi.mul2(mAux3));
+        mAux4.scale(-1.0);
+        IMatrix mI = new IMatrix(mAux4.getNumRow(), mAux4.getNumCol());
+        mI.setIdentity();
+        mEo.mul(mI.add2(mAux4));
+        
+        
         //-------------------------------------------------------------------------------------------------------------------- Original - 2 Points
         
-        IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
+/*        IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
         
         IMatrix aux1 = mDPhi.mul2(mMatrix);
         aux1.scale(-1.0);
@@ -640,7 +695,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         aux.scale(-1.0);
         IMatrix mI = new IMatrix(aux.getNumRow(), aux.getNumCol());
         mI.setIdentity();
-        mEo.mul(mI.add2(aux));
+        mEo.mul(mI.add2(aux));*/
         
         //-------------------------------------------------------------------------------------------------------------------- Original - 2 Points
         

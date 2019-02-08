@@ -808,10 +808,13 @@ public class BemImplicit extends BemAssembler {
               && ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getIncidence().size() == 2){
             
             int aux1 = 0;
+            int incidenceNumber = -1;
             IVector ujump = null;
             double discontBandwidth = 0.0;
             
             for(ElementNode n : be.getIncidence()){
+              
+              incidenceNumber += 1;
               
               aux1 += 1;
             
@@ -823,6 +826,7 @@ public class BemImplicit extends BemAssembler {
                 ujump = ((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDisplacementJumpVector();
               }
               
+              ((BemDegenerationForCsda) bn.getDgn()).setIncidenceNumber(incidenceNumber);
               ((BemDegenerationForCsda) bn.getDgn()).setDisplacementJumpVector(ujump);
               ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth(discontBandwidth);
 
@@ -906,8 +910,9 @@ public class BemImplicit extends BemAssembler {
             //-------------------------------------------------------------------------------------------------------------------------------------------------
 
             if(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getIncidence().size() == 2) {
-              //IMatrix dFdU = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getTangOpForInterfaceEquilibriumEqEvaluation();
-             // ((BemDegenerationForCsda) bn.getDgn()).setDfDuMatrix(dFdU);
+                  
+              IMatrix dFdU = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getTangOpForInterfaceEquilibriumEqEvaluation((BemDegenerationForCsda) bn.getDgn());
+              ((BemDegenerationForCsda) bn.getDgn()).setDfDuMatrix(dFdU);
               
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------
 /*              ArrayList<IMatrix> mInterfaceEtList = new ArrayList<IMatrix>();
