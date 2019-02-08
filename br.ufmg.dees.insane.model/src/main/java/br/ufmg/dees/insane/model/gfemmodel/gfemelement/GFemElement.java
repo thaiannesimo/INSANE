@@ -856,10 +856,20 @@ public class GFemElement extends ParametricElement {
     if (integrationOrder[2] != 0) {
       dgNumber = dgNumber * integrationOrder[2];
     }
-    for (int i = 1; i < dgNumber; i++) {
-      this.addDegeneration(this.getDegenerations().get(0));
+ //   for (int i = 1; i < dgNumber; i++) {
+ //     this.addDegeneration(this.getDegenerations().get(0));
+ //   }
+
+    int dgnListSize = this.getDegenerations().size();
+    
+    if(!(dgnListSize == dgNumber)){
+      int newDgns = dgNumber - dgnListSize;          
+      for (int i = 0; i < newDgns; i++) {
+        this.addDegeneration(this.getDegenerations().get(0));
+      }     
     }
 
+    
     this.elm.setIntegrationOrder(integrationOrder);
 
     this.initDegenerations();
