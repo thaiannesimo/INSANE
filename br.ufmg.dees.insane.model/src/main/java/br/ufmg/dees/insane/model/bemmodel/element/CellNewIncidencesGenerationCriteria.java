@@ -75,7 +75,7 @@ public class CellNewIncidencesGenerationCriteria {
       ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIncidence().add(elmNode);
     }
     
-    ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).setShape(new BQ1Other4());
+    ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).setShape(new BQ1Other2());
   
   }
   
