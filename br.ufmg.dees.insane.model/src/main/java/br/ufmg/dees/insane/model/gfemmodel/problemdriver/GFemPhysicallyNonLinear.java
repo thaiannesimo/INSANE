@@ -228,6 +228,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTotalC(Element e) throws Exception {
+	  IConsole.println("Element" + " " + e.getLabel());
 	  ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
     // ArrayList<Element> localElements = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS"));
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -235,13 +236,14 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
     while (le.hasNext()) {
       Element aux = le.next();
       
-   //   System.out.println("Local Element" + " " + aux.getLabel() + " " + aux.getClass());
+      
       boolean print = false; 
-      if(aux.getLabel().equals("L9")) {
-        
-        IConsole.println("Elemento enriquecido com solução GL - local - L9 ******************************************************");
-        print = false;
-      }
+      //if(aux.getLabel().equals("L9")) {
+        if (!aux.getLabel().equals(e.getLabel())){
+          IConsole.println("Elemento enriquecido com solução GL - local - " + aux.getLabel());
+          print = false;
+        }
+   //   }
       
       ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
       AnalysisModel analysisModel = e.getAnalysisModel();  

@@ -95,8 +95,6 @@ import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
-
-
 /**
 
  * A class representing a Non-Linear Solver using a Global-Local strategy.
@@ -231,6 +229,8 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	  
 	  boolean print = true; 
 	  boolean printEt3 = false; 
+	  boolean printIConsole = false; 
+	  
 	  IConsole.println("LambdaEnriquecido disp");
 		IVector xuEst =  null;
 		double uPrevious = 0.0;
@@ -260,15 +260,18 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			this.stepNumber = stpNum + 1;
 			this.setStepNumber((int) this.stepNumber);
 			this.setCurrentStepLocal(0);
+		
 			if(print){
-			System.out.println("\n----------------------------------------------------------------------------");
-			System.out.println("----------------         BLOCO DE ANÁLISE GLOBAL-LOCAL " + String.format("%02d", (int) this.stepNumber) + "        -----------");
-			System.out.println("----------------------------------------------------------------------------");
+			  System.out.println("\n----------------------------------------------------------------------------");
+			  System.out.println("----------------         BLOCO DE ANÁLISE GLOBAL-LOCAL " + String.format("%02d", (int) this.stepNumber) + "        -----------");
+			  System.out.println("----------------------------------------------------------------------------");
 			}
-			IConsole.println("\n----------------------------------------------------------------------------");
-			IConsole.println("----------------         BLOCO DE AN�LISE GLOBAL-LOCAL " + String.format("%02d", (int) this.stepNumber) + "        -----------");
-			IConsole.println("----------------------------------------------------------------------------");
-      
+			
+			if(printIConsole){
+			  IConsole.println("\n----------------------------------------------------------------------------");
+			  IConsole.println("----------------         BLOCO DE ANÁLISE GLOBAL-LOCAL " + String.format("%02d", (int) this.stepNumber) + "        -----------");
+			  IConsole.println("----------------------------------------------------------------------------");
+			}
 
 			      if (this.stepNumber > 1) {
 			        this.eraseGFemGlobalDofs();
@@ -451,9 +454,11 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			      System.out.println("---------------------------------------------------");
 			  }
 			  
-	       IConsole.println("\n---------------------------------------------------");
+			  if(printIConsole){
+	        IConsole.println("\n---------------------------------------------------");
 	        IConsole.println("Resolvendo a Etapa Global Linear Estimada  " + String.format("%02d", (int) this.stepNumber));
 	        IConsole.println("---------------------------------------------------");
+			  }
 			  
 				IVector XuInicial = globalAssembler.getXu();
 				if(print){
@@ -522,10 +527,11 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 		      System.out.println("---------------------------------------------------------------");
 				}
 				
-			  IConsole.println("\n---------------------------------------------------------------");
-        IConsole.println("Resolvendo as Etapas Local N�o Linear e Global Linear Enriquecida  " + String.format("%02d", (int) this.stepNumber));
-        IConsole.println("---------------------------------------------------------------");
-
+			  if(printIConsole){
+			    IConsole.println("\n---------------------------------------------------------------");
+          IConsole.println("Resolvendo as Etapas Local Não Linear e Global Linear Enriquecida  " + String.format("%02d", (int) this.stepNumber));
+          IConsole.println("---------------------------------------------------------------");
+			  }
 
 				if (this.iterNumber > 1) {
 					this.eraseGFemGlobalDofs();
@@ -630,10 +636,12 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 							  }
 							  
-	               IConsole.println("\n******************************************************************");
+							  if(printIConsole){
+	                IConsole.println("\n******************************************************************");
 	                IConsole.println("Resolvendo a Etapa Local Não Linear com StandardNewtonRaphson " + String.format("%02d", this.currentStepLocal));
 	                IConsole.println("******************************************************************");
-	                
+							  }
+							  
 								 if (localAssembler instanceof GFemAssembler){
 				                if (((GFemModel) stepLocal.getAssembler().getModel()).isWithCrackPropagation()) {
 				                    stepLocal.setProportionalLoad(this.getAssembler().setProportionalLoad());
@@ -744,10 +752,13 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 				    System.out.println(".....................................................................");
 				  }
 				  
-				  IConsole.println("\n.....................................................................");
-          IConsole.println("Resolvendo a Etapa Global Linear Enriquecida " + String.format("%02d", (int) this.stepNumber));
-          IConsole.println(".....................................................................");
-					sel.setBVector(new IVector(globalAssembler.getSizeOfXu()));
+				  if(printIConsole){
+				    IConsole.println("\n.....................................................................");
+				    IConsole.println("Resolvendo a Etapa Global Linear Enriquecida " + String.format("%02d", (int) this.stepNumber));
+				    IConsole.println(".....................................................................");
+				  }
+				    
+				  sel.setBVector(new IVector(globalAssembler.getSizeOfXu()));
 					globalAssembler.addLoading(loadCombination);
 
 					if ((globalAssembler instanceof GFemAssembler) && (this.restraintCombination != null)) {
@@ -3104,7 +3115,9 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 		for (int i = 0; i < this.globalAssembler.getModel().getNumberOfElements(); i++) {
 
 			GFemElement fatherElement = ((GFemElement) this.globalAssembler.getModel().getElementsList().get(i));
-
+			
+			IConsole.println("fatherElement: " + fatherElement.getLabel());
+			
 			// Informing that now we are in step 3 analysis
 
 			fatherElement.setElementValues(fatherElement.STEP_GL, 3);
@@ -3115,24 +3128,27 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 
 
-			// percorre o fatherInfo pra ver se o elemento � enriquecido
+			// percorre o fatherInfo pra ver se o elemento é enriquecido
 
 			for (int j = 0; j < fatherInfo.size(); j++) {
 
-				// se o elemento deve ser enriquecido eu descubro qual s�o os filhos
+				// se o elemento deve ser enriquecido eu descubro qual são os filhos
 
 				if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
 
-					// removendo o primeiro elemento da lista - sobra s� os elementos
+					// removendo o primeiro elemento da lista - sobra  só os elementos
 
 					// filhos
 
+				  IConsole.println("fatherInfo.get(j): " + fatherInfo.get(j).toString());
+				  
 					fatherInfo.get(j).remove(0);
 
 					//        if (this.getNumMaxSteps() == 1) {
 
-					//Débora - 21-12-18 test to fix the gl nonlinear analisis 
-		//			if (this.iterNumber == 1) {
+					//Débora - 21-12-18 test to fix the gl nonlinear analisis
+					//Débora - 10-02-2019 desfiz o comentário desta linha 
+					if (this.iterNumber == 1) {
 
 						((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
 
@@ -3154,7 +3170,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 						}
 
-				//	}
+					}
 
 
 // System.out.println("PRINT");
