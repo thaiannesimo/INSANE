@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.assembler.FemAssemblerParallel;
 import br.ufmg.dees.insane.assembler.datamanager.DataManager;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -24,17 +25,19 @@ public class ParallelSolutionApplication {
     int rank = MPI.COMM_WORLD.getRank();
     int size = MPI.COMM_WORLD.getSize();
     
+    Model model = null;
     FemAssemblerParallel asb = new FemAssemblerParallel();
     DataManager dataManager = asb.getDataManager();
     dataManager.rank = rank;
     dataManager.size = size;
     if (rank == 0) {
       ArrayList<byte[]> dataToSend = dataManager.getRemoteDataManager();
-      ParallelSolutionApplication.scatterData(dataManager, dataToSend, rank, size);
+      model = ParallelSolutionApplication.scatterData(dataManager, dataToSend, rank, size);
     } else {
       ArrayList<byte[]> dataToSend = null;
-      ParallelSolutionApplication.scatterData(dataManager,dataToSend, rank, size);
+      model = ParallelSolutionApplication.scatterData(dataManager,dataToSend, rank, size);
     }
+    asb.setModel(model);
     asb.numberEquationsParallel();
     asb.setSparseDs(rank);
 
@@ -60,20 +63,20 @@ public class ParallelSolutionApplication {
    * @throws IOException exception of I/O from readData
    * @throws MPIException 
    */
-  public static void scatterData(DataManager dataManager, ArrayList<byte[]> dataToSend, int rank, int size) throws IOException, MPIException {
+  public static Model scatterData(DataManager dataManager, ArrayList<byte[]> dataToSend, int rank, int size) throws IOException, MPIException {
     if (rank == 0) {
       for (int i = 1; i < size; i++) {
         byte[] send = dataToSend.get(i);
         MPI.COMM_WORLD.send(send, send.length, MPI.BYTE, i, 1000);
       }
-      dataManager.readData(dataToSend.get(0));
+      return dataManager.readData(dataToSend.get(0));
       
     } else {
       Status status = MPI.COMM_WORLD.probe(0, 1000);
       int length = status.getCount(MPI.BYTE);
       byte[] data = new byte[length];
       MPI.COMM_WORLD.recv(data, data.length, MPI.BYTE, 0, 1000);
-      dataManager.readData(data);
+      return dataManager.readData(data);
     }
     
   }

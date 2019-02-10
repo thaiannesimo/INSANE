@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
-
+import insanemetis.MetisJni;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -63,7 +63,6 @@ import java.util.ListIterator;
 import java.util.Set;
 import java.util.TreeSet;
 
-import insanemetis.MetisJni;
 
 
 /**
@@ -273,7 +272,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
           int a = redEquations[i];
           int b = redEquations[j];
-          if (a < 0 && b < 0 ) {
+          if (a < 0 && b < 0) {
             k.setElement((-a) - 1, (-b) - 1, k.getElement((-a) - 1, (-b) - 1) + c.getElement(i, j));
           }
         }
@@ -438,11 +437,11 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   //ARRUMAR!!!
   public IVector getNp() {
     IVector pr = new IVector(this.dataManager.sizeOfXuLocal);
-    for(Node node : this.dataManager.getNodeList()) {
+    for (Node node : this.dataManager.getNodeList()) {
       if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-          if (a > 0 && this.dataManager.dofLocation[a -1]) {
+          if (a > 0 && this.dataManager.dofLocation[a - 1]) {
             pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1,
                 pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
           }
@@ -522,7 +521,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       // DualVariable vector
       for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
         int a = redEquations[i];
-        if (a > 0 && this.dataManager.dofLocation[a-1]) {
+        if (a > 0 && this.dataManager.dofLocation[a - 1]) {
           efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
         }
       }
@@ -797,10 +796,10 @@ public class FemAssemblerParallel implements Assembler, Serializable {
      */
     this.initEquations();
 
-    for(int k = 0; k < this.rankNodeList.size(); k++) {
+    for (int k = 0; k < this.rankNodeList.size(); k++) {
       ArrayList<Node> listNodes = this.rankNodeList.get(k);
       for (Node node: listNodes) {
-     // Loop over the dofs of each node
+        //Loop over the dofs of each node
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           // Unconstrained dof
           if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
@@ -1100,29 +1099,6 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       i += nDof;
     }
     return equations;
-  }
-  
-  private boolean[] readLocalEquations(Element e) {
-    boolean[] localEquations = new boolean[e.getNumberOfDegreesOfFreedom()];
-    int i = 0;
-    ElementNode node;
-    int nodeRank;
-    int nDof;
-    ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
-    while(nodes.hasNext()) {
-      node = nodes.next();
-      nodeRank = (int) node.getNode().getNodeValuesObject("RANK");
-      nDof = node.getDofLables().getSize();
-      for (int j = 0; j < nDof; j++) {
-        if(nodeRank == this.dataManager.rank) {
-          localEquations[i] = true;
-        } else {
-          localEquations[i] = false;
-        }
-        i++;
-      }
-    }
-    return localEquations;
   }
 
   @Override
@@ -1555,7 +1531,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       }
       node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
     }
-    for(Element elm : this.dataManager.getElementList()) {
+    for (Element elm : this.dataManager.getElementList()) {
       elm.getElementValues().remove(Element.POINT_DUAL_VARIABLE);
       elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
       elm.getElementValues().remove(Element.AREA_DUAL_VARIABLE);
@@ -2982,8 +2958,11 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   }
   
   
+  /**
+   * 
+   */
+  @SuppressWarnings("unchecked")
   public void readRankElements() {
-    int countElement = 0;
     this.rankElementList = new HashMap<Integer, ArrayList<Element>>();
     int size = this.dataManager.getNumProcesses();
     
@@ -2994,24 +2973,23 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     
     for (Element e: this.femmodel.getElementsList()) {
       TreeSet<Integer> elementRankControl = new TreeSet<Integer>();
-      for(ElementNode elementNode: e.getIncidence()) {
+      for (ElementNode elementNode: e.getIncidence()) {
         Node n = elementNode.getNode();
         int rank = (int) n.getNodeValuesObject("RANK");
-        if(elementRankControl.add(rank)) {
+        if (elementRankControl.add(rank)) {
           ArrayList<Element> elementList = rankElementList.get(rank);
           elementList.add(e);
         }
       }
-      for(ElementNode elementNode: e.getIncidence()) {
+      for (ElementNode elementNode: e.getIncidence()) {
         Node n = elementNode.getNode();
         TreeSet<Integer> nodeRankControl = (TreeSet<Integer>) n.getNodeValuesObject(Node.RANK_CONTROL);
-        for(int elementRank : elementRankControl) {
-          if(nodeRankControl.add(elementRank)) {
+        for (int elementRank : elementRankControl) {
+          if (nodeRankControl.add(elementRank)) {
             rankNodeList.get(elementRank).add(n);
           }
         }
       }
-      countElement++;
     }
   }
   
