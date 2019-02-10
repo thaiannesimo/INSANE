@@ -33,6 +33,9 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 
@@ -1306,4 +1309,17 @@ public abstract class AnalysisModel implements Serializable {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
+  /**Serialize analysis model into bytes.
+   * @param dS DataOutputStream
+   * @throws IOException Exception in IO
+   */
+  public void serialize(DataOutputStream dS) throws IOException {
+    dS.writeUTF(this.getClass().getSimpleName());
+  }
+  
+  public static AnalysisModel deserialize(DataInputStream dS) throws IOException {
+    String type = dS.readUTF();
+    return AnalysisModel.createInstance(type);
+  }
+  
 }

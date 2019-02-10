@@ -35,6 +35,9 @@ import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 
 /**
@@ -499,6 +502,24 @@ public abstract class Shape {
       return new FlatShellT10();
     }
     return null;
+  }
+  
+  /**Serialize shape into bytes.
+   * @param dS DataOutputStream
+   * @throws IOException Exception in IO
+   */
+  public void serialize(DataOutputStream dS) throws IOException {
+    dS.writeUTF(this.getType());
+  }
+  
+  /**Shape deserialization.
+   * @param dS
+   * @return 
+   * @throws IOException
+   */
+  public static Shape deserialize(DataInputStream dS) throws IOException {
+    String type = dS.readUTF();
+    return Shape.createInstance(type);
   }
 
 }

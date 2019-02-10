@@ -43,8 +43,12 @@ import br.ufmg.dees.insane.util.geometricproperties.PrescribedGeometricPropertie
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 
 /**
  * A class representing a cross section whose properties are given by the user.
@@ -513,4 +517,34 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     this.getDegenerationValues().put(s, value);
   }
 
+  @Override
+  public void serialize(DataOutputStream dS) throws IOException {
+    dS.writeUTF(this.getOriginalLabel());
+    dS.writeUTF(this.getMaterial().getLabel());
+    dS.writeDouble(this.getHeight());
+    dS.writeDouble(this.getThickness());
+  }
+  
+  /**Prescribed degeneration deserialization.
+   * @param dS
+   * @return
+   * @throws IOException
+   */
+  public static PrescribedDegeneration readDegeneration(DataInputStream dS, ArrayList<Material> materialList) throws IOException {
+    PrescribedDegeneration pdg = new PrescribedDegeneration();
+    pdg.setOriginalLabel(dS.readUTF());;
+    String matLabel = dS.readUTF();
+    
+    for (Material material : materialList) {
+      if (material.getLabel().equals(matLabel)) {
+        pdg.setMaterial(material);
+        break;
+      }
+    }
+    
+    pdg.setHeight(dS.readDouble());
+    pdg.setThickness(dS.readDouble());
+    return pdg;
+  }
+  
 }

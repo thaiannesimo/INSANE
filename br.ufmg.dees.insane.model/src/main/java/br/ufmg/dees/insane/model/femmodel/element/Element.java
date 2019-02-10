@@ -70,6 +70,9 @@ import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -1958,6 +1961,113 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setIntegrationPointType(int integrationPointType) {
     this.integrationPointType = integrationPointType;
+  }
+  
+  /**Serialize element into bytes.
+   * @param dS DataOutputStream
+   * @throws IOException Exception in IO
+   */
+  public void serialize(DataOutputStream dS) throws IOException {
+    //Element Type
+    dS.writeUTF(this.getClass().getSimpleName());//Triangular
+    
+    //Element Label
+    dS.writeUTF(this.getLabel());
+    
+    //Element Shape
+    dS.writeUTF(this.getShape().getClass().getSimpleName()); //br.ufmg.dees.insane.model.femmodel.shape.T3@378b02df
+ 
+    //Element's Analysis Model 
+    dS.writeUTF(this.getAnalysisModel().getClass().getSimpleName());
+    
+    //Element's Constitutive Model
+    dS.writeUTF(this.getConstitutiveModel().getClass().getSimpleName());
+       
+    //Element's Nodes Incidence
+    dS.writeInt(this.getIncidence().size());
+    for (ElementNode node : this.getIncidence()) {
+      dS.writeUTF(node.getNode().getLabel());
+    }
+
+    //Element's Degeneration
+    //TODO verificar lista de degenerações dos elementos
+    ArrayList<Degeneration> degenList =  this.getDegenerations();
+    Degeneration degen = degenList.get(0);
+    dS.writeUTF(degen.getOriginalLabel()); //degenerations label
+
+  }
+  
+  /**Element deserialization.
+   * @param dS DataInputStream
+   * @return a new Element
+   * @throws IOException Exception in I/O
+   */
+  public static Element deserialize(DataInputStream dS, ArrayList<Node> nodeList,
+      ArrayList<Shape> shapeList, ArrayList<Degeneration> degenerationList, 
+      AnalysisModel globalAnalysisModel, ProblemDriver problemDriver) throws IOException {
+    Element e = null;
+    String type = dS.readUTF();
+    String label = dS.readUTF();
+    switch (type) {
+      case "Quadrilateral":
+        e = new Quadrilateral();
+        break;
+      case "Triangular":
+        e = new Triangular();
+        break;
+      default:
+        e = null;
+        break;
+    }
+    //Element Label
+    e.setLabel(label);
+    
+    //Element Shape
+    String shapeLabel = dS.readUTF();
+    for (Shape shape : shapeList) {
+      if (shape.getClass().getSimpleName().equals(shapeLabel)) {
+        e.setShape(shape);
+        break;
+      }
+    }
+    
+    //Settig Global Analysis Model
+    e.setGlobalAnalysisModel(globalAnalysisModel);
+    
+    //Setting Element Problem Driver
+    e.setProblemDriver(problemDriver);
+    
+    
+    //Setting Element Analysis Model
+    String elementAnalysisModel = dS.readUTF();
+    e.setAnalysisModel(AnalysisModel.createInstance(elementAnalysisModel));
+    
+    //Setting Element Constitutive Model
+    String elementConstitutiveModel = dS.readUTF();
+    ConstitutiveModel cm = ConstitutiveModel.createInstance(elementConstitutiveModel, globalAnalysisModel.getLabel());
+    e.setConstitutiveModel(cm);
+
+    //Setting Incidence
+    int nodeSize = dS.readInt();
+    for (int i = 0;i < nodeSize; i++) {
+      String nodeLabel = dS.readUTF();
+      for (Node n : nodeList) {
+        if (n.getLabel().equals(nodeLabel)) {
+          e.addNode(n);
+          break;
+        }
+      }
+    }
+    
+    //Setting Element Degenerations
+    String degenLabel = dS.readUTF();
+    for (Degeneration degeneration : degenerationList) {
+      if (degeneration.getOriginalLabel().equals(degenLabel)) {
+        e.addDegeneration(degeneration);
+        break;
+      }
+    }
+    return e;
   }
 
 }

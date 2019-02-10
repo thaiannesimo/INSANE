@@ -35,6 +35,8 @@ import br.ufmg.dees.insane.util.geometricproperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -533,6 +535,14 @@ public abstract class Degeneration implements Serializable {
       return Thickness.class.getSimpleName();
     }
     return null;
+  }
+  
+  /**Serialize degeneration into bytes.
+   * @param dS DataOutputStream
+   * @throws IOException Exception in IO
+   */
+  public void serialize(DataOutputStream dS) throws IOException {
+    
   }
 
 }

@@ -32,6 +32,9 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -989,6 +992,32 @@ public abstract class Material implements Serializable, Documentable {
     double elasticity = this.getMaterialValues(Material.ELASTICITY);
     double poisson = this.getMaterialValues(Material.POISSON);
     return am.getBulkModulus(elasticity, poisson);
+  }
+  
+  /**Serialize material into bytes.
+   * @param dS DataOutputStream
+   * @throws IOException Exception in IO
+   */
+  public void serialize(DataOutputStream dS) throws IOException {
+    dS.writeUTF(this.getLabel());
+    dS.writeUTF(this.getClass().getSimpleName());
+    dS.writeDouble(this.getMaterialValues(Material.ELASTICITY));
+    dS.writeDouble(this.getMaterialValues(Material.POISSON));
+  }
+  
+  /**Material deserialization.
+   * @param dS
+   * @return
+   * @throws IOException
+   */
+  public static Material deserialize(DataInputStream dS) throws IOException {
+    String label = dS.readUTF();
+    Material mat = Material.createInstance(dS.readUTF());
+    mat.setLabel(label);
+    mat.setMaterialValues(Material.ELASTICITY, dS.readDouble());
+    mat.setMaterialValues(Material.POISSON, dS.readDouble());
+    
+    return mat; 
   }
 
 }

@@ -39,6 +39,9 @@ import br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver.CohesiveCrackProble
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 
@@ -515,6 +518,19 @@ public abstract class ProblemDriver implements Serializable {
     }
 
     return null;
+  }
+  
+  /**Serialize problem driver into bytes.
+   * @param dS DataOutputStream
+   * @throws IOException Exception in IO
+   */
+  public void serialize(DataOutputStream dS) throws IOException {
+    dS.writeUTF(this.getLabel());
+  }
+  
+  public static ProblemDriver deserialize(DataInputStream dS) throws IOException {
+    String label = dS.readUTF();
+    return ProblemDriver.createInstance(label);
   }
 
 }

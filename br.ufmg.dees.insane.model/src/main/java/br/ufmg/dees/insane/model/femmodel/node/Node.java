@@ -31,16 +31,20 @@ import br.ufmg.dees.insane.model.xfemmodel.enrichmentitem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 
@@ -259,10 +263,6 @@ public class Node extends IPoint3d implements java.io.Serializable {
     return (PointValues) nodeValues.get(key);
   }
   
-  public Object getNodeValuesObject(String key) {
-    return nodeValues.get(key);
-  }
-
   /**
    * The method return the nodeValues.
    * @return Returns The nodeValues.
@@ -270,6 +270,12 @@ public class Node extends IPoint3d implements java.io.Serializable {
   public HashMap<String, Object> getNodeValues() {
     return this.nodeValues;
   }
+  
+  //TODO: trocar nome da função?
+  public Object getNodeValuesObject(String key) {
+    return nodeValues.get(key);
+  }
+
 
   /**
    * Returns true if the node has the point values for the key.
@@ -568,4 +574,129 @@ public class Node extends IPoint3d implements java.io.Serializable {
   private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
     stream.defaultReadObject();
   }
+  
+  
+  /**Serialize node in to bytes.
+   * @param dS DataOutputStream
+   * @throws IOException Exception in IO
+   */
+  //TODO terminar serialização dos nós
+  public void serialize(DataOutputStream dS) throws IOException {
+    //Node Label
+    dS.writeUTF(this.getLabel());
+    
+    //Node Coordinates
+    double[] coord = this.getCoords();
+    dS.writeDouble(coord[0]);
+    dS.writeDouble(coord[1]);
+    dS.writeDouble(coord[2]);
+    
+    //Node Angle
+    dS.writeDouble(this.getAngle());
+    
+    HashMap<String, Object> nodeValues = this.getNodeValues();
+    
+    //Node DOF Labels
+    StringPointValues spv = (StringPointValues) nodeValues.get(Node.DOF_LABELS);
+    ArrayList<String> stringPointValue = spv.getStringPointValue();
+    dS.writeInt(stringPointValue.size());
+    Iterator<String> iterSpv = stringPointValue.iterator();
+    while (iterSpv.hasNext()) {
+      dS.writeUTF(iterSpv.next());
+    }
+    
+    
+    //Node Restraints
+    BooleanPointValues bpv = (BooleanPointValues) nodeValues.get(Node.RESTRAINTS);
+    ArrayList<Boolean> booleanPointValue = bpv.getBooleanPointValue();
+    Iterator<Boolean> iterBpv = booleanPointValue.iterator();
+    while (iterBpv.hasNext()) {
+      Boolean restraint = iterBpv.next();
+      dS.writeBoolean(restraint);
+    }
+    
+    //Node Equations
+    IntPointValues ipv = (IntPointValues) nodeValues.get(Node.EQUATIONS);
+    for (int i = 0; i < this.getNumberOfDegreesOfFreedom(); i++) {
+      dS.writeInt(ipv.getIntPointValue(i));
+    }
+    
+    //Node Rank
+    dS.writeInt((int) this.getNodeValuesObject(Node.RANK));
+    
+//    if(nodeValues.containsKey(Node.COEFFICIENTS_C)) {
+//      dS.writeInt(8);
+//      DoublePointValues dpv = (DoublePointValues) nodeValues.get(Node.COEFFICIENTS_C);
+//      ArrayList<Double> doublePointValue = dpv.getDoublePointValue();
+//      Iterator<Double> iterDPV = doublePointValue.iterator();
+//      while(iterDPV.hasNext()) {
+//        double coef = iterDPV.next();
+//        dS.writeDouble(coef);
+//      }
+//  }
+  }
+  
+  /**Node deserialization.
+   * @param dS
+   * @return
+   * @throws IOException
+   */
+  public static Node deserialize(DataInputStream dS) throws IOException {
+    Node node = new Node();;
+    
+    //Node Label
+    node.setLabel(dS.readUTF());
+    
+    //Node Coordinates
+    IPoint3d coord = new IPoint3d();
+    coord.setX(dS.readDouble());
+    coord.setY(dS.readDouble());
+    coord.setZ(dS.readDouble());
+    node.setPoint(coord);
+    
+    //Node Angle
+    node.setAngle(dS.readDouble());
+    
+    //Node DOF Label
+    int nDoF = dS.readInt();
+    StringPointValues spv = new StringPointValues();
+    for (int i = 0; i < nDoF; i++) {
+      String dofLabel = dS.readUTF();
+      spv.addPointValue(dofLabel);
+    }
+    node.setNodeValues(Node.DOF_LABELS, spv);
+    
+    //Node Restraints
+    BooleanPointValues bpv = new BooleanPointValues();
+    for (int i = 0; i < nDoF;i++) {
+      Boolean restraint = dS.readBoolean();
+      bpv.addPointValue(restraint);
+    }
+    node.setNodeValues(Node.RESTRAINTS, bpv);
+    
+    //Node Equations
+    IntPointValues ipv = new IntPointValues();
+    for (int i = 0; i < nDoF; i++) {
+      int eq = dS.readInt();
+      ipv.addPointValue(eq);
+    }
+    node.setNodeValues(Node.OLD_EQUATIONS, ipv);
+    //Node Rank
+    int rank = dS.readInt();
+    node.setNodeValues(Node.RANK, rank);
+    
+    
+    
+//    dS.readInt();
+//    
+//    DoublePointValues dpv = new DoublePointValues();
+//    for (int i = 0; i < nDoF; i++) {
+//      dpv.addPointValue(dS.readDouble());
+//    }
+//    n.setNodeValues(Node.COEFFICIENTS_C, dpv);
+//    
+    
+    return node;
+  }
+  
 }

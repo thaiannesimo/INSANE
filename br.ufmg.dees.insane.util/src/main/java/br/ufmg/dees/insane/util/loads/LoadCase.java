@@ -28,6 +28,9 @@ package br.ufmg.dees.insane.util.loads;
 
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.io.Serializable;
 
 /**
@@ -134,5 +137,39 @@ public class LoadCase implements Serializable {
   public void setLoading(Loading loadings) {
     this.loadings = loadings;
   }
+  
+  /**Serialize load case in to bytes.
+   * @param dS DataOutputStream
+   * @throws IOException Exception in IO
+   */
+  public void serialize(DataOutputStream dS) throws IOException {
+    //Writing LoadCase Label
+    dS.writeUTF(this.getLabel());
+    
+    //Writing LoadCase's Incremental Type
+    dS.writeBoolean(this.isIncremental());
+    
+    //Writing LoadCase's Function
+    this.getScalarFunction().serialize(dS);
+  }
 
+  /**LoadCase deserialization.
+   * @param dS DataInputStream
+   * @return a new LoadCase
+   * @throws IOException Exception in I/O
+   */
+  public static LoadCase deserialize(DataInputStream dS) throws IOException {
+    LoadCase loadCase = new LoadCase();
+    
+    //Reading LoadCase Label
+    loadCase.setLabel(dS.readUTF());
+    
+    //Reading LoadCase Incremental Type
+    loadCase.setIsIncremental(dS.readBoolean());
+    
+    //Reading LoadCase Function
+    loadCase.setScalarFunction(ScalarFunction.deserialize(dS));
+    
+    return loadCase;
+  }
 }

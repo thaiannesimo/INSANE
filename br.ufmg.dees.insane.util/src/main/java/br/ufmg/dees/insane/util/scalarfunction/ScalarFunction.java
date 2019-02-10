@@ -26,6 +26,10 @@
 
 package br.ufmg.dees.insane.util.scalarfunction;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+
 /**
  * A class representing a scalar function for dynamic loads.
  *
@@ -172,6 +176,76 @@ public abstract class ScalarFunction implements java.io.Serializable {
    */
   public void setEnd(double end) {
     this.end = end;
+  }
+  
+  /**Serialize scalar function in to bytes.
+   * @param dS DataOutputStream
+   * @throws IOException Exception in IO
+   */
+  public void serialize(DataOutputStream dS) throws IOException {
+    //Writing Class Name
+    dS.writeUTF(this.getClass().getSimpleName());
+    
+    //Writing ScalarFunction Label
+    dS.writeUTF(this.getLabel());
+    
+    //Writing ScalarFunction Amplitude
+    dS.writeDouble(this.getAmplitude());
+    
+    //Writing ScalarFunction Phase Angle
+    dS.writeDouble(this.getPhaseAngle());
+    
+    //Writing ScalarFunction Period
+    dS.writeDouble(this.getPeriod());
+    
+    //Writing ScalarFunction Start
+    dS.writeDouble(this.getStart());
+    
+    //Writing ScalarFunction End
+    dS.writeDouble(this.getEnd());
+
+  }
+  
+  /**ScalarFunction deserialization.
+   * @param dS DataInputStream
+   * @return a new ScalarFunction
+   * @throws IOException Exception in I/O
+   */
+  public static ScalarFunction deserialize(DataInputStream dS) throws IOException {
+    ScalarFunction function = null;
+    
+    //Reading Class Name
+    String className = dS.readUTF();
+    
+    if (className.equals(ConstantFunction.class.getSimpleName())) {
+      function = new ConstantFunction();
+    }
+    
+    //Reading Function Label
+    String functionLabel = dS.readUTF();
+    function.setLabel(functionLabel);
+    
+    //Reading ScalarFunction Amplitude
+    double amplitude = dS.readDouble();
+    function.setAmplitude(amplitude);
+    
+    //Reading ScalarFunction Phase Angle
+    double phaseAngle = dS.readDouble();
+    function.setPhaseAngle(phaseAngle);
+    
+    //Reading ScalarFunction Period
+    double period = dS.readDouble();
+    function.setPeriod(period);
+    
+    //Reading ScalarFunction Start
+    double start = dS.readDouble();
+    function.setStart(start);
+    
+    //Reading ScalarFunction End
+    double end = dS.readDouble();
+    function.setEnd(end);
+    
+    return function;    
   }
 
 }

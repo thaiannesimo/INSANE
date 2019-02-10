@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.util.loads;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.ListIterator;
@@ -129,6 +132,36 @@ public class LoadCombination implements Serializable {
         loadCases.remove(lc);
       }
     }
+  }
+  
+  /**Serialize load combination in to bytes.
+   * @param dS DataOutputStream
+   * @throws IOException Exception in IO
+   */
+  public void serialize(DataOutputStream dS) throws IOException {
+    //Writing LoadCombination's Label
+    dS.writeUTF(this.getLabel());
+    
+    //Writing LoadCombination's LoadCases
+    dS.writeInt(this.getNumberOfLoadCases());
+    for (LoadCase loadCase : this.getLoadCasesList()) {
+      loadCase.serialize(dS);
+    }
+  }
+  
+  /**LoadCombination deserialization.
+   * @param dS DataInputStream
+   * @return a new LoadCombination
+   * @throws IOException Exception in I/O
+   */
+  public static LoadCombination deserialize(DataInputStream dS) throws IOException {
+    LoadCombination loadCombination = new LoadCombination();
+    loadCombination.setLabel(dS.readUTF());
+    int loadCaseSize = dS.readInt();
+    for (int i = 0; i < loadCaseSize; i++) {
+      loadCombination.add(LoadCase.deserialize(dS));
+    }
+    return loadCombination;
   }
 
 }
