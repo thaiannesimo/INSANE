@@ -31,6 +31,8 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.SparseColtMatrix;
 
+import java.util.ArrayList;
+import java.util.TreeSet;
 
 /**
  * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>
@@ -44,10 +46,21 @@ import br.ufmg.dees.insane.util.linearalgebra.SparseColtMatrix;
 public class FemAssemblerColtSparse extends FemAssembler {
 
   private static final long serialVersionUID = 1L;
+  
+  /**  Number of NonZeros of the sparse matrix Cuu. */
+  private int nnz;
 
+  public int getNnz() {
+    return nnz;
+  }
+
+  public void setNnz(int nnz) {
+    this.nnz = nnz;
+  }
+  
   @Override
   public IMatrix getCuu() throws Exception {  
-    IMatrix kr = new SparseColtMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+    IMatrix kr = new SparseColtMatrix(this.getSizeOfXu(), this.getSizeOfXu(), this.nnz);
     for (Element element : this.getModel().getElementsList()) {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
@@ -78,7 +91,8 @@ public class FemAssemblerColtSparse extends FemAssembler {
 
   @Override
   public IMatrix getIncrementalCuu() throws Exception {
-    IMatrix kr = new SparseColtMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+    IMatrix kr = new SparseColtMatrix(this.getSizeOfXu(), this.getSizeOfXu(), this.nnz);
+    ((SparseColtMatrix)kr).setNnz(this.nnz);
     for (Element element : this.getModel().getElementsList()) {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getIncrementalC();
@@ -109,7 +123,8 @@ public class FemAssemblerColtSparse extends FemAssembler {
 
   @Override
   public IMatrix getTotalCuu() throws Exception {
-    IMatrix kr = new SparseColtMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+    IMatrix kr = new SparseColtMatrix(this.getSizeOfXu(), this.getSizeOfXu(), this.nnz);
+    ((SparseColtMatrix)kr).setNnz(this.nnz);
     for (Element element : this.getModel().getElementsList()) {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getTotalC();
@@ -138,6 +153,47 @@ public class FemAssemblerColtSparse extends FemAssembler {
     return (kr);
   }
 
+  @Override
+  public void init() {
+    this.getModel().init();
+    this.numberEquations();
+    this.calculateNnz();
+    this.initLoading();
+  }
+  
+  /**
+   * Sets the Sparse Data Structure (SDS).
+   */
+  private void calculateNnz() {
+    // Auxiliary variables
+    int n = this.getSizeOfXu(); // number of equations
+    int[] elmEqs; // Element's equation numbers
+    this.setNnz(0); // Number of non zeros
 
+    // An entry in this array list refers to a column, which stores the number
+    // all equations related to it.
+    ArrayList<TreeSet<Integer>> graph = new ArrayList<TreeSet<Integer>>(n);
+
+    // Init each row with a new Tree Set. A tree is a dynamic data structure
+    // which avoids inserting repeated elements.
+    for (int i = 0; i < n; i++) {
+      graph.add(i, new TreeSet<Integer>());
+    }
+
+    // Loop over elements' DOF's
+    for (Element e : this.getModel().getElementsList()) {
+      elmEqs = this.getElementEquations(e);
+      // Loop over element's equations
+      for (int a : elmEqs) {
+        for (int b : elmEqs) {
+          if (a > 0 && b > 0) {
+            if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown b (or vice-versa)
+              this.setNnz(this.getNnz() + 1); // counts only if it's a new coupling
+            }
+          }
+        }
+      }
+    }
+  }
 
 }
