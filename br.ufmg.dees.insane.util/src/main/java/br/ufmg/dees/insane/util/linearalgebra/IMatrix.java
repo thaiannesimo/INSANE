@@ -824,16 +824,6 @@ public class IMatrix implements Serializable, Cloneable {
         aux.setElement(i, aux.getElement(i) + this.getElement(i, k) * v1.getElement(k));
       }
     }
-    
-//    if (this.numCol != v1.getSize()) {
-//      throw (new MismatchedSizeException());
-//    }
-//    IVector aux = new IVector(this.numRow);
-//    for (int i = 0; i < this.numRow; i++) {
-//      for (int k = 0; k < this.numCol; k++) {
-//        aux.setElement(i, aux.getElement(i) + this.matrix[i][k] * v1.getElement(k));
-//      }
-//    }
     return aux;
   }
 

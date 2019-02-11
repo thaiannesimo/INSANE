@@ -12,8 +12,6 @@ public class BabuskaPccgDiag  extends Solver {
   @Override
   public IVector solveX() { 
     IMatrix k = this.a;
-    IVector f = this.b;
-
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
 
@@ -21,6 +19,7 @@ public class BabuskaPccgDiag  extends Solver {
     kn.sqrt();
     tij.divideBy(kn);
 
+    IVector f = this.b;
     IVector fn = new IVector(tij.getSize());
     fn = tij.vecDotVec(f);
 
