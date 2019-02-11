@@ -34,6 +34,7 @@ public class DataManager implements RemoteDataManager, Serializable {
   
   private static final long serialVersionUID = 1L;
   public int size;
+  
   public int rank;
   
   public Model model;
@@ -84,8 +85,6 @@ public class DataManager implements RemoteDataManager, Serializable {
   public void setData(ArrayList<byte[]> data) {
     this.data = data;
   }
-  
- 
 
   public int getNumProcesses() {
     return numProcesses;
@@ -318,78 +317,77 @@ public class DataManager implements RemoteDataManager, Serializable {
       System.out.println(line);
     }
   }
-//  
-//  public void writeVectors(int rank) throws FileNotFoundException {
-//    File fold = new File("/home/gabriela/Documents/vectors" + rank);
-//    fold.delete();
-//    File fnew = new File("/home/gabriela/Documents/vectors" + rank);
-//    PrintWriter pW = null;
-//    try {     
-//      pW = new PrintWriter(fnew);
-//      //Printing DoF's maps to global index
-//      pW.println(this.dofMapping.length);
-//      for (int i = 0; i < this.dofMapping.length; i++) {
-//        pW.println(this.dofMapping[i]);
-//      }
-//      
-//      //Printing DoF's location
-//      for (int i = 0; i < this.dofLocation.length; i++) {
-//        int c = this.dofLocation[i] ? 1 : 0;
-//        pW.println(c);
-//      }
-//      
-//      //Printing Rows' Pointer
-//      pW.println(ap.length);
-//      for (int i = 0; i < ap.length; i++) {
-//        pW.println(ap[i]);
-//      }
-//      
-//      //Printing Columns' Pointer
-//      pW.println(ai.length);
-//      for (int i = 0; i < ai.length; i++) {
-//        pW.println(ai[i]);
-//      }
-//      
-//      //Printing Matrix Values
-//      pW.println(ax.length);
-//      for (int i = 0; i < ax.length; i++) {
-//        pW.println(ax[i]);
-//      }
-//      
-//      //Printing diagonal number of nonzeros
-//      pW.println(this.dnnz.length);
-//      for (int i = 0; i < dnnz.length; i ++) {
-//        pW.println(dnnz[i]);
-//      }
-//      
-//      //Printing off-diagonal number of nonzeros
-//      pW.println(this.onnz.length);
-//      for(int i = 0; i < onnz.length; i++) {
-//        pW.println(onnz[i]);
-//      }
-//      
-//      //Printing Force Vector
-//      pW.println(this.f.length);
-//      for(int i = 0; i < this.f.length; i++) {
-//        pW.println(this.f[i]);
-//      }
-//      
-//      //Printing Global Xu
-//      pW.println(this.sizeOfXu);
-//      
-//      //Printing Local Xu
-//      pW.println(this.sizeOfXuLocal);
-//      
-//      //Printing Nonlocal Xu
-//      pW.println(this.sizeOfXuNonLocal);
-//      
-//    } finally {
-//      pW.close();
-//    }
-//  }
   
-  /**
-   * @param dataManager
+  /*public void writeVectors(int rank) throws FileNotFoundException {
+    File fold = new File("/home/gabriela/Documents/vectors" + rank);
+    fold.delete();
+    File fnew = new File("/home/gabriela/Documents/vectors" + rank);
+    PrintWriter pW = null;
+    try {     
+      pW = new PrintWriter(fnew);
+      //Printing DoF's maps to global index
+      pW.println(this.dofMapping.length);
+      for (int i = 0; i < this.dofMapping.length; i++) {
+        pW.println(this.dofMapping[i]);
+      }
+      
+      //Printing DoF's location
+      for (int i = 0; i < this.dofLocation.length; i++) {
+        int c = this.dofLocation[i] ? 1 : 0;
+        pW.println(c);
+      }
+      
+      //Printing Rows' Pointer
+      pW.println(ap.length);
+      for (int i = 0; i < ap.length; i++) {
+        pW.println(ap[i]);
+      }
+      
+      //Printing Columns' Pointer
+      pW.println(ai.length);
+      for (int i = 0; i < ai.length; i++) {
+        pW.println(ai[i]);
+      }
+      
+      //Printing Matrix Values
+      pW.println(ax.length);
+      for (int i = 0; i < ax.length; i++) {
+        pW.println(ax[i]);
+      }
+      
+      //Printing diagonal number of nonzeros
+      pW.println(this.dnnz.length);
+      for (int i = 0; i < dnnz.length; i ++) {
+        pW.println(dnnz[i]);
+      }
+      
+      //Printing off-diagonal number of nonzeros
+      pW.println(this.onnz.length);
+      for(int i = 0; i < onnz.length; i++) {
+        pW.println(onnz[i]);
+      }
+      
+      //Printing Force Vector
+      pW.println(this.f.length);
+      for(int i = 0; i < this.f.length; i++) {
+        pW.println(this.f[i]);
+      }
+      
+      //Printing Global Xu
+      pW.println(this.sizeOfXu);
+      
+      //Printing Local Xu
+      pW.println(this.sizeOfXuLocal);
+      
+      //Printing Nonlocal Xu
+      pW.println(this.sizeOfXuNonLocal);
+      
+    } finally {
+      pW.close();
+    }
+  }*/
+  
+  /**Remote Method Interface for sending data to ParallelSolutionApplication.
    */
   public void sendRemoteDataManager() {
     try {
@@ -401,8 +399,8 @@ public class DataManager implements RemoteDataManager, Serializable {
     }
   }
   
-  /**
-   * @return
+  /**Remote Method Interface for getting data from INSANE app.
+   * @return return an arraylist of bytes to be deserialized
    */
   public ArrayList<byte[]> getRemoteDataManager() {
     try {

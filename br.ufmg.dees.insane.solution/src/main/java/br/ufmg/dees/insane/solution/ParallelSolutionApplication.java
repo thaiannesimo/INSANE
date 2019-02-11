@@ -16,11 +16,10 @@ import mpi.Status;
 public class ParallelSolutionApplication {
 
   /**Main method to start parallel solutions.
-   * @param args
-   * @throws Exception
-   * @throws IOException
+   * @param args arguments to the main method
+   * @throws Exception Exception
    */
-  public static void main(String[] args) throws Exception, IOException {
+  public static void main(String[] args) throws Exception {
     MPI.Init(args);
     int rank = MPI.COMM_WORLD.getRank();
     int size = MPI.COMM_WORLD.getSize();
@@ -55,13 +54,14 @@ public class ParallelSolutionApplication {
 
   }
   
-  /**MPI method to send .
+  /**MPI method to send data to others MPI processes.
    * @param dataManager Data Manager of the solution
    * @param dataToSend ArrayList of bytes from the serialized problem.
    * @param rank my process rank
    * @param size size of processes
-   * @throws IOException exception of I/O from readData
-   * @throws MPIException 
+   * @return model
+   * @throws IOException Exception of I/O from readData
+   * @throws MPIException Exception in MPI
    */
   public static Model scatterData(DataManager dataManager, ArrayList<byte[]> dataToSend, int rank, int size) throws IOException, MPIException {
     if (rank == 0) {
