@@ -241,7 +241,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   public IMatrix getCup() throws Exception {
     IMatrix k = new IMatrix(this.dataManager.sizeOfXuLocal, this.dataManager.sizeOfXp);
 
-    for (Element element : this.dataManager.getElementList()) {
+    for (Element element : this.femmodel.getElementsList()) {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
       // Adding elements' stiffness matrix to model's stiffness matrix
@@ -293,7 +293,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     kr.rank = this.dataManager.rank;
     
     //Element stiffness
-    for (Element element : this.dataManager.getElementList()) {
+    for (Element element : this.femmodel.getElementsList()) {
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getC();
       // Adding elements' stiffness matrix to model's stiffness matrix
@@ -310,7 +310,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       }
     }
     // Adding nodal stiffness to model's stiffness matrix
-    for (Node node : this.dataManager.getLocalNodeList()) {
+    for (Node node : this.femmodel.getNodesList()) {
       if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
@@ -398,7 +398,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   public IVector getXp() {
     IVector pdv = new IVector(this.dataManager.sizeOfXp);
 
-    for (Node node : this.dataManager.getNodeList()) {
+    for (Node node : this.femmodel.getNodesList()) {
       // Storing nodes' equivalent DualVariable vector to model's prescribed X
       // vector
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
@@ -437,7 +437,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   //ARRUMAR!!!
   public IVector getNp() {
     IVector pr = new IVector(this.dataManager.sizeOfXuLocal);
-    for (Node node : this.dataManager.getNodeList()) {
+    for (Node node : this.femmodel.getNodesList()) {
       if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
           int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
@@ -514,7 +514,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   public IVector getEp() {
     IVector efv = new IVector(this.dataManager.sizeOfXuLocal);
     efv.zero();
-    for (Element element: this.dataManager.getElementList()) {
+    for (Element element: this.femmodel.getElementsList()) {
       int[] redEquations = this.getElementEquations(element);
       IVector e = element.getE();
       // Adding elements' equivalent DualVariable vector to model's equivalent
@@ -927,12 +927,12 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     int sizeOfXpNonLocal = 0;
     
     //Initializing Elements
-    for (Element e: this.dataManager.getElementList()) {
+    for (Element e: this.femmodel.getElementsList()) {
       e.init();
     }
 
     //Renumbering Nodes Equations
-    for (Node n : this.dataManager.getNodeList()) {
+    for (Node n : this.femmodel.getNodesList()) {
       newEquations = new IntPointValues();
       oldEquations = (IntPointValues) n.getNodeValues(Node.OLD_EQUATIONS);
       rankOwner = (int) n.getNodeValuesObject(Node.RANK); 
@@ -978,7 +978,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     boolean[] dofLocation = new boolean[this.dataManager.sizeOfXu];
     
     
-    for (Node n: this.dataManager.getNodeList()) {
+    for (Node n: this.femmodel.getNodesList()) {
       rankOwner = (int) n.getNodeValuesObject(Node.RANK);
       newEquations = (IntPointValues) n.getNodeValues(Node.EQUATIONS);
       oldEquations = (IntPointValues) n.getNodeValues(Node.OLD_EQUATIONS);
@@ -1017,7 +1017,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     int[] einc = new int[eincList.size()];
     einc = eincList.stream().mapToInt(j -> j).toArray();
    
-    int status;
+
     int[] epart = new int[femmodel.getElementsList().size()];
     int[] npart = new int[femmodel.getNodesList().size()];
     int[] nn = {femmodel.getNodesList().size()};
@@ -1025,7 +1025,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     System.out.println("*** Loading default x64 Metis class ***");
     System.loadLibrary("MetisJni");
     
-    status = MetisJni.partMeshDual(eptr, einc, nn, epart, npart, cores);
+    MetisJni.partMeshDual(eptr, einc, nn, epart, npart, cores);
     
     return npart;
   }
@@ -1090,7 +1090,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       node = nodes.next();
       int nDof = node.getDofLables().getSize();
       for (int j = 0; j < nDof; j++) {
-        if (nDof == this.dataManager.getGlobalAnalysisModel().getNumberOfDof(1)) {
+        if (nDof == this.femmodel.getGlobalAnalysisModel().getNumberOfDof(1)) {
           equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDofIndexes().getIntPointValue(j));
         } else {
           equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
@@ -1113,7 +1113,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     while (iterator.hasNext()) {
       LoadCase lcase = iterator.next();
       // Setting nodal loads
-      HashMap<Node, PointValues> lmap = this.dataManager.getLoading(lcase.getLabel()).getNodalValues();
+      HashMap<Node, PointValues> lmap = this.femmodel.getLoading(lcase.getLabel()).getNodalValues();
       Set<Node> keys = lmap.keySet();
       Iterator<Node> iter = keys.iterator();
       while (iter.hasNext()) {
@@ -1123,7 +1123,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
         node.addNodeValues(Node.DUAL_VARIABLE, dpv);
       }
       // Setting initial equivalent nodal loads
-      ArrayList<InitialEquivalentNodalLoad> iniEqList = this.dataManager.getLoading(lcase.getLabel()).getIniEqNodalLoad();
+      ArrayList<InitialEquivalentNodalLoad> iniEqList = this.femmodel.getLoading(lcase.getLabel()).getIniEqNodalLoad();
       Iterator<InitialEquivalentNodalLoad> iniEqIter = iniEqList.iterator();
       while (iniEqIter.hasNext()) {
         InitialEquivalentNodalLoad ienl = iniEqIter.next();
@@ -1134,7 +1134,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
         elmNode.getElementNodeValues().put(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE, dpv);
       }
       // Setting element point loads
-      HashMap<Element, ArrayList<PointLoad>> plmap = this.dataManager.getLoading(lcase.getLabel()).getElmPointLoads();
+      HashMap<Element, ArrayList<PointLoad>> plmap = this.femmodel.getLoading(lcase.getLabel()).getElmPointLoads();
       Set<Element> elmKeys = plmap.keySet();
       Iterator<Element> elmIter = elmKeys.iterator();
       while (elmIter.hasNext()) {
@@ -1148,7 +1148,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
         elm.getElementValues().put(Element.POINT_DUAL_VARIABLE, plList);
       }
       // Setting element line loads
-      HashMap<Element, ArrayList<ElementLoad>> elmap = this.dataManager.getLoading(lcase.getLabel()).getElmLineLoads();
+      HashMap<Element, ArrayList<ElementLoad>> elmap = this.femmodel.getLoading(lcase.getLabel()).getElmLineLoads();
       Set<Element> elmLineKeys = elmap.keySet();
       Iterator<Element> elmLineIter = elmLineKeys.iterator();
       while (elmLineIter.hasNext()) {
@@ -1164,7 +1164,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
         elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elLineList);
       }
       // Setting element area loads
-      HashMap<Element, ArrayList<ElementLoad>> eamap = this.dataManager.getLoading(lcase.getLabel()).getElmAreaLoads();
+      HashMap<Element, ArrayList<ElementLoad>> eamap = this.femmodel.getLoading(lcase.getLabel()).getElmAreaLoads();
       Set<Element> elmAreaKeys = eamap.keySet();
       Iterator<Element> elmAreaIter = elmAreaKeys.iterator();
       while (elmAreaIter.hasNext()) {
@@ -1180,7 +1180,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
         elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elAreaList);
       }
       // Setting element volume loads
-      HashMap<Element, ArrayList<ElementLoad>> evmap = this.dataManager.getLoading(lcase.getLabel()).getElmVolumeLoads();
+      HashMap<Element, ArrayList<ElementLoad>> evmap = this.femmodel.getLoading(lcase.getLabel()).getElmVolumeLoads();
       Set<Element> elmVolumeKeys = evmap.keySet();
       Iterator<Element> elmVolumeIter = elmVolumeKeys.iterator();
       while (elmVolumeIter.hasNext()) {
@@ -1197,7 +1197,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       }
 
       // Setting element line initial internal variable loads
-      HashMap<Element, ArrayList<ElementLoad>> eliivlmap = this.dataManager.getLoading(lcase.getLabel()).getElmLineIniIntVarLoads();
+      HashMap<Element, ArrayList<ElementLoad>> eliivlmap = this.femmodel.getLoading(lcase.getLabel()).getElmLineIniIntVarLoads();
       Set<Element> elmLineIniIntVarKeys = eliivlmap.keySet();
       Iterator<Element> elmLineIniIntVarIter = elmLineIniIntVarKeys.iterator();
       while (elmLineIniIntVarIter.hasNext()) {
@@ -1214,7 +1214,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       }
 
       // Setting element area initial internal variable loads
-      HashMap<Element, ArrayList<ElementLoad>> eaiivlmap = this.dataManager.getLoading(lcase.getLabel()).getElmAreaIniIntVarLoads();
+      HashMap<Element, ArrayList<ElementLoad>> eaiivlmap = this.femmodel.getLoading(lcase.getLabel()).getElmAreaIniIntVarLoads();
       Set<Element> elmAreaIniIntVarKeys = eaiivlmap.keySet();
       Iterator<Element> elmAreaIniIntVarIter = elmAreaIniIntVarKeys.iterator();
       while (elmAreaIniIntVarIter.hasNext()) {
@@ -1231,7 +1231,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       }
 
       // Setting element line initial internal variable loads
-      HashMap<Element, ArrayList<ElementLoad>> eviivlmap = this.dataManager.getLoading(lcase.getLabel()).getElmVolumeIniIntVarLoads();
+      HashMap<Element, ArrayList<ElementLoad>> eviivlmap = this.femmodel.getLoading(lcase.getLabel()).getElmVolumeIniIntVarLoads();
       Set<Element> elmVolumeIniIntVarKeys = eviivlmap.keySet();
       Iterator<Element> elmVolumeIniIntVarIter = elmVolumeIniIntVarKeys.iterator();
       while (elmVolumeIniIntVarIter.hasNext()) {
@@ -1248,7 +1248,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       }
 
       // Setting line element temperature variation loads
-      HashMap<Element, ArrayList<ElementLoad>> eltvmap = this.dataManager.getLoading(lcase.getLabel()).getElmLineTempVarLoads();
+      HashMap<Element, ArrayList<ElementLoad>> eltvmap = this.femmodel.getLoading(lcase.getLabel()).getElmLineTempVarLoads();
       Set<Element> elmLineTempVarKeys = eltvmap.keySet();
       Iterator<Element> elmLineTempVarIter = elmLineTempVarKeys.iterator();
       while (elmLineTempVarIter.hasNext()) {
@@ -1265,7 +1265,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       }
 
       // Setting area element temperature variation loads
-      HashMap<Element, ArrayList<ElementLoad>> eatvmap = this.dataManager.getLoading(lcase.getLabel()).getElmAreaTempVarLoads();
+      HashMap<Element, ArrayList<ElementLoad>> eatvmap = this.femmodel.getLoading(lcase.getLabel()).getElmAreaTempVarLoads();
       Set<Element> elmAreaTempVarKeys = eatvmap.keySet();
       Iterator<Element> elmAreaTempVarIter = elmAreaTempVarKeys.iterator();
       while (elmAreaTempVarIter.hasNext()) {
@@ -1282,7 +1282,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       }
 
       // Setting volume element temperature variation loads
-      HashMap<Element, ArrayList<ElementLoad>> evtvmap = this.dataManager.getLoading(lcase.getLabel()).getElmVolumeTempVarLoads();
+      HashMap<Element, ArrayList<ElementLoad>> evtvmap = this.femmodel.getLoading(lcase.getLabel()).getElmVolumeTempVarLoads();
       Set<Element> elmVolumeTempVarKeys = evtvmap.keySet();
       Iterator<Element> elmVolumeTempVarIter = elmVolumeTempVarKeys.iterator();
       while (elmVolumeTempVarIter.hasNext()) {
@@ -1299,7 +1299,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       }
 
       // Setting thermal loads
-      HashMap<Element, DoublePointValues> tlmap = this.dataManager.getLoading(lcase.getLabel()).getThermalLoads();
+      HashMap<Element, DoublePointValues> tlmap = this.femmodel.getLoading(lcase.getLabel()).getThermalLoads();
       Set<Element> tlKeys = tlmap.keySet();
       Iterator<Element> tlIter = tlKeys.iterator();
       while (tlIter.hasNext()) {
@@ -1524,14 +1524,14 @@ public class FemAssemblerParallel implements Assembler, Serializable {
 
   @Override
   public void initLoading() {
-    for (Node node : this.dataManager.getNodeList()) {
+    for (Node node : this.femmodel.getNodesList()) {
       DoublePointValues dualVar = new DoublePointValues();
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
         dualVar.addPointValue(0.0);
       }
       node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
     }
-    for (Element elm : this.dataManager.getElementList()) {
+    for (Element elm : this.femmodel.getElementsList()) {
       elm.getElementValues().remove(Element.POINT_DUAL_VARIABLE);
       elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
       elm.getElementValues().remove(Element.AREA_DUAL_VARIABLE);
@@ -2918,6 +2918,10 @@ public class FemAssemblerParallel implements Assembler, Serializable {
   }
 
   
+  /**
+   * @param npart
+   * @param cores
+   */
   public void readRankNodes(int[] npart, int cores) {    
     int nodeNumber = 1;
     this.rankNodeList = new HashMap<Integer, ArrayList<Node>>();
@@ -2957,7 +2961,6 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     this.dataManager.setNumProcesses(this.rankNodeList.size());
   }
   
-  
   /**
    * 
    */
@@ -2993,6 +2996,9 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     }
   }
   
+  /**
+   * @param rank
+   */
   public void setSparseDs(int rank) {
     // Auxiliary variables
     int n = this.dataManager.sizeOfXuLocal; // number of equations
@@ -3014,7 +3020,7 @@ public class FemAssemblerParallel implements Assembler, Serializable {
     }
 
     // Loop over elements' DOF's
-    for (Element e : this.dataManager.getElementList()) {
+    for (Element e : this.femmodel.getElementsList()) {
       elmEqs = this.getElementEquations(e);
       nd = elmEqs.length;
       // Loop over element's equations
@@ -3053,20 +3059,6 @@ public class FemAssemblerParallel implements Assembler, Serializable {
       rowPtr[i + 1] = count;
     
     }
-
-//    double ratio = (n + 1.0) * 4.0 + nnz * 12.0;
-//    ratio = ratio / (n * n * 8.0) * 100.0;
-//    System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
-//    System.out.printf("     NUMBER OF NODES . . . . . . . . . . . . . . . . (N) = ");
-//    System.out.printf("%6d\n\n", this.dataManager.getNodeList().size());
-//    System.out.printf("     NUMBER OF EQUATIONS . . . . . . . . . . . . . (NEQ) = ");
-//    System.out.printf("%6d\n\n", n);
-//    System.out.printf("     FULL STORAGE. . . . . . . . . . . . . . (NEQ x NEQ) = ");
-//    System.out.printf("%6d\n\n", (n * n));
-//    System.out.printf("     NUMBER OF NON ZERO MATRIX ELEMENTS  . . . . . (NNZ) = ");
-//    System.out.printf("%6d\n\n", nnz);
-//    System.out.printf("     STORAGE RATIO . . . . . . . . . . . . . . . . . (%%) = ");
-//    System.out.printf("%6.1f\n\n", ratio);
 
     this.dataManager.rowPtr = rowPtr;
     this.dataManager.colPtr = colPtr;

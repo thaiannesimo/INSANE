@@ -45,7 +45,7 @@ public class ParallelSolutionApplication {
     SolverType solverType = SolverType.getSolverTypeFromNumber(400);
     solution.setSolverType(solverType);
     solution.setAssemblerParallel(asb);
-    for (LoadCombination loadCombination: dataManager.getLoadCombinationList()) {
+    for (LoadCombination loadCombination: model.getLoadCombinationsList()) {
       asb.addLoading(loadCombination);
       solution.executeParallel();
     }

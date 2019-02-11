@@ -8,7 +8,6 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
-import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -30,7 +29,6 @@ import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.ListIterator;
 
 public class DataManager implements RemoteDataManager, Serializable {
   
@@ -76,26 +74,6 @@ public class DataManager implements RemoteDataManager, Serializable {
   
   private ArrayList<byte[]> data;
 
-  private ArrayList<Element> elementList = new ArrayList<Element>();
-  
-  private ArrayList<Node> nodeList = new ArrayList<Node>();
-  
-  private ArrayList<Node> localNodeList = new ArrayList<Node>();
-  
-  private ProblemDriver problemDriver;
-  
-  private AnalysisModel globalAnalysisModel;
-  
-  private ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
-  
-  private ArrayList<Shape> shapes = new ArrayList<Shape>();
-  
-  private ArrayList<Material> materials = new ArrayList<Material>();
-  
-  private ArrayList<LoadCombination> loadCombinationList = new ArrayList<LoadCombination>();
-  
-  private ArrayList<FemLoading> loadingList = new ArrayList<FemLoading>();
-  
   private static Registry registry;
   
   
@@ -107,29 +85,7 @@ public class DataManager implements RemoteDataManager, Serializable {
     this.data = data;
   }
   
-  public ArrayList<Node> getNodeList() {
-    return nodeList;
-  }
-
-  public void setNodeList(ArrayList<Node> nodeList) {
-    this.nodeList = nodeList;
-  }
-
-  public ArrayList<Element> getElementList() {
-    return elementList;
-  }
-
-  public void setElementList(ArrayList<Element> elementList) {
-    this.elementList = elementList;
-  }
-  
-  public ArrayList<Node> getLocalNodeList() {
-    return localNodeList;
-  }
-
-  public void setLocalNodeList(ArrayList<Node> localNodeList) {
-    this.localNodeList = localNodeList;
-  }
+ 
 
   public int getNumProcesses() {
     return numProcesses;
@@ -138,60 +94,12 @@ public class DataManager implements RemoteDataManager, Serializable {
   public void setNumProcesses(int numProcesses) {
     this.numProcesses = numProcesses;
   }
-  
-  public AnalysisModel getGlobalAnalysisModel() {
-    return globalAnalysisModel;
-  }
-
-  public void setGlobalAnalysisModel(AnalysisModel globalAnalysisModel) {
-    this.globalAnalysisModel = globalAnalysisModel;
-  }
 
   @Override
   public ArrayList<byte[]> sendRemoteByte() throws RemoteException {
     return this.data;
   }
 
-  public ProblemDriver getProblemDriver() {
-    return problemDriver;
-  }
-
-  public void setProblemDriver(ProblemDriver problemDriver) {
-    this.problemDriver = problemDriver;
-  }
-  
-  public void setLoadCombinationList(ArrayList<LoadCombination> loadCombinationList) {
-    this.loadCombinationList = loadCombinationList;
-  }
-  
-  public ArrayList<LoadCombination> getLoadCombinationList() {
-    return this.loadCombinationList;
-  }
-  
-  public FemLoading getLoading(String label) {
-    for (FemLoading loading: this.loadingList) {
-      if (loading.getLabel().equals(label)) {
-        return loading;
-      }
-    }
-    return null;
-  }
-  
-  /**Performs a search through DataManager's node list 
-   * @param a node's label
-   * @return node with label equals to a
-   */
-  public Node getNode(String a) {
-    Node node;
-    ListIterator<Node> nds = this.nodeList.listIterator();
-    while (nds.hasNext()) {
-      node = nds.next();
-      if (node.getLabel().equals(a)) {
-        return (node);
-      }
-    }
-    return (null);
-  }  
 
   /**Performs the serialization.
    * @param model model
@@ -279,53 +187,63 @@ public class DataManager implements RemoteDataManager, Serializable {
     ByteArrayInputStream iS = new ByteArrayInputStream(data);
     DataInputStream dS = new DataInputStream(iS);
     
+    String modelString = dS.readUTF();
+    Model model = null;
+    if (modelString.equals(FemModel.class.getSimpleName())) {
+      model = new FemModel();
+    }
+    
     //Global Analysis Model
-    this.globalAnalysisModel = AnalysisModel.deserialize(dS);
+    AnalysisModel globalAnalysisModel = AnalysisModel.deserialize(dS);
+    model.setGlobalAnalysisModel(globalAnalysisModel);
     
     //Problem Driver
-    this.setProblemDriver(ProblemDriver.deserialize(dS));
+    ProblemDriver problemDriver = ProblemDriver.deserialize(dS);
+    model.setProblemDriver(problemDriver);
     
     //Material List
     int materialSize = dS.readInt();
     for (int i = 0; i < materialSize; i++) {
-      this.materials.add(Material.deserialize(dS));
+      Material material = Material.deserialize(dS);
+      model.add(material);
     }
     
     //Degeneration List
     int degenerationSize = dS.readInt();
     for (int i = 0; i < degenerationSize; i++) {
-      PrescribedDegeneration.readDegeneration(dS, this.materials);
+      PrescribedDegeneration pD = PrescribedDegeneration.readDegeneration(dS, model.getMaterialsList());
+      model.add(pD);
     }
     
     //Shape List
     int shapeSize = dS.readInt();
     for (int i = 0; i < shapeSize; i++) {
-      this.shapes.add(Shape.deserialize(dS));
+      model.add(Shape.deserialize(dS));
     }
     
     //Node List
     int nodeSize = dS.readInt();
     for (int i = 0; i < nodeSize; i++) {
-      this.nodeList.add(Node.deserialize(dS));
+      model.add(Node.deserialize(dS));
     }
     
     //Element List
     int elementSize = dS.readInt();
     for (int i = 0; i < elementSize; i++) {
-      this.elementList.add(Element.deserialize(dS, this.nodeList, this.shapes, this.degenerations,
-          this.globalAnalysisModel, this.problemDriver));
+      model.add(Element.deserialize(dS, model.getNodesList(), model.getShapesList(), model.getDegenerationsList(),
+          model.getGlobalAnalysisModel(), model.getProblemDriver()));
     }
     
     //Reading LoadCombination
     int loadCombinationSize = dS.readInt();
     for (int i = 0; i < loadCombinationSize; i++) {
-      this.loadCombinationList.add(LoadCombination.deserialize(dS));
+      model.add(LoadCombination.deserialize(dS));
     }
     
     //Reading Loadings
     int loadingSize = dS.readInt();
     for (int i = 0; i < loadingSize; i++) {
-      this.loadingList.add(this.readLoading(dS));
+      model.add(this.readLoading(dS, model.getNodesList()));
     }
     
     //Reading Size of Xu
@@ -334,7 +252,7 @@ public class DataManager implements RemoteDataManager, Serializable {
     //Writing Size of Xp
     this.sizeOfXpGlobal = dS.readInt();
     
-    return new FemModel();
+    return model;
   }
   
 
@@ -363,7 +281,7 @@ public class DataManager implements RemoteDataManager, Serializable {
     dS.write(iS2.toByteArray());  
   }
   
-  private FemLoading readLoading(DataInputStream dS) throws IOException {
+  private FemLoading readLoading(DataInputStream dS, ArrayList<Node> nodeList) throws IOException {
     FemLoading loading = new FemLoading();
     
     //Reading Loading Label
@@ -373,38 +291,19 @@ public class DataManager implements RemoteDataManager, Serializable {
     int size = dS.readInt();
     for (int i = 0; i < size; i++) {
       String nodeLabel = dS.readUTF();
-      Node node = this.getNode(nodeLabel);
-      int nDOF = ((StringPointValues) node.getNodeValuesObject(Node.DOF_LABELS)).getSize();
-      DoublePointValues dpv = new DoublePointValues();
-      for (int j = 0 ; j < nDOF; j++) {
-        dpv.addPointValue(dS.readDouble());
+      for (Node node : nodeList) {
+        if (node.getLabel().equals(nodeLabel)) {
+          int nDof = ((StringPointValues) node.getNodeValuesObject(Node.DOF_LABELS)).getSize();
+          DoublePointValues dpv = new DoublePointValues();
+          for (int j = 0 ; j < nDof; j++) {
+            dpv.addPointValue(dS.readDouble());
+          }
+          loading.setNodalValues(node, dpv);
+        }
       }
-      loading.setNodalValues(node, dpv);
-      
     }
     return loading;
   }
-
-  
-//  protected int[] getElementEquations(Element e) {
-//    int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
-//    ElementNode node;
-//    ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
-//    int i = 0;
-//    while (nodes.hasNext()) {
-//      node = nodes.next();
-//      int nDof = node.getDofLables().getSize();
-//      for (int j = 0; j < nDof; j++) {
-//        if (nDof == this.globalAnalysisModel.getNumberOfDof(1)) {
-//          equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(node.getGlobalDofIndexes().getIntPointValue(j));
-//        } else {
-//          equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
-//        }
-//      }
-//      i += nDof;
-//    }
-//    return equations;
-//  }
 
   
   static void printMatrix(double[][] matrix) {
