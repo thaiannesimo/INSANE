@@ -159,6 +159,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
 
+      startTime = System.currentTimeMillis();
       sel.setAMatrix(assembler.getCpu());
       sel.setXVector(assembler.getXu());
       sel.solverB();
@@ -169,7 +170,14 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       assembler.setNu(sel.getBVector());
       assembler.setXp();
+      endTime = System.currentTimeMillis();
+      System.out.printf("\nSetting Xp took %d ms\n", (endTime - startTime));
+      
+      startTime = System.currentTimeMillis();
       assembler.update();
+      endTime = System.currentTimeMillis();
+      System.out.printf("\nUpdating assembler took %d ms\n", (endTime - startTime));
+         
 
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
         IVector desl = null;
