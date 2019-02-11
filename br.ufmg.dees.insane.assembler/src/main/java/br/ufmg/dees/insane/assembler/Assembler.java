@@ -218,8 +218,7 @@ public interface Assembler {
   /**
    * Returns the X of this Assembler Model.
    * 
-   * <p>
-   * The data is stored in the same order of equations.<br>
+   * <p>The data is stored in the same order of equations.<br>
    * Ex.: X[0] is related to equation 1.
    * @return The X of this Assembler Model.
    */
@@ -228,8 +227,7 @@ public interface Assembler {
   /**
    * Sets the specified State Variables to their Nodes.
    * 
-   * <p>
-   * The data in input vector must be stored in the same order of equations.<br>
+   * <p>The data in input vector must be stored in the same order of equations.<br>
    * Ex.: Xu[0] is related to equation 1.
    * @param xu A IVector containing the state variables.
    */
@@ -238,8 +236,7 @@ public interface Assembler {
   /**
    * Returns the Xu of this Assembler Model.
    * 
-   * <p>
-   * The data is stored in the same order of equations.<br>
+   * <p>The data is stored in the same order of equations.<br>
    * Ex.: Xu[0] is related to equation 1.
    * @return The Xu of this Assembler Model.
    */
@@ -253,8 +250,7 @@ public interface Assembler {
   /**
    * Returns the Xp of this Assembler Model.
    * 
-   * <p>
-   * The data is stored in the same order of equations.<br>
+   * <p>The data is stored in the same order of equations.<br>
    * Ex.: Xp[0] is related to equation -1.
    * @return the Xp of this Assembler Model.
    */
@@ -263,8 +259,7 @@ public interface Assembler {
   /**
    * Returns the X' of this Assembler Model.
    * 
-   * <p>
-   * The data is stored in the same order of equations.<br>
+   * <p>The data is stored in the same order of equations.<br>
    * Ex.: X'[0] is related to equation 1.
    * @return The X' of this Assembler Model.
    */
@@ -273,8 +268,7 @@ public interface Assembler {
   /**
    * Sets the specified State Variables Derivatives to their Nodes.
    * 
-   * <p>
-   * The data in input vector must be stored in the same order of equations.<br>
+   * <p>The data in input vector must be stored in the same order of equations.<br>
    * Ex.: X'u[0] is related to equation 1.
    * @param xu A IVector containing the state variables derivatives.
    */
@@ -283,8 +277,7 @@ public interface Assembler {
   /**
    * Returns the X'u of this Assembler Model.
    * 
-   * <p>
-   * The data is stored in the same order of equations.<br>
+   * <p>The data is stored in the same order of equations.<br>
    * Ex.: X'u[0] is related to equation 1.
    * @return The X'u of this Assembler Model.
    */
@@ -298,8 +291,7 @@ public interface Assembler {
   /**
    * Returns the X'p of this Assembler Model.
    * 
-   * <p>
-   * The data is stored in the same order of equations.<br>
+   * <p>The data is stored in the same order of equations.<br>
    * Ex.: X'p[0] is related to equation -1.
    * @return the X'p of this Assembler Model.
    */
@@ -308,8 +300,7 @@ public interface Assembler {
   /**
    * Returns the X" of this Assembler Model.
    * 
-   * <p>
-   * The data is stored in the same order of equations.<br>
+   * <p>The data is stored in the same order of equations.<br>
    * Ex.: X"[0] is related to equation 1.
    * @return The X" of this Assembler Model.
    */
@@ -318,8 +309,7 @@ public interface Assembler {
   /**
    * Sets the specified State Variables Second Derivatives to their Nodes.
    * 
-   * <p>
-   * The data in input vector must be stored in the same order of equations.<br>
+   * <p>The data in input vector must be stored in the same order of equations.<br>
    * Ex.: X"u[0] is related to equation 1.
    * @param xu A IVector containing the state variables second derivatives.
    */
@@ -328,8 +318,7 @@ public interface Assembler {
   /**
    * Returns the X"u of this Assembler Model.
    * 
-   * <p>
-   * The data is stored in the same order of equations.<br>
+   * <p>The data is stored in the same order of equations.<br>
    * Ex.: X"u[0] is related to equation 1.
    * @return The X"u of this Assembler Model.
    */
@@ -343,8 +332,7 @@ public interface Assembler {
   /**
    * Returns the X"p of this Assembler Model.
    * 
-   * <p>
-   * The data is stored in the same order of equations.<br>
+   * <p>The data is stored in the same order of equations.<br>
    * Ex.: X"p[0] is related to equation -1.
    * @return the X"p of this Assembler Model.
    */
@@ -353,8 +341,7 @@ public interface Assembler {
   /**
    * Returns the N of this Assembler Model.
    * 
-   * <p>
-   * It's a vector that contains all dual variables of the model.<br>
+   * <p>It's a vector that contains all dual variables of the model.<br>
    * @return The N of this Assembler Model.
    */
   public abstract IVector getN();
@@ -362,8 +349,7 @@ public interface Assembler {
   /**
    * Returns the Np of this Assembler Model.
    * 
-   * <p>
-   * The data is stored in the same order of equations.<br>
+   * <p>The data is stored in the same order of equations.<br>
    * Ex.: Np[0] is related to equation 1.
    * @return The Np of this Assembler Model.
    */
@@ -372,8 +358,7 @@ public interface Assembler {
   /**
    * Sets the specified Dual Variables to their Nodes.
    * 
-   * <p>
-   * The data in input vector must be stored in the same order of equations.<br>
+   * <p>The data in input vector must be stored in the same order of equations.<br>
    * Ex.: Ru[0] is related to equation -1.
    * @param ru A IVector containing the Dual Variables.
    */
@@ -382,8 +367,7 @@ public interface Assembler {
   /**
    * Returns the Ru of this Assembler Model.
    * 
-   * <p>
-   * The data is stored in the same order of equations.<br>
+   * <p>The data is stored in the same order of equations.<br>
    * Ex.: Ru[0] is related to equation -1.
    * @return The Ru of this Assembler Model.
    */
@@ -392,8 +376,7 @@ public interface Assembler {
   /**
    * Returns the N of this Assembler Model.
    * 
-   * <p>
-   * It's a vector that contains all nodal equivalent dual variables of the
+   * <p>It's a vector that contains all nodal equivalent dual variables of the
    * model.<br>
    * @return The N of this Assembler Model.
    */
@@ -402,8 +385,7 @@ public interface Assembler {
   /**
    * Returns the Ep of this Assembler Model.
    * 
-   * <p>
-   * The data is stored in the same order of equations.<br>
+   * <p>The data is stored in the same order of equations.<br>
    * Ex.: Ep[0] is related to equation 1.
    * @return The Ep of this Assembler Model.
    */
@@ -418,8 +400,7 @@ public interface Assembler {
   /**
    * Returns the Fp of this Assembler Model.
    * 
-   * <p>
-   * The data is stored in the same order of equations.<br>
+   * <p>The data is stored in the same order of equations.<br>
    * Ex.: Fp[0] is related to equation 1.
    * @return The Fp of this Assembler Model.
    * @throws Exception An exception can be thrown
@@ -639,8 +620,7 @@ public interface Assembler {
   /**
    * Numbers the equations of the system.
    * 
-   * <p>
-   * Positive numbers are related to possible state variables.<br>
+   * <p>Positive numbers are related to possible state variables.<br>
    * Negative numbers are related to restraints to that state variables.<br>
    * Zero is related to invalid state variable to that type of AnalysisModel.
    */
@@ -649,8 +629,7 @@ public interface Assembler {
   /**
    * Numbers the equations of one Nodes.
    * 
-   * <p>
-   * Positive numbers are related to possible state variables.<br>
+   * <p>Positive numbers are related to possible state variables.<br>
    * Negative numbers are related to restraints to that state variables.<br>
    * Zero is related to invalid state variable to that type of AnalysisModel.
    * @param node The node whose equations will be numbered
@@ -660,12 +639,10 @@ public interface Assembler {
   /**
    * Numbers the equations of the new Nodes List.
    * 
-   * <p>
-   * Positive numbers are related to possible state variables.<br>
+   * <p>Positive numbers are related to possible state variables.<br>
    * Negative numbers are related to restraints to that state variables.<br>
    * Zero is related to invalid state variable to that type of AnalysisModel.
-   * @param nodesList An ArrayList containing the nodes whose equations will be
-   * numbered
+   * @param nodesList An ArrayList containing the nodes whose equations will be numbered
    */
   public abstract void numberEquations(ArrayList<Node> nodesList);
 
@@ -687,8 +664,7 @@ public interface Assembler {
 
   /**
    * Init all variables of this Assembler.
-   * @param nodesList The list of nodes to number its equations at the given
-   * order.
+   * @param nodesList The list of nodes to number its equations at the given order.
    */
   public abstract void init(ArrayList<Node> nodesList);
 
