@@ -135,7 +135,7 @@ public class TriangularInterfaceElement extends Triangular {
     te.setElement(2, 0, -2.0 * senTeta * cosTeta);
     te.setElement(2, 1, 2.0 * senTeta * cosTeta);
     te.setElement(2, 2, (Math.pow(cosTeta, 2.0) - Math.pow(senTeta, 2.0)));
-    dg.getRepresentation().getConstitutiveVariables().put("TRANSFORMATION_MATRIX", te);
+    dg.getRepresentation().getConstitutiveVariables().put("ELEMENT_TRANSFORMATION_MATRIX", te);
 
     IVector epsilonGlobal = teinv.mul(epsilonLocal);
     

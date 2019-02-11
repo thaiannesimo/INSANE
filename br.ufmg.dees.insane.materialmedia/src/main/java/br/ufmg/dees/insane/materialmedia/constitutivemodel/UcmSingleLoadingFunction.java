@@ -90,6 +90,15 @@ public class UcmSingleLoadingFunction extends UnifiedConstitutiveModel implement
       tt.mul(t);
       r = tt;
     }
+    if (cv.containsKey("ELEMENT_TRANSFORMATION_MATRIX")) {
+      IMatrix t = new IMatrix((IMatrix) cv.get("ELEMENT_TRANSFORMATION_MATRIX"));
+      IMatrix tt = new IMatrix(t);
+      tt.transpose();
+      tt.mul(r);
+      tt.mul(t);
+      r = tt;
+    }
+    
     if (this.getFilter().isSymmetrized()) {
       IMatrix rt = new IMatrix(r);
       rt.transpose();

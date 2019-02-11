@@ -185,24 +185,39 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
         
         
         //System.out.println("\nStep " + stepCount + " converged after " + currentIteration + " iter." + "\nLoad factor incr = " + (this.loadFactorTotal - this.initialLoadFactor)
-           // + "\nTotal load factor = " + this.loadFactorTotal + "\n");
-         // System.out.println( "\n" + this.loadFactorTotal + "\n");
-          
-          
-          int directionControl = 1;
-          String nodeControl = "2" ;
-          int eqNumber = this.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
-          double displ = x.getElement(eqNumber - 1);
-          
-          
-
-          int directionControl2 = 1;
-          String nodeControl2 = "3" ;
-          int eqNumber2 = this.getAssembler().getModel().getNode(nodeControl2).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl2 - 1);
-          double displ2 = x.getElement(eqNumber2 - 1);
-          
-          System.out.println(this.loadFactorTotal + "    "+displ+"    "+displ2);
-          
+        // + "\nTotal load factor = " + this.loadFactorTotal + "\n");
+      // System.out.println( "\n" + this.loadFactorTotal + "\n");
+       
+       
+       int directionControl = 2;
+       String nodeControl = "3462" ;
+       int eqNumber = this.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
+       double displ = x.getElement(eqNumber - 1);
+       
+//       int directionControl2 = 2;
+//       String nodeControl2 = "6305" ;
+//       int eqNumber2 = this.getAssembler().getModel().getNode(nodeControl2).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl2 - 1);
+//       double displ2 = x.getElement(eqNumber2 - 1);
+//       
+//       
+//
+//       int directionControl3 = 1;
+//       String nodeControl3 = "6375" ;
+//       int eqNumber3 = this.getAssembler().getModel().getNode(nodeControl3).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl3 - 1);
+//       double displ3 = x.getElement(eqNumber3 - 1);
+//       
+//       int directionControl4 = 2;
+//       String nodeControl4 = "6375" ;
+//       int eqNumber4 = this.getAssembler().getModel().getNode(nodeControl4).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl4 - 1);
+//       double displ4 = x.getElement(eqNumber4 - 1);
+//       
+//       double sub1 = displ4-displ2;
+//       double sub2 = displ3-displ;
+//       double aux = Math.sqrt(Math.pow(sub1, 2)+Math.pow(sub2, 2));
+//       System.out.println(this.loadFactorTotal + " "+displ+" "+displ2+" "+displ3+" "+displ4);
+       
+       System.out.println(this.loadFactorTotal + " "+displ);
+         
           
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;

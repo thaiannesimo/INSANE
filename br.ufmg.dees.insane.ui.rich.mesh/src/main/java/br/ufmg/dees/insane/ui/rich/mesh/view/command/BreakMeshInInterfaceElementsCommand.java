@@ -44,11 +44,10 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
- * The command thar refines the mesh.
+ * The command that breaks a given mesh by inserting triangular interface elements between standard finite elements.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
- *         Silva Penna
- * @since March, 2016.
+ * @author Thais de Oliveira Azevedo, Samuel Silva Penna
+ * @since November, 2018.
  */
 public class BreakMeshInInterfaceElementsCommand implements Command {
 
@@ -82,7 +81,9 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     ArrayList<Vertex> verticesToReplace = new ArrayList<Vertex>();
 
     long t0i = System.currentTimeMillis();
-
+/*
+ * Cria novas arestas onde foram encontradas faces vizinhas
+ */
     for (int i = 0; i < faces.size(); i++) {
 
       Face face = faces.get(i);
@@ -140,6 +141,9 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
     long t1i = System.currentTimeMillis();
     //faces = new LinkedList<Face>(intFrame.getController().getSelectedFacesList());
+    /*
+     * Substitui as antigas arestas pelas novas no loop de cada face 
+     */
     for (int i = 0; i < faces.size(); i++) {
       Face face = faces.get(i);
       ArrayList<Face> viz = face.getFacesVizinhas();
@@ -160,6 +164,9 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     System.out.println("Tempo 1 total: " + (t1f - t1i));
 
     long t2i = System.currentTimeMillis();
+    /*
+     * Apaga do modelo as arestas antigas
+     */
     for (int k = 0; k < edgesToReplace.size(); k++) {
       Edge edge = edgesToReplace.get(k);
       model.removeEdge(edge);
@@ -169,6 +176,9 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     System.out.println("Tempo 2 total: " + (t2f - t2i));
 
     long t3i = System.currentTimeMillis();
+    /*
+     * Apaga do modelo os vértices não utilizados
+     */
     for (int t = 0; t < verticesToReplace.size(); t++) {
       Vertex v = verticesToReplace.get(t);
       model.removeVertexList(v);
@@ -178,7 +188,9 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     System.out.println("Tempo 3 total: " + (t3f - t3i));
 
     long t4i = System.currentTimeMillis();
-
+/*
+ * As coordenadas das novas arestas são modificadas com base no valor de h para a inserção dos elementos de interface 
+ */
     for (int i = 0; i < faces.size(); i++) {
       Face face = faces.get(i);
       for (int j = 0; j < face.getNewEdgesVizinhas().size(); j++) {
@@ -212,7 +224,9 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
         }
       }
     }
-
+/*
+ * Criação dos elementos de interface
+ */
     for (int i = 0; i < faces.size(); i++) {
       Face face = faces.get(i);
       ArrayList<Face> vizList = face.getFacesVizinhas();
@@ -229,8 +243,7 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
             if (face1Edge.equals(face2Edge) && !face.getValues().containsKey("OK") && !face1Edge.getValues().containsKey("OK") && !face2Edge.getValues().containsKey("OK")) {
 
-//             if(face.getLoopList().get(0).getHalfEdgeList().size()==4) {
-               
+            
                LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
 
                verticesAux.add(v1Start);
@@ -249,27 +262,6 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
                model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
                model.getFacesList().getLast().getValues().put("Interface", true);
                
-//             }else {
-//               
-//               LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
-//
-//               verticesAux.add(v1End);
-//               verticesAux.add(v2Start);
-//               verticesAux.add(v1Start);
-//               
-//               model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
-//               model.getFacesList().getLast().getValues().put("Interface", true);
-//
-//               verticesAux = new LinkedList<Vertex>();
-//
-//               verticesAux.add(v1End);
-//               verticesAux.add(v2End);
-//               verticesAux.add(v2Start);
-//
-//               model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
-//               model.getFacesList().getLast().getValues().put("Interface", true);
-//                             
-//             }
               
              face1Edge.getValues().put("OK", true);
              face2Edge.getValues().put("OK", true);
@@ -307,7 +299,10 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
   public void redo() {
 
   }
-
+  
+  /*
+   * Transformação das coordenadas globais de uma aresta em coordenadas locais
+   */
   public IVector transformaCoordGlobalLocal(Edge edge) {
 
     double vStartCoordX = edge.getVStart().getCoords().getX();
@@ -365,6 +360,9 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
 
   }
 
+  /*
+   * Transformação das coordenadas locais de uma aresta em coordenadas globais
+   */
   public IVector transformaCoordLocalGlobal(Edge edge, IVector coordLocal) {
 
     double vStartCoordX = edge.getVStart().getCoords().getX();
@@ -420,7 +418,9 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     return coordGlobalTrans;
 
   }
-
+  /*
+   * Adiciona h em um vetor de coordenadas locais passado como parâmetro
+   */
   public IVector addH(IVector coordLocal) {
 
     IVector coordLocaltoAdd = new IVector(6);
@@ -441,7 +441,9 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
     return coordLocalAdicionado;
 
   }
-
+/*
+ * Subtrai h de um vetor de coordenadas locais passado como parâmetro
+ */
   public IVector subtraiH(IVector coordLocal) {
 
     IVector coordLocaltoSub = new IVector(6);

@@ -199,7 +199,7 @@ public class SlfiCmSiDamageMazarsCrackCSDA extends IsotropicConstitutiveModelFil
       curSDamage = prevSDamage;
       curTDamage = 0.0;
     } else {
-      System.out.println("Loading/Unloading default case: SLFICMSIDamageMazars");
+      //System.out.println("Loading/Unloading default case: SLFICMSIDamageMazars");
       curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
       curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
     }

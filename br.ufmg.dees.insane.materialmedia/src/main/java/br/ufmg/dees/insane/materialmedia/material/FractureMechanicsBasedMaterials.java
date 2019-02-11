@@ -34,12 +34,15 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScrdSecantEquilibrium
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScrdTangentEquilibrium;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.SmearedCrackingConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmMultipleLoadingFunction;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScAxisymmetricFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStrainFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressCrackCSDAFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScAxisymmetricFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStrainFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCrackCSDA;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -426,12 +429,14 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
       if ((((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScPlaneStressFilter) || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScPlaneStrainFilter)
           || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScAxisymmetricFilter) || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScPlaneStressFilter)
           || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScPlaneStrainFilter)
-          || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScAxisymmetricFilter)) {
+          || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScAxisymmetricFilter)
+          || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScPlaneStressCrackCSDAFilter)){
         return true;
       }
     }
     return false;
   }
+  
 
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
