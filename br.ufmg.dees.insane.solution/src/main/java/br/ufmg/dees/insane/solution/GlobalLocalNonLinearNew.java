@@ -3116,7 +3116,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 			GFemElement fatherElement = ((GFemElement) this.globalAssembler.getModel().getElementsList().get(i));
 			
-			IConsole.println("fatherElement: " + fatherElement.getLabel());
+		//	IConsole.println("fatherElement: " + fatherElement.getLabel());
 			
 			// Informing that now we are in step 3 analysis
 
@@ -3140,7 +3140,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 					// filhos
 
-				  IConsole.println("fatherInfo.get(j): " + fatherInfo.get(j).toString());
+			//	  IConsole.println("fatherInfo.get(j): " + fatherInfo.get(j).toString());
 				  
 					fatherInfo.get(j).remove(0);
 
@@ -3165,9 +3165,9 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 
 						for (int m = 0; m < sonListElement.size(); m++) {
-
+						  if(!((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).contains(sonListElement.get(m))){
 							((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).add(sonListElement.get(m));
-
+						  }
 						}
 
 					}
