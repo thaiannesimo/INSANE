@@ -32,6 +32,8 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuiltUpCommand;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.command.OpenCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.LoadMeshfreeCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.NewJoglFrameModelCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.OpenNewPlaneGeoModelCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXmlCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 import br.ufmg.dees.insane.xyzplot.view.command.LoadXyzPlotCommand;
@@ -156,7 +158,7 @@ public class NewStartMenuDialog extends JFrame {
     this.toolLinearPlaneModels.removeListeners();
     this.toolLinearPlaneModels.addActionListener(frame);
     this.toolLinearPlaneModels.setEnabled(true);
-    this.toolLinearPlaneModels.setCommand(new OpenNewPlaneGeoModelCommand(frame, this)); // frame
+    this.toolLinearPlaneModels.setCommand(new OpenNewPlaneGeoModelCommand(frame)); // frame
     this.panel.add(this.toolLinearPlaneModels);
 
     JLabel lb2 = new JLabel("Plane");

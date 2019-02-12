@@ -87,13 +87,24 @@
   <!-- Repositories -->
   <repositories>
     <repository>
+      <id>central</id>
+      <name>Maven Repository Switchboard</name>
+      <layout>default</layout>
+      <url>http://repo2.maven.org/maven2</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+	
+    <repository>
       <id>insane-repo</id>
       <name>Insane Maven2 Repository</name>
       <layout>default</layout>
-      <url>http://www.insane.dees.ufmg.br/nexus/repository/maven-public/</url>
+      <!--<url>http://www.insane.dees.ufmg.br/nexus/repository/maven-public/</url>-->
+	  <url>http://www.insane.dees.ufmg.br/maven-repo</url>
     </repository>
   </repositories>
- 
+  
   <!-- Project information -->
   <name>Insane - Interactive Structural Analysis Environment</name>
   <description>The complete Insane, with all modules</description>

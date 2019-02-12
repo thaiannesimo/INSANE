@@ -26,14 +26,14 @@
 
 package br.ufmg.dees.insane.geometry.halfedgedatastructure;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPolygon;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.ListIterator;
-
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.IPolygon;
 
 /**
  * This class represents a face of a half-edge data structure.
@@ -51,6 +51,10 @@ public class Face implements Serializable {
   private Solid planarSubdivision;
   private String id;
   private LinkedList<Vertex> internalVertices = new LinkedList<Vertex>();
+  private ArrayList<Face> facesVizinhas = new ArrayList<Face>(); 
+  private ArrayList<Edge> oldEdgesVizinhas = new ArrayList<Edge>();
+  private ArrayList<Edge> newEdgesVizinhas = new ArrayList<Edge>();
+  private ArrayList<Edge> oldOldEdgesVizinhas = new ArrayList<Edge>();
 
   /**
    * The constructor of this class.
@@ -95,14 +99,6 @@ public class Face implements Serializable {
    */
   public String getId() {
     return id;
-  }
-  
-  /**
-   * Set the label of this face.
-   * @param id the label
-   */
-  public void setId(String id) {
-	  this.id = id;
   }
 
   /**
@@ -223,6 +219,38 @@ public class Face implements Serializable {
   public LinkedList<Vertex> getInternalVertices() {
     return internalVertices;
   }
+
+  public ArrayList<Face> getFacesVizinhas() {
+    return facesVizinhas;
+  }
+
+  public void setFacesVizinhas(ArrayList<Face> facesVizinhas) {
+    this.facesVizinhas = facesVizinhas;
+  }
+
+  public ArrayList<Edge> getOldEdgesVizinhas() {
+    return oldEdgesVizinhas;
+  }
+
+  public void setOldEdgesVizinhas(ArrayList<Edge> oldEdgesVizinhas) {
+    this.oldEdgesVizinhas = oldEdgesVizinhas;
+  }
+
+  public ArrayList<Edge> getNewEdgesVizinhas() {
+    return newEdgesVizinhas;
+  }
+
+  public void setNewEdgesVizinhas(ArrayList<Edge> newEdgesVizinhas) {
+    this.newEdgesVizinhas = newEdgesVizinhas;
+  }
+
+  public ArrayList<Edge> getOldOldEdgesVizinhas() {
+    return oldOldEdgesVizinhas;
+  }
+
+  public void setOldOldEdgesVizinhas(ArrayList<Edge> oldOldEdgesVizinhas) {
+    this.oldOldEdgesVizinhas = oldOldEdgesVizinhas;
+  }
   
   /**
    * Returns the two edges of this face that are connected to the informed vertex.
@@ -298,6 +326,5 @@ public class Face implements Serializable {
     }
     return new IPolygon(points);
   }
-  
   
 }

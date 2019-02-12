@@ -24,20 +24,15 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.full;
+package br.ufmg.dees.insane.ui.rich.full.view.dialog;
 
 import br.ufmg.dees.insane.assembler.FemAssembler;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
-import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
@@ -88,7 +83,11 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
   private InternalInterfaceAttributes intFrame;
   private int w;
   private Container container;
+
+  private JComboBox<String> equilibriumTypeComboBox;
+  private JComboBox<String> solverTypeComboBox;
   private JComboBox<String> solutionStrategies;
+
   private JComboBox<String> step;
   private ResourceBundle bundle2;
   private Combinable combinable;
@@ -124,12 +123,11 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
     this.stepsId = combinable.getValidStepsFromInsane();
 
     this.leftList = new ArrayList<String>(10);
-    this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl",
-        intFrame.getOwner().getLocale());
-    this.w = 355;
+    this.bundle2 = ResourceBundle.getBundle("UiRichMeshJogl", intFrame.getOwner().getLocale());
+    this.w = 340;
     init();
     this.setTitle("Parameters of solution");
-    this.setDimensionComponent(this, new Dimension(w, 455));
+    this.setDimensionComponent(this, new Dimension(w, 555));
     this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
     this.setResizable(false);
     this.setModal(true);
@@ -139,13 +137,13 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   /** Initializes the components of the dialog. */
   public void init() {
-    ico = Toolkit.getDefaultToolkit()
-        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
     container = getContentPane();
     container.setLayout(new BoxLayout(container, BoxLayout.Y_AXIS));
-    container.add(getSolutiontypePanel());
+    container.add(getSolutionTypePanel());
+    container.add(getSolverTypePanel());
     container.add(getIsPanel());
     container.add(getStepPanel());
     container.add(getTab());
@@ -157,8 +155,46 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
    * 
    * @return elemAnalysisPanel
    */
-  private JPanel getIsPanel() {
+  private JPanel getSolverTypePanel() {
+    Dimension dimSolverTypePanel = new Dimension(w, 60);
 
+    JPanel solverTypePanel = new JPanel();
+    solverTypePanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    solverTypePanel.setBorder(BorderFactory.createTitledBorder("Solver Type"));
+    this.setDimensionComponent(solverTypePanel, dimSolverTypePanel);
+
+    Dimension dimComboBox = new Dimension(250, 25);
+    solverTypeComboBox = new JComboBox<String>();
+    this.setDimensionComponent(solverTypeComboBox, dimComboBox);
+
+    solverTypeComboBox = new JComboBox<String>();
+    this.setDimensionComponent(solverTypeComboBox, new Dimension(250, 25));
+    ArrayList<String> solverTypeId = combinable.getValidSolverTypes();
+    for (int i = 0; i < solverTypeId.size(); i++) {
+      solverTypeComboBox.addItem(solverTypeId.get(i));
+    }
+
+    if (solverTypeId.size() != 0) {
+      try {
+        String label = (String) combinable.getSolutionMap().get("SOLVER_TYPE");
+        solverTypeComboBox.setSelectedItem(label);
+      } catch (NullPointerException e) {
+        solverTypeComboBox.setSelectedIndex(0);
+      }
+    }
+    solverTypeComboBox.addActionListener(this);
+
+    solverTypePanel.add(solverTypeComboBox);
+
+    return solverTypePanel;
+  }
+
+  /**
+   * Returns the loading panel.
+   * 
+   * @return elemAnalysisPanel
+   */
+  private JPanel getIsPanel() {
     Dimension dimLoadingPanel = new Dimension(w, 60);
 
     JPanel loadingPanel = new JPanel();
@@ -176,15 +212,13 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
     if (solutionStrategiesId.size() != 0) {
       try {
-        String solutionStrategie = ((IterativeStrategy[]) this.combinable.getSolutionMap().get("ITERATIVE_STRATEGY"))[0]
-            .getClass().getName().substring(47);
+        String solutionStrategie = ((IterativeStrategy[]) this.combinable.getSolutionMap().get("ITERATIVE_STRATEGY"))[0].getClass().getName().substring(47);
         solutionStrategies.setSelectedItem(solutionStrategie);
       } catch (NullPointerException e) {
         solutionStrategies.setSelectedIndex(0);
       }
     }
     solutionStrategies.addActionListener(this);
-
     loadingPanel.add(solutionStrategies);
 
     return loadingPanel;
@@ -197,10 +231,10 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
    */
   private JPanel getStepPanel() {
 
-    Dimension dimLoadingPanel = new Dimension(w, 60);
+    Dimension dimLoadingPanel = new Dimension(w, 85);
 
     JPanel loadingPanel = new JPanel();
-    loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
     loadingPanel.setBorder(BorderFactory.createTitledBorder("Step"));
     this.setDimensionComponent(loadingPanel, dimLoadingPanel);
 
@@ -220,10 +254,29 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
         step.setSelectedIndex(0);
       }
     }
-
     step.addActionListener(this);
 
+    equilibriumTypeComboBox = new JComboBox<String>();
+    this.setDimensionComponent(equilibriumTypeComboBox, new Dimension(250, 25));
+
+    equilibriumTypeComboBox = new JComboBox<String>();
+    this.setDimensionComponent(equilibriumTypeComboBox, new Dimension(250, 25));
+    ArrayList<String> equlibriumTypeId = combinable.getValidEquilibriumTypes();
+    for (int i = 0; i < equlibriumTypeId.size(); i++) {
+      equilibriumTypeComboBox.addItem(equlibriumTypeId.get(i));
+    }
+    if (equlibriumTypeId.size() != 0) {
+      try {
+        String label = (String) combinable.getSolutionMap().get("EQ_TYPE");
+        equilibriumTypeComboBox.setSelectedItem(label);
+      } catch (NullPointerException e) {
+        equilibriumTypeComboBox.setSelectedIndex(0);
+      }
+    }
+    equilibriumTypeComboBox.addActionListener(this);
+
     loadingPanel.add(step);
+    loadingPanel.add(equilibriumTypeComboBox);
 
     return loadingPanel;
   }
@@ -233,9 +286,8 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
    * 
    * @return elemAnalysisPanel
    */
-  private JPanel getSolutiontypePanel() {
-
-    Dimension dimAnalysisPanel = new Dimension(w, 45);
+  private JPanel getSolutionTypePanel() {
+    Dimension dimAnalysisPanel = new Dimension(w, 60);
 
     JPanel elemAnalysisPanel = new JPanel();
     elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -341,9 +393,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
       tableProperties.setComponentValueL(i, leftList.get(i));
     }
     try {
-      if (solutionStrategies.getSelectedItem()
-          .equals(((IterativeStrategy[]) this.combinable.getSolutionMap().get("ITERATIVE_STRATEGY"))[0].getClass()
-              .getName().substring(47))) {
+      if (solutionStrategies.getSelectedItem().equals(((IterativeStrategy[]) this.combinable.getSolutionMap().get("ITERATIVE_STRATEGY"))[0].getClass().getName().substring(47))) {
         for (int i = 0; i < leftList.size(); i++) {
           tableProperties.setComponentValue(i, this.combinable.getSolutionMap().get(leftList.get(i)));
         }
@@ -381,17 +431,11 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   @Override
   public void actionPerformed(ActionEvent e) {
-
     if (e.getSource() == btnOk) {
-
       try {
-
         HashMap<String, Object> map = new HashMap<String, Object>();
-
         for (int i = 0; i < leftList.size(); i++) {
-
           map.put(leftList.get(i), tableProperties.getComponentValueAsString(i));
-
         }
         if (!solutionStrategies.getSelectedItem().equals("Not Supported")) {
           map.put("ITERATIVE_STRATEGY", solutionStrategies.getSelectedItem());
@@ -402,30 +446,30 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
         combinable.setSolutionMap(map);
 
-        FemModel femModel = intFrame.getFemModel();
-
-        if (femModel instanceof XFemModel) {
-          femAssembler = new XFemAssembler();
-        } else if (femModel instanceof NonLocalFemModel) {
-          femAssembler = new NonLocalFemAssembler();
-        } else if (femModel instanceof GFemModel) {
-          femAssembler = new GFemAssembler();
-        } else {
-          femAssembler = new FemAssembler();
-        }
-        femAssembler.setModel(femModel);
-
         solution = intFrame.getCombinable().getSolution();
-        solution.setAssembler(femAssembler);
 
+        String solverTypeLabel = solverTypeComboBox.getSelectedItem() + "";
+        solution.setSolverType(combinable.getSolverType(solverTypeLabel));
+        map.put("SOLVER_TYPE", solverTypeLabel);
+
+        if (combinable.getSolutionMap().containsKey(StaticEquilibriumPath.STEP)) {
+          String eqTypeLabel = equilibriumTypeComboBox.getSelectedItem() + "";
+          byte eqlType = (byte) combinable.getEquilibriumType(eqTypeLabel);
+          ((Step) combinable.getSolutionMap().get(StaticEquilibriumPath.STEP)).setEquilibriumType(eqlType);
+          map.put("EQ_TYPE", eqTypeLabel);
+        }
+
+        FemModel femModel = intFrame.getFemModel();
+        femAssembler = combinable.initAssembler(femModel, solverTypeLabel);
+        femAssembler.setModel(femModel);
+        solution.setAssembler(femAssembler);
         intFrame.setSolution(solution);
 
         this.ok = true;
         this.dispose();
 
       } catch (NumberFormatException exc) {
-        JOptionPane.showMessageDialog(this, bundle2.getString("dlgLNWarning"), bundle2.getString("errorMessage"),
-            JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, bundle2.getString("dlgLNWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
       }
 
     } else if (e.getSource() == btnCancel) {
@@ -435,7 +479,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
       updateValues();
 
     } else if (e.getSource() == step) {
-      //does nothing
+      // does nothing
     }
 
   }
@@ -446,6 +490,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   /**
    * Returns if is ok.
+   * 
    * @return the ok
    */
   public boolean isOk() {
@@ -454,6 +499,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   /**
    * Sets if is ok.
+   * 
    * @param ok the ok to set
    */
   public void setOk(boolean ok) {
@@ -462,6 +508,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   /**
    * Returns the optionButton.
+   * 
    * @return the optionButton
    */
   public int getOptionButton() {
@@ -470,6 +517,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   /**
    * Sets the optionButton.
+   * 
    * @param optionButton the optionButton to set
    */
   public void setOptionButton(int optionButton) {
@@ -478,6 +526,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   /**
    * Returns the okOption.
+   * 
    * @return the okOption
    */
   public static int getOkOption() {
@@ -486,6 +535,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   /**
    * Returns the cancelOption.
+   * 
    * @return the cancelOption
    */
   public static int getCancelOption() {
@@ -494,6 +544,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   /**
    * Returns the femAssembler.
+   * 
    * @return the femAssembler
    */
   public FemAssembler getFemAssembler() {
@@ -502,6 +553,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   /**
    * Sets the femAssembler.
+   * 
    * @param femAssembler the femAssembler to set
    */
   public void setFemAssembler(FemAssembler femAssembler) {
@@ -510,6 +562,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   /**
    * Returns the solution.
+   * 
    * @return the solution
    */
   public Solution getSolution() {
@@ -518,6 +571,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
 
   /**
    * Sets the solution.
+   * 
    * @param solution the solution to set
    */
   public void setSolution(Solution solution) {

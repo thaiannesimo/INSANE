@@ -24,18 +24,25 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.full;
+package br.ufmg.dees.insane.ui.rich.full.view.command;
 
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IView;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.BuildFemModelCommand;
+import br.ufmg.dees.insane.ui.rich.full.InnerSolver;
+import br.ufmg.dees.insane.ui.rich.full.view.dialog.NewProcessorDialog;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
 
+import java.io.File;
+import java.text.DecimalFormat;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -43,64 +50,71 @@ import javax.swing.JOptionPane;
 /**
  * This command calls a dialog to set processor parameters.
  * 
- * @author Samuel Penna, Pitangueira, Roque & Cordeiro, Debora & Belem, Carlos
- * @since 13/01/2010
+ * @author Samuel Penna, Pitangueira, Roque & Cordeiro, Debora
+ * @since 29/07/2010
  */
-public class ProcessorCommand implements Command {
+public class NewProcessorCommand implements Command {
 
-  private GeneralInternalInterfaceAttributes intFrame;
+  private InternalInterfaceAttributes intFrame;
   private final InsaneInterface frame;
   private ResourceBundle bundle;
+  private static int q = 0;
+  private DecimalFormat fmt = new DecimalFormat();
+  private File newdirPath;
 
   /**
    * This constructor receives frame.
    * 
    * @param owner The owner InsaneInterface
    */
-  public ProcessorCommand(InsaneInterface owner) {
+  public NewProcessorCommand(InsaneInterface owner) {
     this.frame = owner;
+    fmt.applyPattern("00");
   }
 
   @Override
   public void execute() {
-    this.intFrame = (GeneralInternalInterfaceAttributes) this.frame.getActiveInternalFrame();
+    this.intFrame = (InternalInterfaceAttributes) this.frame.getActiveInternalFrame();
     this.bundle = ResourceBundle.getBundle("UiRichPrep", frame.getLocale());
 
-    FemModel femModel = intFrame.getFemModel();
+    String msg = intFrame.getCombinable()
+        .verifyDataConsistency(((IView) intFrame.getView()).getController().getModel());
 
-    if (femModel != null) {
-      frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
+    if (msg.equals("")) {
+      BuildFemModelCommand cmd = new BuildFemModelCommand(intFrame);
+      cmd.execute();
 
-      ProcessorFullDialog dlg = new ProcessorFullDialog(intFrame);
+      NewProcessorDialog dlg = new NewProcessorDialog(intFrame);
 
-      if (dlg.getOptionButton() == 0) {
-
-        FemAssembler femAssembler = new FemAssembler();
-        femAssembler.setModel(femModel);
-
-        Solution solution = dlg.getSolution();
-        solution.setAssembler(femAssembler);
-
-        if (dlg.getProcessorType() == 1) { // AUTOMATIC_PROCESSOR
-          this.solver(femModel, solution, femAssembler);
-
-        } else if (dlg.getProcessorType() == 2) { // INTERACTIVE_PROCESSOR
-          // LearnModel learnModel = new LearnModel(femModel);
-          // InternalInterfaceLearn learnIntFrame = new
-          // InternalInterfaceLearn(learnModel,
-          // solution);
-          // learnIntFrame.setTitle((intFrame.getController()).getMeshModel().getName());
-          // intFrame.getOwner().addInternalFrame(learnIntFrame);
+      if (dlg.isOk()) {
+        q++;
+        this.intFrame.setCurrentProcessing(q);
+        newdirPath = new File(this.intFrame.getPath() + File.separator + "Processing-" + fmt.format(q));
+        if (newdirPath.mkdir()) {
+          //does nothing
         }
 
+        frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
+
+        Model femModel = intFrame.getFemModel();
+        Solution solution = intFrame.getSolution();
+
+        PersistenceAsXml persistence = new PersistenceAsXml();
+        persistence.setModel(femModel);
+        persistence.setSolution(solution);
+        persistence.init();
+        String path = newdirPath.getAbsolutePath();
+        String modelName = this.intFrame.getModelName() + "-Processing-" + String.valueOf(fmt.format(q));
+        persistence.setPath(path);
+        path += File.separator + modelName + ".xml";
+        persistence.fillFileFromModelInputData();
+        persistence.serializeTreeIntoXmlDocument(path);
+
+        this.solver((FemModel) femModel, solution, (FemAssembler) solution.getAssembler());
       }
     } else {
-      // {"dlgProcessor_msg6", "The Finite Elements Model wasn't generated
-      // yet."},
-      frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
-      String msg = bundle.getString("dlgProcessor_msg6");
-      frame.getStatusBar().addText(msg);
-      JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+      JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataProblem") + "\n\n" + msg,
+          bundle.getString("warning"), JOptionPane.ERROR_MESSAGE);
     }
   }
 
@@ -112,29 +126,25 @@ public class ProcessorCommand implements Command {
    * @param femAssembler assembler
    */
   private void solver(FemModel femModel, Solution solution, FemAssembler femAssembler) {
-    // String aux = frame.getMeshName();
 
     PersistenceAsXml pXml = new PersistenceAsXml();
     pXml.setModel(femModel);
     pXml.setSolution(solution);
-    pXml.init();
-    pXml.getModel().addObserver(pXml);
-    pXml.setPath("Area de Trabalho");
-    pXml.setFileName("model");
-    // PersistenceAsXML.setPath(frame.getPath());
-    // PersistenceAsXML.setFileName(aux);
+    String path = newdirPath.getAbsolutePath();
+    String modelName = this.intFrame.getModelName();
+    pXml.setPath(path);
+    String m = "";
+    if (modelName.contains(".")) {
+      m = modelName.substring(0, modelName.indexOf("."));
+    } else {
+      m = modelName;
+    }
 
-    // PersistenceAsInsane.setPath(frame.getPath());
-    // PersistenceAsInsane.setFileName(aux);
-    // PersistenceAsInsane.setSimpleName(aux);
+    m += "-Processing-" + String.valueOf(fmt.format(q));
+
+    pXml.setFileName(m);
 
     final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXml);
-    // final SolverClassJOGL solver = new SolverClassJOGL(intFrame.getOwner(),
-    // pXML, pInsane,
-    // femModel);
-    // final SolverClass solver = new SolverClass(intFrame.getOwner(), pXML,
-    // pInsane);
-    // final Solver solver = new Solver(pXML);
     final Thread t1 = new Thread(console);
     final InnerSolver s = new InnerSolver(pXml, intFrame);
     console.setCurrentThread(s);
@@ -145,7 +155,7 @@ public class ProcessorCommand implements Command {
       @Override
       public void run() {
         long startTime = System.currentTimeMillis();
-        String str = "Start solve";
+        String str = "Start solve.";
         console.getConsole().getTextArea().append(str + "\n\n");
         while (s.isAlive()) {
           try {
@@ -157,7 +167,7 @@ public class ProcessorCommand implements Command {
         long endTime = System.currentTimeMillis();
         double dif = (endTime - startTime) / 1000.0;
         console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
-        console.getConsole().getTextArea().append("\nEnd solve");
+        console.getConsole().getTextArea().append("\nEnd solve.");
         console.getConsole().getTextAreaScrollPane().getVerticalScrollBar()
             .setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
       }
@@ -166,24 +176,12 @@ public class ProcessorCommand implements Command {
 
     int nError = 0;
     if (nError == 0) {
-      // double loadFactor = 0;
-      // int stepLabel = 0;
-      // if (solution instanceof StaticEquilibriumPath) {
-      // loadFactor = ((StaticEquilibriumPath)
-      // solution).getStep().getLoadFactorTotal();
-      // stepLabel = ((StaticEquilibriumPath) solution).getStep().getLabel();
-      // } else {
-      // loadFactor = 0;
-      // stepLabel = 0;
-      // }
-
       frame.getStatusBar().getPostBtn().setEnabled(true);
 
       String msg = bundle.getString("dlgProcessor_msg9");
       frame.getStatusBar().addText(msg);
       frame.setSolved(true);
       intFrame.setFemModel(null);
-      // intFrame.updateMenuAndToolBarModel();
     }
   }
 

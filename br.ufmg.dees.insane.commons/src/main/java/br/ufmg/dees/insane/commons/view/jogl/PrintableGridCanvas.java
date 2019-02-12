@@ -85,15 +85,15 @@ public abstract class PrintableGridCanvas extends GLCanvas
   private double oZ;
 
   // World max and min grid ;
-  private double xGridMin = -10.0;
-  private double xGridMax = 10.0;
-  private double yGridMin = -10.0;
-  private double yGridMax = 10.0;
-  private double zGridMin = -10.0;
-  private double zGridMax = 10.0;
-  private double gridIncX = 5;
-  private double gridIncY = 5;
-  private double gridIncZ = 5;
+  private double xGridMin = -5.0;
+  private double xGridMax = 5.0;
+  private double yGridMin = -5.0;
+  private double yGridMax = 5.0;
+  private double zGridMin = -5.0;
+  private double zGridMax = 5.0;
+  private double gridIncX = 1;
+  private double gridIncY = 1;
+  private double gridIncZ = 1;
 
   /**
    * The constructor of this class.
@@ -202,7 +202,7 @@ public abstract class PrintableGridCanvas extends GLCanvas
       gl.glEnd();
 
       colors = new float[3];
-      Color c = new Color(100, 0, 0);
+      Color c = new Color(255, 0, 0);
       c.getRGBColorComponents(colors);
       gl.glColor4d(colors[0], colors[1], colors[2], 0.5);
       gl.glBegin(GL.GL_LINES);
@@ -211,7 +211,7 @@ public abstract class PrintableGridCanvas extends GLCanvas
       gl.glEnd();
 
       colors = new float[3];
-      c = new Color(0, 0, 100);
+      c = new Color(0, 0, 255);
       c.getRGBColorComponents(colors);
       gl.glColor4d(colors[0], colors[1], colors[2], 0.5);
       gl.glBegin(GL.GL_LINES);

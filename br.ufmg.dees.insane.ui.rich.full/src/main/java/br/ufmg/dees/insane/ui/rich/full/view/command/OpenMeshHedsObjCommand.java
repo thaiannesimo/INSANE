@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.full;
+package br.ufmg.dees.insane.ui.rich.full.view.command;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -52,7 +52,7 @@ import javax.swing.JOptionPane;
  * @since 20/11/2011
  * @see gui.command.Command
  */
-public class OpenMeshCommand implements Command {
+public class OpenMeshHedsObjCommand implements Command {
 
   private InsaneInterface parent;
   private JFileChooser fileChooser = new JFileChooser();
@@ -64,7 +64,7 @@ public class OpenMeshCommand implements Command {
    * 
    * @param parent The JFrame parent.
    */
-  public OpenMeshCommand(InsaneInterface parent) {
+  public OpenMeshHedsObjCommand(InsaneInterface parent) {
     this.parent = parent;
     fileChooser.setFileFilter(filter);
   }
