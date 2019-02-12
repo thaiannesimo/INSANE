@@ -357,23 +357,22 @@ public class MeshfreeSolverInterface extends JFrame {
       
       //------------------------------------------------------------------------
       //Domain visualization
-      MeshfreeInternalInterfaceAttributes intFrame = new MeshfreeInternalInterfaceAttributes();
-      intFrame.setPath(fileChooser.getSelectedFile().getPath());
-      intFrame.setModelName(fileChooser.getSelectedFile().getName());
-      intFrame.validate();
-
-      PlaneStaticAnalysis combinable = new PlaneStaticAnalysis();
-      combinable.setAnalysisModel("PlaneStress");
-      intFrame.setCombinable(combinable);
-
-//      intFrame.setModel(this.discreteModelPersistence.getDiscreteModel().getDomainTopology());
-      intFrame.setModel(discreteModelPersistence.getDiscreteModel());
-      intFrame.setInitialInterface();
-      intFrame.setTitle(intFrame.getLabel() + "-" + "AAA");
-      this.parent.addInternalFrame(intFrame);
-      ((InsaneInterface) this.parent).getItemSave().setVisible(true);
-      ((InsaneInterface) this.parent).getItemSaveAs().setVisible(true);
-      intFrame.toFront();
+//      MeshfreeInternalInterfaceAttributes intFrame = new MeshfreeInternalInterfaceAttributes();
+//      intFrame.setPath(fileChooser.getSelectedFile().getPath());
+//      intFrame.setModelName(fileChooser.getSelectedFile().getName());
+//      intFrame.validate();
+//
+//      PlaneStaticAnalysis combinable = new PlaneStaticAnalysis();
+//      combinable.setAnalysisModel("PlaneStress");
+//      intFrame.setCombinable(combinable);
+//
+//      intFrame.setModel(discreteModelPersistence.getDiscreteModel());
+//      intFrame.setInitialInterface();
+//      intFrame.setTitle(intFrame.getLabel() + "-" + "AAA");
+//      this.parent.addInternalFrame(intFrame);
+//      ((InsaneInterface) this.parent).getItemSave().setVisible(true);
+//      ((InsaneInterface) this.parent).getItemSaveAs().setVisible(true);
+//      intFrame.toFront();
       //------------------------------------------------------------------------
       
       //------------------------------------------------------------------------

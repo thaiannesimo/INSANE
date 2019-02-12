@@ -3666,13 +3666,13 @@ public class Persistence extends Observable implements Observer {
       fmt.setDecimalFormatSymbols(fsym);
 
       //Creating the element <Solution>
-      OMElement elmSolution = fac.createOMElement("Solution", "http://www.dees.ufmg.br", null);
+      OMElement elmSolution = fac.createOMElement("Solution", omNs);
       elmSolution.addAttribute("class", this.solution.getClass().getSimpleName(), null);
       root.addChild(elmSolution);
 
       if (solution.getSolverType() != 0) {
         // Creating element "SolverType"
-        OMElement elmSolverType = fac.createOMElement("SolverType", "http://www.dees.ufmg.br", null);
+        OMElement elmSolverType = fac.createOMElement("SolverType", omNs);
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getSolverType())));
         elmSolution.addChild(elmSolverType);
       }
@@ -3680,21 +3680,21 @@ public class Persistence extends Observable implements Observer {
       // Information for Global-Local Analysis
       if (solution.getGlobalSolverType() != 0) {
         // Creating element "GlobalSolverType"
-        OMElement elmSolverType = fac.createOMElement("GlobalSolverType", "http://www.dees.ufmg.br", null);
+        OMElement elmSolverType = fac.createOMElement("GlobalSolverType", omNs);
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalSolverType())));
         elmSolution.addChild(elmSolverType);
       }
 
       if (solution.getLocalSolverType() != 0) {
         // Creating element "LocalSolverType"
-        OMElement elmSolverType = fac.createOMElement("LocalSolverType", "http://www.dees.ufmg.br", null);
+        OMElement elmSolverType = fac.createOMElement("LocalSolverType", omNs);
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getLocalSolverType())));
         elmSolution.addChild(elmSolverType);
       }
 
       if (solution.getGlobalLocalSolverType() != 0) {
         // Creating element "GlobalLocalSolverType"
-        OMElement elmSolverType = fac.createOMElement("GlobalLocalSolverType", "http://www.dees.ufmg.br", null);
+        OMElement elmSolverType = fac.createOMElement("GlobalLocalSolverType", omNs);
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalLocalSolverType())));
         elmSolution.addChild(elmSolverType);
       }
@@ -3704,42 +3704,42 @@ public class Persistence extends Observable implements Observer {
 
       if (solution instanceof StaticEquilibriumPath) {
         // Creating element "NumMaxSteps"
-        OMElement elmNumberMaxOfSteps = fac.createOMElement("NumMaxSteps", "http://www.dees.ufmg.br", null);
+        OMElement elmNumberMaxOfSteps = fac.createOMElement("NumMaxSteps", omNs);
         elmNumberMaxOfSteps.addChild(fac.createOMText(String.valueOf(((EquilibriumPath) solution).getNumMaxSteps())));
         elmSolution.addChild(elmNumberMaxOfSteps);
 
         // Creating element "Step"
-        OMElement elmStep = fac.createOMElement("Step", "http://www.dees.ufmg.br", null);
+        OMElement elmStep = fac.createOMElement("Step", omNs);
         elmStep.addAttribute("class", "" + ((StaticEquilibriumPath) solution).getStep().getClass().getSimpleName(), null);
         elmSolution.addChild(elmStep);
 
         // Creating element "NumMaxIterations"
-        OMElement elmNumberMaxIterations = fac.createOMElement("NumMaxIterations", "http://www.dees.ufmg.br", null);
+        OMElement elmNumberMaxIterations = fac.createOMElement("NumMaxIterations", omNs);
         elmNumberMaxIterations.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getNumMaxIterations())));
         elmStep.addChild(elmNumberMaxIterations);
 
         // Creating element "Tolerance"
-        OMElement elmTolerance = fac.createOMElement("Tolerance", "http://www.dees.ufmg.br", null);
+        OMElement elmTolerance = fac.createOMElement("Tolerance", omNs);
         elmTolerance.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getTolerance())));
         elmStep.addChild(elmTolerance);
 
         // Creating element "ConvergenceType"
-        OMElement elmConvergenceType = fac.createOMElement("ConvergenceType", "http://www.dees.ufmg.br", null);
+        OMElement elmConvergenceType = fac.createOMElement("ConvergenceType", omNs);
         elmConvergenceType.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getConvType())));
         elmStep.addChild(elmConvergenceType);
 
         // Creating element "ConvergenceType"
-        OMElement elmEquilibriumType = fac.createOMElement("EquilibriumType", "http://www.dees.ufmg.br", null);
+        OMElement elmEquilibriumType = fac.createOMElement("EquilibriumType", omNs);
         elmEquilibriumType.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getEquilibriumType())));
         elmStep.addChild(elmEquilibriumType);
 
         // Creating element "IterativeStrategyList"
-        OMElement elmIterativeStrategyList = fac.createOMElement("IterativeStrategyList", "http://www.dees.ufmg.br", null);
+        OMElement elmIterativeStrategyList = fac.createOMElement("IterativeStrategyList", omNs);
         elmSolution.addChild(elmIterativeStrategyList);
 
         // Creating elements "IterativeStrategy"
         for (int i = 0; i < ((StaticEquilibriumPath) solution).getIterativeStrategy().length; i++) {
-          OMElement elmIterativeStrategy = fac.createOMElement("IterativeStrategy", "http://www.dees.ufmg.br", null);
+          OMElement elmIterativeStrategy = fac.createOMElement("IterativeStrategy", omNs);
           elmIterativeStrategy.addAttribute("class", "" + ((StaticEquilibriumPath) solution).getIterativeStrategy()[i].getClass().getSimpleName(), null);
           elmIterativeStrategy.addAttribute("LoadFactor", "" + ((StaticEquilibriumPath) solution).getIterativeStrategy()[i].getLoadFactor(), null);
           elmIterativeStrategyList.addChild(elmIterativeStrategy);
@@ -3747,12 +3747,12 @@ public class Persistence extends Observable implements Observer {
           if (((StaticEquilibriumPath) solution).getIterativeStrategy()[i].getClass().getSimpleName().equals("DisplacementControl")) {
 
             // Creating element "NodeControl"
-            OMElement elmNodeControl = fac.createOMElement("NodeControl", "http://www.dees.ufmg.br", null);
+            OMElement elmNodeControl = fac.createOMElement("NodeControl", omNs);
             elmNodeControl.addChild(fac.createOMText(String.valueOf(((DisplacementControl) ((StaticEquilibriumPath) solution).getIterativeStrategy()[i]).getNodeControl())));
             elmIterativeStrategy.addChild(elmNodeControl);
 
             // Creating element "DirectionControl"
-            OMElement elmDirectionControl = fac.createOMElement("DirectionControl", "http://www.dees.ufmg.br", null);
+            OMElement elmDirectionControl = fac.createOMElement("DirectionControl", omNs);
             int direction = ((DisplacementControl) ((StaticEquilibriumPath) solution).getIterativeStrategy()[i]).getDirectionControl();
             if (direction == DisplacementControl.DIRECTION_X) {
               elmDirectionControl.addChild(fac.createOMText("x"));
@@ -3766,46 +3766,46 @@ public class Persistence extends Observable implements Observer {
         }
 
         // Creating element "StepNumber"
-        OMElement elmStepNumber = fac.createOMElement("StepNumber", "http://www.dees.ufmg.br", null);
+        OMElement elmStepNumber = fac.createOMElement("StepNumber", omNs);
         elmStepNumber.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getLabel())));
         elmSolution.addChild(elmStepNumber);
 
         // Creating element "FinalLoadFactor"
-        OMElement elmFinalLoadFactor = fac.createOMElement("FinalLoadFactor", "http://www.dees.ufmg.br", null);
+        OMElement elmFinalLoadFactor = fac.createOMElement("FinalLoadFactor", omNs);
         elmFinalLoadFactor.addChild(fac.createOMText(String.valueOf((((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal()))));
         elmSolution.addChild(elmFinalLoadFactor);
 
       } else if (solution instanceof DynamicEquilibriumPath) {
         // Creating element "StepStartTime"
-        OMElement elmStepStartTime = fac.createOMElement("StepStartTime", "http://www.dees.ufmg.br", null);
+        OMElement elmStepStartTime = fac.createOMElement("StepStartTime", omNs);
         elmStepStartTime.addChild(fac.createOMText((((DynamicEquilibriumPath) solution).getTimeVector()[0]) + ""));
         elmSolution.addChild(elmStepStartTime);
 
         // Creating element "StepEndTime"
-        OMElement elmStepEndTime = fac.createOMElement("StepEndTime", "http://www.dees.ufmg.br", null);
+        OMElement elmStepEndTime = fac.createOMElement("StepEndTime", omNs);
         // elmStepEndTime.addChild(fac.createOMText(fmt.format(((DynamicEquilibriumPath)
         // solution).getTimeVector()[1])));
         elmStepEndTime.addChild(fac.createOMText((((DynamicEquilibriumPath) solution).getTimeVector()[1]) + ""));
         elmSolution.addChild(elmStepEndTime);
 
         // Creating element "EndTime"
-        OMElement elmEndTime = fac.createOMElement("EndTime", "http://www.dees.ufmg.br", null);
+        OMElement elmEndTime = fac.createOMElement("EndTime", omNs);
         elmEndTime.addChild(fac.createOMText(String.valueOf(((DynamicEquilibriumPath) solution).getEndTime())));
         elmSolution.addChild(elmEndTime);
 
         // Creating element "TimeStepLength"
-        OMElement elmTimeStepLength = fac.createOMElement("TimeStepLength", "http://www.dees.ufmg.br", null);
+        OMElement elmTimeStepLength = fac.createOMElement("TimeStepLength", omNs);
         elmTimeStepLength.addChild(fac.createOMText(String.valueOf(((DynamicEquilibriumPath) solution).getTimeStepLength())));
         elmSolution.addChild(elmTimeStepLength);
 
         // Creating element "DampingType"
-        OMElement elmDampingType = fac.createOMElement("DampingType", "http://www.dees.ufmg.br", null);
+        OMElement elmDampingType = fac.createOMElement("DampingType", omNs);
         elmDampingType.addAttribute("type", "" + ((DynamicEquilibriumPath) solution).getDampingType(), null);
         elmSolution.addChild(elmDampingType);
 
         if (((DynamicEquilibriumPath) solution).getDampingType().equals(DynamicEquilibriumPath.PRESCRIBED_DAMPING)) {
           // Creating element "ModalDampingVector"
-          OMElement elmModalDamping = fac.createOMElement("ModalDampingVector", "http://www.dees.ufmg.br", null);
+          OMElement elmModalDamping = fac.createOMElement("ModalDampingVector", omNs);
           fmt.applyPattern("0.000E00");
           for (int i = 0; i < ((ModeSuperposition) solution).getXi().getSize(); i++) {
             elmModalDamping.addChild(fac.createOMText(String.valueOf(fmt.format(((ModeSuperposition) solution).getXi().getElement(i)))));
@@ -3818,7 +3818,7 @@ public class Persistence extends Observable implements Observer {
 
         if (((DynamicEquilibriumPath) solution).getDampingType().equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
           // Creating element "RayleighCoefficients"
-          OMElement elmRayleighCoefficients = fac.createOMElement("RayleighCoefficients", "http://www.dees.ufmg.br", null);
+          OMElement elmRayleighCoefficients = fac.createOMElement("RayleighCoefficients", omNs);
           fmt.applyPattern("0.000E00");
           elmRayleighCoefficients.addChild(fac.createOMText(String.valueOf(fmt.format(((DynamicEquilibriumPath) solution).getRayleighCoefficientA()))));
           elmRayleighCoefficients.addChild(fac.createOMText(" "));
@@ -3828,74 +3828,74 @@ public class Persistence extends Observable implements Observer {
 
         if (solution instanceof NewmarkBeta) {
           // Creating element "HilberFactor"
-          OMElement elmHilberFactor = fac.createOMElement("HilberFactor", "http://www.dees.ufmg.br", null);
+          OMElement elmHilberFactor = fac.createOMElement("HilberFactor", omNs);
           elmHilberFactor.addChild(fac.createOMText(String.valueOf(((NewmarkBeta) solution).getHilberFactor())));
           elmSolution.addChild(elmHilberFactor);
 
           // Creating element "NewmarkFactor"
-          OMElement elmNewmarkFactor = fac.createOMElement("NewmarkFactor", "http://www.dees.ufmg.br", null);
+          OMElement elmNewmarkFactor = fac.createOMElement("NewmarkFactor", omNs);
           elmNewmarkFactor.addChild(fac.createOMText(String.valueOf(((NewmarkBeta) solution).getNewmarkFactor())));
           elmSolution.addChild(elmNewmarkFactor);
 
           // Creating element "NumericalDampingFactor"
-          OMElement elmNumericalDampingFactor = fac.createOMElement("NumericalDampingFactor", "http://www.dees.ufmg.br", null);
+          OMElement elmNumericalDampingFactor = fac.createOMElement("NumericalDampingFactor", omNs);
           elmNumericalDampingFactor.addChild(fac.createOMText(String.valueOf(((NewmarkBeta) solution).getNumericalDampingFactor())));
           elmSolution.addChild(elmNumericalDampingFactor);
         }
 
         if (solution instanceof WilsonTheta) {
           // Creating element "ThetaFactor"
-          OMElement elmThetaFactor = fac.createOMElement("ThetaFactor", "http://www.dees.ufmg.br", null);
+          OMElement elmThetaFactor = fac.createOMElement("ThetaFactor", omNs);
           elmThetaFactor.addChild(fac.createOMText(String.valueOf(((WilsonTheta) solution).getThetaFactor())));
           elmSolution.addChild(elmThetaFactor);
         }
 
         if (solution instanceof DynamicNonLinearSolution) {
           // Creating element "IterationMethod"
-          OMElement elmIterationMethod = fac.createOMElement("IterationMethod", "http://www.dees.ufmg.br", null);
+          OMElement elmIterationMethod = fac.createOMElement("IterationMethod", omNs);
           elmIterationMethod.addChild(fac.createOMText(((DynamicNonLinearSolution) solution).getIterationMethod()));
           elmSolution.addChild(elmIterationMethod);
 
           // Creating element "NumMaxIterations"
-          OMElement elmNumMaxIterations = fac.createOMElement("NumMaxIterations", "http://www.dees.ufmg.br", null);
+          OMElement elmNumMaxIterations = fac.createOMElement("NumMaxIterations", omNs);
           elmNumMaxIterations.addChild(fac.createOMText(String.valueOf(((DynamicNonLinearSolution) solution).getNumMaxIterations())));
           elmSolution.addChild(elmNumMaxIterations);
 
           // Creating element "ConvergenceType"
-          OMElement elmConvergenceType = fac.createOMElement("ConvergenceType", "http://www.dees.ufmg.br", null);
+          OMElement elmConvergenceType = fac.createOMElement("ConvergenceType", omNs);
           elmConvergenceType.addChild(fac.createOMText(String.valueOf(((DynamicNonLinearSolution) solution).getConvType())));
           elmSolution.addChild(elmConvergenceType);
 
           // Creating element "Tolerance"
-          OMElement elmTolerance = fac.createOMElement("Tolerance", "http://www.dees.ufmg.br", null);
+          OMElement elmTolerance = fac.createOMElement("Tolerance", omNs);
           elmTolerance.addChild(fac.createOMText(String.valueOf(((DynamicNonLinearSolution) solution).getTolerance())));
           elmSolution.addChild(elmTolerance);
         }
 
         // Creating element "StepNumber"
-        OMElement elmStepNumber = fac.createOMElement("StepNumber", "http://www.dees.ufmg.br", null);
+        OMElement elmStepNumber = fac.createOMElement("StepNumber", omNs);
         elmStepNumber.addChild(fac.createOMText(String.valueOf(((DynamicEquilibriumPath) solution).getCurrentStep())));
         elmSolution.addChild(elmStepNumber);
       }
 
       if (solution instanceof ModalSolution) {
         // Creating element "ModalProblem"
-        OMElement elmModalProblem = fac.createOMElement("ModalProblem", "http://www.dees.ufmg.br", null);
+        OMElement elmModalProblem = fac.createOMElement("ModalProblem", omNs);
         elmModalProblem.addAttribute("type", "" + ((ModalSolution) solution).getModalSolver().getClass().getSimpleName(), null);
         elmSolution.addChild(elmModalProblem);
 
         // Creating element "Precision"
-        OMElement elmPrecision = fac.createOMElement("Precision", "http://www.dees.ufmg.br", null);
+        OMElement elmPrecision = fac.createOMElement("Precision", omNs);
         elmPrecision.addChild(fac.createOMText(String.valueOf(((ModalSolution) solution).getPrecision())));
         elmModalProblem.addChild(elmPrecision);
 
         // Creating element "NumberOfModes"
-        OMElement elmNumberOfModes = fac.createOMElement("NumberOfModes", "http://www.dees.ufmg.br", null);
+        OMElement elmNumberOfModes = fac.createOMElement("NumberOfModes", omNs);
         elmNumberOfModes.addChild(fac.createOMText(String.valueOf(((ModalSolution) solution).getNumberOfModes())));
         elmModalProblem.addChild(elmNumberOfModes);
 
         // Creating elements "NaturalFrequencies"
-        OMElement elmNaturalFrequencies = fac.createOMElement("NaturalFrequencies", "http://www.dees.ufmg.br", null);
+        OMElement elmNaturalFrequencies = fac.createOMElement("NaturalFrequencies", omNs);
         fmt.applyPattern("0.000E00");
         for (int i = 0; i < ((ModalSolution) solution).getNumberOfModes(); i++) {
           elmNaturalFrequencies.addChild(fac.createOMText(String.valueOf(fmt.format(((ModalSolution) solution).getNaturalFrequencies().getElement(i)))));
@@ -3926,22 +3926,22 @@ public class Persistence extends Observable implements Observer {
     fmt.setDecimalFormatSymbols(fsym);
     fmt.applyPattern("0.00000000000000E00");
 
-    OMElement elmGeometricModel = fac.createOMElement("GeometricModel", "http://www.dees.ufmg.br", null);
+    OMElement elmGeometricModel = fac.createOMElement("GeometricModel", omNs);
     root.addChild(elmGeometricModel);
 
-    OMElement elmVertexList = fac.createOMElement("VertexList", "http://www.dees.ufmg.br", null);
-    OMElement elmEdgesList = fac.createOMElement("EdgeList", "http://www.dees.ufmg.br", null);
-    OMElement elmFacesList = fac.createOMElement("FaceList", "http://www.dees.ufmg.br", null);
+    OMElement elmVertexList = fac.createOMElement("VertexList", omNs);
+    OMElement elmEdgesList = fac.createOMElement("EdgeList", omNs);
+    OMElement elmFacesList = fac.createOMElement("FaceList", omNs);
 
     for (int i = 0; i < this.geometricModel.getVerticesList().size(); i++) {
       Vertex vertex = (Vertex) this.geometricModel.getVerticesList().get(i);
       String label = this.geometricModel.getVerticesList().get(i).getId();
 
       // Creating elements "Vertex"
-      OMElement elmVertex = fac.createOMElement("Vertex", "http://www.dees.ufmg.br", null);
+      OMElement elmVertex = fac.createOMElement("Vertex", omNs);
       elmVertex.addAttribute("label", "" + label, null);
 
-      OMElement elmCoord = fac.createOMElement("Coord", "http://www.dees.ufmg.br", null);
+      OMElement elmCoord = fac.createOMElement("Coord", omNs);
       elmCoord.setText(
           String.valueOf(fmt.format(vertex.getCoords().getX())) + " " + (String.valueOf(fmt.format(vertex.getCoords().getY()))) + " " + (String.valueOf(fmt.format(vertex.getCoords().getZ()))));
       elmVertex.addChild(elmCoord);
@@ -3992,9 +3992,9 @@ public class Persistence extends Observable implements Observer {
       }
 
       // Creating elements "Edge"
-      OMElement elmEdge = fac.createOMElement("Edge", "http://www.dees.ufmg.br", null);
-      OMElement elmIncidence = fac.createOMElement("VertexIncidence", "http://www.dees.ufmg.br", null);
-      OMElement elmShape = fac.createOMElement("Shape", "http://www.dees.ufmg.br", null);
+      OMElement elmEdge = fac.createOMElement("Edge", omNs);
+      OMElement elmIncidence = fac.createOMElement("VertexIncidence", omNs);
+      OMElement elmShape = fac.createOMElement("Shape", omNs);
       elmIncidence.setText(incidence);
       elmEdge.addAttribute("label", "" + label, null);
       elmShape.setText(shape);
@@ -4024,8 +4024,8 @@ public class Persistence extends Observable implements Observer {
       facesIncidence = facesIncidence.substring(1, facesIncidence.length()); // Deletes the initial space.
 
       // Creating elements "Face"
-      OMElement elmFace = fac.createOMElement("Face", "http://www.dees.ufmg.br", null);
-      OMElement elmIncidence = fac.createOMElement("EdgeIncidence", "http://www.dees.ufmg.br", null);
+      OMElement elmFace = fac.createOMElement("Face", omNs);
+      OMElement elmIncidence = fac.createOMElement("EdgeIncidence", omNs);
       elmIncidence.setText(facesIncidence);
       String label = this.geometricModel.getFacesList().get(i).getId();
       elmFace.addAttribute("label", "" + label, null);
@@ -4052,7 +4052,7 @@ public class Persistence extends Observable implements Observer {
         incidenceEdgesHole = incidenceEdgesHole.substring(1, incidenceEdgesHole.length()); // Deletes the initial space.
 
         // Creating elements "Hole"
-        OMElement elmHole = fac.createOMElement("Hole", "http://www.dees.ufmg.br", null);
+        OMElement elmHole = fac.createOMElement("Hole", omNs);
         elmHole.setText(incidenceEdgesHole);
         elmFace.addChild(elmHole);
       }
@@ -4244,30 +4244,25 @@ public class Persistence extends Observable implements Observer {
       // creating a factory
       OMFactory fac = OMAbstractFactory.getOMFactory();
 
-      // creating a new documentelement
+      // creating a new document element
       OMDocument doc = fac.createOMDocument();
 
       // filling the document (xml header)
-      doc.setXMLVersion("1.0");
-      // doc.setCharsetEncoding("UTF-8");
+      doc.setXMLVersion(OMDocument.XML_11);
       doc.setOMDocumentElement(docOutput);
 
       // preparing to write the file
       OutputStream os = new FileOutputStream(resultFile);
       XMLStreamWriter writer = factory.createXMLStreamWriter(os);
 
-      // write the xml headers
-      doc.serialize(os);
-      os.write("\n".getBytes());
-
-      // write the root element
-      doc.getOMDocumentElement().serializeAndConsume(writer);
+      // serialize the xml
+      doc.serializeAndConsume(writer);
 
       // close the file
       os.flush();
       os.close();
     } catch (Exception e) {
-      System.out.println("Problem serializing The Insane OMElement ");
+      System.out.println("Problem serializing the Insane OMElement ");
       System.out.println(e.getLocalizedMessage());
       System.exit(1);
     }
