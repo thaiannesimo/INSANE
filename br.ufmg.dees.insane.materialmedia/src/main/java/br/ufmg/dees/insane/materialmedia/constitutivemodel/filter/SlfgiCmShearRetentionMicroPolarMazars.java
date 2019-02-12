@@ -73,7 +73,21 @@ public class SlfgiCmShearRetentionMicroPolarMazars extends SlfGeneralIsotropicCo
     
     //Retention factors
     double shearRet = 1.0;
-    double microRotationRet = 0.5;
+//    double eqvs = (Double) cv.get(SlfgiCmShearRetentionMicroPolarMazars.EQUIVALENT_STRAIN);
+//    double refDef = 0.00014125;
+//    double shearRet = eqvs / refDef;
+//    if (shearRet > 1.0) {
+//      shearRet = 1.0;
+//    }
+//    System.out.println(shearRet);
+//    double microRotationRet = 1.0;
+    double eqvs = (Double) cv.get(SlfgiCmShearRetentionMicroPolarMazars.EQUIVALENT_STRAIN);
+    double refDef = 0.000565;
+    double microRotationRet = eqvs / refDef;
+    if (microRotationRet > 1.0) {
+      microRotationRet = 1.0;
+    }
+    
     
    
     // The generalized direction of degradation  
