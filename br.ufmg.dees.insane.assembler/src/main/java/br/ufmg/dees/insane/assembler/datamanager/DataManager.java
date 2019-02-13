@@ -37,8 +37,6 @@ public class DataManager implements RemoteDataManager, Serializable {
   
   public int rank;
   
-  public Model model;
-  
   public int sizeOfXuGlobal;
   
   public int sizeOfXpGlobal;
@@ -59,7 +57,9 @@ public class DataManager implements RemoteDataManager, Serializable {
   
   public int[] dofMapping;
   
-  public boolean[] dofLocation;
+  public boolean[] unkownDofLocation;
+  
+  public boolean[] prescribedDofLocation;
   
   public int[] rowPtr;
   
@@ -98,6 +98,11 @@ public class DataManager implements RemoteDataManager, Serializable {
   public ArrayList<byte[]> sendRemoteByte() throws RemoteException {
     return this.data;
   }
+  
+  @Override
+  public void setRemoteByte(ArrayList<byte[]> data) throws RemoteException {
+    this.data = data;
+  }
 
 
   /**Performs the serialization.
@@ -110,8 +115,8 @@ public class DataManager implements RemoteDataManager, Serializable {
       HashMap<Integer, ArrayList<Element>> rankElementList, int sizeOfXu, int sizeOfXp) throws IOException {
     
     this.data = new ArrayList<byte[]>(this.numProcesses);
-    ByteArrayOutputStream iS = new ByteArrayOutputStream();
-    DataOutputStream dS = new DataOutputStream(iS);
+    ByteArrayOutputStream oS = new ByteArrayOutputStream();
+    DataOutputStream dS = new DataOutputStream(oS);
 
     for (int j = 0; j < this.numProcesses; j++) {
       //Writing Model
@@ -173,8 +178,8 @@ public class DataManager implements RemoteDataManager, Serializable {
       //Writing Size of Xp
       dS.writeInt(sizeOfXp);
      
-      this.data.add(iS.toByteArray());
-      iS.reset();
+      this.data.add(oS.toByteArray());
+      oS.reset();
     }
   }
   
@@ -254,6 +259,87 @@ public class DataManager implements RemoteDataManager, Serializable {
     return model;
   }
   
+  
+  /**
+   * @param model
+   */
+  public void allocateResults(Model model) {
+    if (rank == 0) {  
+      int numLoadCombination = model.getLoadCombinationsList().size();
+      this.data = new ArrayList<byte[]>(numLoadCombination * this.size);
+    } else {
+      int numLoadCombination = model.getLoadCombinationsList().size();
+      this.data = new ArrayList<byte[]>(numLoadCombination);
+    }
+    
+  }
+  
+  /**
+   * @param model
+   * @param loadCombination
+   * @return
+   * @throws IOException
+   */
+  public byte[] writeResults(Model model) throws IOException {
+    int nDof = model.getGlobalAnalysisModel().getNumberOfDof(1);
+    int nLocalNodes = (this.sizeOfXuLocal + this.sizeOfXpLocal);
+    //int buffSize = 2 * nLocalNodes * Double.SIZE * nDof + nLocalNodes * 20 + 20;  
+    int buffSize = 2 * model.getNodesList().size() * Double.SIZE * nDof + model.getNodesList().size() * 20 ;
+    
+    MyByteArrayOutputStream oS = new MyByteArrayOutputStream(buffSize);
+    DataOutputStream dS = new DataOutputStream(oS);
+
+    //Writing number of local nodes
+    //dS.writeInt(this.sizeOfXu + this.sizeOfXpLocal);
+    dS.writeInt(model.getNodesList().size());
+    
+    //Writing Nodes displacements and state variable
+    for (Node node : model.getNodesList()) {
+      //if ((int) node.getNodeValuesObject(Node.RANK) == this.rank) {
+        dS.writeUTF(node.getLabel());
+        for (double displacement : node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue()) {
+          dS.writeDouble(displacement);
+        }
+        
+        for (double reactions : node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue()) {
+          dS.writeDouble(reactions);
+        }
+      //}
+    }
+    
+    byte[] bytes = oS.getBuffer();
+    dS.close();
+    return bytes;
+  }
+  
+  /**
+   * @param data
+   * @param model
+   * @throws IOException
+   */
+  public void readResults(byte[] data, Model model) throws IOException {
+    ByteArrayInputStream iS = new ByteArrayInputStream(data);
+    DataInputStream dS = new DataInputStream(iS);
+    
+    //Reading number of nodes
+    int nodeSize = dS.readInt();
+    
+    for (int i = 0; i < nodeSize; i++) {
+      String nodeLabel = dS.readUTF();
+      Node node = model.getNode(nodeLabel);
+      //Setting State Variable
+      for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+        double value = dS.readDouble();
+        node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, value);
+      }
+      
+      for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+        double value = dS.readDouble();
+        node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).setPointValueAsDouble(j, value);
+      }
+    }
+    dS.close();
+  }
 
 
   private void writeLoading(DataOutputStream dS, FemLoading loading, int rank) throws IOException {
@@ -420,6 +506,13 @@ public class DataManager implements RemoteDataManager, Serializable {
       e.printStackTrace();
     }
     return null;
+  }
+  
+  private class MyByteArrayOutputStream extends ByteArrayOutputStream
+  {
+      public MyByteArrayOutputStream()           { super(); }
+      public MyByteArrayOutputStream(int size)   { super(size); }
+      public byte[] getBuffer() { return buf; }
   }
   
 }
