@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import mpi.MPI;
+import mpi.MPIException;
 import mpi.Status;
 
 //import mpi.MPI;
@@ -52,15 +53,28 @@ public class ParallelSolutionApplication {
     solution.setSolverType(solverType);
     solution.setAssemblerParallel(asb);
     
+    ArrayList<byte[]> arrData;
+    
+    if (rank == 0) {  
+      int numLoadCombination = model.getLoadCombinationsList().size();
+      arrData = new ArrayList<byte[]>(numLoadCombination * size);
+    } else {
+      int numLoadCombination = model.getLoadCombinationsList().size();
+      arrData = new ArrayList<byte[]>(numLoadCombination);
+    }
+    
     int count = 0;
     for (LoadCombination loadCombination: model.getLoadCombinationsList()) {
       asb.addLoading(loadCombination);
       solution.executeParallel();
       byte[] data = dataManager.writeResults(model);
-     count++;
+      arrData.add(data);
+      count++;
     }
     
-    System.out.println("Finalizing mpi\n");
+    ParallelSolutionApplication.gatterData(dataManager, arrData, rank, size, model.getLoadCombinationsList().size());
+    
+    System.out.println("Finalizing mpi on rank" +rank +"\n");
     MPI.Finalize();
 
   }
@@ -95,6 +109,29 @@ public class ParallelSolutionApplication {
 //      byte[] data = new byte[length];
 //      MPI.COMM_WORLD.Recv(data, 0, data.length, MPI.BYTE, 0, 1000);
 //      return dataManager.readData(data);
+    }
+  }
+  
+  
+  public static void gatterData(DataManager dataManager, ArrayList<byte[]> arrData, int rank, int size, int numLoadCombination) throws Exception {
+   
+    if (rank == 0) {
+      for (int i = 1; i < size; i++) {
+        for (int j = 0; j < numLoadCombination; j++) {
+          Status status = MPI.COMM_WORLD.probe(i, 100);
+          int length = status.getCount(MPI.BYTE);
+          byte[] data = new byte[length];
+          MPI.COMM_WORLD.recv(data, data.length, MPI.BYTE, i, 100);
+          arrData.add(arrData.size(), data);
+        }
+      }
+      dataManager.sendRemoteResults(arrData);
+      
+    } else {
+      for (int i = 0; i < numLoadCombination; i++) {
+        byte[] send = arrData.get(i);
+        MPI.COMM_WORLD.send(send, send.length, MPI.BYTE, 0, 100);
+      }
     }
   }
 
