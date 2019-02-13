@@ -54,6 +54,7 @@ import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.assembler.datamanager.DataManager;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
@@ -172,6 +173,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       assembler.setNu(sel.getBVector());
       assembler.setXp();
+      
+      DataManager dM = new DataManager();
+      
+      byte[] bytes = dM.writeResults(this.assembler.getModel());
+      dM.readResults(bytes, this.assembler.getModel());
+      
       assembler.update();
 
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
