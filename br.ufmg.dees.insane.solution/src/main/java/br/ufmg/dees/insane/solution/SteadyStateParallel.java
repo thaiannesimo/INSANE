@@ -70,7 +70,6 @@ import br.ufmg.dees.insane.util.linearalgebra.SparsePetscMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.io.Serializable;
@@ -84,9 +83,6 @@ import java.util.Arrays;
 import java.util.Observable;
 import java.util.Observer;
 import java.util.Scanner;
-
-import mpi.MPI;
-import mpi.Status;
 
 
 /**
@@ -173,7 +169,8 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
    * @throws Exception
    */
   public void executeParallel() throws Exception {
-    if (((FemAssemblerParallel) assembler).getDataManager().sizeOfXuGlobal != 0) {
+    DataManager dataManager = ((FemAssemblerParallel) assembler).getDataManager();
+    if (dataManager.sizeOfXuGlobal != 0) {
       LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
       
       //Assembling vector of forces
@@ -188,9 +185,25 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
      
       
       sel.solveEquations();
+
+      assembler.setXu(sel.getXVector());
+
+      if (dataManager.sizeOfXpLocal > 0) {
+        sel.setAMatrix(assembler.getCpu());
+        sel.setXVector(assembler.getXu());
+        sel.solverB();
+       
+        sel.subFromBVector(assembler.getEu());
+        sel.addToBVector(this.getCppXp());
+        // Subtracting possibles dual variables previously set.
+        sel.subFromBVector(assembler.getNu());
+
+   
+        assembler.setNu(sel.getBVector());
+        assembler.setXp();
+      }
       
-      IVector x = sel.getXVector();
-      System.out.println(Arrays.toString(x.getVector()));
+      //assembler.update();
       
     } else {
       
@@ -209,7 +222,7 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
       ProcessBuilder pb = new ProcessBuilder();
       pb.environment().put("LD_PRELOAD", "/usr/lib/jvm/java-8-oracle/jre/lib/amd64/libjsig.so");
       pb.command("/home/gabriela/Programas/openmpi/bin/mpirun", "--hostfile",
-              "/home/gabriela/hostfile","-np", "4", "/usr/lib/jvm/java-8-oracle/bin/java",
+              "/home/gabriela/hostfile","-np", "" + cores, "/usr/lib/jvm/java-8-oracle/bin/java",
               "-Djava.library.path=/home/gabriela/git/insane/br.ufmg.dees.insane.solution/src/main/resources/br/ufmg/dees/insane/solution/libies_linux_x64:/home/gabriela/git/insane/br.ufmg.dees.insane.util/src/resources/br/ufmg/dees/insane/util/libies_linux_x64:/home/gabriela/git/insane/br.ufmg.dees.insane.util/src/resources/br/ufmg/dees/insane/util/libies_linux:/home/gabriela/Programas/openmpi/lib",
               "-Dfile.encoding=UTF-8",
               "-classpath", "/usr/lib/jvm/java-8-oracle/jre/lib/resources.jar:/usr/lib/jvm/java-8-oracle/jre/lib/rt.jar:/usr/lib/jvm/java-8-oracle/jre/lib/jsse.jar:/usr/lib/jvm/java-8-oracle/jre/lib/jce.jar:/usr/lib/jvm/java-8-oracle/jre/lib/charsets.jar:/usr/lib/jvm/java-8-oracle/jre/lib/jfr.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/cldrdata.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/zipfs.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/nashorn.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/sunjce_provider.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/sunpkcs11.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/sunec.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/jfxrt.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/dnsns.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/jaccess.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/localedata.jar:/home/gabriela/git/insane/br.ufmg.dees.insane.solution/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.analysismodel/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.analysismodel/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.util/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.util/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.images/target/classes:/home/gabriela/.m2/repository/junit/junit/4.12/junit-4.12.jar:/home/gabriela/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/gabriela/.m2/repository/com/googlecode/matrix-toolkits-java/mtj/1.0.4/mtj-1.0.4.jar:/home/gabriela/.m2/repository/net/sourceforge/f2j/arpack_combined_all/0.1/arpack_combined_all-0.1.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/core/1.1.2/core-1.1.2.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_ref-osx-x86_64/1.1/netlib-native_ref-osx-x86_64-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/native_ref-java/1.1/native_ref-java-1.1.jar:/home/gabriela/.m2/repository/com/github/fommil/jniloader/1.1/jniloader-1.1.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_ref-linux-x86_64/1.1/netlib-native_ref-linux-x86_64-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_ref-linux-i686/1.1/netlib-native_ref-linux-i686-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_ref-win-x86_64/1.1/netlib-native_ref-win-x86_64-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_ref-win-i686/1.1/netlib-native_ref-win-i686-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_ref-linux-armhf/1.1/netlib-native_ref-linux-armhf-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_system-osx-x86_64/1.1/netlib-native_system-osx-x86_64-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/native_system-java/1.1/native_system-java-1.1.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_system-linux-x86_64/1.1/netlib-native_system-linux-x86_64-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_system-linux-i686/1.1/netlib-native_system-linux-i686-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_system-linux-armhf/1.1/netlib-native_system-linux-armhf-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_system-win-x86_64/1.1/netlib-native_system-win-x86_64-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_system-win-i686/1.1/netlib-native_system-win-i686-1.1-natives.jar:/home/gabriela/.m2/repository/net/sourceforge/parallelcolt/parallelcolt/0.10.0/parallelcolt-0.10.0.jar:/home/gabriela/.m2/repository/net/sourceforge/jplasma/jplasma/1.2.0/jplasma-1.2.0.jar:/home/gabriela/.m2/repository/net/sourceforge/jplasma/core-lapack/0.1/core-lapack-0.1.jar:/home/gabriela/.m2/repository/net/sourceforge/jtransforms/jtransforms/2.4.0/jtransforms-2.4.0.jar:/home/gabriela/.m2/repository/net/sourceforge/csparsej/csparsej/1.1.1/csparsej-1.1.1.jar:/home/gabriela/.m2/repository/net/sourceforge/parallelcolt/optimization/1.0/optimization-1.0.jar:/home/gabriela/.m2/repository/com/googlecode/netlib-java/netlib-java/0.9.3/netlib-java-0.9.3.jar:/home/gabriela/.m2/repository/com/github/rwl/JKLU/1.0.0/JKLU-1.0.0.jar:/home/gabriela/.m2/repository/com/github/rwl/BTFJ/1.0.1/BTFJ-1.0.1.jar:/home/gabriela/.m2/repository/com/github/rwl/AMDJ/1.0.1/AMDJ-1.0.1.jar:/home/gabriela/.m2/repository/com/github/rwl/COLAMDJ/1.0.1/COLAMDJ-1.0.1.jar:/home/gabriela/.m2/repository/net/java/dev/jna/jna/5.0.0/jna-5.0.0.jar:/home/gabriela/git/insane/br.ufmg.dees.insane.util/src/jar/petsc.jar:/home/gabriela/git/insane/br.ufmg.dees.insane.assembler/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.assembler/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.materialmedia/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.materialmedia/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.continuouspointmodel/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.continuouspointmodel/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.model/target/test-classes:/home/gabriela/git/insane/br.ufmg.dees.insane.model/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.geometry/target/classes:/home/gabriela/git/insane/br.ufmg.dees.insane.util/src/jar/metis.jar:/home/gabriela/Programas/openmpi/lib/mpi.jar",
