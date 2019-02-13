@@ -271,7 +271,6 @@ public class DataManager implements RemoteDataManager, Serializable {
       int numLoadCombination = model.getLoadCombinationsList().size();
       this.data = new ArrayList<byte[]>(numLoadCombination);
     }
-    
   }
   
   /**
@@ -283,19 +282,18 @@ public class DataManager implements RemoteDataManager, Serializable {
   public byte[] writeResults(Model model) throws IOException {
     int nDof = model.getGlobalAnalysisModel().getNumberOfDof(1);
     int nLocalNodes = (this.sizeOfXuLocal + this.sizeOfXpLocal);
-    //int buffSize = 2 * nLocalNodes * Double.SIZE * nDof + nLocalNodes * 20 + 20;  
-    int buffSize = 2 * model.getNodesList().size() * Double.SIZE * nDof + model.getNodesList().size() * 20 ;
+    int buffSize = 2 * nLocalNodes * Double.SIZE * nDof + nLocalNodes * 20 + 20;  
     
     MyByteArrayOutputStream oS = new MyByteArrayOutputStream(buffSize);
     DataOutputStream dS = new DataOutputStream(oS);
 
     //Writing number of local nodes
-    //dS.writeInt(this.sizeOfXu + this.sizeOfXpLocal);
-    dS.writeInt(model.getNodesList().size());
+    dS.writeInt(nLocalNodes);
+    
     
     //Writing Nodes displacements and state variable
     for (Node node : model.getNodesList()) {
-      //if ((int) node.getNodeValuesObject(Node.RANK) == this.rank) {
+      if ((int) node.getNodeValuesObject(Node.RANK) == this.rank) {
         dS.writeUTF(node.getLabel());
         for (double displacement : node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue()) {
           dS.writeDouble(displacement);
@@ -304,7 +302,7 @@ public class DataManager implements RemoteDataManager, Serializable {
         for (double reactions : node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue()) {
           dS.writeDouble(reactions);
         }
-      //}
+      }
     }
     
     byte[] bytes = oS.getBuffer();
@@ -507,6 +505,27 @@ public class DataManager implements RemoteDataManager, Serializable {
     }
     return null;
   }
+  
+  
+  public void sendRemoteResults(ArrayList<byte[]> arrData) {
+    try {
+      registry = LocateRegistry.getRegistry("localhost", 5099);
+    } catch (RemoteException e) {
+      e.printStackTrace();
+    }
+    try {
+      for (String bindingName : registry.list()) {
+        if (bindingName.equals("dataManager")) {
+          RemoteDataManager stub = (RemoteDataManager) registry.lookup(bindingName);
+          stub.setRemoteByte(arrData);
+
+        }
+      }
+    } catch (RemoteException | NotBoundException e) {
+      e.printStackTrace();
+    }
+  }
+  
   
   private class MyByteArrayOutputStream extends ByteArrayOutputStream
   {
