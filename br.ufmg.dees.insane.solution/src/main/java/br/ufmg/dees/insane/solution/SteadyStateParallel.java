@@ -101,23 +101,6 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
   
   private static Registry registry;
   
-//  public static void main(String[] args) throws Exception {
-//    MPI.Init(args);
-//    int rank = MPI.COMM_WORLD.Rank();
-//    int size = MPI.COMM_WORLD.Size();
-//    SteadyStateParallel solution = new SteadyStateParallel();
-//    FemAssemblerParallel asb = new FemAssemblerParallel();
-//    if (rank == 0) {
-//      asb.getDataManager().setData(solution.getRemoteAssembler());
-//      solution.scatterDataManager(asb, rank, size);
-//    } else {
-//      solution.scatterDataManager(asb, rank, size);  
-//    }
-//    solution.setAssemblerParallel(asb);
-//    solution.executeParallel(rank);
-//    
-//  }
-  
   @Override
   public Assembler getAssembler() {
     return this.assembler;
@@ -214,7 +197,9 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
   
   @Override
   public void execute() throws Exception {
-    int cores = ((FemAssemblerParallel) assembler).getDataManager().getNumProcesses();
+    DataManager dataManager = ((FemAssemblerParallel) assembler).getDataManager();
+    int cores = dataManager.getNumProcesses();
+    
     
     (((FemAssemblerParallel) assembler).getDataManager()).sendRemoteDataManager();
     //Tags in case of error on jni "-XX:+HeapDumpOnOutOfMemoryError", "-Xcheck:jni"
@@ -236,6 +221,11 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
       String err = "Erro de Leitura de Dados.\n" + e.getMessage();
       System.out.println(err);
     }   
+    
+    ArrayList<byte[]> arrBytes = dataManager.getData();
+    for (byte[] bytes : arrBytes) {
+      dataManager.readResults(bytes, this.assembler.getModel());
+    }
     
     
     if (assembler.getSizeOfXu() != 0) {
@@ -264,6 +254,9 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
 //        }
 //      }
 
+      
+      
+      
       long startTime = System.currentTimeMillis();
       IMatrix cuu = assembler.getCuu();
       long endTime = System.currentTimeMillis();
