@@ -26,9 +26,12 @@
 
 package br.ufmg.dees.insane.util.linearalgebra;
 
+import br.ufmg.dees.insane.util.linearalgebra.solver.PetscBiConjugateGradient;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 import java.io.Serializable;
+import java.util.Arrays;
 
 /**
  * A class representing a linear equation system.
@@ -183,6 +186,7 @@ public class LinearEquationSystems implements Serializable {
     b.setSize(a.getNumRow());
     b.mul(a, x);
   }
+
 
   /**
    * CardanMethod.
