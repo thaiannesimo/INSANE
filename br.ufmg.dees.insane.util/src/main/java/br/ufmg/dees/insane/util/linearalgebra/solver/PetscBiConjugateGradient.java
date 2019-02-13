@@ -11,17 +11,16 @@ public class PetscBiConjugateGradient extends Solver {
   @Override
   public IVector solveX() {
     SparsePetscMatrix a = (SparsePetscMatrix) this.getAMatrix();
-    double[] x_petsc = new double[a.getSizeOfXuLocal()];
+    double[] x = new double[a.getSizeOfXuLocal()];
 
     double[] y = PestcJni.solver(a.getRowPointer(), a.getColPtrMapped(), a.getAx(),
         a.getDnnz(), a.getOnnz(), this.getBVector().getVector(),
-        a.getSizeOfXuLocal(), a.getSizeOfXuGlobal(), x_petsc);
+        a.getSizeOfXuLocal(), a.getSizeOfXuGlobal(), x);  
     
-    System.out.println("Rank " + a.rank + " results: " + Arrays.toString(x_petsc));
-    
-    this.x = new IVector(x_petsc);
+    this.x = new IVector(y);
     
     return this.x;
   }
+
 
 }
