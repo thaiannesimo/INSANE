@@ -10,8 +10,11 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import mpi.MPI;
-import mpi.MPIException;
 import mpi.Status;
+
+//import mpi.MPI;
+//import mpi.MPIException;
+//import mpi.Status;
 
 public class ParallelSolutionApplication {
 
@@ -24,6 +27,8 @@ public class ParallelSolutionApplication {
     int rank = MPI.COMM_WORLD.getRank();
     int size = MPI.COMM_WORLD.getSize();
     
+//    int rank = MPI.COMM_WORLD.Rank();
+//    int size = MPI.COMM_WORLD.Size();
     Model model = null;
     FemAssemblerParallel asb = new FemAssemblerParallel();
     DataManager dataManager = asb.getDataManager();
@@ -36,6 +41,8 @@ public class ParallelSolutionApplication {
       ArrayList<byte[]> dataToSend = null;
       model = ParallelSolutionApplication.scatterData(dataManager,dataToSend, rank, size);
     }
+    dataManager.allocateResults(model);
+    model.init();
     asb.setModel(model);
     asb.numberEquationsParallel();
     asb.setSparseDs(rank);
@@ -44,12 +51,16 @@ public class ParallelSolutionApplication {
     SolverType solverType = SolverType.getSolverTypeFromNumber(400);
     solution.setSolverType(solverType);
     solution.setAssemblerParallel(asb);
+    
+    int count = 0;
     for (LoadCombination loadCombination: model.getLoadCombinationsList()) {
       asb.addLoading(loadCombination);
       solution.executeParallel();
+      byte[] data = dataManager.writeResults(model);
+     count++;
     }
     
-    System.out.println("Finalizing mpi");
+    System.out.println("Finalizing mpi\n");
     MPI.Finalize();
 
   }
@@ -63,11 +74,12 @@ public class ParallelSolutionApplication {
    * @throws IOException Exception of I/O from readData
    * @throws MPIException Exception in MPI
    */
-  public static Model scatterData(DataManager dataManager, ArrayList<byte[]> dataToSend, int rank, int size) throws IOException, MPIException {
+  public static Model scatterData(DataManager dataManager, ArrayList<byte[]> dataToSend, int rank, int size) throws Exception {
     if (rank == 0) {
       for (int i = 1; i < size; i++) {
         byte[] send = dataToSend.get(i);
         MPI.COMM_WORLD.send(send, send.length, MPI.BYTE, i, 1000);
+//        MPI.COMM_WORLD.Send(send, 0, send.length, MPI.BYTE, i, 1000);
       }
       return dataManager.readData(dataToSend.get(0));
       
@@ -77,8 +89,13 @@ public class ParallelSolutionApplication {
       byte[] data = new byte[length];
       MPI.COMM_WORLD.recv(data, data.length, MPI.BYTE, 0, 1000);
       return dataManager.readData(data);
+      
+//      Status status = MPI.COMM_WORLD.Probe(0, 1000);
+//      int length = status.Get_count(MPI.BYTE);
+//      byte[] data = new byte[length];
+//      MPI.COMM_WORLD.Recv(data, 0, data.length, MPI.BYTE, 0, 1000);
+//      return dataManager.readData(data);
     }
-    
   }
 
 }
