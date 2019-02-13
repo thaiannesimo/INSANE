@@ -8,4 +8,7 @@ public interface RemoteDataManager extends Remote {
   
   public ArrayList<byte[]> sendRemoteByte() throws RemoteException;
   
+  public void setRemoteByte(ArrayList<byte[]> data) throws RemoteException;
+  
+  
 }
