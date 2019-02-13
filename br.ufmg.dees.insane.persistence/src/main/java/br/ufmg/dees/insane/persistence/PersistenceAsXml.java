@@ -1004,6 +1004,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "SolverType"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
+        //Solvertype = 6 default Crout
+        if (text.equals("")) {
+          text = "6";
+        }
         SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
         solution.setSolverType(solverType);
       }
@@ -7740,29 +7744,29 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       elmSolution.addAttribute("class", "" + solution.getClass().getSimpleName(), null);
       root.addChild(elmSolution);
 
-      if (solution.getSolverType() == null) {
+      if (solution.getSolverType() != null) {
         // Creating element "SolverType"
         OMElement elmSolverType = fac.createOMElement("SolverType", omNs);
-        elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getSolverType())));
+        elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getSolverType().getIndex())));
         elmSolution.addChild(elmSolverType);
       }
 
       // Information for Global-Local Analysis
-      if (solution.getGlobalSolverType() == null) {
+      if (solution.getGlobalSolverType() != null) {
         // Creating element "GlobalSolverType"
         OMElement elmSolverType = fac.createOMElement("GlobalSolverType", omNs);
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalSolverType())));
         elmSolution.addChild(elmSolverType);
       }
 
-      if (solution.getLocalSolverType() == null) {
+      if (solution.getLocalSolverType() != null) {
         // Creating element "LocalSolverType"
         OMElement elmSolverType = fac.createOMElement("LocalSolverType", omNs);
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getLocalSolverType())));
         elmSolution.addChild(elmSolverType);
       }
 
-      if (solution.getGlobalLocalSolverType() == null) {
+      if (solution.getGlobalLocalSolverType() != null) {
         // Creating element "GlobalLocalSolverType"
         OMElement elmSolverType = fac.createOMElement("GlobalLocalSolverType", omNs);
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalLocalSolverType())));

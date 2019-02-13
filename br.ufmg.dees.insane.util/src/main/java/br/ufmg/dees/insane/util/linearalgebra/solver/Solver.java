@@ -224,5 +224,10 @@ public abstract class Solver {
       }
       return null;
     }
+    
+    public int getIndex() {
+      return this.index;
+      
+    }
   }
 }  
