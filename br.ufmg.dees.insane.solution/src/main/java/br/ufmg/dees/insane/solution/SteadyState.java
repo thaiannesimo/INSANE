@@ -62,12 +62,9 @@ import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.io.IConsole;
-import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
-import br.ufmg.dees.insane.util.linearalgebra.SkylineMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -162,10 +159,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
          
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
+      //System.out.println("Deslocamentos: "+ Arrays.toString(xuEn.getVector()));
 
       sel.setAMatrix(assembler.getCpu());
       sel.setXVector(assembler.getXu());
       sel.solverB();
+      //System.out.println("B vector: "+ Arrays.toString(sel.getBVector().getVector()));
       sel.subFromBVector(assembler.getEu());
       sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
