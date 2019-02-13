@@ -637,12 +637,12 @@ public class Node extends IPoint3d implements java.io.Serializable {
   }
   
   /**Node deserialization.
-   * @param dS
-   * @return
-   * @throws IOException
+   * @param dS DataInputStream 
+   * @return a new node
+   * @throws IOException Exception in I/O
    */
   public static Node deserialize(DataInputStream dS) throws IOException {
-    Node node = new Node();;
+    Node node = new Node();
     
     //Node Label
     node.setLabel(dS.readUTF());
