@@ -540,7 +540,6 @@ public class FemAssemblerParallel extends FemAssembler implements Serializable {
         }
       }
     }
-    System.out.println("Rank: "+ this.dataManager.rank +" " + Arrays.toString(refv.getVector()));
     return (refv);
   }
 
@@ -992,8 +991,6 @@ public class FemAssemblerParallel extends FemAssembler implements Serializable {
         
       }
     }
-    System.out.println(Arrays.toString(prescribedDofLocation));
-    
     this.dataManager.dofMapping = unkownDofMapping;
     this.dataManager.unkownDofLocation = unknownDofLocation;
     this.dataManager.prescribedDofLocation = prescribedDofLocation;
