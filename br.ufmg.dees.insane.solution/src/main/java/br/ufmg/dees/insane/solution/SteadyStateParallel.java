@@ -225,7 +225,7 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
       System.out.println(err);
     }
     long endTime = System.nanoTime();
-    System.out.println("\nSolving System took " + (endTime - startTime)*Math.pow(10, -9) + " s \n");
+    System.out.println("\nSolving System took " + (endTime - startTime) * Math.pow(10, -9) + " s \n");
     
     
     
