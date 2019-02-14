@@ -260,18 +260,6 @@ public class DataManager implements RemoteDataManager, Serializable {
   }
   
   
-  /**
-   * @param model
-   */
-  public void allocateResults(Model model) {
-    if (rank == 0) {  
-      int numLoadCombination = model.getLoadCombinationsList().size();
-      this.data = new ArrayList<byte[]>(numLoadCombination * this.size);
-    } else {
-      int numLoadCombination = model.getLoadCombinationsList().size();
-      this.data = new ArrayList<byte[]>(numLoadCombination);
-    }
-  }
   
   /**
    * @param model
