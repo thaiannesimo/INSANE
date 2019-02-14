@@ -13,9 +13,6 @@ import mpi.MPI;
 import mpi.MPIException;
 import mpi.Status;
 
-//import mpi.MPI;
-//import mpi.MPIException;
-//import mpi.Status;
 
 public class ParallelSolutionApplication {
 
@@ -25,6 +22,7 @@ public class ParallelSolutionApplication {
    */
   public static void main(String[] args) throws Exception {
     MPI.Init(args);
+    long start, end,startall, endall;
     int rank = MPI.COMM_WORLD.getRank();
     int size = MPI.COMM_WORLD.getSize();
     
@@ -35,23 +33,43 @@ public class ParallelSolutionApplication {
     DataManager dataManager = asb.getDataManager();
     dataManager.rank = rank;
     dataManager.size = size;
+    
     if (rank == 0) {
+//      long start = System.nanoTime();
       ArrayList<byte[]> dataToSend = dataManager.getRemoteDataManager();
+//      long end = System.nanoTime();
+//      System.out.println("Rank 0 Received data in "+ (end - start)*Math.pow(10, -9));
+      
       model = ParallelSolutionApplication.scatterData(dataManager, dataToSend, rank, size);
     } else {
       ArrayList<byte[]> dataToSend = null;
       model = ParallelSolutionApplication.scatterData(dataManager,dataToSend, rank, size);
     }
-    dataManager.allocateResults(model);
-    model.init();
-    asb.setModel(model);
-    asb.numberEquationsParallel();
-    asb.setSparseDs(rank);
 
+    startall = System.nanoTime();
+    start = System.nanoTime();
+    model.init();
+    end = System.nanoTime();
+    System.out.println("Rank " + rank +" took " + (end - start)*Math.pow(10, -9) + "s to model.init");
+    asb.setModel(model);
+    
+    start = System.nanoTime();
+    asb.numberEquationsParallel();
+    end = System.nanoTime();
+    System.out.println("Rank " + rank +" took " + (end - start)*Math.pow(10, -9) + "s to as.numberEquationsParallel");
+    
+    start = System.nanoTime();
+    asb.setSparseDs(rank);
+    end = System.nanoTime();
+    System.out.println("Rank " + rank +" took " + (end - start)*Math.pow(10, -9) + "s to as.setSparseDs");
+    
+    endall = System.nanoTime();
+    System.out.println("Rank " + rank +" took " + (endall - startall)*Math.pow(10, -9) + "s to endall");
+    
     SteadyStateParallel solution = new SteadyStateParallel();
     SolverType solverType = SolverType.getSolverTypeFromNumber(400);
     solution.setSolverType(solverType);
-    solution.setAssemblerParallel(asb);
+    solution.setAssemblerParallel(asb); 
     
     ArrayList<byte[]> arrData;
     
@@ -72,7 +90,10 @@ public class ParallelSolutionApplication {
       count++;
     }
     
+    long inicio = System.nanoTime();
     ParallelSolutionApplication.gatterData(dataManager, arrData, rank, size, model.getLoadCombinationsList().size());
+    long fim = System.nanoTime();
+    System.out.println("Rank " + rank + " took " + (fim - inicio)*Math.pow(10, -9) + "s to gatterData");
     
     System.out.println("Finalizing mpi on rank" +rank +"\n");
     MPI.Finalize();
@@ -90,11 +111,14 @@ public class ParallelSolutionApplication {
    */
   public static Model scatterData(DataManager dataManager, ArrayList<byte[]> dataToSend, int rank, int size) throws Exception {
     if (rank == 0) {
+      long start = System.nanoTime();
       for (int i = 1; i < size; i++) {
         byte[] send = dataToSend.get(i);
         MPI.COMM_WORLD.send(send, send.length, MPI.BYTE, i, 1000);
 //        MPI.COMM_WORLD.Send(send, 0, send.length, MPI.BYTE, i, 1000);
       }
+      long end = System.nanoTime();
+      System.out.println("Rank 0 took " + (end - start)*Math.pow(10, -9) +"s to send all data");
       return dataManager.readData(dataToSend.get(0));
       
     } else {
