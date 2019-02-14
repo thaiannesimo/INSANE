@@ -166,9 +166,11 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
       IMatrix cuu = assembler.getCuu();
       sel.setAMatrix(cuu);
      
-      
+      long start = System.nanoTime();
       sel.solveEquations();
-
+      long end = System.nanoTime();
+      
+      System.out.println("System took " + (end - start)*Math.pow(10, -9) + "s");
       assembler.setXu(sel.getXVector());
 
       if (dataManager.sizeOfXpLocal > 0) {
@@ -202,6 +204,7 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
     
     
     (((FemAssemblerParallel) assembler).getDataManager()).sendRemoteDataManager();
+    long startTime = System.nanoTime();
     //Tags in case of error on jni "-XX:+HeapDumpOnOutOfMemoryError", "-Xcheck:jni"
     try {
       ProcessBuilder pb = new ProcessBuilder();
@@ -220,7 +223,11 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
     } catch (Exception e) {
       String err = "Erro de Leitura de Dados.\n" + e.getMessage();
       System.out.println(err);
-    }   
+    }
+    long endTime = System.nanoTime();
+    System.out.println("\nSolving System took " + (endTime - startTime)*Math.pow(10, -9) + " s \n");
+    
+    
     
     ArrayList<byte[]> arrBytes = dataManager.getData();
     for (byte[] bytes : arrBytes) {
@@ -257,9 +264,9 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
       
       
       
-      long startTime = System.currentTimeMillis();
+      startTime = System.currentTimeMillis();
       IMatrix cuu = assembler.getCuu();
-      long endTime = System.currentTimeMillis();
+      endTime = System.currentTimeMillis();
       System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
       sel.setAMatrix(cuu);
 
