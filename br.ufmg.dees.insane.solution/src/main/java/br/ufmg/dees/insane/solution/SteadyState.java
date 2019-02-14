@@ -176,9 +176,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
       
       DataManager dM = new DataManager();
       
-      byte[] bytes = dM.writeResults(this.assembler.getModel());
-      dM.readResults(bytes, this.assembler.getModel());
-      
+//      byte[] bytes = dM.writeResults(this.assembler.getModel());
+//      dM.readResults(bytes, this.assembler.getModel());
+//      
       assembler.update();
 
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
