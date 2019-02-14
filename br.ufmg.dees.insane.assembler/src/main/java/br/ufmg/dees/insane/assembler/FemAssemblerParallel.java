@@ -270,7 +270,7 @@ public class FemAssemblerParallel extends FemAssembler implements Serializable {
         for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
           int a = redEquations[i];
           int b = redEquations[j];
-          if (a < 0 && b < 0 && this.dataManager.unkownDofLocation[-a - 1]) {
+          if (a < 0 && b < 0 && this.dataManager.prescribedDofLocation[-a - 1]) {
             k.setElement((-a) - 1, (-b) - 1, k.getElement((-a) - 1, (-b) - 1) + c.getElement(i, j));
           }
         }
@@ -449,8 +449,9 @@ public class FemAssemblerParallel extends FemAssembler implements Serializable {
     while (nodes.hasNext()) {
       node = nodes.next();
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-        if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
-          node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).setPointValueAsDouble(i, ru.getElement((-node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)) - 1));
+        int eq = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+        if (eq < 0 && this.dataManager.prescribedDofLocation[-eq - 1]) {
+          node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).setPointValueAsDouble(i, ru.getElement(-eq - 1));
         } else if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C) && node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i) != 0) {
           double force = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i) * node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i);
           node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).setPointValueAsDouble(i, -force);
@@ -469,14 +470,13 @@ public class FemAssemblerParallel extends FemAssembler implements Serializable {
       return pr0;
     }
     IVector pr = new IVector(this.dataManager.sizeOfXpLocal);
-    ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
-    while (nodes.hasNext()) {
-      Node node = nodes.next();
+    for (Node node : this.femmodel.getNodesList()) {
       if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) < 0) {
-            pr.setElement((-node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)) - 1,
-                pr.getElement((-node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+          int eq = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          if (eq < 0 && this.dataManager.prescribedDofLocation[-eq - 1]) {
+            pr.setElement(-eq - 1,
+                pr.getElement(-eq - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
           }
         }
       }
@@ -535,7 +535,7 @@ public class FemAssemblerParallel extends FemAssembler implements Serializable {
       // Adding elements' stiffness matrix to model's stiffness matrix
       for (int i = 0; i < e.getSize(); i++) {
         int a = redEquations[i];
-        if (a < 0 && this.dataManager.unkownDofLocation[-a - 1]) {
+        if (a < 0 && this.dataManager.prescribedDofLocation[-a - 1]) {
           refv.setElement((-a) - 1, refv.getElement((-a) - 1) + e.getElement(i));
         }
       }
@@ -899,132 +899,7 @@ public class FemAssemblerParallel extends FemAssembler implements Serializable {
       node.setNodeValues(Node.EQUATIONS, ipv);
     }
   }
-  
-  /**
-   * Method to renumber the equations according to local nodes.
-   */
-  public void numberEquationsParallel() {
-    IntPointValues newEquations;
-    IntPointValues oldEquations;
-    int rankOwner;
-    int rank = this.dataManager.rank;
-    int sizeOfXu = 0;
-    int sizeOfXuLocal = 0;
-    int sizeOfXuNonLocal = 0;
-    int sizeOfXp = 0;
-    int sizeOfXpLocal = 0;
-    int sizeOfXpNonLocal = 0;
 
-    //Renumbering Nodes Equations
-    for (Node n : this.femmodel.getNodesList()) {
-      newEquations = new IntPointValues();
-      oldEquations = (IntPointValues) n.getNodeValues(Node.OLD_EQUATIONS);
-      rankOwner = (int) n.getNodeValuesObject(Node.RANK); 
-      
-      for (int eq : oldEquations.getIntPointValue()) {
-        if (eq > 0 && rankOwner == rank) {
-          newEquations.addPointValue(++sizeOfXu);
-          sizeOfXuLocal++;
-        } else if (eq > 0 && rankOwner != rank) {
-          newEquations.addPointValue(++sizeOfXu);
-          sizeOfXuNonLocal++;
-          
-        } else if (eq < 0 && rankOwner == rank) {
-          newEquations.addPointValue(-(++sizeOfXp));
-          sizeOfXpLocal++;
-        } else {
-          newEquations.addPointValue(-(++sizeOfXp));
-          sizeOfXpNonLocal++;
-        }
-      }
-      n.setNodeValues(Node.EQUATIONS, newEquations); 
-    }
-    this.dataManager.sizeOfXu = sizeOfXu;
-    this.dataManager.sizeOfXuLocal = sizeOfXuLocal;
-    this.dataManager.sizeOfXuNonLocal = sizeOfXuNonLocal;
-    
-    this.dataManager.sizeOfXp = sizeOfXp;
-    this.dataManager.sizeOfXpLocal = sizeOfXpLocal;
-    this.dataManager.sizeOfXpNonLocal = sizeOfXpNonLocal;
-    
-    this.mapEquations();
-  }
-  
-  /**
-   * 
-   */
-  private void mapEquations() {
-    IntPointValues newEquations;
-    IntPointValues oldEquations;
-    int rankOwner;
-    int rank = this.dataManager.rank;
-    int[] unkownDofMapping = new int[this.dataManager.sizeOfXu];
-    boolean[] unknownDofLocation = new boolean[this.dataManager.sizeOfXu];
-    int[] prescribedDofMapping = new int[this.dataManager.sizeOfXp];
-    boolean[] prescribedDofLocation = new boolean[this.dataManager.sizeOfXp];
-    
-    
-    for (Node n: this.femmodel.getNodesList()) {
-      rankOwner = (int) n.getNodeValuesObject(Node.RANK);
-      newEquations = (IntPointValues) n.getNodeValues(Node.EQUATIONS);
-      oldEquations = (IntPointValues) n.getNodeValues(Node.OLD_EQUATIONS);
-      
-      int i = 0;
-      int j = 0;
-      for (int eq : newEquations.getIntPointValue()) {
-        if (eq > 0) {
-          unkownDofMapping[eq - 1] = oldEquations.getIntPointValue(i);
-          if (rankOwner == rank) {
-            unknownDofLocation[eq - 1] = true;
-          } else {
-            unknownDofLocation[eq - 1] = false;
-          }
-          i++;
-        } else {
-          prescribedDofMapping[-eq - 1] = oldEquations.getIntPointValue(i);
-          if (rankOwner == rank) {
-            prescribedDofLocation[-eq - 1] = true;
-          } else {
-            prescribedDofLocation[-eq - 1] = false;
-          }
-        }
-        
-      }
-    }
-    this.dataManager.dofMapping = unkownDofMapping;
-    this.dataManager.unkownDofLocation = unknownDofLocation;
-    this.dataManager.prescribedDofLocation = prescribedDofLocation;
-  }
-  
-  private int[] callMetis(int cores) {
-    int i = 1;
-    int nnElm = 0;
-    int nElm = femmodel.getElementsList().size();
-    int[] eptr = new int[nElm + 1];
-    ArrayList<Integer> eincList = new ArrayList<Integer>();  
-    for (Element e : this.femmodel.getElementsList()) { 
-      for (ElementNode n : e.getIncidence()) {
-        eincList.add(Integer.parseInt(n.getLabel()));
-        nnElm++;
-      }
-      eptr[i] = nnElm;
-      i++;
-    }
-    int[] einc = new int[eincList.size()];
-    einc = eincList.stream().mapToInt(j -> j).toArray();
-   
-
-    int[] epart = new int[femmodel.getElementsList().size()];
-    int[] npart = new int[femmodel.getNodesList().size()];
-    int[] nn = {femmodel.getNodesList().size()};
-   
-    System.out.println("*** Loading default x64 Metis class ***");
-    System.loadLibrary("MetisJni");
-    
-    MetisJni.partMeshDual(eptr, einc, nn, epart, npart, cores);
-    
-    return npart;
-  }
 
   @Override
   public void init() {
@@ -2974,7 +2849,7 @@ public class FemAssemblerParallel extends FemAssembler implements Serializable {
       TreeSet<Integer> elementRankControl = new TreeSet<Integer>();
       for (ElementNode elementNode: e.getIncidence()) {
         Node n = elementNode.getNode();
-        int rank = (int) n.getNodeValuesObject("RANK");
+        int rank = (int) n.getNodeValuesObject(Node.RANK);
         if (elementRankControl.add(rank)) {
           ArrayList<Element> elementList = rankElementList.get(rank);
           elementList.add(e);
@@ -3062,6 +2937,131 @@ public class FemAssemblerParallel extends FemAssembler implements Serializable {
     this.dataManager.nnz = nnz;
     this.dataManager.dnnz = dnnz;
     this.dataManager.onnz = onnz;
+  }
+  
+  
+  /**
+   * Method to renumber the equations according to local nodes.
+   */
+  public void numberEquationsParallel() {
+    IntPointValues newEquations;
+    IntPointValues oldEquations;
+    int rankOwner;
+    int rank = this.dataManager.rank;
+    int sizeOfXu = 0;
+    int sizeOfXuLocal = 0;
+    int sizeOfXuNonLocal = 0;
+    int sizeOfXp = 0;
+    int sizeOfXpLocal = 0;
+    int sizeOfXpNonLocal = 0;
+
+    //Renumbering Nodes Equations
+    for (Node n : this.femmodel.getNodesList()) {
+      newEquations = new IntPointValues();
+      oldEquations = (IntPointValues) n.getNodeValues(Node.OLD_EQUATIONS);
+      rankOwner = (int) n.getNodeValuesObject(Node.RANK); 
+      
+      for (int eq : oldEquations.getIntPointValue()) {
+        if (eq > 0 && rankOwner == rank) {
+          newEquations.addPointValue(++sizeOfXu);
+          sizeOfXuLocal++;
+        } else if (eq > 0 && rankOwner != rank) {
+          newEquations.addPointValue(++sizeOfXu);
+          sizeOfXuNonLocal++;
+          
+        } else if (eq < 0 && rankOwner == rank) {
+          newEquations.addPointValue(-(++sizeOfXp));
+          sizeOfXpLocal++;
+        } else {
+          newEquations.addPointValue(-(++sizeOfXp));
+          sizeOfXpNonLocal++;
+        }
+      }
+      n.setNodeValues(Node.EQUATIONS, newEquations); 
+    }
+    this.dataManager.sizeOfXu = sizeOfXu;
+    this.dataManager.sizeOfXuLocal = sizeOfXuLocal;
+    this.dataManager.sizeOfXuNonLocal = sizeOfXuNonLocal;
+    
+    this.dataManager.sizeOfXp = sizeOfXp;
+    this.dataManager.sizeOfXpLocal = sizeOfXpLocal;
+    this.dataManager.sizeOfXpNonLocal = sizeOfXpNonLocal;
+    
+    this.mapEquations();
+  }
+  
+  /**
+   * 
+   */
+  private void mapEquations() {
+    IntPointValues newEquations;
+    IntPointValues oldEquations;
+    int rankOwner;
+    int rank = this.dataManager.rank;
+    int[] unkownDofMapping = new int[this.dataManager.sizeOfXu];
+    boolean[] unknownDofLocation = new boolean[this.dataManager.sizeOfXu];
+    int[] prescribedDofMapping = new int[this.dataManager.sizeOfXp];
+    boolean[] prescribedDofLocation = new boolean[this.dataManager.sizeOfXp];
+    
+    
+    for (Node n: this.femmodel.getNodesList()) {
+      rankOwner = (int) n.getNodeValuesObject(Node.RANK);
+      newEquations = (IntPointValues) n.getNodeValues(Node.EQUATIONS);
+      oldEquations = (IntPointValues) n.getNodeValues(Node.OLD_EQUATIONS);
+      int i = 0;
+      for (int eq : newEquations.getIntPointValue()) {
+        if (eq > 0) {
+          unkownDofMapping[eq - 1] = oldEquations.getIntPointValue(i);
+          if (rankOwner == rank) {
+            unknownDofLocation[eq - 1] = true;
+          } else {
+            unknownDofLocation[eq - 1] = false;
+          }
+          
+        } else {
+          prescribedDofMapping[-eq - 1] = oldEquations.getIntPointValue(i);
+          if (rankOwner == rank) {
+            prescribedDofLocation[-eq - 1] = true;
+          } else {
+            prescribedDofLocation[-eq - 1] = false;
+          }
+        }
+        i++;
+      }
+    }
+    this.dataManager.dofMapping = unkownDofMapping;
+    this.dataManager.unkownDofLocation = unknownDofLocation;
+    this.dataManager.prescribedDofLocation = prescribedDofLocation;
+  }
+  
+  private int[] callMetis(int cores) {
+    int i = 1;
+    int nnElm = 0;
+    int nElm = femmodel.getElementsList().size();
+    int[] eptr = new int[nElm + 1];
+    ArrayList<Integer> eincList = new ArrayList<Integer>();  
+    for (Element e : this.femmodel.getElementsList()) { 
+      for (ElementNode n : e.getIncidence()) {
+        eincList.add(Integer.parseInt(n.getLabel()));
+        nnElm++;
+      }
+      eptr[i] = nnElm;
+      i++;
+    }
+    int[] einc = new int[eincList.size()];
+    einc = eincList.stream().mapToInt(j -> j).toArray();
+   
+
+    int[] epart = new int[femmodel.getElementsList().size()];
+    int[] npart = new int[femmodel.getNodesList().size()];
+    int[] nn = {femmodel.getNodesList().size()};
+   
+    System.out.println("*** Loading default x64 Metis class ***");
+    System.loadLibrary("MetisJni");
+    
+    MetisJni.partMeshDual(eptr, einc, nn, epart, npart, cores);
+    
+    return npart;
   }
 
 }
