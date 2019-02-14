@@ -293,7 +293,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("Strain Energy = " + strainEnergy);
       
-      System.out.println("Tensão:");
+      System.out.println("Tensï¿½o:");
       
       ArrayList <double[]> a = new ArrayList <double[]>();
       
@@ -392,13 +392,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	    	if(i == 0)
 	    	{
 	    		b[0] = 5;
-	    		b[1] = -0.001;
+	    		b[1] = 0.001;
 	    		b[2] = 0;
 	    	}
 	    	else
 	    	{
 	    		b[0] = 5;
-	    		b[1] = 0.001;
+	    		b[1] = -0.001;
 	    		b[2] = 0;
 	    	}
 		    
@@ -407,7 +407,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		    
 		    if(i == 0)
 		    {
-		    	aux = (GFemElement) assembler.getModel().getElementsList().get(25); 
+		    	aux = (GFemElement) assembler.getModel().getElementsList().get(20); 
 		    	
 			   /* ListIterator<Element> novoLe = ((ArrayList<Element>) father2.getElementValues("LOCAL_ELEMENTS")).listIterator();
 		    	while (novoLe.hasNext()) {
@@ -427,7 +427,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		    }
 		    else
 		    {
-		    	aux = (GFemElement) assembler.getModel().getElementsList().get(20); 
+		    	aux = (GFemElement) assembler.getModel().getElementsList().get(25); 
 		    	
 		       /* ListIterator<Element> novoLe = ((ArrayList<Element>) father2.getElementValues("LOCAL_ELEMENTS")).listIterator();
 		    	while (novoLe.hasNext()) {

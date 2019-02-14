@@ -1336,6 +1336,16 @@
 				<xs:element minOccurs="0" ref="Q"/>
 				<xs:element minOccurs="0" ref="Theta"/>
 				<xs:element minOccurs="0" ref="AssociateFrequency"/>
+				
+				<xs:element minOccurs="0" ref="Normal"/>
+				<xs:element minOccurs="0" name="VerticesList">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element maxOccurs="unbounded" ref="Vertice"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				
 			</xs:all>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 			<xs:attribute name="label" type="xs:string" use="required"/>
@@ -1350,6 +1360,8 @@
 	<xs:element name="Q" type="xs:string"/>
 	<xs:element name="Theta" type="xs:string"/>
 	<xs:element name="AssociateFrequency" type="xs:string"/>
+	<xs:element name="Normal" type="xs:string"/>
+	<xs:element name="Vertice" type="xs:string"/>
 	 
 	<!-- ************************************************************************************************************************** -->
 	<!-- XML Schema for DISCONTINUITY_LIST -->

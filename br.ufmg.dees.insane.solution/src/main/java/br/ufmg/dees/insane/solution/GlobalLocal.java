@@ -180,7 +180,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       //Karla Fim
 
       // begin - init global elements in GFemElement
-      // Karla Fala nesse momento que Elemento Global é Local dele mesmo
+      // Karla Fala nesse momento que Elemento Global ï¿½ Local dele mesmo
       for (int i = 0; i < globalAssembler.getModel().getNumberOfElements(); i++) {
         ArrayList<Element> localElements = new ArrayList<Element>();
         localElements.add(globalAssembler.getModel().getElementsList().get(i));
@@ -546,7 +546,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
           System.out.println("Grau de liberdade " + (i+1) +": "+desl.getElement(i));
         }*/
         
-     /*   System.out.println("Tensão:");
+     /*   System.out.println("Tensï¿½o:");
         
         ArrayList <double[]> a = new ArrayList <double[]>();
         
@@ -799,7 +799,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         
         
         
-       /* System.out.println("Tensão:");
+       /* System.out.println("Tensï¿½o:");
         
         ArrayList <double[]> a = new ArrayList <double[]>();
         
@@ -892,7 +892,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
                 System.out.println((i +1) +": "+strain);
             }
         } 
-	    
+	  */  
 	    System.out.println("Deslocamentos");
 	    
 	    for(int i = 0; i < 2; i++)
@@ -923,11 +923,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 		    	while (novoLe.hasNext()) {
 					Element aux3 = novoLe.next();
 					
-					if (aux3.getIncidence().get(0).getX() >= 4.75 && aux3.getIncidence().get(1).getX() <= 5)
+					if (aux3.getIncidence().get(0).getX() >= 4.5 && aux3.getIncidence().get(1).getX() <= 5)
 					{
-						if(aux3.getIncidence().get(0).getY() >= 4.75 && aux3.getIncidence().get(3).getY() <= 5)
+						if(aux3.getIncidence().get(0).getY() >= 4.5 && aux3.getIncidence().get(3).getY() <= 5)
 						{
-							if(aux3.getIncidence().get(0).getZ() >= 0 && aux3.getIncidence().get(4).getZ() <= 0.25)
+							if(aux3.getIncidence().get(0).getZ() >= 0 && aux3.getIncidence().get(4).getZ() <= 0.5)
 							{
 								aux = (GFemElement) aux3;
 							}
@@ -943,11 +943,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 		    	while (novoLe.hasNext()) {
 					Element aux3 = novoLe.next();
 					
-					if (aux3.getIncidence().get(0).getX() >= 4.75 && aux3.getIncidence().get(1).getX() <= 5)
+					if (aux3.getIncidence().get(0).getX() >= 4.5 && aux3.getIncidence().get(1).getX() <= 5)
 					{
-						if(aux3.getIncidence().get(0).getY() >= 5 && aux3.getIncidence().get(3).getY() <= 5.25)
+						if(aux3.getIncidence().get(0).getY() >= 5 && aux3.getIncidence().get(3).getY() <= 5.5)
 						{
-							if(aux3.getIncidence().get(0).getZ() >= 0 && aux3.getIncidence().get(4).getZ() <= 0.25)
+							if(aux3.getIncidence().get(0).getZ() >= 0 && aux3.getIncidence().get(4).getZ() <= 0.5)
 							{
 								aux = (GFemElement) aux3;
 							}
@@ -995,7 +995,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 		    result.setElement(2, nZdW);
 		    
 		    System.out.println((i +1) +": "+result);
-	    }*/
+	    }
 	    
 	    
         

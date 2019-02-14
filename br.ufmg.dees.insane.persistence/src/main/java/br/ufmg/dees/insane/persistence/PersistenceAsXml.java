@@ -43,8 +43,6 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -182,8 +180,8 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawPotentia
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawPotentialSimplified;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Hardenable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawExponential;
-import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawPotential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawPotential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawSouza;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.MomentCurvatureAxialLaw;
@@ -241,6 +239,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T6QP;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.PlaneSurfaceDiscontinuityOnCentroid;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -248,14 +247,15 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudHexahedralCell;
 import br.ufmg.dees.insane.model.hpcloudmodel.cell.HpCloudMfreeCell;
@@ -339,8 +339,8 @@ import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
-import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
 import br.ufmg.dees.insane.util.eigenvaluesolver.InverseIteration;
@@ -384,6 +384,7 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation and
@@ -7544,6 +7545,97 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
             }
             // ---------------------------------------------------------
+            
+            
+//Karla doutorado
+            
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("SignEnrichment3D")) {
+              enrich = new SignEnrichment3D();
+              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Normal"));
+              IVector normal= new IVector(3);
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+             
+               // ArrayList<Double> normal = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  normal.setElement(i, Double.parseDouble(stk.nextToken()));    
+                //  normal.add(Double.parseDouble(stk.nextToken()));
+                }                
+            //    ((SignEnrichment3D) enrich).setInitialPoint(initialPointCoordinates);
+              }
+              
+              
+              //xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "VerticesList"));
+              
+              
+         
+              String raiz = "Enrichment";
+              IPoint3d coord;
+              ArrayList<Node> vertices = new ArrayList<Node>();
+
+              OMElement modelo = root.getFirstChildWithName(new QName(ns, "Model"));
+              OMElement listaEnriquecimento = modelo.getFirstChildWithName(new QName(ns, "EnrichmentList"));
+              OMElement enriquecimentos = listaEnriquecimento.getFirstChildWithName(new QName(ns, "Enrichment"));
+              OMElement listaVertices = enriquecimentos.getFirstChildWithName(new QName(ns, "VerticesList"));
+              
+              
+              /*
+               OMElement enrichListElement = modelElement.getFirstChildWithName(new QName(ns, "EnrichmentList"));
+              if (!(enrichListElement == null)) {
+                Iterator<OMElement> enrichListIter = enrichListElement.getChildElements();
+                while (enrichListIter.hasNext()) {
+                  OMElement enrichNode = enrichListIter.next();
+                  if (!(enrichNode == null) && (enrichNode.getLocalName().trim().equals("Enrichment"))) {
+                    enrich = null;
+                    if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialEnrichment")) {
+                */
+              
+              if (!(listaVertices == null)) {
+                Iterator<OMElement> iteradorVertice = listaVertices.getChildElements();
+                while (iteradorVertice.hasNext()) {
+                  OMElement noEnriquecido = iteradorVertice.next();
+                  if (!(noEnriquecido == null) && (noEnriquecido.getLocalName().trim().equals("Vertice"))) {
+                    text = noEnriquecido.getText().trim();
+                    Node node = new Node();
+                    StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+              //      int cont = stk.countTokens();
+                    coord = new IPoint3d();
+                    coord.setX(Double.parseDouble(stk.nextToken()));
+                    coord.setY(Double.parseDouble(stk.nextToken()));
+                    if (stk.hasMoreTokens()) {
+                      coord.setZ(Double.parseDouble(stk.nextToken()));
+                    }
+                    node.setPoint(coord);
+                    vertices.add(node);
+                }
+              }
+              }
+                             
+                              
+               PlaneSurfaceDiscontinuityOnCentroid discontinuity = new PlaneSurfaceDiscontinuityOnCentroid(vertices, normal);
+               
+               ((SignEnrichment3D) enrich).setDiscontinuityPlane(discontinuity);
+   
+            
+              }
+            
+          
+        
+     
+        
+            //Karla doutorado
+            
+            
+            
+            
+            
+            
+            
+            
+            
             if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichmentModeI")) {
               enrich = new CrackEnrichmentModeI();
               enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());

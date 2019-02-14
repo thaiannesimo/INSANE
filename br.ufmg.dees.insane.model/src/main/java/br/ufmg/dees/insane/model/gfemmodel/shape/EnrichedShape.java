@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.shape;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementArea;
@@ -39,6 +42,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichmen
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
@@ -47,9 +51,6 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.io.Serializable;
-import java.util.ArrayList;
 
 /**
  * A class representing a general enriched shape.
@@ -168,7 +169,21 @@ public class EnrichedShape extends Shape implements Serializable {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 				} else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-				} else {
+				} 
+				
+				
+			//Karla doutorado
+        
+       else if (enrichmentArray.get(contEnrich) instanceof SignEnrichment3D) {
+        nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+    //Karla doutorado
+    
+    
+
+				
+				
+				
+       }else {
 					// nodalParcialMultipliers =
 					// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
 					// incidence.get(contNode), elementSon);
@@ -543,7 +558,35 @@ public class EnrichedShape extends Shape implements Serializable {
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-				} else {
+				}
+				
+				
+//Karla doutorado
+        
+        else if (enrichmentArray.get(contEnrich) instanceof SignEnrichment3D){
+          
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          
+          
+          
+        }
+        
+        
+        
+        
+        //karla doutorado
+				
+				
+				
+				
+				
+				
+				
+				
+				else {
 					// multipliers =
 					// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
 					// incidence.get(contNode), elementSon);
@@ -561,7 +604,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
 					if (localEnricher.equalsIgnoreCase("0")) {
 						
-						// Início Karla Novo
+						// Inï¿½cio Karla Novo
 						
 						if( problemDimension == 3){
 							
@@ -585,7 +628,7 @@ public class EnrichedShape extends Shape implements Serializable {
 						// Getting twins from element son (if there are not
 						// twins the twin is the own element)
 						
-						// Início Karla novo
+						// Inï¿½cio Karla novo
 						
 						if( problemDimension == 3){
 							
