@@ -227,102 +227,12 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
     long endTime = System.nanoTime();
     System.out.println("\nSolving System took " + (endTime - startTime) * Math.pow(10, -9) + " s \n");
     
-    
-    
     ArrayList<byte[]> arrBytes = dataManager.getData();
     for (byte[] bytes : arrBytes) {
       dataManager.readResults(bytes, this.assembler.getModel());
     }
     
-    
-    if (assembler.getSizeOfXu() != 0) {
-      sel.setBVector(new IVector(assembler.getSizeOfXu()));
-      assembler.addLoading(loadCombination);
-      if ((assembler instanceof GFemAssembler) && (this.restraintCombination != null)) {
-        ((GFemAssembler) assembler).addRestraints(restraintCombination);
-      }
-//      IVector v = assembler.getNp();
-//      sel.addToBVector(v);
-//      sel.addToBVector(assembler.getEp());
-//      sel.addToBVector(this.getCupXp());
-//
-//      if (this.assembler.getModel() instanceof MfreeModel || this.assembler.getModel() instanceof HpCloudModel) {
-//        if (!this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
-//          IVector f = null;
-//          if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS)) {
-//            f = ((MfreeAssembler) this.assembler).getQlm();
-//          } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.PENALTY_METHOD)) {
-//            f = ((MfreeAssembler) this.assembler).getRpm();
-//          } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
-//            f = ((MfreeAssembler) this.assembler).getRNm();
-//            f.add(((MfreeAssembler) this.assembler).getRNmComplementary());
-//          }
-//          sel.addToBVector(f);
-//        }
-//      }
-
-      
-      
-      
-      startTime = System.currentTimeMillis();
-      IMatrix cuu = assembler.getCuu();
-      endTime = System.currentTimeMillis();
-      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
-      sel.setAMatrix(cuu);
-
-      sel.setAMatrix(cuu);
-      
-      IVector xuEn = sel.getXVector();
-      assembler.setXu(sel.getXVector());
-
-      sel.setAMatrix(assembler.getCpu());
-      sel.setXVector(assembler.getXu());
-      sel.solverB();
-      sel.subFromBVector(assembler.getEu());
-      sel.addToBVector(this.getCppXp());
-      // Subtracting possibles dual variables previously set.
-      sel.subFromBVector(assembler.getNu());
-
-      assembler.setNu(sel.getBVector());
-      assembler.setXp();
-      assembler.update();
-
-      if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
-        IVector desl = null;
-        IVector desl1 = null;
-        if (this.assembler.getModel() instanceof HpCloudModel) {
-          desl = xuEn;
-          IConsole.println("Displacement parameter = [" + xuEn + "]");
-          desl1 = assembler.getX();
-          IConsole.println("Displacement = [" + desl1 + "]");
-        } else {
-          desl = assembler.getX();
-        }
-        IVector forc = assembler.getE();
-        IConsole.println("Force = [" + forc + "]");
-
-        forc.add(assembler.getN());
-        double strainEnergy = (desl.dot(forc)) / 2;
-        int ngl = forc.getSize();
-        System.out.println("Strain Energy = " + strainEnergy);
-        System.out.println("Degrees of freedom = " + ngl);
-      }
-
-    } else {
-
-      assembler.addLoading(loadCombination);
-
-      sel.setBVector(new IVector(assembler.getSizeOfXp()));
-
-      sel.subFromBVector(assembler.getEu());
-      sel.addToBVector(this.getCppXp());
-      // Subtracting possibles dual variables previously set.
-      sel.subFromBVector(assembler.getNu());
-
-      assembler.setNu(sel.getBVector());
-      assembler.setXp();
-      assembler.update();
-    }
+    assembler.update();
   }
 
   /**

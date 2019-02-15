@@ -910,10 +910,10 @@ public class FemAssemblerParallel extends FemAssembler implements Serializable {
     this.numberEquations();
     try {
       this.dataManager.writeData(this.femmodel, this.rankNodeList, this.rankElementList, this.sizeOfXu, this.sizeOfXp);
-      this.dataManager.readData(this.dataManager.getData().get(1));
     } catch (IOException e) {
       e.printStackTrace();
-    }    
+    }
+    this.femmodel.init();
   }  
 
   @Override

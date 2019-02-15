@@ -910,7 +910,6 @@ public class FemAssembler implements Assembler, Serializable {
     this.femmodel.init();
     this.numberEquations();
     this.initLoading();
-    this.matrixFactory = IMatrix.FactoryMaker.makeFactory(this.getSolverType().getMatrixType());
   }
 
   @Override
