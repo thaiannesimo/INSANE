@@ -288,6 +288,11 @@ public class SurfaceDiscontinuityByGfem {
   private IVector normalRef;
   
   private int propagationCounter;
+  
+  /**
+   * The scale factor used to scale the displaced mesh.
+   */
+  private double displacedMeshScaleFactor;
 
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
@@ -306,10 +311,11 @@ public class SurfaceDiscontinuityByGfem {
    * @param discardBranchEnrichedElementsOnDcmComputations option for using or discarding the elements enriched with branch functions on DCM computations
    * @param treatBlendingElements option for applying blending elements treatment or not
    * @param offsetSurfaceDiscontinuity option for applying an offset to surface discontinuity
+   * @param displacedMeshScaleFactor the scale factor used to scale the displaced mesh
    */
   public SurfaceDiscontinuityByGfem(String label, String solid, String surface, Model model, int numIntPoint, 
       int[] crackTipVertices, int numAddBranchEnrLayers, boolean discardBranchEnrichedElementsOnDcmComputations,
-      boolean treatBlendingElements, boolean offsetSurfaceDiscontinuity) {
+      boolean treatBlendingElements, boolean offsetSurfaceDiscontinuity, double displacedMeshScaleFactor) {
     this.label = label;
     this.solid = solid;
     this.initialSurface = surface;
@@ -343,6 +349,7 @@ public class SurfaceDiscontinuityByGfem {
     this.surfaceTipPointsAll = new ArrayList<Point_3>();
     this.updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
     this.propagationCounter = 1;
+    this.displacedMeshScaleFactor = displacedMeshScaleFactor;
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(crackTipVertices);
@@ -357,10 +364,11 @@ public class SurfaceDiscontinuityByGfem {
    * @param discardBranchEnrichedElementsOnDcmComputations option for using or discarding the elements enriched with branch functions on DCM computations
    * @param treatBlendingElements option for applying blending elements treatment or not
    * @param offsetSurfaceDiscontinuity option for applying an offset to surface discontinuity
+   * @param displacedMeshScaleFactor the scale factor used to scale the displaced mesh
    */
   public SurfaceDiscontinuityByGfem(String label, String solid, String surface, Model model, int numIntPoint, 
       int numAddBranchEnrLayers, boolean discardBranchEnrichedElementsOnDcmComputations, boolean treatBlendingElements,
-      boolean offsetSurfaceDiscontinuity) {
+      boolean offsetSurfaceDiscontinuity, double displacedMeshScaleFactor) {
     this.label = label;
     this.solid = solid;
     this.initialSurface = surface;
@@ -394,6 +402,7 @@ public class SurfaceDiscontinuityByGfem {
     this.surfaceTipPointsAll = new ArrayList<Point_3>();
     this.updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
     this.propagationCounter = 1;
+    this.displacedMeshScaleFactor = displacedMeshScaleFactor;
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(null);
@@ -5785,6 +5794,14 @@ public class SurfaceDiscontinuityByGfem {
     BigDecimal bd = new BigDecimal(Double.toString(value));
     bd = bd.setScale(places, RoundingMode.HALF_UP);
     return bd.doubleValue();
+  }
+
+  /**
+   * Returns the scale factor used to scale the displaced mesh.
+   * @return the displacedMeshScaleFactor
+   */
+  public double getDisplacedMeshScaleFactor() {
+    return displacedMeshScaleFactor;
   }
   
 }

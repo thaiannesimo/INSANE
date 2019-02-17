@@ -7699,7 +7699,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * used to handle the creation of the xml.
    */
   public void fillFileFromModelOutputData() {
-    /*fillFileFromSolution();
+    fillFileFromSolution();
     fillFileFromModelTree();
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
@@ -7715,7 +7715,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillFileFromNodesOutputData();
     }
 
-    fillFileFromElementsOutputData();*/
+    fillFileFromElementsOutputData();
 
     if (model instanceof GFemModel) {
       if (((GFemModel) model).getDiscontinuities().size() != 0) {

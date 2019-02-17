@@ -110,9 +110,10 @@ public class PersistenceAsVtk extends PersistenceAsXml {
     super.fillFileFromModelOutputData();
     if (super.getModel() instanceof GFemModel) {
       if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0) {
+        SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
         computeSifs();
         fillFileFromSurfaceDiscontinuitiesByGfemOutputData();
-        fillVtkFilesFromDisplacedMesh();
+        fillVtkFilesFromDisplacedMesh(surfaceDiscontinuity.getDisplacedMeshScaleFactor());
         //fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity();
         //fillVtkEnrichedNodesFileFromSurfaceDiscontinuity();
         //fillVtkNormalVectorsFileFromSurfaceDiscontinuity();
@@ -160,6 +161,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
               int[] crackTipVertices = null;
               int numIntPoints = 100;
               int numAddBranchEnrLayers = 0;
+              double displacedMeshScaleFactor = 1.0;
               boolean discardBranchEnrichedElementsOnDcmComputations = false;
               boolean treatBlendingElements = false;
               boolean offsetSurfaceDiscontinuity = false;
@@ -231,15 +233,23 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                 StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                 offsetSurfaceDiscontinuity = Boolean.parseBoolean(stk.nextToken());
               } // end of Read "<OffsetSurfaceDiscontinuity ...>"
+              
+              // Read "<DisplacedMeshScaleFactor ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "DisplacedMeshScaleFactor"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                displacedMeshScaleFactor = Double.parseDouble(stk.nextToken());
+              } // end of Read "<DisplacedMeshScaleFactor ...>"
 
               if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
                 SurfaceDiscontinuityByGfem sd = null;
                 if (crackTipVertices == null) {
                   sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, numAddBranchEnrLayers, 
-                      discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity);
+                      discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, displacedMeshScaleFactor);
                 } else {
                   sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, crackTipVertices, 
-                      numAddBranchEnrLayers, discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity);
+                      numAddBranchEnrLayers, discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, displacedMeshScaleFactor);
                 }
                 ((GFemModel) super.getModel()).getDiscontinuities2().add(sd);
                 Surface3d surf = sd.getSurfaceGeometry();
@@ -267,9 +277,10 @@ public class PersistenceAsVtk extends PersistenceAsXml {
   
   /**
    * Creates VTK files containing the displaced mesh.
+   * @param scaleFactor the scale factor used to scale the displaced mesh
    */
   @SuppressWarnings("unchecked")
-  public void fillVtkFilesFromDisplacedMesh() {
+  public void fillVtkFilesFromDisplacedMesh(double scaleFactor) {
     if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0 
         && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
       ListIterator<Element> elms = ((GFemModel) super.getModel()).getElementsList().listIterator();
@@ -423,7 +434,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
           Vector<Double> sF = sFs.get(i);
           for (int j = 0; j < 3; j++) {
             for (int k = 0; k < numberOfPoints/*(int) elm.getElementValues("mNumberOfElementNodes")*/; k++) {
-              xDisplaced.setElement(j, 0, xDisplaced.getElement(j, 0) + sF.get(k) * (currentDisplacements.get(k)).getElement(j, 0));
+              xDisplaced.setElement(j, 0, xDisplaced.getElement(j, 0) + (sF.get(k) * (currentDisplacements.get(k)).getElement(j, 0)) * scaleFactor);
             }
           }
           ((Vector<IMatrix>)elm.getElementValues("mPointsDisplaced")).set(i, xDisplaced);
