@@ -3116,7 +3116,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 			GFemElement fatherElement = ((GFemElement) this.globalAssembler.getModel().getElementsList().get(i));
 			
-			IConsole.println("fatherElement: " + fatherElement.getLabel());
+		//	IConsole.println("fatherElement: " + fatherElement.getLabel());
 			
 			// Informing that now we are in step 3 analysis
 
@@ -3132,15 +3132,17 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 			for (int j = 0; j < fatherInfo.size(); j++) {
 
-				// se o elemento deve ser enriquecido eu descubro qual são os filhos
-
+				
+		 
+			  
+		 // se o elemento deve ser enriquecido eu descubro qual são os filhos
 				if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
 
 					// removendo o primeiro elemento da lista - sobra  só os elementos
 
 					// filhos
 
-				  IConsole.println("fatherInfo.get(j): " + fatherInfo.get(j).toString());
+			//	  IConsole.println("fatherInfo.get(j): " + fatherInfo.get(j).toString());
 				  
 					fatherInfo.get(j).remove(0);
 
@@ -3149,10 +3151,14 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					//Débora - 21-12-18 test to fix the gl nonlinear analisis
 					//Débora - 10-02-2019 desfiz o comentário desta linha 
 					if (this.iterNumber == 1) {
-
+										  
 						((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
 
-
+						//teste Débora 10-02-2019
+					// for (int m = 0; m < ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).size(); m++) {
+					//    ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(m);
+					//  }
+					  
 
 						// depois de descobrir o label dos filhos eu busco os filhos através
 
@@ -3165,9 +3171,9 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 
 						for (int m = 0; m < sonListElement.size(); m++) {
-
-							((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).add(sonListElement.get(m));
-
+						  if(!((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).contains(sonListElement.get(m))){
+						    ((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).add(sonListElement.get(m));
+						  }
 						}
 
 					}
@@ -3175,8 +3181,9 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 // System.out.println("PRINT");
 				}
-
 			}
+
+			
 
 		}
 
