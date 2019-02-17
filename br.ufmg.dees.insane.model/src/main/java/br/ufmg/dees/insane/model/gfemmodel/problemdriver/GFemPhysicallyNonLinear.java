@@ -239,10 +239,10 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       
       boolean print = false; 
       //if(aux.getLabel().equals("L9")) {
-        if (!aux.getLabel().equals(e.getLabel())){
-      //    IConsole.println("Elemento enriquecido com solução GL - local - " + aux.getLabel());
-          print = false;
-        }
+    //    if (!aux.getLabel().equals(e.getLabel())){
+     //     IConsole.println("Elemento enriquecido com solução GL - local - " + aux.getLabel());
+    //      print = false;
+     //   }
    //   }
       
       ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();

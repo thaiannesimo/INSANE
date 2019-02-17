@@ -3132,10 +3132,8 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 			for (int j = 0; j < fatherInfo.size(); j++) {
 
-				
-		 
-			  
-		 // se o elemento deve ser enriquecido eu descubro qual são os filhos
+				// se o elemento deve ser enriquecido eu descubro qual são os filhos
+
 				if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
 
 					// removendo o primeiro elemento da lista - sobra  só os elementos
