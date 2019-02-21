@@ -187,6 +187,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
             + this.loadFactorTotal + "\n");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
+      System.out.println("Condition number is: " + this.cuu.cond2norm());
         return;
       }
     }
