@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeII;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
@@ -176,14 +177,22 @@ public class EnrichedShape extends Shape implements Serializable {
         
        else if (enrichmentArray.get(contEnrich) instanceof SignEnrichment3D) {
         nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
-    //Karla doutorado
+ 
     
     
 
 				
 				
 				
-       }else {
+       } else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
+         ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+         nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
+             incidence.get(contNode), elementSon);
+       }
+       
+			   //Karla doutorado 
+       
+       else {
 					// nodalParcialMultipliers =
 					// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
 					// incidence.get(contNode), elementSon);
@@ -572,7 +581,17 @@ public class EnrichedShape extends Shape implements Serializable {
           
           
           
-        }
+        } else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
+          ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode),
+              elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g,
+              incidence.get(contNode), elementSon);
+        } 
         
         
         

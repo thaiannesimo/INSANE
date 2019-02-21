@@ -893,7 +893,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             }
         } 
 	  */  
-	    System.out.println("Deslocamentos");
+	   /* System.out.println("Deslocamentos");
 	    
 	    for(int i = 0; i < 2; i++)
 	    {
@@ -995,7 +995,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 		    result.setElement(2, nZdW);
 		    
 		    System.out.println((i +1) +": "+result);
-	    }
+	    }*/
 	    
 	    
         

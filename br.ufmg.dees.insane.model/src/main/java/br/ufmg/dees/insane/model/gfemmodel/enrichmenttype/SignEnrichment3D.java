@@ -659,6 +659,9 @@ public class SignEnrichment3D extends EnrichmentType {
     return generalMul;
   }
 
-  
+  @Override
+  public int getAddedDofs() {
+    return 3;
+  }
   
 }

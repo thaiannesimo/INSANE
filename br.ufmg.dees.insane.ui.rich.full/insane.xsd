@@ -1345,6 +1345,7 @@
 						</xs:sequence>
 					</xs:complexType>
 				</xs:element>
+				<xs:element minOccurs="1" ref="Approach" />
 				
 			</xs:all>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
@@ -1362,6 +1363,8 @@
 	<xs:element name="AssociateFrequency" type="xs:string"/>
 	<xs:element name="Normal" type="xs:string"/>
 	<xs:element name="Vertice" type="xs:string"/>
+	<xs:element name="Approach" type="xs:string" />
+	
 	 
 	<!-- ************************************************************************************************************************** -->
 	<!-- XML Schema for DISCONTINUITY_LIST -->

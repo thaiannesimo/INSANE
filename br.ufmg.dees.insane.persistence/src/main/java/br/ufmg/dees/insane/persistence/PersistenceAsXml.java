@@ -250,6 +250,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentModeII;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StablePolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.TrigonometricEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
@@ -7856,10 +7857,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (model instanceof HpCloudModel) {
               ((HpCloudModel) model).add(enrich);
             } else {
-              ((GFemModel) model).add(enrich);
+              
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Approach"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                String approach = stk.nextToken();
+                if (approach.trim().equals("Stable")) {
+                  enrich = new StableEnrichmentType(enrich);
+                  ((GFemModel) model).add(enrich);
+                } else {
+                  ((GFemModel) model).add(enrich);
+                }
+              
+              
+//              ((GFemModel) model).add(enrich);
             }
           }
         }
+      }
       }
     } catch (Exception e) {
       System.out.println("Error fill Enrichment Type!");

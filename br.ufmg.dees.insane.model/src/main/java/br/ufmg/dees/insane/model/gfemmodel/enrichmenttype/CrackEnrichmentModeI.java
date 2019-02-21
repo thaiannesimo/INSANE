@@ -1186,4 +1186,9 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 		this.setTheta0(theta);
 	}
 
+  @Override
+  public int getAddedDofs() {
+    return 3;
+  }
+	
 }

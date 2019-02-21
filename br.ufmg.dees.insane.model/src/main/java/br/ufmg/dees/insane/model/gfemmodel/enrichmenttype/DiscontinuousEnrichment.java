@@ -481,4 +481,8 @@ public class DiscontinuousEnrichment extends EnrichmentType {
     return null;
   }
 
+  @Override
+  public int getAddedDofs() {
+    return 3;
+  }
 }

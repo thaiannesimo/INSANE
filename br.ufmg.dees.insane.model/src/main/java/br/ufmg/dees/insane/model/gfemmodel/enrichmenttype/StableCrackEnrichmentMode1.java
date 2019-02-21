@@ -1106,4 +1106,8 @@ public class StableCrackEnrichmentMode1 extends EnrichmentType {
     // TODO Auto-generated method stub
     return null;
   }
+  @Override
+  public int getAddedDofs() {
+    return 3;
+  }
 }
