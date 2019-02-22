@@ -48,9 +48,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.LinearDiscontinuousEnrichment;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableLinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -89,9 +87,6 @@ public class DiscontinuityByGfem {
   /** The discontinuous enrichments. */
   private EnrichmentType enrich;
   protected DiscontinuousEnrichment enrichment = new DiscontinuousEnrichment();
-  protected StableDiscontinuousEnrichment enrichment2 = new StableDiscontinuousEnrichment();
-  protected StableLinearDiscontinuousEnrichment enrichment3 = new StableLinearDiscontinuousEnrichment();
-  protected LinearDiscontinuousEnrichment enrichment4 = new LinearDiscontinuousEnrichment();
   protected StableEnrichmentType stableEnrich;
 
   /** The Model. */
@@ -122,8 +117,8 @@ public class DiscontinuityByGfem {
    * (GFEM or SGFEM) and the Heaviside Function used (standard or linear)
    */
 
-  private String methodApproach;
-  private String heavisideApproach;
+  private String methodApproach = "GFEM";
+  private String heavisideApproach = "Standard";
 
   private boolean isCrackOnEdgeAndElementsOnRight = false;
 
@@ -229,24 +224,7 @@ public class DiscontinuityByGfem {
     this.buildNotch();
   }
 
-  /**
-   * Provisory constructor to allow the choose of nodes to be enriched under the
-   * approach of LinearDiscontinuousEnrichment
-   * 
-   */
-
-  public DiscontinuityByGfem(IPoint3d firstPoint, IPoint3d lastPoint, String label, Model model,
-      LinearDiscontinuousEnrichment enrich) {
-    this.firstPoint = firstPoint;
-    this.lastPoint = lastPoint;
-    this.label = label;
-    this.model = model;
-    this.elements = model.getElementsList();
-    this.enrichment4 = (LinearDiscontinuousEnrichment) enrich;
-    this.enrichment4.setDiscontinuity(this);
-
-    this.buildNotch();
-  }
+ 
 
   /**
    * Build a notch through the representation of a "linear" Discontinuity by the
@@ -2613,21 +2591,6 @@ public class DiscontinuityByGfem {
    */
   public void setEnrichment(DiscontinuousEnrichment enrichment) {
     this.enrichment = enrichment;
-  }
-
-  /**
-   * @return the stable enrichment
-   */
-  public StableDiscontinuousEnrichment getStableEnrichment() {
-    return this.enrichment2;
-  }
-
-  /**
-   * @param enrichment
-   *          the table enrichment to set
-   */
-  public void setStableEnrichment(StableDiscontinuousEnrichment enrichment) {
-    this.enrichment2 = enrichment;
   }
 
   /**
