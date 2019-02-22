@@ -695,12 +695,14 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         
         //*********************************************************************
         
-        
-        if(!(element instanceof TriangularInterfaceElement)) {
-          LinearElasticConstModel constModel = new LinearElasticConstModel();
-          element.setConstitutiveModel(constModel);
+        if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SIMO_JU_CRACK_CSDA) || 
+            this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_MAZARS_CRACK_CSDA) || 
+            this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.FIXED_SMEARED_CRACKING_CRACK_CSDA)) {
+          if (!(element instanceof TriangularInterfaceElement)) {
+            LinearElasticConstModel constModel = new LinearElasticConstModel();
+            element.setConstitutiveModel(constModel);
+          }
         }
-        
         
       //*********************************************************************
         
