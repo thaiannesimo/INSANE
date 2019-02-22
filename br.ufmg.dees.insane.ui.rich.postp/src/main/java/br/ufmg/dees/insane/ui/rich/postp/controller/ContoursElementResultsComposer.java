@@ -38,6 +38,8 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.Contour;
 import br.ufmg.dees.insane.ui.rich.postp.ContourCalculator;
 import br.ufmg.dees.insane.ui.rich.postp.view.ContoursElementsResultsVisualizable;
+import br.ufmg.dees.insane.ui.rich.postp.view.ContoursNodalResultsVisualizable;
+import br.ufmg.dees.insane.ui.rich.postp.view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postp.view.ScaleColorsVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -65,8 +67,10 @@ public class ContoursElementResultsComposer implements Composable {
   private LinkedList<Double> resLimits = new LinkedList<Double>();
   private ArrayList<LinkedList<Contour>> contours = new ArrayList<LinkedList<Contour>>();
   private PostpViewState postpViewState;
+  private MeshVisualizable meshvisualizable;
   private ContoursElementsResultsVisualizable elementsPlotContoursVisualizable;
   private ScaleColorsVisualizable scaleColorsVisualizable;
+  private ContoursNodalResultsVisualizable nodalsPlotContoursState;
 
   /**
    * The Constructor method for this class.
@@ -86,6 +90,8 @@ public class ContoursElementResultsComposer implements Composable {
     this.postpViewState = ((PostpViewState) view.getViewState());
     this.scaleColorsVisualizable = ((PostpViewState) view.getViewState()).getScaleColorsViewState();
     this.elementsPlotContoursVisualizable = ((PostpViewState) view.getViewState()).getElementsPlotContoursViewState();
+    this.nodalsPlotContoursState = ((PostpViewState) view.getViewState()).getNodalsPlotContoursViewState();
+    this.meshvisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
     this.modelFemMesh = modelFemMesh;
   }
 
@@ -97,12 +103,153 @@ public class ContoursElementResultsComposer implements Composable {
         contourElementsDiscontinuousCompose();
       }
     }
+    
+    // drawing the nodal plot contours on deformed shape
+    if (this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.view.getViewState().isInAction()) {
+      this.key = this.nodalsPlotContoursState.getKeyValue();
+      postpViewState.getFaceStateVisualizable().setIsOn(false);
+      contourElementsDiscontinuousMeshStateCompose();
+    }
   }
 
   /**
    * The method compose the elements contours discontinuous results.
    */
   private void contourElementsDiscontinuousCompose() {
+    contours = new ArrayList<LinkedList<Contour>>();
+    LinkedList<Face> polygons = new LinkedList<Face>();
+
+    double min;
+    double max;
+
+    if (this.postpViewState.getScaleColorsViewState().isCurrentStep()) {
+      min = this.findMinValue();
+      max = this.findMaxValue();
+    } else if (this.postpViewState.getScaleColorsViewState().isAllSteps()) {
+      min = this.findMinDiscontinuosGlobalValue();
+      max = this.findMaxDiscontinuosGlobalValue();
+    } else {
+      min = this.findMinValue();
+      max = this.findMaxValue();
+    }
+
+    this.scaleColorsVisualizable.setScaleMax(max);
+    this.scaleColorsVisualizable.setScaleMin(min);
+
+    if (this.scaleColorsVisualizable.getSpecifiedMax() != null) {
+      if (max > this.scaleColorsVisualizable.getSpecifiedMax()) {
+        max = this.scaleColorsVisualizable.getSpecifiedMax();
+      }
+    }
+    if (this.scaleColorsVisualizable.getSpecifiedMin() != null) {
+      if (min < this.scaleColorsVisualizable.getSpecifiedMin()) {
+        min = this.scaleColorsVisualizable.getSpecifiedMin();
+      }
+    }
+
+    for (int i = 0; i < modelFemMesh.getSolidsList().size(); i++) {
+      Solid solid = modelFemMesh.getSolidsList().get(i);
+      polygons = solid.getFacesList();
+      if (solid.getValues().containsKey(key)) {
+        for (int k = 0; k < polygons.size(); k++) {
+          Face t = polygons.get(k);
+
+          boolean isLine = false;
+          String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
+          String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
+          if (aux.trim().equals("TimoshenkoSpaceFrame")) {
+            isLine = true;
+          } else if (aux.trim().equals("GFemTimoSpaceFrame")) {
+            isLine = true;
+          } else if (aux.trim().equals("EulerSpaceFrame")) {
+            isLine = true;
+          } else if (aux.trim().equals("LineStretch")) {
+            isLine = true;
+          } else if (aux.trim().equals("PlaneTruss")) {
+            isLine = true;
+          } else if (aux.trim().equals("Beam")) {
+            isLine = true;
+          } else if (aux.trim().equals("Grid")) {
+            isLine = true;
+          } else if (aux.trim().equals("PlaneFrame")) {
+            isLine = true;
+          } else if (aux.trim().equals("SpaceTruss")) {
+            isLine = true;
+          } else if (aux.trim().equals("SpaceFrame")) {
+            isLine = true;
+          } else if (aux.trim().equals("Line1D")) {
+            isLine = true;
+          } else if (aux.trim().equals("GFemLine1D")) {
+            isLine = true;
+          } else if (aux.trim().equals("Line2D")) {
+            isLine = true;
+          } else if (aux.trim().equals("Line3D")) {
+            isLine = true;
+          } else if (aux.trim().equals("HeatTransfer1D")) {
+            isLine = true;
+          } else if (aux1.trim().equals("BL3") && aux.trim().equals("BemPlaneStrain")) {
+            isLine = true;
+          } else if (aux1.trim().equals("BL2") && aux.trim().equals("BemPlaneStrain")) {
+            isLine = true;
+          } else if (aux1.trim().equals("BL3") && aux.trim().equals("BemPlaneStress")) {
+            isLine = true;
+          } else if (aux1.trim().equals("BL2") && aux.trim().equals("BemPlaneStress")) {
+            isLine = true;
+          } else if (aux1.trim().equals("BL2") && aux.trim().equals("BemHeatTransfer2D")) {
+            isLine = true;
+          } else if (aux1.trim().equals("BL3") && aux.trim().equals("BemHeatTransfer2D")) {
+            isLine = true;
+          }
+
+          Loop loop = t.getLoopList().get(0);
+          ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
+          ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min,
+              isLine);
+          resLimits = calc.getRespLimits();
+          for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
+            HalfEdge he = loop.getHalfEdgeList().get(j);
+            // if (solid.getValues().containsKey(key)) {
+            @SuppressWarnings("unchecked")
+            double value = (Double) ((ArrayList<Double>) solid.getValue(key)).get(j);
+            Vertex v = he.getVertex();
+            
+            if (((Double) v.getValue(meshvisualizable.getXKey())) == null) {
+              v.setValue(meshvisualizable.getXKey(), new Double(0));
+            }
+            if (((Double) v.getValue(meshvisualizable.getYKey())) == null) {
+              v.setValue(meshvisualizable.getYKey(), new Double(0));
+            }
+            if (((Double) v.getValue(meshvisualizable.getZKey())) == null) {
+              v.setValue(meshvisualizable.getZKey(), new Double(0));
+            }
+            double x = v.getCoords().getX()
+                + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
+            double y = v.getCoords().getY()
+                + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
+            double z = v.getCoords().getZ()
+                + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
+            IPoint3d p = new IPoint3d(x, y, z);
+
+            calc.addVertex(p, value);
+            // }
+          }
+          calc.end();
+          LinkedList<Contour> contoursList = new LinkedList<Contour>();
+          contoursList = calc.getContoursMap();
+          contours.add(contoursList);
+
+        }
+        ((PostpController) ((IView) this.view).getController()).setResLimits(resLimits);
+      }
+
+    }
+
+  }
+
+  /**
+   * The method compose the elements contours discontinuous results.
+   */
+  private void contourElementsDiscontinuousMeshStateCompose() {
     contours = new ArrayList<LinkedList<Contour>>();
     LinkedList<Face> polygons = new LinkedList<Face>();
 
@@ -214,7 +361,8 @@ public class ContoursElementResultsComposer implements Composable {
     }
 
   }
-
+  
+  
   @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
