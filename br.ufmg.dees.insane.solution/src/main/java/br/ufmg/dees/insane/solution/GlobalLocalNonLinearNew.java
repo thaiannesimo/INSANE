@@ -523,7 +523,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			
 			//incrementa X no numero de passos locais 
 			//Débora 18-02-2019 
-			numMaxStepsLocal = numMaxStepsLocal +20;
+			numMaxStepsLocal = numMaxStepsLocal + 10;
 			
 			   //********************************************
 

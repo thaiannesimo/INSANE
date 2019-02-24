@@ -127,7 +127,12 @@ public class EnrichedShape extends Shape implements Serializable {
 			// 2 - Getting the enrichment associates with the current node
 			enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE"); // storing the enrichment matrix
 			int numberOfEnrichmentTypes = enrichmentArray.size();
-			//
+			
+			if (numberOfEnrichmentTypes == 2) {
+			  
+//			  System.out.println("poly + gl enrichment");
+			  
+			}
 
 			// 3 - Create total multipliers --> will joint different partial
 			// multipliers (each type of enrichment offers a partial multiplier)

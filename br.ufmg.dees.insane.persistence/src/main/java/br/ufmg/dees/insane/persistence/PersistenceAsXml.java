@@ -13047,7 +13047,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         0.0);
                   }
                 }
-              } else if (this.getSolution() instanceof GlobalLocalNonLinearNew||this.getModel().getProblemDriver() instanceof MfreePhysicallyNonLinear) {
+              } else if (this.getSolution() instanceof GlobalLocalNonLinearNew||this.getModel().getProblemDriver() instanceof MfreePhysicallyNonLinear ||this.getModel().getProblemDriver() instanceof GFemPhysicallyNonLinear) {
                 int nRows;
                 nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
                 
