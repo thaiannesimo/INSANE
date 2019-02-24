@@ -312,6 +312,64 @@ public interface MaterialKeys {
   // LemaitreMaterial
 
   public static final String CONSTANT_R = "r"; // This parameter belongs to the specific material.
+  
   public static final String CONSTANT_S = "s"; // This parameter belongs to the specific material.
 
+  // ********************************************************************
+  // MicromorphicLinearElasticIsotropicMaterial
+  
+  /** The Lambda of this Material. */
+  public static final String LAMBDA = "Lambda";
+  
+  /** The Mu of this Material. */
+  public static final String MU = "Mu";
+  
+  /** The Kappa of this Material. */
+  public static final String KAPPA = "Kappa";
+  
+  /** The Nu of this Material. */
+  public static final String NU = "Nu";
+  
+  /** The Sigma of this Material. */
+  public static final String SIGMA = "Sigma";
+  
+  /** The Tau of this Material. */
+  public static final String TAU = "Tau";
+  
+  /** The Eta of this Material. */
+  public static final String ETA = "Eta";
+  
+  /** The Tau_1 of this Material. */
+  public static final String TAU_1 = "Tau_1";
+  
+  /** The Tau_2 of this Material. */
+  public static final String TAU_2 = "Tau_2";
+  
+  /** The Tau_3 of this Material. */
+  public static final String TAU_3 = "Tau_3";
+  
+  /** The Tau_4 of this Material. */
+  public static final String TAU_4 = "Tau_4";
+  
+  /** The Tau_5 of this Material. */
+  public static final String TAU_5 = "Tau_5";
+  
+  /** The Tau_6 of this Material. */
+  public static final String TAU_6 = "Tau_6";
+  
+  /** The Tau_7 of this Material. */
+  public static final String TAU_7 = "Tau_7";
+  
+  /** The Tau_8 of this Material. */
+  public static final String TAU_8 = "Tau_8";
+  
+  /** The Tau_9 of this Material. */
+  public static final String TAU_9 = "Tau_9";
+  
+  /** The Tau_10 of this Material. */
+  public static final String TAU_10 = "Tau_10";
+  
+  /** The Tau_11 of this Material. */
+  public static final String TAU_11 = "Tau_11";
+   
 }

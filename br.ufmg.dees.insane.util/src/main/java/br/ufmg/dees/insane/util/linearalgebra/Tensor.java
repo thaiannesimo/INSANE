@@ -3176,4 +3176,40 @@ public class Tensor implements Serializable {
     return t;
   }
 
+  /**
+   * Returns the kronecker delta.
+   * 
+   * @param i The index "i" of the Kronecker delta.
+   * @param j The index "j" of the Kronecker delta.
+   * 
+   * @return The kronecker delta: delta_ij.
+   */
+  public static int kroneckerDelta(int i, int j) {
+    
+    if (i == j) {
+      return 1;
+    }
+    
+    return 0;
+  }
+  
+  /**
+   * Returns the kronecker delta.
+   * 
+   * @param i The index "i" of the Kronecker delta.
+   * @param j The index "j" of the Kronecker delta.
+   * @param k The index "k" of the Kronecker delta.
+   * @param l The index "l" of the Kronecker delta.
+   * 
+   * @return The kronecker delta: delta_ijkl.
+   */
+  public static int kroneckerDelta(int i, int j, int k, int l) {
+    
+    if (i == j && j == k && k == l) {
+      return 1;
+    }
+    
+    return 0;
+  }
+
 }

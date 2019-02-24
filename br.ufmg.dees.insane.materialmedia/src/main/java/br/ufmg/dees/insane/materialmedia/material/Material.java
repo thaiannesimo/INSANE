@@ -307,14 +307,8 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new ConcreteSun1993());
     imats.add(new Leukart());
     imats.add(new LeukartRammMaterial());
-    imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0));
-    // Default parameters for steel:
-    // E = 2.0e8 kN/m2;
-    // G = 7.7e7 kN/m2;
-    // ni = 0.3;
-    // shearFactor = 1.0;
-    // thermal dilatation coeff. = 1.2e-5 1/C;
-    // density = 7850.0 kg/m3
+    imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); // Default parameters for steel: E = 2.0e8 kN/m2; G = 7.7e7 kN/m2; ni = 0.3; shearFactor = 1.0; thermal dilatation coeff. = 1.2e-5 1/C; density = 7850.0 kg/m3
+    imats.add(new MicromorphicLinearElasticIsotropic(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
     imats.add(new LinearElasticOrthotropic(2.0e8, 2.0e8, 2.0e8, 0.3, 0.3, 0.3, 7.7e7, 7.7e7, 7.7e7));
     imats.add(new LinearPlasticIsotropic());
     imats.add(new Ozbolt());
@@ -352,8 +346,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new PolarVonMises(20000.0, -2000.0, 0.2, 2.0, 2000.0, 0.1, 1.25, 0.1));
     imats.add(new ThermoForceMaterial(20000.0, 0.2));
     imats.add(new PseudoRankineDamage(20000.0, 0.2, 2.0, 0.05, 5.0, 0.00002));
-    imats.add(
-        new BidissipativeMaterial(20000.0, 0.2, 3.6, 2.0, 0.1, 5.0, 0.75, 36.0, 20.0, 0.3, 5.0, 0.75, 0.00007, 1.85, 0.0005, 0.75, 5.043, 2.0, 0.002, 2.25, 0.3333, 3.5, 0.0025, 3.0, 9.1, 370.0, 0.3));
+    imats.add(new BidissipativeMaterial(20000.0, 0.2, 3.6, 2.0, 0.1, 5.0, 0.75, 36.0, 20.0, 0.3, 5.0, 0.75, 0.00007, 1.85, 0.0005, 0.75, 5.043, 2.0, 0.002, 2.25, 0.3333, 3.5, 0.0025, 3.0, 9.1, 370.0, 0.3));
     imats.add(new VolumetricMaterial(20000.0, 0.2));
     imats.add(new VolumetricDeviatoricMaterial(20000.0, 0.2));
     imats.add(new ConcreteCohesiveCrack(20000.0, 0.2, 0.00002, 2.0, 416.67));
@@ -393,6 +386,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (LinearElasticIsotropic.class.getSimpleName().equals(mat)) {
       material = new LinearElasticIsotropic();
+    }
+    if (MicromorphicLinearElasticIsotropic.class.getSimpleName().equals(mat)) {
+      material = new MicromorphicLinearElasticIsotropic();
     }
     if (PolarLinearElasticIsotropic.class.getSimpleName().equals(mat)) {
       material = new PolarLinearElasticIsotropic();
@@ -593,6 +589,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof LinearElasticIsotropic) {
       return LinearElasticIsotropic.class.getSimpleName();
     }
+    if (mat instanceof MicromorphicLinearElasticIsotropic) {
+      return MicromorphicLinearElasticIsotropic.class.getSimpleName();
+    }
     if (mat instanceof PolarLinearElasticIsotropic) {
       return PolarLinearElasticIsotropic.class.getSimpleName();
     }
@@ -782,6 +781,9 @@ public abstract class Material implements Serializable, Documentable {
       return false;
     }
     if (mat instanceof LinearElasticIsotropic) {
+      return false;
+    }
+    if (mat instanceof MicromorphicLinearElasticIsotropic) {
       return false;
     }
     if (mat instanceof PolarLinearElasticIsotropic) {
