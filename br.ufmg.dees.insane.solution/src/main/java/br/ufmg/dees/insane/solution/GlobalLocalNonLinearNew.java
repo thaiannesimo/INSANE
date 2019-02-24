@@ -492,9 +492,11 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			  System.out.println("\nDispStepLocal = " + dispStepLocal + "\n");
 			}
 			disControlLocal.setLoadFactor(dispStepLocal);
+			
+			
 			//--------------------------------------------------------------------------------------------------------------------------------------------------
 
-//			// Para malha 192 elementos (getNode 109)
+			// Para malha 192 elementos (getNode 109)
 //			 eqNumberLocal = this.getAssembler().getModel().getNode("109").getNodeValues(Node.EQUATIONS)
 //           .getIntPointValue(disControlLocal.getDirectionControl() - 1); // pegou no Assembler global o deslocamento na direçãoo 1 ou 2 do nó local equivalente ao global
 //			 xLocal = this.getAssembler().getXu();
@@ -505,6 +507,23 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 //			 }
 //  
 //			 disControlLocal.setLoadFactor(dispStepLocal);
+	
+      // Para malha 48 elementos (getNode 22)
+//    eqNumberLocal = this.getAssembler().getModel().getNode("21").getNodeValues(Node.EQUATIONS)
+//        .getIntPointValue(disControlLocal.getDirectionControl() - 1); // pegou no Assembler global o deslocamento na direçãoo 1 ou 2 do nó local equivalente ao global
+//    xLocal = this.getAssembler().getXu();
+//    dispStepLocal = xLocal.getElement(eqNumberLocal-1) / numMaxStepsLocal;
+//   
+//    if(print){  
+//        System.out.println("\nDispStepLocal = " + dispStepLocal + "\n");
+//    }
+//
+//    disControlLocal.setLoadFactor(dispStepLocal);
+			
+			
+			//incrementa X no numero de passos locais 
+			//Débora 18-02-2019 
+			numMaxStepsLocal = numMaxStepsLocal +20;
 			
 			   //********************************************
 
