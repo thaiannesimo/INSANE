@@ -893,7 +893,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
           System.out.println("\n.....................................................................");
           
           
-          IConsole.println(lambda + " " + x.getElement(eqNumber-1));
+          IConsole.println(x.getElement(eqNumber-1) + " " + lambda);
 					
           this.setCurrentStep(this.getCurrentStep() + 1);
 
