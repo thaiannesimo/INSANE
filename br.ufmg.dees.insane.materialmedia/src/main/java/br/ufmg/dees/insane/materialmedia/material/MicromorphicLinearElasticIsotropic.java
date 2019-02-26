@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.util.documentation.Documentable;
@@ -208,14 +209,24 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
     pt.setElement(0, 16, tau10);
     pt.setElement(0, 17, tau11);
     
-    Tensor A_klmn = new Tensor(4, 3);
-    Tensor E_klmn = new Tensor(4, 3);
-    Tensor B_klmn = new Tensor(4, 3);
-    Tensor C_klmnpq = new Tensor(6, 3);
+    return pt;
+  }
+  
+  /**
+   * Returns the constitutive modulus A_klmn.
+   * 
+   * @return The constitutive modulus A_klmn.
+   */
+  public Tensor getAklmnTensor() {
+    
+    double lambda = this.getMaterialValues(MaterialKeys.LAMBDA);
+    double mu = this.getMaterialValues(MaterialKeys.MU);
+    double kappa = this.getMaterialValues(MaterialKeys.KAPPA);
+    
+    Tensor tensorAklmn = new Tensor(4, 3);
     
     double value = 0.0;
     
-    // Building the constitutive modulus A_klmn
     for (int k = 0; k < 3; k++) {
       
       for (int l = 0; l < 3; l++) {
@@ -226,7 +237,7 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
             
             value = lambda * Tensor.kroneckerDelta(k, l) * Tensor.kroneckerDelta(m, n) + (mu + kappa) * Tensor.kroneckerDelta(k, m) * Tensor.kroneckerDelta(l, n) + mu * Tensor.kroneckerDelta(k, n) * Tensor.kroneckerDelta(l, m);
             
-            A_klmn.setValue(k, l, m, n, value);
+            tensorAklmn.setValue(k, l, m, n, value);
             
           }
         
@@ -235,8 +246,139 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
       }
       
     }
+        
+    return tensorAklmn;
+  }
+  
+  /**
+   * Returns the constitutive modulus A_klmn in the matrix format.
+   * 
+   * @return The constitutive modulus A_klmn in the matrix format.
+   */
+  public IMatrix getAklmnMatrixFormat() {
     
-    // Building the constitutive modulus E_klmn
+    Tensor tensorAklmn = this.getAklmnTensor();
+    
+    IMatrix matrixAklmn = new IMatrix(9, 9);
+    
+    int row = 0;
+    int column = 0;
+    for (int k = 0; k < 3; k++) {
+      
+      for (int l = 0; l < 3; l++) {
+        
+        for (int m = 0; m < 3; m++) {
+          
+          for (int n = 0; n < 3; n++) {
+            
+            // Set row
+            if (k == 0 && l == 0) {
+              
+              row = 0;
+              
+            } else if (k == 1 && l == 1) {
+              
+              row = 1;
+              
+            } else if (k == 2 && l == 2) {
+              
+              row = 2;
+              
+            } else if (k == 1 && l == 2) {
+              
+              row = 3;
+              
+            } else if (k == 2 && l == 1) {
+              
+              row = 4;
+              
+            } else if (k == 2 && l == 0) {
+              
+              row = 5;
+              
+            } else if (k == 0 && l == 2) {
+              
+              row = 6;
+              
+            } else if (k == 0 && l == 1) {
+              
+              row = 7;
+              
+            } else if (k == 1 && l == 0) {
+              
+              row = 8;
+              
+            }
+            
+            // Set column
+            if (m == 0 && n == 0) {
+              
+              column = 0;
+              
+            } else if (m == 1 && n == 1) {
+              
+              column = 1;
+              
+            } else if (m == 2 && n == 2) {
+              
+              column = 2;
+              
+            } else if (m == 1 && n == 2) {
+              
+              column = 3;
+              
+            } else if (m == 2 && n == 1) {
+              
+              column = 4;
+              
+            } else if (m == 2 && n == 0) {
+              
+              column = 5;
+              
+            } else if (m == 0 && n == 2) {
+              
+              column = 6;
+              
+            } else if (m == 0 && n == 1) {
+              
+              column = 7;
+              
+            } else if (m == 1 && n == 0) {
+              
+              column = 8;
+              
+            }
+            
+            // Set value
+            matrixAklmn.setElement(row, column, tensorAklmn.getValue(k, l, m, n));
+           
+          }
+        
+        }
+      
+      }
+      
+    }
+    
+    return matrixAklmn;
+  }
+  
+  /**
+   * Returns the constitutive modulus E_klmn.
+   * 
+   * @return The constitutive modulus E_klmn.
+   */ 
+  public Tensor getEklmnTensor() {
+    
+    double lambda = this.getMaterialValues(MaterialKeys.LAMBDA);
+    double mu = this.getMaterialValues(MaterialKeys.MU);
+    double nu = this.getMaterialValues(MaterialKeys.NU);
+    double sigma = this.getMaterialValues(MaterialKeys.SIGMA);
+    
+    Tensor tensorEklmn = new Tensor(4, 3);
+    
+    double value = 0.0;
+    
     for (int k = 0; k < 3; k++) {
       
       for (int l = 0; l < 3; l++) {
@@ -247,7 +389,7 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
             
             value = (lambda + nu) * Tensor.kroneckerDelta(k, l) * Tensor.kroneckerDelta(m, n) + (mu + sigma) * (Tensor.kroneckerDelta(k, m) * Tensor.kroneckerDelta(l, n) + Tensor.kroneckerDelta(k, n) * Tensor.kroneckerDelta(l, m));
             
-            E_klmn.setValue(k, l, m, n, value);
+            tensorEklmn.setValue(k, l, m, n, value);
             
           }
         
@@ -255,9 +397,142 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
       
       }
       
+    }    
+    
+    return tensorEklmn;
+  }
+  
+  /**
+   * Returns the constitutive modulus E_klmn in the matrix format.
+   * 
+   * @return The constitutive modulus E_klmn in the matrix format.
+   */ 
+  public IMatrix getEklmnMatrixFormat() {
+    
+    Tensor tensorEklmn = this.getEklmnTensor();
+    
+    IMatrix matrixEklmn = new IMatrix(9, 9);
+    
+    int row = 0;
+    int column = 0;
+    for (int k = 0; k < 3; k++) {
+      
+      for (int l = 0; l < 3; l++) {
+        
+        for (int m = 0; m < 3; m++) {
+          
+          for (int n = 0; n < 3; n++) {
+            
+            // Set row
+            if (k == 0 && l == 0) {
+              
+              row = 0;
+              
+            } else if (k == 1 && l == 1) {
+              
+              row = 1;
+              
+            } else if (k == 2 && l == 2) {
+              
+              row = 2;
+              
+            } else if (k == 1 && l == 2) {
+              
+              row = 3;
+              
+            } else if (k == 2 && l == 1) {
+              
+              row = 4;
+              
+            } else if (k == 2 && l == 0) {
+              
+              row = 5;
+              
+            } else if (k == 0 && l == 2) {
+              
+              row = 6;
+              
+            } else if (k == 0 && l == 1) {
+              
+              row = 7;
+              
+            } else if (k == 1 && l == 0) {
+              
+              row = 8;
+              
+            }
+            
+            // Set column
+            if (m == 0 && n == 0) {
+              
+              column = 0;
+              
+            } else if (m == 1 && n == 1) {
+              
+              column = 1;
+              
+            } else if (m == 2 && n == 2) {
+              
+              column = 2;
+              
+            } else if (m == 1 && n == 2) {
+              
+              column = 3;
+              
+            } else if (m == 2 && n == 1) {
+              
+              column = 4;
+              
+            } else if (m == 2 && n == 0) {
+              
+              column = 5;
+              
+            } else if (m == 0 && n == 2) {
+              
+              column = 6;
+              
+            } else if (m == 0 && n == 1) {
+              
+              column = 7;
+              
+            } else if (m == 1 && n == 0) {
+              
+              column = 8;
+              
+            }
+            
+            // Set value
+            matrixEklmn.setElement(row, column, tensorEklmn.getValue(k, l, m, n));
+           
+          }
+        
+        }
+      
+      }
+      
     }
-
-    // Building the constitutive modulus B_klmn
+    
+    return matrixEklmn;
+  }
+  
+  /**
+   * Returns the constitutive modulus B_klmn.
+   * 
+   * @return The constitutive modulus B_klmn.
+   */  
+  public Tensor getBklmnTensor() {
+    
+    double lambda = this.getMaterialValues(MaterialKeys.LAMBDA);
+    double mu = this.getMaterialValues(MaterialKeys.MU);
+    double nu = this.getMaterialValues(MaterialKeys.NU);
+    double sigma = this.getMaterialValues(MaterialKeys.SIGMA);
+    double tau = this.getMaterialValues(MaterialKeys.TAU);
+    double eta = this.getMaterialValues(MaterialKeys.ETA);
+    
+    Tensor tensorBklmn = new Tensor(4, 3);
+    
+    double value = 0.0;
+    
     for (int k = 0; k < 3; k++) {
       
       for (int l = 0; l < 3; l++) {
@@ -268,7 +543,7 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
             
             value = (lambda + 2 * nu + tau) * Tensor.kroneckerDelta(k, l) * Tensor.kroneckerDelta(m, n) + (mu + 2 * sigma + eta) * (Tensor.kroneckerDelta(k, m) * Tensor.kroneckerDelta(l, n) + Tensor.kroneckerDelta(k, n) * Tensor.kroneckerDelta(l, m));
             
-            B_klmn.setValue(k, l, m, n, value);
+            tensorBklmn.setValue(k, l, m, n, value);
             
           }
         
@@ -277,8 +552,146 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
       }
       
     }
- 
-    // Building the constitutive modulus C_klmnpq
+    
+    return tensorBklmn;
+  }
+  
+  /**
+   * Returns the constitutive modulus B_klmn in the matrix format.
+   * 
+   * @return The constitutive modulus B_klmn in the matrix format.
+   */ 
+  public IMatrix getBklmnMatrixFormat() {
+    
+    Tensor tensorBklmn = this.getBklmnTensor();
+    
+    IMatrix matrixBklmn = new IMatrix(9, 9);
+    
+    int row = 0;
+    int column = 0;
+    for (int k = 0; k < 3; k++) {
+      
+      for (int l = 0; l < 3; l++) {
+        
+        for (int m = 0; m < 3; m++) {
+          
+          for (int n = 0; n < 3; n++) {
+            
+            // Set row
+            if (k == 0 && l == 0) {
+              
+              row = 0;
+              
+            } else if (k == 1 && l == 1) {
+              
+              row = 1;
+              
+            } else if (k == 2 && l == 2) {
+              
+              row = 2;
+              
+            } else if (k == 1 && l == 2) {
+              
+              row = 3;
+              
+            } else if (k == 2 && l == 1) {
+              
+              row = 4;
+              
+            } else if (k == 2 && l == 0) {
+              
+              row = 5;
+              
+            } else if (k == 0 && l == 2) {
+              
+              row = 6;
+              
+            } else if (k == 0 && l == 1) {
+              
+              row = 7;
+              
+            } else if (k == 1 && l == 0) {
+              
+              row = 8;
+              
+            }
+            
+            // Set column
+            if (m == 0 && n == 0) {
+              
+              column = 0;
+              
+            } else if (m == 1 && n == 1) {
+              
+              column = 1;
+              
+            } else if (m == 2 && n == 2) {
+              
+              column = 2;
+              
+            } else if (m == 1 && n == 2) {
+              
+              column = 3;
+              
+            } else if (m == 2 && n == 1) {
+              
+              column = 4;
+              
+            } else if (m == 2 && n == 0) {
+              
+              column = 5;
+              
+            } else if (m == 0 && n == 2) {
+              
+              column = 6;
+              
+            } else if (m == 0 && n == 1) {
+              
+              column = 7;
+              
+            } else if (m == 1 && n == 0) {
+              
+              column = 8;
+              
+            }
+            
+            // Set value
+            matrixBklmn.setElement(row, column, tensorBklmn.getValue(k, l, m, n));
+           
+          }
+        
+        }
+      
+      }
+      
+    }
+    
+    return matrixBklmn;
+  }
+  
+  /**
+   * Returns the constitutive modulus C_klmnpq.
+   * 
+   * @return The constitutive modulus C_klmnpq.
+   */ 
+  public Tensor getCklmnpqTensor() {
+    
+    double tau1 = this.getMaterialValues(MaterialKeys.TAU_1);
+    double tau2 = this.getMaterialValues(MaterialKeys.TAU_2);
+    double tau3 = this.getMaterialValues(MaterialKeys.TAU_3);
+    double tau4 = this.getMaterialValues(MaterialKeys.TAU_4);
+    double tau5 = this.getMaterialValues(MaterialKeys.TAU_5);
+    double tau6 = this.getMaterialValues(MaterialKeys.TAU_6);
+    double tau7 = this.getMaterialValues(MaterialKeys.TAU_7);
+    double tau8 = this.getMaterialValues(MaterialKeys.TAU_8);
+    double tau9 = this.getMaterialValues(MaterialKeys.TAU_9);
+    double tau10 = this.getMaterialValues(MaterialKeys.TAU_10);
+    double tau11 = this.getMaterialValues(MaterialKeys.TAU_11);
+    
+    Tensor tensorCklmnpq = new Tensor(6, 3);
+    
+    double value = 0.0;
+    
     for (int k = 0; k < 3; k++) {
       
       for (int l = 0; l < 3; l++) {
@@ -299,7 +712,7 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
                       
                       + tau9 * Tensor.kroneckerDelta(k, n) * Tensor.kroneckerDelta(l, q) * Tensor.kroneckerDelta(m, p) + tau10 * Tensor.kroneckerDelta(k, p) * Tensor.kroneckerDelta(l, n) * Tensor.kroneckerDelta(m, q) + tau11 * Tensor.kroneckerDelta(k, q) * Tensor.kroneckerDelta(l, p) * Tensor.kroneckerDelta(m, n);
                                      
-                C_klmnpq.setValue(k, l, m, n, p, q, value);
+                tensorCklmnpq.setValue(k, l, m, n, p, q, value);
                 
               }
               
@@ -313,7 +726,272 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
       
     }
     
-    return pt;
+    return tensorCklmnpq;
+  }
+  
+  /**
+   * Returns the constitutive modulus C_klmnpq in the matrix format.
+   * 
+   * @return The constitutive modulus C_klmnpq in the matrix format.
+   */ 
+  public IMatrix getCklmnpqMatrixFormat() {
+    
+    Tensor tensorCklmnpq = this.getCklmnpqTensor();
+    
+    IMatrix matrixCklmnpq = new IMatrix(27, 27);
+    
+    int row = 0;
+    int column = 0;
+    for (int k = 0; k < 3; k++) {
+      
+      for (int l = 0; l < 3; l++) {
+        
+        for (int m = 0; m < 3; m++) {
+          
+          for (int n = 0; n < 3; n++) {
+            
+            for (int p = 0; p < 3; p++) {
+              
+              for (int q = 0; q < 3; q++) {
+                
+                // Set row
+                if (k == 0 && l == 0 && m == 0) {
+                  
+                  row = 0;
+                  
+                } else if (k == 0 && l == 1 && m == 1) {
+                  
+                  row = 1;
+                  
+                } else if (k == 1 && l == 0 && m == 1) {
+                  
+                  row = 2;
+                  
+                } else if (k == 1 && l == 1 && m == 0) {
+                  
+                  row = 3;
+                  
+                } else if (k == 0 && l == 2 && m == 2) {
+                  
+                  row = 4;
+                  
+                } else if (k == 2 && l == 0 && m == 2) {
+                  
+                  row = 5;
+                  
+                } else if (k == 2 && l == 2 && m == 0) {
+                  
+                  row = 6;
+                  
+                } else if (k == 1 && l == 1 && m == 1) {
+                  
+                  row = 7;
+                  
+                } else if (k == 1 && l == 0 && m == 0) {
+                  
+                  row = 8;
+                  
+                } else if (k == 0 && l == 1 && m == 0) {
+                  
+                  row = 9;
+                  
+                } else if (k == 0 && l == 0 && m == 1) {
+                  
+                  row = 10;
+                  
+                } else if (k == 1 && l == 2 && m == 2) {
+                  
+                  row = 11;
+                  
+                } else if (k == 2 && l == 1 && m == 2) {
+                  
+                  row = 12;
+                  
+                } else if (k == 2 && l == 2 && m == 1) {
+                  
+                  row = 13;
+                  
+                } else if (k == 2 && l == 2 && m == 2) {
+                  
+                  row = 14;
+                  
+                } else if (k == 2 && l == 0 && m == 0) {
+                  
+                  row = 15;
+                  
+                } else if (k == 0 && l == 2 && m == 0) {
+                  
+                  row = 16;
+                  
+                } else if (k == 0 && l == 0 && m == 2) {
+                  
+                  row = 17;
+                  
+                } else if (k == 2 && l == 1 && m == 1) {
+                  
+                  row = 18;
+                  
+                } else if (k == 1 && l == 2 && m == 1) {
+                  
+                  row = 19;
+                  
+                } else if (k == 1 && l == 1 && m == 2) {
+                  
+                  row = 20;
+                  
+                } else if (k == 0 && l == 1 && m == 2) {
+                  
+                  row = 21;
+                  
+                } else if (k == 0 && l == 2 && m == 1) {
+                  
+                  row = 22;
+                  
+                } else if (k == 1 && l == 2 && m == 0) {
+                  
+                  row = 23;
+                  
+                } else if (k == 1 && l == 0 && m == 2) {
+                  
+                  row = 24;
+                  
+                } else if (k == 2 && l == 0 && m == 1) {
+                  
+                  row = 25;
+                  
+                } else if (k == 2 && l == 1 && m == 0) {
+                  
+                  row = 26;
+                  
+                }
+                
+                // Set column
+                if (n == 0 && p == 0 && q == 0) {
+                  
+                  column = 0;
+                  
+                } else if (n == 1 && p == 1 && q == 0) {
+                  
+                  column = 1;
+                  
+                } else if (n == 0 && p == 1 && q == 1) {
+                  
+                  column = 2;
+                  
+                } else if (n == 1 && p == 0 && q == 1) {
+                  
+                  column = 3;
+                  
+                } else if (n == 2 && p == 2 && q == 0) {
+                  
+                  column = 4;
+                  
+                } else if (n == 0 && p == 2 && q == 2) {
+                  
+                  column = 5;
+                  
+                } else if (n == 2 && p == 0 && q == 2) {
+                  
+                  column = 6;
+                  
+                } else if (n == 1 && p == 1 && q == 1) {
+                  
+                  column = 7;
+                  
+                } else if (n == 0 && p == 0 && q == 1) {
+                  
+                  column = 8;
+                  
+                } else if (n == 1 && p == 0 && q == 0) {
+                  
+                  column = 9;
+                  
+                } else if (n == 0 && p == 1 && q == 0) {
+                  
+                  column = 10;
+                  
+                } else if (n == 2 && p == 2 && q == 1) {
+                  
+                  column = 11;
+                  
+                } else if (n == 1 && p == 2 && q == 2) {
+                  
+                  column = 12;
+                  
+                } else if (n == 2 && p == 1 && q == 2) {
+                  
+                  column = 13;
+                  
+                } else if (n == 2 && p == 2 && q == 2) {
+                  
+                  column = 14;
+                  
+                } else if (n == 0 && p == 0 && q == 2) {
+                  
+                  column = 15;
+                  
+                } else if (n == 2 && p == 0 && q == 0) {
+                  
+                  column = 16;
+                  
+                } else if (n == 0 && p == 2 && q == 0) {
+                  
+                  column = 17;
+                  
+                } else if (n == 1 && p == 1 && q == 2) {
+                  
+                  column = 18;
+                  
+                } else if (n == 2 && p == 1 && q == 1) {
+                  
+                  column = 19;
+                  
+                } else if (n == 1 && p == 2 && q == 1) {
+                  
+                  column = 20;
+                  
+                } else if (n == 1 && p == 2 && q == 0) {
+                  
+                  column = 21;
+                  
+                } else if (n == 2 && p == 1 && q == 0) {
+                  
+                  column = 22;
+                  
+                } else if (n == 2 && p == 0 && q == 1) {
+                  
+                  column = 23;
+                  
+                } else if (n == 0 && p == 2 && q == 1) {
+                  
+                  column = 24;
+                  
+                } else if (n == 0 && p == 1 && q == 2) {
+                  
+                  column = 25;
+                  
+                } else if (n == 1 && p == 0 && q == 2) {
+                  
+                  column = 26;
+                  
+                }
+                
+                // Set value
+                matrixCklmnpq.setElement(row, column, tensorCklmnpq.getValue(l, m, k, n, p, q));
+                
+              }
+              
+            }
+            
+          }
+        
+        }
+      
+      }
+      
+    }
+    
+    return matrixCklmnpq;
   }
 
   @Override
@@ -325,7 +1003,7 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
 
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof LinearElasticConstModel) {
+    if (constModel instanceof LinearElasticConstModel && am instanceof PlaneStress) {
       return true;
     }
     return false;
