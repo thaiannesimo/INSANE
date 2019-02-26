@@ -114,7 +114,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
       
       // ---------- Cells generation interruption: needs improvement ----------
 
-      if (true) { //node.getPoint().getY() > 290.0
+      if (node.getPoint().getY() > 195.0) { //node.getPoint().getY() > 290.0
         return false;
       }
       
@@ -136,7 +136,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
    *  @return a list of eligible nodes. */
   private static ArrayList<BemNode> getEligibleNodesList(BemModel model) {
 
-    ArrayList<BemNode> elemNodes = new ArrayList<BemNode>();
+    ArrayList<BemNode> elemNodes = new ArrayList<BemNode>(); 
 
     ArrayList<BemElement> activeElems = model.getActiveElementsList();
 
@@ -193,7 +193,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     }
     if (!stopGrowingElementSize) {
       refDirection.scale(newElementScaleFactor);
-      newElementScaleFactor = newElementScaleFactor * 1.001;
+      newElementScaleFactor = newElementScaleFactor * 1.000;
     }
     
     // -------------------------------------------------------------
