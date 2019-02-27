@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
-import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
@@ -158,45 +157,15 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.LAGRANGE_MULTIPLIERS) && (this.assembler instanceof SparseMatrix || this.assembler instanceof SkylineMatrix)) {
       System.out.println("*** Error in getXpAndXq() at MfreeStandardNewtonRaphson. Operation not supported with Lagrange Multipliers and SkylineMatrix nor SparseMatrix.");
     }
-
-    if (cuu instanceof SkylineMatrix) { // LDL^T with skyline storage
-      IVector x = new IVector(p);
-      dxpMfree = ((SkylineMatrix) this.cuu).ldltSolver(x, 3);
-      x = new IVector(q);
-      dxqMfree = ((SkylineMatrix) this.cuu).ldltSolver(x, 2);
-    } else if (cuu instanceof FlameMatrix) { // libFlame
-      int n = p.getSize();
-      double[] x = new double[n * 2];
-      double[] b = new double[n * 2];
-      // libFlame works with matrices stored as a contiguous vector of doubles.
-      // Thus, copy p then q to the right hand side "matrix" b.
-      // More, libFlame solves for multiple right hand sides.
-      for (int i = 0; i < n; i++) {
-        b[i] = p.getElement(i);
-        b[n + i] = q.getElement(i);
-      }
-      x = ((FlameMatrix) cuu).flameSolve(b, x, n, 2);
-      // The solution should now be placed in its right place.
-      dxpMfree = new IVector(n);
-      dxqMfree = new IVector(n);
-      for (int i = 0; i < n; i++) {
-        dxpMfree.setElement(i, x[i]);
-        dxqMfree.setElement(i, x[n + i]);
-      }
-    } else if (cuu instanceof SparseMatrix) { // Sparse solver
-      double[] w = new double[p.getSize()];
-      w = ((SparseMatrix) cuu).sparseSolver(p.getVector(), w);
-      dxpMfree = new IVector(w);
-      w = ((SparseMatrix) cuu).sparseSolver(q.getVector(), w);
-      dxqMfree = new IVector(w);
-    } else { // LU with pivoting : the LU decomposition overwrites cuu
-      IVector permutation = new IVector(this.cuu.getNumRow());
-      this.cuu.ludOwr(permutation);
-      dxpMfree = new IVector(this.cuu.getNumRow());
-      dxqMfree = new IVector(this.cuu.getNumRow());
-      dxpMfree.ludBackSolve(this.cuu, p, permutation);
-      dxqMfree.ludBackSolve(this.cuu, q, permutation);
-    }
+    LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
+    sel.setAMatrix(cuu);
+    sel.setBVector(p);
+    sel.solveEquations();
+    dxpMfree = sel.getXVector();
+    
+    sel.setBVector(q);
+    sel.solveEquations();
+    dxqMfree = sel.getXVector();
 
     dxp = ((MfreeAssembler) assembler).getXuFromMls(dxpMfree);
     dxq = ((MfreeAssembler) assembler).getXuFromMls(dxqMfree);
