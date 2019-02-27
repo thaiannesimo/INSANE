@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.util.eigenvaluesolver;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 import java.io.Serializable;
@@ -78,9 +77,6 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
   
   /** The Linear Equation Systems' Solver Type. */
   private SolverType solverType;
-
-  /** A LinearEquationSystems instance. */
-  private final LinearEquationSystems sel = new LinearEquationSystems(solverType);
 
   /**
    * Obtains the solution of this modal problem.
@@ -367,14 +363,6 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
    */
   public void setSolverType(SolverType solverType) {
     this.solverType = solverType;
-  }
-
-  /**
-   * Returns the sel.
-   * @return the sel
-   */
-  public LinearEquationSystems getSel() {
-    return sel;
   }
 
 }

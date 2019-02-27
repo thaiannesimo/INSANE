@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.util.eigenvaluesolver;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 
 /**
  * A class for inverse iteration modal analysis.
@@ -41,6 +42,7 @@ public class InverseIteration extends EigenvalueSolver implements java.io.Serial
 
   @Override
   public void modalSolver() {
+    LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
     this.setLambda(new IVector(this.getNumOfModes()));
     randomPhiGenerator();
     IMatrix lu = new IMatrix(this.getA().getNumRow(), this.getA().getNumCol());
@@ -58,11 +60,11 @@ public class InverseIteration extends EigenvalueSolver implements java.io.Serial
       phii.set(this.getPhi().getColumn(i));
       while (Math.abs((dv2 - dv1) / dv2) > this.getPrecision()) {
         psl.mul(this.getDynamicMatrix(), phii);
-        this.getSel().setAMatrix(this.getA());
-        this.getSel().setBVector(psl);
+        sel.setAMatrix(this.getA());
+        sel.setBVector(psl);
         // Calculating phisa
-        this.getSel().solveEquations();
-        phisa = this.getSel().getXVector();
+        sel.solveEquations();
+        phisa = sel.getXVector();
         dv1 = dv2;
         dv2 = rayleighRatio(phisa, phii);
         phii.scale(1 / this.getRayleighNorm(), phisa);
