@@ -113,7 +113,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
     LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
     sel.setSystem(this.cuu, this.p);
     sel.solveEquations();
-    //dxp = sel.croutSolver(this.cuu, p);
+    
     return sel.getXVector();
   }
 
@@ -122,7 +122,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
     LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
     sel.setSystem(this.cuu, q);
     sel.solveEquations();
-    //dxq = sel.croutSolver(this.cuu, q);
+
     return sel.getXVector();
   }
 
@@ -143,19 +143,6 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
     sel.setBVector(q);
     sel.solveEquations();
     dxq = sel.getXVector();
-    // LU with pivoting
-    //IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
-    //IVector permutation = new IVector(this.cuu.getNumRow());
-    //this.cuu.lud(lu, permutation);
-    
-    //dxp = sel.croutSolver(this.cuu, p, lu, permutation);
-    //dxq = sel.croutSolver(this.cuu, q, lu, permutation);
-
-    // Uses skyline storage, solver LDL^T
-    // IVector x = new IVector(p);
-    // dxp = ((SkylineMatrix) this.cuu).ldltSolver(x, 3);
-    // x = new IVector(q);
-    // dxq = ((SkylineMatrix) this.cuu).ldltSolver(x, 2);
   }
 
   /**
@@ -175,45 +162,6 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
     sel.setBVector(q);
     sel.solveEquations();
     dxp = sel.getXVector();
-    
-//    if (cuu instanceof SkylineMatrix) { // LDL^T with skyline storage
-//      IVector x = new IVector(p);
-//      dxp = ((SkylineMatrix) this.cuu).ldltSolver(x, 3);
-//      x = new IVector(q);
-//      dxq = ((SkylineMatrix) this.cuu).ldltSolver(x, 2);
-//    } else if (cuu instanceof FlameMatrix) { // libFlame
-//      int n = p.getSize();
-//      double[] x = new double[n * 2];
-//      double[] b = new double[n * 2];
-//      // libFlame works with matrices stored as a contiguous vector of doubles.
-//      // Thus, copy p then q to the right hand side "matrix" b.
-//      // More, libFlame solves for multiple right hand sides.
-//      for (int i = 0; i < n; i++) {
-//        b[i] = p.getElement(i);
-//        b[n + i] = q.getElement(i);
-//      }
-//      x = ((FlameMatrix) cuu).flameSolve(b, x, n, 2);
-//      // The solution should now be placed in its right place.
-//      dxp = new IVector(n);
-//      dxq = new IVector(n);
-//      for (int i = 0; i < n; i++) {
-//        dxp.setElement(i, x[i]);
-//        dxq.setElement(i, x[n + i]);
-//      }
-//    } else if (cuu instanceof SparseMatrix) { // Sparse solver
-//      double[] w = new double[p.getSize()];
-//      w = ((SparseMatrix) cuu).sparseSolver(p.getVector(), w);
-//      dxp = new IVector(w);
-//      w = ((SparseMatrix) cuu).sparseSolver(q.getVector(), w);
-//      dxq = new IVector(w);
-//    } else { // LU with pivoting : the LU decomposition overwrites cuu
-//      IVector permutation = new IVector(this.cuu.getNumRow());
-//      this.cuu.ludOwr(permutation);
-//      dxp = new IVector(this.cuu.getNumRow());
-//      dxq = new IVector(this.cuu.getNumRow());
-//      dxp.ludBackSolve(this.cuu, p, permutation);
-//      dxq.ludBackSolve(this.cuu, q, permutation);
-//    }
   }
 
   @Override

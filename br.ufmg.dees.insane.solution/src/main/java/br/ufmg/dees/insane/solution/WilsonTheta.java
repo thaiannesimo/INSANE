@@ -202,31 +202,6 @@ public class WilsonTheta extends DirectIntegration {
     sel.setBVector(deltaFTilde);
     sel.solveEquations();
     deltaX = sel.getXVector();
-    
-//    // Calculating displacements
-//    // Choice of the solver:
-//    if (this.getSolverType() == 1) { // Cholesky method
-//      sel.choleskySolver(kTilde, deltaFTilde);
-//      deltaX = sel.getXVector();
-//
-//    } else if (this.getSolverType() == 2) { // Crout method
-//      sel.croutSolver(kTilde, deltaFTilde);
-//      deltaX = sel.getXVector();
-//
-//    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-//      sel.preconditionedConjugateGradientsSolver(kTilde, deltaFTilde);
-//      deltaX = sel.getXVector();
-//
-//    } else if (this.getSolverType() == 4) { // Babuska Method
-//      sel.babuskaSolverWithPccgDiag(kTilde, deltaFTilde);
-//      deltaX = sel.getXVector();
-//
-//    } else {
-//      IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
-//      IVector p = new IVector(kTilde.getNumRow());
-//      kTilde.lud(lu, p);
-//      deltaX.ludBackSolve(lu, deltaFTilde, p);
-//    }
 
     IVector deltaAccelerations = new IVector(deltaX);
     deltaAccelerations.scale(6.0 / (thetaDeltaT * thetaDeltaT));
@@ -317,39 +292,6 @@ public class WilsonTheta extends DirectIntegration {
     sel.setSystem(mm, f);
     sel.solveEquations();
     this.setSecondDerivedX(sel.getXVector());
-    
-//    if (this.getSolverType() == 1) { // Cholesky method
-//      sel.choleskySolver(mm, f);
-//      this.setSecondDerivedX(sel.getXVector());
-//
-//    } else if (this.getSolverType() == 2) { // Crout method
-//      sel.croutSolver(mm, f);
-//      this.setSecondDerivedX(sel.getXVector());
-//
-//    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-//      sel.preconditionedConjugateGradientsSolver(mm, f);
-//      this.setSecondDerivedX(sel.getXVector());
-//
-//    } else if (this.getSolverType() == 4) { // Babuska Method
-//      // sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
-//      sel.babuskaSolverWithPccgDiag(mm, f);
-//      this.setSecondDerivedX(sel.getXVector());
-//
-//    } else {
-//      IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
-//      IVector p = new IVector(this.getAuu().getNumRow());
-//      this.getAuu().lud(lu, p);
-//      aux.ludBackSolve(lu, f, p);
-//      this.setSecondDerivedX(new IVector(aux));
-//    }
-
-    // IMatrix lu = new IMatrix(this.getAuu().getNumRow(),
-    // this.getAuu().getNumCol());
-    // IVector p = new IVector(this.getAuu().getNumRow());
-    // this.getAuu().lud(lu, p);
-    // aux.ludBackSolve(lu, f, p);
-    // this.setSecondDerivedX(new IVector(aux));
-
   }
 
   /**
@@ -394,13 +336,5 @@ public class WilsonTheta extends DirectIntegration {
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
   }
-
-//  /**
-//   * Returns the sel.
-//   * @return the sel
-//   */
-//  public LinearEquationSystems getSel() {
-//    return sel;
-//  }
 
 }

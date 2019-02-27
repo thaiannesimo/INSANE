@@ -96,7 +96,6 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
     sel.setSystem(this.getAssembler().getIncrementalCuu(), this.getQ());
     sel.solveEquations();
     this.setDx(sel.getXVector());
-    //this.setDx(this.getLes().croutSolver(this.getAssembler().getIncrementalCuu(), this.getQ()));
     this.correct(this.getDx());
     return this.getDx();
   }

@@ -258,7 +258,6 @@ public class BemTestsAuxiliaryClass {
     LinearEquationSystems sel = new LinearEquationSystems(Solver.SolverType.Crout);
     sel.setSystem(eAssembler.getCuu(), fed);
     sel.solveEquations();
-    //sel.croutSolver(eAssembler.getCuu(), fed);
     return sel.getXVector();
   }
 

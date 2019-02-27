@@ -63,12 +63,8 @@ public class AccelerationSuperposition extends ModeSuperposition {
 
   @Override
   public void kinematicSolver() {
-
     IVector disp;
-    //IVector pseudoStatic = new IVector(this.getCuu().getNumRow());
-    IMatrix l = new IMatrix(this.getCuu().getNumRow(), this.getCuu().getNumCol());
-    IVector vec = new IVector(this.getCuu().getNumRow());
-
+    
     // Rigid Body Motion
     this.rigidBodyIntegral();
     disp = new IVector(this.globalDirectionProjector(this.getPrincipalDisplacements()));
@@ -82,28 +78,6 @@ public class AccelerationSuperposition extends ModeSuperposition {
     sel.setBVector(this.getEndForces());
     sel.solveEquations();
     this.setX(sel.getXVector());
-//    // Choice of the solver:
-//    if (this.getSolverType() == 1) { // Cholesky method
-//      sel.choleskySolver(this.getCuu(), this.getEndForces());
-//      this.getX().set(sel.getXVector());
-//
-//    } else if (this.getSolverType() == 2) { // Crout method
-//      sel.croutSolver(this.getCuu(), this.getEndForces());
-//      this.getX().set(sel.getXVector());
-//
-//    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-//      sel.preconditionedConjugateGradientsSolver(this.getCuu(), this.getEndForces());
-//      this.getX().set(sel.getXVector());
-//
-//    } else if (this.getSolverType() == 4) { // Babuska Method
-//      sel.babuskaSolverWithPccgDiag(this.getCuu(), this.getEndForces());
-//      this.getX().set(sel.getXVector());
-//
-//    } else {
-//      this.getCuu().lud(l, vec);
-//      pseudoStatic.ludBackSolve(l, this.getEndForces(), vec);
-//      this.getX().set(pseudoStatic);
-//    }
 
     // Calculating the dynamic response
     for (int i = this.getMyModal().getNumOfNullEigenValues(); i < this.getMyModal().getNumOfModes(); i++) {
@@ -128,13 +102,5 @@ public class AccelerationSuperposition extends ModeSuperposition {
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
   }
-//
-//  /**
-//   * Returns the sel.
-//   * @return the sel
-//   */
-//  public LinearEquationSystems getSel() {
-//    return sel;
-//  }
 
 }

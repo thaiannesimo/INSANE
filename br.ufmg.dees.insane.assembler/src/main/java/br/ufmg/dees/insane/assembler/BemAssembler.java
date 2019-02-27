@@ -44,7 +44,6 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -107,9 +106,7 @@ public abstract class BemAssembler implements Assembler {
 
   /** The vector vXp. */
   private IVector vXp;
-  
-  private Solver.SolverType st;
-  
+
   @Override
   public boolean isSingular() {
     return isSingular;
@@ -1227,14 +1224,5 @@ public abstract class BemAssembler implements Assembler {
       elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
     }
   }
-
-
   
-  public void setSolverType(Solver.SolverType st) {
-    this.st = st;
-  }
-  
-  public Solver.SolverType getSolverType() {
-    return this.st;
-  }
 }

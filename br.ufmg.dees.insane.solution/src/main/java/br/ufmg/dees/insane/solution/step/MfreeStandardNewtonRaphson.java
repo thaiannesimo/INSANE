@@ -119,7 +119,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
     sel.setSystem(this.cuu, this.p);
     sel.solveEquations();
-    //dxp = sel.croutSolver(this.cuu, p);
+
     return sel.getXVector();
   }
 
@@ -127,7 +127,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
   public IVector getXq() throws Exception {
     LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
     sel.setSystem(this.cuu, this.q);
-    //dxq = sel.croutSolver(this.cuu, q);
+
     return sel.getXVector();
   }
 
@@ -148,31 +148,6 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     sel.setBVector(q);
     sel.solveEquations();
     dxq = sel.getXVector();
-    
-    // Cholesky
-    // IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
-    // this.cuu.choleskyD(lu);
-    // dxpMfree = sel.choleskySolver(this.cuu, p, lu);
-    // dxp = ((MfreeAssembler) assembler).getXuFromMLS(dxpMfree);
-    // dxqMfree = sel.choleskySolver(this.cuu, q, lu);
-    // dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
-
-    // LU with pivoting
-//    IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
-//    IVector permutation = new IVector(this.cuu.getNumRow());
-//    this.cuu.lud(lu, permutation);
-//    dxpMfree = sel.croutSolver(this.cuu, p, lu, permutation);
-//    dxp = ((MfreeAssembler) assembler).getXuFromMls(dxpMfree);
-//    dxqMfree = sel.croutSolver(this.cuu, q, lu, permutation);
-//    dxq = ((MfreeAssembler) assembler).getXuFromMls(dxqMfree);
-
-    // Uses skyline storage, solver LDL^T
-    // IVector x = new IVector(p);
-    // dxpMfree = ((SkylineMatrix) this.cuu).ldltSolver(x, 3);
-    // dxp = ((MfreeAssembler) assembler).getXuFromMLS(dxpMfree);
-    // x = new IVector(q);
-    // dxqMfree = ((SkylineMatrix) this.cuu).ldltSolver(x, 2);
-    // dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
   }
 
   /**
@@ -882,7 +857,6 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
   @Override
   public void setSolverType(SolverType solverType) {
     this.solverType = solverType;
-    
   }
 
   @Override

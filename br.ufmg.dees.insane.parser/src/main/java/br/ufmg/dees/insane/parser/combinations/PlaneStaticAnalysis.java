@@ -113,7 +113,7 @@ import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.DomainAreaLoad;
 import br.ufmg.dees.insane.util.loads.DomainLineLoad;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
@@ -355,7 +355,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     if (this.getConstitutiveModel() instanceof LinearElasticConstModel && !withCrackPropagation) {
       SteadyState sep = new SteadyState();
       if (isGfem) {
-        sep.setSolverType(Solver.SolverType.BabuskaPccgDiag);
+        sep.setSolverType(SolverType.BabuskaPccgDiag);
       }
       return sep;
     } else {

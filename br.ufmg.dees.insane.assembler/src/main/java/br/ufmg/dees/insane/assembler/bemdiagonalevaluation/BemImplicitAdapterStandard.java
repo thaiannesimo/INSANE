@@ -45,8 +45,6 @@ public class BemImplicitAdapterStandard extends BemImplicitAdapter {
     sel.setSystem(c, p);
     sel.solveEquations();
     return sel.getXVector();
-    //return (new LinearEquationSystems()).croutSolver(c, p);
-
   }
 
   @Override
@@ -55,8 +53,6 @@ public class BemImplicitAdapterStandard extends BemImplicitAdapter {
     sel.setSystem(c, q);
     sel.solveEquations();
     return sel.getXVector();
-    //return (new LinearEquationSystems()).croutSolver(c, q);
-
   }
 
   @Override

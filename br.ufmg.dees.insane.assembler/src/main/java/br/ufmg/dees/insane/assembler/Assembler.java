@@ -46,7 +46,7 @@ import java.util.ArrayList;
 /**
  * Assembler is the class responsible for assembling the matrix.
  * @author Roque Pitangueira, Flavio Fonseca, Luciana Camara
- * @since July 2005, last modified September 2007
+ * @since July 2005, last modified February 2019
  */
 public interface Assembler {
 

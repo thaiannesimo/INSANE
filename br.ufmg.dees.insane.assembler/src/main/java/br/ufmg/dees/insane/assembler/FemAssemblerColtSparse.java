@@ -41,7 +41,7 @@ import java.util.TreeSet;
  * |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--| <br>
  * | Apu | App | |X"p| | Bpu | Bpp | |X'p| | Cpu | Cpp | |Xp| |Ru| |Fu| <br>
  * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca, Jamile Fuina, Guilherme Botelho
- * @since July 2005, last modified June 2015
+ * @since July 2005, last modified February 2019
  */
 public class FemAssemblerColtSparse extends FemAssembler {
 
