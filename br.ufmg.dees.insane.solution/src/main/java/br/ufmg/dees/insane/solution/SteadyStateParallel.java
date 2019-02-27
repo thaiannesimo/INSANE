@@ -201,8 +201,7 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
   public void execute() throws Exception {
     DataManager dataManager = ((FemAssemblerParallel) assembler).getDataManager();
     int cores = dataManager.getNumProcesses();
-    
-    
+    String javaExec = System.getenv("JAVA_HOME").concat("/bin/java");
     (((FemAssemblerParallel) assembler).getDataManager()).sendRemoteDataManager();
     long startTime = System.nanoTime();
     //Tags in case of error on jni "-XX:+HeapDumpOnOutOfMemoryError", "-Xcheck:jni"
