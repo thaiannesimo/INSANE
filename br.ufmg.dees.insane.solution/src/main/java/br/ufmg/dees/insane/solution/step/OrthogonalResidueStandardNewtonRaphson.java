@@ -84,7 +84,6 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
 
   @Override
   public IVector getXq() throws Exception {
-    LinearEquationSystems sel = new LinearEquationSystems(Solver.SolverType.Crout);
     this.setF(this.getAssembler().getFp());
     IVector aux1 = new IVector(this.getNumEq());
     aux1.sub(this.getR(), this.getF());
@@ -93,6 +92,7 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
     csi = -aux2 / aux3;
     incR.scale(csi);
     this.getQ().add(aux1, incR);
+    LinearEquationSystems sel = new LinearEquationSystems(Solver.SolverType.Crout);
     sel.setSystem(this.getAssembler().getIncrementalCuu(), this.getQ());
     sel.solveEquations();
     this.setDx(sel.getXVector());

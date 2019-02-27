@@ -281,7 +281,7 @@ public class WilsonTheta extends DirectIntegration {
    * Calculates the first acceleration of this solution.
    */
   private void initialAcceleration() {
-    IMatrix mm = new IMatrix(this.getAuu());
+
     IVector f = new IVector(getForces().getColumn(0));
     IVector aux = new IVector(f.getSize());
     aux.mul(this.getBuu(), this.getDerivedX());
@@ -289,6 +289,7 @@ public class WilsonTheta extends DirectIntegration {
     aux.mul(this.getCuu(), this.getX());
     f.sub(aux);
     sel = new LinearEquationSystems(this.getSolverType());
+    IMatrix mm = new IMatrix(this.getAuu());
     sel.setSystem(mm, f);
     sel.solveEquations();
     this.setSecondDerivedX(sel.getXVector());

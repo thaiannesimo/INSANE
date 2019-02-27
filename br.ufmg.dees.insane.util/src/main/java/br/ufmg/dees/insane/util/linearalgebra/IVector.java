@@ -45,10 +45,6 @@ public class IVector implements Serializable, Cloneable {
   private int size;
   private double[] vector;
 
-  public IVector() {
-    
-  }
-  
   /**
    * Constructs a new IVector from the specified array elements.
    * 
@@ -559,8 +555,7 @@ public class IVector implements Serializable, Cloneable {
    */
   public void negate() {
     for (int i = 0; i < this.size; i++) {
-      Double aux = this.vector[i] * -1;
-      this.setElement(i, aux); 
+      this.vector[i] = this.vector[i] * -1;
     }
   }
 

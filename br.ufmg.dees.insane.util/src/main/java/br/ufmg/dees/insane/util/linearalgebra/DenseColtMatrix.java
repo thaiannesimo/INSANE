@@ -9,18 +9,29 @@ public class DenseColtMatrix extends IMatrix implements Serializable, Cloneable 
   
   private static final long serialVersionUID = 1L;
 
+  /** The instance of a Double Dense Matrix 2D from ParallelColt. */
   private DenseDoubleMatrix2D matrix;
   
+  /**Constructs a Dense Matrix from the number of rows and columns.
+   * @param nRow number of rows
+   * @param nCol number of columns
+   */
   public DenseColtMatrix(int nRow, int nCol) {
     super();
     this.matrix = new DenseDoubleMatrix2D(nRow, nCol);
   }
   
+  /**Constructs a Dense Matrix from an two dimensional array.
+   * @param a a new Dense Matrix
+   */
   public DenseColtMatrix(double[][]  a) {
     super();
     this.matrix = new DenseDoubleMatrix2D(a);
   }
   
+  /**Returns the instance of a Double Dense Matrix 2d from ParallelColt.
+   * @return a double dense matrix
+   */
   public DenseDoubleMatrix2D getMatrixColt() {
     return this.matrix;
   }

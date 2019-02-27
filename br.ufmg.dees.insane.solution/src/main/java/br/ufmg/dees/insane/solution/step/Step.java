@@ -303,13 +303,13 @@ public interface Step {
    */
   public void setLoadFactorMultiplier(double loadFactorMultiplier);
   
-  /**Sets solver type
-   * @param solverType
+  /**Sets solver type.
+   * @param solverType an instance of SolverType
    */
   public void setSolverType(SolverType solverType);
   
-  /**Returns solver type
-   * @return solver type
+  /**Returns solver type.
+   * @return solver type an instance of SolverType
    */
   public SolverType getSolverType();
 }

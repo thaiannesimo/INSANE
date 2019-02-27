@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBem;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.*;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 /**
  * AnalysisSelector class.

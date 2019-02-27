@@ -370,6 +370,8 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
+
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -383,8 +385,6 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
-
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 
 /**

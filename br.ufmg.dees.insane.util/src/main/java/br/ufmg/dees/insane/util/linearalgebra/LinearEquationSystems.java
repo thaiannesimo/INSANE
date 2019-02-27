@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.util.linearalgebra;
 
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 import java.io.Serializable;
 
@@ -50,8 +51,10 @@ public class LinearEquationSystems implements Serializable {
   /** The IVector B of <i>A*X=B</i>. */
   private IVector b;
 
-  private Solver.SolverType solverType;
+  /** The Linear Equation Systems' Solver Type. */
+  private SolverType solverType;
 
+  /** The Linear Equation Systems' Solver. */
   private Solver solver;
 
   /**
@@ -64,10 +67,10 @@ public class LinearEquationSystems implements Serializable {
   }
 
   /**
-   * Constructor .
+   * Constructs a Linear System of Equations from a Solver Type.
    * @param solverType integer value for
    */
-  public LinearEquationSystems(Solver.SolverType solverType) {
+  public LinearEquationSystems(SolverType solverType) {
     this.solver = Solver.createInstance(solverType);
   }
 
@@ -143,18 +146,34 @@ public class LinearEquationSystems implements Serializable {
     x = aux;
   }
 
+  /**
+   * Returns the solverType.
+   * @return an instance of solver type
+   */
   public Solver.SolverType getSolverType() {
     return solverType;
   }
 
+  /**
+   * Sets the solverType.
+   * @param solverType an instance of solver type
+   */
   public void setSolverType(Solver.SolverType solverType) {
     this.solverType = solverType;
   }
 
+  /**
+   * Returns the Solver.
+   * @return an instance of solver
+   */
   public Solver getSolver() {
     return this.solver;
   }
 
+  /**
+   * Sets the Solver.
+   * @param solver an instance of solver
+   */
   public void setSolver(Solver solver) {
     this.solver = solver;
   }

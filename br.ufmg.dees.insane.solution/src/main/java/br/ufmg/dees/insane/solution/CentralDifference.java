@@ -265,14 +265,14 @@ public class CentralDifference extends DirectIntegration {
    * Calculates the first acceleration of this solution.
    */
   private void initialAcceleration() {
-    IMatrix mm = new IMatrix(this.getAuu());
     IVector f = new IVector(getForces().getColumn(0));
     IVector aux = new IVector(f.getSize());
-    LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
     aux.mul(this.getBuu(), this.getDerivedX());
     f.sub(aux);
     aux.mul(this.getCuu(), this.getActualX());
     f.sub(aux);
+    LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
+    IMatrix mm = new IMatrix(this.getAuu());
     sel.setSystem(mm, f);
     sel.solveEquations();
     this.setSecondDerivedX(sel.getXVector());
@@ -352,13 +352,5 @@ public class CentralDifference extends DirectIntegration {
     // TODO Auto-generated method stub
 
   }
-
-//  /**
-//   * Returns the sel.
-//   * @return the sel
-//   */
-//  public LinearEquationSystems getSel() {
-//    return sel;
-//  }
 
 }
