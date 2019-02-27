@@ -191,6 +191,8 @@ public class CentralDifference extends DirectIntegration {
     IVector fTilde = this.ftilde(f, deltaT);
     sel.setAMatrix(kTilde);
     sel.setBVector(fTilde);
+    
+    //Calculating displacements
     sel.solveEquations();
     nextX = sel.getXVector();
 

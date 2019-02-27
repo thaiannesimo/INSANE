@@ -237,6 +237,9 @@ public abstract class Solution extends Observable {
   }
   
 
+  /** Assembler Factory class.
+   * @author gabriela
+   */
   public static class SolutionFactory {
     
     /**

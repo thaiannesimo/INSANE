@@ -751,6 +751,10 @@ public interface Assembler {
    */
   public abstract void setIterationEnd();
 
+  /**
+   * Assembler Factory class.
+   * @author gabriela
+   */
   public static class AssemblerFactory {
 
     /**
