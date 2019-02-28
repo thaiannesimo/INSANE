@@ -27,6 +27,8 @@
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 /**
  * Class representing an Orthogonal Residue Standard Newton-Raphson.
@@ -90,7 +92,10 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
     csi = -aux2 / aux3;
     incR.scale(csi);
     this.getQ().add(aux1, incR);
-    this.setDx(this.getLes().croutSolver(this.getAssembler().getIncrementalCuu(), this.getQ()));
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.Crout);
+    sel.setSystem(this.getAssembler().getIncrementalCuu(), this.getQ());
+    sel.solveEquations();
+    this.setDx(sel.getXVector());
     this.correct(this.getDx());
     return this.getDx();
   }

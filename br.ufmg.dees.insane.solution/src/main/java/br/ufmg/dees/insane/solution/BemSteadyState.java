@@ -49,22 +49,20 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  private final LinearEquationSystems sel = new LinearEquationSystems();
+  private LinearEquationSystems sel;
   private BemAssembler assembler;
   private LoadCombination loadCombination;
-  private int solverType;
-
+  
   @Override
   public void execute() throws Exception {
 
     if (assembler.getSizeOfXu() != 0) {
-
       assembler.addLoading(loadCombination);
-
+      
+      sel = new LinearEquationSystems(this.getSolverType());
       sel.setBVector(getCupXp().add2(assembler.getNu()));
       sel.setAMatrix(assembler.getCuu());
-
-      solve();
+      sel.solveEquations();
 
       assembler.setXu(sel.getXVector());
 
@@ -87,28 +85,6 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
     return (fed);
   }
 
-  /** Solves linear system using the chosen solver. */
-  private void solve() {
-
-    switch (solverType) {
-      case 1:
-        sel.choleskySolver(sel.getAMatrix(), sel.getBVector());
-        break;
-      case 2:
-        sel.croutSolver(sel.getAMatrix(), sel.getBVector());
-        break;
-      case 3:
-        sel.preconditionedConjugateGradientsSolver(sel.getAMatrix(), sel.getBVector());
-        break;
-      case 4:
-        sel.babuskaSolverWithPccgDiag(sel.getAMatrix(), sel.getBVector());
-        break;
-      default:
-        sel.croutSolver();
-        break;
-    }
-
-  }
 
   @Override
   public void setAssembler(Assembler asb) {
@@ -129,21 +105,6 @@ public class BemSteadyState extends Solution implements Observer, Serializable {
     return false;
   }
 
-  /**
-   * Returns SolverType.
-   * @return SolverType
-   **/
-  public int getSolverType() {
-    return solverType;
-  }
-
-  /**
-   * Sets SolverType.
-   * @param solverType SolverType
-   **/
-  public void setSolverType(int solverType) {
-    this.solverType = solverType;
-  }
 
   @Override
   public LoadCombination getLoadCombination() {
