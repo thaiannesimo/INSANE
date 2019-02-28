@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
+package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -285,10 +285,6 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
     h.setElement(0, 0, 3.0 * hsModulus);
 
     h.add(dH);
-    /*if (hsModulus < 0.0) {
-      h.scale(-1.0);
-    }*/
-
     if (h.getElement(0, 0) != 0) {
       h.setElement(0, 0, 1.0 / h.getElement(0, 0));
     } else {
