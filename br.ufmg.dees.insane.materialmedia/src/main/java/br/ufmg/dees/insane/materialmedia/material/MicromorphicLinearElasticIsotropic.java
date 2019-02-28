@@ -227,13 +227,13 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
     
     double value = 0.0;
     
-    for (int k = 0; k < 3; k++) {
+    for (int k = 1; k <= 3; k++) {
       
-      for (int l = 0; l < 3; l++) {
+      for (int l = 1; l <= 3; l++) {
         
-        for (int m = 0; m < 3; m++) {
+        for (int m = 1; m <= 3; m++) {
           
-          for (int n = 0; n < 3; n++) {
+          for (int n = 1; n <= 3; n++) {
             
             value = lambda * Tensor.kroneckerDelta(k, l) * Tensor.kroneckerDelta(m, n) + (mu + kappa) * Tensor.kroneckerDelta(k, m) * Tensor.kroneckerDelta(l, n) + mu * Tensor.kroneckerDelta(k, n) * Tensor.kroneckerDelta(l, m);
             
@@ -263,87 +263,87 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
     
     int row = 0;
     int column = 0;
-    for (int k = 0; k < 3; k++) {
+    for (int k = 1; k <= 3; k++) {
       
-      for (int l = 0; l < 3; l++) {
+      for (int l = 1; l <= 3; l++) {
         
-        for (int m = 0; m < 3; m++) {
+        for (int m = 1; m <= 3; m++) {
           
-          for (int n = 0; n < 3; n++) {
+          for (int n = 1; n <= 3; n++) {
             
             // Set row
-            if (k == 0 && l == 0) {
+            if (k == 1 && l == 1) {
               
               row = 0;
               
-            } else if (k == 1 && l == 1) {
+            } else if (k == 2 && l == 2) {
               
               row = 1;
               
-            } else if (k == 2 && l == 2) {
+            } else if (k == 3 && l == 3) {
               
               row = 2;
               
-            } else if (k == 1 && l == 2) {
+            } else if (k == 2 && l == 3) {
               
               row = 3;
               
-            } else if (k == 2 && l == 1) {
+            } else if (k == 3 && l == 2) {
               
               row = 4;
               
-            } else if (k == 2 && l == 0) {
+            } else if (k == 3 && l == 1) {
               
               row = 5;
               
-            } else if (k == 0 && l == 2) {
+            } else if (k == 1 && l == 3) {
               
               row = 6;
               
-            } else if (k == 0 && l == 1) {
+            } else if (k == 1 && l == 2) {
               
               row = 7;
               
-            } else if (k == 1 && l == 0) {
+            } else if (k == 2 && l == 1) {
               
               row = 8;
               
             }
             
             // Set column
-            if (m == 0 && n == 0) {
+            if (m == 1 && n == 1) {
               
               column = 0;
               
-            } else if (m == 1 && n == 1) {
+            } else if (m == 2 && n == 2) {
               
               column = 1;
               
-            } else if (m == 2 && n == 2) {
+            } else if (m == 3 && n == 3) {
               
               column = 2;
               
-            } else if (m == 1 && n == 2) {
+            } else if (m == 2 && n == 3) {
               
               column = 3;
               
-            } else if (m == 2 && n == 1) {
+            } else if (m == 3 && n == 2) {
               
               column = 4;
               
-            } else if (m == 2 && n == 0) {
+            } else if (m == 3 && n == 1) {
               
               column = 5;
               
-            } else if (m == 0 && n == 2) {
+            } else if (m == 1 && n == 3) {
               
               column = 6;
               
-            } else if (m == 0 && n == 1) {
+            } else if (m == 1 && n == 2) {
               
               column = 7;
               
-            } else if (m == 1 && n == 0) {
+            } else if (m == 2 && n == 1) {
               
               column = 8;
               
@@ -379,13 +379,13 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
     
     double value = 0.0;
     
-    for (int k = 0; k < 3; k++) {
+    for (int k = 1; k <= 3; k++) {
       
-      for (int l = 0; l < 3; l++) {
+      for (int l = 1; l <= 3; l++) {
         
-        for (int m = 0; m < 3; m++) {
+        for (int m = 1; m <= 3; m++) {
           
-          for (int n = 0; n < 3; n++) {
+          for (int n = 1; n <= 3; n++) {
             
             value = (lambda + nu) * Tensor.kroneckerDelta(k, l) * Tensor.kroneckerDelta(m, n) + (mu + sigma) * (Tensor.kroneckerDelta(k, m) * Tensor.kroneckerDelta(l, n) + Tensor.kroneckerDelta(k, n) * Tensor.kroneckerDelta(l, m));
             
@@ -415,87 +415,87 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
     
     int row = 0;
     int column = 0;
-    for (int k = 0; k < 3; k++) {
+    for (int k = 1; k <= 3; k++) {
       
-      for (int l = 0; l < 3; l++) {
+      for (int l = 1; l <= 3; l++) {
         
-        for (int m = 0; m < 3; m++) {
+        for (int m = 1; m <= 3; m++) {
           
-          for (int n = 0; n < 3; n++) {
+          for (int n = 1; n <= 3; n++) {
             
             // Set row
-            if (k == 0 && l == 0) {
+            if (k == 1 && l == 1) {
               
               row = 0;
               
-            } else if (k == 1 && l == 1) {
+            } else if (k == 2 && l == 2) {
               
               row = 1;
               
-            } else if (k == 2 && l == 2) {
+            } else if (k == 3 && l == 3) {
               
               row = 2;
               
-            } else if (k == 1 && l == 2) {
+            } else if (k == 2 && l == 3) {
               
               row = 3;
               
-            } else if (k == 2 && l == 1) {
+            } else if (k == 3 && l == 2) {
               
               row = 4;
               
-            } else if (k == 2 && l == 0) {
+            } else if (k == 3 && l == 1) {
               
               row = 5;
               
-            } else if (k == 0 && l == 2) {
+            } else if (k == 1 && l == 3) {
               
               row = 6;
               
-            } else if (k == 0 && l == 1) {
+            } else if (k == 1 && l == 2) {
               
               row = 7;
               
-            } else if (k == 1 && l == 0) {
+            } else if (k == 2 && l == 1) {
               
               row = 8;
               
             }
             
             // Set column
-            if (m == 0 && n == 0) {
+            if (m == 1 && n == 1) {
               
               column = 0;
               
-            } else if (m == 1 && n == 1) {
+            } else if (m == 2 && n == 2) {
               
               column = 1;
               
-            } else if (m == 2 && n == 2) {
+            } else if (m == 3 && n == 3) {
               
               column = 2;
               
-            } else if (m == 1 && n == 2) {
+            } else if (m == 2 && n == 3) {
               
               column = 3;
               
-            } else if (m == 2 && n == 1) {
+            } else if (m == 3 && n == 2) {
               
               column = 4;
               
-            } else if (m == 2 && n == 0) {
+            } else if (m == 3 && n == 1) {
               
               column = 5;
               
-            } else if (m == 0 && n == 2) {
+            } else if (m == 1 && n == 3) {
               
               column = 6;
               
-            } else if (m == 0 && n == 1) {
+            } else if (m == 1 && n == 2) {
               
               column = 7;
               
-            } else if (m == 1 && n == 0) {
+            } else if (m == 2 && n == 1) {
               
               column = 8;
               
@@ -533,13 +533,13 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
     
     double value = 0.0;
     
-    for (int k = 0; k < 3; k++) {
+    for (int k = 1; k <= 3; k++) {
       
-      for (int l = 0; l < 3; l++) {
+      for (int l = 1; l <= 3; l++) {
         
-        for (int m = 0; m < 3; m++) {
+        for (int m = 1; m <= 3; m++) {
           
-          for (int n = 0; n < 3; n++) {
+          for (int n = 1; n <= 3; n++) {
             
             value = (lambda + 2 * nu + tau) * Tensor.kroneckerDelta(k, l) * Tensor.kroneckerDelta(m, n) + (mu + 2 * sigma + eta) * (Tensor.kroneckerDelta(k, m) * Tensor.kroneckerDelta(l, n) + Tensor.kroneckerDelta(k, n) * Tensor.kroneckerDelta(l, m));
             
@@ -569,87 +569,87 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
     
     int row = 0;
     int column = 0;
-    for (int k = 0; k < 3; k++) {
+    for (int k = 1; k <= 3; k++) {
       
-      for (int l = 0; l < 3; l++) {
+      for (int l = 1; l <= 3; l++) {
         
-        for (int m = 0; m < 3; m++) {
+        for (int m = 1; m <= 3; m++) {
           
-          for (int n = 0; n < 3; n++) {
+          for (int n = 1; n <= 3; n++) {
             
             // Set row
-            if (k == 0 && l == 0) {
+            if (k == 1 && l == 1) {
               
               row = 0;
               
-            } else if (k == 1 && l == 1) {
+            } else if (k == 2 && l == 2) {
               
               row = 1;
               
-            } else if (k == 2 && l == 2) {
+            } else if (k == 3 && l == 3) {
               
               row = 2;
               
-            } else if (k == 1 && l == 2) {
+            } else if (k == 2 && l == 3) {
               
               row = 3;
               
-            } else if (k == 2 && l == 1) {
+            } else if (k == 3 && l == 2) {
               
               row = 4;
               
-            } else if (k == 2 && l == 0) {
+            } else if (k == 3 && l == 1) {
               
               row = 5;
               
-            } else if (k == 0 && l == 2) {
+            } else if (k == 1 && l == 3) {
               
               row = 6;
               
-            } else if (k == 0 && l == 1) {
+            } else if (k == 1 && l == 2) {
               
               row = 7;
               
-            } else if (k == 1 && l == 0) {
+            } else if (k == 2 && l == 1) {
               
               row = 8;
               
             }
             
             // Set column
-            if (m == 0 && n == 0) {
+            if (m == 1 && n == 1) {
               
               column = 0;
               
-            } else if (m == 1 && n == 1) {
+            } else if (m == 2 && n == 2) {
               
               column = 1;
               
-            } else if (m == 2 && n == 2) {
+            } else if (m == 3 && n == 3) {
               
               column = 2;
               
-            } else if (m == 1 && n == 2) {
+            } else if (m == 2 && n == 3) {
               
               column = 3;
               
-            } else if (m == 2 && n == 1) {
+            } else if (m == 3 && n == 2) {
               
               column = 4;
               
-            } else if (m == 2 && n == 0) {
+            } else if (m == 3 && n == 1) {
               
               column = 5;
               
-            } else if (m == 0 && n == 2) {
+            } else if (m == 1 && n == 3) {
               
               column = 6;
               
-            } else if (m == 0 && n == 1) {
+            } else if (m == 1 && n == 2) {
               
               column = 7;
               
-            } else if (m == 1 && n == 0) {
+            } else if (m == 2 && n == 1) {
               
               column = 8;
               
@@ -692,17 +692,17 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
     
     double value = 0.0;
     
-    for (int k = 0; k < 3; k++) {
+    for (int k = 1; k <= 3; k++) {
       
-      for (int l = 0; l < 3; l++) {
+      for (int l = 1; l <= 3; l++) {
         
-        for (int m = 0; m < 3; m++) {
+        for (int m = 1; m <= 3; m++) {
           
-          for (int n = 0; n < 3; n++) {
+          for (int n = 1; n <= 3; n++) {
             
-            for (int p = 0; p < 3; p++) {
+            for (int p = 1; p <= 3; p++) {
               
-              for (int q = 0; q < 3; q++) {
+              for (int q = 1; q <= 3; q++) {
                 
                 value = tau1 * (Tensor.kroneckerDelta(k, l) * Tensor.kroneckerDelta(m, n) * Tensor.kroneckerDelta(p, q) + Tensor.kroneckerDelta(k, q) * Tensor.kroneckerDelta(l, m) * Tensor.kroneckerDelta(n, p)) + tau2 * (Tensor.kroneckerDelta(k, l) * Tensor.kroneckerDelta(m, p) * Tensor.kroneckerDelta(n, q) + Tensor.kroneckerDelta(k, m) * Tensor.kroneckerDelta(l, q) * Tensor.kroneckerDelta(n, p)) 
                 
@@ -742,235 +742,235 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
     
     int row = 0;
     int column = 0;
-    for (int k = 0; k < 3; k++) {
+    for (int k = 1; k <= 3; k++) {
       
-      for (int l = 0; l < 3; l++) {
+      for (int l = 1; l <= 3; l++) {
         
-        for (int m = 0; m < 3; m++) {
+        for (int m = 1; m <= 3; m++) {
           
-          for (int n = 0; n < 3; n++) {
+          for (int n = 1; n <= 3; n++) {
             
-            for (int p = 0; p < 3; p++) {
+            for (int p = 1; p <= 3; p++) {
               
-              for (int q = 0; q < 3; q++) {
+              for (int q = 1; q <= 3; q++) {
                 
                 // Set row
-                if (k == 0 && l == 0 && m == 0) {
+                if (k == 1 && l == 1 && m == 1) {
                   
                   row = 0;
                   
-                } else if (k == 0 && l == 1 && m == 1) {
+                } else if (k == 1 && l == 2 && m == 2) {
                   
                   row = 1;
                   
-                } else if (k == 1 && l == 0 && m == 1) {
+                } else if (k == 2 && l == 1 && m == 2) {
                   
                   row = 2;
                   
-                } else if (k == 1 && l == 1 && m == 0) {
+                } else if (k == 2 && l == 2 && m == 1) {
                   
                   row = 3;
                   
-                } else if (k == 0 && l == 2 && m == 2) {
+                } else if (k == 1 && l == 3 && m == 3) {
                   
                   row = 4;
                   
-                } else if (k == 2 && l == 0 && m == 2) {
+                } else if (k == 3 && l == 1 && m == 3) {
                   
                   row = 5;
                   
-                } else if (k == 2 && l == 2 && m == 0) {
+                } else if (k == 3 && l == 3 && m == 1) {
                   
                   row = 6;
                   
-                } else if (k == 1 && l == 1 && m == 1) {
+                } else if (k == 2 && l == 2 && m == 2) {
                   
                   row = 7;
                   
-                } else if (k == 1 && l == 0 && m == 0) {
+                } else if (k == 2 && l == 1 && m == 1) {
                   
                   row = 8;
                   
-                } else if (k == 0 && l == 1 && m == 0) {
+                } else if (k == 1 && l == 2 && m == 1) {
                   
                   row = 9;
                   
-                } else if (k == 0 && l == 0 && m == 1) {
+                } else if (k == 1 && l == 1 && m == 2) {
                   
                   row = 10;
                   
-                } else if (k == 1 && l == 2 && m == 2) {
+                } else if (k == 2 && l == 3 && m == 3) {
                   
                   row = 11;
                   
-                } else if (k == 2 && l == 1 && m == 2) {
+                } else if (k == 3 && l == 2 && m == 3) {
                   
                   row = 12;
                   
-                } else if (k == 2 && l == 2 && m == 1) {
+                } else if (k == 3 && l == 3 && m == 2) {
                   
                   row = 13;
                   
-                } else if (k == 2 && l == 2 && m == 2) {
+                } else if (k == 3 && l == 3 && m == 3) {
                   
                   row = 14;
                   
-                } else if (k == 2 && l == 0 && m == 0) {
+                } else if (k == 3 && l == 1 && m == 1) {
                   
                   row = 15;
                   
-                } else if (k == 0 && l == 2 && m == 0) {
+                } else if (k == 1 && l == 3 && m == 1) {
                   
                   row = 16;
                   
-                } else if (k == 0 && l == 0 && m == 2) {
+                } else if (k == 1 && l == 1 && m == 3) {
                   
                   row = 17;
                   
-                } else if (k == 2 && l == 1 && m == 1) {
+                } else if (k == 3 && l == 2 && m == 2) {
                   
                   row = 18;
                   
-                } else if (k == 1 && l == 2 && m == 1) {
+                } else if (k == 2 && l == 3 && m == 2) {
                   
                   row = 19;
                   
-                } else if (k == 1 && l == 1 && m == 2) {
+                } else if (k == 2 && l == 2 && m == 3) {
                   
                   row = 20;
                   
-                } else if (k == 0 && l == 1 && m == 2) {
+                } else if (k == 1 && l == 2 && m == 3) {
                   
                   row = 21;
                   
-                } else if (k == 0 && l == 2 && m == 1) {
+                } else if (k == 1 && l == 3 && m == 2) {
                   
                   row = 22;
                   
-                } else if (k == 1 && l == 2 && m == 0) {
+                } else if (k == 2 && l == 3 && m == 1) {
                   
                   row = 23;
                   
-                } else if (k == 1 && l == 0 && m == 2) {
+                } else if (k == 2 && l == 1 && m == 3) {
                   
                   row = 24;
                   
-                } else if (k == 2 && l == 0 && m == 1) {
+                } else if (k == 3 && l == 1 && m == 2) {
                   
                   row = 25;
                   
-                } else if (k == 2 && l == 1 && m == 0) {
+                } else if (k == 3 && l == 2 && m == 1) {
                   
                   row = 26;
                   
                 }
                 
                 // Set column
-                if (n == 0 && p == 0 && q == 0) {
+                if (n == 1 && p == 1 && q == 1) {
                   
                   column = 0;
                   
-                } else if (n == 1 && p == 1 && q == 0) {
+                } else if (n == 2 && p == 2 && q == 1) {
                   
                   column = 1;
                   
-                } else if (n == 0 && p == 1 && q == 1) {
+                } else if (n == 1 && p == 2 && q == 2) {
                   
                   column = 2;
                   
-                } else if (n == 1 && p == 0 && q == 1) {
+                } else if (n == 2 && p == 1 && q == 2) {
                   
                   column = 3;
                   
-                } else if (n == 2 && p == 2 && q == 0) {
+                } else if (n == 3 && p == 3 && q == 1) {
                   
                   column = 4;
                   
-                } else if (n == 0 && p == 2 && q == 2) {
+                } else if (n == 1 && p == 3 && q == 3) {
                   
                   column = 5;
                   
-                } else if (n == 2 && p == 0 && q == 2) {
+                } else if (n == 3 && p == 1 && q == 3) {
                   
                   column = 6;
                   
-                } else if (n == 1 && p == 1 && q == 1) {
+                } else if (n == 2 && p == 2 && q == 2) {
                   
                   column = 7;
                   
-                } else if (n == 0 && p == 0 && q == 1) {
+                } else if (n == 1 && p == 1 && q == 2) {
                   
                   column = 8;
                   
-                } else if (n == 1 && p == 0 && q == 0) {
+                } else if (n == 2 && p == 1 && q == 1) {
                   
                   column = 9;
                   
-                } else if (n == 0 && p == 1 && q == 0) {
+                } else if (n == 1 && p == 2 && q == 1) {
                   
                   column = 10;
                   
-                } else if (n == 2 && p == 2 && q == 1) {
+                } else if (n == 3 && p == 3 && q == 2) {
                   
                   column = 11;
                   
-                } else if (n == 1 && p == 2 && q == 2) {
+                } else if (n == 2 && p == 3 && q == 3) {
                   
                   column = 12;
                   
-                } else if (n == 2 && p == 1 && q == 2) {
+                } else if (n == 3 && p == 2 && q == 3) {
                   
                   column = 13;
                   
-                } else if (n == 2 && p == 2 && q == 2) {
+                } else if (n == 3 && p == 3 && q == 3) {
                   
                   column = 14;
                   
-                } else if (n == 0 && p == 0 && q == 2) {
+                } else if (n == 1 && p == 1 && q == 3) {
                   
                   column = 15;
                   
-                } else if (n == 2 && p == 0 && q == 0) {
+                } else if (n == 3 && p == 1 && q == 1) {
                   
                   column = 16;
                   
-                } else if (n == 0 && p == 2 && q == 0) {
+                } else if (n == 1 && p == 3 && q == 1) {
                   
                   column = 17;
                   
-                } else if (n == 1 && p == 1 && q == 2) {
+                } else if (n == 2 && p == 2 && q == 3) {
                   
                   column = 18;
                   
-                } else if (n == 2 && p == 1 && q == 1) {
+                } else if (n == 3 && p == 2 && q == 2) {
                   
                   column = 19;
                   
-                } else if (n == 1 && p == 2 && q == 1) {
+                } else if (n == 2 && p == 3 && q == 2) {
                   
                   column = 20;
                   
-                } else if (n == 1 && p == 2 && q == 0) {
+                } else if (n == 2 && p == 3 && q == 1) {
                   
                   column = 21;
                   
-                } else if (n == 2 && p == 1 && q == 0) {
+                } else if (n == 3 && p == 2 && q == 1) {
                   
                   column = 22;
                   
-                } else if (n == 2 && p == 0 && q == 1) {
+                } else if (n == 3 && p == 1 && q == 2) {
                   
                   column = 23;
                   
-                } else if (n == 0 && p == 2 && q == 1) {
+                } else if (n == 1 && p == 3 && q == 2) {
                   
                   column = 24;
                   
-                } else if (n == 0 && p == 1 && q == 2) {
+                } else if (n == 1 && p == 2 && q == 3) {
                   
                   column = 25;
                   
-                } else if (n == 1 && p == 0 && q == 2) {
+                } else if (n == 2 && p == 1 && q == 3) {
                   
                   column = 26;
                   

@@ -1,0 +1,419 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.analysismodel;
+
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.io.Serializable;
+
+/**
+ * A class representing MicromorphicPlaneStress.
+ * @author Leandro Lopes
+ * @since 28/02/2019, last modified February 2019
+ */
+public class MicromorphicPlaneStress extends PlaneStress implements Serializable {
+
+  private static final long serialVersionUID = 1L;
+  
+  /**
+   * Constructs a Plane Stress Analysis Model.
+   */
+  public MicromorphicPlaneStress() {
+    super();
+  }
+  
+  @Override
+  public String getLabel() {
+    return this.getClass().getSimpleName();
+  }
+  
+  @Override // Energetically active.
+  public int getNumberOfInternalVariables() {
+    return 4 + 4 + 8;
+  }
+  
+  @Override
+  public int getNumberOfDualInternalVariables() {
+    return 4 + 4 + 8;
+  }
+  
+  @Override
+  public String[] getInternalVariablesLabels() {
+    String[] dLabels = {"Epsilon_11", "Epsilon_22", "Epsilon_12", "Epsilon_21", "e_11", "e_22", "e_12", "e_21", "Gamma_111", "Gamma_221", "Gamma_122", "Gamma_212", "Gamma_222", "Gamma_112", "Gamma_211", "Gamma_121"};
+    return dLabels;
+  }
+
+  @Override
+  public String[] getDualInternalVariablesLabels() {
+    String[] dLabels = {"t_11", "t_22", "t_12", "t_21", "s_11", "s_22", "s_12", "s_21", "m_111", "m_122", "m_212", "m_221", "m_222", "m_211", "m_121", "m_112"};
+    return dLabels;
+  }
+  
+  /**
+   * Mounts the micromorphic constitutive modulus of the plane stress case.
+   * 
+   * @param tensorAklmn the constitutive modulus A_klmn of a micromorphic linear elastic isotropic material
+   * @param tensorEklmn the constitutive modulus E_klmn of a micromorphic linear elastic isotropic material
+   * @param tensorBklmn the constitutive modulus B_klmn of a micromorphic linear elastic isotropic material
+   * @param tensorCklmnpq the constitutive modulus C_klmnpq of a micromorphic linear elastic isotropic material
+   * 
+   * @return The micromorphic constitutive modulus of the plane stress case.
+   */
+  public IMatrix[] getDualInternalVariablesOperator(Tensor tensorAklmn, Tensor tensorEklmn, Tensor tensorBklmn, Tensor tensorCklmnpq) {
+    
+    IMatrix aux;
+    IMatrix auxSub11;
+    IMatrix auxSub12;
+    IMatrix auxSub21;
+    IMatrix auxSub22;
+    int row = 0;
+    int column = 0;
+    
+    // Constitutive modulus planeStressAklmn, planeStressEklmn and planeStressBklmn
+    
+    aux = new IMatrix(9, 9);
+    
+    auxSub11 = new IMatrix(7, 7);
+    auxSub12 = new IMatrix(7, 2);
+    auxSub21 = new IMatrix(2, 7);
+    auxSub22 = new IMatrix(2, 2);
+     
+    for (int k = 1; k <= 3; k++) {
+      
+      for (int l = 1; l <= 3; l++) {
+        
+        for (int m = 1; m <= 3; m++) {
+          
+          for (int n = 1; n <= 3; n++) {
+            
+            // Set row
+            if (k == 1 && l == 1) {
+              
+              row = 0;
+              
+            } else if (k == 2 && l == 2) {
+              
+              row = 1;
+              
+            } else if (k == 1 && l == 2) {
+              
+              row = 2;
+              
+            } else if (k == 2 && l == 1) {
+              
+              row = 3;
+              
+            } else if (k == 3 && l == 3) {
+              
+              row = 7;
+              
+            } else {
+              
+              continue;
+              
+            }
+            
+            // Set column
+            if (m == 1 && n == 1) {
+              
+              column = 0;
+              
+            } else if (m == 2 && n == 2) {
+              
+              column = 1;
+              
+            } else if (m == 1 && n == 2) {
+              
+              column = 2;
+              
+            } else if (m == 2 && n == 1) {
+              
+              column = 3;
+              
+            } else if (m == 3 && n == 3) {
+              
+              column = 7;
+              
+            } else {
+              
+              continue;
+              
+            }
+            
+            // Set value
+            aux.setElement(row, column, tensorAklmn.getValue(k, l, m, n));
+           
+          }
+        
+        }
+      
+      }
+      
+    }
+    
+    for (int k = 1; k <= 3; k++) {
+      
+      for (int l = 1; l <= 3; l++) {
+        
+        for (int m = 1; m <= 3; m++) {
+          
+          for (int n = 1; n <= 3; n++) {
+            
+            // Set row
+            if (k == 1 && l == 1) {
+              
+              row = 0;
+              
+            } else if (k == 2 && l == 2) {
+              
+              row = 1;
+              
+            } else if (k == 1 && l == 2) {
+              
+              row = 2;
+              
+            } else if (k == 2 && l == 1) {
+              
+              row = 3;
+              
+            } else if (k == 3 && l == 3) {
+              
+              row = 7;
+              
+            } else {
+              
+              continue;
+              
+            }
+            
+            // Set column
+            if (m == 1 && n == 1) {
+              
+              column = 4;
+              
+            } else if (m == 2 && n == 2) {
+              
+              column = 5;
+              
+            } else if (m == 1 && n == 2) {
+              
+              column = 6;
+              
+            } else if (m == 3 && n == 3) {
+              
+              column = 8;
+              
+            } else {
+              
+              continue;
+              
+            }
+            
+            // Set value
+            aux.setElement(row, column, tensorEklmn.getValue(k, l, m, n));
+           
+          }
+        
+        }
+      
+      }
+      
+    }
+    
+    for (int k = 1; k <= 3; k++) {
+      
+      for (int l = 1; l <= 3; l++) {
+        
+        for (int m = 1; m <= 3; m++) {
+          
+          for (int n = 1; n <= 3; n++) {
+            
+            // Set row
+            if (k == 1 && l == 1) {
+              
+              row = 4;
+              
+            } else if (k == 2 && l == 2) {
+              
+              row = 5;
+              
+            } else if (k == 1 && l == 2) {
+              
+              row = 6;
+              
+            } else if (k == 3 && l == 3) {
+              
+              row = 8;
+              
+            } else {
+              
+              continue;
+              
+            }
+            
+            // Set column
+            if (m == 1 && n == 1) {
+              
+              column = 0;
+              
+            } else if (m == 2 && n == 2) {
+              
+              column = 1;
+              
+            } else if (m == 1 && n == 2) {
+              
+              column = 2;
+              
+            } else if (m == 2 && n == 1) {
+              
+              column = 3;
+              
+            } else if (m == 3 && n == 3) {
+              
+              column = 7;
+              
+            } else {
+              
+              continue;
+              
+            }
+            
+            // Set value
+            aux.setElement(row, column, tensorEklmn.getValue(m, n, k, l));
+           
+          }
+        
+        }
+      
+      }
+      
+    }
+    
+    for (int k = 1; k <= 3; k++) {
+      
+      for (int l = 1; l <= 3; l++) {
+        
+        for (int m = 1; m <= 3; m++) {
+          
+          for (int n = 1; n <= 3; n++) {
+            
+            // Set row
+            if (k == 1 && l == 1) {
+              
+              row = 4;
+              
+            } else if (k == 2 && l == 2) {
+              
+              row = 5;
+              
+            } else if (k == 1 && l == 2) {
+              
+              row = 6;
+              
+            } else if (k == 3 && l == 3) {
+              
+              row = 8;
+              
+            } else {
+              
+              continue;
+              
+            }
+            
+            // Set column
+            if (m == 1 && n == 1) {
+              
+              column = 4;
+              
+            } else if (m == 2 && n == 2) {
+              
+              column = 5;
+              
+            } else if (m == 1 && n == 2) {
+              
+              column = 6;
+              
+            } else if (m == 3 && n == 3) {
+              
+              column = 8;
+              
+            } else {
+              
+              continue;
+              
+            }
+            
+            // Set value
+            aux.setElement(row, column, tensorBklmn.getValue(k, l, m, n));
+           
+          }
+        
+        }
+      
+      }
+      
+    }
+    
+    aux.copySubMatrix(0, 0, 7, 7, 0, 0, auxSub11);
+    aux.copySubMatrix(0, 7, 7, 2, 0, 0, auxSub12);
+    aux.copySubMatrix(7, 0, 2, 7, 0, 0, auxSub21);
+    aux.copySubMatrix(7, 7, 2, 2, 0, 0, auxSub22);
+    
+    auxSub11.add(auxSub12.mul2(auxSub22.inverse().mul2(auxSub21.scale2(-1))));
+    
+    IMatrix planeStressAklmn = new IMatrix(4, 4);    
+    auxSub11.copySubMatrix(0, 0, 4, 4, 0, 0, planeStressAklmn);
+    
+    IMatrix planeStressEklmn = new IMatrix(4, 4);
+    auxSub11.copySubMatrix(0, 4, 4, 3, 0, 0, planeStressEklmn);
+    planeStressEklmn.setColumn(3, planeStressEklmn.getColumn(2));
+    
+    IMatrix planeStressBklmn = new IMatrix(4, 4);
+    auxSub11.copySubMatrix(4, 4, 3, 3, 0, 0, planeStressBklmn);
+    planeStressBklmn.setRow(3, planeStressBklmn.getRowInVectorForm(2));
+    planeStressBklmn.setColumn(3, planeStressBklmn.getColumn(2));
+    
+    // Constitutive module planeStressCklmnpq
+
+    aux = new IMatrix(0, 0);
+    auxSub11 = new IMatrix(0, 0);
+    auxSub12 = new IMatrix(0, 0);
+    auxSub21 = new IMatrix(0, 0);
+    auxSub22 = new IMatrix(0, 0);
+    
+    
+    IMatrix planeStressCklmnpq = new IMatrix(8, 8);
+    
+    // Return constitutive modulus    
+        
+    IMatrix[] constitutiveModulus = {planeStressAklmn, planeStressEklmn, planeStressBklmn, planeStressCklmnpq};
+    
+    return constitutiveModulus;
+  }
+  
+}
