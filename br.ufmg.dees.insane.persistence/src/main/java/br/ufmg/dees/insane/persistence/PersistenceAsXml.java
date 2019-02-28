@@ -271,10 +271,7 @@ import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.CohesiveCrackPropag
 import br.ufmg.dees.insane.model.xfemmodel.phenomenadetector.PhenomenaDetector;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelement.XfemElement;
 import br.ufmg.dees.insane.model.xfemmodel.xfemelementnode.XfemElementNode;
-import br.ufmg.dees.insane.solution.AccelerationSuperposition;
 import br.ufmg.dees.insane.solution.BemSteadyState;
-import br.ufmg.dees.insane.solution.CentralDifference;
-import br.ufmg.dees.insane.solution.DisplacementSuperposition;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
@@ -284,9 +281,8 @@ import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
 import br.ufmg.dees.insane.solution.NewmarkBeta;
-import br.ufmg.dees.insane.solution.NonLinearNewmarkBeta;
-import br.ufmg.dees.insane.solution.NonLinearWilsonTheta;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.Solution.SolutionFactory;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.WilsonTheta;
@@ -320,6 +316,8 @@ import br.ufmg.dees.insane.util.geometry.IVolume;
 import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -387,6 +385,7 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
+
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and
@@ -986,39 +985,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // ***TAGS FOR SOLUTION DATA INPUT***
       // Read "<Solution ...>"
       OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
-      if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
-        solution = new SteadyState();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("InfluenceLine")) {
-        solution = new InfluenceLine();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("StaticEquilibriumPath")) {
-        solution = new StaticEquilibriumPath();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModalVibration")) {
-        solution = new ModalVibration();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NewmarkBeta")) {
-        solution = new NewmarkBeta();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("AccelerationSuperposition")) {
-        solution = new AccelerationSuperposition();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("DisplacementSuperposition")) {
-        solution = new DisplacementSuperposition();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("CentralDifference")) {
-        solution = new CentralDifference();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("WilsonTheta")) {
-        solution = new WilsonTheta();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLinearNewmarkBeta")) {
-        solution = new NonLinearNewmarkBeta();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLinearWilsonTheta")) {
-        solution = new NonLinearWilsonTheta();
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocal")) {
-        solution = new GlobalLocal();
-        ((GlobalLocal) solution).setGlobalPath(fileName);
-      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals(BemSteadyState.class.getSimpleName())) {
-        solution = new BemSteadyState();
-      } else {
-        throw new Exception("Invalid Solution Class");
-      }
-
+      String solutionName = (solElement.getAttributeValue(new QName(null, "class"))).trim();
+      solution = SolutionFactory.createInstance(solutionName);
       String text;
-
+      
+      if (solution instanceof GlobalLocal) {
+        ((GlobalLocal) solution).setGlobalPath(fileName);
+      }
+      
       // Read "<NumMaxSteps ...>"
       OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxSteps"));
       if (!(xmlElement == null)) {
@@ -1030,7 +1004,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "SolverType"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        solution.setSolverType(Integer.parseInt(text));
+        //Solvertype = 6 default Crout
+        if (text.equals("")) {
+          text = "6";
+        }
+        SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
+        solution.setSolverType(solverType);
       }
 
       // Information for Global-Local analysis
@@ -1038,21 +1017,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalSolverType"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        solution.setGlobalSolverType(Integer.parseInt(text));
+        SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
+        solution.setGlobalSolverType(solverType);
       }
 
       // Read "<LocalSolverType ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "LocalSolverType"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        solution.setLocalSolverType(Integer.parseInt(text));
+        SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
+        solution.setSolverType(solverType);
       }
 
       // Read "<GlobalLocalSolverType ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalLocalSolverType"));
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        solution.setGlobalLocalSolverType(Integer.parseInt(text));
+        SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
+        solution.setGlobalLocalSolverType(solverType);
       }
 
       // Read "<GlobalLocalIterations ...>"
@@ -7762,29 +7744,29 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       elmSolution.addAttribute("class", "" + solution.getClass().getSimpleName(), null);
       root.addChild(elmSolution);
 
-      if (solution.getSolverType() != 0) {
+      if (solution.getSolverType() != null) {
         // Creating element "SolverType"
         OMElement elmSolverType = fac.createOMElement("SolverType", omNs);
-        elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getSolverType())));
+        elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getSolverType().getIndex())));
         elmSolution.addChild(elmSolverType);
       }
 
       // Information for Global-Local Analysis
-      if (solution.getGlobalSolverType() != 0) {
+      if (solution.getGlobalSolverType() != null) {
         // Creating element "GlobalSolverType"
         OMElement elmSolverType = fac.createOMElement("GlobalSolverType", omNs);
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalSolverType())));
         elmSolution.addChild(elmSolverType);
       }
 
-      if (solution.getLocalSolverType() != 0) {
+      if (solution.getLocalSolverType() != null) {
         // Creating element "LocalSolverType"
         OMElement elmSolverType = fac.createOMElement("LocalSolverType", omNs);
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getLocalSolverType())));
         elmSolution.addChild(elmSolverType);
       }
 
-      if (solution.getGlobalLocalSolverType() != 0) {
+      if (solution.getGlobalLocalSolverType() != null) {
         // Creating element "GlobalLocalSolverType"
         OMElement elmSolverType = fac.createOMElement("GlobalLocalSolverType", omNs);
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalLocalSolverType())));

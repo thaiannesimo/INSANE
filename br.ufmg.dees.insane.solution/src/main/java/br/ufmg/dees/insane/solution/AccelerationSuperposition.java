@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.solution;
 
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.values.ValueCombination;
@@ -45,7 +44,7 @@ public class AccelerationSuperposition extends ModeSuperposition {
   /**
    * A LinearEquationSystems instance to enable kinematicSolver() to use different methods.
    */
-  private final LinearEquationSystems sel = new LinearEquationSystems();
+  private LinearEquationSystems sel;
 
   /**
    * Initializes the solution from a map.
@@ -63,12 +62,8 @@ public class AccelerationSuperposition extends ModeSuperposition {
 
   @Override
   public void kinematicSolver() {
-
     IVector disp;
-    IVector pseudoStatic = new IVector(this.getCuu().getNumRow());
-    IMatrix l = new IMatrix(this.getCuu().getNumRow(), this.getCuu().getNumCol());
-    IVector vec = new IVector(this.getCuu().getNumRow());
-
+    
     // Rigid Body Motion
     this.rigidBodyIntegral();
     disp = new IVector(this.globalDirectionProjector(this.getPrincipalDisplacements()));
@@ -77,30 +72,11 @@ public class AccelerationSuperposition extends ModeSuperposition {
     this.duhamel();
 
     // Calculating the pseudo-static response
+    sel = new LinearEquationSystems(this.getSolverType());
     sel.setAMatrix(this.getCuu());
     sel.setBVector(this.getEndForces());
-    // Choice of the solver:
-    if (this.getSolverType() == 1) { // Cholesky method
-      sel.choleskySolver(this.getCuu(), this.getEndForces());
-      this.getX().set(sel.getXVector());
-
-    } else if (this.getSolverType() == 2) { // Crout method
-      sel.croutSolver(this.getCuu(), this.getEndForces());
-      this.getX().set(sel.getXVector());
-
-    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-      sel.preconditionedConjugateGradientsSolver(this.getCuu(), this.getEndForces());
-      this.getX().set(sel.getXVector());
-
-    } else if (this.getSolverType() == 4) { // Babuska Method
-      sel.babuskaSolverWithPccgDiag(this.getCuu(), this.getEndForces());
-      this.getX().set(sel.getXVector());
-
-    } else {
-      this.getCuu().lud(l, vec);
-      pseudoStatic.ludBackSolve(l, this.getEndForces(), vec);
-      this.getX().set(pseudoStatic);
-    }
+    sel.solveEquations();
+    this.setX(sel.getXVector());
 
     // Calculating the dynamic response
     for (int i = this.getMyModal().getNumOfNullEigenValues(); i < this.getMyModal().getNumOfModes(); i++) {
@@ -124,14 +100,6 @@ public class AccelerationSuperposition extends ModeSuperposition {
   @Override
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
-  }
-
-  /**
-   * Returns the sel.
-   * @return the sel
-   */
-  public LinearEquationSystems getSel() {
-    return sel;
   }
 
 }
