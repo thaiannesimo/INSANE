@@ -129,17 +129,14 @@ public class GFemModel extends FemModel {
   public void update() throws Exception {
     super.update();
     if (withCrackPropagation) {
-      if (this.getDiscontinuityType().equals(DiscontinuityByGfem.class.getSimpleName())) {
         this.evaluateCracksPropagation();
         if (!onlyOneCrack) {
           this.evaluateCracksNucleation();
         } else if (this.discontinuities.size() == 0) {
           this.evaluateCracksNucleation();
         }
-      } else if (this.getDiscontinuityType().equals(LefmCrackGrowthByGfem.class.getSimpleName())) {
-        this.evaluateCracksPropagationLEFM();
-      }
-    }
+      } 
+    
   }
 
   /**
