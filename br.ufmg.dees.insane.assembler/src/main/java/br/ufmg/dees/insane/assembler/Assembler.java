@@ -822,8 +822,6 @@ public interface Assembler {
             return new FemAssemblerFlameMatrix();
           case SuiteSparse:
             return new FemAssemblerSparse();
-          case BabuskaSuiteSparse:
-            return new FemAssemblerSparse();
           case ColtSparseConjugateGradient:
             return new FemAssemblerColtSparse();
           case ColtSparseBiConjugateGradient:

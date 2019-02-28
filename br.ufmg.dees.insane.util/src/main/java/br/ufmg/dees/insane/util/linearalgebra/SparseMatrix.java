@@ -353,6 +353,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
    * @param high the right index of the search range.
    * @return the index location in the row pointer ai int[] vector. If the row i is outside the range, returns -1.
    */
+  @SuppressWarnings("unused")
   private int binarySearch(int i, int low, int high) {
     int middle = low + (high - low) / 2;
     int imiddle = ai[middle];
