@@ -123,6 +123,10 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   
   private final double zero = 1e-10;
   
+  private double m1;
+  
+  private double m2;
+  
   private boolean conv = false;
   
   public void setIsFirstElement(boolean isFirstElement) {
@@ -520,8 +524,16 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       IPoint3d incidPointNatCoord = this.getNaturalCoords(incidPointCartCoord);
       
       setShape(new BQ1Other2());
+      
+      double mFunctionValue = 0.0;
+      
+      if(i==0) {
+        mFunctionValue = m1;
+      } else {
+        mFunctionValue = m2;
+      }
 
-      double mFunctionValue = this.calcMfunction(incidPointNatCoord);
+      
       
       //double mFunctionValue = 0.0;
       
@@ -664,7 +676,15 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       
       setShape(new BQ1Other2());
       
-      double mFunctionValue = this.calcMfunction(incidPointNatCoord);
+      double mFunctionValue = 0.0;
+      
+      if(i==0) {
+        mFunctionValue = m1;
+      } else {
+        mFunctionValue = m2;
+      }
+      
+      //double mFunctionValue = this.calcMfunction(incidPointNatCoord);
       
       //double mFunctionValue = 0.0;
       
@@ -1254,6 +1274,9 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   
   public void initDiscontParametersOfNewIncidences(){
     
+    double phi1 = 0.0;
+    double phi2 = 0.0;
+    
     for(int j = 0; j < getIncidence().size(); j++){
       
       ElementNode nAux = getIncidence().get(j);
@@ -1274,13 +1297,17 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       setShape(new BQ1Other2());
     
       IVector geomGradVector = getGradPhiVector(pNatCoord);
+      
+      if(j == 0) {
+        phi1 = calcMfunction(pNatCoord);
+      }else if(j == 1) {
+        phi2 = calcMfunction(pNatCoord);
+      }
     
       IMatrix mMatrix = calcMmatrix(pCartCoord);
       
       IMatrix jMatrix = calcJmatrix();
       
-      double mFunction = calcMfunction(pNatCoord);
-    
       //double mFunction = calcMfunction(pNatCoord);
     
       ((BemDegenerationForCsda) bnAux.getDgn()).setGeometricGradientVector(geomGradVector);
@@ -1289,17 +1316,50 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
       ((BemDegenerationForCsda) bnAux.getDgn()).setJmatrix(jMatrix);
     
-      ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(mFunction);
-
     }
     
+    if(phi1 >= phi2) {
+      
+/*      this.m1 = 1.0;
+      this.m2 = phi2/phi1;*/
+      
+      this.m1 = 1.00;
+      this.m2 = 0.96;
+      
+    } else {
+      
+/*      this.m2 = 1.0;
+      this.m1 = phi1/phi2;*/
+      
+      this.m2 = 1.00;
+      this.m1 = 0.96;
+      
+    }
+    
+    for(int j = 0; j < getIncidence().size(); j++){
+      
+      ElementNode nAux = getIncidence().get(j);
+      
+      BemNode bnAux = (BemNode) nAux.getNode();
+
+      
+      
+      if(j==0) {
+        ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(m1);
+      }else if(j==1) {
+        ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(m2);
+      }
+      
+    }
+    
+    
+
+    
+    
+    
+    
+    
   }
-  
-
-  
-
-  
-
   
   public double calcMfunction(IPoint3d pNatCoord){
     
@@ -1323,10 +1383,10 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       }
     } 
     
-    mFunction = 0.5 - phiFunction;
+    mFunction = phiFunction;
     //mFunction = 1.0 - phiFunction;
 
-    return 1.0;
+    return mFunction;
     
   }
   
@@ -1349,11 +1409,11 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
     
     IVector normal = new IVector(am.getDominion());
-    normal.setElement(0, n1);
-    normal.setElement(1, n2);
+    //normal.setElement(0, n1);
+    //normal.setElement(1, n2);
     //---------------------------------
-    //normal.setElement(0, +1.0);  
-    //normal.setElement(1, 0.0);
+    normal.setElement(0, +1.0);  
+    normal.setElement(1, 0.0);
     //---------------------------------
     normal.scale(1.0 / normal.norm());
 
