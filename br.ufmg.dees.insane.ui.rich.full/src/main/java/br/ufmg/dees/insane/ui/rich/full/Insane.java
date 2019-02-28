@@ -31,10 +31,17 @@ import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAbaqusFilesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAnsysFilesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGfemXmlCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGmshMeshFileCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportMeshlessNodesCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.AttributesCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.MeshModelCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.NewProcessorCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.NewStartMenuCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.OpenCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.OpenMeshCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.PostProcessorCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.dialog.NewStartMenuDialog;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeoCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportPostpXmlCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXmlCommand;
 
@@ -108,6 +115,7 @@ public class Insane {
     frame.getItemAnsysToInsaneFiles().setCommand(new ImportAnsysFilesCommand(frame));
     frame.getItemAbaqusToInsaneFiles().setCommand(new ImportAbaqusFilesCommand(frame));
     frame.getItemMeshlessnodes().setCommand(new ImportMeshlessNodesCommand(frame));
+    frame.getItemGmshToInsane().setCommand(new ImportGmshMeshFileCommand(frame));
     frame.getItemLoadPostpXmlFile().setCommand(new LoadPostpXmlCommand(frame));
     frame.getItemOpenLinearAnalysisResults().setCommand(new ImportPostpXmlCommand(frame));
     frame.getItemOpenInfluenceLine().setCommand(new LoadPostpXmlCommand(frame));
@@ -227,7 +235,6 @@ public class Insane {
     // setting system properties
     System.setProperty("sun.java2d.noddraw", "true");
     System.setProperty("sun.java2d.ddforcevram", "false");
-    System.setProperty("jogamp.gluegen.UseTempJarCache", "false");
 
     new Insane(currentLocale);
   }

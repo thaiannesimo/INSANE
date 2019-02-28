@@ -116,8 +116,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
   public SetsTwoDimensionalElementsDialog(InternalInterface parent, boolean modal) {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
-    this.bundle = ResourceBundle.getBundle("UiRichPrep",
-        intFrame.getOwner().getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", intFrame.getOwner().getLocale());
     this.oldDataStructure = this.intFrame.getView().getController().getModel();
     this.setsCombination();
     this.initComponents();
@@ -133,8 +132,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
 
     for (int i = 0; i < validNcsTriangular.size(); i++) {
       for (int j = 0; j < validNcsQuadrilateral.size(); j++) {
-        if (validNcsTriangular.get(i).getLineShape().getNumberOfNodes() == validNcsQuadrilateral.get(j).getLineShape()
-            .getNumberOfNodes()) {
+        if (validNcsTriangular.get(i).getLineShape().getNumberOfNodes() == validNcsQuadrilateral.get(j).getLineShape().getNumberOfNodes()) {
           combinations.add(validNcsTriangular.get(i).getType() + " and " + validNcsQuadrilateral.get(j).getType());
         }
       }
@@ -143,8 +141,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
 
   /** Initializes the components of the dialog. */
   private void initComponents() {
-    Image ico = Toolkit.getDefaultToolkit()
-        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
     Dimension dim = new Dimension(300, (120 + (combinations.size() - 1) * 30));
@@ -163,8 +160,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
     // panel center decision
     panelCenterDecision = new JPanel();
     panelCenterDecision.setLayout(null);
-    panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Combination of elements",
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Combination of elements", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelCenterDecision.setBounds(9, 5, 275, (50 + (combinations.size() - 1) * 30));
     getContentPane().add(panelCenterDecision);
 
@@ -236,6 +232,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
 
   /**
    * Returns the validNCSTriangular.
+   * 
    * @return the validNCSTriangular
    */
   private ArrayList<NcsTriangular> getValidNcsTriangular() {
@@ -248,6 +245,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
 
   /**
    * Returns the validNCSQuadrilateral.
+   * 
    * @return the validNCSQuadrilateral
    */
   private ArrayList<NcsQuadrilateral> getValidNcsQuadrilateral() {
@@ -311,11 +309,11 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
       }
 
       ArrayList<Vertex> vertices = new ArrayList<Vertex>();
+      internalVertices = new LinkedList<Vertex>();
       for (int i = 0; i < newDataStructure.getFacesList().size(); i++) {
-        vertices.clear();
+        // vertices.clear();
         for (int j = 0; j < newDataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
-          vertices
-              .add(newDataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().get(j).getVertex());
+          vertices.add(newDataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().get(j).getVertex());
         }
         if (vertices.size() == 3) {
           planeAux = tAux;
@@ -324,8 +322,6 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
           planeAux = qAux;
           planeShape = qShape;
         }
-
-        internalVertices.clear();
 
         for (int j = (vertices.size() * (lineShape.getNumberOfNodes() - 1)); j < planeShape.getNumberOfNodes(); j++) {
           opMv = new ConstructVertex(newDataStructure);
@@ -353,6 +349,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
 
   /**
    * Returns the newDataStructure.
+   * 
    * @return the newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
@@ -361,6 +358,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
 
   /**
    * Returns the shapesList.
+   * 
    * @return the shapesList
    */
   public ArrayList<Shape> getShapesList() {
