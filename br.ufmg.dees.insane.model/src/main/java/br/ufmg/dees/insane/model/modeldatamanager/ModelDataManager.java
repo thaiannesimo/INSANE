@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing a data manager applied to nonLocalModels, mfreeModels, xfemModel, gfemModels etc.
