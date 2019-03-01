@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.MethodSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.MethodSelector;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -101,7 +101,7 @@ public class MaxValuesOutput {
    */
   public static void printMaxValues(Model model, String subPath, int iAbs, String abs) {
 
-    if (Solver.getWrite()) {
+    if (SolverPreDefinedModel.getWrite()) {
 
       // outputFilesStatus.clear();
       // outputCompletePath.clear();
@@ -114,8 +114,8 @@ public class MaxValuesOutput {
 
         try {
 
-          (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\")).mkdirs();
-          File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\", s + ".txtm");
+          (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\")).mkdirs();
+          File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\" + "MaxValues" + abs + "\\", s + ".txtm");
 
           boolean preExistingModelSequence = false;
           boolean fileFound = file.exists();
@@ -282,7 +282,7 @@ public class MaxValuesOutput {
 
     }
 
-    if (Solver.getMethod().equals(MethodSelector.BEM)) {
+    if (SolverPreDefinedModel.getMethod().equals(MethodSelector.BEM)) {
 
       if ((model.getProblemDriver() instanceof BemProblemDriver && ((BemProblemDriver) model.getProblemDriver()).getSecondBieKey() != BemProblemDriver.NONE)) {
 
@@ -321,7 +321,7 @@ public class MaxValuesOutput {
         }
       }
 
-    } else if (Solver.getMethod().equals(MethodSelector.FEM)) {
+    } else if (SolverPreDefinedModel.getMethod().equals(MethodSelector.FEM)) {
 
       for (int i = 0; i < model.getGlobalAnalysisModel().getInternalVariablesLabels().length; i++) {
         if (s1.equals(model.getGlobalAnalysisModel().getInternalVariablesLabels()[i])) {
@@ -395,11 +395,11 @@ public class MaxValuesOutput {
   private static void setFileStatus(File file, String subPath, boolean fileFound, boolean valueAdded, boolean valueChanged) {
 
     if (!fileFound) {
-      outputFilesFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      outputFilesFilesInformation.add("[CREATED FILE] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
     } else if (valueChanged) {
-      outputFilesFilesInformation.add("[RESULTS MODIFIED IN] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      outputFilesFilesInformation.add("[RESULTS MODIFIED IN] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
     } else if (valueAdded) {
-      outputFilesFilesInformation.add("[RESULTS ADDED TO] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+      outputFilesFilesInformation.add("[RESULTS ADDED TO] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
     }
 
   }

@@ -387,6 +387,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 
+
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and
  * Axiom (Axis2) to handle xml files. The Class ValidateSAXStream, validates the

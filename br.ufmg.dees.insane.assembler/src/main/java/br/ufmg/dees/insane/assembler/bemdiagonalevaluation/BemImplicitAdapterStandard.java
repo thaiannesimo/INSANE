@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 /**
  * A BemImplicitAdapter.
@@ -40,16 +41,18 @@ public class BemImplicitAdapterStandard extends BemImplicitAdapter {
 
   @Override
   public IVector evaluateStrainSolutionVectorDueToP(BemImplicit assembler, IMatrix c, IVector p) {
-
-    return (new LinearEquationSystems()).croutSolver(c, p);
-
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.Crout);
+    sel.setSystem(c, p);
+    sel.solveEquations();
+    return sel.getXVector();
   }
 
   @Override
   public IVector evaluateStrainSolutionVectorDueToQ(BemImplicit assembler, IMatrix c, IVector q) {
-
-    return (new LinearEquationSystems()).croutSolver(c, q);
-
+    LinearEquationSystems sel = new LinearEquationSystems(SolverType.Crout);
+    sel.setSystem(c, q);
+    sel.solveEquations();
+    return sel.getXVector();
   }
 
   @Override
