@@ -1815,11 +1815,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         boolean isLocalization = Boolean.parseBoolean(text);
-        if (isLocalization) {
-          localizationDM = new LocalizationAnalysislDataManager(this.getModel());
-        }
-
+        localizationDM = new LocalizationAnalysislDataManager(this.getModel());
+        localizationDM.setActive(isLocalization);
         model.setLocalizationDataManager(localizationDM);
+        
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
       System.out.println("Error fill Localization Analysis Data Manager!");
@@ -12333,12 +12332,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         OMElement elmSectionDiscontSurface = fac.createOMElement(Degeneration.DISCONTINUITY_SURFACE, "http://www.dees.ufmg.br", null);
                         fmt.applyPattern("0.000E00");
                         IVector discontSurface = dg.getDiscontinuitySurface(Degeneration.DISCONTINUITY_SURFACE);
-                          for (int i = 0; i < discontSurface.getSize(); i++) {
-                            elmSectionDiscontSurface.addChild(fac.createOMText(String.valueOf(fmt.format(discontSurface.getElement(i)))));
-                            if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
-                              elmSectionDiscontSurface.addChild(fac.createOMText(" "));
-                            }
+                        for (int i = 0; i < discontSurface.getSize(); i++) {
+                          elmSectionDiscontSurface.addChild(fac.createOMText(String.valueOf(fmt.format(discontSurface.getElement(i)))));
+                          if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
+                            elmSectionDiscontSurface.addChild(fac.createOMText(" "));
                           }
+                        }
                         elmElmDegeneration.addChild(elmSectionDiscontSurface);
                         //END_CHANGE
                         
