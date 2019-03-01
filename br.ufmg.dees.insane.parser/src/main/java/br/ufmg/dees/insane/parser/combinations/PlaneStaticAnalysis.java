@@ -146,11 +146,13 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  private boolean isGfem;
+  private boolean isGfem = false;
 
-  private boolean withCrackPropagation;
+  private boolean withCrackPropagation = false;;
 
-  private boolean onlyOneCrack;
+  private boolean onlyOneCrack = false;
+  
+  private boolean isLocalizationAnalysisOn = false;
 
   /* The keys of the applicable constitutive models */
 
@@ -598,6 +600,13 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       // the Model label
       model.setLabel(dataStructure.getId());
 
+      
+      if(isLocalizationAnalysisOn) {
+        LocalizationAnalysislDataManager localizationDM = new LocalizationAnalysislDataManager(model);
+        localizationDM.setActive(isLocalizationAnalysisOn);
+        model.setLocalizationDataManager(localizationDM);
+      }
+      
       // setting problemDriver
       if (this.getConstitutiveModel() instanceof LinearElasticConstModel) {
         super.setProblemDriver(new Parametric());
@@ -1830,6 +1839,14 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    */
   public HashMap<String, Double> getFunctionsMap() {
     return null;
+  }
+
+  public boolean isLocalizationAnalysisOn() {
+    return isLocalizationAnalysisOn;
+  }
+
+  public void setLocalizationAnalysisOn(boolean isLocalizationAnalysisOn) {
+    this.isLocalizationAnalysisOn = isLocalizationAnalysisOn;
   }
 
 }
