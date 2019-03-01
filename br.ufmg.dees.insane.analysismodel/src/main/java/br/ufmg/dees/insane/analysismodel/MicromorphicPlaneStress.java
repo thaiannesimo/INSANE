@@ -85,24 +85,13 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
    * @return The micromorphic constitutive modulus of the plane stress case.
    */
   public IMatrix[] getDualInternalVariablesOperator(Tensor tensorAklmn, Tensor tensorEklmn, Tensor tensorBklmn, Tensor tensorCklmnpq) {
-    
-    IMatrix aux;
-    IMatrix auxSub11;
-    IMatrix auxSub12;
-    IMatrix auxSub21;
-    IMatrix auxSub22;
-    int row = 0;
-    int column = 0;
-    
+   
     // Constitutive modulus planeStressAklmn, planeStressEklmn and planeStressBklmn
     
-    aux = new IMatrix(9, 9);
-    
-    auxSub11 = new IMatrix(7, 7);
-    auxSub12 = new IMatrix(7, 2);
-    auxSub21 = new IMatrix(2, 7);
-    auxSub22 = new IMatrix(2, 2);
+    IMatrix aux = new IMatrix(9, 9);
      
+    int row = 0;
+    int column = 0;
     for (int k = 1; k <= 3; k++) {
       
       for (int l = 1; l <= 3; l++) {
@@ -379,12 +368,19 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
       
     }
     
+    IMatrix auxSub11 = new IMatrix(7, 7);
     aux.copySubMatrix(0, 0, 7, 7, 0, 0, auxSub11);
+    
+    IMatrix auxSub12 = new IMatrix(7, 2);
     aux.copySubMatrix(0, 7, 7, 2, 0, 0, auxSub12);
+    
+    IMatrix auxSub21 = new IMatrix(2, 7);
     aux.copySubMatrix(7, 0, 2, 7, 0, 0, auxSub21);
+    
+    IMatrix auxSub22 = new IMatrix(2, 2);
     aux.copySubMatrix(7, 7, 2, 2, 0, 0, auxSub22);
     
-    auxSub11.add(auxSub12.mul2(auxSub22.inverse().mul2(auxSub21.scale2(-1))));
+    auxSub11.add(auxSub12.mul2(auxSub22.pseudoInverse().mul2(auxSub21.scale2(-1))));
     
     IMatrix planeStressAklmn = new IMatrix(4, 4);    
     auxSub11.copySubMatrix(0, 0, 4, 4, 0, 0, planeStressAklmn);
@@ -400,15 +396,238 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
     
     // Constitutive module planeStressCklmnpq
 
-    aux = new IMatrix(0, 0);
-    auxSub11 = new IMatrix(0, 0);
-    auxSub12 = new IMatrix(0, 0);
-    auxSub21 = new IMatrix(0, 0);
-    auxSub22 = new IMatrix(0, 0);
+    aux = new IMatrix(7, 7);
     
+    for (int k = 1; k <= 3; k++) {
+      
+      for (int l = 1; l <= 3; l++) {
+        
+        for (int m = 1; m <= 3; m++) {
+          
+          for (int n = 1; n <= 3; n++) {
+            
+            for (int p = 1; p <= 3; p++) {
+              
+              for (int q = 1; q <= 3; q++) {
+                
+                // Set row
+                if (k == 1 && l == 1 && m == 1) {
+                  
+                  row = 0;
+                  
+                } else if (k == 1 && l == 2 && m == 2) {
+                  
+                  row = 1;
+                  
+                } else if (k == 2 && l == 1 && m == 2) {
+                  
+                  row = 2;
+                  
+                } else if (k == 2 && l == 2 && m == 1) {
+                  
+                  row = 3;
+                  
+                } else if (k == 1 && l == 3 && m == 3) {
+                  
+                  row = 4;
+                  
+                } else if (k == 3 && l == 1 && m == 3) {
+                  
+                  row = 5;
+                  
+                } else if (k == 3 && l == 3 && m == 1) {
+                  
+                  row = 6;
+                  
+                } else {
+                  
+                  continue;
+                  
+                }
+                
+                // Set column
+                if (n == 1 && p == 1 && q == 1) {
+                  
+                  column = 0;
+                  
+                } else if (n == 2 && p == 2 && q == 1) {
+                  
+                  column = 1;
+                  
+                } else if (n == 1 && p == 2 && q == 2) {
+                  
+                  column = 2;
+                  
+                } else if (n == 2 && p == 1 && q == 2) {
+                  
+                  column = 3;
+                  
+                } else if (n == 3 && p == 3 && q == 1) {
+                  
+                  column = 4;
+                  
+                } else if (n == 1 && p == 3 && q == 3) {
+                  
+                  column = 5;
+                  
+                } else if (n == 3 && p == 1 && q == 3) {
+                  
+                  column = 6;
+                  
+                } else {
+                  
+                  continue;
+                  
+                }
+                
+                // Set value
+                aux.setElement(row, column, tensorCklmnpq.getValue(l, m, k, n, p, q));
+                
+              }
+              
+            }
+            
+          }
+        
+        }
+      
+      }
+      
+    }
     
+    auxSub11 = new IMatrix(4, 4);
+    aux.copySubMatrix(0, 0, 4, 4, 0, 0, auxSub11);    
+    
+    auxSub12 = new IMatrix(4, 3);
+    aux.copySubMatrix(0, 4, 4, 3, 0, 0, auxSub12);    
+    
+    auxSub21 = new IMatrix(3, 4);
+    aux.copySubMatrix(4, 0, 3, 4, 0, 0, auxSub21);    
+    
+    auxSub22 = new IMatrix(3, 3);
+    aux.copySubMatrix(4, 4, 3, 3, 0, 0, auxSub22);
+    
+    auxSub11.add(auxSub12.mul2(auxSub22.pseudoInverse().mul2(auxSub21.scale2(-1))));
+        
     IMatrix planeStressCklmnpq = new IMatrix(8, 8);
     
+    planeStressCklmnpq.add(auxSub11, 0, 0);
+    
+    aux.setZero();
+    
+    for (int k = 1; k <= 3; k++) {
+      
+      for (int l = 1; l <= 3; l++) {
+        
+        for (int m = 1; m <= 3; m++) {
+          
+          for (int n = 1; n <= 3; n++) {
+            
+            for (int p = 1; p <= 3; p++) {
+              
+              for (int q = 1; q <= 3; q++) {
+                
+                // Set row
+                if (k == 2 && l == 2 && m == 2) {
+                  
+                  row = 0;
+                  
+                } else if (k == 2 && l == 1 && m == 1) {
+                  
+                  row = 1;
+                  
+                } else if (k == 1 && l == 2 && m == 1) {
+                  
+                  row = 2;
+                  
+                } else if (k == 1 && l == 1 && m == 2) {
+                  
+                  row = 3;
+                  
+                } else if (k == 2 && l == 3 && m == 3) {
+                  
+                  row = 4;
+                  
+                } else if (k == 3 && l == 2 && m == 3) {
+                  
+                  row = 5;
+                  
+                } else if (k == 3 && l == 3 && m == 2) {
+                  
+                  row = 6;
+                  
+                } else {
+                  
+                  continue;
+                  
+                }
+                
+                // Set column
+                if (n == 2 && p == 2 && q == 2) {
+                  
+                  column = 0;
+                  
+                } else if (n == 1 && p == 1 && q == 2) {
+                  
+                  column = 1;
+                  
+                } else if (n == 2 && p == 1 && q == 1) {
+                  
+                  column = 2;
+                  
+                } else if (n == 1 && p == 2 && q == 1) {
+                  
+                  column = 3;
+                  
+                } else if (n == 3 && p == 3 && q == 2) {
+                  
+                  column = 4;
+                  
+                } else if (n == 2 && p == 3 && q == 3) {
+                  
+                  column = 5;
+                  
+                } else if (n == 3 && p == 2 && q == 3) {
+                  
+                  column = 6;
+                  
+                } else {
+                  
+                  continue;
+                  
+                }
+                
+                // Set value
+                aux.setElement(row, column, tensorCklmnpq.getValue(l, m, k, n, p, q));
+                
+              }
+              
+            }
+            
+          }
+        
+        }
+      
+      }
+      
+    }
+    
+    auxSub11.setZero();
+    aux.copySubMatrix(0, 0, 4, 4, 0, 0, auxSub11);    
+    
+    auxSub12.setZero();
+    aux.copySubMatrix(0, 4, 4, 3, 0, 0, auxSub12);    
+    
+    auxSub21.setZero();
+    aux.copySubMatrix(4, 0, 3, 4, 0, 0, auxSub21);    
+    
+    auxSub22.setZero();
+    aux.copySubMatrix(4, 4, 3, 3, 0, 0, auxSub22);
+    
+    auxSub11.add(auxSub12.mul2(auxSub22.pseudoInverse().mul2(auxSub21.scale2(-1))));
+    
+    planeStressCklmnpq.add(auxSub11, 4, 4);
+        
     // Return constitutive modulus    
         
     IMatrix[] constitutiveModulus = {planeStressAklmn, planeStressEklmn, planeStressBklmn, planeStressCklmnpq};
