@@ -27,35 +27,20 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.BemExplicit;
-import br.ufmg.dees.insane.assembler.BemImplicit;
+
 import br.ufmg.dees.insane.assembler.FemAssembler;
-import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
-import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
-import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
+
 import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.assembler.GFemAssemblerFlameMatrix;
-import br.ufmg.dees.insane.assembler.GFemAssemblerSkyline;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
-import br.ufmg.dees.insane.assembler.HpCloudAssembler;
-import br.ufmg.dees.insane.assembler.MfreeAssembler;
-import br.ufmg.dees.insane.assembler.MfreeAssemblerFlameMatrix;
-import br.ufmg.dees.insane.assembler.MfreeAssemblerSkyline;
-import br.ufmg.dees.insane.assembler.MfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerSparce;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.model.bemmodel.BemModel;
-import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
-import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
-import br.ufmg.dees.insane.solution.BemSteadyState;
 import br.ufmg.dees.insane.solution.GlobalLocal;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -98,66 +83,9 @@ public class SolverClass implements Runnable {
   public void run() {
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     try {
-      Assembler a = null;
+      Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
+   
       ArrayList<Assembler> al = new ArrayList<Assembler>();
-      if (p.getModel() instanceof XFemModel) {
-        a = new XFemAssembler();
-      } else if (p.getModel() instanceof NonLocalFemModel) {
-        if (p.getSolution().getSolverType() == 200) {
-          a = new NonLocalFemAssemblerSparce();
-        } else {
-          a = new NonLocalFemAssembler();
-        }
-      } else if (p.getModel() instanceof GFemModel) {
-        if (p.getSolution() instanceof GlobalLocal) {
-          if (p.getSolution().getGlobalSolverType() == 200 || p.getSolution().getGlobalSolverType() == 201
-              || p.getSolution().getLocalSolverType() == 200 || p.getSolution().getLocalSolverType() == 201
-              || p.getSolution().getGlobalLocalSolverType() == 200
-              || p.getSolution().getGlobalLocalSolverType() == 201) {
-            a = new GFemAssemblerSparse();
-          } else {
-            a = new GFemAssembler();
-          }
-        } else {
-          if (p.getSolution().getSolverType() == 100) {
-            a = new GFemAssemblerFlameMatrix();
-          } else if (p.getSolution().getSolverType() == 9) {
-            a = new GFemAssemblerSkyline();
-          } else if (p.getSolution().getSolverType() == 200 || p.getSolution().getSolverType() == 201) {
-            a = new GFemAssemblerSparse();
-          } else {
-            a = new GFemAssembler();
-          }
-        }
-      } else if (p.getModel() instanceof HpCloudModel) {
-        a = new HpCloudAssembler();
-      } else if (p.getModel() instanceof MfreeModel) {
-        if (p.getSolution().getSolverType() == 9) {
-          a = new MfreeAssemblerSkyline();
-        } else if (p.getSolution().getSolverType() == 100) {
-          a = new MfreeAssemblerFlameMatrix();
-        } else if (p.getSolution().getSolverType() == 200) {
-          a = new MfreeAssemblerSparse();
-        } else {
-          a = new MfreeAssembler();
-        }
-      } else if (p.getModel() instanceof BemModel) {
-        if (p.getSolution() instanceof BemSteadyState) {
-          a = new BemExplicit();
-        } else {
-          a = new BemImplicit();
-        }
-      } else if (p.getModel() instanceof FemModel) {
-        if (p.getSolution().getSolverType() == 9) {
-          a = new FemAssemblerSkyline();
-        } else if (p.getSolution().getSolverType() == 100) {
-          a = new FemAssemblerFlameMatrix();
-        } else if (p.getSolution().getSolverType() == 200) {
-          a = new FemAssemblerSparse();
-        } else {
-          a = new FemAssembler();
-        }
-      }
 
       p.setId("Main");
       p.init();
@@ -198,7 +126,7 @@ public class SolverClass implements Runnable {
           } else if (pl.getModel() instanceof NonLocalFemModel) {
             currentLocalAssembler = new NonLocalFemAssembler();
           } else if (pl.getModel() instanceof GFemModel) {
-            if (p.getSolution().getLocalSolverType() == 200 || p.getSolution().getLocalSolverType() == 201) {
+            if (p.getSolution().getLocalSolverType().equals(SolverType.SuiteSparse) || p.getSolution().getLocalSolverType().equals(SolverType.BabuskaSuiteSparse)) {
               currentLocalAssembler = new GFemAssemblerSparse();
             } else {
               currentLocalAssembler = new GFemAssembler();

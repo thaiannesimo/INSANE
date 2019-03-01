@@ -53,10 +53,6 @@ public class CentralDifference extends DirectIntegration {
   /** An IVector which stores the state variables of step i+1. */
   private IVector nextX;
 
-  /**
-   * A LinearEquationSystems instance to enable kinematicSolver() to use different methods.
-   */
-  private final LinearEquationSystems sel = new LinearEquationSystems();
 
   /**
    * Initializes the solution from a map.
@@ -189,41 +185,16 @@ public class CentralDifference extends DirectIntegration {
   private void kinematicSolver() {
     IVector f = new IVector(getForces().getColumn(1));
     double deltaT = this.getTimeVector()[1] - this.getTimeVector()[0];
+    LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
 
     IMatrix kTilde = new IMatrix(this.ktilde(deltaT));
     IVector fTilde = this.ftilde(f, deltaT);
     sel.setAMatrix(kTilde);
     sel.setBVector(fTilde);
-
-    // Calculating displacements
-    // Choice of the solver:
-    if (this.getSolverType() == 1) { // Cholesky method
-      sel.choleskySolver(kTilde, fTilde);
-      nextX = sel.getXVector();
-
-    } else if (this.getSolverType() == 2) { // Crout method
-      sel.croutSolver(kTilde, fTilde);
-      nextX = sel.getXVector();
-
-    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-      sel.preconditionedConjugateGradientsSolver(kTilde, fTilde);
-      nextX = sel.getXVector();
-
-    } else if (this.getSolverType() == 4) { // Babuska Method
-      sel.babuskaSolverWithPccgDiag(kTilde, fTilde);
-      nextX = sel.getXVector();
-
-    } else {
-      IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
-      IVector p = new IVector(kTilde.getNumRow());
-      kTilde.lud(lu, p);
-      nextX.ludBackSolve(lu, fTilde, p);
-    }
-
-    // IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
-    // IVector p = new IVector(kTilde.getNumRow());
-    // kTilde.lud(lu, p);
-    // nextX.ludBackSolve(lu, fTilde, p);
+    
+    //Calculating displacements
+    sel.solveEquations();
+    nextX = sel.getXVector();
 
     // Calculating velocities
     IVector velocities = new IVector(nextX);
@@ -296,46 +267,17 @@ public class CentralDifference extends DirectIntegration {
    * Calculates the first acceleration of this solution.
    */
   private void initialAcceleration() {
-    IMatrix mm = new IMatrix(this.getAuu());
     IVector f = new IVector(getForces().getColumn(0));
     IVector aux = new IVector(f.getSize());
     aux.mul(this.getBuu(), this.getDerivedX());
     f.sub(aux);
     aux.mul(this.getCuu(), this.getActualX());
     f.sub(aux);
-
-    if (this.getSolverType() == 1) { // Cholesky method
-      sel.choleskySolver(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else if (this.getSolverType() == 2) { // Crout method
-      sel.croutSolver(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-      sel.preconditionedConjugateGradientsSolver(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else if (this.getSolverType() == 4) { // Babuska Method
-      // sel.babuskaSolverWithPCCGDiag(this.getAuu(), f);
-      sel.babuskaSolverWithPccgDiag(mm, f);
-      this.setSecondDerivedX(sel.getXVector());
-
-    } else {
-      IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
-      IVector p = new IVector(this.getAuu().getNumRow());
-      this.getAuu().lud(lu, p);
-      aux.ludBackSolve(lu, f, p);
-      this.setSecondDerivedX(new IVector(aux));
-    }
-
-    // IMatrix lu = new IMatrix(this.getAuu().getNumRow(),
-    // this.getAuu().getNumCol());
-    // IVector p = new IVector(this.getAuu().getNumRow());
-    // this.getAuu().lud(lu, p);
-    // aux.ludBackSolve(lu, f, p);
-    // this.setSecondDerivedX(new IVector(aux));
-
+    LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
+    IMatrix mm = new IMatrix(this.getAuu());
+    sel.setSystem(mm, f);
+    sel.solveEquations();
+    this.setSecondDerivedX(sel.getXVector());
   }
 
   /**
@@ -411,14 +353,6 @@ public class CentralDifference extends DirectIntegration {
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
 
-  }
-
-  /**
-   * Returns the sel.
-   * @return the sel
-   */
-  public LinearEquationSystems getSel() {
-    return sel;
   }
 
 }

@@ -113,6 +113,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     int cont = 0;
     step.addObserver(this);
     step.setIterativeStrategy(iterativeStrategy[cont]);
+    step.setSolverType(this.getSolverType());
 
     System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 

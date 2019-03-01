@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.util.eigenvaluesolver;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 
 /**
  * A class for inverse iteration modal analysis.
@@ -41,6 +42,7 @@ public class InverseIteration extends EigenvalueSolver implements java.io.Serial
 
   @Override
   public void modalSolver() {
+    LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
     this.setLambda(new IVector(this.getNumOfModes()));
     randomPhiGenerator();
     IMatrix lu = new IMatrix(this.getA().getNumRow(), this.getA().getNumCol());
@@ -58,29 +60,11 @@ public class InverseIteration extends EigenvalueSolver implements java.io.Serial
       phii.set(this.getPhi().getColumn(i));
       while (Math.abs((dv2 - dv1) / dv2) > this.getPrecision()) {
         psl.mul(this.getDynamicMatrix(), phii);
-
+        sel.setAMatrix(this.getA());
+        sel.setBVector(psl);
         // Calculating phisa
-        // Choice of the solver:
-        if (this.getSolverType() == 1) { // Cholesky method
-          this.getSel().choleskySolver(this.getA(), psl);
-          phisa = this.getSel().getXVector();
-
-        } else if (this.getSolverType() == 2) { // Crout method
-          this.getSel().croutSolver(this.getA(), psl);
-          phisa = this.getSel().getXVector();
-
-        } else if (this.getSolverType() == 3) { // Pre-Conditioned Conjugate Gradients method
-          this.getSel().preconditionedConjugateGradientsSolver(this.getA(), psl);
-          phisa = this.getSel().getXVector();
-
-        } else if (this.getSolverType() == 4) { // Babuska Method
-          this.getSel().babuskaSolverWithPccgDiag(this.getA(), psl);
-          phisa = this.getSel().getXVector();
-
-        } else {
-          phisa.ludBackSolve(lu, psl, p);
-        }
-
+        sel.solveEquations();
+        phisa = sel.getXVector();
         dv1 = dv2;
         dv2 = rayleighRatio(phisa, phii);
         phii.scale(1 / this.getRayleighNorm(), phisa);
