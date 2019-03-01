@@ -92,7 +92,7 @@ public class CrackDirectionComposer implements Composable {
       if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().size() == 0) {
         composeDegenenrationDraw();
       } else {
-        //composeDegenenrationSelection();
+        // composeDegenenrationSelection();
       }
     }
   }
@@ -102,36 +102,38 @@ public class CrackDirectionComposer implements Composable {
    */
   @SuppressWarnings("unchecked")
   private void composeDegenenrationDraw() {
-	  crackDirectionDraw = new ArrayList<Draw>();
+    crackDirectionDraw = new ArrayList<Draw>();
     for (int i = 0; i < solidsList.size(); i++) {
       Solid solid = solidsList.get(i);
       LinkedList<Vertex> vList = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
       for (int j = 0; j < vList.size(); j++) {
         Vertex v = vList.get(j);
-        DirectionDraw point = new DirectionDraw(v.getCoords(), this.view, (IVector)v.getValue("DiscontinuitySurface"));
+        DirectionDraw point = new DirectionDraw(v.getCoords(), this.view, (IVector) v.getValue("DiscontinuitySurface"));
         crackDirectionDraw.add(point);
       }
     }
   }
 
-//  /**
-//   * The method compose the degeneration draw.
-//   */
-//  @SuppressWarnings("unchecked")
-//  private void composeDegenenrationSelection() {
-//    degenerationDraw = new ArrayList<Draw>();
-//    for (int i = 0; i < solidsList.size(); i++) {
-//      Solid solid = solidsList.get(i);
-//      LinkedList<Vertex> vList = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
-//      for (int j = 0; j < vList.size(); j++) {
-//        Vertex v = vList.get(j);
-//        if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().contains(v)) {
-//          VertexDraw point = new VertexDraw(v.getCoords(), this.view, v);
-//          degenerationDraw.add(point);
-//        }
-//      }
-//    }
-//  }
+  // /**
+  // * The method compose the degeneration draw.
+  // */
+  // @SuppressWarnings("unchecked")
+  // private void composeDegenenrationSelection() {
+  // degenerationDraw = new ArrayList<Draw>();
+  // for (int i = 0; i < solidsList.size(); i++) {
+  // Solid solid = solidsList.get(i);
+  // LinkedList<Vertex> vList = (LinkedList<Vertex>)
+  // solid.getValue("DegenerationsPoints");
+  // for (int j = 0; j < vList.size(); j++) {
+  // Vertex v = vList.get(j);
+  // if (((PostpController) ((IView)
+  // view).getController()).getVisibleVerticesList().contains(v)) {
+  // VertexDraw point = new VertexDraw(v.getCoords(), this.view, v);
+  // degenerationDraw.add(point);
+  // }
+  // }
+  // }
+  // }
 
   @Override
   public void display(GLAutoDrawable dr) {
@@ -149,66 +151,73 @@ public class CrackDirectionComposer implements Composable {
     double delta = ((IView) this.view).getViewState().getGeneralVisualizable().getDrawUnit() / 2.0;
     GL2 gl = drawable.getGL().getGL2();
     for (int i = 0; i < crackDirectionDraw.size(); i++) {
-    	DirectionDraw pD = (DirectionDraw) crackDirectionDraw.get(i);
-    	pD.setDelta(delta);
-    	 pD.draw(gl);
-//      Vertex v = (IVector) pD.getRepresents();
-//      if (controller.getSelectedVerticesList().contains(v)) {
-//        pD.setSelected(true);
-//        pD.setSize(5);
-//        pD.setColor(view.getViewState().getSelectionVisualizable().getVertexSelectedColor());
-//        pD.draw(gl);
-//      } else {
-//        pD.setColor(degenerationVisualizable.getColor());
-//        pD.setSize(5);
-//        pD.draw(gl);
-//      }
-
+      DirectionDraw pD = (DirectionDraw) crackDirectionDraw.get(i);
+      pD.setDelta(delta);
+      pD.draw(gl);
+      // Vertex v = (IVector) pD.getRepresents();
+      // if (controller.getSelectedVerticesList().contains(v)) {
+      // pD.setSelected(true);
+      // pD.setSize(5);
+      // pD.setColor(view.getViewState().getSelectionVisualizable().getVertexSelectedColor());
+      // pD.draw(gl);
+      // } else {
+      // pD.setColor(degenerationVisualizable.getColor());
+      // pD.setSize(5);
+      // pD.draw(gl);
+      // }
 
     }
   }
 
   @Override
   public void select(IPoint3d p) {
-//    if (degenerationVisualizable.isSelectable()) {
-//      for (int i = 0; i < degenerationDraw.size(); i++) {
-//        VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
-//        if (draw.contains(p) && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-//          controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-//          controller.getSelections().add((Vertex) draw.getRepresents());
-//        } else if (draw.contains(p) && controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-//          controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
-//          controller.getSelections().remove((Vertex) draw.getRepresents());
-//        }
-//      } // end of "for"
-//      da.recompose();
-//    } // end of "if"
+    // if (degenerationVisualizable.isSelectable()) {
+    // for (int i = 0; i < degenerationDraw.size(); i++) {
+    // VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
+    // if (draw.contains(p) &&
+    // !controller.getSelectedVerticesList().contains((Vertex)
+    // draw.getRepresents())) {
+    // controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+    // controller.getSelections().add((Vertex) draw.getRepresents());
+    // } else if (draw.contains(p) &&
+    // controller.getSelectedVerticesList().contains((Vertex)
+    // draw.getRepresents())) {
+    // controller.getSelectedVerticesList().remove((Vertex)
+    // draw.getRepresents());
+    // controller.getSelections().remove((Vertex) draw.getRepresents());
+    // }
+    // } // end of "for"
+    // da.recompose();
+    // } // end of "if"
   }
 
   @Override
   public void select(Point p) {
-//    if (degenerationVisualizable.isSelectable()) {
-//      for (int i = 0; i < degenerationDraw.size(); i++) {
-//        VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
-//        if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-//          controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-//        } // end of "if"
-//      } // end of "for"
-//      da.recompose();
-//    } // end of "if"
+    // if (degenerationVisualizable.isSelectable()) {
+    // for (int i = 0; i < degenerationDraw.size(); i++) {
+    // VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
+    // if (draw.contains(p) &
+    // !controller.getSelectedVerticesList().contains((Vertex)
+    // draw.getRepresents())) {
+    // controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+    // } // end of "if"
+    // } // end of "for"
+    // da.recompose();
+    // } // end of "if"
   }
 
   @Override
   public void selectAll() {
-//    if (degenerationVisualizable.isSelectable()) {
-//      for (int i = 0; i < degenerationDraw.size(); i++) {
-//        VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
-//        if (!controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
-//          controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-//        }
-//      }
-//      da.recompose();
-//    }
+    // if (degenerationVisualizable.isSelectable()) {
+    // for (int i = 0; i < degenerationDraw.size(); i++) {
+    // VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
+    // if (!controller.getSelectedVerticesList().contains((Vertex)
+    // draw.getRepresents())) {
+    // controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
+    // }
+    // }
+    // da.recompose();
+    // }
   }
 
   @Override
@@ -224,13 +233,14 @@ public class CrackDirectionComposer implements Composable {
 
   @Override
   public void deSelectAll() {
-//    ArrayList<Object> selections = ((IView) this.view).getController().getSelections();
-//    ListIterator<Draw> pts = degenerationDraw.listIterator();
-//    while (pts.hasNext()) {
-//      Draw draw = pts.next();
-//      draw.setSelected(false);
-//    }
-//    selections.clear();
+    // ArrayList<Object> selections = ((IView)
+    // this.view).getController().getSelections();
+    // ListIterator<Draw> pts = degenerationDraw.listIterator();
+    // while (pts.hasNext()) {
+    // Draw draw = pts.next();
+    // draw.setSelected(false);
+    // }
+    // selections.clear();
   }
 
   @Override
