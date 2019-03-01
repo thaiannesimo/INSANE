@@ -885,7 +885,6 @@ public class GfemInternalInterfaceAttributes extends InternalInterfaceAttributes
     frame.getItemSaveAs().setCommand(cmdSaveFileAs);
     frame.getItemClose().setCommand(cmdClose);
     frame.getItemExit().setCommand(cmdExit);
-    frame.getItemOpenMesh().setCommand(cmdOpenMesh);
   }
 
   @Override

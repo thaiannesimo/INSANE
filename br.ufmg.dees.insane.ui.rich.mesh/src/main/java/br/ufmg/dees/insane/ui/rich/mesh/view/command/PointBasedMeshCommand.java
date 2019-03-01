@@ -41,7 +41,8 @@ import javax.swing.JOptionPane;
 /**
  * The command thar refines the mesh.
  * 
- * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
+ * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel
+ *         Silva Penna
  * @since March, 2016.
  */
 public class PointBasedMeshCommand implements Command {
@@ -52,6 +53,7 @@ public class PointBasedMeshCommand implements Command {
 
   /**
    * Constructor.
+   * 
    * @param parent parent InternalInterface
    */
   public PointBasedMeshCommand(InternalInterfacePlaneMesh parent) {

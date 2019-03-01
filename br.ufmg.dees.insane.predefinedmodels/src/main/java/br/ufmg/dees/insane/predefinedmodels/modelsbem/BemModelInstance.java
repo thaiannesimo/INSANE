@@ -32,10 +32,10 @@ import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.BoundaryContinuity;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.DomainContinuity;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.ElementsGeometry2DSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.BoundaryContinuity;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.DomainContinuity;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ElementsGeometry2DSelector;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh;
 import br.ufmg.dees.insane.predefinedmodels.meshingbem.BemMesh2D;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
@@ -80,7 +80,7 @@ public abstract class BemModelInstance {
     MaterialSelector.set(model, solution);
     ConstitutiveModelSelector.set(model, solution);
 
-    if (Solver.getFolderWithModelParameters()) {
+    if (SolverPreDefinedModel.getFolderWithModelParameters()) {
       setModelIdentification(model);
     }
 
@@ -100,14 +100,14 @@ public abstract class BemModelInstance {
 
     // ---------------------------------------------------------------
 
-    if (Solver.getDomainDiscretization()) {
+    if (SolverPreDefinedModel.getDomainDiscretization()) {
       setUpDomainGeometryAndDiscretizationParameters(bemMesh);
       for (int i = 0; i < bemMesh.size(); i++) {
         bemMesh.get(i).createDomainNodesAndElements();
       }
     }
 
-    AnalysisSelector.changeModelDueToChosenSolution(model, Solver.getProgressiveCellActivation());
+    AnalysisSelector.changeModelDueToChosenSolution(model, SolverPreDefinedModel.getProgressiveCellActivation());
 
     activateParticularCells(model);
 
@@ -118,11 +118,11 @@ public abstract class BemModelInstance {
 
     // ---------------------------------------------------------------
 
-    if (Solver.getAllowStrayNodes()) {
+    if (SolverPreDefinedModel.getAllowStrayNodes()) {
       setUpInternalControlNodesForTests(model);
     }
     
-    if (Solver.getInternalPoints()) { 
+    if (SolverPreDefinedModel.getInternalPoints()) { 
       setUpInternalPoints(model); 
     }
 
@@ -131,7 +131,7 @@ public abstract class BemModelInstance {
 
     // ---------------------------------------------------------------
 
-    if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.AS_DEFINED_BY_MODEL)) {
+    if (SolverPreDefinedModel.getBoundaryElementsContinuity().equals(BoundaryContinuity.AS_DEFINED_BY_MODEL)) {
       setModelParticularBoundaryDiscontinuity(bemMesh);
     } else {
       for (int i = 0; i < bemMesh.size(); i++) {
@@ -139,7 +139,7 @@ public abstract class BemModelInstance {
       }
     }
 
-    if (Solver.getDomainElementsContinuity().equals(DomainContinuity.AS_DEFINED_BY_MODEL)) {
+    if (SolverPreDefinedModel.getDomainElementsContinuity().equals(DomainContinuity.AS_DEFINED_BY_MODEL)) {
       setModelParticularDomainDiscontinuity(bemMesh);
     } else {
       for (int i = 0; i < bemMesh.size(); i++) {
@@ -147,17 +147,17 @@ public abstract class BemModelInstance {
       }
     }
 
-    if (!Solver.getIterativeStrategy().equals(IterativeStrategySelector.NONE)) {
+    if (!SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.NONE)) {
       setIterativeStrategy(solution);
     }
 
-    if (Solver.getJumpStartLoad()) {
+    if (SolverPreDefinedModel.getJumpStartLoad()) {
       setIterativeStrategyElasticJumpStart(solution);
     }
 
     // ---------------------------------------------------------------
 
-    model.setLabel(model.getLabel() + "_" + Solver.getAnalysis());
+    model.setLabel(model.getLabel() + "_" + SolverPreDefinedModel.getAnalysis());
 
   }
 
@@ -316,7 +316,7 @@ public abstract class BemModelInstance {
 
     if (solution instanceof StaticEquilibriumPath) {
 
-      if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.LOAD_CONTROL)) {
+      if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.LOAD_CONTROL)) {
         IterativeStrategySelector.setUplIterativeStrategy(1.0, (StaticEquilibriumPath) solution);
         return;
 
@@ -374,78 +374,78 @@ public abstract class BemModelInstance {
       str += loadCode + "_";
     }
 
-    if (Solver.getFolderWithModelParameters()) {
+    if (SolverPreDefinedModel.getFolderWithModelParameters()) {
       str += factorLessCode + "_";
     }
 
-    if (Solver.getDomainDiscretization()) {
+    if (SolverPreDefinedModel.getDomainDiscretization()) {
       str += "D_";
       if (model.getGlobalAnalysisModel().getDominion() == 2) {
-        if (Solver.getElementsGeometry2D().equals(ElementsGeometry2DSelector.QUADRILATERAL)) {
+        if (SolverPreDefinedModel.getElementsGeometry2D().equals(ElementsGeometry2DSelector.QUADRILATERAL)) {
           str += "QuaCe_";
         }
-        if (Solver.getElementsGeometry2D().equals(ElementsGeometry2DSelector.TRIANGULAR)) {
+        if (SolverPreDefinedModel.getElementsGeometry2D().equals(ElementsGeometry2DSelector.TRIANGULAR)) {
           str += "TriCe_";
         }
-        if (Solver.getShapeType2D().equals(ShapeTypeSelector.CONSTANT)) {
+        if (SolverPreDefinedModel.getShapeType2D().equals(ShapeTypeSelector.CONSTANT)) {
           str += "CONSTCell_";
         }
       }
     }
 
-    if (Solver.getAllowStrayNodes()) {
+    if (SolverPreDefinedModel.getAllowStrayNodes()) {
       str += "SN_";
     }
 
     if (model.getGlobalAnalysisModel().getDominion() == 2) {
-      str += Solver.getShapeType1D() + "_";
+      str += SolverPreDefinedModel.getShapeType1D() + "_";
     }
     if (model.getGlobalAnalysisModel().getDominion() == 3) {
-      str += Solver.getShapeType2D() + "_" + Solver.getElementsGeometry2D();
+      str += SolverPreDefinedModel.getShapeType2D() + "_" + SolverPreDefinedModel.getElementsGeometry2D();
     }
 
-    if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
+    if (SolverPreDefinedModel.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
       str += "_BImCon";
-    } else if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY)) {
-      str += "_BImDis" + Solver.getBoundaryLambda();
-    } else if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS)) {
+    } else if (SolverPreDefinedModel.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY)) {
+      str += "_BImDis" + SolverPreDefinedModel.getBoundaryLambda();
+    } else if (SolverPreDefinedModel.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS)) {
       DecimalFormat exp = new DecimalFormat("0.00");
-      str += "_BImDisOaC" + Solver.getBoundaryLambda() + "w" + exp.format(Solver.getBoundaryDeltaTheta());
+      str += "_BImDisOaC" + SolverPreDefinedModel.getBoundaryLambda() + "w" + exp.format(SolverPreDefinedModel.getBoundaryDeltaTheta());
     }
 
-    if (Solver.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_CONTINUITY)) {
+    if (SolverPreDefinedModel.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_CONTINUITY)) {
       str += "_DImCon";
-    } else if (Solver.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY)) {
-      str += "_DImDis" + Solver.getDomainLambda();
-    } else if (Solver.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES)) {
-      str += "_DImDisOaB" + Solver.getDomainLambda();
-    } else if (Solver.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN)) {
-      str += "_DImDisOaD" + Solver.getDomainLambda();
+    } else if (SolverPreDefinedModel.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY)) {
+      str += "_DImDis" + SolverPreDefinedModel.getDomainLambda();
+    } else if (SolverPreDefinedModel.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_BOUNDARIES)) {
+      str += "_DImDisOaB" + SolverPreDefinedModel.getDomainLambda();
+    } else if (SolverPreDefinedModel.getDomainElementsContinuity().equals(DomainContinuity.IMPOSE_DISCONTINUITY_ONLY_IN_DOMAIN)) {
+      str += "_DImDisOaD" + SolverPreDefinedModel.getDomainLambda();
     }
 
-    str += "_" + Solver.getBemAssembler();
+    str += "_" + SolverPreDefinedModel.getBemAssembler();
 
-    if (!Solver.getFirstBie().equals(BemProblemDriver.NONE)) {
-      str += "_[" + Solver.getFirstBie() + "-" + Solver.getFirstBieBoundaryFormulation() + "-" + Solver.getFirstBieDomainFormulation() + "]";
+    if (!SolverPreDefinedModel.getFirstBie().equals(BemProblemDriver.NONE)) {
+      str += "_[" + SolverPreDefinedModel.getFirstBie() + "-" + SolverPreDefinedModel.getFirstBieBoundaryFormulation() + "-" + SolverPreDefinedModel.getFirstBieDomainFormulation() + "]";
     }
 
-    if (!Solver.getSecondBie().equals(BemProblemDriver.NONE)) {
-      str += "_[" + Solver.getSecondBie() + "-" + Solver.getSecondBieBoundaryFormulation() + "-" + Solver.getSecondBieDomainFormulation() + "]";
+    if (!SolverPreDefinedModel.getSecondBie().equals(BemProblemDriver.NONE)) {
+      str += "_[" + SolverPreDefinedModel.getSecondBie() + "-" + SolverPreDefinedModel.getSecondBieBoundaryFormulation() + "-" + SolverPreDefinedModel.getSecondBieDomainFormulation() + "]";
     }
 
-    if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
+    if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
 
-      str += "_" + Solver.getNonLinearInitialField();
+      str += "_" + SolverPreDefinedModel.getNonLinearInitialField();
 
-      str += "_" + Solver.getIterativeStrategy();
+      str += "_" + SolverPreDefinedModel.getIterativeStrategy();
 
-      if (Solver.getJumpStartLoad()) {
+      if (SolverPreDefinedModel.getJumpStartLoad()) {
         str += "J";
       }
 
     }
 
-    str += "_" + Solver.getMaterial();
+    str += "_" + SolverPreDefinedModel.getMaterial();
 
     return str;
 

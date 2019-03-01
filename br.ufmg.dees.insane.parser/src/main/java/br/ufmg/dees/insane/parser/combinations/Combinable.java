@@ -27,6 +27,8 @@
 package br.ufmg.dees.insane.parser.combinations;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.assembler.Assembler.AssemblerFactory;
+import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -44,10 +46,13 @@ import br.ufmg.dees.insane.model.femmodel.shape.NcsTriangular;
 import br.ufmg.dees.insane.model.femmodel.shape.NcsUnidimensional;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -114,7 +119,7 @@ public abstract class Combinable implements Serializable {
   protected ArrayList<Shape> getValidShapesFromInsane() {
     throw new UnsupportedOperationException("Operation not supported");
   }
-
+  
   /**
    * Returns the analysis type list.
    * @return the analysis type list
@@ -1010,6 +1015,61 @@ public abstract class Combinable implements Serializable {
   }
 
   /**
+   * Returns a String array list with the equilibrium types possibilities.
+   * @return m the string array list
+   */
+  public ArrayList<String> getValidEquilibriumTypes() {
+    return EquilibriumPath.getValidEquilibriumTypesFromInsane();
+  }
+  
+  /**
+   * Returns a String array list with the specified equilibrium type.
+   * @return m the string array list
+   */
+  public int getEquilibriumType(String label) {
+    return EquilibriumPath.getEquilibriumType(label);
+  }
+  
+  /**
+   * Returns a String array list with the solver types possibilities.
+   * @return m the string array list
+   */
+  public ArrayList<String> getValidSolverTypes() {
+    return Solver.getValidSolverTypesFromInsane();
+  }
+  
+  /**
+   * Returns a String array list with the solver types possibilities.
+   * @return m the string array list
+   */
+  public SolverType getSolverType(String label) {
+    return Solver.getSolverType(label);
+  }
+  
+  /**
+   * Returns a String array list with the solver types possibilities.
+   * @return m the string array list
+   */
+  public String getSolverType(int index) {
+    return Solver.getSolverTypeLabel(index);
+  }
+  
+  
+  /**
+   * Returns a String array list with the solver types possibilities.
+   * @return m the string array list
+   */
+  public FemAssembler initAssembler(FemModel femModel, String solverTypeLabel, Solution solution) {
+    SolverType solverType = Solver.getSolverType(solverTypeLabel);
+    String solutionName = solution.getClass().getSimpleName();
+    FemAssembler femAssembler = (FemAssembler) AssemblerFactory.createInstance(femModel, solverType, solutionName);
+
+    return femAssembler;
+  }
+  
+  
+  
+  /**
    * Returns a Hash Map with the existing materials values.
    * @param key the material's name
    * @return the map with the materials values
@@ -1046,7 +1106,7 @@ public abstract class Combinable implements Serializable {
   }
 
   /**
-   * Returns a String array list with the instanciable material classes.
+   * Returns a String array list with the instantiable material classes.
    * @return m the string array list
    */
   @SuppressWarnings("unchecked")

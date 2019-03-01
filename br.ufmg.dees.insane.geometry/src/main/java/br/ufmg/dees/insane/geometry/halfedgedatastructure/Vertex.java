@@ -74,6 +74,18 @@ public class Vertex implements Serializable {
     this.keys = new ArrayList<String>();
     this.coords = (IPoint3d) coords;
   }
+  
+  /**
+   * The constructor of this class.
+   * @param id The vertex identification.
+   * @param point a point
+   */
+  public Vertex(String id, IPoint3d point) {
+    this.id = id;
+    this.values = new HashMap<String, Object>();
+    this.keys = new ArrayList<String>();
+    this.coords =  point;
+  }
 
   /**
    * Returns a value of this vertex.

@@ -27,11 +27,13 @@
 package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
 /**
  * A class defining an Equilibrium Path.
+ * 
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
  * @since March 2005, last modified September 2007
  */
@@ -49,6 +51,7 @@ public abstract class EquilibriumPath extends Solution implements Observer, Seri
 
   /**
    * Returns the current step.
+   * 
    * @return The current step.
    */
   public int getCurrentStep() {
@@ -57,6 +60,7 @@ public abstract class EquilibriumPath extends Solution implements Observer, Seri
 
   /**
    * Returns the numMaxSteps.
+   * 
    * @return the numMaxSteps
    */
   public int getNumMaxSteps() {
@@ -65,6 +69,7 @@ public abstract class EquilibriumPath extends Solution implements Observer, Seri
 
   /**
    * Sets the maximum number of steps.
+   * 
    * @param numMs the maximum number of steps
    */
   public void setNumMaxSteps(int numMs) {
@@ -80,10 +85,42 @@ public abstract class EquilibriumPath extends Solution implements Observer, Seri
 
   /**
    * Sets CurrentStep.
+   * 
    * @param cStep the currentStep to set
    */
   public void setCurrentStep(int cStep) {
     this.currentStep = cStep;
+  }
+
+  /**
+   * Returns the list of valid equilibrium types.
+   * @return the list of valid equilibrium types.
+   */
+  public static ArrayList<String> getValidEquilibriumTypesFromInsane() {
+    ArrayList<String> eqTypesId = new ArrayList<>();
+    eqTypesId.add("Tangent");
+    eqTypesId.add("Secant");
+    eqTypesId.add("Elastic");
+    return eqTypesId;
+  }
+
+  /**
+   * Returns the valid equilibrium type associated to the specified label.
+   * @param label the label associated to the valid equilibrium type.
+   * @return the valid equilibrium type associated to the specified label
+   */
+  public static int getEquilibriumType(String label) {
+    int eqType = 1;
+    if (label.equals("Tangent")) {
+      eqType = 1;
+    }
+    if (label.equals("Secant")) {
+      eqType = 2;
+    }
+    if (label.equals("Elastic")) {
+      eqType = 3;
+    }
+    return eqType;
   }
 
 }

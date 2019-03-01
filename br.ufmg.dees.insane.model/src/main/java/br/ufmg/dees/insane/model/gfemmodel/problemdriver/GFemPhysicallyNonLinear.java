@@ -64,7 +64,7 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
 
   @Override
   public String getLabel() {
-    return "GFEMPhysicallyNonLinear";
+    return GFemPhysicallyNonLinear.class.getSimpleName();
   }
 
   @Override

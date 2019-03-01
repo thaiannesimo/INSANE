@@ -40,6 +40,7 @@ import java.util.HashMap;
 
 /**
  * This class represents a seared constitutive model.
+ * 
  * @author Samuel Silva Penna
  * @since 26/05/2010
  */
@@ -153,6 +154,7 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
 
   /**
    * getEquivalentStrain.
+   * 
    * @param strainTensor strain
    * @return eqv strain
    */
@@ -223,6 +225,7 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
 
   /**
    * The method computes the unload law.
+   * 
    * @param eigenvalues strain eigenvalues.
    * @param am analysis model.
    * @param mat material.
@@ -297,7 +300,7 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     cv.put(SlfoCmSoDamageDeBorstFilter.IS_LOADING, new Boolean(true));
 
     int nIv = am.getNumberOfInternalVariables();
-    
+
     Tensor sEVp = new Tensor(2);
     previous.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, sEVp);
     previous.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, new Double(0.0));

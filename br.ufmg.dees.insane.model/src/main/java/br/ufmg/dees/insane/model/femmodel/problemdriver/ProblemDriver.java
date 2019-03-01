@@ -413,10 +413,10 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("GeometricallyNonLinearPlaneFrameModel3")) {
       return new GeometricallyNonLinearPlaneFrameModel3();
     }
-    if (s.equals("GeometricallyNonLinearTL")) {
+    if (s.equals("GeometricallyNonLinearTl")) {
       return new GeometricallyNonLinearTl();
     }
-    if (s.equals("GeometricallyNonLinearUL")) {
+    if (s.equals("GeometricallyNonLinearUl")) {
       return new GeometricallyNonLinearUl();
     }
     if (s.equals("KirchhoffThinPlate")) {
@@ -431,7 +431,7 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("PhysicallyNonLinear")) {
       return new PhysicallyNonLinear();
     }
-    if (s.equals("GFEMPhysicallyNonLinear")) {
+    if (s.equals(GFemPhysicallyNonLinear.class.getSimpleName())) {
       return new GFemPhysicallyNonLinear();
     }
     if (s.equals("ReissnerMindlinThinPlate")) {
