@@ -1592,14 +1592,14 @@ public class FillHedsFromElementsData {
                       }
                     } // End of <GeneralizedStresses>
                     
-                 // Read <DiscontinuitySurface>
+                    // Read <DiscontinuitySurface>
                     if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("DiscontinuitySurface"))) {
                       text = dgValue.getText().trim();
                       StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                       int tokens = stk.countTokens();
                       IVector aux = new IVector(3);
                       for (int i = 0; i < tokens; i++) {
-                    	  aux.setElement(i,  Double.parseDouble(stk.nextToken()));
+                        aux.setElement(i, Double.parseDouble(stk.nextToken()));
                       }
                       gaussPoint.setValue("DiscontinuitySurface", aux);
                     } // End of <DiscontinuitySurface>

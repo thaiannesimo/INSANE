@@ -937,12 +937,12 @@ public abstract class Model extends Observable {
     return penaltyParameter;
   }
 
-public LocalizationAnalysislDataManager getLocalizationDataManager() {
-	return LocalizationDataManager;
-}
+  public LocalizationAnalysislDataManager getLocalizationDataManager() {
+    return LocalizationDataManager;
+  }
 
-public void setLocalizationDataManager(LocalizationAnalysislDataManager localizationDataManager) {
-	LocalizationDataManager = localizationDataManager;
-}
+  public void setLocalizationDataManager(LocalizationAnalysislDataManager localizationDataManager) {
+    LocalizationDataManager = localizationDataManager;
+  }
 
 }

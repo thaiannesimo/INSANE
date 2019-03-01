@@ -43,9 +43,9 @@ public abstract class ModelDataManager {
   public abstract void init();
   
  
- public void compute() {
-   throw new UnsupportedOperationException("Operation not supported");
- }
+  public void compute() throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Returns the model.

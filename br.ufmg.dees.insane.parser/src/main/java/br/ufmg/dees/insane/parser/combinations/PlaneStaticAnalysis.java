@@ -601,10 +601,10 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       model.setLabel(dataStructure.getId());
 
       
-      if(isLocalizationAnalysisOn) {
-        LocalizationAnalysislDataManager localizationDM = new LocalizationAnalysislDataManager(model);
-        localizationDM.setActive(isLocalizationAnalysisOn);
-        model.setLocalizationDataManager(localizationDM);
+      if (isLocalizationAnalysisOn) {
+        LocalizationAnalysislDataManager localizationDm = new LocalizationAnalysislDataManager(model);
+        localizationDm.setActive(isLocalizationAnalysisOn);
+        model.setLocalizationDataManager(localizationDm);
       }
       
       // setting problemDriver

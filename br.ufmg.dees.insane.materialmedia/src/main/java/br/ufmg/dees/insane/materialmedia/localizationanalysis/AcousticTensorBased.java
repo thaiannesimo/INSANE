@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.localizationanalysis;
 
 /**
- * A class representing a localization analysis based on the acoustic tensor
+ * A class representing a localization analysis based on the acoustic tensor.
  * @author Lucas Fioresi
  *
  */

@@ -26,27 +26,25 @@
 
 package br.ufmg.dees.insane.model.modeldatamanager;
 
-import java.util.HashMap;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmMultipleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.localizationanalysis.CartesianParametrization;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+import java.util.HashMap;
+import java.util.ListIterator;
+
+
 
 public class LocalizationAnalysislDataManager extends ModelDataManager {
 
   private boolean isActive = false;
   
   /**
-   * The constructor of this class..
+   * The constructor of this class.
    */
   public LocalizationAnalysislDataManager() {
 
@@ -63,92 +61,25 @@ public class LocalizationAnalysislDataManager extends ModelDataManager {
 
   }
 
-  public void compute() {
+  @Override
+  public void compute() throws Exception {
     // checking strain localization
-    ListIterator<Element> it_elem = this.getModel().getElementsList().listIterator();
-    while (it_elem.hasNext()) {
-      Element elm = it_elem.next();
-      ListIterator<Degeneration> it_degen = elm.getDegenerations().listIterator();
-      while (it_degen.hasNext()) {
-        Degeneration degen = it_degen.next();
+    ListIterator<Element> itElem = this.getModel().getElementsList().listIterator();
+    while (itElem.hasNext()) {
+      Element elm = itElem.next();
+      ListIterator<Degeneration> itDegen = elm.getDegenerations().listIterator();
+      while (itDegen.hasNext()) {
+        Degeneration degen = itDegen.next();
         Material mat = degen.getMaterial();
         AnalysisModel am = degen.getRepresentation().getAnalysisModel();
         HashMap<Object, Object> cv = degen.getRepresentation().getConstitutiveVariables();
         UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) degen.getRepresentation().getCm();
-        UnifiedConstitutiveModelFilter cm_filter = ((UnifiedConstitutiveModel) degen.getRepresentation().getCm()).getFilter();
-
-        Tensor secantOperator = cm_filter.getSecantTensor(am, mat, cv);
-
-        // ajustes para fissuração distribuída em modelos planos
-        double g12 = secantOperator.getValue(1, 2, 1, 2);
-        secantOperator.setValue(1, 2, 1, 2, g12);
-        secantOperator.setValue(1, 2, 2, 1, g12);
-        secantOperator.setValue(2, 1, 1, 2, g12);
-        secantOperator.setValue(2, 1, 2, 1, g12);
-
-        // termos energeticamente inativos para dano isotrópico em modelos
-        // planos
-        double a = secantOperator.getValue(1, 1, 1, 1);
-        double b = secantOperator.getValue(1, 1, 2, 2);
-        double c = secantOperator.getValue(1, 2, 1, 2);
-        secantOperator.setValue(3, 3, 3, 3, a);
-        secantOperator.setValue(1, 1, 3, 3, b);
-        secantOperator.setValue(2, 2, 3, 3, b);
-        secantOperator.setValue(3, 3, 1, 1, b);
-        secantOperator.setValue(3, 3, 2, 2, b);
-        secantOperator.setValue(1, 3, 1, 3, c);
-        secantOperator.setValue(1, 3, 3, 1, c);
-        secantOperator.setValue(2, 3, 2, 3, c);
-        secantOperator.setValue(2, 3, 3, 2, c);
-        secantOperator.setValue(3, 1, 1, 3, c);
-        secantOperator.setValue(3, 1, 3, 1, c);
-        secantOperator.setValue(3, 2, 2, 3, c);
-        secantOperator.setValue(3, 2, 3, 2, c);
-
-        /*
-         * IMatrix ct = degen.mountCt(); boolean incipientWeakDiscontinuity2 =
-         * am.checksStrainLocalization(ct);
-         */
-
-        Tensor tangentOperator;
-
-        if (cm instanceof UcmMultipleLoadingFunction) {
-          Tensor loadingGrad = new Tensor(cm_filter.getLoadingFunctionPotential(am, mat, cv));
-          Tensor damageGrad = new Tensor(cm_filter.getInelasticPotential(am, mat, cv));
-          Tensor hardSoft = cm_filter.getHardeningSofteningPotential(am, mat, cv);
-          Tensor delta = new Tensor(damageGrad.mijvecnkl(loadingGrad));
-          Tensor deltaL = new Tensor(hardSoft.nmdotnmijkl(delta));
-          tangentOperator = new Tensor(secantOperator.add2(deltaL));
-        } else {
-          Tensor loadingGrad = new Tensor(cm_filter.getLoadingFunctionPotential(am, mat, cv));
-          Tensor damageGrad = new Tensor(cm_filter.getInelasticPotential(am, mat, cv));
-          double hardSoft = cm_filter.getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);
-          Tensor delta = new Tensor(damageGrad.ijveckl(loadingGrad));
-          if (cm_filter instanceof ElastoPlasticConstitutiveModelFilter) {
-            if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) == 0.0) {
-              tangentOperator = new Tensor(secantOperator);
-            } else {
-              Tensor aux = delta.scale2(hardSoft);
-              Tensor aux1 = secantOperator.add2(aux);
-              tangentOperator = new Tensor(aux1);
-            }
-          } else {
-            tangentOperator = new Tensor(secantOperator.add2(delta.scale2(hardSoft)));
-          }
-        }
+             
+        Tensor tangentOperator = cm.mountCtTensor(am, mat, cv);
 
         CartesianParametrization cp = new CartesianParametrization();
 
         boolean incipientWeakDiscontinuity = cp.checkStrainLocalization2(tangentOperator);
-        // boolean incipientWeakDiscontinuity =
-        // cp.checkPlaneElementOrtiz1987(tangentOperator);
-        // boolean incipientWeakDiscontinuity =
-        // cp.checkPlaneElement(tangentOperator);
-        // boolean incipientWeakDiscontinuity2 =
-        // cp.checkPlaneElementAdapted(tangentOperator);
-
-        // degen.setDiscontinuitySurface("DISCONTINUITY_SURFACE", new
-        // IVector(3));
         if (incipientWeakDiscontinuity) {
           System.out.println("Localização detectada!!");
           // System.out.println("Passo: "+stepCount);
@@ -159,14 +90,6 @@ public class LocalizationAnalysislDataManager extends ModelDataManager {
           // System.out.println("Direção normal à superfície de descontinuidade:
           // "+cp.getAuxDirection());
         }
-        /*
-         * if(incipientWeakDiscontinuity2) {
-         * System.out.println("=====Método Leandro======");
-         * System.out.println("Localização detectada!!");
-         * System.out.println("Passo: "+stepCount);
-         * System.out.println("Elemento: "+elm.getLabel());
-         * System.out.println("Ponto de integração: "+degen.getLabel()); }
-         */
       }
     }
   }
