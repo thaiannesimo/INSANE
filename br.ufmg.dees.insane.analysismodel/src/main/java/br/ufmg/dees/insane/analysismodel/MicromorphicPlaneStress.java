@@ -27,7 +27,9 @@
 package br.ufmg.dees.insane.analysismodel;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.io.Serializable;
 
@@ -41,7 +43,7 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
   private static final long serialVersionUID = 1L;
   
   /**
-   * Constructs a Plane Stress Analysis Model.
+   * Constructs a micromorphic plane stress analysis model.
    */
   public MicromorphicPlaneStress() {
     super();
@@ -50,6 +52,23 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
   @Override
   public String getLabel() {
     return this.getClass().getSimpleName();
+  }
+  
+  @Override
+  public StringPointValues getDofLabels() {
+    StringPointValues spv = new StringPointValues();
+    spv.addPointValue("d_u1");
+    spv.addPointValue("d_u2");
+    spv.addPointValue("d_phi11");
+    spv.addPointValue("d_phi22");
+    spv.addPointValue("d_phi12");
+    spv.addPointValue("d_phi21");
+    return spv;
+  }
+  
+  @Override
+  public int getNumberOfDof(int n) {
+    return (2 + 4) * n;
   }
   
   @Override // Energetically active.
@@ -75,14 +94,154 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
   }
   
   /**
-   * Mounts the micromorphic constitutive modulus of the plane stress case.
+   * Mounts the macromotion's state variable operator matrix accordingly to the plane stress case.
+   * 
+   * @param n The vector containing macromotion's shape functions in natural coordinates.
+   * 
+   * @return The macromotion's state variable operator matrix accordingly to the plane stress case.
+   */
+  public IMatrix getMacromotionStateVariablesOperator(IVector n) {
+    IMatrix matrixN = new IMatrix(2, 2 * (n.getSize()));
+    for (int i = 0; i < (n.getSize()); i++) {
+      for (int j = 0; j < 2; j++) {
+        matrixN.setElement(j, (2 * i) + j, n.getElement(i));
+      }
+    }
+    return matrixN;
+  }
+  
+  /**
+   * Mounts the micromotion's state variable operator matrix accordingly to the plane stress case.
+   * 
+   * @param n The vector containing micromotion's shape functions in natural coordinates.
+   * 
+   * @return The micromotion's state variable operator matrix accordingly to the plane stress case.
+   */
+  public IMatrix getMicromotionStateVariablesOperator(IVector n) {
+    IMatrix matrixNbar = new IMatrix(4, 4 * (n.getSize()));
+    for (int i = 0; i < (n.getSize()); i++) {
+      for (int j = 0; j < 4; j++) {
+        matrixNbar.setElement(j, (4 * i) + j, n.getElement(i));
+      }
+    }
+    return matrixNbar;
+  }
+    
+  /**
+   * Gets the rearrangement matrix accordingly to the plane stress case.
+   * 
+   * @return The rearrangement matrix accordingly to the plane stress case.
+   */  
+  public IMatrix getRearrangementMatrix() {
+    IMatrix matrixM = new IMatrix(4, 4);
+    matrixM.setElement(0, 0, 1.0);
+    matrixM.setElement(1, 1, 1.0);
+    matrixM.setElement(2, 3, 1.0);
+    matrixM.setElement(3, 2, 1.0);
+    return matrixM;
+  }
+  
+  /**
+   * Mounts the "transposed" micromotion's state variable operator matrix accordingly to the plane stress case.
+   * 
+   * @param n The vector containing micromotion's shape functions in natural coordinates.
+   * 
+   * @return The "transposed" micromotion's state variable operator matrix accordingly to the plane stress case.
+   */
+  public IMatrix getTransposedMicromotionStateVariablesOperator(IVector n) {
+    IMatrix matrixM = this.getRearrangementMatrix();
+    IMatrix matrixNbar = this.getMicromotionStateVariablesOperator(n);
+    IMatrix matrixNtbar = matrixM.mul2(matrixNbar);
+    return matrixNtbar;
+  }
+  
+  /**
+   * Mounts the "transposed" micromotion's state variable operator matrix accordingly to the plane stress case.
+   * 
+   * @param matrixNbar The micromotion's state variable operator matrix.
+   * 
+   * @return The "transposed" micromotion's state variable operator matrix accordingly to the plane stress case.
+   */
+  public IMatrix getTransposedMicromotionStateVariablesOperator(IMatrix matrixNbar) {
+    IMatrix matrixM = this.getRearrangementMatrix();
+    IMatrix matrixNtbar = matrixM.mul2(matrixNbar);
+    return matrixNtbar;
+  }
+  
+  /**
+   * Mounts the "symmetric" micromotion's state variable operator matrix accordingly to the plane stress case.
+   * 
+   * @param n The vector containing micromotion's shape functions in natural coordinates.
+   * 
+   * @return The "symmetric" micromotion's state variable operator matrix accordingly to the plane stress case.
+   */
+  public IMatrix getSymmetricMicromotionStateVariablesOperator(IVector n) {
+    IMatrix matrixNbar = this.getMicromotionStateVariablesOperator(n);
+    IMatrix matrixNtbar = this.getTransposedMicromotionStateVariablesOperator(matrixNbar);
+    IMatrix matrixNsbar = matrixNbar.add2(matrixNtbar).scale2(0.5);
+    return matrixNsbar;
+  }
+  
+  /**
+   * Returns the macromotion's internal variable operator matrix related to the plane stress case.
+   * 
+   * @param dL The matrix containing local derivates of macromotion's shape functions.
+   * @param cN The matrix containing macromotion's nodal coordinates in cartesian system.
+   * 
+   * @return The matrix representing the transformation between somes internal variable and macromotion's state variable (B_u)
+   */
+  public IMatrix getMacromotionInternalVariablesOperator(IMatrix dL, IMatrix cN) {
+    int nNos = dL.getNumCol();
+    IMatrix dG = new IMatrix(2, dL.getNumCol());
+    IMatrix operatorLuN = new IMatrix(4, (2 * nNos));
+    IMatrix j1 = this.invertJacobian(this.getJacobian(dL, cN));
+    dG.mul(j1, dL);
+    for (int i = 0; i < nNos; i++) {
+      operatorLuN.setElement(0, ((2 * i) + 0), dG.getElement(0, i));
+      operatorLuN.setElement(1, ((2 * i) + 1), dG.getElement(1, i));
+      operatorLuN.setElement(2, ((2 * i) + 0), dG.getElement(1, i));
+      operatorLuN.setElement(3, ((2 * i) + 1), dG.getElement(0, i));
+    }
+    IMatrix operatorBu = this.getRearrangementMatrix().mul2(operatorLuN);     
+    return operatorBu;
+  }
+  
+  /**
+   * Returns the micromotion's internal variable operator matrix related to the plane stress case.
+   * 
+   * @param dL The matrix containing local derivates of micromotion's shape functions.
+   * @param cN The matrix containing micromotion's nodal coordinates in cartesian system.
+   * 
+   * @return The matrix representing the transformation between somes internal variable and micromotion's state variable (B_phi)
+   */
+  public IMatrix getMicromotionInternalVariablesOperator(IMatrix dL, IMatrix cN) {
+    int nNos = dL.getNumCol();
+    IMatrix dG = new IMatrix(2, dL.getNumCol());
+    IMatrix operatorBphi = new IMatrix(8, (4 * nNos));
+    IMatrix j1 = this.invertJacobian(this.getJacobian(dL, cN));
+    dG.mul(j1, dL);
+    for (int i = 0; i < nNos; i++) {
+      operatorBphi.setElement(0, ((4 * i) + 0), dG.getElement(0, i));
+      operatorBphi.setElement(1, ((4 * i) + 1), dG.getElement(0, i));
+      operatorBphi.setElement(2, ((4 * i) + 2), dG.getElement(1, i));
+      operatorBphi.setElement(3, ((4 * i) + 3), dG.getElement(1, i));
+      operatorBphi.setElement(4, ((4 * i) + 1), dG.getElement(1, i));
+      operatorBphi.setElement(5, ((4 * i) + 0), dG.getElement(1, i));
+      operatorBphi.setElement(6, ((4 * i) + 3), dG.getElement(0, i));
+      operatorBphi.setElement(7, ((4 * i) + 2), dG.getElement(0, i));
+    }
+    return operatorBphi;
+  }
+  
+  /**
+   * Mounts the micromorphic constitutive modulus accordingly to the plane stress case.
    * 
    * @param tensorAklmn the constitutive modulus A_klmn of a micromorphic linear elastic isotropic material
    * @param tensorEklmn the constitutive modulus E_klmn of a micromorphic linear elastic isotropic material
    * @param tensorBklmn the constitutive modulus B_klmn of a micromorphic linear elastic isotropic material
    * @param tensorCklmnpq the constitutive modulus C_klmnpq of a micromorphic linear elastic isotropic material
    * 
-   * @return The micromorphic constitutive modulus of the plane stress case.
+   * @return The micromorphic constitutive modulus accordingly to the plane stress case.
    */
   public IMatrix[] getDualInternalVariablesOperator(Tensor tensorAklmn, Tensor tensorEklmn, Tensor tensorBklmn, Tensor tensorCklmnpq) {
    
