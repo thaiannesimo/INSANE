@@ -122,7 +122,15 @@ public class Parametric extends SolidMech {
         finalStiffnessMatrix.add(stiffnessMatrix);
       }      
     } else {
-      while (gns.hasNext()) {
+      while (gns.hasNext()) { // Considering the same discretization for macro and micromotion
+        Degeneration degeneration = gns.next();
+        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+        IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        IMatrix matrixNtbar = ((MicromorphicMedia) analysisModel).getTransposedMicromotionStateVariablesOperator(shapeFunction);
+        IMatrix matrixNsbar = ((MicromorphicMedia) analysisModel).getSymmetricMicromotionStateVariablesOperator(shapeFunction);
+        IMatrix matrixBu = ((MicromorphicMedia) analysisModel).getMacromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
+        IMatrix matrixBphi = ((MicromorphicMedia) analysisModel).getMicromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
         
       }      
     }

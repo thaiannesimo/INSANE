@@ -142,42 +142,66 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
   public IMatrix getMacromotionInternalVariablesOperator(IMatrix dL, IMatrix cN) {
     int nNos = dL.getNumCol();
     IMatrix dG = new IMatrix(2, dL.getNumCol());
-    IMatrix operatorLuN = new IMatrix(4, (2 * nNos));
+    IMatrix matrixLuN = new IMatrix(4, (2 * nNos));
     IMatrix j1 = this.invertJacobian(this.getJacobian(dL, cN));
     dG.mul(j1, dL);
     for (int i = 0; i < nNos; i++) {
-      operatorLuN.setElement(0, ((2 * i) + 0), dG.getElement(0, i));
-      operatorLuN.setElement(1, ((2 * i) + 1), dG.getElement(1, i));
-      operatorLuN.setElement(2, ((2 * i) + 0), dG.getElement(1, i));
-      operatorLuN.setElement(3, ((2 * i) + 1), dG.getElement(0, i));
+      matrixLuN.setElement(0, ((2 * i) + 0), dG.getElement(0, i));
+      matrixLuN.setElement(1, ((2 * i) + 1), dG.getElement(1, i));
+      matrixLuN.setElement(2, ((2 * i) + 0), dG.getElement(1, i));
+      matrixLuN.setElement(3, ((2 * i) + 1), dG.getElement(0, i));
     }
-    IMatrix operatorBu = this.getRearrangementMatrix().mul2(operatorLuN);     
-    return operatorBu;
+    IMatrix matrixBu = this.getRearrangementMatrix().mul2(matrixLuN);
+    return matrixBu;
   }
   
   @Override
   public IMatrix getMicromotionInternalVariablesOperator(IMatrix dL, IMatrix cN) {
     int nNos = dL.getNumCol();
     IMatrix dG = new IMatrix(2, dL.getNumCol());
-    IMatrix operatorBphi = new IMatrix(8, (4 * nNos));
+    IMatrix matrixBphi = new IMatrix(8, (4 * nNos));
     IMatrix j1 = this.invertJacobian(this.getJacobian(dL, cN));
     dG.mul(j1, dL);
     for (int i = 0; i < nNos; i++) {
-      operatorBphi.setElement(0, ((4 * i) + 0), dG.getElement(0, i));
-      operatorBphi.setElement(1, ((4 * i) + 1), dG.getElement(0, i));
-      operatorBphi.setElement(2, ((4 * i) + 2), dG.getElement(1, i));
-      operatorBphi.setElement(3, ((4 * i) + 3), dG.getElement(1, i));
-      operatorBphi.setElement(4, ((4 * i) + 1), dG.getElement(1, i));
-      operatorBphi.setElement(5, ((4 * i) + 0), dG.getElement(1, i));
-      operatorBphi.setElement(6, ((4 * i) + 3), dG.getElement(0, i));
-      operatorBphi.setElement(7, ((4 * i) + 2), dG.getElement(0, i));
+      matrixBphi.setElement(0, ((4 * i) + 0), dG.getElement(0, i));
+      matrixBphi.setElement(1, ((4 * i) + 1), dG.getElement(0, i));
+      matrixBphi.setElement(2, ((4 * i) + 2), dG.getElement(1, i));
+      matrixBphi.setElement(3, ((4 * i) + 3), dG.getElement(1, i));
+      matrixBphi.setElement(4, ((4 * i) + 1), dG.getElement(1, i));
+      matrixBphi.setElement(5, ((4 * i) + 0), dG.getElement(1, i));
+      matrixBphi.setElement(6, ((4 * i) + 3), dG.getElement(0, i));
+      matrixBphi.setElement(7, ((4 * i) + 2), dG.getElement(0, i));
     }
-    return operatorBphi;
+    return matrixBphi;
   }
   
   @Override
-  public IMatrix[] getDualInternalVariablesOperators(Tensor tensorAklmn, Tensor tensorEklmn, Tensor tensorBklmn, Tensor tensorCklmnpq) {
-   
+  public IMatrix getDualInternalVariablesOperator(IMatrix e) {  
+    
+    double lambda = e.getElement(0, 0);
+    double mu =     e.getElement(0, 1);
+    double kappa =  e.getElement(0, 2);
+    double nu =     e.getElement(0, 3);
+    double sigma =  e.getElement(0, 4);
+    double tau =    e.getElement(0, 5);
+    double eta =    e.getElement(0, 6);
+    double tau1 =   e.getElement(0, 7);
+    double tau2 =   e.getElement(0, 8);
+    double tau3 =   e.getElement(0, 9);
+    double tau4 =   e.getElement(0, 10);
+    double tau5 =   e.getElement(0, 11);
+    double tau6 =   e.getElement(0, 12);
+    double tau7 =   e.getElement(0, 13);
+    double tau8 =   e.getElement(0, 14);
+    double tau9 =   e.getElement(0, 15);
+    double tau10 =  e.getElement(0, 16);
+    double tau11 =  e.getElement(0, 17);
+    
+    Tensor tensorAklmn = super.getAklmnTensor(lambda, mu, kappa);
+    Tensor tensorEklmn = super.getEklmnTensor(lambda, mu, nu, sigma);
+    Tensor tensorBklmn = super.getBklmnTensor(lambda, mu, nu, sigma, tau, eta);
+    Tensor tensorCklmnpq = super.getCklmnpqTensor(tau1, tau2, tau3, tau4, tau5, tau6, tau7, tau8, tau9, tau10, tau11);
+    
     // Constitutive modulus planeStressAklmn, planeStressEklmn and planeStressBklmn
     
     IMatrix aux = new IMatrix(9, 9);
@@ -474,17 +498,11 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
     
     auxSub11.add(auxSub12.mul2(auxSub22.pseudoInverse().mul2(auxSub21.scale2(-1))));
     
-    IMatrix planeStressAklmn = new IMatrix(4, 4);    
-    auxSub11.copySubMatrix(0, 0, 4, 4, 0, 0, planeStressAklmn);
+    IMatrix constitutiveModule = new IMatrix(16, 16);
     
-    IMatrix planeStressEklmn = new IMatrix(4, 4);
-    auxSub11.copySubMatrix(0, 4, 4, 3, 0, 0, planeStressEklmn);
-    planeStressEklmn.setColumn(3, planeStressEklmn.getColumn(2));
-    
-    IMatrix planeStressBklmn = new IMatrix(4, 4);
-    auxSub11.copySubMatrix(4, 4, 3, 3, 0, 0, planeStressBklmn);
-    planeStressBklmn.setRow(3, planeStressBklmn.getRowInVectorForm(2));
-    planeStressBklmn.setColumn(3, planeStressBklmn.getColumn(2));
+    constitutiveModule.add(auxSub11, 0, 0);
+    constitutiveModule.setRow(7, constitutiveModule.getRowInVectorForm(6));
+    constitutiveModule.setColumn(7, constitutiveModule.getColumn(6));
     
     // Constitutive module planeStressCklmnpq
 
@@ -600,10 +618,8 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
     aux.copySubMatrix(4, 4, 3, 3, 0, 0, auxSub22);
     
     auxSub11.add(auxSub12.mul2(auxSub22.pseudoInverse().mul2(auxSub21.scale2(-1))));
-        
-    IMatrix planeStressCklmnpq = new IMatrix(8, 8);
     
-    planeStressCklmnpq.add(auxSub11, 0, 0);
+    constitutiveModule.add(auxSub11, 8, 8);
     
     aux.setZero();
     
@@ -718,13 +734,11 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
     
     auxSub11.add(auxSub12.mul2(auxSub22.pseudoInverse().mul2(auxSub21.scale2(-1))));
     
-    planeStressCklmnpq.add(auxSub11, 4, 4);
+    constitutiveModule.add(auxSub11, 12, 12);
         
-    // Return constitutive modulus    
-        
-    IMatrix[] constitutiveModulus = {planeStressAklmn, planeStressEklmn, planeStressBklmn, planeStressCklmnpq};
+    // Return constitutive module
     
-    return constitutiveModulus;
+    return constitutiveModule;
   }
   
 }
