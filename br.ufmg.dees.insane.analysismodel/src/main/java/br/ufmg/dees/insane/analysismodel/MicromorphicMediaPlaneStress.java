@@ -29,46 +29,26 @@ package br.ufmg.dees.insane.analysismodel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-
-import java.io.Serializable;
 
 /**
- * A class representing MicromorphicPlaneStress.
+ * A class representing an analysis model for a micromorphic continuum in a plane stress state.
  * @author Leandro Lopes
  * @since 28/02/2019, last modified February 2019
  */
-public class MicromorphicPlaneStress extends PlaneStress implements Serializable {
+public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
 
   private static final long serialVersionUID = 1L;
   
   /**
-   * Constructs a micromorphic plane stress analysis model.
+   * Constructs an analysis model for a micromorphic continuum in a plane stress state.
    */
-  public MicromorphicPlaneStress() {
+  public MicromorphicMediaPlaneStress() {
     super();
   }
   
   @Override
   public String getLabel() {
     return this.getClass().getSimpleName();
-  }
-  
-  @Override
-  public StringPointValues getDofLabels() {
-    StringPointValues spv = new StringPointValues();
-    spv.addPointValue("d_u1");
-    spv.addPointValue("d_u2");
-    spv.addPointValue("d_phi11");
-    spv.addPointValue("d_phi22");
-    spv.addPointValue("d_phi12");
-    spv.addPointValue("d_phi21");
-    return spv;
-  }
-  
-  @Override
-  public int getNumberOfDof(int n) {
-    return (2 + 4) * n;
   }
   
   @Override // Energetically active.
@@ -93,13 +73,7 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
     return dLabels;
   }
   
-  /**
-   * Mounts the macromotion's state variable operator matrix accordingly to the plane stress case.
-   * 
-   * @param n The vector containing macromotion's shape functions in natural coordinates.
-   * 
-   * @return The macromotion's state variable operator matrix accordingly to the plane stress case.
-   */
+  @Override
   public IMatrix getMacromotionStateVariablesOperator(IVector n) {
     IMatrix matrixN = new IMatrix(2, 2 * (n.getSize()));
     for (int i = 0; i < (n.getSize()); i++) {
@@ -110,13 +84,7 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
     return matrixN;
   }
   
-  /**
-   * Mounts the micromotion's state variable operator matrix accordingly to the plane stress case.
-   * 
-   * @param n The vector containing micromotion's shape functions in natural coordinates.
-   * 
-   * @return The micromotion's state variable operator matrix accordingly to the plane stress case.
-   */
+  @Override
   public IMatrix getMicromotionStateVariablesOperator(IVector n) {
     IMatrix matrixNbar = new IMatrix(4, 4 * (n.getSize()));
     for (int i = 0; i < (n.getSize()); i++) {
@@ -128,9 +96,9 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
   }
     
   /**
-   * Gets the rearrangement matrix accordingly to the plane stress case.
+   * Gets the rearrangement matrix accordingly to the plane stress state.
    * 
-   * @return The rearrangement matrix accordingly to the plane stress case.
+   * @return The rearrangement matrix accordingly to the plane stress state.
    */  
   public IMatrix getRearrangementMatrix() {
     IMatrix matrixM = new IMatrix(4, 4);
@@ -141,13 +109,7 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
     return matrixM;
   }
   
-  /**
-   * Mounts the "transposed" micromotion's state variable operator matrix accordingly to the plane stress case.
-   * 
-   * @param n The vector containing micromotion's shape functions in natural coordinates.
-   * 
-   * @return The "transposed" micromotion's state variable operator matrix accordingly to the plane stress case.
-   */
+  @Override
   public IMatrix getTransposedMicromotionStateVariablesOperator(IVector n) {
     IMatrix matrixM = this.getRearrangementMatrix();
     IMatrix matrixNbar = this.getMicromotionStateVariablesOperator(n);
@@ -156,11 +118,11 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
   }
   
   /**
-   * Mounts the "transposed" micromotion's state variable operator matrix accordingly to the plane stress case.
+   * Mounts the "transposed" micromotion's state variable operator matrix accordingly to the plane stress state.
    * 
    * @param matrixNbar The micromotion's state variable operator matrix.
    * 
-   * @return The "transposed" micromotion's state variable operator matrix accordingly to the plane stress case.
+   * @return The "transposed" micromotion's state variable operator matrix accordingly to the plane stress state.
    */
   public IMatrix getTransposedMicromotionStateVariablesOperator(IMatrix matrixNbar) {
     IMatrix matrixM = this.getRearrangementMatrix();
@@ -168,13 +130,7 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
     return matrixNtbar;
   }
   
-  /**
-   * Mounts the "symmetric" micromotion's state variable operator matrix accordingly to the plane stress case.
-   * 
-   * @param n The vector containing micromotion's shape functions in natural coordinates.
-   * 
-   * @return The "symmetric" micromotion's state variable operator matrix accordingly to the plane stress case.
-   */
+  @Override
   public IMatrix getSymmetricMicromotionStateVariablesOperator(IVector n) {
     IMatrix matrixNbar = this.getMicromotionStateVariablesOperator(n);
     IMatrix matrixNtbar = this.getTransposedMicromotionStateVariablesOperator(matrixNbar);
@@ -182,14 +138,7 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
     return matrixNsbar;
   }
   
-  /**
-   * Returns the macromotion's internal variable operator matrix related to the plane stress case.
-   * 
-   * @param dL The matrix containing local derivates of macromotion's shape functions.
-   * @param cN The matrix containing macromotion's nodal coordinates in cartesian system.
-   * 
-   * @return The matrix representing the transformation between somes internal variable and macromotion's state variable (B_u)
-   */
+  @Override
   public IMatrix getMacromotionInternalVariablesOperator(IMatrix dL, IMatrix cN) {
     int nNos = dL.getNumCol();
     IMatrix dG = new IMatrix(2, dL.getNumCol());
@@ -206,14 +155,7 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
     return operatorBu;
   }
   
-  /**
-   * Returns the micromotion's internal variable operator matrix related to the plane stress case.
-   * 
-   * @param dL The matrix containing local derivates of micromotion's shape functions.
-   * @param cN The matrix containing micromotion's nodal coordinates in cartesian system.
-   * 
-   * @return The matrix representing the transformation between somes internal variable and micromotion's state variable (B_phi)
-   */
+  @Override
   public IMatrix getMicromotionInternalVariablesOperator(IMatrix dL, IMatrix cN) {
     int nNos = dL.getNumCol();
     IMatrix dG = new IMatrix(2, dL.getNumCol());
@@ -233,17 +175,8 @@ public class MicromorphicPlaneStress extends PlaneStress implements Serializable
     return operatorBphi;
   }
   
-  /**
-   * Mounts the micromorphic constitutive modulus accordingly to the plane stress case.
-   * 
-   * @param tensorAklmn the constitutive modulus A_klmn of a micromorphic linear elastic isotropic material
-   * @param tensorEklmn the constitutive modulus E_klmn of a micromorphic linear elastic isotropic material
-   * @param tensorBklmn the constitutive modulus B_klmn of a micromorphic linear elastic isotropic material
-   * @param tensorCklmnpq the constitutive modulus C_klmnpq of a micromorphic linear elastic isotropic material
-   * 
-   * @return The micromorphic constitutive modulus accordingly to the plane stress case.
-   */
-  public IMatrix[] getDualInternalVariablesOperator(Tensor tensorAklmn, Tensor tensorEklmn, Tensor tensorBklmn, Tensor tensorCklmnpq) {
+  @Override
+  public IMatrix[] getDualInternalVariablesOperators(Tensor tensorAklmn, Tensor tensorEklmn, Tensor tensorBklmn, Tensor tensorCklmnpq) {
    
     // Constitutive modulus planeStressAklmn, planeStressEklmn and planeStressBklmn
     
