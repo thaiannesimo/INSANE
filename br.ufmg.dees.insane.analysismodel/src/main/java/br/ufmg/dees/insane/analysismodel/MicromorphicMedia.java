@@ -38,6 +38,81 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 public abstract class MicromorphicMedia extends GeneralizedContinuum {
 
   private static final long serialVersionUID = 1L;
+  
+  @Override
+  public int getNumberOfDof(int n) {
+    return this.getNumberOfMacroDof(n) + this.getNumberOfMicroDof(n);
+  }
+  
+  /**
+   * Returns the number of macromotion's degrees of freedom.
+   * 
+   * @param n The number of nodes of macromotion's discretization.
+   * 
+   * @return The number of macromotion's degrees of freedom.
+   */
+  public abstract int getNumberOfMacroDof(int n);
+  
+  /**
+   * Returns the number of micromotion's degrees of freedom.
+   * 
+   * @param n The number of nodes of micromotion's discretization..
+   * 
+   * @return The number of micromotion's degrees of freedom.
+   */
+  public abstract int getNumberOfMicroDof(int n);
+  
+  @Override // Energetically active.
+  public int getNumberOfInternalVariables() {
+    return this.getNumberOfRelativeDeformationComponents() + this.getNumberOfMicrodeformationComponents() + this.getNumberOfMicrodeformationGradientComponents();
+  }
+  
+  /**
+   * Returns the number of relative deformation components according to the analysis model.
+   * 
+   * @return The number of relative deformation components according to the analysis model.
+   */
+  public abstract int getNumberOfRelativeDeformationComponents();
+  
+  /**
+   * Returns the number of microdeformation components according to the analysis model.
+   * 
+   * @return The number of microdeformation components according to the analysis model.
+   */  
+  public abstract int getNumberOfMicrodeformationComponents();
+  
+  /**
+   * Returns the number of microdeformation gradient components according to the analysis model.
+   * 
+   * @return The number of microdeformation gradient components according to the analysis model.
+   */  
+  public abstract int getNumberOfMicrodeformationGradientComponents();
+    
+  @Override
+  public int getNumberOfDualInternalVariables() {
+    return this.getNumberOfStressComponents() + this.getNumberOfMicrostressAverageComponents() + this.getNumberOfStressMomentComponents();
+  }
+  
+  /**
+   * Returns the number of stress components according to the analysis model.
+   * 
+   * @return The number of stress components according to the analysis model.
+   */   
+  public abstract int getNumberOfStressComponents();
+  
+  /**
+   * Returns the number of microstress average components according to the analysis model.
+   * 
+   * @return The number of microstress average components according to the analysis model.
+   */   
+  public abstract int getNumberOfMicrostressAverageComponents();
+  
+  /**
+   * Returns the number of stress moment components according to the analysis model.
+   * 
+   * @return The number of stress moment components according to the analysis model.
+   */    
+  public abstract int getNumberOfStressMomentComponents();
    
   /**
    * Mounts the macromotion's state variable operator matrix accordingly to the analysis model.

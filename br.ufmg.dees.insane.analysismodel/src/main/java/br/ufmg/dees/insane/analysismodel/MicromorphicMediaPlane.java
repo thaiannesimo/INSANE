@@ -156,10 +156,15 @@ public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
     }
     return b;
   }
-
+ 
   @Override
-  public int getNumberOfDof(int n) {
-    return (2 + 4) * n;
+  public int getNumberOfMacroDof(int n) {
+    return 2 * n;
+  }
+  
+  @Override
+  public int getNumberOfMicroDof(int n) {
+    return 4 * n;
   }
 
 }

@@ -52,13 +52,33 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
   }
   
   @Override // Energetically active.
-  public int getNumberOfInternalVariables() {
-    return 4 + 4 + 8;
+  public int getNumberOfRelativeDeformationComponents() {
+    return 4;
+  }
+  
+  @Override // Energetically active.
+  public int getNumberOfMicrodeformationComponents() {
+    return 4;
+  }
+  
+  @Override // Energetically active.
+  public int getNumberOfMicrodeformationGradientComponents() {
+    return 8;
   }
   
   @Override
-  public int getNumberOfDualInternalVariables() {
-    return 4 + 4 + 8;
+  public int getNumberOfStressComponents() {
+    return 4;
+  }
+  
+  @Override
+  public int getNumberOfMicrostressAverageComponents() {
+    return 4;
+  }
+  
+  @Override
+  public int getNumberOfStressMomentComponents() {
+    return 8;
   }
   
   @Override
