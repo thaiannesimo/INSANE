@@ -458,6 +458,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     if (instance.equals("PrescribedDegeneration")) {
       PrescribedDegeneration deg = new PrescribedDegeneration();
       deg.setOriginalLabel(label);
+      deg.setHeight(0.0);
       deg.setDegenerationValues2((HashMap<String, Double>) values);
       this.getDegenerationsMap().put(label, deg);
     }

@@ -1141,6 +1141,9 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(MzcPlaneShell.class.getSimpleName())) {
       return new MzcPlaneShell();
     }
+    if (s.equals(MicromorphicMediaPlaneStress.class.getSimpleName())) {
+      return new MicromorphicMediaPlaneStress();
+    }
     if (s.equals(MicroPolarPlaneStress.class.getSimpleName())) {
       return new MicroPolarPlaneStress();
     }

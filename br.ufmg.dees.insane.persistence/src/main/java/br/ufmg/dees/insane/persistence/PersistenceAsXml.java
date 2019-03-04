@@ -116,12 +116,14 @@ import br.ufmg.dees.insane.materialmedia.material.LemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LinearBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.MaterialKeys;
 import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsMisesDruckerPragerMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsModifiedDamage;
+import br.ufmg.dees.insane.materialmedia.material.MicromorphicLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MomentCurvatureMaterial;
@@ -385,7 +387,6 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
-
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and
@@ -2906,7 +2907,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Eta"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(MicromorphicMaterial.ETA, Double.parseDouble(text));
+              if (!(mat instanceof MicromorphicLinearElasticIsotropic)) {
+                mat.setMaterialValues(MicromorphicMaterial.ETA, Double.parseDouble(text));                
+              }
             }
             // Read "<LengthBending ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LengthBending"));
@@ -3688,6 +3691,132 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   }
                 }
               }
+            }
+            
+            // Read "<Lambda ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Lambda"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.LAMBDA, Double.parseDouble(text));
+            }
+            
+            // Read "<Mu ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Mu"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.MU, Double.parseDouble(text));
+            }
+            
+            // Read "<Kappa ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Kappa"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.KAPPA, Double.parseDouble(text));
+            }
+            
+            // Read "<Nu ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Nu"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.NU, Double.parseDouble(text));
+            }
+            
+            // Read "<Sigma ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Sigma"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.SIGMA, Double.parseDouble(text));
+            }
+            
+            // Read "<Tau ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Tau"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.TAU, Double.parseDouble(text));
+            }
+            
+            // Read "<Eta ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Eta"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.ETA, Double.parseDouble(text));
+            }
+            
+            // Read "<Tau_1 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Tau_1"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.TAU_1, Double.parseDouble(text));
+            }
+            
+            // Read "<Tau_2 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Tau_2"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.TAU_2, Double.parseDouble(text));
+            }
+            
+            // Read "<Tau_3 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Tau_3"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.TAU_3, Double.parseDouble(text));
+            }
+            
+            // Read "<Tau_4 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Tau_4"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.TAU_4, Double.parseDouble(text));
+            }
+            
+            // Read "<Tau_5 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Tau_5"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.TAU_5, Double.parseDouble(text));
+            }
+            
+            // Read "<Tau_6 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Tau_6"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.TAU_6, Double.parseDouble(text));
+            }
+            
+            // Read "<Tau_7 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Tau_7"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.TAU_7, Double.parseDouble(text));
+            }
+            
+            // Read "<Tau_8 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Tau_8"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.TAU_8, Double.parseDouble(text));
+            }
+            
+            // Read "<Tau_9 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Tau_9"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.TAU_9, Double.parseDouble(text));
+            }
+            
+            // Read "<Tau_10 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Tau_10"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.TAU_10, Double.parseDouble(text));
+            }
+            
+            // Read "<Tau_11 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Tau_11"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.TAU_11, Double.parseDouble(text));
             }
 
             model.add(mat);
@@ -9155,6 +9284,118 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmInitialCrackShearStiffness.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS))));
           elmMaterial.addChild(elmInitialCrackShearStiffness);
         }
+        
+        // Micromorphic linear elastic isotropic material parameters
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.LAMBDA)) {
+          OMElement elmLambda = fac.createOMElement("Lambda", omNs);
+          elmLambda.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.LAMBDA))));
+          elmMaterial.addChild(elmLambda);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.MU)) {
+          OMElement elmMu = fac.createOMElement("Mu", omNs);
+          elmMu.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.MU))));
+          elmMaterial.addChild(elmMu);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.KAPPA)) {
+          OMElement elmKappa = fac.createOMElement("Kappa", omNs);
+          elmKappa.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.KAPPA))));
+          elmMaterial.addChild(elmKappa);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.NU)) {
+          OMElement elmNu = fac.createOMElement("Nu", omNs);
+          elmNu.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.NU))));
+          elmMaterial.addChild(elmNu);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.SIGMA)) {
+          OMElement elmSigma = fac.createOMElement("Sigma", omNs);
+          elmSigma.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.SIGMA))));
+          elmMaterial.addChild(elmSigma);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.TAU)) {
+          OMElement elmTau = fac.createOMElement("Tau", omNs);
+          elmTau.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.TAU))));
+          elmMaterial.addChild(elmTau);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.ETA)) {
+          OMElement elmEta = fac.createOMElement("Eta", omNs);
+          elmEta.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.ETA))));
+          elmMaterial.addChild(elmEta);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.TAU_1)) {
+          OMElement elmTau1 = fac.createOMElement("Tau_1", omNs);
+          elmTau1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.TAU_1))));
+          elmMaterial.addChild(elmTau1);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.TAU_2)) {
+          OMElement elmTau2 = fac.createOMElement("Tau_2", omNs);
+          elmTau2.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.TAU_2))));
+          elmMaterial.addChild(elmTau2);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.TAU_3)) {
+          OMElement elmTau3 = fac.createOMElement("Tau_3", omNs);
+          elmTau3.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.TAU_3))));
+          elmMaterial.addChild(elmTau3);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.TAU_4)) {
+          OMElement elmTau4 = fac.createOMElement("Tau_4", omNs);
+          elmTau4.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.TAU_4))));
+          elmMaterial.addChild(elmTau4);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.TAU_5)) {
+          OMElement elmTau5 = fac.createOMElement("Tau_5", omNs);
+          elmTau5.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.TAU_5))));
+          elmMaterial.addChild(elmTau5);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.TAU_6)) {
+          OMElement elmTau6 = fac.createOMElement("Tau_6", omNs);
+          elmTau6.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.TAU_6))));
+          elmMaterial.addChild(elmTau6);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.TAU_7)) {
+          OMElement elmTau7 = fac.createOMElement("Tau_7", omNs);
+          elmTau7.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.TAU_7))));
+          elmMaterial.addChild(elmTau7);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.TAU_8)) {
+          OMElement elmTau8 = fac.createOMElement("Tau_8", omNs);
+          elmTau8.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.TAU_8))));
+          elmMaterial.addChild(elmTau8);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.TAU_9)) {
+          OMElement elmTau9 = fac.createOMElement("Tau_9", omNs);
+          elmTau9.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.TAU_9))));
+          elmMaterial.addChild(elmTau9);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.TAU_10)) {
+          OMElement elmTau10 = fac.createOMElement("Tau_10", omNs);
+          elmTau10.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.TAU_10))));
+          elmMaterial.addChild(elmTau10);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.TAU_11)) {
+          OMElement elmTau11 = fac.createOMElement("Tau_11", omNs);
+          elmTau11.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.TAU_11))));
+          elmMaterial.addChild(elmTau11);
+        }
+        
+        // End of micromorphic linear elastic isotropic material parameters
 
         // if (material instanceof MomentCurvatureMaterial) {
         // OMElement elmTagBondLawX = fac.createOMElement("BondLawX",
@@ -9806,7 +10047,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmCsMaterial.addChild(fac.createOMText(((PrescribedDegeneration) dg).getMaterial().getLabel()));
           elmDegeneration.addChild(elmCsMaterial);
           // Creating elements "Thickness"
-          if (((PrescribedDegeneration) dg).getHeight() != 0) {
+          if (((PrescribedDegeneration) dg).getThickness() != 0) {
             OMElement elmThickness = fac.createOMElement("Thickness", omNs);
             fmt.applyPattern("##0.0000000");
             elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getThickness()))));
