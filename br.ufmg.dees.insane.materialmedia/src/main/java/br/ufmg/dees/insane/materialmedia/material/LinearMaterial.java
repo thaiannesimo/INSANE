@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.OnePointConstModel;
@@ -52,9 +53,9 @@ public class LinearMaterial extends Material {
 
   @Override
   public boolean isCombinable(ConstitutiveModel cm, AnalysisModel am) {
-    if (cm instanceof LinearElasticConstModel) {
+    if (cm instanceof LinearElasticConstModel && !(am instanceof MicromorphicMedia)) {
       return true;
-    } else if (cm instanceof OnePointConstModel) {
+    } else if (cm instanceof OnePointConstModel && !(am instanceof MicromorphicMedia)) {
       return true;
     }
     return false;

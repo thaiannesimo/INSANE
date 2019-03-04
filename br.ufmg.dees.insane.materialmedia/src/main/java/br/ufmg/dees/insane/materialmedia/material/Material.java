@@ -307,8 +307,8 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new ConcreteSun1993());
     imats.add(new Leukart());
     imats.add(new LeukartRammMaterial());
-    imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0)); // Default parameters for steel: E = 2.0e8 kN/m2; G = 7.7e7 kN/m2; ni = 0.3; shearFactor = 1.0; thermal dilatation coeff. = 1.2e-5 1/C; density = 7850.0 kg/m3
-    imats.add(new MicromorphicLinearElasticIsotropic(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+    imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0));
+    imats.add(new MicromorphicLinearElasticIsotropic(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0));
     imats.add(new LinearElasticOrthotropic(2.0e8, 2.0e8, 2.0e8, 0.3, 0.3, 0.3, 7.7e7, 7.7e7, 7.7e7));
     imats.add(new LinearPlasticIsotropic());
     imats.add(new Ozbolt());

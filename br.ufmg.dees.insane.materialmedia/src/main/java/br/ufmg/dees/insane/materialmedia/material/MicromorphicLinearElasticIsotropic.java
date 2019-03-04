@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.util.documentation.Documentable;
@@ -220,7 +220,7 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
 
   @Override
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
-    if (constModel instanceof LinearElasticConstModel && am instanceof PlaneStress) {
+    if (constModel instanceof LinearElasticConstModel && am instanceof MicromorphicMedia) {
       return true;
     }
     return false;

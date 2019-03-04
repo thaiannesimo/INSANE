@@ -83,13 +83,13 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
   
   @Override
   public String[] getInternalVariablesLabels() {
-    String[] dLabels = {"Epsilon_11", "Epsilon_22", "Epsilon_12", "Epsilon_21", "e_11", "e_22", "e_12", "e_21", "Gamma_111", "Gamma_221", "Gamma_122", "Gamma_212", "Gamma_222", "Gamma_112", "Gamma_211", "Gamma_121"};
+    String[] dLabels = {"Epsilon_xx", "Epsilon_yy", "Epsilon_xy", "Epsilon_yx", "e_xx", "e_yy", "e_xy", "e_yx", "Gamma_xxx", "Gamma_yyx", "Gamma_xyy", "Gamma_yxy", "Gamma_yyy", "Gamma_xxy", "Gamma_yxx", "Gamma_xyx"};
     return dLabels;
   }
 
   @Override
   public String[] getDualInternalVariablesLabels() {
-    String[] dLabels = {"t_11", "t_22", "t_12", "t_21", "s_11", "s_22", "s_12", "s_21", "m_111", "m_122", "m_212", "m_221", "m_222", "m_211", "m_121", "m_112"};
+    String[] dLabels = {"t_xx", "t_yy", "t_xy", "t_yx", "s_xx", "s_yy", "s_xy", "s_yx", "m_xxx", "m_xyy", "m_yxy", "m_yyx", "m_yyy", "m_yxx", "m_xyx", "m_xxy"};
     return dLabels;
   }
   

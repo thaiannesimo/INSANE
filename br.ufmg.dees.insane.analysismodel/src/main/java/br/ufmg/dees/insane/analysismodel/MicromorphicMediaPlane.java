@@ -120,28 +120,28 @@ public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
   @Override
   public StringPointValues getDofLabels() {
     StringPointValues spv = new StringPointValues();
-    spv.addPointValue("d_u1");
-    spv.addPointValue("d_u2");
-    spv.addPointValue("d_phi11");
-    spv.addPointValue("d_phi22");
-    spv.addPointValue("d_phi12");
-    spv.addPointValue("d_phi21");
+    spv.addPointValue("Dx");
+    spv.addPointValue("Dy");
+    spv.addPointValue("Phixx");
+    spv.addPointValue("Phiyy");
+    spv.addPointValue("Phixy");
+    spv.addPointValue("Phiyx");
     return spv;
   }
 
   @Override
   public int getDofIndex(String s, int nDof) {
-    if (s.trim().equals("d_u1")) {
+    if (s.trim().equals("Dx")) {
       return 0;
-    } else if (s.trim().equals("d_u2")) {
+    } else if (s.trim().equals("Dy")) {
       return 1;
-    } else if (s.trim().equals("d_phi11")) {
+    } else if (s.trim().equals("Phixx")) {
       return 2;
-    } else if (s.trim().equals("d_phi22")) {
+    } else if (s.trim().equals("Phiyy")) {
       return 3;
-    } else if (s.trim().equals("d_phi12")) {
+    } else if (s.trim().equals("Phixy")) {
       return 4;
-    } else if (s.trim().equals("d_phi21")) {
+    } else if (s.trim().equals("Phiyx")) {
       return 5;
     } else {
       return -1;
@@ -151,7 +151,7 @@ public abstract class MicromorphicMediaPlane extends MicromorphicMedia {
   @Override
   public boolean containsDofLabel(String s) {
     boolean b = false;
-    if (s.trim().equals("d_u1") || s.trim().equals("d_u2") || s.trim().equals("d_phi11") || s.trim().equals("d_phi22") || s.trim().equals("d_phi12") || s.trim().equals("d_phi21")) {
+    if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("Phixx") || s.trim().equals("Phiyy") || s.trim().equals("Phixy") || s.trim().equals("Phiyx")) {
       b = true;
     }
     return b;
