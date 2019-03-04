@@ -987,12 +987,6 @@ public abstract class MicromorphicMedia extends GeneralizedContinuum {
   }
   
   @Override
-  public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-  
-  @Override
   public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
     // TODO Auto-generated method stub
     return null;

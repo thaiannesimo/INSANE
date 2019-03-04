@@ -93,6 +93,17 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
     return dLabels;
   }
   
+  @Override // Considering the same discretization for macro and micromotion
+  public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
+    IMatrix matrixTotalN = new IMatrix(6, 6 * (n.getSize()));
+    for (int i = 0; i < (n.getSize()); i++) {
+      for (int j = 0; j < 6; j++) {
+        matrixTotalN.setElement(j, (6 * i) + j, n.getElement(i));
+      }
+    }
+    return matrixTotalN;
+  }
+  
   @Override
   public IMatrix getMacromotionStateVariablesOperator(IVector n) {
     IMatrix matrixN = new IMatrix(2, 2 * (n.getSize()));
