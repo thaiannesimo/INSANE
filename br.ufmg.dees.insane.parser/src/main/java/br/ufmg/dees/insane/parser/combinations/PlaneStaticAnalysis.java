@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
-import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
 import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlane;
 import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlaneStress;
 import br.ufmg.dees.insane.analysismodel.Plane;
@@ -249,7 +248,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   @Override
   public String[] getConstitutiveModelTypes() {
     String[] types;
-    if (!(this.getAnalysisModel() instanceof MicromorphicMedia)) {
+    if (!(this.getAnalysisModel() instanceof MicromorphicMediaPlane)) {
       types = new String[24];
       types[0] = PlaneStaticAnalysis.LINEAR_ANALYSIS;
       types[1] = PlaneStaticAnalysis.FIXED_SMEARED_CRACKING;
@@ -1377,7 +1376,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         }
       }
     }
-    if (aux && (this.getAnalysisModel() instanceof Axisymmetric)) {
+    if (aux && (this.getAnalysisModel() instanceof Axisymmetric || this.getAnalysisModel() instanceof MicromorphicMediaPlane)) {
       m++;
     }
 
@@ -1432,7 +1431,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     }
 
     if (m != 0) {
-      msg += "The solid axisymmetric analysis by GFEM is in development!\n";
+      msg += "This analysis model by GFEM is in development!\n";
     }
 
     return msg;
@@ -1483,9 +1482,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       this.setConstitutiveModel(ConstitutiveModel.createInstance(text, this.getAnalysisModelLabel()));
 
       // setting the default Material
-      if (!withCrackPropagation && !(this.getAnalysisModel() instanceof MicromorphicMedia)) {
+      if (!withCrackPropagation && !(this.getAnalysisModel() instanceof MicromorphicMediaPlane)) {
         this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
-      } else if (!(this.getAnalysisModel() instanceof MicromorphicMedia)) {
+      } else if (!(this.getAnalysisModel() instanceof MicromorphicMediaPlane)) {
         this.addMaterial("Material", "ConcreteCohesiveCrack", this.getValidMaterialMap("ConcreteCohesiveCrack"));
       } else {
         this.addMaterial("Material", "MicromorphicLinearElasticIsotropic", this.getValidMaterialMap("MicromorphicLinearElasticIsotropic"));

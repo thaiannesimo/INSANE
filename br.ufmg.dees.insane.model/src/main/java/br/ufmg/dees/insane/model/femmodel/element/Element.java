@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -799,20 +800,69 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public IVector getPointInternalVariables(Degeneration dg) {
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
-    IMatrix b = this.getCartesianNodalCoordsMatrix();
+    IMatrix c = this.getCartesianNodalCoordsMatrix();
     IVector displ = new IVector(this.getStateVariables());
-    IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
-    IMatrix matrixB;
-    if (analysisModel instanceof PlaneShell) {
-      Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
-      Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
-      matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, b), ms.getSecondDerivedShapeFunction(a, b), ms.getShapeFunction(a, b),
-          bs.getDerivedShapeFunction(a, b), bs.getSecondDerivedShapeFunction(a, b), bs.getShapeFunction(a, b), b);
-    } else {
-      matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
+    IVector res;
+    if (!(analysisModel instanceof MicromorphicMedia)) {
+      IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);
+      IMatrix matrixB;
+      if (analysisModel instanceof PlaneShell) {
+        Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
+        Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
+        matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, c), ms.getSecondDerivedShapeFunction(a, c), ms.getShapeFunction(a, c),
+            bs.getDerivedShapeFunction(a, c), bs.getSecondDerivedShapeFunction(a, c), bs.getShapeFunction(a, c), c);
+      } else {
+        matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, c), shape.getSecondDerivedShapeFunction(a, c), shape.getShapeFunction(a, c), c);
+      }
+      matrixB = dg.internalVariableOperatorModifier(matrixB);
+      res = (matrixB.mul(t.mul(displ)));
+    } else { // Considering the same discretization for macro and micromotion
+      int nNodes = this.getIncidence().size();
+      
+      int nMacroDof = ((MicromorphicMedia) analysisModel).getNumberOfMacroDof(nNodes);
+      int nMicroDof = ((MicromorphicMedia) analysisModel).getNumberOfMicroDof(nNodes);       
+            
+      IVector macroDof = new IVector(nMacroDof);
+      IVector microDof = new IVector(nMicroDof);
+
+      int nMacroDofByNode = ((MicromorphicMedia) analysisModel).getNumberOfMacroDof(1);
+      int nMicroDofByNode = ((MicromorphicMedia) analysisModel).getNumberOfMicroDof(1);
+      
+      int i;
+      
+      i = 0;
+      for (int j = 0; j < displ.getSize(); j += nMicroDofByNode) {
+        for (int k = 0; k < nMacroDofByNode; k++) {
+          macroDof.setElement(i, displ.getElement(j));
+          i++;
+          j++;
+        }
+      }
+      
+      i = 0;
+      for (int j = nMacroDofByNode; j < displ.getSize(); j += nMacroDofByNode) {
+        for (int k = 0; k < nMicroDofByNode; k++) {
+          microDof.setElement(i, displ.getElement(j));
+          i++;
+          j++;
+        }
+      }
+      
+      IVector shapeFunction = shape.getShapeFunction(a, c);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(a, c);
+            
+      IMatrix matrixBu = ((MicromorphicMedia) analysisModel).getMacromotionInternalVariablesOperator(derivedShapeFunction, c);      
+      res = matrixBu.mul(macroDof);
+      
+      IMatrix matrixNtbar = ((MicromorphicMedia) analysisModel).getTransposedMicromotionStateVariablesOperator(shapeFunction);
+      res.sub(matrixNtbar.mul(microDof));
+      
+      IMatrix matrixNsbar = ((MicromorphicMedia) analysisModel).getSymmetricMicromotionStateVariablesOperator(shapeFunction);
+      res.expands(matrixNsbar.mul(microDof));
+      
+      IMatrix matrixBphi = ((MicromorphicMedia) analysisModel).getMicromotionInternalVariablesOperator(derivedShapeFunction, c);
+      res.expands(matrixBphi.mul(microDof));
     }
-    matrixB = dg.internalVariableOperatorModifier(matrixB);
-    IVector res = (matrixB.mul(t.mul(displ)));
     return res;
   }
 
@@ -824,19 +874,68 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public IVector getPointInternalVariables(double[] a) {
     IMatrix c = this.getCartesianNodalCoordsMatrix();
     IVector displ = new IVector(this.getStateVariables());
-    IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);
-    IMatrix matrixB;
-    if (analysisModel instanceof PlaneShell) {
-      Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
-      Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
-      IMatrix cl = ((PlaneShell) analysisModel).getLocalCoords(analysisModel.getRotationMatrix(null, c), c);
-      matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl),
-          bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
-    } else {
-      matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, c), shape.getSecondDerivedShapeFunction(a, c), shape.getShapeFunction(a, c), c);
+    IVector res;
+    if (!(analysisModel instanceof MicromorphicMedia)) {
+      IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);
+      IMatrix matrixB;
+      if (analysisModel instanceof PlaneShell) {
+        Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
+        Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
+        IMatrix cl = ((PlaneShell) analysisModel).getLocalCoords(analysisModel.getRotationMatrix(null, c), c);
+        matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl),
+            bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
+      } else {
+        matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, c), shape.getSecondDerivedShapeFunction(a, c), shape.getShapeFunction(a, c), c);
+      }
+      matrixB = this.degenerations.get(0).internalVariableOperatorModifier(matrixB);
+      res = (matrixB.mul(t.mul(displ)));
+    } else { // Considering the same discretization for macro and micromotion
+      int nNodes = this.getIncidence().size();
+      
+      int nMacroDof = ((MicromorphicMedia) analysisModel).getNumberOfMacroDof(nNodes);
+      int nMicroDof = ((MicromorphicMedia) analysisModel).getNumberOfMicroDof(nNodes);       
+            
+      IVector macroDof = new IVector(nMacroDof);
+      IVector microDof = new IVector(nMicroDof);
+
+      int nMacroDofByNode = ((MicromorphicMedia) analysisModel).getNumberOfMacroDof(1);
+      int nMicroDofByNode = ((MicromorphicMedia) analysisModel).getNumberOfMicroDof(1);
+      
+      int i;
+      
+      i = 0;
+      for (int j = 0; j < displ.getSize(); j += nMicroDofByNode) {
+        for (int k = 0; k < nMacroDofByNode; k++) {
+          macroDof.setElement(i, displ.getElement(j));
+          i++;
+          j++;
+        }
+      }
+      
+      i = 0;
+      for (int j = nMacroDofByNode; j < displ.getSize(); j += nMacroDofByNode) {
+        for (int k = 0; k < nMicroDofByNode; k++) {
+          microDof.setElement(i, displ.getElement(j));
+          i++;
+          j++;
+        }
+      }
+      
+      IVector shapeFunction = shape.getShapeFunction(a, c);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(a, c);
+            
+      IMatrix matrixBu = ((MicromorphicMedia) analysisModel).getMacromotionInternalVariablesOperator(derivedShapeFunction, c);      
+      res = matrixBu.mul(macroDof);
+      
+      IMatrix matrixNtbar = ((MicromorphicMedia) analysisModel).getTransposedMicromotionStateVariablesOperator(shapeFunction);
+      res.sub(matrixNtbar.mul(microDof));
+      
+      IMatrix matrixNsbar = ((MicromorphicMedia) analysisModel).getSymmetricMicromotionStateVariablesOperator(shapeFunction);
+      res.expands(matrixNsbar.mul(microDof));
+      
+      IMatrix matrixBphi = ((MicromorphicMedia) analysisModel).getMicromotionInternalVariablesOperator(derivedShapeFunction, c);
+      res.expands(matrixBphi.mul(microDof));
     }
-    matrixB = this.degenerations.get(0).internalVariableOperatorModifier(matrixB);
-    IVector res = (matrixB.mul(t.mul(displ)));
     return res;
   }
 
