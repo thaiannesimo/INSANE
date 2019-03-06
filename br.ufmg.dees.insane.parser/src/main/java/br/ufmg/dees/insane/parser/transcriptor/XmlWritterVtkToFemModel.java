@@ -167,10 +167,11 @@ public class XmlWritterVtkToFemModel {
       text.println("        <NumberOfIntegrationPoints>" + surfaceDiscontinuity.getNumberOfIntegrationPoints() + "</NumberOfIntegrationPoints>");
       text.println("        <SurfaceDiscontinuityFileName>" + surfaceDiscontinuity.getSurfaceDiscontinuityFile() + "</SurfaceDiscontinuityFileName>");
       text.println("        <CrackTipVertices>" + "</CrackTipVertices>");
-      text.println("        <NumberOfAdditionalBranchEnrichedLayers>" + new Integer(0) + "</NumberOfAdditionalBranchEnrichedLayers>");
+      text.println("        <NumberOfAdditionalBranchEnrichedLayers>" + Integer.valueOf(0) + "</NumberOfAdditionalBranchEnrichedLayers>");
       text.println("        <DiscardBranchEnrichedElementsOnDCMComputations>" + "false" + "</DiscardBranchEnrichedElementsOnDCMComputations>");
       text.println("        <TreatBlendingElements>" + "false" + "</TreatBlendingElements>");
       text.println("        <OffsetSurfaceDiscontinuity>" + "false" + "</OffsetSurfaceDiscontinuity>");
+      text.println("        <DisplacedMeshScaleFactor>" + Double.valueOf(1.0) + "</DisplacedMeshScaleFactor>");
       text.println("      </Discontinuity>");
       text.println("    </DiscontinuityList>");
     }
