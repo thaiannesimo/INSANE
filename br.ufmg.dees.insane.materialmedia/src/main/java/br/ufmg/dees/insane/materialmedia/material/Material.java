@@ -308,7 +308,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new Leukart());
     imats.add(new LeukartRammMaterial());
     imats.add(new LinearElasticIsotropic(2.0e8, 7.7e7, 0.3, 1.0, 1.2e-5, 7850.0));
-    imats.add(new MicromorphicLinearElasticIsotropic(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0));
+    imats.add(new MicromorphicLinearElasticIsotropic(29.0e3, 7.0e3, 10.0e3, 8.0e3, 5.0e3, 10.0e3, 60.0e3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 8.0e3, 0.0, 0.0, 0.0, 0.0));
     imats.add(new LinearElasticOrthotropic(2.0e8, 2.0e8, 2.0e8, 0.3, 0.3, 0.3, 7.7e7, 7.7e7, 7.7e7));
     imats.add(new LinearPlasticIsotropic());
     imats.add(new Ozbolt());

@@ -210,7 +210,119 @@ public class MicromorphicLinearElasticIsotropic extends Material implements Micr
     
     return pt;
   }
-
+  
+  /**
+   * Verifies the consistency of the material parameters.
+   * 
+   * @return The message
+   */
+  public Boolean verifyNegativityOfStrainEnergy() {
+    
+    IMatrix e = this.getPt();
+    
+    final double lambda = e.getElement(0, 0);
+    final double mu =     e.getElement(0, 1);
+    final double kappa =  e.getElement(0, 2);
+    final double nu =     e.getElement(0, 3);
+    final double sigma =  e.getElement(0, 4);
+    final double tau =    e.getElement(0, 5);
+    final double eta =    e.getElement(0, 6);
+    final double tau1 =   e.getElement(0, 7);
+    final double tau2 =   e.getElement(0, 8);
+    final double tau3 =   e.getElement(0, 9);
+    final double tau4 =   e.getElement(0, 10);
+    final double tau5 =   e.getElement(0, 11);
+    final double tau6 =   e.getElement(0, 12);
+    final double tau7 =   e.getElement(0, 13);
+    final double tau8 =   e.getElement(0, 14);
+    final double tau9 =   e.getElement(0, 15);
+    final double tau10 =  e.getElement(0, 16);
+    final double tau11 =  e.getElement(0, 17);
+    
+    // κ > 0    
+    if (kappa <= 0) {
+      return true;
+    }
+    
+    // 6µ + κ + 8σ + 4η  > 0
+    if (6 * mu + kappa + 8 * sigma + 4 * eta <= 0) {
+      return true;
+    }
+    
+    // (µ + 2σ + 2η)(2µ + κ) - (2µ + 2σ)^2 > 0
+    if ((mu + 2 * sigma + 2 * eta) * (2 * mu + kappa) - Math.pow((2 * mu + 2 * sigma), 2) <= 0) {
+      return true;
+    }
+    
+    // µ + 2σ + η > 0
+    if (mu + 2 * sigma + eta <= 0) {
+      return true;
+    }
+    
+    // 2µ + κ > 0
+    if (2 * mu + kappa <= 0) {
+      return true;
+    }
+    
+    // (2µ + κ)(µ + 2σ + η) - 2(µ + σ)^2 > 0
+    if ((2 * mu + kappa) * (mu + 2 * sigma + eta)  - 2 * Math.pow((mu + sigma), 2) <= 0) {
+      return true;
+    }
+    
+    // 3λ + 2µ + 6ν + 3τ + 4σ + 2η > 0
+    if (3 * lambda + 2 * mu + 6 * nu + 3 * tau + 4 * sigma + 2 * eta <= 0) {
+      return true;
+    }
+    
+    // 3λ + 2µ + κ > 0
+    if (3 * lambda + 2 * mu + kappa <= 0) {
+      return true;
+    }
+    
+    // (3λ + 2µ + κ)(3λ + 2µ + 6ν + 3τ + 4σ + 2η) - (3λ + 2µ + 3ν + 2σ)^2 > 0
+    if ((3 * lambda + 2 * mu + kappa) * (3 * lambda + 2 * mu + 6 * nu + 3 * tau + 4 * sigma + 2 * eta) - Math.pow((3 * lambda + 2 * mu + 3 * nu + 2 * sigma), 2) <= 0) {
+      return true;
+    }
+    
+    // τ7 + 2τ8 > |τ9 + τ10 + τ11|
+    if (tau7 + 2 * tau8 <= Math.abs(tau9 + tau10 + tau11)) {
+      return true;
+    }
+    
+    // τ7 - τ8 > 1/√2[(τ9 - τ10)^2 + (τ10 - τ11)^2 + (τ11 - τ9)^2]^(1/2)
+    if (tau7 - tau8 <= 1 / Math.sqrt(2) * Math.pow((Math.pow((tau9 - tau10), 2) + Math.pow((tau10 - tau11), 2) + Math.pow((tau11 - tau9), 2)), (1 / 2))) {
+      return true;
+    }
+    
+    IMatrix matrixT = new IMatrix(3, 3);
+    matrixT.setElement(0, 0, (tau1 + tau2 + 3 * tau3 + tau7 + tau10));
+    matrixT.setElement(0, 1, (3 * tau1 + tau4 + tau5 + tau8 + tau11));
+    matrixT.setElement(0, 2, (3 * tau2 + tau5 + tau6 + tau8 + tau9));
+    matrixT.setElement(1, 0, (3 * tau1 + tau2 + tau3 + tau8 + tau11));
+    matrixT.setElement(1, 1, (tau1 + 3 * tau4 + tau5 + tau7 + tau9));
+    matrixT.setElement(1, 2, (tau2 + 3 * tau5 + tau6 + tau8 + tau10));
+    matrixT.setElement(2, 0, (tau1 + 3 * tau2 + tau3 + tau8 + tau9));
+    matrixT.setElement(2, 1, (tau1 + tau4 + 3 * tau5 + tau8 + tau10));
+    matrixT.setElement(2, 2, (tau2 + tau5 + 3 * tau6 + tau7 + tau11));
+    
+    // tr(T) > 0
+    if (matrixT.getTrace() <= 0) {
+      return true;
+    }
+    
+    // tr(cofactor(T)) > 0
+    if (matrixT.getCofactorMatrix().getTrace() <= 0) {
+      return true;
+    }
+    
+    // det(T) > 0
+    if (matrixT.determinantLu() <= 0) {
+      return true;
+    }
+       
+    return false;
+  }
+  
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
     ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();

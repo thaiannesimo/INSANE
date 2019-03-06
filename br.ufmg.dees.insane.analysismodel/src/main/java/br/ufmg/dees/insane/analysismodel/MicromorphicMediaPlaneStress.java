@@ -769,6 +769,10 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
         
     // Return constitutive module
     
+    constitutiveModule.add(constitutiveModule.transpose3());
+    
+    constitutiveModule.scale(0.5);
+    
     return constitutiveModule;
   }
   

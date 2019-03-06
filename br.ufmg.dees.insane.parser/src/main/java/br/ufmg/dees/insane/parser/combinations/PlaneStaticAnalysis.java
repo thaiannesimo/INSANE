@@ -58,6 +58,7 @@ import br.ufmg.dees.insane.materialmedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsMisesDruckerPragerMaterial;
+import br.ufmg.dees.insane.materialmedia.material.MicromorphicLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialmedia.material.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
@@ -1300,6 +1301,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     int h = 0;
     int l = 0;
     int m = 0;
+    int n = 0;
 
     for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
       Face face = dataStructure.getFacesList().get(i);
@@ -1309,9 +1311,16 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       } else {
         if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() == null) {
           b++;
-        } else if ((Material.requiresDamageLaw(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial()))
-            && (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial().getDamageLaw() == null)) {
-          h++;
+        } else {
+          if ((Material.requiresDamageLaw(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial()))
+              && (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial().getDamageLaw() == null)) {
+            h++;
+          }
+          if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() instanceof MicromorphicLinearElasticIsotropic) {
+            if (((MicromorphicLinearElasticIsotropic) ((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial()).verifyNegativityOfStrainEnergy()) {
+              n++;
+            }
+          }
         }
         if ((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")) instanceof PrescribedDegeneration) {
           if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getDegenerationValues().get(Degeneration.THICKNESS) == 0.0) {
@@ -1432,6 +1441,10 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
     if (m != 0) {
       msg += "This analysis model by GFEM is in development!\n";
+    }
+    
+    if (n != 0) {
+      msg += "The adopted material parameters imply in negative strain energy!\n";
     }
 
     return msg;
