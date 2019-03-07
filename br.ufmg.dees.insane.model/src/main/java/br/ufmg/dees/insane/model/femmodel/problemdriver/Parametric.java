@@ -216,12 +216,34 @@ public class Parametric extends SolidMech {
         stiffnessMatrix.add(kphiu, nMacroDof, 0);
         stiffnessMatrix.add(kphiphi, nMacroDof, nMacroDof);               
       }
+      
+      int[] reorganizer = new int[numberOfDegreesOfFreedom];
+      
+      int nDofByNode = analysisModel.getNumberOfDof(1);
+      int nMacroDofByNode = ((MicromorphicMedia) analysisModel).getNumberOfMacroDof(1);
+      int nMicroDofByNode = ((MicromorphicMedia) analysisModel).getNumberOfMicroDof(1);
+      
+      int k = 0;
       for (int i = 0; i < e.getIncidence().size(); i++) {
-        for (int j = 0; j < e.getIncidence().size(); j++) {
-          
+        for (int j = 0; j < nMacroDofByNode; j++) {
+          reorganizer[k] = i * nDofByNode + j;
+          k++;
         }
-      } 
+      }
+      for (int i = 0; i < e.getIncidence().size(); i++) {
+        for (int j = 0; j < nMicroDofByNode; j++) {
+          reorganizer[k] = nMacroDofByNode + i * nDofByNode + j;
+          k++;
+        }
+      }
+      
+      for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
+        for (int j = 0; j < numberOfDegreesOfFreedom; j++) {
+          finalStiffnessMatrix.setElement(reorganizer[i], reorganizer[j], stiffnessMatrix.getElement(i, j));          
+        }
+      }
     }
+    
     return (finalStiffnessMatrix);
   }
 
