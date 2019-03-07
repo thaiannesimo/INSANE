@@ -2908,7 +2908,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
               if (!(mat instanceof MicromorphicLinearElasticIsotropic)) {
-                mat.setMaterialValues(MicromorphicMaterial.ETA, Double.parseDouble(text));                
+                mat.setMaterialValues(MicromorphicMaterial.ETA, Double.parseDouble(text));
               }
             }
             // Read "<LengthBending ...>"

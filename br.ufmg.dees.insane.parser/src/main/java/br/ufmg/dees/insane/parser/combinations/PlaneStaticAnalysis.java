@@ -277,7 +277,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       types[20] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL;
       types[21] = PlaneStaticAnalysis.SLFICM_MAZARS_DRUCKER_PRAGER;
       types[22] = PlaneStaticAnalysis.SLFICM_MODIFIED_MAZARS_DRUCKER_PRAGER;
-      types[23] = PlaneStaticAnalysis.SLFICM_MAZARS_MISES_DRUCKER_PRAGER;      
+      types[23] = PlaneStaticAnalysis.SLFICM_MAZARS_MISES_DRUCKER_PRAGER;
     } else {
       types = new String[1];
       types[0] = PlaneStaticAnalysis.LINEAR_ANALYSIS;
