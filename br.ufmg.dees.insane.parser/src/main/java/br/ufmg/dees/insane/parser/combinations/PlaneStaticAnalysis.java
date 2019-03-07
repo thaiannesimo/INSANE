@@ -610,9 +610,9 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       // setting problemDriver
       if (this.getConstitutiveModel() instanceof LinearElasticConstModel) {
         if (!(this.getAnalysisModel() instanceof MicromorphicMediaPlane)) {
-          super.setProblemDriver(new Parametric());          
+          super.setProblemDriver(new Parametric());
         } else {
-          super.setProblemDriver(new MicromorphicMediaParametric());         
+          super.setProblemDriver(new MicromorphicMediaParametric());
         }
       } else {
         super.setProblemDriver(new PhysicallyNonLinear());
