@@ -428,6 +428,9 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("Parametric")) {
       return new Parametric();
     }
+    if (s.equals(MicromorphicMediaParametric.class.getSimpleName())) {
+      return new MicromorphicMediaParametric();
+    }
     if (s.equals("PhysicallyNonLinear")) {
       return new PhysicallyNonLinear();
     }

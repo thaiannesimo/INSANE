@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Line;
-import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
 import br.ufmg.dees.insane.analysismodel.Plane;
 import br.ufmg.dees.insane.analysismodel.PolarPlane;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
@@ -93,157 +92,33 @@ public class Parametric extends SolidMech {
     AnalysisModel analysisModel = e.getAnalysisModel();
     Shape shape = e.getShape();
     IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-    if (!(analysisModel instanceof MicromorphicMedia)) {
-      while (gns.hasNext()) {
-        Degeneration degeneration = gns.next();
-        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-        IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-        IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-        IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-        IMatrix matrixT;
-        if (analysisModel instanceof ContactPointPlane) {
-          double angle = ((Bar) e).getOrientation();
-          matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
-        } else {
-          matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-        }
-        IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-        matrixB = degeneration.internalVariableOperatorModifier(matrixB);
-        matrixB.mul(matrixT);
-        IMatrix matrixC = degeneration.mountC();
-        IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
-        k1.mulTransposeLeft(matrixB, matrixC);
-        stiffnessMatrix.mul(k1, matrixB);
-        double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-        double weight = degeneration.getRepresentation().getWeight();
-        double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-        double coeff = e.getElmCoefficient();
-        stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
-        finalStiffnessMatrix.add(stiffnessMatrix);
-      }      
-    } else { // Considering the same discretization for macro and micromotion
-      Degeneration degeneration;
-      double[] naturalCoords;
-      IVector shapeFunction;
-      IMatrix derivedShapeFunction;
-      
-      IMatrix matrixNtbar;
-      IMatrix matrixNsbar;
-      IMatrix matrixBu;
-      IMatrix matrixBphi;
-      
-      IMatrix matrixNtbarT;
-      IMatrix matrixNsbarT;
-      IMatrix matrixBuT;
-      IMatrix matrixBphiT;
-      
-      IMatrix constitutiveModule;
-      
-      int nMacroDof = ((MicromorphicMedia) analysisModel).getNumberOfMacroDof(e.getIncidence().size());
-      int nMicroDof = ((MicromorphicMedia) analysisModel).getNumberOfMicroDof(e.getIncidence().size());
-      IMatrix kuu = new IMatrix(nMacroDof, nMacroDof);
-      IMatrix kuphi = new IMatrix(nMacroDof, nMicroDof);
-      IMatrix kphiu = new IMatrix(nMicroDof, nMacroDof);
-      IMatrix kphiphi = new IMatrix(nMicroDof, nMicroDof);
-    
-      int nt = ((MicromorphicMedia) analysisModel).getNumberOfStressComponents();
-      int ns = ((MicromorphicMedia) analysisModel).getNumberOfMicrostressAverageComponents();
-      int nm = ((MicromorphicMedia) analysisModel).getNumberOfStressMomentComponents(); 
-      int nEpsilon = ((MicromorphicMedia) analysisModel).getNumberOfRelativeDeformationComponents();
-      int ne = ((MicromorphicMedia) analysisModel).getNumberOfMicrodeformationComponents();
-      int nGamma = ((MicromorphicMedia) analysisModel).getNumberOfMicrodeformationGradientComponents();
-      IMatrix matrixA = new IMatrix(nt, nEpsilon);
-      IMatrix matrixE = new IMatrix(nt, ne);
-      IMatrix matrixEt = new IMatrix(ns, nEpsilon);
-      IMatrix matrixB = new IMatrix(ns, ne);
-      IMatrix matrixC = new IMatrix(nm, nGamma);
-      
-      double intFactor;      
-      double weight;
-      double jac;
-      double coeff;      
-
-      while (gns.hasNext()) {
-        degeneration = gns.next();
-        naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-        shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-        derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-        
-        matrixNtbar = ((MicromorphicMedia) analysisModel).getTransposedMicromotionStateVariablesOperator(shapeFunction);
-        matrixNsbar = ((MicromorphicMedia) analysisModel).getSymmetricMicromotionStateVariablesOperator(shapeFunction);
-        matrixBu = ((MicromorphicMedia) analysisModel).getMacromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
-        matrixBphi = ((MicromorphicMedia) analysisModel).getMicromotionInternalVariablesOperator(derivedShapeFunction, cartesianNodalCoordsMatrix);
-        
-        matrixNtbarT = matrixNtbar.transpose3();
-        matrixNsbarT = matrixNsbar.transpose3();
-        matrixBuT = matrixBu.transpose3();
-        matrixBphiT = matrixBphi.transpose3();
-        
-        constitutiveModule = degeneration.mountC();
-        
-        constitutiveModule.copySubMatrix(0, 0, nt, nEpsilon, 0, 0, matrixA);
-        constitutiveModule.copySubMatrix(0, nEpsilon, nt, ne, 0, 0, matrixE);
-        constitutiveModule.copySubMatrix(nt, 0, ns, nEpsilon, 0, 0, matrixEt);
-        constitutiveModule.copySubMatrix(nt, nEpsilon, ns, ne, 0, 0, matrixB);
-        constitutiveModule.copySubMatrix((nt + ns), (nEpsilon + ne), nm, nGamma, 0, 0, matrixC);
-        
-        kuu.mul(matrixBuT.mul2(matrixA), matrixBu);
-        
-        kuphi.mul(matrixBuT.mul2(matrixE), matrixNsbar);
-        kuphi.sub(matrixBuT.mul2(matrixA).mul2(matrixNtbar));
-        
-        kphiu.mul(matrixNsbarT.mul2(matrixEt), matrixBu);
-        kphiu.sub(matrixNtbarT.mul2(matrixA).mul2(matrixBu));
-        
-        kphiphi.mul(matrixNtbarT.mul2(matrixA), matrixNtbar);
-        kphiphi.sub(matrixNtbarT.mul2(matrixE).mul2(matrixNsbar));
-        kphiphi.sub(matrixNsbarT.mul2(matrixEt).mul2(matrixNtbar));
-        kphiphi.add(matrixNsbarT.mul2(matrixB).mul2(matrixNsbar));
-        kphiphi.add(matrixBphiT.mul2(matrixC).mul2(matrixBphi));
-                
-        intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-        weight = degeneration.getRepresentation().getWeight();
-        jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-        coeff = e.getElmCoefficient();
-                
-        kuu.setScale(weight * jac * intFactor * coeff);
-        kuphi.setScale(weight * jac * intFactor * coeff);
-        kphiu.setScale(weight * jac * intFactor * coeff);
-        kphiphi.setScale(weight * jac * intFactor * coeff);
-        
-        stiffnessMatrix.add(kuu, 0, 0);
-        stiffnessMatrix.add(kuphi, 0, nMacroDof);
-        stiffnessMatrix.add(kphiu, nMacroDof, 0);
-        stiffnessMatrix.add(kphiphi, nMacroDof, nMacroDof);               
+    while (gns.hasNext()) {
+      Degeneration degeneration = gns.next();
+      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix matrixT;
+      if (analysisModel instanceof ContactPointPlane) {
+        double angle = ((Bar) e).getOrientation();
+        matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
+      } else {
+        matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
       }
-      
-      int[] reorganizer = new int[numberOfDegreesOfFreedom];
-      
-      int nDofByNode = analysisModel.getNumberOfDof(1);
-      int nMacroDofByNode = ((MicromorphicMedia) analysisModel).getNumberOfMacroDof(1);
-      int nMicroDofByNode = ((MicromorphicMedia) analysisModel).getNumberOfMicroDof(1);
-      
-      int k = 0;
-      for (int i = 0; i < e.getIncidence().size(); i++) {
-        for (int j = 0; j < nMacroDofByNode; j++) {
-          reorganizer[k] = i * nDofByNode + j;
-          k++;
-        }
-      }
-      for (int i = 0; i < e.getIncidence().size(); i++) {
-        for (int j = 0; j < nMicroDofByNode; j++) {
-          reorganizer[k] = nMacroDofByNode + i * nDofByNode + j;
-          k++;
-        }
-      }
-      
-      for (int i = 0; i < numberOfDegreesOfFreedom; i++) {
-        for (int j = 0; j < numberOfDegreesOfFreedom; j++) {
-          finalStiffnessMatrix.setElement(reorganizer[i], reorganizer[j], stiffnessMatrix.getElement(i, j));          
-        }
-      }
-    }
-    
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+      matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+      matrixB.mul(matrixT);
+      IMatrix matrixC = degeneration.mountC();
+      IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
+      k1.mulTransposeLeft(matrixB, matrixC);
+      stiffnessMatrix.mul(k1, matrixB);
+      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      double weight = degeneration.getRepresentation().getWeight();
+      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+      double coeff = e.getElmCoefficient();
+      stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
+      finalStiffnessMatrix.add(stiffnessMatrix);
+    }    
     return (finalStiffnessMatrix);
   }
 
