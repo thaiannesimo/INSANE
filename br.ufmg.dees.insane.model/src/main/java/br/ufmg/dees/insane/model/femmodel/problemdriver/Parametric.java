@@ -187,35 +187,40 @@ public class Parametric extends SolidMech {
         constitutiveModule.copySubMatrix(nt, nEpsilon, ns, ne, 0, 0, matrixB);
         constitutiveModule.copySubMatrix((nt + ns), (nEpsilon + ne), nm, nGamma, 0, 0, matrixC);
         
-        stiffnessMatrix.setZero();
-        
         kuu.mul(matrixBuT.mul2(matrixA), matrixBu);
-        stiffnessMatrix.add(kuu, 0, 0);
         
         kuphi.mul(matrixBuT.mul2(matrixE), matrixNsbar);
         kuphi.sub(matrixBuT.mul2(matrixA).mul2(matrixNtbar));
-        stiffnessMatrix.add(kuphi, 0, nMacroDof);
         
         kphiu.mul(matrixNsbarT.mul2(matrixEt), matrixBu);
         kphiu.sub(matrixNtbarT.mul2(matrixA).mul2(matrixBu));
-        stiffnessMatrix.add(kphiu, nMacroDof, 0);
         
         kphiphi.mul(matrixNtbarT.mul2(matrixA), matrixNtbar);
         kphiphi.sub(matrixNtbarT.mul2(matrixE).mul2(matrixNsbar));
         kphiphi.sub(matrixNsbarT.mul2(matrixEt).mul2(matrixNtbar));
         kphiphi.add(matrixNsbarT.mul2(matrixB).mul2(matrixNsbar));
         kphiphi.add(matrixBphiT.mul2(matrixC).mul2(matrixBphi));
-        stiffnessMatrix.add(kphiphi, nMacroDof, nMacroDof);
-        
+                
         intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
         weight = degeneration.getRepresentation().getWeight();
         jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
         coeff = e.getElmCoefficient();
+                
+        kuu.setScale(weight * jac * intFactor * coeff);
+        kuphi.setScale(weight * jac * intFactor * coeff);
+        kphiu.setScale(weight * jac * intFactor * coeff);
+        kphiphi.setScale(weight * jac * intFactor * coeff);
         
-        stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
-        
-        finalStiffnessMatrix.add(stiffnessMatrix);        
-      }      
+        stiffnessMatrix.add(kuu, 0, 0);
+        stiffnessMatrix.add(kuphi, 0, nMacroDof);
+        stiffnessMatrix.add(kphiu, nMacroDof, 0);
+        stiffnessMatrix.add(kphiphi, nMacroDof, nMacroDof);               
+      }
+      for (int i = 0; i < e.getIncidence().size(); i++) {
+        for (int j = 0; j < e.getIncidence().size(); j++) {
+          
+        }
+      } 
     }
     return (finalStiffnessMatrix);
   }
