@@ -1183,6 +1183,27 @@ public class IMatrix implements Serializable, Cloneable {
       }
     }
   }
+  
+  /**
+   * Sets the value of the matrix m to current this matrix starting in the row
+   * and column specified.
+   * 
+   * @param m the matrix to set
+   * @param row the row where the m will be set
+   * @param col the column where the m will be set
+   */
+  public void set(IMatrix m, int row, int col) {
+    int a = 0;
+    int b = 0;
+    for (int i = row; i < row + m.getNumRow(); i++) {
+      b = 0;
+      for (int j = col; j < col + m.getNumCol(); j++) {
+        this.setElement(i, j, m.getElement(a, b));
+        b++;
+      }
+      a++;
+    }
+  }
 
   /**
    * Copy the values from the array into the specified column of this matrix.

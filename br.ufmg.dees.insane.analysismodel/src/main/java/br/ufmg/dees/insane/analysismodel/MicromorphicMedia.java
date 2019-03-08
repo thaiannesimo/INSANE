@@ -150,6 +150,47 @@ public abstract class MicromorphicMedia extends GeneralizedContinuum {
    */
   public abstract IMatrix getSymmetricMicromotionStateVariablesOperator(IVector n);
   
+  @Override // Considering the same discretization for macro and micromotion
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+    int nNos = d.getNumCol();
+    int nDofByNode = this.getNumberOfDof(1);
+    int nMacroDofByNode = this.getNumberOfMacroDof(1);
+    int nMicroDofByNode = this.getNumberOfMicroDof(1);
+    
+    int nInternalVariables = this.getNumberOfInternalVariables();
+    int nRelativeDeformationComponents = this.getNumberOfRelativeDeformationComponents();
+    int nMicrodeformationComponents = this.getNumberOfMicrodeformationComponents();
+    int nMicrodeformationGradientComponents = this.getNumberOfMicrodeformationGradientComponents();
+    
+    IMatrix b = new IMatrix(nInternalVariables, (nDofByNode * nNos));
+        
+    IMatrix matrixBu = this.getMacromotionInternalVariablesOperator(d, c);
+    IMatrix matrixNtbar = this.getTransposedMicromotionStateVariablesOperator(n);
+    IMatrix matrixNsbar = this.getSymmetricMicromotionStateVariablesOperator(n);
+    IMatrix matrixBphi = this.getMicromotionInternalVariablesOperator(d, c);
+     
+    IMatrix matrixBuByNode = new IMatrix(nRelativeDeformationComponents, nMacroDofByNode);
+    IMatrix matrixNtbarByNode = new IMatrix(nRelativeDeformationComponents, nMicroDofByNode);
+    IMatrix matrixNsbarByNode = new IMatrix(nMicrodeformationComponents, nMicroDofByNode);
+    IMatrix matrixBphiByNode = new IMatrix(nMicrodeformationGradientComponents, nMicroDofByNode);
+    
+    for (int i = 0; i < nNos; i++) {
+      matrixBu.copySubMatrix(0, i * nMacroDofByNode, nRelativeDeformationComponents, nMacroDofByNode, 0, 0, matrixBuByNode);
+      matrixNtbar.copySubMatrix(0, i * nMicroDofByNode, nRelativeDeformationComponents, nMicroDofByNode, 0, 0, matrixNtbarByNode);
+      matrixNsbar.copySubMatrix(0, i * nMicroDofByNode, nMicrodeformationComponents, nMicroDofByNode, 0, 0, matrixNsbarByNode);
+      matrixBphi.copySubMatrix(0, i * nMicroDofByNode, nMicrodeformationGradientComponents, nMicroDofByNode, 0, 0, matrixBphiByNode);
+      
+      matrixNtbarByNode.negate();
+      
+      b.set(matrixBuByNode, 0, i * nDofByNode);
+      b.set(matrixNtbarByNode, 0, nMacroDofByNode + i * nDofByNode);
+      b.set(matrixNsbarByNode, nRelativeDeformationComponents, nMacroDofByNode + i * nDofByNode);
+      b.set(matrixBphiByNode, (nRelativeDeformationComponents + nMicrodeformationComponents), nMacroDofByNode + i * nDofByNode);
+    }
+    
+    return b;
+  }
+  
   /**
    * Returns the macromotion's internal variable operator matrix related to the analysis model.
    * 
@@ -169,6 +210,13 @@ public abstract class MicromorphicMedia extends GeneralizedContinuum {
    * @return The matrix representing the transformation between somes internal variable and micromotion's state variable (B_phi)
    */
   public abstract IMatrix getMicromotionInternalVariablesOperator(IMatrix dL, IMatrix cN);
+  
+  @Override
+  public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+    IMatrix transf = new IMatrix(cN.getNumRow() * this.getNumberOfDof(1), cN.getNumRow() * this.getNumberOfDof(1));
+    transf.setIdentity();
+    return transf;
+  }
   
   /**
    * Returns the constitutive modulus A_klmn.
@@ -978,18 +1026,6 @@ public abstract class MicromorphicMedia extends GeneralizedContinuum {
     }
     
     return matrixCklmnpq;
-  }
-  
-  @Override
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-    // TODO Auto-generated method stub
-    return null;
-  }
-  
-  @Override
-  public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-    // TODO Auto-generated method stub
-    return null;
   }
   
   @Override

@@ -95,13 +95,13 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
   
   @Override // Considering the same discretization for macro and micromotion
   public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
-    IMatrix matrixTotalN = new IMatrix(6, 6 * (n.getSize()));
+    IMatrix stateVariablesOperator = new IMatrix(6, 6 * (n.getSize()));
     for (int i = 0; i < (n.getSize()); i++) {
       for (int j = 0; j < 6; j++) {
-        matrixTotalN.setElement(j, (6 * i) + j, n.getElement(i));
+        stateVariablesOperator.setElement(j, (6 * i) + j, n.getElement(i));
       }
     }
-    return matrixTotalN;
+    return stateVariablesOperator;
   }
   
   @Override
@@ -531,7 +531,7 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
     
     IMatrix constitutiveModule = new IMatrix(16, 16);
     
-    constitutiveModule.add(auxSub11, 0, 0);
+    constitutiveModule.set(auxSub11, 0, 0);
     constitutiveModule.setRow(7, constitutiveModule.getRowInVectorForm(6));
     constitutiveModule.setColumn(7, constitutiveModule.getColumn(6));
     
@@ -650,7 +650,7 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
     
     auxSub11.add(auxSub12.mul2(auxSub22.pseudoInverse().mul2(auxSub21.scale2(-1))));
     
-    constitutiveModule.add(auxSub11, 8, 8);
+    constitutiveModule.set(auxSub11, 8, 8);
     
     aux.setZero();
     
@@ -765,7 +765,7 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
     
     auxSub11.add(auxSub12.mul2(auxSub22.pseudoInverse().mul2(auxSub21.scale2(-1))));
     
-    constitutiveModule.add(auxSub11, 12, 12);
+    constitutiveModule.set(auxSub11, 12, 12);
         
     // Return constitutive module
     
