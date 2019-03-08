@@ -53,9 +53,7 @@ public class LinearMaterial extends Material {
 
   @Override
   public boolean isCombinable(ConstitutiveModel cm, AnalysisModel am) {
-    if (cm instanceof LinearElasticConstModel && !(am instanceof MicromorphicMedia)) {
-      return true;
-    } else if (cm instanceof OnePointConstModel && !(am instanceof MicromorphicMedia)) {
+    if ((cm instanceof LinearElasticConstModel || cm instanceof OnePointConstModel) && !(am instanceof MicromorphicMedia)) {
       return true;
     }
     return false;
