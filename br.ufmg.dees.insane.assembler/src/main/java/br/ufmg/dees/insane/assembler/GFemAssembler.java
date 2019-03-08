@@ -273,6 +273,9 @@ public class GFemAssembler extends FemAssembler {
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
+      
+      System.out.println("** GFemAssembler element" + element.getLabel());
+      
       int[] redEquations = this.getElementEquations(element);
       IMatrix c = element.getTotalC();
       // Adding elements' stiffness matrix to model's stiffness matrix
