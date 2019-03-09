@@ -231,7 +231,8 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	  boolean printEt3 = false; 
 	  boolean printIConsole = false; 
 	  
-	  IConsole.println("LambdaEnriquecido disp");
+	  IConsole.println(globalPath);
+	  IConsole.println("disp LambdaEnriquecido");
 		IVector xuEst =  null;
 		double uPrevious = 0.0;
 		
@@ -901,6 +902,11 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
               .getIntPointValue(disControl.getDirectionControl() - 1);
 
 					x.scale(lambda); // TERIA QUE IMPRIMIR ESSE VALOR NA SAÍDA
+					//Teste para imprimir lambda e step label - Débora 08-03-19
+					this.setCurrentStep((int) stepNumber);
+					this.getStep().setLabel((int) stepNumber);
+					this.getStep().setLoadFactorTotal(lambda);
+					
 					globalAssembler.setXu(x);
 					globalAssembler.update(); // TESTE 11/11 COLOCAR
 					uPrevious = uCurrent;
