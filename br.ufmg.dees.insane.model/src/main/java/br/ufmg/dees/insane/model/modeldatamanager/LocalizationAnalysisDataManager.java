@@ -39,18 +39,18 @@ import java.util.ListIterator;
 
 
 
-public class LocalizationAnalysislDataManager extends ModelDataManager {
+public class LocalizationAnalysisDataManager extends ModelDataManager {
 
   private boolean isActive = false;
   
   /**
    * The constructor of this class.
    */
-  public LocalizationAnalysislDataManager() {
+  public LocalizationAnalysisDataManager() {
 
   }
 
-  public LocalizationAnalysislDataManager(Model model) {
+  public LocalizationAnalysisDataManager(Model model) {
     this.setModel(model);
   }
 

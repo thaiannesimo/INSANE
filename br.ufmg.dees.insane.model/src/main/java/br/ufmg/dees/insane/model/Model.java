@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysislDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
@@ -83,7 +83,7 @@ public abstract class Model extends Observable {
   private final ArrayList<ScalarFunction> scalarFunctions = new ArrayList<ScalarFunction>();
 
   /** This Model's LocalizationDataManager. */
-  private LocalizationAnalysislDataManager LocalizationDataManager;
+  private LocalizationAnalysisDataManager LocalizationDataManager;
   
   /** This Model's ProblemDriver. */
   private ProblemDriver probDriver;
@@ -937,11 +937,11 @@ public abstract class Model extends Observable {
     return penaltyParameter;
   }
 
-  public LocalizationAnalysislDataManager getLocalizationDataManager() {
+  public LocalizationAnalysisDataManager getLocalizationDataManager() {
     return LocalizationDataManager;
   }
 
-  public void setLocalizationDataManager(LocalizationAnalysislDataManager localizationDataManager) {
+  public void setLocalizationDataManager(LocalizationAnalysisDataManager localizationDataManager) {
     LocalizationDataManager = localizationDataManager;
   }
 

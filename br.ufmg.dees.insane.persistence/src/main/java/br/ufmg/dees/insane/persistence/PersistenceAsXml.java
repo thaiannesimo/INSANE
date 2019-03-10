@@ -281,7 +281,7 @@ import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2D;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2DShifted;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape3DShifted;
-import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysislDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.BellShapedFunctionDirection;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.CrackGrowthDirectionLaw;
@@ -1801,7 +1801,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @throws Exception The exception.
    */
   public void fillLocalizationAnalysisFromFile(String fileName) throws Exception {
-    LocalizationAnalysislDataManager localizationDM = null;
+    LocalizationAnalysisDataManager localizationDM = null;
     try {
       OMElement root = readXmlFile(fileName);
       String ns = root.getNamespace().getNamespaceURI();
@@ -1815,7 +1815,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         boolean isLocalization = Boolean.parseBoolean(text);
-        localizationDM = new LocalizationAnalysislDataManager(this.getModel());
+        localizationDM = new LocalizationAnalysisDataManager(this.getModel());
         localizationDM.setActive(isLocalization);
         model.setLocalizationDataManager(localizationDM);
         

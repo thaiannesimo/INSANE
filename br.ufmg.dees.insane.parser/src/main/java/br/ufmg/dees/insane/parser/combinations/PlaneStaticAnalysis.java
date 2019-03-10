@@ -93,7 +93,7 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
-import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysislDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -595,14 +595,14 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       // The model
       model = new FemModel();
 
-      model.setLocalizationDataManager(new LocalizationAnalysislDataManager(model));
+      model.setLocalizationDataManager(new LocalizationAnalysisDataManager(model));
       
       // the Model label
       model.setLabel(dataStructure.getId());
 
       
       if (isLocalizationAnalysisOn) {
-        LocalizationAnalysislDataManager localizationDm = new LocalizationAnalysislDataManager(model);
+        LocalizationAnalysisDataManager localizationDm = new LocalizationAnalysisDataManager(model);
         localizationDm.setActive(isLocalizationAnalysisOn);
         model.setLocalizationDataManager(localizationDm);
       }
