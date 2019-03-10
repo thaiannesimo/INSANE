@@ -100,7 +100,7 @@ public class CartesianParametrization extends AcousticTensorBased {
   }
   
   /**
-   * Method responsible for managing the strain localization analysis.
+   * Method responsible for managing the strain localization analysis that disregards occurrence in the Z-direction.
    * @param ct Tangent stiffness tensor
    * @return Boolean referring to strain localization occurrence
    */
@@ -500,7 +500,7 @@ public class CartesianParametrization extends AcousticTensorBased {
   }
   
   /**
-   * Method responsible for checking the cube's face at which X is constant (f(y,z)).
+   * Method responsible for checking the cube's face at which X is constant (f(y,z)) that disregards occurrence in the Z-direction.
    * @param ct Tangent stiffness tensor
    * @return Boolean referring to strain localization occurrence
    */
@@ -791,7 +791,7 @@ public class CartesianParametrization extends AcousticTensorBased {
   }
   
   /**
-   * Method responsible for checking the cube's face at which Y is constant (f(x,z)).
+   * Method responsible for checking the cube's face at which Y is constant (f(x,z)) that disregards occurrence in the Z-direction..
    * @param ct Tangent stiffness tensor
    * @return Boolean referring to strain localization occurrence
    */

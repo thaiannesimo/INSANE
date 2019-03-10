@@ -79,13 +79,13 @@ public class LocalizationAnalysislDataManager extends ModelDataManager {
 
         CartesianParametrization cp = new CartesianParametrization();
 
-        boolean incipientWeakDiscontinuity = cp.checkStrainLocalization2(tangentOperator);
+        boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator);
         if (incipientWeakDiscontinuity) {
-          System.out.println("Localização detectada!!");
+          //System.out.println("Localização detectada!!");
           // System.out.println("Passo: "+stepCount);
-          System.out.println("Elemento: " + elm.getLabel());
-          System.out.println("Ponto de integração: " + degen.getLabel());
-          System.out.println("Direção normal à superfície de descontinuidade: " + cp.getSurfaceDirection());
+          // System.out.println("Elemento: " + elm.getLabel());
+          // System.out.println("Ponto de integração: " + degen.getLabel());
+          // System.out.println("Direção normal à superfície de descontinuidade: " + cp.getSurfaceDirection());
           degen.setDiscontinuitySurface("DISCONTINUITY_SURFACE", cp.getSurfaceDirection());
           // System.out.println("Direção normal à superfície de descontinuidade:
           // "+cp.getAuxDirection());
