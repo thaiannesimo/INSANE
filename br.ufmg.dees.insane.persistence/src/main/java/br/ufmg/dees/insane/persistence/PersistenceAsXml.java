@@ -1002,13 +1002,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
       // Read "<SolverType ...>"
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "SolverType"));
-      if (!(xmlElement == null)) {
+      if (xmlElement != null) {
         text = xmlElement.getText().trim();
         //Solvertype = 6 default Crout
         if (text.equals("")) {
           text = "6";
         }
         SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
+        solution.setSolverType(solverType);
+      } else {
+        SolverType solverType = Solver.getSolverType(6);
         solution.setSolverType(solverType);
       }
 

@@ -164,15 +164,11 @@ public abstract class Solver {
    * Enumeration for the different types of Solvers, containing its number and label.
    */
   public enum SolverType {
-    BabuskaPccgDiag(1,"Babuska Preconditioned Conjugate Gradient"),
-    BabuskaCrout(2, "Babuska with Crout"),
-    BabuskaCholesky(3, "Babuska with Cholesky"),
-    BabuskaPccgIncompleteCholesky(4, "Babuska Preconditioned Conjugate Gradient with Cholesky"),
-    Cholesky(5, "Cholesky"),
-    Crout(6, "Crout"),
-    PreConditionedConjugateGradient(7, "Preconditioned Conjugate Gradient"),
-    PreConditionedConjugateGradientIncompleteCholesky(8,"Preconditioned Conjugate Gradient with Incomplete Cholesky"),
-    SkylineLdlt(9, "LDL^T Decomposition with Skyline"),
+    Crout(1, "Crout"),
+    Cholesky(2, "Cholesky"),
+    SkylineLdlt(3, "LDL^T Decomposition with Skyline"),
+    SuiteSparse(200, "SuiteSparse"),
+    Flame(100, "Flame"),
     ColtSparseConjugateGradient(10, "Sparse Conjugate Gradient"),
     ColtSparseBiConjugateGradient(11, "Sparse Biconjugate Gradient"),
     ColtSparseLuDecomposition(12, "Sparse LU Decomposition"),
@@ -183,12 +179,15 @@ public abstract class Solver {
     ColtDenseLuDecomposition(17, "Dense LU Decomposition"),
     ColtDenseCholeskyDecomposition(18, "Dense Cholesky Decomposition"),
     ColtDenseQrDecomposition(19, "Dense QR Decomposition"),
-    Flame(100, "Flame"),
-    SuiteSparse(200, "SuiteSparse"),
+    BabuskaPccgDiag(4,"Babuska Preconditioned Conjugate Gradient"),
+    BabuskaCrout(5, "Babuska with Crout"),
+    BabuskaCholesky(6, "Babuska with Cholesky"),
+    BabuskaPccgIncompleteCholesky(7, "Babuska Preconditioned Conjugate Gradient with Cholesky"),
+    PreConditionedConjugateGradient(8, "Preconditioned Conjugate Gradient"),
+    PreConditionedConjugateGradientIncompleteCholesky(9,"Preconditioned Conjugate Gradient with Incomplete Cholesky"),
     BabuskaSuiteSparse(201, "Babuska SuiteSparse"),
-    SuiteSparseGlobalLocal(210, "SuiteSparse for Global-Local"),
-    BabuskaSuiteSparseGlobalLocal(211, "Babuska SuiteSparse for Global-Local")
-    ;
+    BabuskaSuiteSparseGlobalLocal(211, "Babuska SuiteSparse for Global-Local"),
+    SuiteSparseGlobalLocal(210, "SuiteSparse for Global-Local");
     
     private int index;
     private String label;
