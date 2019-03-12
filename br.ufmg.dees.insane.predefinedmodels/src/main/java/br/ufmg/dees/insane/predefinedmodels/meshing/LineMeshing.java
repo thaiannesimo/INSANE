@@ -40,8 +40,8 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.predefinedmodels.geometry.Geometry;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryCorner;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.BoundaryContinuity;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.BoundaryContinuity;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -241,7 +241,7 @@ public abstract class LineMeshing {
    **/
   public static void setImposedElementDiscontinuities(BemModel model) {
 
-    if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
+    if (SolverPreDefinedModel.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_CONTINUITY)) {
       for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
         BemElement be = (BemElement) el.next();
         if (be.getElementValues().get(Element.LAMBDA) != null) {
@@ -252,19 +252,19 @@ public abstract class LineMeshing {
       return;
     }
 
-    if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY)) {
+    if (SolverPreDefinedModel.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY)) {
       for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
         BemElement be = (BemElement) el.next();
         double[] lb = new double[2];
         for (int i = 0; i < 2; i++) {
-          lb[i] = Solver.getBoundaryLambda();
+          lb[i] = SolverPreDefinedModel.getBoundaryLambda();
         }
         be.getElementValues().put(Element.LAMBDA, lb);
       }
       return;
     }
 
-    if (Solver.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS)) {
+    if (SolverPreDefinedModel.getBoundaryElementsContinuity().equals(BoundaryContinuity.IMPOSE_DISCONTINUITY_ONLY_AT_CORNERS)) {
       for (Iterator<Element> el = model.getElementsList().iterator(); el.hasNext();) {
         BemElement be = (BemElement) el.next();
         double[] lb = checkForCornersAndDefineLambdas(model, be);
@@ -273,7 +273,7 @@ public abstract class LineMeshing {
       return;
     }
 
-    System.out.print("\nError defining elements discontinuities. " + "<< " + Solver.getBoundaryElementsContinuity() + " >> is not a valid option.\n\n");
+    System.out.print("\nError defining elements discontinuities. " + "<< " + SolverPreDefinedModel.getBoundaryElementsContinuity() + " >> is not a valid option.\n\n");
 
     throw new UnsupportedOperationException();
 
@@ -297,8 +297,8 @@ public abstract class LineMeshing {
     ArrayList<BemElement> n0Elements = model.getNodeBoundaryElements(n0);
     double dTheta0 = be.getAngleBetweenElementsOutwardNormalVectors(n0, n0Elements);
 
-    if (Math.abs(dTheta0) >= Solver.getBoundaryDeltaTheta()) {
-      lb[0] = Solver.getBoundaryLambda();
+    if (Math.abs(dTheta0) >= SolverPreDefinedModel.getBoundaryDeltaTheta()) {
+      lb[0] = SolverPreDefinedModel.getBoundaryLambda();
     } else {
       lb[0] = 1.0;
     }
@@ -311,8 +311,8 @@ public abstract class LineMeshing {
     ArrayList<BemElement> n1Elements = model.getNodeBoundaryElements(n1);
     double dTheta1 = be.getAngleBetweenElementsOutwardNormalVectors(n1, n1Elements);
 
-    if (Math.abs(dTheta1) >= Solver.getBoundaryDeltaTheta()) {
-      lb[1] = Solver.getBoundaryLambda();
+    if (Math.abs(dTheta1) >= SolverPreDefinedModel.getBoundaryDeltaTheta()) {
+      lb[1] = SolverPreDefinedModel.getBoundaryLambda();
     } else {
       lb[1] = 1.0;
     }

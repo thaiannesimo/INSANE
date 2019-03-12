@@ -26,10 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.material;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
@@ -40,8 +36,13 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+
 /**
  * A class representing a Volumetric degrading material.
+ * 
  * @author Samuel Silva Penna
  * @since March 2011
  */
@@ -51,7 +52,7 @@ public class MazarsMisesDruckerPragerMaterial extends Material implements Damage
 
   private InelasticLaw damageLaw;
   public static final String K = "K";
-  
+
   /**
    * Constructs a Concrete bilinear Material.
    */
@@ -63,6 +64,7 @@ public class MazarsMisesDruckerPragerMaterial extends Material implements Damage
 
   /**
    * The Constructor method for this class.
+   * 
    * @param e0 e0
    * @param ni ni
    */
@@ -144,6 +146,7 @@ public class MazarsMisesDruckerPragerMaterial extends Material implements Damage
 
   /**
    * Return the Secant Damage.
+   * 
    * @param eps strain.
    * @return damage
    */
@@ -153,6 +156,7 @@ public class MazarsMisesDruckerPragerMaterial extends Material implements Damage
 
   /**
    * Return the Tangent Damage.
+   * 
    * @param eps strain.
    * @return damage
    */
@@ -162,6 +166,7 @@ public class MazarsMisesDruckerPragerMaterial extends Material implements Damage
 
   /**
    * Return the DamageLaw.
+   * 
    * @return the damageLaw the DamageLaw.
    */
   public InelasticLaw getDamageLaw() {
@@ -170,6 +175,7 @@ public class MazarsMisesDruckerPragerMaterial extends Material implements Damage
 
   /**
    * Set the DamageLaw to damageLaw.
+   * 
    * @param damageLaw the damageLaw to set
    */
   public void setDamageLaw(InelasticLaw damageLaw) {
@@ -189,11 +195,11 @@ public class MazarsMisesDruckerPragerMaterial extends Material implements Damage
         return true;
       }
       if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmModifiedMazarsDruckerPrager) {
-          return true;
-        }
+        return true;
+      }
       if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmMazarsMisesDruckerPrager) {
-          return true;
-        }
+        return true;
+      }
     }
     return false;
   }

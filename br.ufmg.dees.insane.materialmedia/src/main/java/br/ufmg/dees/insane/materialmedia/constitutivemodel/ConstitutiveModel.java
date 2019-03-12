@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmBiDissipativeDamageModelFilter;
@@ -116,8 +113,12 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 /**
  * A class representing a Constitutive Model.
+ * 
  * @author Marcos Fonseca, Roque Pitangueira, Samuel Penna, Anderson Wolenski
  * @since 04/05/2005
  * @version 14/12/2012, last modified December 2012
@@ -126,12 +127,15 @@ public abstract class ConstitutiveModel {
 
   /**
    * Mounts the constitutive matrix for the non-informed internal variable.
+   * 
    * @param am The analysis model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @param cv A HashMap with constitutive variables of the constitutiveModel
+   *          owner.
    * @return The constitutive matrix for the non-informed internal variable.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
-   *           substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
@@ -139,12 +143,15 @@ public abstract class ConstitutiveModel {
 
   /**
    * Mounts the constitutive matrix for the non-informed internal variable.
+   * 
    * @param cpm The continuous point model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @param cv A HashMap with constitutive variables of the constitutiveModel
+   *          owner.
    * @return The constitutive matrix for the non-informed internal variable.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
-   *           substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   public IMatrix mountC(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
@@ -152,12 +159,15 @@ public abstract class ConstitutiveModel {
 
   /**
    * Mounts the tangent constitutive matrix for the informed internal variable.
+   * 
    * @param am The analysis model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @param cv A HashMap with constitutive variables of the constitutiveModel
+   *          owner.
    * @return The tangent constitutive matrix for the informed internal variable.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
-   *           substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
@@ -165,13 +175,16 @@ public abstract class ConstitutiveModel {
 
   /**
    * Mounts the tangent constitutive matrix for the informed internal variable.
+   * 
    * @param cpm The continuous point model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @param cv A HashMap with constitutive variables of the constitutiveModel
+   *          owner.
    * @param previous A HashMap with the previous constitutive variables
    * @return The tangent constitutive matrix for the informed internal variable.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
-   *           substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
@@ -179,12 +192,15 @@ public abstract class ConstitutiveModel {
 
   /**
    * Mounts the tangent constitutive tensor for the informed internal variable.
+   * 
    * @param cpm The continuous point model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @param cv A HashMap with constitutive variables of the constitutiveModel
+   *          owner.
    * @return The tangent constitutive tensor for the informed internal variable.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
-   *           substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   public Tensor mountCtTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
@@ -192,12 +208,15 @@ public abstract class ConstitutiveModel {
 
   /**
    * Mounts the secant constitutive matrix for the informed internal variable.
+   * 
    * @param am The analysis model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @param cv A HashMap with constitutive variables of the constitutiveModel
+   *          owner.
    * @return The secant constitutive matrix for the informed internal variable.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
-   *           substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
@@ -205,12 +224,15 @@ public abstract class ConstitutiveModel {
 
   /**
    * Mounts the secant constitutive matrix for the informed internal variable.
+   * 
    * @param cpm The continuous point model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @param cv A HashMap with constitutive variables of the constitutiveModel
+   *          owner.
    * @return The secant constitutive matrix for the informed internal variable.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
-   *           substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   public IMatrix mountCs(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
@@ -218,42 +240,55 @@ public abstract class ConstitutiveModel {
 
   /**
    * Mounts the secant constitutive tensor for the informed internal variable.
+   * 
    * @param cpm The continuous point model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @param cv A HashMap with constitutive variables of the constitutiveModel
+   *          owner.
    * @return The secant constitutive tensor for the informed internal variable.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
-   *           substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   public Tensor mountCsTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
 
   /**
-   * Mounts the matrix of the dual internal variable for the informed internal variable.
+   * Mounts the matrix of the dual internal variable for the informed internal
+   * variable.
+   * 
    * @param e A vector representing the material point internal variable.
    * @param am The analysis model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @param cv A HashMap with constitutive variables of the constitutiveModel
+   *          owner.
    * @param previous A HashMap with constitutive variables that must be stored.
-   * @return The matrix of the dual internal variable for the informed internal variable.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
-   *           substitution of system.exit)
+   * @return The matrix of the dual internal variable for the informed internal
+   *         variable.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
 
   /**
-   * Mounts the matrix of the dual internal variable for the informed internal variable.
+   * Mounts the matrix of the dual internal variable for the informed internal
+   * variable.
+   * 
    * @param e A vector representing the material point internal variable.
    * @param cpm The continuous point model of the constitutiveModel owner.
    * @param mat The material of the constitutiveModel owner.
-   * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+   * @param cv A HashMap with constitutive variables of the constitutiveModel
+   *          owner.
    * @param previous a HashMap with the previous constitutive variables
-   * @return The matrix of the dual internal variable for the informed internal variable.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
-   *           substitution of system.exit)
+   * @return The matrix of the dual internal variable for the informed internal
+   *         variable.
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
@@ -261,8 +296,10 @@ public abstract class ConstitutiveModel {
 
   /**
    * Checks the AnalysisModel of the constitutiveModel owner.
+   * 
    * @param am The AnalysisModel to check.
-   * @throws AnalysisModelNotValid To prevent an invalid AnalysisModel for the ConstitutiveModel
+   * @throws AnalysisModelNotValid To prevent an invalid AnalysisModel for the
+   *           ConstitutiveModel
    */
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     throw new UnsupportedOperationException("Constitutive model not valid!");
@@ -270,8 +307,10 @@ public abstract class ConstitutiveModel {
 
   /**
    * Checks the the ContinuousPointModel of the constitutiveModel owner.
+   * 
    * @param cpm The ContinuousPointModel to check.
-   * @throws ContinuousPointModelNotValid To prevent an invalid ContinuousPointModel for the ConstitutiveModel
+   * @throws ContinuousPointModelNotValid To prevent an invalid
+   *           ContinuousPointModel for the ConstitutiveModel
    */
   public void check(ContinuousPointModel cpm) throws ContinuousPointModelNotValid {
     throw new UnsupportedOperationException("Constitutive model not valid!");
@@ -279,19 +318,23 @@ public abstract class ConstitutiveModel {
 
   /**
    * Checks the the material of the constitutiveModel owner.
+   * 
    * @param mat The material to check
-   * @throws MaterialNotValid To prevent a invalid Material for the ConstitutiveModel
+   * @throws MaterialNotValid To prevent a invalid Material for the
+   *           ConstitutiveModel
    */
   public abstract void check(Material mat) throws MaterialNotValid;
 
   /**
    * Returns the label of this ConstitutiveModel.
+   * 
    * @return Returns the label.
    */
   public abstract String getLabel();
 
   /**
    * The constitutive model updates the state of its owner's variables.
+   * 
    * @param previous A map with the previous constitutive variables
    * @param cv A map with the real constitutive variables
    */
@@ -299,6 +342,7 @@ public abstract class ConstitutiveModel {
 
   /**
    * Inits the state of the constitutiveModel owner's variables map.
+   * 
    * @param previous A map with the previous constitutive variables
    * @param cv A map with the real constitutive variables
    * @param am A AnalysisModel
@@ -310,6 +354,7 @@ public abstract class ConstitutiveModel {
 
   /**
    * Inits the state of the constitutiveModel owner's variables map.
+   * 
    * @param previous A map with the previous constitutive variables
    * @param cv A map with the real constitutive variables
    * @param cpm A Continuous Point Model
@@ -321,6 +366,7 @@ public abstract class ConstitutiveModel {
 
   /**
    * Returns the constitutive variables labels.
+   * 
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {
@@ -329,27 +375,35 @@ public abstract class ConstitutiveModel {
 
   /**
    * Returns the number of real variables of this ConstitutiveModel.
+   * 
    * @return Returns the number of real variables.
    */
   public abstract int getNumberOfVariables();
 
   /**
    * Returns the number of previous variables of this ConstitutiveModel.
+   * 
    * @return Returns the number of previous variables.
    */
   public abstract int getNumberOfPreviousVariables();
 
   /**
-   * Checks if an given analysisModel is combinable with this constitutive model.
+   * Checks if an given analysisModel is combinable with this constitutive
+   * model.
+   * 
    * @param a The analysis model to be checked.
-   * @return Returns true if the analysis model is combinable with this constitutive model.
+   * @return Returns true if the analysis model is combinable with this
+   *         constitutive model.
    */
   public abstract boolean isCombinable(AnalysisModel a);
 
   /**
-   * Generates a list of the constitutive models that combine with a given analysis model.
+   * Generates a list of the constitutive models that combine with a given
+   * analysis model.
+   * 
    * @param am The given analysis model
-   * @return An array with the constitutive models that combine with the given analysis model
+   * @return An array with the constitutive models that combine with the given
+   *         analysis model
    */
   public static ArrayList<ConstitutiveModel> getCombinables(AnalysisModel am) {
     ArrayList<ConstitutiveModel> constitutiveModelList = new ArrayList<ConstitutiveModel>();
@@ -365,6 +419,7 @@ public abstract class ConstitutiveModel {
 
   /**
    * Returns a list with all instanciable constitutive models.
+   * 
    * @return A list with all instanciable constitutive models.
    */
   public static ArrayList<ConstitutiveModel> getInstanciables() {
@@ -381,9 +436,10 @@ public abstract class ConstitutiveModel {
 
   /**
    * This method is a factory of the Constitutive Model.
+   * 
    * @param constModel The label of the constitutive model.
-   * @param anlModel The label of the analysis model. Some constitutive models needs informations of the analysis model
-   *          to be created.
+   * @param anlModel The label of the analysis model. Some constitutive models
+   *          needs informations of the analysis model to be created.
    * @return the filter.
    */
   public static ConstitutiveModel createInstance(String constModel, String anlModel) {
@@ -518,18 +574,18 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_ModifiedMazarsDruckerPrager")) {
-        cm = new UcmSingleLoadingFunction();
-        ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_ModifiedMazarsDruckerPrager");
-        SlfiCmModifiedMazarsDruckerPrager filter = new SlfiCmModifiedMazarsDruckerPrager();
-        ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      }
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_ModifiedMazarsDruckerPrager");
+      SlfiCmModifiedMazarsDruckerPrager filter = new SlfiCmModifiedMazarsDruckerPrager();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
     if (constModel.equals("SLFICM_MazarsMisesDruckerPrager")) {
-        cm = new UcmSingleLoadingFunction();
-        ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MazarsMisesDruckerPrager");
-        SlfiCmMazarsMisesDruckerPrager filter = new SlfiCmMazarsMisesDruckerPrager();
-        ((UnifiedConstitutiveModel) cm).setFilter(filter);
-      }
-    
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MazarsMisesDruckerPrager");
+      SlfiCmMazarsMisesDruckerPrager filter = new SlfiCmMazarsMisesDruckerPrager();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+
     if (constModel.equals("SLFICM_NonLocal_MazarsLemaitre")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_NonLocal_MazarsLemaitre");

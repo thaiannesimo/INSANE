@@ -39,16 +39,19 @@ public class FemSolverAdapter extends SolverAdapter {
 
   @Override
   public IVector getXp(IMatrix c, IVector p) {
-    LinearEquationSystems sel = new LinearEquationSystems();
-    IVector res = sel.croutSolver(c, p);
-    return res;
+    LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
+    sel.setSystem(c, p);
+    sel.solveEquations();
+    return sel.getXVector();
   }
 
   @Override
   public IVector getXq(IMatrix c, IVector q) {
-    LinearEquationSystems sel = new LinearEquationSystems();
-    IVector res = sel.croutSolver(c, q);
-    return res;
+    LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
+    sel.setAMatrix(c);
+    sel.setBVector(q);
+    sel.solveEquations();
+    return sel.getXVector();
   }
 
 }

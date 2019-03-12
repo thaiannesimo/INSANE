@@ -26,18 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.full;
 
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.Toolkit;
-import java.io.File;
-import java.io.FileInputStream;
-import java.lang.reflect.Field;
-import java.util.Locale;
-import java.util.Properties;
-
-import javax.swing.UIManager;
-import javax.swing.plaf.FontUIResource;
-
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAbaqusFilesCommand;
@@ -56,6 +44,18 @@ import br.ufmg.dees.insane.ui.rich.full.view.dialog.NewStartMenuDialog;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeoCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportPostpXmlCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXmlCommand;
+
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Toolkit;
+import java.io.File;
+import java.io.FileInputStream;
+import java.lang.reflect.Field;
+import java.util.Locale;
+import java.util.Properties;
+
+import javax.swing.UIManager;
+import javax.swing.plaf.FontUIResource;
 
 /**
  * This is the main class of INSANE. Sets Look and Feel, validates and centers

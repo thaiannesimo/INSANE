@@ -33,9 +33,9 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticC
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.NonLocalBemModel;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.ConstModelType;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.DistributionFunction;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.ConstModelType;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.DistributionFunction;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.BellDistribution;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.ConstantDistribution;
@@ -67,78 +67,78 @@ public class ConstitutiveModelSelector {
    */
   public static void set(Model model, Solution solution) {
 
-    if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
+    if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
 
-      if (Solver.getConstitutiveModel().equals(CM_LINEAR_ELASTIC)) {
+      if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_LINEAR_ELASTIC)) {
         model.add(ConstitutiveModel.createInstance("LinearElasticConstModel", ""));
         return;
       }
 
     }
 
-    if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
+    if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
 
-      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES)) {
+      if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES)) {
         ConstitutiveModel cm = ConstitutiveModel.createInstance("SLFOCM_Plasticity_VonMises", "");
         ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(new ClosestPointProjection());
         model.add(cm);
         return;
       }
 
-      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_MAZARS)) {
+      if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_UNIFIED_SLF_MAZARS)) {
         model.add(ConstitutiveModel.createInstance("SLFICM_Mazars", ""));
         return;
       }
 
-      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_MAZARS_LEMAITRE)) {
+      if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_UNIFIED_SLF_MAZARS_LEMAITRE)) {
         model.add(ConstitutiveModel.createInstance("SLFICM_MazarsLemaitre", ""));
         return;
       }
 
-      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_MLF_OSCM_FD)) {
+      if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_UNIFIED_MLF_OSCM_FD)) {
         if (model.getGlobalAnalysisModel() instanceof BemPlaneStress) {
           model.add(ConstitutiveModel.createInstance("MLFOCM_SCM_FD", "PlaneStress"));
           return;
         }
       }
 
-      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_JU)) {
+      if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_UNIFIED_SLF_JU)) {
         model.add(ConstitutiveModel.createInstance("SLFICM_Ju", ""));
         return;
       }
 
-      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_SIMO_JU) 
-          && Solver.getConstitutiveModelType().equals(ConstModelType.LOCAL)) {
+      if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_UNIFIED_SLF_SIMO_JU) 
+          && SolverPreDefinedModel.getConstitutiveModelType().equals(ConstModelType.LOCAL)) {
         model.add(ConstitutiveModel.createInstance("SLFICM_SimoJu", ""));
         return;
       }
       
-      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_SIMO_JU) 
-          && Solver.getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+      if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_UNIFIED_SLF_SIMO_JU) 
+          && SolverPreDefinedModel.getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
         model.add(ConstitutiveModel.createInstance("SLFICM_NonLocal_SimoJu", ""));
         setDistributionFunction(model);
         return;
       }
 
-      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_OLIVER) 
-          && Solver.getConstitutiveModelType().equals(ConstModelType.LOCAL)) {
+      if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_UNIFIED_SLF_OLIVER) 
+          && SolverPreDefinedModel.getConstitutiveModelType().equals(ConstModelType.LOCAL)) {
         model.add(ConstitutiveModel.createInstance("SLFICM_Oliver", ""));
         return;
       }
       
-      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_OLIVER) 
-          && Solver.getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+      if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_UNIFIED_SLF_OLIVER) 
+          && SolverPreDefinedModel.getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
         model.add(ConstitutiveModel.createInstance("SLFICM_NonLocal_Oliver", ""));
         setDistributionFunction(model);
         return;
       }
 
-      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_LEMAITRE_CHABOCHE)) {
+      if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_UNIFIED_SLF_LEMAITRE_CHABOCHE)) {
         model.add(ConstitutiveModel.createInstance("SLFICM_SIDamage_LemaitreChaboche", ""));
         return;
       }
 
-      if (Solver.getConstitutiveModel().equals(CM_UNIFIED_SLF_DEBORST)) {
+      if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_UNIFIED_SLF_DEBORST)) {
         if (model.getGlobalAnalysisModel() instanceof BemPlaneStress) {
           model.add(ConstitutiveModel.createInstance("SLFOCM_SODamage_DeBorst", ""));
           return;
@@ -157,38 +157,38 @@ public class ConstitutiveModelSelector {
    */
   public static void setDistributionFunction(Model model) {
     
-    if (Solver.getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
+    if (SolverPreDefinedModel.getConstitutiveModelType().equals(ConstModelType.NON_LOCAL)) {
       
-      if (Solver.getDistributionFunction().equals(DistributionFunction.BELL)) {
-        double dimL = Solver.getNonLocalDimL();
-        double constant = Solver.getNonLocalConstant();
+      if (SolverPreDefinedModel.getDistributionFunction().equals(DistributionFunction.BELL)) {
+        double dimL = SolverPreDefinedModel.getNonLocalDimL();
+        double constant = SolverPreDefinedModel.getNonLocalConstant();
         BellDistribution bellDistribution = new BellDistribution(dimL, constant);
         ((NonLocalBemModel) model).setDistributionFunction(bellDistribution);
       }
       
-      if (Solver.getDistributionFunction().equals(DistributionFunction.CONSTANT)) {
-        double dimL = Solver.getNonLocalDimL();
-        double constant = Solver.getNonLocalConstant();
+      if (SolverPreDefinedModel.getDistributionFunction().equals(DistributionFunction.CONSTANT)) {
+        double dimL = SolverPreDefinedModel.getNonLocalDimL();
+        double constant = SolverPreDefinedModel.getNonLocalConstant();
         ConstantDistribution constantDistribution = new ConstantDistribution(dimL, constant);
         ((NonLocalBemModel) model).setDistributionFunction(constantDistribution);
       }
       
-      if (Solver.getDistributionFunction().equals(DistributionFunction.GAUSSIAN)) {
-        double dimL = Solver.getNonLocalDimL();
-        double constant = Solver.getNonLocalConstant();
+      if (SolverPreDefinedModel.getDistributionFunction().equals(DistributionFunction.GAUSSIAN)) {
+        double dimL = SolverPreDefinedModel.getNonLocalDimL();
+        double constant = SolverPreDefinedModel.getNonLocalConstant();
         GaussianDistribution gaussianDistribution = new GaussianDistribution(dimL, constant);
         ((NonLocalBemModel) model).setDistributionFunction(gaussianDistribution);
       }
       
-      if (Solver.getDistributionFunction().equals(DistributionFunction.LINEAR)) {
-        double dimL = Solver.getNonLocalDimL();
+      if (SolverPreDefinedModel.getDistributionFunction().equals(DistributionFunction.LINEAR)) {
+        double dimL = SolverPreDefinedModel.getNonLocalDimL();
         LinearDistribution linearDistribution = new LinearDistribution(dimL);
         ((NonLocalBemModel) model).setDistributionFunction(linearDistribution);
       }
       
-      if (Solver.getDistributionFunction().equals(DistributionFunction.STEP)) {
-        double dimL = Solver.getNonLocalDimL();
-        double constant = Solver.getNonLocalConstant();
+      if (SolverPreDefinedModel.getDistributionFunction().equals(DistributionFunction.STEP)) {
+        double dimL = SolverPreDefinedModel.getNonLocalDimL();
+        double constant = SolverPreDefinedModel.getNonLocalConstant();
         StepDistribution stepDistribution = new StepDistribution(dimL, constant);
         ((NonLocalBemModel) model).setDistributionFunction(stepDistribution);
       }
@@ -202,45 +202,45 @@ public class ConstitutiveModelSelector {
    */
   public static void checkConstitutiveModelType() {
 
-    if (Solver.getConstitutiveModel().equals(ConstitutiveModelSelector.AUTO)) {
-      if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
-        Solver.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC, CM_LINEAR_ELASTIC);
+    if (SolverPreDefinedModel.getConstitutiveModel().equals(ConstitutiveModelSelector.AUTO)) {
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+        SolverPreDefinedModel.setMaterialType(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC, CM_LINEAR_ELASTIC);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
-        Solver.setMaterialType(MaterialSelector.M_ELASTOPLASTIC_VON_MISES, CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+        SolverPreDefinedModel.setMaterialType(MaterialSelector.M_ELASTOPLASTIC_VON_MISES, CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) {
-        Solver.setMaterialType(MaterialSelector.M_MAZARS, CM_UNIFIED_SLF_MAZARS);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS)) {
+        SolverPreDefinedModel.setMaterialType(MaterialSelector.M_MAZARS, CM_UNIFIED_SLF_MAZARS);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
-        Solver.setMaterialType(MaterialSelector.M_MAZARS_LEMAITRE, CM_UNIFIED_SLF_MAZARS_LEMAITRE);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
+        SolverPreDefinedModel.setMaterialType(MaterialSelector.M_MAZARS_LEMAITRE, CM_UNIFIED_SLF_MAZARS_LEMAITRE);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_JU)) {
-        Solver.setMaterialType(MaterialSelector.M_JU, CM_UNIFIED_SLF_JU);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_JU)) {
+        SolverPreDefinedModel.setMaterialType(MaterialSelector.M_JU, CM_UNIFIED_SLF_JU);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
-        Solver.setMaterialType(MaterialSelector.M_SIMO_JU, CM_UNIFIED_SLF_SIMO_JU);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
+        SolverPreDefinedModel.setMaterialType(MaterialSelector.M_SIMO_JU, CM_UNIFIED_SLF_SIMO_JU);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) {
-        Solver.setMaterialType(MaterialSelector.M_OLIVER, CM_UNIFIED_SLF_OLIVER);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_OLIVER)) {
+        SolverPreDefinedModel.setMaterialType(MaterialSelector.M_OLIVER, CM_UNIFIED_SLF_OLIVER);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) {
-        Solver.setMaterialType(MaterialSelector.M_LEMAITRE_CHABOCHE, CM_UNIFIED_SLF_LEMAITRE_CHABOCHE);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LEMAITRE_CHABOCHE)) {
+        SolverPreDefinedModel.setMaterialType(MaterialSelector.M_LEMAITRE_CHABOCHE, CM_UNIFIED_SLF_LEMAITRE_CHABOCHE);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) {
-        Solver.setMaterialType(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_SIMO_JU);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT)) {
+        SolverPreDefinedModel.setMaterialType(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_SIMO_JU);
         return;
       }
-      if (Solver.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) {
-        Solver.setMaterialType(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_OLIVER);
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) {
+        SolverPreDefinedModel.setMaterialType(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_OLIVER);
         return;
       }
       System.out.print("\n\nCould not defined constitutive " + "model by using the problem materials. \n\n");
