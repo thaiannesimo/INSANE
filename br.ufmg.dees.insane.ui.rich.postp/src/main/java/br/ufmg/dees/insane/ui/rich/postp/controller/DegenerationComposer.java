@@ -92,9 +92,9 @@ public class DegenerationComposer implements Composable {
   public void compose() {
     if (degenerationVisualizable.isOn()) {
       if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().size() == 0) {
-        composeDegenenrationDraw();
+        //   composeDegenenrationDraw();
       } else {
-        composeDegenenrationSelection();
+        //  composeDegenenrationSelection();
       }
     }
   }
@@ -103,7 +103,7 @@ public class DegenerationComposer implements Composable {
    * The method compose the degeneration draw.
    */
   @SuppressWarnings("unchecked")
-  private void composeDegenenrationDraw() {
+  protected void composeDegenenrationDraw() {
     degenerationDraw = new ArrayList<Draw>();
     for (int i = 0; i < solidsList.size(); i++) {
       Solid solid = solidsList.get(i);
@@ -120,7 +120,7 @@ public class DegenerationComposer implements Composable {
    * The method compose the degeneration draw.
    */
   @SuppressWarnings("unchecked")
-  private void composeDegenenrationSelection() {
+  protected void composeDegenenrationSelection() {
     degenerationDraw = new ArrayList<Draw>();
     for (int i = 0; i < solidsList.size(); i++) {
       Solid solid = solidsList.get(i);
@@ -138,7 +138,7 @@ public class DegenerationComposer implements Composable {
   @Override
   public void display(GLAutoDrawable dr) {
     if (this.degenerationVisualizable.isOn() && !this.view.getViewState().isInAction()) {
-      degenerationsDraw(dr);
+      //degenerationsDraw(dr);
     }
   }
 

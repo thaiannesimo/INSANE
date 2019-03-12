@@ -122,6 +122,19 @@ public class UcmMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
     cpm.modifyInternalVariableOperator(ct, matProps);
     return ct;
   }
+  
+  @Override
+  public Tensor mountCtTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor secantOperator = this.getFilter().getSecantTensor(am, mat, cv);
+    secantOperator = am.getDualInternalVariablesOperatorTensorExpanded(secantOperator);
+    Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
+    Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
+    Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv);
+    Tensor delta = new Tensor(damageGrad.mijvecnkl(loadingGrad));
+    Tensor deltaL = new Tensor(hardSoft.nmdotnmijkl(delta));
+    Tensor tangentOperator = new Tensor(secantOperator.add2(deltaL));
+    return tangentOperator;
+  }
 
   @Override
   public void check(AnalysisModel am) throws AnalysisModelNotValid {

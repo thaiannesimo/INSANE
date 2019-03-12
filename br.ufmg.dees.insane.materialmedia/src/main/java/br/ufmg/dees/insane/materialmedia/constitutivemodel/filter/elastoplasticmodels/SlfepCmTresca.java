@@ -1,4 +1,6 @@
 /*
+ /*
+ /*
  * INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
@@ -24,7 +26,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
+package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -41,17 +43,19 @@ import java.util.HashMap;
 /**
  * This class represents a ElastoPlastic VonMises constitutive model.
  * @author Danilo Bento Oliveira
- * @since 29/05/2015
+ * @since 31/08/2015
  */
-public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter implements Serializable {
+
+public class SlfepCmTresca extends ElastoPlasticConstitutiveModelFilter implements Serializable {
 
   private static final long serialVersionUID = 1L;
-
+  private final double tol1 = -29.9;
+  private final double tol2 = 29.9;
   public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
   private int numHardeningInternalVar = 1;
 
   /** Constructs this Constitutive Model. */
-  public SlfepCmRankine() {
+  public SlfepCmTresca() {
 
   }
 
@@ -66,7 +70,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor n = this.getInelasticGrad(am, mat, cv); // n = stress based
-    Tensor nb = this.getElasticTensor(am, mat, cv).ijkldotkl(n); // nb = strain based
+    Tensor nb = this.getElasticTensor(am, mat, cv).ijkldotkl(n); // nb = = strain based
     return nb;
   }
 
@@ -78,60 +82,18 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
    * @return tensor
    */
   public Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    // df/ds -> see page 191 book:
-    // "Computational Methods for Plasticity: Theory and Applications" -
-    // authors: Souza Neto; Peric; Owen
-    Tensor sig = new Tensor((Tensor) cv.get(SlfepCmRankine.STRESS_TENSOR));
+
+    Tensor sig = new Tensor((Tensor) cv.get(SlfepCmTresca.STRESS_TENSOR));
     double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
     if (trSig != 0) {
-      /*
-       * d.getTensor().setIdentity(); d.scale(-(1.0 / 3.0) * trSig); Tensor s = sig.add2(d); double norm =
-       * Math.sqrt(s.ijDOTij(s).getElement(0, 0)); s.scale(Math.sqrt(6.0) * (1.0 / norm)); Tensor i = new Tensor(2);
-       * i.getTensor().setIdentity(); s.sub3(i); return s;
-       */
-      // Tensor s = new Tensor(2);
-      // s.setElement(0 , 0, 3.0);
-      // s.setElement(1 , 1, 0.0);
-      // s.setElement(2 , 2, 0.0);
-
       Tensor dJ2ds = this.getDJ2ds(am, mat, cv);
       double dfdj2 = this.getDfdJ2(am, mat, cv);
       Tensor dJ3ds = this.getDJ3ds(am, mat, cv);
       double dfdj3 = this.getDfdJ3(am, mat, cv);
-      Tensor dI1ds = this.getDI1ds(am, mat, cv);
       Tensor aux1 = dJ2ds.scale2(dfdj2);
       Tensor aux2 = dJ3ds.scale2(dfdj3);
-      Tensor dfds = aux1.add2(aux2.add2(dI1ds));
+      Tensor dfds = aux1.add2(aux2);
       return dfds;
-    }
-    return sig;
-  }
-
-  /**
-   * getI1.
-   * @param cv cv.
-   * @return I1.
-   */
-  protected double getI1(HashMap<Object, Object> cv) {
-    Tensor sig = (Tensor) cv.get(SlfepCmOttosen.STRESS_TENSOR);
-    double i1 = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
-    return i1;
-  }
-
-  /**
-   * getDI1ds.
-   * @param am am
-   * @param mat mat
-   * @param cv cv
-   * @return tensor
-   */
-  protected Tensor getDI1ds(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    Tensor sig = (Tensor) cv.get(SlfepCmRankine.STRESS_TENSOR);
-    double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
-    if (trSig != 0) {
-      Tensor d = new Tensor(2);
-      d.getTensor().setIdentity();
-      return d;
     }
     return sig;
   }
@@ -142,7 +104,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
    * @return j2.
    */
   protected double getJ2(HashMap<Object, Object> cv) {
-    Tensor sig = (Tensor) cv.get(SlfepCmRankine.STRESS_TENSOR);
+    Tensor sig = (Tensor) cv.get(SlfepCmTresca.STRESS_TENSOR);
     double tr = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
     Tensor d = new Tensor(2);
     d.getTensor().setIdentity();
@@ -159,12 +121,20 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
    * @return dfdj2.
    */
   protected double getDfdJ2(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+
+    double t = this.getTheta(am, mat, cv) * 180 / Math.PI;
     double j2 = this.getJ2(cv);
     double j3 = this.getJ3(cv);
     double cos = Math.cos(this.getTheta(am, mat, cv));
     double aux1 = 4.0 * Math.pow(cos, 2.0) - 1.0;
-    double dfdj2 = cos * Math.sqrt(3.0 / j2) - 9.0 * j3 / (2.0 * Math.pow(j2, 2.0) * aux1);
-    return dfdj2;
+
+    if (t < tol1 || t > tol2) {
+      double dfdj2 = Math.sqrt(3.0 / j2) / 2.0;
+      return dfdj2;
+    } else {
+      double dfdj2 = cos / Math.sqrt(j2) - (3.0 * Math.sqrt(3.0) * j3) / (2.0 * Math.pow(j2, 2.0) * aux1);
+      return dfdj2;
+    }
   }
 
   /**
@@ -176,7 +146,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
    */
   protected Tensor getDJ2ds(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-    Tensor sig = (Tensor) cv.get(SlfepCmRankine.STRESS_TENSOR);
+    Tensor sig = (Tensor) cv.get(SlfepCmTresca.STRESS_TENSOR);
     double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
     if (trSig != 0) {
       Tensor d = new Tensor(2);
@@ -194,8 +164,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
    * @return j3.
    */
   protected double getJ3(HashMap<Object, Object> cv) {
-
-    Tensor sig = (Tensor) cv.get(SlfepCmRankine.STRESS_TENSOR);
+    Tensor sig = (Tensor) cv.get(SlfepCmTresca.STRESS_TENSOR);
     double tr = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
     Tensor d = new Tensor(2);
     d.getTensor().setIdentity();
@@ -205,7 +174,6 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
     Tensor j3 = s.ijdotij(fi);
     j3.scale(1.0 / 3.0);
     return j3.getElement(0, 0);
-
   }
 
   /**
@@ -216,8 +184,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
    * @return dfdj3.
    */
   protected Tensor getDJ3ds(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-
-    Tensor sig = (Tensor) cv.get(SlfepCmRankine.STRESS_TENSOR);
+    Tensor sig = (Tensor) cv.get(SlfepCmTresca.STRESS_TENSOR);
     double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
     if (trSig != 0) {
       Tensor d = new Tensor(2);
@@ -240,10 +207,17 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
    */
   protected double getDfdJ3(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-    double j2 = this.getJ2(cv);
-    double aux1 = 4.0 * Math.pow(Math.cos(this.getTheta(am, mat, cv)), 2.0) - 1.0;
-    double dfdj3 = 3.0 / (j2 * aux1);
-    return dfdj3;
+    double t = this.getTheta(am, mat, cv) * 180 / Math.PI;
+
+    if (t < tol1 || t > tol2) {
+      double dfdj3 = 0.0;
+      return dfdj3;
+    } else {
+      double j2 = this.getJ2(cv);
+      double aux1 = 4.0 * Math.pow(Math.cos(this.getTheta(am, mat, cv)), 2.0) - 1.0;
+      double dfdj3 = Math.sqrt(3.0) / (j2 * aux1);
+      return dfdj3;
+    }
   }
 
   /**
@@ -252,19 +226,19 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
    * @return Theta.
    */
   protected double getTheta(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    Tensor sig = (Tensor) cv.get(SlfepCmRankine.STRESS_TENSOR);
+    Tensor sig = (Tensor) cv.get(SlfepCmTresca.STRESS_TENSOR);
     double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
     if (trSig != 0) {
       double j2 = this.getJ2(cv);
       double j3 = this.getJ3(cv);
-      double a = (3.0 * Math.sqrt(3.0) * j3) / (2.0 * Math.pow(j2, 3.0 / 2.0));
+      double a = (-3.0 * Math.sqrt(3.0) * j3) / (2.0 * Math.pow(j2, 3.0 / 2.0));
       if (a > 1.0) {
         a = 1.0;
       }
       if (a < -1.0) {
         a = -1.0;
       }
-      double theta = Math.acos(a) / 3.0;
+      double theta = Math.asin(a) / 3.0;
       return theta;
     }
     return trSig;
@@ -280,15 +254,11 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
     Tensor dH = n.ijdotij(elasticTensor.ijkldotkl(m));
 
     Tensor h = new Tensor(0);
-    double alpha = ((IVector) cv.get(SlfepCmRankine.ALPHA)).getElement(0);
+    double alpha = ((IVector) cv.get(SlfepCmTresca.ALPHA)).getElement(0);
     double hsModulus = ((Hardenable) mat).getInelasticModulus(alpha);
-    h.setElement(0, 0, 3.0 * hsModulus);
+    h.setElement(0, 0, hsModulus);
 
     h.add(dH);
-    if (hsModulus < 0.0) {
-      h.scale(-1.0);
-    }
-
     if (h.getElement(0, 0) != 0) {
       h.setElement(0, 0, 1.0 / h.getElement(0, 0));
     } else {
@@ -299,10 +269,17 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
 
   @Override
   public double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    double q = ((IVector) cv.get(SlfepCmRankine.INTERNAL_VARIABLES)).getElement(0);
+    double j2 = this.getJ2(cv);
+    double q = ((IVector) cv.get(SlfepCmTresca.INTERNAL_VARIABLES)).getElement(0);
     double sy = mat.getMaterialValues(VonMises.YIELDING);
-    double phi = 2.0 * Math.sqrt(3.0 * this.getJ2(cv)) * Math.cos(this.getTheta(am, mat, cv)) + this.getI1(cv) + 3.0 * (q - sy);
-    return phi;
+    double t = this.getTheta(am, mat, cv) * 180 / Math.PI;
+    if (t < tol1 || t > tol2) {
+      double phi = Math.sqrt(3.0 * j2) - (q + sy);
+      return phi;
+    } else {
+      double phi = 2.0 * Math.sqrt(j2) * Math.cos(this.getTheta(am, mat, cv)) - (q + sy);
+      return phi;
+    }
   }
 
   @Override
@@ -310,23 +287,23 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
     IVector q = new IVector(1);
     double a = alpha.getElement(0);
     double h = ((Hardenable) mat).getInelasticModulus(a);
-    double kappa = -a * h;
+    double kappa = a * h;
     q.setElement(0, kappa);
     return q;
   }
 
   @Override
   public IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    double dGamma = (Double) cv.get(SlfepCmRankine.PLASTIC_MULTIPLIER);
+    double dGamma = (Double) cv.get(SlfepCmTresca.PLASTIC_MULTIPLIER);
     IVector fYg = this.getYieldGrad(am, mat, cv, previous);
     fYg.scale(dGamma);
 
-    IVector pPs = am.getActiveInternalVariablesVector(((Tensor) previous.get(SlfepCmRankine.PLASTIC_STRAIN)).getTensor());
-    IVector cPs = am.getActiveInternalVariablesVector(((Tensor) cv.get(SlfepCmRankine.PLASTIC_STRAIN)).getTensor());
+    IVector pPs = am.getActiveInternalVariablesVector(((Tensor) previous.get(SlfepCmTresca.PLASTIC_STRAIN)).getTensor());
+    IVector cPs = am.getActiveInternalVariablesVector(((Tensor) cv.get(SlfepCmTresca.PLASTIC_STRAIN)).getTensor());
     cPs = cPs.scale2(-1.0);
 
-    IVector pAlpha = (IVector) previous.get(SlfepCmRankine.ALPHA);
-    IVector cAlpha = (IVector) cv.get(SlfepCmRankine.ALPHA);
+    IVector pAlpha = (IVector) previous.get(SlfepCmTresca.ALPHA);
+    IVector cAlpha = (IVector) cv.get(SlfepCmTresca.ALPHA);
     cAlpha = cAlpha.scale2(-1.0);
 
     int size = am.getNumberOfInternalVariables() + this.getNumHardeningInternalVariables();
@@ -379,172 +356,8 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
   @Override
   public IVector getYieldGradInternalVar(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     IVector fYgIv = new IVector(1);
-    fYgIv.setElement(0, 3.0);
+    fYgIv.setElement(0, 1.0);
     return fYgIv;
-  }
-
-  /**
-   * getD2J3DS2.
-   * @param am am
-   * @param mat mat
-   * @param cv cv
-   * @param previous previous
-   * @return Tensor
-   */
-  protected Tensor getD2J3DS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    Tensor sig = (Tensor) cv.get(SlfepCmRankine.STRESS_TENSOR);
-    double tr = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
-    Tensor d = new Tensor(2);
-    d.getTensor().setIdentity();
-    d.scale(-(1.0 / 3.0) * tr);
-    Tensor s = sig.add2(d);
-
-    IMatrix x2 = new IMatrix(6, 6);
-    x2.setElement(0, 0, s.getElement(0, 0) - s.getElement(1, 1) - s.getElement(2, 2));
-    x2.setElement(1, 1, s.getElement(1, 1) - s.getElement(0, 0) - s.getElement(2, 2));
-    x2.setElement(2, 2, s.getElement(2, 2) - s.getElement(1, 1) - s.getElement(0, 0));
-    x2.setElement(3, 3, -6.0 * s.getElement(2, 2));
-    x2.setElement(4, 4, -6.0 * s.getElement(0, 0));
-    x2.setElement(5, 5, -6.0 * s.getElement(1, 1));
-
-    x2.setElement(1, 0, 2.0 * s.getElement(2, 2));
-    x2.setElement(0, 1, 2.0 * s.getElement(2, 2));
-
-    x2.setElement(0, 2, 2.0 * s.getElement(1, 1));
-    x2.setElement(2, 0, 2.0 * s.getElement(1, 1));
-
-    x2.setElement(0, 3, 2.0 * s.getElement(1, 0));
-    x2.setElement(3, 0, 2.0 * s.getElement(1, 0));
-
-    x2.setElement(0, 4, -4.0 * s.getElement(2, 1));
-    x2.setElement(4, 0, -4.0 * s.getElement(2, 1));
-
-    x2.setElement(0, 5, 2.0 * s.getElement(2, 0));
-    x2.setElement(5, 0, 2.0 * s.getElement(2, 0));
-
-    x2.setElement(1, 2, 2.0 * s.getElement(0, 0));
-    x2.setElement(2, 1, 2.0 * s.getElement(0, 0));
-
-    x2.setElement(1, 3, 2.0 * s.getElement(0, 1));
-    x2.setElement(3, 1, 2.0 * s.getElement(0, 1));
-
-    x2.setElement(1, 4, 2.0 * s.getElement(1, 2));
-    x2.setElement(4, 1, 2.0 * s.getElement(1, 2));
-
-    x2.setElement(1, 5, -4.0 * s.getElement(2, 0));
-    x2.setElement(5, 1, -4.0 * s.getElement(2, 0));
-
-    x2.setElement(2, 3, -4.0 * s.getElement(0, 1));
-    x2.setElement(3, 2, -4.0 * s.getElement(0, 1));
-
-    x2.setElement(2, 4, 2.0 * s.getElement(1, 2));
-    x2.setElement(4, 2, 2.0 * s.getElement(1, 2));
-
-    x2.setElement(2, 5, 2.0 * s.getElement(2, 1));
-    x2.setElement(5, 2, 2.0 * s.getElement(2, 1));
-
-    x2.setElement(3, 4, 6.0 * s.getElement(2, 0));
-    x2.setElement(4, 3, 6.0 * s.getElement(2, 0));
-
-    x2.setElement(3, 5, 6.0 * s.getElement(1, 2));
-    x2.setElement(5, 3, 6.0 * s.getElement(1, 2));
-
-    x2.setElement(4, 5, 6.0 * s.getElement(0, 1));
-    x2.setElement(5, 4, 6.0 * s.getElement(0, 1));
-
-    Tensor f = new Tensor(4);
-
-    f.setElement(0, 0, x2.getElement(0, 0));
-    f.setElement(1, 1, x2.getElement(0, 1));
-    f.setElement(2, 2, x2.getElement(0, 2));
-    f.setElement(0, 1, x2.getElement(0, 3) / (2.0));
-    f.setElement(1, 0, x2.getElement(0, 3) / (2.0));
-    f.setElement(0, 2, x2.getElement(0, 5) / 2.0);
-    f.setElement(2, 0, x2.getElement(0, 5) / 2.0);
-    f.setElement(1, 2, x2.getElement(0, 4) / 2.0);
-    f.setElement(2, 1, x2.getElement(0, 4) / 2.0);
-
-    f.setElement(3, 3, x2.getElement(1, 0));
-    f.setElement(4, 4, x2.getElement(1, 1));
-    f.setElement(5, 5, x2.getElement(1, 2));
-    f.setElement(3, 4, x2.getElement(1, 3) / (2.0));
-    f.setElement(4, 3, x2.getElement(1, 3) / (2.0));
-    f.setElement(3, 5, x2.getElement(1, 5) / 2.0);
-    f.setElement(5, 3, x2.getElement(1, 5) / 2.0);
-    f.setElement(4, 5, x2.getElement(1, 4) / 2.0);
-    f.setElement(5, 4, x2.getElement(1, 4) / 2.0);
-
-    f.setElement(6, 6, x2.getElement(2, 0));
-    f.setElement(7, 7, x2.getElement(2, 1));
-    f.setElement(8, 8, x2.getElement(2, 2));
-    f.setElement(6, 7, x2.getElement(2, 3) / (2.0));
-    f.setElement(7, 6, x2.getElement(2, 3) / (2.0));
-    f.setElement(6, 8, x2.getElement(2, 5) / 2.0);
-    f.setElement(8, 6, x2.getElement(2, 5) / 2.0);
-    f.setElement(7, 8, x2.getElement(2, 4) / 2.0);
-    f.setElement(8, 7, x2.getElement(2, 4) / 2.0);
-
-    f.setElement(0, 3, x2.getElement(3, 0) / 2.0);
-    f.setElement(1, 4, x2.getElement(3, 1) / 2.0);
-    f.setElement(2, 5, x2.getElement(3, 2) / 2.0);
-    f.setElement(0, 4, x2.getElement(3, 3) / (2.0));
-    f.setElement(1, 3, x2.getElement(3, 3) / (2.0));
-    f.setElement(0, 5, x2.getElement(3, 5) / 2.0);
-    f.setElement(2, 3, x2.getElement(3, 5) / 2.0);
-    f.setElement(1, 5, x2.getElement(3, 4) / 2.0);
-    f.setElement(2, 4, x2.getElement(3, 4) / 2.0);
-
-    f.setElement(3, 0, x2.getElement(3, 0));
-    f.setElement(4, 1, x2.getElement(3, 1));
-    f.setElement(5, 2, x2.getElement(3, 2));
-    f.setElement(4, 0, x2.getElement(3, 3) / (2.0));
-    f.setElement(3, 1, x2.getElement(3, 3) / (2.0));
-    f.setElement(5, 0, x2.getElement(3, 5) / 2.0);
-    f.setElement(3, 2, x2.getElement(3, 5) / 2.0);
-    f.setElement(5, 1, x2.getElement(3, 4) / 2.0);
-    f.setElement(4, 2, x2.getElement(3, 4) / 2.0);
-
-    f.setElement(0, 6, x2.getElement(5, 0) / 2.0);
-    f.setElement(1, 7, x2.getElement(5, 1) / 2.0);
-    f.setElement(2, 8, x2.getElement(5, 2) / 2.0);
-    f.setElement(0, 7, x2.getElement(5, 3) / (2.0));
-    f.setElement(1, 6, x2.getElement(5, 3) / (2.0));
-    f.setElement(0, 8, x2.getElement(5, 5) / 2.0);
-    f.setElement(2, 6, x2.getElement(5, 5) / 2.0);
-    f.setElement(1, 8, x2.getElement(5, 4) / 2.0);
-    f.setElement(2, 7, x2.getElement(5, 4) / 2.0);
-
-    f.setElement(6, 0, x2.getElement(5, 0) / 2.0);
-    f.setElement(7, 1, x2.getElement(5, 1) / 2.0);
-    f.setElement(8, 2, x2.getElement(5, 2));
-    f.setElement(7, 0, x2.getElement(5, 3) / (2.0));
-    f.setElement(6, 1, x2.getElement(5, 3) / (2.0));
-    f.setElement(8, 0, x2.getElement(5, 5) / 2.0);
-    f.setElement(6, 2, x2.getElement(5, 5) / 2.0);
-    f.setElement(8, 1, x2.getElement(5, 4) / 2.0);
-    f.setElement(7, 2, x2.getElement(5, 4) / 2.0);
-
-    f.setElement(3, 6, x2.getElement(4, 0));
-    f.setElement(4, 7, x2.getElement(4, 1));
-    f.setElement(5, 8, x2.getElement(4, 2));
-    f.setElement(3, 7, x2.getElement(4, 3) / (2.0));
-    f.setElement(4, 6, x2.getElement(4, 3) / (2.0));
-    f.setElement(3, 8, x2.getElement(4, 5) / 2.0);
-    f.setElement(5, 6, x2.getElement(4, 5) / 2.0);
-    f.setElement(4, 8, x2.getElement(4, 4) / 2.0);
-    f.setElement(5, 7, x2.getElement(4, 4) / 2.0);
-
-    f.setElement(6, 3, x2.getElement(4, 0));
-    f.setElement(7, 4, x2.getElement(4, 1));
-    f.setElement(8, 5, x2.getElement(4, 2));
-    f.setElement(7, 3, x2.getElement(4, 3) / (2.0));
-    f.setElement(6, 4, x2.getElement(4, 3) / (2.0));
-    f.setElement(8, 3, x2.getElement(4, 5) / 2.0);
-    f.setElement(6, 5, x2.getElement(4, 5) / 2.0);
-    f.setElement(8, 4, x2.getElement(4, 4) / 2.0);
-    f.setElement(7, 5, x2.getElement(4, 4) / 2.0);
-
-    return f.scale2(1.0 / 3.0);
   }
 
   /**
@@ -556,53 +369,73 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
    * @return vector
    */
   protected IMatrix getD2fDS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    double j2 = this.getJ2(cv);
-    double j3 = this.getJ3(cv);
 
-    double cos = Math.cos(this.getTheta(am, mat, cv));
-    double a1 = 4.0 * Math.pow(cos, 2.0) - 1.0;
-
-    double aux1 = -(3.0 * Math.sqrt(3.0) * j3 / (4.0 * Math.pow(j2, 3.0) * a1) + cos / (2.0 * Math.pow(j2, 1.5)));
-    double aux2 = 27.0 * Math.pow(j3, 2.0) * cos / (Math.pow(j2, 4.5) * Math.pow(a1, 3.0));
-    double aux3 = aux1 + aux2;
-    Tensor df1 = (this.getDJ2ds(am, mat, cv).ijveckl(this.getDJ2ds(am, mat, cv))).scale2(aux3);
-
-    double aux4 = (cos / Math.sqrt(j2) - 3.0 * Math.sqrt(3.0) * j3 / (2.0 * Math.pow(j2, 2.0) * a1));
+    double t = this.getTheta(am, mat, cv) * 180 / Math.PI;
     Tensor d = new Tensor(2);
     d.getTensor().setIdentity();
     Tensor i = new Tensor(4);
     i.setTensor((d.ikvecjl(d)).getTensor());
-    Tensor a2 = d.ijveckl(d);
-    Tensor df2 = i.sub3(a2.scale2(1.0 / 3.0)).scale2(aux4);
+    Tensor aux = d.ijveckl(d);
+    Tensor ii = i.sub3(aux.scale2(1.0 / 3.0));
 
-    double aux5 = Math.sqrt(3.0) / (j2 * a1);
-    Tensor df3 = this.getD2J3DS2(am, mat, cv, previous).scale2(aux5);
+    if (t < tol1 || t > tol2) {
 
-    double aux6 = 4.0 * Math.sqrt(3.0) / (Math.pow(j2, 2.0) * a1) - (18.0 * cos * j3 / (Math.pow(j2, 3.5) * Math.pow(a1, 3.0)));
-    Tensor df4 = this.getDJ2ds(am, mat, cv).ijveckl(this.getDJ3ds(am, mat, cv)).scale2(aux6);
+      double qvm = Math.sqrt(3.0 * this.getJ2(cv));
+      Tensor m = this.getInelasticGrad(am, mat, cv);
+      double normM = Math.sqrt(m.ijdotij(m).getElement(0, 0));
+      Tensor a = m.scale2(1.0 / normM);
+      Tensor aux2 = i.sub3(a.ijveckl(a));
+      Tensor d2fds2 = new Tensor(4);
+      d2fds2 = aux2.scale2(3.0 / (qvm * 2.0));
 
-    double aux7 = Math.sqrt(3.0) / (2.0 * a1 * Math.pow(j2, 2.0));
-    double aux8 = (4.0 * Math.sqrt(3.0) * j3 * cos / Math.pow(a1 * Math.sqrt(j2), 3.0) - 1 / a1) * (3.0 * Math.sqrt(3.0) / (2.0 * Math.pow(j2, 2.0)));
-    double aux9 = aux7 + aux8;
-    Tensor df5 = this.getDJ3ds(am, mat, cv).ijveckl(this.getDJ2ds(am, mat, cv)).scale2(aux9);
+      return am.reduceToMatrix(d2fds2);
+    } else {
 
-    double aux10 = -12.0 * cos / (Math.pow(a1, 3.0) * Math.pow(j2, 2.5));
-    Tensor df6 = this.getDJ3ds(am, mat, cv).ijveckl(this.getDJ3ds(am, mat, cv)).scale2(aux10);
+      double j2 = this.getJ2(cv);
+      double j3 = this.getJ3(cv);
 
-    Tensor d2fDS2 = df1.add2(df2.add2(df3.add2(df4.add2(df5.add2(df6)))));
+      double cos = Math.cos(this.getTheta(am, mat, cv));
+      double a1 = 4.0 * Math.pow(cos, 2.0) - 1.0;
 
-    return am.reduceToMatrix(d2fDS2);
+      double aux1 = -(3.0 * Math.sqrt(3.0) * j3 / (4.0 * Math.pow(j2, 3.0) * a1) + cos / (2.0 * Math.pow(j2, 1.5)));
+      double aux2 = 27.0 * Math.pow(j3, 2.0) * cos / (Math.pow(j2, 4.5) * Math.pow(a1, 3.0));
+      double aux3 = aux1 + aux2;
+      Tensor df1 = (this.getDJ2ds(am, mat, cv).ijveckl(this.getDJ2ds(am, mat, cv))).scale2(aux3);
+
+      double aux4 = (cos / Math.sqrt(j2) - 3.0 * Math.sqrt(3.0) * j3 / (2.0 * Math.pow(j2, 2.0) * a1));
+      Tensor df2 = ii.scale2(aux4);
+
+      double aux5 = Math.sqrt(3.0) / (j2 * a1);
+      Tensor d2J3DS2 = (this.getDJ2ds(am, mat, cv).ijveckl(d)).scale2(4.0 / 3.0);
+      Tensor df3 = d2J3DS2.scale2(aux5);
+
+      double aux6 = 4.0 * Math.sqrt(3.0) / (Math.pow(j2, 2.0) * a1) - (18.0 * cos * j3 / (Math.pow(j2, 3.5) * Math.pow(a1, 3.0)));
+      Tensor df4 = this.getDJ2ds(am, mat, cv).ijveckl(this.getDJ3ds(am, mat, cv)).scale2(aux6);
+
+      double aux7 = Math.sqrt(3.0) / (2.0 * a1 * Math.pow(j2, 2.0));
+      double aux8 = (4.0 * Math.sqrt(3.0) * j3 * cos / Math.pow(a1 * Math.sqrt(j2), 3.0) - 1 / a1) * (3.0 * Math.sqrt(3.0) / (2.0 * Math.pow(j2, 2.0)));
+      double aux9 = aux7 + aux8;
+      Tensor df5 = this.getDJ3ds(am, mat, cv).ijveckl(this.getDJ2ds(am, mat, cv)).scale2(aux9);
+
+      double aux10 = -12.0 * cos / (Math.pow(a1, 3.0) * Math.pow(j2, 2.5));
+      Tensor df6 = this.getDJ3ds(am, mat, cv).ijveckl(this.getDJ3ds(am, mat, cv)).scale2(aux10);
+
+      Tensor d2fDS2 = df1.add2(df2.add2(df3.add2(df4.add2(df5.add2(df6)))));
+
+      return am.reduceToMatrix(d2fDS2);
+
+    }
   }
 
   /**
-   * getD2fDQ2.
+   * getD2fDq2.
    * @param am am
    * @param mat mat
    * @param cv cv
    * @param previous pr
    * @return matrix
    */
-  protected IMatrix getD2fDQ2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  protected IMatrix getD2fDq2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     Tensor d2fdq2 = new Tensor(4);
     return am.reduceToMatrix(d2fdq2);
   }
@@ -637,7 +470,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
   public IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     IMatrix d = new IMatrix(this.getNumHardeningInternalVariables(), this.getNumHardeningInternalVariables());
     if (this.getNumHardeningInternalVariables() != 0) {
-      double alpha = ((IVector) cv.get(SlfepCmRankine.ALPHA)).getElement(0);
+      double alpha = ((IVector) cv.get(SlfepCmTresca.ALPHA)).getElement(0);
       double h = ((Hardenable) mat).getInelasticModulus(alpha);
       d.setElement(0, 0, h);
     }
@@ -645,9 +478,68 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
   }
 
   @Override
+  public IMatrix getP(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    double t = this.getTheta(am, mat, cv) * 180 / Math.PI;
+    Tensor d = new Tensor(2);
+    d.getTensor().setIdentity();
+    Tensor i = new Tensor(4);
+    i.setTensor((d.ikvecjl(d)).getTensor());
+    Tensor aux = d.ijveckl(d);
+    Tensor ii = i.sub3(aux.scale2(1.0 / 3.0));
+    if (t < tol1 || t > tol2) {
+      double qvm = Math.sqrt(this.getJ2(cv));
+      Tensor m = this.getInelasticGrad(am, mat, cv);
+      double normM = Math.sqrt(m.ijdotij(m).getElement(0, 0));
+      Tensor a = m.scale2(1.0 / normM);
+      Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
+      Tensor aux2 = aux1.sub3(a.ijveckl(a));
+      Tensor d2fds2 = new Tensor(4);
+      double dGamma = (Double) cv.get(SlfepCmVonMises.PLASTIC_MULTIPLIER);
+      d2fds2 = aux2.scale2((dGamma) / (qvm));
+      Tensor compliance = am.getComplianceTensor(mat.getPs());
+      Tensor p = compliance.add2(d2fds2);
+      return am.reduceToMatrix(p);
+    } else {
+      double j2 = this.getJ2(cv);
+      double j3 = this.getJ3(cv);
+
+      double cos = Math.cos(this.getTheta(am, mat, cv));
+      double a1 = 4.0 * Math.pow(cos, 2.0) - 1.0;
+
+      double aux1 = -(3.0 * Math.sqrt(3.0) * j3 / (4.0 * Math.pow(j2, 3.0) * a1) + cos / (2.0 * Math.pow(j2, 1.5)));
+      double aux2 = 27.0 * Math.pow(j3, 2.0) * cos / (Math.pow(j2, 4.5) * Math.pow(a1, 3.0));
+      double aux3 = aux1 + aux2;
+      Tensor df1 = (this.getDJ2ds(am, mat, cv).ijveckl(this.getDJ2ds(am, mat, cv))).scale2(aux3);
+
+      double aux4 = (cos / Math.sqrt(j2) - 3.0 * Math.sqrt(3.0) * j3 / (2.0 * Math.pow(j2, 2.0) * a1));
+      Tensor df2 = ii.scale2(aux4);
+
+      double aux5 = Math.sqrt(3.0) / (j2 * a1);
+      Tensor d2J3DS2 = (this.getDJ2ds(am, mat, cv).ijveckl(d)).scale2(4.0 / 3.0);
+      Tensor df3 = d2J3DS2.scale2(aux5);
+
+      double aux6 = 4.0 * Math.sqrt(3.0) / (Math.pow(j2, 2.0) * a1) - (18.0 * cos * j3 / (Math.pow(j2, 3.5) * Math.pow(a1, 3.0)));
+      Tensor df4 = this.getDJ2ds(am, mat, cv).ijveckl(this.getDJ3ds(am, mat, cv)).scale2(aux6);
+
+      double aux7 = Math.sqrt(3.0) / (2.0 * a1 * Math.pow(j2, 2.0));
+      double aux8 = (4.0 * Math.sqrt(3.0) * j3 * cos / Math.pow(a1 * Math.sqrt(j2), 3.0) - 1 / a1) * (3.0 * Math.sqrt(3.0) / (2.0 * Math.pow(j2, 2.0)));
+      double aux9 = aux7 + aux8;
+      Tensor df5 = this.getDJ3ds(am, mat, cv).ijveckl(this.getDJ2ds(am, mat, cv)).scale2(aux9);
+
+      double aux10 = -12.0 * cos / (Math.pow(a1, 3.0) * Math.pow(j2, 2.5));
+      Tensor df6 = this.getDJ3ds(am, mat, cv).ijveckl(this.getDJ3ds(am, mat, cv)).scale2(aux10);
+
+      Tensor d2fDS2 = df1.add2(df2.add2(df3.add2(df4.add2(df5.add2(df6)))));
+      Tensor compliance = am.getComplianceTensor(mat.getPs());
+      Tensor p = compliance.add2(d2fDS2);
+      return am.reduceToMatrix(p);
+    }
+  }
+
+  @Override
   public IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    // compliance is the matrix that applied to the stress vector, returns the
-    // strain vector
+    // compliance is the matrix that applied to the stress vector, returns
+    // the strain vector
     // for plane stress:
     //
     // | Exx | | (1/E) -(Nu/E) 0 | |Sxx|
@@ -658,7 +550,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
     // size = 4, for 2D problems and, size = 7, for 3D problems
     int size = compliance.getNumCol() + d.getNumCol();
 
-    double dGamma = (Double) cv.get(SlfepCmRankine.PLASTIC_MULTIPLIER);
+    double dGamma = (Double) cv.get(SlfepCmTresca.PLASTIC_MULTIPLIER);
     // d2fds2(ijkl) = ((3/2) / [(3/2) ^ 0.5] * norm[s[n+1]]) * aux2
     // where, aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
     // -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
@@ -677,7 +569,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
     // Fourth qudrant of matrix Inv[A] of step 3 in the
     // general closest point algorithm - BOX 3.5, page 146
     IMatrix aux = d.inverse();
-    IMatrix d2fdq2 = this.getD2fDQ2(am, mat, cv, previous);
+    IMatrix d2fdq2 = this.getD2fDq2(am, mat, cv, previous);
     for (int i = compliance.getNumRow(); i < heissian.getNumRow(); i++) {
       for (int j = compliance.getNumCol(); j < heissian.getNumCol(); j++) {
         double value = aux.getElement(i - compliance.getNumRow(), j - compliance.getNumCol()) + dGamma * d2fdq2.getElement(i - compliance.getNumRow(), j - compliance.getNumCol());
@@ -731,6 +623,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
 
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+
   }
 
   /**
@@ -778,24 +671,24 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     IVector aux = new IVector(getNumHardeningInternalVariables());
-    previous.put(SlfepCmRankine.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
-    previous.put(SlfepCmRankine.STRESS_TENSOR, new Tensor(2));
-    previous.put(SlfepCmRankine.PLASTIC_STRAIN, new Tensor(2));
-    previous.put(SlfepCmRankine.INTERNAL_VARIABLES, aux);
-    previous.put(SlfepCmRankine.ALPHA, aux);
-    previous.put(SlfepCmRankine.PLASTIC_MULTIPLIER, 0.0);
-    previous.put(SlfepCmRankine.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfepCmTresca.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
+    previous.put(SlfepCmTresca.STRESS_TENSOR, new Tensor(2));
+    previous.put(SlfepCmTresca.PLASTIC_STRAIN, new Tensor(2));
+    previous.put(SlfepCmTresca.INTERNAL_VARIABLES, aux);
+    previous.put(SlfepCmTresca.ALPHA, aux);
+    previous.put(SlfepCmTresca.PLASTIC_MULTIPLIER, 0.0);
+    previous.put(SlfepCmTresca.LOADING_FUNCTION, new Double(0.0));
     double k0 = ((VonMises) mat).getMaterialValues(VonMises.YIELDING);
-    previous.put(SlfepCmRankine.KAPPA, k0);
+    previous.put(SlfepCmTresca.KAPPA, k0);
 
-    cv.put(SlfepCmRankine.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
-    cv.put(SlfepCmRankine.STRESS_TENSOR, new Tensor(2));
-    cv.put(SlfepCmRankine.PLASTIC_STRAIN, new Tensor(2));
-    cv.put(SlfepCmRankine.INTERNAL_VARIABLES, aux);
-    cv.put(SlfepCmRankine.ALPHA, aux);
-    cv.put(SlfepCmRankine.PLASTIC_MULTIPLIER, 0.0);
-    cv.put(SlfepCmRankine.LOADING_FUNCTION, new Double(0.0));
-    cv.put(SlfepCmRankine.KAPPA, k0);
+    cv.put(SlfepCmTresca.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
+    cv.put(SlfepCmTresca.STRESS_TENSOR, new Tensor(2));
+    cv.put(SlfepCmTresca.PLASTIC_STRAIN, new Tensor(2));
+    cv.put(SlfepCmTresca.INTERNAL_VARIABLES, aux);
+    cv.put(SlfepCmTresca.ALPHA, aux);
+    cv.put(SlfepCmTresca.PLASTIC_MULTIPLIER, 0.0);
+    cv.put(SlfepCmTresca.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfepCmTresca.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
@@ -804,14 +697,14 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
 
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-    previous.put(SlfepCmRankine.LOADING_FUNCTION, cv.get(SlfepCmRankine.LOADING_FUNCTION));
-    previous.put(SlfepCmRankine.KAPPA, cv.get(SlfepCmRankine.KAPPA));
-    previous.put(SlfepCmRankine.PLASTIC_MULTIPLIER, cv.get(SlfepCmRankine.PLASTIC_MULTIPLIER));
-    previous.put(SlfepCmRankine.ALPHA, cv.get(SlfepCmRankine.ALPHA));
-    previous.put(SlfepCmRankine.INTERNAL_VARIABLES, cv.get(SlfepCmRankine.INTERNAL_VARIABLES));
-    previous.put(SlfepCmRankine.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmRankine.PLASTIC_STRAIN)));
-    previous.put(SlfepCmRankine.STRESS_TENSOR, new Tensor((Tensor) cv.get(SlfepCmRankine.STRESS_TENSOR)));
-    previous.put(SlfepCmRankine.TOTAL_STRAIN_VECTOR, new IVector((IVector) cv.get(SlfepCmRankine.TOTAL_STRAIN_VECTOR)));
+    previous.put(SlfepCmTresca.LOADING_FUNCTION, cv.get(SlfepCmTresca.LOADING_FUNCTION));
+    previous.put(SlfepCmTresca.KAPPA, cv.get(SlfepCmTresca.KAPPA));
+    previous.put(SlfepCmTresca.PLASTIC_MULTIPLIER, cv.get(SlfepCmTresca.PLASTIC_MULTIPLIER));
+    previous.put(SlfepCmTresca.ALPHA, cv.get(SlfepCmTresca.ALPHA));
+    previous.put(SlfepCmTresca.INTERNAL_VARIABLES, cv.get(SlfepCmTresca.INTERNAL_VARIABLES));
+    previous.put(SlfepCmTresca.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmTresca.PLASTIC_STRAIN)));
+    previous.put(SlfepCmTresca.STRESS_TENSOR, new Tensor((Tensor) cv.get(SlfepCmTresca.STRESS_TENSOR)));
+    previous.put(SlfepCmTresca.TOTAL_STRAIN_VECTOR, new IVector((IVector) cv.get(SlfepCmTresca.TOTAL_STRAIN_VECTOR)));
 
   }
 

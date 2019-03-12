@@ -24,11 +24,11 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
+package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Hardenable;
@@ -41,19 +41,19 @@ import java.util.HashMap;
 
 /**
  * This class represents a ElastoPlastic VonMises constitutive model.
- * 
- * @author Samuel Silva Penna
- * @since 13/09/2010
+ * @author Danilo Bento Oliveira
+ * @since 03/12/2014
  */
-public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implements Serializable {
+public class SlfepCmVMisesMixHardening extends ElastoPlasticConstitutiveModelFilter implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
-  private int numHardeningInternalVar = 1;
+
+  private int numHardeningInternalVar = 2;
 
   /** Constructs this Constitutive Model. */
-  public SlfepCmVonMises() {
+  public SlfepCmVMisesMixHardening() {
 
   }
 
@@ -74,23 +74,29 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * Associated plasticity the inelastic gradient n=m.
-   * 
    * @param am am
    * @param mat mat
    * @param cv cv
    * @return tensor
    */
+
   public Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     // df/ds -> see page 191 book:
     // "Computational Methods for Plasticity: Theory and Applications" -
     // authors: Souza Neto; Peric; Owen
-    Tensor sig = new Tensor((Tensor) cv.get(SlfepCmVonMises.STRESS_TENSOR));
+    Tensor sig = new Tensor((Tensor) cv.get(SlfepCmVMisesMixHardening.STRESS_TENSOR));
     double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
     if (trSig != 0) {
+      Tensor b = new Tensor(2);
+      double betha = ((IVector) cv.get(SlfepCmVMisesMixHardening.INTERNAL_VARIABLES)).getElement(1);
+      b.setElement(0, 0, betha);
+      b.setElement(1, 1, -0.5 * betha);
+      b.setElement(2, 2, -0.5 * betha);
       Tensor d = new Tensor(2);
       d.getTensor().setIdentity();
       d.scale(-(1.0 / 3.0) * trSig);
-      Tensor s = sig.add2(d);
+      Tensor aux = d.add2(b);
+      Tensor s = sig.add2(aux);
       double norm = Math.sqrt(s.ijdotij(s).getElement(0, 0));
       s.scale(Math.sqrt(3.0 / 2.0) * (1.0 / norm));
       return s;
@@ -108,15 +114,12 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
     Tensor dH = n.ijdotij(elasticTensor.ijkldotkl(m));
 
     Tensor h = new Tensor(0);
-    double alpha = ((IVector) cv.get(SlfepCmVonMises.ALPHA)).getElement(0);
+    double alpha = ((IVector) cv.get(SlfepCmVMisesMixHardening.ALPHA)).getElement(0);
     double hsModulus = ((Hardenable) mat).getInelasticModulus(alpha);
-    h.setElement(0, 0, hsModulus);
+    double ksModulus = mat.getMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS);
+    h.setElement(0, 0, hsModulus + ksModulus);
 
     h.add(dH);
-    if (hsModulus < 0.0) {
-      h.scale(-1.0);
-    }
-
     if (h.getElement(0, 0) != 0) {
       h.setElement(0, 0, 1.0 / h.getElement(0, 0));
     } else {
@@ -127,18 +130,23 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * getJ2.
-   * 
    * @param cv cv.
    * @return j2.
    */
   private double getJ2(HashMap<Object, Object> cv) {
-    Tensor sig = new Tensor((Tensor) cv.get(SlfepCmVonMises.STRESS_TENSOR));
+    Tensor sig = new Tensor((Tensor) cv.get(SlfepCmVMisesMixHardening.STRESS_TENSOR));
     double tr = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
     Tensor aux = new Tensor(2);
     aux.setElement(0, 0, -(1.0 / 3.0) * tr);
     aux.setElement(1, 1, -(1.0 / 3.0) * tr);
     aux.setElement(2, 2, -(1.0 / 3.0) * tr);
-    Tensor s = sig.add2(aux);
+    Tensor b = new Tensor(2);
+    double betha = ((IVector) cv.get(SlfepCmVMisesMixHardening.INTERNAL_VARIABLES)).getElement(1);
+    b.setElement(0, 0, betha);
+    b.setElement(1, 1, -0.5 * betha);
+    b.setElement(2, 2, -0.5 * betha);
+    Tensor eta = aux.add2(b);
+    Tensor s = sig.add2(eta);
     Tensor fi = s.ijdotij(s);
     fi.scale(1.0 / 2.0);
     return fi.getElement(0, 0);
@@ -147,34 +155,37 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
   @Override
   public double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     double j2 = this.getJ2(cv);
-    double q = ((IVector) cv.get(SlfepCmVonMises.INTERNAL_VARIABLES)).getElement(0);
+    double q = ((IVector) cv.get(SlfepCmVMisesMixHardening.INTERNAL_VARIABLES)).getElement(0);
     double sy = mat.getMaterialValues(VonMises.YIELDING);
-    double phi = Math.sqrt(3.0 * j2) + q - sy;
+    double phi = Math.sqrt(3.0 * j2) - sy + q;
     return phi;
   }
 
   @Override
   public IVector getInternalVariables(AnalysisModel am, Material mat, IVector alpha, HashMap<Object, Object> cv) {
-    IVector q = new IVector(1);
+    IVector q = new IVector(2);
     double a = alpha.getElement(0);
     double h = ((Hardenable) mat).getInelasticModulus(a);
+    double k = mat.getMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS);
     double kappa = -a * h;
+    double betha = -2.0 * a * k / 3.0;
     q.setElement(0, kappa);
+    q.setElement(1, betha);
     return q;
   }
 
   @Override
   public IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    double dGamma = (Double) cv.get(SlfepCmVonMises.PLASTIC_MULTIPLIER);
+    double dGamma = (Double) cv.get(SlfepCmVMisesMixHardening.PLASTIC_MULTIPLIER);
     IVector fYg = this.getYieldGrad(am, mat, cv, previous);
     fYg.scale(dGamma);
 
-    IVector pPs = am.getActiveInternalVariablesVector(((Tensor) previous.get(SlfepCmVonMises.PLASTIC_STRAIN)).getTensor());
-    IVector cPs = am.getActiveInternalVariablesVector(((Tensor) cv.get(SlfepCmVonMises.PLASTIC_STRAIN)).getTensor());
+    IVector pPs = am.getActiveInternalVariablesVector(((Tensor) previous.get(SlfepCmVMisesMixHardening.PLASTIC_STRAIN)).getTensor());
+    IVector cPs = am.getActiveInternalVariablesVector(((Tensor) cv.get(SlfepCmVMisesMixHardening.PLASTIC_STRAIN)).getTensor());
     cPs = cPs.scale2(-1.0);
 
-    IVector pAlpha = (IVector) previous.get(SlfepCmVonMises.ALPHA);
-    IVector cAlpha = (IVector) cv.get(SlfepCmVonMises.ALPHA);
+    IVector pAlpha = (IVector) previous.get(SlfepCmVMisesMixHardening.ALPHA);
+    IVector cAlpha = (IVector) cv.get(SlfepCmVMisesMixHardening.ALPHA);
     cAlpha = cAlpha.scale2(-1.0);
 
     int size = am.getNumberOfInternalVariables() + this.getNumHardeningInternalVariables();
@@ -221,14 +232,6 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
   public IVector getYieldGradStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     Tensor t = this.getInelasticGrad(am, mat, cv);
     IVector r = am.getActiveInternalVariablesVector(t.getTensor());
-    // o metodo getYieldGradStress(...) tem que ser reduzido pelo
-    // getActiveInternalVariablesVector(...)
-    // para se coerente com o algoritmo de retorno em relacao as componentes de
-    // deformacao.
-    // Sigma12 = G*Epsilon12
-    // Tau12 = G*Gamma12
-    // onde: Gamma12 = 2*Epsilon12
-    // ou: Gamma12/25 = Epsilon12
     return r;
   }
 
@@ -237,21 +240,21 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
     // df/dq = 1.0 -> see book "Computational Methods for Plasticity: Theory and
     // Applications" -
     // authors: Souza Neto; Peric; Owen page 204
-    IVector fYgIv = new IVector(1);
+    IVector fYgIv = new IVector(2);
     fYgIv.setElement(0, 1.0);
+    fYgIv.setElement(1, 1.0);
     return fYgIv;
   }
 
   /**
    * getD2fDs2.
-   * 
    * @param am am
    * @param mat mat
    * @param cv cv
    * @param previous pr
    * @return vector
    */
-  protected IMatrix getD2fDs2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  public IMatrix getD2fDs2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     // qvm = [(3/2) * s[n+1]ij * s[n+1]ij] ^ 0.5 = [(3/2) ^ 0.5] *
     // norm[s[n+1]ij]
     double qvm = Math.sqrt(3.0 * this.getJ2(cv));
@@ -298,7 +301,6 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * getD2fDq2.
-   * 
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -312,7 +314,6 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * getD2fDsDq.
-   * 
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -326,7 +327,6 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * getD2fDqDs.
-   * 
    * @param am am
    * @param mat mat
    * @param cv cv
@@ -342,22 +342,17 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
   public IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     IMatrix d = new IMatrix(this.getNumHardeningInternalVariables(), this.getNumHardeningInternalVariables());
     if (this.getNumHardeningInternalVariables() != 0) {
-      double alpha = ((IVector) cv.get(SlfepCmVonMises.ALPHA)).getElement(0);
+      double alpha = ((IVector) cv.get(SlfepCmVMisesMixHardening.ALPHA)).getElement(0);
       double h = ((Hardenable) mat).getInelasticModulus(alpha);
+      double k = mat.getMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS);
       d.setElement(0, 0, h);
+      d.setElement(1, 1, k);
     }
     return d;
   }
 
-  /**
-   * getTangentConsistent1.
-   * 
-   * @param am am
-   * @param mat mat
-   * @param cv cv
-   * @return Tensor
-   */
-  public Tensor getTangentConsistent1(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+  @Override
+  public Tensor getTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor tangentOperator = new Tensor(4);
     if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) != 0.0) {
       Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
@@ -367,26 +362,26 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
       double q = Math.sqrt(3.0 * j2);
       double alpha = ((IVector) cv.get(SlfepCmVonMises.ALPHA)).getElement(0);
       double h = ((Hardenable) mat).getInelasticModulus(alpha);
+      double k = mat.getMaterialValues(ElastoPlasticMaterial.KINEMATIC_HARDENING_MODULUS);
 
       Tensor n = this.getInelasticGrad(am, mat, cv).scale2(Math.sqrt(2.0 / 3.0));
       Tensor nn = n.ijveckl(n);
 
-      Tensor d = new Tensor(2);
-      d.getTensor().setIdentity();
       Tensor is = new Tensor(4);
-      is.setTensor((d.ikvecjl(d)).getTensor());
-      Tensor ii = d.ijveckl(d);
-      Tensor id = is.add2(ii.scale(-1.0 / 3.0));
+      is.getTensor().setIdentity();
+      Tensor i = new Tensor(2);
+      i.getTensor().setIdentity();
+      Tensor ii = (i.ijveckl(i)).scale(-1.0 / 3.0);
+      Tensor id = is.add2(ii);
 
       double a = (-6.0 * dgamma * Math.pow(g, 2.0)) / (q);
-      double b = (6.0 * Math.pow(g, 2.0)) * ((dgamma / q) - (1.0 / (3.0 * g + h)));
+      double b = (6.0 * Math.pow(g, 2.0)) * ((dgamma / q) - (1.0 / (3.0 * g + h + k)));
 
       Tensor aux1 = id.scale2(a);
       Tensor aux2 = nn.scale2(b);
       Tensor aux3 = aux1.add2(aux2);
       Tensor aux4 = elasticTensor.add2(aux3);
       tangentOperator = new Tensor(aux4);
-
     }
     return tangentOperator;
   }
@@ -405,7 +400,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
     // size = 4, for 2D problems and, size = 7, for 3D problems
     int size = compliance.getNumCol() + d.getNumCol();
 
-    double dGamma = (Double) cv.get(SlfepCmVonMises.PLASTIC_MULTIPLIER);
+    double dGamma = (Double) cv.get(SlfepCmVMisesMixHardening.PLASTIC_MULTIPLIER);
     // d2fds2(ijkl) = ((3/2) / [(3/2) ^ 0.5] * norm[s[n+1]]) * aux2
     // where, aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
     // -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
@@ -427,48 +422,12 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
     IMatrix d2fdq2 = this.getD2fDq2(am, mat, cv, previous);
     for (int i = compliance.getNumRow(); i < heissian.getNumRow(); i++) {
       for (int j = compliance.getNumCol(); j < heissian.getNumCol(); j++) {
-        double value = aux.getElement(i - compliance.getNumRow(), j - compliance.getNumCol()) + dGamma * d2fdq2.getElement(i - compliance.getNumRow(), j - compliance.getNumCol());
+        double value = aux.getElement(i - compliance.getNumRow(), j - compliance.getNumCol()) + dGamma * d2fdq2.getElement(0, 0);
         heissian.setElement(i, j, value);
       }
     }
 
     return heissian;
-  }
-
-  @Override
-  public IMatrix getP(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-
-    Tensor d = new Tensor(2);
-    d.getTensor().setIdentity();
-    Tensor i = new Tensor(4);
-
-    i.setTensor((d.ikvecjl(d)).getTensor());
-    Tensor aux = d.ijveckl(d);
-    Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
-
-    if (am instanceof PlaneStress) {
-      Tensor p = new Tensor(4);
-      p.setValue(1, 1, 1, 1, 2.0 / 3.0);
-      p.setValue(1, 2, 1, 2, -1.0 / 3.0);
-      p.setValue(2, 1, 2, 1, -1.0 / 3.0);
-      p.setValue(2, 2, 2, 2, 2.0 / 3.0);
-      p.setValue(3, 3, 3, 3, 2.0);
-      aux1 = p;
-    }
-
-    Tensor m = this.getInelasticGrad(am, mat, cv);
-    double qvm = Math.sqrt(3.0 * this.getJ2(cv));
-    double normM = Math.sqrt(m.ijdotij(m).getElement(0, 0));
-    Tensor a = m.scale2(1.0 / normM);
-
-    Tensor aux2 = aux1.sub3(a.ijveckl(a));
-    Tensor d2fds2 = new Tensor(4);
-    double dGamma = (Double) cv.get(SlfepCmVonMises.PLASTIC_MULTIPLIER);
-    d2fds2 = aux2.scale2((3.0 * dGamma) / (qvm * 2.0));
-    Tensor compliance = am.getComplianceTensor(mat.getPs());
-    Tensor p = compliance.add2(d2fds2);
-
-    return am.reduceToMatrix(p);
   }
 
   @Override
@@ -519,7 +478,6 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * The method computes the unload law.
-   * 
    * @param e strain eigenvalues.
    * @param am analysis model.
    * @param mat material.
@@ -527,7 +485,6 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
    * @param previous constitutive variables.
    */
   protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-
   }
 
   @Override
@@ -542,7 +499,6 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * getNumHardeningInternalVariables.
-   * 
    * @return Return the number of hardening internal variables.
    */
   public int getNumHardeningInternalVariables() {
@@ -551,7 +507,6 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * Returns the constitutive variables labels.
-   * 
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {
@@ -565,24 +520,24 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     IVector aux = new IVector(getNumHardeningInternalVariables());
-    previous.put(SlfepCmVonMises.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
-    previous.put(SlfepCmVonMises.STRESS_TENSOR, new Tensor(2));
-    previous.put(SlfepCmVonMises.PLASTIC_STRAIN, new Tensor(2));
-    previous.put(SlfepCmVonMises.INTERNAL_VARIABLES, aux);
-    previous.put(SlfepCmVonMises.ALPHA, aux);
-    previous.put(SlfepCmVonMises.PLASTIC_MULTIPLIER, 0.0);
-    previous.put(SlfepCmVonMises.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfepCmVMisesMixHardening.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
+    previous.put(SlfepCmVMisesMixHardening.STRESS_TENSOR, new Tensor(2));
+    previous.put(SlfepCmVMisesMixHardening.PLASTIC_STRAIN, new Tensor(2));
+    previous.put(SlfepCmVMisesMixHardening.INTERNAL_VARIABLES, aux);
+    previous.put(SlfepCmVMisesMixHardening.ALPHA, aux);
+    previous.put(SlfepCmVMisesMixHardening.PLASTIC_MULTIPLIER, 0.0);
+    previous.put(SlfepCmVMisesMixHardening.LOADING_FUNCTION, new Double(0.0));
     double k0 = ((VonMises) mat).getMaterialValues(VonMises.YIELDING);
-    previous.put(SlfepCmVonMises.KAPPA, k0);
+    previous.put(SlfepCmVMisesMixHardening.KAPPA, k0);
 
-    cv.put(SlfepCmVonMises.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
-    cv.put(SlfepCmVonMises.STRESS_TENSOR, new Tensor(2));
-    cv.put(SlfepCmVonMises.PLASTIC_STRAIN, new Tensor(2));
-    cv.put(SlfepCmVonMises.INTERNAL_VARIABLES, aux);
-    cv.put(SlfepCmVonMises.ALPHA, aux);
-    cv.put(SlfepCmVonMises.PLASTIC_MULTIPLIER, 0.0);
-    cv.put(SlfepCmVonMises.LOADING_FUNCTION, new Double(0.0));
-    cv.put(SlfepCmVonMises.KAPPA, k0);
+    cv.put(SlfepCmVMisesMixHardening.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
+    cv.put(SlfepCmVMisesMixHardening.STRESS_TENSOR, new Tensor(2));
+    cv.put(SlfepCmVMisesMixHardening.PLASTIC_STRAIN, new Tensor(2));
+    cv.put(SlfepCmVMisesMixHardening.INTERNAL_VARIABLES, aux);
+    cv.put(SlfepCmVMisesMixHardening.ALPHA, aux);
+    cv.put(SlfepCmVMisesMixHardening.PLASTIC_MULTIPLIER, 0.0);
+    cv.put(SlfepCmVMisesMixHardening.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfepCmVMisesMixHardening.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
@@ -591,15 +546,14 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-    previous.put(SlfepCmVonMises.LOADING_FUNCTION, cv.get(SlfepCmVonMises.LOADING_FUNCTION));
-    previous.put(SlfepCmVonMises.KAPPA, cv.get(SlfepCmVonMises.KAPPA));
-    previous.put(SlfepCmVonMises.PLASTIC_MULTIPLIER, cv.get(SlfepCmVonMises.PLASTIC_MULTIPLIER));
-    previous.put(SlfepCmVonMises.ALPHA, cv.get(SlfepCmVonMises.ALPHA));
-    previous.put(SlfepCmVonMises.INTERNAL_VARIABLES, cv.get(SlfepCmVonMises.INTERNAL_VARIABLES));
-    previous.put(SlfepCmVonMises.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmVonMises.PLASTIC_STRAIN)));
-    previous.put(SlfepCmVonMises.STRESS_TENSOR, new Tensor((Tensor) cv.get(SlfepCmVonMises.STRESS_TENSOR)));
-    previous.put(SlfepCmVonMises.TOTAL_STRAIN_VECTOR, new IVector((IVector) cv.get(SlfepCmVonMises.TOTAL_STRAIN_VECTOR)));
-
+    previous.put(SlfepCmVMisesMixHardening.LOADING_FUNCTION, cv.get(SlfepCmVMisesMixHardening.LOADING_FUNCTION));
+    previous.put(SlfepCmVMisesMixHardening.KAPPA, cv.get(SlfepCmVMisesMixHardening.KAPPA));
+    previous.put(SlfepCmVMisesMixHardening.PLASTIC_MULTIPLIER, cv.get(SlfepCmVMisesMixHardening.PLASTIC_MULTIPLIER));
+    previous.put(SlfepCmVMisesMixHardening.ALPHA, cv.get(SlfepCmVMisesMixHardening.ALPHA));
+    previous.put(SlfepCmVMisesMixHardening.INTERNAL_VARIABLES, cv.get(SlfepCmVMisesMixHardening.INTERNAL_VARIABLES));
+    previous.put(SlfepCmVMisesMixHardening.PLASTIC_STRAIN, new Tensor((Tensor) cv.get(SlfepCmVMisesMixHardening.PLASTIC_STRAIN)));
+    previous.put(SlfepCmVMisesMixHardening.STRESS_TENSOR, new Tensor((Tensor) cv.get(SlfepCmVMisesMixHardening.STRESS_TENSOR)));
+    previous.put(SlfepCmVMisesMixHardening.TOTAL_STRAIN_VECTOR, new IVector((IVector) cv.get(SlfepCmVMisesMixHardening.TOTAL_STRAIN_VECTOR)));
   }
 
 }

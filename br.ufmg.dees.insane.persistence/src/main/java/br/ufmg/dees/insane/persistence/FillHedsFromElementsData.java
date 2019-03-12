@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.plotmodel.ISequence;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -1590,6 +1591,19 @@ public class FillHedsFromElementsData {
                         gaussPoint.setValue(intDualVar.getPointValue(i), Double.parseDouble(stk.nextToken()));
                       }
                     } // End of <GeneralizedStresses>
+                    
+                    // Read <DiscontinuitySurface>
+                    if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("DiscontinuitySurface"))) {
+                      text = dgValue.getText().trim();
+                      StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                      int tokens = stk.countTokens();
+                      IVector aux = new IVector(3);
+                      for (int i = 0; i < tokens; i++) {
+                        aux.setElement(i, Double.parseDouble(stk.nextToken()));
+                      }
+                      gaussPoint.setValue("DiscontinuitySurface", aux);
+                    } // End of <DiscontinuitySurface>
+                    
                   }
                 } // End of <ElmDegeneration>
                 gaussPoints.add(gaussPoint);

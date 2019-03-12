@@ -28,10 +28,10 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSpaceFrameFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -138,6 +138,29 @@ public class UcmSingleLoadingFunction extends UnifiedConstitutiveModel implement
     Tensor delta = new Tensor(damageGrad.ijveckl(loadingGrad)); // ijVECkl2 is replaced by tensProd
     Tensor deltaL = new Tensor(delta.scale2(hardSoft));
     Tensor tangentOperator = new Tensor(secantOperator.ijkladdijkl(deltaL));
+    return tangentOperator;
+  }
+  
+  @Override
+  public Tensor mountCtTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor secantOperator = this.getFilter().getSecantTensor(am, mat, cv);
+    secantOperator = am.getDualInternalVariablesOperatorTensorExpanded(secantOperator);
+    Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
+    Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
+    double hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);
+    Tensor delta = new Tensor(damageGrad.ijveckl(loadingGrad));
+    Tensor tangentOperator;
+    if (this.getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
+      if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) == 0.0) {
+        tangentOperator = new Tensor(secantOperator);
+      } else {
+        Tensor aux = delta.scale2(hardSoft);
+        Tensor aux1 = secantOperator.add2(aux);
+        tangentOperator = new Tensor(aux1);
+      }
+    } else {
+      tangentOperator = new Tensor(secantOperator.add2(delta.scale2(hardSoft)));
+    }
     return tangentOperator;
   }
 

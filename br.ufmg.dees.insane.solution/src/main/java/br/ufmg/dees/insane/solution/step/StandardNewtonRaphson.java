@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import java.io.Serializable;
 import java.util.Observable;
 
+
 /**
  * A class defining a Standard Newton-Raphson.
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
@@ -187,7 +188,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       }
     }
   }
-
+  
   /**
    * Evaluates XP and XQ.
    **/
