@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
 import java.util.HashMap;
 import java.util.ListIterator;
 

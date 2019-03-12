@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.materialmedia.localizationanalysis;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.util.Random;
 
 /**

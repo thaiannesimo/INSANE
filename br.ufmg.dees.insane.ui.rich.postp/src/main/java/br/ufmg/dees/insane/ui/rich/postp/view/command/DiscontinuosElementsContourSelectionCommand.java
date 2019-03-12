@@ -26,16 +26,16 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
-import java.util.ArrayList;
-
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.ContoursDiscontinuousElementResultsDialog;
+
+import java.util.ArrayList;
+
+import javax.swing.JOptionPane;
 
 /**
  * Command to set the element result dialog.

@@ -26,14 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.controller;
 
-import java.awt.Point;
-import java.util.ArrayList;
-import java.util.LinkedList;
-
-import com.jogamp.opengl.GL2;
-import com.jogamp.opengl.GLAutoDrawable;
-import com.jogamp.opengl.util.gl2.GLUT;
-
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.DirectionDraw;
 import br.ufmg.dees.insane.commons.draw.Draw;
@@ -47,6 +39,14 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.util.gl2.GLUT;
+
+import java.awt.Point;
+import java.util.ArrayList;
+import java.util.LinkedList;
 
 /**
  * The class compose the degenerations.
