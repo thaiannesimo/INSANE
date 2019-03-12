@@ -94,6 +94,7 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -146,11 +147,13 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
-  private boolean isGfem;
+  private boolean isGfem = false;
 
-  private boolean withCrackPropagation;
+  private boolean withCrackPropagation = false;;
 
-  private boolean onlyOneCrack;
+  private boolean onlyOneCrack = false;
+  
+  private boolean isLocalizationAnalysisOn = false;
 
   /* The keys of the applicable constitutive models */
 
@@ -608,9 +611,18 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       // The model
       model = new FemModel();
 
+      model.setLocalizationDataManager(new LocalizationAnalysisDataManager(model));
+      
       // the Model label
       model.setLabel(dataStructure.getId());
 
+      
+      if (isLocalizationAnalysisOn) {
+        LocalizationAnalysisDataManager localizationDm = new LocalizationAnalysisDataManager(model);
+        localizationDm.setActive(isLocalizationAnalysisOn);
+        model.setLocalizationDataManager(localizationDm);
+      }
+      
       // setting problemDriver
       if (this.getConstitutiveModel() instanceof LinearElasticConstModel) {
         super.setProblemDriver(new Parametric());
@@ -1933,6 +1945,14 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
    */
   public HashMap<String, Double> getFunctionsMap() {
     return null;
+  }
+
+  public boolean isLocalizationAnalysisOn() {
+    return isLocalizationAnalysisOn;
+  }
+
+  public void setLocalizationAnalysisOn(boolean isLocalizationAnalysisOn) {
+    this.isLocalizationAnalysisOn = isLocalizationAnalysisOn;
   }
 
 }

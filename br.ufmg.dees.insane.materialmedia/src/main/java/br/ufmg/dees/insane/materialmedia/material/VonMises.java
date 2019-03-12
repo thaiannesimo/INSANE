@@ -30,9 +30,9 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.VonMisesConstModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmRankine;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmVMisesMixHardening;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmRankine;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVMisesMixHardening;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMises;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 import java.util.ArrayList;

@@ -27,9 +27,7 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-
 import br.ufmg.dees.insane.assembler.FemAssembler;
-
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;

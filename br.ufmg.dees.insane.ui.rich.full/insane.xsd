@@ -226,6 +226,7 @@
     <xs:complexType>
       <xs:all>
         <xs:element minOccurs="0" ref="NonLocalParameters" />
+		<xs:element minOccurs="0" ref="LocalizationAnalysis" />
         <xs:element ref="ProblemDriver" />
         <xs:element ref="GlobalAnalysisModel" />
         <xs:element ref="MaterialList" />
@@ -316,6 +317,11 @@
   <xs:element name="DimL" type="xs:double" />
   <xs:element name="Constant" type="xs:double" />
 
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for LOCALIZATION_ANALYSIS -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="LocalizationAnalysis" type="xs:string" />
+  
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for PROBLEM_DRIVER -->
   <!-- ************************************************************************************************************************** -->
@@ -1549,6 +1555,7 @@
         <xs:element ref="IPCoord" />
         <xs:element ref="GeneralizedStrains" />
         <xs:element ref="GeneralizedStresses" />
+        <xs:element ref="DiscontinuitySurface" />
         <xs:element ref="Damage" />
         <xs:element ref="EquivalentStrain" />
         <xs:element ref="TemperatureGradient" />
@@ -1564,6 +1571,7 @@
   <xs:element name="IPCoord" type="xs:string" />
   <xs:element name="GeneralizedStrains" type="xs:string" />
   <xs:element name="GeneralizedStresses" type="xs:string" />
+  <xs:element name="DiscontinuitySurface" type="xs:string" />
   <xs:element name="Damage" type="xs:string" />
   <xs:element name="EquivalentStrain" type="xs:string" />
   <xs:element name="TemperatureGradient" type="xs:string" />

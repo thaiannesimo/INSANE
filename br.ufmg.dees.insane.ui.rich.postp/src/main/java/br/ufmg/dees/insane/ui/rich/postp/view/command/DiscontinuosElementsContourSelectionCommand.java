@@ -73,7 +73,7 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
             if (!this.checkKey(keys, key)) {
               keys.add(key);
             }
-          }
+          } 
         }
       }
       String[] keysString = new String[keys.size()];

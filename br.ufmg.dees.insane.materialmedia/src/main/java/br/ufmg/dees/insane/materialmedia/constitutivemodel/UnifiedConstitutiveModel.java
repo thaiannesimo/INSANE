@@ -33,24 +33,24 @@ import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlatePoint;
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePoint;
 import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MicromorphicElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmDruckerPrager;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmDruckerPragerMixH;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmLemaitre;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmMaterialPointVonMises;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmMicropolarVonMises;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmMohrCoulomb;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmOttosen;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmRankine;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmTresca;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidimensionalPlasticity;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmVMisesMixHardening;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmVonMises;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfmmLeukartRamm;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSpaceFrameFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.MicromorphicElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmDruckerPrager;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmDruckerPragerMixH;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmLemaitre;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMaterialPointVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMicropolarVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmMohrCoulomb;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmOttosen;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmRankine;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmTresca;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVMisesMixHardening;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMises;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MlfiCmNonLocalVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -167,6 +167,10 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 
   @Override
   public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+  
+  public Tensor mountCtTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
 

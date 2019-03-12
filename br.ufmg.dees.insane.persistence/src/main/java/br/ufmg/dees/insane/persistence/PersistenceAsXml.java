@@ -63,7 +63,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelM
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelMicrostretchVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelOzbolt;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ReturnMappingAlgorithm;
 import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
@@ -249,6 +249,7 @@ import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2D;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2DShifted;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape3DShifted;
+import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.BellShapedFunctionDirection;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.CrackGrowthDirectionLaw;
@@ -370,8 +371,6 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -385,6 +384,9 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
+
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
+
 
 
 /**
@@ -493,6 +495,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof HpCloudModel) {
       fillEnrichmentListFromFile(fileName);
     }
+    fillLocalizationAnalysisFromFile(fileName);
     fillProblemDriverFromFile(fileName);
     fillGlobalAnalysisModelFromFile(fileName);
     fillConstraintImpositionMethodFromFile(fileName);
@@ -1795,6 +1798,39 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
   }
 
+  /**
+   * This method fill the problem driver.
+   * 
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillLocalizationAnalysisFromFile(String fileName) throws Exception {
+    LocalizationAnalysisDataManager localizationDM = null;
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      String text;
+
+      // Read "<Model ...>"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+      // Read "<LocalizationAnalysis>"
+      OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "LocalizationAnalysis"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        boolean isLocalization = Boolean.parseBoolean(text);
+        localizationDM = new LocalizationAnalysisDataManager(this.getModel());
+        localizationDM.setActive(isLocalization);
+        model.setLocalizationDataManager(localizationDM);
+        
+      } // end of if (!(xmlElement==null))
+    } catch (Exception e) {
+      System.out.println("Error fill Localization Analysis Data Manager!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    }
+  }
+  
   /**
    * This method fill the problem driver.
    * 
@@ -7647,6 +7683,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
     }
+    fillFileFromLocalizationAnalysis();
     fillFileFromProblemDriver();
     fillFileFromGlobalAnalysisModel();
     fillFileFromIntegrationScheme();
@@ -7684,6 +7721,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
     }
+    fillFileFromLocalizationAnalysis(); 
     fillFileFromProblemDriver();
     fillFileFromGlobalAnalysisModel();
     fillFileFromIntegrationScheme();
@@ -8113,6 +8151,23 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
   }
 
+  /**
+   * This Method fill a xml file with model attributes data.
+   */
+  public void fillFileFromLocalizationAnalysis() {
+    try {
+      // Creating element "Localization Analysis"
+      if (model.getLocalizationDataManager()!=null) {
+        OMElement elmLocalizationAnalysis = fac.createOMElement("LocalizationAnalysis", omNs);
+        elmLocalizationAnalysis.addChild(fac.createOMText(String.valueOf(true)));
+        elmModel.addChild(elmLocalizationAnalysis);
+        docOutput = root;
+      } 
+    } catch (Exception e) {
+      System.out.println("Error fill file from model atributes");
+    }
+  }
+  
   /**
    * This Method fill a xml file with model attributes data.
    */
@@ -12275,6 +12330,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         }
                         elmElmDegeneration.addChild(elmSectionStress);
 
+                        
+                        //BEGIN_CHANGE
+                        // Creating elements "DiscontinuitySurface"
+                        OMElement elmSectionDiscontSurface = fac.createOMElement(Degeneration.DISCONTINUITY_SURFACE, "http://www.dees.ufmg.br", null);
+                        fmt.applyPattern("0.000E00");
+                        IVector discontSurface = dg.getDiscontinuitySurface(Degeneration.DISCONTINUITY_SURFACE);
+                        for (int i = 0; i < discontSurface.getSize(); i++) {
+                          elmSectionDiscontSurface.addChild(fac.createOMText(String.valueOf(fmt.format(discontSurface.getElement(i)))));
+                          if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
+                            elmSectionDiscontSurface.addChild(fac.createOMText(" "));
+                          }
+                        }
+                        elmElmDegeneration.addChild(elmSectionDiscontSurface);
+                        //END_CHANGE
+                        
                       } else { // end if not mesh free model ?
                         // if ((Boolean)
                         // dg.getMeshFreeValues().get(Degeneration.SHOULD_PERSIST))

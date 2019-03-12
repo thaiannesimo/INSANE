@@ -31,12 +31,10 @@ import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Image;
 import java.awt.Toolkit;
@@ -73,6 +71,7 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
   private String constModelChoosed;
   private JCheckBox isWithCrackPropagation;
   private JCheckBox isOnlyOneCrack;
+  private JCheckBox isLocalizationAnalysisOn;
   private ResourceBundle bundle;
   private final int w;
   private JList<String> constModelList;
@@ -89,9 +88,9 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
     this.combinable = intFrame.getCombinable();
     this.bundle = ResourceBundle.getBundle("UiRichPrep",
         intFrame.getOwner().getLocale());
-    this.w = 450;
+    this.w = 480;
     this.init();
-    this.setDimensionComponent(this, new Dimension(w, 310));
+    this.setDimensionComponent(this, new Dimension(w, 315));
     this.setLocationRelativeTo(frame);
     this.setResizable(false);
     this.setModal(true);
@@ -107,9 +106,11 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
     container = getContentPane();
-    container.add(BorderLayout.NORTH, getConstModelTypePanel());
-    container.add(BorderLayout.CENTER, getCheckCrackPropagation());
-    container.add(BorderLayout.SOUTH, getPanelButtons());
+    container.setLayout(null);
+    container.add(getConstModelTypePanel());
+    container.add(getCheckCrackPropagation());
+    container.add(getCheckLocalizationAnalysis());
+    container.add(getPanelButtons());
   }
 
   /**
@@ -118,13 +119,12 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
    * @return constModelTypePanel
    */
   private JPanel getConstModelTypePanel() {
-    Dimension dimConstModelPanel = new Dimension(w, 190);
-
     JPanel constModelTypePanel = new JPanel();
     constModelTypePanel.setLayout(new BoxLayout(constModelTypePanel, BoxLayout.Y_AXIS));
     constModelTypePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("cmdElemAttributes_msg10")));
-    this.setDimensionComponent(constModelTypePanel, dimConstModelPanel);
-
+   // this.setDimensionComponent(constModelTypePanel, dimConstModelPanel);
+    constModelTypePanel.setBounds(5, 5, 455, 190);
+    
     constModelList = new JList<String>();
     constModelList.setListData(combinable.getConstitutiveModelTypes());
     constModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -160,12 +160,11 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
    * @return checkCrackPropagationPanel
    */
   private JPanel getCheckCrackPropagation() {
-    Dimension dimCheckCrackPropagationPanel = new Dimension(w, 40);
-
     JPanel checkCrackPropagationPanel = new JPanel();
     checkCrackPropagationPanel.setLayout(new BoxLayout(checkCrackPropagationPanel, BoxLayout.X_AXIS));
     checkCrackPropagationPanel.setBorder(BorderFactory.createTitledBorder("Nucleation and Cracks Propagation"));
-    this.setDimensionComponent(checkCrackPropagationPanel, dimCheckCrackPropagationPanel);
+  //  this.setDimensionComponent(checkCrackPropagationPanel, dimCheckCrackPropagationPanel);
+    checkCrackPropagationPanel.setBounds(5, 195, 221, 40);
 
     isWithCrackPropagation = new JCheckBox();
     isWithCrackPropagation.setText("On / Off");
@@ -197,6 +196,32 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
   }
 
   /**
+   * Returns the checkCrackPropagationPanel.
+   * 
+   * @return checkCrackPropagationPanel
+   */
+  private JPanel getCheckLocalizationAnalysis() {
+    JPanel checkLocalizationAnalysisPanel = new JPanel();
+    checkLocalizationAnalysisPanel.setLayout(new BoxLayout(checkLocalizationAnalysisPanel, BoxLayout.X_AXIS));
+    checkLocalizationAnalysisPanel.setBorder(BorderFactory.createTitledBorder("Strain LocalizationAnalysis"));
+   // this.setDimensionComponent(checkLocalizationAnalysisPanel, dimCheckCrackPropagationPanel);
+    checkLocalizationAnalysisPanel.setBounds(232, 195, 226, 40);
+
+    isLocalizationAnalysisOn = new JCheckBox();
+    isLocalizationAnalysisOn.setText("On / Off");
+    isLocalizationAnalysisOn.setSelected(((PlaneStaticAnalysis) combinable).isLocalizationAnalysisOn());
+    isLocalizationAnalysisOn.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent event) {
+
+      }
+    });
+
+    checkLocalizationAnalysisPanel.add(isLocalizationAnalysisOn);
+
+    return checkLocalizationAnalysisPanel;
+  }
+  
+  /**
    * Returns panelButtons.
    * @return panelButtons
    */
@@ -204,16 +229,20 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
 
     JPanel panelButtons = new JPanel();
     this.setDimensionComponent(panelButtons, new Dimension(w, 35));
-    panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
+//    panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
+    panelButtons.setLayout(null);
+    panelButtons.setBounds(5, 240, w, 40);
 
     btnOk = new JButton(bundle.getString("btnOk"));
-    Dimension dimButtons = new Dimension(100, 25);
-    this.setDimensionComponent(btnOk, dimButtons);
+   // Dimension dimButtons = new Dimension(100, 25);
+    btnOk.setBounds(120, 5, 100, 25);
+    //this.setDimensionComponent(btnOk, dimButtons);
     btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
     btnOk.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
         boolean withCrackPropagation = isWithCrackPropagation.isSelected();
         boolean onlyOneCrack = isOnlyOneCrack.isSelected();
+        boolean localization = isLocalizationAnalysisOn.isSelected();
 
         boolean hasChanged = false;
         if (withCrackPropagation != ((PlaneStaticAnalysis) combinable).isWithCrackPropagation()) {
@@ -222,6 +251,8 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
 
         ((PlaneStaticAnalysis) combinable).setWithCrackPropagation(withCrackPropagation);
         ((PlaneStaticAnalysis) combinable).setOnlyOneCrack(onlyOneCrack);
+        
+        ((PlaneStaticAnalysis) combinable).setLocalizationAnalysisOn(localization);
 
         String constitutiveModelLabel = constModelList.getSelectedValue();
         if (!constitutiveModelLabel.equals(combinable.getConstitutiveModelLabel())
@@ -234,7 +265,8 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
     });
 
     btnCancel = new JButton(bundle.getString("btnCancel"));
-    this.setDimensionComponent(btnCancel, dimButtons);
+    //this.setDimensionComponent(btnCancel, dimButtons);
+    btnCancel.setBounds(232, 5, 100, 25);
     btnCancel.setFont(new Font("Arial", Font.PLAIN, 11));
     btnCancel.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
