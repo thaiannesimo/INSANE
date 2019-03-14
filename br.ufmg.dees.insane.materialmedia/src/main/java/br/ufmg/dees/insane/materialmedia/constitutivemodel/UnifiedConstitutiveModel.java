@@ -128,6 +128,14 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
       tt.mul(t);
       c = tt;
     }
+    if (cv.containsKey("ELEMENT_TRANSFORMATION_MATRIX")) {
+      IMatrix t = new IMatrix((IMatrix) cv.get("ELEMENT_TRANSFORMATION_MATRIX"));
+      IMatrix tt = new IMatrix(t);
+      tt.transpose();
+      tt.mul(c);
+      tt.mul(t);
+      c = tt;
+    }
     return c;
   }
 

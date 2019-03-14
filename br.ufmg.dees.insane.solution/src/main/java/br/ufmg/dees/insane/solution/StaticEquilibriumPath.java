@@ -141,7 +141,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
         }
       }
 
-      System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
+    //  System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
 
       iterativeStrategy[cont].setStep(step);
       step.setLabel(this.getCurrentStep());

@@ -91,7 +91,7 @@ public class PointDraw extends Draw {
       gl.glVertex3d(x, y, z);
       gl.glEnd();
       gl.glDisable(GL2.GL_DEPTH_TEST);
-      gl.glFlush();
+     // gl.glFlush();
     } else {
       //does nothing
     }
