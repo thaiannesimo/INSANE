@@ -145,7 +145,7 @@ public abstract class BemAssembler implements Assembler {
 
   @Override
   public Model getModel() {
-    return bemmodel;
+    return bemmodel; 
   }
 
   @Override

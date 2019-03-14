@@ -83,13 +83,17 @@ public abstract class SolverAdapter {
   }
   
   //----------------------------------------------------------------------------------------------------- inserted by tiago
+  public boolean updateAssemblerForNewNodesInTheCellForConstantCell(double factor) {
+    return false;
+  }
+  
   public boolean updateAssemblerForNewNodesInTheCell(double factor) {
     return false;
   }
   
   public boolean verifyDiscontInLastElement(double factor) {
     // TODO Auto-generated method stub
-    return false;
+    return false; 
   }
   //----------------------------------------------------------------------------------------------------- inserted by tiago
 

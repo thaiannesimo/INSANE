@@ -50,7 +50,7 @@ public class BQ1 extends BQ4 implements SubElementable, Serializable {
 
     IVector n = new IVector(1);
 
-    n.setElement(0, 1.0);
+    n.setElement(0, 1.0); 
 
     return (n);
 

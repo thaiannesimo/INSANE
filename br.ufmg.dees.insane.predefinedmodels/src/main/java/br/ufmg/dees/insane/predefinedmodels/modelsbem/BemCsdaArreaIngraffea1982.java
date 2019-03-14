@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
+import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidenceGenerationCriteriaForConstantCell;
 import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidencesGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
@@ -509,13 +510,14 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
     model.setLabel(this.getClass().getSimpleName());
     model.setCellGC(new CellWithEmbeddedDiscontinuityGenerationCriteria());
     model.setCellNewIncidencesGC(new CellNewIncidencesGenerationCriteria());
+    model.setCellNewIncidenceGCForConstantCell(new CellNewIncidenceGenerationCriteriaForConstantCell());
 
   }
 
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) { 
       MaterialSelector.setLinearElastic(model, 0, dE, dNu);
       return true;
     }

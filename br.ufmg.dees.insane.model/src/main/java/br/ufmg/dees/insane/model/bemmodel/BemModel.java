@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement2;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.CellGenerationCriteria;
+import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidenceGenerationCriteriaForConstantCell;
 import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidencesGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
@@ -72,6 +73,9 @@ public class BemModel extends Model implements java.io.Serializable {
   private CellGenerationCriteria cellGC;
   
   //------------------------------------------------------------------------------------- insertion by Tiago - 15/01/2019
+  
+  private CellNewIncidenceGenerationCriteriaForConstantCell cellNewIncidenceGCForConstantCell;
+  
   private CellNewIncidencesGenerationCriteria cellNewIncidencesGC;
   //------------------------------------------------------------------------------------- insertion by Tiago - 15/01/2019
   
@@ -94,6 +98,16 @@ public class BemModel extends Model implements java.io.Serializable {
   /** @param cellGC the cell new incidences generation criterion. */
   public void setCellNewIncidencesGC(CellNewIncidencesGenerationCriteria cellNewIncidencesGC) {
     this.cellNewIncidencesGC = cellNewIncidencesGC;
+  }
+  
+  /** @return the cell new incidences generation criterion. */
+  public CellNewIncidenceGenerationCriteriaForConstantCell getCellNewIncidenceGCForConstantCell() {
+    return cellNewIncidenceGCForConstantCell; 
+  }
+
+  /** @param cellGC the cell new incidences generation criterion. */
+  public void setCellNewIncidenceGCForConstantCell(CellNewIncidenceGenerationCriteriaForConstantCell cellNewIncidenceGCForConstantCell) {
+    this.cellNewIncidenceGCForConstantCell = cellNewIncidenceGCForConstantCell;
   }
   //------------------------------------------------------------------------------------- insertion by Tiago - 15/01/2019
   

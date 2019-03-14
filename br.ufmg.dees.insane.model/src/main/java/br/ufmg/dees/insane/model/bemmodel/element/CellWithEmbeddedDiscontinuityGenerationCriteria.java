@@ -241,7 +241,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     Material mat = Material.createInstance(model.getMaterialsList().get(0).getLabel());
     mat.setMaterialValues(model.getMaterialsList().get(0).getMaterialValues());
     double gf = ((DamageLawExponentialForCsda) model
-        .getMaterialsList().get(0).getDamageLaw()).getGf();
+        .getMaterialsList().get(0).getDamageLaw()).getGf(); 
     double ro = ((DamageLawExponentialForCsda) model
         .getMaterialsList().get(0).getDamageLaw()).getRo();
     double kparam = ((DamageLawExponentialForCsda) model
@@ -255,7 +255,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 
     //-------------------------------------------------------------------------------------------------------- Modified - Tiago 06/12/2018
     newElem.init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
-    
+     
     for (int i = 0; i < newElem.getIncidence().size(); i++) {
     ((BemNode) newElem.getIncidence().get(i).getNode())
       .init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));

@@ -129,7 +129,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
       this.f = assembler.getFp(); 
 
 
-      if(solverAdapter.updateAssemblerForNewNodesInTheCell(loadFactorTotal) == true) {
+      if(solverAdapter.updateAssemblerForNewNodesInTheCellForConstantCell(loadFactorTotal) == true) {
         
         newNodes = true;
 
@@ -186,7 +186,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
         
       }
       
-      if (solverAdapter.updateAssemblerForNewNodesInTheCell(loadFactorTotal)) {
+      if (solverAdapter.updateAssemblerForNewNodesInTheCellForConstantCell(loadFactorTotal)) {
         this.setProportionalLoad(this.getAssembler().setProportionalLoad());
         this.setConstantLoad(this.getAssembler().setConstantLoad());
         this.setR(p.scale2(loadFactorTotal));

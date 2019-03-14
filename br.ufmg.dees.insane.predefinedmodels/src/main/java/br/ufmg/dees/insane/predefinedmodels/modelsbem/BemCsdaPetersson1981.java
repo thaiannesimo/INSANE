@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
+import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidenceGenerationCriteriaForConstantCell;
 import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidencesGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
@@ -76,7 +77,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
   private static double b = 500.0;
   private static double t = 50.0;
   private static double loadSize = 2.0;
-  private static double meshSize = 1.0;
+  private static double meshSize = 4.0;
 
   private static int neH = 20;
   private static int neL01 = 50;
@@ -370,6 +371,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
     model.setLabel(this.getClass().getSimpleName());
     model.setCellGC(new CellWithEmbeddedDiscontinuityGenerationCriteria());
     model.setCellNewIncidencesGC(new CellNewIncidencesGenerationCriteria());
+    model.setCellNewIncidenceGCForConstantCell(new CellNewIncidenceGenerationCriteriaForConstantCell());
 
   }
 

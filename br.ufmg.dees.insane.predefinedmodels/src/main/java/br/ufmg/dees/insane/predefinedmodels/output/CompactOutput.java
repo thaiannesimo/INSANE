@@ -908,9 +908,13 @@ public class CompactOutput {
                 + " \t" + fmt.format(((BemDegenerationForCsda) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
                     .getGeometricGradientVector().getElement(1)));
             
-
+            out.write("\n\n  Displacement jump vector  = "
+                + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem)
+                    .getDisplacementJumpVector().getElement(0))
+                + " \t" + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem)
+                    .getDisplacementJumpVector().getElement(1)));         
               
-            out.write("\n\n  Displacement jump vector (" + "E1" + ") = "
+/*            out.write("\n\n  Displacement jump vector (" + "E1" + ") = "
                 + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem)
                     .getDisplacementJumpVector().getElement(0))
                 + " \t" + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem)
@@ -921,7 +925,7 @@ public class CompactOutput {
                     .getDisplacementJumpVector().getElement(2))
                 + " \t" + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem)
                     .getDisplacementJumpVector().getElement(3))
-                + "\n");
+                + "\n");*/
               
 
 

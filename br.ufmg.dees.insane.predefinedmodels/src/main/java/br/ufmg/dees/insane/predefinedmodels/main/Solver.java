@@ -69,7 +69,7 @@ public class Solver {
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   private static String analysis = AnalysisSelector.AUTO;
 
-  private static String solverType = AnalysisSelector.CROUT;
+  private static String solverType = AnalysisSelector.CROUT; 
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
