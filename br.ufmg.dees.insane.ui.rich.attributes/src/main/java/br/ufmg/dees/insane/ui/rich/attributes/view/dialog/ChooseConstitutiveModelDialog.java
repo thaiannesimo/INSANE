@@ -242,7 +242,6 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
       public void actionPerformed(ActionEvent event) {
         boolean withCrackPropagation = isWithCrackPropagation.isSelected();
         boolean onlyOneCrack = isOnlyOneCrack.isSelected();
-        boolean localization = isLocalizationAnalysisOn.isSelected();
 
         boolean hasChanged = false;
         if (withCrackPropagation != ((PlaneStaticAnalysis) combinable).isWithCrackPropagation()) {
@@ -252,6 +251,7 @@ public class ChooseConstitutiveModelDialog extends JDialog implements ActionList
         ((PlaneStaticAnalysis) combinable).setWithCrackPropagation(withCrackPropagation);
         ((PlaneStaticAnalysis) combinable).setOnlyOneCrack(onlyOneCrack);
         
+        boolean localization = isLocalizationAnalysisOn.isSelected();
         ((PlaneStaticAnalysis) combinable).setLocalizationAnalysisOn(localization);
 
         String constitutiveModelLabel = constModelList.getSelectedValue();

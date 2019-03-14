@@ -1805,7 +1805,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @throws Exception The exception.
    */
   public void fillLocalizationAnalysisFromFile(String fileName) throws Exception {
-    LocalizationAnalysisDataManager localizationDM = null;
+    LocalizationAnalysisDataManager localizationDm = null;
     try {
       OMElement root = readXmlFile(fileName);
       String ns = root.getNamespace().getNamespaceURI();
@@ -1819,9 +1819,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
         boolean isLocalization = Boolean.parseBoolean(text);
-        localizationDM = new LocalizationAnalysisDataManager(this.getModel());
-        localizationDM.setActive(isLocalization);
-        model.setLocalizationDataManager(localizationDM);
+        localizationDm = new LocalizationAnalysisDataManager(this.getModel());
+        localizationDm.setActive(isLocalization);
+        model.setLocalizationDataManager(localizationDm);
         
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
