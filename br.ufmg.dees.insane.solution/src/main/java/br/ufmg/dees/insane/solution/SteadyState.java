@@ -223,6 +223,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       endTime = System.currentTimeMillis();
       System.out.println("\nSolver type: " + solverName + " took " + (endTime - startTime) + "ms");
+     
+    System.out.println(((SparseMatrix) cuu).getConditionNumber());
+      
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
 

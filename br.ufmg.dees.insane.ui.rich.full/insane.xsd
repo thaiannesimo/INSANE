@@ -79,6 +79,7 @@
 				<xs:element minOccurs="0" ref="IterationControlLocal"/>
 				<xs:element minOccurs="0" ref="FinalLoadFactorLocal"/>
 				<xs:element minOccurs="0" ref="EquilibriumTypeLocal"/>
+				<xs:element minOccurs="0" ref="Approach"/>
 			</xs:all>
 			<xs:attribute name="class" type="xs:NCName" use="required"/>
 		</xs:complexType>

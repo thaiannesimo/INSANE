@@ -150,6 +150,16 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
   /** localEnricher. */
   public static final String LOCAL_ENRICHER = "LOCAL_ENRICHER";
+  
+  //kARLA dOUTORADO
+  
+  /** localEnricher. */
+  public static final String APPROACH = "APPROACH";
+  
+  
+  //Karla doutorado
+  
+  
 
   /** The nodal strains. */
   public static final String MFREE_NODAL_STRAINS = "MFREE_NODAL_STRAINS";

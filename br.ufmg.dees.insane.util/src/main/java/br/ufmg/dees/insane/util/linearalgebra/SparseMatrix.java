@@ -31,6 +31,7 @@ import java.util.Map;
 
 import org.la4j.matrix.DenseMatrix;
 
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import no.uib.cipr.matrix.DenseVectorSub;
 import no.uib.cipr.matrix.EVD;
 import no.uib.cipr.matrix.sparse.ArpackSym.Ritz;
@@ -275,6 +276,16 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
    */
   public double[] babuskaSparseSolver(double[] f, double[] x) {
 
+    
+ //Karla doutorado1
+    
+    
+    double [] x1=this.sparseSolver2(f, x);
+    System.out.print("Número condição:"+this.getConditionNumber());
+    
+    
+    //Karla doutorado1
+    
     SparseMatrix ke = new SparseMatrix(this);
     int n = this.getNumRow();
     double[] tij = new double[n];
@@ -317,12 +328,82 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
     // Normalized matrix
     SparseMatrix kn = new SparseMatrix(ke);
+    
+ //Karla doutorado1
+    
+    
+ /*   double [] x2=kn.sparseSolver2(f, x);
+    System.out.print(kn.getConditionNumber());
+    */
+    
+    //Karla doutorado1
+
+    
+    
+    
+    //Karla doutorado2
+    
+    
+    
+    /*   
+       int numRow = kn.getNumRow();
+       int numCol = kn.getNumCol();
+
+       IMatrix kn2 = new IMatrix(numRow,numCol);
+       
+       for (int l = 0; l < numRow; l++) {
+         for (int m = 0; m < numCol; m++) {
+           kn2.setElement(l, m, kn.getElement(l, m));}}
+       
+     //Trying to get Condition Number by eigenvalues of a Matrix
+       
+       IEigenvalueDecomposition iEigen = new IEigenvalueDecomposition(kn2);
+       IMatrix eigenvaluesMatrix = iEigen.getD();
+       IVector eigenvalues = new IVector(eigenvaluesMatrix.getNumRow());
+       for (int k = 0; k < eigenvaluesMatrix.getNumRow(); k++){
+         for (int j = 0; j < eigenvaluesMatrix.getNumCol(); j++){
+           if (k == j){
+             eigenvalues.addElement(k, eigenvaluesMatrix.getElement(k, j));
+          }
+         }
+       }
+       double minorLambda =  0.0;
+       
+       // Finding the first non-zero eigenvalue
+      
+       double tolerance = 1.0e-100;
+      
+       for (int k = 0; k < eigenvalues.getSize(); k++){
+          if (Math.abs(eigenvalues.getElement(k)) > tolerance){
+           minorLambda = eigenvalues.getElement(k);
+           break;
+         }
+       }
+       
+       double majorLambda = eigenvalues.getElement(0);
+       
+       // Searching for the smallest and the biggest eingenvalue
+       
+       for (int k = 0; k < eigenvalues.getSize(); k++){
+         if (Math.abs(minorLambda) > Math.abs(eigenvalues.getElement(k))){
+           minorLambda = Math.abs(eigenvalues.getElement(k));
+         }
+         if (Math.abs(majorLambda) < Math.abs(eigenvalues.getElement(k))){
+          majorLambda = Math.abs(eigenvalues.getElement(k));
+         }
+       }
+       
+       System.out.println("Condition number by eigenvalues is: " + majorLambda/minorLambda);
+       */
+    //karla doutorado 2
+    
+    
 
     // Perturbed matrix
     ke.addPerturbDiag(babuskaPerturb);
 
     // Setup
-    x = ke.sparseSolver(fn, x); // x = ke^-1 fn
+    x = ke.sparseSolver2(fn, x); // x = ke^-1 fn
     IVector ui = new IVector(x); // u0 = ke^-1 fn
     x = kn.vecMul(x); // x = kn u0
     IVector t = new IVector(x); // t = kn u0
@@ -330,7 +411,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     ri.sub(t); // r0 = fn - kn u0
     eps = 1.0 / t.dot(ui); // eps = 1 / (kn u0).u0;
 
-    x = ke.sparseSolver(ri.toDoubleArray(), x); // x = ke^-1 r0
+    x = ke.sparseSolver2(ri.toDoubleArray(), x); // x = ke^-1 r0
     IVector ei = new IVector(x); // e0 = ke^-1 r0
     x = kn.vecMul(x); // x = kn e0
     t = new IVector(x); // t = kn e0
@@ -341,7 +422,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       x = kn.vecMul(ei.toDoubleArray()); // x = kn ei
       t = new IVector(x); // t = x
       ri.sub(t); // ri = ri - kn ei
-      x = ke.sparseSolver(ri.toDoubleArray(), x); // x = ke^-1 ri
+      x = ke.sparseSolver2(ri.toDoubleArray(), x); // x = ke^-1 ri
       ei = new IVector(x); // ei = x
       ui.add(ei); // ui = ui + ei
       t = new IVector(kn.vecMul(x)); // t = kn ei

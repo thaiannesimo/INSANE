@@ -205,7 +205,7 @@ public class EnrichedShape extends Shape implements Serializable {
 						if (localEnricher.equalsIgnoreCase("0")) {
 							(enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 							nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
-						} else {
+						} else if (currentNode.getNodeValues("APPROACH").getStringPointValue(0).equals("Standard")){
 							// Getting twins from son element (when there are not
 							// twins, the twin will be the own element)
 							ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
@@ -218,7 +218,56 @@ public class EnrichedShape extends Shape implements Serializable {
 									nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementEnricher);
 								}
 							}
-						}
+						}else if (currentNode.getNodeValues("APPROACH").getStringPointValue(0).equals("Stable")){
+              // Getting twins from son element (when there are not
+              // twins, the twin will be the own element)
+						  
+				StableEnrichmentType aux = new StableEnrichmentType(enrichmentArray.get(contEnrich));
+			
+						  
+						  ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
+              for (int i = 0; i < twinElements.size(); i++) {
+                // Looking for the element that will be the local
+                // enricher
+                if (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME"))) {
+                  Element elementEnricher = twinElements.get(i);
+                  
+           aux.setOriginalShape(originalShape);
+           aux.getEnrich().setOriginalShape(originalShape);
+                  
+                  nodalParcialMultipliers = aux.getEnrichmentMultipliers(nCgC, g,
+                      incidence.get(contNode), elementEnricher);
+                
+
+                
+                }
+              }
+            }
+						
+						
+						
+						
+/*						else {
+              // Getting twins from son element (when there are not
+              // twins, the twin will be the own element)
+              ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
+              for (int i = 0; i < twinElements.size(); i++) {
+                // Looking for the element that will be the local
+                // enricher
+                if (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME"))) {
+                  Element elementEnricher = twinElements.get(i);
+                  (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
+                  nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementEnricher);
+                }
+              }
+            }*/
+						
+						
+						
+						
+						
+						
+						
 //					} else if (globalLocalType.equals("GlobalLocalThreeScale")) {
 //						// Getting the local enricher from current node
 //						ElementNode currentNode = incidence.get(contNode);
@@ -643,7 +692,7 @@ public class EnrichedShape extends Shape implements Serializable {
 							yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 						}
 						
-					} else {
+					} else if (currentNode.getNodeValues("APPROACH").getStringPointValue(0).equals("Standard")) {
 						// Getting twins from element son (if there are not
 						// twins the twin is the own element)
 						
@@ -682,8 +731,57 @@ public class EnrichedShape extends Shape implements Serializable {
 								yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
 								}
 							}
-						}
-
+						} 
+					} else if (currentNode.getNodeValues("APPROACH").getStringPointValue(0).equals("Stable")) {
+	            // Getting twins from element son (if there are not
+	            // twins the twin is the own element)
+	            
+	            // In�cio Karla novo
+	            
+					  StableEnrichmentType aux = new StableEnrichmentType(enrichmentArray.get(contEnrich));
+					  
+	            if( problemDimension == 3){
+	              
+	              ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
+	              for (int i = 0; i < twinElements.size(); i++) {
+	                // Looking for the element that will be the local
+	                // enricher
+	                if (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME"))) {
+	                  Element elementEnricher = twinElements.get(i);
+	                  aux.getEnrich().setOriginalShape(originalShape);
+	                  aux.setOriginalShape(originalShape);
+	                  
+	                  
+	                  multipliers = aux.getEnrichmentMultipliers(nCgC, g,
+	                      incidence.get(contNode), elementEnricher);
+               
+	                      
+                    xDevMultipliers = aux.getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+	                  yDevMultipliers = aux.getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+	                  zDevMultipliers = aux.getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+	                  
+	                } 
+	              } 
+	              
+	            } else{
+	            
+	            // Fim Karla novo 
+	              
+	            ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
+	            for (int i = 0; i < twinElements.size(); i++) {
+	              // Looking for the element that will be the local
+	              // enricher
+	              if (localEnricher.equals(twinElements.get(i).getElementValues("LOCAL_NAME"))) {
+	                Element elementEnricher = twinElements.get(i);
+	                aux.setOriginalShape(originalShape);
+	                aux.getEnrich().setOriginalShape(originalShape);
+	                multipliers = aux.getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementEnricher);
+	                xDevMultipliers = aux.getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+	                yDevMultipliers =aux.getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+	                }
+	              }
+	            }
+						
 				}
 			}
 

@@ -1178,7 +1178,22 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           ((GlobalLocalNonLinear) solution).setEnrichmentType(text);
         }
       }
-
+      
+      //Karla doutorado
+      
+      // Read "<StableGlobalLocal ...>"
+      xmlElement = solElement.getFirstChildWithName(new QName(ns, "Approach"));
+      if (!(xmlElement == null)) {
+        text = xmlElement.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        String approach = stk.nextToken();
+        ((GlobalLocal) solution).setApproach(approach);
+      }
+      
+     
+      //Karla doutorado
+      
+      
       // //Sub-local
       // // Read "<SubLocalPath ...>"
       // xmlElement = solElement.getFirstChildWithName(new QName(ns,
@@ -2377,6 +2392,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   StringPointValues spv = new StringPointValues();
                   node.setNodeValues(Node.LOCAL_ENRICHER, spv);
                   // end of ini LOCENRI
+                  
+                  //Karla Doutorado
+                  
+                  
+                  StringPointValues app = new StringPointValues();
+                  node.setNodeValues(Node.APPROACH, app);
+                  
+                  
+                  //Karla Doutorado
+                  
+                  
+                  
+                  
+                  
+                  
 
                 }
                 // enrichment for H-p cloud method

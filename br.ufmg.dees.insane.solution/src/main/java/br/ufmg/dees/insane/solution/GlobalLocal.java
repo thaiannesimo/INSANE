@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
@@ -118,6 +119,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   //If your model contains any crack, please fill this variable with the coordinate of the crack-tip point.
   private IPoint3d crackTipPoint;
 
+  //Karla Doutorado
+  
+  private String approach;
+  
+  
+  //Karla Doutorado
+  
+  
   /** {@inheritDoc} */
   public Assembler getAssembler() {
     return this.globalAssembler;
@@ -799,7 +808,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         
         
         
-       /* System.out.println("Tens�o:");
+        System.out.println("Tensao:");
         
         ArrayList <double[]> a = new ArrayList <double[]>();
         
@@ -831,11 +840,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             	while (le.hasNext()) {
         			Element aux = le.next();
         			
-        			if (aux.getIncidence().get(0).getX() >= 3.75 && aux.getIncidence().get(1).getX() <= 4)
+        			if (aux.getIncidence().get(0).getX() >= 3.5 && aux.getIncidence().get(1).getX() <= 4)
         			{
-        				if(aux.getIncidence().get(0).getY() >= 4.75 && aux.getIncidence().get(3).getY() <= 5)
+        				if(aux.getIncidence().get(0).getY() >= 4.5 && aux.getIncidence().get(3).getY() <= 5)
         				{
-        					if(aux.getIncidence().get(0).getZ() >= 0 && aux.getIncidence().get(4).getZ() <= 0.25)
+        					if(aux.getIncidence().get(0).getZ() >= 0 && aux.getIncidence().get(4).getZ() <= 0.5)
         					{
         						aux1 = (GFemElement) aux;
         					}
@@ -850,11 +859,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
             	while (le.hasNext()) {
         			Element aux = le.next();
         			
-        			if (aux.getIncidence().get(0).getX() >= 3.75 && aux.getIncidence().get(1).getX() <= 4)
+        			if (aux.getIncidence().get(0).getX() >= 3.5 && aux.getIncidence().get(1).getX() <= 4)
         			{
-        				if(aux.getIncidence().get(0).getY() >= 5 && aux.getIncidence().get(3).getY() <= 5.25)
+        				if(aux.getIncidence().get(0).getY() >= 5 && aux.getIncidence().get(3).getY() <= 5.5)
         				{
-        					if(aux.getIncidence().get(0).getZ() >= 0 && aux.getIncidence().get(4).getZ() <= 0.25)
+        					if(aux.getIncidence().get(0).getZ() >= 0 && aux.getIncidence().get(4).getZ() <= 0.5)
         					{
         						aux1 = (GFemElement) aux;
         					}
@@ -887,13 +896,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
                 matrixFinalB = matrixC.mul2(matrixFinalB);
                 
-                IVector strain = matrixFinalB.mul(t.mul(displ));
+                IVector strain = matrixFinalB.mul(t.mul(displ));             
                 
-                System.out.println((i +1) +": "+strain);
+                System.out.println((i +1) +": "+ strain);
             }
         } 
-	  */  
-	   /* System.out.println("Deslocamentos");
+	    
+	    System.out.println("Deslocamentos");
 	    
 	    for(int i = 0; i < 2; i++)
 	    {
@@ -995,7 +1004,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 		    result.setElement(2, nZdW);
 		    
 		    System.out.println((i +1) +": "+result);
-	    }*/
+	    }
 	    
 	    
         
@@ -1637,6 +1646,15 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
           StringPointValues localEnricher = ((StringPointValues) currentNode.getNodeValues("LOCAL_ENRICHER"));
           localEnricher.addPointValue(this.localEnricherList.get(m));
+          
+          
+          //Karla Doutorado
+
+          StringPointValues approach = ((StringPointValues) currentNode.getNodeValues("APPROACH"));
+          approach.addPointValue(this.getApproach());
+          
+          //Karla Doutorado
+          
 
           enrichmentArray = ((ArrayList<EnrichmentType>) this.globalAssembler.getModel().getNode(this.globalEnrichedNodes.get(m)).getArrayNodeValues("ENRICHMENT_TYPE"));
         }
@@ -2249,4 +2267,16 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
     }
     return displacement;
   }
+
+  public String getApproach() {
+    return approach;
+  }
+
+  public void setApproach(String approach) {
+    this.approach = approach;
+  }
+  
+  
+  
+  
 }
