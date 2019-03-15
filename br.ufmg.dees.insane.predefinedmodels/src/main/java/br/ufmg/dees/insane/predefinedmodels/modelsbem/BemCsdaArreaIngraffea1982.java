@@ -106,8 +106,7 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
 
   private static double p = 1000.0;
 
-  private static Double[] dispCtrlParameters = new Double[] { 13., 2., -1.2 };
-  //private static Double[] dispCtrlParameters = new Double[] { 13., 2., -0.2 };
+  private static Double[] dispCtrlParameters = new Double[] { 13., 2., -0.2 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -444,7 +443,7 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
 
       BemElement elem = (BemElement) model.getElementsList().get(i);
 
-      if (elem.isInternal()) {
+      if (elem.isInternal() && !elem.isActive()) {
 
         int count = 0;
         int lastInc = 0;
@@ -517,7 +516,7 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) { 
+    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       MaterialSelector.setLinearElastic(model, 0, dE, dNu);
       return true;
     }
