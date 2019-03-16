@@ -249,39 +249,33 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
   @Override
   public String[] getConstitutiveModelTypes() {
-    String[] types;
-    if (!(this.getAnalysisModel() instanceof MicromorphicMediaPlane)) {
-      types = new String[24];
-      types[0] = PlaneStaticAnalysis.LINEAR_ANALYSIS;
-      types[1] = PlaneStaticAnalysis.FIXED_SMEARED_CRACKING;
-      types[2] = PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING;
-      types[3] = PlaneStaticAnalysis.SLFICM_MAZARS;
-      types[4] = PlaneStaticAnalysis.SLFICM_SI_DAMAGE_DEVREE;
-      types[5] = PlaneStaticAnalysis.SLFICM_SI_DAMAGE_LEMAITRE_CHABOCHE;
-      types[6] = PlaneStaticAnalysis.SLFICM_MAZARS_LEMAITRE;
-      types[7] = PlaneStaticAnalysis.SLFICM_SIMO_JU;
-      types[8] = PlaneStaticAnalysis.SLFICM_IFI_DAMAGE;
-      types[9] = PlaneStaticAnalysis.SLFICM_JU;
-      types[10] = PlaneStaticAnalysis.SLFICM_SI_DAMAGE_MAZARS;
-      types[11] = PlaneStaticAnalysis.SLFOCM_SO_DAMAGE_DEBORST;
-      types[12] = PlaneStaticAnalysis.SLFEPCM_LEMAITRE;
-      types[13] = PlaneStaticAnalysis.SLFOCM_PLASTICITY_VONMISES;
-      types[14] = PlaneStaticAnalysis.SLFEPCM_MIX_HARDENING_VONMISES;
-      types[15] = PlaneStaticAnalysis.SLFEPCM_DRUCKER_PRAGER;
-      types[16] = PlaneStaticAnalysis.SLFEPCM_RANKINE;
-      // types[] = PlaneStaticAnalysis.SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES;
-      types[17] = PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE;
-      types[18] = PlaneStaticAnalysis.SLFOCM_PSEUDO_RANKINE;
-      // types[] = PlaneStaticAnalysis.MLFICM_BD_DAMAGE_MODEL;
-      types[19] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DAMAGE_MODEL;
-      types[20] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL;
-      types[21] = PlaneStaticAnalysis.SLFICM_MAZARS_DRUCKER_PRAGER;
-      types[22] = PlaneStaticAnalysis.SLFICM_MODIFIED_MAZARS_DRUCKER_PRAGER;
-      types[23] = PlaneStaticAnalysis.SLFICM_MAZARS_MISES_DRUCKER_PRAGER;
-    } else {
-      types = new String[1];
-      types[0] = PlaneStaticAnalysis.LINEAR_ANALYSIS;
-    }
+    String[] types = new String[24];
+    types[0] = PlaneStaticAnalysis.LINEAR_ANALYSIS;
+    types[1] = PlaneStaticAnalysis.FIXED_SMEARED_CRACKING;
+    types[2] = PlaneStaticAnalysis.ROTATING_SMEARED_CRACKING;
+    types[3] = PlaneStaticAnalysis.SLFICM_MAZARS;
+    types[4] = PlaneStaticAnalysis.SLFICM_SI_DAMAGE_DEVREE;
+    types[5] = PlaneStaticAnalysis.SLFICM_SI_DAMAGE_LEMAITRE_CHABOCHE;
+    types[6] = PlaneStaticAnalysis.SLFICM_MAZARS_LEMAITRE;
+    types[7] = PlaneStaticAnalysis.SLFICM_SIMO_JU;
+    types[8] = PlaneStaticAnalysis.SLFICM_IFI_DAMAGE;
+    types[9] = PlaneStaticAnalysis.SLFICM_JU;
+    types[10] = PlaneStaticAnalysis.SLFICM_SI_DAMAGE_MAZARS;
+    types[11] = PlaneStaticAnalysis.SLFOCM_SO_DAMAGE_DEBORST;
+    types[12] = PlaneStaticAnalysis.SLFEPCM_LEMAITRE;
+    types[13] = PlaneStaticAnalysis.SLFOCM_PLASTICITY_VONMISES;
+    types[14] = PlaneStaticAnalysis.SLFEPCM_MIX_HARDENING_VONMISES;
+    types[15] = PlaneStaticAnalysis.SLFEPCM_DRUCKER_PRAGER;
+    types[16] = PlaneStaticAnalysis.SLFEPCM_RANKINE;
+    // types[] = PlaneStaticAnalysis.SLFEPCM_MICROMORPHIC_PLASTICITY_VONMISES;
+    types[17] = PlaneStaticAnalysis.MLFOCM_THEMODYNAMICAL_FORCE_DAMAGE;
+    types[18] = PlaneStaticAnalysis.SLFOCM_PSEUDO_RANKINE;
+    // types[] = PlaneStaticAnalysis.MLFICM_BD_DAMAGE_MODEL;
+    types[19] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DAMAGE_MODEL;
+    types[20] = PlaneStaticAnalysis.MLFICM_VOLUMETRIC_DEVIATORIC_DAMAGE_MODEL;
+    types[21] = PlaneStaticAnalysis.SLFICM_MAZARS_DRUCKER_PRAGER;
+    types[22] = PlaneStaticAnalysis.SLFICM_MODIFIED_MAZARS_DRUCKER_PRAGER;
+    types[23] = PlaneStaticAnalysis.SLFICM_MAZARS_MISES_DRUCKER_PRAGER;
     return types;
   }
 

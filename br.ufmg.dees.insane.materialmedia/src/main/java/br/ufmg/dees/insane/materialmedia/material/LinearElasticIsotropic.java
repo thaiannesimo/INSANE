@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.Grid;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlaneStress;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
@@ -192,7 +193,7 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
     } else if (am instanceof PlaneStress) {
       materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
       materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
-      materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+      // materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
       // materialValues.put(Material.SHEAR_FACTOR,
       // this.getMaterialValues(Material.SHEAR_FACTOR));
       // materialValues.put(Material.DENSITY,
@@ -200,7 +201,7 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
     } else if (am instanceof PlaneStrain) {
       materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
       materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
-      materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+      // materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
       // materialValues.put(Material.SHEAR_FACTOR,
       // this.getMaterialValues(Material.SHEAR_FACTOR));
       // materialValues.put(Material.DENSITY,
@@ -208,7 +209,15 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
     } else if (am instanceof Axisymmetric) {
       materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
       materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
-      materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+      // materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+      // materialValues.put(Material.SHEAR_FACTOR,
+      // this.getMaterialValues(Material.SHEAR_FACTOR));
+      // materialValues.put(Material.DENSITY,
+      // this.getMaterialValues(Material.DENSITY));
+    } else if (am instanceof MicromorphicMediaPlaneStress) {
+      materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
+      materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
+      // materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
       // materialValues.put(Material.SHEAR_FACTOR,
       // this.getMaterialValues(Material.SHEAR_FACTOR));
       // materialValues.put(Material.DENSITY,
@@ -216,7 +225,7 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
     } else if (am instanceof ReissnerMindlinPlate) {
       materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
       materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
-      materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+      // materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
       // materialValues.put(Material.SHEAR_FACTOR,
       // this.getMaterialValues(Material.SHEAR_FACTOR));
       // materialValues.put(Material.DENSITY,
