@@ -54,6 +54,7 @@ import br.ufmg.dees.insane.materialmedia.material.JuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.MaterialKeys;
 import br.ufmg.dees.insane.materialmedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsMaterial;
@@ -475,6 +476,14 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     if (this.getDegenerationsMap().get(label) instanceof PrescribedDegeneration) {
       ((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key, value);
     }
+  }
+  
+  @Override
+  public void addMaterial(String label, String instance, HashMap<String, Double> map) {
+    if (this.getAnalysisModel() instanceof MicromorphicMediaPlane && !instance.equals(MicromorphicLinearElasticIsotropic.class.getSimpleName())) {
+      map.put(MaterialKeys.L_CH, 0.05); // Default: l_ch = 500 mm
+    }    
+    super.addMaterial(label, instance, map);
   }
 
   @Override
@@ -1500,6 +1509,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         this.addMaterial("Material", "ConcreteCohesiveCrack", this.getValidMaterialMap("ConcreteCohesiveCrack"));
       } else {
         this.addMaterial("Material", "MicromorphicLinearElasticIsotropic", this.getValidMaterialMap("MicromorphicLinearElasticIsotropic"));
+        this.addMaterial("Material2", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
       }
 
       // setting the default Material at default Degeneration

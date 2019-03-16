@@ -371,5 +371,8 @@ public interface MaterialKeys {
   
   /** The Tau_11 of this Material. */
   public static final String TAU_11 = "Tau_11";
+  
+  /** The characteristic length of this Material. */
+  public static final String L_CH = "l_ch";
    
 }
