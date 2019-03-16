@@ -60,7 +60,6 @@ public class MaterialNameDialog extends JDialog implements ActionListener {
   private Container container;
   private ResourceBundle bundle;
   private String[] materialNames;
-  // private String currentMatMedia;
 
   /**
    * Default constructor.
@@ -73,7 +72,6 @@ public class MaterialNameDialog extends JDialog implements ActionListener {
   public MaterialNameDialog(InsaneInterface frame, JDialog dlg, String[] materialNames, String matType) {
     super(dlg, null, true);
     this.materialNames = materialNames;
-    // this.currentMatMedia = matType;
     this.bundle = ResourceBundle.getBundle("UiRichPrep", frame.getLocale());
     this.setTitle(bundle.getString("dlgMaterial_msg8"));
     initialize();
