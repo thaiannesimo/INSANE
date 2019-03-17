@@ -3818,6 +3818,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(MaterialKeys.TAU_11, Double.parseDouble(text));
             }
+            
+            // Read "<l_ch ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "l_ch"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(MaterialKeys.L_CH, Double.parseDouble(text));
+            }
+            
+            // Read "<Microcontinuum ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Microcontinuum"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMicrocontinuumGeometry(text);
+            }
 
             model.add(mat);
           } // end of read each Material
@@ -9393,6 +9407,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement elmTau11 = fac.createOMElement("Tau_11", omNs);
           elmTau11.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.TAU_11))));
           elmMaterial.addChild(elmTau11);
+        }
+        
+        if (material.getMaterialValues().containsKey(MaterialKeys.L_CH)) {
+          OMElement elmLch = fac.createOMElement("l_ch", omNs);
+          elmLch.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MaterialKeys.L_CH))));
+          elmMaterial.addChild(elmLch);
+        }
+        
+        if (material.getMicrocontinuumGeometry() != null) {
+          OMElement elmMicrocontinuum = fac.createOMElement("Microcontinuum", omNs);
+          elmMicrocontinuum.addChild(fac.createOMText(material.getMicrocontinuumGeometry()));
+          elmMaterial.addChild(elmMicrocontinuum);
         }
         
         // End of micromorphic linear elastic isotropic material parameters

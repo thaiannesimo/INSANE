@@ -538,6 +538,8 @@
         <xs:element minOccurs="0" ref="Tau_9" />
         <xs:element minOccurs="0" ref="Tau_10" />
         <xs:element minOccurs="0" ref="Tau_11" />
+        <xs:element minOccurs="0" ref="l_ch" />
+        <xs:element minOccurs="0" ref="Microcontinuum" />
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
@@ -689,7 +691,8 @@
   <xs:element name="Tau_9" type="xs:double" />
   <xs:element name="Tau_10" type="xs:double" />
   <xs:element name="Tau_11" type="xs:double" />
-
+  <xs:element name="l_ch" type="xs:double" />
+  <xs:element name="Microcontinuum" type="xs:string" />
 
   <xs:element name="ShearProperties">
     <xs:complexType>

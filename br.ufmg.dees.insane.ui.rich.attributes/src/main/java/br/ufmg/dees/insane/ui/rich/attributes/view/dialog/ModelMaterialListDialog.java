@@ -133,7 +133,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     columnName[1] = bundle.getString("dlgMaterial_msg6");
     init();
     this.setTitle(bundle.getString("dlgMaterial_msg0"));
-    if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial) && !(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof MicromorphicLinearElasticIsotropic)) {
+    if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
       this.setDimensionComponent(this, new Dimension(w, 455));
     } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
       this.setDimensionComponent(this, new Dimension(w, 550));
@@ -167,7 +167,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
    */
   private JPanel getMaterialPanel() {
     JPanel sectionPanel = new JPanel();
-    if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial) && !(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof MicromorphicLinearElasticIsotropic)) {
+    if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
       this.setDimensionComponent(sectionPanel, new Dimension(w, 320));
     } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
       this.setDimensionComponent(sectionPanel, new Dimension(w, 415));
@@ -189,7 +189,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     Dimension dimMaterialPanel;
     Dimension dimPanelList;
     Dimension dimScrollPanel;
-    if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial) && !(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof MicromorphicLinearElasticIsotropic)) {
+    if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
       dimMaterialPanel = new Dimension(200, 320);
       dimPanelList = new Dimension(200, 260);
       dimScrollPanel = new Dimension(180, 225);
@@ -277,7 +277,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
    */
   private JPanel getPropertiesPanel() {
     Dimension dimPanelC2;
-    if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial) && !(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof MicromorphicLinearElasticIsotropic)) {
+    if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricMaterial)) {
       dimPanelC2 = new Dimension(290, 320);
     } else if (!(combinable.getMaterialsMap().get(materialsList.get(0)) instanceof VolumetricDeviatoricMaterial)) {
       dimPanelC2 = new Dimension(290, 415);
@@ -588,7 +588,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
       Dimension dimPanelCombo = new Dimension(290, 50);
 
       JPanel panel3 = new JPanel();
-      panel3.setBorder(BorderFactory.createTitledBorder("Microcontinuum geometry"));
+      panel3.setBorder(BorderFactory.createTitledBorder("Microcontinuum (RVE) geometry"));
       panel3.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
       this.setDimensionComponent(panel3, dimPanelCombo);
 

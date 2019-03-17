@@ -1512,8 +1512,8 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       } else if (!(this.getAnalysisModel() instanceof MicromorphicMediaPlane)) {
         this.addMaterial("Material", "ConcreteCohesiveCrack", this.getValidMaterialMap("ConcreteCohesiveCrack"));
       } else {
-        this.addMaterial("Material", "MicromorphicLinearElasticIsotropic", this.getValidMaterialMap("MicromorphicLinearElasticIsotropic"));
-        this.addMaterial("Material2", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
+        this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
+        this.addMaterial("Material2", "MicromorphicLinearElasticIsotropic", this.getValidMaterialMap("MicromorphicLinearElasticIsotropic"));        
       }
 
       // setting the default Material at default Degeneration
