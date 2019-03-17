@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.microcontinuum.Microcontinuum;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.CcsUnidimensional;
 import br.ufmg.dees.insane.model.femmodel.shape.NcsHexahedral;
@@ -1193,6 +1194,14 @@ public abstract class Combinable implements Serializable {
    */
   public InelasticLaw createInelasticLaw(String description, HashMap<String, Double> parameters) {
     return InelasticLaw.createInstance(description, parameters);
+  }
+  
+  /**
+   * Returns a String array list with the instanciable Microcontinuum classes.
+   * @return Microcontinuum.getInstanciables() the string array list
+   */
+  public ArrayList<String> getValidMicrocontinuumTypes() {
+    return Microcontinuum.getInstanciables();
   }
 
 }

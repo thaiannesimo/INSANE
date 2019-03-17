@@ -51,6 +51,9 @@ public abstract class Material implements Serializable, Documentable {
 
   /** The values of this Material. */
   private HashMap<String, Double> materialValues;
+  
+  /** The geometry of the microcontinuum (RVE) of this Material. */
+  private String microcontinuumGeometry;
 
   /* The keys for the map */
 
@@ -991,6 +994,24 @@ public abstract class Material implements Serializable, Documentable {
     double elasticity = this.getMaterialValues(Material.ELASTICITY);
     double poisson = this.getMaterialValues(Material.POISSON);
     return am.getBulkModulus(elasticity, poisson);
+  }
+
+  /**
+   * Return the MicrocontinuumGeometry.
+   * 
+   * @return the microcontinuumGeometry the MicrocontinuumGeometry.
+   */
+  public String getMicrocontinuumGeometry() {
+    return microcontinuumGeometry;
+  }
+
+  /**
+   * Set the MicrocontinuumGeometry to microcontinuumGeometry.
+   * 
+   * @param microcontinuumGeometry the microcontinuumGeometry to set
+   */
+  public void setMicrocontinuumGeometry(String microcontinuumGeometry) {
+    this.microcontinuumGeometry = microcontinuumGeometry;
   }
 
 }
