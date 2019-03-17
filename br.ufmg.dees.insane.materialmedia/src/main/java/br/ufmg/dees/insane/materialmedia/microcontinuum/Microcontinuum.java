@@ -24,9 +24,9 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.model.femmodel.microcontinuum;
+package br.ufmg.dees.insane.materialmedia.microcontinuum;
 
-import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -43,10 +43,10 @@ public abstract class Microcontinuum implements Serializable {
   /**
    * Assign microcontinuum to the material particles.
    * 
-   * @param element A FEM model's element.
+   * @param dgn The material particle.
    * @param geometry The geometry of the microcontinuum.
    */
-  public static void assignMicrocontinuumToTheMaterialParticles(Element element, String geometry) {
+  public static void assignMicrocontinuumToTheMaterialParticles(Degeneration dgn, String geometry) {
     
     if (geometry.equals(SquareMicrocontinuum.DESCRIPTION)) {
       

@@ -71,6 +71,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuu
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.materialmedia.microcontinuum.SquareMicrocontinuum;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -82,7 +83,6 @@ import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
-import br.ufmg.dees.insane.model.femmodel.microcontinuum.SquareMicrocontinuum;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.MicromorphicMediaParametric;

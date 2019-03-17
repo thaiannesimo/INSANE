@@ -36,8 +36,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstMod
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
+import br.ufmg.dees.insane.materialmedia.microcontinuum.Microcontinuum;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.microcontinuum.Microcontinuum;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.CcsUnidimensional;
 import br.ufmg.dees.insane.model.femmodel.shape.NcsHexahedral;

@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.model.femmodel.microcontinuum;
+package br.ufmg.dees.insane.materialmedia.microcontinuum;
 
 /**
  * A class representing a square microcontinuum assigned to the material particle.
