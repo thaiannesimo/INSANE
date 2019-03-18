@@ -35,7 +35,9 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MaterialKeys;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 
@@ -54,18 +56,14 @@ public class SquareMicrocontinuum extends Microcontinuum {
   /** The external description of this microcontinuum. */
   public static final String DESCRIPTION = "Square";
   
+  /** The characteristic length of this microcontinuum (material particle). */
+  private final double lch;
+  
   /** The vertices coordinates of this "square" microcontinuum. */
-  IVector cVertices = new IVector(8);
+  private final IMatrix cVertices = new IMatrix(4, 2);
   
   /** The (micro)degeneration list of this microcontinuum. */
   private final ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
-  
-  /**
-   * Constructs a square microcontinuum (RVE).
-   */
-  public SquareMicrocontinuum() {
-    
-  }
   
   /**
    * Constructs a square microcontinuum (RVE) and its (micro)degenerations.
@@ -75,16 +73,16 @@ public class SquareMicrocontinuum extends Microcontinuum {
    */  
   public SquareMicrocontinuum(Degeneration dgnMacro, int integrationOrder) {
     
-    double lch = dgnMacro.getMaterial().getMaterialValues(MaterialKeys.L_CH);
+    lch = dgnMacro.getMaterial().getMaterialValues(MaterialKeys.L_CH);
     
-    cVertices.setElement(0, -0.5 * lch);
-    cVertices.setElement(1, -0.5 * lch);
-    cVertices.setElement(2,  0.5 * lch);
-    cVertices.setElement(3, -0.5 * lch);
-    cVertices.setElement(4,  0.5 * lch);
-    cVertices.setElement(5,  0.5 * lch);
-    cVertices.setElement(6, -0.5 * lch);
-    cVertices.setElement(7,  0.5 * lch);
+    cVertices.setElement(0, 0, -0.5 * lch);
+    cVertices.setElement(0, 1, -0.5 * lch);
+    cVertices.setElement(1, 0,  0.5 * lch);
+    cVertices.setElement(1, 1, -0.5 * lch);
+    cVertices.setElement(2, 0,  0.5 * lch);
+    cVertices.setElement(2, 1,  0.5 * lch);
+    cVertices.setElement(3, 0, -0.5 * lch);
+    cVertices.setElement(3, 1,  0.5 * lch);
     
     double thickness = ((PrescribedDegeneration) dgnMacro).getThickness();
     Material material = ((PrescribedDegeneration) dgnMacro).getMaterial();
@@ -129,9 +127,151 @@ public class SquareMicrocontinuum extends Microcontinuum {
     }
     
   }
+  
+  /**
+   * Return the IVector containing the (micro)cartesian coordinates of a point.
+   * 
+   * @param point The natural coordinates of the point.
+   * @return The IVector containing the (micro)cartesian coordinates of a point.
+   */
+  public double[] getCartesianPointCoords(double[] point) {
+    double a = point[0];
+    double b = point[1];
 
+    IVector n = new IVector(4);
+
+    double n0 = ((0.25) * (1 - a) * (1 - b));
+    double n1 = ((0.25) * (1 + a) * (1 - b));
+    double n2 = ((0.25) * (1 + a) * (1 + b));
+    double n3 = ((0.25) * (1 - a) * (1 + b));
+
+    n.setElement(0, n0);
+    n.setElement(1, n1);
+    n.setElement(2, n2);
+    n.setElement(3, n3);
+    
+    double[] pointCoords = new double[2];
+    
+    for (int i = 0; i < 2; i++) {      
+      pointCoords[i] = n.dot(cVertices.getColumn(i));     
+    }
+    
+    return pointCoords;
+  }
+  
+  /**
+   * Returns the jacobian transformation between natural and cartesian coordinates.
+   *
+   * @return The jacobian transformation between natural and cartesian coordinates.
+   */
+  public double getJacobianTransformation() {
+    return (0.5 * lch) * (0.5 * lch);
+  }
+  
+  /**
+   * Returns the area of this "square" microcontinuum.
+   *
+   * @return The area of this "square" microcontinuum.
+   */
+  public double getArea() {
+    return lch * lch;
+  }
+  
+  /**
+   * Return the second-order geometric moment tensor: (2 x 2) integration points.
+   * 
+   * @return The second-order geometric moment tensor.
+   */
+  public Tensor getSecondOrderGeometricMoment() {
+    Tensor tensorGij = new Tensor(2, 2);
+    
+    int[] integrationOrder = {2, 2};
+    IntegrationPoint ip = new GaussPoint();
+    
+    double area = this.getArea();
+    double jac = this.getJacobianTransformation();
+    
+    for (int i = 1; i <= 2; i++) {
+      for (int j = 1; j <= 2; j++) {
+        
+        double value = 0.0;
+        for (int m = 0; m < integrationOrder[0]; m++) {
+          for (int n = 0; n < integrationOrder[1]; n++) {
+            
+            double[] naturalCoords = new double[2];
+            naturalCoords[0] = ip.getCoord(integrationOrder[0] - 1, m);
+            naturalCoords[1] = ip.getCoord(integrationOrder[1] - 1, n);
+            
+            double[] pointCoords = this.getCartesianPointCoords(naturalCoords);
+            
+            double weight = ip.getWeight(integrationOrder[0] - 1, m) * ip.getWeight(integrationOrder[1] - 1, n);
+            
+            value += 1 / area * pointCoords[i - 1] * pointCoords[j - 1] * weight * jac;
+            
+          }
+        }
+        
+        tensorGij.setValue(i, j, value);
+                  
+      }
+    }
+    
+    return tensorGij;
+  }
+  
+  /**
+   * Return the fourth-order geometric moment tensor: (3 x 3) integration points.
+   * 
+   * @return The fourth-order geometric moment tensor.
+   */
+  public Tensor getFourthOrderGeometricMoment() {
+    Tensor tensorGijkl = new Tensor(4, 2);
+    
+    int[] integrationOrder = {3, 3};
+    IntegrationPoint ip = new GaussPoint();
+    
+    double area = this.getArea();
+    double jac = this.getJacobianTransformation();
+    
+    for (int i = 1; i <= 2; i++) {
+      for (int j = 1; j <= 2; j++) {
+        for (int k = 1; k <= 2; k++) {
+          for (int l = 1; l <= 2; l++) {
+            
+            
+            double value = 0.0;
+            for (int m = 0; m < integrationOrder[0]; m++) {
+              for (int n = 0; n < integrationOrder[1]; n++) {
+                
+                double[] naturalCoords = new double[2];
+                naturalCoords[0] = ip.getCoord(integrationOrder[0] - 1, m);
+                naturalCoords[1] = ip.getCoord(integrationOrder[1] - 1, n);
+                
+                double[] pointCoords = this.getCartesianPointCoords(naturalCoords);
+                
+                double weight = ip.getWeight(integrationOrder[0] - 1, m) * ip.getWeight(integrationOrder[1] - 1, n);
+                
+                value += 1 / area * pointCoords[i - 1] * pointCoords[j - 1] * pointCoords[k - 1] * pointCoords[l - 1] * weight * jac;
+                
+              }
+            }
+            
+            tensorGijkl.setValue(i, j, k, l, value);
+               
+          }
+        }
+      }
+    }
+    
+    return tensorGijkl;
+  }
+  
+  // Tensor parametroJij = new Tensor(2, 2);
+  // Tensor parametroKij = new Tensor(2, 2);
+  
   /**
    * Return the (micro)degeneration list of this microcontinuum.
+   * 
    * @return degenerations The (micro)degeneration list of this microcontinuum.
    */
   public ArrayList<Degeneration> getDegenerations() {

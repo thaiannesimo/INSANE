@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import java.util.ListIterator;
 
 /**
- * A class representing MicromorphicLinearElasticIsotropic.
+ * A class defining a parametric micromorphic solid mech problem driver.
  * @author Leandro Lopes
  * @since 07/03/2019, last modified March 2019
  */

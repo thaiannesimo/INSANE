@@ -440,6 +440,9 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals(GFemPhysicallyNonLinear.class.getSimpleName())) {
       return new GFemPhysicallyNonLinear();
     }
+    if (s.equals(MicromorphicMediaPhysicallyNonLinear.class.getSimpleName())) {
+      return new MicromorphicMediaPhysicallyNonLinear();
+    }
     if (s.equals("ReissnerMindlinThinPlate")) {
       return new ReissnerMindlinThinPlate();
     }

@@ -52,6 +52,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.MicromorphicMediaParametric;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.MicromorphicMediaPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -1394,7 +1395,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
       MfreeShape newShape = new HpCloudEnrichedShape(); // make the new shape (now the shape is enriched)
       newShape.setOriginalShape(oldShape); // store the old shape into the enrichedShape (will be important to construct the shapeFuction)
       this.mfShape = newShape; // now the shape is enriched too
-    } else if (this.problemDriver.getLabel().equals(MicromorphicMediaParametric.class.getSimpleName()) && !(this.degenerations.get(0).getMaterial() instanceof MicromorphicLinearElasticIsotropic)) {
+    } else if ((this.problemDriver.getLabel().equals(MicromorphicMediaParametric.class.getSimpleName()) || this.problemDriver.getLabel().equals(MicromorphicMediaPhysicallyNonLinear.class.getSimpleName()))
+        && !(this.degenerations.get(0).getMaterial() instanceof MicromorphicLinearElasticIsotropic)) {
       Microcontinuum.assignMicrocontinuumToTheMaterialParticles(this.degenerations, this.degenerations.get(0).getMaterial().getMicrocontinuumGeometry());
     }
   }

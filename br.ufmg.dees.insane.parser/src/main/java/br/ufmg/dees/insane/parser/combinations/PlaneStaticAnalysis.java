@@ -86,6 +86,7 @@ import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.MicromorphicMediaParametric;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.MicromorphicMediaPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -622,7 +623,11 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           super.setProblemDriver(new MicromorphicMediaParametric());
         }
       } else {
-        super.setProblemDriver(new PhysicallyNonLinear());
+        if (!(this.getAnalysisModel() instanceof MicromorphicMediaPlane)) {
+          super.setProblemDriver(new PhysicallyNonLinear());
+        } else {
+          super.setProblemDriver(new MicromorphicMediaPhysicallyNonLinear());
+        }      
       }
       model.setProblemDriver(this.getProblemDriver());
 
