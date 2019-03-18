@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.microcontinuum.Microcontinuum;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -67,6 +68,11 @@ public class Representation implements Serializable {
    * The map with previous variables of this Representation used in nonlinear analysis.
    */
   private HashMap<Object, Object> previousVariables;
+  
+  /**
+   * The microcontinuum (RVE) assigned to this Representation (material particle) used in a micromorphic media by homogenization.
+   */
+  private Microcontinuum microcontinuum;
 
   /**
    * Constructs a Representation and sets its constitutiveModel.
@@ -271,6 +277,22 @@ public class Representation implements Serializable {
   public void init() {
     this.constitutiveVariables = new HashMap<Object, Object>(this.cm.getNumberOfVariables());
     this.previousVariables = new HashMap<Object, Object>(this.cm.getNumberOfPreviousVariables());
+  }
+
+  /**
+   * Gets the microcontinuum of this material particle.
+   * @return microcontinuum The microcontinuum of this material particle.
+   */
+  public Microcontinuum getMicrocontinuum() {
+    return microcontinuum;
+  }
+
+  /**
+   * Sets the microcontinuum in this material particle.
+   * @param microcontinuum The microcontinuum to set.
+   */
+  public void setMicrocontinuum(Microcontinuum microcontinuum) {
+    this.microcontinuum = microcontinuum;
   }
 
 }

@@ -31,7 +31,9 @@ import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.MicromorphicLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
+import br.ufmg.dees.insane.materialmedia.microcontinuum.Microcontinuum;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.femmodel.load.AreaInitialStrainEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.AreaTemperatureVariationEquivalentNodalValue;
@@ -49,6 +51,7 @@ import br.ufmg.dees.insane.model.femmodel.load.VolumeTemperatureVariationEquival
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.MicromorphicMediaParametric;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -1378,7 +1381,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * Method must be called after the method init() of the element.
    */
   public void setProblemDriver() {
-    if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinear")) {
+    if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFemPhysicallyNonLinear")) {
       // changing simple shape to enriched shape
       Shape oldShape = this.getShape(); // store the old shape
       Shape newShape = new EnrichedShape(); // make the new shape (now the shape is enriched)
@@ -1391,6 +1394,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
       MfreeShape newShape = new HpCloudEnrichedShape(); // make the new shape (now the shape is enriched)
       newShape.setOriginalShape(oldShape); // store the old shape into the enrichedShape (will be important to construct the shapeFuction)
       this.mfShape = newShape; // now the shape is enriched too
+    } else if (this.problemDriver.getLabel().equals(MicromorphicMediaParametric.class.getSimpleName()) && !(this.degenerations.get(0).getMaterial() instanceof MicromorphicLinearElasticIsotropic)) {
+      Microcontinuum.assignMicrocontinuumToTheMaterialParticles(this.degenerations, this.degenerations.get(0).getMaterial().getMicrocontinuumGeometry());
     }
   }
 

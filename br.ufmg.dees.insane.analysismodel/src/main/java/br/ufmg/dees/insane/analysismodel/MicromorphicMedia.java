@@ -56,7 +56,7 @@ public abstract class MicromorphicMedia extends GeneralizedContinuum {
   /**
    * Returns the number of micromotion's degrees of freedom.
    * 
-   * @param n The number of nodes of micromotion's discretization..
+   * @param n The number of nodes of micromotion's discretization.
    * 
    * @return The number of micromotion's degrees of freedom.
    */

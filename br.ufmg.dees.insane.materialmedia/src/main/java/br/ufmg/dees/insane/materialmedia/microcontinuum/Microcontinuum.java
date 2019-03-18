@@ -32,7 +32,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing a microcontinuum assigned to the material particle.
+ * A class representing a microcontinuum (RVE) assigned to the material particle.
  * @author Leandro Lopes
  * @since 16/03/2019, last modified March 2019
  */
@@ -41,15 +41,17 @@ public abstract class Microcontinuum implements Serializable {
   private static final long serialVersionUID = 1L;
   
   /**
-   * Assign microcontinuum to the material particles.
+   * Assign a microcontinuum (RVE) to the material particles.
    * 
-   * @param dgn The material particle.
+   * @param degenerations The material particles of an element.
    * @param geometry The geometry of the microcontinuum.
    */
-  public static void assignMicrocontinuumToTheMaterialParticles(Degeneration dgn, String geometry) {
+  public static void assignMicrocontinuumToTheMaterialParticles(ArrayList<Degeneration> degenerations, String geometry) {
     
     if (geometry.equals(SquareMicrocontinuum.DESCRIPTION)) {
-      
+      for (int i = 0; i < degenerations.size(); i++) {
+        degenerations.get(i).getRepresentation().setMicrocontinuum(new SquareMicrocontinuum(degenerations.get(i), 2));
+      }
     }
     
   }
