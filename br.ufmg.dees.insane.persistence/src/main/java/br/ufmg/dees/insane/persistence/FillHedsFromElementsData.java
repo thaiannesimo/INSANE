@@ -583,6 +583,15 @@ public class FillHedsFromElementsData {
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
+            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Triangular.TriangularInterfaceElement.T3")) {
+              solid.setValue("Shape", "T3");
+              LinkedList<Vertex> vList = new LinkedList<Vertex>();
+              for (int i = 0; i < incidence.size(); i++) {
+                Vertex v = verticesMap.get(incidence.get(i));
+                v.getFacesId().add(label);
+                vList.add(v);
+              }
+              createFace(heModel, vList, label, solid);
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T6")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6")) {
               solid.setValue("Shape", "T6");
