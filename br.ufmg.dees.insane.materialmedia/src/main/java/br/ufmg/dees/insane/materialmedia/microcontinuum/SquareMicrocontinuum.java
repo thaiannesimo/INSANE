@@ -206,7 +206,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
             
             double weight = ip.getWeight(integrationOrder[0] - 1, m) * ip.getWeight(integrationOrder[1] - 1, n);
             
-            value += 1 / area * pointCoords[i - 1] * pointCoords[j - 1] * weight * jac;
+            value += 1.0 / area * pointCoords[i - 1] * pointCoords[j - 1] * weight * jac;
             
           }
         }
@@ -251,7 +251,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
                 
                 double weight = ip.getWeight(integrationOrder[0] - 1, m) * ip.getWeight(integrationOrder[1] - 1, n);
                 
-                value += 1 / area * pointCoords[i - 1] * pointCoords[j - 1] * pointCoords[k - 1] * pointCoords[l - 1] * weight * jac;
+                value += 1.0 / area * pointCoords[i - 1] * pointCoords[j - 1] * pointCoords[k - 1] * pointCoords[l - 1] * weight * jac;
                 
               }
             }
@@ -266,8 +266,74 @@ public class SquareMicrocontinuum extends Microcontinuum {
     return tensorGijkl;
   }
   
-  // Tensor parametroJij = new Tensor(2, 2);
-  // Tensor parametroKij = new Tensor(2, 2);
+  /**
+   * Return the geometric parameter J.
+   * 
+   * @return The geometric parameter J.
+   */
+  public Tensor getGeometricParameterJ() {
+    Tensor parametroJak = new Tensor(2, 2);
+    
+    Tensor tensorGmn = this.getSecondOrderGeometricMoment(); // Gmn is a diagonal tensor for a square microcontinuum, hence:
+    
+    Tensor tensorGki1 = new Tensor(2, 2);
+    tensorGki1.setValue(1, 1, 1.0 / tensorGmn.getValue(1, 1));
+    tensorGki1.setValue(2, 2, 1.0 / tensorGmn.getValue(2, 2));
+    
+    Tensor tensorGimno = this.getFourthOrderGeometricMoment();
+    
+    for (int a = 1; a <= 2; a++) {
+      for (int k = 1; k <= 2; k++) {
+        double value = 0.0;
+        for (int m = 1; m <= 2; m++) {
+          for (int n = 1; n <= 2; n++) {
+            for (int o = 1; o <= 2; o++) {
+              value += Tensor.kroneckerDelta(a, m, n, o) * Tensor.kroneckerDelta(o, k) * tensorGmn.getValue(m, n);
+              for (int i = 1; i <= 2; i++) {
+                value -= Tensor.kroneckerDelta(a, m, n, o) * 1.0 / 3.0 * tensorGimno.getValue(i, m, n, o) * tensorGki1.getValue(k, i);
+              }
+            }
+          }
+        }
+        parametroJak.setValue(a, k, value);
+      }
+    }
+        
+    return parametroJak;
+  }
+  
+  /**
+   * Return the geometric parameter K.
+   * 
+   * @return The geometric parameter K.
+   */
+  public Tensor getGeometricParameterK() {
+    Tensor parametroKpk = new Tensor(2, 2);
+    
+    Tensor parametroJap = this.getGeometricParameterJ(); // Jap is a diagonal "arrangement" for a square microcontinuum, hence:
+    
+    Tensor parametroJap1 = new Tensor(2, 2);
+    parametroJap1.setValue(1, 1, 1.0 / parametroJap.getValue(1, 1));
+    parametroJap1.setValue(2, 2, 1.0 / parametroJap.getValue(2, 2));
+    
+    Tensor tensorGmn = this.getSecondOrderGeometricMoment();
+    
+    for (int p = 1; p <= 2; p++) {
+      for (int k = 1; k <= 2; k++) {
+        double value = 0.0;
+        for (int a = 1; a <= 2; a++) {
+          for (int m = 1; m <= 2; m++) {
+            for (int n = 1; n <= 2; n++) {
+              value += parametroJap1.getValue(a, p) * Tensor.kroneckerDelta(a, k, m, n) * tensorGmn.getValue(m, n);
+            }
+          }
+        } 
+        parametroKpk.setValue(p, k, Tensor.kroneckerDelta(p, k) - value);
+      }
+    }
+    
+    return parametroKpk;
+  }
   
   /**
    * Return the (micro)degeneration list of this microcontinuum.
