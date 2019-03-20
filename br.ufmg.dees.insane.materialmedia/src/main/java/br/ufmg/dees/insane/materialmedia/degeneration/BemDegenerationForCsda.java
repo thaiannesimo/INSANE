@@ -273,7 +273,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   // (* Stresses and Tangent Operator. *)
 
  // @Override
-/*  public IVector mountDualInternalVariableVector(IVector strain) throws Exception { Original - 2 Points
+  public IVector mountDualInternalVariableVector(IVector strain) throws Exception { //Original - 2 Points
 
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
@@ -290,7 +290,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
     } else {
       
-      IVector displJumpAux = new IVector(2);
+/*      IVector displJumpAux = new IVector(2);
       
       if(incidenceNumber == 0){
         
@@ -316,7 +316,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       IVector stress = matrixEo.mul(regStrain);
       stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
       repr.getConstitutiveVariables().put(Degeneration.IVAR, strain);
-      repr.getConstitutiveVariables().put(Degeneration.DIVAR, stress);
+      repr.getConstitutiveVariables().put(Degeneration.DIVAR, stress);*/
       
       //------------------------------------------------------------------------------------------------ Original - 2 Points
       IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
@@ -331,13 +331,13 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       aux4.scale(-1.0);
       IVector totalStrain = regStrain.add2(aux4);
       //-----------------------------------------------------------
-      IMatrix matrixNc = ((BemAnalysisModel) am)
+/*      IMatrix matrixNc = ((BemAnalysisModel) am)
           .getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
       
       IMatrix aux5 = matrixNc.mul2(mMatrix);
       IMatrix aux6 = aux5.scale2(1/discontBandwidth);
       IVector aux7 =  aux6.mul(displJump);
-      totalStrain.add(aux7);
+      totalStrain.add(aux7);*/
       //-----------------------------------------------------------
       IVector stress = matrixEo.mul(totalStrain);
       stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
@@ -348,7 +348,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       
       //------------------------------------------------------------------------------------------------  4 Points
-      IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs()); 
+/*      IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs()); 
       
       //-----------------------------------------------------------------------------------------------------
       
@@ -373,7 +373,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
       repr.getConstitutiveVariables().put(Degeneration.IVAR, strain);
-      repr.getConstitutiveVariables().put(Degeneration.DIVAR, stress);
+      repr.getConstitutiveVariables().put(Degeneration.DIVAR, stress);*/
       //------------------------------------------------------------------------------------------------  4 Points
       
       
@@ -384,7 +384,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
     }
 
-  }*/
+  }
   
 
   //@Override
@@ -510,7 +510,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
   //}
   
- /*public IMatrix mountCt() throws Exception { Original - 2 Points
+ public IMatrix mountCt() throws Exception { //Original - 2 Points
     
     // * October, 20th - 2016:
     //    If this.getDiscontActiveStatus() = false, this method was returning
@@ -578,7 +578,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     if (this.getDiscontActiveStatus()) {
       
         //------------------------------------------------------------------------------------------------ Original - Tiago
-        IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
+/*        IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
         IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
         mbNcT.transpose();
         
@@ -614,10 +614,10 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         aux.scale(-1.0);
         IMatrix mI = new IMatrix(aux.getNumRow(), aux.getNumCol());
         mI.setIdentity();
-        mEo.mul(mI.add2(aux));
+        mEo.mul(mI.add2(aux));*/
         //------------------------------------------------------------------------------------------------ Original - Tiago
         
-        IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
+/*        IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
         IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
         mbNcT.transpose();
         
@@ -671,7 +671,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         mAux4.scale(-1.0);
         IMatrix mI = new IMatrix(mAux4.getNumRow(), mAux4.getNumCol());
         mI.setIdentity();
-        mEo.mul(mI.add2(mAux4));
+        mEo.mul(mI.add2(mAux4));*/
         
         
         //-------------------------------------------------------------------------------------------------------------------- Original - 2 Points
@@ -733,7 +733,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         //-------------------------------------------------------------------------------------------------------------------- Original - 2 Points
         
         //-------------------------------------------------------------------------------------------------------------------- Original - 4 Points
-        IMatrix mbNctTotal = new IMatrix(8,12);
+        /*IMatrix mbNctTotal = new IMatrix(8,12);
 
         IMatrix derivedStressTotal = new IMatrix(12,3);
         
@@ -798,26 +798,29 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         
         IMatrix mI = new IMatrix(3, 3);
         mI.setIdentity();
-        mEo.mul(mI.add2(aux));
+        mEo.mul(mI.add2(aux));*/
         
         //-------------------------------------------------------------------------------------------------------------------- Original - 4 Points
         
-        IMatrix mInterfaceEt = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
+/*        IMatrix mInterfaceEt = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
         mInterfaceEt = am.modifyDualInternalVariablesOperator(mInterfaceEt, this.getGeometricProperties());
-        mEo = mInterfaceEt;
+        mEo = mInterfaceEt;*/
         
 
     }
 
     return mEo;
 
-  }*/
+  }
+  
+  
+  // --------------------------------------------------------------------------------------------- 1 Collocation Point
   
   
   // (* Stresses and Tangent Operator. *)
 
-  @Override
-  public IVector mountDualInternalVariableVector(IVector strain) throws Exception {
+  //@Override
+/*  public IVector mountDualInternalVariableVector(IVector strain) throws Exception {
 
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
@@ -850,13 +853,13 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
     }
 
-  }
+  }*/
   
   
   
   
-  @Override
-  public IMatrix mountCt() throws Exception {
+  //@Override
+/*  public IMatrix mountCt() throws Exception {
     
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
@@ -888,7 +891,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
     return mEo;
 
-  }
+  }*/
+  
+  // --------------------------------------------------------------------------------------------- 1 Collocation Point
  
 
 }

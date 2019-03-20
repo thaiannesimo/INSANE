@@ -14,6 +14,8 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other3;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other4;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ1OtherLinear;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -45,7 +47,7 @@ public class CellNewIncidencesGenerationCriteria {
   }
   
   public void insertionOfNewIncidences(ArrayList<BemElement> newbes, BemModel model){
-      
+    
     ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIncidence().clear();
 
     model.getNodesList().remove(model.getNodesList().size()-1);
