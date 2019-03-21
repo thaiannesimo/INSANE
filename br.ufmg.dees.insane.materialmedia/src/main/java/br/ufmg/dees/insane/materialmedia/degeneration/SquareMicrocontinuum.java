@@ -69,35 +69,34 @@ public class SquareMicrocontinuum extends Microcontinuum {
    * @param integrationOrder The number of (micro)degenations (integration points) in each direction.
    */  
   public SquareMicrocontinuum(Degeneration dgnMacro, int integrationOrder) {
+    this.setHeight(0.0);
+    this.getDegenerationValues().clear();
+       
+    this.setLabel(dgnMacro.getLabel());
+    this.setOriginalLabel(dgnMacro.getOriginalLabel());
+    this.setRepresentation(dgnMacro.getRepresentation());
+    this.setThickness(((PrescribedDegeneration) dgnMacro).getThickness());
     
-    lch = dgnMacro.getMaterial().getMaterialValues(MaterialKeys.L_CH);
-    
-    cVertices.setElement(0, 0, -0.5 * lch);
-    cVertices.setElement(0, 1, -0.5 * lch);
-    cVertices.setElement(1, 0,  0.5 * lch);
-    cVertices.setElement(1, 1, -0.5 * lch);
-    cVertices.setElement(2, 0,  0.5 * lch);
-    cVertices.setElement(2, 1,  0.5 * lch);
-    cVertices.setElement(3, 0, -0.5 * lch);
-    cVertices.setElement(3, 1,  0.5 * lch);
-    
-    double thickness = ((PrescribedDegeneration) dgnMacro).getThickness();
     Material material = ((PrescribedDegeneration) dgnMacro).getMaterial();
-    
+  
     String analysisModelLabel = dgnMacro.getRepresentation().getAnalysisModel().getLabel();
     int beginIndex = MicromorphicMedia.class.getSimpleName().length();
-    int endIndex = analysisModelLabel.length();   
+    int endIndex = analysisModelLabel.length();
     AnalysisModel analysisModel = AnalysisModel.createInstance(analysisModelLabel.substring(beginIndex, endIndex));
     
     ConstitutiveModel constModel = dgnMacro.getRepresentation().getCm();
     
+    this.getRepresentation().setCm(null);
+    
     int dgNumber = integrationOrder * integrationOrder;
     for (int i = 0; i < dgNumber; i++) {
       PrescribedDegeneration dgn = new PrescribedDegeneration();
-      dgn.setThickness(thickness);
+      dgn.setHeight(0.0);
+      dgn.setThickness(0.0);
+      dgn.getDegenerationValues().clear();
       dgn.setMaterial(material);
       this.getDegenerations().add(dgn);
-    }
+    }   
     
     int k = 1;
     IntegrationPoint ip = new GaussPoint();
@@ -115,14 +114,39 @@ public class SquareMicrocontinuum extends Microcontinuum {
         (this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
         k++;
       }
-    }
+    }    
     
     ListIterator<Degeneration> dgs = this.degenerations.listIterator();
     while (dgs.hasNext()) {
       Degeneration dgn = dgs.next();
       dgn.init();
-    }
+    }    
     
+    lch = material.getMaterialValues(MaterialKeys.L_CH);
+    
+    cVertices.setElement(0, 0, -0.5 * lch);
+    cVertices.setElement(0, 1, -0.5 * lch);
+    cVertices.setElement(1, 0,  0.5 * lch);
+    cVertices.setElement(1, 1, -0.5 * lch);
+    cVertices.setElement(2, 0,  0.5 * lch);
+    cVertices.setElement(2, 1,  0.5 * lch);
+    cVertices.setElement(3, 0, -0.5 * lch);
+    cVertices.setElement(3, 1,  0.5 * lch);
+  }
+  
+  @Override
+  public IMatrix mountC() throws Exception {
+    Tensor parameterK = this.getGeometricParameterK();
+    
+    Tensor parameterJ = this.getGeometricParameterJ(); // Jij is a diagonal "arrangement" for a square microcontinuum, hence:
+    
+    Tensor parametroJ1 = new Tensor(2, 2);
+    parametroJ1.setValue(1, 1, 1.0 / parameterJ.getValue(1, 1));
+    parametroJ1.setValue(2, 2, 1.0 / parameterJ.getValue(2, 2));
+    
+    
+    
+    return null;
   }
   
   /**

@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Microcontinuum;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
@@ -1397,8 +1398,13 @@ public abstract class Element implements Serializable, Comparable<Element> {
     } else if ((this.problemDriver.getLabel().equals(MicromorphicMediaParametric.class.getSimpleName()) || this.problemDriver.getLabel().equals(MicromorphicMediaPhysicallyNonLinear.class.getSimpleName()))
         && !(this.degenerations.get(0).getMaterial() instanceof MicromorphicLinearElasticIsotropic)) {
       // changing simple degeneration to microcontinuum
-      // ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
-      // String description = this.degenerations.get(0).getMaterial().getMicrocontinuumGeometry();
+      String description = this.degenerations.get(0).getMaterial().getMicrocontinuumGeometry();
+      ArrayList<Degeneration> oldDegenerations = new ArrayList<Degeneration>();
+      oldDegenerations.addAll(this.degenerations);
+      this.degenerations.clear();
+      for (int i = 0; i < oldDegenerations.size(); i++) {
+        this.degenerations.add(Microcontinuum.createInstance(description, oldDegenerations.get(i)));
+      }     
     }
   }
 

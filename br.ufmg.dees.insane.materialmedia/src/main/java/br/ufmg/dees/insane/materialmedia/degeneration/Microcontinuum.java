@@ -34,7 +34,7 @@ import java.util.ArrayList;
  * @author Leandro Lopes
  * @since 16/03/2019, last modified March 2019
  */
-public abstract class Microcontinuum implements Serializable {
+public abstract class Microcontinuum extends PrescribedDegeneration implements Serializable {
 
   private static final long serialVersionUID = 1L;
   
@@ -43,7 +43,7 @@ public abstract class Microcontinuum implements Serializable {
    * 
    * @return A list with description of all instanciable microcontinuum.
    */
-  public static ArrayList<String> getInstanciables() {
+  public static ArrayList<String> getAvailableGeometries() {
     ArrayList<String> instanciables = new ArrayList<String>();
     instanciables.add(SquareMicrocontinuum.DESCRIPTION);
     return instanciables;

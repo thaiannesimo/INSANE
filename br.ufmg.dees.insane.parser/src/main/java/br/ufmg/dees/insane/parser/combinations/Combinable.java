@@ -1201,7 +1201,7 @@ public abstract class Combinable implements Serializable {
    * @return Microcontinuum.getInstanciables() the string array list
    */
   public ArrayList<String> getValidMicrocontinuumTypes() {
-    return Microcontinuum.getInstanciables();
+    return Microcontinuum.getAvailableGeometries();
   }
 
 }
