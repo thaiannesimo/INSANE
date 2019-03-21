@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.SquareMicrocontinuum;
 import br.ufmg.dees.insane.materialmedia.material.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.DeBorstMaterial;
 import br.ufmg.dees.insane.materialmedia.material.DeVreeMaterial;
@@ -71,7 +72,6 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuu
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
-import br.ufmg.dees.insane.materialmedia.microcontinuum.SquareMicrocontinuum;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;

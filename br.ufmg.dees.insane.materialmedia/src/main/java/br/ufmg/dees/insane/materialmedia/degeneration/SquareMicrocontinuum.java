@@ -24,14 +24,11 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialmedia.microcontinuum;
+package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MaterialKeys;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;

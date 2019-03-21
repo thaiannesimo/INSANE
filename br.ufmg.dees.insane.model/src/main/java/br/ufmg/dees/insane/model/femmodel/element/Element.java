@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
-import br.ufmg.dees.insane.materialmedia.microcontinuum.Microcontinuum;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.femmodel.load.AreaInitialStrainEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.AreaTemperatureVariationEquivalentNodalValue;
@@ -1397,7 +1396,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
       this.mfShape = newShape; // now the shape is enriched too
     } else if ((this.problemDriver.getLabel().equals(MicromorphicMediaParametric.class.getSimpleName()) || this.problemDriver.getLabel().equals(MicromorphicMediaPhysicallyNonLinear.class.getSimpleName()))
         && !(this.degenerations.get(0).getMaterial() instanceof MicromorphicLinearElasticIsotropic)) {
-      Microcontinuum.assignMicrocontinuumToTheMaterialParticles(this.degenerations, this.degenerations.get(0).getMaterial().getMicrocontinuumGeometry());
+      // changing simple degeneration to microcontinuum
+      // ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+      // String description = this.degenerations.get(0).getMaterial().getMicrocontinuumGeometry();
     }
   }
 

@@ -24,9 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.materialmedia.microcontinuum;
-
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -41,22 +39,6 @@ public abstract class Microcontinuum implements Serializable {
   private static final long serialVersionUID = 1L;
   
   /**
-   * Assign a microcontinuum (RVE) to the material particles.
-   * 
-   * @param degenerations The material particles of an element.
-   * @param geometry The geometry of the microcontinuum.
-   */
-  public static void assignMicrocontinuumToTheMaterialParticles(ArrayList<Degeneration> degenerations, String geometry) {
-    
-    if (geometry.equals(SquareMicrocontinuum.DESCRIPTION)) {
-      for (int i = 0; i < degenerations.size(); i++) {
-        degenerations.get(i).getRepresentation().setMicrocontinuum(new SquareMicrocontinuum(degenerations.get(i), 2));
-      }
-    }
-    
-  }
-  
-  /**
    * Returns a list with description of all instanciable microcontinuum.
    * 
    * @return A list with description of all instanciable microcontinuum.
@@ -65,6 +47,22 @@ public abstract class Microcontinuum implements Serializable {
     ArrayList<String> instanciables = new ArrayList<String>();
     instanciables.add(SquareMicrocontinuum.DESCRIPTION);
     return instanciables;
+  }
+  
+  /**
+   * Creates a instance of microcontinuum according with its description.
+   * 
+   * @param description The string description of microcontinuum to be created.
+   * @param dgnMacro The original degeneration.
+   * 
+   * @return A instance of microcontinuum according with its description
+   */
+  public static Microcontinuum createInstance(String description, Degeneration dgnMacro) {
+    Microcontinuum microcontinuum = null;
+    if (SquareMicrocontinuum.DESCRIPTION.equals(description)) {
+      microcontinuum = new SquareMicrocontinuum(dgnMacro, 2);
+    }
+    return microcontinuum;
   }
 
 }
