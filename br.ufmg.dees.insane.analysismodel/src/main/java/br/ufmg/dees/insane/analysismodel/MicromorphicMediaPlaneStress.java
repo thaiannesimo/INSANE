@@ -116,6 +116,28 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
   }
   
   @Override
+  public IVector getDualInternalVariablesVector(Tensor t, Tensor s, Tensor m) {
+    IVector dualInternalVariables = new IVector(16);
+    dualInternalVariables.setElement(0,  t.getValue(1, 1));
+    dualInternalVariables.setElement(1,  t.getValue(2, 2));
+    dualInternalVariables.setElement(2,  t.getValue(1, 2));
+    dualInternalVariables.setElement(3,  t.getValue(2, 1));
+    dualInternalVariables.setElement(4,  s.getValue(1, 1));
+    dualInternalVariables.setElement(5,  s.getValue(2, 2));
+    dualInternalVariables.setElement(6,  s.getValue(1, 2));
+    dualInternalVariables.setElement(7,  s.getValue(2, 1));
+    dualInternalVariables.setElement(8,  m.getValue(1, 1, 1));
+    dualInternalVariables.setElement(9,  m.getValue(1, 2, 2));
+    dualInternalVariables.setElement(10, m.getValue(2, 1, 2));
+    dualInternalVariables.setElement(11, m.getValue(2, 2, 1));
+    dualInternalVariables.setElement(12, m.getValue(2, 2, 2));
+    dualInternalVariables.setElement(13, m.getValue(2, 1, 1));
+    dualInternalVariables.setElement(14, m.getValue(1, 2, 1));
+    dualInternalVariables.setElement(15, m.getValue(1, 1, 2));
+    return dualInternalVariables;
+  }
+  
+  @Override
   public String[] getInternalVariablesLabels() {
     String[] dLabels = {"Epsilon_xx", "Epsilon_yy", "Epsilon_xy", "Epsilon_yx", "e_xx", "e_yy", "e_xy", "e_yx", "Gamma_xxx", "Gamma_yyx", "Gamma_xyy", "Gamma_yxy", "Gamma_yyy", "Gamma_xxy", "Gamma_yxx", "Gamma_xyx"};
     return dLabels;

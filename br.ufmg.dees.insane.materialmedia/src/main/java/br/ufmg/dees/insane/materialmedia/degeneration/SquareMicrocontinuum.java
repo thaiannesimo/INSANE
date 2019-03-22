@@ -62,7 +62,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
    * Constructs a square microcontinuum (RVE) and its (micro)degenerations.
    * 
    * @param dgnMacro The (macro)degeneration that contains this microcontinuum.
-   * @param integrationOrder The number of (micro)degenations (integration points) in each direction.
+   * @param integrationOrder The number of internal (micro)degenations (integration points) in each direction.
    */  
   public SquareMicrocontinuum(Degeneration dgnMacro, int integrationOrder) {
     this.setHeight(0.0);
@@ -91,7 +91,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
       dgn.setThickness(0.0);
       dgn.getDegenerationValues().clear();
       dgn.setMaterial(material);
-      this.getDegenerations().add(dgn);
+      this.getInternalDegenerations().add(dgn);
     }   
     
     int k = 1;
@@ -106,13 +106,13 @@ public class SquareMicrocontinuum extends Microcontinuum {
         representation.setWeight(ip.getWeight(integrationOrder - 1, i) * ip.getWeight(integrationOrder - 1, j));
         representation.setAnalysisModel(analysisModel);
         representation.setCm(constModel);
-        (this.getDegenerations().get(k - 1)).setRepresentation(representation);
-        (this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
+        (this.getInternalDegenerations().get(k - 1)).setRepresentation(representation);
+        (this.getInternalDegenerations().get(k - 1)).setLabel("IP-" + k);
         k++;
       }
     }    
     
-    ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
+    ListIterator<Degeneration> dgs = this.getInternalDegenerations().listIterator();
     while (dgs.hasNext()) {
       Degeneration dgn = dgs.next();
       dgn.init();

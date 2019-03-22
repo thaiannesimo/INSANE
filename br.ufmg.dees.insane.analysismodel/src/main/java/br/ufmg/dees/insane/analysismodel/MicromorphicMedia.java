@@ -87,11 +87,6 @@ public abstract class MicromorphicMedia extends GeneralizedContinuum {
    * @return The number of microdeformation gradient components according to the analysis model.
    */  
   public abstract int getNumberOfMicrodeformationGradientComponents();
-    
-  @Override
-  public int getNumberOfDualInternalVariables() {
-    return this.getNumberOfStressComponents() + this.getNumberOfMicrostressAverageComponents() + this.getNumberOfStressMomentComponents();
-  }
   
   /**
    * Mounts the relative deformation tensor accordingly to the analysis model.
@@ -121,6 +116,11 @@ public abstract class MicromorphicMedia extends GeneralizedContinuum {
    */
   public abstract Tensor getMicrodeformationGradientTensor(IVector v);
   
+  @Override
+  public int getNumberOfDualInternalVariables() {
+    return this.getNumberOfStressComponents() + this.getNumberOfMicrostressAverageComponents() + this.getNumberOfStressMomentComponents();
+  }
+  
   /**
    * Returns the number of stress components according to the analysis model.
    * 
@@ -141,6 +141,17 @@ public abstract class MicromorphicMedia extends GeneralizedContinuum {
    * @return The number of stress moment components according to the analysis model.
    */    
   public abstract int getNumberOfStressMomentComponents();
+  
+  /**
+   * Reduces the tensors "t", "s" and "m" to a vector containing dual internal variables, only with the energetically active variables.
+   * 
+   * @param t The tensor containing stress components of the point.
+   * @param s The tensor containing microstress average components of the point.
+   * @param m The tensor containing stress moment components of the point.
+   * 
+   * @return The vector containing dual internal variables, only with the energetically active variables.
+   */ 
+  public abstract IVector getDualInternalVariablesVector(Tensor t, Tensor s, Tensor m);
    
   /**
    * Mounts the macromotion's state variable operator matrix accordingly to the analysis model.

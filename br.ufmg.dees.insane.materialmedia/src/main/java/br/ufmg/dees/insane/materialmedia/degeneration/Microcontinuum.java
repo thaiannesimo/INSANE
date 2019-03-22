@@ -45,8 +45,11 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
 
   private static final long serialVersionUID = 1L;
   
-  /** The (micro)degeneration list of this microcontinuum. */
-  private final ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+  /** The internal (micro)degeneration list of this microcontinuum. */
+  private final ArrayList<Degeneration> internalDegenerations = new ArrayList<Degeneration>();
+  
+  /** The contour (micro)degeneration list of this microcontinuum. */
+  private final ArrayList<Degeneration> contourDegenerations = new ArrayList<Degeneration>();
   
   @Override
   public IMatrix mountC() throws Exception {
@@ -76,19 +79,20 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     Representation repr = this.getRepresentation();
     MicromorphicMedia am = (MicromorphicMedia) repr.getAnalysisModel();
     int dimension = am.getDominion();
-    int nDualInternalVariables = am.getNumberOfDualInternalVariables();
+    double geometricDomain = this.getGeometricDomain();
+    
     
     Degeneration dgn;
     double[] naturalCoords;
     Tensor tensorHlk;
-    ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
+    ListIterator<Degeneration> dgs = this.getInternalDegenerations().listIterator();
     while (dgs.hasNext()) {
       dgn = dgs.next();
       naturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
       tensorHlk = this.getMicroscopicDisplacementGradient(v, naturalCoords);
     }
     
-    return new IVector(nDualInternalVariables);
+    return null;
   }
   
   /**
@@ -198,12 +202,12 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
   public abstract Tensor getInverseGeometricParameterJ();
   
   /**
-   * Return the (micro)degeneration list of this microcontinuum.
+   * Return the internal (micro)degeneration list of this microcontinuum.
    * 
-   * @return degenerations The (micro)degeneration list of this microcontinuum.
+   * @return internalDegenerations The internal (micro)degeneration list of this microcontinuum.
    */
-  public ArrayList<Degeneration> getDegenerations() {
-    return degenerations;
+  public ArrayList<Degeneration> getInternalDegenerations() {
+    return internalDegenerations;
   }
   
   /**
