@@ -52,7 +52,6 @@ import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other3;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other4;
-import br.ufmg.dees.insane.model.femmodel.shape.BQ1OtherLinear;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -464,7 +463,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         }
         
       } while (!conv);
-      
+      70
     }
     
     displJump.setElement(0, displJump1.getElement(0));
@@ -656,6 +655,12 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       
       double mFunctionValue = calcMfunction(incidPointNatCoord);
       
+/*      if(i==0) {
+        mFunctionValue = 1.0-mFunctionValue;
+      }else {
+        mFunctionValue = 0.0-mFunctionValue;
+      }*/
+      
       IVector graPhiVector = this.getGradPhiVector(incidPointNatCoord);
     
     //-----------------------------------------------------------------------------------
@@ -797,6 +802,12 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       
       double mFunctionValue = calcMfunction(incidPointNatCoord);
       
+/*      if(i==0) {
+        mFunctionValue = 1.0-mFunctionValue;
+      }else {
+        mFunctionValue = 0.0-mFunctionValue;
+      }*/
+      
       IVector graPhiVector = this.getGradPhiVector(incidPointNatCoord);
     
      //-----------------------------------------------------------------------------------
@@ -891,6 +902,46 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   
   public IMatrix calcMmatrix(IPoint3d pCartCoord){
     
+    //------------------------------------------------------------------------------------------------------------------------------ Test
+    
+/*    IPoint3d p1, p2;
+    
+    double x1, x2, y1, y2, a, b, c, e, m1, m2;
+    
+    p1 = this.getIncidence().get(0).getNode().getPoint();
+    p2 = this.getIncidence().get(1).getNode().getPoint();
+    
+    x1 = p1.getX();
+    x2 = p2.getX();
+    y1 = p1.getY();
+    y2 = p2.getY();
+    
+    a = -((2*x1) - (2*x2))/(Math.pow(x1, 2) - (2*x1*x2) + Math.pow(x2, 2) + Math.pow(y1, 2) - (2*y1*y2) + Math.pow(y2, 2));
+    b = -((2*y1) - (2*y2))/(Math.pow(x1, 2) - (2*x1*x2) + Math.pow(x2, 2) + Math.pow(y1, 2) - (2*y1*y2) + Math.pow(y2, 2));
+
+    c = (Math.pow(x1, 2) - Math.pow(x2, 2) + Math.pow(y1, 2) - Math.pow(y2, 2))/(Math.pow(x1, 2) - (2*x1*x2) + Math.pow(x2, 2) + Math.pow(y1, 2) - (2*y1*y2) + Math.pow(y2, 2));
+
+    e = (a*pCartCoord.getX()) + (b*pCartCoord.getY()) + c;
+    
+    if(e < 0.0) {
+      e = -1.0;
+    } else {
+      e = 1.0;
+    }
+    
+    IMatrix mMatrix = new IMatrix(2,4);
+    
+    mMatrix.setElement(0, 0, e);
+    mMatrix.setElement(0, 1, 1.0);
+    mMatrix.setElement(1, 2, e);
+    mMatrix.setElement(1, 3, 1.0);
+    
+    return mMatrix;*/
+    
+    //------------------------------------------------------------------------------------------------------------------------------ Test
+    
+    //------------------------------------------------------------------------------------------------------------------------------ Original
+    
     IPoint3d p1, p2;
     
     double x1, x2, y1, y2, a, b, c, e, m1, m2;
@@ -928,50 +979,13 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     return mMatrix;
     
+    //------------------------------------------------------------------------------------------------------------------------------ Original
+    
   }
   
   public IMatrix calcJmatrix(){
     
-/*    double dM1dE, dM1dN, dM2dE, dM2dN, 
-    dM3dE, dM3dN, dM4dE, dM4dN, e, n;
-    
-    e = pNatCoord.getX();
-    n = pNatCoord.getY();
-    
-    dM1dE = (0.25)*(-1+n);
-    dM1dN = (0.25)*(-1+e);
-    
-    dM2dE = (0.25)*(1-n);
-    dM2dN = (0.25)*(-1-e);
-    
-    dM3dE = (0.25)*(1+n);
-    dM3dN = (0.25)*(1+e);
-    
-    dM4dE = (0.25)*(-1-n);
-    dM4dN = (0.25)*(1-e);
-    
-    IMatrix shapeFunctionMatrix = new IMatrix(2,4);
-    
-    shapeFunctionMatrix.setElement(0, 0, dM1dE);
-    shapeFunctionMatrix.setElement(0, 1, dM2dE);
-    shapeFunctionMatrix.setElement(0, 2, dM3dE);
-    shapeFunctionMatrix.setElement(0, 3, dM4dE);
-    shapeFunctionMatrix.setElement(1, 0, dM1dN);
-    shapeFunctionMatrix.setElement(1, 1, dM2dN);
-    shapeFunctionMatrix.setElement(1, 2, dM3dN);
-    shapeFunctionMatrix.setElement(1, 3, dM4dN);
-    
-    IMatrix jacobian = shapeFunctionMatrix.mul2(this.getCartesianNodalCoordsMatrix());
-    IMatrix invJacobian = jacobian.inverse();
-    
-    double dEdX, dEdY, dNdX, dNdY;
-    
-    dEdX = invJacobian.getElement(0, 0);
-    dEdY = invJacobian.getElement(1, 0);
-    dNdX = invJacobian.getElement(0, 1);
-    dNdY = invJacobian.getElement(1, 1);*/
-    
-    //------------------------------------------------------------------------------------------------------------------------------ Original
+    //------------------------------------------------------------------------------------------------------------------------------ Test
     
 /*    IPoint3d p1, p2;
     
@@ -979,9 +993,6 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     p1 = this.getIncidence().get(0).getNode().getPoint();
     p2 = this.getIncidence().get(1).getNode().getPoint();
-    
-    p1 = this.getNaturalCoords(p1);
-    p2 = this.getNaturalCoords(p2);
     
     x1 = p1.getX(); 
     x2 = p2.getX();
@@ -993,28 +1004,14 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
     IMatrix jMatrix = new IMatrix(3,4);
     
-    double a11, a13, a22, a24, a31, a32, a33, a34;
+    jMatrix.setElement(0, 0, a);
+    jMatrix.setElement(1, 2, b);
+    jMatrix.setElement(2, 0, 0.5*b);
+    jMatrix.setElement(2, 2, 0.5*a);
+
+    return jMatrix;*/
     
-    a11 = (-0.5*a*dEdX) + (-0.5*b*dNdX);
-    a13 = (0.5*a*dEdX) + (0.5*b*dNdX);
-    
-    a22 = (-0.5*a*dEdY) + (-0.5*b*dNdY);
-    a24 = (0.5*a*dEdY) + (0.5*b*dNdY);
-    
-    a31 = (-0.25*a*dEdY) + (-0.25*b*dNdY);
-    a33 = (0.25*a*dEdY) + (0.25*b*dNdY);
-    
-    a32 = (-0.25*a*dEdX) + (-0.25*b*dNdX);
-    a34 = (0.25*a*dEdX) + (0.25*b*dNdX);
-    
-    jMatrix.setElement(0, 0, a11);
-    jMatrix.setElement(0, 2, a13);
-    jMatrix.setElement(1, 1, a22);
-    jMatrix.setElement(1, 3, a24);
-    jMatrix.setElement(2, 0, a31);
-    jMatrix.setElement(2, 1, a32);
-    jMatrix.setElement(2, 2, a33);
-    jMatrix.setElement(2, 3, a34);*/
+    //------------------------------------------------------------------------------------------------------------------------------ Test
     
     //------------------------------------------------------------------------------------------------------------------------------ Original
     
@@ -1045,6 +1042,8 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     jMatrix.setElement(2, 3, +0.25*a);
 
     return jMatrix;
+    
+    //------------------------------------------------------------------------------------------------------------------------------ Original
     
   }
  
@@ -1469,7 +1468,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   
   //---------------------------------------------------------------------------------- \\ Test - 4 Points
   
-  public void initDiscontParametersOfNewIncidenceForConstantCell(){
+/*  public void initDiscontParametersOfNewIncidenceForConstantCell(){
     
     for(int j = 0; j < getIncidence().size(); j++){
       
@@ -1498,7 +1497,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     }
 
-  }
+  }*/
   
   public void initDiscontParametersOfNewIncidences(){
     
@@ -1534,7 +1533,13 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       ((BemDegenerationForCsda) bnAux.getDgn()).setJmatrix(jMatrix);
       
       ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(mFunction);
-    
+      
+/*      if(j==0) {
+        ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(1.0-mFunction);
+      }else {
+        ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(0.0-mFunction);
+      }*/
+
     }
     
     setShape(new BQ1Other2());
@@ -1563,10 +1568,23 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       }
     } 
     
-    //mFunction = phiFunction;
-    mFunction = 0.0 - phiFunction;
+/*    String s = this.getLabel();
+    
+    String sub;
+    
+    sub = s.substring(1, 4);
 
-    return 0.8;
+    Integer result = Integer.valueOf(sub); 
+    
+    if(result % 2 == 0) {
+      mFunction = 0.0 - phiFunction;
+    }else {
+      mFunction = 1.0 - phiFunction;
+    }*/
+    
+    mFunction = 1.0 - phiFunction;
+
+    return mFunction;
     
   }
   

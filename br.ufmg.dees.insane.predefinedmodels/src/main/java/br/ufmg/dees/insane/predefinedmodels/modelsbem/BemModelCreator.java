@@ -170,6 +170,12 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_GARCIAALVAREZETAL2012)) {
       modI = new BemCsdaGarciaAlvarezetal2012();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_BENDING_TEST_MANZOLISHING_2006)) {
+      modI = new BemCsdaBendingTestManzoliShing2006();
+    }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_BENDING_TEST)) {
+      modI = new BemCsdaBendingTest();
+    }
 
     // ----------------------------------------------------------------
 

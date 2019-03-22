@@ -41,7 +41,7 @@ public class CellNewIncidenceGenerationCriteriaForConstantCell {
         insertionOfNewIncidences(newbes, model);
         initNewIncidences(newbes);
         initNewIncidencesDgn(newbes, model);
-        ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).initDiscontParametersOfNewIncidenceForConstantCell();
+        //((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).initDiscontParametersOfNewIncidenceForConstantCell();
         
       }
   

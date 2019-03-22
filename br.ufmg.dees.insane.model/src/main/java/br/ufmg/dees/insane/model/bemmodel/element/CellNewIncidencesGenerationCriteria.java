@@ -69,9 +69,19 @@ public class CellNewIncidencesGenerationCriteria {
       BemNode node = new BemNode();
       node.setLabel("N" + (i+1) + ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getLabel());
       double x, y;
+      
+/*      if(i==0) {
+        x = (((pfinal.getX() - pinit.getX())*(1))/(4)) + pinit.getX();
+        y = (((pfinal.getY() - pinit.getY())*(1))/(4)) + pinit.getY();
+      } else {
+        x = (((pfinal.getX() - pinit.getX())*(3))/(4)) + pinit.getX();
+        y = (((pfinal.getY() - pinit.getY())*(3))/(4)) + pinit.getY();
+      }*/
+      
       x = (((pfinal.getX() - pinit.getX())*(i+1))/(numberOfNewIncidences+1)) + pinit.getX();
       y = (((pfinal.getY() - pinit.getY())*(i+1))/(numberOfNewIncidences+1)) + pinit.getY();
       node.setPoint(new IPoint3d(x,y));
+      
       node.setInternal(true);
       elmNode.setNode(node);
       ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIncidence().add(elmNode);
