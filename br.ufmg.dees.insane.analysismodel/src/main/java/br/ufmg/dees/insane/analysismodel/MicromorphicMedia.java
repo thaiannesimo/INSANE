@@ -94,6 +94,34 @@ public abstract class MicromorphicMedia extends GeneralizedContinuum {
   }
   
   /**
+   * Mounts the relative deformation tensor accordingly to the analysis model.
+   * 
+   * @param v = [epsilon, e, gamma] or [epsilon, phi, gamma] A vector with all internal variable according to the analysis model.
+   * 
+   * @return The relative deformation tensor accordingly to the analysis model.
+   */
+  public abstract Tensor getRelativeDeformationTensor(IVector v);
+  
+  /**
+   * Mounts the microdeformation tensor accordingly to the analysis model.
+   * Note: Also applicable to microdisplacement gradient tensor (phi_ij).
+   * 
+   * @param v = [epsilon, e, gamma] or [epsilon, phi, gamma] A vector with all internal variables according to the analysis model.
+   * 
+   * @return The microdeformation tensor accordingly to the analysis model.
+   */
+  public abstract Tensor getMicrodeformationTensor(IVector v);
+  
+  /**
+   * Mounts the microdeformation gradient tensor accordingly to the analysis model.
+   * 
+   * @param v = [epsilon, e, gamma] or [epsilon, phi, gamma] A vector with all internal variables according to the analysis model.
+   * 
+   * @return The microdeformation gradient tensor accordingly to the analysis model.
+   */
+  public abstract Tensor getMicrodeformationGradientTensor(IVector v);
+  
+  /**
    * Returns the number of stress components according to the analysis model.
    * 
    * @return The number of stress components according to the analysis model.

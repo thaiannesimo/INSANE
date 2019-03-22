@@ -26,8 +26,15 @@
 
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMedia;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * A class representing a microcontinuum (RVE) assigned to the material particle.
@@ -37,6 +44,167 @@ import java.util.ArrayList;
 public abstract class Microcontinuum extends PrescribedDegeneration implements Serializable {
 
   private static final long serialVersionUID = 1L;
+  
+  /** The (micro)degeneration list of this microcontinuum. */
+  private final ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+  
+  @Override
+  public IMatrix mountC() throws Exception {
+    Representation repr = this.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();   
+    int nDualInternalVariables = am.getNumberOfDualInternalVariables();
+    int nInternalVariables = am.getNumberOfInternalVariables();
+    IMatrix constitutiveModule = new IMatrix(nDualInternalVariables, nInternalVariables);
+    IVector elementarStateInternalVariables = new IVector(nInternalVariables);
+    for (int i = 0; i < nInternalVariables; i++) {
+      elementarStateInternalVariables.zero();
+      elementarStateInternalVariables.setElement(i, 1.0);
+      constitutiveModule.setColumn(i, this.mountDualInternalVariableVectorByHomogenization(elementarStateInternalVariables));
+    }    
+    return am.modifyDualInternalVariablesOperator(constitutiveModule, this.getGeometricProperties());
+  }
+  
+  /**
+   * Mounts the DualInternalVariable Vector By Homogenization from v = [epsilon, phi, gamma].
+   * 
+   * @param v = [epsilon, phi, gamma] A particular set of InternalVariable of this Degeneration.
+   * 
+   * @return The DualInternalVariable Vector of this Degeneration By Homogenization from v = [epsilon, phi, gamma].
+   * @throws Exception An Exception can be thrown
+   */
+  public IVector mountDualInternalVariableVectorByHomogenization(IVector v) throws Exception {
+    Representation repr = this.getRepresentation();
+    MicromorphicMedia am = (MicromorphicMedia) repr.getAnalysisModel();
+    int dimension = am.getDominion();
+    int nDualInternalVariables = am.getNumberOfDualInternalVariables();
+    
+    Degeneration dgn;
+    double[] naturalCoords;
+    Tensor tensorHlk;
+    ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
+    while (dgs.hasNext()) {
+      dgn = dgs.next();
+      naturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
+      tensorHlk = this.getMicroscopicDisplacementGradient(v, naturalCoords);
+    }
+    
+    return new IVector(nDualInternalVariables);
+  }
+  
+  /**
+   * Return the displacement gradient of the microscopic motion (inside microcontinuum).
+   * Note: u'_l,k = (K_pk + J_ap1 * δ_akmn * Em * En) * epsilon_pl + phi_lk + 2 * Em * gamma_lmk
+   * 
+   * @param v = [epsilon, phi, gamma] A particular set of InternalVariable of this Degeneration.
+   * @param point The natural coordinates of the point.
+   * 
+   * @return The displacement gradient of the microscopic motion (inside microcontinuum) in the point.
+   */
+  public Tensor getMicroscopicDisplacementGradient(IVector v, double[] point) {
+    Representation repr = this.getRepresentation();
+    MicromorphicMedia am = (MicromorphicMedia) repr.getAnalysisModel();
+    
+    Tensor epsilon = am.getRelativeDeformationTensor(v);
+    Tensor phi = am.getMicrodeformationTensor(v);
+    Tensor gamma = am.getMicrodeformationGradientTensor(v);
+    
+    double[] pointCoords = this.getCartesianPointCoords(point);
+    
+    Tensor parameterKpk = this.getGeometricParameterK();
+    Tensor parametroJap1 = this.getInverseGeometricParameterJ();
+    
+    int dimension = am.getDominion();
+    Tensor displacementGradient = new Tensor(2, dimension);
+    for (int l = 1; l <= dimension; l++) {
+      for (int k = 1; k <= dimension; k++) {
+        double value = 0.0;
+        for (int p = 1; p <= dimension; p++) {
+          value += parameterKpk.getValue(p, k) * epsilon.getValue(p, l);
+          for (int a = 1; a <= dimension; a++) {
+            for (int m = 1; m <= dimension; m++) {
+              for (int n = 1; n <= dimension; n++) {
+                value += parametroJap1.getValue(a, p) * Tensor.kroneckerDelta(a, k, m, n) * pointCoords[m - 1] * pointCoords[n - 1] * epsilon.getValue(p, l);
+              }
+            }
+          }
+        }
+        value += phi.getValue(l, k);
+        for (int m = 1; m <= dimension; m++) {
+          value += 2.0 * pointCoords[m - 1] * gamma.getValue(l, m, k);
+        }
+        displacementGradient.setValue(l, k, value);
+      }
+    }
+    
+    return displacementGradient;
+  }
+  
+  /**
+   * Return the IVector containing the (micro)cartesian coordinates of a point.
+   * 
+   * @param point The natural coordinates of the point.
+   * 
+   * @return The IVector containing the (micro)cartesian coordinates of a point.
+   */
+  public abstract double[] getCartesianPointCoords(double[] point);
+  
+  /**
+   * Returns the jacobian transformation between natural and cartesian system.
+   *
+   * @return The jacobian transformation between natural and cartesian system.
+   */
+  public abstract double getJacobianTransformation();
+  
+  /**
+   * Returns the geometric domain of this microcontinuum.
+   *
+   * @return The geometric domain of this microcontinuum.
+   */
+  public abstract double getGeometricDomain();
+  
+  /**
+   * Return the second-order geometric moment tensor.
+   * 
+   * @return The second-order geometric moment tensor.
+   */
+  public abstract Tensor getSecondOrderGeometricMoment();
+  
+  /**
+   * Return the fourth-order geometric moment tensor.
+   * 
+   * @return The fourth-order geometric moment tensor.
+   */
+  public abstract Tensor getFourthOrderGeometricMoment();
+  
+  /**
+   * Return the geometric parameter K.
+   * 
+   * @return The geometric parameter K.
+   */
+  public abstract Tensor getGeometricParameterK();
+  
+  /**
+   * Return the geometric parameter J.
+   * 
+   * @return The geometric parameter J.
+   */
+  public abstract Tensor getGeometricParameterJ();
+  
+  /**
+   * Return the inverse of geometric parameter J.
+   * 
+   * @return The inverse of geometric parameter J.
+   */
+  public abstract Tensor getInverseGeometricParameterJ();
+  
+  /**
+   * Return the (micro)degeneration list of this microcontinuum.
+   * 
+   * @return degenerations The (micro)degeneration list of this microcontinuum.
+   */
+  public ArrayList<Degeneration> getDegenerations() {
+    return degenerations;
+  }
   
   /**
    * Returns a list with description of all instanciable microcontinuum.

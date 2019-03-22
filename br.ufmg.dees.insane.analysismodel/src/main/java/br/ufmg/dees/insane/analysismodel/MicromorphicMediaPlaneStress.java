@@ -67,6 +67,40 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
   }
   
   @Override
+  public Tensor getRelativeDeformationTensor(IVector v) {
+    Tensor epsilon = new Tensor(2, 2);
+    epsilon.setValue(1, 1, v.getElement(0));
+    epsilon.setValue(2, 2, v.getElement(1));
+    epsilon.setValue(1, 2, v.getElement(2));
+    epsilon.setValue(2, 1, v.getElement(3));
+    return epsilon;
+  }
+  
+  @Override
+  public Tensor getMicrodeformationTensor(IVector v) {
+    Tensor e = new Tensor(2, 2);
+    e.setValue(1, 1, v.getElement(4));
+    e.setValue(2, 2, v.getElement(5));
+    e.setValue(1, 2, v.getElement(6));
+    e.setValue(2, 1, v.getElement(7));
+    return e;
+  }
+  
+  @Override
+  public Tensor getMicrodeformationGradientTensor(IVector v) {
+    Tensor gamma = new Tensor(3, 2);
+    gamma.setValue(1, 1, 1, v.getElement(8));
+    gamma.setValue(2, 2, 1, v.getElement(9));
+    gamma.setValue(1, 2, 2, v.getElement(10));
+    gamma.setValue(2, 1, 2, v.getElement(11));
+    gamma.setValue(2, 2, 2, v.getElement(12));
+    gamma.setValue(1, 1, 2, v.getElement(13));
+    gamma.setValue(2, 1, 1, v.getElement(14));
+    gamma.setValue(1, 2, 1, v.getElement(15));
+    return gamma;
+  }
+  
+  @Override
   public int getNumberOfStressComponents() {
     return 4;
   }

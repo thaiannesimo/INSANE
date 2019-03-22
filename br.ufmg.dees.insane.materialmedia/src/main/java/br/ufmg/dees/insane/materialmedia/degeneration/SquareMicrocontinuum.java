@@ -38,7 +38,6 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 
-import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
@@ -58,9 +57,6 @@ public class SquareMicrocontinuum extends Microcontinuum {
   
   /** The vertices coordinates of this "square" microcontinuum. */
   private final IMatrix cVertices = new IMatrix(4, 2);
-  
-  /** The (micro)degeneration list of this microcontinuum. */
-  private final ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
   
   /**
    * Constructs a square microcontinuum (RVE) and its (micro)degenerations.
@@ -116,7 +112,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
       }
     }    
     
-    ListIterator<Degeneration> dgs = this.degenerations.listIterator();
+    ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
     while (dgs.hasNext()) {
       Degeneration dgn = dgs.next();
       dgn.init();
@@ -135,26 +131,6 @@ public class SquareMicrocontinuum extends Microcontinuum {
   }
   
   @Override
-  public IMatrix mountC() throws Exception {
-    Tensor parameterK = this.getGeometricParameterK();
-    
-    Tensor parameterJ = this.getGeometricParameterJ(); // Jij is a diagonal "arrangement" for a square microcontinuum, hence:
-    
-    Tensor parametroJ1 = new Tensor(2, 2);
-    parametroJ1.setValue(1, 1, 1.0 / parameterJ.getValue(1, 1));
-    parametroJ1.setValue(2, 2, 1.0 / parameterJ.getValue(2, 2));
-    
-    
-    
-    return null;
-  }
-  
-  /**
-   * Return the IVector containing the (micro)cartesian coordinates of a point.
-   * 
-   * @param point The natural coordinates of the point.
-   * @return The IVector containing the (micro)cartesian coordinates of a point.
-   */
   public double[] getCartesianPointCoords(double[] point) {
     double a = point[0];
     double b = point[1];
@@ -180,36 +156,24 @@ public class SquareMicrocontinuum extends Microcontinuum {
     return pointCoords;
   }
   
-  /**
-   * Returns the jacobian transformation between natural and cartesian coordinates.
-   *
-   * @return The jacobian transformation between natural and cartesian coordinates.
-   */
+  @Override
   public double getJacobianTransformation() {
     return (0.5 * lch) * (0.5 * lch);
   }
   
-  /**
-   * Returns the area of this "square" microcontinuum.
-   *
-   * @return The area of this "square" microcontinuum.
-   */
-  public double getArea() {
+  @Override
+  public double getGeometricDomain() {
     return lch * lch;
   }
   
-  /**
-   * Return the second-order geometric moment tensor: (2 x 2) integration points.
-   * 
-   * @return The second-order geometric moment tensor.
-   */
+  @Override // (2 x 2) integration points.
   public Tensor getSecondOrderGeometricMoment() {
     Tensor tensorGij = new Tensor(2, 2);
     
     int[] integrationOrder = {2, 2};
     IntegrationPoint ip = new GaussPoint();
     
-    double area = this.getArea();
+    double area = this.getGeometricDomain();
     double jac = this.getJacobianTransformation();
     
     for (int i = 1; i <= 2; i++) {
@@ -240,18 +204,14 @@ public class SquareMicrocontinuum extends Microcontinuum {
     return tensorGij;
   }
   
-  /**
-   * Return the fourth-order geometric moment tensor: (3 x 3) integration points.
-   * 
-   * @return The fourth-order geometric moment tensor.
-   */
+  @Override // (3 x 3) integration points.
   public Tensor getFourthOrderGeometricMoment() {
     Tensor tensorGijkl = new Tensor(4, 2);
     
     int[] integrationOrder = {3, 3};
     IntegrationPoint ip = new GaussPoint();
     
-    double area = this.getArea();
+    double area = this.getGeometricDomain();
     double jac = this.getJacobianTransformation();
     
     for (int i = 1; i <= 2; i++) {
@@ -287,11 +247,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
     return tensorGijkl;
   }
   
-  /**
-   * Return the geometric parameter J.
-   * 
-   * @return The geometric parameter J.
-   */
+  @Override
   public Tensor getGeometricParameterJ() {
     Tensor parametroJak = new Tensor(2, 2);
     
@@ -323,19 +279,22 @@ public class SquareMicrocontinuum extends Microcontinuum {
     return parametroJak;
   }
   
-  /**
-   * Return the geometric parameter K.
-   * 
-   * @return The geometric parameter K.
-   */
+  @Override // Jak is a diagonal "arrangement" for a square microcontinuum, hence:
+  public Tensor getInverseGeometricParameterJ() {
+    Tensor parametroJak = this.getGeometricParameterJ();
+ 
+    Tensor parametroJak1 = new Tensor(2, 2);
+    parametroJak1.setValue(1, 1, 1.0 / parametroJak.getValue(1, 1));
+    parametroJak1.setValue(2, 2, 1.0 / parametroJak.getValue(2, 2));
+    
+    return parametroJak1;
+  }
+  
+  @Override
   public Tensor getGeometricParameterK() {
     Tensor parametroKpk = new Tensor(2, 2);
     
-    Tensor parametroJap = this.getGeometricParameterJ(); // Jap is a diagonal "arrangement" for a square microcontinuum, hence:
-    
-    Tensor parametroJap1 = new Tensor(2, 2);
-    parametroJap1.setValue(1, 1, 1.0 / parametroJap.getValue(1, 1));
-    parametroJap1.setValue(2, 2, 1.0 / parametroJap.getValue(2, 2));
+    Tensor parametroJap1 = this.getInverseGeometricParameterJ();
     
     Tensor tensorGmn = this.getSecondOrderGeometricMoment();
     
@@ -354,15 +313,6 @@ public class SquareMicrocontinuum extends Microcontinuum {
     }
     
     return parametroKpk;
-  }
-  
-  /**
-   * Return the (micro)degeneration list of this microcontinuum.
-   * 
-   * @return degenerations The (micro)degeneration list of this microcontinuum.
-   */
-  public ArrayList<Degeneration> getDegenerations() {
-    return degenerations;
   }
   
 }
