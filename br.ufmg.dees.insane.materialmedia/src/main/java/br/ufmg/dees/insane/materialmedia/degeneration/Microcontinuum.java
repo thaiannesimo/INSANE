@@ -79,6 +79,16 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     Representation repr = this.getRepresentation();
     MicromorphicMedia am = (MicromorphicMedia) repr.getAnalysisModel();
     int dimension = am.getDominion();
+    
+    Tensor tkl = new Tensor(2, dimension);
+    Tensor skl = new Tensor(2, dimension);
+    Tensor mklm = new Tensor(3, dimension);
+    
+    
+    
+    
+    
+    
     double geometricDomain = this.getGeometricDomain();
     
     
@@ -89,22 +99,24 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     while (dgs.hasNext()) {
       dgn = dgs.next();
       naturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
-      tensorHlk = this.getMicroscopicDisplacementGradient(v, naturalCoords);
+      // tensorHlk = this.getMicroscopicInternalVariables(v, naturalCoords);
     }
     
-    return null;
+    return am.getDualInternalVariablesVector(tkl, skl, mklm);
   }
   
   /**
-   * Return the displacement gradient of the microscopic motion (inside microcontinuum).
+   * Return the internal variables of the microscopic motion (inside microcontinuum) in a provided point.
    * Note: u'_l,k = (K_pk + J_ap1 * δ_akmn * Em * En) * epsilon_pl + phi_lk + 2 * Em * gamma_lmk
    * 
-   * @param v = [epsilon, phi, gamma] A particular set of InternalVariable of this Degeneration.
-   * @param point The natural coordinates of the point.
+   * @param dgn The (micro)degeneration located in the point.
+   * @param v = [epsilon, phi, gamma] A particular set of internal variable of this degeneration.
    * 
-   * @return The displacement gradient of the microscopic motion (inside microcontinuum) in the point.
+   * @return The internal variables of the microscopic motion (inside microcontinuum) in a provided point.
    */
-  public Tensor getMicroscopicDisplacementGradient(IVector v, double[] point) {
+  public IVector getMicroscopicInternalVariables(Degeneration dgn, IVector v) {
+    double[] point = dgn.getRepresentation().getNaturalcoords().toDouble();
+    
     Representation repr = this.getRepresentation();
     MicromorphicMedia am = (MicromorphicMedia) repr.getAnalysisModel();
     
@@ -140,7 +152,38 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
       }
     }
     
-    return displacementGradient;
+    IMatrix intVariables = displacementGradient.getTensor();
+    intVariables.add(intVariables.transpose3());
+    for (int i = 0; i < dimension; i++) {
+      intVariables.setElement(i, i, intVariables.getElement(i, i) * 0.5);
+    }
+    
+    return dgn.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(intVariables);
+  }
+  
+  /**
+   * Return the dual internal variables of the microscopic motion (inside microcontinuum) in a provided point.
+   * 
+   * @param dgn The (micro)degeneration located in the point.
+   * @param v = [epsilon, phi, gamma] A particular set of internal variable of this degeneration.
+   * 
+   * @return The dual internal variables of the microscopic motion (inside microcontinuum) in a provided point.
+   */
+  public Tensor getMicroscopicDualInternalVariables(Degeneration dgn, IVector v) throws Exception {
+    Representation repr = dgn.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    v = this.getMicroscopicInternalVariables(dgn, v);
+    IVector dualIntVarVector = repr.getCm().mountDualInternalVariableVector(v, am, dgn.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
+    dualIntVarVector = am.modifyDualInternalVariablesVector(dualIntVarVector, this.getGeometricProperties());
+    IMatrix dualIntVarMatrix = am.getActiveDualInternalVariablesTensor(dualIntVarVector);
+    int dimension = this.getRepresentation().getAnalysisModel().getDominion();
+    Tensor dualIntVariables = new Tensor(2, dimension);
+    for (int i = 1; i <= dimension; i++) {
+      for (int j = 1; j <= dimension; j++) {
+        dualIntVariables.setValue(i, j, dualIntVarMatrix.getElement(i - 1, j - 1));
+      }
+    }   
+    return dualIntVariables;
   }
   
   /**

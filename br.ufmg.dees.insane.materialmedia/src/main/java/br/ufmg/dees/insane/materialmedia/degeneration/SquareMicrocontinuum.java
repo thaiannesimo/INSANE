@@ -99,7 +99,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
       dgn.getDegenerationValues().clear();
       dgn.setMaterial(material);
       this.getInternalDegenerations().add(dgn);
-    }   
+    }
     
     int k = 1;
     for (int i = 0; i < nSubInternalIPs; i++) {
@@ -116,7 +116,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
         (this.getInternalDegenerations().get(k - 1)).setLabel("iIP-" + k);
         k++;
       }
-    }    
+    }
     
     ListIterator<Degeneration> dgs = this.getInternalDegenerations().listIterator();
     while (dgs.hasNext()) {

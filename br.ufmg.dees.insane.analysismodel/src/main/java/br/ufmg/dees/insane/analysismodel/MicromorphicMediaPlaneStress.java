@@ -263,7 +263,7 @@ public class MicromorphicMediaPlaneStress extends MicromorphicMediaPlane {
   }
   
   @Override
-  public IMatrix getDualInternalVariablesOperator(IMatrix e) {  
+  public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     
     double lambda = e.getElement(0, 0);
     double mu =     e.getElement(0, 1);
