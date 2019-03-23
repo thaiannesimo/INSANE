@@ -59,20 +59,23 @@ public class SquareMicrocontinuum extends Microcontinuum {
   private final IMatrix cVertices = new IMatrix(4, 2);
   
   /**
-   * Constructs a square microcontinuum (RVE) and its (micro)degenerations.
+   * Build a square microcontinuum (RVE) and its (micro)degenerations.
    * 
    * @param dgnMacro The (macro)degeneration that contains this microcontinuum.
-   * @param integrationOrder The number of internal (micro)degenations (integration points) in each direction.
+   * @param nSubInternalIPs The number of internal (micro)degenations (integration points) in each direction.
+   * @param nSubcontourIPs The number of contour (micro)degenations (integration points) in each subcontour.
    */  
-  public SquareMicrocontinuum(Degeneration dgnMacro, int integrationOrder) {
+  public SquareMicrocontinuum(Degeneration dgnMacro, int nSubInternalIPs, int nSubcontourIPs) {
+    // Build microcontinuum (macro)degeneration
     this.setHeight(0.0);
     this.getDegenerationValues().clear();
        
     this.setLabel(dgnMacro.getLabel());
     this.setOriginalLabel(dgnMacro.getOriginalLabel());
     this.setRepresentation(dgnMacro.getRepresentation());
-    this.setThickness(((PrescribedDegeneration) dgnMacro).getThickness());
+    this.setThickness(((PrescribedDegeneration) dgnMacro).getThickness());   
     
+    // Get (micro)degenerations parameters
     Material material = ((PrescribedDegeneration) dgnMacro).getMaterial();
   
     String analysisModelLabel = dgnMacro.getRepresentation().getAnalysisModel().getLabel();
@@ -82,9 +85,13 @@ public class SquareMicrocontinuum extends Microcontinuum {
     
     ConstitutiveModel constModel = dgnMacro.getRepresentation().getCm();
     
+    IntegrationPoint ip = new GaussPoint();
+    
+    // Delete (macro)degeneration constitutive model
     this.getRepresentation().setCm(null);
     
-    int dgNumber = integrationOrder * integrationOrder;
+    // Build internal (micro)degenerations
+    int dgNumber = nSubInternalIPs * nSubInternalIPs;
     for (int i = 0; i < dgNumber; i++) {
       PrescribedDegeneration dgn = new PrescribedDegeneration();
       dgn.setHeight(0.0);
@@ -95,19 +102,18 @@ public class SquareMicrocontinuum extends Microcontinuum {
     }   
     
     int k = 1;
-    IntegrationPoint ip = new GaussPoint();
-    for (int i = 0; i < integrationOrder; i++) {
-      for (int j = 0; j < integrationOrder; j++) {
+    for (int i = 0; i < nSubInternalIPs; i++) {
+      for (int j = 0; j < nSubInternalIPs; j++) {
         Representation representation = new Representation();
         INaturalCoords nc = new INaturalCoords();
-        nc.setCsi1(ip.getCoord(integrationOrder - 1, i));
-        nc.setCsi2(ip.getCoord(integrationOrder - 1, j));
+        nc.setCsi1(ip.getCoord(nSubInternalIPs - 1, i));
+        nc.setCsi2(ip.getCoord(nSubInternalIPs - 1, j));
         representation.setNaturalcoords(nc);
-        representation.setWeight(ip.getWeight(integrationOrder - 1, i) * ip.getWeight(integrationOrder - 1, j));
+        representation.setWeight(ip.getWeight(nSubInternalIPs - 1, i) * ip.getWeight(nSubInternalIPs - 1, j));
         representation.setAnalysisModel(analysisModel);
         representation.setCm(constModel);
         (this.getInternalDegenerations().get(k - 1)).setRepresentation(representation);
-        (this.getInternalDegenerations().get(k - 1)).setLabel("IP-" + k);
+        (this.getInternalDegenerations().get(k - 1)).setLabel("iIP-" + k);
         k++;
       }
     }    
@@ -116,8 +122,42 @@ public class SquareMicrocontinuum extends Microcontinuum {
     while (dgs.hasNext()) {
       Degeneration dgn = dgs.next();
       dgn.init();
-    }    
+    }
     
+    // Build contour (micro)degenerations
+    dgNumber = this.getNumberOfSubcontours() * nSubcontourIPs;
+    for (int i = 0; i < dgNumber; i++) {
+      PrescribedDegeneration dgn = new PrescribedDegeneration();
+      dgn.setHeight(0.0);
+      dgn.setThickness(0.0);
+      dgn.getDegenerationValues().clear();
+      dgn.setMaterial(material);
+      this.getContourDegenerations().add(dgn);
+    }
+    
+    k = 1;
+    for (int i = 0; i < this.getNumberOfSubcontours(); i++) {
+      for (int j = 0; j < nSubcontourIPs; j++) {
+        Representation representation = new Representation();
+        INaturalCoords nc = new INaturalCoords();
+        nc.setCsi1(ip.getCoord(nSubcontourIPs - 1, j));
+        representation.setNaturalcoords(nc);
+        representation.setWeight(ip.getWeight(nSubcontourIPs - 1, j));
+        representation.setAnalysisModel(analysisModel);
+        representation.setCm(constModel);
+        (this.getContourDegenerations().get(k - 1)).setRepresentation(representation);
+        (this.getContourDegenerations().get(k - 1)).setLabel("cIP-" + k);
+        k++;
+      }
+    }
+    
+    dgs = this.getContourDegenerations().listIterator();
+    while (dgs.hasNext()) {
+      Degeneration dgn = dgs.next();
+      dgn.init();
+    }
+    
+    // Geometric informations
     lch = material.getMaterialValues(MaterialKeys.L_CH);
     
     cVertices.setElement(0, 0, -0.5 * lch);
@@ -157,13 +197,73 @@ public class SquareMicrocontinuum extends Microcontinuum {
   }
   
   @Override
-  public double getJacobianTransformation() {
+  public double[] getCartesianPointCoords(double[] point, int subcontour) {
+    double a = point[0];
+    
+    IVector n = new IVector(2);
+    
+    double n0 = ((0.5) * (1 - a));
+    double n1 = ((0.5) * (1 + a));
+    
+    n.setElement(0, n0);
+    n.setElement(1, n1);
+    
+    IMatrix subcontourVertices = new IMatrix(2, 2);
+    try {
+      cVertices.copySubMatrix(subcontour, 0, 2, 2, 0, 0, subcontourVertices);
+    } catch (NullPointerException e) {
+      cVertices.copySubMatrix(subcontour, 0, 1, 2, 0, 0, subcontourVertices);
+      cVertices.copySubMatrix(0, 0, 1, 2, 1, 0, subcontourVertices);
+    }
+    
+    double[] pointCoords = new double[2];
+    
+    for (int i = 0; i < 2; i++) {
+      pointCoords[i] = n.dot(subcontourVertices.getColumn(i));
+    }
+    
+    return pointCoords;
+  }
+  
+  @Override
+  public double getDomainJacobianTransformation(double[] point) {
     return (0.5 * lch) * (0.5 * lch);
+  }
+  
+  @Override
+  public double getContourJacobianTransformation(double[] point, int subcontour) {
+    if (subcontour == 0 || subcontour == 1) {
+      return (0.5 * lch);
+    } else if (subcontour == 2 || subcontour == 3) {
+      return -(0.5 * lch);
+    } else {
+      return 0.0;
+    }
+  }
+  
+  @Override
+  public IVector getNormalVector(double[] point, int subcontour) {
+    IVector normal = new IVector(2);
+    if (subcontour == 0) {
+      normal.setElement(1, -1.0);
+    } else if (subcontour == 1) {
+      normal.setElement(0, 1.0);
+    } else if (subcontour == 2) {
+      normal.setElement(1, 1.0);
+    }  else if (subcontour == 3) {
+      normal.setElement(0, -1.0);
+    }   
+    return normal;
   }
   
   @Override
   public double getGeometricDomain() {
     return lch * lch;
+  }
+  
+  @Override
+  public int getNumberOfSubcontours() {
+    return 4;
   }
   
   @Override // (2 x 2) integration points.
@@ -174,7 +274,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
     IntegrationPoint ip = new GaussPoint();
     
     double area = this.getGeometricDomain();
-    double jac = this.getJacobianTransformation();
+    double jac = this.getDomainJacobianTransformation(null);
     
     for (int i = 1; i <= 2; i++) {
       for (int j = 1; j <= 2; j++) {
@@ -212,7 +312,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
     IntegrationPoint ip = new GaussPoint();
     
     double area = this.getGeometricDomain();
-    double jac = this.getJacobianTransformation();
+    double jac = this.getDomainJacobianTransformation(null);
     
     for (int i = 1; i <= 2; i++) {
       for (int j = 1; j <= 2; j++) {

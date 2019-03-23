@@ -153,11 +153,43 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
   public abstract double[] getCartesianPointCoords(double[] point);
   
   /**
-   * Returns the jacobian transformation between natural and cartesian system.
-   *
-   * @return The jacobian transformation between natural and cartesian system.
+   * Return the IVector containing the (micro)cartesian coordinates of a point.
+   * 
+   * @param point The natural coordinates of the point.
+   * @param subcontour The identifier of a given subcontour of this microcontinuum that contains this point.
+   * 
+   * @return The IVector containing the (micro)cartesian coordinates of a point.
    */
-  public abstract double getJacobianTransformation();
+  public abstract double[] getCartesianPointCoords(double[] point, int subcontour);
+  
+  /**
+   * Returns the jacobian transformation between domain's cartesian and natural system.
+   * 
+   * @param point The natural coordinates of the point.
+   *
+   * @return The jacobian transformation between domain's cartesian and natural system.
+   */
+  public abstract double getDomainJacobianTransformation(double[] point);
+  
+  /**
+   * Returns the jacobian transformation between a given subcontour's cartesian and natural system.
+   * 
+   * @param point The natural coordinates of the point.
+   * @param subcontour The identifier of a given subcontour of this microcontinuum.
+   *
+   * @return The jacobian transformation between a given subcontour's cartesian and natural system.
+   */
+  public abstract double getContourJacobianTransformation(double[] point, int subcontour);
+  
+  /**
+   * Returns the normal vector to the point in a given subcontour.
+   * 
+   * @param point The natural coordinates of the point.
+   * @param subcontour The identifier of a given subcontour of this microcontinuum.
+   *
+   * @return The normal vector to the point in a given subcontour.
+   */
+  public abstract IVector getNormalVector(double[] point, int subcontour);
   
   /**
    * Returns the geometric domain of this microcontinuum.
@@ -165,6 +197,13 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
    * @return The geometric domain of this microcontinuum.
    */
   public abstract double getGeometricDomain();
+  
+  /**
+   * Return the number of subcontours of this microcontinumm (surfaces, edges or points for, respectively, solid, plane or line).
+   * 
+   * @return The number of subcontours of this microcontinumm.
+   */
+  public abstract int getNumberOfSubcontours();
   
   /**
    * Return the second-order geometric moment tensor.
@@ -211,6 +250,15 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
   }
   
   /**
+   * Return the contour (micro)degeneration list of this microcontinuum.
+   * 
+   * @return contourDegenerations The contour (micro)degeneration list of this microcontinuum.
+   */
+  public ArrayList<Degeneration> getContourDegenerations() {
+    return contourDegenerations;
+  }
+  
+  /**
    * Returns a list with description of all instanciable microcontinuum.
    * 
    * @return A list with description of all instanciable microcontinuum.
@@ -232,7 +280,7 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
   public static Microcontinuum createInstance(String description, Degeneration dgnMacro) {
     Microcontinuum microcontinuum = null;
     if (SquareMicrocontinuum.DESCRIPTION.equals(description)) {
-      microcontinuum = new SquareMicrocontinuum(dgnMacro, 2);
+      microcontinuum = new SquareMicrocontinuum(dgnMacro, 2, 3);
     }
     return microcontinuum;
   }
