@@ -236,13 +236,12 @@ public class SquareMicrocontinuum extends Microcontinuum {
   
   @Override
   public double getContourJacobianTransformation(double[] point, int subcontour) {
-    if (subcontour == 0 || subcontour == 1) {
-      return (0.5 * lch);
-    } else if (subcontour == 2 || subcontour == 3) {
-      return -(0.5 * lch);
-    } else {
-      return 0.0;
-    }
+    return (0.5 * lch);
+  }
+  
+  @Override
+  public double getMicrocontinuumCoefficient() {
+    return 1.0;
   }
   
   @Override

@@ -63,8 +63,15 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
       elementarStateInternalVariables.zero();
       elementarStateInternalVariables.setElement(i, 1.0);
       constitutiveModule.setColumn(i, this.mountDualInternalVariableVectorByHomogenization(elementarStateInternalVariables));
-    }    
+    }
+    constitutiveModule.add(constitutiveModule.transpose3());
+    constitutiveModule.scale(0.5);
     return am.modifyDualInternalVariablesOperator(constitutiveModule, this.getGeometricProperties());
+  }
+  
+  @Override
+  public IMatrix mountCs() throws Exception {
+    return this.mountC();
   }
   
   /**
@@ -91,6 +98,9 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     for (int i = 0; i < nContourDegenerations; i++) {
       contourCauchyStress[i] = this.getMicroscopicDualInternalVariables(this.contourDegenerations.get(i), v);
     }
+    
+    int nSubcontour = this.getNumberOfSubcontours();
+    int nSubcontourIPs = nContourDegenerations / nSubcontour;
        
     double geometricDomain = this.getGeometricDomain();
     
@@ -98,22 +108,67 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     Tensor skl = new Tensor(2, dimension);
     Tensor mklm = new Tensor(3, dimension);
     
+    for (int k = 1; k <= dimension; k++) {
+      for (int l = 1; l <= dimension; l++) {
+        double value = 0.0;
+        ListIterator<Degeneration> dgs = this.getContourDegenerations().listIterator();
+        while (dgs.hasNext()) {
+          int index = dgs.nextIndex();
+          int subcontour = index / nSubcontourIPs;
+          Degeneration dgn = dgs.next();
+          double[] pointCoords = dgn.getRepresentation().getCartesianCoords().getCoords();
+          Tensor cauchyStress = contourCauchyStress[index];
+          IVector n = this.getNormalVector(dgn.getRepresentation().getNaturalcoords().toDouble(), subcontour);
+          double weight = dgn.getRepresentation().getWeight();
+          double jac = this.getContourJacobianTransformation(dgn.getRepresentation().getNaturalcoords().toDouble(), subcontour);
+          double coeff = this.getMicrocontinuumCoefficient();
+          for (int i = 1; i <= dimension; i++) {
+            value += 1 / geometricDomain * pointCoords[k - 1] * cauchyStress.getValue(i, l) * n.getElement(i - 1) * weight * jac * coeff;
+          }
+        }
+        tkl.setValue(k, l, value);
+      }
+    }
     
+    for (int k = 1; k <= dimension; k++) {
+      for (int l = 1; l <= dimension; l++) {
+        double value = 0.0;
+        ListIterator<Degeneration> dgs = this.getInternalDegenerations().listIterator();
+        while (dgs.hasNext()) {
+          int index = dgs.nextIndex();
+          Degeneration dgn = dgs.next();
+          Tensor cauchyStress = internalCauchyStress[index];
+          double weight = dgn.getRepresentation().getWeight();
+          double jac = this.getDomainJacobianTransformation(dgn.getRepresentation().getNaturalcoords().toDouble());
+          double coeff = this.getMicrocontinuumCoefficient();          
+          value += 1 / geometricDomain * cauchyStress.getValue(k, l) * weight * jac * coeff;
+        }
+        skl.setValue(k, l, value);
+      }
+    }
     
-    
-    
-    
-    
-    
-    
-    Degeneration dgn;
-    double[] naturalCoords;
-    Tensor tensorHlk;
-    ListIterator<Degeneration> dgs = this.getInternalDegenerations().listIterator();
-    while (dgs.hasNext()) {
-      dgn = dgs.next();
-      naturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
-      // tensorHlk = this.getMicroscopicInternalVariables(v, naturalCoords);
+    for (int k = 1; k <= dimension; k++) {
+      for (int l = 1; l <= dimension; l++) {
+        for (int m = 1; m <= dimension; m++) {
+          double value = 0.0;
+          ListIterator<Degeneration> dgs = this.getContourDegenerations().listIterator();
+          while (dgs.hasNext()) {
+            int index = dgs.nextIndex();
+            int subcontour = index / nSubcontourIPs;
+            Degeneration dgn = dgs.next();
+            double[] pointCoords = dgn.getRepresentation().getCartesianCoords().getCoords();
+            Tensor cauchyStress = contourCauchyStress[index];
+            IVector n = this.getNormalVector(dgn.getRepresentation().getNaturalcoords().toDouble(), subcontour);
+            double weight = dgn.getRepresentation().getWeight();
+            double jac = this.getContourJacobianTransformation(dgn.getRepresentation().getNaturalcoords().toDouble(), subcontour);
+            double coeff = this.getMicrocontinuumCoefficient();
+            for (int i = 1; i <= dimension; i++) {
+              value += 1 / geometricDomain * pointCoords[k - 1] * cauchyStress.getValue(i, l) * pointCoords[m - 1] * n.getElement(i - 1) * weight * jac * coeff;
+            }         
+          }
+          mklm.setValue(k, l, m, value);
+        }
+      }
     }
     
     return am.getDualInternalVariablesVector(tkl, skl, mklm);
@@ -198,6 +253,45 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     return dualIntVariables;
   }
   
+  @Override
+  public IVector mountDualInternalVariableVector(IVector v) throws Exception {
+    Representation repr = this.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    IVector stress = new IVector(v.getSize());
+    stress.mul(this.mountCs(), v);
+    stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
+    this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+    this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
+    return stress;
+  }
+  
+  @Override
+  public IMatrix internalVariableOperatorModifier(IMatrix b) {
+    return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, null);
+  }
+  
+  @Override
+  public void update() {
+    IVector v = (IVector) this.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+    ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
+    while (dgs.hasNext()) {
+      Degeneration dgn = dgs.next();
+      Representation repr = dgn.getRepresentation();
+      AnalysisModel am = repr.getAnalysisModel();     
+      IVector intvar = this.getMicroscopicInternalVariables(dgn, v);
+      IVector dualIntvar = null;
+      try {
+        dualIntvar = repr.getCm().mountDualInternalVariableVector(intvar, am, dgn.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+      dualIntvar = am.modifyDualInternalVariablesVector(dualIntvar, this.getGeometricProperties());
+      repr.getConstitutiveVariables().put(Degeneration.IVAR, intvar);
+      repr.getConstitutiveVariables().put(Degeneration.DIVAR, dualIntvar);
+      repr.update();
+    }
+  }
+  
   /**
    * Return the IVector containing the (micro)cartesian coordinates of a point.
    * 
@@ -235,6 +329,14 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
    * @return The jacobian transformation between a given subcontour's cartesian and natural system.
    */
   public abstract double getContourJacobianTransformation(double[] point, int subcontour);
+  
+  /**
+   * Return the microcontinuum integration coefficient.
+   * Note: For line microcontinuum, returns the area of transversal section, (1 or 1/2) for plane and (1 or 1/6) for solid.
+   * 
+   * @return microcontinuum integration coefficient.
+   */
+  public abstract double getMicrocontinuumCoefficient();
   
   /**
    * Returns the normal vector to the point in a given subcontour.
@@ -311,6 +413,18 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
    */
   public ArrayList<Degeneration> getContourDegenerations() {
     return contourDegenerations;
+  }
+  
+  /**
+   * Return the (micro)degeneration list of this microcontinuum.
+   * 
+   * @return degenerations The (micro)degeneration list of this microcontinuum.
+   */
+  public ArrayList<Degeneration> getDegenerations() {
+    ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+    degenerations.addAll(this.getInternalDegenerations());
+    degenerations.addAll(this.getContourDegenerations());
+    return degenerations;
   }
   
   /**
