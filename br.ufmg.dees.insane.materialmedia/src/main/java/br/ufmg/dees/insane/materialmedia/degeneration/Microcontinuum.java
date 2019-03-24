@@ -80,6 +80,20 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     MicromorphicMedia am = (MicromorphicMedia) repr.getAnalysisModel();
     int dimension = am.getDominion();
     
+    int nInternalDegenerations = this.getInternalDegenerations().size();
+    Tensor[] internalCauchyStress = new Tensor[nInternalDegenerations];
+    for (int i = 0; i < nInternalDegenerations; i++) {
+      internalCauchyStress[i] = this.getMicroscopicDualInternalVariables(this.internalDegenerations.get(i), v);
+    }
+    
+    int nContourDegenerations = this.getContourDegenerations().size();
+    Tensor[] contourCauchyStress = new Tensor[nContourDegenerations];
+    for (int i = 0; i < nContourDegenerations; i++) {
+      contourCauchyStress[i] = this.getMicroscopicDualInternalVariables(this.contourDegenerations.get(i), v);
+    }
+       
+    double geometricDomain = this.getGeometricDomain();
+    
     Tensor tkl = new Tensor(2, dimension);
     Tensor skl = new Tensor(2, dimension);
     Tensor mklm = new Tensor(3, dimension);
@@ -89,7 +103,7 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     
     
     
-    double geometricDomain = this.getGeometricDomain();
+    
     
     
     Degeneration dgn;
@@ -115,8 +129,6 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
    * @return The internal variables of the microscopic motion (inside microcontinuum) in a provided point.
    */
   public IVector getMicroscopicInternalVariables(Degeneration dgn, IVector v) {
-    double[] point = dgn.getRepresentation().getNaturalcoords().toDouble();
-    
     Representation repr = this.getRepresentation();
     MicromorphicMedia am = (MicromorphicMedia) repr.getAnalysisModel();
     
@@ -124,7 +136,7 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     Tensor phi = am.getMicrodeformationTensor(v);
     Tensor gamma = am.getMicrodeformationGradientTensor(v);
     
-    double[] pointCoords = this.getCartesianPointCoords(point);
+    double[] pointCoords = dgn.getRepresentation().getCartesianCoords().getCoords();
     
     Tensor parameterKpk = this.getGeometricParameterK();
     Tensor parametroJap1 = this.getInverseGeometricParameterJ();

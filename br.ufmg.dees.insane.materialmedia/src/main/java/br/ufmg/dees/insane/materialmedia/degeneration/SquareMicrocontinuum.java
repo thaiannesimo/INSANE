@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MaterialKeys;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -85,10 +86,22 @@ public class SquareMicrocontinuum extends Microcontinuum {
     
     ConstitutiveModel constModel = dgnMacro.getRepresentation().getCm();
     
-    IntegrationPoint ip = new GaussPoint();
-    
     // Delete (macro)degeneration constitutive model
     this.getRepresentation().setCm(null);
+    
+    // Geometric informations
+    lch = material.getMaterialValues(MaterialKeys.L_CH);
+    
+    cVertices.setElement(0, 0, -0.5 * lch);
+    cVertices.setElement(0, 1, -0.5 * lch);
+    cVertices.setElement(1, 0,  0.5 * lch);
+    cVertices.setElement(1, 1, -0.5 * lch);
+    cVertices.setElement(2, 0,  0.5 * lch);
+    cVertices.setElement(2, 1,  0.5 * lch);
+    cVertices.setElement(3, 0, -0.5 * lch);
+    cVertices.setElement(3, 1,  0.5 * lch);
+    
+    IntegrationPoint ip = new GaussPoint();
     
     // Build internal (micro)degenerations
     int dgNumber = nSubInternalIPs * nSubInternalIPs;
@@ -109,6 +122,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
         nc.setCsi1(ip.getCoord(nSubInternalIPs - 1, i));
         nc.setCsi2(ip.getCoord(nSubInternalIPs - 1, j));
         representation.setNaturalcoords(nc);
+        representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble())));
         representation.setWeight(ip.getWeight(nSubInternalIPs - 1, i) * ip.getWeight(nSubInternalIPs - 1, j));
         representation.setAnalysisModel(analysisModel);
         representation.setCm(constModel);
@@ -142,6 +156,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
         INaturalCoords nc = new INaturalCoords();
         nc.setCsi1(ip.getCoord(nSubcontourIPs - 1, j));
         representation.setNaturalcoords(nc);
+        representation.setCartesianCoords(new IPoint3d(this.getCartesianPointCoords(nc.toDouble(), i)));
         representation.setWeight(ip.getWeight(nSubcontourIPs - 1, j));
         representation.setAnalysisModel(analysisModel);
         representation.setCm(constModel);
@@ -156,18 +171,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
       Degeneration dgn = dgs.next();
       dgn.init();
     }
-    
-    // Geometric informations
-    lch = material.getMaterialValues(MaterialKeys.L_CH);
-    
-    cVertices.setElement(0, 0, -0.5 * lch);
-    cVertices.setElement(0, 1, -0.5 * lch);
-    cVertices.setElement(1, 0,  0.5 * lch);
-    cVertices.setElement(1, 1, -0.5 * lch);
-    cVertices.setElement(2, 0,  0.5 * lch);
-    cVertices.setElement(2, 1,  0.5 * lch);
-    cVertices.setElement(3, 0, -0.5 * lch);
-    cVertices.setElement(3, 1,  0.5 * lch);
+
   }
   
   @Override
@@ -209,9 +213,9 @@ public class SquareMicrocontinuum extends Microcontinuum {
     n.setElement(1, n1);
     
     IMatrix subcontourVertices = new IMatrix(2, 2);
-    try {
+    if (subcontour < (cVertices.getNumRow() - 1)) {
       cVertices.copySubMatrix(subcontour, 0, 2, 2, 0, 0, subcontourVertices);
-    } catch (NullPointerException e) {
+    } else {
       cVertices.copySubMatrix(subcontour, 0, 1, 2, 0, 0, subcontourVertices);
       cVertices.copySubMatrix(0, 0, 1, 2, 1, 0, subcontourVertices);
     }
