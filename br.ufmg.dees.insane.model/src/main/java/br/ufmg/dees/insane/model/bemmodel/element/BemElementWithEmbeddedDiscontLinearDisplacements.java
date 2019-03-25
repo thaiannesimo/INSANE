@@ -656,9 +656,9 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       double mFunctionValue = calcMfunction(incidPointNatCoord);
       
 /*      if(i==0) {
-        mFunctionValue = 1.0-mFunctionValue;
+        mFunctionValue = -0.25;
       }else {
-        mFunctionValue = 0.0-mFunctionValue;
+        mFunctionValue = 0.25;
       }*/
       
       IVector graPhiVector = this.getGradPhiVector(incidPointNatCoord);
@@ -803,9 +803,9 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       double mFunctionValue = calcMfunction(incidPointNatCoord);
       
 /*      if(i==0) {
-        mFunctionValue = 1.0-mFunctionValue;
+        mFunctionValue = -0.25;
       }else {
-        mFunctionValue = 0.0-mFunctionValue;
+        mFunctionValue = 0.25;
       }*/
       
       IVector graPhiVector = this.getGradPhiVector(incidPointNatCoord);
@@ -1535,9 +1535,9 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(mFunction);
       
 /*      if(j==0) {
-        ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(1.0-mFunction);
+        ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(-0.25);
       }else {
-        ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(0.0-mFunction);
+        ((BemDegenerationForCsda) bnAux.getDgn()).setMfunction(0.25);
       }*/
 
     }
