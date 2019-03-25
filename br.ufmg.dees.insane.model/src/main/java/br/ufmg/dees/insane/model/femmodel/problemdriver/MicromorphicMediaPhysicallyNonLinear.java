@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.model.femmodel.problemdriver;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.ContactPointPlane;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.Line;
@@ -36,14 +35,8 @@ import br.ufmg.dees.insane.analysismodel.PolarPlane;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.util.ListIterator;
 
 /**
  * A class defining a parametric physically non-linear micromorphic solid mech problem driver.
@@ -61,80 +54,12 @@ public class MicromorphicMediaPhysicallyNonLinear extends MicromorphicMediaParam
 
   @Override
   public IMatrix getIncrementalC(Element e) throws Exception {
-    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-    IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-    IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
-    AnalysisModel analysisModel = e.getAnalysisModel();
-    Shape shape = e.getShape();
-    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-    while (gns.hasNext()) {
-      Degeneration degeneration = gns.next();
-      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix matrixT;
-      if (analysisModel instanceof ContactPointPlane) {
-        double angle = ((Bar) e).getOrientation();
-        matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
-      } else {
-        matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      }
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-      matrixB = degeneration.internalVariableOperatorModifier(matrixB);
-      matrixB.mul(matrixT);
-      IMatrix matrixC = degeneration.mountCt();
-      IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
-      k1.mulTransposeLeft(matrixB, matrixC);
-      stiffnessMatrix.mul(k1, matrixB);
-      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-      double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      double coeff = e.getElmCoefficient();
-      stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
-      finalStiffnessMatrix.add(stiffnessMatrix);
-    }
-    return (finalStiffnessMatrix);
+    return super.getC(e);
   }
 
   @Override
   public IMatrix getTotalC(Element e) throws Exception {
-    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-    IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-    IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-    ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
-    AnalysisModel analysisModel = e.getAnalysisModel();
-    Shape shape = e.getShape();
-    IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-    while (gns.hasNext()) {
-      Degeneration degeneration = gns.next();
-      double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-      IMatrix matrixT;
-      if (analysisModel instanceof ContactPointPlane) {
-        double angle = ((Bar) e).getOrientation();
-        matrixT = ((ContactPointPlane) analysisModel).getTransformationMatrix(angle, cartesianNodalCoordsMatrix);
-      } else {
-        matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      }
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
-      matrixB = degeneration.internalVariableOperatorModifier(matrixB);
-      matrixB.mul(matrixT);
-      IMatrix matrixC = degeneration.mountCs();
-      IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
-      k1.mulTransposeLeft(matrixB, matrixC);
-      stiffnessMatrix.mul(k1, matrixB);
-      double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-      double weight = degeneration.getRepresentation().getWeight();
-      double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-      double coeff = e.getElmCoefficient();
-      stiffnessMatrix.setScale(weight * jac * intFactor * coeff);
-      finalStiffnessMatrix.add(stiffnessMatrix);
-    }
-    return (finalStiffnessMatrix);
+    return super.getC(e);
   }
 
   @Override

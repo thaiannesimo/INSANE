@@ -240,7 +240,9 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     Representation repr = dgn.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
     v = this.getMicroscopicInternalVariables(dgn, v);
-    IVector dualIntVarVector = repr.getCm().mountDualInternalVariableVector(v, am, dgn.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
+    // IVector dualIntVarVector = repr.getCm().mountDualInternalVariableVector(v, am, dgn.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
+    IVector dualIntVarVector = new IVector(v.getSize());
+    dualIntVarVector.mul(repr.getCm().mountCs(am, dgn.getMaterial(), repr.getConstitutiveVariables()), v);
     dualIntVarVector = am.modifyDualInternalVariablesVector(dualIntVarVector, this.getGeometricProperties());
     IMatrix dualIntVarMatrix = am.getActiveDualInternalVariablesTensor(dualIntVarVector);
     int dimension = this.getRepresentation().getAnalysisModel().getDominion();

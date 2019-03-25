@@ -58,9 +58,10 @@ public class FmbmCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
    * @param fc fc
    * @param ft ft
    * @param ec ec
+   * @param et et
    * @param bth bth
    */
-  public FmbmCarreiraIngraffea(double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth) {
+  public FmbmCarreiraIngraffea(double e0, double ni, double lc, double gf, double fc, double ft, double ec, double et, double bth) {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(8));
@@ -71,6 +72,7 @@ public class FmbmCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
   }
 
