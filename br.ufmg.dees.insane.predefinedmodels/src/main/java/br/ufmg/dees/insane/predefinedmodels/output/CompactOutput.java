@@ -1062,7 +1062,7 @@ public class CompactOutput {
 
     double t = 1.0;
     double h = 1.0;
-    double e1 = h/30;
+    double e1 = h/100;
     
     //double displParam = 0.2;
 

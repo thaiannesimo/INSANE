@@ -77,9 +77,9 @@ public class BemCsdaBendingTest extends BemModelInstance {
 
   private static Double h = 1.0;
   private static Double w = 1.0;
-  private static Double l = w/10;
+  private static Double l = w/50;
   private static Double t = 1.0;
-  private static Double e = h/30;
+  private static Double e = h/100;
 
   private static int neL = 1;
   private static int neH = 1;
