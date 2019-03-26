@@ -58,11 +58,11 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     int nDualInternalVariables = am.getNumberOfDualInternalVariables();
     int nInternalVariables = am.getNumberOfInternalVariables();
     IMatrix constitutiveModule = new IMatrix(nDualInternalVariables, nInternalVariables);
-    IVector elementarStateInternalVariables = new IVector(nInternalVariables);
+    IVector internalVariablesElementaryState = new IVector(nInternalVariables);
     for (int i = 0; i < nInternalVariables; i++) {
-      elementarStateInternalVariables.zero();
-      elementarStateInternalVariables.setElement(i, 1.0);
-      constitutiveModule.setColumn(i, this.mountDualInternalVariableVectorByHomogenization(elementarStateInternalVariables));
+      internalVariablesElementaryState.zero();
+      internalVariablesElementaryState.setElement(i, 1.0);
+      constitutiveModule.setColumn(i, this.mountConstitutiveModuleColumnByHomogenization(internalVariablesElementaryState, (byte) 3));
     }
     constitutiveModule.add(constitutiveModule.transpose3());
     constitutiveModule.scale(0.5);
@@ -71,18 +71,50 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
   
   @Override
   public IMatrix mountCs() throws Exception {
-    return this.mountC();
+    Representation repr = this.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();   
+    int nDualInternalVariables = am.getNumberOfDualInternalVariables();
+    int nInternalVariables = am.getNumberOfInternalVariables();
+    IMatrix constitutiveModule = new IMatrix(nDualInternalVariables, nInternalVariables);
+    IVector internalVariablesElementaryState = new IVector(nInternalVariables);
+    for (int i = 0; i < nInternalVariables; i++) {
+      internalVariablesElementaryState.zero();
+      internalVariablesElementaryState.setElement(i, 1.0);
+      constitutiveModule.setColumn(i, this.mountConstitutiveModuleColumnByHomogenization(internalVariablesElementaryState, (byte) 2));
+    }
+    constitutiveModule.add(constitutiveModule.transpose3());
+    constitutiveModule.scale(0.5);
+    return am.modifyDualInternalVariablesOperator(constitutiveModule, this.getGeometricProperties());
+  }
+  
+  @Override
+  public IMatrix mountCt() throws Exception { // It's not appropriate!
+    Representation repr = this.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();   
+    int nDualInternalVariables = am.getNumberOfDualInternalVariables();
+    int nInternalVariables = am.getNumberOfInternalVariables();
+    IMatrix constitutiveModule = new IMatrix(nDualInternalVariables, nInternalVariables);
+    IVector internalVariablesElementaryState = new IVector(nInternalVariables);
+    for (int i = 0; i < nInternalVariables; i++) {
+      internalVariablesElementaryState.zero();
+      internalVariablesElementaryState.setElement(i, 1.0);
+      constitutiveModule.setColumn(i, this.mountConstitutiveModuleColumnByHomogenization(internalVariablesElementaryState, (byte) 1));
+    }
+    constitutiveModule.add(constitutiveModule.transpose3());
+    constitutiveModule.scale(0.5);
+    return am.modifyDualInternalVariablesOperator(constitutiveModule, this.getGeometricProperties());
   }
   
   /**
-   * Mounts the DualInternalVariable Vector By Homogenization from v = [epsilon, phi, gamma].
+   * Mounts the constitutive module column by homogenization from an elementary state of a particular set of internal variables: v = [epsilon, phi, gamma].
    * 
-   * @param v = [epsilon, phi, gamma] A particular set of InternalVariable of this Degeneration.
+   * @param v = [epsilon, phi, gamma] A particular set of internal variables in an elementary state.
+   * @param equilibriumType Equilibrium type: 1 - "Tangent", 2 - "Secant" and 3 - "Elastic".
    * 
-   * @return The DualInternalVariable Vector of this Degeneration By Homogenization from v = [epsilon, phi, gamma].
+   * @return The constitutive module column by homogenization from an elementary state of a particular set of internal variables: v = [epsilon, phi, gamma].
    * @throws Exception An Exception can be thrown
    */
-  public IVector mountDualInternalVariableVectorByHomogenization(IVector v) throws Exception {
+  private IVector mountConstitutiveModuleColumnByHomogenization(IVector v, byte equilibriumType) throws Exception {
     Representation repr = this.getRepresentation();
     MicromorphicMedia am = (MicromorphicMedia) repr.getAnalysisModel();
     int dimension = am.getDominion();
@@ -90,13 +122,13 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     int nInternalDegenerations = this.getInternalDegenerations().size();
     Tensor[] internalCauchyStress = new Tensor[nInternalDegenerations];
     for (int i = 0; i < nInternalDegenerations; i++) {
-      internalCauchyStress[i] = this.getMicroscopicDualInternalVariables(this.internalDegenerations.get(i), v);
+      internalCauchyStress[i] = this.getMicroDualInternalVariables(this.internalDegenerations.get(i), v, equilibriumType);
     }
     
     int nContourDegenerations = this.getContourDegenerations().size();
     Tensor[] contourCauchyStress = new Tensor[nContourDegenerations];
     for (int i = 0; i < nContourDegenerations; i++) {
-      contourCauchyStress[i] = this.getMicroscopicDualInternalVariables(this.contourDegenerations.get(i), v);
+      contourCauchyStress[i] = this.getMicroDualInternalVariables(this.contourDegenerations.get(i), v, equilibriumType);
     }
     
     int nSubcontour = this.getNumberOfSubcontours();
@@ -175,6 +207,40 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
   }
   
   /**
+   * Return the "dual internal variables" of the microscopic motion (inside microcontinuum) in a provided point due to an elementary state.
+   * Note: Suitable only for (macro)internal variable elementary states.
+   * 
+   * @param dgn The (micro)degeneration located in the point.
+   * @param v = [epsilon, phi, gamma] A particular set of internal variables in an elementary state.
+   * @param equilibriumType Equilibrium type: 1 - "Tangent", 2 - "Secant" and 3 - "Elastic".
+   * 
+   * @return The "dual internal variables" of the microscopic motion (inside microcontinuum) in a provided point due to an elementary state.
+   */
+  private Tensor getMicroDualInternalVariables(Degeneration dgn, IVector v, byte equilibriumType) throws Exception {
+    Representation repr = dgn.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    v = this.getMicroInternalVariables(dgn, v);
+    IVector dualIntVarVector = new IVector(v.getSize());
+    if (equilibriumType == (byte) 1) {
+      dualIntVarVector.mul(repr.getCm().mountCt(am, dgn.getMaterial(), repr.getConstitutiveVariables()), v);
+    } else if (equilibriumType == (byte) 2) {
+      dualIntVarVector.mul(repr.getCm().mountCs(am, dgn.getMaterial(), repr.getConstitutiveVariables()), v);
+    } else if (equilibriumType == (byte) 3) {
+      dualIntVarVector.mul(repr.getCm().mountC(am, dgn.getMaterial(), repr.getConstitutiveVariables()), v);
+    }
+    dualIntVarVector = am.modifyDualInternalVariablesVector(dualIntVarVector, this.getGeometricProperties());
+    IMatrix dualIntVarMatrix = am.getActiveDualInternalVariablesTensor(dualIntVarVector);
+    int dimension = this.getRepresentation().getAnalysisModel().getDominion();
+    Tensor dualIntVariables = new Tensor(2, dimension);
+    for (int i = 1; i <= dimension; i++) {
+      for (int j = 1; j <= dimension; j++) {
+        dualIntVariables.setValue(i, j, dualIntVarMatrix.getElement(i - 1, j - 1));
+      }
+    }   
+    return dualIntVariables;
+  }
+  
+  /**
    * Return the internal variables of the microscopic motion (inside microcontinuum) in a provided point.
    * Note: u'_l,k = (K_pk + J_ap1 * δ_akmn * Em * En) * epsilon_pl + phi_lk + 2 * Em * gamma_lmk
    * 
@@ -183,7 +249,7 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
    * 
    * @return The internal variables of the microscopic motion (inside microcontinuum) in a provided point.
    */
-  public IVector getMicroscopicInternalVariables(Degeneration dgn, IVector v) {
+  private IVector getMicroInternalVariables(Degeneration dgn, IVector v) {
     Representation repr = this.getRepresentation();
     MicromorphicMedia am = (MicromorphicMedia) repr.getAnalysisModel();
     
@@ -228,35 +294,14 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     return dgn.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(intVariables);
   }
   
-  /**
-   * Return the dual internal variables of the microscopic motion (inside microcontinuum) in a provided point.
-   * 
-   * @param dgn The (micro)degeneration located in the point.
-   * @param v = [epsilon, phi, gamma] A particular set of internal variable of this degeneration.
-   * 
-   * @return The dual internal variables of the microscopic motion (inside microcontinuum) in a provided point.
-   */
-  public Tensor getMicroscopicDualInternalVariables(Degeneration dgn, IVector v) throws Exception {
-    Representation repr = dgn.getRepresentation();
-    AnalysisModel am = repr.getAnalysisModel();
-    v = this.getMicroscopicInternalVariables(dgn, v);
-    // IVector dualIntVarVector = repr.getCm().mountDualInternalVariableVector(v, am, dgn.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
-    IVector dualIntVarVector = new IVector(v.getSize());
-    dualIntVarVector.mul(repr.getCm().mountCs(am, dgn.getMaterial(), repr.getConstitutiveVariables()), v);
-    dualIntVarVector = am.modifyDualInternalVariablesVector(dualIntVarVector, this.getGeometricProperties());
-    IMatrix dualIntVarMatrix = am.getActiveDualInternalVariablesTensor(dualIntVarVector);
-    int dimension = this.getRepresentation().getAnalysisModel().getDominion();
-    Tensor dualIntVariables = new Tensor(2, dimension);
-    for (int i = 1; i <= dimension; i++) {
-      for (int j = 1; j <= dimension; j++) {
-        dualIntVariables.setValue(i, j, dualIntVarMatrix.getElement(i - 1, j - 1));
-      }
-    }   
-    return dualIntVariables;
+  @Override
+  public IMatrix internalVariableOperatorModifier(IMatrix b) {
+    return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, null);
   }
   
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
+    this.macroMicroTransition(v);
     Representation repr = this.getRepresentation();
     AnalysisModel am = repr.getAnalysisModel();
     IVector stress = new IVector(v.getSize());
@@ -267,20 +312,18 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     return stress;
   }
   
-  @Override
-  public IMatrix internalVariableOperatorModifier(IMatrix b) {
-    return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, null);
-  }
-  
-  @Override
-  public void update() {
-    IVector v = (IVector) this.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+  /**
+   * Updates micro internal and dual internal variables.
+   * 
+   * @param v The (macro) internal variables of this (macro)degeneration.
+   */
+  private void macroMicroTransition(IVector v) {
     ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
     while (dgs.hasNext()) {
       Degeneration dgn = dgs.next();
       Representation repr = dgn.getRepresentation();
       AnalysisModel am = repr.getAnalysisModel();     
-      IVector intvar = this.getMicroscopicInternalVariables(dgn, v);
+      IVector intvar = this.getMicroInternalVariables(dgn, v);
       IVector dualIntvar = null;
       try {
         dualIntvar = repr.getCm().mountDualInternalVariableVector(intvar, am, dgn.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
@@ -290,6 +333,15 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
       dualIntvar = am.modifyDualInternalVariablesVector(dualIntvar, this.getGeometricProperties());
       repr.getConstitutiveVariables().put(Degeneration.IVAR, intvar);
       repr.getConstitutiveVariables().put(Degeneration.DIVAR, dualIntvar);
+    }
+  }
+  
+  @Override
+  public void update() {
+    ListIterator<Degeneration> dgs = this.getDegenerations().listIterator();
+    while (dgs.hasNext()) {
+      Degeneration dgn = dgs.next();
+      Representation repr = dgn.getRepresentation();
       repr.update();
     }
   }
