@@ -1015,5 +1015,16 @@ public final class ComputationalGeometry {
       return null;
     }
   }
-
+  
+  
+  public static double polygonArea(ArrayList<IPoint3d> points) {
+    points.add(points.get(0));
+    double sum = 0.0;
+    for (int i = 0; i < points.size() - 1; ++i) {
+        sum += (points.get(i).getX() * points.get(i+1).getY()) - (points.get(i+1).getX() * points.get(i).getY());
+    }
+    double area = Math.abs(sum / 2);
+    return area;
+  }
+  
 } // end of this class
