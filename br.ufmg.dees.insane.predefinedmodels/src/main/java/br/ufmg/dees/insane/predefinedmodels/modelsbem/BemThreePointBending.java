@@ -114,7 +114,7 @@ public class BemThreePointBending extends BemModelInstance {
     BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
     pd.setFundamentalSolution(new Kelvin2DPlaneStress());
     model.setGlobalAnalysisModel(new BemPlaneStress());
-    model.setCellGenCrit(new TriangularCell2DGeneration(1.0));
+    model.setCellGenCrit(new Cell2DGeneration(1.0));
 //    model.setCellGenCrit(new CellActivatorCriteria());
 
     model.setLabel(this.getClass().getSimpleName());

@@ -57,13 +57,13 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_PERFORATED_STRIP_DOUBLE_SYMMETRY;
+  private static ModelSelector problem = ModelSelector.BEM_3POINT_BENDING_BEAM;
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
   private static int threadsToAssembly = 8;
 
-  private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
+  private static String material = MaterialSelector.M_OLIVER;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -75,7 +75,7 @@ public class Solver {
 
   private static String solverType = AnalysisSelector.CROUT;
 
-  private static String iterativeStrategy = IterativeStrategySelector.LOAD_CONTROL;
+  private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
   private static int maxNumberOfIterations = 100000;
   private static double convergenceTolerance = 1E-4;
@@ -98,8 +98,8 @@ public class Solver {
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
-  private static Integer discretizationFactorInitial = 0;
-  private static Integer discretizationFactorFinal = 0;
+  private static Integer discretizationFactorInitial = 1;
+  private static Integer discretizationFactorFinal = 1;
   private static Integer discretizationFactorStep = 1;
 
   private static Integer numberOfStepsInitial = 100;
@@ -115,11 +115,11 @@ public class Solver {
   // For it to work properly, in some cases it is needed to set the
   // same approximation.
 
-  private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.LINEAR;
+  private static String shapeType1D = ShapeTypeSelector.QUADRATIC;
+  private static String shapeType2D = ShapeTypeSelector.QUADRATIC;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 
-  private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.TRIANGULAR;
+  private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
 
   private static ElementsGeometry3DSelector elementsGeometry3D = ElementsGeometry3DSelector.NONE;
 
