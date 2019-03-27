@@ -334,6 +334,23 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
       repr.getConstitutiveVariables().put(Degeneration.IVAR, intvar);
       repr.getConstitutiveVariables().put(Degeneration.DIVAR, dualIntvar);
     }
+    this.microMacroTransition();
+  }
+  
+  /**
+   * Updates macro damage, if applicable.
+   */
+  private void microMacroTransition() {
+    if (this.getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
+      IVector dam  = (IVector) this.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES);
+      dam.zero();
+      ListIterator<Degeneration> dgs = this.getInternalDegenerations().listIterator();
+      while (dgs.hasNext()) {
+        Degeneration dgn = dgs.next();
+        dam.add((IVector) dgn.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES));
+      }
+      dam.scale(1.0 / this.getInternalDegenerations().size());
+    }   
   }
   
   @Override
