@@ -1590,7 +1590,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
       return new BemElement();
     }
 
-    if (s.equals("ParametricElement.XFEMElement.XFEMTriangular.XFEMElementT6")) {
+    if (s.equals("ParametricElement.XFEMElement.XFEMTriangular")) {
       return new XfemElementT6();
     }
 
