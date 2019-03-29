@@ -756,7 +756,17 @@ public class BemModel extends Model implements java.io.Serializable {
 
           double[] pointNaturalCoords = new double[element.getShape().getNumberOfNaturalCoords()];
           
-          double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+          double dR;
+          
+          if(element.getIncidence().size() == 2) {
+            double dR1 = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+            double dR2 = node.getPoint().distance(element.getIncidence().get(1).getNode().getPoint());
+            dR = (dR1+dR2)/2;
+          } else {
+            dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+          }
+          
+          //double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint()); / Original
           
           avrgR = avrgR + dR;
 

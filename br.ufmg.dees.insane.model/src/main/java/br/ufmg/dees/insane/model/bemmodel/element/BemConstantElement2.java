@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.BL1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.model.femmodel.shape.BT1;
 import br.ufmg.dees.insane.model.femmodel.shape.BT3;
@@ -59,6 +60,7 @@ public class BemConstantElement2 extends BemElement {
   private static final long serialVersionUID = 1L;
 
   private ElementNode elmNode1;
+  private ElementNode elmNode2;
   
   /** The incidences which determines the geometric corners of the constant element. */
   private ArrayList<ElementNode> geometricIncidences = new ArrayList<ElementNode>();
@@ -99,10 +101,13 @@ public class BemConstantElement2 extends BemElement {
       // (* Store geometric coords and create new node *)
 
       BemNode node1 = new BemNode();
+      BemNode node2 = new BemNode();
 
       node1.setLabel("N1" + this.getLabel());
+      node2.setLabel("N2" + this.getLabel());
 
       double[] nodeCoords1 = new double[this.getAnalysisModel().getDominion()];
+      double[] nodeCoords2 = new double[this.getAnalysisModel().getDominion()];
       double[][] geometricNodeCoords1 = 
           new double[this.getIncidence().size()][this.getAnalysisModel().getDominion()];
 
@@ -112,8 +117,15 @@ public class BemConstantElement2 extends BemElement {
           nodeCoords1[k] = nodeCoords1[k] + (geometricNodeCoords1[i][k] / this.getIncidence().size());
         }
       }
+      
+      nodeCoords1[1] = 0.1;
+      nodeCoords1[0] = 0.51; 
+          
+      nodeCoords2[1] = 0.9;
+      nodeCoords2[0] = 0.51; 
 
       node1.setPoint(new IPoint3d(nodeCoords1));
+      node2.setPoint(new IPoint3d(nodeCoords2));
       
       // (* NEXT CODE NEEDS GENERALIZATION FOR 3D CASE. IT ALSO NEEDS TO BE REVIWED:
       //    HERE IS NOT A GOOD PLACE TO DEFINE THE BOUNDARY CONDITIONS.
@@ -123,7 +135,7 @@ public class BemConstantElement2 extends BemElement {
         // Constant cells:
         
         node1.setInternal(true);
-        
+        node2.setInternal(true);
       } else {
         
         // constant (2D) boundary elements:
@@ -149,7 +161,7 @@ public class BemConstantElement2 extends BemElement {
         }
         
         node1.setNodeValues(Node.RESTRAINTS, bpv1);
-        
+        node2.setNodeValues(Node.RESTRAINTS, bpv1);
       }
       
       // *)
@@ -193,6 +205,10 @@ public class BemConstantElement2 extends BemElement {
       elmNode1 = new ElementNode();
       elmNode1.setNode(node1);
       this.getIncidence().add(elmNode1);
+      
+      elmNode2 = new ElementNode();
+      elmNode2.setNode(node2);
+      this.getIncidence().add(elmNode2);
 
     }
 
@@ -226,6 +242,10 @@ public class BemConstantElement2 extends BemElement {
     }
     
     if (getShape() instanceof BQ1Other) {
+      setGeometricShape(new BQ4());
+    }
+    
+    if (getShape() instanceof BQ1Other2) {
       setGeometricShape(new BQ4());
     }
 

@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BL3;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ8;
 import br.ufmg.dees.insane.model.femmodel.shape.BT1;
@@ -132,9 +133,9 @@ public class Shapes {
       
       if (elemType.equals(Shapes.CONSTANT2) || elemType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS)) {
         if (elemGeometry.equals(Shapes.QUADRILATERAL)) {
-          shape = model.getShape(BQ1Other.class.getSimpleName());
+          shape = model.getShape(BQ1Other2.class.getSimpleName());
           if (shape == null) {
-            shape = new BQ1Other();
+            shape = new BQ1Other2();
             model.add(shape);
           }
           return shape;
