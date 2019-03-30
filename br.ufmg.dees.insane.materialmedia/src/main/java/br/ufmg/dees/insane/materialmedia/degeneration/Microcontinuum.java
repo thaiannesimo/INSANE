@@ -261,6 +261,7 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     
     Tensor parameterKpk = this.getGeometricParameterK();
     Tensor parametroJap1 = this.getInverseGeometricParameterJ();
+    Tensor parameterHopmk1 = this.getInverseGeometricParamenterH();
     
     int dimension = am.getDominion();
     Tensor displacementGradient = new Tensor(2, dimension);
@@ -448,13 +449,6 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
   public abstract Tensor getFourthOrderGeometricMoment();
   
   /**
-   * Return the geometric parameter K.
-   * 
-   * @return The geometric parameter K.
-   */
-  public abstract Tensor getGeometricParameterK();
-  
-  /**
    * Return the geometric parameter J.
    * 
    * @return The geometric parameter J.
@@ -466,7 +460,28 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
    * 
    * @return The inverse of geometric parameter J.
    */
-  public abstract Tensor getInverseGeometricParameterJ();
+  public abstract Tensor getInverseGeometricParameterJ(); 
+  
+  /**
+   * Return the geometric parameter K.
+   * 
+   * @return The geometric parameter K.
+   */
+  public abstract Tensor getGeometricParameterK();
+  
+  /**
+   * Return the geometric parameter H.
+   * 
+   * @return The geometric parameter H.
+   */
+  public abstract Tensor getGeometricParamenterH();
+  
+  /**
+   * Return the inverse of geometric parameter H.
+   * 
+   * @return The inverse of geometric parameter H.
+   */
+  public abstract Tensor getInverseGeometricParamenterH();
   
   /**
    * Return the internal (micro)degeneration list of this microcontinuum.

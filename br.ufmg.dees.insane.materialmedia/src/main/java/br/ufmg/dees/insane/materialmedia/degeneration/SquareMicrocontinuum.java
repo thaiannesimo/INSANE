@@ -352,7 +352,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
   
   @Override
   public Tensor getGeometricParameterJ() {
-    Tensor parametroJak = new Tensor(2, 2);
+    Tensor parameterJak = new Tensor(2, 2);
     
     Tensor tensorGmn = this.getSecondOrderGeometricMoment(); // Gmn is a diagonal tensor for a square microcontinuum, hence:
     
@@ -375,29 +375,29 @@ public class SquareMicrocontinuum extends Microcontinuum {
             }
           }
         }
-        parametroJak.setValue(a, k, value);
+        parameterJak.setValue(a, k, value);
       }
     }
         
-    return parametroJak;
+    return parameterJak;
   }
   
   @Override // Jak is a diagonal "arrangement" for a square microcontinuum, hence:
   public Tensor getInverseGeometricParameterJ() {
-    Tensor parametroJak = this.getGeometricParameterJ();
+    Tensor parameterJak = this.getGeometricParameterJ();
  
-    Tensor parametroJak1 = new Tensor(2, 2);
-    parametroJak1.setValue(1, 1, 1.0 / parametroJak.getValue(1, 1));
-    parametroJak1.setValue(2, 2, 1.0 / parametroJak.getValue(2, 2));
+    Tensor parameterJak1 = new Tensor(2, 2);
+    parameterJak1.setValue(1, 1, 1.0 / parameterJak.getValue(1, 1));
+    parameterJak1.setValue(2, 2, 1.0 / parameterJak.getValue(2, 2));
     
-    return parametroJak1;
+    return parameterJak1;
   }
   
   @Override
   public Tensor getGeometricParameterK() {
-    Tensor parametroKpk = new Tensor(2, 2);
+    Tensor parameterKpk = new Tensor(2, 2);
     
-    Tensor parametroJap1 = this.getInverseGeometricParameterJ();
+    Tensor parameterJap1 = this.getInverseGeometricParameterJ();
     
     Tensor tensorGmn = this.getSecondOrderGeometricMoment();
     
@@ -407,15 +407,140 @@ public class SquareMicrocontinuum extends Microcontinuum {
         for (int a = 1; a <= 2; a++) {
           for (int m = 1; m <= 2; m++) {
             for (int n = 1; n <= 2; n++) {
-              value += parametroJap1.getValue(a, p) * Tensor.kroneckerDelta(a, k, m, n) * tensorGmn.getValue(m, n);
+              value += parameterJap1.getValue(a, p) * Tensor.kroneckerDelta(a, k, m, n) * tensorGmn.getValue(m, n);
             }
           }
         } 
-        parametroKpk.setValue(p, k, Tensor.kroneckerDelta(p, k) - value);
+        parameterKpk.setValue(p, k, Tensor.kroneckerDelta(p, k) - value);
       }
     }
     
-    return parametroKpk;
+    return parameterKpk;
+  }
+  
+  @Override // Note that: Gin = G * Tensor.kroneckerDelta(i, n), i.e, a spherical tensor for square microcontinuum, so: Gin * Gkm^-1 = Tensor.kroneckerDelta(i, n) * Tensor.kroneckerDelta(k, m)
+  public Tensor getGeometricParamenterH() {
+    Tensor parameterHmkin = new Tensor(4, 2);
+    
+    int dimension = 2;
+    
+    for (int m = 1; m <= 2; m++) {
+      for (int k = 1; k <= 2; k++) {
+        for (int i = 1; i <= 2; i++) {
+          for (int n = 1; n <= 2; n++) {
+            double value = 1.0 / 2.0 * Tensor.kroneckerDelta(i, m) * Tensor.kroneckerDelta(n, k) - 1.0 / (2.0 * (2.0 + dimension)) * Tensor.kroneckerDelta(i, n) * Tensor.kroneckerDelta(k, m);
+            parameterHmkin.setValue(m, k, i, n, value);
+          }
+        }
+      }
+    }
+    
+    return parameterHmkin;
+  }
+  
+  @Override
+  public Tensor getInverseGeometricParamenterH() {
+    Tensor parameterHmkin = this.getGeometricParamenterH();
+    
+    IMatrix auxiliar = new IMatrix(4, 4);
+    int row = 0;
+    int column = 0;
+    for (int m = 1; m <= 2; m++) {
+      for (int k = 1; k <= 2; k++) {
+        
+        // Set row
+        if (m == 1 && k == 1) {
+          
+          row = 0;
+          
+        } else if (m == 1 && k == 2) {
+          
+          row = 1;
+          
+        } else if (m == 2 && k == 1) {
+          
+          row = 2;
+          
+        } else if (m == 2 && k == 2) {
+          
+          row = 3;
+          
+        }        
+        
+        for (int i = 1; i <= 2; i++) {
+          for (int n = 1; n <= 2; n++) {
+                     
+            // Set column
+            if (i == 1 && n == 1) {
+              
+              column = 0;
+              
+            } else if (i == 1 && n == 2) {
+              
+              column = 1;
+              
+            } else if (i == 2 && n == 1) {
+              
+              column = 2;
+              
+            } else if (i == 2 && n == 2) {
+              
+              column = 3;
+              
+            }
+            
+            auxiliar.setElement(row, column, parameterHmkin.getValue(m, k, i, n));
+            
+          }
+        }
+      }
+    }
+    
+    auxiliar = auxiliar.pseudoInverse();
+    
+    Tensor parameterHopmk1 = new Tensor(4, 2);
+    
+    int o = 0;
+    int p = 0;
+    int m = 0;
+    int k = 0; 
+    for (int i = 0; i < 4; i++) {
+      for (int j = 0; j < 4; j++) {
+        
+        if (i == 0) {
+          o = 1;
+          p = 1;
+        } else if (i == 1) {
+          o = 1;
+          p = 2;
+        } else if (i == 2) {
+          o = 2;
+          p = 1;
+        } else if (i == 3) {
+          o = 2;
+          p = 2;
+        }
+        
+        if (j == 0) {
+          m = 1;
+          k = 1;
+        } else if (j == 1) {
+          m = 1;
+          k = 2;
+        } else if (j == 2) {
+          m = 2;
+          k = 1;
+        } else if (j == 3) {
+          m = 2;
+          k = 2;
+        }
+        
+        parameterHopmk1.setValue(o, p, m, k, auxiliar.getElement(i, j));
+        
+      }
+    }
+    
+    return parameterHopmk1;
   }
   
 }
