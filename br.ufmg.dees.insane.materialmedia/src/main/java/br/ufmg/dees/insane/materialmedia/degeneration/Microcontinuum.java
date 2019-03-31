@@ -242,7 +242,7 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
   
   /**
    * Return the internal variables of the microscopic motion (inside microcontinuum) in a provided point.
-   * Note: u'_l,k = (K_pk + J_ap1 * δ_akmn * Em * En) * epsilon_pl + phi_lk + 2 * Em * gamma_lmk
+   * Note: u'_l,k = (K_pk + J_ap1 * δ_akmn * Em * En) * epsilon_pl + phi_lk + Hmkin1 * Em * gamma_lin
    * 
    * @param dgn The (micro)degeneration located in the point.
    * @param v = [epsilon, phi, gamma] A particular set of internal variable of this degeneration.
@@ -261,7 +261,7 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     
     Tensor parameterKpk = this.getGeometricParameterK();
     Tensor parametroJap1 = this.getInverseGeometricParameterJ();
-    Tensor parameterHopmk1 = this.getInverseGeometricParamenterH();
+    Tensor parameterHmkin1 = this.getInverseGeometricParamenterH();
     
     int dimension = am.getDominion();
     Tensor displacementGradient = new Tensor(2, dimension);
@@ -280,7 +280,11 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
         }
         value += phi.getValue(l, k);
         for (int m = 1; m <= dimension; m++) {
-          value += 2.0 * pointCoords[m - 1] * gamma.getValue(l, m, k);
+          for (int i = 1; i <= dimension; i++) {
+            for (int n = 1; n <= dimension; n++) {
+              value += parameterHmkin1.getValue(m, k, i, n) * pointCoords[m - 1] * gamma.getValue(l, i, n);
+            }
+          } 
         }
         displacementGradient.setValue(l, k, value);
       }

@@ -428,7 +428,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
       for (int k = 1; k <= 2; k++) {
         for (int i = 1; i <= 2; i++) {
           for (int n = 1; n <= 2; n++) {
-            double value = 1.0 / 2.0 * Tensor.kroneckerDelta(i, m) * Tensor.kroneckerDelta(n, k) - 1.0 / (2.0 * (2.0 + dimension)) * Tensor.kroneckerDelta(i, n) * Tensor.kroneckerDelta(k, m);
+            double value = 1.0 / 2.0 * Tensor.kroneckerDelta(m, i) * Tensor.kroneckerDelta(k, n) - 1.0 / (2.0 * (2.0 + dimension)) * Tensor.kroneckerDelta(m, k) * Tensor.kroneckerDelta(i, n);
             parameterHmkin.setValue(m, k, i, n, value);
           }
         }
