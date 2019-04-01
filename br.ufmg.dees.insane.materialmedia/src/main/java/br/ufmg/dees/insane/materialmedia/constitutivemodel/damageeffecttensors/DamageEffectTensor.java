@@ -12,7 +12,7 @@ import java.util.HashMap;
  * Específico para o modelo constitutivo
  * de fissuração distribuída para o caso de EPT
  * @author livia
- *
+ * @since 01/04/2019
  */
 public class DamageEffectTensor {
   
@@ -23,6 +23,7 @@ public class DamageEffectTensor {
   public static final String W_2 = "W2";
 
   /** DW_1 derivada da variável de dano na direção 1. */
+  //onde usar?? devo calcular de novo como fiz?
   public static final String DW_1 = "DW1";
 
   /** DW_1 derivada da variável de dano na direção 2. */
@@ -66,7 +67,7 @@ public class DamageEffectTensor {
   
   /** Método para cálculo da derivada do tensor de efeito de dano em relação às variáveis de dano.
    * @param cv variáveis constitutivas
-   * @return damageEffect Tensor tensor de efeito de dano
+   * @return derivedDamageEffectTensor Derivada do tensor de efeito de dano em relação às variáveis de dano
    */
   public Tensor getDerivedDamageEffectTensor(HashMap<Object, Object> cv) {
     Tensor derivedDamageEffectTensor = new Tensor(5);
@@ -92,5 +93,45 @@ public class DamageEffectTensor {
     derivedDamageEffectTensor.setValue(2, 2, 1, 2, 1, aux4); 
     
     return derivedDamageEffectTensor;
+  }
+  
+  /** Método para cálculo da derivada do tensor de efeito de dano em relação à D1.
+   * @param cv variáveis constitutivas
+   * @return derivedDamageEffectTensor1 Derivada do tensor de efeito de dano em relação à D1
+   */
+  public Tensor getDerivedDamageEffectTensor1(HashMap<Object, Object> cv) {
+    Tensor derivedDamageEffectTensor1 = new Tensor(4);
+    
+    double aux1 = (-1.0 / (2.0 * this.getFi1(cv)));
+    double aux2 = (-this.getFi2(cv) / (8.0 * this.getFi1(cv) * Math.pow(this.getFi1(cv) * this.getFi2(cv), 0.5)));
+    
+    derivedDamageEffectTensor1.setValue(1, 1, 1, 1, 1, aux1);   
+    
+    derivedDamageEffectTensor1.setValue(1, 1, 2, 1, 2, aux2);
+    derivedDamageEffectTensor1.setValue(1, 1, 2, 2, 1, aux2);
+    derivedDamageEffectTensor1.setValue(1, 2, 1, 1, 2, aux2);
+    derivedDamageEffectTensor1.setValue(1, 2, 1, 2, 1, aux2);
+    
+    return derivedDamageEffectTensor1;
+  }
+  
+  /** Método para cálculo da derivada do tensor de efeito de dano em relação à D2.
+   * @param cv variáveis constitutivas
+   * @return derivedDamageEffectTensor1 Derivada do tensor de efeito de dano em relação à D2
+   */
+  public Tensor getDerivedDamageEffectTensor2(HashMap<Object, Object> cv) {
+    Tensor derivedDamageEffectTensor2 = new Tensor(4);
+    
+    double aux3 = (-1.0 / (2.0 * this.getFi2(cv)));
+    double aux4 = (-this.getFi1(cv) / (8.0 * this.getFi2(cv) * Math.pow(this.getFi1(cv) * this.getFi2(cv), 0.5)));
+    
+    derivedDamageEffectTensor2.setValue(2, 2, 2, 2, 2, aux3);   
+    
+    derivedDamageEffectTensor2.setValue(2, 1, 2, 1, 2, aux4);
+    derivedDamageEffectTensor2.setValue(2, 1, 2, 2, 1, aux4);
+    derivedDamageEffectTensor2.setValue(2, 2, 1, 1, 2, aux4);
+    derivedDamageEffectTensor2.setValue(2, 2, 1, 2, 1, aux4); 
+    
+    return derivedDamageEffectTensor2;
   }
 }
