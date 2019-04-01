@@ -1,5 +1,6 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors;
 
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmOrthotropicPlaneStressFilter;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -34,15 +35,14 @@ public class DamageEffectTensor {
    * @return fi1
    */
   public double getFi1(HashMap<Object, Object> cv) {
-    double w1 =  (Double) cv.get(MlfoCmOrthotropicPlaneStressFilter.W_1);
+    double w1 =  (Double) cv.get(MlfoCmFixedScPlaneStressFilter.W_1);
     double fi1 = Math.pow((1.0 - w1),(0.5));
     return fi1;
   }
   
   /** Método para cálculo da variável fi = (1 -d)^0.5 na direção 2
    * @param cv variáveis constitutivas
-   * @return fi2
-   */
+   * @return fi2   */
   public double getFi2(HashMap<Object, Object> cv) {
     double w2 =  (Double) cv.get(MlfoCmOrthotropicPlaneStressFilter.W_2);
     double fi2 = Math.pow((1.0 - w2),(0.5));
