@@ -239,32 +239,6 @@ public class BreakMeshInInterfaceElementsCommand implements Command {
               model.fillModelFromAFace(verticesAux, (model.getFacesList().size() + 1) + "");
               model.getFacesList().getLast().getValues().put("Interface", true);
 
-              // }else {
-              //
-              // LinkedList<Vertex> verticesAux = new LinkedList<Vertex>();
-              //
-              // verticesAux.add(v1End);
-              // verticesAux.add(v2Start);
-              // verticesAux.add(v1Start);
-              //
-              // model.fillModelFromAFace(verticesAux,
-              // (model.getFacesList().size() + 1) + "");
-              // model.getFacesList().getLast().getValues().put("Interface",
-              // true);
-              //
-              // verticesAux = new LinkedList<Vertex>();
-              //
-              // verticesAux.add(v1End);
-              // verticesAux.add(v2End);
-              // verticesAux.add(v2Start);
-              //
-              // model.fillModelFromAFace(verticesAux,
-              // (model.getFacesList().size() + 1) + "");
-              // model.getFacesList().getLast().getValues().put("Interface",
-              // true);
-              //
-              // }
-
               face1Edge.getValues().put("OK", true);
               face2Edge.getValues().put("OK", true);
 
