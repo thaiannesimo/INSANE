@@ -115,7 +115,7 @@ public class HalfEdgeDataStructure implements Serializable {
       } else {
         this.getVerticesList().add(vertices.get(i));
       }
-      // Starts creeating the data structure
+      // Starts creating the data structure
       if ((i + 1) == vertices.size()) {
         // A edge is create.
         edge = new Edge(vertices.get(i), vertices.getFirst());
@@ -158,7 +158,7 @@ public class HalfEdgeDataStructure implements Serializable {
    * @param faceId faceId
    * @param conta conta
    */
-  public void fillModelFromAReplacedFace(LinkedList<Vertex> vertices, String faceId, int conta) {
+  public void fillModelFromAReplacedFace2k(LinkedList<Vertex> vertices, String faceId, int conta) {
     int i;
     Edge edge;
     HalfEdge he;
@@ -766,8 +766,7 @@ public class HalfEdgeDataStructure implements Serializable {
       halfEdgesFace = this.getHalfEdges(face);
 
       for (int j = 0; j < halfEdgesFace.size(); j++) {
-        if (((halfEdgesFace.get(j).getEdge().equals(heL.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heL.getVertex())))
-            || ((halfEdgesFace.get(j).getEdge().equals(heR.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heR.getVertex())))) {
+        if (((halfEdgesFace.get(j).getEdge().equals(heL.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heL.getVertex()))) || ((halfEdgesFace.get(j).getEdge().equals(heR.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heR.getVertex())))) {
           faceList.add(face);
         }
       }
