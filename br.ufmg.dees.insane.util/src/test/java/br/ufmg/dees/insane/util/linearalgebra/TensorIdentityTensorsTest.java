@@ -63,12 +63,10 @@ public class TensorIdentityTensorsTest extends TestCase {
     v1.setValue(1, 1.0);
     v1.setValue(2, 2.0);
     v1.setValue(3, 3.0);
-
     v2 = new Tensor(1);
     v2.setValue(1, 4.0);
     v2.setValue(2, 5.0);
     v2.setValue(3, 6.0);
-   
   }
   
   public void testIdoti() {
