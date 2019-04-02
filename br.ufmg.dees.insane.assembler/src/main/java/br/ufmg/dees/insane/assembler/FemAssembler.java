@@ -43,9 +43,6 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.MatrixFactory;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -94,9 +91,6 @@ public class FemAssembler implements Assembler, Serializable {
   /** Indicates if the equation system is singular or not. */
   private boolean isSingular = false;
   
-  private MatrixFactory matrixFactory;
-
-  private Solver.SolverType solverType;
 
   @Override
   public Model getModel() {
@@ -263,8 +257,7 @@ public class FemAssembler implements Assembler, Serializable {
 
   @Override
   public IMatrix getCuu() throws Exception {
-    IMatrix kr = this.matrixFactory.createMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-    //IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+    IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
     ListIterator<Element> elements = femmodel.getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
