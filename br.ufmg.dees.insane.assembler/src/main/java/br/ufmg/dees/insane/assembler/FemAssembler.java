@@ -2763,14 +2763,4 @@ public class FemAssembler implements Assembler, Serializable {
       element.setIterationEnd();
     }
   }
-
-  @Override
-  public void setSolverType(SolverType solverType) {
-    this.solverType = solverType;
-  }
-
-  @Override
-  public SolverType getSolverType() {
-    return this.solverType;
-  }
 }

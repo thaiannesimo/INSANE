@@ -3,7 +3,6 @@ package br.ufmg.dees.insane.util.linearalgebra.solver;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.SparsePetscMatrix;
 
-import cern.colt.Arrays;
 import insanepetsc.PestcJni;
 
 public class PetscBiConjugateGradient extends Solver {

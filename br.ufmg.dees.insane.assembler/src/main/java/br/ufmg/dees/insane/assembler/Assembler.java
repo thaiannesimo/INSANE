@@ -829,8 +829,4 @@ public interface Assembler {
     }
   }
 
-  public void setSolverType(Solver.SolverType st);
-
-  public Solver.SolverType getSolverType();
-
 }

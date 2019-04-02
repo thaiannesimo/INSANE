@@ -668,6 +668,9 @@ public class FillingModelDataFromAnsysFiles {
           } else if (tipo.equalsIgnoreCase("SOLID186")) {
             gL = 3;
             ref = 2;
+          } else if (tipo.equalsIgnoreCase("SOLID285")) {
+            gL = 3;
+            ref = 2;
           } else if (tipo.equalsIgnoreCase("SOLID187")) {
             gL = 3;
             ref = 3;
