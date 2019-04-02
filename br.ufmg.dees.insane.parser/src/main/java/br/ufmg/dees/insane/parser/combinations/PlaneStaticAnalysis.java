@@ -485,7 +485,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   @Override
   public void addMaterial(String label, String instance, HashMap<String, Double> map) {
     if (this.getAnalysisModel() instanceof MicromorphicMediaPlane && !instance.equals(MicromorphicLinearElasticIsotropic.class.getSimpleName())) {
-      map.put(MaterialKeys.L_CH, 0.05); // Default: l_ch = 500 mm
+      map.put(MaterialKeys.L_CH, 0.05); // Default: l_ch = 50 mm
       super.addMaterial(label, instance, map);
       super.getMaterialsMap().get(label).setMicrocontinuumGeometry(SquareMicrocontinuum.DESCRIPTION);
     } else {
