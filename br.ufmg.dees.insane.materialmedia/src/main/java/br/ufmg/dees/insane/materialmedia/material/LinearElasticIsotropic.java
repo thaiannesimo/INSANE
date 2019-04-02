@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.Grid;
+import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlaneStrain;
 import br.ufmg.dees.insane.analysismodel.MicromorphicMediaPlaneStress;
 import br.ufmg.dees.insane.analysismodel.PlaneFrame;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
@@ -38,6 +39,7 @@ import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -222,7 +224,15 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
       // this.getMaterialValues(Material.SHEAR_FACTOR));
       // materialValues.put(Material.DENSITY,
       // this.getMaterialValues(Material.DENSITY));
-    } else if (am instanceof ReissnerMindlinPlate) {
+    } else if (am instanceof MicromorphicMediaPlaneStrain) {
+      materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
+      materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
+      // materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
+      // materialValues.put(Material.SHEAR_FACTOR,
+      // this.getMaterialValues(Material.SHEAR_FACTOR));
+      // materialValues.put(Material.DENSITY,
+      // this.getMaterialValues(Material.DENSITY));
+    }  else if (am instanceof ReissnerMindlinPlate) {
       materialValues.put(Material.ELASTICITY, this.getMaterialValues(Material.ELASTICITY));
       materialValues.put(Material.POISSON, this.getMaterialValues(Material.POISSON));
       // materialValues.put(Material.THERMAL_COEFF, this.getMaterialValues(Material.THERMAL_COEFF));
@@ -234,6 +244,11 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
       materialValues = this.getMaterialValues();
     }
     return materialValues;
+  }
+  
+  @Override
+  public boolean isCombinable(ConstitutiveModel cm, AnalysisModel am) {
+    return true;
   }
 
 }

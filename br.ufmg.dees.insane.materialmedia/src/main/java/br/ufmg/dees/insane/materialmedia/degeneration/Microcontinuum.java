@@ -51,22 +51,29 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
   /** The contour (micro)degeneration list of this microcontinuum. */
   private final ArrayList<Degeneration> contourDegenerations = new ArrayList<Degeneration>();
   
+  private IMatrix initialConstitutiveModule;
+  
   @Override
   public IMatrix mountC() throws Exception {
-    Representation repr = this.getRepresentation();
-    AnalysisModel am = repr.getAnalysisModel();   
-    int nDualInternalVariables = am.getNumberOfDualInternalVariables();
-    int nInternalVariables = am.getNumberOfInternalVariables();
-    IMatrix constitutiveModule = new IMatrix(nDualInternalVariables, nInternalVariables);
-    IVector internalVariablesElementaryState = new IVector(nInternalVariables);
-    for (int i = 0; i < nInternalVariables; i++) {
-      internalVariablesElementaryState.zero();
-      internalVariablesElementaryState.setElement(i, 1.0);
-      constitutiveModule.setColumn(i, this.mountConstitutiveModuleColumnByHomogenization(internalVariablesElementaryState, (byte) 3));
+    if (initialConstitutiveModule == null) {
+      Representation repr = this.getRepresentation();
+      AnalysisModel am = repr.getAnalysisModel();
+      int nDualInternalVariables = am.getNumberOfDualInternalVariables();
+      int nInternalVariables = am.getNumberOfInternalVariables();
+      IMatrix constitutiveModule = new IMatrix(nDualInternalVariables, nInternalVariables);
+      IVector internalVariablesElementaryState = new IVector(nInternalVariables);
+      for (int i = 0; i < nInternalVariables; i++) {
+        internalVariablesElementaryState.zero();
+        internalVariablesElementaryState.setElement(i, 1.0);
+        constitutiveModule.setColumn(i, this.mountConstitutiveModuleColumnByHomogenization(internalVariablesElementaryState, (byte) 3));
+      }
+      constitutiveModule.add(constitutiveModule.transpose3());
+      constitutiveModule.scale(0.5);
+      this.initialConstitutiveModule = am.modifyDualInternalVariablesOperator(constitutiveModule, this.getGeometricProperties());
+      return initialConstitutiveModule;
+    } else {
+      return initialConstitutiveModule;
     }
-    constitutiveModule.add(constitutiveModule.transpose3());
-    constitutiveModule.scale(0.5);
-    return am.modifyDualInternalVariablesOperator(constitutiveModule, this.getGeometricProperties());
   }
   
   @Override
