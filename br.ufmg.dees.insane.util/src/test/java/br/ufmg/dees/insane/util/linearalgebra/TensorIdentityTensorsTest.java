@@ -50,6 +50,8 @@ public class TensorIdentityTensorsTest extends TestCase {
   
   private Tensor v1;
   private Tensor v2;
+  private Tensor dijkpq;
+  private Tensor epqlm;
   
   
   /**
@@ -59,6 +61,7 @@ public class TensorIdentityTensorsTest extends TestCase {
    */
   @Before
   public void setUp() throws Exception {
+    
     v1 = new Tensor(1);
     v1.setValue(1, 1.0);
     v1.setValue(2, 2.0);
@@ -67,6 +70,69 @@ public class TensorIdentityTensorsTest extends TestCase {
     v2.setValue(1, 4.0);
     v2.setValue(2, 5.0);
     v2.setValue(3, 6.0);
+    
+    dijkpq = new Tensor(5);
+    dijkpq.setValue(1, 1, 1, 1, 1, 1.0);
+    dijkpq.setValue(1, 1, 2, 1, 2, 2.0);
+    dijkpq.setValue(1, 1, 2, 2, 1, 2.0);
+    dijkpq.setValue(1, 2, 1, 1, 2, 2.0);
+    dijkpq.setValue(1, 2, 1, 2, 1, 2.0);
+    dijkpq.setValue(2, 2, 2, 2, 2, 8.0);
+    dijkpq.setValue(2, 1, 2, 1, 2, 6.0);
+    dijkpq.setValue(2, 1, 2, 2, 1, 6.0);
+    dijkpq.setValue(2, 2, 1, 1, 2, 6.0);
+    dijkpq.setValue(2, 2, 1, 2, 1, 6.0);
+    
+    epqlm = new Tensor(5);
+    epqlm.setValue(1, 1, 1, 1, 10.0);
+    epqlm.setValue(1, 1, 2, 2, 3.0);
+    epqlm.setValue(2, 2, 1, 1, 3.0);
+    epqlm.setValue(2, 2, 2, 2, 10.0);
+    epqlm.setValue(1, 2, 1, 2, 5.0);
+    epqlm.setValue(1, 2, 2, 1, 5.0);
+    epqlm.setValue(2, 1, 1, 2, 5.0);
+    epqlm.setValue(2, 1, 2, 1, 5.0);
+
+  }
+  
+  /** dijkpq*epqlm.
+   */
+  public void testIjkpqdotpqlm() {
+    
+    System.out.println("------------------------------------------------- \n");
+    System.out.println("fifth-Order Tensor * fouth-order  Tensor = fifth-order Tensor \n");
+    
+    double res11111 = dijkpq.ijkpqdotpqlm(epqlm).getValue(1, 1, 1, 1, 1);   
+    assertEquals(10.0, res11111, 0.0);
+    double res11122 = dijkpq.ijkpqdotpqlm(epqlm).getValue(1, 1, 1, 2, 2);   
+    assertEquals(3.0, res11122, 0.0);
+    double res11212 = dijkpq.ijkpqdotpqlm(epqlm).getValue(1, 1, 2, 1, 2);   
+    assertEquals(20.0, res11212, 0.0);
+    double res11221 = dijkpq.ijkpqdotpqlm(epqlm).getValue(1, 1, 2, 2, 1);   
+    assertEquals(20.0, res11221, 0.0);
+    double res12112 = dijkpq.ijkpqdotpqlm(epqlm).getValue(1, 2, 1, 1, 2);   
+    assertEquals(20.0, res12112, 0.0);
+    double res12121 = dijkpq.ijkpqdotpqlm(epqlm).getValue(1, 2, 1, 2, 1);   
+    assertEquals(20.0, res12121, 0.0);
+    
+    double res22222 = dijkpq.ijkpqdotpqlm(epqlm).getValue(2, 2, 2, 2, 2);   
+    assertEquals(80.0, res22222, 0.0);
+    double res22211 = dijkpq.ijkpqdotpqlm(epqlm).getValue(2, 2, 2, 1, 1);   
+    assertEquals(24.0, res22211, 0.0);
+    double res21212 = dijkpq.ijkpqdotpqlm(epqlm).getValue(2, 1, 2, 1, 2);   
+    assertEquals(60.0, res21212, 0.0);
+    double res21221 = dijkpq.ijkpqdotpqlm(epqlm).getValue(2, 1, 2, 2, 1);   
+    assertEquals(60.0, res21221, 0.0);
+    double res22112 = dijkpq.ijkpqdotpqlm(epqlm).getValue(2, 2, 1, 1, 2);   
+    assertEquals(60.0, res22112, 0.0);
+    double res22121 = dijkpq.ijkpqdotpqlm(epqlm).getValue(2, 2, 1, 2, 1);   
+    assertEquals(60.0, res22121, 0.0);
+    
+    Tensor ans = dijkpq.ijkpqdotpqlm(epqlm);
+
+    System.out.println("ans = " + ans);
+        
+        
   }
   
   public void testIdoti() {
@@ -74,6 +140,8 @@ public class TensorIdentityTensorsTest extends TestCase {
     assertEquals(32.0,res, 0.0);
   }
 
+  
+  
   /**
    * Test for the fourth-order identity tensor
    * 
