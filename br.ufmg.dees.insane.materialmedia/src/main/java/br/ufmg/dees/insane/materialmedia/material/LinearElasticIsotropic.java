@@ -39,7 +39,6 @@ import br.ufmg.dees.insane.analysismodel.PlaneTruss;
 import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.SpaceFrame;
 import br.ufmg.dees.insane.analysismodel.SpaceTruss;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -244,11 +243,6 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
       materialValues = this.getMaterialValues();
     }
     return materialValues;
-  }
-  
-  @Override
-  public boolean isCombinable(ConstitutiveModel cm, AnalysisModel am) {
-    return true;
   }
 
 }

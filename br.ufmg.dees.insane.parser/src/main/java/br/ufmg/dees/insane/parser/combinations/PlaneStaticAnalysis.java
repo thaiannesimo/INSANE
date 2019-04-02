@@ -55,7 +55,6 @@ import br.ufmg.dees.insane.materialmedia.material.IfiMaterial;
 import br.ufmg.dees.insane.materialmedia.material.JuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LemaitreMaterial;
-import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MaterialKeys;
 import br.ufmg.dees.insane.materialmedia.material.MazarsDamage;
@@ -159,8 +158,6 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
   private boolean withCrackPropagation;
 
   private boolean onlyOneCrack;
-  
-  private LinearElasticConstModel linearElasticConstModel;
 
   /* The keys of the applicable constitutive models */
 
@@ -213,9 +210,6 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
     super.setDegenerationsMap(new HashMap<String, Degeneration>());
     super.setEnrichmentMap(new HashMap<String, EnrichmentType>());
     super.setDiscontinuityMap(new HashMap<String, LinkedList<Vertex>>());
-    
-    // Linear elastic constitutive model (It allows the combination with other constitutive models)
-    linearElasticConstModel = new LinearElasticConstModel();
 
     // Setting the default Degeneration
     this.addDegeneration("Section", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));
@@ -713,11 +707,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
         } else {
           element.setShape(super.getNcsQuadrilateralShape());
         }
-        if (super.getConstitutiveModel() instanceof LinearElasticConstModel || !(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() instanceof LinearElasticIsotropic)) {
-          element.setConstitutiveModel(super.getConstitutiveModel());
-        } else {
-          element.setConstitutiveModel(this.linearElasticConstModel);
-        }
+        element.setConstitutiveModel(super.getConstitutiveModel());
         element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
 
         if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
@@ -935,11 +925,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           element.setShape(super.getNcsQuadrilateralShape());
         }
         model.add(element.getShape());
-        if (super.getConstitutiveModel() instanceof LinearElasticConstModel || !(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() instanceof LinearElasticIsotropic)) {
-          element.setConstitutiveModel(super.getConstitutiveModel());
-        } else {
-          element.setConstitutiveModel(this.linearElasticConstModel);
-        }
+        element.setConstitutiveModel(super.getConstitutiveModel());
         element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
 
         if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
