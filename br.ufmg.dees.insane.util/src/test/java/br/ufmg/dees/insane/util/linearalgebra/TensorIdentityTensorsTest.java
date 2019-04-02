@@ -52,6 +52,8 @@ public class TensorIdentityTensorsTest extends TestCase {
   private Tensor v2;
   private Tensor dijkpq;
   private Tensor epqlm;
+  private Tensor ejkpq;
+  private Tensor dipqlm;
   
   
   /**
@@ -83,7 +85,7 @@ public class TensorIdentityTensorsTest extends TestCase {
     dijkpq.setValue(2, 2, 1, 1, 2, 6.0);
     dijkpq.setValue(2, 2, 1, 2, 1, 6.0);
     
-    epqlm = new Tensor(5);
+    epqlm = new Tensor(4);
     epqlm.setValue(1, 1, 1, 1, 10.0);
     epqlm.setValue(1, 1, 2, 2, 3.0);
     epqlm.setValue(2, 2, 1, 1, 3.0);
@@ -92,6 +94,29 @@ public class TensorIdentityTensorsTest extends TestCase {
     epqlm.setValue(1, 2, 2, 1, 5.0);
     epqlm.setValue(2, 1, 1, 2, 5.0);
     epqlm.setValue(2, 1, 2, 1, 5.0);
+    
+    ejkpq = new Tensor(4);
+    ejkpq.setValue(1, 1, 1, 1, 10.0);
+    ejkpq.setValue(1, 1, 2, 2, 3.0);
+    ejkpq.setValue(2, 2, 1, 1, 3.0);
+    ejkpq.setValue(2, 2, 2, 2, 10.0);
+    ejkpq.setValue(1, 2, 1, 2, 5.0);
+    ejkpq.setValue(1, 2, 2, 1, 5.0);
+    ejkpq.setValue(2, 1, 1, 2, 5.0);
+    ejkpq.setValue(2, 1, 2, 1, 5.0);
+    
+    dipqlm = new Tensor(5);
+    dipqlm.setValue(1, 1, 1, 1, 1, 1.0);
+    dipqlm.setValue(1, 1, 2, 1, 2, 2.0);
+    dipqlm.setValue(1, 1, 2, 2, 1, 2.0);
+    dipqlm.setValue(1, 2, 1, 1, 2, 2.0);
+    dipqlm.setValue(1, 2, 1, 2, 1, 2.0);
+    dipqlm.setValue(2, 2, 2, 2, 2, 8.0);
+    dipqlm.setValue(2, 1, 2, 1, 2, 6.0);
+    dipqlm.setValue(2, 1, 2, 2, 1, 6.0);
+    dipqlm.setValue(2, 2, 1, 1, 2, 6.0);
+    dipqlm.setValue(2, 2, 1, 2, 1, 6.0);
+    
 
   }
   
@@ -129,6 +154,50 @@ public class TensorIdentityTensorsTest extends TestCase {
     assertEquals(60.0, res22121, 0.0);
     
     Tensor ans = dijkpq.ijkpqdotpqlm(epqlm);
+
+    System.out.println("ans = " + ans);
+        
+        
+  }
+  
+  /** ejkpq*dipqlm.
+   */
+  public void testJkpqdotipqlm() {
+    
+    System.out.println("------------------------------------------------- \n");
+    System.out.println("fourth-Order Tensor * fifth-order  Tensor = fifth-order Tensor \n");
+    
+    double res11111 = ejkpq.jkpqdotipqlm(dipqlm).getValue(1, 1, 1, 1, 1);   
+    assertEquals(10.0, res11111, 0.0);
+    double res11122 = ejkpq.jkpqdotipqlm(dipqlm).getValue(1, 1, 1, 2, 2);   
+    assertEquals(0.0, res11122, 0.0);
+    double res12211 = ejkpq.jkpqdotipqlm(dipqlm).getValue(1, 2, 2, 1, 1);   
+    assertEquals(3.0, res12211, 0.0);
+    double res11212 = ejkpq.jkpqdotipqlm(dipqlm).getValue(1, 1, 2, 1, 2);   
+    assertEquals(20.0, res11212, 0.0);
+    double res11221 = ejkpq.jkpqdotipqlm(dipqlm).getValue(1, 1, 2, 2, 1);   
+    assertEquals(20.0, res11221, 0.0);
+    double res12112 = ejkpq.jkpqdotipqlm(dipqlm).getValue(1, 2, 1, 1, 2);   
+    assertEquals(20.0, res12112, 0.0);
+    double res12121 = ejkpq.jkpqdotipqlm(dipqlm).getValue(1, 2, 1, 2, 1);   
+    assertEquals(20.0, res12121, 0.0);
+    
+    double res22222 = ejkpq.jkpqdotipqlm(dipqlm).getValue(2, 2, 2, 2, 2);   
+    assertEquals(80.0, res22222, 0.0);
+    double res21122 = ejkpq.jkpqdotipqlm(dipqlm).getValue(2, 1, 1, 2, 2);   
+    assertEquals(24.0, res21122, 0.0);
+    double res22211 = ejkpq.jkpqdotipqlm(dipqlm).getValue(2, 2, 2, 1, 1);   
+    assertEquals(0.0, res22211, 0.0);
+    double res21212 = ejkpq.jkpqdotipqlm(dipqlm).getValue(2, 1, 2, 1, 2);   
+    assertEquals(60.0, res21212, 0.0);
+    double res21221 = ejkpq.jkpqdotipqlm(dipqlm).getValue(2, 1, 2, 2, 1);   
+    assertEquals(60.0, res21221, 0.0);
+    double res22112 = ejkpq.jkpqdotipqlm(dipqlm).getValue(2, 2, 1, 1, 2);   
+    assertEquals(60.0, res22112, 0.0);
+    double res22121 = ejkpq.jkpqdotipqlm(dipqlm).getValue(2, 2, 1, 2, 1);   
+    assertEquals(60.0, res22121, 0.0);
+    
+    Tensor ans = ejkpq.jkpqdotipqlm(dipqlm);
 
     System.out.println("ans = " + ans);
         
