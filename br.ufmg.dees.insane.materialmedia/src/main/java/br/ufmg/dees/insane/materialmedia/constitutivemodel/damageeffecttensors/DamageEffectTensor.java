@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors;
 
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmOrthotropicPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterSmearedCracking;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.util.HashMap;
@@ -17,25 +16,12 @@ import java.util.HashMap;
  */
 public class DamageEffectTensor {
   
-  /** W_1 variável de dano na direção 1. */
-  public static final String W_1 = "W1";
-
-  /** W_2 variável de dano na direção 2. */
-  public static final String W_2 = "W2";
-
-  /** DW_1 derivada da variável de dano na direção 1. */
-  //onde usar?? devo calcular de novo como fiz?
-  public static final String DW_1 = "DW1";
-
-  /** DW_1 derivada da variável de dano na direção 2. */
-  public static final String DW_2 = "DW2";
-
-  /** Método para cálculo da variável fi = (1 -d)^0.5 na direção 1
+  /** Método para cálculo da variável fi = (1 -d)^0.5 na direção 1.
    * @param cv variáveis constitutivas
    * @return fi1
    */
   public double getFi1(HashMap<Object, Object> cv) {
-    double w1 =  (Double) cv.get(MlfoCmFixedScPlaneStressFilter.W_1);
+    double w1 =  (Double) cv.get(MlfoCmTensorialDamageFilterSmearedCracking.W_1);
     double fi1 = Math.pow((1.0 - w1),(0.5));
     return fi1;
   }
@@ -44,7 +30,7 @@ public class DamageEffectTensor {
    * @param cv variáveis constitutivas
    * @return fi2   */
   public double getFi2(HashMap<Object, Object> cv) {
-    double w2 =  (Double) cv.get(MlfoCmOrthotropicPlaneStressFilter.W_2);
+    double w2 =  (Double) cv.get(MlfoCmTensorialDamageFilterSmearedCracking.W_2);
     double fi2 = Math.pow((1.0 - w2),(0.5));
     return fi2;
   }
