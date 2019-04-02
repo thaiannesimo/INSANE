@@ -13,19 +13,24 @@ import java.util.HashMap;
  * @since 01/04/2019.
  *
  */
-public class MlfoCmOrthotropicPlaneStressFilter extends MlfConstitutiveModelFilter implements Serializable {
+public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialDamageFilter implements Serializable {
   
   private static final long serialVersionUID = 1L;
 
   /** The strain eigenvalues matrix. */
   public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
 
+  /** W_1 variável de dano na direção 1. */
   public static final String W_1 = "W1";
 
+  /** W_2 variável de dano na direção 2. */
   public static final String W_2 = "W2";
 
+  /** DW_1 derivada da variável de dano na direção 1. */
+  //onde usar?? devo calcular de novo como fiz?
   public static final String DW_1 = "DW1";
 
+  /** DW_1 derivada da variável de dano na direção 2. */
   public static final String DW_2 = "DW2";
 
   public static final String KAPPA_1 = "KAPPA_1";
@@ -46,7 +51,7 @@ public class MlfoCmOrthotropicPlaneStressFilter extends MlfConstitutiveModelFilt
   //private boolean isFirst2 = true;
 
   /** Constructs this Constitutive Model. */
-  public MlfoCmOrthotropicPlaneStressFilter() {
+  public MlfoCmTensorialDamageFilterSmearedCracking() {
     this.setSymmetrized(true);
   }
   
@@ -102,13 +107,17 @@ public class MlfoCmOrthotropicPlaneStressFilter extends MlfConstitutiveModelFilt
    * @return directionRateChangeStiffness1.
    */
   public Tensor directionRateChangeStiffness(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    
     Tensor directionRateChangeStiffness = new Tensor(5);
+    Tensor derivedDamageEffectTensor = this.damageEffect.getDerivedDamageEffectTensor(cv);
+    Tensor damageEffectTensor = this.damageEffect.getDamageEffectTensor(cv);
+    Tensor constitutiveMatrix = this.getElasticTensor(am, mat, cv);
     
-    //Tensor directionRateChangeStiffness1 = this.directionRateChangeStiffness1(am, mat, cv);
-    //Tensor directionRateChangeStiffness2 = this.directionRateChangeStiffness2(am, mat, cv);
-    //preciso setar os dois tensores acima no tensor de quinta ordem,
-    //ainda nao há metodo para isso?
+    directionRateChangeStiffness = derivedDamageEffectTensor.ijkpqdotpqlm(constitutiveMatrix);
+    directionRateChangeStiffness = directionRateChangeStiffness.ijkpqdotpqlm(damageEffectTensor);
+    directionRateChangeStiffness.add((damageEffectTensor.ijmndotklmn(constitutiveMatrix)).jkpqdotipqlm(derivedDamageEffectTensor));
     
+    //conferir  
     
     return directionRateChangeStiffness;
   }
