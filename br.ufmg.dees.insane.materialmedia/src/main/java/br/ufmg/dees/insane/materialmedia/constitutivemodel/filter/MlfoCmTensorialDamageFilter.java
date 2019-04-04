@@ -40,6 +40,16 @@ public abstract class MlfoCmTensorialDamageFilter extends MlfConstitutiveModelFi
   public static final String IS_DAMAGE = "IS_DAMAGE";
   
   private DamageEffectTensor damageEffect;
+  
+  
+  public MlfoCmTensorialDamageFilter(String tipo) {
+    
+  }
+  
+  /** Constructs this Constitutive Model. */
+  public MlfoCmTensorialDamageFilter() {
+    
+  }
 
   public DamageEffectTensor getDamageEffect() {
     return damageEffect;
