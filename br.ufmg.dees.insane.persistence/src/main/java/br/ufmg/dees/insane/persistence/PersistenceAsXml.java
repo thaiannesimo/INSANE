@@ -26,37 +26,6 @@
 
 package br.ufmg.dees.insane.persistence;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.impl.builder.StAXOMBuilder;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -279,6 +248,9 @@ import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2D;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2DShifted;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape3DShifted;
+import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
+import br.ufmg.dees.insane.model.numericalintegration.MappingAndSubdivisionOfElements;
+import br.ufmg.dees.insane.model.numericalintegration.SubdivisionOfElements;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.BellShapedFunctionDirection;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.CrackGrowthDirectionLaw;
@@ -383,6 +355,38 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.impl.builder.StAXOMBuilder;
+
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
@@ -503,6 +507,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof HpCloudModel) {
       fillEnrichmentListFromFile(fileName);
     }
+    fillNumIntegrationRedefinitionFromFile(fileName);
     fillProblemDriverFromFile(fileName);
     fillGlobalAnalysisModelFromFile(fileName);
     fillConstraintImpositionMethodFromFile(fileName);
@@ -1851,6 +1856,61 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     } catch (Exception e) {
       System.out.println("Error fill nonlocal Parameters");
+    }
+  }
+
+  /**
+   * This method fills the redefinition of numerical integration data.
+   * 
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillNumIntegrationRedefinitionFromFile(String fileName) throws Exception {
+    NumericalIntegrationDataManager numIntegrationDm = null;
+        
+    try {
+      OMElement root = readXmlFile(fileName);
+      String ns = root.getNamespace().getNamespaceURI();
+      String text;
+
+      // Read "<Model ...>"
+      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+      // Read "<NumericalIntegrationRedefition>"
+      OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "NumIntegrationRedefinition"));
+      if (!(xmlElement == null)) {
+        // Read "<IsRedefinition>"
+        OMElement nmElement = xmlElement.getFirstChildWithName(new QName(ns, "IsRedefinition"));
+        text = nmElement.getText().trim();
+        if (!(nmElement == null)) {
+          boolean isRedefinition = Boolean.parseBoolean(text);
+          numIntegrationDm = new NumericalIntegrationDataManager(this.getModel());
+          numIntegrationDm.setRedefinition(isRedefinition);
+          model.setNumericalIntegrationDataManager(numIntegrationDm);
+        }
+  
+        // Read "<SplitStrategy>"
+        OMElement sstElement = xmlElement.getFirstChildWithName(new QName(ns, "SplitStrategy"));
+        if(!(sstElement == null)) {
+          if((sstElement.getAttributeValue(new QName(null, "class"))).trim().equals("SubdivisionOfElements")) {
+            SubdivisionOfElements subdivisionElm = new SubdivisionOfElements();
+   
+          }   
+        }
+        
+        // Read "<CrackTipStrategy>"
+        OMElement ctstElement = xmlElement.getFirstChildWithName(new QName(ns, "CrackTipStrategy"));
+        if(!(ctstElement == null)) {
+          if((ctstElement.getAttributeValue(new QName(null, "class"))).trim().equals("MappingAndSubdivisionOfElements")) {
+            MappingAndSubdivisionOfElements mapsubdivisionElm = new MappingAndSubdivisionOfElements();
+    
+          }   
+        } 
+       } // end of if (!(xmlElement==null))
+    } catch (Exception e) {
+      System.out.println("Error fill Numerical Integration Data Manager!");
+      System.out.println(e.getLocalizedMessage());
+      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
   }
 
