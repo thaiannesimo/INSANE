@@ -135,12 +135,15 @@ public class XmlWritterAnsysToFemModel {
     text.println("</Model>");
     text.println();
 
-    LoadingTranscription load = model.getCar()[0];
-    NodeTranscription[] nodeList = load.getNodalLoadList();
+    NodeTranscription[] nodeList = null;
+    if (model.isLoading()) {
+      LoadingTranscription load = model.getCar()[0];
+      nodeList = load.getNodalLoadList();
+    }
     text.println("\t<LoadingList>");
     text.println("\t  <Loading label='C1'>");
     
-    if (nodeList == null) {
+    if (!model.isLoading()) {
       text.println("\t     <NodeLoad node='1'>0 0 0</NodeLoad>");
     } else {
       for (NodeTranscription node : nodeList) {

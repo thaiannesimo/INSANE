@@ -136,6 +136,9 @@ public class ImportAnsysFilesCommand implements Command {
     if(files[5].exists() && files[5].isFile() && files[5].canRead()) {
       String nodalLoadListFile = files[5].getPath();
       transcriptor.setNodalLoadListFile(nodalLoadListFile);
+      transcriptor.getModel().setLoading(true);
+    } else {
+      files[5] = null;
     }
     
 

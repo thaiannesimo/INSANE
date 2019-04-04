@@ -43,6 +43,7 @@ public class TranscriptionModel {
   private String classC;
   private String problemP;
   private String analysis;
+  private boolean loading = false;
   private LoadingTranscription[] car;
 
   /**
@@ -409,6 +410,14 @@ public class TranscriptionModel {
    */
   public void setCar(LoadingTranscription[] car) {
     this.car = car;
+  }
+
+  public boolean isLoading() {
+    return loading;
+  }
+
+  public void setLoading(boolean loading) {
+    this.loading = loading;
   }
 
 }

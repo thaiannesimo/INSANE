@@ -147,7 +147,7 @@ public class TranscriptionAnsysToModelData {
       System.out.println(msg);
     }
     
-    if (!this.nodalLoadListFile.isEmpty()) {
+    if (this.nodalLoadListFile != null) {
       fiE = new FileReader(this.nodalLoadListFile);
       FillingModelDataFromAnsysFiles.readNodalLoadList(fiE, model, val[0]);
     }
