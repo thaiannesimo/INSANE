@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
@@ -132,6 +133,9 @@ public abstract class Model extends Observable {
 
   /** This Model's Elements list for Triangulation. */
   private final ArrayList<Element> elementsToTriangulation = new ArrayList<Element>();
+
+  /** This Model's NumericalIntegrationDataManager. */
+  private NumericalIntegrationDataManager NumericalIntegrationDataManager;
 
   /**
    * Returns the integration scheme.
@@ -1009,6 +1013,21 @@ public abstract class Model extends Observable {
    */
   public double getPenaltyParameter() {
     return penaltyParameter;
+  }
+
+  /**
+   * Gets the numerical integration data manager.
+   * @return The numerical integration data manager
+   */
+  public NumericalIntegrationDataManager getNumericalIntegrationDataManager() {
+    return NumericalIntegrationDataManager;
+  }
+
+  /**
+   * @param numericalIntegrationDataManager The numerical integration data manager to set
+   */
+  public void setNumericalIntegrationDataManager(NumericalIntegrationDataManager numericalIntegrationDataManager) {
+    NumericalIntegrationDataManager = numericalIntegrationDataManager;
   }
 
 }
