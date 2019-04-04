@@ -54,7 +54,6 @@ import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
-import br.ufmg.dees.insane.assembler.datamanager.DataManager;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
@@ -94,7 +93,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
   @Override
   public void setAssembler(Assembler asb) {
     this.assembler = asb;
-    this.assembler.setSolverType(this.getSolverType());
     asb.init();
   }
 
@@ -153,10 +151,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
       sel.setAMatrix(cuu);
       
       //Solving Cuu System
-      startTime = System.currentTimeMillis();
+      startTime = System.nanoTime();
       sel.solveEquations();
-      endTime = System.currentTimeMillis();
-      System.out.printf("\nSolving CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
+      endTime = System.nanoTime();
+      System.out.printf("\nSolving CUU(%6d x %6d) took %d ns\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
          
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
@@ -174,11 +172,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
       assembler.setNu(sel.getBVector());
       assembler.setXp();
       
-      DataManager dM = new DataManager();
-      
-//      byte[] bytes = dM.writeResults(this.assembler.getModel());
-//      dM.readResults(bytes, this.assembler.getModel());
-//      
       assembler.update();
 
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {

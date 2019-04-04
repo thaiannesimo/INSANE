@@ -16,8 +16,6 @@ public class SparsePetscMatrix extends IMatrix implements Serializable, Cloneabl
    */
   private int nrows;
   
-  public int rank;
-  
   /**
    * Values 
    */
@@ -29,24 +27,22 @@ public class SparsePetscMatrix extends IMatrix implements Serializable, Cloneabl
   private int[] rowPtr;
   
   /**
-   * Pointer of columns for the sparse matrix row-oriented
+   * Pointer of columns for the sparse matrix row-oriented.
    */
   private int[] colPtr;
 
-  private int[] colPtrMapped;
-  
   /**
-   * Total number of nonzeros
+   * Total number of nonzeros.
    */
   private int nnz;
   
   /**
-   * Number of non-zeros inside the rank's diagonal 
+   * Number of non-zeros inside the rank's diagonal.
    */
   private int[] dnnz;
   
   /**
-   * Number of non-zeros outside the rank's diagonal
+   * Number of non-zeros outside the rank's diagonal.
    */
   private int[] onnz;
   
@@ -54,13 +50,13 @@ public class SparsePetscMatrix extends IMatrix implements Serializable, Cloneabl
   
   private int sizeOfXuGlobal;
   
-  private long communicator;
+  private int[] colPtrMapped;
   
   private int iCache;
   private int jCache;
   private int kCache;
   
-  /**Constructor for the Sparse Petsc Matrix in the form of row-oriented
+  /**Constructor for the Sparse Petsc Matrix in the form of row-oriented.
    * @param rowPtr array containing the 
    * @param colPtr array containing the
    */
@@ -95,6 +91,14 @@ public class SparsePetscMatrix extends IMatrix implements Serializable, Cloneabl
 
   public void setColumnPointer(int[] colPtr) {
     this.colPtr = colPtr;
+  }
+  
+  public int[] getColPtrMapped() {
+    return colPtrMapped;
+  }
+  
+  public void setColPtrMapped(int[] colPtrMapped) {
+    this.colPtrMapped =  colPtrMapped;
   }
 
   public int getNnz() {
@@ -136,14 +140,7 @@ public class SparsePetscMatrix extends IMatrix implements Serializable, Cloneabl
   public void setSizeOfXuLocal(int sizeOfXuLocal) {
     this.sizeOfXuLocal = sizeOfXuLocal;
   }
-  
-  public long getCommunicator() {
-    return communicator;
-  }
-  
-  public void setCommunicator(long communicator) {
-    this.communicator = communicator;
-  }
+
   
   /**
    * Performs a binary search in order to locate an index in the sparse data structure.
@@ -152,6 +149,7 @@ public class SparsePetscMatrix extends IMatrix implements Serializable, Cloneabl
    * @param high the right index of the search range.
    * @return the index location in the row pointer ai int[] vector. If the row i is outside the range, returns -1.
    */
+  @SuppressWarnings("unused")
   private int binarySearch(int i, int low, int high) {
     int middle = low + (high - low) / 2;
     int imiddle = colPtr[middle];
@@ -226,14 +224,6 @@ public class SparsePetscMatrix extends IMatrix implements Serializable, Cloneabl
       // i, j);
       return 0;
     }
-  }
-
-  public int[] getColPtrMapped() {
-    return colPtrMapped;
-  }
-
-  public void setColPtrMapped(int[] colPtrMapped) {
-    this.colPtrMapped = colPtrMapped;
   }
   
 }

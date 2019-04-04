@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.assembler.FemAssemblerParallel;
+import br.ufmg.dees.insane.assembler.ParallelAssembler;
 import br.ufmg.dees.insane.assembler.datamanager.DataManager;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
@@ -20,51 +21,30 @@ public class ParallelSolutionApplication {
    * @param args arguments to the main method
    * @throws Exception Exception
    */
+  @SuppressWarnings("null")
   public static void main(String[] args) throws Exception {
     MPI.Init(args);
-    long start, end,startall, endall;
     int rank = MPI.COMM_WORLD.getRank();
     int size = MPI.COMM_WORLD.getSize();
-    
-//    int rank = MPI.COMM_WORLD.Rank();
-//    int size = MPI.COMM_WORLD.Size();
-    Model model = null;
-    FemAssemblerParallel asb = new FemAssemblerParallel();
+    ParallelAssembler asb = new FemAssemblerParallel();
     DataManager dataManager = asb.getDataManager();
     dataManager.rank = rank;
-    dataManager.size = size;
+    dataManager.size =  size;
     
+    //MPJ
+    //dataManager.rank = MPI.COMM_WORLD.Rank();
+    //dataManager.size = MPI.COMM_WORLD.Size();
+    //MPJ
+    
+    //Receiving the DataManager from INSANE
     if (rank == 0) {
-//      long start = System.nanoTime();
       ArrayList<byte[]> dataToSend = dataManager.getRemoteDataManager();
-//      long end = System.nanoTime();
-//      System.out.println("Rank 0 Received data in "+ (end - start)*Math.pow(10, -9));
-      
-      model = ParallelSolutionApplication.scatterData(dataManager, dataToSend, rank, size);
+      ParallelSolutionApplication.scatterData(dataManager, asb, dataToSend);
     } else {
       ArrayList<byte[]> dataToSend = null;
-      model = ParallelSolutionApplication.scatterData(dataManager,dataToSend, rank, size);
+      ParallelSolutionApplication.scatterData(dataManager, asb, dataToSend);
     }
-
-    startall = System.nanoTime();
-    start = System.nanoTime();
-    model.init();
-    end = System.nanoTime();
-    System.out.println("Rank " + rank +" took " + (end - start)*Math.pow(10, -9) + "s to model.init");
-    asb.setModel(model);
-    
-    start = System.nanoTime();
-    asb.numberEquationsParallel();
-    end = System.nanoTime();
-    System.out.println("Rank " + rank +" took " + (end - start)*Math.pow(10, -9) + "s to as.numberEquationsParallel");
-    
-    start = System.nanoTime();
-    asb.setSparseDs(rank);
-    end = System.nanoTime();
-    System.out.println("Rank " + rank +" took " + (end - start)*Math.pow(10, -9) + "s to as.setSparseDs");
-    
-    endall = System.nanoTime();
-    System.out.println("Rank " + rank +" took " + (endall - startall)*Math.pow(10, -9) + "s to endall");
+    asb.initParallel();
     
     SteadyStateParallel solution = new SteadyStateParallel();
     SolverType solverType = SolverType.getSolverTypeFromNumber(400);
@@ -74,42 +54,35 @@ public class ParallelSolutionApplication {
     ArrayList<byte[]> arrData;
     
     if (rank == 0) {  
-      int numLoadCombination = model.getLoadCombinationsList().size();
+      int numLoadCombination = asb.getModel().getLoadCombinationsList().size();
       arrData = new ArrayList<byte[]>(numLoadCombination * size);
     } else {
-      int numLoadCombination = model.getLoadCombinationsList().size();
+      int numLoadCombination = asb.getModel().getLoadCombinationsList().size();
       arrData = new ArrayList<byte[]>(numLoadCombination);
     }
     
-    int count = 0;
-    for (LoadCombination loadCombination: model.getLoadCombinationsList()) {
+    for (LoadCombination loadCombination: asb.getModel().getLoadCombinationsList()) {
       asb.addLoading(loadCombination);
       solution.executeParallel();
-      byte[] data = dataManager.writeResults(model);
+      byte[] data = dataManager.writeResults(asb);
       arrData.add(data);
-      count++;
     }
+    ParallelSolutionApplication.gatterData(dataManager, arrData, asb.getModel().getLoadCombinationsList().size());
     
-    long inicio = System.nanoTime();
-    ParallelSolutionApplication.gatterData(dataManager, arrData, rank, size, model.getLoadCombinationsList().size());
-    long fim = System.nanoTime();
-    System.out.println("Rank " + rank + " took " + (fim - inicio)*Math.pow(10, -9) + "s to gatterData");
-    
-    System.out.println("Finalizing mpi on rank" +rank +"\n");
+    System.out.println("Finalizing mpi on rank" + rank + "\n");
     MPI.Finalize();
 
   }
   
   /**MPI method to send data to others MPI processes.
    * @param dataManager Data Manager of the solution
+   * @param assembler 
    * @param dataToSend ArrayList of bytes from the serialized problem.
-   * @param rank my process rank
-   * @param size size of processes
-   * @return model
-   * @throws IOException Exception of I/O from readData
-   * @throws MPIException Exception in MPI
+   * @throws Exception Exception in MPI and I/O operations
    */
-  public static Model scatterData(DataManager dataManager, ArrayList<byte[]> dataToSend, int rank, int size) throws Exception {
+  public static void scatterData(DataManager dataManager, ParallelAssembler assembler, ArrayList<byte[]> dataToSend) throws Exception {
+    int rank = dataManager.rank;
+    int size = dataManager.size;
     if (rank == 0) {
       long start = System.nanoTime();
       for (int i = 1; i < size; i++) {
@@ -119,14 +92,14 @@ public class ParallelSolutionApplication {
       }
       long end = System.nanoTime();
       System.out.println("Rank 0 took " + (end - start)*Math.pow(10, -9) +"s to send all data");
-      return dataManager.readData(dataToSend.get(0));
+      dataManager.readData(dataToSend.get(0), assembler);
       
     } else {
       Status status = MPI.COMM_WORLD.probe(0, 1000);
       int length = status.getCount(MPI.BYTE);
       byte[] data = new byte[length];
       MPI.COMM_WORLD.recv(data, data.length, MPI.BYTE, 0, 1000);
-      return dataManager.readData(data);
+      dataManager.readData(data, assembler);
       
 //      Status status = MPI.COMM_WORLD.Probe(0, 1000);
 //      int length = status.Get_count(MPI.BYTE);
@@ -137,8 +110,9 @@ public class ParallelSolutionApplication {
   }
   
   
-  public static void gatterData(DataManager dataManager, ArrayList<byte[]> arrData, int rank, int size, int numLoadCombination) throws Exception {
-   
+  public static void gatterData(DataManager dataManager, ArrayList<byte[]> arrData, int numLoadCombination) throws Exception {
+    int rank = dataManager.rank;
+    int size = dataManager.size;
     if (rank == 0) {
       for (int i = 1; i < size; i++) {
         for (int j = 0; j < numLoadCombination; j++) {

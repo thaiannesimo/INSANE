@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.assembler.datamanager;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.assembler.ParallelAssembler;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -33,46 +34,11 @@ import java.util.HashMap;
 public class DataManager implements RemoteDataManager, Serializable {
   
   private static final long serialVersionUID = 1L;
-  public int size;
-  
+  public int size; 
   public int rank;
-  
-  public int sizeOfXuGlobal;
-  
-  public int sizeOfXpGlobal;
-  
-  public int sizeOfXp;
-  
-  public int sizeOfXu;
-    
-  public int sizeOfXuLocal;
-  
-  public int sizeOfXuNonLocal;
-  
-  public int sizeOfXpLocal;
-  
-  public int sizeOfXpNonLocal;
-  
   private int numProcesses;
-  
-  public int[] dofMapping;
-  
-  public boolean[] unkownDofLocation;
-  
-  public boolean[] prescribedDofLocation;
-  
-  public int[] rowPtr;
-  
-  public int[] colPtr;
-  
-  public int[] colPtrMapped;
-
-  public int nnz;
-  
-  public int[] dnnz;
-  
-  public int[] onnz;
-  
+  public HashMap<Integer, ArrayList<Element>> rankElementList;
+  public HashMap<Integer, ArrayList<Node>> rankNodeList;
   private ArrayList<byte[]> data;
 
   private static Registry registry;
@@ -107,12 +73,9 @@ public class DataManager implements RemoteDataManager, Serializable {
 
   /**Performs the serialization.
    * @param model model
-   * @param rankNodeList arraylist containing nodes for 
-   * @param rankElementList arraylist containing elemetos for each rank
    * @throws IOException Exception in IO
    */
-  public void writeData(Model model, HashMap<Integer, ArrayList<Node>> rankNodeList , 
-      HashMap<Integer, ArrayList<Element>> rankElementList, int sizeOfXu, int sizeOfXp) throws IOException {
+  public void writeData(Model model, int sizeOfXu, int sizeOfXp) throws IOException {
     
     this.data = new ArrayList<byte[]>(this.numProcesses);
     ByteArrayOutputStream oS = new ByteArrayOutputStream();
@@ -147,15 +110,14 @@ public class DataManager implements RemoteDataManager, Serializable {
       }
       
       //Writing Node List
-      dS.writeInt(rankNodeList.get(j).size());
-      for (Node node : rankNodeList.get(j)) {
+      dS.writeInt(this.rankNodeList.get(j).size());
+      for (Node node : this.rankNodeList.get(j)) {
         node.serialize(dS);
       }
    
       //Writing Element List
-
-      dS.writeInt(rankElementList.get(j).size());
-      for (Element element : rankElementList.get(j)) {
+      dS.writeInt(this.rankElementList.get(j).size());
+      for (Element element : this.rankElementList.get(j)) {
         element.serialize(dS);
       }
       
@@ -187,15 +149,16 @@ public class DataManager implements RemoteDataManager, Serializable {
    * @param data array of bytes containing the serialized problem
    * @throws IOException Exception in IO
    */
-  public Model readData(byte[] data) throws IOException {
+  public void readData(byte[] data, ParallelAssembler assembler) throws IOException {
     ByteArrayInputStream iS = new ByteArrayInputStream(data);
     DataInputStream dS = new DataInputStream(iS);
     
-    String modelString = dS.readUTF();
     Model model = null;
+    String modelString = dS.readUTF();
     if (modelString.equals(FemModel.class.getSimpleName())) {
       model = new FemModel();
     }
+    assembler.setModel(model);
     
     //Global Analysis Model
     AnalysisModel globalAnalysisModel = AnalysisModel.deserialize(dS);
@@ -251,25 +214,24 @@ public class DataManager implements RemoteDataManager, Serializable {
     }
     
     //Reading Size of Xu
-    this.sizeOfXuGlobal = dS.readInt();
+    assembler.setSizeOfXuGlobal(dS.readInt());
     
     //Writing Size of Xp
-    this.sizeOfXpGlobal = dS.readInt();
-    
-    return model;
+    assembler.setSizeOfXpGlobal(dS.readInt());
   }
   
   
   
-  /**
+  /** 
    * @param model
    * @param loadCombination
    * @return
-   * @throws IOException
+   * @throws IOException exception in I/O
    */
-  public byte[] writeResults(Model model) throws IOException {
+  public byte[] writeResults(ParallelAssembler assembler) throws IOException {
+    Model model = assembler.getModel();
     int nDof = model.getGlobalAnalysisModel().getNumberOfDof(1);
-    int nLocalNodes = (this.sizeOfXuLocal + this.sizeOfXpLocal);
+    int nLocalNodes = (assembler.getSizeOfXuLocal() + assembler.getSizeOfXpLocal());
     int buffSize = 2 * nLocalNodes * Double.SIZE * nDof + nLocalNodes * 20 + 20;  
     
     MyByteArrayOutputStream oS = new MyByteArrayOutputStream(buffSize);
@@ -495,6 +457,9 @@ public class DataManager implements RemoteDataManager, Serializable {
   }
   
   
+  /**
+   * @param arrData
+   */
   public void sendRemoteResults(ArrayList<byte[]> arrData) {
     try {
       registry = LocateRegistry.getRegistry("localhost", 5099);
@@ -515,11 +480,24 @@ public class DataManager implements RemoteDataManager, Serializable {
   }
   
   
-  private class MyByteArrayOutputStream extends ByteArrayOutputStream
-  {
-      public MyByteArrayOutputStream()           { super(); }
-      public MyByteArrayOutputStream(int size)   { super(size); }
-      public byte[] getBuffer() { return buf; }
+  /**
+   * @author gabriela
+   *
+   */
+  private class MyByteArrayOutputStream extends ByteArrayOutputStream {
+    @SuppressWarnings("unused")
+    public MyByteArrayOutputStream() { 
+      super();
+    }
+    
+    public MyByteArrayOutputStream(int size) {
+      super(size);
+    }
+    
+    
+    public byte[] getBuffer() { 
+      return buf;
+    }
   }
   
 }
