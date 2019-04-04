@@ -1,6 +1,10 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
-import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.numericalintegration.NumericalIntegrationRedefinition;
+
+import java.util.ListIterator;
 
 /**
  * A class representing a numerical integration modification for modeling crack tips. 
@@ -10,8 +14,12 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
  */
 public class NumericalIntegrationDataManager extends ModelDataManager{
 
+  /** Identification of numerical integration redefinition. */
+  private boolean isRedefinition = false;
+  
+  private NumericalIntegrationRedefinition numIntRedefinition;
   /**
-   * The constructor of this class
+   * The constructor of this class.
    */
   public NumericalIntegrationDataManager() {
     
@@ -19,23 +27,59 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
   
   /**
    * The constructor of this class.
-   * @param model fem model.
+   * @param model model.
    */
-  public NumericalIntegrationDataManager(FemModel model) {
+  public NumericalIntegrationDataManager(Model model) {
     this.setModel(model);
   }
 
   @Override
   public void init() {
-    // TODO Auto-generated method stub
     
   }
   
-  
+  @Override 
   public void compute() throws Exception{
-    throw new UnsupportedOperationException("Operation not supported");
-    
+    ListIterator<Element> itElm = this.getModel().getElementsList().listIterator();
+    while (itElm.hasNext()) {
+      Element elm = itElm.next();
+      if(elm.isSplit() && !elm.isRedefined() || elm.isCrackTipInside() && !elm.isRedefined()) {
+        getNumIntRedefinition().setElementToRedefine(elm);
+        getNumIntRedefinition().init();
+      }
+    } 
   }
+  
+  /** Return true if the numerical integration redefinition is going to be utilized
+   * or false otherwise.
+   * @return true or false
+   */
+  public boolean isRedefinition() {
+    return isRedefinition;
+  }
+
+  /** Sets true if the numerical integration redefinition is going to be utilized
+   * or false otherwise.
+   * @param isRedefinition
+   */
+  public void setRedefinition(boolean isRedefinition) {
+    this.isRedefinition = isRedefinition;
+  }
+
+  /** Returns the numerical integration redefinition
+   * @return Numerical integration redefinition
+   */
+  public NumericalIntegrationRedefinition getNumIntRedefinition() {
+    return numIntRedefinition;
+  }
+
+  /** Sets the numerical integration redefinition
+   * @param numIntRedefinition
+   */
+  public void setNumIntRedefinition(NumericalIntegrationRedefinition numIntRedefinition) {
+    this.numIntRedefinition = numIntRedefinition;
+  }
+
   
   
 }
