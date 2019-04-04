@@ -20,6 +20,8 @@ import java.util.HashMap;
  */
 public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialDamageFilter implements Serializable {
   
+  public static final String type = MlfoCmTensorialDamageFilterSmearedCracking.class.getSimpleName();
+  
   private static final long serialVersionUID = 1L;
 
   /** The transformation matrix. */
