@@ -151,10 +151,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
       sel.setAMatrix(cuu);
       
       //Solving Cuu System
-      startTime = System.currentTimeMillis();
+      startTime = System.nanoTime();
       sel.solveEquations();
-      endTime = System.currentTimeMillis();
-      System.out.printf("\nSolving CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
+      endTime = System.nanoTime();
+      System.out.printf("\nSolving CUU(%6d x %6d) took %d ns\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
          
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
