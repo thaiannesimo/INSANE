@@ -119,7 +119,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
       
       // ----------------------------------------------------------------------
 
-      return ((BemDegenerationForCsda) node.getDgn()).getDiscontActiveStatus();
+      //return ((BemDegenerationForCsda) node.getDgn()).getDiscontActiveStatus();
       
       // *)
       
