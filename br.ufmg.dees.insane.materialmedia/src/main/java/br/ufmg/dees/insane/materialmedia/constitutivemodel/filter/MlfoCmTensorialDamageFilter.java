@@ -41,14 +41,23 @@ public abstract class MlfoCmTensorialDamageFilter extends MlfConstitutiveModelFi
   
   private DamageEffectTensor damageEffect;
   
+  private boolean isFirst1 = true;
+  private boolean isFirst2 = true;
   
-  public MlfoCmTensorialDamageFilter(String tipo) {
-    
+  /** Construtor com o string tipo1 e tipo2.
+   * tipo1 define o tipo do modelo constitutivo 
+   * tipo2 definr o tipo do tensor de efeito de dano
+   * @param tipo1 tipo do modelo constitutivo
+   * @param tipo2 tipo do tensor de efeito de dano
+   */
+  //verificar se será necessário
+  public MlfoCmTensorialDamageFilter(String tipo1, String tipo2) {
+    this.setSymmetrized(true);
   }
   
   /** Constructs this Constitutive Model. */
   public MlfoCmTensorialDamageFilter() {
-    
+    this.setSymmetrized(true);
   }
 
   public DamageEffectTensor getDamageEffect() {
@@ -58,6 +67,34 @@ public abstract class MlfoCmTensorialDamageFilter extends MlfConstitutiveModelFi
   public void setDamageEffect(DamageEffectTensor damageEffect) {
     this.damageEffect = damageEffect;
   }
+
+  //precisa disso? nao estou entendendo
+  public boolean isFirst1() {
+    return isFirst1;
+  }
+
+  public void setFirst1(boolean isFirst1) {
+    this.isFirst1 = isFirst1;
+  }
+
+  public boolean isFirst2() {
+    return isFirst2;
+  }
+
+  public void setFirst2(boolean isFirst2) {
+    this.isFirst2 = isFirst2;
+  }
   
   
+  /** Método para criar instancia de um modelo constitutivo baseado em tensores de efeito de dano.
+   * @param tipo1 string tipo de modelo constitutivo
+   * @return cm modelo constitutivo
+   */
+  public static MlfoCmTensorialDamageFilter createInstance(String tipo1) {
+    MlfoCmTensorialDamageFilter cm = null;
+    if (tipo1.equals(MlfoCmTensorialDamageFilterSmearedCracking.type)) {
+      cm = new MlfoCmTensorialDamageFilterSmearedCracking();
+    }
+    return cm;
+  }
 }
