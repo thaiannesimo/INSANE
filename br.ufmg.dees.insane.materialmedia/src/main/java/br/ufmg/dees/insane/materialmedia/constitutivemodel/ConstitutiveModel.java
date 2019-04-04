@@ -43,6 +43,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotation
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStrainFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScSolidFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterSmearedCracking;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmThemodynamicalForceDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfgiCmDeviatoricVolumetricMicroPolarMazars;
@@ -878,6 +880,20 @@ public abstract class ConstitutiveModel {
       MlfoCmRotationalScSolidFilter filter = new MlfoCmRotationalScSolidFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    
+    //LÍVIA - INÍCIO
+    if ((constModel).equals("MLFOCM_TensorialDamageFilter_SmearedCracking")) {
+      cm = new UcmMultipleLoadingFunction();
+      //String tipo = constModel.substring(28);
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_TensorialDamageFilter_SmearedCracking");
+      MlfoCmTensorialDamageFilter filter =  new MlfoCmTensorialDamageFilterSmearedCracking();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+
+    }
+      
+    //}
+    //LÍVIA - FINAL
+    
     // *********************************************************
     // Initializing Constitutive models of degeneration models.
     // *********************************************************
