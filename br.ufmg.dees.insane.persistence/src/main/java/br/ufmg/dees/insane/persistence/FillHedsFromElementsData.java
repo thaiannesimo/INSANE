@@ -1740,6 +1740,87 @@ public class FillHedsFromElementsData {
     }
 
   }
+  
+  /**
+   * The method fill a face through their vertices and the face id and put it in the planar subdivision. Edges list of
+   * the face are filled, as well as the half-Edges list and Loops list. At last the face is added in the model.
+   * @param heModel data structure.
+   * @param vertices The List of vertices of this face.
+   * @param faceId The identification of this face.
+   * @param solid heds.
+   */
+  //O método está criando mais arestas do que existem na estruturas de dados
+  public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId, Solid solid) {
+    LinkedList<Edge> edges = heModel.getEdgesList();
+
+    int i;
+    Edge edge;
+    HalfEdge he;
+    // a loop is created
+    Loop loop = new Loop(faceId);
+    // this for creates the edges and halfeEdges and add them to the model.
+    for (i = 0; i < vertices.size(); i++) {
+      // Check if the vertice was added. If it does, search the respective
+      // vertex and put it
+      // on the list.
+      // If it doesn't just put it on the list.
+      if (checkVertex(vertices.get(i), solid.getVerticesList())) {
+        Vertex v = (searchVertex(vertices.get(i), solid.getVerticesList()));
+        // this.addVertex(v);
+        // Vertex v = this.verticesMap.get(vertices.get(i).getId());
+        int cont = vertices.indexOf(vertices.get(i));
+        vertices.remove(vertices.get(i));
+        vertices.add(cont, v);
+      } else {
+        solid.getVerticesList().add(vertices.get(i));
+      }
+      // Starts creating the data structure
+      if ((i + 1) == vertices.size()) {
+        // A edge is create.
+        edge = new Edge(vertices.get(i), vertices.getFirst());
+        edge.getRightHalfEdge().setLoop(loop);
+        edge.getLeftHalfEdge().setLoop(loop);
+        // Check if the edge exist. If it does, search the respective
+        // edge and put it on the
+        // list.
+        // If it doesn't create the edge and put it on the list.
+        if (checkEdge(edge, solid.getEdgesList())) {
+          edge = searchEdge(edge, solid.getEdgesList());
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          // The halfEdegs are created and add in the loop list of
+          // this face.
+          loop.getHalfEdgeList().add(he);
+        } else {
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          loop.getHalfEdgeList().add(he);
+          solid.getEdgesList().add(edge);
+          edges.add(edge);
+        }
+      } else {
+        edge = new Edge(vertices.get(i), vertices.get(i + 1));
+        edge.getRightHalfEdge().setLoop(loop);
+        edge.getLeftHalfEdge().setLoop(loop);
+        if (checkEdge(edge, solid.getEdgesList())) {
+          edge = searchEdge(edge, solid.getEdgesList());
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          loop.getHalfEdgeList().add(he);
+        } else {
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          loop.getHalfEdgeList().add(he);
+          solid.getEdgesList().add(edge);
+          edges.add(edge);
+        }
+      }
+
+    }
+    Face face = new Face(faceId, loop);
+    face.setPlanarSubdivision(solid);
+    loop.setFace(face);
+    solid.getFacesList().add(face);
+
+    LinkedList<Face> faces = heModel.getFacesList();
+    faces.add(face);
+  }
 
   /**
    * The method fill a face through their vertices and the face id and put it in
@@ -1751,7 +1832,7 @@ public class FillHedsFromElementsData {
    * @param faceId The identification of this face.
    * @param solid heds.
    */
-  public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId, Solid solid) {
+  public static void createFace1(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId, Solid solid) {
     LinkedList<Edge> edges = heModel.getEdgesList();
 
     int i;

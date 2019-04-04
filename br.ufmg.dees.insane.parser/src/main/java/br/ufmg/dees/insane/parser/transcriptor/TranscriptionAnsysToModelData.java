@@ -46,6 +46,7 @@ public class TranscriptionAnsysToModelData {
   private String nodeListFile;
   private String restraintsListFile;
   private String elementListFile;
+  private String nodalLoadListFile;
 
   /**
    * The constructor of this class.
@@ -139,13 +140,18 @@ public class TranscriptionAnsysToModelData {
     FileReader fiE = null;
     try {
       fiE = new FileReader(nomeArqElem);
-
       FillingModelDataFromAnsysFiles.readElement(fiE, model, ref, model.getSections()[0]);
 
     } catch (Exception e) {
       String msg = "DATA READING ERROR!!!\n" + e.getMessage();
       System.out.println(msg);
     }
+    
+    if (this.nodalLoadListFile != null) {
+      fiE = new FileReader(this.nodalLoadListFile);
+      FillingModelDataFromAnsysFiles.readNodalLoadList(fiE, model, val[0]);
+    }
+    
   }
 
   /**
@@ -242,6 +248,14 @@ public class TranscriptionAnsysToModelData {
    */
   public void setElementListFile(String elementListFile) {
     this.elementListFile = elementListFile;
+  }
+
+  public String getNodalLoadListFile() {
+    return nodalLoadListFile;
+  }
+
+  public void setNodalLoadListFile(String nodalLoadListFile) {
+    this.nodalLoadListFile = nodalLoadListFile;
   }
 
 }

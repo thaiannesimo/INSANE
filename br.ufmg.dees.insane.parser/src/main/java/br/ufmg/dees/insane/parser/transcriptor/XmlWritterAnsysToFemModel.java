@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.parser.transcriptor;
 
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.ElementTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.LoadingTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.MaterialTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.NodeTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.SectionTranscription;
@@ -134,9 +135,22 @@ public class XmlWritterAnsysToFemModel {
     text.println("</Model>");
     text.println();
 
+    NodeTranscription[] nodeList = null;
+    if (model.isLoading()) {
+      LoadingTranscription load = model.getCar()[0];
+      nodeList = load.getNodalLoadList();
+    }
     text.println("\t<LoadingList>");
     text.println("\t  <Loading label='C1'>");
-    text.println("\t     <NodeLoad node='1'>0 0 0</NodeLoad>");
+    
+    if (!model.isLoading()) {
+      text.println("\t     <NodeLoad node='1'>0 0 0</NodeLoad>");
+    } else {
+      for (NodeTranscription node : nodeList) {
+        text.println("\t     <NodeLoad node='" + node.getId() + "'>" + node.getLoadX() + " " + node.getLoadY()
+            + " " + node.getLoadZ() + " </NodeLoad>");
+      }
+    }
     text.println("\t  </Loading>");
     text.println("\t</LoadingList>");
     text.println();

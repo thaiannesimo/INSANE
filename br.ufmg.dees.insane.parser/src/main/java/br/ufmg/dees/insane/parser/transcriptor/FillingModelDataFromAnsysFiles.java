@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.parser.transcriptor;
 
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.ElementTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.ElementTypeTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.LoadingTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.MaterialTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.NodeTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.SectionTranscription;
@@ -668,6 +669,9 @@ public class FillingModelDataFromAnsysFiles {
           } else if (tipo.equalsIgnoreCase("SOLID186")) {
             gL = 3;
             ref = 2;
+          } else if (tipo.equalsIgnoreCase("SOLID285")) {
+            gL = 3;
+            ref = 2;
           } else if (tipo.equalsIgnoreCase("SOLID187")) {
             gL = 3;
             ref = 3;
@@ -735,6 +739,55 @@ public class FillingModelDataFromAnsysFiles {
     val[1] = ref;
 
     return val;
+  }
+  
+  public static void readNodalLoadList(FileReader fi, TranscriptionModel md, int gL) {
+    ArrayList<NodeTranscription> nodeList = new ArrayList<NodeTranscription>();
+    findLineStartingWithString(fi, "    NODE");
+    String line = "";
+    do {
+      try {
+        line = readLine(fi);
+        if (!line.startsWith("    NODE")) {
+          StringTokenizer st = new StringTokenizer(line);
+          int nt = st.countTokens();
+          String id;
+
+          if (nt == 4) {
+            id = st.nextToken().trim();
+            int number = Integer.parseInt(id);
+            String label = st.nextToken().trim();
+            double value = Double.parseDouble(st.nextToken().trim());
+            
+            NodeTranscription node = md.getNodes()[number - 1];
+            nodeList.add(node);
+            
+            switch (label) {
+              case "FX":
+                node.setLoadX(value);
+                break;
+              case "FY":
+                node.setLoadY(value);
+                break;
+              case "FZ":
+                node.setLoadZ(value);
+                break;
+              default:
+                break;
+            }
+          }
+        }
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+    } while (!line.equalsIgnoreCase(""));
+//    md.getCar()[0].setNodalLoadList((NodeTranscription[]) nodeList.toArray());
+    LoadingTranscription[] loadList = new LoadingTranscription[1];
+    LoadingTranscription loading = new LoadingTranscription();
+    NodeTranscription[] array = nodeList.toArray(new NodeTranscription[nodeList.size()]);
+    loading.setNodalLoadList(array);
+    loadList[0] = loading;
+    md.setCar(loadList);
   }
 
 }

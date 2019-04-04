@@ -36,6 +36,7 @@ public class LoadingTranscription {
 
   private String id;
   private String type;
+  private NodeTranscription[] nodalLoadList;
 
   /**
    * The constructor of this class.
@@ -94,6 +95,14 @@ public class LoadingTranscription {
    */
   public void setType(String type) {
     this.type = type;
+  }
+
+  public NodeTranscription[] getNodalLoadList() {
+    return nodalLoadList;
+  }
+
+  public void setNodalLoadList(NodeTranscription[] nodalLoadList) {
+    this.nodalLoadList = nodalLoadList;
   }
 
 }
