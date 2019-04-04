@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.assembler.datamanager.DataManager;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaInitialStrainLoad;
@@ -2876,7 +2877,7 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
   }
   
   /**
-   * 
+   * Method to create element list for each process.
    */
   @SuppressWarnings("unchecked")
   public void readRankElements() {
@@ -3083,6 +3084,23 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
     MetisJni.partMeshDual(eptr, einc, nn, epart, npart, cores);
     
     return npart;
+  }
+  
+  public void paintElements(int[] epart) {
+    //Create Materials
+    Material mat = this.femmodel.getMaterialsList().get(0);
+    int numProcess = this.dataManager.getNumProcesses();
+    for (int i = 0; i < numProcess; i++) {
+      Material newMat = Material.createInstance(mat.getClass().getSimpleName());
+      newMat.setLabel("Material" + (i + 1));
+      newMat.setMaterialValues(Material.ELASTICITY, mat.getMaterialValues(Material.ELASTICITY));
+      newMat.setMaterialValues(Material.POISSON, mat.getMaterialValues(Material.POISSON));
+      this.femmodel.add(newMat);
+    }
+    
+    for (Element e : this.femmodel.getElementsList()) {    
+     //e.Mat
+    }
   }
 
 }
