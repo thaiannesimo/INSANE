@@ -1124,10 +1124,10 @@ public class CompactOutput {
 
         FileWriter fstream = new FileWriter(file);
         BufferedWriter out = new BufferedWriter(fstream);
-        out.write("Traction results:" + "\n\n");
+//        out.write("Traction results:" + "\n\n");
         String spaces22 = "                      ";
         String spaces23 = "                    ";
-        out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX4 " + spaces23 + "RX5"
+        out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX2 " + spaces23 + "RX3"
             + "\n");
         out.close();
 

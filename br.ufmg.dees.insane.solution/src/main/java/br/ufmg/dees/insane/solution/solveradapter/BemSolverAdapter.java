@@ -308,7 +308,7 @@ public class BemSolverAdapter extends SolverAdapter {
 
     if (b.getSize() != db.getSize()) {
       db.setSize(b.getSize());
-    }
+    } 
     if (b.getSize() != bp.getSize()) {
       bp.setSize(b.getSize());
     }

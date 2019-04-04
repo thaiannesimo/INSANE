@@ -133,9 +133,9 @@ public class Shapes {
       
       if (elemType.equals(Shapes.CONSTANT2) || elemType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS)) {
         if (elemGeometry.equals(Shapes.QUADRILATERAL)) {
-          shape = model.getShape(BQ1Other2.class.getSimpleName());
+          shape = model.getShape(BQ1Other.class.getSimpleName());
           if (shape == null) {
-            shape = new BQ1Other2();
+            shape = new BQ1Other();
             model.add(shape);
           }
           return shape;

@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement2;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
 import br.ufmg.dees.insane.model.bemmodel.element.CellGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidenceGenerationCriteriaForConstantCell;
 import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidencesGenerationCriteria;
@@ -92,7 +93,7 @@ public class BemModel extends Model implements java.io.Serializable {
   //------------------------------------------------------------------------------------- insertion by Tiago - 15/01/2019
   /** @return the cell new incidences generation criterion. */
   public CellNewIncidencesGenerationCriteria getCellNewIncidencesGC() {
-    return cellNewIncidencesGC;
+    return cellNewIncidencesGC; 
   }
 
   /** @param cellGC the cell new incidences generation criterion. */
@@ -750,29 +751,36 @@ public class BemModel extends Model implements java.io.Serializable {
         double avrgR = 0.0;
         
         ListIterator<BemElement> constElems = getListOfConstantInternalElementsSharingANode(node).listIterator();
+        ListIterator<BemElement> linearDispJumpsElems = getListOfLinearDisplacementJumpsInternalElementsSharingANode(node).listIterator();
+        
         while (constElems.hasNext()) {
 
           BemElement element = (BemElement) constElems.next();
 
           double[] pointNaturalCoords = new double[element.getShape().getNumberOfNaturalCoords()];
           
-          double dR;
-          
-          if(element.getIncidence().size() == 2) {
-            double dR1 = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
-            double dR2 = node.getPoint().distance(element.getIncidence().get(1).getNode().getPoint());
-            dR = (dR1+dR2)/2;
-          } else {
-            dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
-          }
-          
-          //double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint()); / Original
+          double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint()); 
           
           avrgR = avrgR + dR;
 
           exIvarCE.add(element.getExtrapolatedInternalVariable(pointNaturalCoords).scale2(dR));
           exDIvarCE.add(element.getExtrapolatedDualInternalVariable(pointNaturalCoords).scale2(dR));
 
+        }
+        
+        while (linearDispJumpsElems.hasNext()) {
+
+          BemElement element = (BemElement) linearDispJumpsElems.next();
+
+          double[] pointNaturalCoords = new double[element.getShape().getNumberOfNaturalCoords()];
+          
+          pointNaturalCoords[0] = node.getPoint().getX();
+          
+          pointNaturalCoords[1] = node.getPoint().getY();
+          
+        exIvarCE.add(element.getExtrapolatedInternalVariable(pointNaturalCoords));
+        exDIvarCE.add(element.getExtrapolatedDualInternalVariable(pointNaturalCoords));
+          
         }
         
         if (getListOfConstantInternalElementsSharingANode(node).size() != 0) {
@@ -809,7 +817,8 @@ public class BemModel extends Model implements java.io.Serializable {
     for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
       BemElement e = (BemElement) el.next();
 
-      if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && !(e instanceof BemConstantElement || e instanceof BemConstantElement2)) {
+      if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) 
+          && !(e instanceof BemConstantElement) && !(e instanceof BemConstantElement2)) {
         nie.add(e);
       }
 
@@ -822,6 +831,23 @@ public class BemModel extends Model implements java.io.Serializable {
   /** This method gets a list constant internal elements which contains the given node in its geometry.
    * @param node A BemNode.
    * @return A list of internal elements.*/
+//  public ArrayList<BemElement> getListOfConstantInternalElementsSharingANode(BemNode node) {
+//
+//    ArrayList<BemElement> nie = new ArrayList<BemElement>();
+//
+//    for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
+//      BemElement e = (BemElement) el.next();
+//
+//      if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && (e instanceof BemConstantElement)) {
+//        nie.add(e);
+//      }
+//
+//    }
+//
+//    return nie;
+//
+//  }
+  
   public ArrayList<BemElement> getListOfConstantInternalElementsSharingANode(BemNode node) {
 
     ArrayList<BemElement> nie = new ArrayList<BemElement>();
@@ -829,9 +855,7 @@ public class BemModel extends Model implements java.io.Serializable {
     for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
       BemElement e = (BemElement) el.next();
 
-      if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && (e instanceof BemConstantElement)) {
-        nie.add(e);
-      } else if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && (e instanceof BemConstantElement2)) {
+      if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && (e instanceof BemElementWithEmbeddedDiscontLinearDisplacements && e.getIncidence().size() == 1)) {
         nie.add(e);
       }
 
@@ -840,6 +864,27 @@ public class BemModel extends Model implements java.io.Serializable {
     return nie;
 
   }
+  
+  // inserted by Tiago ----------------------------------------------------------------------------------------------------------
+  
+  public ArrayList<BemElement> getListOfLinearDisplacementJumpsInternalElementsSharingANode(BemNode node) {
+
+    ArrayList<BemElement> nie = new ArrayList<BemElement>();
+
+    for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
+      BemElement e = (BemElement) el.next();
+
+      if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && (e instanceof BemElementWithEmbeddedDiscontLinearDisplacements && e.getIncidence().size() == 2)) {
+        nie.add(e);
+      }
+
+    }
+
+    return nie;
+
+  }
+  
+  // inserted by Tiago ----------------------------------------------------------------------------------------------------------
   
   /** This method extrapolates to geometric nodes
    * (nodes which defines the geometry of constant elements, but is not an incidence)
@@ -856,6 +901,8 @@ public class BemModel extends Model implements java.io.Serializable {
       double avrgR = 0.0;
       
       ListIterator<BemElement> constElems = getListOfConstantInternalElementsSharingANode(node).listIterator();
+      ListIterator<BemElement> linearDispJumpsElems = getListOfLinearDisplacementJumpsInternalElementsSharingANode(node).listIterator();
+      
       while (constElems.hasNext()) {
 
         BemElement element = (BemElement) constElems.next();
@@ -872,6 +919,21 @@ public class BemModel extends Model implements java.io.Serializable {
           exDIvar.add(element.getExtrapolatedDualInternalVariable(pointNaturalCoords).scale2(dR));
           
         }
+        
+      }
+      
+      while (linearDispJumpsElems.hasNext()) {
+
+        BemElement element = (BemElement) linearDispJumpsElems.next();
+
+        double[] pointNaturalCoords = new double[element.getShape().getNumberOfNaturalCoords()];
+        
+        pointNaturalCoords[0] = node.getPoint().getX();
+        
+        pointNaturalCoords[1] = node.getPoint().getY();
+        
+      exIvar.add(element.getExtrapolatedInternalVariable(pointNaturalCoords));
+      exDIvar.add(element.getExtrapolatedDualInternalVariable(pointNaturalCoords));
         
       }
       

@@ -99,7 +99,7 @@ public abstract class SolverAdapter {
 
   /** @return the assembler */
   public Assembler getAssembler() {
-    return assembler;
+    return assembler; 
   }
 
   /** @param assembler the assembler to set */

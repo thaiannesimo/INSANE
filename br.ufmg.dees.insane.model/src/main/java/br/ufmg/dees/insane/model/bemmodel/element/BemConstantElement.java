@@ -60,7 +60,7 @@ public class BemConstantElement extends BemElement {
   private ElementNode elmNode;
 
   /** The incidences which determines the geometric corners of the constant element. */
-  private ArrayList<ElementNode> geometricIncidences = new ArrayList<ElementNode>();
+  private ArrayList<ElementNode> geometricIncidences = new ArrayList<ElementNode>(); 
 
   /** The Shape of this Element geometry. */
   private Shape geometricShape;

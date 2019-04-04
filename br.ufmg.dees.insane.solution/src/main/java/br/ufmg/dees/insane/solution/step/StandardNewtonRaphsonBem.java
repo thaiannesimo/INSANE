@@ -126,7 +126,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
       this.assignStepState(lf);
       
 
-      this.f = assembler.getFp(); 
+      this.f = assembler.getFp();  
 
 
       if(solverAdapter.updateAssemblerForNewNodesInTheCell(loadFactorTotal) == true) {

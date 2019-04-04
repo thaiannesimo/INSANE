@@ -46,7 +46,7 @@ public class BemModelCreator {
    */
   public static BemModel create(Solution solution, int discretizationFactor, int sfactor) {
 
-    BemModelInstance modI = null;
+    BemModelInstance modI = null; 
 
     // ----------------------------------------------------------------
 

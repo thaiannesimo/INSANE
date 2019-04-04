@@ -72,12 +72,12 @@ public class BemAnalysis implements Observer {
             .getNumberOfStepsStep()) {
 
           currentParameterFactor = s;
-          currentDiscretizationFactor = i;
+          currentDiscretizationFactor = i; 
           currentNumberOfSteps = j;
 
           currentStartingTime = System.currentTimeMillis();
 
-          assembler = AssemblerSelector.create();
+          assembler = AssemblerSelector.create(); 
           solution = AnalysisSelector.create(currentNumberOfSteps);
           model = BemModelCreator.create(solution, currentDiscretizationFactor, currentParameterFactor);
 

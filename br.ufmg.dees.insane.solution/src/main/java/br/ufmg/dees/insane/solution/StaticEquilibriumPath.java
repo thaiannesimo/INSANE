@@ -131,7 +131,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     this.step.setConstantLoad(this.getAssembler().setConstantLoad());
 
     do {
-      if (step.getAssembler() instanceof XFemAssembler) {
+      if (step.getAssembler() instanceof XFemAssembler) { 
         this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
         this.step.setConstantLoad(this.getAssembler().setConstantLoad());
       } else if (step.getAssembler() instanceof GFemAssembler) {

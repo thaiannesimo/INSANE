@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.model.femmodel.shape.BL1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other;
-import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.model.femmodel.shape.BT1;
 import br.ufmg.dees.insane.model.femmodel.shape.BT3;
@@ -60,7 +59,6 @@ public class BemConstantElement2 extends BemElement {
   private static final long serialVersionUID = 1L;
 
   private ElementNode elmNode1;
-  private ElementNode elmNode2;
   
   /** The incidences which determines the geometric corners of the constant element. */
   private ArrayList<ElementNode> geometricIncidences = new ArrayList<ElementNode>();
@@ -85,7 +83,7 @@ public class BemConstantElement2 extends BemElement {
   /** Set the geometric interpolation functions.
    *  @param shape A shape. */
   public void setGeometricShape(Shape shape) {
-    geometricShape = shape;
+    geometricShape = shape; 
   }
 
   @Override
@@ -101,13 +99,10 @@ public class BemConstantElement2 extends BemElement {
       // (* Store geometric coords and create new node *)
 
       BemNode node1 = new BemNode();
-      BemNode node2 = new BemNode();
 
       node1.setLabel("N1" + this.getLabel());
-      node2.setLabel("N2" + this.getLabel());
 
       double[] nodeCoords1 = new double[this.getAnalysisModel().getDominion()];
-      double[] nodeCoords2 = new double[this.getAnalysisModel().getDominion()];
       double[][] geometricNodeCoords1 = 
           new double[this.getIncidence().size()][this.getAnalysisModel().getDominion()];
 
@@ -117,15 +112,8 @@ public class BemConstantElement2 extends BemElement {
           nodeCoords1[k] = nodeCoords1[k] + (geometricNodeCoords1[i][k] / this.getIncidence().size());
         }
       }
-      
-      nodeCoords1[1] = 0.1;
-      nodeCoords1[0] = 0.51; 
-          
-      nodeCoords2[1] = 0.9;
-      nodeCoords2[0] = 0.51; 
 
       node1.setPoint(new IPoint3d(nodeCoords1));
-      node2.setPoint(new IPoint3d(nodeCoords2));
       
       // (* NEXT CODE NEEDS GENERALIZATION FOR 3D CASE. IT ALSO NEEDS TO BE REVIWED:
       //    HERE IS NOT A GOOD PLACE TO DEFINE THE BOUNDARY CONDITIONS.
@@ -135,7 +123,7 @@ public class BemConstantElement2 extends BemElement {
         // Constant cells:
         
         node1.setInternal(true);
-        node2.setInternal(true);
+        
       } else {
         
         // constant (2D) boundary elements:
@@ -161,7 +149,7 @@ public class BemConstantElement2 extends BemElement {
         }
         
         node1.setNodeValues(Node.RESTRAINTS, bpv1);
-        node2.setNodeValues(Node.RESTRAINTS, bpv1);
+        
       }
       
       // *)
@@ -205,10 +193,6 @@ public class BemConstantElement2 extends BemElement {
       elmNode1 = new ElementNode();
       elmNode1.setNode(node1);
       this.getIncidence().add(elmNode1);
-      
-      elmNode2 = new ElementNode();
-      elmNode2.setNode(node2);
-      this.getIncidence().add(elmNode2);
 
     }
 
@@ -242,10 +226,6 @@ public class BemConstantElement2 extends BemElement {
     }
     
     if (getShape() instanceof BQ1Other) {
-      setGeometricShape(new BQ4());
-    }
-    
-    if (getShape() instanceof BQ1Other2) {
       setGeometricShape(new BQ4());
     }
 
@@ -538,25 +518,191 @@ public class BemConstantElement2 extends BemElement {
 
   }
 
-  @Override
-  public IVector getExtrapolatedInternalVariable(double[] pointNaturalCoords) {
+//  @Override
+//  public IVector getExtrapolatedInternalVariable(double[] pointNaturalCoords) {
+//    
+//    IVector var = null;
+//
+//    if(this.getIncidence().size() == 1) {
+//
+//      var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
+//          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+//
+//    } else if(this.getIncidence().size() == 2) { 
+//
+//      
+//      IVector var0 = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
+//          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+//
+//      IVector var1 = ((IVector) ((BemNode) this.getIncidence().get(1).getNode())
+//          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+//
+//
+//      var = var0.add2(var1);
+//      
+//      var.scale(0.5);
+//      
+////      double d0 = pointNaturalCoords[0];
+////      double d1 = pointNaturalCoords[1];
+////
+////      IVector var0 = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
+////          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+////
+////      IVector var1 = ((IVector) ((BemNode) this.getIncidence().get(1).getNode())
+////          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+////
+////      var0.scale(d1);
+////      
+////      var1.scale(d0);
+////
+////      var = var0.add2(var1);
+////      
+////      var.scale(1/(d0+d1));
+//
+//    }
+//      
+////    if(pointNaturalCoords[0] == 0.0){
+////      
+////      var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
+////        .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+////      
+////    } else {
+////      
+////      var = ((IVector) ((BemNode) this.getIncidence().get(1).getNode())
+////        .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+////      
+////    }
+//    
+////    if(this.getIncidence().size() == 1) {
+////      
+////      var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
+////          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+////      
+////    } else if(this.getIncidence().size() == 2) {
+////      double x = pointNaturalCoords[0];
+////      double y = pointNaturalCoords[1];
+////      
+////      double e = (aCoefficient*x) + (bCoefficient*y) + cCoefficient;
+////      
+////      double m1 = (1-e)/2;
+////      double m2 = (1+e)/2;
+////      
+////      IVector var1 = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
+////          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+////      
+////      var1.scale(m1);
+////      
+////      IVector var2 = ((IVector) ((BemNode) this.getIncidence().get(1).getNode())
+////          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+////      
+////      var2.scale(m2);
+////      
+////      var = var1.add2(var2);
+////
+////    }
+//    
+//    return var;
+//
+//  }
 
-    IVector var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
-        .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
-
-    return var;
-
-  }
-
-  @Override
-  public IVector getExtrapolatedDualInternalVariable(double[] pointNaturalCoords) {
-
-    IVector var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
-        .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
-
-    return var;
-
-  }
+//  @Override
+//  public IVector getExtrapolatedDualInternalVariable(double[] pointNaturalCoords) {
+//    
+////  if(pointNaturalCoords[0] == 0.0){
+////  
+////  var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
+////    .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+////  
+////} else {
+////  
+////  var = ((IVector) ((BemNode) this.getIncidence().get(1).getNode())
+////      .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+////  
+////}
+//    IVector var = null;
+//    if(this.getIncidence().size() == 1) {
+//
+//      var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
+//          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+//
+//    } else if(this.getIncidence().size() == 2) {
+//      
+//      
+//      IVector var0 = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
+//          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+//
+//      IVector var1 = ((IVector) ((BemNode) this.getIncidence().get(1).getNode())
+//          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+//
+//      var = var0.add2(var1);
+//      
+//      var.scale(0.5);
+//
+////      double d0 = pointNaturalCoords[0];
+////      double d1 = pointNaturalCoords[1];
+////      
+////      IVector var0 = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
+////          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+////
+////      IVector var1 = ((IVector) ((BemNode) this.getIncidence().get(1).getNode())
+////          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+////
+////      var0.scale(d1);
+////      
+////      var1.scale(d0);
+////
+////      var = var0.add2(var1);
+////      
+////      var.scale(1/(d0+d1));
+//    }
+//    
+//
+//    
+//
+//    
+////    if(pointNaturalCoords[0] == 0.0){
+////      
+////      var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
+////        .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+////      
+////    } else {
+////      
+////      var = ((IVector) ((BemNode) this.getIncidence().get(1).getNode())
+////          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+////      
+////    }
+//
+////    if(this.getIncidence().size() == 1) {
+////      
+////      var = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
+////          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+////
+////    } else if(this.getIncidence().size() == 2) {
+////      
+////      double x = pointNaturalCoords[0];
+////      double y = pointNaturalCoords[1];
+////      
+////      double e = (aCoefficient*x) + (bCoefficient*y) + cCoefficient;
+////      
+////      double m1 = (1-e)/2;
+////      double m2 = (1+e)/2;
+////      
+////      IVector var1 = ((IVector) ((BemNode) this.getIncidence().get(0).getNode())
+////          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+////      
+////      var1.scale(m1);
+////      
+////      IVector var2 = ((IVector) ((BemNode) this.getIncidence().get(1).getNode())
+////          .getDgn().getRepresentation().getConstitutiveVariables(Degeneration.DIVAR));
+////      
+////      var2.scale(m2);
+////      
+////      var = var1.add2(var2);
+////    }
+//
+//    return var;
+//
+//  }
 
   /**
    * Returns the IMatrix containing the Internal Variables in element vertices.

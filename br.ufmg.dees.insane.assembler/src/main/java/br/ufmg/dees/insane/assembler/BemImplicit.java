@@ -807,7 +807,7 @@ public class BemImplicit extends BemAssembler {
           if(((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActive()){
             
             int aux1 = 0;
-            int incidenceNumber = -1;
+            int incidenceNumber = -1; 
             IVector ujump = null;
 
             for(int j = 0; j < be.getIncidence().size(); j++){
@@ -860,7 +860,7 @@ public class BemImplicit extends BemAssembler {
                     + be.getLabel() + " ***");
 
                 ((BemElementWithEmbeddedDiscontLinearDisplacements) be).trackDiscontinuity(model);
-                ((BemElementWithEmbeddedDiscontLinearDisplacements) be).initDiscontParametersOfNewIncidences();
+                //((BemElementWithEmbeddedDiscontLinearDisplacements) be).initDiscontParametersOfNewIncidences();
                 
               }
 
@@ -914,8 +914,8 @@ public class BemImplicit extends BemAssembler {
 
             //if(((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getIncidence().size() == 2) {
                   
-              IMatrix dFdU = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getTangOpForInterfaceEquilibriumEqEvaluation((BemDegenerationForCsda) bn.getDgn());
-              ((BemDegenerationForCsda) bn.getDgn()).setDfDuMatrix(dFdU);
+//              IMatrix dFdU = ((BemElementWithEmbeddedDiscontLinearDisplacements) nodeElements.get(0)).getTangOpForInterfaceEquilibriumEqEvaluation((BemDegenerationForCsda) bn.getDgn());
+//              ((BemDegenerationForCsda) bn.getDgn()).setDfDuMatrix(dFdU);
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------
 /*              ArrayList<IMatrix> mInterfaceEtList = new ArrayList<IMatrix>();
               

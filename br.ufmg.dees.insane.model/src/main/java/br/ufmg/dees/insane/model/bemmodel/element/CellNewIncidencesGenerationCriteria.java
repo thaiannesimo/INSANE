@@ -30,13 +30,13 @@ public class CellNewIncidencesGenerationCriteria {
   public ArrayList<BemElement> check(BemModel model) {
 
     ArrayList<BemElement> newbes = new ArrayList<BemElement>();
-    
+     
     int elementListSize = model.getElementsList().size();
  
     if(((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getDiscontActive() == true 
         && ((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getIncidence().size() == 1){
       newbes.add(((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)));
-      insertionOfNewIncidences(newbes, model);
+      insertionOfNewIncidences(newbes, model); 
       initNewIncidences(newbes);
       initNewIncidencesDgn(newbes, model);
       ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).initDiscontParametersOfNewIncidences();
@@ -70,16 +70,16 @@ public class CellNewIncidencesGenerationCriteria {
       node.setLabel("N" + (i+1) + ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getLabel());
       double x, y;
       
-      if(i==0) {
-        x = (((pfinal.getX() - pinit.getX())*(1))/(4)) + pinit.getX();
-        y = (((pfinal.getY() - pinit.getY())*(1))/(4)) + pinit.getY();
-      } else {
-        x = (((pfinal.getX() - pinit.getX())*(3))/(4)) + pinit.getX();
-        y = (((pfinal.getY() - pinit.getY())*(3))/(4)) + pinit.getY();
-      }
+//      if(i==0) {
+//        x = (((pfinal.getX() - pinit.getX())*(1))/(20)) + pinit.getX();
+//        y = (((pfinal.getY() - pinit.getY())*(1))/(20)) + pinit.getY();
+//      } else {
+//        x = (((pfinal.getX() - pinit.getX())*(19))/(20)) + pinit.getX();
+//        y = (((pfinal.getY() - pinit.getY())*(19))/(20)) + pinit.getY();
+//      }
       
-/*      x = (((pfinal.getX() - pinit.getX())*(i+1))/(numberOfNewIncidences+1)) + pinit.getX();
-      y = (((pfinal.getY() - pinit.getY())*(i+1))/(numberOfNewIncidences+1)) + pinit.getY();*/
+      x = (((pfinal.getX() - pinit.getX())*(i+1))/(numberOfNewIncidences+1)) + pinit.getX();
+      y = (((pfinal.getY() - pinit.getY())*(i+1))/(numberOfNewIncidences+1)) + pinit.getY();
       node.setPoint(new IPoint3d(x,y));
       
       node.setInternal(true);

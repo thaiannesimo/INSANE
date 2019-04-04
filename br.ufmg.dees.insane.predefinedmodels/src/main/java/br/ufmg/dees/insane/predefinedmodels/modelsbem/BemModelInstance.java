@@ -102,7 +102,7 @@ public abstract class BemModelInstance {
     if (Solver.getDomainDiscretization()) {
       setUpDomainGeometryAndDiscretizationParameters(bemMesh);
       for (int i = 0; i < bemMesh.size(); i++) { 
-        bemMesh.get(i).createDomainNodesAndElements();
+        bemMesh.get(i).createDomainNodesAndElements(); 
       }
     }
 
