@@ -65,7 +65,7 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;
+  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   private static String analysis = AnalysisSelector.AUTO;
 
@@ -91,7 +91,7 @@ public class Solver {
   private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;
 
   private static SecondBieSelector secondBie = SecondBieSelector.IVBIE;
-  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.NONE;
+  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.BR;
   private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;
 
   private static String nonLinearInitialField = Degeneration.IVAR;
@@ -122,18 +122,18 @@ public class Solver {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS;
+  private static String shapeType2D = ShapeTypeSelector.NONE;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 
   private static ElementsGeometry2DSelector elementsGeometry2D = 
-      ElementsGeometry2DSelector.QUADRILATERAL;
+      ElementsGeometry2DSelector.NONE;
   
   private static ElementsGeometry3DSelector elementsGeometry3D = 
       ElementsGeometry3DSelector.NONE;
 
   // -------------------------------------------------------------------------------
 
-  private static boolean domainDiscretization = true;
+  private static boolean domainDiscretization = false;
 
   private static boolean progressiveCellActivation = false;
 
