@@ -214,6 +214,12 @@ public abstract class Element implements Serializable, Comparable<Element> {
 
   /** Checker if this element is divided by a crack. */
   private boolean isSplit = false;
+  
+  /** Checker if this element contains a crack tip. */
+  private boolean isCrackTipInside = false;
+  
+  /** Check if this element has its numerical integration redefined. */
+  private boolean isRedefined = false;
 
   private int integrationPointType = 0;
 
@@ -2301,6 +2307,20 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
+   * @return the isCrackTipInside
+   */
+  public boolean isCrackTipInside() {
+    return isCrackTipInside;
+  }
+
+  /**
+   * @param isSplit the isSplit to set
+   */
+  public void setCrackTipInside(boolean isCrackTipInside) {
+    this.isCrackTipInside = isCrackTipInside;
+  }
+  
+  /**
    * Returns the IntegrationPointType of this Element (working for
    * ParametricElement.Bar).
    * 
@@ -2319,6 +2339,26 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setIntegrationPointType(int integrationPointType) {
     this.integrationPointType = integrationPointType;
+  }
+  
+  /** Return true if the element had his numerical integration redefined or false
+   * otherwise. Utilized for numerical integration strategies associated with elements
+   * that are cut by a crack.
+   * 
+   * @return the isRedefined
+   */
+  public boolean isRedefined() {
+    return isRedefined;
+  }
+  
+  /** Sets true if the element had his numerical integration redefined or false
+   * otherwise. Utilized for numerical integration strategies associated with elements
+   * that are cut by a crack.
+   * 
+   * @param isRedefined the isRedefined to set
+   */
+  public void setRedefined(boolean isRedefined) {
+    this.isRedefined = isRedefined;
   }
 
 }
