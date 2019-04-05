@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensor;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -54,9 +53,7 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
   public static final String LOADING_FUNCTION_2 = "LOADING_FUNCTION_2";
 
   public static final String IS_DAMAGE = "IS_DAMAGE";
-  
-  private DamageEffectTensor damageEffect;
-  
+
   private boolean isFirst1 = true;
   private boolean isFirst2 = true;
 
@@ -68,7 +65,7 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
   @Override
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor secantTensor = new Tensor(4);
-    Tensor damageEffectTensor = this.damageEffect.getDamageEffectTensor(cv);
+    Tensor damageEffectTensor = this.getDamageEffect().getDamageEffectTensor(cv);
     Tensor constitutiveMatrix = this.getElasticTensor(am, mat, cv);
     secantTensor = damageEffectTensor.ijmndotmnkl(constitutiveMatrix);
     secantTensor = secantTensor.ijmndotklmn(damageEffectTensor);
@@ -83,8 +80,8 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
    */
   public Tensor directionRateChangeStiffness1(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor directionRateChangeStiffness1 = new Tensor(4);
-    Tensor derivedDamageEffectTensor1 = this.damageEffect.getDerivedDamageEffectTensor1(cv);
-    Tensor damageEffectTensor = this.damageEffect.getDamageEffectTensor(cv);
+    Tensor derivedDamageEffectTensor1 = this.getDamageEffect().getDerivedDamageEffectTensor1(cv);
+    Tensor damageEffectTensor = this.getDamageEffect().getDamageEffectTensor(cv);
     Tensor constitutiveMatrix = this.getElasticTensor(am, mat, cv);
     directionRateChangeStiffness1 = (derivedDamageEffectTensor1.ijmndotklmn(constitutiveMatrix)).ijmndotklmn(damageEffectTensor);
     directionRateChangeStiffness1.ijkladdijkl((damageEffectTensor.ijmndotklmn(constitutiveMatrix)).ijmndotklmn(derivedDamageEffectTensor1));
@@ -101,8 +98,8 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
   public Tensor directionRateChangeStiffness2(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     //directionRateChageStiffness = M
     Tensor directionRateChangeStiffness2 = new Tensor(4);
-    Tensor derivedDamageEffectTensor2 = this.damageEffect.getDerivedDamageEffectTensor2(cv);
-    Tensor damageEffectTensor = this.damageEffect.getDamageEffectTensor(cv);
+    Tensor derivedDamageEffectTensor2 = this.getDamageEffect().getDerivedDamageEffectTensor2(cv);
+    Tensor damageEffectTensor = this.getDamageEffect().getDamageEffectTensor(cv);
     Tensor constitutiveMatrix = this.getElasticTensor(am, mat, cv);
     directionRateChangeStiffness2 = (derivedDamageEffectTensor2.ijmndotklmn(constitutiveMatrix)).ijmndotklmn(damageEffectTensor);
     directionRateChangeStiffness2.ijkladdijkl((damageEffectTensor.ijmndotklmn(constitutiveMatrix)).ijmndotklmn(derivedDamageEffectTensor2));
@@ -119,8 +116,8 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
   public Tensor directionRateChangeStiffness(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     
     Tensor directionRateChangeStiffness = new Tensor(5);
-    Tensor derivedDamageEffectTensor = this.damageEffect.getDerivedDamageEffectTensor(cv);
-    Tensor damageEffectTensor = this.damageEffect.getDamageEffectTensor(cv);
+    Tensor derivedDamageEffectTensor = this.getDamageEffect().getDerivedDamageEffectTensor(cv);
+    Tensor damageEffectTensor = this.getDamageEffect().getDamageEffectTensor(cv);
     Tensor constitutiveMatrix = this.getElasticTensor(am, mat, cv);
     
     directionRateChangeStiffness = derivedDamageEffectTensor.ijkpqdotpqlm(constitutiveMatrix);
