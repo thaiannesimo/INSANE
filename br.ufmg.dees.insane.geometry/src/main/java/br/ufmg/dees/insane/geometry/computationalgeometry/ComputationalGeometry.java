@@ -1211,5 +1211,24 @@ public final class ComputationalGeometry {
       return 2; // counterclock wise
     }
   }
+  
+  /** Returns TRUE if a point is above a reference point or FALSE otherwise,
+   * considering a two dimensional space.
+   * @param p Point to be checked
+   * @param ref Reference point
+   * @return true or false
+   */
+  public static boolean isPointAbove(IPoint3d p, IPoint3d ref) {
+    double xp = p.getX();
+    double yp = p.getY();
+    double xref = ref.getX();
+    double yref = ref.getY();
+    
+    if(xp>xref && yp>yref) {
+      return true;
+    }
+    
+    return false;
+  }
 
 } // end of this class
