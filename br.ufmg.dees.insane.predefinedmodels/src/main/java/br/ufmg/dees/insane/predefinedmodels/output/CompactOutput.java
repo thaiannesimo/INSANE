@@ -1066,7 +1066,7 @@ public class CompactOutput {
     String r = "";
     String disp = "";
     
-    double displParam = 0.02;
+    double displParam = 0.3;
     
     ArrayList<Double> array4 = new ArrayList<>();
     ArrayList<Double> array5 = new ArrayList<>();
@@ -1127,7 +1127,7 @@ public class CompactOutput {
 //        out.write("Traction results:" + "\n\n");
         String spaces22 = "                      ";
         String spaces23 = "                    ";
-        out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX2 " + spaces23 + "RX3"
+        out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX4 " + spaces23 + "RX5"
             + "\n");
         out.close();
 

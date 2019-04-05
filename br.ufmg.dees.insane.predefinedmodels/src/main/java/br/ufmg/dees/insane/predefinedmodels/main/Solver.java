@@ -56,7 +56,7 @@ public class Solver {
 
   private static boolean solve = true;
   private static ModelSelector problem = ModelSelector.BEM_CSDA_BENDING_TEST;
-  private static MethodSelector method = MethodSelector.AUTO; 
+  private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
 
@@ -65,15 +65,15 @@ public class Solver {
 
   // -------------------------------------------------------------------------------
 
-  private static String material = MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC;
+  private static String material = MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   private static String analysis = AnalysisSelector.AUTO;
 
-  private static String solverType = AnalysisSelector.CROUT; 
+  private static String solverType = AnalysisSelector.CROUT;
 
   private static String iterativeStrategy = IterativeStrategySelector.LOAD_CONTROL;
 
-  private static int maxNumberOfIterations = 100000; 
+  private static int maxNumberOfIterations = 100000;
   private static double convergenceTolerance = 1E-4;
   private static int convergenceType = 1;
 
@@ -91,7 +91,7 @@ public class Solver {
   private static FirstBieFormulation firstBieDomainFormulation = FirstBieFormulation.C;
 
   private static SecondBieSelector secondBie = SecondBieSelector.IVBIE;
-  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.BR;
+  private static SecondBieFormulation secondBieBoundaryFormulation = SecondBieFormulation.NONE;
   private static SecondBieFormulation secondBieDomainFormulation = SecondBieFormulation.C;
 
   private static String nonLinearInitialField = Degeneration.IVAR;
@@ -109,8 +109,8 @@ public class Solver {
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
-  private static Integer sizeFactorFinal = 1; 
-  private static Integer sizeFactorStep = 1; 
+  private static Integer sizeFactorFinal = 1;
+  private static Integer sizeFactorStep = 1;
 
   // -------------------------------------------------------------------------------
   // -------------------------------------------------------------------------------
@@ -122,18 +122,18 @@ public class Solver {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.NONE;
+  private static String shapeType2D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 
   private static ElementsGeometry2DSelector elementsGeometry2D = 
-      ElementsGeometry2DSelector.NONE;
+      ElementsGeometry2DSelector.QUADRILATERAL;
   
   private static ElementsGeometry3DSelector elementsGeometry3D = 
       ElementsGeometry3DSelector.NONE;
 
   // -------------------------------------------------------------------------------
 
-  private static boolean domainDiscretization = false;
+  private static boolean domainDiscretization = true;
 
   private static boolean progressiveCellActivation = false;
 

@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
-import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
 import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidencesGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
@@ -73,7 +72,7 @@ public class BemCsdaBendingTest extends BemModelInstance {
   private static double dNu = 0.1;
 
   private static double ft = 1.0;
-  private static double gf = 0.015;
+  private static double gf = 0.1;
 
   private static Double l = 1.0;
   private static Double w = l;
@@ -219,8 +218,8 @@ public class BemCsdaBendingTest extends BemModelInstance {
 
     BemModel model = mesh.get(0).getModel();
 
-    double[] dDisp1 = new double[] { 0.02, 0.0 };
-    double[] dDisp2 = new double[] { 0.02, 0.0 };
+    double[] dDisp1 = new double[] { 0.3, 0.0 }; 
+    double[] dDisp2 = new double[] { 0.3, 0.0 };
     
     BemLoadings.applyLinearVaryingDisplacementOnEdge(dDisp1, dDisp2, Geometry.getGeometryEdge("edgeC04C05", mesh.get(0).getEdgesGeometry()), model);
     //BemLoadings.applyConstantDisp(dDisp1, Geometry.getGeometryEdge("edgeC04C05", mesh.get(0).getEdgesGeometry()), model);
@@ -306,7 +305,6 @@ public class BemCsdaBendingTest extends BemModelInstance {
     model.setLabel(this.getClass().getSimpleName());
     model.setCellGC(new CellWithEmbeddedDiscontinuityGenerationCriteria());
     model.setCellNewIncidencesGC(new CellNewIncidencesGenerationCriteria());
-
   }
 
   @Override

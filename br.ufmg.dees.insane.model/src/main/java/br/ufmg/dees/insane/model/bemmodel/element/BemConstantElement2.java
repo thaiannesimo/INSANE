@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.BL1;
 import br.ufmg.dees.insane.model.femmodel.shape.BL2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other;
+import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ4;
 import br.ufmg.dees.insane.model.femmodel.shape.BT1;
 import br.ufmg.dees.insane.model.femmodel.shape.BT3;
@@ -51,6 +52,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 
+/**
+ * A class representing BEM constant elements.
+ */
 /**
  * A class representing BEM constant elements.
  */
@@ -83,7 +87,7 @@ public class BemConstantElement2 extends BemElement {
   /** Set the geometric interpolation functions.
    *  @param shape A shape. */
   public void setGeometricShape(Shape shape) {
-    geometricShape = shape; 
+    geometricShape = shape;
   }
 
   @Override
@@ -379,7 +383,7 @@ public class BemConstantElement2 extends BemElement {
 
         double[][] elmNaturalCoords = elIterator.next();
         BemElement be = new BemElement();
-        be.setShape(((SubElementable) geometricShape).getSubElementShape());
+        be.setShape(((SubElementable) geometricShape).getSubElementShape()); 
 
         for (int i = 0; i < elmNaturalCoords.length; i++) {
           be.addNode(new BemNode(new IPoint3d(elmNaturalCoords[i]), "-"));

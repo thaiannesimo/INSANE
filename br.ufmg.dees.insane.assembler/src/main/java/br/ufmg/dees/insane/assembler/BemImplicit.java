@@ -856,7 +856,7 @@ public class BemImplicit extends BemAssembler {
 
               if ((((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActive())) {
 
-                System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT " 
+                System.out.println("\n *** DISCONTINUITY ACTIVATED IN ELEMENT "  
                     + be.getLabel() + " ***");
 
                 ((BemElementWithEmbeddedDiscontLinearDisplacements) be).trackDiscontinuity(model);

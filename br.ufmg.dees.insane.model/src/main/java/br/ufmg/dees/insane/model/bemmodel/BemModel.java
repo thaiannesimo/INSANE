@@ -758,9 +758,8 @@ public class BemModel extends Model implements java.io.Serializable {
           BemElement element = (BemElement) constElems.next();
 
           double[] pointNaturalCoords = new double[element.getShape().getNumberOfNaturalCoords()];
-          
           double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint()); 
-          
+
           avrgR = avrgR + dR;
 
           exIvarCE.add(element.getExtrapolatedInternalVariable(pointNaturalCoords).scale2(dR));
@@ -774,9 +773,12 @@ public class BemModel extends Model implements java.io.Serializable {
 
           double[] pointNaturalCoords = new double[element.getShape().getNumberOfNaturalCoords()];
           
-          pointNaturalCoords[0] = node.getPoint().getX();
+          double dR0 = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint()); 
+          double dR1 = node.getPoint().distance(element.getIncidence().get(1).getNode().getPoint()); 
           
-          pointNaturalCoords[1] = node.getPoint().getY();
+          pointNaturalCoords[0] = dR0;
+          
+          pointNaturalCoords[1] = dR1;
           
         exIvarCE.add(element.getExtrapolatedInternalVariable(pointNaturalCoords));
         exDIvarCE.add(element.getExtrapolatedDualInternalVariable(pointNaturalCoords));
