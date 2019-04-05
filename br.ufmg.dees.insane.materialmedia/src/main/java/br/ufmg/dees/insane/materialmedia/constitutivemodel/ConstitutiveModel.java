@@ -895,7 +895,9 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_TD");
       filter =  MlfoCmTensorialDamageFilter.createInstance(tipo1);
       det = DamageEffectTensor.createInstance(tipo2);//tenho de setar esse tensor no modelo constitutivo
+      
       //((MlfoCmTensorialDamageFilter) cm).setDamageEffect(det);
+      filter.setDamageEffect(det);
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
 
     }
