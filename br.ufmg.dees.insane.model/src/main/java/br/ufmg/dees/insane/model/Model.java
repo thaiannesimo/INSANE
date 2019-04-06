@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
@@ -1030,4 +1031,10 @@ public abstract class Model extends Observable {
     NumericalIntegrationDataManager = numericalIntegrationDataManager;
   }
 
+  /**
+   * @return the discontinuities for a GFem Model.
+   */
+  public ArrayList<DiscontinuityByGfem> getDiscontinuities(){
+    return null;
+  }
 }
