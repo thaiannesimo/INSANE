@@ -1879,13 +1879,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // Read "<NumericalIntegrationRedefition>"
       OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "NumIntegrationRedefinition"));
       if (!(xmlElement == null)) {
-        // Read "<IsRedefinition>"
-        OMElement nmElement = xmlElement.getFirstChildWithName(new QName(ns, "IsRedefinition"));
-        text = nmElement.getText().trim();
-        if (!(nmElement == null)) {
-          boolean isRedefinition = Boolean.parseBoolean(text);
           numIntegrationDm = new NumericalIntegrationDataManager(this.getModel());
-          numIntegrationDm.setRedefinition(isRedefinition);
           model.setNumericalIntegrationDataManager(numIntegrationDm);
         }
   
@@ -1904,8 +1898,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           if((ctstElement.getAttributeValue(new QName(null, "class"))).trim().equals("MappingAndSubdivisionOfElements")) {
             MappingAndSubdivisionOfElements mapsubdivisionElm = new MappingAndSubdivisionOfElements();
     
-          }   
-        } 
+          }    
        } // end of if (!(xmlElement==null))
     } catch (Exception e) {
       System.out.println("Error fill Numerical Integration Data Manager!");
