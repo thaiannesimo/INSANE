@@ -250,6 +250,7 @@ import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2DShifted;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape3DShifted;
 import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
 import br.ufmg.dees.insane.model.numericalintegration.MappingAndSubdivisionOfElements;
+import br.ufmg.dees.insane.model.numericalintegration.NumericalIntegrationRedefinition;
 import br.ufmg.dees.insane.model.numericalintegration.SubdivisionOfElements;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.BellShapedFunctionDirection;
@@ -507,7 +508,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof HpCloudModel) {
       fillEnrichmentListFromFile(fileName);
     }
-    fillNumIntegrationRedefinitionFromFile(fileName);
     fillProblemDriverFromFile(fileName);
     fillGlobalAnalysisModelFromFile(fileName);
     fillConstraintImpositionMethodFromFile(fileName);
@@ -557,6 +557,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillDiscontinuityByGFEMListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
     }
+    fillNumIntegrationRedefinitionFromFile(fileName);
   }
 
   /**
@@ -1867,6 +1868,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void fillNumIntegrationRedefinitionFromFile(String fileName) throws Exception {
     NumericalIntegrationDataManager numIntegrationDm = null;
+    NumericalIntegrationRedefinition splitStrategy = null;
+    NumericalIntegrationRedefinition crackTipStrategy = null;
         
     try {
       OMElement root = readXmlFile(fileName);
@@ -1881,23 +1884,27 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       if (!(xmlElement == null)) {
           numIntegrationDm = new NumericalIntegrationDataManager(this.getModel());
           model.setNumericalIntegrationDataManager(numIntegrationDm);
-        }
-  
+      }
+      
         // Read "<SplitStrategy>"
         OMElement sstElement = xmlElement.getFirstChildWithName(new QName(ns, "SplitStrategy"));
         if(!(sstElement == null)) {
-          if((sstElement.getAttributeValue(new QName(null, "class"))).trim().equals("SubdivisionOfElements")) {
-            SubdivisionOfElements subdivisionElm = new SubdivisionOfElements();
-   
+          text = sstElement.getText().trim();
+          if(text.equals("SubdivisionOfElements")) {
+            splitStrategy = new SubdivisionOfElements();
+            numIntegrationDm.setSplitRedefinition(splitStrategy);
+            splitStrategy.setModel(model);
           }   
         }
         
         // Read "<CrackTipStrategy>"
         OMElement ctstElement = xmlElement.getFirstChildWithName(new QName(ns, "CrackTipStrategy"));
         if(!(ctstElement == null)) {
-          if((ctstElement.getAttributeValue(new QName(null, "class"))).trim().equals("MappingAndSubdivisionOfElements")) {
-            MappingAndSubdivisionOfElements mapsubdivisionElm = new MappingAndSubdivisionOfElements();
-    
+          text = ctstElement.getText().trim();
+          if(text.equals("MappingAndSubdivisionOfElements")) {
+            crackTipStrategy = new MappingAndSubdivisionOfElements();
+            numIntegrationDm.setCrackTipRedefinition(crackTipStrategy);
+            crackTipStrategy.setModel(model);
           }    
        } // end of if (!(xmlElement==null))
     } catch (Exception e) {
