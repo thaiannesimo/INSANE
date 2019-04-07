@@ -16,18 +16,12 @@ public abstract class NumericalIntegrationRedefinition {
 
   /** Element to have its numerical integration modified. */
   private Element element;
-
-  /**
-   * Identification if the element has its numerical integration already
-   * modified.
-   */
-  public boolean isRedefined = false;
-
+  
   /**
    * The constructor of this class.
    */
   public NumericalIntegrationRedefinition() {
-
+    
   }
 
   /**
