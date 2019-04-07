@@ -3,10 +3,13 @@ package br.ufmg.dees.insane.model.numericalintegration;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Triangulation;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.LinkedList;
+import java.util.ListIterator;
 
 /**
  * A class representing a numerical integration strategy by subdivision of elements.
@@ -17,55 +20,101 @@ import java.util.LinkedList;
  */
 public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
 
-  LinkedList<Vertex> nodesAboveCrack;
-  LinkedList<Vertex> nodesBelowCrack;
-  IPoint3d intersection;
+  /**
+   * List of vertices for triangulation above the crack.
+   */
+  private LinkedList<Vertex> nodesAboveCrack;
+  
+  /**
+   * List of vertices for triangulation below the crack.
+   */
+  private LinkedList<Vertex> nodesBelowCrack;
+  
+  /**
+   * Intersections points between crack and element edges.
+   */
+  private LinkedList<Vertex> intersectionPoints;
   
   /**
    * The constructor of this class. 
    */
   public SubdivisionOfElements() {
-    
   }
   
-  public void init() {
+  public void init() { 
+    fillIntersectionVertices();
+    fillIncidenceVertices();
+    fillBarycentreVertices();
+    fillTriangulation(nodesAboveCrack);
+    fillTriangulation(nodesBelowCrack);
+    this.getElementToRedefine().setRedefined(true);
+    
+    
 
-    // Pontos de interseção
-    
-    IPoint3d pIni = new IPoint3d();
-    IPoint3d pFin = new IPoint3d();
-    
-    //COMO ACESSAR???? não é new, é o ponto da DISCONTINUITYBYGFEM
+  }
+  
+  /** Sets the intersection vertices between edges and the crack on the vertices list.
+   * 
+   */
+  public void fillIntersectionVertices() {
     IPoint3d firstCrackPoint = new IPoint3d();
     IPoint3d lastCrackPoint = new IPoint3d();
     
+    // getting first and last point of the discontinuity corresponding to this element
+    ListIterator<DiscontinuityByGfem> disc = this.getModel().getDiscontinuities().listIterator(); 
+    while (disc.hasNext()){
+      DiscontinuityByGfem discItem = disc.next();
+      ListIterator<Element> elmList = discItem.getElemDiscontinuity().listIterator();
+      while(elmList.hasNext()) {
+        Element elmWithDisc = elmList.next();
+        Element pElm = elmWithDisc.getParametricElm();
+        if(pElm.getLabel().equals(this.getElementToRedefine().getLabel())) {
+          firstCrackPoint = discItem.getFirstPoint();
+          lastCrackPoint = discItem.getLastPoint();
+        }
+      }
+    }
+
+    // getting element edges
     for (int j = 0; j < this.getElementToRedefine().getIncidence().size(); j++) {
       int k=1;
-      pIni = this.getElementToRedefine().getIncidence().get(j);
-      if ((j + 1) != this.getElementToRedefine().getIncidence().size()) {
-        pFin = this.getElementToRedefine().getIncidence().get(j + 1);
+      IPoint3d pIni = new IPoint3d();
+      IPoint3d pFin = new IPoint3d();
+      
+      pIni = this.getElementToRedefine().getParametricElm().getIncidence().get(j);
+      if ((j + 1) != this.getElementToRedefine().getParametricElm().getIncidence().size()) {
+        pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(j + 1);
       } else {
-        pFin = this.getElementToRedefine().getIncidence().get(0);
+        pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(0);
       }
-       
-      if(ComputationalGeometry.intersects(pIni, pFin, firstCrackPoint, lastCrackPoint)) {
-        
-        intersection = ComputationalGeometry.intersection(pIni, pFin, firstCrackPoint, lastCrackPoint);
+
+      // verifying if the crack intersects the edge
+      if(ComputationalGeometry.intersects(pIni, pFin, firstCrackPoint, lastCrackPoint)) {  
+        IPoint3d intersection = ComputationalGeometry.intersection(pIni, pFin, firstCrackPoint, lastCrackPoint);
         Vertex intersectionVertex = new Vertex();
-       
-        intersectionVertex.setId("I" + k);
+        intersectionVertex.setId("I-" + k);
         intersectionVertex.setCoords(intersection);
-       
-        nodesAboveCrack.add(intersectionVertex);
-        nodesBelowCrack.add(intersectionVertex);
+        intersectionPoints.add(intersectionVertex);
         k++;
       }
     }
     
-    // Incidência
+    // adding both intersections points to nodes to triangulation above and below the crack
+    nodesAboveCrack.add(intersectionPoints.get(0));
+    nodesAboveCrack.add(intersectionPoints.get(1));
     
-    for(int i=0; i<this.getElementToRedefine().getIncidence().size(); i++) {
-      Node node = this.getElementToRedefine().getIncidence().get(i);
+    nodesBelowCrack.add(intersectionPoints.get(0));
+    nodesBelowCrack.add(intersectionPoints.get(1));
+
+  }
+  
+  /** Sets the incidence vertices for each triangulation (above and below the crack) 
+   * on the vertices list.
+   * 
+   */
+  public void fillIncidenceVertices() {
+    for(int i=0; i<this.getElementToRedefine().getParametricElm().getIncidence().size(); i++) {
+      Node node = this.getElementToRedefine().getParametricElm().getIncidence().get(i);
       Vertex elmNode = new Vertex();
       
       double [] coords = new double [3];
@@ -76,41 +125,37 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       elmNode.setCoords(coords);
       elmNode.setId(node.getLabel());
       
-      if(ComputationalGeometry.isPointInOrOnPolygon(intersection, this.getElementToRedefine().getIncidence())) {
+      // verifying if the element node is above or below the discontinuity
+      if(ComputationalGeometry.isPointAboveLine(elmNode.getCoords(), intersectionPoints.getFirst().getCoords(), intersectionPoints.getLast().getCoords())) {
         nodesAboveCrack.add(elmNode);
       }else {
         nodesBelowCrack.add(elmNode);
       }
     }
-    
-    // Baricentros
-    
+  }
+  
+  /** Sets the barycentre of each polygon (above and below the crack) on the
+   * vertices list.
+   * 
+   */
+  public void fillBarycentreVertices() {
     Vertex barycentreAboveCrack = ComputationalGeometry.barycentre(nodesAboveCrack);
     nodesAboveCrack.add(barycentreAboveCrack);
 
     Vertex barycentreBelowCrack = ComputationalGeometry.barycentre(nodesBelowCrack);
     nodesBelowCrack.add(barycentreBelowCrack);
-    
-    // Triangulação
-    
-    fillTriangulation(nodesAboveCrack);
-    fillTriangulation(nodesBelowCrack);
-    
   }
   
-  public void fillTriangulation(LinkedList<Vertex> nodesToTriangulation){
-    
+  /** Computes the triangulation from a vertices list and stores data on a 
+   * half edge data structure.
+   * 
+   * @param nodesToTriangulation List of vertices to triangulation
+   */
+  public void fillTriangulation(LinkedList<Vertex> nodesToTriangulation){   
     Triangulation triangulation = new Triangulation(nodesToTriangulation);
     triangulation.compute();
-    triangulation.fillHalfEdge();
-    
-    this.getElementToRedefine().getParametricElm().setRedefined(true);
-
+    triangulation.fillHalfEdge();    
   }
- 
-  
-  
-  
   
   
   
