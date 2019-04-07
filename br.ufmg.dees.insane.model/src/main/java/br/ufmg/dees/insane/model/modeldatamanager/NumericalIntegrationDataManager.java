@@ -14,10 +14,13 @@ import java.util.ListIterator;
  */
 public class NumericalIntegrationDataManager extends ModelDataManager{
 
-  /** Identification of numerical integration redefinition. */
-  private boolean isRedefinition = false;
   
-  private NumericalIntegrationRedefinition numIntRedefinition;
+  /** Numerical integration redefinition for split elements. */
+  private NumericalIntegrationRedefinition splitRedefinition;
+  
+  /** Numerical integration redefinition for elements with a crack tip. */
+  private NumericalIntegrationRedefinition crackTipRedefinition;
+  
   /**
    * The constructor of this class.
    */
@@ -35,7 +38,18 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
 
   @Override
   public void init() {
-    
+    ListIterator<Element> itElm = this.getModel().getElementsList().listIterator();
+    while (itElm.hasNext()) {
+      Element elm = itElm.next();
+      if(elm.isSplit() && !elm.isRedefined()) {
+        getSplitRedefinition().setElementToRedefine(elm);
+        getSplitRedefinition().init();
+      }
+      if(elm.isCrackTipInside() && !elm.isRedefined()) {
+        getCrackTipRedefinition().setElementToRedefine(elm);
+        getCrackTipRedefinition().init();
+      }
+    } 
   }
   
   @Override 
@@ -43,43 +57,43 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
     ListIterator<Element> itElm = this.getModel().getElementsList().listIterator();
     while (itElm.hasNext()) {
       Element elm = itElm.next();
-      if(elm.isSplit() && !elm.isRedefined() || elm.isCrackTipInside() && !elm.isRedefined()) {
-        getNumIntRedefinition().setElementToRedefine(elm);
-        getNumIntRedefinition().init();
+      if(elm.isSplit() && !elm.isRedefined()) {
+        getSplitRedefinition().setElementToRedefine(elm);
+        getSplitRedefinition().init();
+      }
+      if(elm.isCrackTipInside() && !elm.isRedefined()) {
+        getCrackTipRedefinition().setElementToRedefine(elm);
+        getCrackTipRedefinition().init();
       }
     } 
   }
   
-  /** Return true if the numerical integration redefinition is going to be utilized
-   * or false otherwise.
-   * @return true or false
-   */
-  public boolean isRedefinition() {
-    return isRedefinition;
-  }
-
-  /** Sets true if the numerical integration redefinition is going to be utilized
-   * or false otherwise.
-   * @param isRedefinition
-   */
-  public void setRedefinition(boolean isRedefinition) {
-    this.isRedefinition = isRedefinition;
-  }
-
-  /** Returns the numerical integration redefinition
+  /** Returns the numerical integration redefinition for a split element
    * @return Numerical integration redefinition
    */
-  public NumericalIntegrationRedefinition getNumIntRedefinition() {
-    return numIntRedefinition;
+  public NumericalIntegrationRedefinition getSplitRedefinition() {
+    return splitRedefinition;
   }
 
-  /** Sets the numerical integration redefinition
-   * @param numIntRedefinition
+  /** Sets the numerical integration redefinition for a split element
+   * @param splitRedefinition
    */
-  public void setNumIntRedefinition(NumericalIntegrationRedefinition numIntRedefinition) {
-    this.numIntRedefinition = numIntRedefinition;
+  public void setSplitRedefinition(NumericalIntegrationRedefinition splitRedefinition) {
+    this.splitRedefinition = splitRedefinition;
   }
 
-  
+  /** Returns the numerical integration redefinition for a element with a crack tip
+   * @return Numerical integration redefinition
+   */
+  public NumericalIntegrationRedefinition getCrackTipRedefinition() {
+    return crackTipRedefinition;
+  }
+
+  /** Sets the numerical integration redefinition for a element with a crack tip
+   * @param crackTipRedefinition
+   */
+  public void setCrackTipRedefinition(NumericalIntegrationRedefinition crackTipRedefinition) {
+    this.crackTipRedefinition = crackTipRedefinition;
+  }
   
 }
