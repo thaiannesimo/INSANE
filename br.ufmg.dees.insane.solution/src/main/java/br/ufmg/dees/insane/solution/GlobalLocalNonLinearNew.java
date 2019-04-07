@@ -525,7 +525,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			//incrementa X no numero de passos locais 
 			//Débora 18-02-2019 
 		//	if (numMaxStepsLocal < 100){
-			  numMaxStepsLocal = numMaxStepsLocal + 15;
+			  numMaxStepsLocal = numMaxStepsLocal + 30;
 		//	}
 			   //********************************************
 
@@ -912,15 +912,15 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					uPrevious = uCurrent;
 					 
 					//Cálculo do resíduo - 27-03-2019
-					IVector q = new IVector(x.getSize());
-		      IVector f = globalAssembler.getFp();
-		      IVector r = new IVector(x.getSize());
-		      r.add(ep, v);
-		      r.scale(lambda);
-		      q.sub(r, f);
+			//		IVector q = new IVector(x.getSize());
+		 //     IVector f = globalAssembler.getFp();
+		  //    IVector r = new IVector(x.getSize());
+		 //     r.add(ep, v);
+		   //   r.scale(lambda);
+		   //   q.sub(r, f);
 					
-		      double norma = q.norm(); 
-		      IConsole.print("norma " + norma);
+		  //    double norma = q.norm(); 
+		    //  IConsole.print("norma " + norma);
 				//	System.out.println("\nLambdaEnriquecido = " + lambda + " " + "disp = " + x.getElement(eqNumber-1));
 					
 	        System.out.println("\n.....................................................................");
