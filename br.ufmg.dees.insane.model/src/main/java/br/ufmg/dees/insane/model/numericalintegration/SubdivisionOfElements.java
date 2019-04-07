@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.model.numericalintegration;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Delaunay;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Triangulation;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -42,6 +43,9 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   }
   
   public void init() { 
+    nodesAboveCrack = new LinkedList<Vertex>();
+    nodesBelowCrack = new LinkedList<Vertex>();
+    
     fillIntersectionVertices();
     fillIncidenceVertices();
     fillBarycentreVertices();
@@ -57,6 +61,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    * 
    */
   public void fillIntersectionVertices() {
+    intersectionPoints = new LinkedList<Vertex>(); 
     IPoint3d firstCrackPoint = new IPoint3d();
     IPoint3d lastCrackPoint = new IPoint3d();
     
@@ -76,21 +81,24 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     }
 
     // getting element edges
+    int k = 1;
+    IPoint3d pIni = new IPoint3d();
+    IPoint3d pFin = new IPoint3d();
+    
     for (int j = 0; j < this.getElementToRedefine().getIncidence().size(); j++) {
-      int k=1;
-      IPoint3d pIni = new IPoint3d();
-      IPoint3d pFin = new IPoint3d();
       
-      pIni = this.getElementToRedefine().getParametricElm().getIncidence().get(j);
+      pIni = this.getElementToRedefine().getParametricElm().getIncidence().get(j).getNode().getPoint();
       if ((j + 1) != this.getElementToRedefine().getParametricElm().getIncidence().size()) {
-        pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(j + 1);
+        pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(j + 1).getNode().getPoint();
       } else {
-        pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(0);
+        pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(0).getNode().getPoint();
       }
 
       // verifying if the crack intersects the edge
-      if(ComputationalGeometry.intersects(pIni, pFin, firstCrackPoint, lastCrackPoint)) {  
-        IPoint3d intersection = ComputationalGeometry.intersection(pIni, pFin, firstCrackPoint, lastCrackPoint);
+      if(ComputationalGeometry.intersects(pIni, pFin, firstCrackPoint, lastCrackPoint)
+          || ComputationalGeometry.isPointOnStraightLine(firstCrackPoint, pIni, pFin)
+          || ComputationalGeometry.isPointOnStraightLine(lastCrackPoint, pIni, pFin)) {  
+        IPoint3d intersection = ComputationalGeometry.intersectionIncludingExtension(pIni, pFin, firstCrackPoint, lastCrackPoint);
         Vertex intersectionVertex = new Vertex();
         intersectionVertex.setId("I-" + k);
         intersectionVertex.setCoords(intersection);
@@ -114,13 +122,13 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    */
   public void fillIncidenceVertices() {
     for(int i=0; i<this.getElementToRedefine().getParametricElm().getIncidence().size(); i++) {
-      Node node = this.getElementToRedefine().getParametricElm().getIncidence().get(i);
+      Node node = this.getElementToRedefine().getParametricElm().getIncidence().get(i).getNode();
       Vertex elmNode = new Vertex();
       
       double [] coords = new double [3];
-      coords[0] = node.getX();
-      coords[1] = node.getY();
-      coords[2] = node.getZ();
+      coords[0] = node.getPoint().getX();
+      coords[1] = node.getPoint().getY();
+      coords[2] = node.getPoint().getZ();
       
       elmNode.setCoords(coords);
       elmNode.setId(node.getLabel());
@@ -153,8 +161,11 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    */
   public void fillTriangulation(LinkedList<Vertex> nodesToTriangulation){   
     Triangulation triangulation = new Triangulation(nodesToTriangulation);
+    Delaunay delaunay = new Delaunay(nodesToTriangulation);
+    triangulation.setDelaunay(delaunay);
     triangulation.compute();
     triangulation.fillHalfEdge();    
+    triangulation.getHalfEdge().getSummary();
   }
   
   
