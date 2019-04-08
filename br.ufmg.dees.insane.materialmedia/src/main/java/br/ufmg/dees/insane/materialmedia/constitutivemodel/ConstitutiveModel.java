@@ -118,6 +118,10 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+//LÍVIA-INÍCIO
+import java.util.StringTokenizer;
+//LÍVIA-FIM
+
 /**
  * A class representing a Constitutive Model.
  * 
@@ -885,20 +889,23 @@ public abstract class ConstitutiveModel {
     //TDE tensorial damage effect
     //SMC smeared cracking
     //PD principal damage dano no sistema principal
-    // o string que chega  constModel é do tipo MLFOCM_TDE_SMC_PD
-    if ((constModel).contains("MLFOCM_TDE_")) {
+    // o string que chega  constModel é do tipo MLFOCTDE_SMC_PD
+    if ((constModel).contains("MLFOCMTDE_")) {
+      StringTokenizer split = new StringTokenizer(constModel, "_");
+      //está certa essa manipulação de strings?
       cm = new UcmMultipleLoadingFunction();
-      MlfoCmTensorialDamageFilter filter = null;
-      DamageEffectTensor det = null;
-      String tipo1 = constModel.substring(11, 13); //define o tipo de modelo constitutivo (problema: só pode ter 3 strings seguindo essa definicao)
-      String tipo2 = constModel.substring(15); //define o tipo de tensor de efeito de dano
-      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_TD");
-      filter =  MlfoCmTensorialDamageFilter.createInstance(tipo1);
-      det = DamageEffectTensor.createInstance(tipo2);//tenho de setar esse tensor no modelo constitutivo
-      
-      //((MlfoCmTensorialDamageFilter) cm).setDamageEffect(det);
-      filter.setDamageEffect(det);
+      String label = split.nextToken();
+      String typeCm = split.nextToken(); //define o tipo de modelo constitutivo
+      String typeDet = split.nextToken(); //define o tipo de tensor de efeito de dano
+      //String tipo1 = constModel.substring(11, 13); //define o tipo de modelo constitutivo (problema: só pode ter 3 strings seguindo essa definicao)
+      //String tipo2 = constModel.substring(15); //define o tipo de tensor de efeito de dano
+      ((UnifiedConstitutiveModel) cm).setLabel(label);
+      MlfoCmTensorialDamageFilter filter =  MlfoCmTensorialDamageFilter.createInstance(typeCm);
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = DamageEffectTensor.createInstance(typeDet);//tenho de setar esse tensor no modelo constitutivo
+      filter.setDamageEffect(det);
+      //((MlfoCmTensorialDamageFilter) cm).setDamageEffect(det);
 
     }
       
