@@ -5,11 +5,25 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Delaunay
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Triangulation;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukart;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartSimo;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartVree;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicropolar;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretch;
+import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbolt;
+import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
+import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
+import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.LinkedList;
 import java.util.ListIterator;
@@ -170,7 +184,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     triangulationAbove.setDelaunay(delaunay);
     triangulationAbove.compute();
     triangulationAbove.fillHalfEdge();    
-    triangulationBelow.getHalfEdge().setId("HE-AboveCrack");
+    triangulationAbove.getHalfEdge().setId("HE-AboveCrack");
     triangulationAbove.getHalfEdge().getSummary();
   }
   
@@ -204,35 +218,135 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       for (int j=0; j < triangulationAbove.getHalfEdge().getVertices(face).size(); j++) {
         Node node = new Node();
         Vertex vertex = triangulationAbove.getHalfEdge().getVertices(face).get(j);
-        
-        node.setX(vertex.getCoords().getX());
-        node.setY(vertex.getCoords().getY());
-        node.setZ(vertex.getCoords().getZ());
+        node.setPoint(vertex.getCoords());
         node.setLabel(vertex.getId());
         elm.addNode(node);
-        elm.initDegenerations();
+      }
+      // atribuir ordem de integração correta (3)
+      elm.init();
+        
+      for (int k=0; k<elm.getDegenerations().size(); k++) {
+        Degeneration dgn = elm.getDegenerations().get(k);
+        
+        double[] dgnNaturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
+        IVector dgnCartesianCoordsVec = elm.getCartesianPointCoords(dgnNaturalCoords);
+        IPoint3d dngCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());
+          
+        INaturalCoords dgnNaturalCoordsGlobal = this.getElementToRedefine().getNaturalCoords2(dngCartesianCoords);
+        Degeneration dgnGlobal = cloneDegeneration(dgn);
+        dgnGlobal.getRepresentation().setNaturalcoords(dgnNaturalCoordsGlobal);
       }
     }
     
     // creating local elements since triangulation BELOW crack
-    for(int i=0; i < triangulationBelow.getHalfEdge().getFacesList().size(); i++) {
-      Face face = triangulationBelow.getHalfEdge().getFacesList().get(i);
-      Element elm = Element.createInstance("ParametricElement.Triangular");
-      Shape shp = Shape.createInstance("T3");
-      elm.setShape(shp);
-      elm.setLabel(face.getId());
-      for (int j=0; j < triangulationBelow.getHalfEdge().getVertices(face).size(); j++) {
-        Node node = new Node();
-        Vertex vertex = triangulationBelow.getHalfEdge().getVertices(face).get(j);
-        
-        node.setX(vertex.getCoords().getX());
-        node.setY(vertex.getCoords().getY());
-        node.setZ(vertex.getCoords().getZ());
-        node.setLabel(vertex.getId());
-        elm.addNode(node);
-        elm.initDegenerations();
+
+  }
+  
+
+  /**
+   * METHOD IMPLEMENTED IN HUMBERTOS'S BRANCH - JUST COPIED HERE
+   * 
+   * This method clones a degeneration.
+   * 
+   * @param dg A degeneration.
+   * @return The clone.
+   */
+  private Degeneration cloneDegeneration(Degeneration dg) {
+    Degeneration dgn = null;
+    if (dg instanceof PrescribedDegeneration) {
+      try {
+        dgn = (PrescribedDegeneration) ((PrescribedDegeneration) dg).clone();
+      } catch (CloneNotSupportedException e) {
+        e.printStackTrace();
+      }
+    } else if (dg instanceof UnifiedMicroplaneDegeneration) {
+      try {
+        dgn = (UnifiedMicroplaneDegeneration) ((UnifiedMicroplaneDegeneration) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof MicroplaneDegenerationOzbolt) {
+      try {
+        dgn = (MicroplaneDegenerationOzbolt) ((MicroplaneDegenerationOzbolt) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
+      try {
+        dgn = (MicroplaneDegenerationLeukart) ((MicroplaneDegenerationLeukart) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof MicroplaneDegenerationMicrostretch) {
+      try {
+        dgn = (MicroplaneDegenerationMicrostretch) ((MicroplaneDegenerationMicrostretch) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof MicroplaneDegenerationMicropolar) {
+      try {
+        dgn = (MicroplaneDegenerationMicropolar) ((MicroplaneDegenerationMicropolar) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof Thickness) {
+      dgn = new Thickness();
+      dgn.setOriginalLabel(dg.getOriginalLabel());
+      for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+        try {
+          (dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+        } catch (CloneNotSupportedException e) {
+          e.printStackTrace();
+        }
+      }
+    } else if (dg instanceof PlaneShellThickness) {
+      dgn = new PlaneShellThickness();
+      dgn.setOriginalLabel(dg.getOriginalLabel());
+      for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+        try {
+          (dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+        } catch (CloneNotSupportedException e) {
+          e.printStackTrace();
+        }
       }
     }
+    return dgn;
   }
+
 
 }
