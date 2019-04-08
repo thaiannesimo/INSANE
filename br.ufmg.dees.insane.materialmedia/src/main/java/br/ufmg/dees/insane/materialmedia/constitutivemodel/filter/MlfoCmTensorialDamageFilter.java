@@ -92,7 +92,7 @@ public abstract class MlfoCmTensorialDamageFilter extends MlfConstitutiveModelFi
    */
   public static MlfoCmTensorialDamageFilter createInstance(String tipo1) {
     MlfoCmTensorialDamageFilter cm = null;
-    if (tipo1.equals(MlfoCmTensorialDamageFilterSmearedCracking.type)) {
+    if (tipo1.equals("SCM")) {
       cm = new MlfoCmTensorialDamageFilterSmearedCracking();
     }
     return cm;
