@@ -605,7 +605,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   
   //--------------------------------------------------------------------------------- \\ Original - 2 Points
   /**
-   * A method to evaluates the displacement jump components using Newton's iterative method.
+   * A method to evaluate the displacement jump components using Newton's iterative method.
    * @param e An IVector with the current regular part of strain.
    * @throws Exception An exception can be thrown.
    */

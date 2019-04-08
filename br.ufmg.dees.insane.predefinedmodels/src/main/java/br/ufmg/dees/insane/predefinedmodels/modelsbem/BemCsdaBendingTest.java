@@ -99,10 +99,10 @@ public class BemCsdaBendingTest extends BemModelInstance {
     GeometryCorner c01 = new GeometryCorner("c01", Mesh.BPV_TT, new IPoint3d(0.0, 0.0)); 
     cornersGeometryI.add(c01);
     
-    GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FT, new IPoint3d(w, 0.0)); 
+    GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FF, new IPoint3d(w, 0.0)); 
     cornersGeometryI.add(c02);
     
-    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FT, new IPoint3d(w+l, 0.0)); 
+    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FF, new IPoint3d(w+l, 0.0)); 
     cornersGeometryI.add(c03);
     
     GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_TT, new IPoint3d(2*w+l, 0.0)); 
