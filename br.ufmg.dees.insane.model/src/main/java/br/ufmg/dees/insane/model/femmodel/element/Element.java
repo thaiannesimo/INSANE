@@ -1623,6 +1623,39 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
+   * METHOD IMPLEMENTED IN HUMBERTOS'S BRANCH - JUST COPIED HERE
+   * 
+   * Returns the natural coordinates of a given point.
+   * 
+   * <p>*NOTE 1*: This method is equal to {@link #getNaturalCoords(IPoint3d)},
+   * but returns a INaturalCoords object, instead of a IPoint3d, which makes
+   * more sense. Like {@link #getNaturalCoords(IPoint3d)}, it assumes that
+   * 'point' belongs to the element.
+   * 
+   * <p>*NOTE 2*: As {@link #getNaturalCoords(IPoint3d)} works properly just for
+   * quadrilateral/tetrahedral elements, which have regular quadratures, this
+   * method will fail for triangular-like elements. So, it might be override by
+   * these element types.
+   * 
+   * @author Humberto Monteiro
+   * 
+   * @param point The XYZ coordinates of the point.
+   * @return naturalCoords The natural coordinates of the point.
+   */
+  public INaturalCoords getNaturalCoords2(IPoint3d point) {
+    /*
+     * This is a workaround to transform the IPoint3d object to a INaturalCoords
+     * object.
+     */
+    IPoint3d naturalCoordsInPoint3d = getNaturalCoords(point);
+    INaturalCoords naturalCoords = new INaturalCoords();
+    naturalCoords.setCsi1(naturalCoordsInPoint3d.getX());
+    naturalCoords.setCsi2(naturalCoordsInPoint3d.getY());
+    naturalCoords.setCsi3(naturalCoordsInPoint3d.getZ());
+    return naturalCoords;
+  }
+
+  /**
    * 
    * @param dV dv
    * @param v v
