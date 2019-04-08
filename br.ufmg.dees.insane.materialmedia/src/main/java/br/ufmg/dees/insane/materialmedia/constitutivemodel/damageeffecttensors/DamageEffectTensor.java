@@ -31,7 +31,7 @@ public abstract class DamageEffectTensor {
    */
   public static DamageEffectTensor createInstance(String tipo2) {
     DamageEffectTensor det = null;
-    if (tipo2.equals(DamageEffectTensorPrincipalDirections.type)) {
+    if (tipo2.equals("PD")) {
       det = new DamageEffectTensorPrincipalDirections();
     }
     return det;
