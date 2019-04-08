@@ -3,9 +3,11 @@ package br.ufmg.dees.insane.model.numericalintegration;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Delaunay;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Triangulation;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -21,20 +23,20 @@ import java.util.ListIterator;
  */
 public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
 
-  /**
-   * List of vertices for triangulation above the crack.
-   */
+  /** List of vertices for triangulation above the crack. */
   private LinkedList<Vertex> nodesAboveCrack;
   
-  /**
-   * List of vertices for triangulation below the crack.
-   */
+  /** List of vertices for triangulation below the crack. */
   private LinkedList<Vertex> nodesBelowCrack;
   
-  /**
-   * Intersections points between crack and element edges.
-   */
+  /** Intersections points between crack and element edges. */
   private LinkedList<Vertex> intersectionPoints;
+  
+  /** Triangulation above the crack*/
+  private Triangulation triangulationAbove;
+  
+  /** Triangulation below the crack*/
+  private Triangulation triangulationBelow;
   
   /**
    * The constructor of this class. 
@@ -49,10 +51,13 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     fillIntersectionVertices();
     fillIncidenceVertices();
     fillBarycentreVertices();
-    fillTriangulation(nodesAboveCrack);
-    fillTriangulation(nodesBelowCrack);
-    this.getElementToRedefine().setRedefined(true);
+    fillTriangulationAbove();
+    fillTriangulationBelow();
+    getElementToRedefine().setRedefined(true);
     
+    createLocalElements();
+    
+   
     
 
   }
@@ -157,17 +162,77 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   /** Computes the triangulation from a vertices list and stores data on a 
    * half edge data structure.
    * 
-   * @param nodesToTriangulation List of vertices to triangulation
+   * @param nodesAboveCrack List of vertices to triangulation above crack
    */
-  public void fillTriangulation(LinkedList<Vertex> nodesToTriangulation){   
-    Triangulation triangulation = new Triangulation(nodesToTriangulation);
-    Delaunay delaunay = new Delaunay(nodesToTriangulation);
-    triangulation.setDelaunay(delaunay);
-    triangulation.compute();
-    triangulation.fillHalfEdge();    
-    triangulation.getHalfEdge().getSummary();
+  public void fillTriangulationAbove(){   
+    triangulationAbove = new Triangulation(nodesAboveCrack);
+    Delaunay delaunay = new Delaunay(nodesAboveCrack);
+    triangulationAbove.setDelaunay(delaunay);
+    triangulationAbove.compute();
+    triangulationAbove.fillHalfEdge();    
+    triangulationBelow.getHalfEdge().setId("HE-AboveCrack");
+    triangulationAbove.getHalfEdge().getSummary();
   }
   
+  /** Computes the triangulation from a vertices list and stores data on a 
+   * half edge data structure.
+   * 
+   * @param nodesAboveCrack List of vertices to triangulation above crack
+   */
+  public void fillTriangulationBelow(){   
+    triangulationBelow = new Triangulation(nodesBelowCrack);
+    Delaunay delaunay = new Delaunay(nodesBelowCrack);
+    triangulationBelow.setDelaunay(delaunay);
+    triangulationBelow.compute();
+    triangulationBelow.fillHalfEdge();
+    triangulationBelow.getHalfEdge().setId("HE-BelowCrack");
+    triangulationBelow.getHalfEdge().getSummary();
+  }
   
-  
+  /**
+   * Creates local elements since faces stored in the half edge data structure, obtained
+   * from triangulation method. 
+   */
+  public void createLocalElements() {
+    // creating local elements since triangulation ABOVE crack
+    for(int i=0; i < triangulationAbove.getHalfEdge().getFacesList().size(); i++) {
+      Face face = triangulationAbove.getHalfEdge().getFacesList().get(i);
+      Element elm = Element.createInstance("ParametricElement.Triangular");
+      Shape shp = Shape.createInstance("T3");
+      elm.setShape(shp);
+      elm.setLabel(face.getId());
+      for (int j=0; j < triangulationAbove.getHalfEdge().getVertices(face).size(); j++) {
+        Node node = new Node();
+        Vertex vertex = triangulationAbove.getHalfEdge().getVertices(face).get(j);
+        
+        node.setX(vertex.getCoords().getX());
+        node.setY(vertex.getCoords().getY());
+        node.setZ(vertex.getCoords().getZ());
+        node.setLabel(vertex.getId());
+        elm.addNode(node);
+        elm.initDegenerations();
+      }
+    }
+    
+    // creating local elements since triangulation BELOW crack
+    for(int i=0; i < triangulationBelow.getHalfEdge().getFacesList().size(); i++) {
+      Face face = triangulationBelow.getHalfEdge().getFacesList().get(i);
+      Element elm = Element.createInstance("ParametricElement.Triangular");
+      Shape shp = Shape.createInstance("T3");
+      elm.setShape(shp);
+      elm.setLabel(face.getId());
+      for (int j=0; j < triangulationBelow.getHalfEdge().getVertices(face).size(); j++) {
+        Node node = new Node();
+        Vertex vertex = triangulationBelow.getHalfEdge().getVertices(face).get(j);
+        
+        node.setX(vertex.getCoords().getX());
+        node.setY(vertex.getCoords().getY());
+        node.setZ(vertex.getCoords().getZ());
+        node.setLabel(vertex.getId());
+        elm.addNode(node);
+        elm.initDegenerations();
+      }
+    }
+  }
+
 }
