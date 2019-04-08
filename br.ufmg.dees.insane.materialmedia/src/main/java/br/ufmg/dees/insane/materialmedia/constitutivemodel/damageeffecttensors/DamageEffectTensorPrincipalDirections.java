@@ -15,6 +15,13 @@ import java.util.HashMap;
 public class DamageEffectTensorPrincipalDirections  extends DamageEffectTensor {
   
   public static final String type = DamageEffectTensorPrincipalDirections.class.getSimpleName();
+  
+  /**
+   * The default constructor.
+   */
+  public DamageEffectTensorPrincipalDirections() {
+    
+  }
 
   /** Método para cálculo da variável fi = (1 -d)^0.5 na direção 1.
    * @param cv variáveis constitutivas
