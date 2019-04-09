@@ -36,8 +36,12 @@ public class Mesh {
   public static final String LINEAR = "ImLE";
   public static final String QUADRATIC = "ImQE";
   public static final String CELL_WITH_EMBEDDED_DISCONT = "ImCellwEmbDiscont";
+  
   public static final String CONSTANT2 = "ImConstE2";
   public static final String CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS = "ImCellwEmbDiscontLinearDispl";
+  
+  public static final String LINEAR_CELL = "ImLC";
+  public static final String CELL_WITH_EMBEDDED_DISCONT_LINEAR_CELL = "ImCellwEmbDiscontLinearCell";
 
   public static final String TRIANGULAR = "TRIANG";
   public static final String QUADRILATERAL = "QUAD";

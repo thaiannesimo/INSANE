@@ -164,9 +164,13 @@ public class AreaMeshingType3 extends AreaMeshing {
 
       if (nodeIndex == 0) { // (* First node of a row. *)
 
-        if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
-            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) || elementType.equals(Shapes.CONSTANT2)
-            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS)) {
+        if (elementType.equals(Shapes.LINEAR) 
+            || elementType.equals(Shapes.CONSTANT)
+            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) 
+            || elementType.equals(Shapes.CONSTANT2)
+            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS)
+            || elementType.equals(Shapes.LINEAR_CELL)
+            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_CELL)) {
           index = numberOfRows - rowIndex;
         }
         if (elementType.equals(Shapes.QUADRATIC)) {
@@ -175,9 +179,13 @@ public class AreaMeshingType3 extends AreaMeshing {
         row.add(leftLayer.getNodesList().get(index));
 
       } else if (nodeIndex == numberOfNodes - 1) { // (* Last node of a row. *)
-        if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
-            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) || elementType.equals(Shapes.CONSTANT2)
-            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS)) {
+        if (elementType.equals(Shapes.LINEAR) 
+            || elementType.equals(Shapes.CONSTANT)
+            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) 
+            || elementType.equals(Shapes.CONSTANT2)
+            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS)
+            || elementType.equals(Shapes.LINEAR_CELL)
+            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_CELL)) {
           index = rowIndex;
         }
         if (elementType.equals(Shapes.QUADRATIC)) {

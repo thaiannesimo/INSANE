@@ -93,7 +93,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     this.setNumMaxIterations((Integer) map.get(StaticEquilibriumPath.NUM_MAX_ITERATIONS));
     this.setTolerance((Double) map.get(StaticEquilibriumPath.TOLERANCE));
     this.step.setConvType((Byte) map.get(StaticEquilibriumPath.CONVERGENCE_TYPE));
-    this.setIterativeStrategy((IterativeStrategy[]) map.get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
+    this.setIterativeStrategy((IterativeStrategy[]) map.get(StaticEquilibriumPath.ITERATIVE_STRATEGY)); 
   }
 
   /**

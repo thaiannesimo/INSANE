@@ -33,7 +33,9 @@ import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement2;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearCell;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
+import br.ufmg.dees.insane.model.bemmodel.element.BemLinearElement;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -127,9 +129,13 @@ public abstract class AreaMeshing {
     int b = (2 * row.getNodesList().size() + aux - 1) / 3;
 
     int numberOfElements = 0;
-    if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
-        || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) || elementType.equals(Shapes.CONSTANT2)
-        || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS)) {
+    if (elementType.equals(Shapes.LINEAR) 
+        || elementType.equals(Shapes.CONSTANT)
+        || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) 
+        || elementType.equals(Shapes.CONSTANT2)
+        || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS)
+        || elementType.equals(Shapes.LINEAR_CELL)
+        || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_CELL)) {
       numberOfElements = previousRow.getNodesList().size() - 1;
     }
     if (elementType.equals(Shapes.QUADRATIC)) {
@@ -173,6 +179,18 @@ public abstract class AreaMeshing {
         e2 = new BemElementWithEmbeddedDiscontLinearDisplacements();
         e3 = new BemElementWithEmbeddedDiscontLinearDisplacements();
       }
+      if (elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_CELL)) {
+        e = new BemElementWithEmbeddedDiscontLinearCell();
+        e1 = new BemElementWithEmbeddedDiscontLinearCell();
+        e2 = new BemElementWithEmbeddedDiscontLinearCell();
+        e3 = new BemElementWithEmbeddedDiscontLinearCell();
+      }
+      if (elementType.equals(Shapes.LINEAR_CELL)) {
+        e = new BemLinearElement();
+        e1 = new BemLinearElement();
+        e2 = new BemLinearElement();
+        e3 = new BemLinearElement();
+      }
 
       if (model instanceof FemModel && elementGeometry.equals(Shapes.QUADRILATERAL)) {
         e = new Quadrilateral();
@@ -189,9 +207,13 @@ public abstract class AreaMeshing {
 
       if (j != numberOfElements) {
 
-        if (elementType.equals(Shapes.LINEAR) || elementType.equals(Shapes.CONSTANT)
-            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) || elementType.equals(Shapes.CONSTANT2)
-            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS)) {
+        if (elementType.equals(Shapes.LINEAR) 
+            || elementType.equals(Shapes.CONSTANT)
+            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT) 
+            || elementType.equals(Shapes.CONSTANT2)
+            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS)
+            || elementType.equals(Shapes.LINEAR_CELL)
+            || elementType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_CELL)) {
           if (elementGeometry.equals(Shapes.TRIANGULAR)) {
 
             IPoint3d p1 = previousRow.getNodesList().get(j).getPoint();

@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.femmodel.shape;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -62,9 +63,9 @@ public class BQ1Other extends BQ4 implements SubElementable, Serializable {
     return getShapeFunction(g, cN);
 
   }
+  
 
-  @Override
-  public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
+  public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForLinearDispJumpElem(IPoint3d p) {
 
     ArrayList<double[][]> elmsNaturalCoords = new ArrayList<double[][]>();
 

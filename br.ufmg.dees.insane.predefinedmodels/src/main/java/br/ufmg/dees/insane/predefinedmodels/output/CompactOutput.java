@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveMo
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
+import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsdaLinearCell;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
@@ -40,8 +41,10 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement2;
+import br.ufmg.dees.insane.model.bemmodel.element.BemLinearElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearCell;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
@@ -87,7 +90,7 @@ public class CompactOutput {
 
       try {
 
-        (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\")).mkdirs();
+        (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\")).mkdirs(); 
         File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\", name + ".txt");
         if (file.exists()) {
           (file).delete();
@@ -929,6 +932,83 @@ public class CompactOutput {
               
 
 
+          }else if (((BemElement) elem).isActive() && elem instanceof BemElementWithEmbeddedDiscontLinearCell) {
+
+            out.write("\n  *** Element: " + elem.getLabel() + "\n\n  Incidence:\n");
+
+            for (int j = 0; j < elem.getIncidence().size(); j++) {
+              out.write("  " + elem.getIncidence().get(j).getLabel() + " (" + elem.getIncidence().get(j).getNode().getX()
+                  + ", " + elem.getIncidence().get(j).getNode().getY() + ")\n");
+            }
+
+            out.write("\n  Geometric Incidences:\n");
+
+            for (int j = 0; j < ((BemLinearElement) elem).getGeometricIncidences().size(); j++) {
+              out.write("  " + ((BemLinearElement) elem).getGeometricIncidences().get(j).getLabel() + " ("
+                  + ((BemLinearElement) elem).getGeometricIncidences().get(j).getNode().getX() + ", "
+                  + ((BemLinearElement) elem).getGeometricIncidences().get(j).getNode().getY() + ")\n");
+            }
+
+            out.write("\n  Discontinuity activated = "
+                + ((BemElementWithEmbeddedDiscontLinearCell) elem).getDiscontActive()
+                + "\n");
+
+            out.write("\n  Discontinuity bandwidth = "
+                + ((BemElementWithEmbeddedDiscontLinearCell) elem).getDiscontinuityBandwidth());
+
+            out.write("\n\n  Discontinuity normal dir = "
+                + fmt.format(((BemElementWithEmbeddedDiscontLinearCell) elem)
+                    .getDiscontinuityNormalVector().getElement(0))
+                + " \t" + fmt.format(((BemElementWithEmbeddedDiscontLinearCell) elem)
+                    .getDiscontinuityNormalVector().getElement(1)));
+
+            out.write("\n\n  Initial discont. edge =");
+            for (int j = 0; j < ((BemElementWithEmbeddedDiscontLinearCell) elem).getGeomIncOfDiscontInitialEdge().size(); j++) {
+              out.write(
+                  "   " + ((BemElementWithEmbeddedDiscontLinearCell) elem).getGeomIncOfDiscontInitialEdge().get(j).getLabel());
+            }
+            out.write(
+                "\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscontLinearCell) elem).getInitDiscontPos()));
+
+            out.write("\n\n  Final discont. edge =");
+            for (int j = 0; j < ((BemElementWithEmbeddedDiscontLinearCell) elem).getGeomIncOfDiscontFinalEdge().size(); j++) {
+              out.write("   " + ((BemElementWithEmbeddedDiscontLinearCell) elem).getGeomIncOfDiscontFinalEdge().get(j).getLabel());
+            }
+            out.write(
+                "\n  Relative Position = " + fmt.format(((BemElementWithEmbeddedDiscontLinearCell) elem).getFinalDiscontPos()));
+
+            out.write("\n\n  Affected incidences =");
+            for (int j = 0; j < ((BemElementWithEmbeddedDiscontLinearCell) elem).getGeomIncAffectedByDispJump().size(); j++) {
+              out.write("   " + ((BemElementWithEmbeddedDiscontLinearCell) elem).getGeomIncAffectedByDispJump().get(j).getLabel());
+            }
+
+            out.write("\n\n  Geometric Grad vector = "
+                + fmt.format(((BemDegenerationForCsdaLinearCell) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getGeometricGradientVector().getElement(0))
+                + " \t" + fmt.format(((BemDegenerationForCsdaLinearCell) ((BemNode) elem.getIncidence().get(0).getNode()).getDgn())
+                    .getGeometricGradientVector().getElement(1)));
+            
+/*            out.write("\n\n  Displacement jump vector  = "
+                + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem)
+                    .getDisplacementJumpVector().getElement(0))
+                + " \t" + fmt.format(((BemElementWithEmbeddedDiscontLinearDisplacements) elem)
+                    .getDisplacementJumpVector().getElement(1)));  */       
+              
+            out.write("\n\n  Displacement jump vector (" + "E1" + ") = "
+                + fmt.format(((BemElementWithEmbeddedDiscontLinearCell) elem)
+                    .getDisplacementJumpVector().getElement(0))
+                + " \t" + fmt.format(((BemElementWithEmbeddedDiscontLinearCell) elem)
+                    .getDisplacementJumpVector().getElement(1)));
+
+            out.write("\n\n  Displacement jump vector (" + "E2" + ") = "
+                + fmt.format(((BemElementWithEmbeddedDiscontLinearCell) elem)
+                    .getDisplacementJumpVector().getElement(2))
+                + " \t" + fmt.format(((BemElementWithEmbeddedDiscontLinearCell) elem)
+                    .getDisplacementJumpVector().getElement(3))
+                + "\n");
+              
+
+
           }
 
       }
@@ -952,7 +1032,7 @@ public class CompactOutput {
    * @param loadFactorTotal A double.
    */
   @SuppressWarnings("unused")
-/*  private static void writeTempFile(Model model, String path, int currentStep, double loadFactorTotal) {
+  private static void writeTempFile(Model model, String path, int currentStep, double loadFactorTotal) {
 
     double tol = 0.000001;
 
@@ -1054,99 +1134,99 @@ public class CompactOutput {
       throw new UnsupportedOperationException("Exception.");
     }
 
-  }*/
-  
-  private static void writeTempFile(Model model, String path, int currentStep, double loadFactorTotal) {
-    
-    DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
-    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-    fsym.setDecimalSeparator('.');
-    fmt.setDecimalFormatSymbols(fsym);
-
-    String r = "";
-    String disp = "";
-    
-    double displParam = 0.3;
-    
-    ArrayList<Double> array4 = new ArrayList<>();
-    ArrayList<Double> array5 = new ArrayList<>();
-
-    for (Element element : model.getElementsList()) {
-
-      BemElement be = ((BemElement) element);
-
-      if (be.getLabel().equals("E4")) {
-        
-        for (int i = 0; i < element.getIncidence().size(); i++) {
-          
-          if (element.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
-            
-            if (element.getIncidence().get(i).getNode().getLabel().equals("4")) {
-              
-              array4 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
-                  .getDoublePointValue();
-
-            } else if (element.getIncidence().get(i).getNode().getLabel().equals("5")) {
-              
-              array5 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
-                  .getDoublePointValue();
-
-            }
-            
-          }
-
-        }
-        
-      }
-      
-    }
-    
-    r += fmt.format(loadFactorTotal * displParam);
-    r += " \t";
-    
-    r += fmt.format(array4.get(0));
-    r += " \t";
-
-    r += fmt.format(array5.get(0));
-    r += " \t";
-      
-
-    try {
-
-      (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "traction_results.txt");
-
-      if (file.exists() && currentStep == 0) {
-        file.delete();
-      }
-
-      if (currentStep == 0) {
-
-        FileWriter fstream = new FileWriter(file);
-        BufferedWriter out = new BufferedWriter(fstream);
-//        out.write("Traction results:" + "\n\n");
-        String spaces22 = "                      ";
-        String spaces23 = "                    ";
-        out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX4 " + spaces23 + "RX5"
-            + "\n");
-        out.close();
-
-      }
-
-      FileWriter fstream = new FileWriter(file, true);
-      BufferedWriter out = new BufferedWriter(fstream);
-
-      String s = " " + currentStep + " \t" + fmt.format(loadFactorTotal) + " \t" + r;
-
-      out.write(s + "\n");
-
-      out.close();
-
-    } catch (IOException e) {
-      throw new UnsupportedOperationException("Exception.");
-    }
-
   }
+  
+//  private static void writeTempFile(Model model, String path, int currentStep, double loadFactorTotal) {
+//    
+//    DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
+//    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+//    fsym.setDecimalSeparator('.');
+//    fmt.setDecimalFormatSymbols(fsym);
+//
+//    String r = "";
+//    String disp = "";
+//    
+//    double displParam = 0.3;
+//    
+//    ArrayList<Double> array4 = new ArrayList<>();
+//    ArrayList<Double> array5 = new ArrayList<>();
+//
+//    for (Element element : model.getElementsList()) {
+//
+//      BemElement be = ((BemElement) element);
+//
+//      if (be.getLabel().equals("E4")) {
+//        
+//        for (int i = 0; i < element.getIncidence().size(); i++) {
+//          
+//          if (element.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
+//            
+//            if (element.getIncidence().get(i).getNode().getLabel().equals("4")) {
+//              
+//              array4 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
+//                  .getDoublePointValue();
+//
+//            } else if (element.getIncidence().get(i).getNode().getLabel().equals("5")) {
+//              
+//              array5 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
+//                  .getDoublePointValue();
+//
+//            }
+//            
+//          }
+//
+//        }
+//        
+//      }
+//      
+//    }
+//    
+//    r += fmt.format(loadFactorTotal * displParam);
+//    r += " \t";
+//    
+//    r += fmt.format(array4.get(0));
+//    r += " \t";
+//
+//    r += fmt.format(array5.get(0));
+//    r += " \t";
+//      
+//
+//    try {
+//
+//      (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
+//      File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "traction_results.txt");
+//
+//      if (file.exists() && currentStep == 0) {
+//        file.delete();
+//      }
+//
+//      if (currentStep == 0) {
+//
+//        FileWriter fstream = new FileWriter(file);
+//        BufferedWriter out = new BufferedWriter(fstream);
+////        out.write("Traction results:" + "\n\n");
+//        String spaces22 = "                      ";
+//        String spaces23 = "                    ";
+//        out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX4 " + spaces23 + "RX5"
+//            + "\n");
+//        out.close();
+//
+//      }
+//
+//      FileWriter fstream = new FileWriter(file, true);
+//      BufferedWriter out = new BufferedWriter(fstream);
+//
+//      String s = " " + currentStep + " \t" + fmt.format(loadFactorTotal) + " \t" + r;
+//
+//      out.write(s + "\n");
+//
+//      out.close();
+//
+//    } catch (IOException e) {
+//      throw new UnsupportedOperationException("Exception.");
+//    }
+//
+//  }
 
 //  /**
 //   * Temporary write file.

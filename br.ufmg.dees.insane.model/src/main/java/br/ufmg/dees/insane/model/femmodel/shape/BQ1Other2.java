@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.femmodel.shape;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -37,8 +38,24 @@ import java.util.ListIterator;
  * A class representing a shape function for quadrilateral constant elements.
  */
 public class BQ1Other2 extends BQ4 implements SubElementable, Serializable {
-
+  
+  private double aCoefficient;
+  private double bCoefficient;
+  private double cCoefficient;
+  private IMatrix cartCoordsMatrix;
+  
   private static final long serialVersionUID = 1L;
+  
+  public BQ1Other2(double aCoefficient, double bCoefficient, double cCoefficient, IMatrix cartCoordsMatrix) {
+    this.aCoefficient = aCoefficient;
+    this.bCoefficient = bCoefficient;
+    this.cCoefficient = cCoefficient;
+    this.cartCoordsMatrix = cartCoordsMatrix.transpose3();
+  }
+  
+  public BQ1Other2() {
+
+  }
 
   @Override
   public String getType() {
@@ -47,11 +64,37 @@ public class BQ1Other2 extends BQ4 implements SubElementable, Serializable {
 
   @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
+    
+    double[] lb = new double[] { 1.0, 1.0, 1.0, 1.0 };
+    
+    double xi1 = g[0];
+    double xi2 = g[1];
 
+    double d1 = lb[0];
+    double d2 = lb[1];
+    double d3 = lb[2];
+    double d4 = lb[3];
+
+    double c = (d1 + d2) * (d3 + d4);
+
+    IVector shapeFunction = new IVector(4);
+
+    shapeFunction.setElement(0, (d2 - xi1) * (d4 - xi2) / c);
+    shapeFunction.setElement(1, (d1 + xi1) * (d4 - xi2) / c);
+    shapeFunction.setElement(2, (d1 + xi1) * (d3 + xi2) / c);
+    shapeFunction.setElement(3, (d2 - xi1) * (d3 + xi2) / c);
+    
+    IVector cartCoord = cartCoordsMatrix.mul(shapeFunction);
+    
+    double e = (aCoefficient*cartCoord.getElement(0)) + (bCoefficient*cartCoord.getElement(1)) + cCoefficient;
+    
+    double m1 = (1-e)/2;
+    double m2 = (1+e)/2;
+    
     IVector n = new IVector(2);
-
-    n.setElement(0, 0.5); 
-    n.setElement(1, 0.5); 
+    
+    n.setElement(0, m1); 
+    n.setElement(1, m2); 
 
     return (n);
 
@@ -64,8 +107,7 @@ public class BQ1Other2 extends BQ4 implements SubElementable, Serializable {
 
   }
 
-  @Override
-  public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem() {
+  public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForLinearDispJumpElem(IPoint3d naturalCoord) {
 
     ArrayList<double[][]> elmsNaturalCoords = new ArrayList<double[][]>();
 
@@ -76,7 +118,7 @@ public class BQ1Other2 extends BQ4 implements SubElementable, Serializable {
     double[] n3 = natCoords.getColumn(2).toDoubleArray();
     double[] n4 = natCoords.getColumn(3).toDoubleArray();
 
-    double[] cp = { 0.0, 0.0 };
+    double[] cp = { naturalCoord.getX(), naturalCoord.getY() };
 
     elmsNaturalCoords.add(new double[][] { cp, cp, n1, n2 });
     elmsNaturalCoords.add(new double[][] { cp, cp, n2, n3 });

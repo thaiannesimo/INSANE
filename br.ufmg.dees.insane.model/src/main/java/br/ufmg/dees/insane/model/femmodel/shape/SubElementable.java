@@ -59,7 +59,7 @@ public interface SubElementable {
    * @return Array with the nodes numbers.
    */
   public ArrayList<double[][]> getSubElementsNodesNaturalCoordinatesForConstElem();
-
+  
   /**
    * Get the shape of the boundary of a given element.
    * 

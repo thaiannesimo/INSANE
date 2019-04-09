@@ -402,7 +402,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;
     }
-    if (Solver.getMaterial().equals(MaterialSelector.M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
+    if (Solver.getMaterial().equals(MaterialSelector.M_CARREIRA_CHU_BOONE_INGRAFFEA)) { 
       double[] param = new double[] {gf, 40.0, 0.0, 10.0 * ft, ft, 0.0, 0.002};
       MaterialSelector.setCarreiaIngraffea(model, 0, dE, dNu, param);
       return true;

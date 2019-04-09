@@ -25,8 +25,6 @@ import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
 
 public class CellNewIncidencesGenerationCriteria {
-  
-  private HashMap<Object, Object> constitutiveVariables;
 
   /** Returns the internal element that will contain the new incidences.
    * @param model A BemModel.
@@ -52,32 +50,6 @@ public class CellNewIncidencesGenerationCriteria {
   
   public void insertionOfNewIncidences(ArrayList<BemElement> newbes, BemModel model){
     
-    constitutiveVariables = ((BemDegenerationForCsda) ((BemNode) ((BemElementWithEmbeddedDiscontLinearDisplacements) 
-        newbes.get(0)).getIncidence().get(0).getNode()).getDgn()).getRepresentation().getConstitutiveVariables();
-    
-//    double value1 = (Double) constitutiveVariables.get("EQUIVALENT_STRAIN");
-//        
-//    constitutiveVariables.put("EQUIVALENT_STRAIN", value1*0.5);
-//    
-//    double value2 = (Double) constitutiveVariables.get("SDAMAGE");
-//    
-//    constitutiveVariables.put("SDAMAGE", value2*0.5);
-//    
-//    double value3 = (Double) constitutiveVariables.get("TDAMAGE");
-//    
-//    constitutiveVariables.put("TDAMAGE", value3*0.5);
-//    
-//    double value4 = (Double) constitutiveVariables.get("KAPPA");
-//    
-//    constitutiveVariables.put("KAPPA", value4*0.5);
-//    
-//    IVector value5 = (IVector) constitutiveVariables.get("DAMAGE_VALUES");
-//    
-//    value5.scale(0.5);
-//    
-//    constitutiveVariables.put("DAMAGE_VALUES", value5);
-    
-    
     ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIncidence().clear();
 
     model.getNodesList().remove(model.getNodesList().size()-1);
@@ -101,16 +73,16 @@ public class CellNewIncidencesGenerationCriteria {
       double x, y;
       
 //      if(i==0) {
-//        x = (((pfinal.getX() - pinit.getX())*(8))/(20)) + pinit.getX();
-//        y = (((pfinal.getY() - pinit.getY())*(8))/(20)) + pinit.getY();
+//        x = (((pfinal.getX() - pinit.getX())*(4))/(20)) + pinit.getX();
+//        y = (((pfinal.getY() - pinit.getY())*(4))/(20)) + pinit.getY();
 //      } else {
-//        x = (((pfinal.getX() - pinit.getX())*(12))/(20)) + pinit.getX();
-//        y = (((pfinal.getY() - pinit.getY())*(12))/(20)) + pinit.getY();
+//        x = (((pfinal.getX() - pinit.getX())*(16))/(20)) + pinit.getX();
+//        y = (((pfinal.getY() - pinit.getY())*(16))/(20)) + pinit.getY();
 //      }
       
       x = (((pfinal.getX() - pinit.getX())*(i+1))/(numberOfNewIncidences+1)) + pinit.getX();
       y = (((pfinal.getY() - pinit.getY())*(i+1))/(numberOfNewIncidences+1)) + pinit.getY();
-      node.setPoint(new IPoint3d(x,y));
+      node.setPoint(new IPoint3d(x,y)); 
       
       node.setInternal(true);
       elmNode.setNode(node);
@@ -205,7 +177,6 @@ public class CellNewIncidencesGenerationCriteria {
         .init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
         be.addDegeneration(((BemNode) be.getIncidence().get(i).getNode()).getDgn());
         model.add(be.getIncidence().get(i).getNode());
-        //((BemDegenerationForCsda) ((BemNode) be.getIncidence().get(i).getNode()).getDgn()).getRepresentation().setConstitutiveVariables(constitutiveVariables);
       }
     }
     

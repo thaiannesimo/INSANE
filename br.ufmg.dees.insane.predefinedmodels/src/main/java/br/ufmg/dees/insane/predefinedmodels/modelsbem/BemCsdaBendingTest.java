@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearCell;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
 import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidencesGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
@@ -218,7 +219,7 @@ public class BemCsdaBendingTest extends BemModelInstance {
 
     BemModel model = mesh.get(0).getModel();
 
-    double[] dDisp1 = new double[] { 0.30, 0.0 }; 
+    double[] dDisp1 = new double[] { 0.30, 0.0 };
     double[] dDisp2 = new double[] { 0.33, 0.0 };
     
     BemLoadings.applyLinearVaryingDisplacementOnEdge(dDisp1, dDisp2, Geometry.getGeometryEdge("edgeC04C05", mesh.get(0).getEdgesGeometry()), model);
@@ -259,7 +260,8 @@ public class BemCsdaBendingTest extends BemModelInstance {
             ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
           }
 
-          if (elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
+          if (elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements
+           || elem instanceof BemElementWithEmbeddedDiscontLinearCell) {
             ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
             if (lastInc == 0) {
               initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
@@ -267,8 +269,14 @@ public class BemCsdaBendingTest extends BemModelInstance {
               initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
             }
             initDiscontEdge.add(elem.getIncidence().get(lastInc));
-            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
-            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
+            if(elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
+              ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+              ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
+            } else if (elem instanceof BemElementWithEmbeddedDiscontLinearCell) {
+              ((BemElementWithEmbeddedDiscontLinearCell) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+              ((BemElementWithEmbeddedDiscontLinearCell) elem).setInitDiscontPos(0.5);
+            }
+
           }
 
         }

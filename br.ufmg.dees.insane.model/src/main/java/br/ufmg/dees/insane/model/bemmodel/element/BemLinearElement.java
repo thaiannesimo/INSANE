@@ -100,9 +100,15 @@ public class BemLinearElement extends BemElement {
 
       // (* Store geometric coords and create new node *)
 
-      BemNode node = new BemNode();
+      BemNode node1 = new BemNode();
+      BemNode node2 = new BemNode();
+      BemNode node3 = new BemNode();
+      BemNode node4 = new BemNode();
 
-      node.setLabel("N" + this.getLabel());
+      node1.setLabel("N1" + this.getLabel());
+      node2.setLabel("N2" + this.getLabel());
+      node3.setLabel("N3" + this.getLabel());
+      node4.setLabel("N4" + this.getLabel());
 
       double[] nodeCoords = new double[this.getAnalysisModel().getDominion()];
       double[][] geometricNodeCoords = 
@@ -114,77 +120,112 @@ public class BemLinearElement extends BemElement {
           nodeCoords[k] = nodeCoords[k] + (geometricNodeCoords[i][k] / this.getIncidence().size());
         }
       }
+      
+      double ix1, ix2, ix3, ix4;
+      double iy1, iy2, iy3, iy4;
+      
+      ix1 = this.getIncidence().get(0).getNode().getX();
+      ix2 = this.getIncidence().get(1).getNode().getX();
+      ix3 = this.getIncidence().get(2).getNode().getX();
+      ix4 = this.getIncidence().get(3).getNode().getX();
+      
+      iy1 = this.getIncidence().get(0).getNode().getY();
+      iy2 = this.getIncidence().get(1).getNode().getY();
+      iy3 = this.getIncidence().get(2).getNode().getY();      
+      iy4 = this.getIncidence().get(3).getNode().getY();
+      
+      double x1, x2, x3, x4;
+      double y1, y2, y3, y4;
+      
+      x1 = (((ix3-ix1)/10)*2) + ix1;
+      x3 = (((ix3-ix1)/10)*8) + ix1;
+      x2 = (((ix2-ix4)/10)*8) + ix4;
+      x4 = (((ix2-ix4)/10)*2) + ix4;
+      
+      y1 = (((iy3-iy1)/10)*2) + iy1;
+      y3 = (((iy3-iy1)/10)*8) + iy1;
+      y2 = (((iy4-iy2)/10)*2) + iy2;
+      y4 = (((iy4-iy2)/10)*8) + iy2;
+      
 
-      node.setPoint(new IPoint3d(nodeCoords));
+      node1.setPoint(new IPoint3d(x1,y1));
+      node2.setPoint(new IPoint3d(x2,y2));
+      node3.setPoint(new IPoint3d(x3,y3));
+      node4.setPoint(new IPoint3d(x4,y4));
+      
+      node1.setInternal(true);
+      node2.setInternal(true);
+      node3.setInternal(true);
+      node4.setInternal(true);
       
       // (* NEXT CODE NEEDS GENERALIZATION FOR 3D CASE. IT ALSO NEEDS TO BE REVIWED:
       //    HERE IS NOT A GOOD PLACE TO DEFINE THE BOUNDARY CONDITIONS.
 
-      if (!(getShape() instanceof BL1)) {
-        
-        // Constant cells:
-        
-        node.setInternal(true);
-        
-      } else {
-        
-        // constant (2D) boundary elements:
-        
-        BooleanPointValues bpv0 = (BooleanPointValues) this.getIncidence().get(0)
-            .getNode().getNodeValues(Node.RESTRAINTS);
-        
-        BooleanPointValues bpv1 = (BooleanPointValues) this.getIncidence().get(1).getNode()
-            .getNodeValues(Node.RESTRAINTS);
-        
-        BooleanPointValues bpvN = new BooleanPointValues();
-        
-        if (bpv0.getPointValue(0) && bpv1.getBooleanPointValue(0)) {
-          bpvN.addPointValue(true);
-        } else {
-          bpvN.addPointValue(false);
-        }
-        
-        if (bpv0.getPointValue(1) && bpv1.getBooleanPointValue(1)) {
-          bpvN.addPointValue(true);
-        } else {
-          bpvN.addPointValue(false);
-        }
-        
-        node.setNodeValues(Node.RESTRAINTS, bpv1);
-        
-      }
+//      if (!(getShape() instanceof BL1)) {
+//        
+//        // Constant cells:
+//        
+//        node.setInternal(true);
+//        
+//      } else {
+//        
+//        // constant (2D) boundary elements:
+//        
+//        BooleanPointValues bpv0 = (BooleanPointValues) this.getIncidence().get(0)
+//            .getNode().getNodeValues(Node.RESTRAINTS);
+//        
+//        BooleanPointValues bpv1 = (BooleanPointValues) this.getIncidence().get(1).getNode()
+//            .getNodeValues(Node.RESTRAINTS);
+//        
+//        BooleanPointValues bpvN = new BooleanPointValues();
+//        
+//        if (bpv0.getPointValue(0) && bpv1.getBooleanPointValue(0)) {
+//          bpvN.addPointValue(true);
+//        } else {
+//          bpvN.addPointValue(false);
+//        }
+//        
+//        if (bpv0.getPointValue(1) && bpv1.getBooleanPointValue(1)) {
+//          bpvN.addPointValue(true);
+//        } else {
+//          bpvN.addPointValue(false);
+//        }
+//        
+//        node.setNodeValues(Node.RESTRAINTS, bpv1);
+//        
+//      }
       
       // *)
 
       // (* NEXT LINES IMPOSED FOR PROGRESSIVE CELL ACTIVATION ONLY:
       
-      for (int i = 0; i < this.getIncidence().size(); i++) {
-        if (!((BemNode) this.getIncidence().get(i).getNode()).isActive() || !this.isActive()) {
-          node.setActive(false);
-        }
-      }
+//      for (int i = 0; i < this.getIncidence().size(); i++) {
+//        if (!((BemNode) this.getIncidence().get(i).getNode()).isActive() || !this.isActive()) {
+//          node.setActive(false);
+//        }
+//      }
 
       // *)
 
       // (* NEXT LINES IMPOSED FOR PRE-EXISTING DEGENERATION:
 
-      int count = 0;
-      int inc = 0;
-      
-      for (int i = 0; i < this.getIncidence().size(); i++) {
-        if (((BemNode) this.getIncidence().get(i).getNode()).getDgn() != null) {
-          count++;
-          inc = i;
-        }
-      }
-      if (count != 0) {
-        node.setDgn(((BemNode) this.getIncidence().get(inc).getNode()).getDgn());
-        for (int i = 0; i < this.getIncidence().size(); i++) {
-          if (!((BemNode) this.getIncidence().get(i).getNode()).isInternal()) {
-            ((BemNode) this.getIncidence().get(i).getNode()).setDgn(null);
-          }
-        }
-      }
+//      int count = 0;
+//      int inc = 0;
+//      
+//      for (int i = 0; i < this.getIncidence().size(); i++) {
+//        if (((BemNode) this.getIncidence().get(i).getNode()).getDgn() != null) {
+//          count++;
+//          inc = i;
+//        }
+//      }
+//      if (count != 0) {
+//        node.setDgn(((BemNode) this.getIncidence().get(inc).getNode()).getDgn());
+//        for (int i = 0; i < this.getIncidence().size(); i++) {
+//          if (!((BemNode) this.getIncidence().get(i).getNode()).isInternal()) {
+//            ((BemNode) this.getIncidence().get(i).getNode()).setDgn(null);
+//          }
+//        }
+//      }
 
       // *)
 
@@ -193,8 +234,20 @@ public class BemLinearElement extends BemElement {
       this.getIncidence().clear();
 
       elmNode1 = new ElementNode();
-      elmNode1.setNode(node);
+      elmNode1.setNode(node1);
       this.getIncidence().add(elmNode1);
+      
+      elmNode2 = new ElementNode();
+      elmNode2.setNode(node2);
+      this.getIncidence().add(elmNode2);
+      
+      elmNode3 = new ElementNode();
+      elmNode3.setNode(node3);
+      this.getIncidence().add(elmNode3);
+      
+      elmNode4 = new ElementNode();
+      elmNode4.setNode(node4);
+      this.getIncidence().add(elmNode4);
 
     }
 
@@ -224,6 +277,10 @@ public class BemLinearElement extends BemElement {
     }
 
     if (getShape() instanceof BQ1) {
+      setGeometricShape(new BQ4());
+    }
+    
+    if (getShape() instanceof BQ4) {
       setGeometricShape(new BQ4());
     }
 

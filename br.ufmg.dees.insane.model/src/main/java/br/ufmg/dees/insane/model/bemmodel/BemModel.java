@@ -36,7 +36,9 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement2;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearCell;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
+import br.ufmg.dees.insane.model.bemmodel.element.BemLinearElement;
 import br.ufmg.dees.insane.model.bemmodel.element.CellGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidenceGenerationCriteriaForConstantCell;
 import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidencesGenerationCriteria;
@@ -69,7 +71,7 @@ public class BemModel extends Model implements java.io.Serializable {
   private IVector constantDomainLoadValue;
   
   /** This Model's Geometric Nodes list. */
-  private final ArrayList<Node> geometricNodes = new ArrayList<Node>();
+  private final ArrayList<Node> geometricNodes = new ArrayList<Node>(); 
   
   private CellGenerationCriteria cellGC;
   
@@ -820,7 +822,7 @@ public class BemModel extends Model implements java.io.Serializable {
       BemElement e = (BemElement) el.next();
 
       if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) 
-          && !(e instanceof BemConstantElement) && !(e instanceof BemConstantElement2)) {
+          && !(e instanceof BemConstantElement) && !(e instanceof BemConstantElement2) && !(e instanceof BemLinearElement)) {
         nie.add(e);
       }
 
@@ -857,7 +859,8 @@ public class BemModel extends Model implements java.io.Serializable {
     for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
       BemElement e = (BemElement) el.next();
 
-      if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && (e instanceof BemElementWithEmbeddedDiscontLinearDisplacements && e.getIncidence().size() == 1)) {
+      if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) 
+          && (e instanceof BemElementWithEmbeddedDiscontLinearDisplacements && e.getIncidence().size() == 1)) {
         nie.add(e);
       }
 
@@ -876,7 +879,8 @@ public class BemModel extends Model implements java.io.Serializable {
     for (Iterator<Element> el = getElementsList().iterator(); el.hasNext();) {
       BemElement e = (BemElement) el.next();
 
-      if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) && (e instanceof BemElementWithEmbeddedDiscontLinearDisplacements && e.getIncidence().size() == 2)) {
+      if (e.isInternal() && !e.containNodeAsIncidence(node) && e.coincidesWithAnElementBoundaryPoint(node) 
+          && (e instanceof BemElementWithEmbeddedDiscontLinearDisplacements && e.getIncidence().size() == 2)) {
         nie.add(e);
       }
 
@@ -965,9 +969,30 @@ public class BemModel extends Model implements java.io.Serializable {
       double avrgR = 0.0;
       
       ListIterator<BemElement> constElems = getListOfConstantInternalElementsSharingANode(node).listIterator();
+      ListIterator<BemElement> linearElems = getListOfLinearDisplacementJumpsInternalElementsSharingANode(node).listIterator();
+      
       while (constElems.hasNext()) {
 
         BemElement element = (BemElement) constElems.next();
+        
+        if (element.isActive()) {
+              
+          double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+        
+          avrgR = avrgR + dR;
+        
+          for (int i = 0; i < exDispl.getSize(); i++) {         
+            double du = element.getIncidence().get(0).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+            exDispl.addElement(i, du * dR);         
+          }
+          
+        }
+        
+      }
+      
+      while (linearElems.hasNext()) {
+
+        BemElement element = (BemElement) linearElems.next();
         
         if (element.isActive()) {
               

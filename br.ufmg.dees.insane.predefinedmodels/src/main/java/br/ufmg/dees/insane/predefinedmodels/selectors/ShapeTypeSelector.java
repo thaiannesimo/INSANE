@@ -40,4 +40,7 @@ public class ShapeTypeSelector {
   
   public static final String CONSTANT2 = Mesh.CONSTANT2;
   public static final String CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS = Mesh.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS;
+  
+  public static final String LINEAR_CELL = Mesh.LINEAR_CELL;
+  public static final String CELL_WITH_EMBEDDED_DISCONT_LINEAR_CELL = Mesh.CELL_WITH_EMBEDDED_DISCONT_LINEAR_CELL;
 }

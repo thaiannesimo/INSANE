@@ -161,7 +161,7 @@ public class StandardNewtonRaphsonBem extends StandardNewtonRaphson {
         if (r.getSize() != f.getSize()) {
           f.setSize(r.getSize());
         }
-        if (r.getSize() != q.getSize()) {
+        if (r.getSize() != q.getSize()) { 
           q.setSize(r.getSize());
         }
         if (x.getSize() != dx.getSize()) {

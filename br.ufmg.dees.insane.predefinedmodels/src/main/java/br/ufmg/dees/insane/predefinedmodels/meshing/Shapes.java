@@ -48,8 +48,12 @@ public class Shapes {
   public static final String LINEAR = "LINEAR";
   public static final String QUADRATIC = "QUADRATIC";
   public static final String CELL_WITH_EMBEDDED_DISCONT = "CELL_WITH_EMBEDDED_DISCONT";
+  
   public static final String CONSTANT2 = "CONSTANT2";
   public static final String CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS = "CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS";
+  
+  public static final String LINEAR_CELL = "LINEAR_CELL";
+  public static final String CELL_WITH_EMBEDDED_DISCONT_LINEAR_CELL = "CELL_WITH_EMBEDDED_DISCONT_LINEAR_CELL";
   
   public static final String TRIANGULAR = "TRIANGULAR";
   public static final String QUADRILATERAL = "QUADRILATERAL";
@@ -142,6 +146,17 @@ public class Shapes {
         }
       }
       
+      if (elemType.equals(Shapes.LINEAR_CELL) || elemType.equals(Shapes.CELL_WITH_EMBEDDED_DISCONT_LINEAR_CELL)) {
+        if (elemGeometry.equals(Shapes.QUADRILATERAL)) {
+          shape = model.getShape(BQ4.class.getSimpleName());
+          if (shape == null) {
+            shape = new BQ4();
+            model.add(shape);
+          }
+          return shape;
+        }
+      }
+      
       if (elemType.equals(Shapes.LINEAR)) {
         if (elemGeometry.equals(Shapes.TRIANGULAR)) {
           shape = model.getShape(BT3.class.getSimpleName());
@@ -227,6 +242,12 @@ public class Shapes {
     }
     if (Solver.getShapeType2D().equals(Mesh.CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS)) {
       return CELL_WITH_EMBEDDED_DISCONT_LINEAR_DISPLACEMENTS;
+    }
+    if (Solver.getShapeType2D().equals(Mesh.CELL_WITH_EMBEDDED_DISCONT_LINEAR_CELL)) {
+      return CELL_WITH_EMBEDDED_DISCONT_LINEAR_CELL;
+    }
+    if (Solver.getShapeType2D().equals(Mesh.LINEAR_CELL)) {
+      return LINEAR_CELL;
     }
     if (Solver.getShapeType2D().equals(Mesh.AS_DEFINED_BY_MODEL)) {
       return elemType;
