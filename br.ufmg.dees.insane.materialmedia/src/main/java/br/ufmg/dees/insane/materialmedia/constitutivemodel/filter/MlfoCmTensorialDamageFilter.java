@@ -1,6 +1,11 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensor;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.util.HashMap;
 
 /** Classe responsável pelos modelos de dano baseados em tensores de efeito de dano.
  * @author Lívia Ramos Santos PereirA
@@ -85,6 +90,52 @@ public abstract class MlfoCmTensorialDamageFilter extends MlfConstitutiveModelFi
     this.isFirst2 = isFirst2;
   }
   
+  @Override
+  public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) { //mandar pra mae
+    //poderia ter o tangente (nao necessariamente precisa ter)  --- no Unified
+    Tensor secantTensor = new Tensor(4);
+    Tensor damageEffectTensor = this.getDamageEffect().getDamageEffectTensor(cv);
+    Tensor constitutiveMatrix = this.getElasticTensor(am, mat, cv);
+    secantTensor = damageEffectTensor.ijmndotmnkl(constitutiveMatrix);
+    secantTensor = secantTensor.ijmndotklmn(damageEffectTensor);
+    return secantTensor;
+  }
+  
+  /** Method that returns the tensor with the directions of the rate of change of the stiffness tensor.
+  * @param am the analysis model.
+  * @param mat the material.
+  * @param cv the constitutive variables.
+   * @return directionRateChangeStiffness1.
+   */
+  public Tensor directionRateChangeStiffness(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    //mandar pra mãe
+    
+    Tensor directionRateChangeStiffness = new Tensor(5);
+    Tensor derivedDamageEffectTensor = this.getDamageEffect().getDerivedDamageEffectTensor(cv);
+    Tensor damageEffectTensor = this.getDamageEffect().getDamageEffectTensor(cv);
+    Tensor constitutiveMatrix = this.getElasticTensor(am, mat, cv);
+    
+    directionRateChangeStiffness = derivedDamageEffectTensor.ijkpqdotpqlm(constitutiveMatrix);
+    directionRateChangeStiffness = directionRateChangeStiffness.ijkpqdotpqlm(damageEffectTensor);
+    directionRateChangeStiffness.add((damageEffectTensor.ijmndotklmn(constitutiveMatrix)).jkpqdotipqlm(derivedDamageEffectTensor));
+    
+    //conferir  
+    
+    return directionRateChangeStiffness;
+  }
+  
+  @Override
+  public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) { //mandar pra mae
+    Tensor directionRateChangeStiffness = new Tensor(5);
+    directionRateChangeStiffness = this.directionRateChangeStiffness(am, mat, cv);
+    
+    Tensor strains = new Tensor(2);
+    strains = (Tensor) cv.get(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES);
+    //strain direction = m
+    Tensor strainDirection = new Tensor(directionRateChangeStiffness.mijkldotkl(strains));
+
+    return strainDirection;
+  }
   
   /** Método para criar instancia de um modelo constitutivo baseado em tensores de efeito de dano.
    * @param tipo1 string tipo de modelo constitutivo
