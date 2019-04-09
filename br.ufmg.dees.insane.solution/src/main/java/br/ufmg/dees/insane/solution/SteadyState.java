@@ -152,7 +152,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       
       //Solving Cuu System
       sel.solveEquations();
-      
+
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
       

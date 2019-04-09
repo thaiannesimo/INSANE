@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.util.linearalgebra.solver;
 
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
+import insaneumfpack.UmfpackJni;
 
 import insaneumfpack.UmfpackJni;
 

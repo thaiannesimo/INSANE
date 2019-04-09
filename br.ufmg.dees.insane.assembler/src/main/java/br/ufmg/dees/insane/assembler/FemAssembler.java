@@ -96,7 +96,7 @@ public class FemAssembler implements Assembler, Serializable {
 
   /** Indicates if the equation system is singular or not. */
   private boolean isSingular = false;
-
+  
   @Override
   public Model getModel() {
     return this.femmodel;

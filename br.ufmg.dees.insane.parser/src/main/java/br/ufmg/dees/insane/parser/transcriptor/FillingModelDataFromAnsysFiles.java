@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.parser.transcriptor;
 
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.ElementLoadTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.ElementTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.ElementTypeTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.LoadingTranscription;
@@ -33,9 +34,12 @@ import br.ufmg.dees.insane.parser.transcriptor.modeldata.MaterialTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.NodeTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.SectionTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.TranscriptionModel;
+import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 import java.io.FileReader;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.StringTokenizer;
 
 /**
@@ -741,7 +745,11 @@ public class FillingModelDataFromAnsysFiles {
     return val;
   }
   
-  public static void readNodalLoadList(FileReader fi, TranscriptionModel md, int gL) {
+  /**Read list of nodal forces (FLIST) from ANSYS.
+   * @param fi file FLIST
+   * @param md model
+   */
+  public static void readNodalLoadList(FileReader fi, TranscriptionModel md) {
     ArrayList<NodeTranscription> nodeList = new ArrayList<NodeTranscription>();
     findLineStartingWithString(fi, "    NODE");
     String line = "";
@@ -781,13 +789,78 @@ public class FillingModelDataFromAnsysFiles {
         e.printStackTrace();
       }
     } while (!line.equalsIgnoreCase(""));
-//    md.getCar()[0].setNodalLoadList((NodeTranscription[]) nodeList.toArray());
-    LoadingTranscription[] loadList = new LoadingTranscription[1];
-    LoadingTranscription loading = new LoadingTranscription();
+    
+    LoadingTranscription loading = md.getCar();
     NodeTranscription[] array = nodeList.toArray(new NodeTranscription[nodeList.size()]);
     loading.setNodalLoadList(array);
-    loadList[0] = loading;
-    md.setCar(loadList);
+    md.setCar(loading);
+  }
+  
+  /**
+   * @param fi
+   * @param md
+   */
+  public static void readElementLineLoads(FileReader fi, TranscriptionModel md) {
+    LoadingTranscription loading = md.getCar();
+    ArrayList<ElementLoadTranscription> elementLineLoads = new ArrayList<ElementLoadTranscription>();
+    findLineStartingWithString(fi, " ELEMENT");
+    String line = "";
+    do {
+      try {
+        line = readLine(fi);
+        if (!line.startsWith(" ELEMENT")) {
+          StringTokenizer st = new StringTokenizer(line);
+          int nt = st.countTokens();
+          if (nt == 5) {
+            //Reading element number
+            int elem = Integer.parseInt(st.nextToken().trim());
+            st.nextToken();
+            
+            //Reading first Node number
+            int n1 = Integer.parseInt(st.nextToken().trim());
+            double value1 = Double.parseDouble(st.nextToken().trim());
+            
+            //Reading Second Line with second Node number
+            line = readLine(fi);
+            st = new StringTokenizer(line);
+            int n2 = Integer.parseInt(st.nextToken().trim());
+            double value2  = Double.parseDouble(st.nextToken().trim());
+            
+            //Getting References
+            ElementTranscription  e = md.getElements()[elem - 1];
+            NodeTranscription node1 = md.getNodes()[n1 - 1];
+            NodeTranscription node2 = md.getNodes()[n2 - 1];
+              
+            ArrayList<PointLoad> pointLoads = new ArrayList<PointLoad>();
+            
+            PointLoad pt1 = new PointLoad();
+            pt1.setCoord(node1.getX(), node1.getY(), node1.getZ());
+            DoublePointValues dpv = new DoublePointValues();
+            dpv.addPointValue(value1);
+            dpv.addPointValue(0);
+            pt1.setLoad(dpv);
+            pointLoads.add(pt1);
+            
+            PointLoad pt2 = new PointLoad();
+            pt2.setCoord(node2.getX(), node2.getY(), node2.getZ());
+            DoublePointValues dpv2 = new DoublePointValues();
+            dpv2.addPointValue(value2);
+            dpv2.addPointValue(0);
+            pt2.setLoad(dpv2);
+            pointLoads.add(pt2);
+            
+            ElementLoadTranscription load = new ElementLoadTranscription();
+            
+            load.setElement(e);
+            load.setPointLoads(pointLoads);
+            elementLineLoads.add(load);
+          }
+        }
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+    } while (!line.equalsIgnoreCase(""));
+    loading.setElementLineLoads(elementLineLoads);
   }
 
 }
