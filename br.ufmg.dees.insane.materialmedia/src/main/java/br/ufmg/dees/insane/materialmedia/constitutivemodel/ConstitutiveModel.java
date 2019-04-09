@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensor;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPrincipalDirections;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmBiDissipativeDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageKirchhoffPlateFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageModelFilter;
@@ -44,7 +45,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotation
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStrainFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScSolidFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterSmearedCracking;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmThemodynamicalForceDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfgiCmDeviatoricVolumetricMicroPolarMazars;
@@ -117,10 +118,6 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-
-//LÍVIA-INÍCIO
-import java.util.StringTokenizer;
-//LÍVIA-FIM
 
 /**
  * A class representing a Constitutive Model.
@@ -885,12 +882,24 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     
+    //Lívia inicio
+    if ((constModel).equals("MLFOCMTDE_SCM_PD")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_PD");
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCracking();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorPrincipalDirections();
+      filter.setDamageEffect(det);
+      //Lívia fim
+    }
+    
     //LÍVIA - INÍCIO
     //TDE tensorial damage effect
     //SMC smeared cracking
     //PD principal damage dano no sistema principal
     // o string que chega  constModel é do tipo MLFOCTDE_SMC_PD
-    if ((constModel).contains("MLFOCMTDE_")) {
+    /* if ((constModel).contains("MLFOCMTDE_")) {
       StringTokenizer split = new StringTokenizer(constModel, "_");
       //está certa essa manipulação de strings?
       cm = new UcmMultipleLoadingFunction();
@@ -907,7 +916,7 @@ public abstract class ConstitutiveModel {
       filter.setDamageEffect(det);
       //((MlfoCmTensorialDamageFilter) cm).setDamageEffect(det);
 
-    }
+    }*/
       
     //}
     //LÍVIA - FINAL
