@@ -275,6 +275,8 @@ public abstract class Solution extends Observable {
         return new GlobalLocal();
       } else if (solutionName.equals(BemSteadyState.class.getSimpleName())) {
         return new BemSteadyState();
+      } else if (solutionName.equals(SteadyStateParallel.class.getSimpleName())) {
+        return new SteadyStateParallel();
       } else {
         throw new Exception("Invalid Solution Class");
       }
