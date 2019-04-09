@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.parser.transcriptor.modeldata;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 /**
  * A class that represents the loading for the model of ANSYS.
  * @author Igor Silva & Samuel Penna
@@ -37,6 +40,7 @@ public class LoadingTranscription {
   private String id;
   private String type;
   private NodeTranscription[] nodalLoadList;
+  private ArrayList<ElementLoadTranscription> elementLineLoads;
 
   /**
    * The constructor of this class.
@@ -105,4 +109,12 @@ public class LoadingTranscription {
     this.nodalLoadList = nodalLoadList;
   }
 
+  public ArrayList<ElementLoadTranscription> getElementLineLoads() {
+    return elementLineLoads;
+  }
+
+  public void setElementLineLoads(ArrayList<ElementLoadTranscription> elementLineLoads) {
+    this.elementLineLoads = elementLineLoads;
+  }
+  
 }

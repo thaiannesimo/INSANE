@@ -87,7 +87,7 @@ public class ImportAnsysFilesCommand implements Command {
    */
 
   public void execute() {
-    File[] files = new File[6];
+    File[] files = new File[7];
     String path = "";
     validFile = false;
     while (!validFile) {
@@ -132,15 +132,22 @@ public class ImportAnsysFilesCommand implements Command {
     transcriptor.setRestraintsListFile(restraintsListFile);
     
     //Arquivo de Forças Nodais
-    files[5] = new File(path + File.separator + "FLIST.lis");
-    if(files[5].exists() && files[5].isFile() && files[5].canRead()) {
+    files[5] = new File(path + File.separator + "FLIS.lis");
+    if (files[5].exists() && files[5].isFile() && files[5].canRead()) {
       String nodalLoadListFile = files[5].getPath();
       transcriptor.setNodalLoadListFile(nodalLoadListFile);
-      transcriptor.getModel().setLoading(true);
     } else {
       files[5] = null;
     }
     
+  //Arquivo de Forças de Superfície
+    files[6] = new File(path + File.separator + "SFLIS.lis");
+    if (files[6].exists() && files[6].isFile() && files[6].canRead()) {
+      String elementLoadListFile = files[6].getPath();
+      transcriptor.setElementLoadListFile(elementLoadListFile);
+    } else {
+      files[6] = null;
+    }
 
     try {
       transcriptor.fillModelFromAnsys();

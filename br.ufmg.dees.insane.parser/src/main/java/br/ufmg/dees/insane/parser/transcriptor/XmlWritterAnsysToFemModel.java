@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.parser.transcriptor;
 
+import br.ufmg.dees.insane.parser.transcriptor.modeldata.ElementLoadTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.ElementTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.LoadingTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modeldata.MaterialTranscription;
@@ -38,6 +39,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * Class responsible for writing a file with information from the data model of ANSYS.
@@ -136,9 +139,11 @@ public class XmlWritterAnsysToFemModel {
     text.println();
 
     NodeTranscription[] nodeList = null;
+    ArrayList<ElementLoadTranscription> elementLineLoads = null;
     if (model.isLoading()) {
-      LoadingTranscription load = model.getCar()[0];
+      LoadingTranscription load = model.getCar();
       nodeList = load.getNodalLoadList();
+      elementLineLoads = load.getElementLineLoads();
     }
     text.println("\t<LoadingList>");
     text.println("\t  <Loading label='C1'>");
@@ -146,9 +151,32 @@ public class XmlWritterAnsysToFemModel {
     if (!model.isLoading()) {
       text.println("\t     <NodeLoad node='1'>0 0 0</NodeLoad>");
     } else {
-      for (NodeTranscription node : nodeList) {
-        text.println("\t     <NodeLoad node='" + node.getId() + "'>" + node.getLoadX() + " " + node.getLoadY()
-            + " " + node.getLoadZ() + " </NodeLoad>");
+      if (nodeList != null) {
+        for (NodeTranscription node : nodeList) {
+          text.println("\t     <NodeLoad node='" + node.getId() + "'>" + node.getLoadX() + " " + node.getLoadY()
+              + " " + node.getLoadZ() + " </NodeLoad>");
+        }
+      }
+      if (elementLineLoads != null) {
+        for (ElementLoadTranscription loadLine : elementLineLoads) {
+          text.println("     <LineLoad elm='" + loadLine.getElement().getId() + "'>");
+          text.println("         <PointLoad>");
+          text.println("          <Point>" + loadLine.getPointLoads().get(0).getCoord().getX() + " " 
+              + loadLine.getPointLoads().get(0).getCoord().getY() + " "
+              + loadLine.getPointLoads().get(0).getCoord().getZ() + "</Point>");
+          text.println("          <Load>" + loadLine.getPointLoads().get(0).getLoad(0) + " "
+              + loadLine.getPointLoads().get(0).getLoad(1) + "</Load>");
+          text.println("         </PointLoad>");
+         
+          text.println("         <PointLoad>");
+          text.println("          <Point>" + loadLine.getPointLoads().get(1).getCoord().getX() + " " 
+              + loadLine.getPointLoads().get(1).getCoord().getY() + " "
+              + loadLine.getPointLoads().get(1).getCoord().getZ() + "</Point>");
+          text.println("          <Load>" + loadLine.getPointLoads().get(1).getLoad(0) + " "
+              + loadLine.getPointLoads().get(1).getLoad(1) + "</Load>");
+          text.println("         </PointLoad>");
+          text.println("      </LineLoad>");
+        }
       }
     }
     text.println("\t  </Loading>");

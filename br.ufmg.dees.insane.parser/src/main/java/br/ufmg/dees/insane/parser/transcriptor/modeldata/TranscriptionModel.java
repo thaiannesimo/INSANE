@@ -44,7 +44,7 @@ public class TranscriptionModel {
   private String problemP;
   private String analysis;
   private boolean loading = false;
-  private LoadingTranscription[] car;
+  private LoadingTranscription car = new LoadingTranscription();
 
   /**
    * The constructor of this class.
@@ -59,7 +59,7 @@ public class TranscriptionModel {
    * @param car load.
    */
   public TranscriptionModel(NodeTranscription[] nodes, MaterialTranscription[] materials, SectionTranscription[] sections, ElementTranscription[] elements, ElementTypeTranscription[] elementTypes,
-      String classe, String problem, String analysis, LoadingTranscription[] car) {
+      String classe, String problem, String analysis, LoadingTranscription car) {
     this.nodes = nodes;
     this.materials = materials;
     this.sections = sections;
@@ -82,12 +82,12 @@ public class TranscriptionModel {
    * @param problem problem
    * @param analysis analysis
    */
-  public TranscriptionModel(int nN, int nM, int nS, int nE, int nC, String classe, String problem, String analysis) {
+  public TranscriptionModel(int nN, int nM, int nS, int nE, String classe, String problem, String analysis) {
     this.nodes = new NodeTranscription[nN];
     this.materials = new MaterialTranscription[nM];
     this.sections = new SectionTranscription[nS];
     this.elements = new ElementTranscription[nE];
-    this.car = new LoadingTranscription[nC];
+    this.car = new LoadingTranscription();
     this.classC = classe;
     this.problemP = problem;
     this.analysis = analysis;
@@ -250,17 +250,6 @@ public class TranscriptionModel {
   }
 
   /**
-   * setLoading method.
-   * @param p positions
-   * @param c loading
-   */
-  public void setLoading(int p, LoadingTranscription c) {
-    if ((p >= 0) && (p < car.length)) {
-      car[p] = c;
-    }
-  }
-
-  /**
    * Return the NodeTranscription[].
    * @return the nodes the NodeTranscription[].
    */
@@ -400,7 +389,7 @@ public class TranscriptionModel {
    * Return the LoadingTranscription[].
    * @return the car the LoadingTranscription[].
    */
-  public LoadingTranscription[] getCar() {
+  public LoadingTranscription getCar() {
     return car;
   }
 
@@ -408,7 +397,7 @@ public class TranscriptionModel {
    * Set the LoadingTranscription[] to car.
    * @param car the car to set
    */
-  public void setCar(LoadingTranscription[] car) {
+  public void setCar(LoadingTranscription car) {
     this.car = car;
   }
 
