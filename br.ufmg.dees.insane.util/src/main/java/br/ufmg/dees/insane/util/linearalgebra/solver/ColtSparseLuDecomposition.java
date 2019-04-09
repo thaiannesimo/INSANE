@@ -7,7 +7,6 @@ import br.ufmg.dees.insane.util.linearalgebra.SparseColtMatrix;
 import cern.colt.matrix.tdouble.DoubleMatrix1D;
 import cern.colt.matrix.tdouble.DoubleMatrix2D;
 import cern.colt.matrix.tdouble.algo.SparseDoubleAlgebra;
-import cern.colt.matrix.tdouble.algo.decomposition.CSparseDoubleLUDecomposition;
 import cern.colt.matrix.tdouble.algo.decomposition.SparseDoubleLUDecomposition;
 import cern.colt.matrix.tdouble.impl.DenseDoubleMatrix1D;
 

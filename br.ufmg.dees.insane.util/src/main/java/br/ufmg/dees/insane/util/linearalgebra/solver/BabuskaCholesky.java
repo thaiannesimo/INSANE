@@ -13,7 +13,6 @@ public class BabuskaCholesky extends Solver {
   @Override
   public IVector solveX() {
     IMatrix k = this.a;
-    IVector f = this.b;
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
 
@@ -22,6 +21,7 @@ public class BabuskaCholesky extends Solver {
 
     tij.divideBy(kn);
 
+    IVector f = this.b;
     IVector fn = (IVector) f.clone();
     fn = tij.vecDotVec(f);
 

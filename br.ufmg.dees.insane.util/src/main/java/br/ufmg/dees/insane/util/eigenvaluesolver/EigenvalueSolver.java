@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.util.eigenvaluesolver;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 import java.io.Serializable;
@@ -75,18 +74,9 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
 
   /** The Rayleigh norm to eigenvectors normalization. */
   private double rayleighNorm;
-
-  /**
-   * The linear equations system solver type.<br>
-   * 1: Cholesky method<br>
-   * 2: Crout method<br>
-   * 3: Pre-Conditioned Conjugated Gradients method<br>
-   * 4: Babuska method
-   */
+  
+  /** The Linear Equation Systems' Solver Type. */
   private SolverType solverType;
-
-  /** A LinearEquationSystems instance. */
-  private final LinearEquationSystems sel = new LinearEquationSystems(solverType);
 
   /**
    * Obtains the solution of this modal problem.
@@ -361,7 +351,7 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
 
   /**
    * Returns the solverType.
-   * @return the solverType
+   * @return an instance of solver type
    */
   public SolverType getSolverType() {
     return solverType;
@@ -369,18 +359,10 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
 
   /**
    * Sets the solverType.
-   * @param solverType the int related to the solver type
+   * @param solverType an instance of solver type
    */
   public void setSolverType(SolverType solverType) {
     this.solverType = solverType;
-  }
-
-  /**
-   * Returns the sel.
-   * @return the sel
-   */
-  public LinearEquationSystems getSel() {
-    return sel;
   }
 
 }

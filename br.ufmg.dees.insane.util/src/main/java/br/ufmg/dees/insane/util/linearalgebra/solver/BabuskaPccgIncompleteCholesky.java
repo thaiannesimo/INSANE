@@ -13,7 +13,6 @@ public class BabuskaPccgIncompleteCholesky extends Solver {
   @Override
   public IVector solveX() {
     IMatrix k = this.a;
-    IVector f = this.b;
     // Matrix Preconditioned
     IMatrix m = new IMatrix(k.getNumCol(), k.getNumCol());
     m = k.incompleteCholeskyPreconditioner();
@@ -27,6 +26,7 @@ public class BabuskaPccgIncompleteCholesky extends Solver {
 
     tij.divideBy(kn);
 
+    IVector f = this.b;
     IVector fn = new IVector(tij.getSize());
     fn = tij.vecDotVec(f);
 

@@ -190,5 +190,25 @@
       <artifactId>xyzplot</artifactId>
       <version>${project.version}</version>
     </dependency>
+	<dependency>
+	    <groupId>net.sourceforge.parallelcolt</groupId>
+	    <artifactId>parallelcolt</artifactId>
+	    <version>0.10.0</version>
+	</dependency>
+	<dependency>
+	    <groupId>insane-jni</groupId>
+	    <artifactId>flame</artifactId>
+	    <version>1.0</version>
+	</dependency>
+	<dependency>
+	    <groupId>insane-jni</groupId>
+	    <artifactId>metis</artifactId>
+	    <version>5.1</version>
+	</dependency>
+	<dependency>
+	    <groupId>insane-jni.suitesparse</groupId>
+	    <artifactId>umfpack</artifactId>
+	    <version>5.3.0</version>
+	</dependency>
    </dependencies>
 </project>

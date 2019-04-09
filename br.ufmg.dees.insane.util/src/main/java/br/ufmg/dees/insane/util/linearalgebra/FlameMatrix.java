@@ -34,86 +34,11 @@ import java.util.Map;
  * matrix column after column in a single vector (FORTRAN style).
  * 
  * @author Marcella Andrade, Ramon P Silva
- * @since Apr 2015, last modified June 2015.
+ * @since Apr 2015, last modified February 2019.
  */
 public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
 
   private static final long serialVersionUID = 1L;
-
-  /**
-   * Solves the system Ax=b by using the <b>libFlame</b> LU native solver.
-   * 
-   * @param a the system matrix, which will be <b>destroyed</b> at the end.
-   *          Matrix A is stored column after column. The FlameMatrix class
-   *          takes care of this issue.
-   * @param x the solution vector (double[]).
-   * @param b the right hand side vector (double[]).
-   * @return x the solution vector (double[]).
-   */
-  protected native double[] flameLu(double[] a, double[] x, double[] b);
-
-  /**
-   * Solves the system Ax=b by using the <b>libFlame</b> LU native solver.
-   * 
-   * @param a the system matrix, which will be <b>destroyed</b> at the end. The
-   *          square matrix A is stored column after column. The FlameMatrix
-   *          class takes care of this issue. This version solves nb right hand
-   *          sides.
-   * @param x the solution vector of size m * nb (double[]).
-   * @param b the right hand side vector of size m * nb (double[]).
-   * @param m the order of the linear system.
-   * @param nb the number of right hand sides.
-   * @return x the solution vector (double[]).
-   */
-  protected native double[] flameLu(double[] a, double[] x, double[] b, int m, int nb);
-
-  /**
-   * Matrix condition number (2 norm). Uses the SVD native method from libFlame.
-   * 
-   * @param a The square matrix
-   * @param m The number of rows of matrix A.
-   * @param n The number of coluns of matrix A.
-   * @return the condition number of matrix A.
-   */
-  protected native double flameSvdCond2Norm(double[] a, int m, int n);
-
-  /**
-   * Matrix condition number (2 norm). Uses the SVD native method from libFlame.
-   * 
-   * @param a The square matrix
-   * @param m The number of rows of matrix A.
-   * @param n The number of coluns of matrix A.
-   * @return the largest singular value.
-   */
-  protected native double flameSvdNorm2(double[] a, int m, int n);
-
-  // Load libraries
-  static {
-    System.out.println(System.getProperty("os.name") + "-" + System.getProperty("os.arch"));
-    if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows x64 or x32
-      if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32 libraries
-        System.out.println("*** Loading Windows x64 Flame solver classes ***");
-        System.loadLibrary("libwinpthread-1");
-        System.loadLibrary("libgcc_s_seh-1");
-        System.loadLibrary("libgcc_s_sjlj-1");
-        System.loadLibrary("libquadmath-0");
-        System.loadLibrary("libgfortran-3");
-        System.loadLibrary("libopenblas");
-        System.loadLibrary("libctest_win64");
-      } else { // x32 libraries
-        System.out.println("***  *NOT* loading Windows x32 Flame solver classes ***");
-        // System.loadLibrary("libwinpthread-1");
-        // System.loadLibrary("libgcc_s_sjlj-1");
-        // System.loadLibrary("libquadmath-0");
-        // System.loadLibrary("libgfortran-3");
-        // System.loadLibrary("libopenblas");
-        // System.loadLibrary("libstest_win32");
-      }
-    } else { // Linux e MacOs x64
-      System.out.println("*** Loading default x64 Flame solver class ***");
-      System.loadLibrary("ctest");
-    }
-  }
 
   private double[] flameVector;
 
@@ -172,6 +97,10 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
     }
   }
 
+  public double[] getFlameVector() {
+    return this.flameVector;
+  }
+  
   /**
    * Modifies the value at the specified row and column of this matrix.
    * 
@@ -196,79 +125,6 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
     return flameVector[i + j * getNumRow()];
   }
 
-  /**
-   * LU Solve utilizing FLAME Library; this method takes the IVector and the
-   * permutation vector produced and solves the equation (LU)*x = b by placing
-   * the solution vector x into this vector. This vector should be the same
-   * length or longer than b.
-   * 
-   * @param b The b vector in the equation A*x = b
-   * @param x The x vector in the equation Ax=b;
-   * @return the solution vector (double[] x)
-   */
-  public double[] flameSolve(IVector b, double[] x) {
-    return flameLu(this.flameVector, b.getVector(), x);
-  }
-
-  /**
-   * LU Solve utilizing FLAME Library; this method takes the IVector and the
-   * permutation vector produced and solves the equation (LU)*x = b by placing
-   * the solution vector x into this vector. This vector should be the same
-   * length or longer than b.
-   * 
-   * @param b The b vector in the equation A*x = b
-   * @param x The x vector in the equation Ax=b;
-   * @return the solution vector (IVector)
-   */
-  public IVector flameSolve(IVector b, IVector x) {
-    IVector y = new IVector(flameLu(this.flameVector, b.getVector(), x.getVector()));
-    return y;
-  }
-
-  /**
-   * LU native solver by using the FLAME Library; equation (LU)*x = b by placing
-   * the solution into vector x. This vector should be the same length or longer
-   * than b. This matrix will be <b>destroyed</b> at the end.
-   * 
-   * @param b The right hand side double[] vector b in the equation A*x = b;
-   * @param x The solution double[] vector x in the equation A*x = b;
-   * @return x the solution vector (double[]).
-   */
-  public double[] flameSolve(double[] b, double[] x) {
-    return flameLu(this.flameVector, b, x);
-  }
-
-  /**
-   * LU Solve utilizing FLAME Library; this method takes the IVector and the
-   * permutation vector produced and solves the equation (LU)*x = b by placing
-   * the solution vector x into this vector. This vector should be the same
-   * length or longer than b.
-   * 
-   * @param b The double vector b in the equation A*x = b;
-   * @param x The double vector x in the equation A*x = b;
-   * @param m The order of the linear system.
-   * @param nb The number of right hand sides.
-   * @return x the solution vector.
-   */
-  public double[] flameSolve(double[] b, double[] x, int m, int nb) {
-    return flameLu(this.flameVector, b, x, m, nb);
-  }
-
-  /**
-   * LU Solve utilizing FLAME Library; this method takes the IVector and the
-   * permutation vector produced and solves the equation (LU)*x = b by placing
-   * the solution vector x into this vector. This vector should be the same
-   * length or longer than b.
-   * 
-   * @param b The double vector b in the equation A*x = b;
-   * @param x The double vector x in the equation A*x = b;
-   * @return x the solution vector.
-   */
-  public IMatrix flameSolve(IMatrix b, IMatrix x) {
-    flameLu(this.flameVector, b.toVector().getVector(), x.toVector().getVector());
-    return x;
-  }
-
   @Override
   public void dump(String msg) {
     Map<String, String> envMap = System.getenv();
@@ -288,25 +144,6 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
     }
   }
 
-  /**
-   * Matrix condition (2 norm). Uses the SVD native method from libFlame.
-   * 
-   * @return ratio of largest to smallest singular value.
-   */
-  @Override
-  public double cond2norm() {
-    return flameSvdCond2Norm(this.flameVector, this.getNumRow(), this.getNumCol());
-  }
-
-  /**
-   * Two norm. Uses the SVD native method from libFlame.
-   * 
-   * @return maximum singular value.
-   */
-  @Override
-  public double norm2() {
-    return flameSvdNorm2(this.flameVector, this.getNumRow(), this.getNumCol());
-  }
 
   /**
    * Scales this matrix by the scale factor s.
@@ -320,18 +157,5 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
         this.setElement(i, j, this.getElement(i, j) * s);
       }
     }
-  }
-  
-  public static class FlameMatrixFactory implements MatrixFactory {
-
-    public FlameMatrixFactory() {
-      
-    }
-    
-    @Override
-    public IMatrix createMatrix(int nRow, int nCol) {
-      return new FlameMatrix(nRow, nCol);
-    }
-    
   }
 }

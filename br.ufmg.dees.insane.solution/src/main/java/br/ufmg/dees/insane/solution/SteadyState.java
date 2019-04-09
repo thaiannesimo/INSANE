@@ -151,19 +151,14 @@ public class SteadyState extends Solution implements Observer, Serializable {
       sel.setAMatrix(cuu);
       
       //Solving Cuu System
-      startTime = System.nanoTime();
       sel.solveEquations();
-      endTime = System.nanoTime();
-      System.out.printf("\nSolving CUU(%6d x %6d) took %d ns\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
-         
+      
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
-      //System.out.println("Deslocamentos: "+ Arrays.toString(xuEn.getVector()));
-
+      
       sel.setAMatrix(assembler.getCpu());
       sel.setXVector(assembler.getXu());
       sel.solverB();
-      //System.out.println("B vector: "+ Arrays.toString(sel.getBVector().getVector()));
       sel.subFromBVector(assembler.getEu());
       sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
@@ -171,7 +166,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       assembler.setNu(sel.getBVector());
       assembler.setXp();
-      
       assembler.update();
 
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {

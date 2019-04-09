@@ -85,7 +85,6 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
    */
   public ModifiedNewtonRaphson() {
     this.loadFactorTotal = 0.0;
-    //this.sel = new LinearEquationSystems();
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
   }
@@ -101,7 +100,6 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
     this.tolerance = tolerance;
     this.convType = convType;
     this.loadFactorTotal = 0.0;
-    //this.sel = new LinearEquationSystems();
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
   }
@@ -123,9 +121,6 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
    * @throws Exception e
    */
   private void setXpXq() throws Exception {
-//    IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
-//    IVector permutation = new IVector(this.cuu.getNumRow());
-//    this.solverAdapter.setSolverType(this.solverType);
     this.sel = new LinearEquationSystems(this.solverType);
     this.sel.setAMatrix(this.cuu);
     sel.setBVector(p);
@@ -135,9 +130,6 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
     sel.setBVector(q);
     sel.solveEquations();
     dxq = sel.getXVector();
-//    this.cuu.lud(lu, permutation);
-//    dxp = sel.croutSolver(this.cuu, p, lu, permutation);
-//    dxq = sel.croutSolver(this.cuu, q, lu, permutation);
   }
 
   @Override

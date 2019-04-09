@@ -42,7 +42,6 @@ public class FemSolverAdapter extends SolverAdapter {
     LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
     sel.setSystem(c, p);
     sel.solveEquations();
-    //IVector res = sel.croutSolver(c, p);
     return sel.getXVector();
   }
 
@@ -52,7 +51,6 @@ public class FemSolverAdapter extends SolverAdapter {
     sel.setAMatrix(c);
     sel.setBVector(q);
     sel.solveEquations();
-    //IVector res = sel.croutSolver(c, q);
     return sel.getXVector();
   }
 

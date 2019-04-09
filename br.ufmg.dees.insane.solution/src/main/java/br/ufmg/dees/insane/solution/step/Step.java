@@ -175,12 +175,6 @@ public interface Step {
    * @param totalLoadFactor load factor total
    */
   public abstract void setLoadFactorTotal(double totalLoadFactor);
-//
-//  /**
-//   * Returns Linear Equation System.
-//   * @return Linear Equation System
-//   */
-//  public LinearEquationSystems getLes();
 
   /**
    * Sets label.
@@ -309,7 +303,13 @@ public interface Step {
    */
   public void setLoadFactorMultiplier(double loadFactorMultiplier);
   
+  /**Sets solver type.
+   * @param solverType an instance of SolverType
+   */
   public void setSolverType(SolverType solverType);
   
+  /**Returns solver type.
+   * @return solver type an instance of SolverType
+   */
   public SolverType getSolverType();
 }

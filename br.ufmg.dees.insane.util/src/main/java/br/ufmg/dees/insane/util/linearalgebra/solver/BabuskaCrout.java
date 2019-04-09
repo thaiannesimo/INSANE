@@ -13,7 +13,6 @@ public class BabuskaCrout extends Solver {
   @Override
   public IVector solveX() {
     IMatrix k = this.a;
-    IVector f = this.b;
     IVector tij = new IVector(k.getNumRow());
     tij.setAllElements(1);
 
@@ -22,6 +21,7 @@ public class BabuskaCrout extends Solver {
 
     tij.divideBy(kn);
 
+    IVector f = this.b;
     IVector fn = new IVector(tij.getSize());
     fn = tij.vecDotVec(f);
 
@@ -29,10 +29,10 @@ public class BabuskaCrout extends Solver {
     ke.normPrincDiag(tij, k);
     kn.set(ke);
     ke.addPerturbDiag(babuskaPerturb);
-    IVector u0 = new IVector(f.getSize());
     sel.setAMatrix(ke);
     sel.setBVector(fn);
     sel.solveEquations();
+    IVector u0 = new IVector(f.getSize());
     u0 = sel.getXVector();
     
     IVector r0 = (IVector) fn.clone();

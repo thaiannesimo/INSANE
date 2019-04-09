@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -36,7 +37,7 @@ import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -45,7 +46,7 @@ import java.util.ArrayList;
 /**
  * Assembler is the class responsible for assembling the matrix.
  * @author Roque Pitangueira, Flavio Fonseca, Luciana Camara
- * @since July 2005, last modified September 2007
+ * @since July 2005, last modified February 2019
  */
 public interface Assembler {
 
@@ -750,6 +751,10 @@ public interface Assembler {
    */
   public abstract void setIterationEnd();
 
+  /**
+   * Assembler Factory class.
+   * @author gabriela
+   */
   public static class AssemblerFactory {
 
     /**
@@ -757,8 +762,9 @@ public interface Assembler {
      * @param m model of this analysis
      * @param solverType integer value for Solver's type
      * @return a new Assembler corresponding to the input parameters
+     * @throws Exception exception in case 
      */
-    public static Assembler createInstance(Model m, Solver.SolverType solverType) {
+    public static Assembler createInstance(Model m, SolverType solverType, String solutionName) {
 
       if (m instanceof XFemModel) {
         return new XFemAssembler();
@@ -803,13 +809,12 @@ public interface Assembler {
           default:
             return new MfreeAssembler();
         }
-
-//      } else if (m instanceof BemModel) {
-//         if (p.getSolution() instanceof BemSteadyState) {
-//         return new BemExplicit();
-//         } else {
-//        return new BemImplicit();
-//        }
+      } else if (m instanceof BemModel) {
+        if (solutionName.equals("Bem Steady State")) {
+          return new BemExplicit();
+        } else {
+          return new BemImplicit();
+        }
       } else if (m instanceof FemModel) {
         switch (solverType) {
           case SkylineLdlt:
@@ -818,6 +823,26 @@ public interface Assembler {
             return new FemAssemblerFlameMatrix();
           case SuiteSparse:
             return new FemAssemblerSparse();
+          case ColtSparseConjugateGradient:
+            return new FemAssemblerColtSparse();
+          case ColtSparseBiConjugateGradient:
+            return new FemAssemblerColtSparse();
+          case ColtSparseLuDecomposition:
+            return new FemAssemblerColtSparse();
+          case ColtSparseCholeskyDecomposition:
+            return new FemAssemblerColtSparse();
+          case ColtSparseQrDecomposition:
+            return new FemAssemblerColtSparse();
+          case ColtDenseConjugateGradient:
+            return new FemAssemblerColtDense();
+          case ColtDenseBiConjugateGradient:
+            return new FemAssemblerColtDense();
+          case ColtDenseLuDecomposition:
+            return new FemAssemblerColtDense();
+          case ColtDenseCholeskyDecomposition:
+            return new FemAssemblerColtDense();
+          case ColtDenseQrDecomposition:
+            return new FemAssemblerColtDense();
           case PetscBiConjugateGradient:
             return new FemAssemblerParallel();
           default:

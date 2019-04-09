@@ -95,10 +95,16 @@ public abstract class SolverAdapter {
     this.assembler = assembler;
   }
   
+  /**Sets the Solver Type.
+   * @param solverType an instance of SolverType
+   */
   public void setSolverType(SolverType solverType) {
     this.solverType = solverType;
   }
 
+  /**Gets the Solver Type.
+   * @return an instance of SolverType
+   */
   public SolverType getSolverType() {
     return this.solverType;
   }

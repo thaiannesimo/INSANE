@@ -58,10 +58,13 @@ import java.util.ListIterator;
 import java.util.Set;
 
 /**
- * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>
+ * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F
+ * partitioned in the form. <br>
+ * 
  * 
  * <p>| Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
- * |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--| <br>
+ * |-----|-----| |---| + |-----|-----| |---| + |-----|-----| |--| = |--| - |--|
+ * <br>
  * | Apu | App | |X"p| | Bpu | Bpp | |X'p| | Cpu | Cpp | |Xp| |Ru| |Fu| <br>
  * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca, Jamile Fuina, Guilherme Botelho
  * @since July 2005, last modified June 2015
@@ -74,23 +77,25 @@ public class FemAssembler implements Assembler, Serializable {
   private Model femmodel;
 
   /**
-   * The size of the vector Xu It is the same of the number of unknown degrees of freedom of the FemModel.
+   * The size of the vector Xu It is the same of the number of unknown degrees
+   * of freedom of the FemModel.
    */
   private int sizeOfXu;
 
   /**
-   * The size of the vector X It is the same of the number of total degrees of freedom of the FemModel.
+   * The size of the vector X It is the same of the number of total degrees of
+   * freedom of the FemModel.
    */
   private int sizeOfX;
 
   /**
-   * The size of the vector Xp It is the same of the number of prescribed degrees of freedom of the FemModel.
+   * The size of the vector Xp It is the same of the number of prescribed
+   * degrees of freedom of the FemModel.
    */
   private int sizeOfXp;
 
   /** Indicates if the equation system is singular or not. */
   private boolean isSingular = false;
-  
 
   @Override
   public Model getModel() {
@@ -777,14 +782,19 @@ public class FemAssembler implements Assembler, Serializable {
   public void numberEquations() {
 
     /*
-     * The method has been modified in order to allow the use of Multi Freedom Constraints with the master-slave method.
-     * Limitations: <ul> <li>The method is here limited to linear and homogenoeous constraints of the kind U2x=U4x,
-     * U3y=U10y etc.; <li>No external restraint is assigned to the slave dofs; <li>???? Works only (at the moment) for
-     * quasi-static analisys, where only the matrix C is assembled </ul> The vector X of nodal values is decomposed as U
-     * = (Uc Um Us Up), where Uc are unconstrained dofs, Um master dofs, Us slave dofs, and Up constrained (prescribed)
-     * dofs, with the following expression for the system equation <br> <br> | Kcc Kcm Kcs Kcp | |Uc| |Fc| <br> | Kmc
-     * Kmm Kms Kmp | |Um| = |Fm| <br> | Ksc Ksm Kss Ksp | |Us| |Fs| <br> | Kpc Kpm Kps Kpp | |Up| |Fu| <br> Eliminating
-     * the slave dofs, the system is expressed as <br> <br> |Kuu Kup | |Uu| = |Fp| <br> |Kpu Kpp | |Up| |Fu| <br> or
+     * The method has been modified in order to allow the use of Multi Freedom
+     * Constraints with the master-slave method. Limitations: <ul> <li>The
+     * method is here limited to linear and homogenoeous constraints of the kind
+     * U2x=U4x, U3y=U10y etc.; <li>No external restraint is assigned to the
+     * slave dofs; <li>???? Works only (at the moment) for quasi-static
+     * analisys, where only the matrix C is assembled </ul> The vector X of
+     * nodal values is decomposed as U = (Uc Um Us Up), where Uc are
+     * unconstrained dofs, Um master dofs, Us slave dofs, and Up constrained
+     * (prescribed) dofs, with the following expression for the system equation
+     * <br> <br> | Kcc Kcm Kcs Kcp | |Uc| |Fc| <br> | Kmc Kmm Kms Kmp | |Um| =
+     * |Fm| <br> | Ksc Ksm Kss Ksp | |Us| |Fs| <br> | Kpc Kpm Kps Kpp | |Up|
+     * |Fu| <br> Eliminating the slave dofs, the system is expressed as <br>
+     * <br> |Kuu Kup | |Uu| = |Fp| <br> |Kpu Kpp | |Up| |Fu| <br> or
      */
     this.initEquations();
 
@@ -798,8 +808,9 @@ public class FemAssembler implements Assembler, Serializable {
         // Unconstrained dof
         if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
           /*
-           * Check if the dof is slave. If so, it is not numbered. Its number is assigned outside the first loop over
-           * the nodes, when all the other dofs have already been defined.
+           * Check if the dof is slave. If so, it is not numbered. Its number is
+           * assigned outside the first loop over the nodes, when all the other
+           * dofs have already been defined.
            */
           // TODO slave dofs are assumed to be externally unconstrained
           if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF) || node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i).equals("false")) { // No master-slave
@@ -817,7 +828,8 @@ public class FemAssembler implements Assembler, Serializable {
     }
 
     /*
-     * Slave dofs numbering. To each slave dof, the number of the correspondent master dof is assigned
+     * Slave dofs numbering. To each slave dof, the number of the correspondent
+     * master dof is assigned
      */
     for (int k = 0; k < listNodes.size(); k++) {
       node = listNodes.get(k);
@@ -932,7 +944,8 @@ public class FemAssembler implements Assembler, Serializable {
   /**
    * Numbers the equations of an Element.
    * 
-   * <p><b><i>Method numberNodeEquations() must have been previously called.</i></b>
+   * <p><b><i>Method numberNodeEquations() must have been previously
+   * called.</i></b>
    * 
    * <p>Positive numbers are related to possible displacements.<br>
    * Negative numbers are related to restraints to that displacement.<br>
@@ -1435,8 +1448,7 @@ public class FemAssembler implements Assembler, Serializable {
    * <p>The data is stored in the same order of equations.<br>
    * Ex.: CupXp[0] is related to equation -1.
    * @return The Cup*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
-   *           substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service - substitution of system.exit)
    */
   protected IVector getCupXp() throws Exception {
     IMatrix cup = this.getCup();

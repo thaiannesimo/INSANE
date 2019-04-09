@@ -824,16 +824,6 @@ public class IMatrix implements Serializable, Cloneable {
         aux.setElement(i, aux.getElement(i) + this.getElement(i, k) * v1.getElement(k));
       }
     }
-    
-//    if (this.numCol != v1.getSize()) {
-//      throw (new MismatchedSizeException());
-//    }
-//    IVector aux = new IVector(this.numRow);
-//    for (int i = 0; i < this.numRow; i++) {
-//      for (int k = 0; k < this.numCol; k++) {
-//        aux.setElement(i, aux.getElement(i) + this.matrix[i][k] * v1.getElement(k));
-//      }
-//    }
     return aux;
   }
 
@@ -2324,48 +2314,5 @@ public class IMatrix implements Serializable, Cloneable {
       nullCols[k] = cols[k];
     }
     return nullCols;
-  }
-  
-  public static class IMatrixFactory implements MatrixFactory {
-
-    public IMatrixFactory() {
-      
-    }
-    
-    @Override
-    public IMatrix createMatrix(int nRow, int nCol) {
-      return new IMatrix(nRow, nCol);
-    }
-    
-  }
-  
-  public enum MatrixType {
-    IMatrix, Sparse, Flame, Skyline, SparseColtMatrix, DenseColtMatrix
-  }
-
-  
-  public static class FactoryMaker {
-    
-    public static MatrixFactory makeFactory(MatrixType matrixType) {
-      switch (matrixType) {
-        case IMatrix:
-          return new IMatrix.IMatrixFactory();
-        case Sparse:
-        case Flame:
-          return new FlameMatrix.FlameMatrixFactory();
-        case Skyline:
-          return new SkylineMatrix.SkylineMatrixFactory();
-        case SparseColtMatrix:
-          return new SparseColtMatrix.SparseColtMatrixFactory();
-        case DenseColtMatrix:
-          return new DenseColtMatrix.DenseColtMatrixFactory();
-        default:
-          return new IMatrix.IMatrixFactory();
-      }
-     
-    } 
-  }
-  
-
-  
+  }  
 }
