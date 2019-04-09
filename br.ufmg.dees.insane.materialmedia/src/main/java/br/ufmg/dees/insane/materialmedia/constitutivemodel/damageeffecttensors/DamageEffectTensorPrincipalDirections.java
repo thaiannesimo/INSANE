@@ -1,6 +1,6 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors;
 
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterSmearedCracking;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilter;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.util.HashMap;
@@ -28,7 +28,7 @@ public class DamageEffectTensorPrincipalDirections  extends DamageEffectTensor {
    * @return fi1
    */
   public double getFi1(HashMap<Object, Object> cv) {
-    double w1 =  (Double) cv.get(MlfoCmTensorialDamageFilterSmearedCracking.W_1);
+    double w1 =  (Double) cv.get(MlfoCmTensorialDamageFilter.W_1);
     double fi1 = Math.pow((1.0 - w1),(0.5));
     return fi1;
   }
@@ -37,7 +37,7 @@ public class DamageEffectTensorPrincipalDirections  extends DamageEffectTensor {
    * @param cv variáveis constitutivas
    * @return fi2   */
   public double getFi2(HashMap<Object, Object> cv) {
-    double w2 =  (Double) cv.get(MlfoCmTensorialDamageFilterSmearedCracking.W_2);
+    double w2 =  (Double) cv.get(MlfoCmTensorialDamageFilter.W_2);
     double fi2 = Math.pow((1.0 - w2),(0.5));
     return fi2;
   }
@@ -92,7 +92,7 @@ public class DamageEffectTensorPrincipalDirections  extends DamageEffectTensor {
    * @param cv variáveis constitutivas
    * @return derivedDamageEffectTensor1 Derivada do tensor de efeito de dano em relação à D1
    */
-  public Tensor getDerivedDamageEffectTensor1(HashMap<Object, Object> cv) {
+  /* public Tensor getDerivedDamageEffectTensor1(HashMap<Object, Object> cv) {
     Tensor derivedDamageEffectTensor1 = new Tensor(4);
     
     double aux1 = (-1.0 / (2.0 * this.getFi1(cv)));
@@ -106,13 +106,13 @@ public class DamageEffectTensorPrincipalDirections  extends DamageEffectTensor {
     derivedDamageEffectTensor1.setValue(1, 2, 1, 2, 1, aux2);
     
     return derivedDamageEffectTensor1;
-  }
+  }*/
   
   /** Método para cálculo da derivada do tensor de efeito de dano em relação à D2.
    * @param cv variáveis constitutivas
    * @return derivedDamageEffectTensor1 Derivada do tensor de efeito de dano em relação à D2
    */
-  public Tensor getDerivedDamageEffectTensor2(HashMap<Object, Object> cv) {
+  /* public Tensor getDerivedDamageEffectTensor2(HashMap<Object, Object> cv) {
     Tensor derivedDamageEffectTensor2 = new Tensor(4);
     
     double aux3 = (-1.0 / (2.0 * this.getFi2(cv)));
@@ -125,8 +125,8 @@ public class DamageEffectTensorPrincipalDirections  extends DamageEffectTensor {
     derivedDamageEffectTensor2.setValue(2, 2, 1, 1, 2, aux4);
     derivedDamageEffectTensor2.setValue(2, 2, 1, 2, 1, aux4); 
     
-    return derivedDamageEffectTensor2;
-  }
+    return derivedDamageEffectTensor2; 
+  }*/
   
 }
 
