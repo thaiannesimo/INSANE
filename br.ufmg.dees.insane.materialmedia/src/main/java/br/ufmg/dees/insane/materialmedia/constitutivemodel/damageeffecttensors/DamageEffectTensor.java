@@ -21,9 +21,9 @@ public abstract class DamageEffectTensor {
   
   public abstract Tensor getDerivedDamageEffectTensor(HashMap<Object, Object> cv);
 
-  public abstract Tensor getDerivedDamageEffectTensor1(HashMap<Object, Object> cv);
+  // public abstract Tensor getDerivedDamageEffectTensor1(HashMap<Object, Object> cv);
   
-  public abstract Tensor getDerivedDamageEffectTensor2(HashMap<Object, Object> cv);
+  // public abstract Tensor getDerivedDamageEffectTensor2(HashMap<Object, Object> cv);
   
   /** Método para criar instancia de um tensor de efeito de dano.
    * @param tipo2 string tipo de tensor efeito de dano
