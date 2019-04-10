@@ -2,7 +2,7 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.numericalintegration.NumericalIntegrationRedefinition;
+import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
 
 import java.util.ListIterator;
 
@@ -38,18 +38,11 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
 
   @Override
   public void init() {
-    ListIterator<Element> itElm = this.getModel().getElementsList().listIterator();
-    while (itElm.hasNext()) {
-      Element elm = itElm.next();
-      if(elm.isSplit() && !elm.isRedefined()) {
-        getSplitRedefinition().setElementToRedefine(elm);
-        getSplitRedefinition().init();
-      }
-      if(elm.isCrackTipInside() && !elm.isRedefined()) {
-        getCrackTipRedefinition().setElementToRedefine(elm);
-        getCrackTipRedefinition().init();
-      }
-    } 
+    try {
+      compute();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
   }
   
   @Override 
@@ -59,11 +52,11 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
       Element elm = itElm.next();
       if(elm.isSplit() && !elm.isRedefined()) {
         getSplitRedefinition().setElementToRedefine(elm);
-        getSplitRedefinition().init();
+        getSplitRedefinition().setup();
       }
       if(elm.isCrackTipInside() && !elm.isRedefined()) {
         getCrackTipRedefinition().setElementToRedefine(elm);
-        getCrackTipRedefinition().init();
+        getCrackTipRedefinition().setup();
       }
     } 
   }
