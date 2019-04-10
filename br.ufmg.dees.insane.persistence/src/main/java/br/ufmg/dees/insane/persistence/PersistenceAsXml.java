@@ -249,9 +249,9 @@ import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2D;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2DShifted;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape3DShifted;
 import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
-import br.ufmg.dees.insane.model.numericalintegration.MappingAndSubdivisionOfElements;
-import br.ufmg.dees.insane.model.numericalintegration.NumericalIntegrationRedefinition;
-import br.ufmg.dees.insane.model.numericalintegration.SubdivisionOfElements;
+import br.ufmg.dees.insane.model.numericalintegrationredefinition.MappingAndSubdivisionOfElements;
+import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
+import br.ufmg.dees.insane.model.numericalintegrationredefinition.SubdivisionOfElements;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.BellShapedFunctionDirection;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.CrackGrowthDirectionLaw;
@@ -1889,12 +1889,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // Read "<SplitStrategy>"
         OMElement sstElement = xmlElement.getFirstChildWithName(new QName(ns, "SplitStrategy"));
         if(!(sstElement == null)) {
-          text = sstElement.getText().trim();
-          if(text.equals("SubdivisionOfElements")) {
-            splitStrategy = new SubdivisionOfElements();
-            numIntegrationDm.setSplitRedefinition(splitStrategy);
-            splitStrategy.setModel(model);
-          }   
+          
+          // Read "<Type>"
+          OMElement splitType = sstElement.getFirstChildWithName(new QName(ns, "Type"));
+          if(!(splitType == null)){
+            text = splitType.getText().trim();
+            if(text.equals("SubdivisionOfElements")) {
+              splitStrategy = new SubdivisionOfElements();
+              numIntegrationDm.setSplitRedefinition(splitStrategy);
+              splitStrategy.setModel(model);
+            }
+          }
+          
+          // Read <IPnumber>
+          OMElement splitIPnumber = sstElement.getFirstChildWithName(new QName(ns, "IPnumber"));
+          if(!(splitIPnumber == null)) {
+            text = splitIPnumber.getText().trim();
+            splitStrategy.setIpNumber(Integer.parseInt(text));
+          }
         }
         
         // Read "<CrackTipStrategy>"
