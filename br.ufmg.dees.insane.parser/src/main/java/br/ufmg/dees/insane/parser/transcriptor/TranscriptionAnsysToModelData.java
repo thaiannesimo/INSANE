@@ -72,7 +72,9 @@ public class TranscriptionAnsysToModelData {
     int[] val = null;
     try {
       fiTe = new FileReader(nomeArqElemT);
-
+      //val[0] = número de graus de liberdade
+      //val[1] = tipo de elemento
+      //1 = solid45; 2 = solid186 e solid 285; 3 = SOLID187; 4 = PLANE42 e PLANE182; 5 = PLANE183
       val = FillingModelDataFromAnsysFiles.readElementType(fiTe, model);
 
     } catch (Exception e) {

@@ -496,6 +496,8 @@ public class FillingModelDataFromAnsysFiles {
                 for (int i = 0; i < incNosArray.size(); i++) {
                   incNos[i] = md.getNode(incNosArray.get(i));
                 }
+                
+                //Verificar se é triangular
 
                 if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("PLANE42") && incNos.length == 3) {
                   classeE = "ParametricElement.Triangular.T3";
@@ -503,6 +505,8 @@ public class FillingModelDataFromAnsysFiles {
                   classeE = "ParametricElement.Quadrilateral.Q4";
                 } else if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("PLANE182") && incNos.length == 4) {
                   classeE = "ParametricElement.Quadrilateral.Q4";
+                } else if (md.getElementType(qV[2]).getTypeEt().equalsIgnoreCase("PLANE182") && incNos.length == 3) {
+                  classeE = "ParametricElement.Triangular.T3";
                 }
 
                 String nome = "E" + qV[0].trim();
