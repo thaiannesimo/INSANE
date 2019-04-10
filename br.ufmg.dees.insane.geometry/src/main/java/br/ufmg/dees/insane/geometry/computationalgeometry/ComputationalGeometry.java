@@ -1245,7 +1245,7 @@ public final class ComputationalGeometry {
     
     int j = n-1;
     for(int k=0; k<n; k++) {
-      areaAux += (coordsX[j] + coordsX[k]) * (coordsY[j] + coordsY[k]);
+      areaAux += (coordsX[j] + coordsX[k]) * (coordsY[j] - coordsY[k]);
       j = k;
     }
     double area = Math.abs(areaAux/2);
