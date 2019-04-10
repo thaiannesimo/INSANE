@@ -1226,5 +1226,31 @@ public final class ComputationalGeometry {
     
     return false;
   }
+  
+  /** Returns the area of a convex polygon. 
+   * @param vertexList List of vertices ordered in a clock-wise or anti clock-wise
+   * manner
+   * @param n Number of edges
+   * @return Polygon area
+   */
+  public static double getPolygonArea(LinkedList<Vertex> vertexList, int n) {
+    double areaAux = 0.0;
+    double [] coordsX = new double[vertexList.size()];
+    double [] coordsY = new double[vertexList.size()];
+    
+    for (int i=0; i<vertexList.size(); i++) {
+      coordsX[i] = vertexList.get(i).getCoords().getX();
+      coordsY[i] = vertexList.get(i).getCoords().getY();
+    }
+    
+    int j = n-1;
+    for(int k=0; k<n; k++) {
+      areaAux += (coordsX[j] + coordsX[k]) * (coordsY[j] + coordsY[k]);
+      j = k;
+    }
+    double area = Math.abs(areaAux/2);
+    
+    return area;
+  }
 
 } // end of this class
