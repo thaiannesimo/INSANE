@@ -4,11 +4,17 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.util.HashMap;
 
+import javax.lang.model.element.Element;
+
 /** Classe abstrata que ilustra um tensor de efeito de dano.
  * @author livia
  * @since 01/04/2019
  */
 public abstract class DamageEffectTensor {
+  
+  //tentativa
+  private Element e;
+  //tentativa
   
   /**
    * The default constructor.
@@ -18,6 +24,8 @@ public abstract class DamageEffectTensor {
   }
   
   public abstract Tensor getDamageEffectTensor(HashMap<Object, Object> cv);
+  
+  public abstract Tensor getDamageEffectTensorAlternative(HashMap<Object, Object> cv);
   
   public abstract Tensor getDerivedDamageEffectTensor(HashMap<Object, Object> cv);
 
@@ -36,4 +44,15 @@ public abstract class DamageEffectTensor {
     }
     return det;
   }
+
+  //tentativa
+  public Element getE() {
+    return e;
+  }
+
+  public void setE(Element e) {
+    this.e = e;
+  }
+  //tentativa
+  
 }
