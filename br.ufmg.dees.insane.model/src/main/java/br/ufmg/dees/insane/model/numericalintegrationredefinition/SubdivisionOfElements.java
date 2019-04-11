@@ -225,7 +225,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       ParametricElement elm = new Triangular();
       Shape shp = new T3();
       elm.setShape(shp);
-      elm.setLabel(face.getId());
+      elm.setLabel(face.getId() + "-A");
       elm.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
       
       // associating vertices to element nodes
@@ -244,7 +244,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       double modifiedWeight = fictitiousElmArea/elmArea;
       
       // initializing a fictitious element
-      initFictitiousElement(elm, face, modifiedWeight);   
+      initFictitiousElement(elm, face, modifiedWeight, auxDgn);   
       
       // changing fictitious natural coordinates to element natural coordinates
       for (int k=0; k<elm.getDegenerations().size(); k++) {
@@ -255,9 +255,9 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         IPoint3d dngCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());       
         INaturalCoords dgnNaturalCoordsGlobal = this.getElementToRedefine().getNaturalCoords2(dngCartesianCoords);
         // setting general data
-        dgn.setMaterialPoints(auxDgn.getMaterialPoints());
-        dgn.setOriginalLabel(auxDgn.getOriginalLabel());
-        ((PrescribedDegeneration) dgn).setMaterial(auxDgn.getMaterial());
+        //dgn.setMaterialPoints(auxDgn.getMaterialPoints());
+        //dgn.setOriginalLabel(auxDgn.getOriginalLabel());
+        //((PrescribedDegeneration) dgn).setMaterial(auxDgn.getMaterial());
         // setting new natural coordinates
         dgn.getRepresentation().setNaturalcoords(dgnNaturalCoordsGlobal);
         // adding to real element degenerations
@@ -271,7 +271,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       ParametricElement elm = new Triangular();
       Shape shp = new T3();
       elm.setShape(shp);
-      elm.setLabel(face.getId());
+      elm.setLabel(face.getId() + "-B");
       elm.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
       
       // associating vertices to element nodes
@@ -290,7 +290,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       double modifiedWeight = fictitiousElmArea/elmArea;
       
       // initializing a fictitious element
-      initFictitiousElement(elm, face, modifiedWeight);   
+      initFictitiousElement(elm, face, modifiedWeight, auxDgn);   
       
       // changing fictitious natural coordinates to element natural coordinates
       for (int k=0; k<elm.getDegenerations().size(); k++) {
@@ -301,9 +301,9 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         IPoint3d dngCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());
         INaturalCoords dgnNaturalCoordsGlobal = this.getElementToRedefine().getNaturalCoords2(dngCartesianCoords);
         // setting general data
-        dgn.setMaterialPoints(auxDgn.getMaterialPoints());
-        dgn.setOriginalLabel(auxDgn.getOriginalLabel());
-        ((PrescribedDegeneration) dgn).setMaterial(auxDgn.getMaterial());
+        //dgn.setMaterialPoints(auxDgn.getMaterialPoints());
+        //dgn.setOriginalLabel(auxDgn.getOriginalLabel());
+        //((PrescribedDegeneration) dgn).setMaterial(auxDgn.getMaterial());
         // setting new natural coordinates
         dgn.getRepresentation().setNaturalcoords(dgnNaturalCoordsGlobal);
         // adding to real element degenerations
@@ -318,10 +318,10 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    * @param elm Fictitious element to be initiated
    * @param face Face associated with the fictitious element
    */
-  public void initFictitiousElement(ParametricElement elm, Face face, double modifiedWeight) {
+  public void initFictitiousElement(ParametricElement elm, Face face, double modifiedWeight, Degeneration auxDgn) {
     // adding a degeneration
-    Degeneration degeneration = new PrescribedDegeneration();
-    elm.addDegeneration(degeneration);
+    //Degeneration degeneration = cloneDegeneration(auxDgn);
+    elm.addDegeneration(auxDgn);
     
     // setting integration order
     int[] integrationOrder = new int[3];
@@ -343,8 +343,9 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       representation.setWeight((ip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * modifiedWeight);
       representation.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
       representation.setCm(this.getElementToRedefine().getConstitutiveModel());
+      representation.init();
       (elm.getDegenerations().get(k - 1)).setRepresentation(representation);
-      (elm.getDegenerations().get(k - 1)).setLabel("IP-" + k + "-F-" +face.getId());
+      (elm.getDegenerations().get(k - 1)).setLabel("IP-" + k + "-" +elm.getLabel());
       k++;
     }
   }
@@ -369,4 +370,108 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     area = (areaAbove + areaBelow); 
     return area;
   }
+  
+  /**
+   * This method clones a degeneration.
+   * 
+   * @param dg A degeneration.
+   * @return The clone.
+   */
+  private Degeneration cloneDegeneration(Degeneration dg) {
+    Degeneration dgn = null;
+    if (dg instanceof PrescribedDegeneration) {
+      try {
+        dgn = (PrescribedDegeneration) ((PrescribedDegeneration) dg).clone();
+      } catch (CloneNotSupportedException e) {
+        e.printStackTrace();
+      }
+    } else if (dg instanceof UnifiedMicroplaneDegeneration) {
+      try {
+        dgn = (UnifiedMicroplaneDegeneration) ((UnifiedMicroplaneDegeneration) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof MicroplaneDegenerationOzbolt) {
+      try {
+        dgn = (MicroplaneDegenerationOzbolt) ((MicroplaneDegenerationOzbolt) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
+      try {
+        dgn = (MicroplaneDegenerationLeukart) ((MicroplaneDegenerationLeukart) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof MicroplaneDegenerationMicrostretch) {
+      try {
+        dgn = (MicroplaneDegenerationMicrostretch) ((MicroplaneDegenerationMicrostretch) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof MicroplaneDegenerationMicropolar) {
+      try {
+        dgn = (MicroplaneDegenerationMicropolar) ((MicroplaneDegenerationMicropolar) dg).clone();
+        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+          try {
+            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+          } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+          }
+        }
+      } catch (CloneNotSupportedException e1) {
+        e1.printStackTrace();
+      }
+    } else if (dg instanceof Thickness) {
+      dgn = new Thickness();
+      dgn.setOriginalLabel(dg.getOriginalLabel());
+      for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+        try {
+          (dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+        } catch (CloneNotSupportedException e) {
+          e.printStackTrace();
+        }
+      }
+    } else if (dg instanceof PlaneShellThickness) {
+      dgn = new PlaneShellThickness();
+      dgn.setOriginalLabel(dg.getOriginalLabel());
+      for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+        try {
+          (dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+        } catch (CloneNotSupportedException e) {
+          e.printStackTrace();
+        }
+      }
+    }
+    return dgn;
+  }
+
 }
