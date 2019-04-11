@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilter;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.util.HashMap;
@@ -51,6 +52,39 @@ public class DamageEffectTensorPrincipalDirections  extends DamageEffectTensor {
     damageEffectTensor.setValue(1, 1, 1, 1, this.getFi1(cv));
     damageEffectTensor.setValue(2, 2, 2, 2, this.getFi2(cv));
     double aux = Math.pow(this.getFi1(cv) * this.getFi2(cv), 0.5);
+    damageEffectTensor.setValue(1, 2, 1, 2, aux);
+    damageEffectTensor.setValue(1, 2, 2, 1, aux);
+    damageEffectTensor.setValue(2, 1, 1, 2, aux);
+    damageEffectTensor.setValue(2, 1, 2, 1, aux);
+    return damageEffectTensor;
+  }
+  
+  //Método alternativo - Teste
+  /** Método para cálculo do tensor de efeito de dano.
+   * @param cv variáveis constitutivas
+   * @return damageEffect Tensor tensor de efeito de dano
+   */
+  public Tensor getDamageEffectTensorAlternative(HashMap<Object, Object> cv) {
+    Tensor damageEffectTensor = new Tensor(4);
+    
+    double fi1 = this.getFi1(cv);
+    double fi2 = this.getFi2(cv);
+    double v = ((Material) cv.get("Material")).getMaterialValues(Material.POISSON);
+    
+    double aux1111 = ((fi1 * fi1) - (v * v * fi1 * fi2)) / (1 - v * v);
+    double aux2222 = ((fi2 * fi2) - (v * v * fi1 * fi2)) / (1 - v * v);
+    
+    double aux1122 = ((v * fi1 * fi2) - (v * fi1 * fi1)) / (1 - v * v);
+    double aux2211 = ((v * fi1 * fi2) - (v * fi2 * fi2)) / (1 - v * v);
+    
+    double aux = (fi1 * fi2) / 2;
+
+    damageEffectTensor.setValue(1, 1, 1, 1, aux1111);
+    damageEffectTensor.setValue(2, 2, 2, 2, aux2222);
+    
+    damageEffectTensor.setValue(1, 1, 2, 2, aux1122);
+    damageEffectTensor.setValue(2, 2, 1, 1, aux2211);
+    
     damageEffectTensor.setValue(1, 2, 1, 2, aux);
     damageEffectTensor.setValue(1, 2, 2, 1, aux);
     damageEffectTensor.setValue(2, 1, 1, 2, aux);
