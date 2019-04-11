@@ -385,6 +385,8 @@ public class DiscretizeCrossSectionDialog extends JDialog {
         dcs.setDiscreteDataStructure(dataStructure);
         dcs.getMap().put("Points", pointList);
 
+        
+           
         // Setting the material list...
 
         InternalInterfaceDiscreteCrossSection discreteIntFrame = new InternalInterfaceDiscreteCrossSection();

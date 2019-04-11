@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.BreakInterfaceDialog;
-import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.SetDivisionsNonSelectedDialog;
 
 /**
  * SetDivisionsCommand.

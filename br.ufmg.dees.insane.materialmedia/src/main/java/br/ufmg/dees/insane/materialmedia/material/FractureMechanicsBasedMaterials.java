@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScrdSecantEquilibrium
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScrdTangentEquilibrium;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.SmearedCrackingConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmMultipleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScAxisymmetricFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStrainFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressCrackCSDAFilter;
@@ -42,7 +41,6 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScP
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScAxisymmetricFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStrainFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStressFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCrackCSDA;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 

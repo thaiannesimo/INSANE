@@ -9728,100 +9728,100 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             k++;
           }
         }
-        if (dg instanceof CrossSection) {
-
-          HalfEdgeDataStructure dataStructure;
-          if (crossSectionData != null) {
-            dataStructure = crossSectionData.get(dg.getLabel());
-          } else {
-            dataStructure = null;
-          }
-
-          // checks if the cross section was created with the editor
-          if (dataStructure != null) {
-
-            OMElement elmDegenerationGeometry = fac.createOMElement("DegenerationGeometry", omNs);
-            elmDegeneration.addChild(elmDegenerationGeometry);
-            elmDegenerationGeometry.addAttribute("label", "" + dg.getLabel(), null);
-            // elmdegenerationsGeometryList.addChild(elmDegenerationGeometry);
-
-            // The point and its label
-            IPoint3d p;
-            String l;
-
-            OMElement elmVerticesList = fac.createOMElement("DGVerticesList", omNs);
-
-            elmDegenerationGeometry.addChild(elmVerticesList);
-
-            // Creating DOM elements "IPoint3d"
-            ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
-            ArrayList<String> labelList = new ArrayList<String>();
-
-            for (int j = 0; j < dataStructure.getVerticesList().size(); j++) {
-              pointList.add(dataStructure.getVerticesList().get(j).getCoords());
-              labelList.add(dataStructure.getVerticesList().get(j).getId());
-            }
-
-            // The vertices list
-            ListIterator<IPoint3d> points = pointList.listIterator();
-            ListIterator<String> labels = labelList.listIterator();
-
-            while (points.hasNext()) {
-              p = points.next();
-              l = labels.next();
-              // Creating element "Degeneration"
-              OMElement elmVertex = fac.createOMElement("DGVertex", omNs);
-              elmVertex.addAttribute("label", "" + l, null);
-
-              OMElement elmCoord = fac.createOMElement("Coord", omNs);
-              fmt.applyPattern("###0.000000000000");
-              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getX()))));
-              elmCoord.addChild(fac.createOMText(" "));
-              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getY()))));
-              elmCoord.addChild(fac.createOMText(" "));
-              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getZ()))));
-              elmVertex.addChild(elmCoord);
-
-              elmVerticesList.addChild(elmVertex);
-            }
-
-            // the face
-            Face f;
-            // The material points list
-            ListIterator<Face> faces = dataStructure.getFacesList().listIterator();
-            while (faces.hasNext()) {
-              f = faces.next();
-              // IPoint3d mp = (IPoint3d)f.getValue("point");
-              OMElement elmMaterialPointGeometry = fac.createOMElement("MaterialPointGeometry", omNs);
-              elmMaterialPointGeometry.addAttribute("label", "" + f.getId(), null);
-
-              ArrayList<String> vLabel = new ArrayList<String>();
-              // Composing the incidence list
-              for (int j = 0; j < f.getLoopList().get(0).getHalfEdgeList().size(); j++) {
-                String idS = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVStart().getId();
-                String idE = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVEnd().getId();
-                if (!vLabel.contains(idS)) {
-                  vLabel.add(idS);
-                }
-                if (!vLabel.contains(idE)) {
-                  vLabel.add(idE);
-                }
-              }
-
-              OMElement elmIncidence = fac.createOMElement("Incidence", omNs);
-              elmIncidence.addChild(fac.createOMText(vLabel.get(0)));
-              elmIncidence.addChild(fac.createOMText(" "));
-              elmIncidence.addChild(fac.createOMText(vLabel.get(1)));
-              elmIncidence.addChild(fac.createOMText(" "));
-              elmIncidence.addChild(fac.createOMText(vLabel.get(2)));
-              elmIncidence.addChild(fac.createOMText(" "));
-              elmIncidence.addChild(fac.createOMText(vLabel.get(3)));
-
-              elmMaterialPointGeometry.addChild(elmIncidence);
-              elmDegenerationGeometry.addChild(elmMaterialPointGeometry);
-            }
-          }
-        }
+//        if (dg instanceof CrossSection) {
+//
+//          HalfEdgeDataStructure dataStructure;
+//          if (crossSectionData != null) {
+//            dataStructure = crossSectionData.get(dg.getLabel());
+//          } else {
+//            dataStructure = null;
+//          }
+//
+//          // checks if the cross section was created with the editor
+//          if (dataStructure != null) {
+//
+//            OMElement elmDegenerationGeometry = fac.createOMElement("DegenerationGeometry", omNs);
+//            elmDegeneration.addChild(elmDegenerationGeometry);
+//            elmDegenerationGeometry.addAttribute("label", "" + dg.getLabel(), null);
+//            // elmdegenerationsGeometryList.addChild(elmDegenerationGeometry);
+//
+//            // The point and its label
+//            IPoint3d p;
+//            String l;
+//
+//            OMElement elmVerticesList = fac.createOMElement("DGVerticesList", omNs);
+//
+//            elmDegenerationGeometry.addChild(elmVerticesList);
+//
+//            // Creating DOM elements "IPoint3d"
+//            ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
+//            ArrayList<String> labelList = new ArrayList<String>();
+//
+//            for (int j = 0; j < dataStructure.getVerticesList().size(); j++) {
+//              pointList.add(dataStructure.getVerticesList().get(j).getCoords());
+//              labelList.add(dataStructure.getVerticesList().get(j).getId());
+//            }
+//
+//            // The vertices list
+//            ListIterator<IPoint3d> points = pointList.listIterator();
+//            ListIterator<String> labels = labelList.listIterator();
+//
+//            while (points.hasNext()) {
+//              p = points.next();
+//              l = labels.next();
+//              // Creating element "Degeneration"
+//              OMElement elmVertex = fac.createOMElement("DGVertex", omNs);
+//              elmVertex.addAttribute("label", "" + l, null);
+//
+//              OMElement elmCoord = fac.createOMElement("Coord", omNs);
+//              fmt.applyPattern("###0.000000000000");
+//              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getX()))));
+//              elmCoord.addChild(fac.createOMText(" "));
+//              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getY()))));
+//              elmCoord.addChild(fac.createOMText(" "));
+//              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getZ()))));
+//              elmVertex.addChild(elmCoord);
+//
+//              elmVerticesList.addChild(elmVertex);
+//            }
+//
+//            // the face
+//            Face f;
+//            // The material points list
+//            ListIterator<Face> faces = dataStructure.getFacesList().listIterator();
+//            while (faces.hasNext()) {
+//              f = faces.next();
+//              // IPoint3d mp = (IPoint3d)f.getValue("point");
+//              OMElement elmMaterialPointGeometry = fac.createOMElement("MaterialPointGeometry", omNs);
+//              elmMaterialPointGeometry.addAttribute("label", "" + f.getId(), null);
+//
+//              ArrayList<String> vLabel = new ArrayList<String>();
+//              // Composing the incidence list
+//              for (int j = 0; j < f.getLoopList().get(0).getHalfEdgeList().size(); j++) {
+//                String idS = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVStart().getId();
+//                String idE = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVEnd().getId();
+//                if (!vLabel.contains(idS)) {
+//                  vLabel.add(idS);
+//                }
+//                if (!vLabel.contains(idE)) {
+//                  vLabel.add(idE);
+//                }
+//              }
+//
+//              OMElement elmIncidence = fac.createOMElement("Incidence", omNs);
+//              elmIncidence.addChild(fac.createOMText(vLabel.get(0)));
+//              elmIncidence.addChild(fac.createOMText(" "));
+//              elmIncidence.addChild(fac.createOMText(vLabel.get(1)));
+//              elmIncidence.addChild(fac.createOMText(" "));
+//              elmIncidence.addChild(fac.createOMText(vLabel.get(2)));
+//              elmIncidence.addChild(fac.createOMText(" "));
+//              elmIncidence.addChild(fac.createOMText(vLabel.get(3)));
+//
+//              elmMaterialPointGeometry.addChild(elmIncidence);
+//              elmDegenerationGeometry.addChild(elmMaterialPointGeometry);
+//            }
+//          }
+//        }
 
         if (dg instanceof PrescribedDegeneration) {
           // Creating elements "Area"
