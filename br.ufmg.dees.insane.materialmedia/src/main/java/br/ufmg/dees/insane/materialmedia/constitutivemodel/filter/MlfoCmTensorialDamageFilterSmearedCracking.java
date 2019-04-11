@@ -128,6 +128,7 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
   public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     IVector e = new IVector(el);
 
+    cv.put("Material", mat);
     Tensor strainEigenvalues = new Tensor(2);
     if (!((Boolean) cv.get(MlfoCmTensorialDamageFilterSmearedCracking.IS_DAMAGE))) {
       IMatrix aux = am.getActiveInternalVariablesTensor(e);
@@ -488,5 +489,7 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
     previous.put(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_1, cv.get(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_1));
     previous.put(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_2, cv.get(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_2));
   }
+  
+  
   
 }
