@@ -95,6 +95,7 @@ public abstract class MlfoCmTensorialDamageFilter extends MlfConstitutiveModelFi
     //poderia ter o tangente (nao necessariamente precisa ter)  --- no Unified
     Tensor secantTensor = new Tensor(4);
     Tensor damageEffectTensor = this.getDamageEffect().getDamageEffectTensor(cv);
+    // Tensor damageEffectTensor = this.getDamageEffect().getDamageEffectTensorAlternative(cv);
     Tensor constitutiveMatrix = this.getElasticTensor(am, mat, cv);
     secantTensor = damageEffectTensor.ijmndotmnkl(constitutiveMatrix);
     secantTensor = secantTensor.ijmndotklmn(damageEffectTensor);
