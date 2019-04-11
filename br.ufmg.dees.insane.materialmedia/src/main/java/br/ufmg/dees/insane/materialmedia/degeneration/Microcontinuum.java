@@ -306,6 +306,65 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     return dgn.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(intVariables);
   }
   
+  /**
+   * Return the internal variables of the microscopic motion (inside microcontinuum) in a central point of this microcontinuum.
+   * Note: u'_l,k = (K_pk + J_ap1 * δ_akmn * Em * En) * epsilon_pl + phi_lk + Hmkin1 * Em * gamma_lin
+   * 
+   * @param dgn The (micro)degeneration located in the point.
+   * @param v = [epsilon, phi, gamma] A particular set of internal variable of this degeneration.
+   * 
+   * @return The internal variables of the microscopic motion (inside microcontinuum) in a central point of this microcontinuum.
+   */
+  public IVector getCentralMicroInternalVariables(Degeneration dgn, IVector v) {
+    Representation repr = this.getRepresentation();
+    MicromorphicMedia am = (MicromorphicMedia) repr.getAnalysisModel();
+    
+    Tensor epsilon = am.getRelativeDeformationTensor(v);
+    Tensor phi = am.getMicrodeformationTensor(v);
+    Tensor gamma = am.getMicrodeformationGradientTensor(v);
+    
+    double[] pointCoords = { 0.0, 0.0, 0.0 };
+    
+    Tensor parameterKpk = this.getGeometricParameterK();
+    Tensor parametroJap1 = this.getInverseGeometricParameterJ();
+    Tensor parameterHmkin1 = this.getInverseGeometricParamenterH();
+    
+    int dimension = am.getDominion();
+    Tensor displacementGradient = new Tensor(2, dimension);
+    for (int l = 1; l <= dimension; l++) {
+      for (int k = 1; k <= dimension; k++) {
+        double value = 0.0;
+        for (int p = 1; p <= dimension; p++) {
+          value += parameterKpk.getValue(p, k) * epsilon.getValue(p, l);
+          for (int a = 1; a <= dimension; a++) {
+            for (int m = 1; m <= dimension; m++) {
+              for (int n = 1; n <= dimension; n++) {
+                value += parametroJap1.getValue(a, p) * Tensor.kroneckerDelta(a, k, m, n) * pointCoords[m - 1] * pointCoords[n - 1] * epsilon.getValue(p, l);
+              }
+            }
+          }
+        }
+        value += phi.getValue(l, k);
+        for (int m = 1; m <= dimension; m++) {
+          for (int i = 1; i <= dimension; i++) {
+            for (int n = 1; n <= dimension; n++) {
+              value += parameterHmkin1.getValue(m, k, i, n) * pointCoords[m - 1] * gamma.getValue(l, i, n);
+            }
+          } 
+        }
+        displacementGradient.setValue(l, k, value);
+      }
+    }
+    
+    IMatrix intVariables = displacementGradient.getTensor();
+    intVariables.add(intVariables.transpose3());
+    for (int i = 0; i < dimension; i++) {
+      intVariables.setElement(i, i, intVariables.getElement(i, i) * 0.5);
+    }
+    
+    return dgn.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(intVariables);
+  }
+  
   @Override
   public IMatrix internalVariableOperatorModifier(IMatrix b) {
     return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, null);
@@ -354,7 +413,7 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
    */
   private void microMacroTransition() {
     if (this.getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
-      IVector dam  = (IVector) this.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES);
+      IVector dam = (IVector) this.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES);
       dam.zero();
       ListIterator<Degeneration> dgs = this.getInternalDegenerations().listIterator();
       while (dgs.hasNext()) {
@@ -362,7 +421,17 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
         dam.add((IVector) dgn.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES));
       }
       dam.scale(1.0 / this.getInternalDegenerations().size());
-    }   
+    }
+    if (this.getRepresentation().getConstitutiveVariables().containsKey(Degeneration.CONSTITUTIVE_VARIABLES)) {
+      IVector consVar = (IVector) this.getRepresentation().getConstitutiveVariables().get(Degeneration.CONSTITUTIVE_VARIABLES);
+      consVar.zero();
+      ListIterator<Degeneration> dgs = this.getInternalDegenerations().listIterator();
+      while (dgs.hasNext()) {
+        Degeneration dgn = dgs.next();
+        consVar.add((IVector) dgn.getRepresentation().getConstitutiveVariables().get(Degeneration.CONSTITUTIVE_VARIABLES));
+      }
+      consVar.scale(1.0 / this.getInternalDegenerations().size());
+    }
   }
   
   @Override
