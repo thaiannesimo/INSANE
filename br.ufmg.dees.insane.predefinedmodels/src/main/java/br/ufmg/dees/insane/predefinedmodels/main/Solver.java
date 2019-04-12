@@ -55,7 +55,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -104,8 +104,8 @@ public class Solver {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 160;
-  private static Integer numberOfStepsFinal = 160;
+  private static Integer numberOfStepsInitial = 300;
+  private static Integer numberOfStepsFinal = 300;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -138,6 +138,8 @@ public class Solver {
   private static boolean progressiveCellActivation = true;
 
   private static boolean allowStrayNodes = false;
+  
+  private static boolean cellsGenerationAfterStepConvergence = false;
 
   // -------------------------------------------------------------------------------
 
@@ -527,6 +529,13 @@ public class Solver {
     toleranceIncrementFactor = parToleranceIncrementFactor;
     toleranceLimit = parToleranceLimit;
 
+  }
+  
+  /**
+   * @return The cells generation criteria.
+   */
+  public static boolean getCellsGenerationAfterStepConvergence() {
+    return cellsGenerationAfterStepConvergence;
   }
 
   /**

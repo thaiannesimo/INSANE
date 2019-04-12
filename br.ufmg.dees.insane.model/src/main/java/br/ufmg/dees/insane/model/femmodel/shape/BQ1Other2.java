@@ -39,10 +39,10 @@ import java.util.ListIterator;
  */
 public class BQ1Other2 extends BQ4 implements SubElementable, Serializable {
   
-  private double aCoefficient;
-  private double bCoefficient;
-  private double cCoefficient;
-  private IMatrix cartCoordsMatrix;
+  private double aCoefficient = 0.0;
+  private double bCoefficient = 0.0;
+  private double cCoefficient = 0.0;
+  private IMatrix cartCoordsMatrix = null;
   
   private static final long serialVersionUID = 1L;
   
@@ -64,6 +64,12 @@ public class BQ1Other2 extends BQ4 implements SubElementable, Serializable {
 
   @Override
   public IVector getShapeFunction(double[] g, IMatrix cN) {
+    
+    if(((aCoefficient == 0.0) && (bCoefficient == 0.0) && (cCoefficient == 0.0))
+        || (cartCoordsMatrix == null)) {
+      System.out.println("Valores Nulos!!!! \n Valores nulos!!!!!!");
+      
+    }
     
     double[] lb = new double[] { 1.0, 1.0, 1.0, 1.0 };
     
@@ -95,6 +101,11 @@ public class BQ1Other2 extends BQ4 implements SubElementable, Serializable {
     
     n.setElement(0, m1); 
     n.setElement(1, m2); 
+    
+//  IVector n = new IVector(2);
+//  
+//  n.setElement(0, 0.5); 
+//  n.setElement(1, 0.5); 
 
     return (n);
 
