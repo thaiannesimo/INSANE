@@ -1505,7 +1505,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
   @Override
   public void setAllLabels(Locale currrentLoc) {
     this.currentLocale = currrentLoc;
-    bundle = ResourceBundle.getBundle("UiRichCrosssection", currentLocale);
+    bundle = ResourceBundle.getBundle("UiRichCrossSection", currentLocale);
     this.setTitle(bundle.getString("INSANECrossSectionTitle") + InsaneProperties.getVersion());
 
     // menu draw
