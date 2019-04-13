@@ -1,0 +1,518 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.analysismodel;
+
+import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+/**
+ * A class representing an analysis model for a solid micromorphic continuum.
+ * @author Leandro Lopes
+ * @since 13/04/2019, last modified April 2019
+ */
+public class MicromorphicMediaSolid extends MicromorphicMedia {
+
+  private static final long serialVersionUID = 1L;
+
+  protected static final double ZERO = 0.000000001;
+
+  /**
+   * Constructs an analysis model for a solid micromorphic continuum.
+   */
+  public MicromorphicMediaSolid() {
+    super();
+  }
+
+  @Override
+  public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
+    return 1.0;
+  }
+
+  @Override
+  public int getDominion() {
+    return 3;
+  }
+
+  @Override
+  public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
+    return e;
+  }
+
+  /**
+   * Returns the inverse of jacobian matrix.
+   * @param a The jacobian matrix.
+   * @return the inverse of jacobian matrix.
+   */
+  public IMatrix invertJacobian(IMatrix a) {
+    IMatrix b = new IMatrix(3, 3);
+
+    b.setElement(0, 0, (((a.getElement(1, 1)) * (a.getElement(2, 2))) - ((a.getElement(1, 2)) * (a.getElement(2, 1)))));
+    b.setElement(0, 1, (-1) * (((a.getElement(1, 0)) * (a.getElement(2, 2))) - ((a.getElement(1, 2)) * (a.getElement(2, 0)))));
+    b.setElement(0, 2, (((a.getElement(1, 0)) * (a.getElement(2, 1))) - ((a.getElement(1, 1)) * (a.getElement(2, 0)))));
+    b.setElement(1, 0, (-1) * (((a.getElement(0, 1)) * (a.getElement(2, 2))) - ((a.getElement(0, 2)) * (a.getElement(2, 1)))));
+    b.setElement(1, 1, (((a.getElement(0, 0)) * (a.getElement(2, 2))) - ((a.getElement(0, 2)) * (a.getElement(2, 0)))));
+    b.setElement(1, 2, (-1) * (((a.getElement(0, 0)) * (a.getElement(2, 1))) - ((a.getElement(0, 1)) * (a.getElement(2, 0)))));
+    b.setElement(2, 0, (((a.getElement(0, 1)) * (a.getElement(1, 2))) - ((a.getElement(0, 2)) * (a.getElement(1, 1)))));
+    b.setElement(2, 1, (-1) * (((a.getElement(0, 0)) * (a.getElement(1, 2))) - ((a.getElement(0, 2)) * (a.getElement(1, 0)))));
+    b.setElement(2, 2, (((a.getElement(0, 0)) * (a.getElement(1, 1))) - ((a.getElement(0, 1)) * (a.getElement(1, 0)))));
+
+    b.transpose();
+    b.setScale((1.0 / (a.determinantLu())));
+
+    return b;
+  }
+
+  @Override
+  public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
+    IMatrix r = new IMatrix(3, 3);
+    r.setIdentity();
+    return r;
+  }
+
+  @Override
+  public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
+    IMatrix r = new IMatrix(3, 3);
+    return r;
+  }
+
+  @Override
+  public StringPointValues getDofLabels() {
+    StringPointValues spv = new StringPointValues();
+    spv.addPointValue("Dx");
+    spv.addPointValue("Dy");
+    spv.addPointValue("Dz");
+    spv.addPointValue("Phixx");
+    spv.addPointValue("Phiyy");
+    spv.addPointValue("Phizz");
+    spv.addPointValue("Phiyz");
+    spv.addPointValue("Phizy");
+    spv.addPointValue("Phizx");
+    spv.addPointValue("Phixz");
+    spv.addPointValue("Phixy");
+    spv.addPointValue("Phiyx");
+    return spv;
+  }
+
+  @Override
+  public int getDofIndex(String s, int nDof) {
+    if (s.trim().equals("Dx")) {
+      return 0;
+    } else if (s.trim().equals("Dy")) {
+      return 1;
+    } else if (s.trim().equals("Dz")) {
+      return 2;
+    } else if (s.trim().equals("Phixx")) {
+      return 3;
+    } else if (s.trim().equals("Phiyy")) {
+      return 4;
+    } else if (s.trim().equals("Phizz")) {
+      return 5;
+    } else if (s.trim().equals("Phiyz")) {
+      return 6;
+    } else if (s.trim().equals("Phizy")) {
+      return 7;
+    } else if (s.trim().equals("Phizx")) {
+      return 8;
+    } else if (s.trim().equals("Phixz")) {
+      return 9;
+    } else if (s.trim().equals("Phixy")) {
+      return 10;
+    } else if (s.trim().equals("Phiyx")) {
+      return 11;
+    } else {
+      return -1;
+    }
+  }
+
+  @Override
+  public boolean containsDofLabel(String s) {
+    boolean b = false;
+    if (s.trim().equals("Dx") || s.trim().equals("Dy") || s.trim().equals("Dz") || s.trim().equals("Phixx") || s.trim().equals("Phiyy") || s.trim().equals("Phizz") || s.trim().equals("Phiyz") || s.trim().equals("Phizy") || s.trim().equals("Phizx") || s.trim().equals("Phixz") || s.trim().equals("Phixy") || s.trim().equals("Phiyx")) {
+      b = true;
+    }
+    return b;
+  }
+ 
+  @Override
+  public int getNumberOfMacroDof(int n) {
+    return 3 * n;
+  }
+  
+  @Override
+  public int getNumberOfMicroDof(int n) {
+    return 9 * n;
+  }
+  
+  @Override
+  public String getLabel() {
+    return this.getClass().getSimpleName();
+  }
+  
+  @Override
+  public int getNumberOfRelativeDeformationComponents() {
+    return 9;
+  }
+  
+  @Override
+  public int getNumberOfMicrodeformationComponents() {
+    return 9;
+  }
+  
+  @Override
+  public int getNumberOfMicrodeformationGradientComponents() {
+    return 27;
+  }
+  
+  @Override
+  public Tensor getRelativeDeformationTensor(IVector v) {
+    Tensor epsilon = new Tensor(2, 3);
+    epsilon.setValue(1, 1, v.getElement(0));
+    epsilon.setValue(2, 2, v.getElement(1));
+    epsilon.setValue(3, 3, v.getElement(2));
+    epsilon.setValue(2, 3, v.getElement(3));
+    epsilon.setValue(3, 2, v.getElement(4));
+    epsilon.setValue(3, 1, v.getElement(5));
+    epsilon.setValue(1, 3, v.getElement(6));
+    epsilon.setValue(1, 2, v.getElement(7));
+    epsilon.setValue(2, 1, v.getElement(8));
+    return epsilon;
+  }
+  
+  @Override
+  public Tensor getMicrodeformationTensor(IVector v) {
+    Tensor e = new Tensor(2, 3);
+    e.setValue(1, 1, v.getElement(9));
+    e.setValue(2, 2, v.getElement(10));
+    e.setValue(3, 3, v.getElement(11));
+    e.setValue(2, 3, v.getElement(12));
+    e.setValue(3, 2, v.getElement(13));
+    e.setValue(3, 1, v.getElement(14));
+    e.setValue(1, 3, v.getElement(15));
+    e.setValue(1, 2, v.getElement(16));
+    e.setValue(2, 1, v.getElement(17));
+    return e;
+  }
+  
+  @Override
+  public Tensor getMicrodeformationGradientTensor(IVector v) {
+    Tensor gamma = new Tensor(3, 3);
+    gamma.setValue(1, 1, 1, v.getElement(18));
+    gamma.setValue(2, 2, 1, v.getElement(19));
+    gamma.setValue(1, 2, 2, v.getElement(20));
+    gamma.setValue(2, 1, 2, v.getElement(21));
+    gamma.setValue(3, 3, 1, v.getElement(22));
+    gamma.setValue(1, 3, 3, v.getElement(23));
+    gamma.setValue(3, 1, 3, v.getElement(24));
+    gamma.setValue(2, 2, 2, v.getElement(25));
+    gamma.setValue(1, 1, 2, v.getElement(26));
+    gamma.setValue(2, 1, 1, v.getElement(27));
+    gamma.setValue(1, 2, 1, v.getElement(28));
+    gamma.setValue(3, 3, 2, v.getElement(29));
+    gamma.setValue(2, 3, 3, v.getElement(30));
+    gamma.setValue(3, 2, 3, v.getElement(31));
+    gamma.setValue(3, 3, 3, v.getElement(32));
+    gamma.setValue(1, 1, 3, v.getElement(33));
+    gamma.setValue(3, 1, 1, v.getElement(34));
+    gamma.setValue(1, 3, 1, v.getElement(35));
+    gamma.setValue(2, 2, 3, v.getElement(36));
+    gamma.setValue(3, 2, 2, v.getElement(37));
+    gamma.setValue(2, 3, 2, v.getElement(38));
+    gamma.setValue(2, 3, 1, v.getElement(39));
+    gamma.setValue(3, 2, 1, v.getElement(40));
+    gamma.setValue(3, 1, 2, v.getElement(41));
+    gamma.setValue(1, 3, 2, v.getElement(42));
+    gamma.setValue(1, 2, 3, v.getElement(43));
+    gamma.setValue(2, 1, 3, v.getElement(44));
+    return gamma;
+  }
+  
+  @Override
+  public int getNumberOfStressComponents() {
+    return 9;
+  }
+  
+  @Override
+  public int getNumberOfMicrostressAverageComponents() {
+    return 9;
+  }
+  
+  @Override
+  public int getNumberOfStressMomentComponents() {
+    return 27;
+  }
+  
+  @Override
+  public IVector getDualInternalVariablesVector(Tensor t, Tensor s, Tensor m) {
+    IVector dualInternalVariables = new IVector(45);
+    dualInternalVariables.setElement(0,  t.getValue(1, 1));
+    dualInternalVariables.setElement(1,  t.getValue(2, 2));
+    dualInternalVariables.setElement(2,  t.getValue(3, 3));
+    dualInternalVariables.setElement(3,  t.getValue(2, 3));
+    dualInternalVariables.setElement(4,  t.getValue(3, 2));
+    dualInternalVariables.setElement(5,  t.getValue(3, 1));
+    dualInternalVariables.setElement(6,  t.getValue(1, 3));
+    dualInternalVariables.setElement(7,  t.getValue(1, 2));
+    dualInternalVariables.setElement(8,  t.getValue(2, 1));
+    dualInternalVariables.setElement(9,  s.getValue(1, 1));
+    dualInternalVariables.setElement(10, s.getValue(2, 2));
+    dualInternalVariables.setElement(11, s.getValue(3, 3));
+    dualInternalVariables.setElement(12, s.getValue(2, 3));
+    dualInternalVariables.setElement(13, s.getValue(3, 2));
+    dualInternalVariables.setElement(14, s.getValue(3, 1));
+    dualInternalVariables.setElement(15, s.getValue(1, 3));
+    dualInternalVariables.setElement(16, s.getValue(1, 2));
+    dualInternalVariables.setElement(17, s.getValue(2, 1)); 
+    dualInternalVariables.setElement(18, m.getValue(1, 1, 1));
+    dualInternalVariables.setElement(19, m.getValue(1, 2, 2));
+    dualInternalVariables.setElement(20, m.getValue(2, 1, 2));
+    dualInternalVariables.setElement(21, m.getValue(2, 2, 1));
+    dualInternalVariables.setElement(22, m.getValue(1, 3, 3));
+    dualInternalVariables.setElement(23, m.getValue(3, 1, 3));
+    dualInternalVariables.setElement(24, m.getValue(3, 3, 1));
+    dualInternalVariables.setElement(25, m.getValue(2, 2, 2));
+    dualInternalVariables.setElement(26, m.getValue(2, 1, 1));
+    dualInternalVariables.setElement(27, m.getValue(1, 2, 1));
+    dualInternalVariables.setElement(28, m.getValue(1, 1, 2));
+    dualInternalVariables.setElement(29, m.getValue(2, 3, 3));
+    dualInternalVariables.setElement(30, m.getValue(3, 2, 3));
+    dualInternalVariables.setElement(31, m.getValue(3, 3, 2));
+    dualInternalVariables.setElement(32, m.getValue(3, 3, 3));
+    dualInternalVariables.setElement(33, m.getValue(3, 1, 1));
+    dualInternalVariables.setElement(34, m.getValue(1, 3, 1));
+    dualInternalVariables.setElement(35, m.getValue(1, 1, 3));
+    dualInternalVariables.setElement(36, m.getValue(3, 2, 2));
+    dualInternalVariables.setElement(37, m.getValue(2, 3, 2));
+    dualInternalVariables.setElement(38, m.getValue(2, 2, 3));
+    dualInternalVariables.setElement(39, m.getValue(1, 2, 3));
+    dualInternalVariables.setElement(40, m.getValue(1, 3, 2));
+    dualInternalVariables.setElement(41, m.getValue(2, 3, 1));
+    dualInternalVariables.setElement(42, m.getValue(2, 1, 3));
+    dualInternalVariables.setElement(43, m.getValue(3, 1, 2));
+    dualInternalVariables.setElement(44, m.getValue(3, 2, 1));
+    return dualInternalVariables;
+  }
+  
+  @Override
+  public String[] getInternalVariablesLabels() {
+    String[] dLabels = {"Epsilon_xx", "Epsilon_yy", "Epsilon_zz", "Epsilon_yz", "Epsilon_zy", "Epsilon_zx", "Epsilon_xz", "Epsilon_xy", "Epsilon_yx", 
+                        "e_xx", "e_yy", "e_zz", "e_yz", "e_zy", "e_zx", "e_xz", "e_xy", "e_yx",
+                        "Gamma_xxx", "Gamma_yyx", "Gamma_xyy", "Gamma_yxy", "Gamma_zzx", "Gamma_xzz", "Gamma_zxz",
+                        "Gamma_yyy", "Gamma_xxy", "Gamma_yxx", "Gamma_xyx", "Gamma_zzy", "Gamma_yzz", "Gamma_zyz",
+                        "Gamma_zzz", "Gamma_xxz", "Gamma_zxx", "Gamma_xzx", "Gamma_yyz", "Gamma_zyy", "Gamma_yzy",
+                        "Gamma_yzx", "Gamma_zyx", "Gamma_zxy", "Gamma_xzy", "Gamma_xyz", "Gamma_yxz"};
+    return dLabels;
+  }
+
+  @Override
+  public String[] getDualInternalVariablesLabels() {
+    String[] dLabels = {"t_xx", "t_yy", "t_zz", "t_yz", "t_zy", "t_zx", "t_xz", "t_xy", "t_yx",
+                        "s_xx", "s_yy", "s_zz", "s_yz", "s_zy", "s_zx", "s_xz", "s_xy", "s_yx",
+                        "m_xxx", "m_xyy", "m_yxy", "m_yyx", "m_xzz", "m_zxz", "m_zzx",
+                        "m_yyy", "m_yxx", "m_xyx", "m_xxy", "m_yzz", "m_zyz", "m_zzy",
+                        "m_zzz", "m_zxx", "m_xzx", "m_xxz", "m_zyy", "m_yzy", "m_yyz",
+                        "m_xyz", "m_xzy", "m_yzx", "m_yxz", "m_zxy", "m_zyx"};
+    return dLabels;
+  }
+  
+  @Override // Considering the same discretization for macro and micromotion
+  public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
+    IMatrix stateVariablesOperator = new IMatrix(12, 12 * (n.getSize()));
+    for (int i = 0; i < (n.getSize()); i++) {
+      for (int j = 0; j < 12; j++) {
+        stateVariablesOperator.setElement(j, (12 * i) + j, n.getElement(i));
+      }
+    }
+    return stateVariablesOperator;
+  }
+  
+  @Override
+  public IMatrix getMacromotionStateVariablesOperator(IVector n) {
+    IMatrix matrixN = new IMatrix(3, 3 * (n.getSize()));
+    for (int i = 0; i < (n.getSize()); i++) {
+      for (int j = 0; j < 3; j++) {
+        matrixN.setElement(j, (3 * i) + j, n.getElement(i));
+      }
+    }
+    return matrixN;
+  }
+  
+  @Override
+  public IMatrix getMicromotionStateVariablesOperator(IVector n) {
+    IMatrix matrixNbar = new IMatrix(9, 9 * (n.getSize()));
+    for (int i = 0; i < (n.getSize()); i++) {
+      for (int j = 0; j < 9; j++) {
+        matrixNbar.setElement(j, (9 * i) + j, n.getElement(i));
+      }
+    }
+    return matrixNbar;
+  }
+    
+  /**
+   * Gets the rearrangement matrix.
+   * 
+   * @return The rearrangement matrix.
+   */  
+  public IMatrix getRearrangementMatrix() {
+    IMatrix matrixM = new IMatrix(9, 9);
+    matrixM.setElement(0, 0, 1.0);
+    matrixM.setElement(1, 1, 1.0);
+    matrixM.setElement(2, 2, 1.0);
+    matrixM.setElement(3, 4, 1.0);
+    matrixM.setElement(4, 3, 1.0);
+    matrixM.setElement(5, 6, 1.0);
+    matrixM.setElement(6, 5, 1.0);
+    matrixM.setElement(7, 8, 1.0);
+    matrixM.setElement(8, 7, 1.0);
+    return matrixM;
+  }
+  
+  @Override
+  public IMatrix getTransposedMicromotionStateVariablesOperator(IVector n) {
+    IMatrix matrixM = this.getRearrangementMatrix();
+    IMatrix matrixNbar = this.getMicromotionStateVariablesOperator(n);
+    IMatrix matrixNtbar = matrixM.mul2(matrixNbar);
+    return matrixNtbar;
+  }
+  
+  /**
+   * Mounts the "transposed" micromotion's state variable operator matrix.
+   * 
+   * @param matrixNbar The micromotion's state variable operator matrix.
+   * 
+   * @return The "transposed" micromotion's state variable operator matrix.
+   */
+  public IMatrix getTransposedMicromotionStateVariablesOperator(IMatrix matrixNbar) {
+    IMatrix matrixM = this.getRearrangementMatrix();
+    IMatrix matrixNtbar = matrixM.mul2(matrixNbar);
+    return matrixNtbar;
+  }
+  
+  @Override
+  public IMatrix getSymmetricMicromotionStateVariablesOperator(IVector n) {
+    IMatrix matrixNbar = this.getMicromotionStateVariablesOperator(n);
+    IMatrix matrixNtbar = this.getTransposedMicromotionStateVariablesOperator(matrixNbar);
+    IMatrix matrixNsbar = matrixNbar.add2(matrixNtbar).scale2(0.5);
+    return matrixNsbar;
+  }
+  
+  @Override
+  public IMatrix getMacromotionInternalVariablesOperator(IMatrix dL, IMatrix cN) {
+    int nNos = dL.getNumCol();
+    IMatrix dG = new IMatrix(3, dL.getNumCol());
+    IMatrix matrixLuN = new IMatrix(9, (3 * nNos));
+    IMatrix j1 = this.invertJacobian(this.getJacobian(dL, cN));
+    dG.mul(j1, dL);
+    for (int i = 0; i < nNos; i++) {
+      matrixLuN.setElement(0, ((3 * i) + 0), dG.getElement(0, i));
+      matrixLuN.setElement(1, ((3 * i) + 1), dG.getElement(1, i));
+      matrixLuN.setElement(2, ((3 * i) + 2), dG.getElement(2, i));
+      matrixLuN.setElement(3, ((3 * i) + 1), dG.getElement(2, i));
+      matrixLuN.setElement(4, ((3 * i) + 2), dG.getElement(1, i));
+      matrixLuN.setElement(5, ((3 * i) + 2), dG.getElement(0, i));
+      matrixLuN.setElement(6, ((3 * i) + 0), dG.getElement(2, i));
+      matrixLuN.setElement(7, ((3 * i) + 0), dG.getElement(1, i));
+      matrixLuN.setElement(8, ((3 * i) + 1), dG.getElement(0, i));
+    }
+    IMatrix matrixBu = this.getRearrangementMatrix().mul2(matrixLuN);
+    return matrixBu;
+  }
+  
+  @Override
+  public IMatrix getMicromotionInternalVariablesOperator(IMatrix dL, IMatrix cN) {
+    int nNos = dL.getNumCol();
+    IMatrix dG = new IMatrix(3, dL.getNumCol());
+    IMatrix matrixBphi = new IMatrix(27, (9 * nNos));
+    IMatrix j1 = this.invertJacobian(this.getJacobian(dL, cN));
+    dG.mul(j1, dL);
+    for (int i = 0; i < nNos; i++) {
+      matrixBphi.setElement(0,  ((9 * i) + 0), dG.getElement(0, i));
+      matrixBphi.setElement(1,  ((9 * i) + 1), dG.getElement(0, i));
+      matrixBphi.setElement(2,  ((9 * i) + 7), dG.getElement(1, i));
+      matrixBphi.setElement(3,  ((9 * i) + 8), dG.getElement(1, i));
+      matrixBphi.setElement(4,  ((9 * i) + 2), dG.getElement(0, i));
+      matrixBphi.setElement(5,  ((9 * i) + 6), dG.getElement(2, i));
+      matrixBphi.setElement(6,  ((9 * i) + 5), dG.getElement(2, i));
+      matrixBphi.setElement(7,  ((9 * i) + 1), dG.getElement(1, i));
+      matrixBphi.setElement(8,  ((9 * i) + 0), dG.getElement(1, i));
+      matrixBphi.setElement(9,  ((9 * i) + 8), dG.getElement(0, i));
+      matrixBphi.setElement(10, ((9 * i) + 7), dG.getElement(0, i));
+      matrixBphi.setElement(11, ((9 * i) + 2), dG.getElement(1, i));
+      matrixBphi.setElement(12, ((9 * i) + 3), dG.getElement(2, i));
+      matrixBphi.setElement(13, ((9 * i) + 4), dG.getElement(2, i));
+      matrixBphi.setElement(14, ((9 * i) + 2), dG.getElement(2, i));
+      matrixBphi.setElement(15, ((9 * i) + 0), dG.getElement(2, i));
+      matrixBphi.setElement(16, ((9 * i) + 5), dG.getElement(0, i));
+      matrixBphi.setElement(17, ((9 * i) + 6), dG.getElement(0, i));
+      matrixBphi.setElement(18, ((9 * i) + 1), dG.getElement(2, i));
+      matrixBphi.setElement(19, ((9 * i) + 4), dG.getElement(1, i));
+      matrixBphi.setElement(20, ((9 * i) + 3), dG.getElement(1, i));
+      matrixBphi.setElement(21, ((9 * i) + 3), dG.getElement(0, i));
+      matrixBphi.setElement(22, ((9 * i) + 4), dG.getElement(0, i));
+      matrixBphi.setElement(23, ((9 * i) + 5), dG.getElement(1, i));
+      matrixBphi.setElement(24, ((9 * i) + 6), dG.getElement(1, i));
+      matrixBphi.setElement(25, ((9 * i) + 7), dG.getElement(2, i));
+      matrixBphi.setElement(26, ((9 * i) + 8), dG.getElement(2, i));
+    }
+    return matrixBphi;
+  }
+  
+  @Override
+  public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+    
+    double lambda = e.getElement(0, 0);
+    double mu =     e.getElement(0, 1);
+    double kappa =  e.getElement(0, 2);
+    double nu =     e.getElement(0, 3);
+    double sigma =  e.getElement(0, 4);
+    double tau =    e.getElement(0, 5);
+    double eta =    e.getElement(0, 6);
+    double tau1 =   e.getElement(0, 7);
+    double tau2 =   e.getElement(0, 8);
+    double tau3 =   e.getElement(0, 9);
+    double tau4 =   e.getElement(0, 10);
+    double tau5 =   e.getElement(0, 11);
+    double tau6 =   e.getElement(0, 12);
+    double tau7 =   e.getElement(0, 13);
+    double tau8 =   e.getElement(0, 14);
+    double tau9 =   e.getElement(0, 15);
+    double tau10 =  e.getElement(0, 16);
+    double tau11 =  e.getElement(0, 17);
+    
+    IMatrix constitutiveModule = new IMatrix(45, 45);
+    constitutiveModule.set(super.getAklmnMatrixFormat(lambda, mu, kappa), 0, 0);
+    constitutiveModule.set(super.getEklmnMatrixFormat(lambda, mu, nu, sigma), 0, 9);
+    constitutiveModule.set(super.getEklmnMatrixFormat(lambda, mu, nu, sigma).transpose3(), 9, 0);
+    constitutiveModule.set(super.getBklmnMatrixFormat(lambda, mu, nu, sigma, tau, eta), 9, 9);
+    constitutiveModule.set(super.getCklmnpqMatrixFormat(tau1, tau2, tau3, tau4, tau5, tau6, tau7, tau8, tau9, tau10, tau11), 18, 18);
+    
+    return constitutiveModule;
+  }
+
+}

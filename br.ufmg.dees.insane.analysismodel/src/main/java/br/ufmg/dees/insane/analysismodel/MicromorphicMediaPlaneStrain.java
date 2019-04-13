@@ -51,17 +51,17 @@ public class MicromorphicMediaPlaneStrain extends MicromorphicMediaPlane {
     return this.getClass().getSimpleName();
   }
   
-  @Override // Energetically active.
+  @Override
   public int getNumberOfRelativeDeformationComponents() {
     return 4;
   }
   
-  @Override // Energetically active.
+  @Override
   public int getNumberOfMicrodeformationComponents() {
     return 4;
   }
   
-  @Override // Energetically active.
+  @Override
   public int getNumberOfMicrodeformationGradientComponents() {
     return 8;
   }
@@ -100,17 +100,17 @@ public class MicromorphicMediaPlaneStrain extends MicromorphicMediaPlane {
     return gamma;
   }
   
-  @Override
+  @Override // Energetically active.
   public int getNumberOfStressComponents() {
     return 4;
   }
   
-  @Override
+  @Override // Energetically active.
   public int getNumberOfMicrostressAverageComponents() {
     return 4;
   }
   
-  @Override
+  @Override // Energetically active.
   public int getNumberOfStressMomentComponents() {
     return 8;
   }
