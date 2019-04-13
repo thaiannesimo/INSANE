@@ -251,34 +251,34 @@ public class CubicMicrocontinuum extends Microcontinuum {
     IMatrix subcontourVertices = new IMatrix(4, 3);
     if (subcontour == 0) {
       cVertices.copySubMatrix(5, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(1, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(2, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(6, 0, 1, 3, 0, 0, subcontourVertices);
+      cVertices.copySubMatrix(1, 0, 1, 3, 1, 0, subcontourVertices);
+      cVertices.copySubMatrix(2, 0, 1, 3, 2, 0, subcontourVertices);
+      cVertices.copySubMatrix(6, 0, 1, 3, 3, 0, subcontourVertices);
     } else if (subcontour == 1) {
       cVertices.copySubMatrix(7, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(6, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(2, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(3, 0, 1, 3, 0, 0, subcontourVertices);
+      cVertices.copySubMatrix(6, 0, 1, 3, 1, 0, subcontourVertices);
+      cVertices.copySubMatrix(2, 0, 1, 3, 2, 0, subcontourVertices);
+      cVertices.copySubMatrix(3, 0, 1, 3, 3, 0, subcontourVertices);
     } else if (subcontour == 2) {
       cVertices.copySubMatrix(4, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(5, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(6, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(7, 0, 1, 3, 0, 0, subcontourVertices);
+      cVertices.copySubMatrix(5, 0, 1, 3, 1, 0, subcontourVertices);
+      cVertices.copySubMatrix(6, 0, 1, 3, 2, 0, subcontourVertices);
+      cVertices.copySubMatrix(7, 0, 1, 3, 3, 0, subcontourVertices);
     } else if (subcontour == 3) {
       cVertices.copySubMatrix(0, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(4, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(7, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(3, 0, 1, 3, 0, 0, subcontourVertices);
+      cVertices.copySubMatrix(4, 0, 1, 3, 1, 0, subcontourVertices);
+      cVertices.copySubMatrix(7, 0, 1, 3, 2, 0, subcontourVertices);
+      cVertices.copySubMatrix(3, 0, 1, 3, 3, 0, subcontourVertices);
     } else if (subcontour == 4) {
       cVertices.copySubMatrix(0, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(1, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(5, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(4, 0, 1, 3, 0, 0, subcontourVertices);
+      cVertices.copySubMatrix(1, 0, 1, 3, 1, 0, subcontourVertices);
+      cVertices.copySubMatrix(5, 0, 1, 3, 2, 0, subcontourVertices);
+      cVertices.copySubMatrix(4, 0, 1, 3, 3, 0, subcontourVertices);
     } else if (subcontour == 5) {
       cVertices.copySubMatrix(1, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(0, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(3, 0, 1, 3, 0, 0, subcontourVertices);
-      cVertices.copySubMatrix(2, 0, 1, 3, 0, 0, subcontourVertices);
+      cVertices.copySubMatrix(0, 0, 1, 3, 1, 0, subcontourVertices);
+      cVertices.copySubMatrix(3, 0, 1, 3, 2, 0, subcontourVertices);
+      cVertices.copySubMatrix(2, 0, 1, 3, 3, 0, subcontourVertices);
     }
     
     double[] pointCoords = new double[3];
@@ -334,33 +334,36 @@ public class CubicMicrocontinuum extends Microcontinuum {
     return 6;
   }
   
-  @Override // (2 x 2) integration points.
+  @Override // (2 x 2 x 2) integration points.
   public Tensor getSecondOrderGeometricMoment() {
-    Tensor tensorGij = new Tensor(2, 2);
+    Tensor tensorGij = new Tensor(2, 3);
     
-    int[] integrationOrder = {2, 2};
+    int[] integrationOrder = {2, 2, 2};
     IntegrationPoint ip = new GaussPoint();
     
-    double area = this.getGeometricDomain();
+    double volume = this.getGeometricDomain();
     double jac = this.getDomainJacobianTransformation(null);
     
-    for (int i = 1; i <= 2; i++) {
-      for (int j = 1; j <= 2; j++) {
+    for (int i = 1; i <= 3; i++) {
+      for (int j = 1; j <= 3; j++) {
         
         double value = 0.0;
         for (int m = 0; m < integrationOrder[0]; m++) {
           for (int n = 0; n < integrationOrder[1]; n++) {
-            
-            double[] naturalCoords = new double[2];
-            naturalCoords[0] = ip.getCoord(integrationOrder[0] - 1, m);
-            naturalCoords[1] = ip.getCoord(integrationOrder[1] - 1, n);
-            
-            double[] pointCoords = this.getCartesianPointCoords(naturalCoords);
-            
-            double weight = ip.getWeight(integrationOrder[0] - 1, m) * ip.getWeight(integrationOrder[1] - 1, n);
-            
-            value += 1.0 / area * pointCoords[i - 1] * pointCoords[j - 1] * weight * jac;
-            
+            for (int o = 0; o < integrationOrder[2]; o++) {
+              
+              double[] naturalCoords = new double[3];
+              naturalCoords[0] = ip.getCoord(integrationOrder[0] - 1, m);
+              naturalCoords[1] = ip.getCoord(integrationOrder[1] - 1, n);
+              naturalCoords[2] = ip.getCoord(integrationOrder[2] - 1, o);
+              
+              double[] pointCoords = this.getCartesianPointCoords(naturalCoords);
+              
+              double weight = ip.getWeight(integrationOrder[0] - 1, m) * ip.getWeight(integrationOrder[1] - 1, n) * ip.getWeight(integrationOrder[2] - 1, o);
+              
+              value += 1.0 / volume * pointCoords[i - 1] * pointCoords[j - 1] * weight * jac;              
+              
+            }    
           }
         }
         
@@ -372,36 +375,39 @@ public class CubicMicrocontinuum extends Microcontinuum {
     return tensorGij;
   }
   
-  @Override // (3 x 3) integration points.
+  @Override // (3 x 3 x 3) integration points.
   public Tensor getFourthOrderGeometricMoment() {
-    Tensor tensorGijkl = new Tensor(4, 2);
+    Tensor tensorGijkl = new Tensor(4, 3);
     
-    int[] integrationOrder = {3, 3};
+    int[] integrationOrder = {3, 3, 3};
     IntegrationPoint ip = new GaussPoint();
     
-    double area = this.getGeometricDomain();
+    double volume = this.getGeometricDomain();
     double jac = this.getDomainJacobianTransformation(null);
     
-    for (int i = 1; i <= 2; i++) {
-      for (int j = 1; j <= 2; j++) {
-        for (int k = 1; k <= 2; k++) {
-          for (int l = 1; l <= 2; l++) {
+    for (int i = 1; i <= 3; i++) {
+      for (int j = 1; j <= 3; j++) {
+        for (int k = 1; k <= 3; k++) {
+          for (int l = 1; l <= 3; l++) {
             
             
             double value = 0.0;
             for (int m = 0; m < integrationOrder[0]; m++) {
               for (int n = 0; n < integrationOrder[1]; n++) {
-                
-                double[] naturalCoords = new double[2];
-                naturalCoords[0] = ip.getCoord(integrationOrder[0] - 1, m);
-                naturalCoords[1] = ip.getCoord(integrationOrder[1] - 1, n);
-                
-                double[] pointCoords = this.getCartesianPointCoords(naturalCoords);
-                
-                double weight = ip.getWeight(integrationOrder[0] - 1, m) * ip.getWeight(integrationOrder[1] - 1, n);
-                
-                value += 1.0 / area * pointCoords[i - 1] * pointCoords[j - 1] * pointCoords[k - 1] * pointCoords[l - 1] * weight * jac;
-                
+                for (int o = 0; o < integrationOrder[2]; o++) {
+                  
+                  double[] naturalCoords = new double[3];
+                  naturalCoords[0] = ip.getCoord(integrationOrder[0] - 1, m);
+                  naturalCoords[1] = ip.getCoord(integrationOrder[1] - 1, n);
+                  naturalCoords[2] = ip.getCoord(integrationOrder[2] - 1, o);
+                  
+                  double[] pointCoords = this.getCartesianPointCoords(naturalCoords);
+                  
+                  double weight = ip.getWeight(integrationOrder[0] - 1, m) * ip.getWeight(integrationOrder[1] - 1, n) * ip.getWeight(integrationOrder[2] - 1, o);
+                  
+                  value += 1.0 / volume * pointCoords[i - 1] * pointCoords[j - 1] * pointCoords[k - 1] * pointCoords[l - 1] * weight * jac;                  
+                  
+                }              
               }
             }
             
@@ -417,24 +423,25 @@ public class CubicMicrocontinuum extends Microcontinuum {
   
   @Override
   public Tensor getGeometricParameterJ() {
-    Tensor parameterJak = new Tensor(2, 2);
+    Tensor parameterJak = new Tensor(2, 3);
     
-    Tensor tensorGmn = this.getSecondOrderGeometricMoment(); // Gmn is a diagonal tensor for a square microcontinuum, hence:
+    Tensor tensorGmn = this.getSecondOrderGeometricMoment(); // Gmn is a diagonal tensor for a cubic microcontinuum, hence:
     
-    Tensor tensorGki1 = new Tensor(2, 2);
+    Tensor tensorGki1 = new Tensor(2, 3);
     tensorGki1.setValue(1, 1, 1.0 / tensorGmn.getValue(1, 1));
     tensorGki1.setValue(2, 2, 1.0 / tensorGmn.getValue(2, 2));
+    tensorGki1.setValue(3, 3, 1.0 / tensorGmn.getValue(3, 3));
     
     Tensor tensorGimno = this.getFourthOrderGeometricMoment();
     
-    for (int a = 1; a <= 2; a++) {
-      for (int k = 1; k <= 2; k++) {
+    for (int a = 1; a <= 3; a++) {
+      for (int k = 1; k <= 3; k++) {
         double value = 0.0;
-        for (int m = 1; m <= 2; m++) {
-          for (int n = 1; n <= 2; n++) {
-            for (int o = 1; o <= 2; o++) {
+        for (int m = 1; m <= 3; m++) {
+          for (int n = 1; n <= 3; n++) {
+            for (int o = 1; o <= 3; o++) {
               value += Tensor.kroneckerDelta(a, m, n, o) * Tensor.kroneckerDelta(o, k) * tensorGmn.getValue(m, n);
-              for (int i = 1; i <= 2; i++) {
+              for (int i = 1; i <= 3; i++) {
                 value -= Tensor.kroneckerDelta(a, m, n, o) * 1.0 / 3.0 * tensorGimno.getValue(i, m, n, o) * tensorGki1.getValue(k, i);
               }
             }
@@ -447,31 +454,32 @@ public class CubicMicrocontinuum extends Microcontinuum {
     return parameterJak;
   }
   
-  @Override // Jak is a diagonal "arrangement" for a square microcontinuum, hence:
+  @Override // Jak is a diagonal "arrangement" for a cubic microcontinuum, hence:
   public Tensor getInverseGeometricParameterJ() {
     Tensor parameterJak = this.getGeometricParameterJ();
  
-    Tensor parameterJak1 = new Tensor(2, 2);
+    Tensor parameterJak1 = new Tensor(2, 3);
     parameterJak1.setValue(1, 1, 1.0 / parameterJak.getValue(1, 1));
     parameterJak1.setValue(2, 2, 1.0 / parameterJak.getValue(2, 2));
+    parameterJak1.setValue(3, 3, 1.0 / parameterJak.getValue(3, 3));
     
     return parameterJak1;
   }
   
   @Override
   public Tensor getGeometricParameterK() {
-    Tensor parameterKpk = new Tensor(2, 2);
+    Tensor parameterKpk = new Tensor(2, 3);
     
     Tensor parameterJap1 = this.getInverseGeometricParameterJ();
     
     Tensor tensorGmn = this.getSecondOrderGeometricMoment();
     
-    for (int p = 1; p <= 2; p++) {
-      for (int k = 1; k <= 2; k++) {
+    for (int p = 1; p <= 3; p++) {
+      for (int k = 1; k <= 3; k++) {
         double value = 0.0;
-        for (int a = 1; a <= 2; a++) {
-          for (int m = 1; m <= 2; m++) {
-            for (int n = 1; n <= 2; n++) {
+        for (int a = 1; a <= 3; a++) {
+          for (int m = 1; m <= 3; m++) {
+            for (int n = 1; n <= 3; n++) {
               value += parameterJap1.getValue(a, p) * Tensor.kroneckerDelta(a, k, m, n) * tensorGmn.getValue(m, n);
             }
           }
@@ -483,16 +491,16 @@ public class CubicMicrocontinuum extends Microcontinuum {
     return parameterKpk;
   }
   
-  @Override // Note that: Gin = G * Tensor.kroneckerDelta(i, n), i.e, a spherical tensor for square microcontinuum, so: Gin * Gkm^-1 = Tensor.kroneckerDelta(i, n) * Tensor.kroneckerDelta(k, m)
+  @Override // Note that: Gin = G * Tensor.kroneckerDelta(i, n), i.e, a spherical tensor for cubic microcontinuum, so: Gin * Gkm^-1 = Tensor.kroneckerDelta(i, n) * Tensor.kroneckerDelta(k, m)
   public Tensor getGeometricParamenterH() {
-    Tensor parameterHmkin = new Tensor(4, 2);
+    Tensor parameterHmkin = new Tensor(4, 3);
     
-    int dimension = 2;
+    int dimension = 3;
     
-    for (int m = 1; m <= 2; m++) {
-      for (int k = 1; k <= 2; k++) {
-        for (int i = 1; i <= 2; i++) {
-          for (int n = 1; n <= 2; n++) {
+    for (int m = 1; m <= 3; m++) {
+      for (int k = 1; k <= 3; k++) {
+        for (int i = 1; i <= 3; i++) {
+          for (int n = 1; n <= 3; n++) {
             double value = 1.0 / 2.0 * Tensor.kroneckerDelta(m, i) * Tensor.kroneckerDelta(k, n) - 1.0 / (2.0 * (2.0 + dimension)) * Tensor.kroneckerDelta(m, k) * Tensor.kroneckerDelta(i, n);
             parameterHmkin.setValue(m, k, i, n, value);
           }
@@ -507,11 +515,11 @@ public class CubicMicrocontinuum extends Microcontinuum {
   public Tensor getInverseGeometricParamenterH() {
     Tensor parameterHmkin = this.getGeometricParamenterH();
     
-    IMatrix auxiliar = new IMatrix(4, 4);
+    IMatrix auxiliar = new IMatrix(9, 9);
     int row = 0;
     int column = 0;
-    for (int m = 1; m <= 2; m++) {
-      for (int k = 1; k <= 2; k++) {
+    for (int m = 1; m <= 3; m++) {
+      for (int k = 1; k <= 3; k++) {
         
         // Set row
         if (m == 1 && k == 1) {
@@ -522,18 +530,38 @@ public class CubicMicrocontinuum extends Microcontinuum {
           
           row = 1;
           
-        } else if (m == 2 && k == 1) {
+        } else if (m == 1 && k == 3) {
           
           row = 2;
           
-        } else if (m == 2 && k == 2) {
+        } else if (m == 2 && k == 1) {
           
           row = 3;
           
-        }        
+        } else if (m == 2 && k == 2) {
+          
+          row = 4;
+          
+        } else if (m == 2 && k == 3) {
+          
+          row = 5;
+          
+        } else if (m == 3 && k == 1) {
+          
+          row = 6;
+          
+        } else if (m == 3 && k == 2) {
+          
+          row = 7;
+          
+        } else if (m == 3 && k == 3) {
+          
+          row = 8;
+          
+        }       
         
-        for (int i = 1; i <= 2; i++) {
-          for (int n = 1; n <= 2; n++) {
+        for (int i = 1; i <= 3; i++) {
+          for (int n = 1; n <= 3; n++) {
                      
             // Set column
             if (i == 1 && n == 1) {
@@ -544,13 +572,33 @@ public class CubicMicrocontinuum extends Microcontinuum {
               
               column = 1;
               
-            } else if (i == 2 && n == 1) {
+            } else if (i == 1 && n == 3) {
               
               column = 2;
               
-            } else if (i == 2 && n == 2) {
+            } else if (i == 2 && n == 1) {
               
               column = 3;
+              
+            } else if (i == 2 && n == 2) {
+              
+              column = 4;
+              
+            } else if (i == 2 && n == 3) {
+              
+              column = 5;
+              
+            } else if (i == 3 && n == 1) {
+              
+              column = 6;
+              
+            } else if (i == 3 && n == 2) {
+              
+              column = 7;
+              
+            } else if (i == 3 && n == 3) {
+              
+              column = 8;
               
             }
             
@@ -563,14 +611,14 @@ public class CubicMicrocontinuum extends Microcontinuum {
     
     auxiliar = auxiliar.pseudoInverse();
     
-    Tensor parameterHopmk1 = new Tensor(4, 2);
+    Tensor parameterHopmk1 = new Tensor(4, 3);
     
     int o = 0;
     int p = 0;
     int m = 0;
     int k = 0; 
-    for (int i = 0; i < 4; i++) {
-      for (int j = 0; j < 4; j++) {
+    for (int i = 0; i < 9; i++) {
+      for (int j = 0; j < 9; j++) {
         
         if (i == 0) {
           o = 1;
@@ -579,11 +627,26 @@ public class CubicMicrocontinuum extends Microcontinuum {
           o = 1;
           p = 2;
         } else if (i == 2) {
-          o = 2;
-          p = 1;
+          o = 1;
+          p = 3;
         } else if (i == 3) {
           o = 2;
+          p = 1;
+        } else if (i == 4) {
+          o = 2;
           p = 2;
+        } else if (i == 5) {
+          o = 2;
+          p = 3;
+        } else if (i == 6) {
+          o = 3;
+          p = 1;
+        } else if (i == 7) {
+          o = 3;
+          p = 2;
+        } else if (i == 8) {
+          o = 3;
+          p = 3;
         }
         
         if (j == 0) {
@@ -593,11 +656,26 @@ public class CubicMicrocontinuum extends Microcontinuum {
           m = 1;
           k = 2;
         } else if (j == 2) {
-          m = 2;
-          k = 1;
+          m = 1;
+          k = 3;
         } else if (j == 3) {
           m = 2;
+          k = 1;
+        } else if (j == 4) {
+          m = 2;
           k = 2;
+        } else if (j == 5) {
+          m = 2;
+          k = 3;
+        } else if (j == 6) {
+          m = 3;
+          k = 1;
+        } else if (j == 7) {
+          m = 3;
+          k = 2;
+        } else if (j == 8) {
+          m = 3;
+          k = 3;
         }
         
         parameterHopmk1.setValue(o, p, m, k, auxiliar.getElement(i, j));
