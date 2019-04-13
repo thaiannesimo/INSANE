@@ -39,7 +39,7 @@ import java.util.ListIterator;
 /**
  * A class representing a microcontinuum (RVE) assigned to the material particle.
  * @author Leandro Lopes
- * @since 16/03/2019, last modified March 2019
+ * @since 16/03/2019, last modified April 2019
  */
 public abstract class Microcontinuum extends PrescribedDegeneration implements Serializable {
 
@@ -51,6 +51,7 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
   /** The contour (micro)degeneration list of this microcontinuum. */
   private final ArrayList<Degeneration> contourDegenerations = new ArrayList<Degeneration>();
   
+  /** The initial constitutive module of this microcontinuum. */
   private IMatrix initialConstitutiveModule;
   
   @Override
