@@ -253,7 +253,7 @@ public class SquareMicrocontinuum extends Microcontinuum {
       normal.setElement(0, 1.0);
     } else if (subcontour == 2) {
       normal.setElement(1, 1.0);
-    }  else if (subcontour == 3) {
+    } else if (subcontour == 3) {
       normal.setElement(0, -1.0);
     }   
     return normal;

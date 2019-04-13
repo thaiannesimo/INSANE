@@ -617,6 +617,9 @@ public abstract class Microcontinuum extends PrescribedDegeneration implements S
     if (SquareMicrocontinuum.DESCRIPTION.equals(description)) {
       microcontinuum = new SquareMicrocontinuum(dgnMacro, 2, 3);
     }
+    if (CubicMicrocontinuum.DESCRIPTION.equals(description)) {
+      microcontinuum = new CubicMicrocontinuum(dgnMacro, 2, 3);
+    }
     return microcontinuum;
   }
 
