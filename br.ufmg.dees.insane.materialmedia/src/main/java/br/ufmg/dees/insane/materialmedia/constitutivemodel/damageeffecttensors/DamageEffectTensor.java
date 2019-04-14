@@ -28,6 +28,8 @@ public abstract class DamageEffectTensor {
   public abstract Tensor getDamageEffectTensorAlternative(HashMap<Object, Object> cv);
   
   public abstract Tensor getDerivedDamageEffectTensor(HashMap<Object, Object> cv);
+  
+  public abstract Tensor getDerivedDamageEffectTensorAlternative(HashMap<Object, Object> cv);
 
   // public abstract Tensor getDerivedDamageEffectTensor1(HashMap<Object, Object> cv);
   
