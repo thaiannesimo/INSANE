@@ -124,7 +124,7 @@ public class ChooseCrossSectionMaterialDialog extends JDialog {
     this.facesList = intFrame.getModelCrossSection().getDiscreteDataStructure().getFacesList();
     this.combinable = intFrame.getCombinable();
     this.instanciables = this.getExistingMaterialsList();
-    this.bundle = ResourceBundle.getBundle("UiRichCrosssection",
+    this.bundle = ResourceBundle.getBundle("UiRichCrossSection",
         intFrame.getOwner().getLocale());
     this.selectedFacesList = ((DiscreteCrossSectionController) ((IView) intFrame.getView()).getController())
         .getSelectedFacesList();

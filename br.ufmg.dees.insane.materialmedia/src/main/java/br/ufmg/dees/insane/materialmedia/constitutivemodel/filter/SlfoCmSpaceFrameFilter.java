@@ -43,7 +43,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
-public class SlfoCmSpaceFrameFilter extends MlfConstitutiveModelFilter implements Serializable {
+public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implements Serializable {
 
   private static final long serialVersionUID = 1L;
 

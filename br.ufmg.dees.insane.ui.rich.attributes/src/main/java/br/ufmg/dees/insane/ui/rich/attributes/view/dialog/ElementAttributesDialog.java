@@ -261,7 +261,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
       comboCs.addItem(bundle2.getString("dlgElementAttNoDegenerationsToSelect"));
       comboCs.setSelectedIndex(0);
     } else {
-      if (faceList == null) {
+      if (faceList == null || faceList.size() == 0) {
         if (edgeList.get(0).getValues().containsKey("DEGENERATION")) {
           comboCs.setSelectedItem(edgeList.get(0).getValues().get("DEGENERATION"));
         } else {
@@ -819,7 +819,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 
     if (e.getSource() == btnOk) {
       try {
-        if (faceList == null) {
+        if (faceList == null||faceList.size()==0) {
           String crossSectionName = (String) this.comboCs.getSelectedItem();
           for (int i = 0; i < edgeList.size(); i++) {
             if (!crossSectionName.equals("")
