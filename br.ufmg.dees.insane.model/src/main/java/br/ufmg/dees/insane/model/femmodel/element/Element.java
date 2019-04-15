@@ -28,9 +28,11 @@ package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.femmodel.load.AreaInitialStrainEquivalentNodalValue;
@@ -409,11 +411,21 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * Inits this element.
    */
   public void init() {
+    
+//    int size = this.getIncidence().size();
+//    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+//    for(int i = 0;i<size;i++) {
+//      Node n = this.getIncidence().get(i);
+//      points.add(n.getPoint());
+//    }
+//    double area = ComputationalGeometry.polygonArea(points);
+    
     this.initDegenerations();
     ListIterator<Degeneration> dgs = this.degenerations.listIterator();
     while (dgs.hasNext()) {
       Degeneration dgn = dgs.next();
       dgn.init();
+//      dgn.getMaterial().getMaterialValues().put(FractureMechanicsBasedMaterials.H, Math.sqrt(area));
     }
     this.setDofLabels();
     this.setElementGlobalIndexes();

@@ -26,12 +26,8 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
-import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
-import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfacePlaneMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.BreakMeshInInterfaceElementsCommand;
 
@@ -41,8 +37,6 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.FocusEvent;
-import java.awt.event.FocusListener;
 import java.util.ResourceBundle;
 
 import javax.swing.JButton;
@@ -51,10 +45,10 @@ import javax.swing.JLabel;
 import javax.swing.WindowConstants;
 
 /**
- * SetDivisionsSelectedDialog.
+ * SetInterfaceDialog.
  * 
- * @author Samuel    Silva Penna
- * @since September, 2014.
+ * @author Samuel Silva Penna
+ * @since november, 2018.
  */
 public class BreakInterfaceDialog extends JDialog implements ActionListener {
 
@@ -62,7 +56,6 @@ public class BreakInterfaceDialog extends JDialog implements ActionListener {
 
 	// labels
 	private JLabel label1;
-	//private JLabel label2;
 
 	// fields
 	private DecimalField fieldInterfaceDimension;
@@ -72,8 +65,6 @@ public class BreakInterfaceDialog extends JDialog implements ActionListener {
 	private JButton closeButton;
 
 	private InternalInterfacePlaneMesh intFrame;
-	private Controller controller;
-	private DrawingArea da;
 	private ResourceBundle bundle;
 	private double h;
 
@@ -86,8 +77,6 @@ public class BreakInterfaceDialog extends JDialog implements ActionListener {
 	public BreakInterfaceDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = (InternalInterfacePlaneMesh)parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		this.da = ((IView) intFrame.getView()).getDrawingArea();
 		this.bundle = ResourceBundle.getBundle("UiRichPrep", intFrame.getOwner().getLocale());
 		initComponents();
 	}
@@ -171,7 +160,6 @@ public class BreakInterfaceDialog extends JDialog implements ActionListener {
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				//clearAll();
 				close();
 			}
 		});
@@ -184,18 +172,6 @@ public class BreakInterfaceDialog extends JDialog implements ActionListener {
 	private void close() {
 		this.dispose();
 	}
-
-//	/**
-//	 * Clears the initial variables.
-//	 */
-//	private void clearAll() {
-//		intFrame = null;
-//		controller = null;
-//		da = null;
-//		bundle = null;
-//		h = 0;
-//
-//	}
 
 	@Override
 	public void actionPerformed(ActionEvent e) {

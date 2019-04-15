@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
+import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -92,6 +93,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     this.loadFactorTotal = 0.0;
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
+    if(this.solverAdapter==null) {
+      this.solverAdapter = new FemSolverAdapter();
+    }
   }
 
   /**
@@ -107,6 +111,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
     this.loadFactorTotal = 0.0;
     this.convResult = false;
     loadFactorMultiplier = 1.0;
+    if(this.solverAdapter==null) {
+      this.solverAdapter = new FemSolverAdapter();
+    }
   }
 
   @Override

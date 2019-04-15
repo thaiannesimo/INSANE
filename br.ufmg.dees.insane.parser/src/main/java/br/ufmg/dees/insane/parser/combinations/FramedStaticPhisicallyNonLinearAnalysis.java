@@ -521,7 +521,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 
       for (int j = 0; j < dofLabels.size(); j++) {
         try {
-          restraints.addPointValue((Boolean) vertex.getValue("RESTRAINT-" + dofLabels.get(j)));
+          restraints.addPointValue((Boolean) vertex.getValue("RESTRAINTS-" + dofLabels.get(j)));
         } catch (NullPointerException e) {
           restraints.addPointValue(false);
         }
@@ -569,9 +569,13 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
       if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))) {
         model.add((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
       }
-
+      
       if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial())) {
-        model.add(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial());
+        Degeneration dg = (Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"));
+        ArrayList<Material> list = dg.getMaterialsList();
+        for(int cont=0;cont<list.size();cont++) {
+          model.add(list.get(cont));
+        }
       }
 
       if (!model.getConstitutiveModelsList().contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0))) {
