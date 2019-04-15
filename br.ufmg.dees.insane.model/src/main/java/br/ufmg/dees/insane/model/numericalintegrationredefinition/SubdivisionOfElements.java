@@ -340,7 +340,9 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       nc.setCsi1(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i)));
       nc.setCsi2(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i + 1)));
       representation.setNaturalcoords(nc);
-      representation.setWeight((ip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * modifiedWeight);
+      double factor = ComputationalGeometry.getPolygonArea(triangulationBelow.getHalfEdge().getVertices(face), 
+          triangulationBelow.getHalfEdge().getEdges(face).size());
+      representation.setWeight((ip.getWeight(elm.getIntegrationOrder()[0] - 1, i))/2);
       representation.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
       representation.setCm(this.getElementToRedefine().getConstitutiveModel());
       representation.init();
