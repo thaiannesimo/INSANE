@@ -57,7 +57,7 @@ public class Solver {
   private static boolean solve = true;
   private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
   private static MethodSelector method = MethodSelector.AUTO;
-  
+
   // -------------------------------------------------------------------------------
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
