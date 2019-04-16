@@ -488,8 +488,7 @@
         <xs:element minOccurs="0" ref="EquivalentStrain" />
         <xs:element minOccurs="0" ref="BETA_VOLUMETRIC_DAMAGE_FACTOR" />
         <xs:element minOccurs="0" ref="BETA_DEVIATORIC_DAMAGE_FACTOR" />
-        <xs:element minOccurs="0"
-          ref="BETA_SHEAR_COSSERAT_DAMAGE_FACTOR" />
+        <xs:element minOccurs="0" ref="BETA_SHEAR_COSSERAT_DAMAGE_FACTOR" />
         <xs:element minOccurs="0" ref="HardeningLaw" />
         <xs:element minOccurs="0" ref="DamageLaw" />
         <xs:element minOccurs="0" ref="LeukartDamageLaw" />
@@ -500,23 +499,19 @@
         <xs:element minOccurs="0" ref="JuDamageLaw" />
         <xs:element minOccurs="0" ref="JuMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsLemaitreDamageLaw" />
-         <xs:element minOccurs="0" ref="MazarsMisesDruckerPragerDamageLaw" />
-        <xs:element minOccurs="0"
-          ref="MazarsLemaitreMicropolarDamageLaw" />
+        <xs:element minOccurs="0" ref="MazarsMisesDruckerPragerDamageLaw" />
+        <xs:element minOccurs="0" ref="MazarsLemaitreMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsDamageLaw" />
         <xs:element minOccurs="0" ref="MazarsMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="DeVreeDamageLaw" />
         <xs:element minOccurs="0" ref="DeVreeMicropolarDamageLaw" />
         <xs:element minOccurs="0" ref="LemaitreChabocheDamageLaw" />
-        <xs:element minOccurs="0"
-          ref="LemaitreChabocheMicropolarDamageLaw" />
-        <xs:element minOccurs="0"
-          ref="GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw" />
+        <xs:element minOccurs="0" ref="LemaitreChabocheMicropolarDamageLaw" />
+        <xs:element minOccurs="0" ref="GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw" />
         <xs:element minOccurs="0" ref="TensionDamageLaw" />
         <xs:element minOccurs="0" ref="CompressionDamageLaw" />
         <xs:element minOccurs="0" ref="VolumetricTensionEvolution" />
-        <xs:element minOccurs="0"
-          ref="VolumetricCompressionEvolution" />
+        <xs:element minOccurs="0" ref="VolumetricCompressionEvolution" />
         <xs:element minOccurs="0" ref="DeviatoricEvolution" />
         <xs:element minOccurs="0" ref="CONSTANT_R" />
         <xs:element minOccurs="0" ref="CONSTANT_S" />
@@ -696,18 +691,20 @@
 
   <xs:element name="LeukartDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="ThermoForceDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
@@ -717,126 +714,140 @@
 
   <xs:element name="IFIDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="SimoJuDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="SimoJuMicropolarDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="JuDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="JuMicropolarDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="MazarsLemaitreDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
   
     <xs:element name="MazarsMisesDruckerPragerDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="MazarsLemaitreMicropolarDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="MazarsDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
   
   <xs:element name="MazarsMicropolarDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="DeVreeDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="DeVreeMicropolarDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="LemaitreChabocheDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="LemaitreChabocheMicropolarDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
@@ -844,54 +855,60 @@
   <xs:element
     name="GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="TensionDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="CompressionDamageLaw">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="VolumetricTensionEvolution">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="VolumetricCompressionEvolution">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>
 
   <xs:element name="DeviatoricEvolution">
     <xs:complexType>
-      <xs:all>
+      <xs:choice>
         <xs:element minOccurs="0" ref="DamageLawVariables" />
-      </xs:all>
+        <xs:element minOccurs="0" ref="HardeningVariables" />
+      </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
     </xs:complexType>
   </xs:element>

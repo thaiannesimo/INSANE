@@ -4305,6 +4305,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         double k0 = yielding / elasticity;
         ((HardeningLawLinear) inl).setKappa0(k0);
       }
+      inl.getInelasticLawValues().put(InelasticLaw.ELASTIC_MODULUS,mat.getMaterialValues(Material.ELASTICITY));
     }
     if (inl instanceof HardeningLawExponential) {
       internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "ALPHA"));
@@ -9400,7 +9401,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (inelasticLaw instanceof HardeningLawLinear) {
       elmIlv = fac.createOMElement("HardeningVariables", omNs);
       OMElement elmMatPar = fac.createOMElement("Yielding", omNs);
-      elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.YIELDING))));
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawLinear) inelasticLaw).getInelasticLawValues().get(HardeningLawLinear.FY))));
       elmIlv.addChild(elmMatPar);
 
       elmMatPar = fac.createOMElement("HardeningModulus", omNs);
@@ -12333,7 +12334,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         
                         //BEGIN_CHANGE
                         // Creating elements "DiscontinuitySurface"
-                        OMElement elmSectionDiscontSurface = fac.createOMElement(Degeneration.DISCONTINUITY_SURFACE, "http://www.dees.ufmg.br", null);
+                        OMElement elmSectionDiscontSurface = fac.createOMElement(Degeneration.DISCONTINUITY_SURFACE, omNs);
                         fmt.applyPattern("0.000E00");
                         IVector discontSurface = dg.getDiscontinuitySurface(Degeneration.DISCONTINUITY_SURFACE);
                         for (int i = 0; i < discontSurface.getSize(); i++) {
