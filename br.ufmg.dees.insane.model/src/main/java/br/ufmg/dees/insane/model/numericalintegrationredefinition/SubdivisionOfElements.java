@@ -6,18 +6,7 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Triangul
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukart;
-import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartSimo;
-import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationLeukartVree;
-import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicropolar;
-import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicrostretch;
-import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbolt;
-import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
-import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
-import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
-import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
-import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
@@ -58,8 +47,6 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   /** Triangulation below the crack*/
   private Triangulation triangulationBelow;
   
-  private LinkedList<Face> facesList;
-  
   /**
    * The constructor of this class. 
    */
@@ -76,9 +63,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     fillTriangulationAbove();
     fillTriangulationBelow();
     getElementToRedefine().setRedefined(true);
-    
     createFictitiousElements();
-
   }
   
   /** 
@@ -219,7 +204,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     // removing existing degenerations
     this.getElementToRedefine().getDegenerations().clear();
     
-    // creating fictitious elements ABOVE crack
+    // CREATING FICTITIOUS ELEMENTS ABOVE CRACK
     for(int i=0; i < triangulationAbove.getHalfEdge().getFacesList().size(); i++) {
       Face face = triangulationAbove.getHalfEdge().getFacesList().get(i); 
       ParametricElement elm = new Triangular();
@@ -237,14 +222,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         elm.addNode(node);
       }
       
-      // computing rate of areas
-      double fictitiousElmArea = ComputationalGeometry.getPolygonArea(triangulationAbove.getHalfEdge().getVertices(face), 
-          triangulationAbove.getHalfEdge().getEdges(face).size());
-      double elmArea = getElmArea();
-      double modifiedWeight = fictitiousElmArea/elmArea;
-      
       // initializing a fictitious element
-      initFictitiousElement(elm, face, modifiedWeight, auxDgn);   
+      initFictitiousElement(elm, face, auxDgn);   
       
       // changing fictitious natural coordinates to element natural coordinates
       for (int k=0; k<elm.getDegenerations().size(); k++) {
@@ -254,10 +233,6 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         IVector dgnCartesianCoordsVec = elm.getCartesianPointCoords(dgnNaturalCoords);
         IPoint3d dngCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());       
         INaturalCoords dgnNaturalCoordsGlobal = this.getElementToRedefine().getNaturalCoords2(dngCartesianCoords);
-        // setting general data
-        //dgn.setMaterialPoints(auxDgn.getMaterialPoints());
-        //dgn.setOriginalLabel(auxDgn.getOriginalLabel());
-        //((PrescribedDegeneration) dgn).setMaterial(auxDgn.getMaterial());
         // setting new natural coordinates
         dgn.getRepresentation().setNaturalcoords(dgnNaturalCoordsGlobal);
         // adding to real element degenerations
@@ -265,7 +240,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       }
     }
     
-    // creating fictitious elements BELOW crack
+    // CREATING FICTITIOUS ELEMENT BELOW CRACK
     for(int i=0; i < triangulationBelow.getHalfEdge().getFacesList().size(); i++) {
       Face face = triangulationBelow.getHalfEdge().getFacesList().get(i); 
       ParametricElement elm = new Triangular();
@@ -283,14 +258,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         elm.addNode(node);
       }
       
-      // computing rate of areas
-      double fictitiousElmArea = ComputationalGeometry.getPolygonArea(triangulationBelow.getHalfEdge().getVertices(face), 
-          triangulationBelow.getHalfEdge().getEdges(face).size());
-      double elmArea = getElmArea();
-      double modifiedWeight = fictitiousElmArea/elmArea;
-      
       // initializing a fictitious element
-      initFictitiousElement(elm, face, modifiedWeight, auxDgn);   
+      initFictitiousElement(elm, face, auxDgn);   
       
       // changing fictitious natural coordinates to element natural coordinates
       for (int k=0; k<elm.getDegenerations().size(); k++) {
@@ -300,10 +269,6 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         IVector dgnCartesianCoordsVec = elm.getCartesianPointCoords(dgnNaturalCoords);
         IPoint3d dngCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());
         INaturalCoords dgnNaturalCoordsGlobal = this.getElementToRedefine().getNaturalCoords2(dngCartesianCoords);
-        // setting general data
-        //dgn.setMaterialPoints(auxDgn.getMaterialPoints());
-        //dgn.setOriginalLabel(auxDgn.getOriginalLabel());
-        //((PrescribedDegeneration) dgn).setMaterial(auxDgn.getMaterial());
         // setting new natural coordinates
         dgn.getRepresentation().setNaturalcoords(dgnNaturalCoordsGlobal);
         // adding to real element degenerations
@@ -318,9 +283,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    * @param elm Fictitious element to be initiated
    * @param face Face associated with the fictitious element
    */
-  public void initFictitiousElement(ParametricElement elm, Face face, double modifiedWeight, Degeneration auxDgn) {
+  public void initFictitiousElement(ParametricElement elm, Face face, Degeneration auxDgn) {
     // adding a degeneration
-    //Degeneration degeneration = cloneDegeneration(auxDgn);
     elm.addDegeneration(auxDgn);
     
     // setting integration order
@@ -331,6 +295,9 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     }
     elm.setIntegrationOrder(integrationOrder);
 
+    // computing the natural area of the element to multiply by conventional weights
+    double elmNaturalArea = this.getNaturalArea(elm);
+    
     // setting representations (natural coordinates and modified weights)
     int k = 1;
     IntegrationPoint ip = new AreaGaussPoint();
@@ -340,11 +307,10 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       nc.setCsi1(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i)));
       nc.setCsi2(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i + 1)));
       representation.setNaturalcoords(nc);
-      double factor = ComputationalGeometry.getPolygonArea(triangulationBelow.getHalfEdge().getVertices(face), 
-          triangulationBelow.getHalfEdge().getEdges(face).size());
-      representation.setWeight((ip.getWeight(elm.getIntegrationOrder()[0] - 1, i))/2);
+      representation.setWeight((ip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
       representation.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
       representation.setCm(this.getElementToRedefine().getConstitutiveModel());
+      // initializing hash maps
       representation.init();
       (elm.getDegenerations().get(k - 1)).setRepresentation(representation);
       (elm.getDegenerations().get(k - 1)).setLabel("IP-" + k + "-" +elm.getLabel());
@@ -352,128 +318,25 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     }
   }
   
-  /** Returns the area of the element to be modified
+  /** Returns the natural area of a given fictitious element (face).
+   * @param face Face related to the fictitious element
+   * @param side ABOVE or BELOW the discontinuity
    * @return area
    */
-  public double getElmArea() {
+  public double getNaturalArea(Element elm) {
     double area = 0.0;
-    double areaAbove = 0.0;
-    double areaBelow = 0.0;
-    // area ABOVE crack
-    for(int m=0; m < triangulationAbove.getHalfEdge().getNumberOfFaces(); m++) {
-      Face faceAux = triangulationAbove.getHalfEdge().getFacesList().get(m); 
-      areaAbove += ComputationalGeometry.getPolygonArea(triangulationAbove.getHalfEdge().getVertices(faceAux), triangulationAbove.getHalfEdge().getEdges(faceAux).size());
+    LinkedList<Vertex> verticesNaturalCoords = new LinkedList<Vertex>();
+
+    for (int i=0; i < elm.getIncidence().size(); i++) {
+      Node node = elm.getIncidence().get(i).getNode();
+      Vertex vertex = new Vertex();
+      IPoint3d naturalCoordsGlobal = this.getElementToRedefine().getNaturalCoords(node.getPoint());     
+      vertex.setCoords(naturalCoordsGlobal);
+      verticesNaturalCoords.add(vertex);
     }
-    // area BELOW crack
-    for(int m=0; m < triangulationBelow.getHalfEdge().getNumberOfFaces(); m++) {
-      Face faceAux = triangulationBelow.getHalfEdge().getFacesList().get(m); 
-      areaBelow += ComputationalGeometry.getPolygonArea(triangulationBelow.getHalfEdge().getVertices(faceAux), triangulationAbove.getHalfEdge().getEdges(faceAux).size());
-    }
-    area = (areaAbove + areaBelow); 
-    return area;
-  }
+    area = ComputationalGeometry.getPolygonArea(verticesNaturalCoords, elm.getVertices().size());
   
-  /**
-   * This method clones a degeneration.
-   * 
-   * @param dg A degeneration.
-   * @return The clone.
-   */
-  private Degeneration cloneDegeneration(Degeneration dg) {
-    Degeneration dgn = null;
-    if (dg instanceof PrescribedDegeneration) {
-      try {
-        dgn = (PrescribedDegeneration) ((PrescribedDegeneration) dg).clone();
-      } catch (CloneNotSupportedException e) {
-        e.printStackTrace();
-      }
-    } else if (dg instanceof UnifiedMicroplaneDegeneration) {
-      try {
-        dgn = (UnifiedMicroplaneDegeneration) ((UnifiedMicroplaneDegeneration) dg).clone();
-        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
-          try {
-            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
-          } catch (CloneNotSupportedException e) {
-            e.printStackTrace();
-          }
-        }
-      } catch (CloneNotSupportedException e1) {
-        e1.printStackTrace();
-      }
-    } else if (dg instanceof MicroplaneDegenerationOzbolt) {
-      try {
-        dgn = (MicroplaneDegenerationOzbolt) ((MicroplaneDegenerationOzbolt) dg).clone();
-        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
-          try {
-            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
-          } catch (CloneNotSupportedException e) {
-            e.printStackTrace();
-          }
-        }
-      } catch (CloneNotSupportedException e1) {
-        e1.printStackTrace();
-      }
-    } else if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
-      try {
-        dgn = (MicroplaneDegenerationLeukart) ((MicroplaneDegenerationLeukart) dg).clone();
-        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
-          try {
-            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
-          } catch (CloneNotSupportedException e) {
-            e.printStackTrace();
-          }
-        }
-      } catch (CloneNotSupportedException e1) {
-        e1.printStackTrace();
-      }
-    } else if (dg instanceof MicroplaneDegenerationMicrostretch) {
-      try {
-        dgn = (MicroplaneDegenerationMicrostretch) ((MicroplaneDegenerationMicrostretch) dg).clone();
-        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
-          try {
-            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
-          } catch (CloneNotSupportedException e) {
-            e.printStackTrace();
-          }
-        }
-      } catch (CloneNotSupportedException e1) {
-        e1.printStackTrace();
-      }
-    } else if (dg instanceof MicroplaneDegenerationMicropolar) {
-      try {
-        dgn = (MicroplaneDegenerationMicropolar) ((MicroplaneDegenerationMicropolar) dg).clone();
-        for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
-          try {
-            dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
-          } catch (CloneNotSupportedException e) {
-            e.printStackTrace();
-          }
-        }
-      } catch (CloneNotSupportedException e1) {
-        e1.printStackTrace();
-      }
-    } else if (dg instanceof Thickness) {
-      dgn = new Thickness();
-      dgn.setOriginalLabel(dg.getOriginalLabel());
-      for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
-        try {
-          (dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
-        } catch (CloneNotSupportedException e) {
-          e.printStackTrace();
-        }
-      }
-    } else if (dg instanceof PlaneShellThickness) {
-      dgn = new PlaneShellThickness();
-      dgn.setOriginalLabel(dg.getOriginalLabel());
-      for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
-        try {
-          (dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
-        } catch (CloneNotSupportedException e) {
-          e.printStackTrace();
-        }
-      }
-    }
-    return dgn;
+    return area;
   }
 
 }
