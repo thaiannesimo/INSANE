@@ -199,6 +199,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
    * The key for the shift in discontinuous elements in BEM analysis.
    */
   public static final String LAMBDA = "LAMBDA";
+  
+  public static final String RANK = "RANK";
 
   /** Checker if this element is divided by a crack. */
   private boolean isSplit = false;
