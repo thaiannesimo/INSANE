@@ -13,7 +13,7 @@ import java.util.HashMap;
  * @author livia
  * @since 01/04/2019
  */
-public class DamageEffectTensorPrincipaDirectionsAlternative extends DamageEffectTensorPrincipalDirections {
+public class DamageEffectTensorPrincipalDirectionsAlternative extends DamageEffectTensorPrincipalDirections {
   
   /** Método alternativo para cálculo do tensor de efeito de dano.
    * @param cv variáveis constitutivas
