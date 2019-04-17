@@ -545,6 +545,12 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         //globalAssembler.update();
 
         IVector desl = globalAssembler.getX();
+        
+/*        for (int k=0; k<desl.getSize();k++) {
+          System.out.println((k+1) + ":  " +desl.getElement(k));
+          }*/
+        
+        
         IVector forc = globalAssembler.getE();
         double strainEnergy = (desl.dot(forc)) / 2;
         System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
@@ -911,13 +917,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 	    	if(i == 0)
 	    	{
 	    		b[0] = 5;
-	    		b[1] = 4.999;
+	    		b[1] = 5.001;
 	    		b[2] = 0;
 	    	}
 	    	else
 	    	{
 	    		b[0] = 5;
-	    		b[1] = 5.001;
+	    		b[1] = 4.999;
 	    		b[2] = 0;
 	    	}
 		    
@@ -934,9 +940,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 					
 					if (aux3.getIncidence().get(0).getX() >= 4.5 && aux3.getIncidence().get(1).getX() <= 5)
 					{
-						if(aux3.getIncidence().get(0).getY() >= 4.5 && aux3.getIncidence().get(3).getY() <= 5)
+						if(aux3.getIncidence().get(0).getY() >= 5.0 && aux3.getIncidence().get(3).getY() <= 5.5)
 						{
-							if(aux3.getIncidence().get(0).getZ() >= 0 && aux3.getIncidence().get(4).getZ() <= 0.5)
+							if(aux3.getIncidence().get(0).getZ() >= 0.0 && aux3.getIncidence().get(4).getZ() <= 0.5)
 							{
 								aux = (GFemElement) aux3;
 							}
@@ -954,9 +960,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 					
 					if (aux3.getIncidence().get(0).getX() >= 4.5 && aux3.getIncidence().get(1).getX() <= 5)
 					{
-						if(aux3.getIncidence().get(0).getY() >= 5 && aux3.getIncidence().get(3).getY() <= 5.5)
+						if(aux3.getIncidence().get(0).getY() >= 4.5 && aux3.getIncidence().get(3).getY() <= 5.0)
 						{
-							if(aux3.getIncidence().get(0).getZ() >= 0 && aux3.getIncidence().get(4).getZ() <= 0.5)
+							if(aux3.getIncidence().get(0).getZ() >= 0.0 && aux3.getIncidence().get(4).getZ() <= 0.5)
 							{
 								aux = (GFemElement) aux3;
 							}

@@ -7603,14 +7603,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               
               
          
-              String raiz = "Enrichment";
+           //   String raiz = "Enrichment";
               IPoint3d coord;
               ArrayList<Node> vertices = new ArrayList<Node>();
 
-              OMElement modelo = root.getFirstChildWithName(new QName(ns, "Model"));
-              OMElement listaEnriquecimento = modelo.getFirstChildWithName(new QName(ns, "EnrichmentList"));
-              OMElement enriquecimentos = listaEnriquecimento.getFirstChildWithName(new QName(ns, "Enrichment"));
-              OMElement listaVertices = enriquecimentos.getFirstChildWithName(new QName(ns, "VerticesList"));
+
+   
+              OMElement listaVertices = enrichNode.getFirstChildWithName(new QName(ns, "VerticesList"));
               
               
               /*

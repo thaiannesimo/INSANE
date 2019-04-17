@@ -292,6 +292,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
         
       }
       IVector desl = assembler.getX();
+      
+     
+      for (int k=0; k<desl.getSize();k++) {
+      System.out.println((k+1) + ":  " +desl.getElement(k));
+      }
+      
       IVector forc = assembler.getE();
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("Strain Energy = " + strainEnergy);
@@ -300,11 +306,11 @@ public class SteadyState extends Solution implements Observer, Serializable {
       
       ArrayList <double[]> a = new ArrayList <double[]>();
       
-      double[] a1 = {3.9995,0,0};
-      double[] a2 = {3.999,0,0};
-      double[] a3 = {3.995,0,0};
-      double[] a4 = {3.99,0,0};
-      double[] a5 = {3.95,0,0};
+      double[] a1 = {3.9995,5,0};
+      double[] a2 = {3.999,5,0};
+      double[] a3 = {3.995,5,0};
+      double[] a4 = {3.99,5,0};
+      double[] a5 = {3.95,5,0};
       
       a.add(a1);
       a.add(a2);
@@ -319,7 +325,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       	
       	if(iteracao == 0)
       	{
-      		aux1 = (GFemElement) assembler.getModel().getElementsList().get(26);
+      		aux1 = (GFemElement) assembler.getModel().getElementsList().get(25);
       		/*ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
           	while (le.hasNext()) {
       			Element aux = le.next();
@@ -338,7 +344,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       	}
       	else 
       	{
-      		aux1 = (GFemElement) assembler.getModel().getElementsList().get(21);
+      		aux1 = (GFemElement) assembler.getModel().getElementsList().get(25);
       		/*ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
           	while (le.hasNext()) {
       			Element aux = le.next();
@@ -395,13 +401,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	    	if(i == 0)
 	    	{
 	    		b[0] = 5;
-	    		b[1] = 0.001;
+	    		b[1] = 5.001;
 	    		b[2] = 0;
 	    	}
 	    	else
 	    	{
 	    		b[0] = 5;
-	    		b[1] = -0.001;
+	    		b[1] = 4.999;
 	    		b[2] = 0;
 	    	}
 		    
@@ -410,7 +416,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		    
 		    if(i == 0)
 		    {
-		    	aux = (GFemElement) assembler.getModel().getElementsList().get(20); 
+		    	aux = (GFemElement) assembler.getModel().getElementsList().get(25); 
 		    	
 			   /* ListIterator<Element> novoLe = ((ArrayList<Element>) father2.getElementValues("LOCAL_ELEMENTS")).listIterator();
 		    	while (novoLe.hasNext()) {
@@ -490,6 +496,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		    System.out.println((i +1) +": "+result);
 	    }
       
+	    
        
 //      computeInteractionIntegral interacIntegral;
 //      double thetaCrack = 3.14159265359;
