@@ -181,7 +181,10 @@ public class SolverClass implements Runnable {
         }
 
         try {
+          long start = System.nanoTime();
           p.getSolution().execute();
+          long end = System.nanoTime();
+          System.out.println(end - start);
         } catch (Exception e) {
           e.printStackTrace();
         }
