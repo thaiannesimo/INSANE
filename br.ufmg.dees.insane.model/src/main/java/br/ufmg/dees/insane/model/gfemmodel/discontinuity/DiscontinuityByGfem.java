@@ -257,10 +257,28 @@ public class DiscontinuityByGfem {
               isCrackOnEdgeOfOnlyOneElement = true;
             }
           }
+          
+          // BRUNA BEGIN
+          if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())
+              && ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())
+              && !isCrackOnEdgeOfOnlyOneElement) {
+            elements.get(i).setFullyDivided(true);
+          } else if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())
+              && ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())
+              && !isCrackOnEdgeOfOnlyOneElement) {
+            elements.get(i).setCrackTipInside(true);
+          } else if(!ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())
+              && !ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())
+              && !isCrackOnEdgeOfOnlyOneElement) {
+            elements.get(i).setCrackTipInside(true);
+          }
+          // BRUNA END
+          
           break;
         } else {
           if (ComputationalGeometry.isPointInPolygon(firstPoint, elements.get(i).getVertices())) {
             elemDiscontinuity.add(elements.get(i));
+            elements.get(i).setCrackTipInside(true);
             break;
           } else {
             boolean stop = false;
@@ -274,6 +292,13 @@ public class DiscontinuityByGfem {
               if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
                 elemDiscontinuity.add(elements.get(i));
                 stop = true;
+                
+                // BRUNA BEGIN
+                if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())) {
+                  elements.get(i).setFullyDivided(true);
+                }
+                // BRUNA END
+                  
                 break;
               } else if (ComputationalGeometry.isSegmentOnStraightLine(firstPoint, lastPoint, pIni, pFin)
                   || ComputationalGeometry.isSegmentOnStraightLine(pIni, pFin, firstPoint, lastPoint)) {
@@ -299,6 +324,7 @@ public class DiscontinuityByGfem {
         if (ComputationalGeometry.isPointInOrOnPolygon(lastPoint, elements.get(i).getVertices())) {
           if (ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())) {
             elemDiscontinuity.add(elements.get(i));
+            elements.get(i).setCrackTipInside(true);
             break;
           } else {
             boolean stop = false;
@@ -312,6 +338,13 @@ public class DiscontinuityByGfem {
               if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
                 elemDiscontinuity.add(elements.get(i));
                 stop = true;
+                
+                // BRUNA BEGIN
+                if(ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())) {
+                  elements.get(i).setFullyDivided(true);
+                }
+                // BRUNA END
+                
                 break;
               } else if (ComputationalGeometry.isSegmentOnStraightLine(firstPoint, lastPoint, pIni, pFin)
                   || ComputationalGeometry.isSegmentOnStraightLine(pIni, pFin, firstPoint, lastPoint)) {
@@ -324,7 +357,7 @@ public class DiscontinuityByGfem {
             if (stop) {
               break;
             }
-          }
+          }  
         }
       }
 
@@ -344,6 +377,9 @@ public class DiscontinuityByGfem {
           if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
             if (!elemDiscontinuity.contains(elements.get(i)) && !isCrackOnEdgeOfFirstElement && !isCrackOnEdgeOfLastElement) {
               elemDiscontinuity.add(elements.get(i));
+              // BRUNA BEGIN
+              elements.get(i).setFullyDivided(true);
+              // BRUNA END
               break;
             }
           } else if (ComputationalGeometry.isSegmentOnStraightLine(firstPoint, lastPoint, pIni, pFin)
