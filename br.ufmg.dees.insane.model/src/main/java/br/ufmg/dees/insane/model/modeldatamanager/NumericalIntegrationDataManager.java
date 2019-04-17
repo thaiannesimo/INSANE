@@ -50,7 +50,7 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
     ListIterator<Element> itElm = this.getModel().getElementsList().listIterator();
     while (itElm.hasNext()) {
       Element elm = itElm.next();
-      if(elm.isSplit() && !elm.isRedefined()) {
+      if(elm.isFullyDivided() && !elm.isRedefined()) {
         getSplitRedefinition().setElementToRedefine(elm);
         getSplitRedefinition().setup();
       }
