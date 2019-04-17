@@ -31,11 +31,6 @@ public class ParallelSolutionApplication {
     dataManager.rank = rank;
     dataManager.size =  size;
     
-    //MPJ
-    //dataManager.rank = MPI.COMM_WORLD.Rank();
-    //dataManager.size = MPI.COMM_WORLD.Size();
-    //MPJ
-    
     //Receiving the DataManager from INSANE
     if (rank == 0) {
       ArrayList<byte[]> dataToSend = dataManager.getRemoteDataManager();
@@ -44,8 +39,6 @@ public class ParallelSolutionApplication {
       ArrayList<byte[]> dataToSend = null;
       ParallelSolutionApplication.scatterData(dataManager, asb, dataToSend);
     }
-    asb.initParallel();
-    
     SteadyStateParallel solution = new SteadyStateParallel();
     SolverType solverType = SolverType.getSolverTypeFromNumber(400);
     solution.setSolverType(solverType);
@@ -62,7 +55,7 @@ public class ParallelSolutionApplication {
     }
     
     for (LoadCombination loadCombination: asb.getModel().getLoadCombinationsList()) {
-      asb.addLoading(loadCombination);
+      solution.setLoadCombination(loadCombination);
       solution.executeParallel();
       byte[] data = dataManager.writeResults(asb);
       arrData.add(data);
