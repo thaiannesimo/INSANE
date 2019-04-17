@@ -828,25 +828,23 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
     for (int k = 0; k < this.dataManager.rankNodeList.size(); k++) {
       ArrayList<Node> listNodes = this.dataManager.rankNodeList.get(k);
       for (Node node: listNodes) {
-        //Loop over the dofs of each node
-        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          // Unconstrained dof
-          if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
-            /*
+        if ((Integer) node.getNodeValuesObject(Node.RANK) == k) {
+          //Loop over the dofs of each node
+          for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+            // Unconstrained dof
+            if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
+              /*
              * Check if the dof is slave. If so, it is not numbered. Its number is assigned outside the first loop over
              * the nodes, when all the other dofs have already been defined.
              */
-            // TODO slave dofs are assumed to be externally unconstrained
-            if ((Integer) node.getNodeValuesObject(Node.RANK) == k) {
+              // TODO slave dofs are assumed to be externally unconstrained
               if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF) || node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i).equals("false")) { // No master-slave
                 this.setSizeOfXu(this.getSizeOfXu() + 1);
                 node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
                 this.setSizeOfX(this.getSizeOfX() + 1);
               }
-            }
-            // Constrained dof
-          } else {
-            if ((Integer) node.getNodeValuesObject(Node.RANK) == k) {
+              // Constrained dof
+            } else {
               this.setSizeOfXp(this.getSizeOfXp() + 1);
               node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
               this.setSizeOfX(this.getSizeOfX() + 1);
@@ -945,17 +943,18 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
     this.femmodel.init();
     this.numberEquationsParallel();
     this.setSparseDs();
+    this.initLoading();
   }
 
   @Override
   public void init() {
-    int cores = Runtime.getRuntime().availableProcessors();
-    int[] npart = this.callMetis(cores);
-    this.readRankNodes(npart, cores);
-    this.readRankElements();
+    int cores = 3;
+    //int cores = Runtime.getRuntime().availableProcessors();
+    this.partitionDomains(cores);
     this.numberEquations();
     try {
       this.dataManager.writeData(this.femmodel, this.sizeOfXu, this.sizeOfXp);
+      
     } catch (IOException e) {
       e.printStackTrace();
     }
@@ -2889,6 +2888,7 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
       rankElementList.put(i, new ArrayList<Element>());
     }
     
+    //Finding 
     for (Element e: this.femmodel.getElementsList()) {
       TreeSet<Integer> elementRankControl = new TreeSet<Integer>();
       for (ElementNode elementNode: e.getIncidence()) {
@@ -2899,6 +2899,9 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
           elementList.add(e);
         }
       }
+      //
+      e.setElementValues(Element.RANK, elementRankControl);
+      //
       for (ElementNode elementNode: e.getIncidence()) {
         Node n = elementNode.getNode();
         TreeSet<Integer> nodeRankControl = (TreeSet<Integer>) n.getNodeValuesObject(Node.RANK_CONTROL);
@@ -2973,9 +2976,7 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
       }
       this.rowPtr[i + 1] = count;
     }
-
   }
-  
   
   /**
    * Renumbering of equations to local ordering.
@@ -3053,10 +3054,9 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
         i++;
       }
     }
-    
   }
   
-  private int[] callMetis(int cores) {
+  private void partitionDomains(int cores) {
     int i = 1;
     int nnElm = 0;
     int nElm = femmodel.getElementsList().size();
@@ -3083,9 +3083,13 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
     
     MetisJni.partMeshDual(eptr, einc, nn, epart, npart, cores);
     
-    return npart;
+    this.readRankNodes(npart, cores);
+    this.readRankElements();
   }
   
+  /**Method to Paint Domains in Insane's GUI.
+   * @param epart array of element's rank
+   */
   public void paintElements(int[] epart) {
     //Create Materials
     Material mat = this.femmodel.getMaterialsList().get(0);
@@ -3098,9 +3102,9 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
       this.femmodel.add(newMat);
     }
     
-    for (Element e : this.femmodel.getElementsList()) {    
-     //e.Mat
-    }
+    //for (Element e : this.femmodel.getElementsList()) {    
+    //e.Mat
+    //}
   }
 
 }
