@@ -4,9 +4,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import insaneumfpack.UmfpackJni;
 
-import insaneumfpack.UmfpackJni;
-
-
 public class SuiteSparse extends Solver {
 
   @Override
