@@ -116,6 +116,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   @Override
   public void execute() throws Exception {
+    long startTime, endTime;
     if (assembler.getSizeOfXu() != 0) {
       LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
       sel.setBVector(new IVector(assembler.getSizeOfXu()));
@@ -126,7 +127,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
       IVector v = assembler.getNp();
       sel.addToBVector(v);
       sel.addToBVector(assembler.getEp());
+      startTime = System.currentTimeMillis();
       sel.addToBVector(this.getCupXp());
+      endTime = System.currentTimeMillis();
+      System.out.println(endTime - startTime);
 
       if (this.assembler.getModel() instanceof MfreeModel || this.assembler.getModel() instanceof HpCloudModel) {
         if (!this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
@@ -144,15 +148,19 @@ public class SteadyState extends Solution implements Observer, Serializable {
       }
 
       //Assembling Cuu System
-      long startTime = System.currentTimeMillis();
+      startTime = System.nanoTime();
       IMatrix cuu = assembler.getCuu();
-      long endTime = System.currentTimeMillis();
-      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
+      endTime = System.nanoTime();
+      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ns\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
       sel.setAMatrix(cuu);
       
       //Solving Cuu System
+      startTime = System.currentTimeMillis();
       sel.solveEquations();
-
+      endTime = System.currentTimeMillis();
+      System.out.printf("\nSolving CUU(%6d x %6d) took %d ns\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
+      
+      
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
       
