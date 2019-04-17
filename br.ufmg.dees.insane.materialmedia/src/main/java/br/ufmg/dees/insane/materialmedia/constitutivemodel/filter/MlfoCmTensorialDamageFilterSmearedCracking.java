@@ -155,24 +155,24 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
       // Checking if starts cracking
       if (e1 >= 0) {
         if (Math.abs(et) - Math.abs(e1) < MlfoCmTensorialDamageFilterSmearedCracking.ZERO) {
-          cv.put(MlfoCmTensorialDamageFilterSmearedCracking.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmTensorialDamageFilterSmearedCracking.IS_DAMAGE, true);
           previous.put(MlfoCmTensorialDamageFilterSmearedCracking.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e1) < MlfoCmTensorialDamageFilterSmearedCracking.ZERO) {
-          cv.put(MlfoCmTensorialDamageFilterSmearedCracking.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmTensorialDamageFilterSmearedCracking.IS_DAMAGE, true);
           previous.put(MlfoCmTensorialDamageFilterSmearedCracking.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (e2 >= 0) {
         if (Math.abs(et) - Math.abs(e2) < MlfoCmTensorialDamageFilterSmearedCracking.ZERO) {
-          cv.put(MlfoCmTensorialDamageFilterSmearedCracking.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmTensorialDamageFilterSmearedCracking.IS_DAMAGE, true);
           previous.put(MlfoCmTensorialDamageFilterSmearedCracking.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e2) < MlfoCmTensorialDamageFilterSmearedCracking.ZERO) {
-          cv.put(MlfoCmTensorialDamageFilterSmearedCracking.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmTensorialDamageFilterSmearedCracking.IS_DAMAGE, true);
           previous.put(MlfoCmTensorialDamageFilterSmearedCracking.TRANSFORMATION_MATRIX, transMatrix);
         }
       }

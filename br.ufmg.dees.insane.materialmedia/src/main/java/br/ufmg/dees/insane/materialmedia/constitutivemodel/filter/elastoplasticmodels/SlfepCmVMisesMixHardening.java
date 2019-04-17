@@ -526,7 +526,7 @@ public class SlfepCmVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
     previous.put(SlfepCmVMisesMixHardening.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmVMisesMixHardening.ALPHA, aux);
     previous.put(SlfepCmVMisesMixHardening.PLASTIC_MULTIPLIER, 0.0);
-    previous.put(SlfepCmVMisesMixHardening.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfepCmVMisesMixHardening.LOADING_FUNCTION, 0.0);
     double k0 = ((VonMises) mat).getMaterialValues(VonMises.YIELDING);
     previous.put(SlfepCmVMisesMixHardening.KAPPA, k0);
 
@@ -536,7 +536,7 @@ public class SlfepCmVMisesMixHardening extends ElastoPlasticConstitutiveModelFil
     cv.put(SlfepCmVMisesMixHardening.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmVMisesMixHardening.ALPHA, aux);
     cv.put(SlfepCmVMisesMixHardening.PLASTIC_MULTIPLIER, 0.0);
-    cv.put(SlfepCmVMisesMixHardening.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfepCmVMisesMixHardening.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmVMisesMixHardening.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));

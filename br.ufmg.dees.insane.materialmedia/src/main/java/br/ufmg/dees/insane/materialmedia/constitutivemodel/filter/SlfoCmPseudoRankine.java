@@ -653,11 +653,11 @@ public class SlfoCmPseudoRankine extends MlfConstitutiveModelFilter implements S
     previous.put(SlfoCmPseudoRankine.INTEGRITY_TENSOR, integrity);
     previous.put(SlfoCmPseudoRankine.THERMODYNAMIC_FORCES, strp);
     previous.put(SlfoCmPseudoRankine.HARDENING_SOFTENING_MOD, strp);
-    previous.put(SlfoCmPseudoRankine.HARDENING_SOFTENING_VAR, new Double(0.0));
-    previous.put(SlfoCmPseudoRankine.HISTORICAL_VAR, new Double(0.0));
-    previous.put(SlfoCmPseudoRankine.SURFACE_FUNCTION, new Double(0.0));
+    previous.put(SlfoCmPseudoRankine.HARDENING_SOFTENING_VAR, 0.0);
+    previous.put(SlfoCmPseudoRankine.HISTORICAL_VAR, 0.0);
+    previous.put(SlfoCmPseudoRankine.SURFACE_FUNCTION, 0.0);
 
-    previous.put(SlfoCmPseudoRankine.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfoCmPseudoRankine.LOADING_FUNCTION, 0.0);
     double k0 = r0;
     previous.put(SlfoCmPseudoRankine.KAPPA, k0);
 
@@ -668,11 +668,11 @@ public class SlfoCmPseudoRankine extends MlfConstitutiveModelFilter implements S
     cv.put(SlfoCmPseudoRankine.INTEGRITY_TENSOR, integrity);
     cv.put(SlfoCmPseudoRankine.THERMODYNAMIC_FORCES, strp);
     cv.put(SlfoCmPseudoRankine.HARDENING_SOFTENING_MOD, strp);
-    cv.put(SlfoCmPseudoRankine.HARDENING_SOFTENING_VAR, new Double(0.0));
-    cv.put(SlfoCmPseudoRankine.HISTORICAL_VAR, new Double(0.0));
-    cv.put(SlfoCmPseudoRankine.SURFACE_FUNCTION, new Double(0.0));
+    cv.put(SlfoCmPseudoRankine.HARDENING_SOFTENING_VAR, 0.0);
+    cv.put(SlfoCmPseudoRankine.HISTORICAL_VAR, 0.0);
+    cv.put(SlfoCmPseudoRankine.SURFACE_FUNCTION, 0.0);
 
-    cv.put(SlfoCmPseudoRankine.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfoCmPseudoRankine.LOADING_FUNCTION, 0.0);
     cv.put(SlfoCmPseudoRankine.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));

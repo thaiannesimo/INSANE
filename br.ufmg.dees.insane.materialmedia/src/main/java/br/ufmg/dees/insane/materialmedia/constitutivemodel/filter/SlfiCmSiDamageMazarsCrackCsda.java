@@ -45,7 +45,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 25/05/2010
  */
-public class SlfiCmSiDamageMazarsCrackCSDA extends IsotropicConstitutiveModelFilter implements Serializable {
+public class SlfiCmSiDamageMazarsCrackCsda extends IsotropicConstitutiveModelFilter implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -60,14 +60,14 @@ public class SlfiCmSiDamageMazarsCrackCSDA extends IsotropicConstitutiveModelFil
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
   /** Constructs this Constitutive Model. */
-  public SlfiCmSiDamageMazarsCrackCSDA() {
+  public SlfiCmSiDamageMazarsCrackCsda() {
 
   }
 
   @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-    Tensor strains = new Tensor(((Tensor) cv.get(SlfiCmSiDamageMazarsCrackCSDA.STRAIN_TENSOR)));
+    Tensor strains = new Tensor(((Tensor) cv.get(SlfiCmSiDamageMazarsCrackCsda.STRAIN_TENSOR)));
     Tensor m = new Tensor(elasticTensor.ijkldotkl(strains));
     m.scale(-1.0);
     return m;
@@ -75,8 +75,8 @@ public class SlfiCmSiDamageMazarsCrackCSDA extends IsotropicConstitutiveModelFil
 
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    Tensor strainEigenvalues = this.getPositiveStrainsEigenvalues((Tensor) cv.get(SlfiCmSiDamageMazarsCrackCSDA.STRAIN_EIGENVALUES));
-    double eqvs = (Double) cv.get(SlfiCmSiDamageMazarsCrackCSDA.EQUIVALENT_STRAIN);
+    Tensor strainEigenvalues = this.getPositiveStrainsEigenvalues((Tensor) cv.get(SlfiCmSiDamageMazarsCrackCsda.STRAIN_EIGENVALUES));
+    double eqvs = (Double) cv.get(SlfiCmSiDamageMazarsCrackCsda.EQUIVALENT_STRAIN);
     Tensor n;
     if (eqvs > 0) {
       n = new Tensor(strainEigenvalues.scale(1.0 / eqvs));
@@ -89,7 +89,7 @@ public class SlfiCmSiDamageMazarsCrackCSDA extends IsotropicConstitutiveModelFil
   @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(0);
-    double dwdk = ((Double) cv.get(SlfiCmSiDamageMazarsCrackCSDA.TDAMAGE));
+    double dwdk = ((Double) cv.get(SlfiCmSiDamageMazarsCrackCsda.TDAMAGE));
     h.setElement(0, 0, dwdk);
     return h;
   }
@@ -139,23 +139,23 @@ public class SlfiCmSiDamageMazarsCrackCSDA extends IsotropicConstitutiveModelFil
     e = (IVector) cv.get("LOCAL_STRAINS");
     Tensor strainTensor = new Tensor(2);
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-    cv.put(SlfiCmSiDamageMazarsCrackCSDA.STRAIN_TENSOR, strainTensor);
+    cv.put(SlfiCmSiDamageMazarsCrackCsda.STRAIN_TENSOR, strainTensor);
 
     Tensor strainEigenvalues = new Tensor(2);
     IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
     IMatrix values = r3.getD();
     strainEigenvalues.setTensor(values);
-    cv.put(SlfiCmSiDamageMazarsCrackCSDA.STRAIN_EIGENVALUES, strainEigenvalues);
+    cv.put(SlfiCmSiDamageMazarsCrackCsda.STRAIN_EIGENVALUES, strainEigenvalues);
 
     double eqvs = this.getEquivalentStrain(strainEigenvalues);
-    cv.put(SlfiCmSiDamageMazarsCrackCSDA.EQUIVALENT_STRAIN, eqvs);
+    cv.put(SlfiCmSiDamageMazarsCrackCsda.EQUIVALENT_STRAIN, eqvs);
 
     // Computing the historical variable.
-    double preMaxStrain = (Double) previous.get(SlfiCmSiDamageMazarsCrackCSDA.KAPPA);
+    double preMaxStrain = (Double) previous.get(SlfiCmSiDamageMazarsCrackCsda.KAPPA);
     if (preMaxStrain <= eqvs) {
-      cv.put(SlfiCmSiDamageMazarsCrackCSDA.KAPPA, eqvs);
+      cv.put(SlfiCmSiDamageMazarsCrackCsda.KAPPA, eqvs);
     } else {
-      cv.put(SlfiCmSiDamageMazarsCrackCSDA.KAPPA, preMaxStrain);
+      cv.put(SlfiCmSiDamageMazarsCrackCsda.KAPPA, preMaxStrain);
     }
     this.unLoadLaw(e, am, mat, cv, previous);
   }
@@ -169,18 +169,18 @@ public class SlfiCmSiDamageMazarsCrackCSDA extends IsotropicConstitutiveModelFil
    * @param previous constitutive variables.
    */
   protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    double curEqvStrain = (Double) cv.get(SlfiCmSiDamageMazarsCrackCSDA.EQUIVALENT_STRAIN);
-    double curSDamage = (Double) cv.get(SlfiCmSiDamageMazarsCrackCSDA.SDAMAGE);
-    double curTDamage = (Double) cv.get(SlfiCmSiDamageMazarsCrackCSDA.TDAMAGE);
-    double prevSDamage = (Double) previous.get(SlfiCmSiDamageMazarsCrackCSDA.SDAMAGE);
+    double curEqvStrain = (Double) cv.get(SlfiCmSiDamageMazarsCrackCsda.EQUIVALENT_STRAIN);
+    double curSDamage = (Double) cv.get(SlfiCmSiDamageMazarsCrackCsda.SDAMAGE);
+    double curTDamage = (Double) cv.get(SlfiCmSiDamageMazarsCrackCsda.TDAMAGE);
+    double prevSDamage = (Double) previous.get(SlfiCmSiDamageMazarsCrackCsda.SDAMAGE);
 
     double k0 = mat.getDamageLaw().getKappa0();
-    double kcur = (Double) cv.get(SlfiCmSiDamageMazarsCrackCSDA.KAPPA);
-    double kprev = (Double) previous.get(SlfiCmSiDamageMazarsCrackCSDA.KAPPA);
+    double kcur = (Double) cv.get(SlfiCmSiDamageMazarsCrackCsda.KAPPA);
+    double kprev = (Double) previous.get(SlfiCmSiDamageMazarsCrackCsda.KAPPA);
 
     double f = curEqvStrain - kcur;
     double kp = kcur - kprev;
-    double fp = f - ((Double) previous.get(SlfiCmSiDamageMazarsCrackCSDA.LOADING_FUNCTION));
+    double fp = f - ((Double) previous.get(SlfiCmSiDamageMazarsCrackCsda.LOADING_FUNCTION));
 
     if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
       // Elastic behavior
@@ -204,9 +204,9 @@ public class SlfiCmSiDamageMazarsCrackCSDA extends IsotropicConstitutiveModelFil
       curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
     }
 
-    cv.put(SlfiCmSiDamageMazarsCrackCSDA.LOADING_FUNCTION, f);
-    cv.put(SlfiCmSiDamageMazarsCrackCSDA.SDAMAGE, curSDamage);
-    cv.put(SlfiCmSiDamageMazarsCrackCSDA.TDAMAGE, curTDamage);
+    cv.put(SlfiCmSiDamageMazarsCrackCsda.LOADING_FUNCTION, f);
+    cv.put(SlfiCmSiDamageMazarsCrackCsda.SDAMAGE, curSDamage);
+    cv.put(SlfiCmSiDamageMazarsCrackCsda.TDAMAGE, curTDamage);
 
     double[] consVar = new double[2];
     consVar[0] = curEqvStrain;
@@ -238,24 +238,24 @@ public class SlfiCmSiDamageMazarsCrackCSDA extends IsotropicConstitutiveModelFil
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmSiDamageMazarsCrackCSDA.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmSiDamageMazarsCrackCSDA.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmSiDamageMazarsCrackCSDA.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmSiDamageMazarsCrackCsda.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmSiDamageMazarsCrackCsda.SDAMAGE, 0.0);
+    previous.put(SlfiCmSiDamageMazarsCrackCsda.TDAMAGE, 0.0);
 
-    previous.put(SlfiCmSiDamageMazarsCrackCSDA.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmSiDamageMazarsCrackCsda.LOADING_FUNCTION, 0.0);
     double k0 = mat.getDamageLaw().getKappa0();
-    previous.put(SlfiCmSiDamageMazarsCrackCSDA.KAPPA, k0);
+    previous.put(SlfiCmSiDamageMazarsCrackCsda.KAPPA, k0);
 
-    cv.put(SlfiCmSiDamageMazarsCrackCSDA.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmSiDamageMazarsCrackCSDA.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmSiDamageMazarsCrackCSDA.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmSiDamageMazarsCrackCsda.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmSiDamageMazarsCrackCsda.SDAMAGE, 0.0);
+    cv.put(SlfiCmSiDamageMazarsCrackCsda.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
-    cv.put(SlfiCmSiDamageMazarsCrackCSDA.STRAIN_TENSOR, strcv);
+    cv.put(SlfiCmSiDamageMazarsCrackCsda.STRAIN_TENSOR, strcv);
     Tensor evC = new Tensor(2);
-    cv.put(SlfiCmSiDamageMazarsCrackCSDA.STRAIN_EIGENVALUES, evC);
+    cv.put(SlfiCmSiDamageMazarsCrackCsda.STRAIN_EIGENVALUES, evC);
 
-    cv.put(SlfiCmSiDamageMazarsCrackCSDA.LOADING_FUNCTION, new Double(0.0));
-    cv.put(SlfiCmSiDamageMazarsCrackCSDA.KAPPA, k0);
+    cv.put(SlfiCmSiDamageMazarsCrackCsda.LOADING_FUNCTION, 0.0);
+    cv.put(SlfiCmSiDamageMazarsCrackCsda.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
@@ -264,11 +264,11 @@ public class SlfiCmSiDamageMazarsCrackCSDA extends IsotropicConstitutiveModelFil
 
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-    previous.put(SlfiCmSiDamageMazarsCrackCSDA.EQUIVALENT_STRAIN, cv.get(SlfiCmSiDamageMazarsCrackCSDA.EQUIVALENT_STRAIN));
-    previous.put(SlfiCmSiDamageMazarsCrackCSDA.SDAMAGE, cv.get(SlfiCmSiDamageMazarsCrackCSDA.SDAMAGE));
-    previous.put(SlfiCmSiDamageMazarsCrackCSDA.TDAMAGE, cv.get(SlfiCmSiDamageMazarsCrackCSDA.TDAMAGE));
-    previous.put(SlfiCmSiDamageMazarsCrackCSDA.LOADING_FUNCTION, cv.get(SlfiCmSiDamageMazarsCrackCSDA.LOADING_FUNCTION));
-    previous.put(SlfiCmSiDamageMazarsCrackCSDA.KAPPA, cv.get(SlfiCmSiDamageMazarsCrackCSDA.KAPPA));
+    previous.put(SlfiCmSiDamageMazarsCrackCsda.EQUIVALENT_STRAIN, cv.get(SlfiCmSiDamageMazarsCrackCsda.EQUIVALENT_STRAIN));
+    previous.put(SlfiCmSiDamageMazarsCrackCsda.SDAMAGE, cv.get(SlfiCmSiDamageMazarsCrackCsda.SDAMAGE));
+    previous.put(SlfiCmSiDamageMazarsCrackCsda.TDAMAGE, cv.get(SlfiCmSiDamageMazarsCrackCsda.TDAMAGE));
+    previous.put(SlfiCmSiDamageMazarsCrackCsda.LOADING_FUNCTION, cv.get(SlfiCmSiDamageMazarsCrackCsda.LOADING_FUNCTION));
+    previous.put(SlfiCmSiDamageMazarsCrackCsda.KAPPA, cv.get(SlfiCmSiDamageMazarsCrackCsda.KAPPA));
   }
 
 }

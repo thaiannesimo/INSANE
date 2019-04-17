@@ -1998,7 +1998,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                  * <MasterDOFs>false 3</MasterDOFs> indicates that the first dof
                  * has no master-slave relation, while the second dof is related
                  * to the same of the node "3". Works only for linear and
-                 * omogeneous relations, with no multiple slave relations.
+                 * homogeneous relations, with no multiple slave relations.
                  */
                 // TODO eventually generalize the approach
                 xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "MasterDOFs"));

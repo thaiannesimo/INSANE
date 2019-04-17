@@ -250,13 +250,13 @@ public class SlfepCmUnidimensionalPlasticity extends ElastoPlasticConstitutiveMo
     Tensor aux = new Tensor(1);
     previous.put(SlfepCmUnidimensionalPlasticity.STRAINS, aux);
     previous.put(SlfepCmUnidimensionalPlasticity.STRESS, aux);
-    previous.put(SlfepCmUnidimensionalPlasticity.LOADING_FUNCTION, new Double(0.0));
-    previous.put(SlfepCmUnidimensionalPlasticity.PLASTIC_STRAIN, new Double(0.0));
+    previous.put(SlfepCmUnidimensionalPlasticity.LOADING_FUNCTION, 0.0);
+    previous.put(SlfepCmUnidimensionalPlasticity.PLASTIC_STRAIN, 0.0);
 
-    cv.put(SlfepCmUnidimensionalPlasticity.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfepCmUnidimensionalPlasticity.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmUnidimensionalPlasticity.STRAINS, aux);
     cv.put(SlfepCmUnidimensionalPlasticity.STRESS, aux);
-    cv.put(SlfepCmUnidimensionalPlasticity.PLASTIC_STRAIN, new Double(0.0));
+    cv.put(SlfepCmUnidimensionalPlasticity.PLASTIC_STRAIN, 0.0);
   }
 
   @Override

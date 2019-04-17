@@ -250,7 +250,7 @@ public abstract class Degeneration implements Serializable {
     while (materialPoints.hasNext()) {
       MaterialPoint mp = materialPoints.next();
       Material mat = mp.getMaterial();
-      if(!list.contains(mat)) {
+      if (!list.contains(mat)) {
         list.add(mp.getMaterial());
       }
     }

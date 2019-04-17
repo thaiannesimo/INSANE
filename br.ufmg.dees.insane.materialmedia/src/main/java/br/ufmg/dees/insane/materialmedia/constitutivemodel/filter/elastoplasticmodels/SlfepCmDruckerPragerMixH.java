@@ -640,7 +640,7 @@ public class SlfepCmDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
     previous.put(SlfepCmDruckerPragerMixH.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmDruckerPragerMixH.ALPHA, aux);
     previous.put(SlfepCmDruckerPragerMixH.PLASTIC_MULTIPLIER, 0.0);
-    previous.put(SlfepCmDruckerPragerMixH.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfepCmDruckerPragerMixH.LOADING_FUNCTION, 0.0);
     double k0 = ((DruckerPrager) mat).getMaterialValues(DruckerPrager.YIELDING);
     previous.put(SlfepCmDruckerPragerMixH.KAPPA, k0);
 
@@ -650,9 +650,9 @@ public class SlfepCmDruckerPragerMixH extends ElastoPlasticConstitutiveModelFilt
     cv.put(SlfepCmDruckerPragerMixH.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmDruckerPragerMixH.ALPHA, aux);
     cv.put(SlfepCmDruckerPragerMixH.PLASTIC_MULTIPLIER, 0.0);
-    cv.put(SlfepCmDruckerPragerMixH.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfepCmDruckerPragerMixH.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmDruckerPragerMixH.KAPPA, k0);
-    cv.put(SlfepCmDruckerPragerMixH.APEX, new Boolean(false));
+    cv.put(SlfepCmDruckerPragerMixH.APEX, false);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

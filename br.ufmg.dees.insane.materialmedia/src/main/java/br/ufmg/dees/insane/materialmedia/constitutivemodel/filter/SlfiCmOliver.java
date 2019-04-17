@@ -261,27 +261,27 @@ public class SlfiCmOliver extends IsotropicConstitutiveModelFilter implements Se
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmOliver.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmOliver.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmOliver.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmOliver.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmOliver.SDAMAGE, 0.0);
+    previous.put(SlfiCmOliver.TDAMAGE, 0.0);
     Tensor strp = new Tensor(2);
     previous.put(SlfiCmOliver.STRAIN_TENSOR, strp);
     previous.put(SlfiCmOliver.STRAIN_EIGENVALUES, strp);
     previous.put(SlfiCmOliver.STRAIN_EIGENVECTORS, new IMatrix(3, 3));
 
-    previous.put(SlfiCmOliver.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmOliver.LOADING_FUNCTION, 0.0);
     double k0 = ((SimoJuMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmOliver.KAPPA, k0);
 
-    cv.put(SlfiCmOliver.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmOliver.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmOliver.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmOliver.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmOliver.SDAMAGE, 0.0);
+    cv.put(SlfiCmOliver.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmOliver.STRAIN_TENSOR, strcv);
     cv.put(SlfiCmOliver.STRAIN_EIGENVALUES, strcv);
     cv.put(SlfiCmOliver.STRAIN_EIGENVECTORS, new IMatrix(3, 3));
 
-    cv.put(SlfiCmOliver.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmOliver.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmOliver.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));

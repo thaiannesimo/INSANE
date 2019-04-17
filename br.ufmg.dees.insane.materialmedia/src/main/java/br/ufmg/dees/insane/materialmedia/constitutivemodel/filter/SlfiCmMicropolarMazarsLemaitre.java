@@ -231,27 +231,27 @@ public class SlfiCmMicropolarMazarsLemaitre extends IsotropicConstitutiveModelFi
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmMicropolarMazarsLemaitre.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmMicropolarMazarsLemaitre.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmMicropolarMazarsLemaitre.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmMicropolarMazarsLemaitre.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmMicropolarMazarsLemaitre.SDAMAGE, 0.0);
+    previous.put(SlfiCmMicropolarMazarsLemaitre.TDAMAGE, 0.0);
     Tensor strp = new Tensor(2, 6);
     previous.put(SlfiCmMicropolarMazarsLemaitre.GENERALIZED_STRAIN_TENSOR, strp);
-    previous.put(SlfiCmMicropolarMazarsLemaitre.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    previous.put(SlfiCmMicropolarMazarsLemaitre.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
-    previous.put(SlfiCmMicropolarMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmMicropolarMazarsLemaitre.LOADING_FUNCTION, 0.0);
     double k0 = ((MazarsLemaitreMicropolarMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmMicropolarMazarsLemaitre.KAPPA, k0);
 
-    cv.put(SlfiCmMicropolarMazarsLemaitre.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmMicropolarMazarsLemaitre.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmMicropolarMazarsLemaitre.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmMicropolarMazarsLemaitre.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmMicropolarMazarsLemaitre.SDAMAGE, 0.0);
+    cv.put(SlfiCmMicropolarMazarsLemaitre.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2, 6);
     cv.put(SlfiCmMicropolarMazarsLemaitre.GENERALIZED_STRAIN_TENSOR, strcv);
 
-    cv.put(SlfiCmMicropolarMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmMicropolarMazarsLemaitre.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmMicropolarMazarsLemaitre.KAPPA, k0);
 
-    cv.put(SlfiCmMicropolarMazarsLemaitre.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    cv.put(SlfiCmMicropolarMazarsLemaitre.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

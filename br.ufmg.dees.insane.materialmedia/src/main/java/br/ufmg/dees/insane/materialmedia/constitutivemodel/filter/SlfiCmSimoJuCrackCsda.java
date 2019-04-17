@@ -41,7 +41,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
-public class SlfiCmSimoJuCrackCSDA extends IsotropicConstitutiveModelFilter implements Serializable {
+public class SlfiCmSimoJuCrackCsda extends IsotropicConstitutiveModelFilter implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -54,14 +54,14 @@ public class SlfiCmSimoJuCrackCSDA extends IsotropicConstitutiveModelFilter impl
   public static final String HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
   /** Constructs this Constitutive Model. */
-  public SlfiCmSimoJuCrackCSDA() {
+  public SlfiCmSimoJuCrackCsda() {
 
   }
 
   @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-    Tensor strainTensor = new Tensor(((Tensor) cv.get(SlfiCmSimoJuCrackCSDA.STRAIN_TENSOR)));
+    Tensor strainTensor = new Tensor(((Tensor) cv.get(SlfiCmSimoJuCrackCsda.STRAIN_TENSOR)));
     Tensor m = new Tensor(elasticTensor.ijkldotkl(strainTensor));
     m.scale(-1.0);
     return m;
@@ -70,9 +70,9 @@ public class SlfiCmSimoJuCrackCSDA extends IsotropicConstitutiveModelFilter impl
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-    Tensor strainTensor = new Tensor(((Tensor) cv.get(SlfiCmSimoJuCrackCSDA.STRAIN_TENSOR)));
+    Tensor strainTensor = new Tensor(((Tensor) cv.get(SlfiCmSimoJuCrackCsda.STRAIN_TENSOR)));
     Tensor stressTensor = new Tensor(elasticTensor.ijkldotkl(strainTensor));
-    double eqvs = (Double) cv.get(SlfiCmSimoJuCrackCSDA.EQUIVALENT_STRAIN);
+    double eqvs = (Double) cv.get(SlfiCmSimoJuCrackCsda.EQUIVALENT_STRAIN);
     Tensor n;
     if (eqvs > 0) {
       n = new Tensor(stressTensor);
@@ -86,7 +86,7 @@ public class SlfiCmSimoJuCrackCSDA extends IsotropicConstitutiveModelFilter impl
   @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(0);
-    double dwdk = ((Double) cv.get(SlfiCmSimoJuCrackCSDA.TDAMAGE));
+    double dwdk = ((Double) cv.get(SlfiCmSimoJuCrackCsda.TDAMAGE));
     h.setElement(0, 0, dwdk);
     return h;
   }
@@ -113,23 +113,23 @@ public class SlfiCmSimoJuCrackCSDA extends IsotropicConstitutiveModelFilter impl
     e = (IVector) cv.get("LOCAL_STRAINS");
     Tensor strainTensor = new Tensor(2);
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-    cv.put(SlfiCmSimoJuCrackCSDA.STRAIN_TENSOR, strainTensor);
+    cv.put(SlfiCmSimoJuCrackCsda.STRAIN_TENSOR, strainTensor);
 
     double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
-    cv.put(SlfiCmSimoJuCrackCSDA.EQUIVALENT_STRAIN, eqvs);
+    cv.put(SlfiCmSimoJuCrackCsda.EQUIVALENT_STRAIN, eqvs);
 
     // Persist the hardening softening potential
     Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
     double hspot = aux.getValue();
-    cv.put(SlfiCmSimoJuCrackCSDA.HARDENING_SOFTENING_POTENTIAL, hspot);
+    cv.put(SlfiCmSimoJuCrackCsda.HARDENING_SOFTENING_POTENTIAL, hspot);
 
     // Computing the historical variable.
-    double preMaxStrain = (Double) previous.get(SlfiCmSimoJuCrackCSDA.KAPPA);
+    double preMaxStrain = (Double) previous.get(SlfiCmSimoJuCrackCsda.KAPPA);
     double curEqvS = eqvs;
     if (preMaxStrain <= curEqvS) {
-      cv.put(SlfiCmSimoJuCrackCSDA.KAPPA, curEqvS);
+      cv.put(SlfiCmSimoJuCrackCsda.KAPPA, curEqvS);
     } else {
-      cv.put(SlfiCmSimoJuCrackCSDA.KAPPA, preMaxStrain);
+      cv.put(SlfiCmSimoJuCrackCsda.KAPPA, preMaxStrain);
     }
 
     this.unLoadLaw(e, am, mat, cv, previous);
@@ -144,18 +144,18 @@ public class SlfiCmSimoJuCrackCSDA extends IsotropicConstitutiveModelFilter impl
    * @param previous constitutive variables.
    */
   protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    double curEqvStrain = (Double) cv.get(SlfiCmSimoJuCrackCSDA.EQUIVALENT_STRAIN);
-    double curSDamage = (Double) cv.get(SlfiCmSimoJuCrackCSDA.SDAMAGE);
-    double curTDamage = (Double) cv.get(SlfiCmSimoJuCrackCSDA.TDAMAGE);
-    double prevSDamage = (Double) previous.get(SlfiCmSimoJuCrackCSDA.SDAMAGE);
+    double curEqvStrain = (Double) cv.get(SlfiCmSimoJuCrackCsda.EQUIVALENT_STRAIN);
+    double curSDamage = (Double) cv.get(SlfiCmSimoJuCrackCsda.SDAMAGE);
+    double curTDamage = (Double) cv.get(SlfiCmSimoJuCrackCsda.TDAMAGE);
+    double prevSDamage = (Double) previous.get(SlfiCmSimoJuCrackCsda.SDAMAGE);
 
     double k0 = ((SimoJuMaterial) mat).getDamageLaw().getKappa0();
-    double kcur = (Double) cv.get(SlfiCmSimoJuCrackCSDA.KAPPA);
-    double kprev = (Double) previous.get(SlfiCmSimoJuCrackCSDA.KAPPA);
+    double kcur = (Double) cv.get(SlfiCmSimoJuCrackCsda.KAPPA);
+    double kprev = (Double) previous.get(SlfiCmSimoJuCrackCsda.KAPPA);
 
     double f = curEqvStrain - kcur;
     double kp = kcur - kprev;
-    double fp = f - ((Double) previous.get(SlfiCmSimoJuCrackCSDA.LOADING_FUNCTION));
+    double fp = f - ((Double) previous.get(SlfiCmSimoJuCrackCsda.LOADING_FUNCTION));
 
     if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
       // Elastic behavior
@@ -178,14 +178,14 @@ public class SlfiCmSimoJuCrackCSDA extends IsotropicConstitutiveModelFilter impl
       curTDamage = ((SimoJuMaterial) mat).getInelasticModulus(curEqvStrain);
     }
 
-    cv.put(SlfiCmSimoJuCrackCSDA.LOADING_FUNCTION, f);
-    cv.put(SlfiCmSimoJuCrackCSDA.SDAMAGE, curSDamage);
-    cv.put(SlfiCmSimoJuCrackCSDA.TDAMAGE, curTDamage);
+    cv.put(SlfiCmSimoJuCrackCsda.LOADING_FUNCTION, f);
+    cv.put(SlfiCmSimoJuCrackCsda.SDAMAGE, curSDamage);
+    cv.put(SlfiCmSimoJuCrackCsda.TDAMAGE, curTDamage);
 
     double[] consVar = new double[3];
     consVar[0] = curEqvStrain;
     consVar[1] = curSDamage;
-    consVar[2] = (Double) cv.get(SlfiCmSimoJuCrackCSDA.HARDENING_SOFTENING_POTENTIAL);
+    consVar[2] = (Double) cv.get(SlfiCmSimoJuCrackCsda.HARDENING_SOFTENING_POTENTIAL);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
@@ -214,28 +214,28 @@ public class SlfiCmSimoJuCrackCSDA extends IsotropicConstitutiveModelFilter impl
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmSimoJuCrackCSDA.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmSimoJuCrackCSDA.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmSimoJuCrackCSDA.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmSimoJuCrackCsda.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmSimoJuCrackCsda.SDAMAGE, 0.0);
+    previous.put(SlfiCmSimoJuCrackCsda.TDAMAGE, 0.0);
     Tensor strp = new Tensor(2);
-    previous.put(SlfiCmSimoJuCrackCSDA.STRAIN_TENSOR, strp);
+    previous.put(SlfiCmSimoJuCrackCsda.STRAIN_TENSOR, strp);
 
-    previous.put(SlfiCmSimoJuCrackCSDA.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    previous.put(SlfiCmSimoJuCrackCsda.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
-    previous.put(SlfiCmSimoJuCrackCSDA.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmSimoJuCrackCsda.LOADING_FUNCTION, 0.0);
     double k0 = ((SimoJuMaterial) mat).getDamageLaw().getKappa0();
-    previous.put(SlfiCmSimoJuCrackCSDA.KAPPA, k0);
+    previous.put(SlfiCmSimoJuCrackCsda.KAPPA, k0);
 
-    cv.put(SlfiCmSimoJuCrackCSDA.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmSimoJuCrackCSDA.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmSimoJuCrackCSDA.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmSimoJuCrackCsda.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmSimoJuCrackCsda.SDAMAGE, 0.0);
+    cv.put(SlfiCmSimoJuCrackCsda.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
-    cv.put(SlfiCmSimoJuCrackCSDA.STRAIN_TENSOR, strcv);
+    cv.put(SlfiCmSimoJuCrackCsda.STRAIN_TENSOR, strcv);
 
-    cv.put(SlfiCmSimoJuCrackCSDA.LOADING_FUNCTION, new Double(0.0));
-    cv.put(SlfiCmSimoJuCrackCSDA.KAPPA, k0);
+    cv.put(SlfiCmSimoJuCrackCsda.LOADING_FUNCTION, 0.0);
+    cv.put(SlfiCmSimoJuCrackCsda.KAPPA, k0);
 
-    cv.put(SlfiCmSimoJuCrackCSDA.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); ///////////
+    cv.put(SlfiCmSimoJuCrackCsda.HARDENING_SOFTENING_POTENTIAL, 0.0); ///////////
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
@@ -245,14 +245,14 @@ public class SlfiCmSimoJuCrackCSDA extends IsotropicConstitutiveModelFilter impl
 
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-    previous.put(SlfiCmSimoJuCrackCSDA.EQUIVALENT_STRAIN, cv.get(SlfiCmSimoJuCrackCSDA.EQUIVALENT_STRAIN));
-    previous.put(SlfiCmSimoJuCrackCSDA.SDAMAGE, cv.get(SlfiCmSimoJuCrackCSDA.SDAMAGE));
-    previous.put(SlfiCmSimoJuCrackCSDA.TDAMAGE, cv.get(SlfiCmSimoJuCrackCSDA.TDAMAGE));
-    previous.put(SlfiCmSimoJuCrackCSDA.STRAIN_TENSOR, cv.get(SlfiCmSimoJuCrackCSDA.STRAIN_TENSOR));
-    previous.put(SlfiCmSimoJuCrackCSDA.LOADING_FUNCTION, cv.get(SlfiCmSimoJuCrackCSDA.LOADING_FUNCTION));
-    previous.put(SlfiCmSimoJuCrackCSDA.KAPPA, cv.get(SlfiCmSimoJuCrackCSDA.KAPPA));
+    previous.put(SlfiCmSimoJuCrackCsda.EQUIVALENT_STRAIN, cv.get(SlfiCmSimoJuCrackCsda.EQUIVALENT_STRAIN));
+    previous.put(SlfiCmSimoJuCrackCsda.SDAMAGE, cv.get(SlfiCmSimoJuCrackCsda.SDAMAGE));
+    previous.put(SlfiCmSimoJuCrackCsda.TDAMAGE, cv.get(SlfiCmSimoJuCrackCsda.TDAMAGE));
+    previous.put(SlfiCmSimoJuCrackCsda.STRAIN_TENSOR, cv.get(SlfiCmSimoJuCrackCsda.STRAIN_TENSOR));
+    previous.put(SlfiCmSimoJuCrackCsda.LOADING_FUNCTION, cv.get(SlfiCmSimoJuCrackCsda.LOADING_FUNCTION));
+    previous.put(SlfiCmSimoJuCrackCsda.KAPPA, cv.get(SlfiCmSimoJuCrackCsda.KAPPA));
 
-    previous.put(SlfiCmSimoJuCrackCSDA.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmSimoJuCrackCSDA.HARDENING_SOFTENING_POTENTIAL)); ///////
+    previous.put(SlfiCmSimoJuCrackCsda.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmSimoJuCrackCsda.HARDENING_SOFTENING_POTENTIAL)); ///////
   }
 
 }
