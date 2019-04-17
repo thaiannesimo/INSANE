@@ -39,7 +39,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * This class represents a smeared cracking fixed direction constitutive model
+ * This class represents a smeared cracking fixed direction constitutive model using Damage Effect Tensor.
  * with multiples loading functions.
  * 
  * @author Samuel Silva Penna
