@@ -1835,22 +1835,6 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
 
-      //
-      // text = "SLFICM_SimoJu";
-      //
-      // this.setConstitutiveModel(ConstitutiveModel.createInstance(text,
-      // this.getAnalysisModelLabel()));
-      //
-      // // setting the default Material
-      // this.addMaterial("Material", SimoJuMaterial.class.getSimpleName(),
-      // this.getValidMaterialMap(SimoJuMaterial.class.getSimpleName()));
-      // this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-      // InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-      //
-      // // setting the default Material at default Degeneration
-      // this.setMaterialAtDegeneration("Section", "PrescribedDegeneration",
-      // "Material");
-
     } else if (this.getConstitutiveModelLabel().equals(PlaneStaticAnalysis.SLFICM_SI_DAMAGE_MAZARS_CRACK_CSDA)) {
 
       text = "SLFICM_SIDamage_Mazars_CrackCSDA";
@@ -1863,22 +1847,6 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
       // setting the default Material at default Degeneration
       this.setMaterialAtDegeneration("Section", "PrescribedDegeneration", "Material");
-
-      //
-      // text = "SLFICM_SimoJu";
-      //
-      // this.setConstitutiveModel(ConstitutiveModel.createInstance(text,
-      // this.getAnalysisModelLabel()));
-      //
-      // // setting the default Material
-      // this.addMaterial("Material", SimoJuMaterial.class.getSimpleName(),
-      // this.getValidMaterialMap(SimoJuMaterial.class.getSimpleName()));
-      // this.getMaterialsMap().get("Material").setDamageLaw(InelasticLaw.createInstance(DamageLawContinuumPolynomial.DESCRIPTION,
-      // InelasticLaw.getParameters(DamageLawContinuumPolynomial.DESCRIPTION)));
-      //
-      // // setting the default Material at default Degeneration
-      // this.setMaterialAtDegeneration("Section", "PrescribedDegeneration",
-      // "Material");
 
     }
 
