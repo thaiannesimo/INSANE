@@ -624,16 +624,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
     //Node Rank
     dS.writeInt((int) this.getNodeValuesObject(Node.RANK));
     
-//    if(nodeValues.containsKey(Node.COEFFICIENTS_C)) {
-//      dS.writeInt(8);
-//      DoublePointValues dpv = (DoublePointValues) nodeValues.get(Node.COEFFICIENTS_C);
-//      ArrayList<Double> doublePointValue = dpv.getDoublePointValue();
-//      Iterator<Double> iterDPV = doublePointValue.iterator();
-//      while(iterDPV.hasNext()) {
-//        double coef = iterDPV.next();
-//        dS.writeDouble(coef);
-//      }
-//  }
+    //TODO: serialize coefficients, enrichment...
   }
   
   /**Node deserialization.
@@ -680,21 +671,11 @@ public class Node extends IPoint3d implements java.io.Serializable {
       int eq = dS.readInt();
       ipv.addPointValue(eq);
     }
+    
     node.setNodeValues(Node.OLD_EQUATIONS, ipv);
     //Node Rank
     int rank = dS.readInt();
     node.setNodeValues(Node.RANK, rank);
-    
-    
-    
-//    dS.readInt();
-//    
-//    DoublePointValues dpv = new DoublePointValues();
-//    for (int i = 0; i < nDoF; i++) {
-//      dpv.addPointValue(dS.readDouble());
-//    }
-//    n.setNodeValues(Node.COEFFICIENTS_C, dpv);
-//    
     
     return node;
   }
