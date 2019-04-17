@@ -12,10 +12,12 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import java.io.Serializable;
 import java.util.HashMap;
 
-/** This class represents a orthotropic constitutive model in Plane Stress.
- * @author Livia Ramos Santos Pereira.
- * @since 01/04/2019.
- *
+/**
+ * This class represents a smeared cracking fixed direction constitutive model using Damage Effect Tensor.
+ * with multiples loading functions.
+ * 
+ * @author Lívia Ramos Santos Pereira.
+ * @since 17/04/2019
  */
 public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialDamageFilter implements Serializable {
   
@@ -29,14 +31,8 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
   /** The strain eigenvalues matrix. */
   public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
 
-  /** W_1 variável de dano na direção 1. */
-  public static final String W_1 = "W1";
-
-  /** W_2 variável de dano na direção 2. */
-  public static final String W_2 = "W2";
-
   /** DW_1 derivada da variável de dano na direção 1. */
-  //onde usar?? devo calcular de novo como fiz?
+  
   public static final String DW_1 = "DW1";
 
   /** DW_1 derivada da variável de dano na direção 2. */
@@ -56,65 +52,43 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
 
   private boolean isFirst1 = true;
   private boolean isFirst2 = true;
+  
+  public boolean isFirst1() {
+    return isFirst1;
+  }
+
+  public void setFirst1(boolean isFirst1) {
+    this.isFirst1 = isFirst1;
+  }
+
+  public boolean isFirst2() {
+    return isFirst2;
+  }
+
+  public void setFirst2(boolean isFirst2) {
+    this.isFirst2 = isFirst2;
+  }
 
   /** Constructs this Constitutive Model. */
   public MlfoCmTensorialDamageFilterSmearedCracking() {
-    this.setSymmetrized(false);//olhar na classe mae da mae
+    this.setSymmetrized(false);
+    //asymmetric model
   }
-  
-  /** Method that returns the tensor with the directions of the rate of change of the stiffness tensor M1.
-  * @param am the analysis model.
-  * @param mat the material.
-  * @param cv the constitutive variables.
-   * @return directionRateChangeStiffness1.
-   */
-  /*
-   * public Tensor directionRateChangeStiffness1(AnalysisModel am, Material mat,
-   * HashMap<Object, Object> cv) { Tensor directionRateChangeStiffness1 = new
-   * Tensor(4); Tensor derivedDamageEffectTensor1 =
-   * this.getDamageEffect().getDerivedDamageEffectTensor1(cv); Tensor
-   * damageEffectTensor = this.getDamageEffect().getDamageEffectTensor(cv);
-   * Tensor constitutiveMatrix = this.getElasticTensor(am, mat, cv);
-   * directionRateChangeStiffness1 =
-   * (derivedDamageEffectTensor1.ijmndotklmn(constitutiveMatrix)).ijmndotklmn(
-   * damageEffectTensor);
-   * directionRateChangeStiffness1.ijkladdijkl((damageEffectTensor.ijmndotklmn(
-   * constitutiveMatrix)).ijmndotklmn(derivedDamageEffectTensor1)); return
-   * directionRateChangeStiffness1; }
-   */
-  
-  /** Method that returns the tensor with the directions of the rate of change of the stiffness tensor M2.
-  * @param am the analysis model.
-  * @param mat the material.
-  * @param cv the constitutive variables.
-   * @return directionRateChangeStiffness2.
-   */
-  /*public Tensor directionRateChangeStiffness2(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    //directionRateChageStiffness = M
-    Tensor directionRateChangeStiffness2 = new Tensor(4);
-    Tensor derivedDamageEffectTensor2 = this.getDamageEffect().getDerivedDamageEffectTensor2(cv);
-    Tensor damageEffectTensor = this.getDamageEffect().getDamageEffectTensor(cv);
-    Tensor constitutiveMatrix = this.getElasticTensor(am, mat, cv);
-    directionRateChangeStiffness2 = (derivedDamageEffectTensor2.ijmndotklmn(constitutiveMatrix)).ijmndotklmn(damageEffectTensor);
-    directionRateChangeStiffness2.ijkladdijkl((damageEffectTensor.ijmndotklmn(constitutiveMatrix)).ijmndotklmn(derivedDamageEffectTensor2));
     
-    return directionRateChangeStiffness2;
-  }*/
-   
   @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    //manter na filha pq é especifico para direçoes principais
+    //this method stay in the child class because it is specific for principal directions
     Tensor n = new Tensor(3);
     n.setValue(1, 1, 1, 1.0);
     n.setValue(2, 2, 2, 1.0);
-    //desacopla as funçoes de carregamento
+    //the load functions are uncouple
     return n;
   }
   
   @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    //mandar pra mae se ele conseguir verificar se há ou nao componente 3,3
-    //perguntar se as 3 chaves existem DW_3
+    //to send this method to the parent class we have to discover if the component 3,3 of this tensor exits
+    //ask if the key DW_3 exits
     Tensor h = new Tensor(2);
     double dw1dk1 = (Double) cv.get(MlfoCmTensorialDamageFilterSmearedCracking.DW_1);
     double dw2dk2 = (Double) cv.get(MlfoCmTensorialDamageFilterSmearedCracking.DW_2);
@@ -128,7 +102,7 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
   public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     IVector e = new IVector(el);
 
-    cv.put("Material", mat);
+    cv.put("Material", mat); // to put this key inside the HashMap
     Tensor strainEigenvalues = new Tensor(2);
     if (!((Boolean) cv.get(MlfoCmTensorialDamageFilterSmearedCracking.IS_DAMAGE))) {
       IMatrix aux = am.getActiveInternalVariablesTensor(e);
@@ -207,7 +181,7 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
    * @param previous constitutive variables.
    * @throws Exception exception
    */
-  //manter na filha
+  //for now, this method will stay in the child class
   protected void unLoadLaw(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor currentStrainEigenvalues = (Tensor) cv.get(MlfoCmTensorialDamageFilterSmearedCracking.STRAIN_EIGENVALUES);
 
@@ -215,10 +189,10 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
     double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
     double ec = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C);
 
-    if (isFirst1) { //para verificar as variáveis históricas
-      // só passa aqui uma vez para inicializar o modelo com epsilon c e t 
-      //na primeira iteração do primeiro passo
-      //por default é true
+    if (isFirst1) { // to verify the history variables
+      //pass here to inicializate the contitutive model with epsilon c or epsilon t 
+      //pass here in the first iteration of the first pass
+      //default is true
       if (currentStrainEigenvalues.getElement(0, 0) >= 0.0) {
         cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, et);
         previous.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, et);
@@ -227,7 +201,7 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
         previous.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, ec);
       }
       isFirst1 = false;
-      //seto false para nao precisar mais passar aqui
+      //put false to not pass here anymore
     }
     if (isFirst2) {
       if (currentStrainEigenvalues.getElement(1, 1) >= 0.0) {
