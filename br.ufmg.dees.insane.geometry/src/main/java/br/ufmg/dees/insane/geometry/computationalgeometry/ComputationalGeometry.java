@@ -916,6 +916,38 @@ public final class ComputationalGeometry {
 
     return false;
   }
+  
+  // BRUNA BEGIN
+  /**
+   * Return true if the given point is contained on the boundary of
+   * the given polygon.
+   * 
+   * @param point
+   *          The point to check.
+   * @param vertices
+   *          The polygon to check.
+   * @return true if the point on the boundary, false otherwise.
+   *         Adapted from *isPointInOrOnPolygon* Developed by Leandro Lopes
+   */
+  public static boolean isPointOnPolygon(IPoint3d point, List<? extends IPoint3d> vertices) {
+
+    IPoint3d pInitial;
+    IPoint3d pFinal;
+    for (int i = 0; i < vertices.size(); i++) {
+      pInitial = vertices.get(i);
+      if ((i + 1) != vertices.size()) {
+        pFinal = vertices.get(i + 1);
+      } else {
+        pFinal = vertices.get(0);
+      }
+      if (isPointOnStraightLine(point, pInitial, pFinal)) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+  // BRUNA END
 
   /**
    * Returns True if there is intersection between the straight line defined by
