@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensor;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPrincipalDirections;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPrincipalDirectionsAlternative;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmBiDissipativeDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageKirchhoffPlateFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageModelFilter;
@@ -46,6 +47,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotation
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScSolidFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterSmearedCracking;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmTensorialDamageFilterSmearedCrackingAlternative;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmThemodynamicalForceDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmUnidimensionalPlasticity;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfgiCmDeviatoricVolumetricMicroPolarMazars;
@@ -882,7 +884,9 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     
-    //Lívia inicio
+    // *************************************************************
+    // Initializing Constitutive models using damage effect tensors.
+    // *************************************************************
     if ((constModel).equals("MLFOCMTDE_SCM_PD")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_PD");
@@ -891,36 +895,18 @@ public abstract class ConstitutiveModel {
       DamageEffectTensor det = null;
       det = new DamageEffectTensorPrincipalDirections();
       filter.setDamageEffect(det);
-      //Lívia fim
     }
     
-    //LÍVIA - INÍCIO
-    //TDE tensorial damage effect
-    //SMC smeared cracking
-    //PD principal damage dano no sistema principal
-    // o string que chega  constModel é do tipo MLFOCTDE_SMC_PD
-    /* if ((constModel).contains("MLFOCMTDE_")) {
-      StringTokenizer split = new StringTokenizer(constModel, "_");
-      //está certa essa manipulação de strings?
+    if ((constModel).equals("MLFOCMTDE_SCM_PD_Alternative")) {
       cm = new UcmMultipleLoadingFunction();
-      String label = split.nextToken();
-      String typeCm = split.nextToken(); //define o tipo de modelo constitutivo
-      String typeDet = split.nextToken(); //define o tipo de tensor de efeito de dano
-      //String tipo1 = constModel.substring(11, 13); //define o tipo de modelo constitutivo (problema: só pode ter 3 strings seguindo essa definicao)
-      //String tipo2 = constModel.substring(15); //define o tipo de tensor de efeito de dano
-      ((UnifiedConstitutiveModel) cm).setLabel(label);
-      MlfoCmTensorialDamageFilter filter =  MlfoCmTensorialDamageFilter.createInstance(typeCm);
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_PD_Alternative");
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternative();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
-      det = DamageEffectTensor.createInstance(typeDet);//tenho de setar esse tensor no modelo constitutivo
+      det = new DamageEffectTensorPrincipalDirectionsAlternative();
       filter.setDamageEffect(det);
-      //((MlfoCmTensorialDamageFilter) cm).setDamageEffect(det);
+    }
 
-    }*/
-      
-    //}
-    //LÍVIA - FINAL
-    
     // *********************************************************
     // Initializing Constitutive models of degeneration models.
     // *********************************************************
