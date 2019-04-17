@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.assembler.datamanager;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.assembler.FemAssemblerParallel;
 import br.ufmg.dees.insane.assembler.ParallelAssembler;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -8,11 +9,14 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
@@ -30,6 +34,7 @@ import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.TreeSet;
 
 public class DataManager implements RemoteDataManager, Serializable {
   
@@ -210,7 +215,7 @@ public class DataManager implements RemoteDataManager, Serializable {
     //Reading Loadings
     int loadingSize = dS.readInt();
     for (int i = 0; i < loadingSize; i++) {
-      model.add(this.readLoading(dS, model.getNodesList()));
+      model.add(this.readLoading(dS, model));
     }
     
     //Reading Size of Xu
@@ -222,10 +227,9 @@ public class DataManager implements RemoteDataManager, Serializable {
   
   
   
-  /** 
-   * @param model
-   * @param loadCombination
-   * @return
+  /** Serializing Results from Parallel Solver.
+   * @param assembler solution's parallel assembler
+   * @return array of bytes with serialized results
    * @throws IOException exception in I/O
    */
   public byte[] writeResults(ParallelAssembler assembler) throws IOException {
@@ -260,10 +264,10 @@ public class DataManager implements RemoteDataManager, Serializable {
     return bytes;
   }
   
-  /**
-   * @param data
-   * @param model
-   * @throws IOException
+  /**Method to Read Results from Parallel Solution.
+   * @param data array byte from serialized solution
+   * @param model model instance
+   * @throws IOException Exception in I/O
    */
   public void readResults(byte[] data, Model model) throws IOException {
     ByteArrayInputStream iS = new ByteArrayInputStream(data);
@@ -295,6 +299,14 @@ public class DataManager implements RemoteDataManager, Serializable {
     dS.writeUTF(loading.getLabel());
     
     //Writing Loading Nodal Loads
+    dS.write(this.writeNodalLoading(dS, loading, rank));
+    
+    //Writing Element Line Loads
+    dS.write(this.writeElementLineLoading(dS, loading, rank));
+
+  }
+  
+  private byte[] writeNodalLoading(DataOutputStream dS, FemLoading loading, int rank) throws IOException {
     HashMap<Node, PointValues> lmap = loading.getNodalValues();
     ByteArrayOutputStream iS2 = new ByteArrayOutputStream();
     DataOutputStream dS2 = new DataOutputStream(iS2);
@@ -311,20 +323,81 @@ public class DataManager implements RemoteDataManager, Serializable {
       }
     }
     dS.writeInt(count);
-    dS.write(iS2.toByteArray());  
+    dS.flush();
+    dS.close();
+    return iS2.toByteArray();
   }
   
-  private FemLoading readLoading(DataInputStream dS, ArrayList<Node> nodeList) throws IOException {
+  @SuppressWarnings("unchecked")
+  private byte[] writeElementLineLoading(DataOutputStream dS, FemLoading loading, int rank) throws IOException {
+    HashMap<Element, ArrayList<ElementLoad>> elmLineLoads = loading.getElmLineLoads();
+    ByteArrayOutputStream iS2 = new ByteArrayOutputStream();
+    DataOutputStream dS2 = new DataOutputStream(iS2);
+    int count = 0;
+    
+    for (HashMap.Entry<Element, ArrayList<ElementLoad>> entry: elmLineLoads.entrySet()) {
+      Element element = entry.getKey();
+      ArrayList<ElementLoad> elementLoadList = entry.getValue();
+      TreeSet<Integer> rankList = (TreeSet<Integer>) element.getElementValues(Element.RANK);
+      
+      if (rankList.contains(rank)) {
+        count++;
+        //Element Name and Loads Quantity
+        dS2.writeUTF(element.getLabel());
+        dS2.writeInt(elementLoadList.size());
+        
+        for (ElementLoad elementLoad : elementLoadList) {
+          //Quantity of Point Loads
+          dS2.writeInt(elementLoad.getNumberOfLoads());
+          for (PointLoad ptLoad : elementLoad.getPointLoadsList()) {
+            //Writing Point Loads' Coordinates
+            dS2.writeDouble(ptLoad.getCoord().getX());
+            dS2.writeDouble(ptLoad.getCoord().getY());
+            dS2.writeDouble(ptLoad.getCoord().getZ());
+            
+            //Writing Point Loads' Load
+            DoublePointValues dpv = ptLoad.getLoads();
+            dS2.writeInt(dpv.getSize());
+            for (double value : dpv.getDoublePointValue()) {
+              dS2.writeDouble(value);
+            }
+          }
+        }
+      }
+    }
+    dS.writeInt(count);
+    dS.flush();
+    dS.close();
+    return iS2.toByteArray();
+  }
+  
+  private FemLoading readLoading(DataInputStream dS, Model model) throws IOException {
     FemLoading loading = new FemLoading();
     
     //Reading Loading Label
     loading.setLabel(dS.readUTF());
+    //Reading NodalLoad
+    this.readNodalLoad(dS, model, loading);
+    //Readin ElementLineLoad
+    this.readElementLineLoad(dS, model, loading);
     
-    //Reading Loading Nodal Loads
+    return loading;
+  }
+
+  /**Read serialization of FemLoading's NodalLoads.
+   * @param dS datainputstream
+   * @param model instance of model
+   * @param loading FemLoading to fill NodalLoads
+   * @return FemLoading with NodalLoads
+   * @throws IOException Exception in I/O
+   */
+  public FemLoading readNodalLoad(DataInputStream dS, Model model, FemLoading loading) throws IOException {
     int size = dS.readInt();
+    
+    //Iterate through 
     for (int i = 0; i < size; i++) {
       String nodeLabel = dS.readUTF();
-      for (Node node : nodeList) {
+      for (Node node : model.getNodesList()) {
         if (node.getLabel().equals(nodeLabel)) {
           int nDof = ((StringPointValues) node.getNodeValuesObject(Node.DOF_LABELS)).getSize();
           DoublePointValues dpv = new DoublePointValues();
@@ -337,7 +410,51 @@ public class DataManager implements RemoteDataManager, Serializable {
     }
     return loading;
   }
-
+  
+  
+  /**Read serialization of FemLoading's ElementLineLoads .
+   * @param dS datainputstream
+   * @param model instance of model
+   * @param loading FemLoading to fill ElementLineLoads
+   * @return FemLoading with ElementLineLoads
+   * @throws IOException Exception in I/O
+   */
+  public FemLoading readElementLineLoad(DataInputStream dS, Model model, FemLoading loading) throws IOException {
+    int numElementLineLoads = dS.readInt();
+    
+    //Iterate through elements
+    for (int i = 0; i < numElementLineLoads; i++) {
+      String eLabel = dS.readUTF();
+      Element elm = model.getElement(eLabel);
+      ElementLoad elmLoad = new ElementLineLoad();
+      int numLineLoadList = dS.readInt();
+      int numPointLoads = dS.readInt();
+      ArrayList<ElementLoad> elmLoadList = new ArrayList<ElementLoad>(numLineLoadList);
+      
+      //Iterate through number of point loads
+      for (int j = 0; j < numPointLoads; j++) {
+        PointLoad ptLoad = new PointLoad();
+        //Setting Coordinates
+        double x = dS.readDouble();
+        double y = dS.readDouble();
+        double z = dS.readDouble();
+        ptLoad.setCoord(x, y, z);
+        //Setting Loads
+        int numLoads = dS.readInt();
+        DoublePointValues dpv = new DoublePointValues();
+        for (int k = 0; k < numLoads; k++) {
+          dpv.addPointValue(dS.readDouble());
+        }
+        ptLoad.setLoad(dpv);
+        elmLoad.add(ptLoad);
+      }
+      elmLoad.initShape();
+      elmLoadList.add(elmLoad);
+      loading.setElmLineLoad(elm, elmLoadList);
+    }
+   
+    return loading;
+  }
   
   static void printMatrix(double[][] matrix) {
     int a = matrix.length;
@@ -457,8 +574,8 @@ public class DataManager implements RemoteDataManager, Serializable {
   }
   
   
-  /**
-   * @param arrData
+  /**Method to send remote results to INSANE.
+   * @param arrData arraylist of arrays byte with serialized results
    */
   public void sendRemoteResults(ArrayList<byte[]> arrData) {
     try {
@@ -480,7 +597,7 @@ public class DataManager implements RemoteDataManager, Serializable {
   }
   
   
-  /**
+  /**Own implementation of ByteArrayOutputStream with buffer size.
    * @author gabriela
    *
    */
