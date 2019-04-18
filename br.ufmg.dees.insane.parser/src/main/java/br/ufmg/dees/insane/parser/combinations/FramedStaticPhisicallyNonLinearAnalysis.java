@@ -94,7 +94,9 @@ import java.util.HashMap;
 import java.util.LinkedList;
 
 /**
- * A class to combine the numerical core classes resulting in a framed static non linear analysis.
+ * A class to combine the numerical core classes resulting in a framed static
+ * non linear analysis.
+ * 
  * @author Samuel Penna & Roque Pitangueira & Carlos Belem & Debora Cordeiro.
  * @since 18/05/2010
  */
@@ -112,7 +114,9 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
   }
 
   /**
-   * Constructs a Framed Static Phisically Non Linear Analysis and assigns the chosen analysis model.
+   * Constructs a Framed Static Phisically Non Linear Analysis and assigns the
+   * chosen analysis model.
+   * 
    * @param analysisModelLabel the label of the chosen analysis model
    */
   public FramedStaticPhisicallyNonLinearAnalysis(String analysisModelLabel) {
@@ -341,6 +345,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 
   /**
    * Allows the degeneration creation.
+   * 
    * @param data the data structure
    * @return the map
    */
@@ -389,7 +394,8 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
       icxy += dA * (((IPoint3d) data.getFacesList().get(i).getValue("point")).getX() - xC) * (((IPoint3d) data.getFacesList().get(i).getValue("point")).getY() - yC);
     }
 
-    // Moment of inertia (xC, yC) applying Parallel Axis Theorem... (iC = i - area * d * d)
+    // Moment of inertia (xC, yC) applying Parallel Axis Theorem... (iC = i -
+    // area * d * d)
     double icx = ix - a * yC * yC;
     double icy = iy - a * xC * xC;
 
@@ -569,11 +575,11 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
       if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))) {
         model.add((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
       }
-      
+
       if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial())) {
         Degeneration dg = (Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"));
         ArrayList<Material> list = dg.getMaterialsList();
-        for(int cont=0;cont<list.size();cont++) {
+        for (int cont = 0; cont < list.size(); cont++) {
           model.add(list.get(cont));
         }
       }
@@ -784,17 +790,17 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     int b = 0;
     int c = 0;
 
-    //just to avoid warnings... correct checking must be implemented
+    // just to avoid warnings... correct checking must be implemented
     a = 0;
     b = 0;
     c = 0;
-    
+
     int d = 0;
     int e = 0;
     int f = 0;
     int g = 0;
 
-    //just to avoid warnings... correct checking must be implemented
+    // just to avoid warnings... correct checking must be implemented
     d = 0;
     e = 0;
 
@@ -869,7 +875,6 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     return msg;
   }
 
-
   @Override
   public HashMap<String, HalfEdgeDataStructure> getDegenerationsDataStructureMap() {
     return degenerationsDataStructureMap;
@@ -887,6 +892,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 
   /**
    * Returns the continuousPointModel.
+   * 
    * @return the continuousPointModel
    */
   public ContinuousPointModel getContinuousPointModel() {
@@ -895,6 +901,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 
   /**
    * Sets ContinuousPointModel.
+   * 
    * @param continuousPointModel the continuousPointModel to set
    */
   public void setContinuousPointModel(ContinuousPointModel continuousPointModel) {
@@ -913,5 +920,5 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
     }
     return list;
   }
-  
+
 }

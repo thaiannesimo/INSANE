@@ -119,6 +119,10 @@ public class MlfoCmFixedScPlaneStressCrackCsdaFilter extends MlfConstitutiveMode
     double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
     double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
 
+    Tensor mnc = new Tensor(3);
+    mnc.setElement(0, 0, 1.0);
+    mnc.setElement(1, 4, 1.0);
+
     double dE1111Dw1 = (e0 / ((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0)) - ((e0 * (v * v) * (w1 - 1.0) * (w2 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2)));
     double dE1111Dw2 = -(e0 * (v * v) * (w1 - 1.0) * (w1 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2));
     double dE1122Dw1 = ((e0 * (v * v * v) * (w1 - 1.0) * (w2 - 1.0) * (w2 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2))) - ((e0 * v * (w2 - 1.0)) / ((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0));
@@ -129,10 +133,6 @@ public class MlfoCmFixedScPlaneStressCrackCsdaFilter extends MlfConstitutiveMode
     double dE2222Dw2 = (e0 / ((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0)) - ((e0 * (v * v) * (w1 - 1.0) * (w2 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2)));
     double dE1212Dw1 = (-(e0 * (w2 - 1.0)) / (w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0)) - ((e0 * (w1 - 1.0) * (w2 - 1.0) * (2.0 * v * (w2 - 1.0) - 1.0)) / (Math.pow(w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0, 2)));
     double dE1212Dw2 = (-(e0 * (w1 - 1.0)) / (w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0)) - ((e0 * (w1 - 1.0) * (w2 - 1.0) * (2.0 * v * (w1 - 1.0) - 1.0)) / (Math.pow(w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0, 2)));
-
-    Tensor mnc = new Tensor(3);
-    mnc.setElement(0, 0, 1.0);
-    mnc.setElement(1, 4, 1.0);
 
     Tensor mm = new Tensor(5);
     mm.setElement(0, 0, dE1111Dw1 * mnc.getElement(0, 0));

@@ -103,7 +103,7 @@ public class ContoursElementResultsComposer implements Composable {
         contourElementsDiscontinuousCompose();
       }
     }
-    
+
     // drawing the nodal plot contours on deformed shape
     if (this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.view.getViewState().isInAction()) {
       this.key = this.nodalsPlotContoursState.getKeyValue();
@@ -203,16 +203,13 @@ public class ContoursElementResultsComposer implements Composable {
 
           Loop loop = t.getLoopList().get(0);
           ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
-          ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min,
-              isLine);
+          ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min, isLine);
           resLimits = calc.getRespLimits();
           for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
             HalfEdge he = loop.getHalfEdgeList().get(j);
             // if (solid.getValues().containsKey(key)) {
-            @SuppressWarnings("unchecked")
-            double value = (Double) ((ArrayList<Double>) solid.getValue(key)).get(j);
             Vertex v = he.getVertex();
-            
+
             if (((Double) v.getValue(meshvisualizable.getXKey())) == null) {
               v.setValue(meshvisualizable.getXKey(), new Double(0));
             }
@@ -222,14 +219,13 @@ public class ContoursElementResultsComposer implements Composable {
             if (((Double) v.getValue(meshvisualizable.getZKey())) == null) {
               v.setValue(meshvisualizable.getZKey(), new Double(0));
             }
-            double x = v.getCoords().getX()
-                + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
-            double y = v.getCoords().getY()
-                + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
-            double z = v.getCoords().getZ()
-                + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
+            double x = v.getCoords().getX() + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
+            double y = v.getCoords().getY() + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
+            double z = v.getCoords().getZ() + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
             IPoint3d p = new IPoint3d(x, y, z);
-
+            
+            @SuppressWarnings("unchecked")
+            double value = (Double) ((ArrayList<Double>) solid.getValue(key)).get(j);
             calc.addVertex(p, value);
             // }
           }
@@ -337,8 +333,7 @@ public class ContoursElementResultsComposer implements Composable {
 
           Loop loop = t.getLoopList().get(0);
           ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
-          ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min,
-              isLine);
+          ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min, isLine);
           resLimits = calc.getRespLimits();
           for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
             HalfEdge he = loop.getHalfEdgeList().get(j);
@@ -361,8 +356,7 @@ public class ContoursElementResultsComposer implements Composable {
     }
 
   }
-  
-  
+
   @Override
   public void display(GLAutoDrawable drawable) {
     GL2 gl = drawable.getGL().getGL2();
@@ -375,6 +369,7 @@ public class ContoursElementResultsComposer implements Composable {
 
   /**
    * drawDiscontinuousContours.
+   * 
    * @param gl jogl Graphic library.
    */
   private void drawDiscontinuousContours(GL2 gl) {
@@ -394,14 +389,14 @@ public class ContoursElementResultsComposer implements Composable {
         Color color = (this.scaleColorsVisualizable.getColorsPalette().get(j - 1));
         color.getRGBColorComponents(colorsB);
         gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-        
+
         Contour contour = contoursList.get(j - 1);
         for (int i = 0; i < contour.getContoursVertices().size(); i++) {
           IPoint3d p = contour.getContoursVertices().get(i);
           gl.glVertex3d(p.getX(), p.getY(), p.getZ());
         }
         gl.glEnd();
-       // gl.glFlush();
+        // gl.glFlush();
         gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
         inc -= 0.01;
       }
@@ -427,7 +422,7 @@ public class ContoursElementResultsComposer implements Composable {
             gl.glVertex3d(p.getX(), p.getY(), p.getZ());
           }
           gl.glEnd();
-     //     gl.glFlush();
+          // gl.glFlush();
           gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
           inc -= 0.01;
         }
@@ -580,7 +575,7 @@ public class ContoursElementResultsComposer implements Composable {
   public void select(IPoint3d p) {
     // TODO Auto-generated method stub
   }
-  
+
   @Override
   public void selectAll() {
     // TODO Auto-generated method stub

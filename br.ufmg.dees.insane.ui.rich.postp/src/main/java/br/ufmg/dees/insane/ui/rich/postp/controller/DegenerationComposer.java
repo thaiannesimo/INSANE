@@ -147,6 +147,7 @@ public class DegenerationComposer implements Composable {
    * 
    * @param drawable drawable.
    */
+  @SuppressWarnings("unused")
   private void degenerationsDraw(GLAutoDrawable drawable) {
     double delta = ((IView) this.view).getViewState().getGeneralVisualizable().getDrawUnit() / 2.0;
     GL2 gl = drawable.getGL().getGL2();

@@ -1748,6 +1748,13 @@ public class FillHedsFromElementsData {
   //faz a leitura e inicializa corretamente malhas de elementos planos
   //Não faz leitura de modelo de concreto armado com armadura discreta. As barras de aço não são criadas
   //Não faz a leitura correta de malha com sólidos
+  /**
+   * createFace1.
+   * @param heModel heModel
+   * @param vertices vertices
+   * @param faceId faceId
+   * @param solid solid
+   */
   public static void createFace1(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId, Solid solid) {
     LinkedList<Edge> edges = heModel.getEdgesList();
 

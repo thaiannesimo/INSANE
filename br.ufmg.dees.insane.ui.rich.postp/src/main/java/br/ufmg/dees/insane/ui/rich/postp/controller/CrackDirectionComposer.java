@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.ui.rich.postp.controller;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.DirectionDraw;
 import br.ufmg.dees.insane.commons.draw.Draw;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingArea;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.commons.visualizable.DegenerationVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
@@ -42,7 +41,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import com.jogamp.opengl.GL2;
 import com.jogamp.opengl.GLAutoDrawable;
-import com.jogamp.opengl.util.gl2.GLUT;
 
 import java.awt.Point;
 import java.util.ArrayList;
@@ -57,13 +55,10 @@ import java.util.LinkedList;
 public class CrackDirectionComposer implements Composable {
 
   private IView view;
-  private DrawingArea da;
-  private PostpController controller;
   private ArrayList<Draw> crackDirectionDraw = new ArrayList<Draw>();
   public static final String CRACK_DIRECTION_COMPOSER = "CRACK_DIRECTION_COMPOSER";
   private LinkedList<Solid> solidsList;
   private DegenerationVisualizable degenerationVisualizable;
-  private GLUT glut = new GLUT();
 
   /**
    * The Default constructor.
@@ -80,8 +75,6 @@ public class CrackDirectionComposer implements Composable {
    */
   public CrackDirectionComposer(IView view, HalfEdgeDataStructure model) {
     this.view = view;
-    da = this.view.getDrawingArea();
-    controller = (PostpController) this.view.getController();
     this.solidsList = model.getSolidsList();
     this.degenerationVisualizable = ((PostpViewState) view.getViewState()).getDegenerationVisualizable();
   }

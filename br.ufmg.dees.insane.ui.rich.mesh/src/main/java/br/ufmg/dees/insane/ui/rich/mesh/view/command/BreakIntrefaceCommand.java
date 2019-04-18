@@ -40,34 +40,34 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.BreakInterfaceDialog;
  */
 public class BreakIntrefaceCommand implements Command {
 
-	private InternalInterface intFrame;
-	private Controller controller;
+  private InternalInterface intFrame;
+  private Controller controller;
 
-	/**
-	 * Constructor.
-	 * 
-	 * @param parent parent InternalInterface
-	 */
-	public BreakIntrefaceCommand(InternalInterface parent) {
-		this.intFrame = parent;
-		this.controller = (Controller) ((IView) intFrame.getView()).getController();
-		controller.deSelectAll();
-	}
+  /**
+   * Constructor.
+   * 
+   * @param parent parent InternalInterface
+   */
+  public BreakIntrefaceCommand(InternalInterface parent) {
+    this.intFrame = parent;
+    this.controller = (Controller) ((IView) intFrame.getView()).getController();
+    controller.deSelectAll();
+  }
 
-	@Override
-	public void execute() {
-		BreakInterfaceDialog dlg = new BreakInterfaceDialog(intFrame, false);
-		dlg.setVisible(true);
-	}
+  @Override
+  public void execute() {
+    BreakInterfaceDialog dlg = new BreakInterfaceDialog(intFrame, false);
+    dlg.setVisible(true);
+  }
 
-	@Override
-	public void undo() {
+  @Override
+  public void undo() {
 
-	}
+  }
 
-	@Override
-	public void redo() {
+  @Override
+  public void redo() {
 
-	}
+  }
 
 }

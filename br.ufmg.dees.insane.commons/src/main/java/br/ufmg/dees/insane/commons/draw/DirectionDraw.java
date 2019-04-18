@@ -98,7 +98,6 @@ public class DirectionDraw extends Draw {
       gl.glVertex3d(x, y, z);
       gl.glEnd();
 
-      IPoint3d p1 = new IPoint3d(this.point.getX(), this.point.getY(), this.point.getZ());
       IPoint3d p2 = new IPoint3d(point.getX() + this.vector.getElement(0) * delta, point.getY() + this.vector.getElement(1) * delta, point.getZ() + this.vector.getElement(2) * delta);
 
       IPoint3d p3 = new IPoint3d(point.getX() + this.vector.getElement(0) * delta - 0.25 * delta, point.getY() + this.vector.getElement(1) * delta + 0.15 * delta, point.getZ() + this.vector.getElement(2) * delta + 0.25 * delta);
@@ -116,6 +115,8 @@ public class DirectionDraw extends Draw {
       colors = new float[3];
       this.getColor().getRGBColorComponents(colors);
       gl.glColor3f(255, 0, 0);
+
+      IPoint3d p1 = new IPoint3d(this.point.getX(), this.point.getY(), this.point.getZ());
       gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
       gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
       gl.glEnd();
