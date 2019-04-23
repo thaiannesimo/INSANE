@@ -1,7 +1,18 @@
+/*
+ *  How to debug this class running MPI:
+ *  Each process must start separately in order to allow different 
+ *  addresses for remote application port (see startProcessBuilder method).
+ *  After calling startProcessBuilder, the processes will stay on hold, waiting 
+ *  for a remote debugging to start. For this, go to Debug Configurations and 
+ *  create a Remote Java Application. Select this project and write the port to attach
+ *  the remote debugging. You must create one Remote Java Application for each process started.
+ *  Then, put the needed breakpoints and start all Remote Java Application.
+ * */
+
 package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.assembler.ParallelAssembler;
-import br.ufmg.dees.insane.solution.datamanager.DataManager;
+import br.ufmg.dees.insane.solution.datamanager.SolutionDataManager;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 import java.util.ArrayList;
@@ -10,6 +21,9 @@ import mpi.MPI;
 import mpi.Status;
 
 
+/** The main class for a parallel solution.
+ * @author gabriela
+ */
 public class ParallelSolutionApplication {
 
   public static ArrayList<Long> tempos = new ArrayList<Long>();
@@ -23,7 +37,7 @@ public class ParallelSolutionApplication {
     MPI.Init(args);
     int rank = MPI.COMM_WORLD.getRank();
     int size = MPI.COMM_WORLD.getSize();
-    DataManager dataManager = new DataManager();
+    SolutionDataManager dataManager = new SolutionDataManager();
     dataManager.rank = rank;
     dataManager.size =  size;
     byte[] data = null;
@@ -88,7 +102,7 @@ public class ParallelSolutionApplication {
    * @return an instance of solution
    * @throws Exception Exception in I/O
    */
-  public static byte[] scatterData(DataManager dataManager, ArrayList<byte[]> dataToSend) throws Exception {
+  public static byte[] scatterData(SolutionDataManager dataManager, ArrayList<byte[]> dataToSend) throws Exception {
     int rank = dataManager.rank;
     int size = dataManager.size;
     if (rank == 0) {
@@ -121,7 +135,7 @@ public class ParallelSolutionApplication {
    * @param numLoadCombination
    * @throws Exception
    */
-  public static void gatterData(DataManager dataManager, ArrayList<byte[]> arrData, int numLoadCombination) throws Exception {
+  public static void gatterData(SolutionDataManager dataManager, ArrayList<byte[]> arrData, int numLoadCombination) throws Exception {
     int rank = dataManager.rank;
     int size = dataManager.size;
     if (rank == 0) {
@@ -136,8 +150,12 @@ public class ParallelSolutionApplication {
         }
       }
       long end = System.nanoTime();
+      ParallelSolutionApplication.tempos.add(end - start);
       
+      start = System.nanoTime();
       dataManager.sendRemoteResults(arrData);
+      end = System.nanoTime();
+      ParallelSolutionApplication.tempos.add(end - start);
       
     } else {
       for (int i = 0; i < numLoadCombination; i++) {
