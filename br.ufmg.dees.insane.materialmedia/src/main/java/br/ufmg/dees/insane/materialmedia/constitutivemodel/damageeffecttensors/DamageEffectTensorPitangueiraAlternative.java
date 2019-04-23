@@ -13,7 +13,7 @@ import java.util.HashMap;
  */
 public class DamageEffectTensorPitangueiraAlternative extends DamageEffectTensor {
 
-  public static final String type = DamageEffectTensorPrincipalDirections.class.getSimpleName();
+  public static final String type = DamageEffectTensorPitangueiraAlternative.class.getSimpleName();
   
   /**
    * The default constructor.
