@@ -1006,7 +1006,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         text = xmlElement.getText().trim();
         // Solvertype = 6 default Crout
         if (text.equals("")) {
-          text = "6";
+          text = "1";
         }
         SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
         solution.setSolverType(solverType);
