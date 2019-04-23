@@ -800,9 +800,12 @@ public class FillingModelDataFromAnsysFiles {
     md.setCar(loading);
   }
   
-  /**
-   * @param fi
-   * @param md
+  /**Read list of surface forces (SFLIST) from ANSYS. 
+   * This method is NOT interpreting the surface forces as a normal surface pressure,
+   *  it is just reading the normal component and using as the x-component
+   *  of a line load and using 0 as a value for the y-component.
+   * @param fi file SFLIST
+   * @param md instance of transcription model
    */
   public static void readElementLineLoads(FileReader fi, TranscriptionModel md) {
     LoadingTranscription loading = md.getCar();
