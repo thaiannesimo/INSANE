@@ -39,7 +39,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.TreeSet;
 
-public class DataManager implements RemoteDataManager, Serializable {
+public class SolutionDataManager implements RemoteSolutionDataManager, Serializable {
   
   private static final long serialVersionUID = 1L;
   public int size; 
@@ -592,7 +592,7 @@ public class DataManager implements RemoteDataManager, Serializable {
   public void sendRemoteDataManager() {
     try {
       registry = LocateRegistry.createRegistry(5099);
-      RemoteDataManager stub = (RemoteDataManager) UnicastRemoteObject.exportObject(this, 5099);
+      RemoteSolutionDataManager stub = (RemoteSolutionDataManager) UnicastRemoteObject.exportObject(this, 5099);
       registry.bind("dataManager", stub);
     } catch (Exception err) {
       System.out.println(err);
@@ -611,7 +611,7 @@ public class DataManager implements RemoteDataManager, Serializable {
     try {
       for (String bindingName : registry.list()) {
         if (bindingName.equals("dataManager")) {
-          RemoteDataManager stub = (RemoteDataManager) registry.lookup(bindingName);
+          RemoteSolutionDataManager stub = (RemoteSolutionDataManager) registry.lookup(bindingName);
           ArrayList<byte[]> rcv = stub.sendRemoteByte();
           return rcv;
         }
@@ -635,7 +635,7 @@ public class DataManager implements RemoteDataManager, Serializable {
     try {
       for (String bindingName : registry.list()) {
         if (bindingName.equals("dataManager")) {
-          RemoteDataManager stub = (RemoteDataManager) registry.lookup(bindingName);
+          RemoteSolutionDataManager stub = (RemoteSolutionDataManager) registry.lookup(bindingName);
           stub.setRemoteByte(arrData);
 
         }
