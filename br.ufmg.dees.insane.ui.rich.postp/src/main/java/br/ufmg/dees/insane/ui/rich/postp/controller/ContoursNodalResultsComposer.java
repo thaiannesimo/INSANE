@@ -469,13 +469,13 @@ public class ContoursNodalResultsComposer implements Composable {
           Vertex v = he.getVertex();
 
           if (((Double) v.getValue(meshvisualizable.getXKey())) == null) {
-            v.setValue(meshvisualizable.getXKey(), new Double(0));
+            v.setValue(meshvisualizable.getXKey(), 0.0);
           }
           if (((Double) v.getValue(meshvisualizable.getYKey())) == null) {
-            v.setValue(meshvisualizable.getYKey(), new Double(0));
+            v.setValue(meshvisualizable.getYKey(), 0.0);
           }
           if (((Double) v.getValue(meshvisualizable.getZKey())) == null) {
-            v.setValue(meshvisualizable.getZKey(), new Double(0));
+            v.setValue(meshvisualizable.getZKey(), 0.0);
           }
           double x = v.getCoords().getX() + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
           double y = v.getCoords().getY() + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
@@ -600,13 +600,13 @@ public class ContoursNodalResultsComposer implements Composable {
         HalfEdge he = loop.getHalfEdgeList().get(j);
         Vertex v = he.getVertex();
         if (((Double) v.getValue(meshvisualizable.getXKey())) == null) {
-          v.setValue(meshvisualizable.getXKey(), new Double(0));
+          v.setValue(meshvisualizable.getXKey(), 0.0);
         }
         if (((Double) v.getValue(meshvisualizable.getYKey())) == null) {
-          v.setValue(meshvisualizable.getYKey(), new Double(0));
+          v.setValue(meshvisualizable.getYKey(), 0.0);
         }
         if (((Double) v.getValue(meshvisualizable.getZKey())) == null) {
-          v.setValue(meshvisualizable.getZKey(), new Double(0));
+          v.setValue(meshvisualizable.getZKey(), 0.0);
         }
 
         double[] coords = new double[3];
