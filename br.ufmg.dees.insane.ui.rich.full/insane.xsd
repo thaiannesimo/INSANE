@@ -350,9 +350,17 @@
   </xs:complexType>
   </xs:element>
 
+  <xs:element name="CrackTipStrategy">
+  <xs:complexType>
+   	<xs:all>
+  		<xs:element minOccurs="1" ref="Type" />
+		<xs:element minOccurs="0" ref="IPnumber"/>
+	</xs:all>
+  </xs:complexType>
+  </xs:element>
+  
   <xs:element name="Type" type="xs:string"/>
   <xs:element name="IPnumber" type="xs:integer"/>
-  <xs:element name="CrackTipStrategy" type="xs:string"/>
 
 
   <!-- ************************************************************************************************************************** -->

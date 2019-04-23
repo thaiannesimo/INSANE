@@ -1912,12 +1912,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // Read "<CrackTipStrategy>"
         OMElement ctstElement = xmlElement.getFirstChildWithName(new QName(ns, "CrackTipStrategy"));
         if(!(ctstElement == null)) {
-          text = ctstElement.getText().trim();
-          if(text.equals("MappingAndSubdivisionOfElements")) {
-            crackTipStrategy = new MappingAndSubdivisionOfElements();
-            numIntegrationDm.setCrackTipRedefinition(crackTipStrategy);
-            crackTipStrategy.setModel(model);
-          }    
+          
+          // Read <Type>
+          OMElement crackTipType = ctstElement.getFirstChildWithName(new QName(ns, "Type"));
+          if(!(crackTipType == null)){
+            text = crackTipType.getText().trim();
+            if(text.equals("MappingAndSubdivisionOfElements")) {
+              crackTipStrategy = new MappingAndSubdivisionOfElements();
+              numIntegrationDm.setCrackTipRedefinition(crackTipStrategy);
+              crackTipStrategy.setModel(model);
+            }
+          }  
+          
+          // Read <IPnumber>
+          OMElement splitIPnumber = ctstElement.getFirstChildWithName(new QName(ns, "IPnumber"));
+          if(!(splitIPnumber == null)) {
+            text = splitIPnumber.getText().trim();
+            crackTipStrategy.setIpNumber(Integer.parseInt(text));
+          }        
+          
        } // end of if (!(xmlElement==null))
     } catch (Exception e) {
       System.out.println("Error fill Numerical Integration Data Manager!");
