@@ -53,6 +53,8 @@ import br.ufmg.dees.insane.analysismodel.SpaceTruss;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.ParallelAssembler;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -63,6 +65,7 @@ import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.io.Serializable;
@@ -74,7 +77,7 @@ import java.util.Scanner;
 /**
  * A class representing a Parallel Steady State solution.
  */
-public class SteadyStateParallel extends Solution implements Observer, Serializable {
+public class SteadyStateParallel extends ParallelSolution implements Observer, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -92,11 +95,26 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
   public void setAssembler(Assembler asb) {
     this.assembler = (ParallelAssembler) asb;
     this.assembler.init();
+    int cores = 3;
+    //int cores = Runtime.getRuntime().availableProcessors();
+    ArrayList<ArrayList<Node>> rankNodeList = new ArrayList<ArrayList<Node>>();
+    ArrayList<ArrayList<Element>> rankElementList = new ArrayList<ArrayList<Element>>();
+    assembler.partitionDomains(cores, rankNodeList, rankElementList);
+    assembler.numberEquationsParallel(rankNodeList);
+    
+    this.dataManager.setNodeList(rankNodeList);
+    this.dataManager.setElementList(rankElementList);
+    this.dataManager.setNumProcesses(rankNodeList.size());
+    
+    try {
+      this.dataManager.writeData(this);
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
   }
 
-  public void setAssemblerParallel(Assembler asb) {
-    this.assembler = (ParallelAssembler) asb;
-    assembler.initParallel();
+  public void setAssemblerParallel(ParallelAssembler asb) {
+    this.assembler = asb;
   }
 
   /**
@@ -122,25 +140,33 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
    * @throws Exception excpetion
    */
   public void executeParallel() throws Exception {
+    long start, end;
     if (assembler.getSizeOfXuGlobal() != 0) {
       LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
       assembler.addLoading(loadCombination);
       
       //Assembling vector of forces
+      start = System.nanoTime();
       IVector b = assembler.getNp();
       sel.setBVector(b);
       sel.addToBVector(assembler.getEp());
       sel.addToBVector(this.getCupXp());
+      end = System.nanoTime();
+      ParallelSolutionApplication.tempos.add(end - start);
       
       //Assembling Cuu
+      start = System.nanoTime();
       IMatrix cuu = assembler.getCuu();
+      end = System.nanoTime();
+      ParallelSolutionApplication.tempos.add(end - start);
+      
       sel.setAMatrix(cuu);
      
-      long start = System.nanoTime();
+      start = System.nanoTime();
       sel.solveEquations();
-      long end = System.nanoTime();
+      end = System.nanoTime();
+      ParallelSolutionApplication.tempos.add(end - start);
       
-      System.out.println("System took " + (end - start) * Math.pow(10, -9) + "s");
       assembler.setXu(sel.getXVector());
 
       if (assembler.getSizeOfXpLocal() > 0) {
@@ -166,15 +192,15 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
   
   @Override
   public void execute() throws Exception {
-    assembler.getDataManager().sendRemoteDataManager();
+    this.dataManager.sendRemoteDataManager();
     long startTime = System.nanoTime();
     this.startProcessBuilder();
     long endTime = System.nanoTime();
     System.out.println("\nSolving System took " + (endTime - startTime) * Math.pow(10, -9) + " s \n");
     
-    ArrayList<byte[]> arrBytes = assembler.getDataManager().getData();
+    ArrayList<byte[]> arrBytes = this.dataManager.getData();
     for (byte[] bytes : arrBytes) {
-      assembler.getDataManager().readResults(bytes, this.assembler.getModel());
+      this.dataManager.readResults(bytes, this.assembler.getModel());
     }
     
     assembler.update();
@@ -312,25 +338,25 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
   }
 
   private void startProcessBuilder() {
-    int cores = assembler.getDataManager().getNumProcesses();
+    int cores = this.dataManager.getNumProcesses();
     String javaExec = System.getenv("JAVA_HOME").concat("/bin/java");
     //Tags in case of error on jni "-XX:+HeapDumpOnOutOfMemoryError", "-Xcheck:jni"
     try {
       ProcessBuilder pb = new ProcessBuilder();
       pb.environment().put("LD_PRELOAD", "/usr/lib/jvm/java-8-oracle/jre/lib/amd64/libjsig.so");
-      pb.command("/home/gabriela/Programas/openmpi/bin/mpirun", "-hostfile", "/home/gabriela/hostfile",
+      /*pb.command("/home/gabriela/Programas/openmpi/bin/mpirun", "-hostfile", "/home/gabriela/hostfile",
           "-np", "1", "" + javaExec, 
           "-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=1040",
-          "-Djava.library.path=/home/gabriela/git/insane2/br.ufmg.dees.insane.util/src/resources/br/ufmg/dees/insane/util/libies_linux",
+          "-Djava.library.path=/home/gabriela/git/insane/br.ufmg.dees.insane.util/src/main/resources/br/ufmg/dees/insane/util/libies_linux_x64",
           "-jar", "/home/gabriela/Desktop/solutionapp2.jar", ":",
           "-np", "1", "" + javaExec, 
           "-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=1041",          
-          "-Djava.library.path=/home/gabriela/git/insane2/br.ufmg.dees.insane.util/src/resources/br/ufmg/dees/insane/util/libies_linux",
+          "-Djava.library.path=/home/gabriela/git/insane/br.ufmg.dees.insane.util/src/main/resources/br/ufmg/dees/insane/util/libies_linux_x64",
           "-jar", "/home/gabriela/Desktop/solutionapp2.jar", ":",
           "-np", "1", "" + javaExec,
           "-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=1042", 
-          "-Djava.library.path=/home/gabriela/git/insane2/br.ufmg.dees.insane.util/src/resources/br/ufmg/dees/insane/util/libies_linux",
-          "-jar", "/home/gabriela/Desktop/solutionapp2.jar", ":");
+          "-Djava.library.path=/home/gabriela/git/insane/br.ufmg.dees.insane.util/src/main/resources/br/ufmg/dees/insane/util/libies_linux_x64",
+          "-jar", "/home/gabriela/Desktop/solutionapp2.jar")
       
       /*pb.command("/home/gabriela/Programas/openmpi/bin/mpirun", "-hostfile", "/home/gabriela/hostfile",
           "-np", "1", "" + javaExec, 
@@ -366,19 +392,19 @@ public class SteadyStateParallel extends Solution implements Observer, Serializa
           "-jar", "/home/gabriela/Desktop/solutionapp.jar")*/
       
       
-      /*pb.command("/home/gabriela/Programas/openmpi/bin/mpirun", "-hostfile", "/home/gabriela/hostfile",
+      pb.command("/home/gabriela/Programas/openmpi/bin/mpirun", "-hostfile", "/home/gabriela/hostfile",
           "-np", "" + cores, "" + javaExec, 
-          "-Djava.library.path=/home/gabriela/git/insane2/br.ufmg.dees.insane.util/src/resources/br/ufmg/dees/insane/util/libies_linux",
-          "-jar", "/home/gabriela/Desktop/solutionapp.jar")*/
+          "-Djava.library.path=/home/gabriela/git/insane/br.ufmg.dees.insane.util/src/main/resources/br/ufmg/dees/insane/util/libies_linux_x64",
+          "-jar", "/home/gabriela/Desktop/solutionapp2.jar")
           
           
-      /*pb.command("/home/gabriela/Programas/openmpi/bin/mpirun", "--hostfile",
+     /*pb.command("/home/gabriela/Programas/openmpi/bin/mpirun", "--hostfile",
               "/home/gabriela/hostfile","-np", "" + cores, "" + javaExec,
-              "-Djava.library.path=/home/gabriela/git/insane/br.ufmg.dees.insane.util/src/main/resources/br/ufmg/dees/insane/util/libies_linux_x64/",
+              "-Djava.library.path=/home/gabriela/git/insane/br.ufmg.dees.insane.util/src/main/resources/br/ufmg/dees/insane/util/libies_linux_x64",
               "-Dfile.encoding=UTF-8",
               "-classpath", "/usr/lib/jvm/java-8-oracle/jre/lib/resources.jar:/usr/lib/jvm/java-8-oracle/jre/lib/rt.jar:/usr/lib/jvm/java-8-oracle/jre/lib/jsse.jar:/usr/lib/jvm/java-8-oracle/jre/lib/jce.jar:/usr/lib/jvm/java-8-oracle/jre/lib/charsets.jar:/usr/lib/jvm/java-8-oracle/jre/lib/jfr.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/cldrdata.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/zipfs.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/nashorn.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/sunjce_provider.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/sunpkcs11.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/sunec.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/jfxrt.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/dnsns.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/jaccess.jar:/usr/lib/jvm/java-8-oracle/jre/lib/ext/localedata.jar:/home/gabriela/git/insane2/br.ufmg.dees.insane.solution/target/classes:/home/gabriela/git/insane2/br.ufmg.dees.insane.analysismodel/target/test-classes:/home/gabriela/git/insane2/br.ufmg.dees.insane.analysismodel/target/classes:/home/gabriela/git/insane2/br.ufmg.dees.insane.util/target/test-classes:/home/gabriela/git/insane2/br.ufmg.dees.insane.util/target/classes:/home/gabriela/git/insane2/br.ufmg.dees.insane.images/target/classes:/home/gabriela/.m2/repository/junit/junit/4.12/junit-4.12.jar:/home/gabriela/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/home/gabriela/.m2/repository/com/googlecode/matrix-toolkits-java/mtj/1.0.4/mtj-1.0.4.jar:/home/gabriela/.m2/repository/net/sourceforge/f2j/arpack_combined_all/0.1/arpack_combined_all-0.1.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/core/1.1.2/core-1.1.2.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_ref-osx-x86_64/1.1/netlib-native_ref-osx-x86_64-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/native_ref-java/1.1/native_ref-java-1.1.jar:/home/gabriela/.m2/repository/com/github/fommil/jniloader/1.1/jniloader-1.1.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_ref-linux-x86_64/1.1/netlib-native_ref-linux-x86_64-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_ref-linux-i686/1.1/netlib-native_ref-linux-i686-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_ref-win-x86_64/1.1/netlib-native_ref-win-x86_64-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_ref-win-i686/1.1/netlib-native_ref-win-i686-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_ref-linux-armhf/1.1/netlib-native_ref-linux-armhf-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_system-osx-x86_64/1.1/netlib-native_system-osx-x86_64-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/native_system-java/1.1/native_system-java-1.1.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_system-linux-x86_64/1.1/netlib-native_system-linux-x86_64-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_system-linux-i686/1.1/netlib-native_system-linux-i686-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_system-linux-armhf/1.1/netlib-native_system-linux-armhf-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_system-win-x86_64/1.1/netlib-native_system-win-x86_64-1.1-natives.jar:/home/gabriela/.m2/repository/com/github/fommil/netlib/netlib-native_system-win-i686/1.1/netlib-native_system-win-i686-1.1-natives.jar:/home/gabriela/.m2/repository/net/sourceforge/parallelcolt/parallelcolt/0.10.0/parallelcolt-0.10.0.jar:/home/gabriela/.m2/repository/net/sourceforge/jplasma/jplasma/1.2.0/jplasma-1.2.0.jar:/home/gabriela/.m2/repository/net/sourceforge/jplasma/core-lapack/0.1/core-lapack-0.1.jar:/home/gabriela/.m2/repository/net/sourceforge/jtransforms/jtransforms/2.4.0/jtransforms-2.4.0.jar:/home/gabriela/.m2/repository/net/sourceforge/csparsej/csparsej/1.1.1/csparsej-1.1.1.jar:/home/gabriela/.m2/repository/net/sourceforge/parallelcolt/optimization/1.0/optimization-1.0.jar:/home/gabriela/.m2/repository/com/googlecode/netlib-java/netlib-java/0.9.3/netlib-java-0.9.3.jar:/home/gabriela/.m2/repository/com/github/rwl/JKLU/1.0.0/JKLU-1.0.0.jar:/home/gabriela/.m2/repository/com/github/rwl/BTFJ/1.0.1/BTFJ-1.0.1.jar:/home/gabriela/.m2/repository/com/github/rwl/AMDJ/1.0.1/AMDJ-1.0.1.jar:/home/gabriela/.m2/repository/com/github/rwl/COLAMDJ/1.0.1/COLAMDJ-1.0.1.jar:/home/gabriela/.m2/repository/insane-jni/flame/1.0/flame-1.0.jar:/home/gabriela/.m2/repository/insane-jni/metis/5.1/metis-5.1.jar:/home/gabriela/.m2/repository/insane-jni/suitesparse/umfpack/5.3.0/umfpack-5.3.0.jar:/home/gabriela/git/insane2/br.ufmg.dees.insane.util/src/jar/petsc.jar:/home/gabriela/git/insane2/br.ufmg.dees.insane.assembler/target/test-classes:/home/gabriela/git/insane2/br.ufmg.dees.insane.assembler/target/classes:/home/gabriela/git/insane2/br.ufmg.dees.insane.materialmedia/target/test-classes:/home/gabriela/git/insane2/br.ufmg.dees.insane.materialmedia/target/classes:/home/gabriela/git/insane2/br.ufmg.dees.insane.continuouspointmodel/target/test-classes:/home/gabriela/git/insane2/br.ufmg.dees.insane.continuouspointmodel/target/classes:/home/gabriela/git/insane2/br.ufmg.dees.insane.model/target/test-classes:/home/gabriela/git/insane2/br.ufmg.dees.insane.model/target/classes:/home/gabriela/git/insane2/br.ufmg.dees.insane.geometry/target/classes:/home/gabriela/Programas/openmpi/lib/mpi.jar", 
-              "br.ufmg.dees.insane.solution.ParallelSolutionApplication")
-          .redirectErrorStream(true);*/
+              "br.ufmg.dees.insane.solution.ParallelSolutionApplication")*/
+          .redirectErrorStream(true);
       Process p = pb.start();
       inheritIo(p.getInputStream(), System.out);
       inheritIo(p.getErrorStream(), System.err);
