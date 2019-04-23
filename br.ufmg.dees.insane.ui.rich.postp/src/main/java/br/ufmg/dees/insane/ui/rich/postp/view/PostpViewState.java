@@ -49,6 +49,7 @@ public class PostpViewState extends ViewState implements Serializable {
   private ContoursElementsResultsVisualizable elementsPlotContoursViewState;
   private ScaleColorsVisualizable scaleColorsViewState;
   private MeshVisualizable meshVisualizable;
+  private DirectionDiscontinuitySurfaceVisualizable directionDiscontinuitySurfaceVisualizable = new DirectionDiscontinuitySurfaceVisualizable();
   private boolean isBackgroundDefault = true;
   private boolean isElementsSelected = false;
   private boolean isNodesSelected = false;
@@ -504,4 +505,12 @@ public class PostpViewState extends ViewState implements Serializable {
     this.isBackgroundDefault = isBackgroundDefault;
   }
 
+  public DirectionDiscontinuitySurfaceVisualizable getDirectionDiscontinuitySurfaceVisualizable() {
+    return directionDiscontinuitySurfaceVisualizable;
+  }
+
+  public void setDirectionDiscontinuitySurfaceVisualizable(DirectionDiscontinuitySurfaceVisualizable directionDiscontinuitySurfaceVisualizable) {
+    this.directionDiscontinuitySurfaceVisualizable = directionDiscontinuitySurfaceVisualizable;
+  }
+  
 }

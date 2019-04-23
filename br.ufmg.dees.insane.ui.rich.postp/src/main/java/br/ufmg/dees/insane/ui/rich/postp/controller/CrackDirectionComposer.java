@@ -30,11 +30,11 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.DirectionDraw;
 import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
-import br.ufmg.dees.insane.commons.visualizable.DegenerationVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.postp.view.DirectionDiscontinuitySurfaceVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -58,7 +58,7 @@ public class CrackDirectionComposer implements Composable {
   private ArrayList<Draw> crackDirectionDraw = new ArrayList<Draw>();
   public static final String CRACK_DIRECTION_COMPOSER = "CRACK_DIRECTION_COMPOSER";
   private LinkedList<Solid> solidsList;
-  private DegenerationVisualizable degenerationVisualizable;
+  private DirectionDiscontinuitySurfaceVisualizable directionVisualizable;
 
   /**
    * The Default constructor.
@@ -76,16 +76,16 @@ public class CrackDirectionComposer implements Composable {
   public CrackDirectionComposer(IView view, HalfEdgeDataStructure model) {
     this.view = view;
     this.solidsList = model.getSolidsList();
-    this.degenerationVisualizable = ((PostpViewState) view.getViewState()).getDegenerationVisualizable();
+    this.directionVisualizable = ((PostpViewState) view.getViewState()).getDirectionDiscontinuitySurfaceVisualizable();
   }
 
   @Override
   public void compose() {
-    if (degenerationVisualizable.isOn()) {
+    if (directionVisualizable.isOn()) {
       if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().size() == 0) {
-        composeDegenenrationDraw();
+        composeDirectionDiscontinuitySurface();
       } else {
-        // composeDegenenrationSelection();
+        
       }
     }
   }
@@ -94,7 +94,7 @@ public class CrackDirectionComposer implements Composable {
    * The method compose the degeneration draw.
    */
   @SuppressWarnings("unchecked")
-  private void composeDegenenrationDraw() {
+  private void composeDirectionDiscontinuitySurface() {
     crackDirectionDraw = new ArrayList<Draw>();
     for (int i = 0; i < solidsList.size(); i++) {
       Solid solid = solidsList.get(i);
@@ -107,31 +107,12 @@ public class CrackDirectionComposer implements Composable {
     }
   }
 
-  // /**
-  // * The method compose the degeneration draw.
-  // */
-  // @SuppressWarnings("unchecked")
-  // private void composeDegenenrationSelection() {
-  // degenerationDraw = new ArrayList<Draw>();
-  // for (int i = 0; i < solidsList.size(); i++) {
-  // Solid solid = solidsList.get(i);
-  // LinkedList<Vertex> vList = (LinkedList<Vertex>)
-  // solid.getValue("DegenerationsPoints");
-  // for (int j = 0; j < vList.size(); j++) {
-  // Vertex v = vList.get(j);
-  // if (((PostpController) ((IView)
-  // view).getController()).getVisibleVerticesList().contains(v)) {
-  // VertexDraw point = new VertexDraw(v.getCoords(), this.view, v);
-  // degenerationDraw.add(point);
-  // }
-  // }
-  // }
-  // }
+
 
   @Override
   public void display(GLAutoDrawable dr) {
-    if (this.degenerationVisualizable.isOn() && !this.view.getViewState().isInAction()) {
-      degenerationsDraw(dr);
+    if (this.directionVisualizable.isOn() && !this.view.getViewState().isInAction()) {
+      directionDiscontinuitySurfaceDraw(dr);
     }
   }
 
@@ -140,77 +121,29 @@ public class CrackDirectionComposer implements Composable {
    * 
    * @param drawable drawable.
    */
-  private void degenerationsDraw(GLAutoDrawable drawable) {
+  private void directionDiscontinuitySurfaceDraw(GLAutoDrawable drawable) {
     double delta = ((IView) this.view).getViewState().getGeneralVisualizable().getDrawUnit() / 2.0;
     GL2 gl = drawable.getGL().getGL2();
     for (int i = 0; i < crackDirectionDraw.size(); i++) {
       DirectionDraw pD = (DirectionDraw) crackDirectionDraw.get(i);
       pD.setDelta(delta);
       pD.draw(gl);
-      // Vertex v = (IVector) pD.getRepresents();
-      // if (controller.getSelectedVerticesList().contains(v)) {
-      // pD.setSelected(true);
-      // pD.setSize(5);
-      // pD.setColor(view.getViewState().getSelectionVisualizable().getVertexSelectedColor());
-      // pD.draw(gl);
-      // } else {
-      // pD.setColor(degenerationVisualizable.getColor());
-      // pD.setSize(5);
-      // pD.draw(gl);
-      // }
-
     }
   }
 
   @Override
   public void select(IPoint3d p) {
-    // if (degenerationVisualizable.isSelectable()) {
-    // for (int i = 0; i < degenerationDraw.size(); i++) {
-    // VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
-    // if (draw.contains(p) &&
-    // !controller.getSelectedVerticesList().contains((Vertex)
-    // draw.getRepresents())) {
-    // controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-    // controller.getSelections().add((Vertex) draw.getRepresents());
-    // } else if (draw.contains(p) &&
-    // controller.getSelectedVerticesList().contains((Vertex)
-    // draw.getRepresents())) {
-    // controller.getSelectedVerticesList().remove((Vertex)
-    // draw.getRepresents());
-    // controller.getSelections().remove((Vertex) draw.getRepresents());
-    // }
-    // } // end of "for"
-    // da.recompose();
-    // } // end of "if"
+
   }
 
   @Override
   public void select(Point p) {
-    // if (degenerationVisualizable.isSelectable()) {
-    // for (int i = 0; i < degenerationDraw.size(); i++) {
-    // VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
-    // if (draw.contains(p) &
-    // !controller.getSelectedVerticesList().contains((Vertex)
-    // draw.getRepresents())) {
-    // controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-    // } // end of "if"
-    // } // end of "for"
-    // da.recompose();
-    // } // end of "if"
+  
   }
 
   @Override
   public void selectAll() {
-    // if (degenerationVisualizable.isSelectable()) {
-    // for (int i = 0; i < degenerationDraw.size(); i++) {
-    // VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
-    // if (!controller.getSelectedVerticesList().contains((Vertex)
-    // draw.getRepresents())) {
-    // controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-    // }
-    // }
-    // da.recompose();
-    // }
+  
   }
 
   @Override
@@ -220,56 +153,49 @@ public class CrackDirectionComposer implements Composable {
 
   @Override
   public boolean contains(IPoint3d arg0) {
-    // TODO Auto-generated method stub
+   
     return false;
   }
 
   @Override
   public void deSelectAll() {
-    // ArrayList<Object> selections = ((IView)
-    // this.view).getController().getSelections();
-    // ListIterator<Draw> pts = degenerationDraw.listIterator();
-    // while (pts.hasNext()) {
-    // Draw draw = pts.next();
-    // draw.setSelected(false);
-    // }
-    // selections.clear();
+   
   }
 
   @Override
   public Visualizable getVisualizable() {
-    return degenerationVisualizable;
+    return directionVisualizable;
   }
 
   @Override
   public void setVisualizable(Visualizable visualizable) {
-    this.degenerationVisualizable = (DegenerationVisualizable) visualizable;
+    this.directionVisualizable = (DirectionDiscontinuitySurfaceVisualizable) visualizable;
   }
 
   @Override
   public boolean isOn() {
-    return degenerationVisualizable.isOn();
+    return directionVisualizable.isOn();
   }
 
   @Override
   public void setIsOn(boolean isOn) {
-    degenerationVisualizable.setIsOn(isOn);
+    directionVisualizable.setIsOn(isOn);
   }
 
   @Override
   public void removeAll() {
-    // TODO Auto-generated method stub
+
   }
 
   @Override
   public HalfEdgeDataStructure getDataStructure() {
-    // TODO Auto-generated method stub
+    
     return null;
   }
 
   @Override
   public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-    // TODO Auto-generated method stub
+
   }
 
 }
