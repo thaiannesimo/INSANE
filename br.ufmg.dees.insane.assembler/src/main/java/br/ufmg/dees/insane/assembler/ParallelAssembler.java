@@ -1,12 +1,13 @@
 package br.ufmg.dees.insane.assembler;
 
-import br.ufmg.dees.insane.assembler.datamanager.DataManager;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+
+import java.util.ArrayList;
+
 
 public interface ParallelAssembler extends Assembler {
 
-  public DataManager getDataManager();
-  
-  public void setDataManager(DataManager dataManager);
   
   public int getSizeOfXuGlobal();
 
@@ -32,8 +33,18 @@ public interface ParallelAssembler extends Assembler {
 
   public void setSizeOfXpNonLocal(int sizeOfXpNonLocal);
   
-  public void numberEquationsParallel();
+  public void initParallel(int rank);
   
-  public void initParallel();
+  /**
+   * @param cores
+   * @param rankNodeList
+   * @param rankElementList
+   */
+  public void partitionDomains(int cores, ArrayList<ArrayList<Node>> rankNodeList, ArrayList<ArrayList<Element>> rankElementList);
+
+  /**
+   * @param rankNodeList
+   */
+  void numberEquationsParallel(ArrayList<ArrayList<Node>> rankNodeList);
   
 }
