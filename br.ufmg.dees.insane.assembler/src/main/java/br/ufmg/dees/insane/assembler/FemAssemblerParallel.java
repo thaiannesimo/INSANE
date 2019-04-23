@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.assembler;
 
-import br.ufmg.dees.insane.assembler.datamanager.DataManager;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.ElementAreaInitialStrainLoad;
@@ -54,7 +52,6 @@ import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 import insanemetis.MetisJni;
-import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -78,7 +75,8 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
 
   /** The FemModel of this Assembler. */
   private Model femmodel;
-  private DataManager dataManager = new DataManager();
+  public int size;
+  public int rank;
   private int sizeOfX;
   private int sizeOfXu;
   private int sizeOfXp;
@@ -200,14 +198,6 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
   @Override
   public boolean isSingular() {
     return isSingular;
-  }
-  
-  public DataManager getDataManager() {
-    return this.dataManager;
-  }
-  
-  public void setDataManager(DataManager dataManager) {
-    this.dataManager = dataManager;
   }
   
   @Override
@@ -812,120 +802,53 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
 
   @Override
   public void numberEquations() {
+    IntPointValues newEquations;
+    IntPointValues oldEquations;
+    int rankOwner;
+    this.sizeOfXu = 0;
+    this.sizeOfXuLocal = 0;
+    this.sizeOfXuNonLocal = 0;
+    this.sizeOfXp = 0;
+    this.sizeOfXpLocal = 0;
+    this.sizeOfXpNonLocal = 0;
 
-    /*
-     * The method has been modified in order to allow the use of Multi Freedom Constraints with the master-slave method.
-     * Limitations: <ul> <li>The method is here limited to linear and homogenoeous constraints of the kind U2x=U4x,
-     * U3y=U10y etc.; <li>No external restraint is assigned to the slave dofs; <li>???? Works only (at the moment) for
-     * quasi-static analisys, where only the matrix C is assembled </ul> The vector X of nodal values is decomposed as U
-     * = (Uc Um Us Up), where Uc are unconstrained dofs, Um master dofs, Us slave dofs, and Up constrained (prescribed)
-     * dofs, with the following expression for the system equation <br> <br> | Kcc Kcm Kcs Kcp | |Uc| |Fc| <br> | Kmc
-     * Kmm Kms Kmp | |Um| = |Fm| <br> | Ksc Ksm Kss Ksp | |Us| |Fs| <br> | Kpc Kpm Kps Kpp | |Up| |Fu| <br> Eliminating
-     * the slave dofs, the system is expressed as <br> <br> |Kuu Kup | |Uu| = |Fp| <br> |Kpu Kpp | |Up| |Fu| <br> or
-     */
-    this.initEquations();
-
-    for (int k = 0; k < this.dataManager.rankNodeList.size(); k++) {
-      ArrayList<Node> listNodes = this.dataManager.rankNodeList.get(k);
-      for (Node node: listNodes) {
-        if ((Integer) node.getNodeValuesObject(Node.RANK) == k) {
-          //Loop over the dofs of each node
-          for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-            // Unconstrained dof
-            if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
-              /*
-             * Check if the dof is slave. If so, it is not numbered. Its number is assigned outside the first loop over
-             * the nodes, when all the other dofs have already been defined.
-             */
-              // TODO slave dofs are assumed to be externally unconstrained
-              if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF) || node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i).equals("false")) { // No master-slave
-                this.setSizeOfXu(this.getSizeOfXu() + 1);
-                node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
-                this.setSizeOfX(this.getSizeOfX() + 1);
-              }
-              // Constrained dof
-            } else {
-              this.setSizeOfXp(this.getSizeOfXp() + 1);
-              node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
-              this.setSizeOfX(this.getSizeOfX() + 1);
-            }
-          }
+    //Renumbering Nodes Equations
+    for (Node n : this.femmodel.getNodesList()) {
+      newEquations = new IntPointValues();
+      oldEquations = (IntPointValues) n.getNodeValues(Node.OLD_EQUATIONS);
+      rankOwner = (int) n.getNodeValuesObject(Node.RANK);     
+      for (int eq : oldEquations.getIntPointValue()) {
+        if (eq > 0 && rankOwner == rank) {
+          newEquations.addPointValue(++sizeOfXu);
+          sizeOfXuLocal++;
+        } else if (eq > 0 && rankOwner != rank) {
+          newEquations.addPointValue(++sizeOfXu);
+          sizeOfXuNonLocal++;
+        } else if (eq < 0 && rankOwner == rank) {
+          newEquations.addPointValue(-(++sizeOfXp));
+          sizeOfXpLocal++;
+        } else {
+          newEquations.addPointValue(-(++sizeOfXp));
+          sizeOfXpNonLocal++;
         }
       }
+      n.setNodeValues(Node.EQUATIONS, newEquations); 
     }
-
-    /*
-     * Slave dofs numbering. To each slave dof, the number of the correspondent master dof is assigned
-     */
-    /*for (Node node: )
-      node = listNodes.get(k);
-      // Loop over the dofs of the selected node
-      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-        if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) == 0 && node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF)) {
-          String masterLabel = node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i);
-          int masterEq = this.getModel().getNode(masterLabel).getNodeValues(Node.EQUATIONS).getIntPointValue(i);
-          node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, masterEq);
-        }
-      }
-    }*/
+    this.mapEquations(rank);
   }
   
   
 
   @Override
   public void numberEquations(Node node) {
-    this.setSizeOfXu(0);
-    for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-      if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
-        this.setSizeOfXu(this.getSizeOfXu() + 1);
-        node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
-      } else {
-        this.setSizeOfXp(this.getSizeOfXp() + 1);
-        node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
-      }
-    }
   }
 
   @Override
   public void numberEquations(ArrayList<Node> nodesList) {
-    initEquations();
-    Node node;
-    ListIterator<Node> nodes = nodesList.listIterator();
-    while (nodes.hasNext()) {
-      node = nodes.next();
-      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-        if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
-          this.setSizeOfXu(this.getSizeOfXu() + 1);
-          node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
-        } else {
-          this.setSizeOfXp(this.getSizeOfXp() + 1);
-          node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
-        }
-      }
-    }
-
-    ListIterator<Node> nodesModel = femmodel.getNodesList().listIterator();
-    while (nodesModel.hasNext()) {
-      node = nodesModel.next();
-      if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(0) == 0) {
-        for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
-            this.setSizeOfXu(this.getSizeOfXu() + 1);
-            node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXu());
-          } else {
-            this.setSizeOfXp(this.getSizeOfXp() + 1);
-            node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXp());
-          }
-        }
-      }
-    }
   }
 
   @Override
   public void initEquations() {
-    this.setSizeOfX(0);
-    this.setSizeOfXu(0);
-    this.setSizeOfXp(0);
     Node node;
     ListIterator<Node> nodes = femmodel.getNodesList().listIterator();
     while (nodes.hasNext()) {
@@ -939,25 +862,16 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
   }
   
   @Override
-  public void initParallel() {
+  public void initParallel(int rank) {
+    this.rank = rank;
     this.femmodel.init();
-    this.numberEquationsParallel();
+    this.numberEquations();
     this.setSparseDs();
     this.initLoading();
   }
 
   @Override
   public void init() {
-    int cores = 3;
-    //int cores = Runtime.getRuntime().availableProcessors();
-    this.partitionDomains(cores);
-    this.numberEquations();
-    try {
-      this.dataManager.writeData(this.femmodel, this.sizeOfXu, this.sizeOfXp);
-      
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
     this.femmodel.init();
   }
 
@@ -2829,91 +2743,134 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
     return new Object[]{eptr, einc};
   }
 
+
+  public void partitionDomains(int cores, ArrayList<ArrayList<Node>> rankNodeList, ArrayList<ArrayList<Element>> rankElementList) {
+    int i = 1;
+    int nnElm = 0;
+    int nElm = femmodel.getElementsList().size();
+    int[] eptr = new int[nElm + 1];
+    ArrayList<Integer> eincList = new ArrayList<Integer>();  
+    for (Element e : this.femmodel.getElementsList()) { 
+      for (ElementNode n : e.getIncidence()) {
+        eincList.add(Integer.parseInt(n.getLabel()));
+        nnElm++;
+      }
+      eptr[i] = nnElm;
+      i++;
+    }
+    int[] einc = new int[eincList.size()];
+    einc = eincList.stream().mapToInt(j -> j).toArray();
+    
+    int[] epart = new int[femmodel.getElementsList().size()];
+    int[] npart = new int[femmodel.getNodesList().size()];
+    int[] nn = {femmodel.getNodesList().size()};
+   
+    System.out.println("*** Loading default x64 Metis class ***");
+    System.loadLibrary("MetisJni");
+    
+    MetisJni.partMeshDual(eptr, einc, nn, epart, npart, cores);
+    this.readRank(npart, cores, rankNodeList, rankElementList);
+  }
+  
   
   /**
    * Read the node-partitioning results from METIS.
    * @param npart resultant vector of node partitioning for each processor
    * @param cores number of cores requested for partitioning
    */
-  public void readRankNodes(int[] npart, int cores) {    
+  @SuppressWarnings("unchecked")
+  private void readRank(int[] npart, int cores, ArrayList<ArrayList<Node>> rankNodeList, ArrayList<ArrayList<Element>> rankElementList) {    
+    //Starting by reading nodes
     int nodeNumber = 1;
-    HashMap<Integer, ArrayList<Node>> rankNodeList = new HashMap<Integer, ArrayList<Node>>();
+    HashMap<Integer, ArrayList<Node>> rankNodeMap = new HashMap<Integer, ArrayList<Node>>();
     
     //Creating keys according to the number of processes
     for (int i = 0; i < cores; i++) {
       ArrayList<Node> rankNodes = new ArrayList<Node>();
-      rankNodeList.put(i, rankNodes);
+      rankNodeMap.put(i, rankNodes);
     }
     
     //Filling list of nodes by rank
     for (int rank : npart) {
       Node n = femmodel.getNode(Integer.toString(nodeNumber));
-      rankNodeList.get(rank).add(n);
+      rankNodeMap.get(rank).add(n);
       n.setNodeValues(Node.RANK, rank);
       TreeSet<Integer> nodeRankControl = new TreeSet<Integer>();
       nodeRankControl.add(rank);
       n.setNodeValues(Node.RANK_CONTROL, nodeRankControl);
       nodeNumber++;
     }
+    
+   
 
-    //Deleting HashMap's keys without values (processes not needed)
-    for (int j = 0; j < rankNodeList.size(); j++) { 
-      if (rankNodeList.containsKey(j)) {
-        if (rankNodeList.get(j).isEmpty()) {
-          rankNodeList.remove(j);
-          for (int k = j + 1; k < cores; k++) {
-            if (rankNodeList.containsKey(k)) {
-              rankNodeList.put(k - 1, rankNodeList.get(k));
-              rankNodeList.remove(k);
-            }
-          }
-          j = -1;
-        }       
-      }
-    }
-    this.dataManager.setNumProcesses(rankNodeList.size());
-    this.dataManager.rankNodeList = rankNodeList;
-  }
-  
-  /**
-   * Method to create element list for each process.
-   */
-  @SuppressWarnings("unchecked")
-  public void readRankElements() {
-    HashMap<Integer, ArrayList<Element>> rankElementList = new HashMap<Integer, ArrayList<Element>>();
-    int size = this.dataManager.getNumProcesses();
-    
-    //
-    for (int i = 0; i < size; i++) {
-      rankElementList.put(i, new ArrayList<Element>());
+    //Reading Elements
+    HashMap<Integer, ArrayList<Element>> rankElementMap = new HashMap<Integer, ArrayList<Element>>();
+    for (int i = 0; i < cores; i++) {
+      rankElementMap.put(i, new ArrayList<Element>());
     }
     
-    //Finding 
+    //Finding element ranks by the incidence of nodes
     for (Element e: this.femmodel.getElementsList()) {
       TreeSet<Integer> elementRankControl = new TreeSet<Integer>();
       for (ElementNode elementNode: e.getIncidence()) {
         Node n = elementNode.getNode();
         int rank = (int) n.getNodeValuesObject(Node.RANK);
         if (elementRankControl.add(rank)) {
-          ArrayList<Element> elementList = rankElementList.get(rank);
+          ArrayList<Element> elementList = rankElementMap.get(rank);
           elementList.add(e);
         }
       }
-      //
       e.setElementValues(Element.RANK, elementRankControl);
-      //
+      
+      //Adding nodes from duplicated elements
       for (ElementNode elementNode: e.getIncidence()) {
         Node n = elementNode.getNode();
         TreeSet<Integer> nodeRankControl = (TreeSet<Integer>) n.getNodeValuesObject(Node.RANK_CONTROL);
         for (int elementRank : elementRankControl) {
           if (nodeRankControl.add(elementRank)) {
-            this.dataManager.rankNodeList.get(elementRank).add(n);
+            rankNodeMap.get(elementRank).add(n);
           }
         }
       }
     }
-    this.dataManager.rankElementList = rankElementList;
+    
+    //Deleting HashMap's keys without values (processes not needed)
+    for (int j = 0; j < rankNodeMap.size(); j++) { 
+      if (rankNodeMap.containsKey(j)) {
+        if (rankNodeMap.get(j).isEmpty()) {
+          rankNodeMap.remove(j);
+          for (int k = j + 1; k < cores; k++) {
+            if (rankNodeMap.containsKey(k)) {
+              rankNodeMap.put(k - 1, rankNodeMap.get(k));
+              rankNodeMap.remove(k);
+            }
+          }
+          j = -1;
+        }       
+      }
+    }
+    
+    
+    //Deleting HashMap's keys without values (processes not needed)
+    for (int j = 0; j < rankElementMap.size(); j++) { 
+      if (rankElementMap.containsKey(j)) {
+        if (rankElementMap.get(j).isEmpty()) {
+          rankElementMap.remove(j);
+          for (int k = j + 1; k < cores; k++) {
+            if (rankElementMap.containsKey(k)) {
+              rankElementMap.put(k - 1, rankElementMap.get(k));
+              rankElementMap.remove(k);
+            }
+          }
+          j = -1;
+        }       
+      }
+    }
+    //Adding to ArrayList<ArrayList<>>
+    rankNodeList.addAll(rankNodeMap.values());
+    rankElementList.addAll(rankElementMap.values());
   }
+  
   
   /**
    * Sets the Sparse Data Structure for Petsc Matrix.
@@ -2945,22 +2902,23 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
       // Loop over element's equations
       for (int i = 0; i < nd; i++) {
         a = elmEqs[i];
-        for (int j = 0; j < nd; j++) {
-          b = elmEqs[j];
-          if (a > 0 && b > 0 && this.unknownDofLocation[a - 1]) {
-            if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown b (or vice-versa)
-              nnz++; // counts only if it's a new coupling
-              if (this.unknownDofLocation[b - 1]) {
-                dnnz[a - 1]++;
-              } else {
-                onnz[a - 1]++;
+        if (a > 0 && this.unknownDofLocation[a - 1]) {
+          for (int j = 0; j < nd; j++) {
+            b = elmEqs[j];
+            if (b > 0) {
+              if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown b (or vice-versa)
+                nnz++; // counts only if it's a new coupling
+                if (this.unknownDofLocation[b - 1]) {
+                  dnnz[a - 1]++;
+                } else {
+                  onnz[a - 1]++;
+                }
               }
             }
           }
         }
       }
     }
-    
     this.rowPtr = new int[this.sizeOfXuLocal + 1]; // Row pointers of the sparse data structure
     this.colPtr = new int[nnz]; // Column pointers of the sparse data structure
     this.colPtrMapped = new int[nnz];
@@ -2977,56 +2935,75 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
       this.rowPtr[i + 1] = count;
     }
   }
-  
-  /**
-   * Renumbering of equations to local ordering.
-   */
-  public void numberEquationsParallel() {
-    IntPointValues newEquations;
-    IntPointValues oldEquations;
-    int rankOwner;
-    int rank = this.dataManager.rank;
-    this.sizeOfXu = 0;
-    this.sizeOfXuLocal = 0;
-    this.sizeOfXuNonLocal = 0;
-    this.sizeOfXp = 0;
-    this.sizeOfXpLocal = 0;
-    this.sizeOfXpNonLocal = 0;
+ 
+  @Override
+  public void numberEquationsParallel(ArrayList<ArrayList<Node>> rankNodeList) {
+    /*
+     * The method has been modified in order to allow the use of Multi Freedom Constraints with the master-slave method.
+     * Limitations: <ul> <li>The method is here limited to linear and homogenoeous constraints of the kind U2x=U4x,
+     * U3y=U10y etc.; <li>No external restraint is assigned to the slave dofs; <li>???? Works only (at the moment) for
+     * quasi-static analisys, where only the matrix C is assembled </ul> The vector X of nodal values is decomposed as U
+     * = (Uc Um Us Up), where Uc are unconstrained dofs, Um master dofs, Us slave dofs, and Up constrained (prescribed)
+     * dofs, with the following expression for the system equation <br> <br> | Kcc Kcm Kcs Kcp | |Uc| |Fc| <br> | Kmc
+     * Kmm Kms Kmp | |Um| = |Fm| <br> | Ksc Ksm Kss Ksp | |Us| |Fs| <br> | Kpc Kpm Kps Kpp | |Up| |Fu| <br> Eliminating
+     * the slave dofs, the system is expressed as <br> <br> |Kuu Kup | |Uu| = |Fp| <br> |Kpu Kpp | |Up| |Fu| <br> or
+     */
+    this.initEquations();
 
-    //Renumbering Nodes Equations
-    for (Node n : this.femmodel.getNodesList()) {
-      newEquations = new IntPointValues();
-      oldEquations = (IntPointValues) n.getNodeValues(Node.OLD_EQUATIONS);
-      rankOwner = (int) n.getNodeValuesObject(Node.RANK);     
-      for (int eq : oldEquations.getIntPointValue()) {
-        if (eq > 0 && rankOwner == rank) {
-          newEquations.addPointValue(++sizeOfXu);
-          sizeOfXuLocal++;
-        } else if (eq > 0 && rankOwner != rank) {
-          newEquations.addPointValue(++sizeOfXu);
-          sizeOfXuNonLocal++;
-        } else if (eq < 0 && rankOwner == rank) {
-          newEquations.addPointValue(-(++sizeOfXp));
-          sizeOfXpLocal++;
-        } else {
-          newEquations.addPointValue(-(++sizeOfXp));
-          sizeOfXpNonLocal++;
+    for (int k = 0; k < rankNodeList.size(); k++) {
+      ArrayList<Node> listNodes = rankNodeList.get(k);
+      for (Node node: listNodes) {
+        if ((Integer) node.getNodeValuesObject(Node.RANK) == k) {
+          //Loop over the dofs of each node
+          for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+            // Unconstrained dof
+            if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
+              /*
+             * Check if the dof is slave. If so, it is not numbered. Its number is assigned outside the first loop over
+             * the nodes, when all the other dofs have already been defined.
+             */
+              // TODO slave dofs are assumed to be externally unconstrained
+              if (!node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF) || node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i).equals("false")) { // No master-slave
+                this.setSizeOfXuGlobal(this.getSizeOfXuGlobal() + 1);
+                node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, this.getSizeOfXuGlobal());
+                this.setSizeOfX(this.getSizeOfX() + 1);
+              }
+              // Constrained dof
+            } else {
+              this.setSizeOfXpGlobal(this.getSizeOfXpGlobal() + 1);
+              node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, -this.getSizeOfXpGlobal());
+              this.setSizeOfX(this.getSizeOfX() + 1);
+            }
+          }
         }
       }
-      n.setNodeValues(Node.EQUATIONS, newEquations); 
     }
-    this.mapEquations();
+    //TODO: slave dofs not suported in parallel
+    /*
+     * Slave dofs numbering. To each slave dof, the number of the correspondent master dof is assigned
+     */
+    /*for (Node node: )
+      node = listNodes.get(k);
+      // Loop over the dofs of the selected node
+      for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+        if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) == 0 && node.nodeValuesContainsKey(Node.MASTER_SLAVE_DOF)) {
+          String masterLabel = node.getNodeValues(Node.MASTER_SLAVE_DOF).getStringPointValue(i);
+          int masterEq = this.getModel().getNode(masterLabel).getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+          node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, masterEq);
+        }
+      }
+    }*/
+    
   }
   
   /**
    * Produces the boolean vectors to identify DOF's location.
    */
   @SuppressWarnings("unused")
-  private void mapEquations() {
+  private void mapEquations(int rank) {
     IntPointValues newEquations;
     IntPointValues oldEquations;
     int rankOwner;
-    int rank = this.dataManager.rank;
     this.dofMapping = new int[this.sizeOfXu];
     this.unknownDofLocation = new boolean[this.sizeOfXu];
     this.prescribedDofLocation = new boolean[this.sizeOfXp];
@@ -3056,41 +3033,10 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
     }
   }
   
-  private void partitionDomains(int cores) {
-    int i = 1;
-    int nnElm = 0;
-    int nElm = femmodel.getElementsList().size();
-    int[] eptr = new int[nElm + 1];
-    ArrayList<Integer> eincList = new ArrayList<Integer>();  
-    for (Element e : this.femmodel.getElementsList()) { 
-      for (ElementNode n : e.getIncidence()) {
-        eincList.add(Integer.parseInt(n.getLabel()));
-        nnElm++;
-      }
-      eptr[i] = nnElm;
-      i++;
-    }
-    int[] einc = new int[eincList.size()];
-    einc = eincList.stream().mapToInt(j -> j).toArray();
-   
-
-    int[] epart = new int[femmodel.getElementsList().size()];
-    int[] npart = new int[femmodel.getNodesList().size()];
-    int[] nn = {femmodel.getNodesList().size()};
-   
-    System.out.println("*** Loading default x64 Metis class ***");
-    System.loadLibrary("MetisJni");
-    
-    MetisJni.partMeshDual(eptr, einc, nn, epart, npart, cores);
-    
-    this.readRankNodes(npart, cores);
-    this.readRankElements();
-  }
-  
   /**Method to Paint Domains in Insane's GUI.
    * @param epart array of element's rank
    */
-  public void paintElements(int[] epart) {
+ /* public void paintElements(int[] epart) {
     //Create Materials
     Material mat = this.femmodel.getMaterialsList().get(0);
     int numProcess = this.dataManager.getNumProcesses();
@@ -3105,6 +3051,8 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
     //for (Element e : this.femmodel.getElementsList()) {    
     //e.Mat
     //}
-  }
+  }*/
+  
+
 
 }
