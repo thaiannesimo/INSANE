@@ -1,17 +1,17 @@
 package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.assembler.ParallelAssembler;
-import br.ufmg.dees.insane.solution.datamanager.DataManager;
+import br.ufmg.dees.insane.solution.datamanager.SolutionDataManager;
 
 public abstract class ParallelSolution extends Solution {
 
-  protected DataManager dataManager = new DataManager();
+  protected SolutionDataManager dataManager = new SolutionDataManager();
   
-  public void setDataManager(DataManager dataManager) {
+  public void setDataManager(SolutionDataManager dataManager) {
     this.dataManager = dataManager;
   }
   
-  public DataManager getDataManager() {
+  public SolutionDataManager getDataManager() {
     return this.dataManager;
   }
   
