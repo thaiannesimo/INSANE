@@ -53,6 +53,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   public SubdivisionOfElements() {
   }
   
+  @Override
   public void setup() { 
     nodesAboveCrack = new LinkedList<Vertex>();
     nodesBelowCrack = new LinkedList<Vertex>();
@@ -115,12 +116,9 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       }
     }
     
-    // adding both intersections points to nodes to triangulation above and below the crack
-    nodesAboveCrack.add(intersectionPoints.get(0));
-    nodesAboveCrack.add(intersectionPoints.get(1));
-    
-    nodesBelowCrack.add(intersectionPoints.get(0));
-    nodesBelowCrack.add(intersectionPoints.get(1));
+    // adding intersections points to nodes to triangulation above and below the crack
+    nodesAboveCrack.addAll(intersectionPoints);  
+    nodesBelowCrack.addAll(intersectionPoints);
   }
   
   /** 
@@ -160,8 +158,6 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   
   /** Computes the triangulation ABOVE the crack from a vertices list and stores data on a 
    * half edge data structure.
-   * 
-   * @param nodesAboveCrack List of vertices to triangulation ABOVE crack
    */
   public void fillTriangulationAbove(){   
     triangulationAbove = new Triangulation(nodesAboveCrack);
@@ -175,8 +171,6 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   
   /** Computes the triangulation BELOW the crack from a vertices list and stores data on a 
    * half edge data structure.
-   * 
-   * @param nodesAboveCrack List of vertices to triangulation BELOW crack
    */
   public void fillTriangulationBelow(){   
     triangulationBelow = new Triangulation(nodesBelowCrack);
@@ -282,14 +276,19 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    * with proper weights for the element stiffness matrix to be correctly computed.
    * @param elm Fictitious element to be initiated
    * @param face Face associated with the fictitious element
+   * @param auxDgn Auxiliary degeneration to get its properties
    */
   public void initFictitiousElement(ParametricElement elm, Face face, Degeneration auxDgn) {
     // adding a degeneration
     elm.addDegeneration(auxDgn);
     
-    // setting integration order
+    // setting integration order. Default: 1 integration point on each fictitious element
     int[] integrationOrder = new int[3];
-    integrationOrder[0] = this.getIpNumber();
+    if(this.getIpNumber() != 0) {
+      integrationOrder[0] = this.getIpNumber();
+    } else {
+      integrationOrder[0] = 1;
+    }   
     for (int i = 1; i < integrationOrder[0]; i++) {
       elm.addDegeneration(elm.getDegenerations().get(0));
     }
@@ -319,8 +318,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   }
   
   /** Returns the natural area of a given fictitious element (face).
-   * @param face Face related to the fictitious element
-   * @param side ABOVE or BELOW the discontinuity
+   * @param elm Element to have its area calculated
    * @return area
    */
   public double getNaturalArea(Element elm) {
