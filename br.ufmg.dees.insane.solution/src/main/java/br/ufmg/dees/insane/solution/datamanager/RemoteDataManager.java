@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.assembler.datamanager;
+package br.ufmg.dees.insane.solution.datamanager;
 
 import java.rmi.Remote;
 import java.rmi.RemoteException;

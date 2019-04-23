@@ -1,7 +1,7 @@
-package br.ufmg.dees.insane.assembler.datamanager;
+package br.ufmg.dees.insane.solution.datamanager;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.assembler.FemAssemblerParallel;
+import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.ParallelAssembler;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -15,6 +15,9 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.solution.ParallelSolution;
+import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -42,12 +45,27 @@ public class DataManager implements RemoteDataManager, Serializable {
   public int size; 
   public int rank;
   private int numProcesses;
-  public HashMap<Integer, ArrayList<Element>> rankElementList;
-  public HashMap<Integer, ArrayList<Node>> rankNodeList;
+  public ArrayList<ArrayList<Element>> rankElementList;
+  public ArrayList<ArrayList<Node>> rankNodeList;
   private ArrayList<byte[]> data;
 
   private static Registry registry;
   
+  public void setElementList(ArrayList<ArrayList<Element>> rankElementList) {
+    this.rankElementList = rankElementList;
+  }
+  
+  public ArrayList<ArrayList<Element>> getElementList() {
+    return rankElementList;
+  }
+  
+  public void setNodeList(ArrayList<ArrayList<Node>> rankNodeList) {
+    this.rankNodeList = rankNodeList;
+  }
+  
+  public ArrayList<ArrayList<Node>> getNodeList() {
+    return rankNodeList;
+  }
   
   public ArrayList<byte[]> getData() {
     return this.data;
@@ -77,16 +95,24 @@ public class DataManager implements RemoteDataManager, Serializable {
 
 
   /**Performs the serialization.
-   * @param model model
+   * @param solution instance of solution
    * @throws IOException Exception in IO
    */
-  public void writeData(Model model, int sizeOfXu, int sizeOfXp) throws IOException {
+  public void writeData(Solution solution) throws IOException {
     
     this.data = new ArrayList<byte[]>(this.numProcesses);
     ByteArrayOutputStream oS = new ByteArrayOutputStream();
     DataOutputStream dS = new DataOutputStream(oS);
+    Model model = solution.getAssembler().getModel();
+    
 
     for (int j = 0; j < this.numProcesses; j++) {
+      //Writing Solution
+      dS.writeUTF(solution.getClass().getSimpleName());
+      
+      //Writing Solver Type Index
+      dS.writeInt(solution.getSolverType().getIndex());
+      
       //Writing Model
       dS.writeUTF(model.getClass().getSimpleName());
       
@@ -139,31 +165,50 @@ public class DataManager implements RemoteDataManager, Serializable {
         this.writeLoading(dS, loading, j);
       }
       
+      ParallelAssembler assembler = (ParallelAssembler) solution.getAssembler();
+      
       //Writing Size of Xu
-      dS.writeInt(sizeOfXu);
+      dS.writeInt(assembler.getSizeOfXuGlobal());
       
       //Writing Size of Xp
-      dS.writeInt(sizeOfXp);
+      dS.writeInt(assembler.getSizeOfXpGlobal());
      
+      oS.flush();
       this.data.add(oS.toByteArray());
       oS.reset();
     }
+    
+    oS.close();
   }
   
   /**Performs the deserialization.
    * @param data array of bytes containing the serialized problem
    * @throws IOException Exception in IO
    */
-  public void readData(byte[] data, ParallelAssembler assembler) throws IOException {
+  public ParallelSolution readData(byte[] data) throws IOException, Exception {
     ByteArrayInputStream iS = new ByteArrayInputStream(data);
     DataInputStream dS = new DataInputStream(iS);
+    
+    //Reading Solution
+    String solutionLabel = dS.readUTF();
+    ParallelSolution solution = (ParallelSolution) Solution.SolutionFactory.createInstance(solutionLabel);
+    
+    //Reading Solver Type
+    int solverIndex = dS.readInt();
+    SolverType solverType = SolverType.getSolverTypeFromNumber(solverIndex);
+    solution.setSolverType(solverType);
     
     Model model = null;
     String modelString = dS.readUTF();
     if (modelString.equals(FemModel.class.getSimpleName())) {
       model = new FemModel();
     }
+    
+    //Creating Assembler
+    ParallelAssembler assembler = (ParallelAssembler) Assembler.AssemblerFactory.createInstance(model, solverType, solutionLabel);
     assembler.setModel(model);
+    
+    solution.setAssemblerParallel(assembler);
     
     //Global Analysis Model
     AnalysisModel globalAnalysisModel = AnalysisModel.deserialize(dS);
@@ -223,6 +268,10 @@ public class DataManager implements RemoteDataManager, Serializable {
     
     //Writing Size of Xp
     assembler.setSizeOfXpGlobal(dS.readInt());
+    
+    assembler.initParallel(this.rank);
+    
+    return solution;
   }
   
   
