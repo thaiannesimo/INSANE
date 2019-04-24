@@ -47,6 +47,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   /** Triangulation below the crack*/
   private Triangulation triangulationBelow;
   
+  private double[] parametricGaussCoords;
+  
   /**
    * The constructor of this class. 
    */
@@ -225,8 +227,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         
         double[] dgnNaturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
         IVector dgnCartesianCoordsVec = elm.getCartesianPointCoords(dgnNaturalCoords);
-        IPoint3d dngCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());       
-        INaturalCoords dgnNaturalCoordsGlobal = this.getElementToRedefine().getNaturalCoords2(dngCartesianCoords);
+        IPoint3d dgnCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());       
+        INaturalCoords dgnNaturalCoordsGlobal = this.getElementToRedefine().getNaturalCoords2(dgnCartesianCoords);
         // setting new natural coordinates
         dgn.getRepresentation().setNaturalcoords(dgnNaturalCoordsGlobal);
         // adding to real element degenerations
@@ -261,8 +263,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         
         double[] dgnNaturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
         IVector dgnCartesianCoordsVec = elm.getCartesianPointCoords(dgnNaturalCoords);
-        IPoint3d dngCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());
-        INaturalCoords dgnNaturalCoordsGlobal = this.getElementToRedefine().getNaturalCoords2(dngCartesianCoords);
+        IPoint3d dgnCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());
+        INaturalCoords dgnNaturalCoordsGlobal = this.getElementToRedefine().getNaturalCoords2(dgnCartesianCoords);
         // setting new natural coordinates
         dgn.getRepresentation().setNaturalcoords(dgnNaturalCoordsGlobal);
         // adding to real element degenerations
@@ -303,8 +305,13 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     for (int i = 0; i < integrationOrder[0]; i++) {
       Representation representation = new Representation();
       INaturalCoords nc = new INaturalCoords();
+      if(this.getIpNumber() == 3) {
+        nc.setCsi1(this.getCoord(3 * i));
+        nc.setCsi2(this.getCoord(3 * i + 1));
+      } else {
       nc.setCsi1(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i)));
       nc.setCsi2(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i + 1)));
+      }
       representation.setNaturalcoords(nc);
       representation.setWeight((ip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
       representation.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
@@ -335,6 +342,22 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     area = ComputationalGeometry.getPolygonArea(verticesNaturalCoords, elm.getVertices().size());
   
     return area;
+  }
+  
+  public double getCoord(int a) {
+    parametricGaussCoords = new double[9];
+    
+    parametricGaussCoords[0] = 0.1666666666667;
+    parametricGaussCoords[1] = 0.1666666666667;
+    parametricGaussCoords[2] = 0;
+    parametricGaussCoords[3] = 0.6666666666667;
+    parametricGaussCoords[4] = 0.1666666666667;
+    parametricGaussCoords[5] = 0;
+    parametricGaussCoords[6] = 0.1666666666667;
+    parametricGaussCoords[7] = 0.6666666666667;
+    parametricGaussCoords[8] = 0;
+
+    return parametricGaussCoords[a];
   }
 
 }
