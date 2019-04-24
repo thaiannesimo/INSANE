@@ -21,7 +21,8 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingAlternative extends MlfoC
 
   /** Constructs this Constitutive Model. */
   public MlfoCmTensorialDamageFilterSmearedCrackingAlternative() {
-    this.setSymmetrized(false);
+    this.setSymmetrized(false); //this is the correct
+    //this.setSymmetrized(true); //testing
     //asymmetric model
   }
   
