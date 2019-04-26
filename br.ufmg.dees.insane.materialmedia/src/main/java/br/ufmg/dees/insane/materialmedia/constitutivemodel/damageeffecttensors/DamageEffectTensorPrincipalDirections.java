@@ -46,7 +46,7 @@ public class DamageEffectTensorPrincipalDirections  extends DamageEffectTensor {
     Tensor damageEffectTensor = new Tensor(4);
     damageEffectTensor.setValue(1, 1, 1, 1, this.getFi1(cv));
     damageEffectTensor.setValue(2, 2, 2, 2, this.getFi2(cv));
-    double aux = Math.pow(this.getFi1(cv) * this.getFi2(cv), 0.5);
+    double aux = 0.5 * (Math.pow(this.getFi1(cv) * this.getFi2(cv), 0.5));
     damageEffectTensor.setValue(1, 2, 1, 2, aux);
     damageEffectTensor.setValue(1, 2, 2, 1, aux);
     damageEffectTensor.setValue(2, 1, 1, 2, aux);
