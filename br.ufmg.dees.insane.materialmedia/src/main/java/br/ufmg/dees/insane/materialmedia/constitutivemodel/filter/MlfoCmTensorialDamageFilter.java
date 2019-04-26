@@ -48,6 +48,8 @@ public abstract class MlfoCmTensorialDamageFilter extends MlfConstitutiveModelFi
     Tensor secantTensor = new Tensor(4);
     Tensor damageEffectTensor = this.getDamageEffect().getDamageEffectTensor(cv);  
     Tensor constitutiveMatrix = this.getElasticTensor(am, mat, cv);
+    secantTensor = damageEffectTensor.ijmndotmnkl(constitutiveMatrix); 
+    secantTensor = secantTensor.ijmndotklmn(damageEffectTensor); 
     if (mat instanceof FractureMechanicsBasedMaterials) {
       double g0 = mat.getShearModulus();
       double betha = ((FractureMechanicsBasedMaterials) mat).getMaterialValues("Bth");
@@ -60,8 +62,6 @@ public abstract class MlfoCmTensorialDamageFilter extends MlfConstitutiveModelFi
 
       }
     }
-    secantTensor = damageEffectTensor.ijmndotmnkl(constitutiveMatrix); 
-    secantTensor = secantTensor.ijmndotklmn(damageEffectTensor); 
     return secantTensor;
   }
   
