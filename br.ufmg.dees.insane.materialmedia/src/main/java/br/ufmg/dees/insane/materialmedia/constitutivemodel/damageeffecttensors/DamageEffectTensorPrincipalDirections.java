@@ -28,6 +28,8 @@ public class DamageEffectTensorPrincipalDirections  extends DamageEffectTensor {
   protected double getFi1(HashMap<Object, Object> cv) {
     double w1 =  (Double) cv.get(MlfoCmTensorialDamageFilter.W_1);
     double fi1 = Math.pow((1.0 - w1),(0.5));
+    //System.out.println("W1");//Lívia test
+    //System.out.println(w1);//Lívia test
     return fi1;
   }
   
@@ -37,6 +39,8 @@ public class DamageEffectTensorPrincipalDirections  extends DamageEffectTensor {
    */
   protected double getFi2(HashMap<Object, Object> cv) {
     double w2 =  (Double) cv.get(MlfoCmTensorialDamageFilter.W_2);
+    //System.out.println("W2");//Lívia test
+    //System.out.println(w2);//Lívia test
     double fi2 = Math.pow((1.0 - w2),(0.5));
     return fi2;
   }
