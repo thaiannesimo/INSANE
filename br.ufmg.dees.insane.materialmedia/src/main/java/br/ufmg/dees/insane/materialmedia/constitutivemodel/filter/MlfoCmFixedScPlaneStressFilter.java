@@ -87,6 +87,12 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
   public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double w1 = (Double) cv.get(MlfoCmFixedScPlaneStressFilter.W_1);
     double w2 = (Double) cv.get(MlfoCmFixedScPlaneStressFilter.W_2);
+    
+    //System.out.println("W1");//Lívia test
+    //System.out.println(w1);//Lívia test
+    
+    //System.out.println("W2");//Lívia test
+    //System.out.println(w2);//Lívia test
 
     double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
     double e1 = (1.0 - w1) * e0;
