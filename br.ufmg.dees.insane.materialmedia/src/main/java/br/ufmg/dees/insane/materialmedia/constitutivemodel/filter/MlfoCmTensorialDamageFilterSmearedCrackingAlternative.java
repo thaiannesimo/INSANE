@@ -45,6 +45,7 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingAlternative extends MlfoC
         secantTensor.setValue(2, 1, 2, 1, aux);
 
       }
+
     }
 
     return secantTensor;
