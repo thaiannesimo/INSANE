@@ -16,8 +16,9 @@ import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.numericalintegration.AreaGaussPoint;
+import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 
 import java.util.LinkedList;
@@ -191,8 +192,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     
     // removing existing degenerations
     this.getElementToRedefine().getDegenerations().clear();
-    
-
+   
     for(int i=0; i < triangulation.getHalfEdge().getFacesList().size(); i++) {
       Face face = triangulation.getHalfEdge().getFacesList().get(i); 
       ParametricElement elm = new Triangular();
@@ -211,12 +211,16 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       }
       
       // initializing a fictitious element
-      initFictitiousElement(elm, face, auxDgn);   
+      initFictitiousDegenerations(elm, auxDgn);
+      initFictitiousElement(elm);  
+      
+      // mapping method
+      setModifiedParametricCoords(elm);
       
       // changing fictitious natural coordinates to element natural coordinates
       for (int k=0; k<elm.getDegenerations().size(); k++) {
         Degeneration dgn = elm.getDegenerations().get(k);
-        
+ 
         double[] dgnNaturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
         IVector dgnCartesianCoordsVec = elm.getCartesianPointCoords(dgnNaturalCoords);
         IPoint3d dngCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());       
@@ -232,46 +236,60 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
   /** Initializes a fictitious element, creating new degenerations and associating them
    * with proper weights for the element stiffness matrix to be correctly computed.
    * @param elm Fictitious element to be initiated
-   * @param face Face associated with the fictitious element
-   * @param auxDgn Auxiliary degeneration to get its properties
    */
-  public void initFictitiousElement(ParametricElement elm, Face face, Degeneration auxDgn) {
-    // adding a degeneration
-    elm.addDegeneration(auxDgn);
+  public void initFictitiousElement(ParametricElement elm) {
     
-    // setting integration order
-    int[] integrationOrder = new int[3];
-    if(this.getIpNumber() != 0) {
-      integrationOrder[0] = this.getIpNumber();
-    } else {
-      integrationOrder[0] = 2;
-    }     
-    for (int i = 1; i < integrationOrder[0]; i++) {
-      elm.addDegeneration(elm.getDegenerations().get(0));
-    }
-    elm.setIntegrationOrder(integrationOrder);
-
-    // computing the natural area of the element to multiply by conventional weights
     double elmNaturalArea = this.getNaturalArea(elm);
-    
-    // setting representations (natural coordinates and modified weights)
+
     int k = 1;
-    IntegrationPoint ip = new AreaGaussPoint();
-    for (int i = 0; i < integrationOrder[0]; i++) {
-      Representation representation = new Representation();
-      INaturalCoords nc = new INaturalCoords();
-      nc.setCsi1(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i)));
-      nc.setCsi2(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i + 1)));
-      representation.setNaturalcoords(nc);
-      representation.setWeight((ip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
-      representation.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
-      representation.setCm(this.getElementToRedefine().getConstitutiveModel());
-      // initializing hash maps
-      representation.init();
-      (elm.getDegenerations().get(k - 1)).setRepresentation(representation);
-      (elm.getDegenerations().get(k - 1)).setLabel("IP-" + k + "-" +elm.getLabel());
-      k++;
+    IntegrationPoint ip = new GaussPoint();
+    for (int i = 0; i < elm.getIntegrationOrder()[0]; i++) {
+      for (int j = 0; j < elm.getIntegrationOrder()[1]; j++) {
+        Representation representation = new Representation();
+        INaturalCoords nc = new INaturalCoords();
+        nc.setCsi1(ip.getCoord(this.getIPNumber()[0] - 1, i));
+        nc.setCsi2(ip.getCoord(this.getIPNumber()[0] - 1, j));
+        representation.setNaturalcoords(nc);
+        representation.setWeight(
+            ip.getWeight(elm.getIntegrationOrder()[0] - 1, i) * ip.getWeight(this.getIPNumber()[0] - 1, j) * elmNaturalArea);
+        representation.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
+        representation.setCm(this.getElementToRedefine().getConstitutiveModel());
+        // initializing hash maps
+        representation.init();
+        (elm.getDegenerations().get(k - 1)).setRepresentation(representation);
+        (elm.getDegenerations().get(k - 1)).setLabel("IP-" + k + "-" +elm.getLabel());
+        k++;
+      }
     }
+  }
+  
+  /** Sets the integration order and initialize the correct degenerations
+   * Default integration order for mapping method: 2 x 2 Gauss points
+   * @param elm Fictitious element that has its degenerations initialized
+   * @param auxDgn auxiliary degeneration to provide its previous properties
+   */
+  public void initFictitiousDegenerations(ParametricElement elm, Degeneration auxDgn) {
+    elm.addDegeneration(auxDgn);
+    int dgNumber = 0;
+    if(this.getIPNumber() == null) {
+      int[] integrationOrderDefault = new int[3];
+      integrationOrderDefault[0] = 2;
+      integrationOrderDefault[1] = 2;
+      dgNumber = integrationOrderDefault[0] * integrationOrderDefault[1];
+      this.setIPNumber(integrationOrderDefault);
+    } else {
+      dgNumber = this.getIPNumber()[0];
+      if (this.getIPNumber()[1] != 0) {
+        dgNumber = dgNumber * this.getIPNumber()[1];
+      }
+      if (this.getIPNumber()[2] != 0) {
+        dgNumber = dgNumber * this.getIPNumber()[2];
+      }
+    }   
+    for (int i = 1; i < dgNumber; i++) {
+      elm.addDegeneration(elm.getDegenerations().get(0));
+    }    
+    elm.setIntegrationOrder(this.getIPNumber());
   }
   
   /** Returns the natural area of a given fictitious element (face).
@@ -294,11 +312,43 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     return area;
   }
   
-  
-  
-  // ADICIONAR MUDANÇA DOS PONTOS DE INTEGRAÇÃO! (COORDENADAS E PESOS)
-  
-  
+  /** Modifies the natural coordinates according to the chosen mapping method
+   * @param elm Fictitious element with degenerations to be modified
+   */
+  public void setModifiedParametricCoords(Element elm) {
+
+    double area = 0.5;
+    double jac = Math.PI / 8;
+    double rho = 0.0;
+    double theta = 0.0;
+    
+    IVector coordRho = new IVector(4);
+    IVector coordTheta = new IVector(4);
+    
+    coordRho.setElement(1, 1.0);
+    coordRho.setElement(2, 1.0);
+    coordTheta.setElement(2, (Math.PI/2));
+    coordTheta.setElement(3, (Math.PI/2));
+    
+    for (int i=0; i< elm.getDegenerations().size(); i++) {
+      Degeneration dgn = elm.getDegenerations().get(i);
+      
+      double[] naturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
+      IMatrix cartesianNodalCoords = elm.getCartesianNodalCoordsMatrix();
+      Representation representation = dgn.getRepresentation();
+      INaturalCoords nc = dgn.getRepresentation().getNaturalcoords();
+      double oldWeight = dgn.getRepresentation().getWeight();
+      IVector shapeFunction = this.getElementToRedefine().getShape().getShapeFunction(naturalCoords, cartesianNodalCoords);
+
+      rho = IVector.mul(shapeFunction, coordRho);
+      theta = IVector.mul(shapeFunction, coordTheta);
+      
+      nc.setCsi1(rho * Math.pow(Math.cos(theta), 2));
+      nc.setCsi2(rho * Math.pow(Math.sin(theta), 2));
+      representation.setWeight(Math.sin(2 * theta) * rho * jac * oldWeight / area);
+    }
+    
+  }
   
   
   
