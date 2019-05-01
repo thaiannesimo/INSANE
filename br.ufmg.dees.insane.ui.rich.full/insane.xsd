@@ -345,7 +345,7 @@
   <xs:complexType>
    	<xs:all>
   		<xs:element minOccurs="1" ref="Type" />
-		<xs:element minOccurs="0" ref="IPnumber"/>
+		<xs:element minOccurs="0" ref="IPNumber"/>
 	</xs:all>
   </xs:complexType>
   </xs:element>
@@ -354,13 +354,13 @@
   <xs:complexType>
    	<xs:all>
   		<xs:element minOccurs="1" ref="Type" />
-		<xs:element minOccurs="0" ref="IPnumber"/>
+		<xs:element minOccurs="0" ref="IPNumber"/>
 	</xs:all>
   </xs:complexType>
   </xs:element>
   
   <xs:element name="Type" type="xs:string"/>
-  <xs:element name="IPnumber" type="xs:integer"/>
+  <xs:element name="IPNumber" type="xs:string"/>
 
 
   <!-- ************************************************************************************************************************** -->

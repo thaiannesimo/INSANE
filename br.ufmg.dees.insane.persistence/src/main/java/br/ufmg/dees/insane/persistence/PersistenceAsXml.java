@@ -1901,11 +1901,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
           }
           
-          // Read <IPnumber>
-          OMElement splitIPnumber = sstElement.getFirstChildWithName(new QName(ns, "IPnumber"));
-          if(!(splitIPnumber == null)) {
-            text = splitIPnumber.getText().trim();
-            splitStrategy.setIpNumber(Integer.parseInt(text));
+          // Read <IPNumber>
+          OMElement splitIPNumber = sstElement.getFirstChildWithName(new QName(ns, "IPNumber"));
+          if(!(splitIPNumber == null)) {
+            text = splitIPNumber.getText().trim();
+            StringTokenizer stk = new StringTokenizer(text, " ");
+            int[] ipnumber = new int[stk.countTokens()];
+            int i=0;
+            while (stk.hasMoreTokens()) {
+              ipnumber[i] = Integer.parseInt(stk.nextToken());
+              i++;
+            }
+            splitStrategy.setIPNumber(ipnumber);
           }
         }
         
@@ -1924,11 +1931,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
           }  
           
-          // Read <IPnumber>
-          OMElement splitIPnumber = ctstElement.getFirstChildWithName(new QName(ns, "IPnumber"));
-          if(!(splitIPnumber == null)) {
-            text = splitIPnumber.getText().trim();
-            crackTipStrategy.setIpNumber(Integer.parseInt(text));
+          // Read <IPNumber>
+          OMElement crackTipIPNumber = ctstElement.getFirstChildWithName(new QName(ns, "IPNumber"));
+          if(!(crackTipIPNumber == null)) {
+            text = crackTipIPNumber.getText().trim();
+            StringTokenizer stk = new StringTokenizer(text, " ");
+            int[] ipnumber = new int[stk.countTokens()];
+            int i=0;
+            while (stk.hasMoreTokens()) {
+              ipnumber[i] = Integer.parseInt(stk.nextToken());
+              i++;
+            }
+            crackTipStrategy.setIPNumber(ipnumber);
           }        
           
        } // end of if (!(xmlElement==null))
