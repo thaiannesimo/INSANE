@@ -18,7 +18,7 @@ public abstract class NumericalIntegrationRedefinition {
   private Element element;
   
   /** Number of integration points used in subdivided elements. */
-  private int ipNumber;
+  private int[] ipnumber;
   
   /**
    * The constructor of this class.
@@ -63,17 +63,16 @@ public abstract class NumericalIntegrationRedefinition {
   /** Returns the number of integration points used in a subdivision of elements strategy.
    * @return number of integration points
    */
-  public int getIpNumber() {
-    return ipNumber;
+  public int[] getIPNumber() {
+    return ipnumber;
   }
 
   /** Sets the number of integration points used in a subdivision of elements strategy.
-   * @param ipNumber
+   * @param ipnumber
    */
-  public void setIpNumber(int ipNumber) {
-    this.ipNumber = ipNumber;
+  public void setIPNumber(int[] ipnumber) {
+    this.ipnumber = ipnumber;
   }
-  
   
 
 }
