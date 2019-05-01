@@ -47,6 +47,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   /** Triangulation below the crack*/
   private Triangulation triangulationBelow;
   
+  /** Array of parametric coordinates for a triangle with 3 integration points */
   private double[] parametricGaussCoords;
   
   /**
@@ -219,7 +220,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       }
       
       // initializing a fictitious element
-      initFictitiousElement(elm, face, auxDgn);   
+      initFictitiousDegenerations(elm, auxDgn);
+      initFictitiousElement(elm);    
       
       // changing fictitious natural coordinates to element natural coordinates
       for (int k=0; k<elm.getDegenerations().size(); k++) {
@@ -255,7 +257,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       }
       
       // initializing a fictitious element
-      initFictitiousElement(elm, face, auxDgn);   
+      initFictitiousDegenerations(elm, auxDgn);
+      initFictitiousElement(elm);   
       
       // changing fictitious natural coordinates to element natural coordinates
       for (int k=0; k<elm.getDegenerations().size(); k++) {
@@ -277,37 +280,21 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   /** Initializes a fictitious element, creating new degenerations and associating them
    * with proper weights for the element stiffness matrix to be correctly computed.
    * @param elm Fictitious element to be initiated
-   * @param face Face associated with the fictitious element
-   * @param auxDgn Auxiliary degeneration to get its properties
    */
-  public void initFictitiousElement(ParametricElement elm, Face face, Degeneration auxDgn) {
-    // adding a degeneration
-    elm.addDegeneration(auxDgn);
-    
-    // setting integration order. Default: 1 integration point on each fictitious element
-    int[] integrationOrder = new int[3];
-    if(this.getIpNumber() != 0) {
-      integrationOrder[0] = this.getIpNumber();
-    } else {
-      integrationOrder[0] = 1;
-    }   
-    for (int i = 1; i < integrationOrder[0]; i++) {
-      elm.addDegeneration(elm.getDegenerations().get(0));
-    }
-    elm.setIntegrationOrder(integrationOrder);
+  public void initFictitiousElement(ParametricElement elm) {   
 
-    // computing the natural area of the element to multiply by conventional weights
     double elmNaturalArea = this.getNaturalArea(elm);
     
-    // setting representations (natural coordinates and modified weights)
     int k = 1;
     IntegrationPoint ip = new AreaGaussPoint();
-    for (int i = 0; i < integrationOrder[0]; i++) {
+    for (int i = 0; i < elm.getIntegrationOrder()[0]; i++) {
       Representation representation = new Representation();
       INaturalCoords nc = new INaturalCoords();
-      if(this.getIpNumber() == 3) {
-        nc.setCsi1(this.getCoord(3 * i));
-        nc.setCsi2(this.getCoord(3 * i + 1));
+      
+      // case with 3 integration points
+      if(this.getIPNumber()[0] == 3) {
+        nc.setCsi1(this.getParamentricCoord(3 * i));
+        nc.setCsi2(this.getParamentricCoord(3 * i + 1));
       } else {
       nc.setCsi1(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i)));
       nc.setCsi2(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i + 1)));
@@ -322,6 +309,35 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       (elm.getDegenerations().get(k - 1)).setLabel("IP-" + k + "-" +elm.getLabel());
       k++;
     }
+  }
+  
+  /** Sets the integration order and initialize the correct degenerations
+   * Default integration order for mapping method: 2 x 2 Gauss points
+   * @param elm Fictitious element that has its degenerations initialized
+   * @param auxDgn auxiliary degeneration to provide its previous properties
+   */
+  public void initFictitiousDegenerations(ParametricElement elm, Degeneration auxDgn) {
+    elm.addDegeneration(auxDgn);
+    int dgNumber = 0;   
+    if(this.getIPNumber() == null) {
+      int[] integrationOrderDefault = new int[3];
+      integrationOrderDefault[0] = 3;
+      dgNumber = 3;
+      this.setIPNumber(integrationOrderDefault);
+    } else {
+      dgNumber = this.getIPNumber()[0];
+      if (this.getIPNumber()[1] != 0) {
+        dgNumber = dgNumber * this.getIPNumber()[1];
+      }
+      if (this.getIPNumber()[2] != 0) {
+        dgNumber = dgNumber * this.getIPNumber()[2];
+      }
+    }   
+    for (int i = 1; i < dgNumber; i++) {
+      elm.addDegeneration(elm.getDegenerations().get(0));
+    }
+    
+    elm.setIntegrationOrder(this.getIPNumber());
   }
   
   /** Returns the natural area of a given fictitious element (face).
@@ -344,7 +360,11 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     return area;
   }
   
-  public double getCoord(int a) {
+  /** Returns the parametric coordinate of a point in a given position (x, y or z)
+   * @param a access to the x, y or z position
+   * @return parametric Gauss coordinate of a triangle
+   */
+  public double getParamentricCoord(int a) {
     parametricGaussCoords = new double[9];
     
     parametricGaussCoords[0] = 0.1666666666667;
