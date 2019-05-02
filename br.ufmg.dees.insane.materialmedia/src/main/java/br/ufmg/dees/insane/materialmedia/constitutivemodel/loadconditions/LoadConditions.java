@@ -1,5 +1,19 @@
-package br.ufmg.dees.insane.materialmedia.constitutivemodel.loadConditions;
+package br.ufmg.dees.insane.materialmedia.constitutivemodel.loadconditions;
 
-public class loadConditions {
+/**
+ * This class represents the conditions that define the load regime.
+ * @author Lívia Ramos Santos Pereira
+ * @since 02/05/2019
+ */
+public class LoadConditions {
+  
+  /** Constructs the Load Conditions. */
+  public LoadConditions() {
+    
+  }
+  
+
+  
+  
 
 }
