@@ -80,8 +80,8 @@ public abstract class MlfoCmTensorialDamageFilter extends MlfConstitutiveModelFi
     Tensor constitutiveMatrix = this.getElasticTensor(am, mat, cv);
     
     directionRateChangeStiffness = derivedDamageEffectTensor.ijkpqdotpqlm(constitutiveMatrix); 
-    directionRateChangeStiffness = directionRateChangeStiffness.ijkpqdotpqlm(damageEffectTensor);
-    directionRateChangeStiffness.add((damageEffectTensor.ijmndotklmn(constitutiveMatrix)).jkpqdotipqlm(derivedDamageEffectTensor));
+    directionRateChangeStiffness = directionRateChangeStiffness.ijkpqdotlmpq(damageEffectTensor);
+    directionRateChangeStiffness.add((damageEffectTensor.ijmndotmnkl(constitutiveMatrix)).jkpqdotilmpq(derivedDamageEffectTensor));
         
     return directionRateChangeStiffness;
   }
