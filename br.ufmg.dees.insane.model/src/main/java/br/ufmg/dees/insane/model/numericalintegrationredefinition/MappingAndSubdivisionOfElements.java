@@ -54,8 +54,8 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
   public void setup() {
     verticesList = new LinkedList<Vertex>();
     
-    fillIntersectionVertices();
     fillIncidenceVertices();
+    fillIntersectionVertices();
     fillTriangulation();
     getElementToRedefine().setRedefined(true);
     createFictitiousElements();  
