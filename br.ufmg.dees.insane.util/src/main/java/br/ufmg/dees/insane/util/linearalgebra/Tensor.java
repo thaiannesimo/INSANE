@@ -1972,9 +1972,38 @@ public class Tensor implements Serializable {
     return r;
   }
   
+   /**
+   * This method return the result of a product between a fifth order tensor
+   * and a fourth order tensor resulting in a fifth order tensor: Rijklm = Pijkpq x Qlmpq.
+   * 02/05/2019
+   * @param t a fourth order tensor.
+   * @return a fifth order tensor.
+   */
+  public Tensor ijkpqdotlmpq(Tensor t) {
+    Tensor r = new Tensor(5);
+    for (int i = 1; i <= 3; i++) {
+      for (int j = 1; j <= 3; j++) {
+        for (int k = 1; k <= 3; k++) {
+          for (int l = 1; l <= 3; l++) {
+            for (int m = 1; m <= 3; m++) {
+              double value = 0.0;
+              for (int p = 1; p <= 3; p++) {
+                for (int q = 1; q <= 3; q++) {
+                  value += this.getValue(i, j, k, p, q) * t.getValue(l, m, p, q);
+                }
+              }
+              r.setValue(i, j, k, l, m, value);
+            }
+          }
+        }
+      }
+    }
+    return r;
+  }
+  
   /**
    * This method return the result of a product between a fifth order tensor
-   * and a fourth order tensor resulting in a fifth order tensor: Rijklm = Pijkpq x Qpqkl.
+   * and a fourth order tensor resulting in a fifth order tensor: Rijklm = Pijkpq x Qpqlm.
    * 
    * @param t a fourth order tensor.
    * @return a fifth order tensor.
@@ -2008,7 +2037,7 @@ public class Tensor implements Serializable {
    * @param t a fifth order tensor.
    * @return a fifth order tensor.
    */
-  public Tensor jkpqdotipqlm(Tensor t) {
+  public Tensor jkpqdotilmpq(Tensor t) {
     Tensor r = new Tensor(5);
     for (int i = 1; i <= 3; i++) {
       for (int j = 1; j <= 3; j++) {
@@ -2018,7 +2047,7 @@ public class Tensor implements Serializable {
               double value = 0.0;
               for (int p = 1; p <= 3; p++) {
                 for (int q = 1; q <= 3; q++) {
-                  value += this.getValue(j, k, p, q) * t.getValue(i, p, q, l, m);
+                  value += this.getValue(j, k, p, q) * t.getValue(i, l, m, p, q);
                 }
               }
               r.setValue(i, j, k, l, m, value);
