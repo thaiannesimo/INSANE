@@ -194,23 +194,23 @@ public class SlfiCmMaterialPointLemaitreChaboche extends IsotropicConstitutiveMo
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm,
       Material mat) {
-    previous.put(SlfiCmMaterialPointLemaitreChaboche.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmMaterialPointLemaitreChaboche.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmMaterialPointLemaitreChaboche.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmMaterialPointLemaitreChaboche.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmMaterialPointLemaitreChaboche.SDAMAGE, 0.0);
+    previous.put(SlfiCmMaterialPointLemaitreChaboche.TDAMAGE, 0.0);
     Tensor strp = new Tensor(2);
     previous.put(SlfiCmMaterialPointLemaitreChaboche.STRAIN_TENSOR, strp);
 
-    previous.put(SlfiCmMaterialPointLemaitreChaboche.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmMaterialPointLemaitreChaboche.LOADING_FUNCTION, 0.0);
     double k0 = ((LemaitreChabocheMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmMaterialPointLemaitreChaboche.KAPPA, k0);
 
-    cv.put(SlfiCmMaterialPointLemaitreChaboche.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmMaterialPointLemaitreChaboche.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmMaterialPointLemaitreChaboche.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmMaterialPointLemaitreChaboche.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmMaterialPointLemaitreChaboche.SDAMAGE, 0.0);
+    cv.put(SlfiCmMaterialPointLemaitreChaboche.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmMaterialPointLemaitreChaboche.STRAIN_TENSOR, strcv);
 
-    cv.put(SlfiCmMaterialPointLemaitreChaboche.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmMaterialPointLemaitreChaboche.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmMaterialPointLemaitreChaboche.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(cpm.getNumberOfInternalVariables()));

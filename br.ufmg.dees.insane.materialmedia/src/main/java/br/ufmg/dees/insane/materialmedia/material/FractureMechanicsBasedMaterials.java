@@ -34,15 +34,13 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScrdSecantEquilibrium
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ScrdTangentEquilibrium;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.SmearedCrackingConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmMultipleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScAxisymmetricFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStrainFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressCrackCSDAFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressCrackCsdaFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScAxisymmetricFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStrainFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStressFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCrackCSDA;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -50,6 +48,7 @@ import java.util.ArrayList;
 
 /**
  * A class representing MicroplaneMaterial.
+ * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007
  */
@@ -206,6 +205,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * Return an specified tangent material properties.
+   * 
    * @param e strain.
    * @return an tangent material properties
    */
@@ -302,6 +302,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * Return an specified secant material properties.
+   * 
    * @param e strain.
    * @return an secante material properties
    */
@@ -319,6 +320,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method return the isC12.
+   * 
    * @return the isC12
    */
   public boolean isC12() {
@@ -327,6 +329,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method sets the boolean.
+   * 
    * @param isC12 the isC12 to set
    */
   public void setC12(boolean isC12) {
@@ -335,6 +338,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method return the isC13.
+   * 
    * @return the isC13
    */
   public boolean isC13() {
@@ -343,6 +347,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method sets the boolean.
+   * 
    * @param isC13 the isC13 to set
    */
   public void setC13(boolean isC13) {
@@ -351,6 +356,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method return the isC23.
+   * 
    * @return the isC23
    */
   public boolean isC23() {
@@ -359,6 +365,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method sets the boolean.
+   * 
    * @param isC23 the isC23 to set
    */
   public void setC23(boolean isC23) {
@@ -367,6 +374,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method return the getG12TCS.
+   * 
    * @return the g12TCS
    */
   public double getG12Tcs() {
@@ -375,6 +383,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method sets the double.
+   * 
    * @param g12tcs the g12TCS to set
    */
   public void setG12Tcs(double g12tcs) {
@@ -383,6 +392,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method return the getG13TCS.
+   * 
    * @return the g13TCS
    */
   public double getG13Tcs() {
@@ -391,6 +401,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method sets the double.
+   * 
    * @param g13tcs the g13TCS to set
    */
   public void setG13Tcs(double g13tcs) {
@@ -399,6 +410,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method return the getG23TCS.
+   * 
    * @return the g23TCS
    */
   public double getG23Tcs() {
@@ -407,6 +419,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method sets the double.
+   * 
    * @param g23tcs the g23TCS to set
    */
   public void setG23Tcs(double g23tcs) {
@@ -415,6 +428,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * The method return the getZERO.
+   * 
    * @return the zero
    */
   public static double getZero() {
@@ -426,17 +440,18 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
     if (a instanceof SmearedCrackingConstitutiveModel) {
       return true;
     } else if (a instanceof UcmMultipleLoadingFunction) {
-      if ((((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScPlaneStressFilter) || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScPlaneStrainFilter)
-          || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScAxisymmetricFilter) || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScPlaneStressFilter)
+      if ((((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScPlaneStressFilter) 
+          || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScPlaneStrainFilter) 
+          || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScAxisymmetricFilter) 
+          || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScPlaneStressFilter) 
           || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScPlaneStrainFilter)
-          || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScAxisymmetricFilter)
-          || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScPlaneStressCrackCSDAFilter)){
+          || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmRotationalScAxisymmetricFilter) 
+          || (((UcmMultipleLoadingFunction) a).getFilter() instanceof MlfoCmFixedScPlaneStressCrackCsdaFilter)) {
         return true;
       }
     }
     return false;
   }
-  
 
   @Override
   public ArrayList<ConstitutiveModel> getConstitutiveModels() {
@@ -450,6 +465,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * Returns the shear material.
+   * 
    * @return the shear material.
    */
   public FmbmShearMaterial getShearProperties() {
@@ -458,6 +474,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /**
    * setShearProperties.
+   * 
    * @param shearProperties shear material.
    */
   public void setShearProperties(FmbmShearMaterial shearProperties) {

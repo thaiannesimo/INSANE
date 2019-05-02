@@ -92,9 +92,9 @@ public class DegenerationComposer implements Composable {
   public void compose() {
     if (degenerationVisualizable.isOn()) {
       if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().size() == 0) {
-        //   composeDegenenrationDraw();
+           composeDegenenrationDraw();
       } else {
-        //  composeDegenenrationSelection();
+          composeDegenenrationSelection();
       }
     }
   }
@@ -138,7 +138,7 @@ public class DegenerationComposer implements Composable {
   @Override
   public void display(GLAutoDrawable dr) {
     if (this.degenerationVisualizable.isOn() && !this.view.getViewState().isInAction()) {
-      //degenerationsDraw(dr);
+      degenerationsDraw(dr);
     }
   }
 

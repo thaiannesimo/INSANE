@@ -567,7 +567,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
     previous.put(SlfepCmVonMises.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmVonMises.ALPHA, aux);
     previous.put(SlfepCmVonMises.PLASTIC_MULTIPLIER, 0.0);
-    previous.put(SlfepCmVonMises.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfepCmVonMises.LOADING_FUNCTION, 0.0);
     double k0 = ((VonMises) mat).getMaterialValues(VonMises.YIELDING);
     previous.put(SlfepCmVonMises.KAPPA, k0);
 
@@ -577,7 +577,7 @@ public class SlfepCmVonMises extends ElastoPlasticConstitutiveModelFilter implem
     cv.put(SlfepCmVonMises.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmVonMises.ALPHA, aux);
     cv.put(SlfepCmVonMises.PLASTIC_MULTIPLIER, 0.0);
-    cv.put(SlfepCmVonMises.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfepCmVonMises.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmVonMises.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));

@@ -554,10 +554,10 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
     previous.put(SlfepCmLemaitre.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
     previous.put(SlfepCmLemaitre.STRESS_TENSOR, new Tensor(2));
     previous.put(SlfepCmLemaitre.PLASTIC_STRAIN, new Tensor(2));
-    previous.put(SlfepCmLemaitre.INTERNAL_VARIABLES, new Double(0.0));
+    previous.put(SlfepCmLemaitre.INTERNAL_VARIABLES, 0.0);
     previous.put(SlfepCmLemaitre.PLASTIC_MULTIPLIER, 0.0);
-    previous.put(SlfepCmLemaitre.LOADING_FUNCTION, new Double(0.0));
-    previous.put(SlfepCmLemaitre.SCALAR_DAMAGE, new Double(0.0));
+    previous.put(SlfepCmLemaitre.LOADING_FUNCTION, 0.0);
+    previous.put(SlfepCmLemaitre.SCALAR_DAMAGE, 0.0);
     double k0 = ((LemaitreMaterial) mat).getMaterialValues(LemaitreMaterial.YIELDING);
     previous.put(SlfepCmLemaitre.KAPPA, k0);
     previous.put(SlfepCmLemaitre.ALPHA, 0.0);
@@ -565,10 +565,10 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
     cv.put(SlfepCmLemaitre.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(SlfepCmLemaitre.STRESS_TENSOR, new Tensor(2));
     cv.put(SlfepCmLemaitre.PLASTIC_STRAIN, new Tensor(2));
-    cv.put(SlfepCmLemaitre.INTERNAL_VARIABLES, new Double(0.0));
+    cv.put(SlfepCmLemaitre.INTERNAL_VARIABLES, 0.0);
     cv.put(SlfepCmLemaitre.PLASTIC_MULTIPLIER, 0.0);
-    cv.put(SlfepCmLemaitre.LOADING_FUNCTION, new Double(0.0));
-    cv.put(SlfepCmLemaitre.SCALAR_DAMAGE, new Double(0.0));
+    cv.put(SlfepCmLemaitre.LOADING_FUNCTION, 0.0);
+    cv.put(SlfepCmLemaitre.SCALAR_DAMAGE, 0.0);
     cv.put(SlfepCmLemaitre.KAPPA, k0);
     cv.put(SlfepCmLemaitre.ALPHA, 0.0);
 

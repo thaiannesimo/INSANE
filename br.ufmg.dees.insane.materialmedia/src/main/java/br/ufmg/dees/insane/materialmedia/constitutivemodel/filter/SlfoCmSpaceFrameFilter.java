@@ -43,7 +43,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
-public class SlfoCmSpaceFrameFilter extends MlfConstitutiveModelFilter implements Serializable {
+public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -189,23 +189,23 @@ public class SlfoCmSpaceFrameFilter extends MlfConstitutiveModelFilter implement
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
     previous.put(SlfoCmSpaceFrameFilter.COORDS, new IPoint3d());
-    previous.put(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfoCmSpaceFrameFilter.SDAMAGE, new Double(0.0));
-    previous.put(SlfoCmSpaceFrameFilter.TDAMAGE, new Double(0.0));
+    previous.put(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfoCmSpaceFrameFilter.SDAMAGE, 0.0);
+    previous.put(SlfoCmSpaceFrameFilter.TDAMAGE, 0.0);
     Tensor strp = new Tensor(2);
     previous.put(SlfoCmSpaceFrameFilter.STRAIN_TENSOR, strp);
 
-    previous.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, 0.0);
     previous.put(SlfoCmSpaceFrameFilter.KAPPA, 0.0);
 
     cv.put(SlfoCmSpaceFrameFilter.COORDS, new IPoint3d());
-    cv.put(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, new Double(0.0));
-    cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, new Double(0.0));
+    cv.put(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, 0.0);
+    cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfoCmSpaceFrameFilter.STRAIN_TENSOR, strcv);
 
-    cv.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, 0.0);
     cv.put(SlfoCmSpaceFrameFilter.KAPPA, 0.0);
   }
 

@@ -216,8 +216,7 @@ public abstract class Material implements Serializable, Documentable {
    * @param d The values to set.
    */
   public void setMaterialValues(String key, double d) {
-    Double od = new Double(d);
-    materialValues.put(key, od);
+    materialValues.put(key, d);
   }
 
   /**

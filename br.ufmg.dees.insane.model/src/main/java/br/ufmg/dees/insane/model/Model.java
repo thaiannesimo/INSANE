@@ -836,7 +836,7 @@ public abstract class Model extends Observable {
     ListIterator<ConstitutiveModel> cms = this.getConstitutiveModelsList().listIterator();
     while (cms.hasNext()) {
       ConstitutiveModel cm = cms.next();
-      if (cm.getLabel().equals(label)) {
+      if (cm.getLabel().equals(label)) { 
         return cm;
       }
     }

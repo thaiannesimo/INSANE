@@ -203,26 +203,26 @@ public class SlfiCmMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmMazarsLemaitre.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmMazarsLemaitre.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmMazarsLemaitre.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmMazarsLemaitre.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmMazarsLemaitre.SDAMAGE, 0.0);
+    previous.put(SlfiCmMazarsLemaitre.TDAMAGE, 0.0);
 
-    previous.put(SlfiCmMazarsLemaitre.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    previous.put(SlfiCmMazarsLemaitre.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
-    previous.put(SlfiCmMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmMazarsLemaitre.LOADING_FUNCTION, 0.0);
     double k0 = ((MazarsLemaitreMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmMazarsLemaitre.KAPPA, k0);
 
-    cv.put(SlfiCmMazarsLemaitre.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmMazarsLemaitre.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmMazarsLemaitre.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmMazarsLemaitre.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmMazarsLemaitre.SDAMAGE, 0.0);
+    cv.put(SlfiCmMazarsLemaitre.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmMazarsLemaitre.STRAIN_TENSOR, strcv);
 
-    cv.put(SlfiCmMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmMazarsLemaitre.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmMazarsLemaitre.KAPPA, k0);
 
-    cv.put(SlfiCmMazarsLemaitre.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    cv.put(SlfiCmMazarsLemaitre.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

@@ -113,6 +113,7 @@ public class ShowSelectionCommand implements Command {
       }
     }
     ((IView) this.parent.getView()).getDrawingArea().recompose();
+    ((IView) this.parent.getView()).getDrawingArea().display();
 
   }
 

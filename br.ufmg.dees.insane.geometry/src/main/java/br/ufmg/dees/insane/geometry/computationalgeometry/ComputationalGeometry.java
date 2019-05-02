@@ -1018,7 +1018,7 @@ public final class ComputationalGeometry {
   
   
   /**
-   * This method returns the area of a polygon.
+   * Returns the area of a polygon.
    * @param points list of vertices of a polygon
    * @return area 
    */

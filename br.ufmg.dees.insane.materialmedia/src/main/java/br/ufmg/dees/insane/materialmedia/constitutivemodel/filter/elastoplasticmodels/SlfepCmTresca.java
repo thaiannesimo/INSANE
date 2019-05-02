@@ -677,7 +677,7 @@ public class SlfepCmTresca extends ElastoPlasticConstitutiveModelFilter implemen
     previous.put(SlfepCmTresca.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmTresca.ALPHA, aux);
     previous.put(SlfepCmTresca.PLASTIC_MULTIPLIER, 0.0);
-    previous.put(SlfepCmTresca.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfepCmTresca.LOADING_FUNCTION, 0.0);
     double k0 = ((VonMises) mat).getMaterialValues(VonMises.YIELDING);
     previous.put(SlfepCmTresca.KAPPA, k0);
 
@@ -687,7 +687,7 @@ public class SlfepCmTresca extends ElastoPlasticConstitutiveModelFilter implemen
     cv.put(SlfepCmTresca.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmTresca.ALPHA, aux);
     cv.put(SlfepCmTresca.PLASTIC_MULTIPLIER, 0.0);
-    cv.put(SlfepCmTresca.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfepCmTresca.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmTresca.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));

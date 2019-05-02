@@ -853,7 +853,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     previous.put(SlfepCmOttosen.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmOttosen.ALPHA, aux);
     previous.put(SlfepCmOttosen.PLASTIC_MULTIPLIER, 0.0);
-    previous.put(SlfepCmOttosen.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfepCmOttosen.LOADING_FUNCTION, 0.0);
     double k0 = ((Ottosen) mat).getMaterialValues(Ottosen.YIELDING);
     previous.put(SlfepCmOttosen.KAPPA, k0);
 
@@ -863,7 +863,7 @@ public class SlfepCmOttosen extends ElastoPlasticConstitutiveModelFilter impleme
     cv.put(SlfepCmOttosen.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmOttosen.ALPHA, aux);
     cv.put(SlfepCmOttosen.PLASTIC_MULTIPLIER, 0.0);
-    cv.put(SlfepCmOttosen.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfepCmOttosen.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmOttosen.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));

@@ -780,7 +780,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
     previous.put(SlfepCmRankine.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmRankine.ALPHA, aux);
     previous.put(SlfepCmRankine.PLASTIC_MULTIPLIER, 0.0);
-    previous.put(SlfepCmRankine.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfepCmRankine.LOADING_FUNCTION, 0.0);
     double k0 = ((VonMises) mat).getMaterialValues(VonMises.YIELDING);
     previous.put(SlfepCmRankine.KAPPA, k0);
 
@@ -790,7 +790,7 @@ public class SlfepCmRankine extends ElastoPlasticConstitutiveModelFilter impleme
     cv.put(SlfepCmRankine.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmRankine.ALPHA, aux);
     cv.put(SlfepCmRankine.PLASTIC_MULTIPLIER, 0.0);
-    cv.put(SlfepCmRankine.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfepCmRankine.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmRankine.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));

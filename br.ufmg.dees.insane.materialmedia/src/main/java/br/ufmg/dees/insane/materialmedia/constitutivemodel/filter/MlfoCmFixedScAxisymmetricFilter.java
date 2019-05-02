@@ -311,36 +311,36 @@ public class MlfoCmFixedScAxisymmetricFilter extends MlfConstitutiveModelFilter 
       // Checking if starts cracking
       if (e1 >= 0) {
         if (Math.abs(et) - Math.abs(e1) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e1) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (e2 >= 0) {
         if (Math.abs(et) - Math.abs(e2) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e2) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE,true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (e3 >= 0) {
         if (Math.abs(et) - Math.abs(e3) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e3) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }

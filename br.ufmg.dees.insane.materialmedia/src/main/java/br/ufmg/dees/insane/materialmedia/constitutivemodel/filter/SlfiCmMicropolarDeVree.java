@@ -309,27 +309,27 @@ public class SlfiCmMicropolarDeVree extends IsotropicConstitutiveModelFilter imp
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmMicropolarDeVree.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmMicropolarDeVree.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmMicropolarDeVree.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmMicropolarDeVree.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmMicropolarDeVree.SDAMAGE, 0.0);
+    previous.put(SlfiCmMicropolarDeVree.TDAMAGE, 0.0);
     Tensor strp = new Tensor(2, 6);
     previous.put(SlfiCmMicropolarDeVree.GENERALIZED_STRAIN_TENSOR, strp);
-    previous.put(SlfiCmMicropolarDeVree.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    previous.put(SlfiCmMicropolarDeVree.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
-    previous.put(SlfiCmMicropolarDeVree.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmMicropolarDeVree.LOADING_FUNCTION, 0.0);
     double k0 = ((DeVreeMicropolarMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmMicropolarDeVree.KAPPA, k0);
 
-    cv.put(SlfiCmMicropolarDeVree.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmMicropolarDeVree.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmMicropolarDeVree.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmMicropolarDeVree.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmMicropolarDeVree.SDAMAGE, 0.0);
+    cv.put(SlfiCmMicropolarDeVree.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2, 6);
     cv.put(SlfiCmMicropolarDeVree.GENERALIZED_STRAIN_TENSOR, strcv);
 
-    cv.put(SlfiCmMicropolarDeVree.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmMicropolarDeVree.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmMicropolarDeVree.KAPPA, k0);
 
-    cv.put(SlfiCmMicropolarDeVree.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    cv.put(SlfiCmMicropolarDeVree.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

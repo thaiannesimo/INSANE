@@ -103,28 +103,28 @@ public class ScFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 
       if (eigenvalues.getElement(0) >= 0.0) {
         if (Math.abs(et) - Math.abs(eigenvalues.getElement(0)) < SmearedCrackingConstitutiveModel.ZERO) {
-          cv.put(SmearedCrackingConstitutiveModel.IS_CRACKED, new Boolean(true));
+          cv.put(SmearedCrackingConstitutiveModel.IS_CRACKED, true);
           previous.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (eigenvalues.getElement(1) >= 0.0) {
         if (Math.abs(et) - Math.abs(eigenvalues.getElement(1)) < SmearedCrackingConstitutiveModel.ZERO) {
-          cv.put(SmearedCrackingConstitutiveModel.IS_CRACKED, new Boolean(true));
+          cv.put(SmearedCrackingConstitutiveModel.IS_CRACKED, true);
           previous.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (eigenvalues.getElement(0) < 0.0) {
         if (Math.abs(ec) - Math.abs(eigenvalues.getElement(0)) < SmearedCrackingConstitutiveModel.ZERO) {
-          cv.put(SmearedCrackingConstitutiveModel.IS_CRACKED, new Boolean(true));
+          cv.put(SmearedCrackingConstitutiveModel.IS_CRACKED, true);
           previous.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (eigenvalues.getElement(1) < 0.0) {
         if (Math.abs(ec) - Math.abs(eigenvalues.getElement(1)) < SmearedCrackingConstitutiveModel.ZERO) {
-          cv.put(SmearedCrackingConstitutiveModel.IS_CRACKED, new Boolean(true));
+          cv.put(SmearedCrackingConstitutiveModel.IS_CRACKED, true);
           previous.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
@@ -156,7 +156,7 @@ public class ScFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 
     previous.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIv));
     previous.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIv, nIv));
-    previous.put(SmearedCrackingConstitutiveModel.IS_CRACKED, new Boolean(false));
+    previous.put(SmearedCrackingConstitutiveModel.IS_CRACKED, false);
     previous.put(SmearedCrackingConstitutiveModel.KAPPA_1, et);
     previous.put(SmearedCrackingConstitutiveModel.KAPPA_2, ec);
     previous.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1, 0.0);
@@ -166,7 +166,7 @@ public class ScFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
     cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, new IVector(nIv));
     cv.put(SmearedCrackingConstitutiveModel.MAT_CS, mat.getPs(e1));
     cv.put(SmearedCrackingConstitutiveModel.MAT_CT, mat.getPs(e1));
-    cv.put(SmearedCrackingConstitutiveModel.IS_CRACKED, new Boolean(false));
+    cv.put(SmearedCrackingConstitutiveModel.IS_CRACKED, false);
     cv.put(SmearedCrackingConstitutiveModel.KAPPA_1, et);
     cv.put(SmearedCrackingConstitutiveModel.KAPPA_2, ec);
     cv.put(SmearedCrackingConstitutiveModel.LOADING_FUNCTION_1, 0.0);
