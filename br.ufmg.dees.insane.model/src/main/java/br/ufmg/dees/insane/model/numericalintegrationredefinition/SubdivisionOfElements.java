@@ -19,6 +19,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
+import br.ufmg.dees.insane.util.numericalintegration.TriangularGaussPoint;
 
 import java.util.LinkedList;
 import java.util.ListIterator;
@@ -287,20 +288,23 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     
     int k = 1;
     IntegrationPoint ip = new AreaGaussPoint();
+    IntegrationPoint tip = new TriangularGaussPoint();
+        
     for (int i = 0; i < elm.getIntegrationOrder()[0]; i++) {
       Representation representation = new Representation();
       INaturalCoords nc = new INaturalCoords();
       
       // case with 3 integration points
       if(this.getIPNumber()[0] == 3) {
-        nc.setCsi1(this.getParamentricCoord(3 * i));
-        nc.setCsi2(this.getParamentricCoord(3 * i + 1));
+        nc.setCsi1(tip.getCoord(elm.getIntegrationOrder()[0] - 1, (2 * i)));
+        nc.setCsi2(tip.getCoord(elm.getIntegrationOrder()[0] - 1, (2 * i + 1)));
+        representation.setWeight((tip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
       } else {
       nc.setCsi1(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i)));
       nc.setCsi2(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i + 1)));
+      representation.setWeight((ip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
       }
       representation.setNaturalcoords(nc);
-      representation.setWeight((ip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
       representation.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
       representation.setCm(this.getElementToRedefine().getConstitutiveModel());
       // initializing hash maps
