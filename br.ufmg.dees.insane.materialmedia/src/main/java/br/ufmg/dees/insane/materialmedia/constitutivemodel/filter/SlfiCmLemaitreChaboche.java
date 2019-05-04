@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.loadconditions.LoadFunction;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -50,6 +51,18 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
   public static final String HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
+  
+  public LoadFunction f; //teste Lívia
+  
+  
+
+  public LoadFunction getF() {
+    return f;
+  }
+
+  public void setF(LoadFunction f) {
+    this.f = f;
+  }
 
   /** Constructs this Constitutive Model. */
   public SlfiCmLemaitreChaboche() {
@@ -140,7 +153,8 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
    * @param cv constitutive variables.
    * @param previous constitutive variables.
    */
-  protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  //method original
+  protected void unLoadLaw1(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     double curEqvStrain = (Double) cv.get(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN);
     double curSDamage = (Double) cv.get(SlfiCmLemaitreChaboche.SDAMAGE);
     double curTDamage = (Double) cv.get(SlfiCmLemaitreChaboche.TDAMAGE);
@@ -169,13 +183,79 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
     } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
       // Reloading
       curSDamage = prevSDamage;
-      curTDamage = prevSDamage;
+      curTDamage = prevSDamage;//está certo esse S no lugar de T??????????
     } else {
       curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
       curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
     }
 
     cv.put(SlfiCmLemaitreChaboche.LOADING_FUNCTION, f);
+    cv.put(SlfiCmLemaitreChaboche.SDAMAGE, curSDamage);
+    cv.put(SlfiCmLemaitreChaboche.TDAMAGE, curTDamage);
+
+    double[] consVar = new double[3];
+    consVar[0] = curEqvStrain;
+    consVar[1] = curSDamage;
+    consVar[2] = (Double) cv.get(SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL);
+    IVector aux = new IVector(consVar);
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+  }
+  
+  /**
+   * The method computes the unload law.
+   * @param e strain eigenvalues.
+   * @param am analysis model.
+   * @param mat material.
+   * @param cv constitutive variables.
+   * @param previous constitutive variables.
+   */
+  //method copy
+  protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    double curEqvStrain = (Double) cv.get(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN);
+    double curSDamage = (Double) cv.get(SlfiCmLemaitreChaboche.SDAMAGE);
+    double curTDamage = (Double) cv.get(SlfiCmLemaitreChaboche.TDAMAGE);
+    double prevSDamage = (Double) previous.get(SlfiCmLemaitreChaboche.SDAMAGE);
+    
+    this.getF().updateLoadFunction(curEqvStrain);
+    
+    if (this.getF().getLoadRegime() == 0 || this.getF().getLoadRegime() == 1) {
+      curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+    } else if (this.getF().getLoadRegime() == 2 || this.getF().getLoadRegime() == 3 || this.getF().getLoadRegime() == 4 || this.getF().getLoadRegime() == 5) {
+      curSDamage = prevSDamage;
+      curTDamage = prevSDamage;
+    }     
+
+    //double k0 = ((LemaitreChabocheMaterial) mat).getDamageLaw().getKappa0();
+    //double kcur = (Double) cv.get(SlfiCmLemaitreChaboche.KAPPA);
+    //double kprev = (Double) previous.get(SlfiCmLemaitreChaboche.KAPPA);
+
+    //double f = curEqvStrain - kcur;
+    //double kp = kcur - kprev;
+    //double fp = f - ((Double) previous.get(SlfiCmLemaitreChaboche.LOADING_FUNCTION));
+
+    /*if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
+      // Elastic behavior
+      curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+    } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
+      // Loading with damage
+      curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+    } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
+      // Unloading
+      curSDamage = prevSDamage;
+      curTDamage = prevSDamage;
+    } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
+      // Reloading
+      curSDamage = prevSDamage;
+      curTDamage = prevSDamage;
+    } else {
+      curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+    }*/
+
+    cv.put(SlfiCmLemaitreChaboche.LOADING_FUNCTION, this.getF());
     cv.put(SlfiCmLemaitreChaboche.SDAMAGE, curSDamage);
     cv.put(SlfiCmLemaitreChaboche.TDAMAGE, curTDamage);
 
