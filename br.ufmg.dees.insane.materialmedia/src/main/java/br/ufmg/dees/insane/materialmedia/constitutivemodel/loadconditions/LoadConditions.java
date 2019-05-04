@@ -1,5 +1,7 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.loadconditions;
 
+import java.util.ArrayList;
+
 /**
  * This class represents the conditions that define the load regime.
  * @author Lívia Ramos Santos Pereira
@@ -12,8 +14,15 @@ public class LoadConditions {
     
   }
   
-
+  /**
+   * List of the model's load functions
+   */
+  private ArrayList <LoadFunction> loadFunctionList;
   
-  
+  public String definingLoadRegime() {
+    String regime = "DegradationLoad";
+    
+    if()
+  }
 
 }
