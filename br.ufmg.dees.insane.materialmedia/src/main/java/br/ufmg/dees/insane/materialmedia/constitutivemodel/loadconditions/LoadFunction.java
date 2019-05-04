@@ -60,7 +60,7 @@ public class LoadFunction {
   /**
    * The current load regime.
    */
-  private String loadRegime;
+  private int loadRegime;
 
   /** Method that calculates the current load function.
    * @param strain current strain
@@ -89,13 +89,46 @@ public class LoadFunction {
     
   }
   
-  public String determinigLoadRegime() {
+  /** This method defining the load regime.
+   * @return regime the load regime.
+   */
+  public int determinigLoadRegime() {
     
     double tolerance = Math.pow(10.0, -10.0);
-    String regime = "DegradationLoading";
-    //PAREI AQUI
-    //if(this.getLoadFunction() <= )
+    int regime = 1; //LoadingWithDamage
+    if (this.getLoadFunction() <= 0.0 && this.getDeltaLoadFunction() > 0.0 && Math.abs(this.getDeltaKappa()) <= tolerance && Math.abs(this.getKappa() - this.getKappaInit()) <= tolerance) {
+      regime = 0; //ElasticBehavior
+    } else if (Math.abs(this.getLoadFunction()) <= tolerance && this.getDeltaLoadFunction() >= 0.0 && this.getDeltaKappa() >= 0.0) {
+      regime = 1; //LoadingWithDamage
+    } else if (this.getLoadFunction() <= 0.0 && this.getDeltaLoadFunction() < 0.0 && Math.abs(this.getDeltaKappa()) <= tolerance) {
+      if (Math.abs(this.getKappa() - this.getKappaInit()) <= tolerance) {
+        regime = 2; //ElasticUnloading;
+      } else {
+        regime = 3; //Unloading;
+      }
+    } else if (this.getLoadFunction() <= 0.0 && this.getDeltaLoadFunction() > 0.0 && Math.abs(this.getDeltaKappa()) <= tolerance) {
+      if (Math.abs(this.getKappa() - this.getKappaInit()) <= tolerance) {
+        regime = 4; //ElasticReloading;
+      } else {
+        regime = 5; //Reloading;
+      }
+    }
     return regime;
+  }
+  
+  /** This method updates the load function.
+   * @param strain current strain.
+   */
+  public void updateLoadFunction(double strain) {
+    this.setKappaPrevious(this.getKappa());
+    this.setLoadFunctionPrevious(this.getLoadFunction());
+    if (Math.abs(strain) >= Math.abs(this.getKappa())) {
+      this.setKappaPrevious(Math.abs(strain));
+    }
+    this.loadFunction = this.calculatingLoadFunction(strain);
+    this.deltaLoadFunction = this.calculatingDeltaLoadFunction();
+    this.deltaKappa = this.calculatingDeltaKappa();
+    this.loadRegime = this.determinigLoadRegime();
   }
   
   public double getLoadFunction() {
@@ -154,11 +187,11 @@ public class LoadFunction {
     this.kappaPrevious = kappaPrevious;
   }
 
-  public String getLoadRegime() {
+  public int getLoadRegime() {
     return loadRegime;
   }
 
-  public void setLoadRegime(String loadRegime) {
+  public void setLoadRegime(int loadRegime) {
     this.loadRegime = loadRegime;
   }
   
