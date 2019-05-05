@@ -94,6 +94,13 @@ public class LoadFunction {
    */
   public int determinigLoadRegime() {
     
+    /* 0 = ElasticBehavior
+     * 1 = LoadingWithDamage
+     * 2 = ElasticUnloading
+     * 3 = Unloading
+     * 4 = ElasticReloading
+     * 5 = Reloading
+     */
     double tolerance = Math.pow(10.0, -10.0);
     int regime = 1; //LoadingWithDamage
     if (this.getLoadFunction() <= 0.0 && this.getDeltaLoadFunction() > 0.0 && Math.abs(this.getDeltaKappa()) <= tolerance && Math.abs(this.getKappa() - this.getKappaInit()) <= tolerance) {
