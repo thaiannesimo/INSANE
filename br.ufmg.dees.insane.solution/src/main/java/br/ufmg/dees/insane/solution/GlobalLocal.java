@@ -282,6 +282,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       
       IVector desl = globalAssembler.getX();
       IVector forc = globalAssembler.getE();
+      IVector r = forc;
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("\nStrain Energy, 1st step X*E= " + strainEnergy + "\n");
       
@@ -290,6 +291,15 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       
        desl = globalAssembler.getXu();
        forc = globalAssembler.getFp();
+       IVector f = forc;
+       
+       IVector q = new IVector(f.getSize());
+       q = r; 
+     //  q.sub(f);
+       
+      double normQ = q.norm();
+     System.out.println("\nnormQ" + normQ + "\n");
+       
        strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("\nStrain Energy, 1st step Xu*Fp= " + strainEnergy + "\n");
    
