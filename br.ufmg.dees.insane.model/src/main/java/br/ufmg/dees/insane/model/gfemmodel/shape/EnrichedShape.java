@@ -222,8 +222,7 @@ public class EnrichedShape extends Shape implements Serializable {
               // Getting twins from son element (when there are not
               // twins, the twin will be the own element)
 						  
-				StableEnrichmentType aux = new StableEnrichmentType(enrichmentArray.get(contEnrich));
-			
+				StableEnrichmentType aux = new StableEnrichmentType(enrichmentArray.get(contEnrich));			
 						  
 						  ArrayList<Element> twinElements = (ArrayList<Element>) elementSon.getElementValues("LOCAL_TWINS");
               for (int i = 0; i < twinElements.size(); i++) {

@@ -281,7 +281,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     
     
     double [] x1=this.sparseSolver2(f, x);
-    System.out.print("Número condição:"+this.getConditionNumber());
+ //   System.out.print("Número condição:"+this.getConditionNumber());
     
     
     //Karla doutorado1
@@ -332,9 +332,9 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
  //Karla doutorado1
     
     
- /*   double [] x2=kn.sparseSolver2(f, x);
+    double [] x2=kn.sparseSolver2(f, x);
     System.out.print(kn.getConditionNumber());
-    */
+    
     
     //Karla doutorado1
 
