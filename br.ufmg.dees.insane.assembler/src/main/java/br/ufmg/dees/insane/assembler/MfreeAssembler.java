@@ -53,9 +53,9 @@ import java.util.TreeSet;
 /**
  * A class representing an assembler FemModel equation Ax" + Bx' + Cx = R - F partitioned in the form. <br>
  * 
- * <p>| Auu | Aup | |X"u| | Buu | Bup | |X'u| | Cuu | Cup | |Xu| |Rp| |Fp| <br>
- * |-------|-------| |---| + |-------|-------| |---| + |-------|-------| |--| = |--| - |--| <br>
- * | Apu | App | |X"p| | Bpu | Bpp | |X'p| | Cpu | Cpp | |Xp| |Ru| |Fu| <br>
+ * <p>| Auu   | Aup   | |X"u|   | Buu   | Bup   | |X'u|    | Cuu  | Cup   | |Xu|   |Rp|   |Fp| <br>
+ *    |-------|-------| |---| + |-------|-------| |---| + |-------|-------| |--| = |--| - |--| <br>
+ *    | Apu   | App   | |X"p|   | Bpu   | Bpp   | |X'p|    | Cpu  | Cpp   | |Xp|   |Ru|   |Fu| <br>
  * 
  * <p>or, when using the Lagrange Multipliers Constraint Imposition Method: | Cuu | G | | Xu | |Rp | |Fp| <br>
  * 
