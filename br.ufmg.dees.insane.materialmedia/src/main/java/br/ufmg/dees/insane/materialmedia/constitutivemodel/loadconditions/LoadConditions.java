@@ -19,10 +19,6 @@ public class LoadConditions {
    */
   private ArrayList <LoadFunction> loadFunctionList;
   
-  public String definingLoadRegime() {
-    String regime = "DegradationLoad";
-    
-    if()
-  }
+ 
 
 }
