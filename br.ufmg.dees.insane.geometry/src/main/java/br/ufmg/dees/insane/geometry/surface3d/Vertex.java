@@ -131,16 +131,6 @@ public class Vertex {
   private IVector advanceVectorDj;
   
   /**
-   * Only for tip vertices, the vertex located behind this vertex along the sequence of tip vertices.
-   */
-  private Vertex tipVertexBehind;
-  
-  /**
-   * Only for tip vertices, the vertex located ahead this vertex along the sequence of tip vertices.
-   */
-  private Vertex tipVertexAhead;
-  
-  /**
    * The label of the FEM Element that owns this vertex.
    */
   private String elementThatOwnsMe;
@@ -496,38 +486,6 @@ public class Vertex {
    */
   public void setAdvanceVectorDj(IVector advanceVectorDj) {
     this.advanceVectorDj = advanceVectorDj;
-  }
-
-  /**
-   * Only for tip vertices, returns the vertex located behind this vertex along the sequence of tip vertices.
-   * @return the tip vertex behind
-   */
-  public Vertex getTipVertexBehind() {
-    return tipVertexBehind;
-  }
-
-  /**
-   * Only for tip vertices, sets the vertex located behind this vertex along the sequence of tip vertices.
-   * @param tipVertexBehind the tip vertex behind to set
-   */
-  public void setTipVertexBehind(Vertex tipVertexBehind) {
-    this.tipVertexBehind = tipVertexBehind;
-  }
-
-  /**
-   * Only for tip vertices, returns the vertex located ahead this vertex along the sequence of tip vertices.
-   * @return the tip vertex ahead
-   */
-  public Vertex getTipVertexAhead() {
-    return tipVertexAhead;
-  }
-
-  /**
-   * Only for tip vertices, the vertex located ahead this vertex along the sequence of tip vertices.
-   * @param tipVertexAhead the tip vertex ahead to set
-   */
-  public void setTipVertexAhead(Vertex tipVertexAhead) {
-    this.tipVertexAhead = tipVertexAhead;
   }
 
   /**

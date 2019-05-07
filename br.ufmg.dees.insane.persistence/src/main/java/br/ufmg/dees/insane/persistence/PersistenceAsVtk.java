@@ -39,6 +39,9 @@ import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.util.analyticalstressintensityfactor.CompactTensionSpecimen;
+import br.ufmg.dees.insane.util.analyticalstressintensityfactor.SingleEdgeNotchedTension;
+import br.ufmg.dees.insane.util.analyticalstressintensityfactor.ThreePointBending;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -48,7 +51,10 @@ import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.xfem.NodeDisplacement;
 import br.ufmg.dees.insane.util.xfem.NodeDof;
 
+import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
@@ -121,7 +127,8 @@ public class PersistenceAsVtk extends PersistenceAsXml {
         fillVtkSurfaceFileFromSurfaceDiscontinuity();
         fillSifsFileFromSurfaceDiscontinuity();
         //fillVtkDcmPointsFileFromSurfaceDiscontinuity();
-        //fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity();
+        fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity1();
+        fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity2();
         //fillVtkUpdatedTipPointsFileFromSurfaceDiscontinuity();
         //fillVtkTriangleError1FileFromSurfaceDiscontinuity();
       }
@@ -931,9 +938,9 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
       StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
-      
+      int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
       if (this.getSolution() instanceof StaticEquilibriumPath) {
-        completeFilename.append("STEP-").append(fmt.format(((StaticEquilibriumPath) super.getSolution()).getStep().getLabel())); 
+        completeFilename.append("STEP-").append(fmt.format(nStep)); 
       }
       completeFilename.append("-SIFs");
       completeFilename.append(".txt");
@@ -986,7 +993,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
         }
         System.out.println("Load = " + load);
       }
-      
+
       SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
       surfaceDiscontinuity.writeSifsFile(completeFilename.toString(), load);
     }
@@ -1026,9 +1033,44 @@ public class PersistenceAsVtk extends PersistenceAsXml {
   }
   
   /**
+   * This method fills a txt file with the Displacement Correlation Method (DCM) data used for Stress Intensity Factor's (SIF's) computation at each vertex tip.
+   */
+  public void fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity1() {
+    if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
+      // define output filename
+      StringBuilder sbBaseFileName = new StringBuilder();
+      sbBaseFileName.append(super.getPath()).append(File.separator).append("RESULTS").append(File.separator).append("DCM").append(File.separator);
+      File directory = new File(String.valueOf(sbBaseFileName));
+      if (!directory.exists()) {
+        directory.mkdir();
+      }
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) { 
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        completeFilename1.append("STEP-").append(fmt.format(nStep));
+      }
+      
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
+      
+      Map<Integer, List<IPoint3d>> map = surfaceDiscontinuity.getDataPoints();
+      Set<Integer> keys = map.keySet();
+      for (Integer key: keys) {
+        StringBuilder completeFilename2 = new StringBuilder(completeFilename1);
+        completeFilename2.append("-Vertex-");
+        completeFilename2.append(key);
+        completeFilename2.append(".txt");
+        writeDcmDataFile(completeFilename2.toString(), key.intValue(), map.get(key));
+      }
+    }
+  }
+  
+  /**
    * This method fills a VTK file with the Displacement Correlation Method (DCM) data used for Stress Intensity Factor's (SIF's) computation at each vertex tip.
    */
-  public void fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity() {
+  public void fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity2() {
     if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0
         && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
       // define output filename
@@ -1224,6 +1266,47 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
       surfaceDiscontinuity.clearsIFsAtVertices();
       surfaceDiscontinuity.computeLinearLeastSquareSiFsAtNonPlanarSurfaceTip();
+    }
+  }
+  
+  /**
+   * Writes a txt file with the Displacement Correlation Method (DCM) data used for Stress Intensity Factor's (SIF's) computation at each provided tip vertex.
+   * @param filename The file name to be written 
+   * @param vertexLabel The provided tip vertex label
+   * @param cartesianData The Displacement Correlation Method (DCM) data belonging to the provided tip vertex
+   */
+  private void writeDcmDataFile(String filename, int vertexLabel, List<IPoint3d> cartesianData) {
+    BufferedWriter bw = null;
+    FileWriter fw = null;
+    try {
+      StringBuilder content = new StringBuilder();
+      content.append("Displacement Correlation Method (DCM) data used for Stress Intensity Factor's (SIF's) computation at each vertex tip:\r\n");
+      DecimalFormat fmt1 = new DecimalFormat();
+      fmt1.applyPattern("0.00000");
+      content.append("Vertex - ").append(vertexLabel).append("\r\n");
+      content.append("x = r_a").append(" and ").append("y = normalized DCM data").append("\r\n");
+      ListIterator<IPoint3d> vertexData = cartesianData.listIterator();
+      while (vertexData.hasNext()) {
+        IPoint3d data = vertexData.next();
+        content.append("(").append(fmt1.format(data.getX())).append(", ").append(fmt1.format(data.getY())).append(")").append("\r\n");
+      }
+     
+      fw = new FileWriter(filename.toString());
+      bw = new BufferedWriter(fw);
+      bw.write(content.toString());
+    } catch (IOException e) {
+      e.printStackTrace();
+    } finally {
+      try {
+        if (bw != null) {
+          bw.close();
+        } 
+        if (fw != null) {
+          fw.close();
+        }
+      } catch (IOException ex) {
+        ex.printStackTrace();
+      }
     }
   }
 
