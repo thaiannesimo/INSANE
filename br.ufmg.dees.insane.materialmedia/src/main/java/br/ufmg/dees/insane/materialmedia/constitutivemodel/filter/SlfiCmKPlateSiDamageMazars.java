@@ -175,25 +175,25 @@ public class SlfiCmKPlateSiDamageMazars extends SlfiCmKirchhoffPlate implements 
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
-    previous.put(SlfiCmKPlateSiDamageMazars.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmKPlateSiDamageMazars.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmKPlateSiDamageMazars.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmKPlateSiDamageMazars.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmKPlateSiDamageMazars.SDAMAGE, 0.0);
+    previous.put(SlfiCmKPlateSiDamageMazars.TDAMAGE, 0.0);
     Tensor strp = new Tensor(2);
     previous.put(SlfiCmKPlateSiDamageMazars.STRAIN_TENSOR, strp);
     previous.put(SlfiCmKPlateSiDamageMazars.STRAIN_EIGENVALUES, strp);
 
-    previous.put(SlfiCmKPlateSiDamageMazars.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmKPlateSiDamageMazars.LOADING_FUNCTION, 0.0);
     double k0 = ((MazarsMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmKPlateSiDamageMazars.KAPPA, k0);
 
-    cv.put(SlfiCmKPlateSiDamageMazars.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmKPlateSiDamageMazars.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmKPlateSiDamageMazars.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmKPlateSiDamageMazars.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmKPlateSiDamageMazars.SDAMAGE, 0.0);
+    cv.put(SlfiCmKPlateSiDamageMazars.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmKPlateSiDamageMazars.STRAIN_TENSOR, strcv);
     cv.put(SlfiCmKPlateSiDamageMazars.STRAIN_EIGENVALUES, strp);
 
-    cv.put(SlfiCmKPlateSiDamageMazars.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmKPlateSiDamageMazars.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmKPlateSiDamageMazars.KAPPA, k0);
   }
 

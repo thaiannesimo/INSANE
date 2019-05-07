@@ -27,9 +27,17 @@
 package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
+import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -38,7 +46,7 @@ import java.util.ArrayList;
 /**
  * Assembler is the class responsible for assembling the matrix.
  * @author Roque Pitangueira, Flavio Fonseca, Luciana Camara
- * @since July 2005, last modified September 2007
+ * @since July 2005, last modified February 2019
  */
 public interface Assembler {
 
@@ -368,7 +376,8 @@ public interface Assembler {
   /**
    * Returns the N of this Assembler Model.
    * 
-   * <p>It's a vector that contains all nodal equivalent dual variables of the model.<br>
+   * <p>It's a vector that contains all nodal equivalent dual variables of the
+   * model.<br>
    * @return The N of this Assembler Model.
    */
   public abstract IVector getE();
@@ -636,7 +645,7 @@ public interface Assembler {
    * @param nodesList An ArrayList containing the nodes whose equations will be numbered
    */
   public abstract void numberEquations(ArrayList<Node> nodesList);
-  
+
   /**
    * Init the equations of the Nodes as zero.
    */
@@ -737,7 +746,107 @@ public interface Assembler {
   public abstract void clean();
 
   /**
-   * Tells that the non-linear analysis iteration has ended. Used in FrameElement non-linear analysis.
+   * Tells that the non-linear analysis iteration has ended. Used in
+   * FrameElement non-linear analysis.
    */
   public abstract void setIterationEnd();
+
+  /**
+   * Assembler Factory class.
+   * @author gabriela
+   */
+  public static class AssemblerFactory {
+
+    /**
+     * The factory method to create a object Assembler.
+     * @param m model of this analysis
+     * @param solverType integer value for Solver's type
+     * @return a new Assembler corresponding to the input parameters
+     * @throws Exception exception in case 
+     */
+    public static Assembler createInstance(Model m, SolverType solverType, String solutionName) {
+
+      if (m instanceof XFemModel) {
+        return new XFemAssembler();
+      } else if (m instanceof NonLocalFemModel) {
+        switch (solverType) {
+          case SuiteSparse:
+            return new NonLocalFemAssemblerSparce();
+          default:
+            return new NonLocalFemAssembler();
+        }
+
+      } else if (m instanceof GFemModel) {
+
+        switch (solverType) {
+          case Flame:
+            return new GFemAssemblerFlameMatrix();
+          case SkylineLdlt:
+            return new GFemAssemblerSkyline();
+          case SuiteSparse:
+            return new GFemAssemblerSparse();
+          case BabuskaSuiteSparse:
+            return new GFemAssemblerSparse();
+          case SuiteSparseGlobalLocal:
+            return new GFemAssemblerSparse();
+          case BabuskaSuiteSparseGlobalLocal:
+            return new GFemAssemblerSparse();
+          default:
+            return new GFemAssembler();
+        }
+
+      } else if (m instanceof HpCloudModel) {
+        return new HpCloudAssembler();
+      } else if (m instanceof MfreeModel) {
+        switch (solverType) {
+          case SkylineLdlt:
+            return new MfreeAssemblerSkyline();
+          case Flame:
+            return new MfreeAssemblerFlameMatrix();
+          case SuiteSparse:
+            return new MfreeAssemblerSparse();
+          default:
+            return new MfreeAssembler();
+        }
+      } else if (m instanceof BemModel) {
+        if (solutionName.equals("Bem Steady State")) {
+          return new BemExplicit();
+        } else {
+          return new BemImplicit();
+        }
+      } else if (m instanceof FemModel) {
+        switch (solverType) {
+          case SkylineLdlt:
+            return new FemAssemblerSkyline();
+          case Flame:
+            return new FemAssemblerFlameMatrix();
+          case SuiteSparse:
+            return new FemAssemblerSparse();
+          case ColtSparseConjugateGradient:
+            return new FemAssemblerColtSparse();
+          case ColtSparseBiConjugateGradient:
+            return new FemAssemblerColtSparse();
+          case ColtSparseLuDecomposition:
+            return new FemAssemblerColtSparse();
+          case ColtSparseCholeskyDecomposition:
+            return new FemAssemblerColtSparse();
+          case ColtSparseQrDecomposition:
+            return new FemAssemblerColtSparse();
+          case ColtDenseConjugateGradient:
+            return new FemAssemblerColtDense();
+          case ColtDenseBiConjugateGradient:
+            return new FemAssemblerColtDense();
+          case ColtDenseLuDecomposition:
+            return new FemAssemblerColtDense();
+          case ColtDenseCholeskyDecomposition:
+            return new FemAssemblerColtDense();
+          case ColtDenseQrDecomposition:
+            return new FemAssemblerColtDense();
+          default:
+            return new FemAssembler();
+        }
+      }
+      return null;
+    }
+  }
 }

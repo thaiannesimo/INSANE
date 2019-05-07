@@ -197,7 +197,7 @@ public class DefineRefiningGenerateMeshDialog extends JDialog implements ActionL
       public void stateChanged(ChangeEvent changeEvent) {
         if (!sliderSmoothLevel.getValueIsAdjusting()) {
           System.out.println(sliderSmoothLevel.getValue());
-          double sParam = (double) new Integer(sliderSmoothLevel.getValue());
+          double sParam = (double) Double.valueOf(sliderSmoothLevel.getValue());
           double s = 0.5 + sParam * 0.01;
           s = Math.round(s * 10000.0) / 10000.0;
           fieldSl.setText(s + "");

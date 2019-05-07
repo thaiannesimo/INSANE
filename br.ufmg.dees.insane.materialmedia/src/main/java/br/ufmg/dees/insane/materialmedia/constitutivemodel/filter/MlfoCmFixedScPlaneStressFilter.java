@@ -106,6 +106,9 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     secantTensor.setElement(3, 3, (v * e1 * e2) / e0);
     secantTensor.setElement(4, 4, e2);
     secantTensor.setElement(0, 4, (1 - ((e1 * e2 * v * v) / (e0 * e0))) * g12);
+    secantTensor.setElement(1, 3, (1 - ((e1 * e2 * v * v) / (e0 * e0))) * g12);
+    secantTensor.setElement(3, 1, (1 - ((e1 * e2 * v * v) / (e0 * e0))) * g12);
+    secantTensor.setElement(4, 0, (1 - ((e1 * e2 * v * v) / (e0 * e0))) * g12);
     secantTensor.scale(coef);
 
     return secantTensor;
@@ -203,24 +206,24 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
       // Checking if starts cracking
       if (e1 >= 0) {
         if (Math.abs(et) - Math.abs(e1) < MlfoCmFixedScPlaneStressFilter.ZERO) {
-          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e1) < MlfoCmFixedScPlaneStressFilter.ZERO) {
-          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (e2 >= 0) {
         if (Math.abs(et) - Math.abs(e2) < MlfoCmFixedScPlaneStressFilter.ZERO) {
-          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e2) < MlfoCmFixedScPlaneStressFilter.ZERO) {
-          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }

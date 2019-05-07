@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmOliver;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJuCrackCsda;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -183,6 +184,9 @@ public class SimoJuMaterial extends Material implements Damageable, Serializable
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
     if (constModel instanceof UcmSingleLoadingFunction) {
       if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmSimoJu) {
+        return true;
+      }
+      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmSimoJuCrackCsda) {
         return true;
       }
       if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmOliver) {

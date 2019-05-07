@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryLine;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometrySurface;
 import br.ufmg.dees.insane.predefinedmodels.loadings.BemLoadings;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.predefinedmodels.meshing.LineMeshing;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Mesh;
 import br.ufmg.dees.insane.predefinedmodels.meshing.Shapes;
@@ -188,13 +188,13 @@ public class BemRectangularStrip4 extends BemModelInstance {
 
     ArrayList<GeometryEdge> edgesGeometryI = bemMesh.get(0).getEdgesGeometry();
     LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("ab", edgesGeometryI), 1.,
-        Solver.getBoundaryLambda(), Solver.getBoundaryLambda());
+        SolverPreDefinedModel.getBoundaryLambda(), SolverPreDefinedModel.getBoundaryLambda());
     LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeBC", edgesGeometryI), 
-        Solver.getBoundaryLambda());
+        SolverPreDefinedModel.getBoundaryLambda());
     LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeCD", edgesGeometryI), 
-        Solver.getBoundaryLambda());
+        SolverPreDefinedModel.getBoundaryLambda());
     LineMeshing.setEdgeElementsLambdas(Geometry.getGeometryEdge("edgeDA", edgesGeometryI), 
-        Solver.getBoundaryLambda(), Solver.getBoundaryLambda(), 1.);
+        SolverPreDefinedModel.getBoundaryLambda(), SolverPreDefinedModel.getBoundaryLambda(), 1.);
 
   }
 
@@ -359,31 +359,31 @@ public class BemRectangularStrip4 extends BemModelInstance {
   @Override
   public boolean setUpMaterialParameters(BemModel model) {
 
-    if (Solver.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_LINEAR_ELASTIC_ISOTROPIC)) {
       MaterialSelector.setLinearElastic(model, 0, dE, dNu);
       return true;
     }
-    if (Solver.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
       MaterialSelector.setLinearVonMises(model, 0, dE, dNu, matVonParams0);
       MaterialSelector.setLinearVonMises(model, 1, dE, dNu, matVonParams1);
       return true;
     }
-    if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS_LEMAITRE)) {
       MaterialSelector.setExponentialMazarsLemaitre(model, 0, dE, dNu, matMazParams0);
       MaterialSelector.setExponentialMazarsLemaitre(model, 1, dE, dNu, matMazParams1);
       return true;
     }
-    if (Solver.getMaterial().equals(MaterialSelector.M_MAZARS)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_MAZARS)) {
       MaterialSelector.setMazars(model, 0, dE, dNu, new double[] { 0.0001, 0.95, 
           10000.0, 1.0, 3000.0 });
       return true;
     }
-    if (Solver.getMaterial().equals(MaterialSelector.M_SIMO_JU) 
-        || Solver.getMaterial().equals(MaterialSelector.M_OLIVER)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU) 
+        || SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_OLIVER)) {
       MaterialSelector.setExponentialSimoJu(model, 0, dE, dNu, matSimoJuParams);
       return true;
     }
-    if (Solver.getMaterial().equals(MaterialSelector.M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
       MaterialSelector.setCarreiaIngraffea(model, 0, dE, dNu, new double[] { 0.00002, 0.05, 0.05, 20.0, 2.0, 0.0, 0.02 });
       return true;
     }
@@ -395,12 +395,12 @@ public class BemRectangularStrip4 extends BemModelInstance {
   @Override
   public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
 
-    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
       IterativeStrategySelector
           .setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
       return true;
     }
-    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.STRAIN_CONTROL)) {
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector.STRAIN_CONTROL)) {
       double strainTotalFactor = 0.001;
       String nodeControl = "8E16";
       IVector vectorC = new IVector(new double[] { 1.0, 0.0, 0.0 });
@@ -409,19 +409,19 @@ public class BemRectangularStrip4 extends BemModelInstance {
       return true;
     }
 
-    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector
         .DISPLACEMENT_GENERALIZED_CONTROL)) {
       double loadFactor = 19.1 * a; // 19.13425
       IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
       return true;
     }
-    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector
         .ARC_LENGHT_CYLINDRICAL)) {
       double loadFactor = 0.0217 * a;
       IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);
       return true;
     }
-    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector
+    if (SolverPreDefinedModel.getIterativeStrategy().equals(IterativeStrategySelector
         .ARC_LENGHT_INITIAL_ORTHOGONAL)) {
       double loadFactor = 0.0188 * a;
       IterativeStrategySelector.setUplIterativeStrategy(loadFactor, solution);

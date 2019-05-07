@@ -72,6 +72,7 @@ public class ShowNodalLoadsCommand implements Command {
       GeneralInternalInterfacePostp.getShowNodalLoadsButton().setBackground(Color.cyan);
     }
     ((IView) this.parent.getView()).getDrawingArea().recompose();
+    ((IView) this.parent.getView()).getDrawingArea().display();
   }
 
   @Override

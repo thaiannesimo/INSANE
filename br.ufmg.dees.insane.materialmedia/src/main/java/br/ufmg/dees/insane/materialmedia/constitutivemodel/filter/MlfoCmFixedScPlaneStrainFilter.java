@@ -154,6 +154,9 @@ public class MlfoCmFixedScPlaneStrainFilter extends MlfConstitutiveModelFilter i
     secantTensor.setElement(7, 7, e3322);
     secantTensor.setElement(8, 8, e3333);
     secantTensor.setElement(0, 4, e1212);
+    secantTensor.setElement(1, 3, e1212);
+    secantTensor.setElement(3, 1, e1212);
+    secantTensor.setElement(4, 0, e1212);
     // secantTensor.setElement(0, 8, e1313);
     // secantTensor.setElement(4, 8, e2323);
 
@@ -330,36 +333,36 @@ public class MlfoCmFixedScPlaneStrainFilter extends MlfConstitutiveModelFilter i
       // Checking if starts cracking
       if (e1 >= 0) {
         if (Math.abs(et) - Math.abs(e1) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e1) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (e2 >= 0) {
         if (Math.abs(et) - Math.abs(e2) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e2) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (e3 >= 0) {
         if (Math.abs(et) - Math.abs(e3) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e3) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }

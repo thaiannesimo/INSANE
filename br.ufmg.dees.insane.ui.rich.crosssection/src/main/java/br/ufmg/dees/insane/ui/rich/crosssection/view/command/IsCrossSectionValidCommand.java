@@ -62,7 +62,7 @@ public class IsCrossSectionValidCommand implements Command {
    */
   public void execute() {
     ResourceBundle bundle = ResourceBundle
-        .getBundle("UiRichCrosssection", parent.getLocale());
+        .getBundle("UiRichCrossSection", parent.getLocale());
 
     int size = ((CrossSectionController) ((IView) parent.getView()).getController()).getCrossSection()
         .getDataStructure().getFacesList().size();
