@@ -344,8 +344,14 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       theta = IVector.mul(shapeFunction, coordTheta);
       
       nc.setCsi1(rho * Math.pow(Math.cos(theta), 2));
+      //System.out.println("\nr " + (i+1) + " -T "+ elm.getLabel() + ": \n");
+      //System.out.println(rho * Math.pow(Math.cos(theta), 2));
       nc.setCsi2(rho * Math.pow(Math.sin(theta), 2));
+      //System.out.println("\ns " + (i+1) + " -T "+ elm.getLabel() + ": \n");
+      //System.out.println(rho * Math.pow(Math.sin(theta), 2));
       representation.setWeight(Math.sin(2 * theta) * rho * jac * oldWeight / area);
+      //System.out.println("\nweight " + (i+1) + " -T "+ elm.getLabel() + ": \n");
+      //System.out.println(Math.sin(2 * theta) * rho * jac * oldWeight / area);
     }
     
   }
