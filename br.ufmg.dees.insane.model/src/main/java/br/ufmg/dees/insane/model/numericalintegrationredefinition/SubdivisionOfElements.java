@@ -64,7 +64,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     
     fillIntersectionVertices();
     fillIncidenceVertices();
-    fillBarycentreVertices();
+    //fillBarycentreVertices();
     fillTriangulationAbove();
     fillTriangulationBelow();
     getElementToRedefine().setRedefined(true);
