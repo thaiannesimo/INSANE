@@ -4524,7 +4524,7 @@ public class SurfaceDiscontinuityByGfem {
       LinearEquationSystems le = new LinearEquationSystems();
       le.setAMatrix(m);
       le.setBVector(v);
-      le.croutSolver();
+      le.solveEquations();
       IVector result = le.getXVector();
       double[] p = new double[3];
       p[0] = result.getElement(0);
