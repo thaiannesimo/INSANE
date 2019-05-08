@@ -105,8 +105,8 @@ public class ContourCalculator {
     f.setGroupingUsed(false);
     f.setMaximumFractionDigits(digits);
 
-    vMax = Double.parseDouble(f.format(vMax));
-    vMin = Double.parseDouble(f.format(vMin));
+    vMax = new Double(f.format(vMax));
+    vMin = new Double(f.format(vMin));
 
     double delta = (vMax - vMin) / (this.numContoursColors - 1);
     LinkedList<Double> contourLimits = new LinkedList<Double>();
@@ -237,7 +237,7 @@ public class ContourCalculator {
     f = NumberFormat.getNumberInstance(Locale.UK);
     f.setGroupingUsed(false);
     f.setMaximumFractionDigits(digits);
-    resp = Double.parseDouble(f.format(resp));
+    resp = new Double(f.format(resp));
 
     int levelA;
     int levelB;

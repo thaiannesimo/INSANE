@@ -226,24 +226,24 @@ public class MlfoCmKirchhoffPlateFilter extends MlfConstitutiveModelFilter imple
       // Checking if starts cracking
       if (e1 >= 0) {
         if (Math.abs(et) - Math.abs(e1) < MlfoCmFixedScPlaneStressFilter.ZERO) {
-          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, true);
+          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, new Boolean(true));
           previous.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e1) < MlfoCmFixedScPlaneStressFilter.ZERO) {
-          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, true);
+          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, new Boolean(true));
           previous.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (e2 >= 0) {
         if (Math.abs(et) - Math.abs(e2) < MlfoCmFixedScPlaneStressFilter.ZERO) {
-          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, true);
+          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, new Boolean(true));
           previous.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e2) < MlfoCmFixedScPlaneStressFilter.ZERO) {
-          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, true);
+          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, new Boolean(true));
           previous.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }

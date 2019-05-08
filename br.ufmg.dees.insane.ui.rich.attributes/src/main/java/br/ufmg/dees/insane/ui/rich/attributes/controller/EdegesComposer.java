@@ -112,6 +112,7 @@ public class EdegesComposer implements Composable {
           controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
         } // end of "if"
       } // end of "for"
+      da.recompose();
     } // end of "if"
   }
 
@@ -128,6 +129,7 @@ public class EdegesComposer implements Composable {
           controller.getSelectedEdgesList().remove((Edge) draw.getRepresents());
         }
       } // end of "for"
+      da.recompose();
     } // end of "if"
   }
 
@@ -141,6 +143,7 @@ public class EdegesComposer implements Composable {
           controller.getSelectedEdgesList().add((Edge) draw.getRepresents());
         }
       } // end of "for"
+      da.recompose();
     } // end of "if"
   }
 
@@ -222,6 +225,7 @@ public class EdegesComposer implements Composable {
   @Override
   public void deSelectAll() {
     controller.getSelectedEdgesList().clear();
+    da.recompose();
   }
 
   @Override

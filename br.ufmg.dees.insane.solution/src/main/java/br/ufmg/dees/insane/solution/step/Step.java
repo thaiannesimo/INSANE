@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
+import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 
 import java.util.Observer;
 
@@ -177,6 +177,12 @@ public interface Step {
   public abstract void setLoadFactorTotal(double totalLoadFactor);
 
   /**
+   * Returns Linear Equation System.
+   * @return Linear Equation System
+   */
+  public LinearEquationSystems getLes();
+
+  /**
    * Sets label.
    * @param lb the label of the step
    */
@@ -302,14 +308,4 @@ public interface Step {
    * @param loadFactorMultiplier the load factor multiplier to set.
    */
   public void setLoadFactorMultiplier(double loadFactorMultiplier);
-  
-  /**Sets solver type.
-   * @param solverType an instance of SolverType
-   */
-  public void setSolverType(SolverType solverType);
-  
-  /**Returns solver type.
-   * @return solver type an instance of SolverType
-   */
-  public SolverType getSolverType();
 }

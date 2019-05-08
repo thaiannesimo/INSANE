@@ -419,24 +419,24 @@ public class SlfiCmMazarsMisesDruckerPrager extends IsotropicConstitutiveModelFi
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmMazarsMisesDruckerPrager.EQUIVALENT_STRAIN, 0.0);
-    previous.put(SlfiCmMazarsMisesDruckerPrager.SDAMAGE, 0.0);
-    previous.put(SlfiCmMazarsMisesDruckerPrager.TDAMAGE, 0.0);
+    previous.put(SlfiCmMazarsMisesDruckerPrager.EQUIVALENT_STRAIN, new Double(0.0));
+    previous.put(SlfiCmMazarsMisesDruckerPrager.SDAMAGE, new Double(0.0));
+    previous.put(SlfiCmMazarsMisesDruckerPrager.TDAMAGE, new Double(0.0));
 
-    previous.put(SlfiCmMazarsMisesDruckerPrager.LOADING_FUNCTION, 0.0);
+    previous.put(SlfiCmMazarsMisesDruckerPrager.LOADING_FUNCTION, new Double(0.0));
     double k0 = ((MazarsMisesDruckerPragerMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmMazarsMisesDruckerPrager.KAPPA, k0);
 
-    cv.put(SlfiCmMazarsMisesDruckerPrager.EQUIVALENT_STRAIN, 0.0);
-    cv.put(SlfiCmMazarsMisesDruckerPrager.SDAMAGE, 0.0);
-    cv.put(SlfiCmMazarsMisesDruckerPrager.TDAMAGE, 0.0);
-    cv.put(SlfiCmModifiedMazarsDruckerPrager.HARDENING_SOFTENING_POTENTIAL, 0.0);
+    cv.put(SlfiCmMazarsMisesDruckerPrager.EQUIVALENT_STRAIN, new Double(0.0));
+    cv.put(SlfiCmMazarsMisesDruckerPrager.SDAMAGE, new Double(0.0));
+    cv.put(SlfiCmMazarsMisesDruckerPrager.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmModifiedMazarsDruckerPrager.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmMazarsMisesDruckerPrager.STRAIN_TENSOR, strcv);
     cv.put(SlfiCmMazarsMisesDruckerPrager.STRAIN_EIGENVALUES, strcv);
     cv.put(SlfiCmMazarsMisesDruckerPrager.STRAIN_EIGENVECTORS, new IMatrix(3, 3));
 
-    cv.put(SlfiCmMazarsMisesDruckerPrager.LOADING_FUNCTION, 0.0);
+    cv.put(SlfiCmMazarsMisesDruckerPrager.LOADING_FUNCTION, new Double(0.0));
     cv.put(SlfiCmMazarsMisesDruckerPrager.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));

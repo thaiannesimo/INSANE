@@ -104,9 +104,6 @@ public class MlfoCmRotationalScPlaneStressFilter extends MlfConstitutiveModelFil
     secantTensor.setElement(3, 3, (v * e1 * e2) / e0);
     secantTensor.setElement(4, 4, e2);
     secantTensor.setElement(0, 4, (1 - ((e1 * e2 * v * v) / (e0 * e0))) * g12);
-    secantTensor.setElement(1, 3, (1 - ((e1 * e2 * v * v) / (e0 * e0))) * g12);
-    secantTensor.setElement(3, 1, (1 - ((e1 * e2 * v * v) / (e0 * e0))) * g12);
-    secantTensor.setElement(4, 0, (1 - ((e1 * e2 * v * v) / (e0 * e0))) * g12);
     secantTensor.scale(coef);
 
     return secantTensor;

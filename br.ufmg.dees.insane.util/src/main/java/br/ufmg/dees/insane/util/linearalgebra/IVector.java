@@ -168,13 +168,12 @@ public class IVector implements Serializable, Cloneable {
    */
   public final void add(IVector vector) {
 
-    if (this.getSize() != vector.getSize()) {
+    if (this.size != vector.getSize()) {
       throw (new MismatchedSizeException());
     }
 
     for (int i = 0; i < this.size; i++) {
-      double aux = this.getElement(i) + vector.getElement(i);
-      this.setElement(i, aux);
+      this.vector[i] = this.vector[i] + vector.getElement(i);
     }
   }
 
@@ -302,7 +301,7 @@ public class IVector implements Serializable, Cloneable {
    * @param index the index of the element to retrieve (zero indexed)
    * @return the value at the indexed element
    */
-  public double getElement(int index) {
+  public final double getElement(int index) {
     return this.vector[index];
   }
 
@@ -553,7 +552,7 @@ public class IVector implements Serializable, Cloneable {
   /**
    * Negates the value of this vector: this = -this.
    */
-  public void negate() {
+  public final void negate() {
     for (int i = 0; i < this.size; i++) {
       this.vector[i] = this.vector[i] * -1;
     }
@@ -876,7 +875,7 @@ public class IVector implements Serializable, Cloneable {
    * @param index the index if the element to modify (zero indexed)
    * @param value the new vector element value
    */
-  public void setElement(int index, double value) {
+  public final void setElement(int index, double value) {
     this.vector[index] = value;
   }
 
@@ -886,7 +885,7 @@ public class IVector implements Serializable, Cloneable {
    * @param index the index if the element to modify (zero indexed)
    * @param value to be added
    */
-  public void addElement(int index, double value) {
+  public final void addElement(int index, double value) {
     this.vector[index] += value;
   }
 
@@ -932,11 +931,11 @@ public class IVector implements Serializable, Cloneable {
    * @param vector the other vector
    */
   public final void sub(IVector vector) {
-    
+
     if (this.size != vector.getSize()) {
       throw (new MismatchedSizeException("this vector size = " + this.size + " argument vector size = " + vector.size));
     }
-    
+
     for (int i = 0; i < this.size; i++) {
       this.vector[i] = this.vector[i] - vector.getElement(i);
     }

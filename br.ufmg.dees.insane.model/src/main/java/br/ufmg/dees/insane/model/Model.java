@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
@@ -82,9 +81,6 @@ public abstract class Model extends Observable {
   /** This Model's scalarFunction list. */
   private final ArrayList<ScalarFunction> scalarFunctions = new ArrayList<ScalarFunction>();
 
-  /** This Model's LocalizationDataManager. */
-  private LocalizationAnalysisDataManager LocalizationDataManager;
-  
   /** This Model's ProblemDriver. */
   private ProblemDriver probDriver;
 
@@ -836,7 +832,7 @@ public abstract class Model extends Observable {
     ListIterator<ConstitutiveModel> cms = this.getConstitutiveModelsList().listIterator();
     while (cms.hasNext()) {
       ConstitutiveModel cm = cms.next();
-      if (cm.getLabel().equals(label)) { 
+      if (cm.getLabel().equals(label)) {
         return cm;
       }
     }
@@ -935,14 +931,6 @@ public abstract class Model extends Observable {
    */
   public double getPenaltyParameter() {
     return penaltyParameter;
-  }
-
-  public LocalizationAnalysisDataManager getLocalizationDataManager() {
-    return LocalizationDataManager;
-  }
-
-  public void setLocalizationDataManager(LocalizationAnalysisDataManager localizationDataManager) {
-    LocalizationDataManager = localizationDataManager;
   }
 
 }

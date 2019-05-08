@@ -57,7 +57,6 @@ import java.util.HashMap;
 
 /**
  * A class defining a Static Equilibrium Path.
- * 
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
  * @since March 2005, last modified October 2007
  */
@@ -84,7 +83,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Initializes the solution from a map.
-   * 
    * @param map map
    */
   public void setStaticEquilibriumPath(HashMap<String, Object> map) {
@@ -98,7 +96,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Returns keys.
-   * 
    * @return keys
    */
   public String[] getKeys() {
@@ -116,7 +113,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
     int cont = 0;
     step.addObserver(this);
     step.setIterativeStrategy(iterativeStrategy[cont]);
-    step.setSolverType(this.getSolverType());
 
     System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 
@@ -144,7 +140,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
         }
       }
 
-      // System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
+      System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
 
       iterativeStrategy[cont].setStep(step);
       step.setLabel(this.getCurrentStep());
@@ -163,7 +159,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Returns iterative strategy array.
-   * 
    * @return iterative strategy array
    */
   public IterativeStrategy[] getIterativeStrategy() {
@@ -172,7 +167,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets iterative strategy array.
-   * 
    * @param itestr the iterative strategy array.
    */
   public void setIterativeStrategy(IterativeStrategy[] itestr) {
@@ -181,7 +175,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets the maximum number of iterations.
-   * 
    * @param nmi the maximum number of iterations
    */
   public void setNumMaxIterations(int nmi) {
@@ -190,7 +183,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets tolerance.
-   * 
    * @param tol the tolerance to set
    */
   public void setTolerance(double tol) {
@@ -199,7 +191,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Returns the step.
-   * 
    * @return the step
    */
   public Step getStep() {
@@ -208,7 +199,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
   /**
    * Sets the step.
-   * 
    * @param sp the step to set
    */
   public void setStep(Step sp) {

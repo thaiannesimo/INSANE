@@ -39,6 +39,7 @@ import java.util.Map;
 import jeigen.DenseMatrix;
 
 
+
 /**
  * A double precision, general, dynamically re-sizable, two-dimensional matrix
  * class. Row and column numbering begins with zero. The representation is row
@@ -126,7 +127,7 @@ public class IMatrix implements Serializable, Cloneable {
    * 
    * @param m1 the other matrix
    */
-  public void add(IMatrix m1) {
+  public final void add(IMatrix m1) {
     if (m1.getNumRow() != this.getNumRow() || m1.getNumCol() != this.getNumCol()) {
       throw (new MismatchedSizeException());
     }
@@ -144,7 +145,7 @@ public class IMatrix implements Serializable, Cloneable {
    * @param m1 the first matrix
    * @param m2 the second matrix
    */
-  public void add(IMatrix m1, IMatrix m2) {
+  public final void add(IMatrix m1, IMatrix m2) {
     if (m1.getNumRow() != this.numRow || m1.getNumCol() != this.numCol) {
       throw (new MismatchedSizeException());
     }
@@ -166,7 +167,7 @@ public class IMatrix implements Serializable, Cloneable {
    * @param row the row where the m2 will be add
    * @param col the column where the m2 will be add
    */
-  public void add(IMatrix m, int row, int col) {
+  public final void add(IMatrix m, int row, int col) {
     int a = 0;
     int b = 0;
     for (int i = row; i < row + m.getNumRow(); i++) {
@@ -187,7 +188,7 @@ public class IMatrix implements Serializable, Cloneable {
    * @param m2 the second given matrix.
    * @return The sum in a new matrix (new toReturn = this + m2).
    */
-  public IMatrix add2(IMatrix m2) {
+  public final IMatrix add2(IMatrix m2) {
     IMatrix toReturn = new IMatrix(this.getNumRow(), this.getNumCol());
     if (m2.getNumRow() != this.numRow || m2.getNumCol() != this.numCol) {
       throw (new MismatchedSizeException());
@@ -206,7 +207,7 @@ public class IMatrix implements Serializable, Cloneable {
    * 
    * @param e value to be added
    */
-  public void addPerturbDiag(double e) {
+  public final void addPerturbDiag(double e) {
     for (int i = 0; i < this.numRow; i++) {
       this.setElement(i, i, this.getElement(i, i) + e);
     }
@@ -818,14 +819,14 @@ public class IMatrix implements Serializable, Cloneable {
    * @param v1 the given vector.
    * @return The result in a new IVector (new IVector toReturn = this * v1).
    */
-  public IVector mul(IVector v1) {
-    if (this.getNumCol() != v1.getSize()) {
+  public final IVector mul(IVector v1) {
+    if (this.numCol != v1.getSize()) {
       throw (new MismatchedSizeException());
     }
-    IVector aux = new IVector(this.getNumRow());
-    for (int i = 0; i < this.getNumRow(); i++) {
-      for (int k = 0; k < this.getNumCol(); k++) {
-        aux.setElement(i, aux.getElement(i) + this.getElement(i, k) * v1.getElement(k));
+    IVector aux = new IVector(this.numRow);
+    for (int i = 0; i < this.numRow; i++) {
+      for (int k = 0; k < this.numCol; k++) {
+        aux.setElement(i, aux.getElement(i) + this.matrix[i][k] * v1.getElement(k));
       }
     }
     return aux;
@@ -2374,14 +2375,19 @@ public class IMatrix implements Serializable, Cloneable {
         cols[cont] = i + 1;
         cont++;
       }
+      
     }
+    
     int[] nullCols = new int[cont];
     
     for (int k = 0; k < cont; k++) {
       nullCols[k] = cols[k];
     }
+    
     return nullCols;
-  }  
+    
+  }
+  
   /**
    * Search for NaN (Not a Number) inside this IMatrix.
    * 

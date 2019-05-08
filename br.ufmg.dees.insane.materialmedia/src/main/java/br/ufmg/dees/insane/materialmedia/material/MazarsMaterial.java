@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazars;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCrackCsda;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -351,9 +350,6 @@ public class MazarsMaterial extends Material implements Damageable, Serializable
   public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
     if (constModel instanceof UcmSingleLoadingFunction) {
       if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmSiDamageMazars) {
-        return true;
-      }
-      if (((UcmSingleLoadingFunction) constModel).getFilter() instanceof SlfiCmSiDamageMazarsCrackCsda) {
         return true;
       }
     }

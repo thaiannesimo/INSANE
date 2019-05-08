@@ -145,22 +145,22 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 
     if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
       // Elastic behavior
-      cv.put("IS_LOADING", true);
+      cv.put("IS_LOADING", new Boolean(true));
       curSDamage = 0.0;
       curTDamage = 0.0;
     } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
       // Loading with damage
-      cv.put("IS_LOADING", true);
+      cv.put("IS_LOADING", new Boolean(true));
       curSDamage = ((ExponentialDamage) mat).getDamage(curEqvStrain);
       curTDamage = ((ExponentialDamage) mat).getInelasticModulus(curEqvStrain);
     } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
       // Unloading
-      cv.put("IS_LOADING", false);
+      cv.put("IS_LOADING", new Boolean(false));
       curSDamage = prevSDamage;
       curTDamage = 0.0;
     } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
       // Reloading
-      cv.put("IS_LOADING", true);
+      cv.put("IS_LOADING", new Boolean(true));
       curSDamage = prevSDamage;
       curTDamage = 0.0;
     } else {

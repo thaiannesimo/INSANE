@@ -135,7 +135,7 @@ public class Insane {
    * @param args The arguments
    */
   public static void main(String[] args) {
-    //settingLibraryPath();
+    // settingLibraryPath();
     Locale currentLocale = getLocale();
     try {
       splash = SplashScreen.getInstance();
@@ -342,16 +342,14 @@ public class Insane {
 
         if (os.contains("windows") || os.contains("Windows")) {
           if (arq.contains("64")) {
-            System.loadLibrary("libinsaneumfpack_win64"); // para windows 64 bits
-            System.loadLibrary("libinsaneflame_win64");
+            System.loadLibrary("jogl_desktop"); // para windows 64 bits
           }
         }
-        if (os.contains("linux") || os.contains("Linux")) {
-          if (arq.contains("64")) {
-            System.loadLibrary("libinsaneumfpack");
-            System.loadLibrary("libinsaneflame"); // para linux 64 bits
-          }
-        }
+        // if (os.contains("linux") || os.contains("Linux")) {
+        // if (arq.contains("64")) {
+        // System.loadLibrary("libjogl_desktop"); // para linux 64 bits
+        // }
+        // }
 
       } finally {
         field.set(clazz, original);

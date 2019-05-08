@@ -72,7 +72,6 @@ public class ShowDegenerationsCommand implements Command {
       GeneralInternalInterfacePostp.getShowDegenerationsButton().setBackground(Color.cyan);
     }
     ((IView) this.parent.getView()).getDrawingArea().recompose();
-    ((IView) this.parent.getView()).getDrawingArea().display();
   }
 
   @Override

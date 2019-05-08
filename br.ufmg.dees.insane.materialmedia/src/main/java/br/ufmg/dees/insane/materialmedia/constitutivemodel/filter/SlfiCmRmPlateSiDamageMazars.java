@@ -175,25 +175,25 @@ public class SlfiCmRmPlateSiDamageMazars extends SlfiCmReissnerMindlinPlate impl
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
-    previous.put(SlfiCmRmPlateSiDamageMazars.EQUIVALENT_STRAIN, 0.0);
-    previous.put(SlfiCmRmPlateSiDamageMazars.SDAMAGE, 0.0);
-    previous.put(SlfiCmRmPlateSiDamageMazars.TDAMAGE, 0.0);
+    previous.put(SlfiCmRmPlateSiDamageMazars.EQUIVALENT_STRAIN, new Double(0.0));
+    previous.put(SlfiCmRmPlateSiDamageMazars.SDAMAGE, new Double(0.0));
+    previous.put(SlfiCmRmPlateSiDamageMazars.TDAMAGE, new Double(0.0));
     Tensor strp = new Tensor(2);
     previous.put(SlfiCmRmPlateSiDamageMazars.STRAIN_TENSOR, strp);
     previous.put(SlfiCmRmPlateSiDamageMazars.STRAIN_EIGENVALUES, strp);
 
-    previous.put(SlfiCmRmPlateSiDamageMazars.LOADING_FUNCTION, 0.0);
+    previous.put(SlfiCmRmPlateSiDamageMazars.LOADING_FUNCTION, new Double(0.0));
     double k0 = ((MazarsMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmRmPlateSiDamageMazars.KAPPA, k0);
 
-    cv.put(SlfiCmRmPlateSiDamageMazars.EQUIVALENT_STRAIN, 0.0);
-    cv.put(SlfiCmRmPlateSiDamageMazars.SDAMAGE, 0.0);
-    cv.put(SlfiCmRmPlateSiDamageMazars.TDAMAGE, 0.0);
+    cv.put(SlfiCmRmPlateSiDamageMazars.EQUIVALENT_STRAIN, new Double(0.0));
+    cv.put(SlfiCmRmPlateSiDamageMazars.SDAMAGE, new Double(0.0));
+    cv.put(SlfiCmRmPlateSiDamageMazars.TDAMAGE, new Double(0.0));
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmRmPlateSiDamageMazars.STRAIN_TENSOR, strcv);
     cv.put(SlfiCmRmPlateSiDamageMazars.STRAIN_EIGENVALUES, strp);
 
-    cv.put(SlfiCmRmPlateSiDamageMazars.LOADING_FUNCTION, 0.0);
+    cv.put(SlfiCmRmPlateSiDamageMazars.LOADING_FUNCTION, new Double(0.0));
     cv.put(SlfiCmRmPlateSiDamageMazars.KAPPA, k0);
   }
 

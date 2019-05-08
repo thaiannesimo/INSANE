@@ -143,9 +143,6 @@ public class MlfoCmRotationalScAxisymmetricFilter extends MlfConstitutiveModelFi
     secantTensor.setElement(7, 7, e3322);
     secantTensor.setElement(8, 8, e3333);
     secantTensor.setElement(0, 4, e1212);
-    secantTensor.setElement(1, 3, e1212);
-    secantTensor.setElement(3, 1, e1212);
-    secantTensor.setElement(4, 0, e1212);
     // secantTensor.setElement(0, 8, e1313);
     // secantTensor.setElement(4, 8, e2323);
 

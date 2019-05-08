@@ -1971,65 +1971,7 @@ public class Tensor implements Serializable {
     }
     return r;
   }
-  
-  /**
-   * This method return the result of a product between a fifth order tensor
-   * and a fourth order tensor resulting in a fifth order tensor: Rijklm = Pijkpq x Qpqkl.
-   * 
-   * @param t a fourth order tensor.
-   * @return a fifth order tensor.
-   */
-  public Tensor ijkpqdotpqlm(Tensor t) {
-    Tensor r = new Tensor(5);
-    for (int i = 1; i <= 3; i++) {
-      for (int j = 1; j <= 3; j++) {
-        for (int k = 1; k <= 3; k++) {
-          for (int l = 1; l <= 3; l++) {
-            for (int m = 1; m <= 3; m++) {
-              double value = 0.0;
-              for (int p = 1; p <= 3; p++) {
-                for (int q = 1; q <= 3; q++) {
-                  value += this.getValue(i, j, k, p, q) * t.getValue(p, q, l, m);
-                }
-              }
-              r.setValue(i, j, k, l, m, value);
-            }
-          }
-        }
-      }
-    }
-    return r;
-  }
 
-  /**
-   * This method return the result of a product between a fourth order tensor
-   * and a fifth order tensor resulting in a fifth order tensor: Rijklm = Pjkpq x Qipqlm.
-   * 
-   * @param t a fifth order tensor.
-   * @return a fifth order tensor.
-   */
-  public Tensor jkpqdotipqlm(Tensor t) {
-    Tensor r = new Tensor(5);
-    for (int i = 1; i <= 3; i++) {
-      for (int j = 1; j <= 3; j++) {
-        for (int k = 1; k <= 3; k++) {
-          for (int l = 1; l <= 3; l++) {
-            for (int m = 1; m <= 3; m++) {
-              double value = 0.0;
-              for (int p = 1; p <= 3; p++) {
-                for (int q = 1; q <= 3; q++) {
-                  value += this.getValue(j, k, p, q) * t.getValue(i, p, q, l, m);
-                }
-              }
-              r.setValue(i, j, k, l, m, value);
-            }
-          }
-        }
-      }
-    }
-    return r;
-  }
-  
   /**
    * This method return the result of a dot product between a fifth order tensor
    * and a second order tensor resulting in a third order tensor: Rmij = Pmijkl

@@ -64,6 +64,13 @@ public class ShowElementsCommand implements Command {
   public void execute() {
     Color c = new Color(238, 238, 238);
     this.state = (PostpViewState) (((IView) this.parent.getView()).getViewState());
+    // if (this.state.getFaceVisualizable().getFillType() == "TRANSPARENT") {
+    // this.state.getFaceVisualizable().setFillType("NONE");
+    // InternalInterfacePostpJOGL.getShowElementsButton().setBackground(c);
+    // } else {
+    // this.state.getFaceVisualizable().setFillType("TRANSPARENT");
+    // InternalInterfacePostpJOGL.getShowElementsButton().setBackground(Color.cyan);
+    // }
     boolean tf = this.state.getFaceVisualizable().isOn();
     if (tf) {
       this.state.getFaceVisualizable().setIsOn(false);
@@ -72,8 +79,8 @@ public class ShowElementsCommand implements Command {
       this.state.getFaceVisualizable().setIsOn(true);
       GeneralInternalInterfacePostp.getShowElementsButton().setBackground(Color.cyan);
     }
-//    ((IView) this.parent.getView()).getDrawingArea().recompose();
-    ((IView) this.parent.getView()).getDrawingArea().display();
+
+    ((IView) this.parent.getView()).getDrawingArea().recompose();
   }
 
   @Override

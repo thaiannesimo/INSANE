@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -43,12 +42,11 @@ import java.util.Observer;
  */
 public abstract class Solution extends Observable {
 
-  private SolverType solverType;
-  private SolverType GlobalSolverType;
-  private SolverType LocalSolverType;
-  private SolverType GlobalLocalSolverType;
+  private int solverType;
+  private int GlobalSolverType;
+  private int LocalSolverType;
+  private int GlobalLocalSolverType;
   private int GlobalLocalIterations;
-
 
   /**
    * Solves the discretized equation Ax" + Bx' + Cx = R - F.
@@ -160,7 +158,7 @@ public abstract class Solution extends Observable {
    * Returns solver type.
    * @return solvertype
    */
-  public SolverType getSolverType() {
+  public int getSolverType() {
     return solverType;
   }
 
@@ -168,7 +166,7 @@ public abstract class Solution extends Observable {
    * Sets solver type.
    * @param solverType solverType
    */
-  public void setSolverType(SolverType solverType) {
+  public void setSolverType(int solverType) {
     this.solverType = solverType;
   }
 
@@ -176,7 +174,7 @@ public abstract class Solution extends Observable {
    * Returns GlobalSolverType.
    * @return GlobalSolverType
    */
-  public SolverType getGlobalSolverType() {
+  public int getGlobalSolverType() {
     return GlobalSolverType;
   }
 
@@ -184,7 +182,7 @@ public abstract class Solution extends Observable {
    * Sets GlobalSolverType.
    * @param globalSolverType GlobalSolverType
    */
-  public void setGlobalSolverType(SolverType globalSolverType) {
+  public void setGlobalSolverType(int globalSolverType) {
     this.GlobalSolverType = globalSolverType;
   }
 
@@ -192,7 +190,7 @@ public abstract class Solution extends Observable {
    * Returns LocalSolverType.
    * @return LocalSolverType
    */
-  public SolverType getLocalSolverType() {
+  public int getLocalSolverType() {
     return LocalSolverType;
   }
 
@@ -200,7 +198,7 @@ public abstract class Solution extends Observable {
    * Sets LocalSolverType.
    * @param localSolverType LocalSolverType
    */
-  public void setLocalSolverType(SolverType localSolverType) {
+  public void setLocalSolverType(int localSolverType) {
     this.LocalSolverType = localSolverType;
   }
 
@@ -208,7 +206,7 @@ public abstract class Solution extends Observable {
    * Returns GlobalLocalSolverType.
    * @return GlobalLocalSolverType
    */
-  public SolverType getGlobalLocalSolverType() {
+  public int getGlobalLocalSolverType() {
     return GlobalLocalSolverType;
   }
 
@@ -216,7 +214,7 @@ public abstract class Solution extends Observable {
    * Sets GlobalLocalSolverType.
    * @param globalLocalSolverType globalLocalSolverType
    */
-  public void setGlobalLocalSolverType(SolverType globalLocalSolverType) {
+  public void setGlobalLocalSolverType(int globalLocalSolverType) {
     this.GlobalLocalSolverType = globalLocalSolverType;
   }
 
@@ -236,48 +234,4 @@ public abstract class Solution extends Observable {
     GlobalLocalIterations = globalLocalIterations;
   }
   
-
-  /** Assembler Factory class.
-   * @author gabriela
-   */
-  public static class SolutionFactory {
-    
-    /**
-     * The factory method to create a object Assembler.
-     * @return a new Assembler corresponding to the input parameters
-     * @throws Exception If an invalid solution name is passed
-     */
-    public static Solution createInstance(String solutionName) throws Exception {
-    
-      if (solutionName.equals(SteadyState.class.getSimpleName())) {
-        return new SteadyState();
-      } else if (solutionName.equals(InfluenceLine.class.getSimpleName())) {
-        return new InfluenceLine();
-      } else if (solutionName.equals(StaticEquilibriumPath.class.getSimpleName())) {
-        return new StaticEquilibriumPath();
-      } else if (solutionName.equals(ModalVibration.class.getSimpleName())) {
-        return new ModalVibration();
-      } else if (solutionName.equals(NewmarkBeta.class.getSimpleName())) {
-        return new NewmarkBeta();
-      } else if (solutionName.equals(AccelerationSuperposition.class.getSimpleName())) {
-        return new AccelerationSuperposition();
-      } else if (solutionName.equals(DisplacementSuperposition.class.getName())) {
-        return new DisplacementSuperposition();
-      } else if (solutionName.equals(CentralDifference.class.getSimpleName())) {
-        return new CentralDifference();
-      } else if (solutionName.equals(WilsonTheta.class.getSimpleName())) {
-        return new WilsonTheta();
-      } else if (solutionName.equals(NonLinearNewmarkBeta.class.getSimpleName())) {
-        return new NonLinearNewmarkBeta();
-      } else if (solutionName.equals(NonLinearWilsonTheta.class.getSimpleName())) {
-        return new NonLinearWilsonTheta();
-      } else if (solutionName.equals(GlobalLocal.class.getSimpleName())) {
-        return new GlobalLocal();
-      } else if (solutionName.equals(BemSteadyState.class.getSimpleName())) {
-        return new BemSteadyState();
-      } else {
-        throw new Exception("Invalid Solution Class");
-      }
-    }
-  }
 }

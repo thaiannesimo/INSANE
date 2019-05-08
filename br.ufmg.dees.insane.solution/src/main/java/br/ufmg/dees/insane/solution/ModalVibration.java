@@ -54,7 +54,6 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.util.eigenvaluesolver.EigenvalueSolver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -104,9 +103,7 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
     this.numberOfModes = (Integer) map.get(ModalVibration.NUMBER_OF_MODES);
     this.precision = (Double) map.get(ModalVibration.PRECISION);
     this.modalSolver = (EigenvalueSolver) map.get(ModalVibration.MODAL_SOLVER);
-    String solverTypeLabel = (String) map.get(ModalVibration.SOLVER_TYPE);
-    SolverType solverType = SolverType.getSolverTypeFromId(solverTypeLabel);
-    this.setSolverType(solverType);
+    this.setSolverType((Integer) map.get(ModalVibration.SOLVER_TYPE));
   }
 
   /**

@@ -214,27 +214,27 @@ public class SlfiCmMicropolarJu extends IsotropicConstitutiveModelFilter impleme
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmMicropolarJu.EQUIVALENT_STRAIN, 0.0);
-    previous.put(SlfiCmMicropolarJu.SDAMAGE, 0.0);
-    previous.put(SlfiCmMicropolarJu.TDAMAGE, 0.0);
+    previous.put(SlfiCmMicropolarJu.EQUIVALENT_STRAIN, new Double(0.0));
+    previous.put(SlfiCmMicropolarJu.SDAMAGE, new Double(0.0));
+    previous.put(SlfiCmMicropolarJu.TDAMAGE, new Double(0.0));
     Tensor strp = new Tensor(2, 6);
     previous.put(SlfiCmMicropolarJu.GENERALIZED_STRAIN_TENSOR, strp);
-    previous.put(SlfiCmMicropolarJu.HARDENING_SOFTENING_POTENTIAL, 0.0);
+    previous.put(SlfiCmMicropolarJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
-    previous.put(SlfiCmMicropolarJu.LOADING_FUNCTION, 0.0);
+    previous.put(SlfiCmMicropolarJu.LOADING_FUNCTION, new Double(0.0));
     double k0 = ((JuMicropolarMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmMicropolarJu.KAPPA, k0);
 
-    cv.put(SlfiCmMicropolarJu.EQUIVALENT_STRAIN, 0.0);
-    cv.put(SlfiCmMicropolarJu.SDAMAGE, 0.0);
-    cv.put(SlfiCmMicropolarJu.TDAMAGE, 0.0);
+    cv.put(SlfiCmMicropolarJu.EQUIVALENT_STRAIN, new Double(0.0));
+    cv.put(SlfiCmMicropolarJu.SDAMAGE, new Double(0.0));
+    cv.put(SlfiCmMicropolarJu.TDAMAGE, new Double(0.0));
     Tensor strcv = new Tensor(2, 6);
     cv.put(SlfiCmMicropolarJu.GENERALIZED_STRAIN_TENSOR, strcv);
 
-    cv.put(SlfiCmMicropolarJu.LOADING_FUNCTION, 0.0);
+    cv.put(SlfiCmMicropolarJu.LOADING_FUNCTION, new Double(0.0));
     cv.put(SlfiCmMicropolarJu.KAPPA, k0);
 
-    cv.put(SlfiCmMicropolarJu.HARDENING_SOFTENING_POTENTIAL, 0.0);
+    cv.put(SlfiCmMicropolarJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
