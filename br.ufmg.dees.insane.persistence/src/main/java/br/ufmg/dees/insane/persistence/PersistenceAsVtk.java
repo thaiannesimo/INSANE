@@ -938,8 +938,8 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       DecimalFormat fmt = new DecimalFormat();
       fmt.applyPattern("000");
       StringBuilder completeFilename = new StringBuilder(sbBaseFileName);
-      int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
       if (this.getSolution() instanceof StaticEquilibriumPath) {
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
         completeFilename.append("STEP-").append(fmt.format(nStep)); 
       }
       completeFilename.append("-SIFs");

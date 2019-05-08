@@ -4231,7 +4231,7 @@ public class SurfaceDiscontinuityByGfem {
       ListIterator<Vertex> vertices = this.getSurfaceTip().listIterator();
       while (vertices.hasNext()) {
         Vertex vertex = vertices.next();
-        if ((vertex.isInsideBoundaries() && !vertex.isOnBoundary()) || (vertex.isInsideBoundaries() && this.nStep == 0)) { 
+        if ((vertex.isInsideBoundaries() && !vertex.isOnBoundary()) || (vertex.isOnBoundary() && this.nStep == 0)) { 
           // Finds the intersection between two planes
           // Normal vector of plane 1: the tangent vector of vertex
           IVector n1 = vertex.getTangentVector();
@@ -4259,7 +4259,7 @@ public class SurfaceDiscontinuityByGfem {
     ListIterator<Vertex> vertices = this.getSurfaceTip().listIterator();
     while (vertices.hasNext()) {
       Vertex vertex = vertices.next();
-      if ((vertex.isInsideBoundaries() && !vertex.isOnBoundary()) || (vertex.isInsideBoundaries() && this.nStep == 0)) {
+      if ((vertex.isInsideBoundaries() && !vertex.isOnBoundary()) || (vertex.isOnBoundary() && this.nStep == 0)) {
         DisplacementCorrelationMethodLinearLeastSquare dcm = new DisplacementCorrelationMethodLinearLeastSquare();
         dcm.setG(transverseElasticityModulus);
         dcm.setKapa(kapa);
@@ -4361,42 +4361,38 @@ public class SurfaceDiscontinuityByGfem {
         sIFsAtVertices.put(vertex, sIFs);
       }
     }
-    if (this.nStep != 0) {
-      List<Vertex> tipVertices = new ArrayList<Vertex>();
-      tipVertices.addAll(this.getSurfaceTip());
-      vertices = this.getSurfaceTip().listIterator();
-      while (vertices.hasNext()) {
-        Vertex vtx = vertices.next();
-        if (vtx.isOnBoundary()) {
-          tipVertices.remove(vtx);
-          Vertex neighbor = this.getVertexNearestFromProvidedVertex(vtx, tipVertices);
-          double[] neighborSiFs = sIFsAtVertices.get(neighbor);
-          while ((neighborSiFs[0] == 0 && neighborSiFs[1] == 0 && neighborSiFs[2] == 0) || neighbor.isOutsideBoundaries()) {
-            tipVertices.remove(neighbor);
-            neighbor = this.getVertexNearestFromProvidedVertex(vtx, tipVertices);
-            neighborSiFs = sIFsAtVertices.get(neighbor);
-          }
-          if (neighbor != null) {
-            sIFsAtVertices.put(vtx, sIFsAtVertices.get(neighbor));
-          }
+    List<Vertex> tipVertices = new ArrayList<Vertex>();
+    tipVertices.addAll(this.getSurfaceTip());
+    vertices = this.getSurfaceTip().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vtx = vertices.next();
+      if (vtx.isOnBoundary()) {
+        tipVertices.remove(vtx);
+        Vertex neighbor = this.getVertexNearestFromProvidedVertex(vtx, tipVertices);
+        while (neighbor.isOutsideBoundaries() || neighbor.isOnBoundary()) {
+          tipVertices.remove(neighbor);
+          neighbor = this.getVertexNearestFromProvidedVertex(vtx, tipVertices);
         }
-      }
-      tipVertices.clear();
-      tipVertices.addAll(this.getSurfaceTip());
-      vertices = this.getSurfaceTip().listIterator();
-      while (vertices.hasNext()) {
-        Vertex vtx = vertices.next();
-        if (vtx.isOutsideBoundaries()) {
-          tipVertices.remove(vtx);
-          Vertex neighbor = this.getVertexNearestFromProvidedVertex(vtx, tipVertices);
-          while (neighbor.isOutsideBoundaries()) {
-            tipVertices.remove(neighbor);
-            neighbor = this.getVertexNearestFromProvidedVertex(vtx, tipVertices);
-          }
+        if (neighbor != null) {
           sIFsAtVertices.put(vtx, sIFsAtVertices.get(neighbor));
         }
       }
-    } 
+    }
+    tipVertices.clear();
+    tipVertices.addAll(this.getSurfaceTip());
+    vertices = this.getSurfaceTip().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vtx = vertices.next();
+      if (vtx.isOutsideBoundaries()) {
+        tipVertices.remove(vtx);
+        Vertex neighbor = this.getVertexNearestFromProvidedVertex(vtx, tipVertices);
+        while (neighbor.isOutsideBoundaries()) {
+          tipVertices.remove(neighbor);
+          neighbor = this.getVertexNearestFromProvidedVertex(vtx, tipVertices);
+        }
+        sIFsAtVertices.put(vtx, sIFsAtVertices.get(neighbor));
+      }
+    }
   }
   
   /**
