@@ -26,53 +26,21 @@
 
 package br.ufmg.dees.insane.solution;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.Axisymmetric;
-import br.ufmg.dees.insane.analysismodel.Beam;
-import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysismodel.Grid;
-import br.ufmg.dees.insane.analysismodel.Line1D;
-import br.ufmg.dees.insane.analysismodel.Line2D;
-import br.ufmg.dees.insane.analysismodel.Line3D;
-import br.ufmg.dees.insane.analysismodel.PlaneFrame;
-import br.ufmg.dees.insane.analysismodel.PlaneStrain;
-import br.ufmg.dees.insane.analysismodel.PlaneStress;
-import br.ufmg.dees.insane.analysismodel.PlaneTruss;
-import br.ufmg.dees.insane.analysismodel.PolarPlaneStrain;
-import br.ufmg.dees.insane.analysismodel.PolarPlaneStress;
-import br.ufmg.dees.insane.analysismodel.Solid;
-import br.ufmg.dees.insane.analysismodel.SpaceFrame;
-import br.ufmg.dees.insane.analysismodel.SpaceTruss;
-import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
-import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.values.ValueCombination;
-
-import java.util.HashMap;
 
 /**
  * A class defining a Static Equilibrium Path.
- * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
- * @since March 2005, last modified October 2007
+ * @author Lívia Ramos
+ * @since 07/05/2019
  */
-public class StaticCyclicEquilibriumPath extends EquilibriumPath {
+public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
 
+  
   private static final long serialVersionUID = 1L;
-  private Step step;
-  private IterativeStrategy[] iterativeStrategy;
-  private LoadCombination loadCombination;
 
-  public static final String STEP = "STEP";
-  public static final String NUM_MAX_STEPS = "NUM_MAX_STEPS";
-  public static final String NUM_MAX_ITERATIONS = "NUM_MAX_ITERATIONS";
-  public static final String TOLERANCE = "TOLERANCE";
-  public static final String CONVERGENCE_TYPE = "CONVERGENCE_TYPE";
-  public static final String ITERATIVE_STRATEGY = "ITERATIVE_STRATEGY";
 
   /**
    * The constructor of this class.
@@ -81,33 +49,7 @@ public class StaticCyclicEquilibriumPath extends EquilibriumPath {
 
   }
 
-  /**
-   * Initializes the solution from a map.
-   * @param map map
-   */
-  public void setStaticEquilibriumPath(HashMap<String, Object> map) {
-    this.step = (Step) map.get(StaticCyclicEquilibriumPath.STEP);
-    this.setNumMaxSteps((Integer) map.get(StaticCyclicEquilibriumPath.NUM_MAX_STEPS));
-    this.setNumMaxIterations((Integer) map.get(StaticCyclicEquilibriumPath.NUM_MAX_ITERATIONS));
-    this.setTolerance((Double) map.get(StaticCyclicEquilibriumPath.TOLERANCE));
-    this.step.setConvType((Byte) map.get(StaticCyclicEquilibriumPath.CONVERGENCE_TYPE));
-    this.setIterativeStrategy((IterativeStrategy[]) map.get(StaticCyclicEquilibriumPath.ITERATIVE_STRATEGY));
-  }
-
-  /**
-   * Returns keys.
-   * @return keys
-   */
-  public String[] getKeys() {
-    String[] keys = new String[4];
-    keys[0] = StaticCyclicEquilibriumPath.NUM_MAX_STEPS;
-    keys[1] = StaticCyclicEquilibriumPath.NUM_MAX_ITERATIONS;
-    keys[2] = StaticCyclicEquilibriumPath.TOLERANCE;
-    keys[3] = StaticCyclicEquilibriumPath.CONVERGENCE_TYPE;
-
-    return keys;
-  }
-
+  
   @Override
   public void execute() throws Exception {
     int cont = 0;
@@ -145,6 +87,51 @@ public class StaticCyclicEquilibriumPath extends EquilibriumPath {
 
       iterativeStrategy[cont].setStep(step);
       step.setLabel(this.getCurrentStep());
+      
+      //lívia - INÍCIO
+      
+      //**************************** 1st Cyclic*****************************//
+      //-----------------------------Unloading------------------------------//
+      if (this.getCurrentStep() == 15) {
+        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+      }
+      //-----------------------------Reloading------------------------------//
+      if (this.getCurrentStep() == 25) {
+        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+      }
+      
+      //**************************** 2nd Cyclic*****************************/
+      //-----------------------------Unloading------------------------------//
+      if (this.getCurrentStep() == 45) {
+        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+      }
+      //-----------------------------Reloading------------------------------//
+      if (this.getCurrentStep() == 55) {
+        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+      }
+      
+      //**************************** 3rd Cyclic*****************************/
+      //-----------------------------Unloading------------------------------//
+      if (this.getCurrentStep() == 75) {
+        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+      }
+      //-----------------------------Reloading------------------------------//
+      if (this.getCurrentStep() == 85) {
+        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+      }
+      
+      //**************************** 4th Cyclic*****************************/
+      //-----------------------------Unloading------------------------------//
+      if (this.getCurrentStep() == 105) {
+        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+      }
+      //-----------------------------Reloading------------------------------//
+      if (this.getCurrentStep() == 115) {
+        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+      }
+      
+      //lívia - FIM
+      
       step.execute();
       step.getAssembler().setIterationEnd();
       if (!(step.getConvergence())) {
@@ -158,94 +145,5 @@ public class StaticCyclicEquilibriumPath extends EquilibriumPath {
     } while (this.getCurrentStep() <= this.getNumMaxSteps());
   }
 
-  /**
-   * Returns iterative strategy array.
-   * @return iterative strategy array
-   */
-  public IterativeStrategy[] getIterativeStrategy() {
-    return iterativeStrategy;
-  }
-
-  /**
-   * Sets iterative strategy array.
-   * @param itestr the iterative strategy array.
-   */
-  public void setIterativeStrategy(IterativeStrategy[] itestr) {
-    iterativeStrategy = itestr;
-  }
-
-  /**
-   * Sets the maximum number of iterations.
-   * @param nmi the maximum number of iterations
-   */
-  public void setNumMaxIterations(int nmi) {
-    this.step.setNumMaxIterations(nmi);
-  }
-
-  /**
-   * Sets tolerance.
-   * @param tol the tolerance to set
-   */
-  public void setTolerance(double tol) {
-    this.step.setTolerance(tol);
-  }
-
-  /**
-   * Returns the step.
-   * @return the step
-   */
-  public Step getStep() {
-    return step;
-  }
-
-  /**
-   * Sets the step.
-   * @param sp the step to set
-   */
-  public void setStep(Step sp) {
-    this.step = sp;
-  }
-
-  @Override
-  public Assembler getAssembler() {
-    return this.step.getAssembler();
-  }
-
-  @Override
-  public void setAssembler(Assembler assembler) {
-    this.step.setAssembler(assembler);
-  }
-
-  @Override
-  public LoadCombination getLoadCombination() {
-    return loadCombination;
-  }
-
-  @Override
-  public void setLoadCombination(LoadCombination loadCombination) {
-    this.getAssembler().getModel().setCurrentLoadCombination(loadCombination.getLabel());
-    this.loadCombination = loadCombination;
-  }
-
-  @Override
-  public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof Axisymmetric || am instanceof Beam || am instanceof Grid || am instanceof Line1D || am instanceof Line2D
-        || am instanceof Line3D || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof Solid || am instanceof SpaceFrame
-        || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame) {
-      return true;
-    }
-    return false;
-  }
-
-  @Override
-  public ValueCombination getRestraintCombination() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public void setRestraintCombination(ValueCombination rc) {
-    // TODO Auto-generated method stub
-  }
-
+ 
 }
