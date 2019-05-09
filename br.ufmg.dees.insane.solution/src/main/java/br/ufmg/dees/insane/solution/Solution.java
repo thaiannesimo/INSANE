@@ -255,6 +255,8 @@ public abstract class Solution extends Observable {
         return new InfluenceLine();
       } else if (solutionName.equals(StaticEquilibriumPath.class.getSimpleName())) {
         return new StaticEquilibriumPath();
+      } else if (solutionName.equals(StaticCyclicEquilibriumPath.class.getSimpleName())) {
+        return new StaticCyclicEquilibriumPath();//LÍVIA
       } else if (solutionName.equals(ModalVibration.class.getSimpleName())) {
         return new ModalVibration();
       } else if (solutionName.equals(NewmarkBeta.class.getSimpleName())) {
