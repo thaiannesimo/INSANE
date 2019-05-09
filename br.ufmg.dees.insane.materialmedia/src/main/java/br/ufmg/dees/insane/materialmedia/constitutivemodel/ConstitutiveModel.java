@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.D
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPitangueiraAlternative;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPrincipalDirections;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorPrincipalDirectionsAlternative;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.damageeffecttensors.DamageEffectTensorVoyiadjis;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmBiDissipativeDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageKirchhoffPlateFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageModelFilter;
@@ -926,6 +927,15 @@ public abstract class ConstitutiveModel {
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorDarwinPecknoldAlternative();
+      filter.setDamageEffect(det);
+    }
+    if ((constModel).equals("MLFOCMTDE_SCM_Voyiadjis")) {
+      cm = new UcmMultipleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Voyiadjis");
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCracking();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+      DamageEffectTensor det = null;
+      det = new DamageEffectTensorVoyiadjis();
       filter.setDamageEffect(det);
     }
 
