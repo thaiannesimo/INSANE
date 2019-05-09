@@ -50,7 +50,6 @@ import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlaneShellPoint;
 import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Voronoi;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.CohesiveCrackConstModel;
@@ -301,6 +300,7 @@ import br.ufmg.dees.insane.solution.iterativestrategy.WorkControl;
 import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
+import br.ufmg.dees.insane.solution.step.CyclicStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
@@ -1179,6 +1179,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         step = null;
         if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson")) {
           step = new StandardNewtonRaphson();
+        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("CyclicStandardNewtonRaphson")) {
+          step = new CyclicStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson_BEM")) {
           step = new StandardNewtonRaphsonBem();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModifiedNewtonRaphson")) {
@@ -1259,8 +1261,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step.setLoadFactorMultiplier(1.0);
         }
 
-        ((StaticEquilibriumPath) solution).setStep(step);
-      } // end of reading step
+        ((StaticEquilibriumPath) solution).setStep(step); 
+      } 
+    
+    
+    
+      // end of reading step
 
       // Read "<ToleranceControl ...>"
       OMElement toleranceControlElement = solElement.getFirstChildWithName(new QName(ns, "ToleranceControl"));
@@ -1371,6 +1377,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         for (int i = 0; i < isList.size(); i++) {
           isVector[i] = isList.get(i);
         }
+        
         ((StaticEquilibriumPath) solution).setIterativeStrategy(isVector);
       } // end of if (!(iterStragListElement==null)){
 
@@ -7877,7 +7884,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
       // Creating element "StepNumber"
 
-      if (solution instanceof StaticEquilibriumPath) {
+      if (solution instanceof StaticEquilibriumPath) { 
         // Creating element "NumMaxSteps"
         OMElement elmNumberMaxOfSteps = fac.createOMElement("NumMaxSteps", omNs);
         elmNumberMaxOfSteps.addChild(fac.createOMText(String.valueOf(((EquilibriumPath) solution).getNumMaxSteps())));
