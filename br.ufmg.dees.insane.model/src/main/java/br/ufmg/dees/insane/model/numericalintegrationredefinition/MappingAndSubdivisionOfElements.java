@@ -16,10 +16,9 @@ import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.numericalintegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
+import br.ufmg.dees.insane.util.numericalintegration.PolarMappingGaussPoint;
 
 import java.util.LinkedList;
 import java.util.ListIterator;
@@ -214,9 +213,6 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       initFictitiousDegenerations(elm, auxDgn);
       initFictitiousElement(elm);  
       
-      // mapping method
-      setModifiedParametricCoords(elm);
-      
       // changing fictitious natural coordinates to element natural coordinates
       for (int k=0; k<elm.getDegenerations().size(); k++) {
         Degeneration dgn = elm.getDegenerations().get(k);
@@ -242,16 +238,15 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     double elmNaturalArea = this.getNaturalArea(elm);
 
     int k = 1;
-    IntegrationPoint ip = new GaussPoint();
-    for (int i = 0; i < elm.getIntegrationOrder()[0]; i++) {
-      for (int j = 0; j < elm.getIntegrationOrder()[1]; j++) {
+    IntegrationPoint ip = new PolarMappingGaussPoint();
+    int intNumber = elm.getIntegrationOrder()[0]*elm.getIntegrationOrder()[1];
+    for (int i = 0; i < intNumber; i++) {
         Representation representation = new Representation();
         INaturalCoords nc = new INaturalCoords();
-        nc.setCsi1(ip.getCoord(this.getIPNumber()[0] - 1, i));
-        nc.setCsi2(ip.getCoord(this.getIPNumber()[0] - 1, j));
+        nc.setCsi1(ip.getCoord(intNumber - 1, (2 * i)));
+        nc.setCsi2(ip.getCoord(intNumber - 1, (2 * i +1)));
         representation.setNaturalcoords(nc);
-        representation.setWeight(
-            ip.getWeight(elm.getIntegrationOrder()[0] - 1, i) * ip.getWeight(this.getIPNumber()[0] - 1, j) * elmNaturalArea);
+        representation.setWeight(ip.getWeight(intNumber - 1, i) * elmNaturalArea);
         representation.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
         representation.setCm(this.getElementToRedefine().getConstitutiveModel());
         // initializing hash maps
@@ -259,7 +254,6 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
         (elm.getDegenerations().get(k - 1)).setRepresentation(representation);
         (elm.getDegenerations().get(k - 1)).setLabel("IP-" + k + "-" +elm.getLabel());
         k++;
-      }
     }
   }
   
@@ -311,58 +305,5 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
   
     return area;
   }
-  
-  /** Modifies the natural coordinates according to the chosen mapping method
-   * @param elm Fictitious element with degenerations to be modified
-   */
-  public void setModifiedParametricCoords(Element elm) {
-
-    double area = 0.5;
-    double jac = Math.PI / 8;
-    double rho = 0.0;
-    double theta = 0.0;
-    
-    IVector coordRho = new IVector(4);
-    IVector coordTheta = new IVector(4);
-    
-    coordRho.setElement(1, 1.0);
-    coordRho.setElement(2, 1.0);
-    coordTheta.setElement(2, (Math.PI/2));
-    coordTheta.setElement(3, (Math.PI/2));
-    
-    for (int i=0; i< elm.getDegenerations().size(); i++) {
-      Degeneration dgn = elm.getDegenerations().get(i);
-      
-      double[] naturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
-      IMatrix cartesianNodalCoords = elm.getCartesianNodalCoordsMatrix();
-      Representation representation = dgn.getRepresentation();
-      INaturalCoords nc = dgn.getRepresentation().getNaturalcoords();
-      double oldWeight = dgn.getRepresentation().getWeight();
-      IVector shapeFunction = this.getElementToRedefine().getShape().getShapeFunction(naturalCoords, cartesianNodalCoords);
-
-      rho = IVector.mul(shapeFunction, coordRho);
-      theta = IVector.mul(shapeFunction, coordTheta);
-      
-      nc.setCsi1(rho * Math.pow(Math.cos(theta), 2));
-      //System.out.println("\nr " + (i+1) + " -T "+ elm.getLabel() + ": \n");
-      //System.out.println(rho * Math.pow(Math.cos(theta), 2));
-      nc.setCsi2(rho * Math.pow(Math.sin(theta), 2));
-      //System.out.println("\ns " + (i+1) + " -T "+ elm.getLabel() + ": \n");
-      //System.out.println(rho * Math.pow(Math.sin(theta), 2));
-      representation.setWeight(Math.sin(2 * theta) * rho * jac * oldWeight / area);
-      //System.out.println("\nweight " + (i+1) + " -T "+ elm.getLabel() + ": \n");
-      //System.out.println(Math.sin(2 * theta) * rho * jac * oldWeight / area);
-    }
-    
-  }
-  
-  
-  
-  
-  
-  
-  
-  
-  
   
 }
