@@ -50,12 +50,12 @@ public class LoadFunction {
   /**
    * Historical variable in the begning of the nonlinear analysis.
    */
-  private double kappaInit;
+  private double kappaInit = 0.0;
   
   /**
    * Historical variable from the last iteration.
    */
-  private double kappaPrevious;
+  private double kappaPrevious = 0.0;
   
   /**
    * The current load regime.
@@ -101,24 +101,24 @@ public class LoadFunction {
      * 4 = ElasticReloading
      * 5 = Reloading
      */
-    double tolerance = Math.pow(10.0, -10.0);
+    double tolerance = 0.00000001;
     int regime = 1; //LoadingWithDamage
-    if (this.getLoadFunction() <= 0.0 && this.getDeltaLoadFunction() > 0.0 && Math.abs(this.getDeltaKappa()) <= tolerance && Math.abs(this.getKappa() - this.getKappaInit()) <= tolerance) {
+    if (this.getLoadFunction() <= 0.0 && this.getDeltaLoadFunction() >= 0.0 && Math.abs(this.getKappa() - this.getKappaInit()) <= tolerance && Math.abs(this.getDeltaKappa()) < tolerance) {
       regime = 0; //ElasticBehavior
-    } else if (Math.abs(this.getLoadFunction()) <= tolerance && this.getDeltaLoadFunction() >= 0.0 && this.getDeltaKappa() >= 0.0) {
+    } else if (Math.abs(this.getLoadFunction()) < tolerance && Math.abs(this.getDeltaLoadFunction()) < tolerance && this.getDeltaKappa() >= 0.0 || Math.abs(this.getLoadFunction()) < tolerance && this.getDeltaLoadFunction() > 0.0 && this.getDeltaKappa() >= 0.0) {
       regime = 1; //LoadingWithDamage
-    } else if (this.getLoadFunction() <= 0.0 && this.getDeltaLoadFunction() < 0.0 && Math.abs(this.getDeltaKappa()) <= tolerance) {
+    } else if (this.getLoadFunction() <= 0.0 && this.getDeltaLoadFunction() < 0.0 && Math.abs(this.getDeltaKappa()) < tolerance) {
       if (Math.abs(this.getKappa() - this.getKappaInit()) <= tolerance) {
         regime = 2; //ElasticUnloading;
       } else {
         regime = 3; //Unloading;
       }
-    } else if (this.getLoadFunction() <= 0.0 && this.getDeltaLoadFunction() > 0.0 && Math.abs(this.getDeltaKappa()) <= tolerance) {
-      if (Math.abs(this.getKappa() - this.getKappaInit()) <= tolerance) {
+    } else if (this.getLoadFunction() <= 0.0 && this.getDeltaLoadFunction() > 0.0 && Math.abs(this.getDeltaKappa()) < tolerance && Math.abs(this.getKappa() - this.getKappaInit()) > tolerance) {
+      //if (Math.abs(this.getKappa() - this.getKappaInit()) <= tolerance) {
         regime = 4; //ElasticReloading;
-      } else {
-        regime = 5; //Reloading;
-      }
+      //} else {
+        //regime = 5; //Reloading;
+      //}
     }
     return regime;
   }
@@ -130,7 +130,7 @@ public class LoadFunction {
     this.setKappaPrevious(this.getKappa());
     this.setLoadFunctionPrevious(this.getLoadFunction());
     if (Math.abs(strain) >= Math.abs(this.getKappa())) {
-      this.setKappaPrevious(Math.abs(strain));
+      this.setKappa(Math.abs(strain));
     }
     this.loadFunction = this.calculatingLoadFunction(strain);
     this.deltaLoadFunction = this.calculatingDeltaLoadFunction();
