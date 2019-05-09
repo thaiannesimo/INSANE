@@ -122,8 +122,8 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
   }
 
   //ORIGINAL METHOD
-  //@Override
-  public void updateConstitutivesVariables1(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+  @Override
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strainTensor = new Tensor(2);
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
     cv.put(SlfiCmLemaitreChaboche.STRAIN_TENSOR, strainTensor);
@@ -148,9 +148,9 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
     this.unLoadLaw(e, am, mat, cv, previous);
   }
 
-  @Override
+ // @Override
   //METHOD COPY
-  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+  public void updateConstitutivesVariables1(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor strainTensor = new Tensor(2);
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
     cv.put(SlfiCmLemaitreChaboche.STRAIN_TENSOR, strainTensor);
@@ -184,7 +184,7 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
    * @param previous constitutive variables.
    */
   //method original
-  protected void unLoadLaw1(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+  protected void unLoadLaw2(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     double curEqvStrain = (Double) cv.get(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN);
     double curSDamage = (Double) cv.get(SlfiCmLemaitreChaboche.SDAMAGE);
     double curTDamage = (Double) cv.get(SlfiCmLemaitreChaboche.TDAMAGE);
@@ -239,8 +239,66 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
    * @param cv constitutive variables.
    * @param previous constitutive variables.
    */
-  //method copy
+  //method original + Samuel changes
   protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+    double curEqvStrain = (Double) cv.get(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN);
+    double curSDamage = (Double) cv.get(SlfiCmLemaitreChaboche.SDAMAGE);
+    double curTDamage = (Double) cv.get(SlfiCmLemaitreChaboche.TDAMAGE);
+    double prevSDamage = (Double) previous.get(SlfiCmLemaitreChaboche.SDAMAGE);
+
+    double k0 = ((LemaitreChabocheMaterial) mat).getDamageLaw().getKappa0();
+    double kcur = (Double) cv.get(SlfiCmLemaitreChaboche.KAPPA);
+    double kprev = (Double) previous.get(SlfiCmLemaitreChaboche.KAPPA);
+
+    double f = curEqvStrain - kcur;
+    double kp = kcur - kprev;
+    double fp = f - ((Double) previous.get(SlfiCmLemaitreChaboche.LOADING_FUNCTION));
+    
+    double tol = 0.000000001;
+
+    if (f <= 0.0 && Math.abs(kp) < tol && fp >= 0.0 && Math.abs(kcur - k0) <= tol) {
+      // Elastic behavior
+      curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+    } else if (Math.abs(f) < tol && kp >= 0.0 && Math.abs(fp) < tol || Math.abs(f) < tol && kp >= 0.0 && fp > 0.0) {
+      // Loading with damage
+      curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+    } else if (f <= 0.0 && Math.abs(kp) < tol && fp < 0.0) {
+      // Unloading
+      curSDamage = prevSDamage;
+      curTDamage = prevSDamage;
+    } else if (f <= 0.0 && Math.abs(kp) < tol && fp > 0.0 && Math.abs(kcur - k0) > tol) {
+      // Reloading
+      curSDamage = prevSDamage;
+      curTDamage = prevSDamage;
+    } else {
+      curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
+      curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+    }
+
+    cv.put(SlfiCmLemaitreChaboche.LOADING_FUNCTION, f);
+    cv.put(SlfiCmLemaitreChaboche.SDAMAGE, curSDamage);
+    cv.put(SlfiCmLemaitreChaboche.TDAMAGE, curTDamage);
+
+    double[] consVar = new double[3];
+    consVar[0] = curEqvStrain;
+    consVar[1] = curSDamage;
+    consVar[2] = (Double) cv.get(SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL);
+    IVector aux = new IVector(consVar);
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+  }
+  
+  /**
+   * The method computes the unload law.
+   * @param e strain eigenvalues.
+   * @param am analysis model.
+   * @param mat material.
+   * @param cv constitutive variables.
+   * @param previous constitutive variables.
+   */
+  //method copy - Lívia
+  protected void unLoadLaw1(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
     double curEqvStrain = (Double) cv.get(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN);
     double curSDamage = (Double) cv.get(SlfiCmLemaitreChaboche.SDAMAGE);
     double curTDamage = (Double) cv.get(SlfiCmLemaitreChaboche.TDAMAGE);
@@ -328,9 +386,9 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
     return labels;
   }
 
-  //@Override
+  @Override
   //original method
-  public void init1(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     previous.put(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN, new Double(0.0));
     previous.put(SlfiCmLemaitreChaboche.SDAMAGE, new Double(0.0));
     previous.put(SlfiCmLemaitreChaboche.TDAMAGE, new Double(0.0));
@@ -357,9 +415,9 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
   
-  @Override
+  //@Override
   //copymethod
-  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+  public void init1(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     previous.put(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN, new Double(0.0));
     previous.put(SlfiCmLemaitreChaboche.SDAMAGE, new Double(0.0));
     previous.put(SlfiCmLemaitreChaboche.TDAMAGE, new Double(0.0));
@@ -389,9 +447,9 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
-  //@Override
+  @Override
   //original method
-  public void update1(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN, cv.get(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN));
     previous.put(SlfiCmLemaitreChaboche.SDAMAGE, cv.get(SlfiCmLemaitreChaboche.SDAMAGE));
     previous.put(SlfiCmLemaitreChaboche.TDAMAGE, cv.get(SlfiCmLemaitreChaboche.TDAMAGE));
@@ -399,9 +457,9 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
     previous.put(SlfiCmLemaitreChaboche.KAPPA, cv.get(SlfiCmLemaitreChaboche.KAPPA)); //TESTE LIVIA ORIGINAL
   }
   
-  @Override
+  //@Override
   //copymethod
-  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+  public void update1(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN, cv.get(SlfiCmLemaitreChaboche.EQUIVALENT_STRAIN));
     previous.put(SlfiCmLemaitreChaboche.SDAMAGE, cv.get(SlfiCmLemaitreChaboche.SDAMAGE));
     previous.put(SlfiCmLemaitreChaboche.TDAMAGE, cv.get(SlfiCmLemaitreChaboche.TDAMAGE));
