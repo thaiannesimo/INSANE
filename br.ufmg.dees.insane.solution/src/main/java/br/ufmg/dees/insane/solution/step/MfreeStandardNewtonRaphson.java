@@ -732,6 +732,9 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
       if (equilibriumType == (byte) 1) {
         //tangent
         this.cuu = assembler.getIncrementalCuu();
+      //} else if (equilibriumType == (byte) 2) {
+      //  //secant - Débora 19-04-2019
+      //  this.cuu = assembler.getTotalCuu();
       } else if (equilibriumType == (byte) 2) {
         //elastic
         this.cuu = assembler.getCuu();
