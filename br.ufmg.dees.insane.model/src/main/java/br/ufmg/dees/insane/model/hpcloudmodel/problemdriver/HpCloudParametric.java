@@ -1442,8 +1442,8 @@ public class HpCloudParametric extends SolidMech {
       }
     }
 
-    System.out.println("HpCloudParametric - Bountary Element:  " + e.getLabel() + " *********************************************************");
-    System.out.println("HpCloudParametric - prescribedX:  " + prescribedX.toString());
+ //   System.out.println("HpCloudParametric - Bountary Element:  " + e.getLabel() + " *********************************************************");
+ //   System.out.println("HpCloudParametric - prescribedX:  " + prescribedX.toString());
     
     ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
     Iterator<MfreeNode> sdNodes = sd.iterator();

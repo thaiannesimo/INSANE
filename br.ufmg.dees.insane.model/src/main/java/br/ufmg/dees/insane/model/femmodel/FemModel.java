@@ -55,12 +55,15 @@ public class FemModel extends Model implements java.io.Serializable {
     while (i.hasNext()) {
       Node node = i.next();
       node.clearDOFLables();
+    //  System.out.println("elem node " + node.getLabel());
     }
     ListIterator<Element> j = this.getElementsList().listIterator();
     while (j.hasNext()) {
       Element elem = j.next();
+      System.out.println("elem label " + elem.getLabel());
       elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
       elem.init();
+     // System.out.println("elem label " + elem.getLabel());
     }
   }
 

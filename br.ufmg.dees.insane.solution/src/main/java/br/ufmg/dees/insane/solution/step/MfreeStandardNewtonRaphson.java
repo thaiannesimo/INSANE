@@ -667,7 +667,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
   @Override
   public void execute() throws Exception {
     int tempCount = 1;
-    boolean print = false; 
+    boolean print = true; 
     
     this.numEq = assembler.getSizeOfXu();
     this.dxq = new IVector(numEq);
@@ -717,7 +717,9 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     }
 
     this.rPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.r);
-
+    
+    System.out.println("\nr = " + r);
+  
     dxq.zero();
     dxqMfree.zero();
     currentIteration = 1;
@@ -730,10 +732,14 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
       if (equilibriumType == (byte) 1) {
         //tangent
         this.cuu = assembler.getIncrementalCuu();
+      //} else if (equilibriumType == (byte) 2) {
+      //  //secant - Débora 19-04-2019
+      //  this.cuu = assembler.getTotalCuu();
       } else if (equilibriumType == (byte) 2) {
         //elastic
         this.cuu = assembler.getCuu();
       } else {
+        //tangent
         this.cuu = assembler.getIncrementalCuu();
       }
 
@@ -753,10 +759,12 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
       this.assignStepState(lf);
       this.f = assembler.getFp();
       this.fPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.f);
+      System.out.println("\nf = " + f);
 
       this.q.sub(this.r, this.f);
       this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.q);
-
+      System.out.println("\nq = " + q);
+      
       setConvergence();
       this.hasChanged();
       this.setChanged();
