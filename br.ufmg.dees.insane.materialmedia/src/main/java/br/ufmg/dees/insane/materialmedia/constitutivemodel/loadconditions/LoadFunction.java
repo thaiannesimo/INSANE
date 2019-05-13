@@ -109,16 +109,10 @@ public class LoadFunction {
       regime = 1; //LoadingWithDamage
     } else if (this.getLoadFunction() <= 0.0 && this.getDeltaLoadFunction() < 0.0 && Math.abs(this.getDeltaKappa()) < tolerance) {
       if (Math.abs(this.getKappa() - this.getKappaInit()) <= tolerance) {
-        regime = 2; //ElasticUnloading;
-      } else {
-        regime = 3; //Unloading;
+        regime = 2; //Unloading;
       }
     } else if (this.getLoadFunction() <= 0.0 && this.getDeltaLoadFunction() > 0.0 && Math.abs(this.getDeltaKappa()) < tolerance && Math.abs(this.getKappa() - this.getKappaInit()) > tolerance) {
-      //if (Math.abs(this.getKappa() - this.getKappaInit()) <= tolerance) {
-        regime = 4; //ElasticReloading;
-      //} else {
-        //regime = 5; //Reloading;
-      //}
+      regime = 3; //ElasticReloading;
     }
     return regime;
   }
