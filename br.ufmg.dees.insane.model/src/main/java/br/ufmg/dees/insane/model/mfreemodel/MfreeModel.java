@@ -788,6 +788,7 @@ public class MfreeModel extends FemModel {
       if (cell instanceof NodalIntegrationCell) {
         ((NodalIntegrationCell) cell).initBoundariesIntegrationPoints();
       }
+     // System.out.println("cell" + cell.getLabel());
       cell.setSupportDomain(cell.findCellSupportDomain(this.mfNodes, this.listOfSegments));
       // cell.init();
 

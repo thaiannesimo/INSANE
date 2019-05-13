@@ -144,7 +144,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
         MfreeNode mfNode = (MfreeNode) incidence.get(i).getNode();
         // if (node.isInside(incidence.get(i).getPoint())) {
         // if (mfNode.isInside(node)) {
-    //    System.out.println("mfNode: " +  mfNode.getLabel());
+        //System.out.println("mfNode: " +  mfNode.getLabel());
         if (node.isInside(mfNode)) {
           Segment sAB = new Segment(node.getPoint(), mfNode.getPoint());
           ListIterator<Segment> segments = listOfSegments.listIterator();

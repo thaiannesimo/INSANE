@@ -547,6 +547,8 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
    * @return true or false.
    */
   public boolean isInside(IPoint3d x) {
+   // System.out.println("node " + this.getLabel());
+   // System.out.println("x " + x.getX() + " " + x.getY());
     return this.id.isInside(x, this);
   }
 

@@ -325,7 +325,7 @@ public class GFemAssembler extends FemAssembler {
     }
     return (kr);
   }
-
+  
   @Override
   public IVector getFp() throws Exception {
     IVector efv = new IVector(this.getSizeOfXu());

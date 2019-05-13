@@ -915,9 +915,9 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					 
 					//Cálculo do resíduo - 27-03-2019
 					IVector q = new IVector(x.getSize());
-		      IVector f = globalAssembler.getFp();
+		      IVector f = ((GFemAssembler) globalAssembler).getFp();
 		      IVector r = new IVector(x.getSize());
-		      
+		      f.scale(lambda);
 		      r.add(ep, v);
 		      r.scale(lambda);
 		      q.sub(r, f);
@@ -926,9 +926,9 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 		      double normaR = r.norm();
 		      double norma = q.norm(); 
 		      
-		      IConsole.println("norma f " + normaF);
-		      IConsole.println("norma r " + normaR);
-		      IConsole.println("norma q " + norma);
+		   //   IConsole.println("norma f " + normaF);
+		   //   IConsole.println("norma r " + normaR);
+		   //   IConsole.println("norma q " + norma);
 				//	System.out.println("\nLambdaEnriquecido = " + lambda + " " + "disp = " + x.getElement(eqNumber-1));
 					
 	        System.out.println("\n.....................................................................");
