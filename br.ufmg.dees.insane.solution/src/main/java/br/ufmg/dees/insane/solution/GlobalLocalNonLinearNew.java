@@ -926,15 +926,11 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 		      double normaR = r.norm();
 		      double norma = q.norm(); 
 		      
-<<<<<<< HEAD
-		   //   IConsole.println("norma f " + normaF);
-		   //   IConsole.println("norma r " + normaR);
-		   //   IConsole.println("norma q " + norma);
-=======
+
 		      //IConsole.println("norma f " + normaF);
 		     // IConsole.println("norma r " + normaR);
 		    //  IConsole.println("norma q " + norma);
->>>>>>> branch 'MM_GlobalLocal_NL' of https://git.insane.dees.ufmg.br/insane/insane.git
+
 				//	System.out.println("\nLambdaEnriquecido = " + lambda + " " + "disp = " + x.getElement(eqNumber-1));
 					
 	        System.out.println("\n.....................................................................");
