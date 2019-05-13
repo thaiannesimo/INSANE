@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -171,11 +172,21 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       this.f = assembler.getFp();
 
       q.sub(r, this.f);
-  //    System.out.println("\nR = " + this.r);
+   //   System.out.println("\nR = " + this.r);
    //   System.out.println("\nF = " + this.f);
    //   System.out.println("\nQ = " + this.q);
 
-  //    System.out.println("\nP = " + this.p);
+    //  System.out.println("\nP = " + this.p);
+      
+      double normaF = f.norm();
+      double normaR = r.norm();
+      double norma = q.norm(); 
+      
+
+      System.out.println("norma f " + normaF);
+      System.out.println("norma r " + normaR);
+      System.out.println("norma q " + norma);
+      
 
       setConvergence();
       this.hasChanged();

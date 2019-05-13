@@ -886,7 +886,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					globalAssembler.setNu(sel.getBVector());
 					globalAssembler.setXp();
 				//	globalAssembler.update(); // TESTE 11/11 TIRAR
-					
+				
 					//--------------------------------------------------------------------------------------------------------------------------------------------------
 					// MODIFICAR AQUI 05/11
 					IVector x = this.getAssembler().getXu(); // AQUI ESTÁ GUARDANDO O PRIMEIRO VALOR DAS VARIVEIS
@@ -909,27 +909,36 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					this.getStep().setLabel((int) stepNumber);
 					this.getStep().setLoadFactorTotal(lambda);
 					
+	         //Cálculo do resíduo - 27-03-2019
+          IVector q = new IVector(x.getSize());
+          IVector f = ((GFemAssembler) globalAssembler).getFp();
+          IVector r = new IVector(x.getSize());
+          f.scale(lambda);
+          r.add(ep, v);
+          r.scale(lambda);
+          q.sub(r, f);
+          
+          
+          System.out.println("\nR = " + r);
+          System.out.println("\nF = " + f);
+          System.out.println("\nQ = " + q);
+          
+          double normaF = f.norm();
+          double normaR = r.norm();
+          double norma = q.norm(); 
+          
+
+          IConsole.println("norma f " + normaF);
+          IConsole.println("norma r " + normaR);
+          IConsole.println("norma q " + norma);
+					
+					
+					
 					globalAssembler.setXu(x);
 					globalAssembler.update(); // TESTE 11/11 COLOCAR
 					uPrevious = uCurrent;
 					 
-					//Cálculo do resíduo - 27-03-2019
-					IVector q = new IVector(x.getSize());
-		      IVector f = ((GFemAssembler) globalAssembler).getFp();
-		      IVector r = new IVector(x.getSize());
-		      f.scale(lambda);
-		      r.add(ep, v);
-		      r.scale(lambda);
-		      q.sub(r, f);
-		      
-		      double normaF = f.norm();
-		      double normaR = r.norm();
-		      double norma = q.norm(); 
-		      
 
-		      //IConsole.println("norma f " + normaF);
-		     // IConsole.println("norma r " + normaR);
-		    //  IConsole.println("norma q " + norma);
 
 				//	System.out.println("\nLambdaEnriquecido = " + lambda + " " + "disp = " + x.getElement(eqNumber-1));
 					

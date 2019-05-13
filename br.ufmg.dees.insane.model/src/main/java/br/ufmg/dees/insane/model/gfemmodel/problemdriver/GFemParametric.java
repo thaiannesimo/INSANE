@@ -497,15 +497,18 @@ public class GFemParametric extends SolidMech {
 		internalForce.zero();
 		IMatrix cartesianNodalCoordsMatrix = null;
 		GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
+		
+    boolean print = false; 
+    if(e.getLabel().equals("E28")) {
+      
+      System.out.println("Elemento Enriquecido");
+      print = true;
+    } 
+    
 		while (le.hasNext()) {
       Element aux = le.next();
       
-      boolean print = false; 
-  //    if(aux.getLabel().equals("E9")) {
-        
-       // System.out.println("Elemento Enriquecido");
-     //   print = true;
-   //   } 
+
       
       ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
       
