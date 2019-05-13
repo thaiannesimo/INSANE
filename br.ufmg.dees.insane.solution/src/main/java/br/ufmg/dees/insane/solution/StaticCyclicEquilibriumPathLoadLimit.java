@@ -28,8 +28,13 @@ package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 /**
  * A class defining a Static Equilibrium Path.
@@ -40,17 +45,26 @@ public class StaticCyclicEquilibriumPathLoadLimit extends StaticEquilibriumPath 
 
   
   private static final long serialVersionUID = 1L;
+  
+  /** Maximum previous load. 
+   */
+  private double previousLoad = 0.0;
+  
+  
+  /**This variable says if load limit have already occurred.
+   */
+  private boolean loadLimitOccurred = false;
 
   /** Number of cycles of unloading and reloading.
    */
-  private int nCycles;
+  private int nCycles = 1;
   
   /** Script of unloading-loading.
    * size = 2*number of cycles
    * fist the number of the step that starts the unloading
    * second the number of the step that starts the reloading
    */
-  private int[] script = new int[this.getNCycles() * 2];
+  private double[] script;
   
   
   public int getNCycles() {
@@ -63,13 +77,36 @@ public class StaticCyclicEquilibriumPathLoadLimit extends StaticEquilibriumPath 
   }
 
 
-  public int[] getScript() {
+  public double[] getScript() {
     return script;
   }
 
 
-  public void setScript(int[] script) {
+  public void setScript(double[] script) {
     this.script = script;
+  }
+
+  
+
+  public boolean isLoadLimitOccurred() {
+    return loadLimitOccurred;
+  }
+
+
+  public void setLoadLimitOccurred(boolean loadLimitOccurred) {
+    this.loadLimitOccurred = loadLimitOccurred;
+  }
+  
+  
+
+
+  public double getPreviousLoad() {
+    return previousLoad;
+  }
+
+
+  public void setPreviousLoad(double previousLoad) {
+    this.previousLoad = previousLoad;
   }
 
 
@@ -121,22 +158,69 @@ public class StaticCyclicEquilibriumPathLoadLimit extends StaticEquilibriumPath 
       
       //lívia - INÍCIO
       
-      this.setNCycles(4);
-      int[] aux = {15, 25, 45, 55, 75, 85, 105, 115};
+      //this.setNCycles(1);
+      double[] aux = {0.9, 0.1, 0.8, 0.1};
       this.setScript(aux);
       
+      StandardNewtonRaphson sNr = (StandardNewtonRaphson) this.step;
+      double loadLimit = 0.0;
+      
+      if (sNr.getIterativeStrategy() instanceof DisplacementControl) {
+        DisplacementControl dC = (DisplacementControl) sNr.getIterativeStrategy();
+        String labelNode = dC.getNodeControl();
+        Model model = this.getAssembler().getModel();
+        Node nodeControl = model.getNode(labelNode);
+        int directionControl = dC.getDirectionControl(); //1 - dx//2 - dy//3 - dz
+        PointValues equations = nodeControl.getNodeValues(Node.EQUATIONS);
+        int eq = equations.getIntPointValue(directionControl - 1);
+        loadLimit = sNr.getP().getElement(eq - 1);
+      }
+      
+      if (this.step.getLoadFactorTotal() * loadLimit >= this.getPreviousLoad()) {
+        double test = (this.step.getLoadFactorTotal() * loadLimit);
+        this.setPreviousLoad(test);
+        System.out.println("\n LoadPrevious: " + this.getPreviousLoad());
+      }
+      else {
+        this.setLoadLimitOccurred(true);
+        System.out.println("\n LoadPrevious: " + this.getPreviousLoad());
+      }
+      
+      double tol = 0.000001;
+      
       for (int i = 0; i < this.getScript().length; i = i + 2) {
-        int initCycle = this.getScript()[i];
-        int endCycle = this.getScript()[i + 1];
+        double auxUnloading = this.getScript()[i];
+        double auxReloading = this.getScript()[i + 1];
+        
         //-----------------------------Unloading------------------------------//
-        if (this.getCurrentStep() == initCycle) {
+        if ((this.step.getLoadFactorTotal() * loadLimit - auxUnloading * this.getPreviousLoad() < tol) && this.isLoadLimitOccurred() && this.getNCycles() == 1) {
           this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+          this.setNCycles(2);
         }
         //-----------------------------Reloading------------------------------//
-        if (this.getCurrentStep() == endCycle) {
+        if ((this.step.getLoadFactorTotal() * loadLimit - auxReloading * this.getPreviousLoad() < tol) && this.isLoadLimitOccurred() && this.getNCycles() == 2) {
           this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+          this.setNCycles(3);
         }
+
+          
       }
+  
+      //double test = (this.step.getLoadFactorTotal() * loadLimit);
+      //this.setPreviousLoad(test);
+      
+        
+        //= sNr.getLoadFactorTotal() * sNr.getP().scale(s, v1);; // resolver com multiplicar deltaL * P
+        // int endCycle = this.getScript()[i + 1];
+        //-----------------------------Unloading------------------------------//
+       // if (this.getCurrentStep() == initCycle) {
+       //  this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+       // }
+        //-----------------------------Reloading------------------------------//
+        //if (this.getCurrentStep() == endCycle) {
+          //this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+        //}
+      //}
             
       //**************************** 1st Cyclic*****************************//
       //-----------------------------Unloading------------------------------//
