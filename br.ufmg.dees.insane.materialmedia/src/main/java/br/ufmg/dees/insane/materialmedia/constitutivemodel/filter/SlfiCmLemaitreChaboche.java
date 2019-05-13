@@ -318,7 +318,7 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
     if (f.getLoadRegime() == 0 || f.getLoadRegime() == 1) {
       curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
       curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
-    } else if (f.getLoadRegime() == 2 || f.getLoadRegime() == 3 || f.getLoadRegime() == 4 || f.getLoadRegime() == 5) {
+    } else if (f.getLoadRegime() == 2 || f.getLoadRegime() == 3) {
       curSDamage = prevSDamage;
       curTDamage = prevSDamage;
     }     
