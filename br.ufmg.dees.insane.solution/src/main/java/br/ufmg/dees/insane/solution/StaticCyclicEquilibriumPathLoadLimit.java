@@ -36,16 +36,47 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
  * @author Lívia Ramos
  * @since 07/05/2019
  */
-public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
+public class StaticCyclicEquilibriumPathLoadLimit extends StaticEquilibriumPath {
 
   
   private static final long serialVersionUID = 1L;
+
+  /** Number of cycles of unloading and reloading.
+   */
+  private int nCycles;
+  
+  /** Script of unloading-loading.
+   * size = 2*number of cycles
+   * fist the number of the step that starts the unloading
+   * second the number of the step that starts the reloading
+   */
+  private int[] script = new int[this.getNCycles() * 2];
+  
+  
+  public int getNCycles() {
+    return nCycles;
+  }
+
+
+  public void setNCycles(int nCycles) {
+    this.nCycles = nCycles;
+  }
+
+
+  public int[] getScript() {
+    return script;
+  }
+
+
+  public void setScript(int[] script) {
+    this.script = script;
+  }
 
 
   /**
    * The constructor of this class.
    */
-  public StaticCyclicEquilibriumPath() {
+  public StaticCyclicEquilibriumPathLoadLimit() {
 
   }
 
@@ -90,9 +121,26 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
       
       //lívia - INÍCIO
       
+      this.setNCycles(4);
+      int[] aux = {15, 25, 45, 55, 75, 85, 105, 115};
+      this.setScript(aux);
+      
+      for (int i = 0; i < this.getScript().length; i = i + 2) {
+        int initCycle = this.getScript()[i];
+        int endCycle = this.getScript()[i + 1];
+        //-----------------------------Unloading------------------------------//
+        if (this.getCurrentStep() == initCycle) {
+          this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+        }
+        //-----------------------------Reloading------------------------------//
+        if (this.getCurrentStep() == endCycle) {
+          this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+        }
+      }
+            
       //**************************** 1st Cyclic*****************************//
       //-----------------------------Unloading------------------------------//
-      if (this.getCurrentStep() == 15) {
+      /*if (this.getCurrentStep() == 15) {
         this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
       }
       //-----------------------------Reloading------------------------------//
@@ -102,7 +150,7 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
       
       //**************************** 2nd Cyclic*****************************/
       //-----------------------------Unloading------------------------------//
-      if (this.getCurrentStep() == 45) {
+      /*if (this.getCurrentStep() == 45) {
         this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
       }
       //-----------------------------Reloading------------------------------//
@@ -112,7 +160,7 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
       
       //**************************** 3rd Cyclic*****************************/
       //-----------------------------Unloading------------------------------//
-      if (this.getCurrentStep() == 75) {
+      /*if (this.getCurrentStep() == 75) {
         this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
       }
       //-----------------------------Reloading------------------------------//
@@ -122,7 +170,7 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
       
       //**************************** 4th Cyclic*****************************/
       //-----------------------------Unloading------------------------------//
-      if (this.getCurrentStep() == 105) {
+      /*if (this.getCurrentStep() == 105) {
         this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
       }
       //-----------------------------Reloading------------------------------//
@@ -130,7 +178,7 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
         this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
       }
       
-      //lívia - FIM
+      //lívia - FIM*/
       
       step.execute();
       step.getAssembler().setIterationEnd();
