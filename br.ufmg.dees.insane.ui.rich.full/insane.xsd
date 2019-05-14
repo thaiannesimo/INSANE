@@ -25,6 +25,7 @@
   <xs:element name="Solution">
     <xs:complexType>
       <xs:all>
+      	<xs:element minOccurs="0" ref="CycleControl"/>
         <xs:element minOccurs="0" ref="Increment" />
         <xs:element minOccurs="0" ref="LoadingPath" />
         <xs:element minOccurs="0" ref="ElementSectionsList" />
@@ -78,6 +79,30 @@
     </xs:complexType>
   </xs:element>
 
+  <xs:element name="CycleControl">
+    <xs:complexType>
+      <xs:all>
+      	<xs:element minOccurs="0" ref="NumCycles"/>
+		<xs:element minOccurs="0" ref="Script"/>
+      </xs:all>
+      <xs:attribute name="type" type="xs:NCName" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+  
+  <xs:element name="NumCycles" type="xs:string" />
+  
+  <xs:element name="Script">
+    <xs:complexType>
+      <xs:sequence>
+      	<xs:element minOccurs="0" maxOccurs="unbounded" ref="Cycle" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+    <xs:element name="Cycle" type="xs:string" />
+  
+  
   <xs:element name="Increment" type="xs:double" />
   <xs:element name="LoadingPath" type="xs:string" />
 
