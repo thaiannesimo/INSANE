@@ -50,6 +50,8 @@ public class StaticCyclicEquilibriumPathLoadLimit extends StaticEquilibriumPath 
    */
   private double previousLoad = 0.0;
   
+  private double MaximumLoad = 0.0;
+  
   
   /**This variable says if load limit have already occurred.
    */
@@ -57,7 +59,7 @@ public class StaticCyclicEquilibriumPathLoadLimit extends StaticEquilibriumPath 
 
   /** Number of cycles of unloading and reloading.
    */
-  private int nCycles = 1;
+  private int nCycles = 3;
   
   /** Script of unloading-loading.
    * size = 2*number of cycles
@@ -66,7 +68,31 @@ public class StaticCyclicEquilibriumPathLoadLimit extends StaticEquilibriumPath 
    */
   private double[] script;
   
+  private int auxCount = 1;
   
+  private int i = 0;
+  
+  
+  public int getAuxCount() {
+    return auxCount;
+  }
+
+
+  public int getI() {
+    return i;
+  }
+
+
+  public void setI(int i) {
+    this.i = i;
+  }
+
+
+  public void setAuxCount(int auxCount) {
+    this.auxCount = auxCount;
+  }
+
+
   public int getNCycles() {
     return nCycles;
   }
@@ -116,8 +142,17 @@ public class StaticCyclicEquilibriumPathLoadLimit extends StaticEquilibriumPath 
   public StaticCyclicEquilibriumPathLoadLimit() {
 
   }
+   
+  public double getMaximumLoad() {
+    return MaximumLoad;
+  }
 
-  
+
+  public void setMaximumLoad(double maximumLoad) {
+    MaximumLoad = maximumLoad;
+  }
+
+
   @Override
   public void execute() throws Exception {
     int cont = 0;
@@ -159,7 +194,7 @@ public class StaticCyclicEquilibriumPathLoadLimit extends StaticEquilibriumPath 
       //lívia - INÍCIO
       
       //this.setNCycles(1);
-      double[] aux = {0.9, 0.1, 0.8, 0.1};
+      double[] aux = {0.9, 0.1, 0.8, 0.1, 0.5, 0.1};
       this.setScript(aux);
       
       StandardNewtonRaphson sNr = (StandardNewtonRaphson) this.step;
@@ -176,24 +211,52 @@ public class StaticCyclicEquilibriumPathLoadLimit extends StaticEquilibriumPath 
         loadLimit = sNr.getP().getElement(eq - 1);
       }
       
-      if (this.step.getLoadFactorTotal() * loadLimit >= this.getPreviousLoad()) {
-        double test = (this.step.getLoadFactorTotal() * loadLimit);
-        this.setPreviousLoad(test);
+      double currentLoad = (this.step.getLoadFactorTotal() * loadLimit);
+      System.out.println("\n LoadCurrent: " + currentLoad);
+      if (currentLoad >= this.getMaximumLoad()) {
+        this.setMaximumLoad(currentLoad);
+        System.out.println("\n LoadgetMaximum: " + this.getMaximumLoad());
         System.out.println("\n LoadPrevious: " + this.getPreviousLoad());
-      }
-      else {
+      } else {
         this.setLoadLimitOccurred(true);
+        System.out.println("\n LoadgetMaximum: " + this.getMaximumLoad());
         System.out.println("\n LoadPrevious: " + this.getPreviousLoad());
       }
       
-      double tol = 0.000001;
+      double tol = 0.01;
+      //int i = 0;
       
-      for (int i = 0; i < this.getScript().length; i = i + 2) {
+      if (i < this.getScript().length) {
         double auxUnloading = this.getScript()[i];
         double auxReloading = this.getScript()[i + 1];
         
         //-----------------------------Unloading------------------------------//
-        if ((this.step.getLoadFactorTotal() * loadLimit - auxUnloading * this.getPreviousLoad() < tol) && this.isLoadLimitOccurred() && this.getNCycles() == 1) {
+        if ((currentLoad < auxUnloading * this.getMaximumLoad()) && this.isLoadLimitOccurred() && this.getAuxCount() == 1 && (currentLoad < this.getPreviousLoad())) {
+          this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+          this.setAuxCount(2);
+          System.out.println("Cycle " + (i + 1) + " started!");
+        }
+        //-----------------------------Reloading------------------------------//
+        if ((currentLoad < auxReloading * this.getMaximumLoad()) && this.isLoadLimitOccurred() && this.getAuxCount() == 2 && (currentLoad < this.getPreviousLoad())) {
+          this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+          this.setAuxCount(1);
+          System.out.println("Cycle " + (i + 1) + " ended!");
+          this.setI(this.getI() + 2);
+        }
+        
+        /*if ((this.step.getLoadFactorTotal() * loadLimit < auxUnloading * this.getPreviousLoad()) && this.isLoadLimitOccurred() && this.getAuxCount() == 3 && auxUnloading == this.getScript()[i]) {
+          this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+          this.setAuxCount(4);
+        }
+        //-----------------------------Reloading------------------------------//
+        if ((this.step.getLoadFactorTotal() * loadLimit < auxReloading * this.getPreviousLoad()) && this.isLoadLimitOccurred() && this.getAuxCount() == 4 && auxReloading == this.getScript()[i + 1]) {
+          this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
+          this.setAuxCount(5);
+        }*/
+       
+        
+        //-----------------------------Unloading------------------------------//
+        /*if ((this.step.getLoadFactorTotal() * loadLimit - auxUnloading * this.getPreviousLoad() < tol) && this.isLoadLimitOccurred() && this.getNCycles() == 1) {
           this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
           this.setNCycles(2);
         }
@@ -201,7 +264,7 @@ public class StaticCyclicEquilibriumPathLoadLimit extends StaticEquilibriumPath 
         if ((this.step.getLoadFactorTotal() * loadLimit - auxReloading * this.getPreviousLoad() < tol) && this.isLoadLimitOccurred() && this.getNCycles() == 2) {
           this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
           this.setNCycles(3);
-        }
+        }*/
 
           
       }
@@ -271,6 +334,7 @@ public class StaticCyclicEquilibriumPathLoadLimit extends StaticEquilibriumPath 
       } else {
         LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
         step.getAssembler().addLoading(lcomb);
+        this.setPreviousLoad(currentLoad);
         step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);
       }
