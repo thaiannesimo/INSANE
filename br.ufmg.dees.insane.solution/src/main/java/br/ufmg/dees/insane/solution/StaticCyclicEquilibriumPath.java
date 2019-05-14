@@ -48,7 +48,7 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
   private CycleControl cycleControl;
   
   
-   /**
+  /**
    * The constructor of this class.
    */
   public StaticCyclicEquilibriumPath() {
