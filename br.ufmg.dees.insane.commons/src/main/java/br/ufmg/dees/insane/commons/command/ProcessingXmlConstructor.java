@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.commons.dialogs.XmlDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IView;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.persistence.HedsPersistence;
+import br.ufmg.dees.insane.persistence.heds.HedsPersistence;
 
 import java.io.File;
 

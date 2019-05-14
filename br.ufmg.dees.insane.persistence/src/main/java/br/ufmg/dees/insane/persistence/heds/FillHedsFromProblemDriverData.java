@@ -24,35 +24,36 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.persistence;
+package br.ufmg.dees.insane.persistence.heds;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 
 import org.apache.axiom.om.OMElement;
 
 /**
- * FillHedsFromAnalysisModelData class.
+ * FillHedsFromProblemDriverData class.
  * @author Samuel Silva Penna
  */
-public class FillHedsFromAnalysisModelData {
+public class FillHedsFromProblemDriverData {
 
   /**
-   * fillGlobalAnalysisModelFromFile.
+   * fillProblemDriverFromFile.
    * @param xmlElement xmlElement
    * @param ns namespace
    * @param heModel data structure.
    * @throws Exception Exception The exception.
    */
-  public static void fillGlobalAnalysisModelFromFile(HalfEdgeDataStructure heModel, OMElement xmlElement, String ns) throws Exception {
+  public static void fillProblemDriverFromFile(HalfEdgeDataStructure heModel, OMElement xmlElement, String ns) throws Exception {
     try {
       String text;
       if (!(xmlElement == null)) {
         text = xmlElement.getText().trim();
-        heModel.setValue("GlobalAnalysisModel", text);
+        ProblemDriver probDriver = ProblemDriver.createInstance(text);
+        heModel.setValue("ProblemDriver", probDriver.getLabel());
       } // end of if (!(xmlElement==null))
-
     } catch (Exception e) {
-      System.out.println("Error filling Global Analysis Model!");
+      System.out.println("Error fill Problem Driver!");
       System.out.println(e.getLocalizedMessage());
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }

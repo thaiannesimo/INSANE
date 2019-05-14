@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.persistence;
+package br.ufmg.dees.insane.persistence.heds;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructFace;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.CreateHole;
+import br.ufmg.dees.insane.persistence.ValidateSaxStream;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
