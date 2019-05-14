@@ -275,7 +275,7 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
    * @throws Exception exception
    */
   //original method
-  protected void unLoadLaw1(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+  protected void unLoadLaw(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor currentStrainEigenvalues = (Tensor) cv.get(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES);
 
     // Getting the KAPPA values;
@@ -499,7 +499,7 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
    * @throws Exception exception
    */
   //copy method
-  protected void unLoadLaw(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+  protected void unLoadLaw1(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor currentStrainEigenvalues = (Tensor) cv.get(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES);
 
     // Getting the KAPPA values;
@@ -602,9 +602,9 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     return 11;
   }
 
-  //@Override
+  @Override
   //ORIGINAL METHOD
-  public void init1(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     cv.put(MlfoCmFixedScPlaneStressFilter.W_1, 0.0);
     cv.put(MlfoCmFixedScPlaneStressFilter.DW_1, 0.0);
     cv.put(MlfoCmFixedScPlaneStressFilter.W_2, 0.0);
@@ -643,9 +643,9 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
 
   }
   
-  @Override
+  //@Override
   //copy method
-  public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+  public void init1(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     cv.put(MlfoCmFixedScPlaneStressFilter.W_1, 0.0);
     cv.put(MlfoCmFixedScPlaneStressFilter.DW_1, 0.0);
     cv.put(MlfoCmFixedScPlaneStressFilter.W_2, 0.0);
@@ -687,9 +687,9 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
 
   }
 
-  //@Override
+  @Override
   //ORIGINAL METHOD
-  public void update1(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MlfoCmFixedScPlaneStressFilter.W_1, cv.get(MlfoCmFixedScPlaneStressFilter.W_1));
     previous.put(MlfoCmFixedScPlaneStressFilter.DW_1, cv.get(MlfoCmFixedScPlaneStressFilter.DW_1));
     previous.put(MlfoCmFixedScPlaneStressFilter.W_2, cv.get(MlfoCmFixedScPlaneStressFilter.W_2));
@@ -703,9 +703,9 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, cv.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2));
   }
   
-  @Override
+  //@Override
   //copy method
-  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+  public void update1(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
     previous.put(MlfoCmFixedScPlaneStressFilter.W_1, cv.get(MlfoCmFixedScPlaneStressFilter.W_1));
     previous.put(MlfoCmFixedScPlaneStressFilter.DW_1, cv.get(MlfoCmFixedScPlaneStressFilter.DW_1));
     previous.put(MlfoCmFixedScPlaneStressFilter.W_2, cv.get(MlfoCmFixedScPlaneStressFilter.W_2));
