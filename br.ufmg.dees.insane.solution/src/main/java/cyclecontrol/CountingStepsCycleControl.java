@@ -29,10 +29,12 @@ public class CountingStepsCycleControl extends CycleControl{
       //-----------------------------Unloading------------------------------//
       if (this.getEqPath().getCurrentStep() == initCycle) {
         this.getStep().getIterativeStrategy().setLoadFactor(this.getStep().getIterativeStrategy().getLoadFactor() * -1.0);
+        System.out.println("Unload starts in the step " + initCycle);
       }
       //-----------------------------Reloading------------------------------//
       if (this.getEqPath().getCurrentStep() == endCycle) {
         this.getStep().getIterativeStrategy().setLoadFactor(this.getStep().getIterativeStrategy().getLoadFactor() * -1.0);
+        System.out.println("Reload starts in the step " + endCycle);
       }
     }
     
