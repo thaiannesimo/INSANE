@@ -14,6 +14,12 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -35,9 +41,6 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
 
   /** List of vertices for triangulation. */
   private LinkedList<Vertex> verticesList;
-  
-  /** Intersection vertex between crack and element edges. */
-  private LinkedList<Vertex> intersectionVertices;
   
   /** Triangulation. */
   private Triangulation triangulation;
@@ -64,44 +67,40 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
    * Sets the intersection vertices between edges and the crack on the vertices list.
    */
   public void fillIntersectionVertices() {
-    intersectionVertices = new LinkedList<Vertex>();
-    Vertex crackTip = new Vertex();
-    IPoint3d firstCrackPoint = new IPoint3d();
-    IPoint3d lastCrackPoint = new IPoint3d();
-      
-    // getting first and last point of the discontinuity corresponding to this element
-    ListIterator<DiscontinuityByGfem> disc = this.getModel().getDiscontinuities().listIterator(); 
-    while (disc.hasNext()){
-      DiscontinuityByGfem discItem = disc.next();
-      ListIterator<Element> elmList = discItem.getElemDiscontinuity().listIterator();
-      while(elmList.hasNext()) {
-        Element elmWithDisc = elmList.next();
-        Element pElm = elmWithDisc.getParametricElm();
-        if(pElm.getLabel().equals(this.getElementToRedefine().getLabel())) {
-          firstCrackPoint = discItem.getFirstPoint();
-          lastCrackPoint = discItem.getLastPoint();
+    IPoint3d crackTip = new IPoint3d();
+    Vertex crackTipVertex = new Vertex();
+    IPoint3d intersectionPoint = new IPoint3d();
+    Vertex crackIntersectionVertex = new Vertex();
+    
+    ListIterator<EnrichmentType> enrichList = ((GFemModel) this.getModel()).getEnrichList().listIterator();
+    while(enrichList.hasNext()) {
+      EnrichmentType enrich = enrichList.next();
+      if(enrich instanceof CrackEnrichmentMode1 ||enrich instanceof CrackEnrichmentMode2 ||
+          enrich instanceof StableCrackEnrichmentMode1 || enrich instanceof StableCrackEnrichmentMode2) {
+        
+        crackTip.setX(enrich.getInitialPoint().get(0));
+        crackTip.setY(enrich.getInitialPoint().get(1));
+        crackTip.setZ(enrich.getInitialPoint().get(2));
+        if(ComputationalGeometry.isPointInPolygon(crackTip,this.getElementToRedefine().getParametricElm().getIncidence())) {
+          
+          crackTipVertex.setCoords(crackTip);
+          crackTipVertex.setId("CrackTip");
+          verticesList.add(crackTipVertex);        
+
+          intersectionPoint = enrich.getCrackIntersectionPoint();
+          crackIntersectionVertex.setCoords(intersectionPoint);
+          crackIntersectionVertex.setId("CrackIntersection");
+          verticesList.add(crackIntersectionVertex);
+          
+          break;
         }
       }
     }
     
-    // adding crack tip to nodes to triangulation
-    crackTip.setId("CrackTip");
-    if(ComputationalGeometry.isPointInPolygon(firstCrackPoint, this.getElementToRedefine().getVertices())) {
-      crackTip.setCoords(firstCrackPoint);
-      verticesList.add(crackTip);
-    } else {
-      crackTip.setCoords(lastCrackPoint);
-      verticesList.add(crackTip);
-    }
-
-    // getting element edges
     IPoint3d pIni = new IPoint3d();
-    IPoint3d pFin = new IPoint3d();    
-    
-    IPoint3d pIni2 = new IPoint3d();
-    IPoint3d pFin2 = new IPoint3d(); 
-    
-    int k = 1;
+    IPoint3d pFin = new IPoint3d();
+    IPoint3d crackExtensionPoint = new IPoint3d();
+    Vertex crackExtensionVertex = new Vertex();
     
     for (int j = 0; j < this.getElementToRedefine().getIncidence().size(); j++) {
       pIni = this.getElementToRedefine().getParametricElm().getIncidence().get(j).getNode().getPoint();
@@ -110,42 +109,17 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       } else {
         pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(0).getNode().getPoint();
       }
-
-      // verifying if the crack intersects the edge
-      if(ComputationalGeometry.intersects(pIni, pFin, firstCrackPoint, lastCrackPoint)) {  
-        IPoint3d inter = ComputationalGeometry.intersection(pIni, pFin, firstCrackPoint, lastCrackPoint);
-        Vertex interVertex = new Vertex();
-        interVertex.setId("I-"+k);
-        interVertex.setCoords(inter);
-        intersectionVertices.add(interVertex);
-        k++;
-        
-        // extending the crack and storing this intersection
-        for (int m = 0; m < this.getElementToRedefine().getIncidence().size(); m++) {
-          pIni2 = this.getElementToRedefine().getParametricElm().getIncidence().get(m).getNode().getPoint();
-          if ((m + 1) != this.getElementToRedefine().getParametricElm().getIncidence().size()) {
-            pFin2 = this.getElementToRedefine().getParametricElm().getIncidence().get(m + 1).getNode().getPoint();
-          } else {
-            pFin2 = this.getElementToRedefine().getParametricElm().getIncidence().get(0).getNode().getPoint();
-          } 
-          IPoint3d interExt = ComputationalGeometry.intersectionIncludingExtension(pIni2, pFin2, firstCrackPoint, lastCrackPoint);
-          
-          // verifying if there is an intersection and if this intersection is already stored
-          if((! (interExt == null)) && ((interExt.getX() != inter.getX()) || (interExt.getY() != inter.getY()) || (interExt.getZ() != inter.getZ())) ) {
-            Vertex interExtVertex = new Vertex();
-            interExtVertex.setCoords(interExt);
-              interExtVertex.setId("I-"+k);
-              intersectionVertices.add(interExtVertex);
-              k++;
-              break;
-          }
-        }
+      crackExtensionPoint = ComputationalGeometry.intersectionIncludingExtension(crackTip, intersectionPoint, pIni, pFin);
+      
+      // verifying if there is an intersection and if this intersection is already stored
+      if((! (crackExtensionPoint == null)) && ((crackExtensionPoint.getX() != intersectionPoint.getX()) 
+          || (crackExtensionPoint.getY() != intersectionPoint.getY()) || (crackExtensionPoint.getZ() != intersectionPoint.getZ())) ) {
+        crackExtensionVertex.setCoords(crackExtensionPoint);
+        crackExtensionVertex.setId("CrackExtension");
+        verticesList.add(crackExtensionVertex);
         break;
-      }     
+      }
     }
-    
-    // adding intersection vertices to list for triangulation
-    verticesList.addAll(intersectionVertices);
   }
   
   /** 
