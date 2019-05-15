@@ -92,6 +92,7 @@ import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgLs;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveLawXu;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteNB1;
 import br.ufmg.dees.insane.materialmedia.material.DamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.DeBorstMaterial;
 import br.ufmg.dees.insane.materialmedia.material.DeVreeMaterial;
@@ -2770,6 +2771,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(Steel.YIELDING, Double.parseDouble(text));
             }
+         // Read "<HARDENING ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Hardening"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(Steel.HARDENING, Double.parseDouble(text));
+            }
+            // Read "<EpsilonMax ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EpsilonMax"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(Steel.EPSILON_MAX, Double.parseDouble(text));
+            }
+            
             // Read "<Yielding ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
             if (!(xmlElement == null)) {
@@ -2782,6 +2796,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(MicromorphicMaterial.YIELDING, Double.parseDouble(text));
             }
+            
+            
             // Read "<HardeningModulus ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
             if (!(xmlElement == null)) {
@@ -2841,6 +2857,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
               mat.setMaterialValues(Concrete.F_CK, Double.parseDouble(text));
+            }
+            // Read "<RushEffect ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "RushEffect"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(ConcreteNB1.RUSH, Double.parseDouble(text));
+            }
+            // Read "<Gamma_C ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Gamma_C"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(ConcreteNB1.GAMMA_C, Double.parseDouble(text));
             }
             // Read "<Fc ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fc"));
@@ -8360,6 +8388,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Steel.YIELDING))));
           elmMaterial.addChild(elmYielding);
         }
+        
+        if (material.getMaterialValues().containsKey(Steel.HARDENING)) {
+          // Creating element "Yielding"
+          OMElement elmHardening = fac.createOMElement("Hardening", omNs);
+          elmHardening.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Steel.HARDENING))));
+          elmMaterial.addChild(elmHardening);
+        }
+        
+        if (material.getMaterialValues().containsKey(Steel.EPSILON_MAX)) {
+          // Creating element "Yielding"
+          OMElement elmEpsilonMax = fac.createOMElement("EpsilonMax", omNs);
+          elmEpsilonMax.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Steel.EPSILON_MAX))));
+          elmMaterial.addChild(elmEpsilonMax);
+        }
 
         if (material.getMaterialValues().containsKey(ElastoPlasticMaterial.HARDENING_MODULUS)) {
           // Creating element "HardeningModulus"
@@ -8422,6 +8464,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement elmFck = fac.createOMElement("Fck", omNs);
           elmFck.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_CK))));
           elmMaterial.addChild(elmFck);
+        }
+        
+        if (material.getMaterialValues().containsKey(ConcreteNB1.RUSH)) {
+          // Creating element "RushEffect"
+          OMElement elmRush = fac.createOMElement("RushEffect", omNs);
+          elmRush.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteNB1.RUSH))));
+          elmMaterial.addChild(elmRush);
+        }
+        
+        if (material.getMaterialValues().containsKey(ConcreteNB1.GAMMA_C)) {
+          // Creating element "Fck"
+          OMElement elmgc = fac.createOMElement("Gamma_C", omNs);
+          elmgc.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteNB1.GAMMA_C))));
+          elmMaterial.addChild(elmgc);
         }
 
         if (material.getMaterialValues().containsKey(Concrete.F_C)) {

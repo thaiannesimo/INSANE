@@ -32,60 +32,75 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing BilinearPlasticIsotropic.
- * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina
- * @since 13/06/2005, last modified June 2008
+ * A class representing BilinearPlasticIsotropic. Its possible to set a
+ * hardening/softening of the material
+ * 
+ * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina, Samuel Silva Penna
+ * @since 13/06/2005, last modified may 2019
  */
 public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /**
-   * Constructs a Bilinear Plastic Isotropic Material and sets its type to "BilinearPlasticIsotropic".
+   * Constructs a Bilinear Plastic Isotropic Material and sets its type to
+   * "BilinearPlasticIsotropic".
    */
   public BilinearPlasticIsotropic() {
     String label = BilinearPlasticIsotropic.class.getSimpleName();
     this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(4));
-    this.setMaterialValues(Material.ELASTICITY, 0.0);
-    this.setMaterialValues(Material.SHEAR_MODULUS, 0.0);
-    this.setMaterialValues(Material.POISSON, 0.0);
-    this.setMaterialValues(Steel.YIELDING, 0.0);
+    this.setMaterialValues(new HashMap<String, Double>(4));
+    this.setMaterialValues(Material.ELASTICITY, 210000.0);
+    this.setMaterialValues(Steel.HARDENING, 0.0);
+    this.setMaterialValues(Material.SHEAR_MODULUS, 87500.0);
+    this.setMaterialValues(Material.POISSON, 0.2);
+    this.setMaterialValues(Steel.YIELDING, 500.0);
+    this.setMaterialValues(Steel.EPSILON_MAX, 0.01);
+    this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
   }
 
   /**
-   * Constructs a Bilinear Plastic Isotropic Material and sets its type to "BilinearPlasticIsotropic", its elasticity
-   * modulus to elast, its poisson ratio to ni and its shear modulus to shearmod.
+   * Constructs a Bilinear Plastic Isotropic Material and sets its type to
+   * "BilinearPlasticIsotropic", its elasticity modulus to elast, its poisson
+   * ratio to ni and its shear modulus to shearmod.
+   * 
    * @param elast elast
    * @param shearmod shearmod
    * @param ni ni
    * @param fy fy
    */
-  public BilinearPlasticIsotropic(double elast, double shearmod, double ni, double fy) {
+  public BilinearPlasticIsotropic(double elast, double hard, double shearmod, double ni, double fy) {
     this.setLabel("BilinearPlasticIsotropic");
     this.setMaterialValues(new HashMap<String, Double>(4));
     this.setMaterialValues(Material.ELASTICITY, elast);
+    this.setMaterialValues(Steel.HARDENING, hard);
     this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
     this.setMaterialValues(Material.POISSON, ni);
     this.setMaterialValues(Steel.YIELDING, fy);
+    this.setMaterialValues(Steel.EPSILON_MAX, 1.0);
   }
 
   /**
-   * Constructs a Bilinear Plastic Isotropic Material and sets its type to "BilinearPlasticIsotropic", its elasticity
-   * modulus to elast, its poisson ratio to ni, its shear modulus to shearmod and its THERMAL_COEFF.
+   * Constructs a Bilinear Plastic Isotropic Material and sets its type to
+   * "BilinearPlasticIsotropic", its elasticity modulus to elast, its poisson
+   * ratio to ni, its shear modulus to shearmod and its THERMAL_COEFF.
+   * 
    * @param elast elast
    * @param shearmod shearmod
    * @param ni ni
    * @param fy fy
    * @param thermalcoeff thermalcoeff
    */
-  public BilinearPlasticIsotropic(double elast, double shearmod, double ni, double fy, double thermalcoeff) {
+  public BilinearPlasticIsotropic(double elast, double hard, double shearmod, double ni, double fy, double thermalcoeff) {
     this.setLabel("BilinearPlasticIsotropic");
     this.setMaterialValues(new HashMap<String, Double>(5));
     this.setMaterialValues(Material.ELASTICITY, elast);
+    this.setMaterialValues(Steel.HARDENING, hard);
     this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
     this.setMaterialValues(Material.POISSON, ni);
     this.setMaterialValues(Steel.YIELDING, fy);
+    this.setMaterialValues(Steel.EPSILON_MAX, 1.0);
     this.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
   }
 
@@ -127,26 +142,33 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPt11.
+   * 
    * @param e11 e11
    * @return Pe11
    */
   private double getPt11(double e11) {
     double x = 0;
-    if (e11 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
-    }
-    if (e11 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()
-        & e11 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-    }
-    if (e11 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
+    double eMax = this.getMaterialValues(Steel.EPSILON_MAX).doubleValue();
+
+    if (Math.abs(e11) <= eMax) {
+      if (e11 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Steel.HARDENING).doubleValue();
+      }
+      if (e11 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue() & e11 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+      }
+      if (e11 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Steel.HARDENING).doubleValue();
+      }
+    } else {
+      x = 0.0;
     }
     return x;
   }
 
   /**
    * getPt12.
+   * 
    * @param e12 e12
    * @return Pt12
    */
@@ -156,6 +178,7 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPt13.
+   * 
    * @param e13 e13
    * @return Pt13
    */
@@ -165,6 +188,7 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPt21.
+   * 
    * @param e21 e21
    * @return 21
    */
@@ -174,26 +198,33 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPt22.
+   * 
    * @param e22 e22
    * @return Pt22
    */
   private double getPt22(double e22) {
     double x = 0;
-    if (e22 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
-    }
-    if (e22 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()
-        & e22 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-    }
-    if (e22 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
+    double eMax = this.getMaterialValues(Steel.EPSILON_MAX).doubleValue();
+
+    if (Math.abs(e22) <= eMax) {
+      if (e22 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Steel.HARDENING).doubleValue();
+      }
+      if (e22 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue() & e22 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+      }
+      if (e22 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Steel.HARDENING).doubleValue();
+      }
+    } else {
+      x = 0;
     }
     return x;
   }
 
   /**
    * getPt23.
+   * 
    * @param e23 e23
    * @return Pt23
    */
@@ -203,6 +234,7 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPt31.
+   * 
    * @param e31 e31
    * @return Pt31
    */
@@ -212,6 +244,7 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPt32.
+   * 
    * @param e32 e31
    * @return Pt32
    */
@@ -221,26 +254,33 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPt33.
+   * 
    * @param e33 e33
    * @return Pt33
    */
   private double getPt33(double e33) {
     double x = 0;
-    if (e33 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
-    }
-    if (e33 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()
-        & e33 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-    }
-    if (e33 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
+    double eMax = this.getMaterialValues(Steel.EPSILON_MAX).doubleValue();
+
+    if (Math.abs(e33) <= eMax) {
+      if (e33 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Steel.HARDENING).doubleValue();
+      }
+      if (e33 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue() & e33 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+      }
+      if (e33 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Steel.HARDENING).doubleValue();
+      }
+    } else {
+      x = 0.0;
     }
     return x;
   }
 
   /**
    * getPt44.
+   * 
    * @param e44 e44
    * @return Pt44
    */
@@ -250,6 +290,7 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPt55.
+   * 
    * @param e55 e55
    * @return Pt55
    */
@@ -259,6 +300,7 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPt66.
+   * 
    * @param e66 e66
    * @return Pt66
    */
@@ -286,30 +328,33 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPs11.
+   * 
    * @param e11 e11
    * @return Ps11
    */
   private double getPs11(double e11) {
     double x = 0;
-    if (e11 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(Steel.YIELDING).doubleValue()
-          + this.getMaterialValues(Material.ELASTICITY22).doubleValue() * (e11 - this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()))
-          / e11;
-    }
-    if (e11 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()
-        & e11 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-    }
-    if (e11 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = (-this.getMaterialValues(Steel.YIELDING).doubleValue()
-          + this.getMaterialValues(Material.ELASTICITY22).doubleValue() * (e11 + this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()))
-          / e11;
+    double eMax = this.getMaterialValues(Steel.EPSILON_MAX).doubleValue();
+
+    if (Math.abs(e11) <= eMax) {
+      if (e11 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = (this.getMaterialValues(Steel.YIELDING).doubleValue() + this.getMaterialValues(Steel.HARDENING).doubleValue() * (e11 - this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue())) / e11;
+      }
+      if (e11 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue() & e11 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+      }
+      if (e11 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = (-this.getMaterialValues(Steel.YIELDING).doubleValue() + this.getMaterialValues(Steel.HARDENING).doubleValue() * (e11 + this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue())) / e11;
+      }
+    } else {
+      x = 0.0;
     }
     return x;
   }
 
   /**
    * getPs12.
+   * 
    * @param e12 e12
    * @return Ps12
    */
@@ -319,6 +364,7 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPs13.
+   * 
    * @param e13 e13
    * @return Ps13
    */
@@ -328,6 +374,7 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPs21.
+   * 
    * @param e21 e21
    * @return Ps21
    */
@@ -337,30 +384,33 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPs22.
+   * 
    * @param e22 e22
    * @return Ps22
    */
   private double getPs22(double e22) {
     double x = 0;
-    if (e22 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(Steel.YIELDING).doubleValue()
-          + this.getMaterialValues(Material.ELASTICITY22).doubleValue() * (e22 - this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()))
-          / e22;
-    }
-    if (e22 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()
-        & e22 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-    }
-    if (e22 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = (-this.getMaterialValues(Steel.YIELDING).doubleValue()
-          + this.getMaterialValues(Material.ELASTICITY22).doubleValue() * (e22 + this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()))
-          / e22;
+    double eMax = this.getMaterialValues(Steel.EPSILON_MAX).doubleValue();
+
+    if (Math.abs(e22) <= eMax) {
+      if (e22 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = (this.getMaterialValues(Steel.YIELDING).doubleValue() + this.getMaterialValues(Steel.HARDENING).doubleValue() * (e22 - this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue())) / e22;
+      }
+      if (e22 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue() & e22 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+      }
+      if (e22 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = (-this.getMaterialValues(Steel.YIELDING).doubleValue() + this.getMaterialValues(Steel.HARDENING).doubleValue() * (e22 + this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue())) / e22;
+      }
+    } else {
+      x = 0.0;
     }
     return x;
   }
 
   /**
    * getPs23.
+   * 
    * @param e23 e23
    * @return Ps23
    */
@@ -370,6 +420,7 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPs31.
+   * 
    * @param e31 e31
    * @return Ps31
    */
@@ -379,6 +430,7 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPs32.
+   * 
    * @param e32 e31
    * @return Ps32
    */
@@ -388,24 +440,26 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 
   /**
    * getPs33.
+   * 
    * @param e33 e33
    * @return Ps33
    */
   private double getPs33(double e33) {
     double x = 0;
-    if (e33 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = (this.getMaterialValues(Steel.YIELDING).doubleValue()
-          + this.getMaterialValues(Material.ELASTICITY22).doubleValue() * (e33 - this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()))
-          / e33;
-    }
-    if (e33 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()
-        & e33 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-    }
-    if (e33 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
-      x = (-this.getMaterialValues(Steel.YIELDING).doubleValue()
-          + this.getMaterialValues(Material.ELASTICITY22).doubleValue() * (e33 + this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()))
-          / e33;
+    double eMax = this.getMaterialValues(Steel.EPSILON_MAX).doubleValue();
+
+    if (Math.abs(e33) <= eMax) {
+      if (e33 > this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = (this.getMaterialValues(Steel.YIELDING).doubleValue() + this.getMaterialValues(Steel.HARDENING).doubleValue() * (e33 - this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue())) / e33;
+      }
+      if (e33 >= -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue() & e33 <= this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+      }
+      if (e33 < -this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue()) {
+        x = (-this.getMaterialValues(Steel.YIELDING).doubleValue() + this.getMaterialValues(Steel.HARDENING).doubleValue() * (e33 + this.getMaterialValues(Steel.YIELDING).doubleValue() / this.getMaterialValues(Material.ELASTICITY).doubleValue())) / e33;
+      }
+    } else {
+      x = 0.0;
     }
     return x;
   }
@@ -413,18 +467,24 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
   @Override
   public double getDamage(double eps) {
     double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-    double e2 = this.getMaterialValues(BilinearPlasticIsotropic.ELASTICITY22).doubleValue();
+    double h = this.getMaterialValues(Steel.HARDENING).doubleValue();
     double fy = this.getMaterialValues(Steel.YIELDING).doubleValue();
     double ey = fy / e0;
-    double x = 0;
-    if (eps > ey) {
-      x = 1.0 - ((1.0 / (e0 * eps)) * (fy + e2 * (eps - ey)));
-    }
-    if (eps >= -ey & eps <= ey) {
-      x = 0.0;
-    }
-    if (eps < -ey) {
-      x = 1.0 - ((1.0 / (e0 * (-eps))) * (fy + e2 * ((-eps) - ey)));
+    double x = 0.0;
+    double eMax = this.getMaterialValues(Steel.EPSILON_MAX).doubleValue();
+
+    if (Math.abs(eps) <= eMax) {
+      if (eps > ey) {
+        x = 1.0 - ((1.0 / (e0 * eps)) * (fy + h * (eps - ey)));
+      }
+      if (eps >= -ey & eps <= ey) {
+        x = 0.0;
+      }
+      if (eps < -ey) {
+        x = 1.0 - ((1.0 / (e0 * (-eps))) * (fy + h * ((-eps) - ey)));
+      }
+    } else {
+      x = 1.0;
     }
     return x;
   }
@@ -432,18 +492,24 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
   @Override
   public double getInelasticModulus(double eps) {
     double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-    double e2 = this.getMaterialValues(BilinearPlasticIsotropic.ELASTICITY22).doubleValue();
+    double h = this.getMaterialValues(Steel.HARDENING).doubleValue();
     double fy = this.getMaterialValues(Steel.YIELDING).doubleValue();
     double ey = fy / e0;
-    double x = 0;
-    if (eps > ey) {
-      x = ((fy + e2 * (eps - ey)) / e0 * eps * eps) - (e2 / (e0 * eps));
-    }
-    if (eps >= -ey & eps <= ey) {
-      x = 0.0;
-    }
-    if (eps < -ey) {
-      x = ((fy + e2 * ((-eps) - ey)) / e0 * (-eps) * (-eps)) - e2 / (e0 * (-eps));
+    double x = 0.0;
+    double eMax = this.getMaterialValues(Steel.EPSILON_MAX).doubleValue();
+
+    if (Math.abs(eps) <= eMax) {
+      if (eps > ey) {
+        x = ((fy + h * (eps - ey)) / e0 * eps * eps) - (h / (e0 * eps));
+      }
+      if (eps >= -ey & eps <= ey) {
+        x = 0.0;
+      }
+      if (eps < -ey) {
+        x = ((fy + h * ((-eps) - ey)) / e0 * (-eps) * (-eps)) - h / (e0 * (-eps));
+      }
+    } else {
+      x = 1.0;
     }
     return x;
   }

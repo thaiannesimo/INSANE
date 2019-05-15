@@ -378,6 +378,8 @@
         <xs:element minOccurs="0" ref="Density" />
         <xs:element minOccurs="0" ref="DampingFactor" />
         <xs:element minOccurs="0" ref="Yielding" />
+        <xs:element minOccurs="0" ref="EpsilonMax" />
+        <xs:element minOccurs="0" ref="Hardening" />
         <xs:element minOccurs="0" ref="HardeningModulus" />
         <xs:element minOccurs="0" ref="KinematicModulus" />
         <xs:element minOccurs="0" ref="Frictional" />
@@ -386,6 +388,8 @@
         <xs:element minOccurs="0" ref="MC_Aproach" />
         <xs:element minOccurs="0" ref="Fctm" />
         <xs:element minOccurs="0" ref="Fck" />
+        <xs:element minOccurs="0" ref="RushEffect" />
+         <xs:element minOccurs="0" ref="Gamma_C" />
         <xs:element minOccurs="0" ref="Fc" />
         <xs:element minOccurs="0" ref="Ft" />
         <xs:element minOccurs="0" ref="Ftr1" />
@@ -545,6 +549,8 @@
   <xs:element name="Density" type="xs:double" />
   <xs:element name="DampingFactor" type="xs:double" />
   <xs:element name="Yielding" type="xs:double" />
+  <xs:element name="Hardening" type="xs:double" />
+  <xs:element name="EpsilonMax" type="xs:double" />
   <xs:element name="HardeningModulus" type="xs:double" />
   <xs:element name="KinematicModulus" type="xs:double" />
   <xs:element name="Frictional" type="xs:double" />
@@ -552,6 +558,8 @@
   <xs:element name="Calibration" type="xs:double" />
   <xs:element name="MC_Aproach" type="xs:double" />
   <xs:element name="Fck" type="xs:double" />
+  <xs:element name="RushEffect" type="xs:double" />
+  <xs:element name="Gamma_C" type="xs:double" />
   <xs:element name="Fc" type="xs:double" />
   <xs:element name="Ft" type="xs:double" />
   <xs:element name="Ftr1" type="xs:double" />
