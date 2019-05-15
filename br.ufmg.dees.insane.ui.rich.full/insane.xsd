@@ -1317,6 +1317,7 @@
         <xs:element minOccurs="0" ref="Y" />
         <xs:element minOccurs="0" ref="Z" />
         <xs:element minOccurs="0" ref="InitialPoint" />
+        <xs:element minOccurs="0" ref="CrackIntersectionPoint" />
         <xs:element minOccurs="0" ref="Lambda" />
         <xs:element minOccurs="0" ref="Q" />
         <xs:element minOccurs="0" ref="Theta" />
@@ -1332,11 +1333,13 @@
   <xs:element name="Y" type="xs:string" />
   <xs:element name="Z" type="xs:string" />
   <xs:element name="InitialPoint" type="xs:string" />
+  <xs:element name="CrackIntersectionPoint" type="xs:string" />
   <xs:element name="Lambda" type="xs:string" />
   <xs:element name="Q" type="xs:string" />
   <xs:element name="Theta" type="xs:string" />
   <xs:element name="AssociateFrequency" type="xs:string" />
   <xs:element name="Approach" type="xs:string" />
+  
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for DISCONTINUITY_LIST -->

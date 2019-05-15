@@ -7381,6 +7381,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
                 ((StableCrackEnrichmentMode1) enrich).setInitialPoint(initialPointCoordinates);
               }
+              // BRUNA BEGIN
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "CrackIntersectionPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                IPoint3d crackIntersectionPointCoordinates = null;
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                
+                double x = Double.parseDouble(stk.nextToken());
+                double y = Double.parseDouble(stk.nextToken());
+                double z = Double.parseDouble(stk.nextToken());
+                crackIntersectionPointCoordinates = new IPoint3d(x, y, z);           
+                
+                ((StableCrackEnrichmentMode1) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
+              }
+              // BRUNA END
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
@@ -7430,6 +7445,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
                 ((CrackEnrichmentMode1) enrich).setInitialPoint(initialPointCoordinates);
               }
+              // BRUNA BEGIN
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "CrackIntersectionPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                IPoint3d crackIntersectionPointCoordinates = null;
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                
+                double x = Double.parseDouble(stk.nextToken());
+                double y = Double.parseDouble(stk.nextToken());
+                double z = Double.parseDouble(stk.nextToken());
+                crackIntersectionPointCoordinates = new IPoint3d(x, y, z);           
+                
+                ((CrackEnrichmentMode1) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
+              }
+              // BRUNA END
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
@@ -7481,6 +7511,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
                 ((CrackEnrichmentMode2) enrich).setInitialPoint(initialPointCoordinates);
               }
+              // BRUNA BEGIN
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "CrackIntersectionPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                IPoint3d crackIntersectionPointCoordinates = null;
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                
+                double x = Double.parseDouble(stk.nextToken());
+                double y = Double.parseDouble(stk.nextToken());
+                double z = Double.parseDouble(stk.nextToken());
+                crackIntersectionPointCoordinates = new IPoint3d(x, y, z);           
+                
+                ((CrackEnrichmentMode2) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
+              }
+              // BRUNA END
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
@@ -7529,6 +7574,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
                 ((StableCrackEnrichmentMode2) enrich).setInitialPoint(initialPointCoordinates);
               }
+              // BRUNA BEGIN
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "CrackIntersectionPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                IPoint3d crackIntersectionPointCoordinates = null;
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                  
+                double x = Double.parseDouble(stk.nextToken());
+                double y = Double.parseDouble(stk.nextToken());
+                double z = Double.parseDouble(stk.nextToken());
+                crackIntersectionPointCoordinates = new IPoint3d(x, y, z);           
+                
+                ((StableCrackEnrichmentMode2) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
+              }
+              // BRUNA END
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
