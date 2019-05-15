@@ -1,8 +1,16 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ListIterator;
 
@@ -47,6 +55,8 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
   
   @Override 
   public void compute() throws Exception{
+    setIsCrackTipInside();
+    
     ListIterator<Element> itElm = this.getModel().getElementsList().listIterator();
     while (itElm.hasNext()) {
       Element elm = itElm.next();
@@ -87,6 +97,34 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
    */
   public void setCrackTipRedefinition(NumericalIntegrationRedefinition crackTipRedefinition) {
     this.crackTipRedefinition = crackTipRedefinition;
+  }
+  
+  /**
+   * Sets the information if an element contains a crack tip
+   */
+  public void setIsCrackTipInside() {
+    ListIterator<Element> elmList = this.getModel().getElementsList().listIterator();
+    while(elmList.hasNext()) {
+      Element elm = elmList.next();
+      ListIterator<EnrichmentType> enrichList = ((GFemModel) this.getModel()).getEnrichList().listIterator();
+      while(enrichList.hasNext()) {
+        EnrichmentType enrich = enrichList.next();
+        IPoint3d initialPoint = new IPoint3d();
+        initialPoint.setX(enrich.getInitialPoint().get(0));
+        initialPoint.setY(enrich.getInitialPoint().get(1));
+        initialPoint.setZ(enrich.getInitialPoint().get(2));
+        if(enrich instanceof CrackEnrichmentMode1 ||enrich instanceof CrackEnrichmentMode2 ||
+            enrich instanceof StableCrackEnrichmentMode1 || enrich instanceof StableCrackEnrichmentMode2) {
+            if(ComputationalGeometry.isPointInPolygon(initialPoint, elm.getParametricElm().getIncidence())) {
+              elm.setCrackTipInside(true);
+              break;
+            }
+         }
+      }
+    }
+    
+    
+
   }
   
 }
