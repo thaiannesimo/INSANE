@@ -1,18 +1,14 @@
 package cyclecontrol;
 
-import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.StaticCyclicEquilibriumPath;
-import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 /** This class represents a cycle control based on the load factor.
  * @author Lívia Ramos
  * @since 15/05/2019
  *
  */
-public class LoadFactorCycleControl extends CycleControl{
+public class LoadFactorCycleControl extends CycleControl {
   
   /** Script of unloading-loading.
    * size = 2*number of cycles
