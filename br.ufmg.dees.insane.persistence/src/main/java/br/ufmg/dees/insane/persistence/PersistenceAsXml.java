@@ -387,6 +387,7 @@ import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
 
 import cyclecontrol.CountingStepsCycleControl;
+import cyclecontrol.LoadFactorCycleControl;
 import cyclecontrol.LoadLimitCycleControl;
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
@@ -1597,8 +1598,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         ((StaticCyclicEquilibriumPath) solution).setCycleControl(cycleControl);
       }
       if (cycleControlName.equals("LoadLimitCycleControl")) {
-        LoadLimitCycleControl cycleControl = new LoadLimitCycleControl((StaticCyclicEquilibriumPath) solution, (StandardNewtonRaphson) ((StaticCyclicEquilibriumPath) solution).getStep());
-        ((StaticCyclicEquilibriumPath) solution).setCycleControl(cycleControl);
+        LoadLimitCycleControl loadLimit = new LoadLimitCycleControl((StaticCyclicEquilibriumPath) solution, (StandardNewtonRaphson) ((StaticCyclicEquilibriumPath) solution).getStep());
+        ((StaticCyclicEquilibriumPath) solution).setCycleControl(loadLimit);
+      }
+      if (cycleControlName.equals("LoadFactorCycleControl")) {
+        LoadFactorCycleControl loadFactor = new LoadFactorCycleControl((StaticCyclicEquilibriumPath) solution, (StandardNewtonRaphson) ((StaticCyclicEquilibriumPath) solution).getStep());
+        ((StaticCyclicEquilibriumPath) solution).setCycleControl(loadFactor);
       }
 
       // Read "<NumCycles ...>"
@@ -1652,6 +1657,29 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
 
           ((LoadLimitCycleControl) ((StaticCyclicEquilibriumPath) solution).getCycleControl()).setScript(script);
+
+        }
+      }
+      
+      if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControl) {
+
+        OMElement scriptElement = cycleControlElement.getFirstChildWithName(new QName(ns, "Script"));
+        if (!(scriptElement == null)) {
+          Iterator<OMElement> iterCycle = scriptElement.getChildElements();
+          double[] script = new double[2 * ((StaticCyclicEquilibriumPath) solution).getCycleControl().getnCycles()];
+          int count = 0;
+          while (iterCycle.hasNext()) {
+            OMElement cycle = iterCycle.next();
+            String cycleN = cycle.getText().trim();
+            StringTokenizer token = new StringTokenizer(cycleN, " \t\n\r");
+            double loadFactorUnloadStarts = Double.parseDouble(token.nextToken());
+            double loadFactorReloadStarts =  Double.parseDouble(token.nextToken());
+            script[count] = loadFactorUnloadStarts;
+            script[count + 1] = loadFactorReloadStarts;
+            count += 2;
+          }
+
+          ((LoadFactorCycleControl) ((StaticCyclicEquilibriumPath) solution).getCycleControl()).setScript(script);
 
         }
       }
@@ -7915,18 +7943,38 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         //If the solution has a load limit cycle control
         if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadLimitCycleControl) {
           
-          LoadLimitCycleControl countingSteps = (LoadLimitCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl());
+          LoadLimitCycleControl loadLimit = (LoadLimitCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl());
           
           //Creating a Script
           OMElement elmScript = fac.createOMElement("Script", omNs);
           elmCycleControl.addChild(elmScript);
 
           //Creating cycles
-          for (int i = 0; i < countingSteps.getScript().length; i = i + 2) {
+          for (int i = 0; i < loadLimit.getScript().length; i = i + 2) {
             OMElement elmCycle = fac.createOMElement("Cycle", omNs);
-            elmCycle.addChild(fac.createOMText(String.valueOf(countingSteps.getScript()[i])));
+            elmCycle.addChild(fac.createOMText(String.valueOf(loadLimit.getScript()[i])));
             elmCycle.addChild(fac.createOMText(" "));
-            elmCycle.addChild(fac.createOMText(String.valueOf(countingSteps.getScript()[i + 1])));
+            elmCycle.addChild(fac.createOMText(String.valueOf(loadLimit.getScript()[i + 1])));
+            elmScript.addChild(elmCycle);
+          }
+
+        }
+        
+      //If the solution has a load factor cycle control
+        if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControl) {
+          
+          LoadFactorCycleControl loadFactor = (LoadFactorCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl());
+          
+          //Creating a Script
+          OMElement elmScript = fac.createOMElement("Script", omNs);
+          elmCycleControl.addChild(elmScript);
+
+          //Creating cycles
+          for (int i = 0; i < loadFactor.getScript().length; i = i + 2) {
+            OMElement elmCycle = fac.createOMElement("Cycle", omNs);
+            elmCycle.addChild(fac.createOMText(String.valueOf(loadFactor.getScript()[i])));
+            elmCycle.addChild(fac.createOMText(" "));
+            elmCycle.addChild(fac.createOMText(String.valueOf(loadFactor.getScript()[i + 1])));
             elmScript.addChild(elmCycle);
           }
 
