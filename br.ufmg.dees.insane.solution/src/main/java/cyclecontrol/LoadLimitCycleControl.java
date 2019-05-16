@@ -7,12 +7,18 @@ import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
-public class LoadLimitCycleControl extends CycleControl{
+/** This class represent a cycle control based on load limits.
+ * The script contains percents of the maximum load, where start the unload and the reload
+ * @author Lívia Ramos
+ * @since 13/05/2019
+ *
+ */
+public class LoadLimitCycleControl extends CycleControl {
   
   /** Script of unloading-loading.
    * size = 2*number of cycles
-   * fist the number of the step that starts the unloading
-   * second the number of the step that starts the reloading
+   * fist the percent to unload
+   * second the percent to reload
    */
   private double[] script;
   
@@ -49,9 +55,6 @@ public class LoadLimitCycleControl extends CycleControl{
 
   @Override
   public void setUpCycle() {
-    //double[] aux = {0.9, 0.1, 0.8, 0.1, 0.5, 0.1};
-    ///this.setScript(aux);
-    
     double loadLimit = 0.0;
     
     if (this.getStep().getIterativeStrategy() instanceof DisplacementControl) {
