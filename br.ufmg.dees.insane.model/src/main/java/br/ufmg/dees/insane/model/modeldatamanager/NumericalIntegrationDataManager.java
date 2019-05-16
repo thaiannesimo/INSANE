@@ -109,13 +109,13 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
       ListIterator<EnrichmentType> enrichList = ((GFemModel) this.getModel()).getEnrichList().listIterator();
       while(enrichList.hasNext()) {
         EnrichmentType enrich = enrichList.next();
-        IPoint3d initialPoint = new IPoint3d();
-        initialPoint.setX(enrich.getInitialPoint().get(0));
-        initialPoint.setY(enrich.getInitialPoint().get(1));
-        initialPoint.setZ(enrich.getInitialPoint().get(2));
         if(enrich instanceof CrackEnrichmentMode1 ||enrich instanceof CrackEnrichmentMode2 ||
             enrich instanceof StableCrackEnrichmentMode1 || enrich instanceof StableCrackEnrichmentMode2) {
-            if(ComputationalGeometry.isPointInPolygon(initialPoint, elm.getParametricElm().getIncidence())) {
+          IPoint3d initialPoint = new IPoint3d();
+          initialPoint.setX(enrich.getInitialPoint().get(0));
+          initialPoint.setY(enrich.getInitialPoint().get(1));
+          initialPoint.setZ(enrich.getInitialPoint().get(2));  
+          if(ComputationalGeometry.isPointInPolygon(initialPoint, elm.getParametricElm().getIncidence())) {
               elm.setCrackTipInside(true);
               break;
             }
