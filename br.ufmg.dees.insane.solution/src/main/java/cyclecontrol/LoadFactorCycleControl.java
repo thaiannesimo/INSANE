@@ -7,26 +7,31 @@ import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
+/** This class represents a cycle control based on the load factor.
+ * @author Lívia Ramos
+ * @since 15/05/2019
+ *
+ */
 public class LoadFactorCycleControl extends CycleControl{
   
   /** Script of unloading-loading.
    * size = 2*number of cycles
-   * fist the number of the step that starts the unloading
-   * second the number of the step that starts the reloading
+   * fist the load factor value that starts the unloading
+   * second the load factor value that starts the reloading
    */
   private double[] script;
   
-  /**This variable says if load limit have already occurred.
+  /**This variable says if load factor maximum have already occurred.
    */
-  private boolean loadLimitOccurred = false;
+  private boolean loadFactorMaxOccurred = false;
   
-  /** Previous load. 
+  /** Previous load factor. 
    */
-  private double previousLoad = 0.0;
+  private double previousLoadFactor = 0.0;
   
-  /** Maximum load.
+  /** Maximum load factor.
    */
-  private double MaximumLoad = 0.0;
+  private double MaximumLoadFactor = 0.0;
   
   /**
    * Auxiliary counter.
@@ -49,46 +54,31 @@ public class LoadFactorCycleControl extends CycleControl{
 
   @Override
   public void setUpCycle() {
-    //double[] aux = {0.9, 0.1, 0.8, 0.1, 0.5, 0.1};
-    ///this.setScript(aux);
-    
-    double loadLimit = 0.0;
-    
-    if (this.getStep().getIterativeStrategy() instanceof DisplacementControl) {
-      DisplacementControl dC = (DisplacementControl) this.getStep().getIterativeStrategy();
-      String labelNode = dC.getNodeControl();
-      Model model = this.getStep().getAssembler().getModel();
-      Node nodeControl = model.getNode(labelNode);
-      int directionControl = dC.getDirectionControl(); //1 - dx//2 - dy//3 - dz
-      PointValues equations = nodeControl.getNodeValues(Node.EQUATIONS);
-      int eq = equations.getIntPointValue(directionControl - 1);
-      loadLimit = this.getStep().getP().getElement(eq - 1);
-    }
-    
-    double currentLoad = (this.getStep().getLoadFactorTotal() * loadLimit);
-    System.out.println("\n LoadCurrent: " + currentLoad);
-    if (Math.abs(currentLoad) >= Math.abs(this.getMaximumLoad())) {
-      this.setMaximumLoad(currentLoad);
-      System.out.println("\n LoadgetMaximum: " + this.getMaximumLoad());
-      System.out.println("\n LoadPrevious: " + this.getPreviousLoad());
+        
+    double currentLoadFactor = (this.getStep().getLoadFactorTotal());
+    System.out.println("\n LoadFactorCurrent: " + currentLoadFactor);
+    if (Math.abs(currentLoadFactor) >= Math.abs(this.getMaximumLoadFactor())) {
+      this.setMaximumLoadFactor(currentLoadFactor);
+      System.out.println("\n LoadFactorMaximum: " + this.getMaximumLoadFactor());
+      System.out.println("\n LoadFactorPrevious: " + this.getPreviousLoadFactor());
     } else {
-      this.setLoadLimitOccurred(true);
-      System.out.println("\n LoadgetMaximum: " + this.getMaximumLoad());
-      System.out.println("\n LoadPrevious: " + this.getPreviousLoad());
+      this.setLoadFactorMaxOccurred(true);
+      System.out.println("\n LoadFactorMaximum: " + this.getMaximumLoadFactor());
+      System.out.println("\n LoadFactorPrevious: " + this.getPreviousLoadFactor());
     }
     
     if (i < this.getScript().length) {
-      double auxUnloading = this.getScript()[i];
-      double auxReloading = this.getScript()[i + 1];
+      double auxLoadFactorUnloading = this.getScript()[i];
+      double auxLoadFactorReloading = this.getScript()[i + 1];
       
       //-----------------------------Unloading------------------------------//
-      if ((Math.abs(currentLoad) < Math.abs(auxUnloading * this.getMaximumLoad())) && this.isLoadLimitOccurred() && this.getAuxCount() == 1 && (Math.abs(currentLoad) < Math.abs(this.getPreviousLoad()))) {
+      if (Math.abs(currentLoadFactor) < Math.abs(auxLoadFactorUnloading) && this.isLoadFactorMaxOccurred() && this.getAuxCount() == 1 && Math.abs(currentLoadFactor) < Math.abs(this.getPreviousLoadFactor())) {
         this.getStep().getIterativeStrategy().setLoadFactor(this.getStep().getIterativeStrategy().getLoadFactor() * -1.0);
         this.setAuxCount(2);
         System.out.println("Cycle " + (i + 1) + " started!");
       }
       //-----------------------------Reloading------------------------------//
-      if ((Math.abs(currentLoad) < Math.abs(auxReloading * this.getMaximumLoad())) && this.isLoadLimitOccurred() && this.getAuxCount() == 2 && (Math.abs(currentLoad) < Math.abs(this.getPreviousLoad()))) {
+      if (Math.abs(currentLoadFactor) < Math.abs(auxLoadFactorReloading) && this.isLoadFactorMaxOccurred() && this.getAuxCount() == 2 && Math.abs(currentLoadFactor) < Math.abs(this.getPreviousLoadFactor())) {
         this.getStep().getIterativeStrategy().setLoadFactor(this.getStep().getIterativeStrategy().getLoadFactor() * -1.0);
         this.setAuxCount(1);
         System.out.println("Cycle " + (i + 1) + " ended!");
@@ -96,7 +86,7 @@ public class LoadFactorCycleControl extends CycleControl{
       }
     
     }
-    this.setPreviousLoad(currentLoad);
+    this.setPreviousLoadFactor(currentLoadFactor);
   }
  
 
@@ -108,28 +98,28 @@ public class LoadFactorCycleControl extends CycleControl{
     this.script = script;
   }
 
-  public boolean isLoadLimitOccurred() {
-    return loadLimitOccurred;
+  public boolean isLoadFactorMaxOccurred() {
+    return loadFactorMaxOccurred;
   }
 
-  public void setLoadLimitOccurred(boolean loadLimitOccurred) {
-    this.loadLimitOccurred = loadLimitOccurred;
+  public void setLoadFactorMaxOccurred(boolean loadFactorMaxOccurred) {
+    this.loadFactorMaxOccurred = loadFactorMaxOccurred;
   }
 
-  public double getPreviousLoad() {
-    return previousLoad;
+  public double getPreviousLoadFactor() {
+    return previousLoadFactor;
   }
 
-  public void setPreviousLoad(double previousLoad) {
-    this.previousLoad = previousLoad;
+  public void setPreviousLoadFactor(double previousLoadFactor) {
+    this.previousLoadFactor = previousLoadFactor;
   }
 
-  public double getMaximumLoad() {
-    return MaximumLoad;
+  public double getMaximumLoadFactor() {
+    return MaximumLoadFactor;
   }
 
-  public void setMaximumLoad(double maximumLoad) {
-    MaximumLoad = maximumLoad;
+  public void setMaximumLoadFactor(double maximumLoadFactor) {
+    MaximumLoadFactor = maximumLoadFactor;
   }
 
   public int getAuxCount() {
