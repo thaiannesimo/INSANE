@@ -301,7 +301,6 @@ import br.ufmg.dees.insane.solution.iterativestrategy.WorkControl;
 import br.ufmg.dees.insane.solution.solveradapter.BemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.GfemSolverAdapter;
-import br.ufmg.dees.insane.solution.step.CyclicStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
@@ -1183,8 +1182,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         step = null;
         if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson")) {
           step = new StandardNewtonRaphson();
-        } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("CyclicStandardNewtonRaphson")) {
-          step = new CyclicStandardNewtonRaphson();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson_BEM")) {
           step = new StandardNewtonRaphsonBem();
         } else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModifiedNewtonRaphson")) {
@@ -7960,7 +7957,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         }
         
-      //If the solution has a load factor cycle control
+        // If the solution has a load factor cycle control
         if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControl) {
           
           LoadFactorCycleControl loadFactor = (LoadFactorCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl());
