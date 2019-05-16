@@ -29,14 +29,12 @@ package br.ufmg.dees.insane.solution;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
-import cyclecontrol.CountingStepsCycleControl;
 import cyclecontrol.CycleControl;
 
 /**
- * A class defining a Static Equilibrium Path.
+ * A class defining a Static Cyclic Equilibrium Path.
  * @author Lívia Ramos
  * @since 07/05/2019
  */
@@ -45,6 +43,8 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
   
   private static final long serialVersionUID = 1L;
 
+  /** Variable responsible for the cyclic process. 
+   */
   private CycleControl cycleControl;
   
   
@@ -96,51 +96,9 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
       iterativeStrategy[cont].setStep(step);
       step.setLabel(this.getCurrentStep());
       
-      //lívia - INÍCIO
-      this.cycleControl.setUpCycle();
-     
-            
-      //**************************** 1st Cyclic*****************************//
-      //-----------------------------Unloading------------------------------//
-      /*if (this.getCurrentStep() == 15) {
-        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
-      }
-      //-----------------------------Reloading------------------------------//
-      if (this.getCurrentStep() == 25) {
-        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
-      }
-      
-      //**************************** 2nd Cyclic*****************************/
-      //-----------------------------Unloading------------------------------//
-      /*if (this.getCurrentStep() == 45) {
-        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
-      }
-      //-----------------------------Reloading------------------------------//
-      if (this.getCurrentStep() == 55) {
-        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
-      }
-      
-      //**************************** 3rd Cyclic*****************************/
-      //-----------------------------Unloading------------------------------//
-      /*if (this.getCurrentStep() == 75) {
-        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
-      }
-      //-----------------------------Reloading------------------------------//
-      if (this.getCurrentStep() == 85) {
-        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
-      }
-      
-      //**************************** 4th Cyclic*****************************/
-      //-----------------------------Unloading------------------------------//
-      /*if (this.getCurrentStep() == 105) {
-        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
-      }
-      //-----------------------------Reloading------------------------------//
-      if (this.getCurrentStep() == 115) {
-        this.step.getIterativeStrategy().setLoadFactor(this.step.getIterativeStrategy().getLoadFactor() * -1.0);
-      }
-      
-      //lívia - FIM*/
+      //cycle process
+      this.cycleControl.setUpCycle();         
+      //cycle process
       
       step.execute();
       step.getAssembler().setIterationEnd();
