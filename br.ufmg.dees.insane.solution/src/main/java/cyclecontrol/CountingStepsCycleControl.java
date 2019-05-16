@@ -3,7 +3,11 @@ package cyclecontrol;
 import br.ufmg.dees.insane.solution.StaticCyclicEquilibriumPath;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 
-public class CountingStepsCycleControl extends CycleControl{
+/** This class represents a cycle control based on counting steps.
+ * @author Lívia Ramos
+ * @since 13/05/2019
+ */
+public class CountingStepsCycleControl extends CycleControl {
   
   
   /** Script of unloading-loading.
@@ -13,6 +17,10 @@ public class CountingStepsCycleControl extends CycleControl{
    */
   private int[] script;
   
+  /** The constructor of this class.
+   * @param eqPath static cycle equilibrium path
+   * @param step current step.
+   */
   public  CountingStepsCycleControl(StaticCyclicEquilibriumPath eqPath, StandardNewtonRaphson step) {
     super(eqPath, step);
   }
