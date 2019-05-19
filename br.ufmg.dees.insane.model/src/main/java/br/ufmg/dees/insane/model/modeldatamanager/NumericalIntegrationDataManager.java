@@ -54,12 +54,11 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
   }
   
   @Override 
-  public void compute() throws Exception{
-    setIsCrackTipInside();
-    
+  public void compute() throws Exception{    
     ListIterator<Element> itElm = this.getModel().getElementsList().listIterator();
     while (itElm.hasNext()) {
       Element elm = itElm.next();
+      this.setIsCrackTipInside(elm);
       if(elm.isFullyDivided() && !elm.isRedefined()) {
         getSplitRedefinition().setElementToRedefine(elm);
         getSplitRedefinition().setup();
@@ -102,29 +101,23 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
   /**
    * Sets the information if an element contains a crack tip
    */
-  public void setIsCrackTipInside() {
-    ListIterator<Element> elmList = this.getModel().getElementsList().listIterator();
-    while(elmList.hasNext()) {
-      Element elm = elmList.next();
-      ListIterator<EnrichmentType> enrichList = ((GFemModel) this.getModel()).getEnrichList().listIterator();
-      while(enrichList.hasNext()) {
-        EnrichmentType enrich = enrichList.next();
-        if(enrich instanceof CrackEnrichmentMode1 ||enrich instanceof CrackEnrichmentMode2 ||
-            enrich instanceof StableCrackEnrichmentMode1 || enrich instanceof StableCrackEnrichmentMode2) {
+  public void setIsCrackTipInside(Element elm) {
+    ListIterator<EnrichmentType> enrichList = ((GFemModel) this.getModel()).getEnrichList().listIterator();
+    while(enrichList.hasNext()) {
+      EnrichmentType enrich = enrichList.next();
+      if(enrich instanceof CrackEnrichmentMode1 ||enrich instanceof CrackEnrichmentMode2 ||
+          enrich instanceof StableCrackEnrichmentMode1 || enrich instanceof StableCrackEnrichmentMode2) {
           IPoint3d initialPoint = new IPoint3d();
           initialPoint.setX(enrich.getInitialPoint().get(0));
           initialPoint.setY(enrich.getInitialPoint().get(1));
           initialPoint.setZ(enrich.getInitialPoint().get(2));  
           if(ComputationalGeometry.isPointInPolygon(initialPoint, elm.getParametricElm().getIncidence())) {
-              elm.setCrackTipInside(true);
-              break;
-            }
-         }
-      }
-    }
-    
-    
-
+            elm.setCrackTipInside(true);
+            getCrackTipRedefinition().setEnrichmentAssociated(enrich);
+            break;
+          }
+       }
+    }   
   }
   
 }

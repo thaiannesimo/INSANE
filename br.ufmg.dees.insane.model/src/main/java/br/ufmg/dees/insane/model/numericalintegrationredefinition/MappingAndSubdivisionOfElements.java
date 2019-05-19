@@ -71,31 +71,19 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     Vertex crackTipVertex = new Vertex();
     IPoint3d intersectionPoint = new IPoint3d();
     Vertex crackIntersectionVertex = new Vertex();
+    EnrichmentType enrich = this.getEnrichmentAssociated(); 
     
-    ListIterator<EnrichmentType> enrichList = ((GFemModel) this.getModel()).getEnrichList().listIterator();
-    while(enrichList.hasNext()) {
-      EnrichmentType enrich = enrichList.next();
-      if(enrich instanceof CrackEnrichmentMode1 ||enrich instanceof CrackEnrichmentMode2 ||
-          enrich instanceof StableCrackEnrichmentMode1 || enrich instanceof StableCrackEnrichmentMode2) {
-        
-        crackTip.setX(enrich.getInitialPoint().get(0));
-        crackTip.setY(enrich.getInitialPoint().get(1));
-        crackTip.setZ(enrich.getInitialPoint().get(2));
-        if(ComputationalGeometry.isPointInPolygon(crackTip,this.getElementToRedefine().getParametricElm().getIncidence())) {
-          
-          crackTipVertex.setCoords(crackTip);
-          crackTipVertex.setId("CrackTip");
-          verticesList.add(crackTipVertex);        
-
-          intersectionPoint = enrich.getCrackIntersectionPoint();
-          crackIntersectionVertex.setCoords(intersectionPoint);
-          crackIntersectionVertex.setId("CrackIntersection");
-          verticesList.add(crackIntersectionVertex);
-          
-          break;
-        }
-      }
-    }
+    crackTip.setX(enrich.getInitialPoint().get(0));
+    crackTip.setY(enrich.getInitialPoint().get(1));
+    crackTip.setZ(enrich.getInitialPoint().get(2));
+    crackTipVertex.setCoords(crackTip);
+    crackTipVertex.setId("CrackTip");
+    verticesList.add(crackTipVertex);        
+    
+    intersectionPoint = enrich.getCrackIntersectionPoint();
+    crackIntersectionVertex.setCoords(intersectionPoint);
+    crackIntersectionVertex.setId("CrackIntersection");
+    verticesList.add(crackIntersectionVertex);    
     
     IPoint3d pIni = new IPoint3d();
     IPoint3d pFin = new IPoint3d();

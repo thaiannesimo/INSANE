@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.model.numericalintegrationredefinition;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 
 /**
  * A class generalizing a numerical integration strategy for degenerations
@@ -19,6 +20,9 @@ public abstract class NumericalIntegrationRedefinition {
   
   /** Number of integration points used in subdivided elements. */
   private int[] ipnumber;
+  
+  /** Enrichment associated with this element. */
+  private EnrichmentType enrich;
   
   /**
    * The constructor of this class.
@@ -74,5 +78,18 @@ public abstract class NumericalIntegrationRedefinition {
     this.ipnumber = ipnumber;
   }
   
+  /** Sets the enrichment associated with the element to be redefined.
+   * @param enrich
+   */
+  public void setEnrichmentAssociated(EnrichmentType enrich) {
+    this.enrich = enrich;
+  }
+  
+  /** Returns the enrichment associated with the element to be redefined.
+   * @return enrichment
+   */
+  public EnrichmentType getEnrichmentAssociated() {
+    return enrich;
+  }
 
 }
