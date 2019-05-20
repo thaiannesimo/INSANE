@@ -54,15 +54,9 @@ public class CellNewIncidencesGenerationCriteria {
 
     model.getNodesList().remove(model.getNodesList().size()-1);
     
-    ArrayList<ElementNode> geomIncOfDiscontInitialEdge = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getGeomIncOfDiscontInitialEdge();
+    IPoint3d pinit = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getInitDiscontPoint();
     
-    double initDiscontPos = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getInitDiscontPos();
-    
-    IVector discontNormal = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getDiscontinuityNormalVector();
-    
-    IPoint3d pinit = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getEdgePoint(geomIncOfDiscontInitialEdge, initDiscontPos);
-    
-    IPoint3d pfinal = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getEdgeInterceptionPoint(pinit, discontNormal);
+    IPoint3d pfinal = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getFinalDiscontPoint();
     
     int numberOfNewIncidences = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getNumberOfNewIncidences();
 
@@ -71,19 +65,9 @@ public class CellNewIncidencesGenerationCriteria {
       BemNode node = new BemNode();
       node.setLabel("N" + (i+1) + ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getLabel());
       double x, y;
-      
-//      if(i==0) {
-//        x = (((pfinal.getX() - pinit.getX())*(4))/(20)) + pinit.getX();
-//        y = (((pfinal.getY() - pinit.getY())*(4))/(20)) + pinit.getY();
-//      } else {
-//        x = (((pfinal.getX() - pinit.getX())*(16))/(20)) + pinit.getX();
-//        y = (((pfinal.getY() - pinit.getY())*(16))/(20)) + pinit.getY();
-//      }
-      
       x = (((pfinal.getX() - pinit.getX())*(i+1))/(numberOfNewIncidences+1)) + pinit.getX();
       y = (((pfinal.getY() - pinit.getY())*(i+1))/(numberOfNewIncidences+1)) + pinit.getY();
       node.setPoint(new IPoint3d(x,y)); 
-      
       node.setInternal(true);
       elmNode.setNode(node);
       ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIncidence().add(elmNode);

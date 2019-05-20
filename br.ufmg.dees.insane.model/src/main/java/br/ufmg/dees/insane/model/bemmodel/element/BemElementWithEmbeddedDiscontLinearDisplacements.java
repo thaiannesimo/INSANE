@@ -92,9 +92,9 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
   // --------------------------------------------------------------------
   
-  private IPoint3d pinit;
+  private IPoint3d initDiscontPoint;
   
-  private IPoint3d pfinal;
+  private IPoint3d finalDiscontPoint;
   
   private boolean isFirstElement = false;
   
@@ -104,7 +104,19 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
   private boolean discontActive = false;
   
-  private IVector geometricGradientVector;
+  private IVector geometGradVectorPoint1;
+  
+  private IVector geometGradVectorPoint2;
+  
+  private IMatrix jMatrix;
+  
+  private IMatrix mMatrixPoint1;
+  
+  private IMatrix mMatrixPoint2;
+  
+  private double mFunctionPoint1;
+  
+  private double mFunctionPoint2;
   
   private IVector prevDiscontNormal = new IVector(2);
   
@@ -134,6 +146,22 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   
   private boolean conv = false;
   
+  public void setInitDiscontPoint(IPoint3d initDiscontPoint) {
+    this.initDiscontPoint = initDiscontPoint;
+  }
+  
+  public IPoint3d getInitDiscontPoint() {
+    return this.initDiscontPoint;
+  }
+  
+  public void setFinalDiscontPoint(IPoint3d finalDiscontPoint) {
+    this.finalDiscontPoint = finalDiscontPoint;
+  }
+  
+  public IPoint3d getFinalDiscontPoint() {
+    return this.finalDiscontPoint;
+  }
+  
   public void setIsFirstElement(boolean isFirstElement) {
     this.isFirstElement = isFirstElement;
   }
@@ -158,12 +186,60 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     return this.fillAssemblerForNewIncidences;
   }
   
-  public void setGeometricGradientVector(IVector geometricGradientVector) {
-    this.geometricGradientVector = geometricGradientVector;
+  public void setGeometGradVectorPoint1(IVector geometGradVectorPoint1) {
+    this.geometGradVectorPoint1 = geometGradVectorPoint1;
   }
   
-  public IVector getGeometricGradientVector() {
-    return this.geometricGradientVector;
+  public IVector getGeometGradVectorPoint1() {
+    return this.geometGradVectorPoint1;
+  }
+  
+  public void setGeometGradVectorPoint2(IVector geometGradVectorPoint2) {
+    this.geometGradVectorPoint2 = geometGradVectorPoint2;
+  }
+  
+  public IVector getGeometGradVectorPoint2() {
+    return this.geometGradVectorPoint2;
+  }
+  
+  public void setMmatrixPoint1(IMatrix mMatrixPoint1) {
+    this.mMatrixPoint1 = mMatrixPoint1;
+  }
+  
+  public IMatrix getMmatrixPoint1() {
+    return this.mMatrixPoint1;
+  }
+  
+  public void setMmatrixPoint2(IMatrix mMatrixPoint2) {
+    this.mMatrixPoint2 = mMatrixPoint2;
+  }
+  
+  public IMatrix getMmatrixPoint2() {
+    return this.mMatrixPoint2;
+  }
+  
+  public void setMfunctionPoint1(double mFunctionPoint1) {
+    this.mFunctionPoint1 = mFunctionPoint1;
+  }
+  
+  public double getMfunctionPoint1() {
+    return this.mFunctionPoint1;
+  }
+  
+  public void setMfunctionPoint2(double mFunctionPoint2) {
+    this.mFunctionPoint2 = mFunctionPoint2;
+  }
+  
+  public double getMfunctionPoint2() {
+    return this.mFunctionPoint2;
+  }
+  
+  public void setJmatrix(IMatrix jMatrix) {
+    this.jMatrix = jMatrix;
+  }
+  
+  public IMatrix getJmatrix() {
+    return this.jMatrix;
   }
   
   /**
@@ -908,13 +984,22 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     IVector fTotal = new IVector(4);
     
-    this.setShape(new BQ4());
+    double mFunctionValue;
+    
+    IVector graPhiVector;
+    
+    IMatrix mMatrix;
+    
+    IMatrix jMatrix = getJmatrix();
 
     for(int i=0; i<numberOfNewIncidences; i++){
       
       ElementNode elementNode = this.getIncidence().get(i);
       
-      Representation repr = ((BemNode) elementNode.getNode()).getDgn().getRepresentation();
+      IVector regStrain = new IVector((IVector) ((BemNode) elementNode.getNode()).getDgn()
+          .getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
+      
+      Representation repr = ((BemNode) getIncidence().get(i).getNode()).getDgn().getRepresentation();
       
       AnalysisModel am = repr.getAnalysisModel(); 
       
@@ -924,27 +1009,30 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
       mbNcT.transpose();
       
-      IVector regStrain = new IVector((IVector) ((BemNode) elementNode.getNode()).getDgn()
-          .getRepresentation().getConstitutiveVariables(Degeneration.IVAR));
-      
       IMatrix matrixEo = am.getDualInternalVariablesOperator(((BemNode) elementNode.getNode()).getDgn().getMaterial().getPs());
       
-      IPoint3d incidPointCartCoord = elementNode.getNode().getPoint();
-      
-      IPoint3d incidPointNatCoord = this.getNaturalCoords(incidPointCartCoord);
-      
-      double mFunctionValue = calcMfunction(incidPointNatCoord);
-      
-      IVector graPhiVector = this.getGradPhiVector(incidPointNatCoord);
+      if(i == 0){
+        
+        mFunctionValue = mFunctionPoint1;
+        
+        graPhiVector = geometGradVectorPoint1;
+        
+        mMatrix = mMatrixPoint1;
+        
+      } else {
+        
+        mFunctionValue = mFunctionPoint2;
+        
+        graPhiVector = geometGradVectorPoint2;
+        
+        mMatrix = mMatrixPoint2;
+        
+      }
     
     //-----------------------------------------------------------------------------------
       
       IMatrix gradPhiMatrix = ((BemAnalysisModel) am)
           .getSymmetricPartOfAGradientVectorAsMatrix(graPhiVector);
-    
-      IMatrix mMatrix = this.calcMmatrix(incidPointCartCoord);
-    
-      IMatrix jMatrix = this.calcJmatrix();
     
     //-----------------------------------------------------------------------------------
       
@@ -1010,8 +1098,6 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
     }
     
-    setShape(new BQ1Other2(aCoefficient, bCoefficient, cCoefficient, getCartesianNodalCoordsMatrix()));
-    
     fTotal.setElement(0, f1.getElement(0));
     fTotal.setElement(1, f1.getElement(1));
     fTotal.setElement(2, f2.getElement(0));
@@ -1030,7 +1116,13 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     IMatrix dfdu_Total = new IMatrix(4,4);
     
-    this.setShape(new BQ4());
+    double mFunctionValue;
+    
+    IVector graPhiVector;
+    
+    IMatrix mMatrix;
+    
+    IMatrix jMatrix = getJmatrix();
 
     //-----------------------------------------------------------------------------------
 
@@ -1038,7 +1130,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       
       ElementNode elementNode = this.getIncidence().get(i);
       
-      Representation repr = ((BemNode) elementNode.getNode()).getDgn().getRepresentation(); 
+      Representation repr = ((BemNode) getIncidence().get(i).getNode()).getDgn().getRepresentation();
       
       AnalysisModel am = repr.getAnalysisModel(); 
       
@@ -1050,22 +1142,28 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
       IMatrix matrixEo = am.getDualInternalVariablesOperator(((BemNode) elementNode.getNode()).getDgn().getMaterial().getPs());
       
-      IPoint3d incidPointCartCoord = elementNode.getNode().getPoint();
-      
-      IPoint3d incidPointNatCoord = this.getNaturalCoords(incidPointCartCoord);
-      
-      double mFunctionValue = calcMfunction(incidPointNatCoord);
-      
-      IVector graPhiVector = this.getGradPhiVector(incidPointNatCoord);
+      if(i == 0){
+        
+        mFunctionValue = mFunctionPoint1;
+        
+        graPhiVector = geometGradVectorPoint1;
+        
+        mMatrix = mMatrixPoint1;
+        
+      } else {
+        
+        mFunctionValue = mFunctionPoint2;
+        
+        graPhiVector = geometGradVectorPoint2;
+        
+        mMatrix = mMatrixPoint2;
+        
+      }
     
      //-----------------------------------------------------------------------------------
         
      IMatrix gradPhiMatrix = ((BemAnalysisModel) am)
         .getSymmetricPartOfAGradientVectorAsMatrix(graPhiVector);
-    
-     IMatrix mMatrix = this.calcMmatrix(incidPointCartCoord);
-    
-     IMatrix jMatrix = this.calcJmatrix();
      
      //-----------------------------------------------------------------------------------
     
@@ -1119,9 +1217,6 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     }
     
     }
-    
-    setShape(new BQ1Other2(aCoefficient, bCoefficient, cCoefficient, getCartesianNodalCoordsMatrix()));
-    
     
     dfdu_Total.setElement(0, 0, dfdu_1.getElement(0, 0));
     dfdu_Total.setElement(0, 1, dfdu_1.getElement(0, 1));
@@ -1666,6 +1761,10 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
     setShape(new BQ4()); 
     
+    IMatrix jMatrix = calcJmatrix();
+    
+    this.setJmatrix(jMatrix);
+    
     for(int j = 0; j < getIncidence().size(); j++){
       
       ElementNode nAux = getIncidence().get(j);
@@ -1685,9 +1784,25 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     
       IMatrix mMatrix = calcMmatrix(pCartCoord);
       
-      IMatrix jMatrix = calcJmatrix();
-      
       double mFunction = calcMfunction(pNatCoord);
+      
+      if(j == 0){
+        
+        setMmatrixPoint1(mMatrix);
+        
+        setGeometGradVectorPoint1(geomGradVector);
+        
+        setMfunctionPoint1(mFunction);
+        
+      } else {
+        
+        setMmatrixPoint2(mMatrix);
+        
+        setGeometGradVectorPoint2(geomGradVector);
+        
+        setMfunctionPoint2(mFunction);
+        
+      }
     
       ((BemDegenerationForCsda) bnAux.getDgn()).setGeometricGradientVector(geomGradVector);
     
@@ -1752,11 +1867,11 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
     
     IVector normal = new IVector(am.getDominion());
-//    normal.setElement(0, n1);
-//    normal.setElement(1, n2);
+    normal.setElement(0, n1);
+    normal.setElement(1, n2);
     //---------------------------------
-    normal.setElement(0, +1.0);  
-    normal.setElement(1, 0.0);
+    //normal.setElement(0, +1.0);  
+    //normal.setElement(1, 0.0);
     //---------------------------------
     normal.scale(1.0 / normal.norm());
 
@@ -2267,7 +2382,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
     IPoint3d pinit = getEdgePoint(geomIncOfDiscontInitialEdge, initDiscontPos);
     
-    this.pinit = pinit;
+    this.initDiscontPoint = pinit;
 
     try {
       setGeomIncAffectedByDispJump(pinit, discontNormal);
@@ -2279,7 +2394,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
     IPoint3d pfinal = getEdgeInterceptionPoint(pinit, discontNormal);
     
-    this.pfinal = pfinal;
+    this.finalDiscontPoint = pfinal;
 
     setFinalDiscontPos(getEdgePoint1DCoord(geomIncOfDiscontFinalEdge, pfinal));
 
