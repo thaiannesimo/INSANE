@@ -354,7 +354,7 @@ public class SolverClass implements Runnable {
           currentLocalAssembler.setModel(pl.getModel());
         
           //Débora 12-03-19 comentando para não persistir os resultados do problema local
-          //  pl.getModel().addObserver(pl);
+         //   pl.getModel().addObserver(pl);
 
           // adding local name
           pl.getModel().setLabel(((GlobalLocalNonLinearNew) p.getSolution()).getLocalPath().get(i));

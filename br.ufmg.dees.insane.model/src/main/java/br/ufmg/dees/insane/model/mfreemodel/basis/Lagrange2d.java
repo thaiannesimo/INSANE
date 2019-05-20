@@ -87,7 +87,7 @@ public class Lagrange2d extends Polynomial {
       for (int j = 0; j < nm; j++) {
         // if ((i + j) <= n) {
         p.setElement(k, Math.pow(x, j) * Math.pow(y, i));
-        // System.out.println("[" + k + "] = x^" + j + " . y^" + i);
+      //   System.out.println("[" + k + "] = x^" + j + " . y^" + i);
         k++;
         // }
       }

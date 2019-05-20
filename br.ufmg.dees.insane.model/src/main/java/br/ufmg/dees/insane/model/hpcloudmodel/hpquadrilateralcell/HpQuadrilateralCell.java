@@ -250,6 +250,7 @@ public class HpQuadrilateralCell extends QuadrilateralCell {
       MfreeNode node = nodes.next();
       for (int i = 0; i < incidence.size(); i++) {
         MfreeNode mfNode = (MfreeNode) incidence.get(i).getNode();
+       // System.out.println("node label " + mfNode.getLabel());
         // if (node.isInside(incidence.get(i).getPoint())) {
         // if (mfNode.isInside(node)) {
         if (node.isInside(mfNode)) {
