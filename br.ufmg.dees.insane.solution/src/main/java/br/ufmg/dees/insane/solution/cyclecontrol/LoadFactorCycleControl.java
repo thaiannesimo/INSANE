@@ -1,4 +1,4 @@
-package cyclecontrol;
+package br.ufmg.dees.insane.solution.cyclecontrol;
 
 import br.ufmg.dees.insane.solution.StaticCyclicEquilibriumPath;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;

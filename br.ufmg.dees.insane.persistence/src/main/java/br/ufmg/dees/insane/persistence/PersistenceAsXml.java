@@ -283,6 +283,9 @@ import br.ufmg.dees.insane.solution.ModeSuperposition;
 import br.ufmg.dees.insane.solution.NewmarkBeta;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.Solution.SolutionFactory;
+import br.ufmg.dees.insane.solution.cyclecontrol.CountingStepsCycleControl;
+import br.ufmg.dees.insane.solution.cyclecontrol.LoadFactorCycleControl;
+import br.ufmg.dees.insane.solution.cyclecontrol.LoadLimitCycleControl;
 import br.ufmg.dees.insane.solution.StaticCyclicEquilibriumPath;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -385,9 +388,6 @@ import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
 
-import cyclecontrol.CountingStepsCycleControl;
-import cyclecontrol.LoadFactorCycleControl;
-import cyclecontrol.LoadLimitCycleControl;
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 

@@ -1,4 +1,4 @@
-package cyclecontrol;
+package br.ufmg.dees.insane.solution.cyclecontrol;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;

@@ -29,9 +29,8 @@ package br.ufmg.dees.insane.solution;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.solution.cyclecontrol.CycleControl;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-
-import cyclecontrol.CycleControl;
 
 /**
  * A class defining a Static Cyclic Equilibrium Path.
