@@ -499,9 +499,9 @@ public class GFemParametric extends SolidMech {
 		GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
 		
     boolean print = false; 
-    if(e.getLabel().equals("E28")) {
+    if(e.getLabel().equals("E3")) {
       
-      System.out.println("Elemento Enriquecido");
+      IConsole.println("E3");
       print = true;
     } 
     

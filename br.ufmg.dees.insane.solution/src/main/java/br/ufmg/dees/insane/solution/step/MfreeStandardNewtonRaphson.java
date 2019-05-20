@@ -719,7 +719,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
     this.rPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.r);
     
     System.out.println("\nr = " + r);
-  
+    System.out.println("\nnorma r = " + r.norm());
     dxq.zero();
     dxqMfree.zero();
     currentIteration = 1;
@@ -760,11 +760,11 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
       this.f = assembler.getFp();
       this.fPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.f);
       System.out.println("\nf = " + f);
-
+      System.out.println("\nnorma f = " + f.norm());
       this.q.sub(this.r, this.f);
       this.qPhysical = ((MfreeAssembler) this.assembler).getPhysicalVector(this.q);
       System.out.println("\nq = " + q);
-      
+      System.out.println("\nnorma q = " + q.norm());
       setConvergence();
       this.hasChanged();
       this.setChanged();
