@@ -506,9 +506,9 @@ public class SlfiCmMicropolarMazarsB extends IsotropicConstitutiveModelFilter im
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmMicropolarMazarsB.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmMicropolarMazarsB.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmMicropolarMazarsB.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmMicropolarMazarsB.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmMicropolarMazarsB.SDAMAGE, 0.0);
+    previous.put(SlfiCmMicropolarMazarsB.TDAMAGE, 0.0);
     // Tensor strp = new Tensor(2);
     previous.put(SlfiCmMicropolarMazarsB.GENERALIZED_STRAIN_TENSOR, new Tensor(2, 6));
     previous.put(SlfiCmMicropolarMazarsB.GENERALIZED_STRESS_TENSOR, new Tensor(2, 6));
@@ -521,13 +521,13 @@ public class SlfiCmMicropolarMazarsB extends IsotropicConstitutiveModelFilter im
     previous.put(SlfiCmMicropolarMazarsB.D_ALPHA_T, 0.0);
     previous.put(SlfiCmMicropolarMazarsB.D_ALPHA_C, 0.0);
 
-    previous.put(SlfiCmMicropolarMazarsB.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmMicropolarMazarsB.LOADING_FUNCTION, 0.0);
     double k0 = ((MazarsMicropolarDamage) mat).getMaterialValues(MazarsMicropolarDamage.KAPPA_0);
     previous.put(SlfiCmMicropolarMazarsB.KAPPA, k0);
 
-    cv.put(SlfiCmMicropolarMazarsB.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmMicropolarMazarsB.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmMicropolarMazarsB.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmMicropolarMazarsB.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmMicropolarMazarsB.SDAMAGE, 0.0);
+    cv.put(SlfiCmMicropolarMazarsB.TDAMAGE, 0.0);
     // Tensor strcv = new Tensor(2);
     cv.put(SlfiCmMicropolarMazarsB.GENERALIZED_STRAIN_TENSOR, new Tensor(2, 6));
     cv.put(SlfiCmMicropolarMazarsB.GENERALIZED_STRESS_TENSOR, new Tensor(2, 6));
@@ -540,7 +540,7 @@ public class SlfiCmMicropolarMazarsB extends IsotropicConstitutiveModelFilter im
     cv.put(SlfiCmMicropolarMazarsB.D_ALPHA_T, 0.0);
     cv.put(SlfiCmMicropolarMazarsB.D_ALPHA_C, 0.0);
 
-    cv.put(SlfiCmMicropolarMazarsB.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmMicropolarMazarsB.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmMicropolarMazarsB.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));

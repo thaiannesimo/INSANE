@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.crosssection.model.CrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crosssection.model.GenericPolygonCrossSectionGeometricModel;
+import br.ufmg.dees.insane.ui.rich.crosssection.model.RectangularCrossSectionGeometricModel;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.CrossSectionView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -210,10 +211,17 @@ public class CrossSectionController extends Controller {
     }
   }
 
+  
+  
   @Override
   public synchronized Rectangle2D.Double findMinMax() {
-
-    return null;
+    RectangularCrossSectionGeometricModel cS = (RectangularCrossSectionGeometricModel) this.model;
+    double yMin = cS.getH() - (1.0 / 100) * cS.getB();
+    double yMax = cS.getH() + (1.0 / 100) * cS.getB();
+    double xMin = cS.getB() - (1.0 / 100) * cS.getB();
+    double xMax = cS.getB() + (1.0 / 100) * cS.getB();
+    Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
+    return limits;
   }
 
   @Override

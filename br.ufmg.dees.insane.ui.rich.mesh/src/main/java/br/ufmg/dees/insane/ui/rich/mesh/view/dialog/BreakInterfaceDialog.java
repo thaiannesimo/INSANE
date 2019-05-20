@@ -52,130 +52,130 @@ import javax.swing.WindowConstants;
  */
 public class BreakInterfaceDialog extends JDialog implements ActionListener {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	// labels
-	private JLabel label1;
+  // labels
+  private JLabel label1;
 
-	// fields
-	private DecimalField fieldInterfaceDimension;
+  // fields
+  private DecimalField fieldInterfaceDimension;
 
-	// buttons
-	private JButton okButton;
-	private JButton closeButton;
+  // buttons
+  private JButton okButton;
+  private JButton closeButton;
 
-	private InternalInterfacePlaneMesh intFrame;
-	private ResourceBundle bundle;
-	private double h;
+  private InternalInterfacePlaneMesh intFrame;
+  private ResourceBundle bundle;
+  private double h;
 
-	/**
-	 * The constructor.
-	 * 
-	 * @param parent parent
-	 * @param modal  modal
-	 */
-	public BreakInterfaceDialog(InternalInterface parent, boolean modal) {
-		super(parent.getOwner(), modal);
-		this.intFrame = (InternalInterfacePlaneMesh)parent;
-		this.bundle = ResourceBundle.getBundle("UiRichPrep", intFrame.getOwner().getLocale());
-		initComponents();
-	}
+  /**
+   * The constructor.
+   * 
+   * @param parent parent
+   * @param modal modal
+   */
+  public BreakInterfaceDialog(InternalInterface parent, boolean modal) {
+    super(parent.getOwner(), modal);
+    this.intFrame = (InternalInterfacePlaneMesh) parent;
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", intFrame.getOwner().getLocale());
+    initComponents();
+  }
 
-	/**
-	 * initComponents.
-	 */
-	public void initComponents() {
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-		this.setIconImage(ico);
+  /**
+   * initComponents.
+   */
+  public void initComponents() {
+    Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    this.setIconImage(ico);
 
-		Dimension dim = new Dimension(290, 110);
-		this.setSize(dim);
-		this.setPreferredSize(dim);
-		this.setMaximumSize(dim);
-		this.setMinimumSize(dim);
+    Dimension dim = new Dimension(290, 110);
+    this.setSize(dim);
+    this.setPreferredSize(dim);
+    this.setMaximumSize(dim);
+    this.setMinimumSize(dim);
 
-		this.setResizable(false);
-		this.setLocationRelativeTo(this.intFrame.getOwner());
-		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    this.setResizable(false);
+    this.setLocationRelativeTo(this.intFrame.getOwner());
+    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		getContentPane().setLayout(null);
+    getContentPane().setLayout(null);
 
-		// label 1
-		label1 = new JLabel();
-		label1.setText("Interface dimension (H):");
-		label1.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(label1);
-		label1.setBounds(10, 5, 150, 25);
+    // label 1
+    label1 = new JLabel();
+    label1.setText("Interface dimension (H):");
+    label1.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(label1);
+    label1.setBounds(10, 5, 150, 25);
 
-		// field number of divisions
-		fieldInterfaceDimension = new DecimalField();
-		fieldInterfaceDimension.setText(""+((BreakMeshInInterfaceElementsCommand)intFrame.getCmdBreakMeshInInterfaceElements()).getH());
-		fieldInterfaceDimension.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(fieldInterfaceDimension);
-		fieldInterfaceDimension.setBounds(160, 5, 100, 25);
-//		fieldInterfaceDimension.addFocusListener(new FocusListener() {
-//
-//			public void focusGained(FocusEvent e) {
-//				fieldInterfaceDimension.setSelectionStart(0);
-//				fieldInterfaceDimension.setSelectionEnd(fieldInterfaceDimension.getText().length());
-//			}
-//
-//			public void focusLost(FocusEvent e) {
-//				// TODO Auto-generated method stub
-//			}
-//
-//		});
+    // field number of divisions
+    fieldInterfaceDimension = new DecimalField();
+    fieldInterfaceDimension.setText("" + ((BreakMeshInInterfaceElementsCommand) intFrame.getCmdBreakMeshInInterfaceElements()).getH());
+    fieldInterfaceDimension.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(fieldInterfaceDimension);
+    fieldInterfaceDimension.setBounds(160, 5, 100, 25);
+    // fieldInterfaceDimension.addFocusListener(new FocusListener() {
+    //
+    // public void focusGained(FocusEvent e) {
+    // fieldInterfaceDimension.setSelectionStart(0);
+    // fieldInterfaceDimension.setSelectionEnd(fieldInterfaceDimension.getText().length());
+    // }
+    //
+    // public void focusLost(FocusEvent e) {
+    // // TODO Auto-generated method stub
+    // }
+    //
+    // });
 
-		// ok button
-		okButton = new JButton();
-		okButton.setText("OK");
-		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(okButton);
-		okButton.setBounds(95, 35, 80, 25);
-		okButton.addActionListener(new ActionListener() {
+    // ok button
+    okButton = new JButton();
+    okButton.setText("OK");
+    okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(okButton);
+    okButton.setBounds(95, 35, 80, 25);
+    okButton.addActionListener(new ActionListener() {
 
-			public void actionPerformed(ActionEvent event) {
+      public void actionPerformed(ActionEvent event) {
 
-				boolean ok = true;
-				try {
-					h = Double.parseDouble(fieldInterfaceDimension.getText());
-				} catch (Exception e) {
-					h = 0;
-					ok = false;
-				}
+        boolean ok = true;
+        try {
+          h = Double.parseDouble(fieldInterfaceDimension.getText());
+        } catch (Exception e) {
+          h = 0;
+          ok = false;
+        }
 
-				if (ok) {
-					((BreakMeshInInterfaceElementsCommand)intFrame.getCmdBreakMeshInInterfaceElements()).setH(h);
-					close();
-				}
-			}
-		});
+        if (ok) {
+          ((BreakMeshInInterfaceElementsCommand) intFrame.getCmdBreakMeshInInterfaceElements()).setH(h);
+          close();
+        }
+      }
+    });
 
-		// close button
-		closeButton = new JButton();
-		closeButton.setText(bundle.getString("dlgClose"));
-		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(closeButton);
-		closeButton.setBounds(180, 35, 80, 25);
-		closeButton.addActionListener(new ActionListener() {
+    // close button
+    closeButton = new JButton();
+    closeButton.setText(bundle.getString("dlgClose"));
+    closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(closeButton);
+    closeButton.setBounds(180, 35, 80, 25);
+    closeButton.addActionListener(new ActionListener() {
 
-			public void actionPerformed(ActionEvent event) {
-				close();
-			}
-		});
+      public void actionPerformed(ActionEvent event) {
+        close();
+      }
+    });
 
-	}
+  }
 
-	/**
-	 * The method disposes this dialog.
-	 */
-	private void close() {
-		this.dispose();
-	}
+  /**
+   * The method disposes this dialog.
+   */
+  private void close() {
+    this.dispose();
+  }
 
-	@Override
-	public void actionPerformed(ActionEvent e) {
-		// TODO Auto-generated method stub
-	}
+  @Override
+  public void actionPerformed(ActionEvent e) {
+    // TODO Auto-generated method stub
+  }
 
 }

@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.MazarsMisesDruckerPragerMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMisesDruckerPragerMaterial;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -434,24 +434,24 @@ public class SlfiCmModifiedMazarsDruckerPrager extends IsotropicConstitutiveMode
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmModifiedMazarsDruckerPrager.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmModifiedMazarsDruckerPrager.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmModifiedMazarsDruckerPrager.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmModifiedMazarsDruckerPrager.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmModifiedMazarsDruckerPrager.SDAMAGE, 0.0);
+    previous.put(SlfiCmModifiedMazarsDruckerPrager.TDAMAGE, 0.0);
 
-    previous.put(SlfiCmModifiedMazarsDruckerPrager.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmModifiedMazarsDruckerPrager.LOADING_FUNCTION, 0.0);
     double k0 = ((MazarsMisesDruckerPragerMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmModifiedMazarsDruckerPrager.KAPPA, k0);
 
-    cv.put(SlfiCmModifiedMazarsDruckerPrager.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmModifiedMazarsDruckerPrager.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmModifiedMazarsDruckerPrager.TDAMAGE, new Double(0.0));
-    cv.put(SlfiCmModifiedMazarsDruckerPrager.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    cv.put(SlfiCmModifiedMazarsDruckerPrager.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmModifiedMazarsDruckerPrager.SDAMAGE, 0.0);
+    cv.put(SlfiCmModifiedMazarsDruckerPrager.TDAMAGE, 0.0);
+    cv.put(SlfiCmModifiedMazarsDruckerPrager.HARDENING_SOFTENING_POTENTIAL, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmModifiedMazarsDruckerPrager.STRAIN_TENSOR, strcv);
     cv.put(SlfiCmModifiedMazarsDruckerPrager.STRAIN_EIGENVALUES, strcv);
     cv.put(SlfiCmModifiedMazarsDruckerPrager.STRAIN_EIGENVECTORS, new IMatrix(3, 3));
 
-    cv.put(SlfiCmModifiedMazarsDruckerPrager.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmModifiedMazarsDruckerPrager.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmModifiedMazarsDruckerPrager.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));

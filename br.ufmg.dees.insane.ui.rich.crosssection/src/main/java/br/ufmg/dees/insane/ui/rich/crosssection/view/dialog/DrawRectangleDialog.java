@@ -192,6 +192,8 @@ public class DrawRectangleDialog extends JDialog {
     cancelButton.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent event) {
+        ((IView) intFrame.getView()).getDrawingArea().recompose();
+        ((IView) intFrame.getView()).getDrawingArea().display();
         close();
       }
     });

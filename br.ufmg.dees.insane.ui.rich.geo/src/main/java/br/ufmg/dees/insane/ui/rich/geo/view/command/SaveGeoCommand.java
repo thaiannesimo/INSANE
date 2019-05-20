@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.ui.rich.geo.view.command;
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.persistence.HedsPersistence;
+import br.ufmg.dees.insane.persistence.heds.HedsPersistence;
 
 import java.io.File;
 import java.nio.file.FileSystems;

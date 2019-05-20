@@ -1,9 +1,8 @@
 package br.ufmg.dees.insane.util.linearalgebra;
 
-import java.io.Serializable;
-
 import cern.colt.matrix.tdouble.impl.DenseDoubleMatrix2D;
 
+import java.io.Serializable;
 
 public class DenseColtMatrix extends IMatrix implements Serializable, Cloneable {
   

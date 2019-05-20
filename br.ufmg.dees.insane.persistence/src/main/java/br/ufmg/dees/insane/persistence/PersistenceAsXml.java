@@ -84,7 +84,6 @@ import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
-import br.ufmg.dees.insane.materialmedia.material.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.BondLaw;
 import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgEs;
@@ -92,51 +91,53 @@ import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgLs;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveLawXu;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
-import br.ufmg.dees.insane.materialmedia.material.DamageableMaterial;
-import br.ufmg.dees.insane.materialmedia.material.DeBorstMaterial;
-import br.ufmg.dees.insane.materialmedia.material.DeVreeMaterial;
-import br.ufmg.dees.insane.materialmedia.material.DeVreeMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.ConcreteNB1;
 import br.ufmg.dees.insane.materialmedia.material.DoerrBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.DruckerPrager;
 import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialmedia.material.EligehausenBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialSoftening;
-import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.GeneralIsotropicDeviatoricVolumetricDamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.GeneralIsotropicDeviatoricVolumetricMicroPolarMazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.HawkinsBondLaw;
-import br.ufmg.dees.insane.materialmedia.material.IfiMaterial;
-import br.ufmg.dees.insane.materialmedia.material.JuMaterial;
-import br.ufmg.dees.insane.materialmedia.material.JuMicropolarMaterial;
-import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMaterial;
-import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMicropolarMaterial;
-import br.ufmg.dees.insane.materialmedia.material.LemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LinearBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
-import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMicropolarMaterial;
-import br.ufmg.dees.insane.materialmedia.material.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MazarsMicropolarMaterial;
-import br.ufmg.dees.insane.materialmedia.material.MazarsMisesDruckerPragerMaterial;
-import br.ufmg.dees.insane.materialmedia.material.MazarsModifiedDamage;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MomentCurvatureMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Ottosen;
 import br.ufmg.dees.insane.materialmedia.material.PolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialmedia.material.PolarVonMises;
-import br.ufmg.dees.insane.materialmedia.material.PseudoRankineDamage;
-import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
-import br.ufmg.dees.insane.materialmedia.material.SimoJuMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Steel;
 import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialmedia.material.ThermalIsotropicMaterial;
-import br.ufmg.dees.insane.materialmedia.material.ThermoForceMaterial;
-import br.ufmg.dees.insane.materialmedia.material.VolumetricDeviatoricMaterial;
-import br.ufmg.dees.insane.materialmedia.material.VolumetricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.BidissipativeMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeBorstMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.IfiMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMisesDruckerPragerMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsModifiedDamage;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.ThermoForceMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricDeviatoricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawBiLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuumPolynomial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
@@ -374,6 +375,8 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
+
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -387,10 +390,6 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
-
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
-
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and
@@ -994,11 +993,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       String solutionName = (solElement.getAttributeValue(new QName(null, "class"))).trim();
       solution = SolutionFactory.createInstance(solutionName);
       String text;
-      
+
       if (solution instanceof GlobalLocal) {
         ((GlobalLocal) solution).setGlobalPath(fileName);
       }
-      
+
       // Read "<NumMaxSteps ...>"
       OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxSteps"));
       if (!(xmlElement == null)) {
@@ -1010,9 +1009,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       xmlElement = solElement.getFirstChildWithName(new QName(ns, "SolverType"));
       if (xmlElement != null) {
         text = xmlElement.getText().trim();
-        //Solvertype = 6 default Crout
+        // Solvertype = 6 default Crout
         if (text.equals("")) {
-          text = "6";
+          text = "1";
         }
         SolverType solverType = Solver.getSolverType(Integer.parseInt(text));
         solution.setSolverType(solverType);
@@ -1937,7 +1936,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         localizationDm = new LocalizationAnalysisDataManager(this.getModel());
         localizationDm.setActive(isLocalization);
         model.setLocalizationDataManager(localizationDm);
-        
+
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
       System.out.println("Error fill Localization Analysis Data Manager!");
@@ -1945,7 +1944,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
     }
   }
-  
+
   /**
    * This method fill the problem driver.
    * 
@@ -2113,7 +2112,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                  * <MasterDOFs>false 3</MasterDOFs> indicates that the first dof
                  * has no master-slave relation, while the second dof is related
                  * to the same of the node "3". Works only for linear and
-                 * omogeneous relations, with no multiple slave relations.
+                 * homogeneous relations, with no multiple slave relations.
                  */
                 // TODO eventually generalize the approach
                 xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "MasterDOFs"));
@@ -2888,6 +2887,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(Steel.YIELDING, Double.parseDouble(text));
             }
+         // Read "<HARDENING ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Hardening"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(Steel.HARDENING, Double.parseDouble(text));
+            }
+            // Read "<EpsilonMax ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EpsilonMax"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(Steel.EPSILON_MAX, Double.parseDouble(text));
+            }
+            
             // Read "<Yielding ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
             if (!(xmlElement == null)) {
@@ -2900,6 +2912,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(MicromorphicMaterial.YIELDING, Double.parseDouble(text));
             }
+            
+            
             // Read "<HardeningModulus ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
             if (!(xmlElement == null)) {
@@ -2959,6 +2973,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
               mat.setMaterialValues(Concrete.F_CK, Double.parseDouble(text));
+            }
+            // Read "<RushEffect ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "RushEffect"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(ConcreteNB1.RUSH, Double.parseDouble(text));
+            }
+            // Read "<Gamma_C ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Gamma_C"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(ConcreteNB1.GAMMA_C, Double.parseDouble(text));
             }
             // Read "<Fc ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fc"));
@@ -4420,7 +4446,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         double k0 = yielding / elasticity;
         ((HardeningLawLinear) inl).setKappa0(k0);
       }
-      inl.getInelasticLawValues().put(InelasticLaw.ELASTIC_MODULUS,mat.getMaterialValues(Material.ELASTICITY));
+      inl.getInelasticLawValues().put(InelasticLaw.ELASTIC_MODULUS, mat.getMaterialValues(Material.ELASTICITY));
     }
     if (inl instanceof HardeningLawExponential) {
       internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "ALPHA"));
@@ -7837,7 +7863,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (model instanceof NonLocalFemModel) {
       fillFileFromNonLocalParameters();
     }
-    fillFileFromLocalizationAnalysis(); 
+    fillFileFromLocalizationAnalysis();
     fillFileFromProblemDriver();
     fillFileFromGlobalAnalysisModel();
     fillFileFromIntegrationScheme();
@@ -8353,17 +8379,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillFileFromLocalizationAnalysis() {
     try {
       // Creating element "Localization Analysis"
-      if (model.getLocalizationDataManager()!=null) {
+      if (model.getLocalizationDataManager() != null) {
         OMElement elmLocalizationAnalysis = fac.createOMElement("LocalizationAnalysis", omNs);
         elmLocalizationAnalysis.addChild(fac.createOMText(String.valueOf(true)));
         elmModel.addChild(elmLocalizationAnalysis);
         docOutput = root;
-      } 
+      }
     } catch (Exception e) {
       System.out.println("Error fill file from model atributes");
     }
   }
-  
+
   /**
    * This Method fill a xml file with model attributes data.
    */
@@ -8558,6 +8584,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Steel.YIELDING))));
           elmMaterial.addChild(elmYielding);
         }
+        
+        if (material.getMaterialValues().containsKey(Steel.HARDENING)) {
+          // Creating element "Yielding"
+          OMElement elmHardening = fac.createOMElement("Hardening", omNs);
+          elmHardening.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Steel.HARDENING))));
+          elmMaterial.addChild(elmHardening);
+        }
+        
+        if (material.getMaterialValues().containsKey(Steel.EPSILON_MAX)) {
+          // Creating element "Yielding"
+          OMElement elmEpsilonMax = fac.createOMElement("EpsilonMax", omNs);
+          elmEpsilonMax.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Steel.EPSILON_MAX))));
+          elmMaterial.addChild(elmEpsilonMax);
+        }
 
         if (material.getMaterialValues().containsKey(ElastoPlasticMaterial.HARDENING_MODULUS)) {
           // Creating element "HardeningModulus"
@@ -8620,6 +8660,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement elmFck = fac.createOMElement("Fck", omNs);
           elmFck.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_CK))));
           elmMaterial.addChild(elmFck);
+        }
+        
+        if (material.getMaterialValues().containsKey(ConcreteNB1.RUSH)) {
+          // Creating element "RushEffect"
+          OMElement elmRush = fac.createOMElement("RushEffect", omNs);
+          elmRush.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteNB1.RUSH))));
+          elmMaterial.addChild(elmRush);
+        }
+        
+        if (material.getMaterialValues().containsKey(ConcreteNB1.GAMMA_C)) {
+          // Creating element "Fck"
+          OMElement elmgc = fac.createOMElement("Gamma_C", omNs);
+          elmgc.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteNB1.GAMMA_C))));
+          elmMaterial.addChild(elmgc);
         }
 
         if (material.getMaterialValues().containsKey(Concrete.F_C)) {
@@ -9924,100 +9978,108 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             k++;
           }
         }
-//        if (dg instanceof CrossSection) {
-//
-//          HalfEdgeDataStructure dataStructure;
-//          if (crossSectionData != null) {
-//            dataStructure = crossSectionData.get(dg.getLabel());
-//          } else {
-//            dataStructure = null;
-//          }
-//
-//          // checks if the cross section was created with the editor
-//          if (dataStructure != null) {
-//
-//            OMElement elmDegenerationGeometry = fac.createOMElement("DegenerationGeometry", omNs);
-//            elmDegeneration.addChild(elmDegenerationGeometry);
-//            elmDegenerationGeometry.addAttribute("label", "" + dg.getLabel(), null);
-//            // elmdegenerationsGeometryList.addChild(elmDegenerationGeometry);
-//
-//            // The point and its label
-//            IPoint3d p;
-//            String l;
-//
-//            OMElement elmVerticesList = fac.createOMElement("DGVerticesList", omNs);
-//
-//            elmDegenerationGeometry.addChild(elmVerticesList);
-//
-//            // Creating DOM elements "IPoint3d"
-//            ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
-//            ArrayList<String> labelList = new ArrayList<String>();
-//
-//            for (int j = 0; j < dataStructure.getVerticesList().size(); j++) {
-//              pointList.add(dataStructure.getVerticesList().get(j).getCoords());
-//              labelList.add(dataStructure.getVerticesList().get(j).getId());
-//            }
-//
-//            // The vertices list
-//            ListIterator<IPoint3d> points = pointList.listIterator();
-//            ListIterator<String> labels = labelList.listIterator();
-//
-//            while (points.hasNext()) {
-//              p = points.next();
-//              l = labels.next();
-//              // Creating element "Degeneration"
-//              OMElement elmVertex = fac.createOMElement("DGVertex", omNs);
-//              elmVertex.addAttribute("label", "" + l, null);
-//
-//              OMElement elmCoord = fac.createOMElement("Coord", omNs);
-//              fmt.applyPattern("###0.000000000000");
-//              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getX()))));
-//              elmCoord.addChild(fac.createOMText(" "));
-//              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getY()))));
-//              elmCoord.addChild(fac.createOMText(" "));
-//              elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getZ()))));
-//              elmVertex.addChild(elmCoord);
-//
-//              elmVerticesList.addChild(elmVertex);
-//            }
-//
-//            // the face
-//            Face f;
-//            // The material points list
-//            ListIterator<Face> faces = dataStructure.getFacesList().listIterator();
-//            while (faces.hasNext()) {
-//              f = faces.next();
-//              // IPoint3d mp = (IPoint3d)f.getValue("point");
-//              OMElement elmMaterialPointGeometry = fac.createOMElement("MaterialPointGeometry", omNs);
-//              elmMaterialPointGeometry.addAttribute("label", "" + f.getId(), null);
-//
-//              ArrayList<String> vLabel = new ArrayList<String>();
-//              // Composing the incidence list
-//              for (int j = 0; j < f.getLoopList().get(0).getHalfEdgeList().size(); j++) {
-//                String idS = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVStart().getId();
-//                String idE = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVEnd().getId();
-//                if (!vLabel.contains(idS)) {
-//                  vLabel.add(idS);
-//                }
-//                if (!vLabel.contains(idE)) {
-//                  vLabel.add(idE);
-//                }
-//              }
-//
-//              OMElement elmIncidence = fac.createOMElement("Incidence", omNs);
-//              elmIncidence.addChild(fac.createOMText(vLabel.get(0)));
-//              elmIncidence.addChild(fac.createOMText(" "));
-//              elmIncidence.addChild(fac.createOMText(vLabel.get(1)));
-//              elmIncidence.addChild(fac.createOMText(" "));
-//              elmIncidence.addChild(fac.createOMText(vLabel.get(2)));
-//              elmIncidence.addChild(fac.createOMText(" "));
-//              elmIncidence.addChild(fac.createOMText(vLabel.get(3)));
-//
-//              elmMaterialPointGeometry.addChild(elmIncidence);
-//              elmDegenerationGeometry.addChild(elmMaterialPointGeometry);
-//            }
-//          }
-//        }
+        // if (dg instanceof CrossSection) {
+        //
+        // HalfEdgeDataStructure dataStructure;
+        // if (crossSectionData != null) {
+        // dataStructure = crossSectionData.get(dg.getLabel());
+        // } else {
+        // dataStructure = null;
+        // }
+        //
+        // // checks if the cross section was created with the editor
+        // if (dataStructure != null) {
+        //
+        // OMElement elmDegenerationGeometry =
+        // fac.createOMElement("DegenerationGeometry", omNs);
+        // elmDegeneration.addChild(elmDegenerationGeometry);
+        // elmDegenerationGeometry.addAttribute("label", "" + dg.getLabel(),
+        // null);
+        // // elmdegenerationsGeometryList.addChild(elmDegenerationGeometry);
+        //
+        // // The point and its label
+        // IPoint3d p;
+        // String l;
+        //
+        // OMElement elmVerticesList = fac.createOMElement("DGVerticesList",
+        // omNs);
+        //
+        // elmDegenerationGeometry.addChild(elmVerticesList);
+        //
+        // // Creating DOM elements "IPoint3d"
+        // ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
+        // ArrayList<String> labelList = new ArrayList<String>();
+        //
+        // for (int j = 0; j < dataStructure.getVerticesList().size(); j++) {
+        // pointList.add(dataStructure.getVerticesList().get(j).getCoords());
+        // labelList.add(dataStructure.getVerticesList().get(j).getId());
+        // }
+        //
+        // // The vertices list
+        // ListIterator<IPoint3d> points = pointList.listIterator();
+        // ListIterator<String> labels = labelList.listIterator();
+        //
+        // while (points.hasNext()) {
+        // p = points.next();
+        // l = labels.next();
+        // // Creating element "Degeneration"
+        // OMElement elmVertex = fac.createOMElement("DGVertex", omNs);
+        // elmVertex.addAttribute("label", "" + l, null);
+        //
+        // OMElement elmCoord = fac.createOMElement("Coord", omNs);
+        // fmt.applyPattern("###0.000000000000");
+        // elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getX()))));
+        // elmCoord.addChild(fac.createOMText(" "));
+        // elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getY()))));
+        // elmCoord.addChild(fac.createOMText(" "));
+        // elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getZ()))));
+        // elmVertex.addChild(elmCoord);
+        //
+        // elmVerticesList.addChild(elmVertex);
+        // }
+        //
+        // // the face
+        // Face f;
+        // // The material points list
+        // ListIterator<Face> faces =
+        // dataStructure.getFacesList().listIterator();
+        // while (faces.hasNext()) {
+        // f = faces.next();
+        // // IPoint3d mp = (IPoint3d)f.getValue("point");
+        // OMElement elmMaterialPointGeometry =
+        // fac.createOMElement("MaterialPointGeometry", omNs);
+        // elmMaterialPointGeometry.addAttribute("label", "" + f.getId(), null);
+        //
+        // ArrayList<String> vLabel = new ArrayList<String>();
+        // // Composing the incidence list
+        // for (int j = 0; j < f.getLoopList().get(0).getHalfEdgeList().size();
+        // j++) {
+        // String idS =
+        // f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVStart().getId();
+        // String idE =
+        // f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVEnd().getId();
+        // if (!vLabel.contains(idS)) {
+        // vLabel.add(idS);
+        // }
+        // if (!vLabel.contains(idE)) {
+        // vLabel.add(idE);
+        // }
+        // }
+        //
+        // OMElement elmIncidence = fac.createOMElement("Incidence", omNs);
+        // elmIncidence.addChild(fac.createOMText(vLabel.get(0)));
+        // elmIncidence.addChild(fac.createOMText(" "));
+        // elmIncidence.addChild(fac.createOMText(vLabel.get(1)));
+        // elmIncidence.addChild(fac.createOMText(" "));
+        // elmIncidence.addChild(fac.createOMText(vLabel.get(2)));
+        // elmIncidence.addChild(fac.createOMText(" "));
+        // elmIncidence.addChild(fac.createOMText(vLabel.get(3)));
+        //
+        // elmMaterialPointGeometry.addChild(elmIncidence);
+        // elmDegenerationGeometry.addChild(elmMaterialPointGeometry);
+        // }
+        // }
+        // }
 
         if (dg instanceof PrescribedDegeneration) {
           // Creating elements "Area"
@@ -12526,8 +12588,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                         }
                         elmElmDegeneration.addChild(elmSectionStress);
 
-                        
-                        //BEGIN_CHANGE
+                        // BEGIN_CHANGE
                         // Creating elements "DiscontinuitySurface"
                         OMElement elmSectionDiscontSurface = fac.createOMElement(Degeneration.DISCONTINUITY_SURFACE, omNs);
                         fmt.applyPattern("0.000E00");
@@ -12539,8 +12600,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                           }
                         }
                         elmElmDegeneration.addChild(elmSectionDiscontSurface);
-                        //END_CHANGE
-                        
+                        // END_CHANGE
+
                       } else { // end if not mesh free model ?
                         // if ((Boolean)
                         // dg.getMeshFreeValues().get(Degeneration.SHOULD_PERSIST))

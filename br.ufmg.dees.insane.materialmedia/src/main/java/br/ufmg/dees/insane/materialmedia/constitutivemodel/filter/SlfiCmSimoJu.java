@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -211,28 +211,28 @@ public class SlfiCmSimoJu extends IsotropicConstitutiveModelFilter implements Se
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmSimoJu.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmSimoJu.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmSimoJu.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmSimoJu.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmSimoJu.SDAMAGE, 0.0);
+    previous.put(SlfiCmSimoJu.TDAMAGE, 0.0);
     Tensor strp = new Tensor(2);
     previous.put(SlfiCmSimoJu.STRAIN_TENSOR, strp);
 
-    previous.put(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    previous.put(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
-    previous.put(SlfiCmSimoJu.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmSimoJu.LOADING_FUNCTION, 0.0);
     double k0 = ((SimoJuMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmSimoJu.KAPPA, k0);
 
-    cv.put(SlfiCmSimoJu.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmSimoJu.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmSimoJu.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmSimoJu.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmSimoJu.SDAMAGE, 0.0);
+    cv.put(SlfiCmSimoJu.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmSimoJu.STRAIN_TENSOR, strcv);
 
-    cv.put(SlfiCmSimoJu.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmSimoJu.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmSimoJu.KAPPA, k0);
 
-    cv.put(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL, new Double(0.0)); ///////////
+    cv.put(SlfiCmSimoJu.HARDENING_SOFTENING_POTENTIAL, 0.0); ///////////
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

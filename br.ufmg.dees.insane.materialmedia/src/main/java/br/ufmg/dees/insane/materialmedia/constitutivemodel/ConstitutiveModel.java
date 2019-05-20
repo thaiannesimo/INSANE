@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetr
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDeviatoricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScAxisymmetricFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStrainFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressCrackCSDAFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressCrackCsdaFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScSolidFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmKirchhoffPlateFilter;
@@ -76,11 +76,11 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmModified
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmOliver;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmRmPlateSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazars;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCrackCSDA;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCrackCsda;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMicropolarMazarsA;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMicropolarMazarsB;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJu;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJuCrackCSDA;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJuCrackCsda;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfmmLeukartRamm;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmMicropolarOrthotropicDamageFilterA;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmMicropolarOrthotropicDamageFilterB;
@@ -615,7 +615,7 @@ public abstract class ConstitutiveModel {
     if (constModel.equals("SLFICM_SimoJu_CrackCSDA")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SimoJu_CrackCSDA");
-      SlfiCmSimoJuCrackCSDA filter = new SlfiCmSimoJuCrackCSDA();
+      SlfiCmSimoJuCrackCsda filter = new SlfiCmSimoJuCrackCsda();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if (constModel.equals("SLFICM_Micropolar_SimoJu")) {
@@ -687,7 +687,7 @@ public abstract class ConstitutiveModel {
     if (constModel.equals("SLFICM_SIDamage_Mazars_CrackCSDA")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Mazars_CrackCSDA");
-      SlfiCmSiDamageMazarsCrackCSDA filter = new SlfiCmSiDamageMazarsCrackCSDA();
+      SlfiCmSiDamageMazarsCrackCsda filter = new SlfiCmSiDamageMazarsCrackCsda();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }    
     if (constModel.equals("SLFICM_SIDamage_Micropolar_Mazars_A")) {
@@ -832,7 +832,7 @@ public abstract class ConstitutiveModel {
     if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_CrackCSDA_PlaneStress")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD_CrackCSDA");
-      MlfoCmFixedScPlaneStressCrackCSDAFilter filter = new MlfoCmFixedScPlaneStressCrackCSDAFilter();
+      MlfoCmFixedScPlaneStressCrackCsdaFilter filter = new MlfoCmFixedScPlaneStressCrackCsdaFilter();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrainMfree")

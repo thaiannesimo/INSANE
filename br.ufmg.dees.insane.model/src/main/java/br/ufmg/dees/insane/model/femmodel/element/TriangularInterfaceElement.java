@@ -25,7 +25,8 @@ public class TriangularInterfaceElement extends Triangular {
    *         element.
    */
   public IVector getPointInternalVariables(Degeneration dg) {
-    // Strategy to order the nodes of the given triangle, according to the larger side of the triangle, 
+    // Strategy to order the nodes of the given triangle, according to the
+    // larger side of the triangle,
     // and the clockwise.
     double dist1 = ((ElementNode) this.getNode(0)).getNode().getPoint().distance(((ElementNode) this.getNode(1)).getNode().getPoint());
     double dist2 = ((ElementNode) this.getNode(1)).getNode().getPoint().distance(((ElementNode) this.getNode(2)).getNode().getPoint());
@@ -52,9 +53,9 @@ public class TriangularInterfaceElement extends Triangular {
       n3 = ((ElementNode) this.getNode(0)).getNode();
       b = dist3;
     }
-    
-    //Obtaining the rotating characteristics of the triangle relative 
-    //to the new local coordinate system s and n.
+
+    // Obtaining the rotating characteristics of the triangle relative
+    // to the new local coordinate system s and n.
     double cosTeta = (n3.getX() - n2.getX()) / b;
     double senTeta = (n3.getY() - n2.getY()) / b;
 
@@ -82,7 +83,7 @@ public class TriangularInterfaceElement extends Triangular {
     double un2 = u.getElement(3);
     double us3 = u.getElement(4);
     double un3 = u.getElement(5);
-    
+
     IVector epsilonTilde = new IVector(3);
     double ets = (us3 - us2) / b;
     double etn = 0.0;
@@ -90,7 +91,7 @@ public class TriangularInterfaceElement extends Triangular {
     epsilonTilde.setElement(0, ets);
     epsilonTilde.setElement(1, etn);
     epsilonTilde.setElement(2, etns);
-   
+
     double a = n1.getPoint().distance(n2.getPoint());
     double b2 = Math.sqrt(Math.pow(a, 2.0) - Math.pow(h, 2.0));
     double alfa = b2 / b;
@@ -107,44 +108,45 @@ public class TriangularInterfaceElement extends Triangular {
     epsilonHat.setElement(0, ehs);
     epsilonHat.setElement(1, ehn);
     epsilonHat.setElement(2, ehns);
-    
+
     IVector epsilonLocal = epsilonTilde.add2(epsilonHat);
     dg.getRepresentation().getConstitutiveVariables().put("LOCAL_STRAINS", epsilonLocal);
 
-    //Tepsilon inversa
+    // Tepsilon inversa
     IMatrix teinv = new IMatrix(3, 3);
     teinv.setElement(0, 0, Math.pow(cosTeta, 2.0));
     teinv.setElement(0, 1, Math.pow(senTeta, 2.0));
-    teinv.setElement(0, 2,  -senTeta * cosTeta);
+    teinv.setElement(0, 2, -senTeta * cosTeta);
     teinv.setElement(1, 0, Math.pow(senTeta, 2.0));
     teinv.setElement(1, 1, Math.pow(cosTeta, 2.0));
-    teinv.setElement(1, 2,  senTeta * cosTeta);
+    teinv.setElement(1, 2, senTeta * cosTeta);
     teinv.setElement(2, 0, 2.0 * senTeta * cosTeta);
     teinv.setElement(2, 1, -2.0 * senTeta * cosTeta);
     teinv.setElement(2, 2, (Math.pow(cosTeta, 2.0) - Math.pow(senTeta, 2.0)));
-    
-    
-     //Tepsilon used in constitutive model 
+
+    // Tepsilon used in constitutive model
     IMatrix te = new IMatrix(3, 3);
     te.setElement(0, 0, Math.pow(cosTeta, 2.0));
     te.setElement(0, 1, Math.pow(senTeta, 2.0));
-    te.setElement(0, 2,  senTeta * cosTeta);
+    te.setElement(0, 2, senTeta * cosTeta);
     te.setElement(1, 0, Math.pow(senTeta, 2.0));
     te.setElement(1, 1, Math.pow(cosTeta, 2.0));
-    te.setElement(1, 2,  -senTeta * cosTeta);
+    te.setElement(1, 2, -senTeta * cosTeta);
     te.setElement(2, 0, -2.0 * senTeta * cosTeta);
     te.setElement(2, 1, 2.0 * senTeta * cosTeta);
     te.setElement(2, 2, (Math.pow(cosTeta, 2.0) - Math.pow(senTeta, 2.0)));
     dg.getRepresentation().getConstitutiveVariables().put("ELEMENT_TRANSFORMATION_MATRIX", te);
 
     IVector epsilonGlobal = teinv.mul(epsilonLocal);
-    
+
     return epsilonGlobal;
   }
-  
+
+  @Override
   public IVector getPointInternalVariables(double[] g) {
-    
-    // Strategy to order the nodes of the given triangle, according to the larger side of the triangle, 
+
+    // Strategy to order the nodes of the given triangle, according to the
+    // larger side of the triangle,
     // and the clockwise.
     double dist1 = ((ElementNode) this.getNode(0)).getNode().getPoint().distance(((ElementNode) this.getNode(1)).getNode().getPoint());
     double dist2 = ((ElementNode) this.getNode(1)).getNode().getPoint().distance(((ElementNode) this.getNode(2)).getNode().getPoint());
@@ -171,9 +173,9 @@ public class TriangularInterfaceElement extends Triangular {
       n3 = ((ElementNode) this.getNode(0)).getNode();
       b = dist3;
     }
-    
-    //Obtaining the rotating characteristics of the triangle relative 
-    //to the new local coordinate system s and n.
+
+    // Obtaining the rotating characteristics of the triangle relative
+    // to the new local coordinate system s and n.
     double cosTeta = (n3.getX() - n2.getX()) / b;
     double senTeta = (n3.getY() - n2.getY()) / b;
 
@@ -201,7 +203,7 @@ public class TriangularInterfaceElement extends Triangular {
     double un2 = u.getElement(3);
     double us3 = u.getElement(4);
     double un3 = u.getElement(5);
-    
+
     IVector epsilonTilde = new IVector(3);
     double ets = (us3 - us2) / b;
     double etn = 0.0;
@@ -209,7 +211,7 @@ public class TriangularInterfaceElement extends Triangular {
     epsilonTilde.setElement(0, ets);
     epsilonTilde.setElement(1, etn);
     epsilonTilde.setElement(2, etns);
-   
+
     double a = n1.getPoint().distance(n2.getPoint());
     double b2 = Math.sqrt(Math.pow(a, 2.0) - Math.pow(h, 2.0));
     double alfa = b2 / b;
@@ -226,29 +228,31 @@ public class TriangularInterfaceElement extends Triangular {
     epsilonHat.setElement(0, ehs);
     epsilonHat.setElement(1, ehn);
     epsilonHat.setElement(2, ehns);
-    
+
     IVector epsilonLocal = epsilonTilde.add2(epsilonHat);
 
-    //Tepsilon inversa
+    // Tepsilon inversa
     IMatrix aux = new IMatrix(3, 3);
     aux.setElement(0, 0, Math.pow(cosTeta, 2.0));
     aux.setElement(0, 1, Math.pow(senTeta, 2.0));
-    aux.setElement(0, 2,  -senTeta * cosTeta);
+    aux.setElement(0, 2, -senTeta * cosTeta);
     aux.setElement(1, 0, Math.pow(senTeta, 2.0));
     aux.setElement(1, 1, Math.pow(cosTeta, 2.0));
-    aux.setElement(1, 2,  senTeta * cosTeta);
+    aux.setElement(1, 2, senTeta * cosTeta);
     aux.setElement(2, 0, 2.0 * senTeta * cosTeta);
     aux.setElement(2, 1, -2.0 * senTeta * cosTeta);
     aux.setElement(2, 2, (Math.pow(cosTeta, 2.0) - Math.pow(senTeta, 2.0)));
 
     IVector epsilonGlobal = aux.mul(epsilonLocal);
-    
+
     return epsilonGlobal;
   }
 
   /**
-   * Method that order the nodes of the given triangle according to the interface element, 
-   * and gives the displacements vector in that specific order.
+   * Method that order the nodes of the given triangle according to the
+   * interface element, and gives the displacements vector in that specific
+   * order.
+   * 
    * @param n1 node N1, after re-ordering the nodes.
    * @param n2 node N2, after re-ordering the nodes.
    * @param n3 node N3, after re-ordering the nodes.
@@ -269,6 +273,7 @@ public class TriangularInterfaceElement extends Triangular {
 
   /**
    * Method that calculates the triangle area, and returns its height.
+   * 
    * @param n1 node N1, after re-ordering the nodes.
    * @param n2 node N2, after re-ordering the nodes.
    * @param n3 node N3, after re-ordering the nodes.
@@ -293,7 +298,6 @@ public class TriangularInterfaceElement extends Triangular {
     double h = (2.0 * area) / b;
     h = Math.abs(h);
     return h;
-    
-    
+
   }
 }

@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -311,36 +311,36 @@ public class MlfoCmFixedScAxisymmetricFilter extends MlfConstitutiveModelFilter 
       // Checking if starts cracking
       if (e1 >= 0) {
         if (Math.abs(et) - Math.abs(e1) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e1) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (e2 >= 0) {
         if (Math.abs(et) - Math.abs(e2) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e2) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE,true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (e3 >= 0) {
         if (Math.abs(et) - Math.abs(e3) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e3) < MlfoCmFixedScAxisymmetricFilter.ZERO) {
-          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScAxisymmetricFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScAxisymmetricFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }

@@ -612,7 +612,7 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
     previous.put(SlfepCmMohrCoulomb.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmMohrCoulomb.ALPHA, aux);
     previous.put(SlfepCmMohrCoulomb.PLASTIC_MULTIPLIER, 0.0);
-    previous.put(SlfepCmMohrCoulomb.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfepCmMohrCoulomb.LOADING_FUNCTION, 0.0);
     double k0 = ((DruckerPrager) mat).getMaterialValues(DruckerPrager.YIELDING);
     previous.put(SlfepCmMohrCoulomb.KAPPA, k0);
 
@@ -622,9 +622,9 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
     cv.put(SlfepCmMohrCoulomb.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmMohrCoulomb.ALPHA, aux);
     cv.put(SlfepCmMohrCoulomb.PLASTIC_MULTIPLIER, 0.0);
-    cv.put(SlfepCmMohrCoulomb.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfepCmMohrCoulomb.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmMohrCoulomb.KAPPA, k0);
-    cv.put(SlfepCmMohrCoulomb.APEX, new Boolean(false));
+    cv.put(SlfepCmMohrCoulomb.APEX, false);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

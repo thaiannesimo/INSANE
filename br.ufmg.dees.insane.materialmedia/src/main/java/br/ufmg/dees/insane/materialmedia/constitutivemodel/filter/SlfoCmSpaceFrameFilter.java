@@ -27,9 +27,9 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.Steel;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -189,23 +189,23 @@ public class SlfoCmSpaceFrameFilter extends SlfConstitutiveModelFilter implement
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
     previous.put(SlfoCmSpaceFrameFilter.COORDS, new IPoint3d());
-    previous.put(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfoCmSpaceFrameFilter.SDAMAGE, new Double(0.0));
-    previous.put(SlfoCmSpaceFrameFilter.TDAMAGE, new Double(0.0));
+    previous.put(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfoCmSpaceFrameFilter.SDAMAGE, 0.0);
+    previous.put(SlfoCmSpaceFrameFilter.TDAMAGE, 0.0);
     Tensor strp = new Tensor(2);
     previous.put(SlfoCmSpaceFrameFilter.STRAIN_TENSOR, strp);
 
-    previous.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, 0.0);
     previous.put(SlfoCmSpaceFrameFilter.KAPPA, 0.0);
 
     cv.put(SlfoCmSpaceFrameFilter.COORDS, new IPoint3d());
-    cv.put(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, new Double(0.0));
-    cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, new Double(0.0));
+    cv.put(SlfoCmSpaceFrameFilter.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfoCmSpaceFrameFilter.SDAMAGE, 0.0);
+    cv.put(SlfoCmSpaceFrameFilter.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfoCmSpaceFrameFilter.STRAIN_TENSOR, strcv);
 
-    cv.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfoCmSpaceFrameFilter.LOADING_FUNCTION, 0.0);
     cv.put(SlfoCmSpaceFrameFilter.KAPPA, 0.0);
   }
 

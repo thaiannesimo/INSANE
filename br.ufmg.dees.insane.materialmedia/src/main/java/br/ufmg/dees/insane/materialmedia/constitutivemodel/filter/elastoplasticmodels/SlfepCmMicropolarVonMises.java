@@ -587,7 +587,7 @@ public class SlfepCmMicropolarVonMises extends MicromorphicElastoPlasticConstitu
     previous.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, aux);
     previous.put(ElastoPlasticConstitutiveModelFilter.ALPHA, aux);
     previous.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, 0.0);
-    previous.put(ElastoPlasticConstitutiveModelFilter.LOADING_FUNCTION, new Double(0.0));
+    previous.put(ElastoPlasticConstitutiveModelFilter.LOADING_FUNCTION, 0.0);
     double k0 = ((ElastoPlasticMaterial) mat).getMaterialValues(ElastoPlasticMaterial.YIELDING);
     previous.put(ElastoPlasticConstitutiveModelFilter.KAPPA, k0);
 
@@ -597,7 +597,7 @@ public class SlfepCmMicropolarVonMises extends MicromorphicElastoPlasticConstitu
     cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, aux);
     cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, aux);
     cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, 0.0);
-    cv.put(ElastoPlasticConstitutiveModelFilter.LOADING_FUNCTION, new Double(0.0));
+    cv.put(ElastoPlasticConstitutiveModelFilter.LOADING_FUNCTION, 0.0);
     cv.put(ElastoPlasticConstitutiveModelFilter.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));

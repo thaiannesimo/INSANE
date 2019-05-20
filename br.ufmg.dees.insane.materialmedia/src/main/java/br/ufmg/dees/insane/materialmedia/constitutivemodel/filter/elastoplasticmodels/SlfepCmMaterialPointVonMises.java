@@ -630,7 +630,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
     previous.put(SlfepCmMaterialPointVonMises.INTERNAL_VARIABLES, aux);
     previous.put(SlfepCmMaterialPointVonMises.ALPHA, aux);
     previous.put(SlfepCmMaterialPointVonMises.PLASTIC_MULTIPLIER, 0.0);
-    previous.put(SlfepCmMaterialPointVonMises.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfepCmMaterialPointVonMises.LOADING_FUNCTION, 0.0);
     double k0 = ((VonMises) mat).getMaterialValues(VonMises.YIELDING);
     previous.put(SlfepCmMaterialPointVonMises.KAPPA, k0);
 
@@ -640,7 +640,7 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
     cv.put(SlfepCmMaterialPointVonMises.INTERNAL_VARIABLES, aux);
     cv.put(SlfepCmMaterialPointVonMises.ALPHA, aux);
     cv.put(SlfepCmMaterialPointVonMises.PLASTIC_MULTIPLIER, 0.0);
-    cv.put(SlfepCmMaterialPointVonMises.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfepCmMaterialPointVonMises.LOADING_FUNCTION, 0.0);
     cv.put(SlfepCmMaterialPointVonMises.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(cpm.getNumberOfInternalVariables()));
