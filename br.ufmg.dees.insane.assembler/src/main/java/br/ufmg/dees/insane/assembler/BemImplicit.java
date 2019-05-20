@@ -960,7 +960,6 @@ public class BemImplicit extends BemAssembler {
                     + be.getLabel() + " ***");
 
                 ((BemElementWithEmbeddedDiscontLinearDisplacements) be).trackDiscontinuity(model);
-                //((BemElementWithEmbeddedDiscontLinearDisplacements) be).initDiscontParametersOfNewIncidences();
                 
               }
 

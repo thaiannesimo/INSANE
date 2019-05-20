@@ -330,54 +330,12 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       IVector aux4 = aux3.mul(displJump);
       aux4.scale(-1.0);
       IVector totalStrain = regStrain.add2(aux4);
-      //-----------------------------------------------------------
-/*      IMatrix matrixNc = ((BemAnalysisModel) am)
-          .getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
-      
-      IMatrix aux5 = matrixNc.mul2(mMatrix);
-      IMatrix aux6 = aux5.scale2(1/discontBandwidth);
-      IVector aux7 =  aux6.mul(displJump);
-      totalStrain.add(aux7);*/
-      //-----------------------------------------------------------
       IVector stress = matrixEo.mul(totalStrain);
       stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
       repr.getConstitutiveVariables().put(Degeneration.IVAR, strain);
       repr.getConstitutiveVariables().put(Degeneration.DIVAR, stress);
       //------------------------------------------------------------------------------------------------  Original - 2 Points
-      
-      
-      
-      //------------------------------------------------------------------------------------------------  4 Points
-/*      IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs()); 
-      
-      //-----------------------------------------------------------------------------------------------------
-      
-      IMatrix mdPhi = ((BemAnalysisModel) am)
-          .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector); 
-      
-      //-----------------------------------------------------------------------------------------------------
-      
-      IMatrix phiStrainAux = mdPhi.mul2(mMatrix);
-      
-      phiStrainAux.add((jMatrix.mul2(mGradMatrix)).scale2(-mFunction));
-      
-      IVector phiStrain = phiStrainAux.mul(displJump);
-      
-      //-----------------------------------------------------------------------------------------------------
-      
-      IVector regStrain = new IVector(strain); 
-      
-      regStrain.add(phiStrain.scale2(-1.0));
-   
-      IVector stress = matrixEo.mul(regStrain);
-      
-      stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
-      repr.getConstitutiveVariables().put(Degeneration.IVAR, strain);
-      repr.getConstitutiveVariables().put(Degeneration.DIVAR, stress);*/
-      //------------------------------------------------------------------------------------------------  4 Points
-      
-      
-    
+
       return stress;
 
 
@@ -700,6 +658,8 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         aux1.scale(-1.0);
         IMatrix aux2 = jMatrix.scale2(mFunction);
         IMatrix aux3 = aux1.add2(aux2);
+        
+      //--------------------------------------------------------------------------------------------------------------------
         
         IMatrix aux5 = new IMatrix(aux3);
         

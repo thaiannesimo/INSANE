@@ -1095,6 +1095,8 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         f2 = akVector.add2(ckVector);
         f2.add(interfaceStress);
       }
+      
+      //-----------------------------------------------------------------------------------
 
     }
     
