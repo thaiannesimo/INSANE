@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MicromorphicElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmVolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfUnidimensionalElastoplasticConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmDruckerPrager;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmDruckerPragerMixH;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmLemaitre;
@@ -213,6 +214,9 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
     } else if (this.getFilter() instanceof SlfepCmOttosen) {
       ((ElastoPlasticConstitutiveModelFilter) this.getFilter()).getReturnMappingAlgorithm().returnMappingAlgorithm(e, ((ElastoPlasticConstitutiveModelFilter) this.getFilter()), am, mat, cv, previous);
       Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
+      stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+    } else if (this.getFilter() instanceof SlfUnidimensionalElastoplasticConstitutiveModel) {
+      Tensor s = (Tensor) cv.get(SlfUnidimensionalElastoplasticConstitutiveModel.STRESS);
       stress = am.getActiveDualInternalVariablesVector(s.getTensor());
     } else {
       IMatrix secantTensor = this.mountCs(am, mat, cv);

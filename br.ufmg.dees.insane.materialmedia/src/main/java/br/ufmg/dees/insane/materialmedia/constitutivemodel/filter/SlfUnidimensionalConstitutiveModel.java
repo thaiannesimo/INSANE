@@ -2,16 +2,15 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.DamageableMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.io.Serializable;
 import java.util.HashMap;
 
-public class SLFUnidimensoionalConstitutiveModel extends IsotropicConstitutiveModelFilter implements Serializable {
+public class SlfUnidimensionalConstitutiveModel extends IsotropicConstitutiveModelFilter implements Serializable {
   
   private static final long serialVersionUID = 1L;
 
@@ -19,34 +18,40 @@ public class SLFUnidimensoionalConstitutiveModel extends IsotropicConstitutiveMo
 
   public static final String HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
-  public SLFUnidimensoionalConstitutiveModel() {
+  public SlfUnidimensionalConstitutiveModel() {
     
   }
+  
+  @Override
   public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     double e0 = mat.getMaterialValues().get(Material.ELASTICITY);
-    double ex = ((Double) cv.get(SLFUnidimensoionalConstitutiveModel.STRAIN));
-    double aux = -1.0*e0*ex;
-    Tensor m = new Tensor(1,1);
+    double ex = ((Double) cv.get(SlfUnidimensionalConstitutiveModel.STRAIN));
+    double aux = -1.0 * e0 * ex;
+    Tensor m = new Tensor(2);
     m.setElement(0, 0, aux);
     return m;
   }
   
+  @Override
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    double aux = Math.signum((Double) cv.get(SLFUnidimensoionalConstitutiveModel.STRAIN));
-    Tensor n = new Tensor(aux);
+    double aux = Math.signum((Double) cv.get(SlfUnidimensionalConstitutiveModel.STRAIN));
+    Tensor n = new Tensor(2);
+    n.setElement(0, 0, aux);
     return n;
   }
   
+  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(0);
-    double dwdk = ((Double) cv.get(SLFUnidimensoionalConstitutiveModel.TDAMAGE));
+    double dwdk = ((Double) cv.get(SlfUnidimensionalConstitutiveModel.TDAMAGE));
     h.setElement(0, 0, dwdk);
     return h;
   }
   
+  @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     double ex = e.getElement(0);
-    cv.put(SLFUnidimensoionalConstitutiveModel.STRAIN, ex);
+    cv.put(SlfUnidimensionalConstitutiveModel.STRAIN, ex);
 
     // Persist the hardening softening potential
     Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
@@ -55,7 +60,7 @@ public class SLFUnidimensoionalConstitutiveModel extends IsotropicConstitutiveMo
 
     // Computing the historical variable.
     double preMaxStrain = (Double) previous.get(SlfiCmSimoJu.KAPPA);
-    double currentStrain = (Double) cv.get(SLFUnidimensoionalConstitutiveModel.STRAIN);
+    double currentStrain = (Double) cv.get(SlfUnidimensionalConstitutiveModel.STRAIN);
     if (preMaxStrain <= currentStrain) {
       cv.put(SlfiCmSimoJu.KAPPA, currentStrain);
     } else {
@@ -65,30 +70,38 @@ public class SLFUnidimensoionalConstitutiveModel extends IsotropicConstitutiveMo
     this.unLoadLaw(e, am, mat, cv, previous);
   }
   
+  /**
+   * The method computes the unload law.
+   * @param e strain eigenvalues.
+   * @param am analysis model.
+   * @param mat material.
+   * @param cv constitutive variables.
+   * @param previous constitutive variables.
+   */
   public void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    double currentStrain = (Double) cv.get(SLFUnidimensoionalConstitutiveModel.STRAIN);
 
-    double k0 = ((SimoJuMaterial) mat).getDamageLaw().getKappa0();
-    double kcur = (Double) cv.get(SLFUnidimensoionalConstitutiveModel.KAPPA);
-    double kprev = (Double) previous.get(SLFUnidimensoionalConstitutiveModel.KAPPA);
+    double k0 = ((DamageableMaterial) mat).getDamageLaw().getKappa0();
+    double kcur = (Double) cv.get(SlfUnidimensionalConstitutiveModel.KAPPA);
+    double kprev = (Double) previous.get(SlfUnidimensionalConstitutiveModel.KAPPA);
 
-    double f = currentStrain - kcur;
+    double curStrain = (Double) cv.get(SlfUnidimensionalConstitutiveModel.STRAIN);
+    double curSDamage = (Double) cv.get(SlfUnidimensionalConstitutiveModel.SDAMAGE);
+    double curTDamage = (Double) cv.get(SlfUnidimensionalConstitutiveModel.TDAMAGE);
+    double prevSDamage = (Double) previous.get(SlfUnidimensionalConstitutiveModel.SDAMAGE);
+
+    double f = curStrain - kcur;
     double kp = kcur - kprev;
-    double fp = f - ((Double) previous.get(SLFUnidimensoionalConstitutiveModel.LOADING_FUNCTION));
+    double fp = f - ((Double) previous.get(SlfUnidimensionalConstitutiveModel.LOADING_FUNCTION));
     
-    double curStrain = (Double) cv.get(SLFUnidimensoionalConstitutiveModel.STRAIN);
-    double curSDamage = (Double) cv.get(SLFUnidimensoionalConstitutiveModel.SDAMAGE);
-    double curTDamage = (Double) cv.get(SLFUnidimensoionalConstitutiveModel.TDAMAGE);
-    double prevSDamage = (Double) previous.get(SLFUnidimensoionalConstitutiveModel.SDAMAGE);
-
+   
     if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
       // Elastic behavior
-      curSDamage = ((SimoJuMaterial) mat).getDamage(curStrain);
-      curTDamage = ((SimoJuMaterial) mat).getInelasticModulus(curStrain);
+      curSDamage = ((DamageableMaterial) mat).getDamage(curStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curStrain);
     } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
       // Loading with damage
-      curSDamage = ((SimoJuMaterial) mat).getDamage(curStrain);
-      curTDamage = ((SimoJuMaterial) mat).getInelasticModulus(curStrain);
+      curSDamage = ((DamageableMaterial) mat).getDamage(curStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curStrain);
     } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
       // Unloading
       curSDamage = prevSDamage;
@@ -98,18 +111,18 @@ public class SLFUnidimensoionalConstitutiveModel extends IsotropicConstitutiveMo
       curSDamage = prevSDamage;
       curTDamage = 0.0;
     } else {
-      curSDamage = ((SimoJuMaterial) mat).getDamage(curStrain);
-      curTDamage = ((SimoJuMaterial) mat).getInelasticModulus(curStrain);
+      curSDamage = ((DamageableMaterial) mat).getDamage(curStrain);
+      curTDamage = ((DamageableMaterial) mat).getInelasticModulus(curStrain);
     }
 
-    cv.put(SLFUnidimensoionalConstitutiveModel.LOADING_FUNCTION, f);
-    cv.put(SLFUnidimensoionalConstitutiveModel.SDAMAGE, curSDamage);
-    cv.put(SLFUnidimensoionalConstitutiveModel.TDAMAGE, curTDamage);
+    cv.put(SlfUnidimensionalConstitutiveModel.LOADING_FUNCTION, f);
+    cv.put(SlfUnidimensionalConstitutiveModel.SDAMAGE, curSDamage);
+    cv.put(SlfUnidimensionalConstitutiveModel.TDAMAGE, curTDamage);
 
     double[] consVar = new double[3];
     consVar[0] = curStrain;
     consVar[1] = curSDamage;
-    consVar[2] = (Double) cv.get(SLFUnidimensoionalConstitutiveModel.HARDENING_SOFTENING_POTENTIAL);
+    consVar[2] = (Double) cv.get(SlfUnidimensionalConstitutiveModel.HARDENING_SOFTENING_POTENTIAL);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
@@ -122,6 +135,7 @@ public class SLFUnidimensoionalConstitutiveModel extends IsotropicConstitutiveMo
     return 6;
   }
   
+  @Override
   public String[] getConstitutiveVariablesLabels() {
     String[] labels = new String[3];
     labels[0] = "Strain";
@@ -130,20 +144,21 @@ public class SLFUnidimensoionalConstitutiveModel extends IsotropicConstitutiveMo
     return labels;
   }
   
+  @Override  
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SLFUnidimensoionalConstitutiveModel.STRAIN, new Double(0.0));
-    previous.put(SLFUnidimensoionalConstitutiveModel.SDAMAGE, new Double(0.0));
-    previous.put(SLFUnidimensoionalConstitutiveModel.TDAMAGE, new Double(0.0));
+    previous.put(SlfUnidimensionalConstitutiveModel.STRAIN, new Double(0.0));
+    previous.put(SlfUnidimensionalConstitutiveModel.SDAMAGE, new Double(0.0));
+    previous.put(SlfUnidimensionalConstitutiveModel.TDAMAGE, new Double(0.0));
     
-    previous.put(SLFUnidimensoionalConstitutiveModel.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    previous.put(SlfUnidimensionalConstitutiveModel.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
-    previous.put(SLFUnidimensoionalConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
-    double k0 = ((SimoJuMaterial) mat).getDamageLaw().getKappa0();
-    previous.put(SLFUnidimensoionalConstitutiveModel.KAPPA, k0);
+    previous.put(SlfUnidimensionalConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
+    double k0 = ((DamageableMaterial) mat).getDamageLaw().getKappa0();
+    previous.put(SlfUnidimensionalConstitutiveModel.KAPPA, k0);
 
-    cv.put(SLFUnidimensoionalConstitutiveModel.STRAIN, new Double(0.0));
-    cv.put(SLFUnidimensoionalConstitutiveModel.SDAMAGE, new Double(0.0));
-    cv.put(SLFUnidimensoionalConstitutiveModel.TDAMAGE, new Double(0.0));
+    cv.put(SlfUnidimensionalConstitutiveModel.STRAIN, new Double(0.0));
+    cv.put(SlfUnidimensionalConstitutiveModel.SDAMAGE, new Double(0.0));
+    cv.put(SlfUnidimensionalConstitutiveModel.TDAMAGE, new Double(0.0));
 
     cv.put(SlfiCmSimoJu.LOADING_FUNCTION, new Double(0.0));
     cv.put(SlfiCmSimoJu.KAPPA, k0);
@@ -158,14 +173,13 @@ public class SLFUnidimensoionalConstitutiveModel extends IsotropicConstitutiveMo
 
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-    previous.put(SLFUnidimensoionalConstitutiveModel.STRAIN, cv.get(SLFUnidimensoionalConstitutiveModel.STRAIN));
-    previous.put(SLFUnidimensoionalConstitutiveModel.SDAMAGE, cv.get(SLFUnidimensoionalConstitutiveModel.SDAMAGE));
-    previous.put(SLFUnidimensoionalConstitutiveModel.TDAMAGE, cv.get(SLFUnidimensoionalConstitutiveModel.TDAMAGE));
-    previous.put(SLFUnidimensoionalConstitutiveModel.LOADING_FUNCTION, cv.get(SLFUnidimensoionalConstitutiveModel.LOADING_FUNCTION));
-    previous.put(SLFUnidimensoionalConstitutiveModel.KAPPA, cv.get(SLFUnidimensoionalConstitutiveModel.KAPPA));
-    previous.put(SLFUnidimensoionalConstitutiveModel.HARDENING_SOFTENING_POTENTIAL, cv.get(SLFUnidimensoionalConstitutiveModel.HARDENING_SOFTENING_POTENTIAL)); ///////
+    previous.put(SlfUnidimensionalConstitutiveModel.STRAIN, cv.get(SlfUnidimensionalConstitutiveModel.STRAIN));
+    previous.put(SlfUnidimensionalConstitutiveModel.SDAMAGE, cv.get(SlfUnidimensionalConstitutiveModel.SDAMAGE));
+    previous.put(SlfUnidimensionalConstitutiveModel.TDAMAGE, cv.get(SlfUnidimensionalConstitutiveModel.TDAMAGE));
+    previous.put(SlfUnidimensionalConstitutiveModel.LOADING_FUNCTION, cv.get(SlfUnidimensionalConstitutiveModel.LOADING_FUNCTION));
+    previous.put(SlfUnidimensionalConstitutiveModel.KAPPA, cv.get(SlfUnidimensionalConstitutiveModel.KAPPA));
+    previous.put(SlfUnidimensionalConstitutiveModel.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfUnidimensionalConstitutiveModel.HARDENING_SOFTENING_POTENTIAL)); ///////
   }
-  
   
   
 }

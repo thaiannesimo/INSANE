@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfiCmBiDissipativeDamageModelFilter;
@@ -46,6 +43,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotation
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScPlaneStressFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmRotationalScSolidFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmThemodynamicalForceDamageModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfUnidimensionalConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfUnidimensionalElastoplasticConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmDruckerPrager;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmDruckerPragerMixH;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmLemaitre;
@@ -92,6 +91,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamage
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSpaceFrameFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MlfiCmNonLocalVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MlfoCmNonLocalRotationalScPlaneStressFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfNonLocalUnidimensionalElastoplasticConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalDeVree;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalLemaitreChaboche;
@@ -112,6 +112,9 @@ import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  * A class representing a Constitutive Model.
@@ -911,6 +914,29 @@ public abstract class ConstitutiveModel {
       EquivalentStrain eqvs = EquivalentStrain.createInstance(VreeVdEquivStrain.class.getSimpleName());
       filter.setEquivalentStrain(eqvs);
     }
+    
+    if (constModel.equals("SlfUnidimensionalConstitutiveModel")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfUnidimensionalConstitutiveModel");
+      SlfUnidimensionalConstitutiveModel filter = new SlfUnidimensionalConstitutiveModel();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    
+    if (constModel.equals("SlfUnidimensionalElastoplasticConstitutiveModel")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfUnidimensionalElastoplasticConstitutiveModel");
+      SlfUnidimensionalElastoplasticConstitutiveModel filter = new SlfUnidimensionalElastoplasticConstitutiveModel();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    
+    if (constModel.equals("SlfNonLocalUnidimensionalElastoplasticConstitutiveModel")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SlfNonLocalUnidimensionalElastoplasticConstitutiveModel");
+      SlfNonLocalUnidimensionalElastoplasticConstitutiveModel filter = new SlfNonLocalUnidimensionalElastoplasticConstitutiveModel();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    
+    
     return cm;
   }
 
