@@ -329,6 +329,7 @@ public abstract class EnrichmentType {
  
   public abstract int getAddedDofs ();
   
+  // BRUNA BEGIN
   public ArrayList<Double> getInitialPoint() {
     return null;
   }
@@ -339,5 +340,13 @@ public abstract class EnrichmentType {
 
   public void setCrackIntersectionPoint(IPoint3d crackMouth) {
   }
+  
+  public double getTheta0() {
+    return 0.0;
+  }
 
+  public void setTheta0(double theta0) {
+  }
+
+  // BRUNA END
 }
