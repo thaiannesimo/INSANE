@@ -27,22 +27,22 @@
 package br.ufmg.dees.insane.predefinedmodels.selectors;
 
 import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
-import br.ufmg.dees.insane.materialmedia.material.FmbmCarreiraIngraffea;
-import br.ufmg.dees.insane.materialmedia.material.JuMaterial;
-import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.MazarsDamage;
-import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
-import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamage;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffea;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCsda;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawExponential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
 import br.ufmg.dees.insane.solution.Solution;
 
 import java.util.HashMap;
@@ -71,53 +71,53 @@ public class MaterialSelector {
    */
   public static void set(Model model, Solution solution) {
 
-    if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
+    if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
 
-      if (Solver.getMaterial().equals(M_LINEAR_ELASTIC_ISOTROPIC)) {
+      if (SolverPreDefinedModel.getMaterial().equals(M_LINEAR_ELASTIC_ISOTROPIC)) {
         model.add(new LinearElasticIsotropic());
         return;
       }
 
     }
 
-    if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
+    if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
 
-      if (Solver.getMaterial().equals(M_ELASTOPLASTIC_VON_MISES)) {
+      if (SolverPreDefinedModel.getMaterial().equals(M_ELASTOPLASTIC_VON_MISES)) {
         model.add(new VonMises());
         // model.add(new VonMises());
         return;
       }
 
-      if (Solver.getMaterial().equals(M_MAZARS)) {
+      if (SolverPreDefinedModel.getMaterial().equals(M_MAZARS)) {
         model.add(new MazarsDamage());
         return;
       }
 
-      if (Solver.getMaterial().equals(M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
+      if (SolverPreDefinedModel.getMaterial().equals(M_CARREIRA_CHU_BOONE_INGRAFFEA)) {
         model.add(new FmbmCarreiraIngraffea());
         return;
       }
 
-      if (Solver.getMaterial().equals(M_MAZARS_LEMAITRE)) {
+      if (SolverPreDefinedModel.getMaterial().equals(M_MAZARS_LEMAITRE)) {
         model.add(new MazarsLemaitreMaterial());
         model.add(new MazarsLemaitreMaterial());
         return;
       }
 
-      if (Solver.getMaterial().equals(M_JU)) {
+      if (SolverPreDefinedModel.getMaterial().equals(M_JU)) {
         model.add(new JuMaterial());
         model.add(new JuMaterial());
         return;
       }
 
-      if (Solver.getMaterial().equals(M_SIMO_JU) || Solver.getMaterial().equals(M_OLIVER) || Solver.getMaterial().equals(M_SIMO_JU_WITH_STRONG_DISCONT)
-          || Solver.getMaterial().equals(M_OLIVER_WITH_STRONG_DISCONT)) {
+      if (SolverPreDefinedModel.getMaterial().equals(M_SIMO_JU) || SolverPreDefinedModel.getMaterial().equals(M_OLIVER) || SolverPreDefinedModel.getMaterial().equals(M_SIMO_JU_WITH_STRONG_DISCONT)
+          || SolverPreDefinedModel.getMaterial().equals(M_OLIVER_WITH_STRONG_DISCONT)) {
         model.add(new SimoJuMaterial());
         // model.add(new SimoJuMaterial());
         return;
       }
 
-      if (Solver.getMaterial().equals(M_LEMAITRE_CHABOCHE)) {
+      if (SolverPreDefinedModel.getMaterial().equals(M_LEMAITRE_CHABOCHE)) {
         model.add(new LemaitreChabocheMaterial());
         model.add(new LemaitreChabocheMaterial());
         return;

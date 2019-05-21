@@ -30,24 +30,27 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.OnePointConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmPseudoRankine;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSoDamageDeBorstFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 
 import java.util.ArrayList;
 
 /**
  * A class representing Steel Material.
- * @author Jamile Fuina
- * @since 12/06/2008
+ * @author Jamile Fuina, Samuel Silva Penna
+ * @since 12/06/2008, last modified may 2019
  */
 public abstract class Steel extends Material implements Damageable {
 
   private static final long serialVersionUID = 1L;
   /** The yielding stress of this Material. */
   public static final String YIELDING = "YIELDING";
+  public static final String HARDENING = "HARDENING";
+  public static final String EPSILON_MAX = "EPSILON_MAX";
+  
 
   @Override
   public abstract double getDamage(double eps);

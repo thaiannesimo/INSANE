@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.dialogs.XmlDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.persistence.HedsPersistence;
+import br.ufmg.dees.insane.persistence.heds.HedsPersistence;
 
 import java.nio.file.FileSystems;
 import java.nio.file.Files;

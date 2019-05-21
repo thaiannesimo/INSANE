@@ -26,15 +26,15 @@
 
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
-import java.util.ArrayList;
-
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.draw.FaceDraw;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
+
+import java.util.ArrayList;
+
+import javax.swing.JInternalFrame;
 
 /**
  * This class is a implementation of the interface Command.
@@ -56,17 +56,17 @@ public class SelectInterfacesCommand implements Command {
 
   /** Execute method. */
   public void execute() {
-		AttributesController controller = ((AttributesController) parent.getView().getController());
-		ArrayList<FaceDraw> facesDrawList = controller.getFacesComposer().getFacesList();
-		for (int i = 0; i < facesDrawList.size(); i++) {
-			FaceDraw draw = facesDrawList.get(i);
-			Face face = (Face) draw.getRepresents();
+    AttributesController controller = ((AttributesController) parent.getView().getController());
+    ArrayList<FaceDraw> facesDrawList = controller.getFacesComposer().getFacesList();
+    for (int i = 0; i < facesDrawList.size(); i++) {
+      FaceDraw draw = facesDrawList.get(i);
+      Face face = (Face) draw.getRepresents();
 
-			if (face.getValues().containsKey("Interface") ) {
-				controller.getSelectedFacesList().add((Face) draw.getRepresents());
-			}
-		}
-		parent.getView().getDrawingArea().display();
+      if (face.getValues().containsKey("Interface")) {
+        controller.getSelectedFacesList().add((Face) draw.getRepresents());
+      }
+    }
+    parent.getView().getDrawingArea().display();
 
   }
 

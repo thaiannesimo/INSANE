@@ -31,6 +31,8 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmMicropolarOrthotropicDamageFilterA;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmMicropolarOrthotropicDamageFilterB;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 

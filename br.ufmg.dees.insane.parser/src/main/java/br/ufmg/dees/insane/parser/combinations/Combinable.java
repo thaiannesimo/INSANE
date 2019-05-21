@@ -26,24 +26,9 @@
 
 package br.ufmg.dees.insane.parser.combinations;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.assembler.Assembler.AssemblerFactory;
 import br.ufmg.dees.insane.assembler.FemAssembler;
-import br.ufmg.dees.insane.assembler.FemAssemblerFlameMatrix;
-import br.ufmg.dees.insane.assembler.FemAssemblerSkyline;
-import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.assembler.GFemAssemblerFlameMatrix;
-import br.ufmg.dees.insane.assembler.GFemAssemblerSkyline;
-import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
-import br.ufmg.dees.insane.assembler.NonLocalFemAssemblerSparce;
-import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -52,7 +37,6 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
-import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.CcsUnidimensional;
 import br.ufmg.dees.insane.model.femmodel.shape.NcsHexahedral;
@@ -62,14 +46,13 @@ import br.ufmg.dees.insane.model.femmodel.shape.NcsTriangular;
 import br.ufmg.dees.insane.model.femmodel.shape.NcsUnidimensional;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -77,6 +60,12 @@ import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
 /**
  * A class to represent a general combination between the classes of the fem model, analysis model, materials and
@@ -129,17 +118,6 @@ public abstract class Combinable implements Serializable {
    */
   protected ArrayList<Shape> getValidShapesFromInsane() {
     throw new UnsupportedOperationException("Operation not supported");
-  }
-
-  @SuppressWarnings("rawtypes")
-  protected ArrayList getValidSolverTypesFromInsane() {
-	  ArrayList<String> solverTypesId = new ArrayList<>();
-	  solverTypesId.add("Sparse");
-	  solverTypesId.add("Flame");
-	  solverTypesId.add("SkyLine");
-	  solverTypesId.add("Cholesky");
-	  solverTypesId.add("Crout");
-	  return solverTypesId;
   }
   
   /**
@@ -1057,15 +1035,15 @@ public abstract class Combinable implements Serializable {
    * @return m the string array list
    */
   public ArrayList<String> getValidSolverTypes() {
-    return LinearEquationSystems.getValidSolverTypesFromInsane();
+    return Solver.getValidSolverTypesFromInsane();
   }
   
   /**
    * Returns a String array list with the solver types possibilities.
    * @return m the string array list
    */
-  public int getSolverType(String label) {
-    return LinearEquationSystems.getSolverType(label);
+  public SolverType getSolverType(String label) {
+    return Solver.getSolverType(label);
   }
   
   /**
@@ -1073,7 +1051,7 @@ public abstract class Combinable implements Serializable {
    * @return m the string array list
    */
   public String getSolverType(int index) {
-    return LinearEquationSystems.getSolverTypeLabel(index);
+    return Solver.getSolverTypeLabel(index);
   }
   
   
@@ -1081,46 +1059,11 @@ public abstract class Combinable implements Serializable {
    * Returns a String array list with the solver types possibilities.
    * @return m the string array list
    */
-  public FemAssembler initAssembler(FemModel femModel, String solverType) {
-	 FemAssembler femAssembler;
-      if (femModel instanceof XFemModel) {
-          femAssembler = new XFemAssembler();
-        } else if (femModel instanceof NonLocalFemModel) {
-        	if(solverType.equals("Sparse")) {
-        		femAssembler = new NonLocalFemAssemblerSparce();
-        	} else if(solverType.equals("Flame")) {
-        		femAssembler = new NonLocalFemAssemblerSparce();
-        	} else if(solverType.equals("Skyline")) {
-        		femAssembler = new NonLocalFemAssemblerSparce();
-        	} else {
-        		femAssembler = new NonLocalFemAssembler();
-        	}
-        } else if (femModel instanceof GFemModel) {
-        	if(solverType.equals("Sparse")) {
-        		femAssembler = new GFemAssemblerSparse();
-        	} else if(solverType.equals("Flame")) {
-        		femAssembler = new GFemAssemblerFlameMatrix();
-        	} else if(solverType.equals("Skyline")) {
-        		femAssembler = new GFemAssemblerSkyline();
-        	} else {
-        		femAssembler = new GFemAssembler();
-        	}
-          
-        } else if (femModel instanceof FemModel){
-        	if(solverType.equals("Sparse")) {
-        		femAssembler = new FemAssemblerSparse();
-        	} else if(solverType.equals("Flame")) {
-        		femAssembler = new FemAssemblerFlameMatrix();
-        	} else if(solverType.equals("Skyline")) {
-        		femAssembler = new FemAssemblerSkyline();
-        	} else {
-        		femAssembler = new FemAssembler();
-        	}
-          
-        } else {
-        	femAssembler = new FemAssembler();
-        }
-	  
+  public FemAssembler initAssembler(FemModel femModel, String solverTypeLabel, Solution solution) {
+    SolverType solverType = Solver.getSolverType(solverTypeLabel);
+    String solutionName = solution.getClass().getSimpleName();
+    FemAssembler femAssembler = (FemAssembler) AssemblerFactory.createInstance(femModel, solverType, solutionName);
+
     return femAssembler;
   }
   
@@ -1163,7 +1106,7 @@ public abstract class Combinable implements Serializable {
   }
 
   /**
-   * Returns a String array list with the instanciable material classes.
+   * Returns a String array list with the instantiable material classes.
    * @return m the string array list
    */
   @SuppressWarnings("unchecked")

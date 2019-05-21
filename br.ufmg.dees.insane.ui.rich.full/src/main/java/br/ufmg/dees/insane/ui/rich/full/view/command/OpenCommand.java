@@ -26,14 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.full.view.command;
 
-import java.awt.Toolkit;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
-
-import javax.swing.JFileChooser;
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -56,6 +48,14 @@ import br.ufmg.dees.insane.ui.rich.geo.GeneralInternalInterfaceGeoJogl;
 import br.ufmg.dees.insane.ui.rich.geo.view.GeoJoglFile;
 import br.ufmg.dees.insane.ui.rich.mesh.InternalInterfaceUnidimensionalMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglFile;
+
+import java.awt.Toolkit;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.ObjectInputStream;
+
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
 
 /**
  * This class is an implementation of the interface Command. It's unable to

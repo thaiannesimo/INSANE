@@ -120,16 +120,17 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
     } catch (MaterialNotValid e) {
       e.printStackTrace();
     }
+    double k0 = mat.getMaterialValues(MicroplaneMaterial.KO);
     previous.put(MicroplaneConstModelLeukart.STRAINS, new IVector(4));
-    previous.put(MicroplaneConstModelLeukart.KMIC, new Double(mat.getMaterialValues(MicroplaneMaterial.KO)));
-    previous.put(MicroplaneConstModelLeukart.DMIC, new Double(0.0));
+    previous.put(MicroplaneConstModelLeukart.KMIC, k0);
+    previous.put(MicroplaneConstModelLeukart.DMIC, 0.0);
     cv.put(MicroplaneConstModelLeukart.STRAINS, new IVector(4));
     cv.put(MicroplaneConstModelLeukart.STRESS, new IVector(4));
     cv.put(MicroplaneConstModelLeukart.NORMAL, new IVector(3));
-    cv.put(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN, new Double(0.0));
-    cv.put(MicroplaneConstModelLeukart.KMIC, new Double(mat.getMaterialValues(MicroplaneMaterial.KO)));
-    cv.put(MicroplaneConstModelLeukart.DELTA_KMIC, new Double(0.0));
-    cv.put(MicroplaneConstModelLeukart.DMIC, new Double(0.0));
+    cv.put(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN, 0.0);
+    cv.put(MicroplaneConstModelLeukart.KMIC, k0);
+    cv.put(MicroplaneConstModelLeukart.DELTA_KMIC, 0.0);
+    cv.put(MicroplaneConstModelLeukart.DMIC, 0.0);
   }
 
   @Override

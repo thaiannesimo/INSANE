@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedList;
 
 /**
@@ -66,8 +65,7 @@ public class ConstructFace {
    * 
    * @param heList the list of half-edges of the loop
    */
-  @SuppressWarnings("unchecked")
-public void addFace(LinkedList<HalfEdge> heList) {
+  public void addFace(LinkedList<HalfEdge> heList) {
     this.loop = new Loop();
     this.loop.setHalfEdgeList(heList);
 
@@ -75,9 +73,10 @@ public void addFace(LinkedList<HalfEdge> heList) {
       heList.get(i).setLoop(loop);
     }
 
-    //HashMap<String, Object> values = (HashMap<String, Object>)face.getValues().clone();
+    // HashMap<String, Object> values = (HashMap<String,
+    // Object>)face.getValues().clone();
     this.face = new Face((dataStructure.getFacesList().size() + 1) + "", loop);
-   // this.face.setValues(values);
+    // this.face.setValues(values);
     this.loop.setFace(face);
     this.dataStructure.getFacesList().add(face);
   }
@@ -170,10 +169,8 @@ public void addFace(LinkedList<HalfEdge> heList) {
 
       this.addFace(heCircList);
 
-      System.out.println(
-          "heCircList size getface: " + dataStructure.getHalfEdges(dataStructure.getFacesList().getLast()).size());
-      System.out.println(
-          "edgesCircList size getface: " + dataStructure.getEdges(dataStructure.getFacesList().getLast()).size());
+      System.out.println("heCircList size getface: " + dataStructure.getHalfEdges(dataStructure.getFacesList().getLast()).size());
+      System.out.println("edgesCircList size getface: " + dataStructure.getEdges(dataStructure.getFacesList().getLast()).size());
 
       // set this elements is important for the getHalfEdges(Face face) method;
       dataStructure.getFacesList().getLast().getLoopList().get(0).getHalfEdgeList().get(0).setEdge(edge);
@@ -186,6 +183,7 @@ public void addFace(LinkedList<HalfEdge> heList) {
 
   /**
    * Returns the face.
+   * 
    * @return the face
    */
   public Face getFace() {
@@ -194,6 +192,7 @@ public void addFace(LinkedList<HalfEdge> heList) {
 
   /**
    * Sets the face.
+   * 
    * @param face the face
    */
   public void setFace(Face face) {
@@ -202,6 +201,7 @@ public void addFace(LinkedList<HalfEdge> heList) {
 
   /**
    * Returns the loop.
+   * 
    * @return the loop
    */
   public Loop getLoop() {

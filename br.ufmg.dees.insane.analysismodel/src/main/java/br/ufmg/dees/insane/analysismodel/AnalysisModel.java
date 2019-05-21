@@ -112,6 +112,18 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
+   * METHOD FOR EXPANDED (WITH ENERGETICALLY INACTIVE TERMS) ELASTIC TENSOR Mounts the constitutive operator for the analysis model type, using the informed matrix of material properties. The
+   * operator is represented by a fourth-order tensor for a classic continuum. In case of a generalized continuum, the
+   * dimension of the tensor depends on the peculiar continuum model.
+   * @param s Elastic tensor.
+   * @return The tensor representing the transformation between the dual internal variables tensor and the internal
+   *         variables tensor.
+   */
+  public Tensor getDualInternalVariablesOperatorTensorExpanded(Tensor s) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
    * Mounts the matrix of the material properties for the analysis model type.
    * @param tensor The tensor to be reduced.
    * @return The matrix representing the transformation between dual internal variable and the internal variable (D)

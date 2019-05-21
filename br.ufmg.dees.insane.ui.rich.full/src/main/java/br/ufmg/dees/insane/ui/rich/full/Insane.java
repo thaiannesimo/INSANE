@@ -26,18 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.full;
 
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.Toolkit;
-import java.io.File;
-import java.io.FileInputStream;
-import java.lang.reflect.Field;
-import java.util.Locale;
-import java.util.Properties;
-
-import javax.swing.UIManager;
-import javax.swing.plaf.FontUIResource;
-
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAbaqusFilesCommand;
@@ -56,6 +44,18 @@ import br.ufmg.dees.insane.ui.rich.full.view.dialog.NewStartMenuDialog;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeoCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportPostpXmlCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXmlCommand;
+
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Toolkit;
+import java.io.File;
+import java.io.FileInputStream;
+import java.lang.reflect.Field;
+import java.util.Locale;
+import java.util.Properties;
+
+import javax.swing.UIManager;
+import javax.swing.plaf.FontUIResource;
 
 /**
  * This is the main class of INSANE. Sets Look and Feel, validates and centers
@@ -133,7 +133,7 @@ public class Insane {
    * @param args The arguments
    */
   public static void main(String[] args) {
-    // settingLibraryPath();
+    //settingLibraryPath();
     Locale currentLocale = getLocale();
     try {
       splash = SplashScreen.getInstance();
@@ -340,14 +340,16 @@ public class Insane {
 
         if (os.contains("windows") || os.contains("Windows")) {
           if (arq.contains("64")) {
-            System.loadLibrary("jogl_desktop"); // para windows 64 bits
+            System.loadLibrary("libinsaneumfpack_win64"); // para windows 64 bits
+            System.loadLibrary("libinsaneflame_win64");
           }
         }
-        // if (os.contains("linux") || os.contains("Linux")) {
-        // if (arq.contains("64")) {
-        // System.loadLibrary("libjogl_desktop"); // para linux 64 bits
-        // }
-        // }
+        if (os.contains("linux") || os.contains("Linux")) {
+          if (arq.contains("64")) {
+            System.loadLibrary("libinsaneumfpack");
+            System.loadLibrary("libinsaneflame"); // para linux 64 bits
+          }
+        }
 
       } finally {
         field.set(clazz, original);

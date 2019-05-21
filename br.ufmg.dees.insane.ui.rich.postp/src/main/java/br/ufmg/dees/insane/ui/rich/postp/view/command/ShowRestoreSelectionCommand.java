@@ -77,6 +77,7 @@ public class ShowRestoreSelectionCommand implements Command {
     ((PostpController) ((IView) parent.getView()).getController()).setVisibleFacesList(new ArrayList<Face>());
     ((PostpController) ((IView) parent.getView()).getController()).setVisibleEdgesList(new ArrayList<Edge>());
     ((IView) this.parent.getView()).getDrawingArea().recompose();
+    ((IView) this.parent.getView()).getDrawingArea().display();
   }
 
   @Override
