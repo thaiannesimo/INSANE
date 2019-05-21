@@ -63,7 +63,7 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
         getSplitRedefinition().setElementToRedefine(elm);
         getSplitRedefinition().setup();
       }
-      if(elm.isCrackTipInside() && !elm.isRedefined()) {
+      if(elm.isCrackTipInside()) {
         getCrackTipRedefinition().setElementToRedefine(elm);
         getCrackTipRedefinition().setup();
       }
@@ -102,6 +102,9 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
    * Sets the information if an element contains a crack tip
    */
   public void setIsCrackTipInside(Element elm) {
+    //ArrayList<EnrichmentType> elmEnrichList = new ArrayList<EnrichmentType>();
+    //this.getCrackTipRedefinition().setEnrichmentAssociated(elmEnrichList);
+    
     ListIterator<EnrichmentType> enrichList = ((GFemModel) this.getModel()).getEnrichList().listIterator();
     while(enrichList.hasNext()) {
       EnrichmentType enrich = enrichList.next();
@@ -113,7 +116,8 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
           initialPoint.setZ(enrich.getInitialPoint().get(2));  
           if(ComputationalGeometry.isPointInPolygon(initialPoint, elm.getParametricElm().getIncidence())) {
             elm.setCrackTipInside(true);
-            getCrackTipRedefinition().setEnrichmentAssociated(enrich);
+            this.getCrackTipRedefinition().setEnrichmentAssociated(enrich);
+            //elmEnrichList.add(enrich);
             break;
           }
        }
