@@ -13,13 +13,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -27,7 +21,6 @@ import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalintegration.PolarMappingGaussPoint;
 
 import java.util.LinkedList;
-import java.util.ListIterator;
 
 /**
  * A class representing a numerical integration strategy by subdivision of elements and
@@ -59,7 +52,6 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     fillIncidenceVertices();
     fillIntersectionVertices();
     fillTriangulation();
-    getElementToRedefine().setRedefined(true);
     createFictitiousElements();  
   }
   
@@ -109,6 +101,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       }
     }
   }
+
   
   /** 
    * Sets the incidence vertices for the triangulation on the vertices list.
