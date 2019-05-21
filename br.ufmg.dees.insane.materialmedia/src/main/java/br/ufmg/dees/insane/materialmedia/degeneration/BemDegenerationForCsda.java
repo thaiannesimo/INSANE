@@ -54,6 +54,8 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   
   private IVector geometricGradientVector;
   
+  private IMatrix geometricGradientMatrix;
+  
   private double discontBandwidth;
   
   private IMatrix mMatrix;
@@ -137,6 +139,14 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
   
   public IVector getGeometricGradientVector() {
     return this.geometricGradientVector;
+  }
+  
+  public void setGeometricGradientMatrix(IMatrix geometricGradientMatrix) {
+    this.geometricGradientMatrix = geometricGradientMatrix;
+  }
+  
+  public IMatrix getGeometricGradientMatrix() {
+    return this.geometricGradientMatrix;
   }
   
   //--------------------------------------------------------------------------------------------
@@ -321,9 +331,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       //------------------------------------------------------------------------------------------------ Original - 2 Points
       IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
       IVector regStrain = new IVector(strain);
-      IMatrix mdPhi = ((BemAnalysisModel) am)
-          .getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
-      IMatrix aux1 = mdPhi.mul2(mMatrix);
+      IMatrix aux1 = geometricGradientMatrix.mul2(mMatrix);
       IMatrix aux2 = jMatrix.scale2(mFunction);
       aux2.scale(-1.0);
       IMatrix aux3 = aux1.add2(aux2);
@@ -652,9 +660,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         
         //-------------------------------------------------------------------------------------------------------------------- Original - 2 Points
         
-        IMatrix mDPhi = ((BemAnalysisModel) am).getSymmetricPartOfAGradientVectorAsMatrix(geometricGradientVector);
-        
-        IMatrix aux1 = mDPhi.mul2(mMatrix);
+        IMatrix aux1 = geometricGradientMatrix.mul2(mMatrix);
         aux1.scale(-1.0);
         IMatrix aux2 = jMatrix.scale2(mFunction);
         IMatrix aux3 = aux1.add2(aux2);
@@ -696,7 +702,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
         //------------------------------------------------------------------------------------------------------------------------------
         
-        IMatrix dEdU = mDPhi.mul2(mMatrix);
+        IMatrix dEdU = geometricGradientMatrix.mul2(mMatrix);
         IMatrix dEdUAux = jMatrix.scale2(mFunction);
         dEdUAux.scale(-1.0);
         dEdU.add(dEdUAux);
