@@ -229,7 +229,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	  
 	  boolean print = true; 
 	  boolean printEt3 = false; 
-	  boolean printIConsole = false; 
+	  boolean printIConsole = true; 
 	  
 	  IConsole.println(globalPath);
 	  IConsole.println("disp LambdaEnriquecido");
@@ -386,7 +386,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 					double uCurrent = uPrevious + dispStep;  // uPrevious foi inicializado 0.0
 					double lambda = uCurrent / x.getElement(eqNumber-1);
-			//		System.out.println("\nLambda = " + lambda + "\n");
+					IConsole.println("\nLambda1 = " + lambda + "\n");
 					x.scale(lambda); 
 
 					globalAssembler.setXu(x);
@@ -525,7 +525,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			//incrementa X no numero de passos locais 
 			//Débora 18-02-2019 
 		//	if (numMaxStepsLocal < 100){
-			  numMaxStepsLocal = numMaxStepsLocal + 30;
+		//	  numMaxStepsLocal = numMaxStepsLocal + 30;
 		//	}
 			   //********************************************
 
@@ -919,8 +919,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
           r.add(ep, v);
          // r.scale(lambda);
           q.sub(r, f);
-          
-          
+                    
           IConsole.println("\nR = " + r);
           IConsole.println("\nF = " + f);
           IConsole.println("\nQ = " + q);
@@ -929,14 +928,10 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
           double normaR = r.norm();
           double norma = q.norm(); 
           
-
-
           IConsole.println("norma r " + normaR);
           IConsole.println("norma f " + normaF);
           IConsole.println("norma q " + norma);
-          
-					
-					
+          				
 					
 					globalAssembler.setXu(x);
 					globalAssembler.update(); // TESTE 11/11 COLOCAR

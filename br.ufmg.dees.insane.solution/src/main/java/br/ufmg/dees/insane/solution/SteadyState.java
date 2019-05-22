@@ -127,7 +127,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
       }
       IVector v = assembler.getNp();
       sel.addToBVector(v);
-      sel.addToBVector(assembler.getEp());
+      IVector ep = assembler.getEp();
+      sel.addToBVector(ep);
       sel.addToBVector(this.getCupXp());
 
       if (this.assembler.getModel() instanceof MfreeModel || this.assembler.getModel() instanceof HpCloudModel) {
@@ -273,6 +274,31 @@ public class SteadyState extends Solution implements Observer, Serializable {
           forc.add(assembler.getN());
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("Strain Energy = " + strainEnergy);
+      
+//      //Cálculo do resíduo - 27-03-2019
+//      IVector q = new IVector(this.getAssembler().getXu().getSize());
+//      IVector f = (assembler).getFp();
+//      IVector r = new IVector(this.getAssembler().getXu().getSize());
+//     // f.scale(lambda);
+//      r.add(ep, v);
+//     // r.scale(lambda);
+//      q.sub(r, f);
+//      
+//      
+//      IConsole.println("\nR = " + r);
+//      IConsole.println("\nF = " + f);
+//      IConsole.println("\nQ = " + q);
+//      
+//      double normaF = f.norm();
+//      double normaR = r.norm();
+//      double norma = q.norm(); 
+//      
+//
+//
+//      IConsole.println("norma r " + normaR);
+//      IConsole.println("norma f " + normaF);
+//      IConsole.println("norma q " + norma);
+      
    
     } else {
 

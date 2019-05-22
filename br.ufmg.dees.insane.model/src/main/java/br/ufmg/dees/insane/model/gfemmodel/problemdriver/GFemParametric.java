@@ -499,17 +499,15 @@ public class GFemParametric extends SolidMech {
 		GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
 		
     boolean print = false; 
-    if(e.getLabel().equals("E3")) {
+    if(e.getLabel().equals("E2")||e.getLabel().equals("E1")) {
       
-      IConsole.println("E3");
+      IConsole.println(e.getLabel());
       print = true;
     } 
     
 		while (le.hasNext()) {
       Element aux = le.next();
-      
-
-      
+            
       ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
       
       EnrichedShape shape = (EnrichedShape) e.getShape();
@@ -543,11 +541,11 @@ public class GFemParametric extends SolidMech {
           if (print){
             
             IConsole.println("natural coords:" + naturalCoords[0] + " " + naturalCoords[1]);
-            IConsole.println("shapeFunction:" + shapeFunction.toString());
-            IConsole.println("originalDerivedShapeFunction:" + originalDerivedShapeFunction.toString());
-            IConsole.println("derivedShapeFunction:" + derivedShapeFunction.toString());
-            //IConsole.println("secondDerivedShapeFunction:" + secondDerivedShapeFunction.toString());
-            IConsole.println("matrixB:" + matrixB.toString());
+         //  IConsole.println("shapeFunction:" + shapeFunction.toString());
+         //   IConsole.println("originalDerivedShapeFunction:" + originalDerivedShapeFunction.toString());
+         //   IConsole.println("derivedShapeFunction:" + derivedShapeFunction.toString());
+         //   IConsole.println("secondDerivedShapeFunction:" + secondDerivedShapeFunction.toString());
+         //   IConsole.println("matrixB:" + matrixB.toString());
             IConsole.println("constitutive variables" + degeneration.getRepresentation().getConstitutiveVariables().toString());
             IConsole.println("internalForce:" + internalForce.toString());
                       
