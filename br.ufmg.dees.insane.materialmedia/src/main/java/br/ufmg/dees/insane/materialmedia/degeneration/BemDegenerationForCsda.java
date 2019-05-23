@@ -331,8 +331,13 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       //------------------------------------------------------------------------------------------------ Original - 2 Points
       IMatrix matrixEo = am.getDualInternalVariablesOperator(this.getMaterial().getPs());
       IVector regStrain = new IVector(strain);
-      IVector totalStrain = regStrain.add2(((geometricGradientMatrix.mul2(mMatrix)).
-          add2(jMatrix.scale2(-mFunction))).mul(displJump));
+      IMatrix initialStrainAux1 = geometricGradientMatrix.mul2(mMatrix);
+      IMatrix initialStrainAux2 = jMatrix.scale2(mFunction);
+      initialStrainAux2.scale(-1.0);
+      IMatrix initialStrainAux3 = initialStrainAux1.add2(initialStrainAux2);
+      IVector initialStrainAux4 = initialStrainAux3.mul(displJump);
+      initialStrainAux4.scale(-1.0);
+      IVector totalStrain = regStrain.add2(initialStrainAux4);
       IVector stress = matrixEo.mul(totalStrain);
       stress = am.modifyDualInternalVariablesVector(stress, this.getGeometricProperties());
       repr.getConstitutiveVariables().put(Degeneration.IVAR, strain);
@@ -655,39 +660,62 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       IMatrix matrixNc = ((BemAnalysisModel) am)
           .getSymmetricPartOfAGradientVectorAsMatrix(discontNormal);
-
-      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
-
-      mbNcT.transpose();
-
-      IMatrix resTotalStrain = ((geometricGradientMatrix.mul2(mMatrix)).
-          scale2(-1.0)).add2(jMatrix.scale2(mFunction));
       
+      IMatrix mbNcT = ((BemAnalysisModel) am).getGradientVectorAsMatrix(discontNormal);
+     
+      mbNcT.transpose();
+      
+      IMatrix resTotalStrainAux1 = geometricGradientMatrix.mul2(mMatrix);
+      
+      resTotalStrainAux1.scale(-1.0);
+
+      IMatrix resTotalStrainAux2 = jMatrix.scale2(mFunction); 
+
+      IMatrix resTotalStrain = resTotalStrainAux1.add2(resTotalStrainAux2);
+
       //-------------------------------------------------------------- dE/dU
 
       IMatrix dEdU = resTotalStrain.scale2(-1.0);
 
       //-------------------------------------------------------------- dF/dU inv
       
-      IMatrix resInterfaceStrain = resTotalStrain.add2((matrixNc.mul2(mMatrix)).scale2(1/discontBandwidth));
+      IMatrix resInterfaceStrainAux = matrixNc.mul2(mMatrix);
+      
+      resInterfaceStrainAux.scale(1/discontBandwidth);
+
+      IMatrix resInterfaceStrain = resTotalStrain.add2(resInterfaceStrainAux);
       
       IMatrix mInterfaceEt = repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables());
       
       mInterfaceEt = am.modifyDualInternalVariablesOperator(mInterfaceEt, this.getGeometricProperties());
       
-      IMatrix dFdU = mbNcT.mul2((mEo.mul2(resTotalStrain)).add2((mInterfaceEt.scale2(-1.0)).mul2(resInterfaceStrain)));
+      mInterfaceEt.scale2(-1.0);
       
+      //-------------------------------------------------------------- dF/dE
+      
+      IMatrix dFdEAux = mEo.add2(mInterfaceEt);
+
+      IMatrix dFdE = mbNcT.mul2(dFdEAux);
+      
+      //-------------------------------------------------------------- 
+      
+      IMatrix dFdUAux1 = mEo.mul2(resTotalStrain);      
+
+      IMatrix dFdUAux2 = mInterfaceEt.mul2(resInterfaceStrain);
+
+      IMatrix dFdUAux3 = dFdUAux1.add2(dFdUAux2);
+
+      IMatrix dFdU = mbNcT.mul2(dFdUAux3);
+
       IMatrix dFdUT = dFdU.transpose3();
       
-      IMatrix dFdUinv = dFdUT.mul2((dFdU.mul2(dFdUT)).inverse());
-
-      //-------------------------------------------------------------- dF/dE
-
-      IMatrix dFdE = mbNcT.mul2(mEo.add2(mInterfaceEt.scale2(-1.0)));
-
-      //--------------------------------------------------------------
+      IMatrix dFdUinvAux1 = dFdU.mul2(dFdUT);
       
-      IMatrix aux = (dEdU.mul2(dFdUinv));
+      IMatrix dFdUinvAux2 = dFdUinvAux1.inverse();
+      
+      IMatrix dFdUinv = dFdUT.mul2(dFdUinvAux2);
+      
+      IMatrix aux = dEdU.mul2(dFdUinv);
       aux.mul(dFdE);
       aux.scale(-1.0);
       IMatrix mI = new IMatrix(aux.getNumRow(), aux.getNumCol());
