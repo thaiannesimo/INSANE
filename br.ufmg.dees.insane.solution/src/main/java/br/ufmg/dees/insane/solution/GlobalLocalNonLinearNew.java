@@ -2851,15 +2851,11 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 					}
 
-
-
 				}
 
 			}
 
 		}
-
-
 
 	}
 
