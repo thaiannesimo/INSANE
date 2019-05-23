@@ -701,6 +701,28 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         strainEnergy = (desl.dot(forc)) / 2;
        System.out.println("\nStrain Energy, 3rd step X*(E+N)= " + strainEnergy + "\n");
        IConsole.println("Strain Energy, 3rd step X*(E+N)= " + strainEnergy);
+       
+     //Cálculo do resíduo - 27-03-2019
+//       IVector q = new IVector(this.getAssembler().getXu().getSize());
+//       IVector f = ((GFemAssembler) globalAssembler).getFp();
+//       IVector r = new IVector(this.getAssembler().getXu().getSize());
+//      // f.scale(lambda);
+//       r.add(ep, v);
+//      // r.scale(lambda);
+//       q.sub(r, f);
+//                 
+//       IConsole.println("\nR = " + r);
+//       IConsole.println("\nF = " + f);
+//       IConsole.println("\nQ = " + q);
+//       
+//       double normaF = f.norm();
+//       double normaR = r.norm();
+//       double norma = q.norm(); 
+//       
+//       IConsole.println("norma r " + normaR);
+//       IConsole.println("norma f " + normaF);
+//       IConsole.println("norma q " + norma);
+       
       } else {
         Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
         while (it.hasNext()) {
