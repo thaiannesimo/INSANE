@@ -1072,9 +1072,9 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         IMatrix totalStrainAux3 = totalStrainAux1.add2(totalStrainAux2);
 
         IVector totalStrainAux4 = totalStrainAux3.mul(displJump);
-        
+
         totalStrainAux4.scale(-1.0);
-        
+
         IVector totalStrain = regStrain.add2(totalStrainAux4);
 
         //-----------------------------------------------------------------------------------
@@ -1173,19 +1173,19 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         }
 
         //-----------------------------------------------------------------------------------
-        
+
         IMatrix resTotalStrainAux1 = gradPhiMatrix.mul2(mMatrix);
-        
+
         resTotalStrainAux1.scale(-1.0);
-        
+
         IMatrix resTotalStrainAux2 = jMatrix.scale2(mFunctionValue);
-        
+
         IMatrix resTotalStrain = resTotalStrainAux1.add2(resTotalStrainAux2);
-        
+
         //-----------------------------------------------------------------------------------
-        
+
         IMatrix resInterfaceStrainAux = matrixNc.mul2(mMatrix);
-        
+
         resInterfaceStrainAux.scale(1/discontBandwidth);
 
         IMatrix resInterfaceStrain = resTotalStrain.add2(resInterfaceStrainAux);
@@ -1199,13 +1199,13 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         //------------------------------------------------------------------------------- 
 
         if(i==0){
-          
+
           IMatrix aux1 = matrixEo.mul2(resTotalStrain);
-          
+
           matrixInterfaceEt.scale(-1.0);
-          
+
           IMatrix aux2 = matrixInterfaceEt.mul2(resInterfaceStrain);
-          
+
           IMatrix aux3 = aux1.add2(aux2);
 
           dfdu_1 = mbNcT.mul2(aux3);
@@ -1213,11 +1213,11 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         } else if(i==1){
 
           IMatrix aux1 = matrixEo.mul2(resTotalStrain);
-          
+
           matrixInterfaceEt.scale(-1.0);
-          
+
           IMatrix aux2 = matrixInterfaceEt.mul2(resInterfaceStrain);
-          
+
           IMatrix aux3 = aux1.add2(aux2);
 
           dfdu_2 = mbNcT.mul2(aux3);
@@ -1250,54 +1250,54 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
     }
   
-  public IMatrix calcMmatrix(IPoint3d pCartCoord){
-    
-    double e, m1, m2;
+    public IMatrix calcMmatrix(IPoint3d pCartCoord){
 
-    e = (aCoefficient*pCartCoord.getX()) + (bCoefficient*pCartCoord.getY()) + cCoefficient;
-    
-    if(e < 0.0) {
-      e = -1.0;
-    } else {
-      e = 1.0;
+      double e, m1, m2;
+
+      e = (aCoefficient*pCartCoord.getX()) + (bCoefficient*pCartCoord.getY()) + cCoefficient;
+
+      if(e < 0.0) {
+        e = -1.0;
+      } else {
+        e = 1.0;
+      }
+
+      m1 = (1-e)/2;
+      m2 = (1+e)/2;
+
+      IMatrix mMatrix = new IMatrix(2,4);
+
+      mMatrix.setElement(0, 0, m1);
+      mMatrix.setElement(1, 1, m1);
+      mMatrix.setElement(0, 2, m2);
+      mMatrix.setElement(1, 3, m2);
+
+      return mMatrix;
+
     }
-    
-    m1 = (1-e)/2;
-    m2 = (1+e)/2;
-    
-    IMatrix mMatrix = new IMatrix(2,4);
-    
-    mMatrix.setElement(0, 0, m1);
-    mMatrix.setElement(1, 1, m1);
-    mMatrix.setElement(0, 2, m2);
-    mMatrix.setElement(1, 3, m2);
-    
-    return mMatrix;
-    
-  }
   
   public IMatrix calcMmatrix(double e){
-    
+
     double m1, m2;
 
     m1 = (1-e)/2;
     m2 = (1+e)/2;
-    
+
     IMatrix mMatrix = new IMatrix(2,4);
-    
+
     mMatrix.setElement(0, 0, m1);
     mMatrix.setElement(1, 1, m1);
     mMatrix.setElement(0, 2, m2);
     mMatrix.setElement(1, 3, m2);
-    
+
     return mMatrix;
-    
+
   }
   
   public IMatrix calcJmatrix(){
-    
+
     IMatrix jMatrix = new IMatrix(3,4);
-    
+
     jMatrix.setElement(0, 0, -0.5*aCoefficient);
     jMatrix.setElement(0, 2, +0.5*aCoefficient);
     jMatrix.setElement(1, 1, -0.5*bCoefficient);
@@ -1308,7 +1308,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
     jMatrix.setElement(2, 3, +0.25*aCoefficient);
 
     return jMatrix;
-    
+
   }
  
   //--------------------------------------------------------------------------------- \\ Original - 2 Points
@@ -1886,16 +1886,16 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 
     double n1 = (firstPrincipalStrainDir.getElement(0) * Math.cos(theta)) 
         - (firstPrincipalStrainDir.getElement(1) * Math.sin(theta));
-    
+
     double n2 = (firstPrincipalStrainDir.getElement(1) * Math.cos(theta)) 
         + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
-    
+
     IVector normal = new IVector(am.getDominion());
     normal.setElement(0, n1);
     normal.setElement(1, n2);
     //---------------------------------
-    //normal.setElement(0, +1.0);  
-    //normal.setElement(1, 0.0);
+    //    normal.setElement(0, +1.0);  
+    //    normal.setElement(1, 0.0);
     //---------------------------------
     normal.scale(1.0 / normal.norm());
 
