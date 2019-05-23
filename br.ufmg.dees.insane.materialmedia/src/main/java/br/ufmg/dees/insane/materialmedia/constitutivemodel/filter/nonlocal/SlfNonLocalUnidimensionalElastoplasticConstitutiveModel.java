@@ -26,6 +26,7 @@ public class SlfNonLocalUnidimensionalElastoplasticConstitutiveModel extends Slf
   public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     double ex = e.getElement(0);
     cv.put(SlfUnidimensionalElastoplasticConstitutiveModel.STRAIN, ex);
+    cv.put(SlfNonLocalUnidimensionalElastoplasticConstitutiveModel.EQUIVALENT_STRAIN, ex);
   }
   
   @Override
@@ -59,7 +60,7 @@ public class SlfNonLocalUnidimensionalElastoplasticConstitutiveModel extends Slf
       Degeneration dg = degenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      double strain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfNonLocalUnidimensionalElastoplasticConstitutiveModel.STRAIN);
+      double strain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfNonLocalUnidimensionalElastoplasticConstitutiveModel.EQUIVALENT_STRAIN);
 
       double[] vec = new double[1];
       vec[0] = strain;
@@ -78,7 +79,7 @@ public class SlfNonLocalUnidimensionalElastoplasticConstitutiveModel extends Slf
     nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
     nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    cv.put(SlfNonLocalUnidimensionalElastoplasticConstitutiveModel.STRAIN, nonLocalValues.getElement(0));
+    cv.put(SlfNonLocalUnidimensionalElastoplasticConstitutiveModel.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
   }
   
 }

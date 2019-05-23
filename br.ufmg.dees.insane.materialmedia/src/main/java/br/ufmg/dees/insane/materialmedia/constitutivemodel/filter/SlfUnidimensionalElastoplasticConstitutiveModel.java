@@ -30,6 +30,8 @@ public class SlfUnidimensionalElastoplasticConstitutiveModel extends IsotropicCo
   public static final String KAPPA = "KAPPA";
 
   public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
+  
+  public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
   public SlfUnidimensionalElastoplasticConstitutiveModel() {
     
@@ -208,6 +210,7 @@ public class SlfUnidimensionalElastoplasticConstitutiveModel extends IsotropicCo
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     previous.put(SlfUnidimensionalElastoplasticConstitutiveModel.STRAIN, new Double(0.0));
+    previous.put(SlfUnidimensionalElastoplasticConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
     previous.put(SlfUnidimensionalElastoplasticConstitutiveModel.STRESS, new Tensor(0));
     previous.put(SlfUnidimensionalElastoplasticConstitutiveModel.ALPHA, new Double(0.0));
     previous.put(SlfUnidimensionalElastoplasticConstitutiveModel.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
@@ -216,6 +219,7 @@ public class SlfUnidimensionalElastoplasticConstitutiveModel extends IsotropicCo
     previous.put(SlfUnidimensionalElastoplasticConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
 
     cv.put(SlfUnidimensionalElastoplasticConstitutiveModel.STRAIN, new Double(0.0));
+    cv.put(SlfUnidimensionalElastoplasticConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
     cv.put(SlfUnidimensionalElastoplasticConstitutiveModel.STRESS, new Tensor(0));
     cv.put(SlfUnidimensionalElastoplasticConstitutiveModel.YIELDING, mat.getMaterialValues(YIELDING));
 
