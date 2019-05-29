@@ -3,7 +3,6 @@ package br.ufmg.dees.insane.solution.cyclecontrol;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.StaticCyclicEquilibriumPath;
-import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
@@ -45,6 +44,16 @@ public class LoadLimitCycleControl extends CycleControl {
   private int i = 0;
   
   /**
+   * Node where you control the load limit.
+   */
+  private String nodeCycleControl;
+  
+  /**
+   * Direction wher you control the load limit
+   */
+  private int directionCycleControl;
+  
+  /**
    * The constructor of this class.
    * @param eqPath equilibrium path
    * @param step step
@@ -57,7 +66,7 @@ public class LoadLimitCycleControl extends CycleControl {
   public void setUpCycle() {
     double loadLimit = 0.0;
     
-    if (this.getStep().getIterativeStrategy() instanceof DisplacementControl) {
+   /* if (this.getStep().getIterativeStrategy() instanceof DisplacementControl) {
       DisplacementControl dC = (DisplacementControl) this.getStep().getIterativeStrategy();
       String labelNode = dC.getNodeControl();
       Model model = this.getStep().getAssembler().getModel();
@@ -66,7 +75,13 @@ public class LoadLimitCycleControl extends CycleControl {
       PointValues equations = nodeControl.getNodeValues(Node.EQUATIONS);
       int eq = equations.getIntPointValue(directionControl - 1);
       loadLimit = this.getStep().getP().getElement(eq - 1);
-    }
+    }*/
+    
+    Model model = this.getStep().getAssembler().getModel();
+    Node nodeControl = model.getNode(this.getNodeCycleControl());
+    PointValues equations = nodeControl.getNodeValues(Node.EQUATIONS);
+    int eq = equations.getIntPointValue(directionCycleControl - 1);
+    loadLimit = this.getStep().getP().getElement(eq - 1);
     
     double currentLoad = (this.getStep().getLoadFactorTotal() * loadLimit);
     System.out.println("\n LoadCurrent: " + currentLoad);
@@ -85,7 +100,8 @@ public class LoadLimitCycleControl extends CycleControl {
       double auxReloading = this.getScript()[i + 1];
       
       //tolerance is 10% of the maximum load
-      double tol = Math.abs(0.1 * this.getMaximumLoad());
+      //double tol = Math.abs(0.025 * this.getMaximumLoad());
+      double tol = this.getStep().getLoadFactorTotal() * 0.05;
       System.out.println("tolerância " + tol);
       
       //-----------------------------Unloading------------------------------//
@@ -161,6 +177,23 @@ public class LoadLimitCycleControl extends CycleControl {
   public void setI(int i) {
     this.i = i;
   }
+
+  public String getNodeCycleControl() {
+    return nodeCycleControl;
+  }
+
+  public void setNodeCycleControl(String nodeCycleControl) {
+    this.nodeCycleControl = nodeCycleControl;
+  }
+
+  public int getDirectionCycleControl() {
+    return directionCycleControl;
+  }
+
+  public void setDirectionCycleControl(int directionCycleControl) {
+    this.directionCycleControl = directionCycleControl;
+  }
+  
   
 }
 
