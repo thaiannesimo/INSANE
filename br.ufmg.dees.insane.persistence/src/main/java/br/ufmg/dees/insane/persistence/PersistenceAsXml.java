@@ -284,13 +284,13 @@ import br.ufmg.dees.insane.solution.ModeSuperposition;
 import br.ufmg.dees.insane.solution.NewmarkBeta;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.Solution.SolutionFactory;
-import br.ufmg.dees.insane.solution.cyclecontrol.CountingStepsCycleControl;
-import br.ufmg.dees.insane.solution.cyclecontrol.LoadFactorCycleControl;
-import br.ufmg.dees.insane.solution.cyclecontrol.LoadLimitCycleControl;
 import br.ufmg.dees.insane.solution.StaticCyclicEquilibriumPath;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.WilsonTheta;
+import br.ufmg.dees.insane.solution.cyclecontrol.CountingStepsCycleControl;
+import br.ufmg.dees.insane.solution.cyclecontrol.LoadFactorCycleControl;
+import br.ufmg.dees.insane.solution.cyclecontrol.LoadLimitCycleControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.GeneralizedDisplacementControl;
@@ -375,8 +375,6 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -390,6 +388,8 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
+
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and
@@ -1635,6 +1635,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       }
       
       if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadLimitCycleControl) {
+        
+        // Read "<NodeCycleControl ...>"
+        OMElement nodeCycleControlElement = cycleControlElement.getFirstChildWithName(new QName(ns, "NodeCycleControl"));
+        if (!(nodeCycleControlElement == null)) {
+          text = nodeCycleControlElement.getText().trim();
+          ((LoadLimitCycleControl) ((StaticCyclicEquilibriumPath) solution).getCycleControl()).setNodeCycleControl((text));
+        }
+        
+        // Read "<DirectionControl ...>"
+        OMElement directionCycleControlElement = cycleControlElement.getFirstChildWithName(new QName(ns, "DirectionCycleControl"));
+        if (!(directionCycleControlElement == null)) {
+          text = directionCycleControlElement.getText().trim();
+          ((LoadLimitCycleControl) ((StaticCyclicEquilibriumPath) solution).getCycleControl()).setDirectionCycleControl(Integer.parseInt(text));
+        }
 
         OMElement scriptElement = cycleControlElement.getFirstChildWithName(new QName(ns, "Script"));
         if (!(scriptElement == null)) {
@@ -7965,6 +7979,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         
         //If the solution has a load limit cycle control
         if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadLimitCycleControl) {
+          
+          //Creating a node control
+          OMElement elmNodeCycleControl = fac.createOMElement("NodeCycleControl", omNs);
+          
+          elmNodeCycleControl.addChild(fac.createOMText(String.valueOf(((LoadLimitCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl())).getNodeCycleControl())));
+          elmCycleControl.addChild(elmNodeCycleControl);
+                    
+          //Creating a node control
+          OMElement elmDirectionCycleControl = fac.createOMElement("DirectionCycleControl", omNs);
+          
+          elmDirectionCycleControl.addChild(fac.createOMText(String.valueOf(((LoadLimitCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl())).getDirectionCycleControl())));
+          elmCycleControl.addChild(elmDirectionCycleControl);
           
           LoadLimitCycleControl loadLimit = (LoadLimitCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl());
           
