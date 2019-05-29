@@ -138,9 +138,12 @@ public class GFemElement extends ParametricElement {
       matrixB = dg.internalVariableOperatorModifier(matrixB);
       return (matrixB.mul(t.mul(displ)));
     } else {
+      
       GFemElement father = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
       father.setElementValues(father.STEP_GL, 2);
-
+      //teste Débora 29-05-19
+      displ = new IVector(father.getStateVariables());
+      
       IMatrix t = this.getAnalysisModel().getTransformationMatrix(
           ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
       IMatrix matrixB;
