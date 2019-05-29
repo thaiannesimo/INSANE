@@ -260,21 +260,26 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
       // Elastic behavior
       curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
       curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+      System.out.println("elastic");
     } else if (Math.abs(f) < tol && kp >= 0.0 && Math.abs(fp) < tol || Math.abs(f) < tol && kp >= 0.0 && fp > 0.0) {
       // Loading with damage
       curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
       curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+      System.out.println("loading with damage");
     } else if (f <= 0.0 && Math.abs(kp) < tol && fp < 0.0) {
       // Unloading
       curSDamage = prevSDamage;
       curTDamage = prevSDamage;
+      System.out.println("unload");
     } else if (f <= 0.0 && Math.abs(kp) < tol && fp > 0.0 && Math.abs(kcur - k0) > tol) {
       // Reloading
       curSDamage = prevSDamage;
       curTDamage = prevSDamage;
+      System.out.println("reload");
     } else {
       curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
       curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+      System.out.println("other");
     }
 
     cv.put(SlfiCmLemaitreChaboche.LOADING_FUNCTION, f);
