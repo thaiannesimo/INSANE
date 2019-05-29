@@ -302,22 +302,27 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
         // Elastic behavior
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
+        System.out.println("elastic");
       } else if (f1 == 0.0 && k1p >= 0.0 && f1p == 0.0 || f1 == 0.0 && k1p >= 0.0 && f1p > 0.0) {
         // Loading with damage
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
+        System.out.println("loading with damage");
       } else if (f1 <= 0.0 && k1p == 0.0 && f1p < 0.0) {
         // Unloading
         cW1 = (Double) previous.get(MlfoCmTensorialDamageFilterSmearedCracking.W_1);
         cDW1 = (Double) previous.get(MlfoCmTensorialDamageFilterSmearedCracking.W_1);
+        System.out.println("unload");
       } else if (f1 <= 0.0 && k1p == 0.0 && f1p > 0.0 && k1cur != k01) {
         // Reloading
         cW1 = (Double) previous.get(MlfoCmTensorialDamageFilterSmearedCracking.W_1);
         cDW1 = (Double) previous.get(MlfoCmTensorialDamageFilterSmearedCracking.W_1);
+        System.out.println("reload");
       } else {
         // System.out.println("Tilt");
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
+        System.out.println("other");
       }
       cv.put(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_1, f1);
     }
