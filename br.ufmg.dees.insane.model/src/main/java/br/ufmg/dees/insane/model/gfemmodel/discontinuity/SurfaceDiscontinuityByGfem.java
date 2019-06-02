@@ -2602,7 +2602,6 @@ public class SurfaceDiscontinuityByGfem {
           while (currentTipVerticesIt.hasNext()) {
             Vertex currentTipVertex = currentTipVerticesIt.next();
             Point_3 curentTipPoint = new Point_3(currentTipVertex.getCoords().getX(), currentTipVertex.getCoords().getY(), currentTipVertex.getCoords().getZ());
-            currentCrackTipPointsInside.add(curentTipPoint);
             // Computes new vertex tip
             double[] sIFsAtVertex = sIFsAtVertices.get(currentTipVertex);
             double phi = this.getCrackDeflectionAnglePhi(sIFsAtVertex[0], sIFsAtVertex[1], sIFsAtVertex[2]);
@@ -2614,6 +2613,8 @@ public class SurfaceDiscontinuityByGfem {
 
             if (currentTipVertex.isOutsideBoundaries()) {
               outsideVerticesCounter++;
+            } else {
+              currentCrackTipPointsInside.add(curentTipPoint);
             }
           }
           
@@ -2729,12 +2730,12 @@ public class SurfaceDiscontinuityByGfem {
           this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
           writeSurface3dToVtkFile(surfaceAuxiliary, this.partialSurfaceFrontInsideBoundaries);
           
-          this.surfaceTipPointsInsideBoundaries.addAll(newCrackTipPointsInside);
+          /*this.surfaceTipPointsInsideBoundaries.addAll(newCrackTipPointsInside);
           Polyhedron_3 newSurfaceInside = this.geometryHandler.advancingFrontSurfaceReconstruction(this.surfaceTipPointsInsideBoundaries);
           this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newSurfaceInside);
           this.surfaceAuxiliary.setMyBoundaries();
           this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
-          writeSurface3dToVtkFile(surfaceAuxiliary, this.totalUpdatedSurfaceInsideBoundaries);
+          writeSurface3dToVtkFile(surfaceAuxiliary, this.totalUpdatedSurfaceInsideBoundaries);*/
 
           System.out.print("Updated surface tip vertices labels: ");
           currentTipVerticesIt = this.getSurfaceTip().listIterator();
@@ -4242,7 +4243,7 @@ public class SurfaceDiscontinuityByGfem {
           ListIterator<FacetEdge> myEdges = facet.getMyEdges().listIterator();
           while (myEdges.hasNext()) {
             FacetEdge edge = myEdges.next();
-            nearIntersectionPoints.addAll(edge.getAlignedPointsOnMe(10));
+            nearIntersectionPoints.addAll(edge.getAlignedPointsOnMe(5));
           }
           // Creates a list of points located inside of the current facet and on the intersection of planes 1 and 2
           ListIterator<IPoint3d> nearIntersectionPointsListIterator = nearIntersectionPoints.listIterator();
@@ -4283,63 +4284,77 @@ public class SurfaceDiscontinuityByGfem {
         if (raList.contains(Double.valueOf(0))) {
           raList.remove(0);
         }
+        
+        ListIterator<Double> raListIterator = raList.listIterator();
+        List<Double> raListOnlySignEnriched = new ArrayList<Double>();
+        List<Double> raListBranchEnrichedAndBlending = new ArrayList<Double>();
+        while (raListIterator.hasNext()) {
+          double ra = raListIterator.next();
+          IPoint3d ptG = map.get(ra);
+          double[] pga = ptG.getCoords();
+          if (this.pointLiesInsideDominion(pga) && this.pointLiesInsideMe(pga)) {
+            Element currentElmThatHasPga = this.getElementThatOwnsPoint(pga);
+            boolean elmIsOnlySignEnriched = (Boolean) currentElmThatHasPga.getElementValues().get("ONLY_SIGN_ENRICHED");
+            if (elmIsOnlySignEnriched) {
+              raListOnlySignEnriched.add(ra);
+            } else if (!elmIsOnlySignEnriched) {
+              raListBranchEnrichedAndBlending.add(ra);
+            }
+          } 
+        }
+        List<Double> raTotalList = new ArrayList<Double>();
+        if (this.isDiscardBranchEnrichedElementsOnDcmComputations() && raListOnlySignEnriched.size() >= 2) {
+          raTotalList.addAll(raListOnlySignEnriched);
+        } else {
+          raTotalList.addAll(raListBranchEnrichedAndBlending);
+          if (!raListOnlySignEnriched.isEmpty()) {
+            raTotalList.addAll(raListOnlySignEnriched);
+          }
+        }
         double surfaceLength = raList.get(raList.size() - 1);
         double raInit = 0;
         double raFinal = surfaceLength;
-        if (this.discardBranchEnrichedElementsOnDcmComputations) {
+        if (raListOnlySignEnriched.size() >= 20) {
           raInit = 0.1 * surfaceLength;
           raFinal = 0.9 * surfaceLength;
         }
-        ListIterator<Double> raListIterator = raList.listIterator();
-        while (raListIterator.hasNext()) {
-          double ra = raListIterator.next();
-          if (ra >= raInit && ra <= raFinal) {
-            IPoint3d ptG = map.get(ra);
+        ListIterator<Double> raTotalListIterator = raTotalList.listIterator();
+        while (raTotalListIterator.hasNext()) {
+          double raTotal = raTotalListIterator.next();
+          if (raTotal >= raInit && raTotal <= raFinal) {
+            IPoint3d ptG = map.get(raTotal);
             double[] pga = ptG.getCoords();
-            if (this.pointLiesInsideDominion(pga) && this.pointLiesInsideMe(pga)) {
-              Element currentElmThatHasPga = this.getElementThatOwnsPoint(pga);
-              boolean elmIsOnlySignEnriched = (Boolean) currentElmThatHasPga.getElementValues().get("ONLY_SIGN_ENRICHED");
-              boolean computeDcm = true;
-              if (this.isDiscardBranchEnrichedElementsOnDcmComputations() && elmIsOnlySignEnriched) {
-                computeDcm = true;
-              } else if (this.isDiscardBranchEnrichedElementsOnDcmComputations() && !elmIsOnlySignEnriched) {
-                computeDcm = false;
-              } else if (!this.isDiscardBranchEnrichedElementsOnDcmComputations()) {
-                computeDcm = true;
-              }
-              if (computeDcm) {
-                dcm.addR(ra);
-                this.addVerticesDisplacementCorrelationMethodPoint(pga); 
-                IVector globalDispJumpRa = this.getGlobalDisplacementJumpOnSurfaceDiscontinuity(pga, currentElmThatHasPga);
-                Facet currentFacet = getFacetThatContainsPoint(pga);
-                IVector currentFacetNormalVector = null;
-                if (currentFacet != null) {
-                  currentFacetNormalVector = currentFacet.getNormalVector();
-                } else {
-                  currentFacetNormalVector = vertex.getNormalVector();
-                }
-                if (globalDispJumpRa.dot(currentFacetNormalVector) < 0) {
-                  globalDispJumpRa.scale(-1);
-                  //System.out.println("======> The displacement jump at " + pga[0] + " " + pga[1] + " " + pga[2] + " " + " = " + globalDispJumpRa.toString() + " was multiplied by -1");
-                }
-                IMatrix rotation = new IMatrix(3, 3);
-                rotation.setRow(0, vertex.getConormalVector().toDoubleArray());
-                rotation.setRow(1, vertex.getNormalVector().toDoubleArray());
-                rotation.setRow(2, vertex.getTangentVector().toDoubleArray());
-                IVector localDispJumpRa = rotation.mul(globalDispJumpRa);
-                dcm.addU1r(localDispJumpRa.getElement(0));
-                dcm.addU2r(localDispJumpRa.getElement(1));
-                dcm.addU3r(localDispJumpRa.getElement(2));
-                double y = Math.sqrt((2.0 * Math.PI) / ra) * ((transverseElasticityModulus) / (kapa + 1.0)) * localDispJumpRa.getElement(1);
-                double x = ra;
-                IPoint3d dataPoint = new IPoint3d();
-                dataPoint.setX(x);
-                dataPoint.setY(y);
-                dataPoints.add(dataPoint);
-              }
-            } 
+            dcm.addR(raTotal);
+            this.addVerticesDisplacementCorrelationMethodPoint(pga); 
+            Element currentElmThatHasPga = this.getElementThatOwnsPoint(pga);
+            IVector globalDispJumpRa = this.getGlobalDisplacementJumpOnSurfaceDiscontinuity(pga, currentElmThatHasPga);
+            Facet currentFacet = getFacetThatContainsPoint(pga);
+            IVector currentFacetNormalVector = null;
+            if (currentFacet != null) {
+              currentFacetNormalVector = currentFacet.getNormalVector();
+            } else {
+              currentFacetNormalVector = vertex.getNormalVector();
+            }
+            if (globalDispJumpRa.dot(currentFacetNormalVector) < 0) {
+              globalDispJumpRa.scale(-1);
+              //System.out.println("======> The displacement jump at " + pga[0] + " " + pga[1] + " " + pga[2] + " " + " = " + globalDispJumpRa.toString() + " was multiplied by -1");
+            }
+            IMatrix rotation = new IMatrix(3, 3);
+            rotation.setRow(0, vertex.getConormalVector().toDoubleArray());
+            rotation.setRow(1, vertex.getNormalVector().toDoubleArray());
+            rotation.setRow(2, vertex.getTangentVector().toDoubleArray());
+            IVector localDispJumpRa = rotation.mul(globalDispJumpRa);
+            dcm.addU1r(localDispJumpRa.getElement(0));
+            dcm.addU2r(localDispJumpRa.getElement(1));
+            dcm.addU3r(localDispJumpRa.getElement(2));
+            double y = Math.sqrt((2.0 * Math.PI) / raTotal) * ((transverseElasticityModulus) / (kapa + 1.0)) * localDispJumpRa.getElement(1);
+            double x = raTotal;
+            IPoint3d dataPoint = new IPoint3d();
+            dataPoint.setX(x);
+            dataPoint.setY(y);
+            dataPoints.add(dataPoint);
           }
-        }
+        } 
         if (!dataPoints.isEmpty()) {
           this.addDataPoints(Integer.valueOf(vertex.getLabel()), dataPoints);
         }
@@ -4393,6 +4408,58 @@ public class SurfaceDiscontinuityByGfem {
         sIFsAtVertices.put(vtx, sIFsAtVertices.get(neighbor));
       }
     }
+    /////// test 19-05-2019 - Applying a mean over the SIFs values
+    /*tipVertices.clear();
+    tipVertices.addAll(this.getSurfaceTip());
+    vertices = this.getSurfaceTip().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vtx = vertices.next();
+      if (vtx.isOutsideBoundaries() || vtx.isOnBoundary()) {
+        tipVertices.remove(vtx);
+      }
+    }
+    List<Vertex> pickedVertices = new ArrayList<Vertex>();
+    int numberOfPickedVertices = 1;
+    if (tipVertices.size() >= 2) {
+      if (tipVertices.size() % 2 == 0) {
+        numberOfPickedVertices = 2;
+      } else {
+        numberOfPickedVertices = 3;
+      }
+    }
+    // Find the vertex located at the center of the crack tip
+    Vertex centerVtx = this.getReferenceVertexCloserToSurfaceTipCentroid();
+    pickedVertices.add(centerVtx);
+    tipVertices.remove(centerVtx);
+    int counter = 1;
+    while (counter < numberOfPickedVertices) {
+      Vertex nearCenterVtx = this.getVertexNearestFromProvidedVertex(centerVtx, tipVertices);
+      pickedVertices.add(nearCenterVtx);
+      tipVertices.remove(nearCenterVtx);
+      counter++;
+    }
+    double k1 = 0;
+    double k2 = 0;
+    double k3 = 0;
+    int n = pickedVertices.size();
+    ListIterator<Vertex> pickedVerticesIterator = pickedVertices.listIterator();
+    while (pickedVerticesIterator.hasNext()) {
+      Vertex pckVtx = pickedVerticesIterator.next();
+      double[] sifs = sIFsAtVertices.get(pckVtx);
+      k1 = k1 + (sifs[0] / n);
+      k2 = k2 + (sifs[1] / n);
+      k3 = k3 + (sifs[2] / n);
+    }
+    double[] averagedSifs = new double[3];
+    averagedSifs[0] = k1;
+    averagedSifs[1] = k2;
+    averagedSifs[2] = k3;
+    vertices = this.getSurfaceTip().listIterator();
+    while (vertices.hasNext()) {
+      Vertex vtx = vertices.next();
+      sIFsAtVertices.put(vtx, averagedSifs);
+    }*/
+    /////// test 19-05-2019
   }
   
   /**
@@ -5499,6 +5566,38 @@ public class SurfaceDiscontinuityByGfem {
     while (tipVertices.hasNext()) {
       Vertex tipVertex = tipVertices.next();
       if (centroid.distance(tipVertex.getCoords()) > maxDist) {
+        result = tipVertex;
+        maxDist = centroid.distance(tipVertex.getCoords());
+      }
+    }
+    return result;
+  }
+  
+  /**
+   * Returns the vertex located closer to the centroid of the points belonging to the surface tip.
+   * @return the vertex located at the center of the aligned path formed by the surface tip vertices.
+   */
+  private Vertex getReferenceVertexCloserToSurfaceTipCentroid() {
+    double x = 0;
+    double y = 0;
+    double z = 0;
+    ListIterator<Vertex> tipVertices = this.surfaceTip.listIterator();
+    while (tipVertices.hasNext()) {
+      Vertex tipVertex = tipVertices.next();
+      x = x + tipVertex.getCoords().getX();
+      y = y + tipVertex.getCoords().getY();
+      z = z + tipVertex.getCoords().getZ();
+    }
+    double xm = x / ((double) this.surfaceTip.size());
+    double ym = y / ((double) this.surfaceTip.size());
+    double zm = z / ((double) this.surfaceTip.size());
+    double maxDist = Double.MAX_VALUE;
+    IPoint3d centroid = new IPoint3d(xm, ym, zm);
+    Vertex result = null;
+    tipVertices = this.surfaceTip.listIterator();
+    while (tipVertices.hasNext()) {
+      Vertex tipVertex = tipVertices.next();
+      if (centroid.distance(tipVertex.getCoords()) < maxDist) {
         result = tipVertex;
         maxDist = centroid.distance(tipVertex.getCoords());
       }
