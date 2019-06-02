@@ -919,18 +919,18 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
           q.sub(r, f);
           
           
-          System.out.println("\nR = " + r);
-          System.out.println("\nF = " + f);
-          System.out.println("\nQ = " + q);
+    //      System.out.println("\nR = " + r);
+   //       System.out.println("\nF = " + f);
+    //      System.out.println("\nQ = " + q);
           
           double normaF = f.norm();
           double normaR = r.norm();
           double norma = q.norm(); 
           
 
-          IConsole.println("norma f " + normaF);
-          IConsole.println("norma r " + normaR);
-          IConsole.println("norma q " + norma);
+     //     IConsole.println("norma f " + normaF);
+     //     IConsole.println("norma r " + normaR);
+     //     IConsole.println("norma q " + norma);
 					
 					
 					
