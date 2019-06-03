@@ -123,6 +123,7 @@ public class MlfoCmTensorialDamageFilterRotationalSmearedCracking extends MlfoCm
   public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     IVector e = new IVector(el);
 
+    cv.put("Material", mat); // to put this key inside the HashMap
     IMatrix aux = am.getActiveInternalVariablesTensor(e);
     aux.trim(2, 2);
     IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
