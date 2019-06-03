@@ -287,10 +287,12 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
       if (currentStrainEigenvalues.getElement(0, 0) > 0.0) {
         cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, et);
         previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, et);
+        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, -et);
         isFirst1 = false;
-      } else {
+      } else if (currentStrainEigenvalues.getElement(0, 0) < 0.0){
         cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, ec);
         previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, ec);
+        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, -ec);
         isFirst1 = false;
       }
     }
@@ -298,10 +300,12 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
       if (currentStrainEigenvalues.getElement(1, 1) > 0.0) {
         cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, et);
         previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, et);
+        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, -et);
         isFirst2 = false;
-      } else {
+      } else if (currentStrainEigenvalues.getElement(1, 1) < 0.0){
         cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, ec);
         previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, ec);
+        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, -ec);
         isFirst2 = false;
       }
     }
@@ -318,9 +322,9 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
 
     } else {
       if (Math.abs(preMaxStrain) <= Math.abs(curEqvS)) {
-        cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, curEqvS);
+        cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, Math.abs(curEqvS));//livia
       } else {
-        cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, preMaxStrain);
+        cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, Math.abs(preMaxStrain));
       }
     }
 
@@ -336,9 +340,9 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
 
     } else {
       if (Math.abs(preMaxStrain) <= Math.abs(curEqvS)) {
-        cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, curEqvS);
+        cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, Math.abs(curEqvS));
       } else {
-        cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, preMaxStrain);
+        cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, Math.abs(preMaxStrain));
       }
     }
 
@@ -364,6 +368,7 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
         // Elastic behavior
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
+        System.out.println("elastic");
       } else if (Math.abs(f1) < tol && k1p >= 0.0 && Math.abs(f1p) < tol || Math.abs(f1) < tol && k1p >= 0.0 && f1p > 0.0) {
         // Loading with damage
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
@@ -382,6 +387,8 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
       }
       cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, f1);
+    //livia
+      previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, k1cur);//livia
     } else {
       // Computing conditions in direction 2; //NAO SERIA COMPRESSAO
       double k01 = Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C));
@@ -418,6 +425,8 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
         //System.out.println("other");
       }
+    //livia
+      previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, k1cur);//livia
       cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, f1);
     }
 
@@ -453,6 +462,8 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
         cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
       }
       cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, f2);
+    //livia
+      previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, k2cur);//livia
     } else {
       // Computing conditions in direction 2;
       double k02 = Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C));
@@ -483,6 +494,8 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
         cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
         cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
       }
+    //livia
+      previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, k2cur);//livia
       cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, f2);
     }
 
@@ -491,8 +504,8 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     cv.put(MlfoCmFixedScPlaneStressFilter.W_2, cW2);
     cv.put(MlfoCmFixedScPlaneStressFilter.DW_2, cDW2);
     
-    //System.out.println("K1 " + cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_1));
-    //System.out.println("K2 " + cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
+    System.out.println("K1 " + cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_1));
+    System.out.println("K2 " + cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
 
     double[] dv = new double[2];
     dv[0] = cW1;
