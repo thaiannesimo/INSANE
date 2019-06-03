@@ -66,49 +66,6 @@ public class MlfoCmTensorialDamageFilterRotationalSmearedCracking extends MlfoCm
   }
 
   @Override
-  public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    double w1 = (Double) cv.get(MlfoCmRotationalScPlaneStressFilter.W_1);
-    double w2 = (Double) cv.get(MlfoCmRotationalScPlaneStressFilter.W_2);
-
-    double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
-    double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
-
-    Tensor mnc = new Tensor(3);
-    mnc.setElement(0, 0, 1.0);
-    mnc.setElement(1, 4, 1.0);
-
-    double dE1111Dw1 = (e0 / ((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0)) - ((e0 * (v * v) * (w1 - 1.0) * (w2 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2)));
-    double dE1111Dw2 = -(e0 * (v * v) * (w1 - 1.0) * (w1 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2));
-    double dE1122Dw1 = ((e0 * (v * v * v) * (w1 - 1.0) * (w2 - 1.0) * (w2 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2))) - ((e0 * v * (w2 - 1.0)) / ((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0));
-    double dE1122Dw2 = ((e0 * (v * v * v) * (w1 - 1.0) * (w1 - 1.0) * (w2 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2))) - ((e0 * v * (w1 - 1.0)) / ((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0));
-    double dE2211Dw1 = ((e0 * (v * v * v) * (w1 - 1.0) * (w2 - 1.0) * (w2 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2))) - ((e0 * v * (w2 - 1.0)) / ((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0));
-    double dE2211Dw2 = ((e0 * (v * v * v) * (w1 - 1.0) * (w1 - 1.0) * (w2 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2))) - ((e0 * v * (w1 - 1.0)) / ((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0));
-    double dE2222Dw1 = -(e0 * (v * v) * (w2 - 1.0) * (w2 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2));
-    double dE2222Dw2 = (e0 / ((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0)) - ((e0 * (v * v) * (w1 - 1.0) * (w2 - 1.0)) / (Math.pow(((v * v) * (w1 - 1.0) * (w2 - 1.0) - 1.0), 2)));
-    double dE1212Dw1 = (-(e0 * (w2 - 1.0)) / (w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0)) - ((e0 * (w1 - 1.0) * (w2 - 1.0) * (2.0 * v * (w2 - 1.0) - 1.0)) / (Math.pow(w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0, 2)));
-    double dE1212Dw2 = (-(e0 * (w1 - 1.0)) / (w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0)) - ((e0 * (w1 - 1.0) * (w2 - 1.0) * (2.0 * v * (w1 - 1.0) - 1.0)) / (Math.pow(w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0, 2)));
-
-    Tensor mm = new Tensor(5);
-    mm.setElement(0, 0, dE1111Dw1 * mnc.getElement(0, 0));
-    mm.setElement(1, 1, dE1122Dw1 * mnc.getElement(0, 0));
-    mm.setElement(3, 3, dE2211Dw1 * mnc.getElement(0, 0));
-    mm.setElement(4, 4, dE2222Dw1 * mnc.getElement(0, 0));
-    mm.setElement(0, 4, dE1212Dw1 * mnc.getElement(0, 0));
-    mm.setElement(0, 9, dE1111Dw2 * mnc.getElement(1, 4));
-    mm.setElement(1, 10, dE1122Dw2 * mnc.getElement(1, 4));
-    mm.setElement(3, 12, dE2211Dw2 * mnc.getElement(1, 4));
-    mm.setElement(4, 13, dE2222Dw2 * mnc.getElement(1, 4));
-    mm.setElement(0, 13, dE1212Dw2 * mnc.getElement(1, 4));
-
-    Tensor strains = new Tensor(2);
-    strains = (Tensor) cv.get(MlfoCmRotationalScPlaneStressFilter.STRAIN_EIGENVALUES);
-
-    Tensor m = new Tensor(mm.mijkldotkl(strains));
-
-    return m;
-  }
-
-  @Override
   public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor h = new Tensor(2);
     double dw1dk1 = (Double) cv.get(MlfoCmRotationalScPlaneStressFilter.DW_1);
