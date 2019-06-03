@@ -8,6 +8,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -108,9 +109,13 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
     ListIterator<EnrichmentType> enrichList = ((GFemModel) this.getModel()).getEnrichList().listIterator();
     while(enrichList.hasNext()) {
       EnrichmentType enrich = enrichList.next();
+      if(enrich instanceof StableEnrichmentType) {
+        enrich = enrich.getStableEnrichment();
+      }
       if(enrich instanceof CrackEnrichmentMode1 ||enrich instanceof CrackEnrichmentMode2 ||
           enrich instanceof StableCrackEnrichmentMode1 || enrich instanceof StableCrackEnrichmentMode2) {
-          IPoint3d initialPoint = new IPoint3d();
+
+        IPoint3d initialPoint = new IPoint3d();
           initialPoint.setX(enrich.getInitialPoint().get(0));
           initialPoint.setY(enrich.getInitialPoint().get(1));
           initialPoint.setZ(enrich.getInitialPoint().get(2));  
