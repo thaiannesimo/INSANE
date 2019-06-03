@@ -31,11 +31,11 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
   /** The strain eigenvalues matrix. */
   public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
 
-  /** DW_1 derivada da variável de dano na direção 1. */
+  /** DW_1 damage derived in direction 1. */
   
   public static final String DW_1 = "DW1";
 
-  /** DW_1 derivada da variável de dano na direção 2. */
+  /**  DW_1 damage derived in direction 2. */
   public static final String DW_2 = "DW2";
 
   public static final String KAPPA_1 = "KAPPA_1";
@@ -391,7 +391,10 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
       }
       cv.put(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_2, f2);
     }
-
+    
+    System.out.println("K1 " + cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_1));
+    System.out.println("K2 " + cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
+    
     cv.put(MlfoCmTensorialDamageFilterSmearedCracking.W_1, cW1);
     cv.put(MlfoCmTensorialDamageFilterSmearedCracking.DW_1, cDW1);
     cv.put(MlfoCmTensorialDamageFilterSmearedCracking.W_2, cW2);
