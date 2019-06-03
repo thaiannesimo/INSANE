@@ -12,6 +12,13 @@ import java.util.HashMap;
  */
 public class DamageEffectTensorPrincipalDirectionsAlternative extends DamageEffectTensorPrincipalDirections {
   
+  /**
+   * The default constructor.
+   */
+  public DamageEffectTensorPrincipalDirectionsAlternative() {
+    
+  }
+  
   @Override
   public Tensor getDamageEffectTensor(HashMap<Object, Object> cv) {
     Tensor damageEffectTensor = new Tensor(4);
