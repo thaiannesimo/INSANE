@@ -964,7 +964,7 @@ public abstract class ConstitutiveModel {
     
     if ((constModel).equals("MLFOCMTDE_SCM_Pecknold_ROT_Alternative")) {
       cm = new UcmMultipleLoadingFunction();
-      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_ROT_Pecknold_Alternative");
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Pecknold_ROT_Alternative");
       MlfoCmTensorialDamageFilterRotationalSmearedCracking filter = new  MlfoCmTensorialDamageFilterRotationalSmearedCrackingAlternative();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
