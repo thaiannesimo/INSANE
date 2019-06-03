@@ -123,6 +123,8 @@ public class SlfiCmJu extends IsotropicConstitutiveModelFilter implements Serial
     }
 
     this.unLoadLaw(e, am, mat, cv, previous);
+    Tensor stressTensor = computeStress(am, mat, cv);
+    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stressTensor);
   }
 
   /**
