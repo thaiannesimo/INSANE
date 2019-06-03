@@ -77,5 +77,12 @@ public class IsotropicConstitutiveModelFilter extends UnifiedConstitutiveModelFi
     Tensor elasticTensor = new Tensor(cpm.getDualInternalVariablesOperatorTensor(mat.getPs()));
     return elasticTensor;
   }
-
+  
+  public Tensor computeStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor secantTensor = this.getSecantTensor(am, mat, cv);
+    Tensor strainTensor = ((Tensor) cv.get(UnifiedConstitutiveModelFilter.STRAIN_TENSOR));
+    Tensor stressTensor = secantTensor.ijkldotkl(strainTensor);
+    return stressTensor;
+  }
+  
 }

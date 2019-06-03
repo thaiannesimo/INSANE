@@ -68,6 +68,11 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
     this.returnMappingAlgorithm = new ClosestPointProjection();
   }
 
+  @Override
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    this.getReturnMappingAlgorithm().returnMappingAlgorithm(e, this, am, mat, cv, previous);
+  }
+  
   /**
    * getElasticTensor.
    * @param am The analysis model.
@@ -180,6 +185,18 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends SlfConstituti
    */
   public abstract IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
+  /**
+   * getP.
+   * 
+   * @param am The analysis model.
+   * @param mat The material model.
+   * @param cv The constitutives variables.
+   * @return The Algor mod matrix.
+   */
+  public IMatrix getP(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    throw new UnsupportedOperationException("This is not a valid operation!");
+  }
+  
   /**
    * getTangentConsistent.
    * @param am am

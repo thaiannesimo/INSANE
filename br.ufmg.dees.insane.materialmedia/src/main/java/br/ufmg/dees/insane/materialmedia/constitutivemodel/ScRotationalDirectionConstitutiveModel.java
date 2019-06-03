@@ -49,7 +49,7 @@ public class ScRotationalDirectionConstitutiveModel extends SmearedCrackingConst
   public ScRotationalDirectionConstitutiveModel() {
 
   }
-
+  
   @Override
   public int getNumberOfPreviousVariables() {
     return 4;

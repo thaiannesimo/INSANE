@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -48,8 +47,15 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 
   /** The transformation matrix. */
   public static final String TRANSFORMATION_MATRIX = "TRANSFORMATION_MATRIX";
+  
+  /** The strain tensor. */
+  public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+  
+  /** The stress tensor. */
+  public static final String STRESS_TENSOR = "STRESS_TENSOR";
 
   public static final double ZERO = 0.000000001;
+  
   private boolean isSymmetrized = false;
 
   /** Constructs this Constitutive Model. */
@@ -76,8 +82,6 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
    * @return The elastic tensor for Continuous Point Model.
    */
   public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-    // throw new UnsupportedOperationException("This is not a valid
-    // operation!");
     Tensor secantOperator = new Tensor(cpm.getDualInternalVariablesOperatorTensor(mat.getPs()));
     return secantOperator;
   }
@@ -124,17 +128,6 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
    * @return The Inelastic Potential tensor.
    */
   public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-    throw new UnsupportedOperationException("This is not a valid operation!");
-  }
-
-  /**
-   * getP.
-   * @param am The analysis model.
-   * @param mat The material model.
-   * @param cv The constitutives variables.
-   * @return The Algor mod matrix.
-   */
-  public IMatrix getP(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     throw new UnsupportedOperationException("This is not a valid operation!");
   }
 
