@@ -73,7 +73,7 @@ public class Solver {
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
-  private static int maxNumberOfIterations = 100000;
+  private static int maxNumberOfIterations = 1000000000;
   private static double convergenceTolerance = 1E-4;
   private static int convergenceType = 1;
 

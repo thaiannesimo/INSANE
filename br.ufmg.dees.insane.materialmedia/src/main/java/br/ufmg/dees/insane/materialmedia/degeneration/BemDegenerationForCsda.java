@@ -689,7 +689,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
       
       mInterfaceEt = am.modifyDualInternalVariablesOperator(mInterfaceEt, this.getGeometricProperties());
       
-      mInterfaceEt.scale2(-1.0);
+      mInterfaceEt.scale(-1.0);
       
       //-------------------------------------------------------------- dF/dE
       
