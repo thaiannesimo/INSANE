@@ -269,33 +269,33 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
 
     boolean isFirst1 = (Boolean) cv.get(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1);
     if (isFirst1) {
-      if (currentStrainEigenvalues.getElement(0, 0) > 0.0) {
+//      if (currentStrainEigenvalues.getElement(0, 0) > 0.0) {
         cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, et);
         previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, et);
-        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, -et);
-        cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1, false);
-      } else if(currentStrainEigenvalues.getElement(0, 0) < 0.0){
-        cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, ec);
-        previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, ec);
-        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, -ec);
+//        //previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, -et);
+//        cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1, false);
+//      } else if(currentStrainEigenvalues.getElement(0, 0) < 0.0){
+//        cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, ec);
+//        previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, ec);
+//       // previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, -ec);
         cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1, false);
       }
-    }
+//    }
     boolean isFirst2 = (Boolean) cv.get(MlfoCmFixedScPlaneStressFilter.IS_FIRST_2);
     if (isFirst2) {
-      if (currentStrainEigenvalues.getElement(1, 1) > 0.0) {
+//      if (currentStrainEigenvalues.getElement(1, 1) > 0.0) {
         cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, et);
         previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, et);
-        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, -et);
-        cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_2, false);
-      } else if(currentStrainEigenvalues.getElement(1, 1) < 0.0) {
-        cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, ec);
-        previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, ec);
-        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, -ec);
+//        //previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, -et);
+//        cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_2, false);
+//      } else if(currentStrainEigenvalues.getElement(1, 1) < 0.0) {
+//        cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, ec);
+//        previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, ec);
+//       // previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, -ec);
         cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_2, false);
       }
-    }
-      
+//    }
+    
    // Computing the history variable in direction 1.
       double preMaxStrain1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.KAPPA_1);
       double curEqvS = currentStrainEigenvalues.getElement(0, 0);
@@ -327,10 +327,8 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
       } else {
         if (Math.abs(preMaxStrain2) < Math.abs(curEqvS)) {
           cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, curEqvS);
-          System.out.println("Não Ok 4");
         } else {
           cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, preMaxStrain2);
-          System.out.println("Não Ok 4-1");
         }
       }
 
@@ -464,7 +462,7 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
           cW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
           cDW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
         } else {
-          // System.out.println("Tilt");
+           System.out.println("Tilt");
           cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
           cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
         }
@@ -481,6 +479,7 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
       dv[1] = cW2;
       IVector dam = new IVector(dv);
       cv.put(Degeneration.DAMAGE_VALUES, dam);      
+      
   }
 
   @Override
