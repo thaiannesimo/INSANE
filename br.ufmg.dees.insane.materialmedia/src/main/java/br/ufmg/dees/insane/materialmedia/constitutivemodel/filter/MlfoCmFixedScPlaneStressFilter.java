@@ -269,32 +269,32 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
 
     boolean isFirst1 = (Boolean) cv.get(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1);
     if (isFirst1) {
-      if (currentStrainEigenvalues.getElement(0, 0) > 0.0) {
+      //if (currentStrainEigenvalues.getElement(0, 0) > 0.0) {
         cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, et);
         previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, et);
-        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, -et);
+      /*  previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, -et);
         cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1, false);
       } else if(currentStrainEigenvalues.getElement(0, 0) < 0.0){
         cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, ec);
         previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, ec);
-        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, -ec);
+        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, -ec);*/
         cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1, false);
       }
-    }
+    //}
     boolean isFirst2 = (Boolean) cv.get(MlfoCmFixedScPlaneStressFilter.IS_FIRST_2);
     if (isFirst2) {
-      if (currentStrainEigenvalues.getElement(1, 1) > 0.0) {
+   //   if (currentStrainEigenvalues.getElement(1, 1) > 0.0) {
         cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, et);
         previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, et);
-        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, -et);
+     /*   previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, -et);
         cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_2, false);
       } else if(currentStrainEigenvalues.getElement(1, 1) < 0.0) {
         cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, ec);
         previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, ec);
-        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, -ec);
+        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, -ec);*/
         cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_2, false);
       }
-    }
+    //}
       
    // Computing the history variable in direction 1.
       double preMaxStrain1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.KAPPA_1);
