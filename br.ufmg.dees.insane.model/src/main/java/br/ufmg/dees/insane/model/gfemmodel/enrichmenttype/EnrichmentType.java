@@ -347,6 +347,22 @@ public abstract class EnrichmentType {
 
   public void setTheta0(double theta0) {
   }
+  /**
+   * Sets the stable enrichment.
+   * 
+   * @param elm element
+   */
+  public void setStableEnrichment(EnrichmentType enrich) {
+    // TODO Auto-generated method stub
+  }
+
+  /**
+   * Gets the stable enrichment. * @return null
+   */
+  public EnrichmentType getStableEnrichment() {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
   // BRUNA END
 }
