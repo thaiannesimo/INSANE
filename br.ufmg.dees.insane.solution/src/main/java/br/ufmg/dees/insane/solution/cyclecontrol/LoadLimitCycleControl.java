@@ -100,8 +100,8 @@ public class LoadLimitCycleControl extends CycleControl {
       double auxReloading = this.getScript()[i + 1];
       
       //tolerance is 10% of the maximum load
-      //double tol = Math.abs(0.025 * this.getMaximumLoad());
-      double tol = this.getStep().getLoadFactorTotal() * 0.05;
+      double tol = Math.abs(0.05 * this.getMaximumLoad());
+      //double tol = this.getStep().getLoadFactorTotal() * 0.05;
       System.out.println("tolerância " + tol);
       
       //-----------------------------Unloading------------------------------//
