@@ -436,6 +436,9 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
     previous.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, 0.0);
     previous.put(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_1, 0.0);
     previous.put(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_2, 0.0);
+    
+    cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1, true);
+    cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_2, true);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
