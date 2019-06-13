@@ -191,12 +191,12 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
    * @param cv constitutive variables
    * @return stressTensor
    */
-  public Tensor computeStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+  /*public Tensor computeStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor secantTensor = this.getSecantTensor(am, mat, cv);
     Tensor strainTensor = ((Tensor) cv.get(UnifiedConstitutiveModelFilter.STRAIN_TENSOR));
     Tensor stressTensor = secantTensor.ijkldotkl(strainTensor);
     return stressTensor;
-  }
+  }*/
 
   @Override
   public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
@@ -264,8 +264,8 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     }
     this.unLoadLaw(e, am, mat, cv, previous);
 
-    Tensor stress = this.computeStress(am, mat, cv);
-    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stress);
+   // Tensor stress = this.computeStress(am, mat, cv);
+    //cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stress);
 
     Tensor stressEigenvalues = new Tensor(2);
     stressEigenvalues = this.getSecantTensor(am, mat, cv).ijkldotkl(strainEigenvalues);
