@@ -138,6 +138,7 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.ThermoForce
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenz;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawBiLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuumPolynomial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
@@ -3603,6 +3604,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR, Double.parseDouble(text));
             }
+            
+            //livia start
+            // Read "<K_REF ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K_REF"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PopovicsSaenz.K_REF, Double.parseDouble(text));
+            }
+            // Read "<BETHA_REF ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETHA_REF"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PopovicsSaenz.BETHA_REF, Double.parseDouble(text));
+            }            
+            //livia end
 
             // Read "<HardeningLaw ...>" used in elastoplastic materials
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningLaw"));
