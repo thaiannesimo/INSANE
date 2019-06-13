@@ -556,6 +556,10 @@
         <xs:element minOccurs="0" ref="Conductivity" />
         <xs:element minOccurs="0" ref="SpecificHeat" />
         <xs:element minOccurs="0" ref="Emissivity" />
+        <!-- Lívia -->
+        <xs:element minOccurs="0" ref="BETHA_REF" />
+        <xs:element minOccurs="0" ref="K_REF" />
+        <!-- Lívia -->
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
@@ -695,6 +699,10 @@
   <xs:element name="Conductivity" type="xs:double" />
   <xs:element name="SpecificHeat" type="xs:double" />
   <xs:element name="Emissivity" type="xs:double" />
+  <!-- Lívia -->
+  <xs:element name="BETHA_REF" type="xs:double" />
+  <xs:element name="K_REF" type="xs:double" />
+  <!-- Lívia -->
 
   <xs:element name="ShearProperties">
     <xs:complexType>
