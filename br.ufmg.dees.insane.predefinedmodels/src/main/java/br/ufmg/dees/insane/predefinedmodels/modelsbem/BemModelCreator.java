@@ -173,6 +173,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_BENDING_TEST)) {
       modI = new BemCsdaBendingTest();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_L_PANEL)) {
+      modI = new BemCsdaLPanel();
+    }
 
     // ----------------------------------------------------------------
 
