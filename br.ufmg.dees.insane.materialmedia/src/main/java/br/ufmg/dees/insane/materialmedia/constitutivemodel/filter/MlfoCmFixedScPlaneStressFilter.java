@@ -79,6 +79,10 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
   public static final String IS_FIRST_1 = "IS_FIRST_1";
   /** The loading function 1. */
   public static final String IS_FIRST_2 = "IS_FIRST_2";
+  
+  private double tol = 0.000000001; 
+  
+  
 
   /** Constructs this Constitutive Model. */
   public MlfoCmFixedScPlaneStressFilter() {
@@ -188,7 +192,9 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
   @Override
   public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     IVector e = new IVector(el);
-    cv.put(UnifiedConstitutiveModelFilter.STRAIN_TENSOR,am.getActiveInternalVariablesTensor(e));
+    Tensor strain = new Tensor(2);
+    strain.setTensor(am.getActiveInternalVariablesTensor(e));
+    cv.put(UnifiedConstitutiveModelFilter.STRAIN_TENSOR,strain);
    
     Tensor strainEigenvalues = new Tensor(2);
     if (!((Boolean) cv.get(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE))) {
@@ -346,21 +352,29 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
 			double k1p = k1cur - k1prev;
 			double f1p = f1 - ((Double) previous.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1));
 
-			if (f1 <= 0.0 && k1p == 0.0 && f1p >= 0.0 && k1cur == k01) {
+			
+			if ((f1 < 0.0||Math.abs(f1)<tol) && Math.abs(k1p) < tol && (f1p > 0.0||Math.abs(f1p)>tol) && Math.abs(k1cur - k01)<tol) {
+			//if (f1 <= 0.0 && k1p == 0.0 && f1p >= 0.0 && k1cur == k01) {
 				// Elastic behavior
 				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
 				cDW1 = ((FractureMechanicsBasedMaterials) mat)
 						.getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
-			} else if (f1 == 0.0 && k1p >= 0.0 && f1p == 0.0 || f1 == 0.0 && k1p >= 0.0 && f1p > 0.0) {
+			} else 
+				if (Math.abs(f1) <tol && (k1p > 0.0||Math.abs(k1p)<tol) && Math.abs(f1p) <tol || Math.abs(f1) <tol && (k1p > 0.0||Math.abs(k1p)<tol) && Math.abs(f1) > tol) {
+				//if (f1 == 0.0 && k1p >= 0.0 && f1p == 0.0 || f1 == 0.0 && k1p >= 0.0 && f1p > 0.0) {
 				// Loading with damage
 				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
 				cDW1 = ((FractureMechanicsBasedMaterials) mat)
 						.getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
-			} else if (f1 <= 0.0 && k1p == 0.0 && f1p < 0.0) {
+			} else 
+				if ((f1 < 0||Math.abs(f1) <tol) && Math.abs(k1p)<tol && Math.abs(f1p) < tol) {
+				//if (f1 <= 0.0 && k1p == 0.0 && f1p < 0.0) {
 				// Unloading
 				cW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
 				cDW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
-			} else if (f1 <= 0.0 && k1p == 0.0 && f1p > 0.0 && k1cur != k01) {
+			} else 
+				if ((f1 < 0||Math.abs(f1) <tol) && Math.abs(k1p)<tol && Math.abs(f1p) > tol && Math.abs(k1cur - k01)>tol) {
+				//if (f1 <= 0.0 && k1p == 0.0 && f1p > 0.0 && k1cur != k01) {
 				// Reloading
 				cW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
 				cDW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
@@ -369,6 +383,8 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
 				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
 				cDW1 = ((FractureMechanicsBasedMaterials) mat)
 						.getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
+//				cW1 = 1;
+//				cDW1 = 1;
 			}
 			cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, f1);
 		} else {
