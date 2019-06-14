@@ -71,13 +71,13 @@ public class CellNewIncidencesGenerationCriteria {
 
       if(i==0) {
 
-        x = ((pfinal.getX() - pinit.getX())*(0.30)) + pinit.getX();
-        y = ((pfinal.getY() - pinit.getY())*(0.30)) + pinit.getY();
+        x = ((pfinal.getX() - pinit.getX())*(0.3333333333)) + pinit.getX();
+        y = ((pfinal.getY() - pinit.getY())*(0.3333333333)) + pinit.getY();
 
       } else {
 
-        x = ((pfinal.getX() - pinit.getX())*(0.70)) + pinit.getX();
-        y = ((pfinal.getY() - pinit.getY())*(0.70)) + pinit.getY();
+        x = ((pfinal.getX() - pinit.getX())*(0.6666666667)) + pinit.getX();
+        y = ((pfinal.getY() - pinit.getY())*(0.6666666667)) + pinit.getY();
 
       }
       
