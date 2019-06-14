@@ -50,25 +50,11 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
 
   public static final String IS_DAMAGE = "IS_DAMAGE";
 
-  private boolean isFirst1 = true;
-  private boolean isFirst2 = true;
+  /** The loading function 1. */
+  public static final String IS_FIRST_1 = "IS_FIRST_1";
+  /** The loading function 1. */
+  public static final String IS_FIRST_2 = "IS_FIRST_2";
   
-  public boolean isFirst1() {
-    return isFirst1;
-  }
-
-  public void setFirst1(boolean isFirst1) {
-    this.isFirst1 = isFirst1;
-  }
-
-  public boolean isFirst2() {
-    return isFirst2;
-  }
-
-  public void setFirst2(boolean isFirst2) {
-    this.isFirst2 = isFirst2;
-  }
-
   /** Constructs this Constitutive Model. */
   public MlfoCmTensorialDamageFilterSmearedCracking() {
     this.setSymmetrized(false);
@@ -187,66 +173,76 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
 
     // Getting the KAPPA values;
     double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
-    double ec = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C);
+    //double ec = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C);
 
-    if (isFirst1) { // to verify the history variables
-      //pass here to inicializate the contitutive model with epsilon c or epsilon t 
-      //pass here in the first iteration of the first pass
-      //default is true
-      if (currentStrainEigenvalues.getElement(0, 0) >= 0.0) {
-        cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, et);
-        previous.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, et);
-      } else {
-        cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, ec);
-        previous.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, ec);
-      }
-      isFirst1 = false;
-      //put false to not pass here anymore
+    boolean isFirst1 = (Boolean) cv.get(MlfoCmTensorialDamageFilterSmearedCracking.IS_FIRST_1);
+    if (isFirst1) {
+      // if (currentStrainEigenvalues.getElement(0, 0) > 0.0) {
+      cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, et);
+      previous.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, et);
+      /*
+       * previous.put(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_1, -et);
+       * cv.put(MlfoCmTensorialDamageFilterSmearedCracking.IS_FIRST_1, false); } else
+       * if(currentStrainEigenvalues.getElement(0, 0) < 0.0){
+       * cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, ec);
+       * previous.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, ec);
+       * previous.put(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_1, -ec);
+       */
+      cv.put(MlfoCmTensorialDamageFilterSmearedCracking.IS_FIRST_1, false);
     }
+    // }
+    boolean isFirst2 = (Boolean) cv.get(MlfoCmTensorialDamageFilterSmearedCracking.IS_FIRST_2);
     if (isFirst2) {
-      if (currentStrainEigenvalues.getElement(1, 1) >= 0.0) {
-        cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, et);
-        previous.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, et);
-      } else {
-        cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, ec);
-        previous.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, ec);
-      }
-      isFirst2 = false;
+      // if (currentStrainEigenvalues.getElement(1, 1) > 0.0) {
+      cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, et);
+      previous.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, et);
+      /*
+       * previous.put(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_2, -et);
+       * cv.put(MlfoCmTensorialDamageFilterSmearedCracking.IS_FIRST_2, false); } else
+       * if(currentStrainEigenvalues.getElement(1, 1) < 0.0) {
+       * cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, ec);
+       * previous.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, ec);
+       * previous.put(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_2, -ec);
+       */
+      cv.put(MlfoCmTensorialDamageFilterSmearedCracking.IS_FIRST_2, false);
     }
+    // }
 
     // Computing the history variable in direction 1.
-    double preMaxStrain = (Double) previous.get(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1);
+    double preMaxStrain1 = (Double) previous.get(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1);
     double curEqvS = currentStrainEigenvalues.getElement(0, 0);
     if (curEqvS >= 0.0) {
-      if (preMaxStrain <= curEqvS) {
+      if (preMaxStrain1 < curEqvS) {
         cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, curEqvS);
       } else {
-        cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, preMaxStrain);
+        cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, preMaxStrain1);
       }
 
     } else {
-      if (Math.abs(preMaxStrain) <= Math.abs(curEqvS)) {
+      if (Math.abs(preMaxStrain1) < Math.abs(curEqvS)) {
         cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, curEqvS);
       } else {
-        cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, preMaxStrain);
+        cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_1, preMaxStrain1);
       }
     }
 
     // Computing the history variable in direction 2.
-    preMaxStrain = (Double) previous.get(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2);
+    double preMaxStrain2 = (Double) previous.get(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2);
     curEqvS = currentStrainEigenvalues.getElement(1, 1);
     if (curEqvS >= 0.0) {
-      if (preMaxStrain <= curEqvS) {
+      if (preMaxStrain2 < curEqvS) {
         cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, curEqvS);
       } else {
-        cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, preMaxStrain);
+        cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, preMaxStrain2);
       }
 
     } else {
-      if (Math.abs(preMaxStrain) <= Math.abs(curEqvS)) {
+      if (Math.abs(preMaxStrain2) < Math.abs(curEqvS)) {
         cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, curEqvS);
+        System.out.println("Não Ok 4");
       } else {
-        cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, preMaxStrain);
+        cv.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, preMaxStrain2);
+        System.out.println("Não Ok 4-1");
       }
     }
 
@@ -302,27 +298,22 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
         // Elastic behavior
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
-        System.out.println("elastic");
       } else if (f1 == 0.0 && k1p >= 0.0 && f1p == 0.0 || f1 == 0.0 && k1p >= 0.0 && f1p > 0.0) {
         // Loading with damage
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
-        System.out.println("loading with damage");
       } else if (f1 <= 0.0 && k1p == 0.0 && f1p < 0.0) {
         // Unloading
         cW1 = (Double) previous.get(MlfoCmTensorialDamageFilterSmearedCracking.W_1);
         cDW1 = (Double) previous.get(MlfoCmTensorialDamageFilterSmearedCracking.W_1);
-        System.out.println("unload");
       } else if (f1 <= 0.0 && k1p == 0.0 && f1p > 0.0 && k1cur != k01) {
         // Reloading
         cW1 = (Double) previous.get(MlfoCmTensorialDamageFilterSmearedCracking.W_1);
         cDW1 = (Double) previous.get(MlfoCmTensorialDamageFilterSmearedCracking.W_1);
-        System.out.println("reload");
       } else {
         // System.out.println("Tilt");
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
-        System.out.println("other");
       }
       cv.put(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_1, f1);
     }
@@ -391,10 +382,7 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
       }
       cv.put(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_2, f2);
     }
-    
-    System.out.println("K1 " + cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_1));
-    System.out.println("K2 " + cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
-    
+
     cv.put(MlfoCmTensorialDamageFilterSmearedCracking.W_1, cW1);
     cv.put(MlfoCmTensorialDamageFilterSmearedCracking.DW_1, cDW1);
     cv.put(MlfoCmTensorialDamageFilterSmearedCracking.W_2, cW2);
@@ -448,6 +436,9 @@ public class MlfoCmTensorialDamageFilterSmearedCracking extends MlfoCmTensorialD
     previous.put(MlfoCmTensorialDamageFilterSmearedCracking.KAPPA_2, 0.0);
     previous.put(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_1, 0.0);
     previous.put(MlfoCmTensorialDamageFilterSmearedCracking.LOADING_FUNCTION_2, 0.0);
+    
+    cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1, true);
+    cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_2, true);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
