@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneShell;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
@@ -34,6 +35,8 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -1101,6 +1104,20 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
   public IVector getPointInternalVariables(Degeneration dg) {
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     IMatrix c = this.getCartesianNodalCoordsMatrix();
+    
+    IVector intVarMls;
+    //Débora - 16-16-19- Se for fase 3 - mudança para calcular a internal variable corretamente
+    boolean isStep3 = false;
+    if (this.elementValuesContainsKey("GLOBAL_ELEMENT")) {
+      if (this.isStep3()) {
+        isStep3 = true;
+      } else {
+        isStep3 = false;
+      }
+    }
+    
+    //Débora - 16-16-19- Se for fase 3 - mudança para calcular a internal variable corretamente
+    if (!isStep3) {
     ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
     IVector displ = new IVector(this.getStateVariables(degsd));
     AnalysisModel am = getAnalysisModel();
@@ -1142,7 +1159,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
       // b), b);
     }
     matrixB = dg.internalVariableOperatorModifier(matrixB);
-    IVector intVarMls = matrixB.mul(displ);
+    intVarMls = matrixB.mul(displ);
     IVector intVarFem = new IVector(intVarMls.getSize());
 
     // Gathers element's contribution
@@ -1201,6 +1218,27 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
     } // end while
 
     intVarMls.add(intVarFem);
+    } else {
+      //Débora - 16-16-19- Se for fase 3 - mudança para calcular a internal variable corretamente
+      GFemElement father = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
+      //teste Débora 16-06-19
+      //  father.setElementValues(father.STEP_GL, 2);
+      //teste Débora 29-05-19
+      IVector displ = new IVector(father.getStateVariables());
+      
+      IMatrix t = father.getAnalysisModel().getTransformationMatrix(
+          ((EnrichedShape) father.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
+      IMatrix matrixB;
+      IMatrix dG = ((EnrichedShape) father.getShape()).getDerivedShapeFunction(a, this);
+      matrixB = ((GFemAnalysisModel) father.getAnalysisModel()).getInternalVariablesOperator(dG,
+          father.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
+          ((EnrichedShape) father.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
+      matrixB = dg.internalVariableOperatorModifier(matrixB);
+    //teste Débora 16-06-19
+  //    father.setElementValues(father.STEP_GL, 3);
+      intVarMls = matrixB.mul(t.mul(displ));
+
+    }
 
     return intVarMls;
 

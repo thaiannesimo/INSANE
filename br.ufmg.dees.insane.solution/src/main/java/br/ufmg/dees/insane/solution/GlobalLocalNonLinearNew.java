@@ -911,26 +911,26 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					this.getStep().setLabel((int) stepNumber);
 					this.getStep().setLoadFactorTotal(lambda);
 					
-//          //Cálculo do resíduo - 27-03-2019
-//          IVector q = new IVector(this.getAssembler().getXu().getSize());
-//          IVector f = ((GFemAssembler) globalAssembler).getFp();
-//          IVector r = new IVector(this.getAssembler().getXu().getSize());
-//         // f.scale(lambda);
-//          r.add(ep, v);
-//         // r.scale(lambda);
-//          q.sub(r, f);
-//                    
-//          IConsole.println("\nR = " + r);
-//          IConsole.println("\nF = " + f);
-//          IConsole.println("\nQ = " + q);
-//          
-//          double normaF = f.norm();
-//          double normaR = r.norm();
-//          double norma = q.norm(); 
-//          
-//          IConsole.println("norma r " + normaR);
-//          IConsole.println("norma f " + normaF);
-//          IConsole.println("norma q " + norma);
+          //Cálculo do resíduo - 27-03-2019
+          IVector q = new IVector(this.getAssembler().getXu().getSize());
+          IVector f = ((GFemAssembler) globalAssembler).getFp();
+          IVector r = new IVector(this.getAssembler().getXu().getSize());
+         // f.scale(lambda);
+          r.add(ep, v);
+         // r.scale(lambda);
+          q.sub(r, f);
+                    
+          IConsole.println("\nR = " + r);
+          IConsole.println("\nF = " + f);
+          IConsole.println("\nQ = " + q);
+          
+          double normaF = f.norm();
+          double normaR = r.norm();
+          double norma = q.norm(); 
+          
+          IConsole.println("norma r " + normaR);
+          IConsole.println("norma f " + normaF);
+          IConsole.println("norma q " + norma);
           				
 					
 					globalAssembler.setXu(x);
