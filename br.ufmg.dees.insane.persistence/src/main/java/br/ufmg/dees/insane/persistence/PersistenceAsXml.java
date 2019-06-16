@@ -2902,7 +2902,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(Steel.YIELDING, Double.parseDouble(text));
             }
-         // Read "<HARDENING ...>"
+            // Read "<HARDENING ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Hardening"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
