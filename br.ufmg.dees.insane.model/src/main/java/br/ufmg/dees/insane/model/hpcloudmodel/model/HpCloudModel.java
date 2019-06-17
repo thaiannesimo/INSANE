@@ -160,7 +160,7 @@ public class HpCloudModel extends MfreeModel {
     
     if (cloud){
       
-//      this.fillNodesCloud();
+      this.fillNodesCloud();
       
     }
     
@@ -660,17 +660,15 @@ public class HpCloudModel extends MfreeModel {
       }
     }
       
-
-   System.out.println(mfnode.getLabel());
-
+   System.out.println(mfnode.getLabel() + " " + maxDist);
   
-    //Print Cloud to debug 
-    System.out.print("[");
-    for (int is = 0; is < mfreeNodeCloudAux.size(); is++) {
-      System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
-    }
-    System.out.println("]");
-   // end debug    
+//    //Print Cloud to debug 
+//    System.out.print("[");
+//    for (int is = 0; is < mfreeNodeCloudAux.size(); is++) {
+//      System.out.print(mfreeNodeCloudAux.get(is).getLabel() + " ");
+//    }
+//    System.out.println("]");
+//   // end debug    
     }
     
    

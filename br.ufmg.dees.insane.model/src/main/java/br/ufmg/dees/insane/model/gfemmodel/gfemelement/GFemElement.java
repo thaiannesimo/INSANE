@@ -147,7 +147,8 @@ public class GFemElement extends ParametricElement {
     } else {
       
       GFemElement father = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
-      father.setElementValues(father.STEP_GL, 2);
+      //teste Débora 16-06-19
+      //  father.setElementValues(father.STEP_GL, 2);
       //teste Débora 29-05-19
      // displ = new IVector(father.getStateVariables());
       
@@ -159,7 +160,8 @@ public class GFemElement extends ParametricElement {
           this.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
           ((EnrichedShape) this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
       matrixB = dg.internalVariableOperatorModifier(matrixB);
-      father.setElementValues(father.STEP_GL, 3);
+    //teste Débora 16-06-19
+  //    father.setElementValues(father.STEP_GL, 3);
       pointIntVar = matrixB.mul(t.mul(displ));
 
       return pointIntVar;

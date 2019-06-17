@@ -391,7 +391,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 
 					double uCurrent = uPrevious + dispStep;  // uPrevious foi inicializado 0.0
 					double lambda = uCurrent / x.getElement(eqNumber-1);
-					IConsole.println("\nLambda1 = " + lambda + "\n");
+			//		System.out.println("\nLambda = " + lambda + "\n");
 					x.scale(lambda); 
 
 					globalAssembler.setXu(x);

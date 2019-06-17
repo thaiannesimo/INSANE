@@ -652,6 +652,259 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         forc.add(globalAssembler.getN());
         strainEnergy = (desl.dot(forc)) / 2;
        System.out.println("\nStrain Energy, 3rd step X*(E+N)= " + strainEnergy + "\n");
+       
+       
+//       //Do branch da Karla
+//       
+//        System.out.println("Tensão:");
+//       
+//       ArrayList <double[]> a = new ArrayList <double[]>();
+//       
+//       
+//       
+//       
+//       double[] a6 = {3.55,5,5};
+//       double[] a7 = {3.05,5,5};
+//       double[] a8 = {0.05,5,5};
+//       
+//       
+//      
+//       a.add(a6);
+//       a.add(a7);
+//       a.add(a8);
+//       
+//       String variavelThiago = "a6";
+//       
+//       for(int loop = 0; loop < 3; loop++)
+//       {
+//         switch (variavelThiago)
+//           {
+//             case "a6":
+//               for(int iteracao = 0; iteracao < 2; iteracao++)
+//                   {
+//                     GFemElement father = new GFemElement();
+//                     GFemElement aux1 = new GFemElement();
+//                     
+//                     if(iteracao == 0)
+//                     {
+//                       father = (GFemElement) globalAssembler.getModel().getElementsList().get(226);
+//                       ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
+//                         while (le.hasNext()) {
+//                         Element aux = le.next();
+//                         
+//                         if (aux.getIncidence().get(0).getX() >= 3.5 && aux.getIncidence().get(1).getX() <= 3.625)
+//                         {
+//                           if(aux.getIncidence().get(0).getY() >= 4.875 && aux.getIncidence().get(3).getY() <= 5)
+//                           {
+//                             if(aux.getIncidence().get(0).getZ() >= 4.75 && aux.getIncidence().get(4).getZ() <= 5)
+//                             {
+//                               aux1 = (GFemElement) aux;
+//                             }
+//                           }
+//                         }
+//                         }
+//                     }
+//                     else 
+//                     {
+//                       father = (GFemElement) globalAssembler.getModel().getElementsList().get(221);
+//                       ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
+//                         while (le.hasNext()) {
+//                         Element aux = le.next();
+//                         
+//                         if (aux.getIncidence().get(0).getX() >= 3.5 && aux.getIncidence().get(1).getX() <= 3.625)
+//                         {
+//                           if(aux.getIncidence().get(0).getY() >= 5 && aux.getIncidence().get(3).getY() <= 5.125)
+//                           {
+//                             if(aux.getIncidence().get(0).getZ() >= 4.75 && aux.getIncidence().get(4).getZ() <= 5)
+//                             {
+//                               aux1 = (GFemElement) aux;
+//                             }
+//                           }
+//                         }
+//                         }
+//                     }
+//                     
+//                     double[] natCoordInGlobalElement1 = aux1.getNaturalCoords(new IPoint3d(a.get(0)[0], a.get(0)[1], a.get(0)[2])).getCoords();
+//                     
+//                     IMatrix matrixFinalB = new IMatrix(6,father.getNumberOfDegreesOfFreedom());
+//                     IMatrix t = new IMatrix(father.getNumberOfDegreesOfFreedom(), father.getNumberOfDegreesOfFreedom());
+//                       t.setIdentity();
+//                       IMatrix c = father.getCartesianNodalCoordsMatrix();
+//                     IVector displ = new IVector(father.getStateVariables());
+//
+//                       IMatrix matrixB;
+//                       IMatrix dG = ((EnrichedShape) aux1.getShape()).getDerivedShapeFunction(natCoordInGlobalElement1, aux1);
+//                       IMatrix d2 = aux1.getShape().getSecondDerivedShapeFunction(natCoordInGlobalElement1, c);
+//                       IMatrix n2 = ((EnrichedShape) aux1.getShape()).getShapeFunction(natCoordInGlobalElement1, aux1);
+//                       matrixB = ((GFemAnalysisModel) aux1.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n2, c);
+//                       matrixB = father.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+//                       
+//                       matrixFinalB.add(matrixB);
+//                     
+//                       IMatrix matrixC = father.getDegenerations().get(0).mountC();
+//
+//                       matrixFinalB = matrixC.mul2(matrixFinalB);
+//                       
+//                       IVector strain = matrixFinalB.mul(t.mul(displ));
+//                       
+//                       System.out.println((1) +": "+strain);
+//                   } 
+//               break;
+//               
+//             case "a7":
+//               for(int iteracao = 0; iteracao < 2; iteracao++)
+//                   {
+//                     GFemElement father = new GFemElement();
+//                     GFemElement aux1 = new GFemElement();
+//                     
+//                     if(iteracao == 0)
+//                     {
+//                       father = (GFemElement) globalAssembler.getModel().getElementsList().get(226);
+//                       ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
+//                         while (le.hasNext()) {
+//                         Element aux = le.next();
+//                         
+//                         if (aux.getIncidence().get(0).getX() >= 3.0 && aux.getIncidence().get(1).getX() <= 3.125)
+//                         {
+//                           if(aux.getIncidence().get(0).getY() >= 4.875 && aux.getIncidence().get(3).getY() <= 5)
+//                           {
+//                             if(aux.getIncidence().get(0).getZ() >= 4.75 && aux.getIncidence().get(4).getZ() <= 5)
+//                             {
+//                               aux1 = (GFemElement) aux;
+//                             }
+//                           }
+//                         }
+//                         }
+//                     }
+//                     else 
+//                     {
+//                       father = (GFemElement) globalAssembler.getModel().getElementsList().get(221);
+//                       ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
+//                         while (le.hasNext()) {
+//                         Element aux = le.next();
+//                         
+//                         if (aux.getIncidence().get(0).getX() >= 3.0 && aux.getIncidence().get(1).getX() <= 3.125)
+//                         {
+//                           if(aux.getIncidence().get(0).getY() >= 5 && aux.getIncidence().get(3).getY() <= 5.125)
+//                           {
+//                             if(aux.getIncidence().get(0).getZ() >= 4.75 && aux.getIncidence().get(4).getZ() <= 5)
+//                             {
+//                               aux1 = (GFemElement) aux;
+//                             }
+//                           }
+//                         }
+//                         }
+//                     }
+//                     
+//                     double[] natCoordInGlobalElement1 = aux1.getNaturalCoords(new IPoint3d(a.get(1)[0], a.get(1)[1], a.get(1)[2])).getCoords();
+//                     
+//                     IMatrix matrixFinalB = new IMatrix(6,father.getNumberOfDegreesOfFreedom());
+//                     IMatrix t = new IMatrix(father.getNumberOfDegreesOfFreedom(), father.getNumberOfDegreesOfFreedom());
+//                       t.setIdentity();
+//                       IMatrix c = father.getCartesianNodalCoordsMatrix();
+//                     IVector displ = new IVector(father.getStateVariables());
+//
+//                       IMatrix matrixB;
+//                       IMatrix dG = ((EnrichedShape) aux1.getShape()).getDerivedShapeFunction(natCoordInGlobalElement1, aux1);
+//                       IMatrix d2 = aux1.getShape().getSecondDerivedShapeFunction(natCoordInGlobalElement1, c);
+//                       IMatrix n2 = ((EnrichedShape) aux1.getShape()).getShapeFunction(natCoordInGlobalElement1, aux1);
+//                       matrixB = ((GFemAnalysisModel) aux1.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n2, c);
+//                       matrixB = father.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+//                       
+//                       matrixFinalB.add(matrixB);
+//                     
+//                       IMatrix matrixC = father.getDegenerations().get(0).mountC();
+//
+//                       matrixFinalB = matrixC.mul2(matrixFinalB);
+//                       
+//                       IVector strain = matrixFinalB.mul(t.mul(displ));
+//                       
+//                       System.out.println((2) +": "+strain);
+//                   } 
+//               break;
+//               
+//             case "a8":
+//               for(int iteracao = 0; iteracao < 2; iteracao++)
+//                   {
+//                     GFemElement father = new GFemElement();
+//                     GFemElement aux1 = new GFemElement();
+//                     
+//                     if(iteracao == 0)
+//                     {
+//                       father = (GFemElement) globalAssembler.getModel().getElementsList().get(229);
+//                       ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
+//                         while (le.hasNext()) {
+//                         Element aux = le.next();
+//                         
+//                         if (aux.getIncidence().get(0).getX() >= 0 && aux.getIncidence().get(1).getX() <= 1)
+//                         {
+//                           if(aux.getIncidence().get(0).getY() >= 4 && aux.getIncidence().get(3).getY() <= 5)
+//                           {
+//                             if(aux.getIncidence().get(0).getZ() >= 4 && aux.getIncidence().get(4).getZ() <= 5)
+//                             {
+//                               aux1 = (GFemElement) aux;
+//                             }
+//                           }
+//                         }
+//                         }
+//                     }
+//                     else 
+//                     {
+//                       father = (GFemElement) globalAssembler.getModel().getElementsList().get(224);
+//                       ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
+//                         while (le.hasNext()) {
+//                         Element aux = le.next();
+//                         
+//                         if (aux.getIncidence().get(0).getX() >= 0 && aux.getIncidence().get(1).getX() <= 1)
+//                         {
+//                           if(aux.getIncidence().get(0).getY() >= 5 && aux.getIncidence().get(3).getY() <= 6)
+//                           {
+//                             if(aux.getIncidence().get(0).getZ() >= 4 && aux.getIncidence().get(4).getZ() <= 5)
+//                             {
+//                               aux1 = (GFemElement) aux;
+//                             }
+//                           }
+//                         }
+//                         }
+//                     }
+//                     
+//                     double[] natCoordInGlobalElement1 = aux1.getNaturalCoords(new IPoint3d(a.get(2)[0], a.get(2)[1], a.get(2)[2])).getCoords();
+//                     
+//                     IMatrix matrixFinalB = new IMatrix(6,father.getNumberOfDegreesOfFreedom());
+//                     IMatrix t = new IMatrix(father.getNumberOfDegreesOfFreedom(), father.getNumberOfDegreesOfFreedom());
+//                       t.setIdentity();
+//                       IMatrix c = father.getCartesianNodalCoordsMatrix();
+//                     IVector displ = new IVector(father.getStateVariables());
+//
+//                       IMatrix matrixB;
+//                       IMatrix dG = ((EnrichedShape) aux1.getShape()).getDerivedShapeFunction(natCoordInGlobalElement1, aux1);
+//                       IMatrix d2 = aux1.getShape().getSecondDerivedShapeFunction(natCoordInGlobalElement1, c);
+//                       IMatrix n2 = ((EnrichedShape) aux1.getShape()).getShapeFunction(natCoordInGlobalElement1, aux1);
+//                       matrixB = ((GFemAnalysisModel) aux1.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n2, c);
+//                       matrixB = father.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+//                       
+//                       matrixFinalB.add(matrixB);
+//                     
+//                       IMatrix matrixC = father.getDegenerations().get(0).mountC();
+//
+//                       matrixFinalB = matrixC.mul2(matrixFinalB);
+//                       
+//                       IVector strain = matrixFinalB.mul(t.mul(displ));
+//                       
+//                       System.out.println((3) +": "+strain);
+//                   } 
+//               break;
+//               
+//             default:
+//               break;
+//           }
+//         
+//         if(variavelThiago == "a6")
+//           variavelThiago = "a7";
+//         else if (variavelThiago == "a7")
+//           variavelThiago = "a8";
+//       }
+       
       } else {
         Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
         while (it.hasNext()) {
