@@ -115,7 +115,7 @@ public class GFemAssembler extends FemAssembler {
    * @param e The element
    * @return The element's equations
    */
-  protected int[] getElementEquations(Element e) {
+  public int[] getElementEquations(Element e) {
     int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
     ElementNode node;
     ListIterator<ElementNode> nodes = e.getIncidence().listIterator();

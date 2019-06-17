@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CkzKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.Heterosis;
@@ -64,11 +65,15 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femmodel.element.BarCell;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableGlobalLocalEnrichment;
@@ -229,7 +234,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	  
 	  boolean print = true; 
 	  boolean printEt3 = false; 
-	  boolean printIConsole = true; 
+	  boolean printIConsole = false; 
 	  
 	  IConsole.println(globalPath);
 	  IConsole.println("disp LambdaEnriquecido");
@@ -525,7 +530,7 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 			//incrementa X no numero de passos locais 
 			//Débora 18-02-2019 
 		//	if (numMaxStepsLocal < 100){
-		//	  numMaxStepsLocal = numMaxStepsLocal + 30;
+			  numMaxStepsLocal = numMaxStepsLocal + 30;
 		//	}
 			   //********************************************
 
@@ -911,9 +916,10 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					this.getStep().setLabel((int) stepNumber);
 					this.getStep().setLoadFactorTotal(lambda);
 					
+         
           //Cálculo do resíduo - 27-03-2019
           IVector q = new IVector(this.getAssembler().getXu().getSize());
-          IVector f = ((GFemAssembler) globalAssembler).getFp();
+          IVector f = this.getFp();
           IVector r = new IVector(this.getAssembler().getXu().getSize());
          // f.scale(lambda);
           r.add(ep, v);
@@ -924,6 +930,8 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
           IConsole.println("\nF = " + f);
           IConsole.println("\nQ = " + q);
           
+          double wgk = q.dot(this.getAssembler().getXu())/r.dot(this.getAssembler().getXu());
+         
           double normaF = f.norm();
           double normaR = r.norm();
           double norma = q.norm(); 
@@ -931,12 +939,14 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
           IConsole.println("norma r " + normaR);
           IConsole.println("norma f " + normaF);
           IConsole.println("norma q " + norma);
-          				
+
+          IConsole.println("antes de atualizar - tol reduzida wgk: " + wgk); 				
 					
 					globalAssembler.setXu(x);
 					globalAssembler.update(); // TESTE 11/11 COLOCAR
 					uPrevious = uCurrent;
-					 
+
+
 
 
 				//	System.out.println("\nLambdaEnriquecido = " + lambda + " " + "disp = " + x.getElement(eqNumber-1));
@@ -1034,6 +1044,192 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 	// FIM DO EXECUTE
 	//****************************************************************
 
+	
+	public IVector getFp() throws Exception {
+    IVector efv = new IVector(globalAssembler.getSizeOfXu());
+    efv.zero();
+    ListIterator<Element> elements = globalAssembler.getModel().getElementsList().listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      int[] redEquations = ((GFemAssembler) globalAssembler).getElementEquations(element);
+      // Adding elements' equivalent DualVariable vector to model's equivalent
+      // DualVariable vector
+      IVector efvLocal = this.getF(element);
+      for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+        int a = redEquations[i];
+        if (a > 0) {
+          efv.setElement(a - 1, efv.getElement(a - 1) + efvLocal.getElement(i));
+        }
+      }
+    }
+
+    System.out.println("\n efv = " + efv); 
+
+    return (efv);
+  }
+	
+	
+	
+	 public IVector getF(Element e) throws Exception {
+	    ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
+	    int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
+	    IVector internalForce = new IVector(numberOfDegreesOfFreedom);
+	    internalForce.zero();
+	    IMatrix cartesianNodalCoordsMatrix = null;
+	    GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
+	    
+	    boolean print = false; 
+//	    if(e.getLabel().equals("E2")||e.getLabel().equals("E1")) {
+//	     // System.out.println(); 
+//	      print = true;
+//	    }
+	    
+	    while (le.hasNext()) {
+	      Element aux = le.next();
+	            
+	      ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
+	      
+	      EnrichedShape shape = (EnrichedShape) e.getShape();
+	      cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
+	        
+	        while (gns.hasNext()) {
+	          Degeneration degeneration = gns.next();
+	          double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+	    
+	          IMatrix shapeFunction = ((EnrichedShape) shape).getShapeFunction(naturalCoords, aux);
+	          IMatrix originalDerivedShapeFunction = ((EnrichedShape) shape).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+	    
+	          IMatrix derivedShapeFunction = ((EnrichedShape) shape).getDerivedShapeFunction(naturalCoords, aux);
+	          IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+	    
+	          IVector f = new IVector(numberOfDegreesOfFreedom);
+	          double intFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+	          IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+	          matrixB = degeneration.internalVariableOperatorModifier(matrixB);
+	          matrixB.transpose();
+	     
+	          f.mul(matrixB, this.getDegenerationDualInternalVariables(degeneration, aux));
+	          
+	          double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+	          double weight = degeneration.getRepresentation().getWeight();
+	          double integrationCoef = (weight * jac * intFactor * (aux.getElmCoefficient()));
+	          f.scale(integrationCoef);
+	          IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+	          matrixT.transpose();
+	          internalForce.add(matrixT.mul(f));
+	          
+
+	          if (print){
+	            
+	            IConsole.println("natural coords:" + naturalCoords[0] + " " + naturalCoords[1]);
+	         //  IConsole.println("shapeFunction:" + shapeFunction.toString());
+	         //   IConsole.println("originalDerivedShapeFunction:" + originalDerivedShapeFunction.toString());
+	         //   IConsole.println("derivedShapeFunction:" + derivedShapeFunction.toString());
+	         //   IConsole.println("secondDerivedShapeFunction:" + secondDerivedShapeFunction.toString());
+	         //   IConsole.println("matrixB:" + matrixB.toString());
+	            IConsole.println("constitutive variables" + degeneration.getRepresentation().getConstitutiveVariables().toString());
+	            IConsole.println("internalForce:" + internalForce.toString());
+	                      
+	          }
+	        } 
+	    }
+
+	    return internalForce;
+	  }
+
+	 
+	  /**
+	   * Returns the Dual Internal Variables in a degeneration.
+	   * 
+	   * @param dg The degeneration.
+	   * @return The IVector containing the Dual Internal Variables in a material
+	   *         point
+	   * @throws Exception An Exception can be thrown
+	   */
+	  public IVector getDegenerationDualInternalVariables(Degeneration dg, Element filho) throws Exception {
+	    return dg.mountDualInternalVariableVector(this.getPointInternalVariables(dg, filho));
+	  }
+
+	  
+	
+	
+	  /**
+	   * Return the Internal Variables in a provided point.
+	   * 
+	   * @param dg
+	   *          The Degeneration located in the point.
+	   * @return The IVector containing the Internal Variables in a provided point
+	   */
+	  public IVector getPointInternalVariables(Degeneration dg, Element filho) {
+	    IVector pointIntVar = null;
+	    double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+	    IVector displ = new IVector(filho.getStateVariables());
+	  
+      
+	      boolean isStep3 = false;
+	      
+//      if (this.getLabel().equals("E9")){
+//        System.out.println("E9");
+//      }
+//      
+      if (filho.elementValuesContainsKey("GLOBAL_ELEMENT")) {
+        if (((ParametricElement) filho).isStep3()) {
+          isStep3 = true;
+        
+        } else {
+          isStep3 = false;
+        }
+      }
+    
+      if (!isStep3) {
+        
+        System.out.println(displ);
+        IMatrix t = filho.getParametricElm().getAnalysisModel().getTransformationMatrix(
+            ((EnrichedShape) filho.getParametricElm().getShape()).getDerivedShapeFunction(a, filho), filho.getCartesianNodalCoordsMatrix());
+        IMatrix matrixB;
+        IMatrix dG = ((EnrichedShape) filho.getShape()).getDerivedShapeFunction(a, filho);
+        matrixB = ((GFemAnalysisModel) filho.getAnalysisModel()).getInternalVariablesOperator(dG,
+            filho.getParametricElm().getShape().getSecondDerivedShapeFunction(a, filho.getCartesianNodalCoordsMatrix()),
+            ((EnrichedShape) filho.getShape()).getShapeFunction(a, filho), filho.getCartesianNodalCoordsMatrix());
+        matrixB = dg.internalVariableOperatorModifier(matrixB);
+        return (matrixB.mul(t.mul(displ)));
+      } else {
+//	      if (filho instanceof GFemElement){
+//	      IMatrix t = filho.getAnalysisModel().getTransformationMatrix(
+//	          ((EnrichedShape) filho.getShape()).getDerivedShapeFunction(a, filho), filho.getCartesianNodalCoordsMatrix());
+//	      IMatrix matrixB;
+//	      IMatrix dG = ((EnrichedShape) filho.getShape()).getDerivedShapeFunction(a, filho);
+//	      matrixB = ((GFemAnalysisModel) filho.getAnalysisModel()).getInternalVariablesOperator(dG,
+//	          filho.getShape().getSecondDerivedShapeFunction(a, filho.getCartesianNodalCoordsMatrix()),
+//	          ((EnrichedShape) filho.getShape()).getShapeFunction(a, filho), filho.getCartesianNodalCoordsMatrix());
+//	      matrixB = dg.internalVariableOperatorModifier(matrixB);
+//	     // father.setElementValues(father.STEP_GL, 3);
+//	      pointIntVar = matrixB.mul(t.mul(displ));
+//	      
+//	      }else{
+         GFemElement father = ((GFemElement) filho.getElementValues("GLOBAL_ELEMENT"));
+         displ = new IVector(father.getStateVariables());
+        
+	        IMatrix t = father.getAnalysisModel().getTransformationMatrix(
+	            ((EnrichedShape) father.getShape()).getDerivedShapeFunction(a, filho), filho.getCartesianNodalCoordsMatrix());
+	        IMatrix matrixB;
+	        IMatrix dG = ((EnrichedShape) father.getShape()).getDerivedShapeFunction(a, filho);
+	        matrixB = ((GFemAnalysisModel) father.getAnalysisModel()).getInternalVariablesOperator(dG,
+	            father.getShape().getSecondDerivedShapeFunction(a, filho.getCartesianNodalCoordsMatrix()),
+	            ((EnrichedShape) father.getShape()).getShapeFunction(a, filho), filho.getCartesianNodalCoordsMatrix());
+	        matrixB = dg.internalVariableOperatorModifier(matrixB);
+	        pointIntVar = matrixB.mul(t.mul(displ));
+
+	      }
+
+	  //    }
+	      
+	      return pointIntVar;
+
+	  }
+	 
+	 
+	 
 	
 	 private void loadGlobalResultsIntoLocalModel(Assembler localAssembler){
 	    

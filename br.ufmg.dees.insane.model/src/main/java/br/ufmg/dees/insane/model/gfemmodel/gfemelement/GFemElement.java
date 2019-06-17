@@ -109,6 +109,11 @@ public class GFemElement extends ParametricElement {
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     IVector displ = new IVector(this.getStateVariables());
     boolean isStep3 = false;
+    
+//    if (this.getLabel().equals("E9")){
+//      System.out.println("E9");
+//    }
+//    
     if (this.elementValuesContainsKey("GLOBAL_ELEMENT")) {
       if (this.isStep3()) {
         isStep3 = true;
@@ -128,6 +133,8 @@ public class GFemElement extends ParametricElement {
       }
     }
     if (!isStep3) {
+      
+      System.out.println(displ);
       IMatrix t = elm.getAnalysisModel().getTransformationMatrix(
           ((EnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
       IMatrix matrixB;
@@ -142,7 +149,7 @@ public class GFemElement extends ParametricElement {
       GFemElement father = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
       father.setElementValues(father.STEP_GL, 2);
       //teste Débora 29-05-19
-      displ = new IVector(father.getStateVariables());
+     // displ = new IVector(father.getStateVariables());
       
       IMatrix t = this.getAnalysisModel().getTransformationMatrix(
           ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
@@ -226,12 +233,14 @@ public class GFemElement extends ParametricElement {
   public double[] getStateVariables() {
     double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
     ListIterator<ElementNode> nodes = elm.getIncidence().listIterator();
+ //   System.out.println("elm incidence: " + elm.getIncidence().size());
     int j = 0;
     while (nodes.hasNext()) {
       int k = 0;
       ElementNode node = nodes.next();
       // PointValues pv = node.getNodeValues(Node.DOF_LABELS);
       PointValues dofLabels = node.getNode().getNodeValues(Node.DOF_LABELS);
+   //   System.out.println("dofLabels: " + dofLabels.getSize());
       int nDOF = dofLabels.getSize();
       for (int i = 0; i < nDOF; i++) {
         if (nDOF == elm.getGlobalAnalysisModel().getNumberOfDof(1)) {

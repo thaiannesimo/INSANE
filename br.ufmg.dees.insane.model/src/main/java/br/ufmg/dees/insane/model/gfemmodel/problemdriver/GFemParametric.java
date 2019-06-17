@@ -653,7 +653,10 @@ public class GFemParametric extends SolidMech {
     GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
     
     boolean print = false; 
-//    if(e.getLabel().equals("E2")||e.getLabel().equals("E1")) {
+    if(e.getLabel().equals("E2")) {
+      System.out.println(); 
+    }
+    
 //      
 //      IConsole.println(e.getLabel());
 //      print = true;
@@ -682,7 +685,7 @@ public class GFemParametric extends SolidMech {
           IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
           matrixB = degeneration.internalVariableOperatorModifier(matrixB);
           matrixB.transpose();
-        //  f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
+       //   f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
           
           f.mul(matrixB, ((ParametricElement) aux).getDegenerationDualInternalVariables(degeneration));
           double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
