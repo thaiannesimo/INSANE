@@ -248,15 +248,13 @@ public class PopovicsSaenz extends FractureMechanicsBasedMaterials implements Se
 
     //tension
     if (eps > 0.0) {
-
       if (Math.abs(eps - et) <= FractureMechanicsBasedMaterials.getZero()) {
-        eps = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T).doubleValue();
+        eps = et;
       }
-
-      if (eps <= ft / e0) {
+      if (eps <= et) {
         pt = e0;
       }
-      if (eps > ft / e0) {
+      if (eps > et) {
         pt = -ft / (eut - et);
       }
 
@@ -327,7 +325,8 @@ public class PopovicsSaenz extends FractureMechanicsBasedMaterials implements Se
   
   @Override
   public double getInelasticModulus(double eps) { //new derivada do dano
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    return this.getPt(eps);
+    /*double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
@@ -354,7 +353,7 @@ public class PopovicsSaenz extends FractureMechanicsBasedMaterials implements Se
     }*/
 
     // Tension
-    if (eps > 0.0) {
+    /*if (eps > 0.0) {
       if (Math.abs(eps - et) <= FractureMechanicsBasedMaterials.getZero()) {
         eps = et;
       }
@@ -381,7 +380,7 @@ public class PopovicsSaenz extends FractureMechanicsBasedMaterials implements Se
       iM = 0.0;
     }
 
-    return iM;
+    return iM;*/
   }
 
   /*@Override
@@ -493,10 +492,13 @@ public class PopovicsSaenz extends FractureMechanicsBasedMaterials implements Se
     
     //Tension
     if (eps > 0.0) {
-      if (eps < et) {
+      if (Math.abs(eps - et) <= FractureMechanicsBasedMaterials.getZero()) {
+        eps = et;
+      }
+      if (eps <= et) {
         es = e0;
       }
-      if (eps >= ft / e0) {
+      if (eps > et) {
         es = (ft * (eut - eps)) / (eps * (eut - et));
       }
       if (Math.abs(eps) > eut) {
@@ -565,12 +567,40 @@ public class PopovicsSaenz extends FractureMechanicsBasedMaterials implements Se
   }*/
   
   @Override //new
-  public double getDamage(double eps) {
+  public double getDamage(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    double es = this.getPs(eps);
-    double damage = 1.0 - (es / e0);
+//    double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+//    double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
+//    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+//    double et = ft / e0;
+//    this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
+//    double eut = et + (2.0 * gf) / (ft * h);
+    double x = 0;
+//
+//    if (e11 > 0.0) {
+//      if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZero()) {
+//        e11 = et;
+//      }
+//      if (e11 <= et) {
+//        x = 0.0;
+//      }
+//      if (e11 > et) {
+//        x = 1.0 - (1.0 / e0) * (ft * (eut - e11)) / (e11 * (eut - et));
+//      }
+//      if (Math.abs(e11) > eut) {
+//        x = 1.0;
+//      }
+//    }
+//
+//    if (e11 < 0.0) {
+     x = 1-this.getPs(e11)/e0;
+//    }
+//
+//    if (e11 == 0.0) {
+//      x = 0.0;
+//    }
 
-    return damage;
+    return x;
   }
 
   public double getA() {
