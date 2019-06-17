@@ -197,6 +197,7 @@ public class DiscontinuityByGfem {
       ((DiscontinuousEnrichment) enrich).setLabel(label);
       ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
       enrich = new StableEnrichmentType(enrich);
+      ((StableEnrichmentType) enrich).setK(0.05);
     } else if (this.methodApproach.trim().equals("SGFEM") && this.heavisideApproach.trim().equals("Linear")) {
       enrich = new LinearDiscontinuousEnrichment();
       ((LinearDiscontinuousEnrichment) enrich).setLabel(label);

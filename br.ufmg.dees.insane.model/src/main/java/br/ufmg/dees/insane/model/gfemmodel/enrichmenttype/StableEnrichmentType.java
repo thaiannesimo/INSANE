@@ -16,6 +16,7 @@ public class StableEnrichmentType extends EnrichmentType {
   private Shape originalShape;
   private String label;
   private EnrichmentType enrich;
+  private double k = 1.0;
   
   public StableEnrichmentType() {
     
@@ -58,6 +59,7 @@ public class StableEnrichmentType extends EnrichmentType {
     }
 
     // Piecewise linear/bi-linear FE interpolant
+    
     ArrayList<Double> shapeIX = new ArrayList<Double>();
     ArrayList<Double> shapeIY = new ArrayList<Double>();
     ArrayList<Double> shapeIZ = new ArrayList<Double>();
@@ -140,6 +142,34 @@ public class StableEnrichmentType extends EnrichmentType {
     ArrayList<Double> stableMultiplyFuncX = new ArrayList<Double>();
     ArrayList<Double> stableMultiplyFuncY = new ArrayList<Double>();
     ArrayList<Double> stableMultiplyFuncZ = new ArrayList<Double>();
+    
+    // Doing shifting for Standard Heaviside (new part, delete if it doesn't work)
+    
+    IVector currentNodeCoords = new IVector(currentNode.getCoords());
+    
+    ArrayList<ArrayList<Double>> multipliersToShift = this.enrich.getEnrichmentMultipliers(currentNodeCoords, currentNode,
+        element);
+    
+ // Transforming the ArrayList<ArrayList<Double>> into a ArrayList<Double>
+
+    ArrayList<Double> multipliersToShiftX = new ArrayList<Double>();
+    ArrayList<Double> multipliersToShiftY = new ArrayList<Double>();
+    ArrayList<Double> multipliersToShiftZ = new ArrayList<Double>();
+
+    if (problemDimension == 1) {
+      multipliersToShiftX = multipliersToShift.get(0);
+    }
+    if (problemDimension == 2) {
+      multipliersToShiftX = multipliersToShift.get(0);
+      multipliersToShiftY = multipliersToShift.get(1);
+    }
+    if (problemDimension == 3) {
+      multipliersToShiftX = multipliersToShift.get(0);
+      multipliersToShiftY = multipliersToShift.get(1);
+      multipliersToShiftZ = multipliersToShift.get(2);
+    }
+    
+    //End of shifting variables for Discontinuous Enrichment
 
     // Calculating the modified enrichment for SGFEM
 
@@ -151,25 +181,45 @@ public class StableEnrichmentType extends EnrichmentType {
     }
     if (problemDimension == 2) {
       for (int i = 0; i < originalMultipliersAuxX.size(); i++) {
-        stableMultiplyFuncX.add(originalMultipliersAuxX.get(i) - shapeIX.get(i));
+        if(this.enrich instanceof DiscontinuousEnrichment){
+        stableMultiplyFuncX.add(originalMultipliersAuxX.get(i) - k*shapeIX.get(i) - (1-k)*multipliersToShiftX.get(i));
+        } else {
+          stableMultiplyFuncX.add(originalMultipliersAuxX.get(i) - shapeIX.get(i));
+        }
       }
       multipliers.add(stableMultiplyFuncX);
       for (int i = 0; i < originalMultipliersAuxY.size(); i++) {
-        stableMultiplyFuncY.add(originalMultipliersAuxY.get(i) - shapeIY.get(i));
-      }
+        if(this.enrich instanceof DiscontinuousEnrichment){
+          stableMultiplyFuncY.add(originalMultipliersAuxY.get(i) - k*shapeIY.get(i) - (1-k)*multipliersToShiftY.get(i));
+          } else {
+            stableMultiplyFuncY.add(originalMultipliersAuxY.get(i) - shapeIY.get(i));
+          }
       multipliers.add(stableMultiplyFuncY);
+    }
     }
     if (problemDimension == 3) {
       for (int i = 0; i < originalMultipliersAuxX.size(); i++) {
-        stableMultiplyFuncX.add(originalMultipliersAuxX.get(i) - shapeIX.get(i));
+        if(this.enrich instanceof DiscontinuousEnrichment){
+          stableMultiplyFuncX.add(originalMultipliersAuxX.get(i) - k*shapeIX.get(i) - (1-k)*multipliersToShiftX.get(i));
+          } else {
+            stableMultiplyFuncX.add(originalMultipliersAuxX.get(i) - shapeIX.get(i));
+          }
       }
       multipliers.add(stableMultiplyFuncX);
       for (int i = 0; i < originalMultipliersAuxY.size(); i++) {
-        stableMultiplyFuncY.add(originalMultipliersAuxY.get(i) - shapeIY.get(i));
+        if(this.enrich instanceof DiscontinuousEnrichment){
+          stableMultiplyFuncY.add(originalMultipliersAuxY.get(i) - k*shapeIY.get(i) - (1-k)*multipliersToShiftY.get(i));
+          } else {
+            stableMultiplyFuncY.add(originalMultipliersAuxY.get(i) - shapeIY.get(i));
+          }
       }
       multipliers.add(stableMultiplyFuncY);
       for (int i = 0; i < originalMultipliersAuxZ.size(); i++) {
-        stableMultiplyFuncZ.add(originalMultipliersAuxZ.get(i) - shapeIZ.get(i));
+        if(this.enrich instanceof DiscontinuousEnrichment){
+          stableMultiplyFuncZ.add(originalMultipliersAuxZ.get(i) - k*shapeIZ.get(i) - (1-k)*multipliersToShiftZ.get(i));
+          } else {
+            stableMultiplyFuncZ.add(originalMultipliersAuxZ.get(i) - shapeIZ.get(i));
+          }
       }
       multipliers.add(stableMultiplyFuncZ);
     }
@@ -362,25 +412,25 @@ public class StableEnrichmentType extends EnrichmentType {
     }
     if (problemDimension == 2) {
       for (int i = 0; i < originalXDerived1.size(); i++) {
-        stableMultiplyFuncX.add(originalXDerived1.get(i) - xDerivedShape1.get(i));
+        stableMultiplyFuncX.add(originalXDerived1.get(i) - k*xDerivedShape1.get(i));
       }
       xDerivedMult.add(stableMultiplyFuncX);
       for (int i = 0; i < originalXDerived2.size(); i++) {
-        stableMultiplyFuncY.add(originalXDerived2.get(i) - xDerivedShape2.get(i));
+        stableMultiplyFuncY.add(originalXDerived2.get(i) - k*xDerivedShape2.get(i));
       }
       xDerivedMult.add(stableMultiplyFuncY);
     }
     if (problemDimension == 3) {
       for (int i = 0; i < originalXDerived1.size(); i++) {
-        stableMultiplyFuncX.add(originalXDerived1.get(i) - xDerivedShape1.get(i));
+        stableMultiplyFuncX.add(originalXDerived1.get(i) - k*xDerivedShape1.get(i));
       }
       xDerivedMult.add(stableMultiplyFuncX);
       for (int i = 0; i < originalXDerived2.size(); i++) {
-        stableMultiplyFuncY.add(originalXDerived2.get(i) - xDerivedShape2.get(i));
+        stableMultiplyFuncY.add(originalXDerived2.get(i) - k*xDerivedShape2.get(i));
       }
       xDerivedMult.add(stableMultiplyFuncY);
       for (int i = 0; i < originalXDerived3.size(); i++) {
-        stableMultiplyFuncZ.add(originalXDerived3.get(i) - xDerivedShape3.get(i));
+        stableMultiplyFuncZ.add(originalXDerived3.get(i) - k*xDerivedShape3.get(i));
       }
       xDerivedMult.add(stableMultiplyFuncZ);
     }
@@ -554,25 +604,25 @@ public class StableEnrichmentType extends EnrichmentType {
 
     if (problemDimension == 2) {
       for (int i = 0; i < originalYDerived1.size(); i++) {
-        stableMultiplyFuncX.add(originalYDerived1.get(i) - yDerivedShape1.get(i));
+        stableMultiplyFuncX.add(originalYDerived1.get(i) - k*yDerivedShape1.get(i));
       }
       yDerivedMult.add(stableMultiplyFuncX);
       for (int i = 0; i < originalYDerived2.size(); i++) {
-        stableMultiplyFuncY.add(originalYDerived2.get(i) - yDerivedShape2.get(i));
+        stableMultiplyFuncY.add(originalYDerived2.get(i) - k*yDerivedShape2.get(i));
       }
       yDerivedMult.add(stableMultiplyFuncY);
     }
     if (problemDimension == 3) {
       for (int i = 0; i < originalYDerived1.size(); i++) {
-        stableMultiplyFuncX.add(originalYDerived1.get(i) - yDerivedShape1.get(i));
+        stableMultiplyFuncX.add(originalYDerived1.get(i) - k*yDerivedShape1.get(i));
       }
       yDerivedMult.add(stableMultiplyFuncX);
       for (int i = 0; i < originalYDerived2.size(); i++) {
-        stableMultiplyFuncY.add(originalYDerived2.get(i) - yDerivedShape2.get(i));
+        stableMultiplyFuncY.add(originalYDerived2.get(i) - k*yDerivedShape2.get(i));
       }
       yDerivedMult.add(stableMultiplyFuncY);
       for (int i = 0; i < originalYDerived3.size(); i++) {
-        stableMultiplyFuncZ.add(originalYDerived3.get(i) - yDerivedShape3.get(i));
+        stableMultiplyFuncZ.add(originalYDerived3.get(i) - k*yDerivedShape3.get(i));
       }
       yDerivedMult.add(stableMultiplyFuncZ);
     }
@@ -725,15 +775,15 @@ public class StableEnrichmentType extends EnrichmentType {
 
     if (problemDimension == 3) {
       for (int i = 0; i < originalZDerived1.size(); i++) {
-        stableMultiplyFuncX.add(originalZDerived1.get(i) - zDerivedShape1.get(i));
+        stableMultiplyFuncX.add(originalZDerived1.get(i) - k*zDerivedShape1.get(i));
       }
       zDerivedMult.add(stableMultiplyFuncX);
       for (int i = 0; i < originalZDerived2.size(); i++) {
-        stableMultiplyFuncY.add(originalZDerived2.get(i) - zDerivedShape2.get(i));
+        stableMultiplyFuncY.add(originalZDerived2.get(i) - k*zDerivedShape2.get(i));
       }
       zDerivedMult.add(stableMultiplyFuncY);
       for (int i = 0; i < originalZDerived3.size(); i++) {
-        stableMultiplyFuncZ.add(originalZDerived3.get(i) - zDerivedShape3.get(i));
+        stableMultiplyFuncZ.add(originalZDerived3.get(i) - k*zDerivedShape3.get(i));
       }
       zDerivedMult.add(stableMultiplyFuncZ);
     }
@@ -926,5 +976,24 @@ public class StableEnrichmentType extends EnrichmentType {
   public String getApproach() {
     return "Stable";
   }
+  
+  /**
+   * @return k stabilization parameter
+   */
+
+  public double getK() {
+    return k;
+  }
+  
+  /**
+   * 
+   * @param k stabilization parameter
+   */
+
+  public void setK(double k) {
+    this.k = k;
+  }
+  
+  
 
 }
