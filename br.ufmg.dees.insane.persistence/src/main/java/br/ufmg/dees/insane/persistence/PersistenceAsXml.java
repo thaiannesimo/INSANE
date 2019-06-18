@@ -138,7 +138,7 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.ThermoForce
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
-import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenz;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzBilinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawBiLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuumPolynomial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
@@ -3610,14 +3610,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K_REF"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(PopovicsSaenz.K_REF, Double.parseDouble(text));
+              mat.setMaterialValues(PopovicsSaenzBilinear.K_REF, Double.parseDouble(text));
             }
             // Read "<BETHA_REF ...>" used in materials PopovicsSaenz
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETHA_REF"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(PopovicsSaenz.BETHA_REF, Double.parseDouble(text));
-            }            
+              mat.setMaterialValues(PopovicsSaenzBilinear.BETHA_REF, Double.parseDouble(text));
+            }  
+            // Read "<R ...>" constant used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "R"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(PopovicsSaenzBilinear.R, Double.parseDouble(text));
+            }
             //livia end
 
             // Read "<HardeningLaw ...>" used in elastoplastic materials

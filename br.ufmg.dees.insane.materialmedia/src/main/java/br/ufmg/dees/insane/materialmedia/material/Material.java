@@ -60,7 +60,7 @@ import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngra
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmShearMaterial;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmStandardTrilinear;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmTrilinear;
-import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenz;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzBilinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -357,7 +357,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new FmbmCarreira(20000.0, 0.2, 20.0, 0.002, 2.0, 0.00028, 0.05));
     imats.add(new FmbmCarreiraBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05));
     //livia start
-    imats.add(new PopovicsSaenz(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05, 0.5, 2.0));
+    imats.add(new PopovicsSaenzBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05, 0.5, 2.0));
     //livia end
     imats.add(new FmbmCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
     imats.add(new FmbmShearMaterial(20000.0, 0.2, 8333.33, 1.0, 0.00002, 0.05, 0.05, 20.0, 2.0));
@@ -499,8 +499,8 @@ public abstract class Material implements Serializable, Documentable {
       material = new FmbmCarreiraBilinear();
     }
     //livia start
-    if (PopovicsSaenz.class.getSimpleName().equals(mat)) {
-      material = new PopovicsSaenz();
+    if (PopovicsSaenzBilinear.class.getSimpleName().equals(mat)) {
+      material = new PopovicsSaenzBilinear();
     }
     //livia end
     if (FmbmBilinearIngraffea.class.getSimpleName().equals(mat)) {
@@ -703,8 +703,8 @@ public abstract class Material implements Serializable, Documentable {
       return FmbmCarreiraBilinear.class.getSimpleName();
     }
     //livia start
-    if (mat instanceof PopovicsSaenz) {
-      return PopovicsSaenz.class.getSimpleName();
+    if (mat instanceof PopovicsSaenzBilinear) {
+      return PopovicsSaenzBilinear.class.getSimpleName();
     }
     //livia end
     if (mat instanceof FmbmBilinearIngraffea) {
@@ -813,8 +813,8 @@ public abstract class Material implements Serializable, Documentable {
       return MazarsMisesDruckerPragerMaterial.class.getSimpleName();
     }
     //Livia start
-    if (mat instanceof PopovicsSaenz) {
-      return PopovicsSaenz.class.getSimpleName();
+    if (mat instanceof PopovicsSaenzBilinear) {
+      return PopovicsSaenzBilinear.class.getSimpleName();
     }
     //Livia end
     return null;
@@ -922,7 +922,7 @@ public abstract class Material implements Serializable, Documentable {
       return false;
     }
     //LIVIA START
-    if (mat instanceof PopovicsSaenz) {
+    if (mat instanceof PopovicsSaenzBilinear) {
       return false;
     }
     //LIVIA END
