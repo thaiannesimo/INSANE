@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
 import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidenceGenerationCriteriaForConstantCell;
+import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidencesGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
@@ -66,10 +67,10 @@ public class BemCsdaGarciaAlvarezetal2012 extends BemModelInstance {
   private static double gf = 0.08;
   
   private static double d = 160.0;
-  private static double e = 0.3125*d; //Excentricidade: Comecar com e=0
+  private static double e = 0.0; //0.625*d; // 0.3125*d; //Excentricidade: Comecar com e=0
   private static double t = 50.0;
-  private static double a = 0.5*d;
-  private static double w1 = 2.0;
+  private static double a = 0.25*d;
+  private static double w1 = 2.0; //2.0 mm original
   private static double w2 = 1.0;
   
   private static Double l = 2.5*d;
@@ -79,23 +80,21 @@ public class BemCsdaGarciaAlvarezetal2012 extends BemModelInstance {
   private static double meshSize = 1.0;
 
   //private static int neH = 20;
-  private static int neL0102 = 50;
-  private static int neL0203 = 10;
+  private static int neL0102 = 100;
+  private static int neL0203 = 20;
   private static int neL0304 = 1;
-  private static int neL0405 = 10;
-  private static int neL0506 = 50;
-  private static int neL0607 = 50;
-  private static int neL0708 = 50;
-  private static int neL0809 = 2;
-  private static int neL0910 = 50;
+  private static int neL0405 = 20;
+  private static int neL0506 = 100;
+  private static int neL0607 = 100;
+  private static int neL0708 = 100;
+  private static int neL0809 = 1;
+  private static int neL0910 = 100;
   private static int neL1001 = 50;
   
-  private static int neL0311 = 1;
-  private static int neL1112 = 3;
-  private static int neL1204 = neL0311;
-  private static int neL1113 = neL0311;
-  private static int neL1314 = neL0311;
-  private static int neL1403 = neL0311;
+  private static int neL0411 = 1;
+  private static int neL1112 = 1;
+  private static int neL1203 = 1;
+
   
   //private static int neA = 30;
   //private static int neW2 = 3;
@@ -103,7 +102,7 @@ public class BemCsdaGarciaAlvarezetal2012 extends BemModelInstance {
 
   private static double q = 1000.0;
 
-  private static Double[] dispCtrlParameters = new Double[] { 9., 2., -0.1 };
+  private static Double[] dispCtrlParameters = new Double[] { 8., 2., -0.1 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -123,10 +122,10 @@ public class BemCsdaGarciaAlvarezetal2012 extends BemModelInstance {
     GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FF, new IPoint3d((1.25*d)+e-(w1/2), 0.0));  
     cornersGeometryI.add(c02);
     
-    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FF, new IPoint3d((1.25*d)+e-(w1/2), a-(w1/5))); 
+    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FF, new IPoint3d((1.25*d)+e-(w1/2), a)); 
     cornersGeometryI.add(c03);
     
-    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_FF, new IPoint3d((1.25*d)+e+(w1/2), a-(w1/5))); 
+    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_FF, new IPoint3d((1.25*d)+e+(w1/2), a)); 
     cornersGeometryI.add(c04);
     
     GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, new IPoint3d((1.25*d)+e+(w1/2), 0.0)); 
@@ -147,17 +146,11 @@ public class BemCsdaGarciaAlvarezetal2012 extends BemModelInstance {
     GeometryCorner c10 = new GeometryCorner("c10", Mesh.BPV_FF, new IPoint3d(0.0, d)); 
     cornersGeometryI.add(c10);
     
-    GeometryCorner c11 = new GeometryCorner("c11", Mesh.BPV_FF, new IPoint3d((1.25*d)+e-(w1/2)+(w1/5), a)); 
+    GeometryCorner c11 = new GeometryCorner("c11", new IPoint3d((1.25*d)+e+(w1/2), a+w1)); 
     cornersGeometryI.add(c11);
     
-    GeometryCorner c12 = new GeometryCorner("c12", Mesh.BPV_FF, new IPoint3d((1.25*d)+e+(w1/2)-(w1/5), a)); 
+    GeometryCorner c12 = new GeometryCorner("c12", new IPoint3d((1.25*d)+e-(w1/2), a+w1)); 
     cornersGeometryI.add(c12);
-    
-    GeometryCorner c13 = new GeometryCorner("c13", Mesh.BPV_FF, new IPoint3d((1.25*d)+e-(w1/2), a-(w1/5)+(2*(w1/5)))); 
-    cornersGeometryI.add(c13);
-    
-    GeometryCorner c14 = new GeometryCorner("c14", Mesh.BPV_FF, new IPoint3d((1.25*d)+e-(w1/2)+(w1/5)-(2*(w1/5)), a)); 
-    cornersGeometryI.add(c14);
 
     // Instantiating geometry edges:
 
@@ -171,17 +164,9 @@ public class BemCsdaGarciaAlvarezetal2012 extends BemModelInstance {
         Shapes.LINEAR);
     edgesGeometryI.add(edgeC02C03);
     
-    GeometryEdge edgeC03C11 = new GeometryLine("edgeC03C11", Mesh.BPV_FF, c03, c11, neL0311, 
-        Shapes.LINEAR);
-    edgesGeometryI.add(edgeC03C11);
-    
-    GeometryEdge edgeC11C12 = new GeometryLine("edgeC11C12", Mesh.BPV_FF, c11, c12, neL1112, 
+    GeometryEdge edgeC03C04 = new GeometryLine("edgeC03C04", Mesh.BPV_FF, c03, c04, neL0304, 
         Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC11C12);
-    
-    GeometryEdge edgeC12C04 = new GeometryLine("edgeC12C04", Mesh.BPV_FF, c12, c04, neL1204, 
-        Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC12C04);
+    edgesGeometryI.add(edgeC03C04);
     
     GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_FF, c04, c05, neL0405, 
         Shapes.LINEAR); 
@@ -211,17 +196,17 @@ public class BemCsdaGarciaAlvarezetal2012 extends BemModelInstance {
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC10C01);
     
-    GeometryEdge edgeC11C13 = new GeometryLine("edgeC11C13", Mesh.BPV_FF, c11, c13, neL1113, 
+    GeometryEdge edgeC04C11 = new GeometryLine("edgeC04C11", c04, c11, neL0411, 
         Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC11C13);
+    edgesGeometryI.add(edgeC04C11);
     
-    GeometryEdge edgeC13C14 = new GeometryLine("edgeC13C14", Mesh.BPV_FF, c13, c14, neL1314, 
+    GeometryEdge edgeC11C12 = new GeometryLine("edgeC11C12", c11, c12, neL1112, 
         Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC13C14);
+    edgesGeometryI.add(edgeC11C12);
     
-    GeometryEdge edgeC14C03 = new GeometryLine("edgeC14C03", Mesh.BPV_FF, c14, c03, neL1403, 
+    GeometryEdge edgeC12C03 = new GeometryLine("edgeC12C03", c12, c03, neL1203, 
         Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC14C03);
+    edgesGeometryI.add(edgeC12C03);
     
 
     // Instantiating geometry surfaces:
@@ -229,7 +214,7 @@ public class BemCsdaGarciaAlvarezetal2012 extends BemModelInstance {
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
     GeometrySurface surfA = new GeometrySurface("sA", 
-        edgeC03C11, edgeC11C13, edgeC13C14, edgeC14C03, +1, +1, +1, +1);
+        edgeC03C04, edgeC04C11, edgeC11C12, edgeC12C03, +1, +1, +1, +1);
     
     surfacesGeometryI.add(surfA);
 
@@ -275,9 +260,9 @@ public class BemCsdaGarciaAlvarezetal2012 extends BemModelInstance {
 
     double tol = meshSize * 0.00001;
 
-    double x1 = (1.25*d)+e-(w1/2) - tol;
-    double x2 = (1.25*d)+e-(w1/2)+(w1/5) + tol;
-    double y1 = a - (w1/5) - tol;
+    double x1 = (1.25*d) + e - (w1/2) - tol;
+    double x2 = (1.25*d) + e + (w1/2) + tol;
+    double y1 = a - tol;
     double y2 = a + tol;
 
     for (int i = 0; i < model.getElementsList().size(); i++) {
@@ -349,6 +334,7 @@ public class BemCsdaGarciaAlvarezetal2012 extends BemModelInstance {
     model.setGlobalAnalysisModel(new BemPlaneStress());
     model.setLabel(this.getClass().getSimpleName());
     model.setCellGC(new CellWithEmbeddedDiscontinuityGenerationCriteria());
+    model.setCellNewIncidencesGC(new CellNewIncidencesGenerationCriteria());
     model.setCellNewIncidenceGCForConstantCell(new CellNewIncidenceGenerationCriteriaForConstantCell());
 
   }

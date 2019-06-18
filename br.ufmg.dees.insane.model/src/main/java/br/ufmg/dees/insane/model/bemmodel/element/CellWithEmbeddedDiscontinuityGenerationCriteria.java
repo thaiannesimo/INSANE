@@ -195,7 +195,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     }
     if (!stopGrowingElementSize) {
       refDirection.scale(newElementScaleFactor);
-      newElementScaleFactor = newElementScaleFactor * 1.001;
+      newElementScaleFactor = newElementScaleFactor * 1.000;
     }
     
     // -------------------------------------------------------------
