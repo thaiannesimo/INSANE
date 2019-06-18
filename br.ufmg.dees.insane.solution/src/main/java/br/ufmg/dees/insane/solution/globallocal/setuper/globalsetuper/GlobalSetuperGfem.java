@@ -46,8 +46,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   // # BEGIN GLOBAL SETUPER METHODS #
 
   /**
-   * This method sets up the GFEM global model of the first stage of
-   * Global-Local Analysis.
+   * This method sets up the GFEM global model of the first stage of Global-Local
+   * Analysis.
    * 
    * @author Gabriela Fonseca
    */
@@ -59,8 +59,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * This method sets up the GFEM global model of the third stage of
-   * Global-Local Analysis.
+   * This method sets up the GFEM global model of the third stage of Global-Local
+   * Analysis.
    * 
    * @author Gabriela Fonseca
    */
@@ -76,9 +76,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the
-   * first stage of Global-Local analysis. Each global element is defined as his
-   * own local element.
+   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the first
+   * stage of Global-Local analysis. Each global element is defined as his own
+   * local element.
    * 
    * 
    * @author Gabriela Fonseca
@@ -96,10 +96,10 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the
-   * third stage of Global-Local analysis. If the global element has local
-   * elements associated with it, the global element is no longer defined as his
-   * own local element.
+   * Fills the "LOCAL_ELEMENTS" field for the global model's elements in the third
+   * stage of Global-Local analysis. If the global element has local elements
+   * associated with it, the global element is no longer defined as his own local
+   * element.
    * 
    * <p>
    * *NOTE*: This method does not consider the possibility of overlapping local
@@ -153,22 +153,12 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
     ArrayList<Node> globalEnrichedNodes = new ArrayList<Node>();
 
-    // The global enriched nodes for the case of irregular mesh are defined in
-    // getGlobalElementsForLocalModelIrregularMesh().
-    if (!simulationManager.isIrregularMesh()) {
+    // The global enriched nodes for the local adaptive model simulation are defined
+    // in the scope of getGlobalElementsForAdaptiveLocalModel() - LocalSetuperGfem class.
+    if (!simulationManager.isAdaptiveLocalModel()) {
 
-      ArrayList<IPoint3d> polygonVertices = new ArrayList<IPoint3d>();
-
-      if (simulationManager.getClass().getSimpleName()
-          .equals(GlobalLocalCrackPropagationSimulationManager.class.getSimpleName())) {
-
-        polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper())
-            .getLocalProblemPolygonCrackPropagation();
-
-      } else {
-
-        polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
-      }
+      ArrayList<IPoint3d> polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper())
+          .getLocalProblemPolygon();
 
       ArrayList<Element> globalElementsForLocalModel = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper())
           .getGlobalElementsForLocalModel();
@@ -216,8 +206,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Creates two additional degrees of freedom for the global nodes enriched
-   * with the Global-Local enrichment function.
+   * Creates two additional degrees of freedom for the global nodes enriched with
+   * the Global-Local enrichment function.
    * 
    * <p>
    * *NOTE*: Works only for two-dimensional models.
@@ -307,9 +297,9 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Erases the additional degreees of freedom for the global nodes enriched
-   * with the Global-Local enrichment function. This method recalculates the
-   * nodal displacements - @see eraseGlobalLocalDofs().
+   * Erases the additional degreees of freedom for the global nodes enriched with
+   * the Global-Local enrichment function. This method recalculates the nodal
+   * displacements - @see eraseGlobalLocalDofs().
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
@@ -578,8 +568,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Returns a vector containing the displacements of the element "e" evaluated
-   * at the point of interest "b".
+   * Returns a vector containing the displacements of the element "e" evaluated at
+   * the point of interest "b".
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
@@ -625,8 +615,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Erases the additional degreees of freedom for the global nodes enriched
-   * with the Global-Local enrichment function.
+   * Erases the additional degreees of freedom for the global nodes enriched with
+   * the Global-Local enrichment function.
    * 
    * <p>
    * This method must be called before the start of a new Global-Local cycle.
@@ -865,16 +855,15 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Returns a vector containing the displacements of the local element
-   * evaluated at the point of interest using not nested integration.
+   * Returns a vector containing the displacements of the local element evaluated
+   * at the point of interest using not nested integration.
    * 
    * @author Phillipe Alves - modified by Larissa Novelli
    * 
    * @param coords Coordinates of the point where the displacements will be
    *          evaluated.
    * 
-   * @param localElement The local element from with the displacementes are
-   *          taken.
+   * @param localElement The local element from with the displacementes are taken.
    * 
    * @return displacement A displacement vector.
    */
@@ -918,8 +907,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
   }
 
   /**
-   * Returns the physical vector of a vector. This method refer the equation: u
-   * = N*d + N*L*b, where L is the local displacement.
+   * Returns the physical vector of a vector. This method refer the equation: u =
+   * N*d + N*L*b, where L is the local displacement.
    * 
    * @author Larissa Novelli
    * 
@@ -1009,9 +998,8 @@ public class GlobalSetuperGfem extends GlobalSetuper {
 
   /**
    * This method removes the cloned degenerations when have a extra "init()" in
-   * the elements to set global and local elements in the degenerations. Method
-   * to GlobalLocalDegeneration and
-   * GlobalLocalPhysicallyNonlinearSimulationManager.
+   * the elements to set global and local elements in the degenerations. Method to
+   * GlobalLocalDegeneration and GlobalLocalPhysicallyNonlinearSimulationManager.
    * 
    * @author Larissa Novelli
    */

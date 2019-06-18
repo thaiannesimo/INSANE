@@ -1,0 +1,175 @@
+package br.ufmg.dees.insane.ui.rich.solution;
+
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
+import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
+import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.io.File;
+import java.io.FilenameFilter;
+
+public class GfemPropagationPersistence {
+  // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
+  static String glsmType = "GfemCrackPropagation";
+  static String globalSetUpType = "GlobalSetuperGfem";
+  static String localSetUpType = "LocalSetuperGfem";
+  static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\ArquivosEntrada";
+
+  static final String SUB_PATH = File.separator + "";
+  // ----------------------------------------------------------------------
+  // # TEST CLASS ATTRIBUTES #
+  GlobalLocalDataManager gldm = new GlobalLocalDataManager();
+  GlobalLocalSimulationManager simulationManager;
+  Model global;
+  static PersistenceAsXml p = new PersistenceAsXml();
+  // # END TEST CLASS ATTRIBUTES #
+  // ----------------------------------------------------------------------
+
+  // # MAIN TO CALL THE TESTS #
+  /**
+   * Main method to run the tests.
+   * <p>
+   * ATTENTION! Take a look at each method to see what they're doing.
+   * <p>
+   * *NOTE 1*: If you change the models, take a look at each test method and see
+   * if they are checking what needs to be checked.
+   * 
+   * @param args string
+   * @throws Exception
+   */
+  public static void main(String[] args) throws Exception {
+    // The class test
+    GfemPropagationPersistence smTest = new GfemPropagationPersistence();
+    smTest.prepareTest();
+    smTest.simulationManager.addObserver(p);
+
+    // // Configuring persistence
+    p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
+    p.setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
+
+    // Running tests
+    smTest.testGlobalLocal();
+
+  }
+
+  // # TEST CLASS METHODS #this.removeDegenerationsLocal();
+
+  /**
+   * Sets up the Insane models for tests.
+   */
+  public void prepareTest() {
+    // Fill global model
+    this.fillGlobalModel();
+
+    // SimulationManager
+    simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
+    simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
+    simulationManager.setGlobalSolverType(1);
+
+    // Crack Propagation
+
+    simulationManager.setEvaluationModel("Local");
+
+    String discontinuityType = NewLefmCrackGrowthByGfem.class.getSimpleName();
+    this.simulationManager.setDiscontinuityType(discontinuityType);
+
+    String label = "D1";
+    this.simulationManager.setDiscontinuityLabel(label);
+
+    IPoint3d firstPoint = new IPoint3d(0.0, 9.75, 0.0);
+    this.simulationManager.setInitialFirstPoint(firstPoint);
+
+    double firstTheta = 0.0;
+
+    this.simulationManager.setInitialFirstTheta(firstTheta);
+
+    IPoint3d secondPoint = new IPoint3d(1.75, 9.75, 0.0);
+    this.simulationManager.setInitialSecondPoint(secondPoint);
+
+    double secondTheta = 0.0;
+    this.simulationManager.setInitialSecondTheta(secondTheta);
+
+    int fracModes = 4;
+    this.simulationManager.setFracModes(fracModes);
+
+    double interactIntegRadiusMultiplier = 2.0;
+    this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
+
+    int singleOrDoubleCrackTip = 1;
+    this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
+
+    double crackIncrement = 0.5;
+    this.simulationManager.setCrackIncrement(crackIncrement);
+
+    int crackPropagationSteps = 3;
+    this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
+
+  } // end setUp
+
+  /**
+   * testGlobalLocalLinearWithHeterogeneity.
+   * 
+   * @throws Exception
+   */
+  public void testGlobalLocal() throws Exception {
+    System.out.println("\n### testGlobalLocal");
+    simulationManager.execute();
+  }
+
+  /**
+   * fillGlobalModel.
+   */
+  public void fillGlobalModel() {
+
+    System.out.println("START!");
+
+    // Getting input file
+    File dir = new File(ROOT_PATH + SUB_PATH);
+
+    if (dir.isDirectory()) {
+      File[] files = getInputFiles(dir);
+
+      for (int i = 0; i < files.length; i++) {
+        File file = files[i];
+
+        if (file.isFile()) {
+          System.out.println("\n--------------------------------------------------");
+          System.out.println("\nStart MODEL No_" + (i + 1) + ": " + file.getName());
+
+          // Setting file to persistence
+          p.setPath(dir.getAbsolutePath());
+          p.setSubPath(file.getName().replace(".xml", ""));
+          p.setFileName(file.getName().replace(".xml", ""));
+
+          // Filling Insane from file
+          System.out.println("\nFilling INSANE from file...");
+          try {
+            p.fillInsaneFromFile(file.getPath());
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+          this.global = p.getModel();
+        }
+      }
+    }
+
+  } // end fillGlobalModel
+
+  /**
+   * Gets all the .xml files inside a given directory.
+   * 
+   * @param dir A directory.
+   * @return An array of .xml files inside dir.
+   */
+  public File[] getInputFiles(File dir) {
+    return dir.listFiles(new FilenameFilter() {
+      @Override
+      public boolean accept(File dir, String name) {
+        return name.toLowerCase().endsWith(".xml");
+      }
+    });
+  }
+
+}

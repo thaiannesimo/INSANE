@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.LinearDiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.NearTipEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
@@ -88,8 +89,7 @@ public class EnrichedShape extends Shape implements Serializable {
       nCgC = elementSon.getCartesianPointCoords(g);
       // transform global coordinate in local coordinate from father
       // element --> to get the partition of unity
-      double[] natCoordInGlobalElement = e
-          .getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
+      double[] natCoordInGlobalElement = e.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
 
       originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN); // aqui
                                                                                            // é
@@ -154,43 +154,34 @@ public class EnrichedShape extends Shape implements Serializable {
         // enrichment
         ArrayList<ArrayList<Double>> nodalParcialMultipliers = new ArrayList<ArrayList<Double>>();
         if (enrichmentArray.get(contEnrich) instanceof PolynomialEnrichment) {
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
         } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode1) {
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof StablePolynomialEnrichment) {
           ((StablePolynomialEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentMode1) {
           ((StableCrackEnrichmentMode1) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode2) {
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentMode2) {
           ((StableCrackEnrichmentMode2) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), e);
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
         } else if (enrichmentArray.get(contEnrich) instanceof DiscontinuousEnrichment) {
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+        } else if (enrichmentArray.get(contEnrich) instanceof LinearDiscontinuousEnrichment) {
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
           ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
 
           // GMF
-          ((StableEnrichmentType) enrichmentArray.get(contEnrich)).getEnrich()
-              .setOriginalShape(elementSon.getShape().getOriginalShape());
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
+          ((StableEnrichmentType) enrichmentArray.get(contEnrich)).getEnrich().setOriginalShape(elementSon.getShape().getOriginalShape());
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
         } else {
           // nodalParcialMultipliers =
           // enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
@@ -203,8 +194,7 @@ public class EnrichedShape extends Shape implements Serializable {
 
           // - GMF if (localEnricher.equalsIgnoreCase("0")) {
           (enrichmentArray.get(contEnrich)).setOriginalShape(elementSon.getShape().getOriginalShape());
-          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
+          nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
           // -GMF
 
           // } else {
@@ -276,15 +266,13 @@ public class EnrichedShape extends Shape implements Serializable {
       // 5 - Multiplying PU by multipliers
       if (problemDimension == 1 && nodalTotalMultipliers.size() > 0) {
         for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
-          double newValue = originalShapeFunction.getElement(contNode)
-              * nodalTotalMultipliers.get(0).get(countMultiplier);
+          double newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
           newShapeFunctionX.add(newValue);
         }
       }
       if (problemDimension == 2 && nodalTotalMultipliers.size() > 0) {
         for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
-          double newValue = originalShapeFunction.getElement(contNode)
-              * nodalTotalMultipliers.get(0).get(countMultiplier);
+          double newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
           newShapeFunctionX.add(newValue);
           newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(1).get(countMultiplier);
           newShapeFunctionY.add(newValue);
@@ -292,8 +280,7 @@ public class EnrichedShape extends Shape implements Serializable {
       }
       if (problemDimension == 3 && nodalTotalMultipliers.size() > 0) {
         for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
-          double newValue = originalShapeFunction.getElement(contNode)
-              * nodalTotalMultipliers.get(0).get(countMultiplier);
+          double newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
           newShapeFunctionX.add(newValue);
           newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(1).get(countMultiplier);
           newShapeFunctionY.add(newValue);
@@ -371,8 +358,7 @@ public class EnrichedShape extends Shape implements Serializable {
       nCgC = elementSon.getCartesianPointCoords(g);
       // find global coordinate in local coordinate from father element
       // --> to get the pu
-      double[] natCoordInGlobalElement = e
-          .getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
+      double[] natCoordInGlobalElement = e.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
       originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN);
       puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
     }
@@ -399,32 +385,22 @@ public class EnrichedShape extends Shape implements Serializable {
         j1.transpose();
         j1.setScale(1.0 / jacobian.determinantLu());
       } else if (problemDimension == 3) {
-        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
-        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1)))
-            - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
-        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1)))
-            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
-        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
-        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2)))
-            - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
-        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1)))
-            - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
+        j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
+        j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
+        j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
+        j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
         j1.transpose();
         j1.setScale((1.0 / (jacobian.determinantLu())));
       }
     } else {
       j1 = new IMatrix(1, 1);
-      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0)
-          + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
+      j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0) + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0))));
       problemDimension = 1;
     }
 
@@ -502,98 +478,65 @@ public class EnrichedShape extends Shape implements Serializable {
 
         if (enrichmentArray.get(contEnrich) instanceof PolynomialEnrichment) {
           multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
-          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
         } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode1) {
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
-              elementSon);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
-          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof StablePolynomialEnrichment) {
           ((StablePolynomialEnrichment) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode),
-              elementSon);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
-          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentMode1) {
           ((StableCrackEnrichmentMode1) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode),
-              elementSon);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
-          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichmentMode2) {
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
-              elementSon);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
-          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof StableCrackEnrichmentMode2) {
           ((StableCrackEnrichmentMode2) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode),
-              elementSon);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
-          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
         } else if (enrichmentArray.get(contEnrich) instanceof TrigonometricEnrichment) {
           multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), e);
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), e);
-          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), e);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), e);
         } else if (enrichmentArray.get(contEnrich) instanceof DiscontinuousEnrichment) {
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
-              elementSon);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
-          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode));
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+        } else if (enrichmentArray.get(contEnrich) instanceof LinearDiscontinuousEnrichment) {
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
         } else if (enrichmentArray.get(contEnrich) instanceof NearTipEnrichment) {
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
-              elementSon);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
-          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
         }
 
         else if (enrichmentArray.get(contEnrich) instanceof StableEnrichmentType) {
           ((StableEnrichmentType) enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode),
-              elementSon);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
-          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g,
-              incidence.get(contNode), elementSon);
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
+          zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, g, incidence.get(contNode), elementSon);
         }
 
         else {
@@ -615,12 +558,9 @@ public class EnrichedShape extends Shape implements Serializable {
 
           // -GMF if (localEnricher.equalsIgnoreCase("0")) {
           (enrichmentArray.get(contEnrich)).setOriginalShape(originalShape);
-          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode),
-              elementSon);
-          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
-          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC,
-              incidence.get(contNode), elementSon);
+          multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+          yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 
           // -GMF
           // } else {
@@ -739,10 +679,8 @@ public class EnrichedShape extends Shape implements Serializable {
       // 5 - Multiplica a particao da unidade pelos multiplicadores
       if (problemDimension == 1 && nodalTotalXDevMultipliers.size() > 0) {
         for (int countMultiplier = 0; countMultiplier < nodalTotalXDevMultipliers.get(0).size(); countMultiplier++) {
-          double nextXDevShapeValue = (originalShapeFunction.getElement(contNode)
-              * nodalTotalXDevMultipliers.get(0).get(countMultiplier))
-              + (puGlobalDerivedShapeFunction.getElement(0, contNode)
-                  * nodalTotalMultipliers.get(0).get(countMultiplier));
+          double nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(0).get(countMultiplier))
+              + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
           newXDerivedShapeFunction0.add(nextXDevShapeValue);
         }
       }
@@ -803,51 +741,32 @@ public class EnrichedShape extends Shape implements Serializable {
           newYDerivedShapeFunction1.add(nextYDevShapeValue);
         }
       }
-      if (problemDimension == 3 && nodalTotalXDevMultipliers.size() > 0 && nodalTotalYDevMultipliers.size() > 0
-          && nodalTotalZDevMultipliers.size() > 0) {
+      if (problemDimension == 3 && nodalTotalXDevMultipliers.size() > 0 && nodalTotalYDevMultipliers.size() > 0 && nodalTotalZDevMultipliers.size() > 0) {
         for (int countMultiplier = 0; countMultiplier < nodalTotalXDevMultipliers.get(0).size(); countMultiplier++) {
-          double nextXDevShapeValue = (originalShapeFunction.getElement(contNode)
-              * nodalTotalXDevMultipliers.get(0).get(countMultiplier))
-              + (puGlobalDerivedShapeFunction.getElement(0, contNode)
-                  * nodalTotalMultipliers.get(0).get(countMultiplier));
-          double nextYDevShapeValue = (originalShapeFunction.getElement(contNode)
-              * nodalTotalYDevMultipliers.get(0).get(countMultiplier))
-              + (puGlobalDerivedShapeFunction.getElement(1, contNode)
-                  * nodalTotalMultipliers.get(1).get(countMultiplier));
-          double nextZDevShapeValue = (originalShapeFunction.getElement(contNode)
-              * nodalTotalZDevMultipliers.get(0).get(countMultiplier))
-              + (puGlobalDerivedShapeFunction.getElement(2, contNode)
-                  * nodalTotalMultipliers.get(2).get(countMultiplier));
+          double nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(0).get(countMultiplier))
+              + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
+          double nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalYDevMultipliers.get(0).get(countMultiplier))
+              + (puGlobalDerivedShapeFunction.getElement(1, contNode) * nodalTotalMultipliers.get(1).get(countMultiplier));
+          double nextZDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalZDevMultipliers.get(0).get(countMultiplier))
+              + (puGlobalDerivedShapeFunction.getElement(2, contNode) * nodalTotalMultipliers.get(2).get(countMultiplier));
           newXDerivedShapeFunction0.add(nextXDevShapeValue);
           newYDerivedShapeFunction0.add(nextYDevShapeValue);
           newZDerivedShapeFunction0.add(nextZDevShapeValue);
-          nextXDevShapeValue = (originalShapeFunction.getElement(contNode)
-              * nodalTotalXDevMultipliers.get(1).get(countMultiplier))
-              + (puGlobalDerivedShapeFunction.getElement(0, contNode)
-                  * nodalTotalMultipliers.get(0).get(countMultiplier));
-          nextYDevShapeValue = (originalShapeFunction.getElement(contNode)
-              * nodalTotalYDevMultipliers.get(1).get(countMultiplier))
-              + (puGlobalDerivedShapeFunction.getElement(1, contNode)
-                  * nodalTotalMultipliers.get(1).get(countMultiplier));
-          nextZDevShapeValue = (originalShapeFunction.getElement(contNode)
-              * nodalTotalZDevMultipliers.get(1).get(countMultiplier))
-              + (puGlobalDerivedShapeFunction.getElement(2, contNode)
-                  * nodalTotalMultipliers.get(2).get(countMultiplier));
+          nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(1).get(countMultiplier))
+              + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
+          nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalYDevMultipliers.get(1).get(countMultiplier))
+              + (puGlobalDerivedShapeFunction.getElement(1, contNode) * nodalTotalMultipliers.get(1).get(countMultiplier));
+          nextZDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalZDevMultipliers.get(1).get(countMultiplier))
+              + (puGlobalDerivedShapeFunction.getElement(2, contNode) * nodalTotalMultipliers.get(2).get(countMultiplier));
           newXDerivedShapeFunction1.add(nextXDevShapeValue);
           newYDerivedShapeFunction1.add(nextYDevShapeValue);
           newZDerivedShapeFunction1.add(nextZDevShapeValue);
-          nextXDevShapeValue = (originalShapeFunction.getElement(contNode)
-              * nodalTotalXDevMultipliers.get(2).get(countMultiplier))
-              + (puGlobalDerivedShapeFunction.getElement(0, contNode)
-                  * nodalTotalMultipliers.get(0).get(countMultiplier));
-          nextYDevShapeValue = (originalShapeFunction.getElement(contNode)
-              * nodalTotalYDevMultipliers.get(2).get(countMultiplier))
-              + (puGlobalDerivedShapeFunction.getElement(1, contNode)
-                  * nodalTotalMultipliers.get(1).get(countMultiplier));
-          nextZDevShapeValue = (originalShapeFunction.getElement(contNode)
-              * nodalTotalZDevMultipliers.get(2).get(countMultiplier))
-              + (puGlobalDerivedShapeFunction.getElement(2, contNode)
-                  * nodalTotalMultipliers.get(2).get(countMultiplier));
+          nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(2).get(countMultiplier))
+              + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
+          nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalYDevMultipliers.get(2).get(countMultiplier))
+              + (puGlobalDerivedShapeFunction.getElement(1, contNode) * nodalTotalMultipliers.get(1).get(countMultiplier));
+          nextZDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalZDevMultipliers.get(2).get(countMultiplier))
+              + (puGlobalDerivedShapeFunction.getElement(2, contNode) * nodalTotalMultipliers.get(2).get(countMultiplier));
           newXDerivedShapeFunction2.add(nextXDevShapeValue);
           newYDerivedShapeFunction2.add(nextYDevShapeValue);
           newZDerivedShapeFunction2.add(nextZDevShapeValue);

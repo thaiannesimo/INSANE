@@ -333,7 +333,7 @@ public class StableEnrichmentType extends EnrichmentType {
       xDerivedShape2.add(0.0);
     }
     for (int i = 0; i < originalXDerived3.size(); i++) {
-      xDerivedShape3.add(0.0);
+//      xDerivedShape3.add(0.0);
     }
 
     // Gradient of the piecewise linear/bi-linear FE interpolant

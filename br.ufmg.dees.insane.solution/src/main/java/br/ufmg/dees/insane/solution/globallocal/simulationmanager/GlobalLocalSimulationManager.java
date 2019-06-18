@@ -29,15 +29,16 @@ import java.util.ArrayList;
 
 /**
  * This class is the manager of a Global-Local solution process.
- * 
- * <p>It is responsible for triggering the solution of each model (the global and the local(s)
- * one(s)) and for performing the communication between each set of Solution's (i.e., the classes
- * which prepare and solve the global and the local problem).
- * 
- * <p>All the solution-type informations are exchanged within the scope of this class.
+ * <p>
+ * It is responsible for triggering the solution of each model (the global and
+ * the local(s) one(s)) and for performing the communication between each set of
+ * Solution's (i.e., the classes which prepare and solve the global and the
+ * local problem).
+ * <p>
+ * All the solution-type informations are exchanged within the scope of this
+ * class.
  * 
  * @author Humberto Monteiro and Gabriela Fonseca
- *
  */
 public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
@@ -49,15 +50,19 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   /** Width of the adaptive local problem polygon - provided by user. */
   protected double localProblemWidth;
 
-  /** Center point of the adaptive local problem - initially provided by user. */
+  /**
+   * Center point of the adaptive local problem - initially provided by user.
+   */
   protected IPoint3d localProblemCenterPoint;
 
-  /** Number of edge divisions for the adaptive local problem mesh refinement. */
+  /**
+   * Number of edge divisions for the adaptive local problem mesh refinement.
+   */
   protected int divisionsNumber;
 
   /**
-   * Integer that identifies the type of boundary conditions to be transferred to the adaptive local
-   * problem: 3 = Dirichlet, 5 = Cauchy, 0 = none.
+   * Integer that identifies the type of boundary conditions to be transferred
+   * to the adaptive local problem: 3 = Dirichlet, 5 = Cauchy, 0 = none.
    */
   protected int boundaryInformationNumber = 3;
 
@@ -85,10 +90,15 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   /** EnrichmentList of the local adaptive model. */
   protected ArrayList<EnrichmentType> localEnrichmentsList;
 
-  /** Kappa parameter for transfer of boundary conditions from the global model. */
+  /**
+   * Kappa parameter for transfer of boundary conditions from the global model.
+   */
   protected double kappaParameter = 1E4;
 
-  /** Penalty parameter for transfer of boundary conditions from the global model. */
+  /**
+   * Penalty parameter for transfer of boundary conditions from the global
+   * model.
+   */
   protected double penaltyParameter = 3E10;
 
   /** SolverType for the local model. */
@@ -138,12 +148,16 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected double crackIncrement;
   protected int crackPropagationSteps;
   protected String evaluationModel;
+  protected boolean isAdaptiveLocalModel = true;
 
-  /** The type of mesh refinement of the local model - Transfinite Mapping or Point Based Mesh. */
+  /**
+   * The type of mesh refinement of the local model - Transfinite Mapping or
+   * Point Based Mesh.
+   */
   protected String meshRefinementType;
-  
+
   protected boolean stableGlobalLocalEnrichment;
-  
+
   protected boolean irregularMesh;
 
   // END GMF - Crack Propagation
@@ -202,24 +216,24 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   public abstract void setUpEnrichedGlobalProblem();
 
   /**
-   * Factory that creates a {@link GlobalLocalSimulationManager} (GLSM) object. It needs the label
-   * of the GLSM (the simple name of the class), the global model label (the simple name of the
-   * class) and the global model label (the simple name of the class).
-   * 
-   * <p>As the global-local simulation could be implemented to be used by different numerical
-   * methods, we could have different configuration processes (set-up), and in that sense, its
-   * necessary to know what kind of Insane Model we're dealing with in each stage of the analysis,
-   * so the correct Setuper object is instantiated.
+   * Factory that creates a {@link GlobalLocalSimulationManager} (GLSM) object.
+   * It needs the label of the GLSM (the simple name of the class), the global
+   * model label (the simple name of the class) and the global model label (the
+   * simple name of the class).
+   * <p>
+   * As the global-local simulation could be implemented to be used by different
+   * numerical methods, we could have different configuration processes
+   * (set-up), and in that sense, its necessary to know what kind of Insane
+   * Model we're dealing with in each stage of the analysis, so the correct
+   * Setuper object is instantiated.
    * 
    * @author Humberto Monteiro
-   * 
    * @param glsmType The GLSM type (the class name).
    * @param globSetuperType The global setuper type (the class name).
    * @param locSetuperType The local setuper type (the class name).
    * @return A GlobalLocalSimulationManager object.
    */
-  public static GlobalLocalSimulationManager createInstance(String glsmType, String globSetuperType,
-      String locSetuperType) {
+  public static GlobalLocalSimulationManager createInstance(String glsmType, String globSetuperType, String locSetuperType) {
     // Declaring variables
     GlobalLocalSimulationManager glSimulationManager = null;
     GlobalSetuper globalSetuper = null;
@@ -352,7 +366,22 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setGlobalAssembler(globalAssembler);
       glSimulationManager.setLocalAssembler(localAssembler);
       return glSimulationManager;
-    } 
+    }
+    
+    if (glsmType.equals(GfemCrackPropagation.class.getSimpleName())) {
+      glSimulationManager = new GfemCrackPropagation();
+      globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      localSetuper.setGlobalLocalSimulationManager(glSimulationManager);
+      glSimulationManager.setGlobalProblemSetuper(globalSetuper);
+      glSimulationManager.setLocalProblemSetuper(localSetuper);
+      glSimulationManager.setGlobalLocalDataManager(glDataManager);
+      Solution solution = new SteadyState();
+      glSimulationManager.setGlobalSolution(solution);
+      glSimulationManager.setLocalSolution(solution);
+      glSimulationManager.setGlobalAssembler(globalAssembler);
+      glSimulationManager.setLocalAssembler(localAssembler);
+      return glSimulationManager;
+    }
 
     System.out.println("GLSM null!");
     return null;
@@ -723,6 +752,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setIrregularMesh(boolean irregularMesh) {
     this.irregularMesh = irregularMesh;
+  }
+
+  public boolean isAdaptiveLocalModel() {
+    return isAdaptiveLocalModel;
+  }
+
+  public void setAdaptiveLocalModel(boolean isAdaptiveLocalModel) {
+    this.isAdaptiveLocalModel = isAdaptiveLocalModel;
   }
 
 } // end class
