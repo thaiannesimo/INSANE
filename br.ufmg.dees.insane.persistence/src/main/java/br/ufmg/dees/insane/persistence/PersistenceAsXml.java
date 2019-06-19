@@ -285,6 +285,7 @@ import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.Solution.SolutionFactory;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.SteadyStateParallel;
 import br.ufmg.dees.insane.solution.WilsonTheta;
 import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
@@ -13566,7 +13567,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fmt = new DecimalFormat();
         fmt.applyPattern("000");
         this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
-      } else if (solution instanceof SteadyState || solution instanceof BemSteadyState) {
+      } else if (solution instanceof SteadyState || solution instanceof BemSteadyState || solution instanceof SteadyStateParallel) {
         this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
         q++;
       } else if (solution instanceof ModalVibration) {
