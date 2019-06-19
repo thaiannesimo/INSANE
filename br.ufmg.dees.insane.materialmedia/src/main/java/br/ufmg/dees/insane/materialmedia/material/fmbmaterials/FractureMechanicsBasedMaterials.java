@@ -114,6 +114,21 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /** The fracture energy in mode II of this material. */
   public static final String GF_S = "Gf_s";
+  
+  /**
+   * Stress factor to the reference point on the following branch.
+   */
+  public static final String K_REF = "K_REF";
+  
+  /**
+   * Strain factor to the reference point on the following branch.
+   */
+  public static final String BETHA_REF = "BETHA_REF";
+  
+  /**
+   * Stress constant R.
+   */
+  public static final String R = "R";
 
   /** The variable controls the material shear modulus in a cracked state. */
   private boolean isC12 = false;
