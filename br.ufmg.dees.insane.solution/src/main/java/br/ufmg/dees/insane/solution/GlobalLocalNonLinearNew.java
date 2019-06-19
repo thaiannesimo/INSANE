@@ -917,31 +917,31 @@ public class GlobalLocalNonLinearNew extends StaticEquilibriumPath implements Ob
 					this.getStep().setLoadFactorTotal(lambda);
 					
          
-          //Cálculo do resíduo - 27-03-2019
-          IVector q = new IVector(this.getAssembler().getXu().getSize());
-          IVector f = this.getFp();
-          IVector r = new IVector(this.getAssembler().getXu().getSize());
-         // f.scale(lambda);
-          r.add(ep, v);
-         // r.scale(lambda);
-          q.sub(r, f);
-                    
-          IConsole.println("\nR = " + r);
-          IConsole.println("\nF = " + f);
-          IConsole.println("\nQ = " + q);
-          
-          double wgk = q.dot(this.getAssembler().getXu())/r.dot(this.getAssembler().getXu());
-         
-          double normaF = f.norm();
-          double normaR = r.norm();
-          double norma = q.norm(); 
-          
-          IConsole.println("norma r " + normaR);
-          IConsole.println("norma f " + normaF);
-          IConsole.println("norma q " + norma);
-
-          IConsole.println("antes de atualizar - tol reduzida wgk: " + wgk); 				
-					
+//          //Cálculo do resíduo - 27-03-2019
+//          IVector q = new IVector(this.getAssembler().getXu().getSize());
+//          IVector f = this.getFp();
+//          IVector r = new IVector(this.getAssembler().getXu().getSize());
+//         // f.scale(lambda);
+//          r.add(ep, v);
+//         // r.scale(lambda);
+//          q.sub(r, f);
+//                    
+//          IConsole.println("\nR = " + r);
+//          IConsole.println("\nF = " + f);
+//          IConsole.println("\nQ = " + q);
+//          
+//          double wgk = q.dot(this.getAssembler().getXu())/r.dot(this.getAssembler().getXu());
+//         
+//          double normaF = f.norm();
+//          double normaR = r.norm();
+//          double norma = q.norm(); 
+//          
+//          IConsole.println("norma r " + normaR);
+//          IConsole.println("norma f " + normaF);
+//          IConsole.println("norma q " + norma);
+//
+//          IConsole.println("antes de atualizar - tol reduzida wgk: " + wgk); 				
+//					
 					globalAssembler.setXu(x);
 					globalAssembler.update(); // TESTE 11/11 COLOCAR
 					uPrevious = uCurrent;

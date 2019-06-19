@@ -1116,10 +1116,11 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
       }
     }
     
-    //Débora - 16-16-19- Se for fase 3 - mudança para calcular a internal variable corretamente
-    if (!isStep3) {
     ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
     IVector displ = new IVector(this.getStateVariables(degsd));
+    //Débora - 16-16-19- Se for fase 3 - mudança para calcular a internal variable corretamente
+   // if (!isStep3) {
+       
     AnalysisModel am = getAnalysisModel();
     IPoint3d xq = new IPoint3d(getCartesianPointCoords(a).toDoubleArray());
 
@@ -1218,27 +1219,27 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
     } // end while
 
     intVarMls.add(intVarFem);
-    } else {
-      //Débora - 16-16-19- Se for fase 3 - mudança para calcular a internal variable corretamente
-      GFemElement father = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
-      //teste Débora 16-06-19
-      //  father.setElementValues(father.STEP_GL, 2);
-      //teste Débora 29-05-19
-      IVector displ = new IVector(father.getStateVariables());
-      
-      IMatrix t = father.getAnalysisModel().getTransformationMatrix(
-          ((EnrichedShape) father.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
-      IMatrix matrixB;
-      IMatrix dG = ((EnrichedShape) father.getShape()).getDerivedShapeFunction(a, this);
-      matrixB = ((GFemAnalysisModel) father.getAnalysisModel()).getInternalVariablesOperator(dG,
-          father.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
-          ((EnrichedShape) father.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
-      matrixB = dg.internalVariableOperatorModifier(matrixB);
-    //teste Débora 16-06-19
-  //    father.setElementValues(father.STEP_GL, 3);
-      intVarMls = matrixB.mul(t.mul(displ));
-
-    }
+//    } else {
+//      //Débora - 16-16-19- Se for fase 3 - mudança para calcular a internal variable corretamente
+//      GFemElement father = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
+//      //teste Débora 16-06-19
+//        father.setElementValues(father.STEP_GL, 2);
+//      //teste Débora 29-05-19
+//    //  IVector displ = new IVector(father.getStateVariables());
+//      
+//      IMatrix t = father.getAnalysisModel().getTransformationMatrix(
+//          ((EnrichedShape) father.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
+//      IMatrix matrixB;
+//      IMatrix dG = ((EnrichedShape) father.getShape()).getDerivedShapeFunction(a, this);
+//      matrixB = ((GFemAnalysisModel) father.getAnalysisModel()).getInternalVariablesOperator(dG,
+//          father.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
+//          ((EnrichedShape) father.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
+//      matrixB = dg.internalVariableOperatorModifier(matrixB);
+//    //teste Débora 16-06-19
+//      father.setElementValues(father.STEP_GL, 3);
+//      intVarMls = matrixB.mul(t.mul(displ));
+//
+//    }
 
     return intVarMls;
 
