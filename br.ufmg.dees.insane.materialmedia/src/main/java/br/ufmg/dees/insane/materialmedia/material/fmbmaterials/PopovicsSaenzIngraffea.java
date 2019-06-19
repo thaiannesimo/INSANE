@@ -42,21 +42,6 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
   private static final long serialVersionUID = 1L;
   
   /**
-   * Stress factor to the reference point on the following branch.
-   */
-  public static final String K_REF = "K_REF";
-  
-  /**
-   * Strain factor to the reference point on the following branch.
-   */
-  public static final String BETHA_REF = "BETHA_REF";
-  
-  /**
-   * Stress constant R.
-   */
-  public static final String R = "R";
-  
-  /**
    * Constructs a Popovics & Saenz Bilinear Material
    * bilinear in tension and Popovics e Saenz in compression.
    */
@@ -67,36 +52,35 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
   }
 
   /**
-   * Constructs a Popovics Saenz bilinear Material and sets its keys.
-   * @param e0 elastic modulus
-   * @param e2 elastic modulus of the second branch (tension)
-   * @param fc fc
-   * @param ec ec
-   * @param ft ft
+   * The Constructor method for this class.
+   * 
+   * @param e0 e0
    * @param ni ni
    * @param lc lc
    * @param gf gf
+   * @param fc fc
+   * @param ft ft
+   * @param ec ec
    * @param bth bth
-   * @param kRef stress factor of the reference point on the following branch (compression) //new
-   * @param bethaRef strain factor of the reference point on the following branch (compression) //new
+   * @param kRef stress factor of the reference point on the following branch
+   *          (compression) //new
+   * @param bethaRef strain factor of the reference point on the following
+   *          branch (compression) //new
    */
-  public PopovicsSaenzIngraffea(double e0, double e2, double fc, double ec, double ft, double ni, double lc, double gf, double bth, double kRef, double bethaRef) {
+  public PopovicsSaenzIngraffea(double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth, double kRef, double bethaRef) {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
-    this.setMaterialValues(new HashMap<String, Double>(9));
+    this.setMaterialValues(new HashMap<String, Double>(8));
     this.setMaterialValues(FractureMechanicsBasedMaterials.E0, e0);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.E2, e2);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, ft / e0);
     this.setMaterialValues(Material.POISSON, ni);
     this.setMaterialValues(FractureMechanicsBasedMaterials.H, lc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.F_C, fc);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
     this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
-    this.setMaterialValues(PopovicsSaenzIngraffea.K_REF, kRef); //new
-    this.setMaterialValues(PopovicsSaenzIngraffea.BETHA_REF, bethaRef); //new
-        
+    this.setMaterialValues(FractureMechanicsBasedMaterials.K_REF, kRef); // new
+    this.setMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF, bethaRef); // new
   }
   
   /** Method to obtain the stress on a monotonic curve.
@@ -111,8 +95,8 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
       double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
       double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
       double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-      double kRef = this.getMaterialValues(PopovicsSaenzIngraffea.K_REF).doubleValue();
-      double bethaRef = this.getMaterialValues(PopovicsSaenzIngraffea.BETHA_REF).doubleValue();
+      double kRef = this.getMaterialValues(FractureMechanicsBasedMaterials.K_REF).doubleValue();
+      double bethaRef = this.getMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF).doubleValue();
       double kSigma = 1 / kRef;
       double kEps = bethaRef;
       double k = e0 * ec / fc;
@@ -132,10 +116,10 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
       }    
            
       double r;
-      if (this.getMaterialValues().get(PopovicsSaenzIngraffea.R) == null) {
+      if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R) == null) {
         r = k / (k - 1.0);
       } else {
-        r = this.getMaterialValues().get(PopovicsSaenzIngraffea.R).doubleValue();
+        r = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R).doubleValue();
       }
     
       sigma = k * auxEps * fc;
@@ -164,8 +148,8 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
-    double kRef = this.getMaterialValues(PopovicsSaenzIngraffea.K_REF).doubleValue();
-    double bethaRef = this.getMaterialValues(PopovicsSaenzIngraffea.BETHA_REF).doubleValue();
+    double kRef = this.getMaterialValues(FractureMechanicsBasedMaterials.K_REF).doubleValue();
+    double bethaRef = this.getMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double et = ft / e0;
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
@@ -182,10 +166,10 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     double pt = 0.0;
      
     double r;
-    if (this.getMaterialValues().get(PopovicsSaenzIngraffea.R) == null) {
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R) == null) {
       r = k / (k - 1.0);
     } else {
-      r = this.getMaterialValues().get(PopovicsSaenzIngraffea.R).doubleValue();
+      r = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R).doubleValue();
     }
 
     //tension
@@ -301,10 +285,10 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     double auxEps = Math.abs(eps / ec);
     
     double r;
-    if (this.getMaterialValues().get(PopovicsSaenzIngraffea.R) == null) {
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R) == null) {
       r = k / (k - 1.0);
     } else {
-      r = this.getMaterialValues().get(PopovicsSaenzIngraffea.R).doubleValue();
+      r = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R).doubleValue();
     }
     
  // Tension
