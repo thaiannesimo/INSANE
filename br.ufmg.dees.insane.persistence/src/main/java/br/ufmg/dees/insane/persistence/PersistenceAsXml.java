@@ -3606,23 +3606,23 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             }
             
             //livia start
-            // Read "<K_REF ...>" used in materials PopovicsSaenz
+            // Read "<K_REF ...>" used in FractureMechanicsBasedMaterials
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K_REF"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(PopovicsSaenzBilinear.K_REF, Double.parseDouble(text));
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.K_REF, Double.parseDouble(text));
             }
-            // Read "<BETHA_REF ...>" used in materials PopovicsSaenz
+            // Read "<BETHA_REF ...>" used in FractureMechanicsBasedMaterials
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETHA_REF"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(PopovicsSaenzBilinear.BETHA_REF, Double.parseDouble(text));
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF, Double.parseDouble(text));
             }  
-            // Read "<R ...>" constant used in materials PopovicsSaenz
+            // Read "<R ...>" constant used in FractureMechanicsBasedMaterials
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "R"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(PopovicsSaenzBilinear.R, Double.parseDouble(text));
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.R, Double.parseDouble(text));
             }
             //livia end
 
