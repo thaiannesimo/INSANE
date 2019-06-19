@@ -143,6 +143,24 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     return sigma;
   }
   
+  /** Method to obtain the stress on a unload curve.
+   * @param eps the uniaxial strain
+   * @return sigma the uniaxial stress
+   */
+  public double getSigmaUnload(double eps) {
+    double sigma = 0.0;
+    return sigma;
+  }
+  
+  /** Method to obtain the stress on a reload curve.
+   * @param eps the uniaxial strain
+   * @return sigma the uniaxial stress
+   */
+  public double getSigmaReload(double eps) {
+    double sigma = 0.0;
+    return sigma;
+  }
+  
   @Override
   protected double getPt(double eps) { //new
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
