@@ -39,23 +39,8 @@ import java.util.HashMap;
  */
 public class PopovicsSaenzBilinear extends FractureMechanicsBasedMaterials implements Serializable {
 
-  private static final long serialVersionUID = 1L;
-  
-  /**
-   * Stress factor to the reference point on the following branch.
-   */
-  public static final String K_REF = "K_REF";
-  
-  /**
-   * Strain factor to the reference point on the following branch.
-   */
-  public static final String BETHA_REF = "BETHA_REF";
-  
-  /**
-   * Stress constant R.
-   */
-  public static final String R = "R";
-  
+  private static final long serialVersionUID = 1L;  
+
   /**
    * Constructs a Popovics & Saenz Bilinear Material
    * bilinear in tension and Popovics e Saenz in compression.
@@ -94,8 +79,8 @@ public class PopovicsSaenzBilinear extends FractureMechanicsBasedMaterials imple
     this.setMaterialValues(FractureMechanicsBasedMaterials.H, lc);
     this.setMaterialValues(FractureMechanicsBasedMaterials.GF, gf);
     this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
-    this.setMaterialValues(PopovicsSaenzBilinear.K_REF, kRef); //new
-    this.setMaterialValues(PopovicsSaenzBilinear.BETHA_REF, bethaRef); //new
+    this.setMaterialValues(FractureMechanicsBasedMaterials.K_REF, kRef); //new
+    this.setMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF, bethaRef); //new
         
   }
   
@@ -111,8 +96,8 @@ public class PopovicsSaenzBilinear extends FractureMechanicsBasedMaterials imple
       double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
       double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
       double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-      double kRef = this.getMaterialValues(PopovicsSaenzBilinear.K_REF).doubleValue();
-      double bethaRef = this.getMaterialValues(PopovicsSaenzBilinear.BETHA_REF).doubleValue();
+      double kRef = this.getMaterialValues(FractureMechanicsBasedMaterials.K_REF).doubleValue();
+      double bethaRef = this.getMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF).doubleValue();
       double kSigma = 1 / kRef;
       double kEps = bethaRef;
       double k = e0 * ec / fc;
@@ -132,10 +117,10 @@ public class PopovicsSaenzBilinear extends FractureMechanicsBasedMaterials imple
       }    
            
       double r;
-      if (this.getMaterialValues().get(PopovicsSaenzBilinear.R) == null) {
+      if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R) == null) {
         r = k / (k - 1.0);
       } else {
-        r = this.getMaterialValues().get(PopovicsSaenzBilinear.R).doubleValue();
+        r = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R).doubleValue();
       }
     
       sigma = k * auxEps * fc;
@@ -164,8 +149,8 @@ public class PopovicsSaenzBilinear extends FractureMechanicsBasedMaterials imple
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
-    double kRef = this.getMaterialValues(PopovicsSaenzBilinear.K_REF).doubleValue();
-    double bethaRef = this.getMaterialValues(PopovicsSaenzBilinear.BETHA_REF).doubleValue();
+    double kRef = this.getMaterialValues(FractureMechanicsBasedMaterials.K_REF).doubleValue();
+    double bethaRef = this.getMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double et = ft / e0;
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
@@ -182,10 +167,10 @@ public class PopovicsSaenzBilinear extends FractureMechanicsBasedMaterials imple
     double pt = 0.0;
      
     double r;
-    if (this.getMaterialValues().get(PopovicsSaenzBilinear.R) == null) {
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R) == null) {
       r = k / (k - 1.0);
     } else {
-      r = this.getMaterialValues().get(PopovicsSaenzBilinear.R).doubleValue();
+      r = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R).doubleValue();
     }
 
     //tension
@@ -301,10 +286,10 @@ public class PopovicsSaenzBilinear extends FractureMechanicsBasedMaterials imple
     double auxEps = Math.abs(eps / ec);
     
     double r;
-    if (this.getMaterialValues().get(PopovicsSaenzBilinear.R) == null) {
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R) == null) {
       r = k / (k - 1.0);
     } else {
-      r = this.getMaterialValues().get(PopovicsSaenzBilinear.R).doubleValue();
+      r = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R).doubleValue();
     }
     
  // Tension
