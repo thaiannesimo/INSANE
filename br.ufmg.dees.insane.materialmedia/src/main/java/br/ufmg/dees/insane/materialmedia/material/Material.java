@@ -61,6 +61,7 @@ import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmShearMaterial
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmStandardTrilinear;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmTrilinear;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzBilinear;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzIngraffea;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -358,6 +359,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new FmbmCarreiraBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05));
     //livia start
     imats.add(new PopovicsSaenzBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05, 0.5, 2.0));
+    imats.add(new PopovicsSaenzIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 0.5, 2.0));
     //livia end
     imats.add(new FmbmCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
     imats.add(new FmbmShearMaterial(20000.0, 0.2, 8333.33, 1.0, 0.00002, 0.05, 0.05, 20.0, 2.0));
@@ -501,6 +503,9 @@ public abstract class Material implements Serializable, Documentable {
     //livia start
     if (PopovicsSaenzBilinear.class.getSimpleName().equals(mat)) {
       material = new PopovicsSaenzBilinear();
+    }
+    if (PopovicsSaenzIngraffea.class.getSimpleName().equals(mat)) {
+      material = new PopovicsSaenzIngraffea();
     }
     //livia end
     if (FmbmBilinearIngraffea.class.getSimpleName().equals(mat)) {
@@ -706,6 +711,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof PopovicsSaenzBilinear) {
       return PopovicsSaenzBilinear.class.getSimpleName();
     }
+    if (mat instanceof PopovicsSaenzIngraffea) {
+      return PopovicsSaenzIngraffea.class.getSimpleName();
+    }
     //livia end
     if (mat instanceof FmbmBilinearIngraffea) {
       return FmbmBilinearIngraffea.class.getSimpleName();
@@ -816,6 +824,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof PopovicsSaenzBilinear) {
       return PopovicsSaenzBilinear.class.getSimpleName();
     }
+    if (mat instanceof PopovicsSaenzIngraffea) {
+      return PopovicsSaenzIngraffea.class.getSimpleName();
+    }
     //Livia end
     return null;
   }
@@ -923,6 +934,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     //LIVIA START
     if (mat instanceof PopovicsSaenzBilinear) {
+      return false;
+    }
+    if (mat instanceof PopovicsSaenzIngraffea) {
       return false;
     }
     //LIVIA END
