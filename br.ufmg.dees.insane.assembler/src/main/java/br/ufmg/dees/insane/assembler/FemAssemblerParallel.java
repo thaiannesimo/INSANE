@@ -495,7 +495,7 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
   @Override
   public IVector getNu() {
     if (this.sizeOfXpLocal == 0) {
-      IVector pr0 = new IVector(1);
+      IVector pr0 = new IVector(0);
       pr0.zero();
       return pr0;
     }
@@ -553,7 +553,7 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
   @Override
   public IVector getEu() {
     if (this.sizeOfXpLocal == 0) {
-      IVector refv0 = new IVector(1);
+      IVector refv0 = new IVector(0);
       refv0.zero();
       return refv0;
     }
@@ -2938,16 +2938,6 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
  
   @Override
   public void numberEquationsParallel(ArrayList<ArrayList<Node>> rankNodeList) {
-    /*
-     * The method has been modified in order to allow the use of Multi Freedom Constraints with the master-slave method.
-     * Limitations: <ul> <li>The method is here limited to linear and homogenoeous constraints of the kind U2x=U4x,
-     * U3y=U10y etc.; <li>No external restraint is assigned to the slave dofs; <li>???? Works only (at the moment) for
-     * quasi-static analisys, where only the matrix C is assembled </ul> The vector X of nodal values is decomposed as U
-     * = (Uc Um Us Up), where Uc are unconstrained dofs, Um master dofs, Us slave dofs, and Up constrained (prescribed)
-     * dofs, with the following expression for the system equation <br> <br> | Kcc Kcm Kcs Kcp | |Uc| |Fc| <br> | Kmc
-     * Kmm Kms Kmp | |Um| = |Fm| <br> | Ksc Ksm Kss Ksp | |Us| |Fs| <br> | Kpc Kpm Kps Kpp | |Up| |Fu| <br> Eliminating
-     * the slave dofs, the system is expressed as <br> <br> |Kuu Kup | |Uu| = |Fp| <br> |Kpu Kpp | |Up| |Fu| <br> or
-     */
     this.initEquations();
 
     for (int k = 0; k < rankNodeList.size(); k++) {
