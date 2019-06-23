@@ -116,19 +116,44 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public static final String GF_S = "Gf_s";
   
   /**
-   * Stress factor to the reference point on the following branch.
+   * Stress factor to the reference point on the following branch - Popovics e Saenz.
    */
   public static final String K_REF = "K_REF";
   
   /**
-   * Strain factor to the reference point on the following branch.
+   * Strain factor to the reference point on the following branch - Popovics e Saenz.
    */
   public static final String BETHA_REF = "BETHA_REF";
   
   /**
-   * Stress constant R.
+   * Stress constant R - Popovics e Saenz.
    */
   public static final String R = "R";
+  
+  /**
+   * Stress on the focal point - Popovics e Saenz.
+   */
+  public static final String S_FOCAL = "S_FOCAL";
+  
+  /**
+   * Stain on the focal point - Popovics e Saenz.
+   */
+  public static final String EPS_FOCAL = "EPS_FOCAL";
+  
+  /**
+   * Stress on the reload point - Popovics e Saenz.
+   */
+  public static final String S_RELOAD = "S_RELOAD";
+  
+  /**
+   * Stain on the reload point - Popovics e Saenz.
+   */
+  public static final String EPS_RELOAD = "EPS_RELOAD";
+  
+  /**
+   * Elastic modulus when the unload starts - Popovics e Saenz.
+   */
+  public static final String ED = "ED";
 
   /** The variable controls the material shear modulus in a cracked state. */
   private boolean isC12 = false;
