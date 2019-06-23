@@ -3624,6 +3624,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(FractureMechanicsBasedMaterials.R, Double.parseDouble(text));
             }
+            // Read "<S_FOCAL ...>" used in FractureMechanicsBasedMaterials
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL, Double.parseDouble(text));
+            }  
+            // Read "<EPS_FOCAL ...>" constant used in FractureMechanicsBasedMaterials
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EPS_FOCAL"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL, Double.parseDouble(text));
+            }       
+            // Read "<ED ...>" constant used in FractureMechanicsBasedMaterials
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ED"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.ED, Double.parseDouble(text));
+            }  
             //livia end
 
             // Read "<HardeningLaw ...>" used in elastoplastic materials
@@ -8793,7 +8811,44 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.BTH))));
           elmMaterial.addChild(elmgf);
         }
-
+        //livia start
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.BETHA_REF)) {
+          // Creating element "BETHA_REF" strain factor to the reference point on the following branch - Popovics e Saenz.
+          OMElement elmBethaRef = fac.createOMElement("BETHA_REF", omNs);
+          elmBethaRef.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF))));
+          elmMaterial.addChild(elmBethaRef);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.K_REF)) {
+          // Creating element "K_REF" stress factor to the reference point on the following branch - Popovics e Saenz.
+          OMElement elmKRef = fac.createOMElement("K_REF", omNs);
+          elmKRef.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.K_REF))));
+          elmMaterial.addChild(elmKRef);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.R)) {
+          // Creating element "R" Stress constant - Popovics e Saenz.
+          OMElement elmR = fac.createOMElement("R", omNs);
+          elmR.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.R))));
+          elmMaterial.addChild(elmR);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.S_FOCAL)) {
+          // Creating element "S_FOCAL" stress on the focal point - Popovics e Saenz
+          OMElement elmSFocal = fac.createOMElement("S_FOCAL", omNs);
+          elmSFocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL))));
+          elmMaterial.addChild(elmSFocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_FOCAL)) {
+          // Creating element "EPS_FOCAL" strain on the focal point - Popovics e Saenz
+          OMElement elmEpsFocal = fac.createOMElement("EPS_FOCAL", omNs);
+          elmEpsFocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL))));
+          elmMaterial.addChild(elmEpsFocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.ED)) {
+          // Creating element "ED" Elastic modulus when the unload starts - Popovics e Saenz.
+          OMElement elmED = fac.createOMElement("ED", omNs);
+          elmED.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.ED))));
+          elmMaterial.addChild(elmED);
+        }
+        //livia end
         if (material.getMaterialValues().containsKey(MazarsMaterial.ALPHA_T)) {
           OMElement elmgf = fac.createOMElement("Aph_T", omNs);
           elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.ALPHA_T))));
@@ -9243,7 +9298,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMisesDruckerPragerMaterial.K))));
           elmMaterial.addChild(elmMatPar);
         }
-
         if (material instanceof LeukartRammMaterial) {
           OMElement elmTagDamLaw = fac.createOMElement("LeukartDamageLaw", omNs);
           elmTagDamLaw.addAttribute("class", "" + ((LeukartRammMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
