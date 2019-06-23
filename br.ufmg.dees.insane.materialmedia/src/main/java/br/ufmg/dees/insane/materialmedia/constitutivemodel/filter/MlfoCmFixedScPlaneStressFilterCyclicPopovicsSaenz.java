@@ -94,7 +94,8 @@ public class MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz extends MlfoCmFix
    */
   protected void unLoadLaw(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor currentStrainEigenvalues = (Tensor) cv.get(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.STRAIN_EIGENVALUES);
-
+    Tensor previousStrainEigenvalues = (Tensor) previous.get(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.STRAIN_EIGENVALUES);
+    
     // Getting the KAPPA values;
     double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
     // double ec = ((FractureMechanicsBasedMaterials)
@@ -157,6 +158,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz extends MlfoCmFix
     double ev2Cur = Math.abs(currentStrainEigenvalues.getElement(1, 1));
 
     double aux = currentStrainEigenvalues.getElement(0, 0);
+    double auxPrevious = previousStrainEigenvalues.getElement(0, 0);
     if (aux > 0.0) {
       // Computing conditions in direction 1;
       double k01 = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
@@ -250,6 +252,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz extends MlfoCmFix
     }
 
     aux = currentStrainEigenvalues.getElement(1, 1);
+    auxPrevious = previousStrainEigenvalues.getElement(1, 1);
     if (aux > 0.0) {
       // Computing conditions in direction 1;
       double k02 = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
