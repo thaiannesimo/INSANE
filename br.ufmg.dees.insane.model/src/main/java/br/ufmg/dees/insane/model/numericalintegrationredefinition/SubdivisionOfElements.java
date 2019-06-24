@@ -21,6 +21,7 @@ import br.ufmg.dees.insane.util.numericalintegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalintegration.TriangularGaussPoint;
 
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
@@ -247,7 +248,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       
       // initializing a fictitious element
       initFictitiousDegenerations(elm, auxDgn);
-      initFictitiousElement(elm);    
+      initFictitiousElement(elm, auxDgn);    
       
       // changing fictitious natural coordinates to element natural coordinates
       for (int k=0; k<elm.getDegenerations().size(); k++) {
@@ -284,7 +285,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       
       // initializing a fictitious element
       initFictitiousDegenerations(elm, auxDgn);
-      initFictitiousElement(elm);   
+      initFictitiousElement(elm, auxDgn);   
       
       // changing fictitious natural coordinates to element natural coordinates
       for (int k=0; k<elm.getDegenerations().size(); k++) {
@@ -307,8 +308,14 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    * with proper weights for the element stiffness matrix to be correctly computed.
    * @param elm Fictitious element to be initiated
    */
-  public void initFictitiousElement(ParametricElement elm) {   
+  public void initFictitiousElement(ParametricElement elm, Degeneration auxDgn) {   
 
+    //System.out.println("Teste");
+    //HashMap<Object, Object> previousVariables = new HashMap<Object, Object>();
+    //previousVariables = auxDgn.getRepresentation().getPreviousVariables();
+    //HashMap<Object, Object> constitutiveVariables = new HashMap<Object, Object>();
+    //constitutiveVariables = auxDgn.getRepresentation().getConstitutiveVariables();
+    
     double elmNaturalArea = this.getNaturalArea(elm);
     
     int k = 1;
@@ -316,25 +323,35 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     IntegrationPoint tip = new TriangularGaussPoint();
         
     for (int i = 0; i < elm.getIntegrationOrder()[0]; i++) {
-      Representation representation = new Representation();
+      Representation repr = new Representation();
       INaturalCoords nc = new INaturalCoords();
+      elm.getDegenerations().get(i).init();
       
       // case with 3 integration points
       if(this.getIPNumber()[0] == 3) {
         nc.setCsi1(tip.getCoord(elm.getIntegrationOrder()[0] - 1, (2 * i)));
         nc.setCsi2(tip.getCoord(elm.getIntegrationOrder()[0] - 1, (2 * i + 1)));
-        representation.setWeight((tip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
+        repr.setWeight((tip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
       } else {
       nc.setCsi1(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i)));
       nc.setCsi2(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i + 1)));
-      representation.setWeight((ip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
+      repr.setWeight((ip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
       }
-      representation.setNaturalcoords(nc);
-      representation.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
-      representation.setCm(this.getElementToRedefine().getConstitutiveModel());
-      // initializing hash maps
-      representation.init();
-      (elm.getDegenerations().get(k - 1)).setRepresentation(representation);
+      repr.setNaturalcoords(nc);
+      
+      repr.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
+      repr.setCm(this.getElementToRedefine().getConstitutiveModel());
+      repr.init();
+      //repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(),
+      //    elm.getDegenerations().get(i).getMaterial());
+      //repr.getConstitutiveVariables().put(Degeneration.IVAR,
+      //    new IVector(repr.getAnalysisModel().getNumberOfInternalVariables()));
+      //repr.getConstitutiveVariables().put(Degeneration.DIVAR,
+      //    new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));
+      //representation.setConstitutiveVariables(constitutiveVariables);
+      //representation.setPreviousVariables(previousVariables);
+      
+      (elm.getDegenerations().get(k - 1)).setRepresentation(repr);
       (elm.getDegenerations().get(k - 1)).setLabel("IP-" + k + "-" +elm.getLabel());
       k++;
     }
