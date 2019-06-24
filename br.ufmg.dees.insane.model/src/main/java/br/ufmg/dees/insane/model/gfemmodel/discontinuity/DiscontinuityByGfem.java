@@ -1399,6 +1399,8 @@ public class DiscontinuityByGfem {
 
     // Stores in this element the information relating to its split.
     firstElement.setSplit(true);
+    // BRUNA
+    firstElement.setFullyDivided(true);
 
     // Sets the first and the second point of interaction of this discontinuity
     // with this intercepted element.
@@ -1663,6 +1665,9 @@ public class DiscontinuityByGfem {
                 if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
                   elemDiscontinuity.add(currentElement);
                   currentElement.setSplit(true);
+                  // BRUNA BEGIN
+                  currentElement.setFullyDivided(true);
+                  // BRUNA END
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT,
                       extendedIntersection);
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
@@ -1864,6 +1869,9 @@ public class DiscontinuityByGfem {
                 if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
                   elemDiscontinuity.add(currentElement);
                   currentElement.setSplit(true);
+                  // BRUNA BEGIN
+                  currentElement.setFullyDivided(true);
+                  // BRUNA END
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT, firstElementPoint);
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
                       extendedIntersection);
