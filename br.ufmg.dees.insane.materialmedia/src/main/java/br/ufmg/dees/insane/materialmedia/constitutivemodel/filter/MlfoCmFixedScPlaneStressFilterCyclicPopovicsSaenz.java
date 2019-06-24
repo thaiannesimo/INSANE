@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
-import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzIngraffea;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -46,7 +46,8 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 23/06/2010
  */
-public class MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz extends MlfoCmFixedScPlaneStressFilter implements Serializable {
+public class MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz extends MlfoCmFixedScPlaneStressFilter implements Serializable {// MUDAR PARA
+  //MlfoCmFixedScPlaneStressFilterCyclic
 
   private static final long serialVersionUID = 1L;
 
@@ -59,6 +60,12 @@ public class MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz extends MlfoCmFix
   public static final String IS_ELASTIC_DAMAGE2 = "IS_ELASTIC_DAMAGE2";
   /** The loading regime on the direction 1.*/
   public static final String IS_UNLOAD_RELOAD2 = "IS_UNLOAD_RELOAD2";
+  
+  /** The fictitious damage on the direction 1. */
+  public static final String FICTITIUS_W1 = "FICTITIUS_W1";
+  /** The fictitious damage on the direction 2.*/
+  public static final String FICTITIUS_W2 = "FICTITIUS_W2";
+  
   
   private double tol = 0.000000001; 
   
@@ -76,7 +83,12 @@ public class MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz extends MlfoCmFix
    * @return stressTensor
    */
   public Tensor computeStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-    Tensor secantTensor = this.getSecantTensor(am, mat, cv);
+    Tensor secantTensor = null;
+    /*if() {*/
+      secantTensor = this.getSecantTensor(am, mat, cv);
+    /*} else {
+      secantTensor = ((PopovicsSaenzIngraffea) mat).getFictitiousDamage(aux, k1cur, auxPrevious);//como lidar, tenho um double preciso de um tensor
+    }*/
     Tensor strainTensor = ((Tensor) cv.get(UnifiedConstitutiveModelFilter.STRAIN_TENSOR));
     Tensor stressTensor = secantTensor.ijkldotkl(strainTensor);
     return stressTensor;
@@ -171,8 +183,8 @@ public class MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz extends MlfoCmFix
       if ((f1 < 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && (f1p > 0.0 || Math.abs(f1p) > tol) && Math.abs(k1cur - k01) < tol) {
         // if (f1 <= 0.0 && k1p == 0.0 && f1p >= 0.0 && k1cur == k01) {
         // Elastic behavior
-        cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_ELASTIC_DAMAGE1, true);
-        cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_UNLOAD_RELOAD1, false);
+        //cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_ELASTIC_DAMAGE1, true);
+        //cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_UNLOAD_RELOAD1, false);
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
       } else if (Math.abs(f1) < tol && (k1p > 0.0 || Math.abs(k1p) < tol) && Math.abs(f1p) < tol || Math.abs(f1) < tol && (k1p > 0.0 || Math.abs(k1p) < tol) && Math.abs(f1) > tol) {
@@ -180,24 +192,24 @@ public class MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz extends MlfoCmFix
         // && f1p >
         // 0.0) {
         // Loading with damage
-        cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_ELASTIC_DAMAGE1, true);
-        cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_UNLOAD_RELOAD1, false);
+        //cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_ELASTIC_DAMAGE1, true);
+        //cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_UNLOAD_RELOAD1, false);
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
       } else if ((f1 < 0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && Math.abs(f1p) < tol) {
         // if (f1 <= 0.0 && k1p == 0.0 && f1p < 0.0) {
         // Unloading
-        cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_ELASTIC_DAMAGE1, false);
-        cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_UNLOAD_RELOAD1, true);
-        cW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
-        cDW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
+        //cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_ELASTIC_DAMAGE1, false);
+        //cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_UNLOAD_RELOAD1, true);
+        cW1 = ((PopovicsSaenzIngraffea) mat).getFictitiousDamage(aux, k1cur, auxPrevious);
+        cDW1 = ((PopovicsSaenzIngraffea) mat).getFictitiousInelasticModulus(aux, k1cur, auxPrevious);
       } else if ((f1 < 0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && Math.abs(f1p) > tol && Math.abs(k1cur - k01) > tol) {
         // if (f1 <= 0.0 && k1p == 0.0 && f1p > 0.0 && k1cur != k01) {
         // Reloading
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_ELASTIC_DAMAGE1, false);
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_UNLOAD_RELOAD1, true);
-        cW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
-        cDW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
+        cW1 = ((PopovicsSaenzIngraffea) mat).getFictitiousDamage(aux, k1cur, auxPrevious);
+        cDW1 = ((PopovicsSaenzIngraffea) mat).getFictitiousInelasticModulus(aux, k1cur, auxPrevious);
       } else {
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_ELASTIC_DAMAGE1, true);
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_UNLOAD_RELOAD1, false);
@@ -233,14 +245,14 @@ public class MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz extends MlfoCmFix
         // Unloading
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_ELASTIC_DAMAGE1, false);
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_UNLOAD_RELOAD1, true);
-        cW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
-        cDW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
+        cW1 = ((PopovicsSaenzIngraffea) mat).getFictitiousDamage(aux, k1cur, auxPrevious);
+        cDW1 = ((PopovicsSaenzIngraffea) mat).getFictitiousInelasticModulus(aux, k1cur, auxPrevious);
       } else if (f1 <= 0.0 && k1p == 0.0 && f1p > 0.0 && k1cur != k01) {
         // Reloading
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_ELASTIC_DAMAGE1, false);
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_UNLOAD_RELOAD1, true);
-        cW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
-        cDW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
+        cW1 = ((PopovicsSaenzIngraffea) mat).getFictitiousDamage(aux, k1cur, auxPrevious);
+        cDW1 = ((PopovicsSaenzIngraffea) mat).getFictitiousInelasticModulus(aux, k1cur, auxPrevious);
       } else {
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_ELASTIC_DAMAGE1, true);
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_UNLOAD_RELOAD1, false);
@@ -278,14 +290,14 @@ public class MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz extends MlfoCmFix
         // Unloading
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_ELASTIC_DAMAGE2, false);
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_UNLOAD_RELOAD2, true);
-        cW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
-        cDW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
+        cW2 = ((PopovicsSaenzIngraffea) mat).getFictitiousDamage(aux, k2cur, auxPrevious);
+        cDW2 = ((PopovicsSaenzIngraffea) mat).getFictitiousInelasticModulus(aux, k2cur, auxPrevious);
       } else if (f2 <= 0.0 && k2p == 0.0 && f2p > 0.0 && k2cur != k02) {
         // Reloading
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_ELASTIC_DAMAGE2, false);
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_UNLOAD_RELOAD2, true);
-        cW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
-        cDW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
+        cW2 = ((PopovicsSaenzIngraffea) mat).getFictitiousDamage(aux, k2cur, auxPrevious);
+        cDW2 = ((PopovicsSaenzIngraffea) mat).getFictitiousInelasticModulus(aux, k2cur, auxPrevious);
       } else {
         // System.out.println("Tilt");
         cv.put(MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz.IS_ELASTIC_DAMAGE2, true);
@@ -346,7 +358,8 @@ public class MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz extends MlfoCmFix
     dv[0] = cW1;
     dv[1] = cW2;
     IVector dam = new IVector(dv);
-    cv.put(Degeneration.DAMAGE_VALUES, dam);
+    cv.put(Degeneration.DAMAGE_VALUES, dam); //armazenar sempre o maior cW1 e cW2
+    //COMPARAR COM O PREVIOUS E PEGAR O MAIOR
 
   }
 
