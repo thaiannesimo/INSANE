@@ -133,10 +133,13 @@ public class GFemModel extends FemModel {
     if (withCrackPropagation) {
       if (this.getDiscontinuityType().equals(DiscontinuityByGfem.class.getSimpleName())) {
         this.evaluateCracksPropagation();
+        this.getNumericalIntegrationDataManager().compute();
         if (!onlyOneCrack) {
           this.evaluateCracksNucleation();
+          this.getNumericalIntegrationDataManager().compute();
         } else if (this.discontinuities.size() == 0) {
           this.evaluateCracksNucleation();
+          this.getNumericalIntegrationDataManager().compute();
         }
       } else if (this.getDiscontinuityType().equals(LefmCrackGrowthByGfem.class.getSimpleName())) {
         this.evaluateCracksPropagationLEFM();
