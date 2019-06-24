@@ -323,6 +323,59 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     }
     return pt;
   }
+  
+  public double getFictitiousPt(double eps, double kappa) { //precisa??
+    double pt = 0.0;
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
+    double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
+    double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+    double et = ft / e0;
+    double epsD = kappa;
+    double sigmad = this.getSigmaMonotonic(epsD);
+    
+    double sFocal;
+    double epsFocal;
+    
+    //focal point default - compression or tension resistence
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.S_FOCAL) == null && this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_FOCAL) == null) {
+      if (eps > 0.0) {
+        sFocal = -1.0 * fc;
+        epsFocal = -1.0 * ec;
+      } else {
+        sFocal = ft;
+        epsFocal = et;
+      }
+    //focal point as an input
+    } else {
+      sFocal = this.getMaterialValues().get(FractureMechanicsBasedMaterials.S_FOCAL).doubleValue();
+      epsFocal = this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_FOCAL).doubleValue();
+    }
+    
+    double eD;
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.ED) == null) {
+      eD = e0;
+    } else {
+      eD = this.getMaterialValues().get(FractureMechanicsBasedMaterials.ED).doubleValue();
+    }
+
+    if (this.getAuxLoadRegime() == 2) {
+      double k = eD * (epsD - epsFocal) / (sigmad - sFocal);
+      double r;
+      if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R) == null) {
+        r = k / (k - 1.0);
+      } else {
+        r = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R).doubleValue();
+      }
+      double auxEps = (epsD - eps) / (epsD - epsFocal);
+      double d = k - 1.0;
+      pt = (k * (sigmad - sFocal)) / ((epsD - epsFocal) * (d * Math.pow(auxEps, r) + 1.0));
+      pt = pt - (d * k * r * (epsD - eps) * (sigmad - sFocal) * Math.pow(auxEps, r - 1.0)) / ((epsD - epsFocal) * (epsD - epsFocal) * (Math.pow((d * Math.pow(auxEps, r) + 1.0), 2.0)));
+    } else if (this.getAuxLoadRegime() == 3) {
+      pt = 0.0; // falta implementar
+    }
+    return pt;
+  }
 
   /*@Override
   protected double getPt(double e11) {// original
@@ -637,8 +690,13 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     return es;
   }
   
-  public double getFictitiousPs(double eps) {
+  public double getFictitiousPs(double eps, double kappa, double previousEps) {
     double es = 0.0;
+    if(this.getAuxLoadRegime() == 2) {
+      es = this.getSigmaUnload(eps, kappa) / eps;
+    } else if(this.getAuxLoadRegime() == 3) {
+      es = this.getSigmaReload(eps, kappa, previousEps) / eps;
+    }
     return es;
   }
 
@@ -720,7 +778,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     // }
     //
     // if (e11 < 0.0) {
-    d = 1 - this.getPs(eps) / e0;
+    d = 1.0 - this.getPs(eps) / e0;
     // }
     //
     // if (e11 == 0.0) {
@@ -730,8 +788,10 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     return d;
   }
   
-  public double getFictitiousDamage(double eps) {
+  public double getFictitiousDamage(double eps, double kappa, double previousEps) {
     double fD = 0.0;
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    fD = 1.0 - this.getFictitiousPs(eps, kappa, previousEps) / e0;
     return fD;
   }
 
