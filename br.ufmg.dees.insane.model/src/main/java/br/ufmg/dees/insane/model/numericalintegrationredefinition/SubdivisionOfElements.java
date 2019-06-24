@@ -311,10 +311,10 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   public void initFictitiousElement(ParametricElement elm, Degeneration auxDgn) {   
 
     //System.out.println("Teste");
-    //HashMap<Object, Object> previousVariables = new HashMap<Object, Object>();
-    //previousVariables = auxDgn.getRepresentation().getPreviousVariables();
-    //HashMap<Object, Object> constitutiveVariables = new HashMap<Object, Object>();
-    //constitutiveVariables = auxDgn.getRepresentation().getConstitutiveVariables();
+    HashMap<Object, Object> previousVariables = new HashMap<Object, Object>();
+    previousVariables = auxDgn.getRepresentation().getPreviousVariables();
+    HashMap<Object, Object> constitutiveVariables = new HashMap<Object, Object>();
+    constitutiveVariables = auxDgn.getRepresentation().getConstitutiveVariables();
     
     double elmNaturalArea = this.getNaturalArea(elm);
     
@@ -325,7 +325,6 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     for (int i = 0; i < elm.getIntegrationOrder()[0]; i++) {
       Representation repr = new Representation();
       INaturalCoords nc = new INaturalCoords();
-      elm.getDegenerations().get(i).init();
       
       // case with 3 integration points
       if(this.getIPNumber()[0] == 3) {
@@ -348,8 +347,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       //    new IVector(repr.getAnalysisModel().getNumberOfInternalVariables()));
       //repr.getConstitutiveVariables().put(Degeneration.DIVAR,
       //    new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));
-      //representation.setConstitutiveVariables(constitutiveVariables);
-      //representation.setPreviousVariables(previousVariables);
+      repr.setConstitutiveVariables(constitutiveVariables);
+      repr.setPreviousVariables(previousVariables);
       
       (elm.getDegenerations().get(k - 1)).setRepresentation(repr);
       (elm.getDegenerations().get(k - 1)).setLabel("IP-" + k + "-" +elm.getLabel());
