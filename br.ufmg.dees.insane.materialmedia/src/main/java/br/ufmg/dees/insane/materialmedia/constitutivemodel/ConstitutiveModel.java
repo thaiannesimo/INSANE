@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScA
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStrainFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressCrackCsdaFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScPlaneStressFilterCyclic;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmFixedScSolidFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmKirchhoffPlateFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MlfoCmReissnerMindlinPlateFilter;
@@ -995,10 +995,10 @@ public abstract class ConstitutiveModel {
     // *************************************************************
     // Initializing Constitutive models using PopovicsSaenz Unload/Reload
     // *************************************************************
-    if ((constModel).equals("MLFOCM_SCM_PopovicsSaenz")) {
+    if ((constModel).equals("MLFOCM_SCM_FD_Cyclic")) {
       cm = new UcmMultipleLoadingFunction();
-      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_PopovicsSaenz");
-      MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz filter = new MlfoCmFixedScPlaneStressFilterCyclicPopovicsSaenz();
+      ((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD_Cyclic");
+      MlfoCmFixedScPlaneStressFilterCyclic filter = new MlfoCmFixedScPlaneStressFilterCyclic();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
 
