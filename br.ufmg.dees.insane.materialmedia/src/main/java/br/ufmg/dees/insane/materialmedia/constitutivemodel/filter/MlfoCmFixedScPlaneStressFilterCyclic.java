@@ -181,20 +181,20 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
       double f1p = f1 - ((Double) previous.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1));
 
       if ((f1 < 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && (f1p > 0.0 || Math.abs(f1p) > tol) && Math.abs(k1cur - k01) < tol) {
-     // Elastic behavior
+        // Elastic behavior
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
       } else if (Math.abs(f1) < tol && (k1p > 0.0 || Math.abs(k1p) < tol) && Math.abs(f1p) < tol || Math.abs(f1) < tol && (k1p > 0.0 || Math.abs(k1p) < tol) && Math.abs(f1) > tol) {
-     // Loading with damage
+        // Loading with damage
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
       } else if ((f1 < 0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && Math.abs(f1p) < tol) {
-     // Unloading
+        // Unloading
         ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD, aux); //setando o eps de inicio da recarga - enquanto estiver descarregando, atualiza
         cW1 = ((PopovicsSaenzIngraffea) mat).getAuxDamageUnload(aux, k1cur);
         cDW1 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusUnload(aux, k1cur);
       } else if ((f1 < 0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && Math.abs(f1p) > tol && Math.abs(k1cur - k01) > tol) {
-     // Reloading
+        // Reloading
         cW1 = ((PopovicsSaenzIngraffea) mat).getAuxDamageReload(aux, k1cur, auxPrevious);
         cDW1 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusReload(aux, k1cur, auxPrevious);
       } else {
@@ -276,6 +276,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
     } else {
       // Computing conditions in direction 2;
       double k02 = Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C));
+      double k02aux = Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T));//TESTE LIVIA 25-06
       double k2cur = Math.abs((Double) cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
       double k2prev = Math.abs((Double) previous.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
       double f2 = ev2Cur - k2cur;
@@ -295,7 +296,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
         ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD, aux); //setando o eps de inicio da recarga - enquanto estiver descarregando, atualiza
         cW2 = ((PopovicsSaenzIngraffea) mat).getAuxDamageUnload(aux, k2cur);
         cDW2 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusUnload(aux, k2cur);
-      } else if (f2 <= 0.0 && k2p == 0.0 && f2p > 0.0 && k2cur != k02) {
+      } else if (f2 <= 0.0 && k2p == 0.0 && f2p > 0.0 && k2cur != k02 && k2cur != k02aux) {
         // Reloading
         cW2 = ((PopovicsSaenzIngraffea) mat).getAuxDamageReload(aux, k2cur, auxPrevious);
         cDW2 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusReload(aux, k2cur, auxPrevious);;
@@ -312,11 +313,19 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
     cv.put(MlfoCmFixedScPlaneStressFilter.W_2, cW2);
     cv.put(MlfoCmFixedScPlaneStressFilter.DW_2, cDW2);
 
-    double[] dv = new double[2];
+    IVector previousDam = (IVector)previous.get(Degeneration.DAMAGE_VALUES);
+    double[] dv = previousDam.getVector();
+    if (cW1 > dv[0]) {
+      dv[0] = cW1;
+    }
+    if (cW2 > dv[1]) {
+      dv[1] = cW2;
+    }
     dv[0] = cW1;
     dv[1] = cW2;
-    IVector dam = new IVector(dv);
-    cv.put(Degeneration.DAMAGE_VALUES, dam); //armazenar sempre o maior cW1 e cW2
+    
+    cv.put(Degeneration.DAMAGE_VALUES, new IVector(dv)); 
+    //armazenar sempre o maior cW1 e cW2
     //COMPARAR COM O PREVIOUS E PEGAR O MAIOR
 
   }
@@ -368,8 +377,25 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
     cv.put(Degeneration.EIGENVALUES_IVAR, new Tensor(2));
     cv.put(Degeneration.EIGENVALUES_DIVAR, new Tensor(2));
     cv.put(Degeneration.DAMAGE_VALUES, new IVector(2));
+    previous.put(Degeneration.DAMAGE_VALUES, new IVector(2));
 
 
+  }
+  
+  @Override
+  public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+    previous.put(MlfoCmFixedScPlaneStressFilter.W_1, cv.get(MlfoCmFixedScPlaneStressFilter.W_1));
+    previous.put(MlfoCmFixedScPlaneStressFilter.DW_1, cv.get(MlfoCmFixedScPlaneStressFilter.DW_1));
+    previous.put(MlfoCmFixedScPlaneStressFilter.W_2, cv.get(MlfoCmFixedScPlaneStressFilter.W_2));
+    previous.put(MlfoCmFixedScPlaneStressFilter.DW_2, cv.get(MlfoCmFixedScPlaneStressFilter.DW_2));
+    previous.put(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES, cv.get(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES));
+    previous.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, cv.get(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX));
+    previous.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, cv.get(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE));
+    previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_1));
+    previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
+    previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, cv.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1));
+    previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, cv.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2));
+    previous.put(Degeneration.DAMAGE_VALUES, cv.get(Degeneration.DAMAGE_VALUES));
   }
 
 
