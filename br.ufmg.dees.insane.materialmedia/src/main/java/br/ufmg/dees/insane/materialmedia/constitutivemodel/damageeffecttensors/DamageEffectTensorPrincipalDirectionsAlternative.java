@@ -7,7 +7,7 @@ import java.util.HashMap;
 
 /** A class representing a Damage Effect Tensor in the principal directions of damage.
  * SecantTensor = damageEffectTensor.getElasticTensor
- * @author LÃ­via Ramos Santos Pereira.
+ * @author Lívia Ramos Santos Pereira.
  * @since 01/04/2019
  */
 public class DamageEffectTensorPrincipalDirectionsAlternative extends DamageEffectTensorPrincipalDirections {

@@ -2284,10 +2284,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               List<EnrichmentItem> enrichmentItemListOfNode = new ArrayList<EnrichmentItem>();
               xfemNodeValues.put(XfemElementNode.ELEMENTS_THAT_I_BELONG_TO, elementsThatIBelongTo);
               xfemNodeValues.put(XfemElementNode.ENRICHMENT_ITEM_LIST_OF_NODE, enrichmentItemListOfNode);
-              xfemNodeValues.put(XfemElementNode.IS_ENRICHED, new Boolean(false));
-              xfemNodeValues.put(XfemElementNode.IS_UPDATED, new Boolean(false));
-              xfemNodeValues.put(XfemElementNode.POSITION, new Integer(2));
-              xfemNodeValues.put(XfemElementNode.IS_ENRICHABLE, new Boolean(false));
+              xfemNodeValues.put(XfemElementNode.IS_ENRICHED, false);
+              xfemNodeValues.put(XfemElementNode.IS_UPDATED, false);
+              xfemNodeValues.put(XfemElementNode.POSITION, 2);
+              xfemNodeValues.put(XfemElementNode.IS_ENRICHABLE, false);
               node.setNodeValues(XfemElementNode.XFEM_NODE_VALUES, xfemNodeValues);
             }
             model.add(node);
@@ -3605,7 +3605,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR, Double.parseDouble(text));
             }
             
-            //livia start
             // Read "<K_REF ...>" used in materials PopovicsSaenz
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K_REF"));
             if (!(xmlElement == null)) {
@@ -3618,7 +3617,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(PopovicsSaenz.BETHA_REF, Double.parseDouble(text));
             }            
-            //livia end
 
             // Read "<HardeningLaw ...>" used in elastoplastic materials
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningLaw"));
@@ -7957,7 +7955,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       elmSolution.addAttribute("class", "" + solution.getClass().getSimpleName(), null);
       root.addChild(elmSolution);
       
-      //Livia start
       //Creating a cycle loading
       if (solution instanceof StaticCyclicEquilibriumPath) {
 
@@ -8047,7 +8044,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         
         
       }
-      //Livia end
 
       if (solution.getSolverType() != null) {
         // Creating element "SolverType"

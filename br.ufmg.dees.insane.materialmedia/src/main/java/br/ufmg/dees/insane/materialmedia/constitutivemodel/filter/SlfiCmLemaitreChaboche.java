@@ -52,7 +52,7 @@ public class SlfiCmLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 
   public static final String HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
   
-  public static final String LOADING_FUNCTION = "LOADING_FUNCTION";//livia
+  public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
   
   //public LoadFunction f; //teste Lívia
   
