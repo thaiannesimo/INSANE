@@ -91,7 +91,7 @@ public class PopovicsSaenzBilinear extends FractureMechanicsBasedMaterials imple
   public double getSigmaMonotonic(double eps) { //new 
     double sigma = 0.0;
     
-    if (eps <= 0.0) {
+    if (eps < 0.0) {
     
       double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
       double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
@@ -127,7 +127,7 @@ public class PopovicsSaenzBilinear extends FractureMechanicsBasedMaterials imple
       sigma = sigma / (1 + a * auxEps + b * Math.pow(auxEps, 2.0) + c * Math.pow(auxEps, 3.0) + d * Math.pow(auxEps, r));
       sigma = -1.0 * sigma;
       
-    } else {
+    } else if (eps > 0.0){
       double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
       double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
       double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
@@ -139,6 +139,8 @@ public class PopovicsSaenzBilinear extends FractureMechanicsBasedMaterials imple
       } else {
         sigma = (ft * (eut - eps)) / (eut - et); 
       }
+    } else if (eps == 0.0) {
+      sigma = 0;
     }
     
     return sigma;
@@ -191,7 +193,7 @@ public class PopovicsSaenzBilinear extends FractureMechanicsBasedMaterials imple
     }
 
     //compression
-    if (eps <= 0.0) {
+    if (eps < 0.0) {
       double auxEps = Math.abs(eps / ec);
       
       if (auxEps <= 1.0) {
@@ -210,6 +212,10 @@ public class PopovicsSaenzBilinear extends FractureMechanicsBasedMaterials imple
       if (pt == 0.0) {
         pt = FractureMechanicsBasedMaterials.getZero();
       }
+    }
+    
+    if(eps == 0.0) {
+      pt = e0;
     }
     return pt;
   }
@@ -528,8 +534,12 @@ public class PopovicsSaenzBilinear extends FractureMechanicsBasedMaterials imple
     }
     
     //compression
-    if (eps <= 0.0) {
+    if (eps < 0.0) {
       es = this.getSigmaMonotonic(eps) / eps;
+    }
+    
+    if(eps == 0.0) {
+      es = e0;
     }
     
     if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { // O QUE É ISSO
