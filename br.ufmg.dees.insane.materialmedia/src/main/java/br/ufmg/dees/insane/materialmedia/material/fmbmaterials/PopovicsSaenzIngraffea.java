@@ -415,7 +415,8 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     this.setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD, previousEps);
     double epsR = this.getMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD).doubleValue();
-    double sigmaR = this.getMaterialValues(FractureMechanicsBasedMaterials.S_RELOAD).doubleValue();
+    double sigmaR = this.getSigmaUnload(epsR, kappa);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.S_RELOAD, sigmaR);
     double epsD = kappa;
     double sigmaD = this.getSigmaMonotonic(epsD);
     
@@ -463,6 +464,10 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
     double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+    double kRef = this.getMaterialValues(FractureMechanicsBasedMaterials.K_REF).doubleValue();
+    double bethaRef = this.getMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF).doubleValue();
+    double kSigma = 1 / kRef;
+    double kEps = bethaRef;
     double k = e0 * ec / fc;
     double a = 0.0;
     double b = 0.0;
@@ -497,6 +502,15 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
 
     // Compression
     if (eps < 0.0) {
+      
+      if (auxEps <= 1.0) { //TESTE
+        d = k - 1.0;
+      } else {
+        c = k * ((kSigma - 1.0) / (Math.pow(kEps - 1.0, 2.0))) - (1.0 / kEps);
+        b = 1.0 - 2.0 * c;
+        a = c + k - 2.0;
+      }    //TESTE
+      
       double auxNumerator = fc * k * ((a / ec) + ((3.0 * c * Math.pow(eps, 2.0)) / (Math.pow(ec, 3.0))) + ((2.0 * b * eps) / (Math.pow(ec, 2.0))) + ((d * r * Math.pow(auxEps, r - 1.0)) / ec));
       double auxDenominator = e0 * ec * Math.pow((d * Math.pow(auxEps, r) + b * Math.pow(auxEps, 2.0) + c * Math.pow(auxEps, 3.0) + a * auxEps + 1.0), 2.0);
       iM = auxNumerator / auxDenominator;
