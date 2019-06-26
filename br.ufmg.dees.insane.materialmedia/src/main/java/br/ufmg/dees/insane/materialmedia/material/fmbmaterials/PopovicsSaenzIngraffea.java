@@ -503,7 +503,9 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     // Compression
     if (eps < 0.0) {
       
-      if (auxEps <= 1.0) { //TESTE
+      if (Math.abs(eps) < Math.abs(ec)) { //teste 26-06
+        iM = 0.0;
+      } else if (auxEps <= 1.0) { //TESTE
         d = k - 1.0;
       } else {
         c = k * ((kSigma - 1.0) / (Math.pow(kEps - 1.0, 2.0))) - (1.0 / kEps);
@@ -570,6 +572,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
   @Override
   protected double getPs(double eps) { //new
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
     double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
@@ -590,14 +593,18 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     
     //compression
     if (eps < 0.0) {
-      es = this.getSigmaMonotonic(eps) / eps;
+      if (Math.abs(eps) < Math.abs(ec)) {
+        es = e0;
+      } else {
+        es = this.getSigmaMonotonic(eps) / eps;
+      }
     }
     
     if (eps == 0.0) {
       es = e0;
     }
     
-    if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { // O QUE É ISSO
+    if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { //lets es close but different of zero
       es = FractureMechanicsBasedMaterials.getZero();
     }
     

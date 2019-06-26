@@ -368,6 +368,7 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
       if ((f1 < 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && (f1p > 0.0 || Math.abs(f1p) > tol) && Math.abs(k1cur - k01) < tol) {
         // if (f1 <= 0.0 && k1p == 0.0 && f1p >= 0.0 && k1cur == k01) {
         // Elastic behavior
+        System.out.println("Elastic");
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
       } else if (Math.abs(f1) < tol && (k1p > 0.0 || Math.abs(k1p) < tol) && Math.abs(f1p) < tol || Math.abs(f1) < tol && (k1p > 0.0 || Math.abs(k1p) < tol) && Math.abs(f1) > tol) {
@@ -375,20 +376,23 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
         // && f1p >
         // 0.0) {
         // Loading with damage
+        System.out.println("Damage");
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
       } else if ((f1 < 0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && Math.abs(f1p) < tol) {
         // if (f1 <= 0.0 && k1p == 0.0 && f1p < 0.0) {
+        System.out.println("Unload");
         // Unloading
         cW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
         cDW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
       } else if ((f1 < 0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && Math.abs(f1p) > tol && Math.abs(k1cur - k01) > tol) {
         // if (f1 <= 0.0 && k1p == 0.0 && f1p > 0.0 && k1cur != k01) {
         // Reloading
+        System.out.println("Reload");
         cW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
         cDW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
       } else {
-        // System.out.println("Tilt");
+         System.out.println("Tilt");
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
         // cW1 = 1;
@@ -470,19 +474,23 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
       double f2p = f2 - ((Double) previous.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2));
 
       if (f2 <= 0.0 && k2p == 0.0 && f2p >= 0.0 && k2cur == k02) {
+        System.out.println("Elastic");
         // Elastic behavior
         cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
         cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
       } else if (f2 == 0.0 && k2p >= 0.0 && f2p == 0.0 || f2 == 0.0 && k2p >= 0.0 && f2p > 0.0) {
         // Loading with damage
+        System.out.println("Damage");
         cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
         cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
       } else if (f2 <= 0.0 && k2p == 0.0 && f2p < 0.0) {
         // Unloading
+        System.out.println("Unload");
         cW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
         cDW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
       } else if (f2 <= 0.0 && k2p == 0.0 && f2p > 0.0 && k2cur != k02) {
         // Reloading
+        System.out.println("Reload");
         cW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
         cDW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
       } else {
@@ -503,6 +511,12 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     dv[1] = cW2;
     IVector dam = new IVector(dv);
     cv.put(Degeneration.DAMAGE_VALUES, dam);
+    
+    System.out.println("cW1 " + cW1);
+    System.out.println("cW2 " + cW2);
+    System.out.println("cDW1 " + cDW1);
+    System.out.println("cDW2 " + cDW2);
+
 
   }
 
