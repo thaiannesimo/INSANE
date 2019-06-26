@@ -167,6 +167,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_BENDING_TEST)) {
       modI = new BemCsdaBendingTest();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_GARCIAALVAREZETAL2012_WITH_INCLINED_CELL)) {
+      modI = new BemCsdaGarciaAlvarezetal2012WithInclinedCell();
+    }
 
     // ----------------------------------------------------------------
 
