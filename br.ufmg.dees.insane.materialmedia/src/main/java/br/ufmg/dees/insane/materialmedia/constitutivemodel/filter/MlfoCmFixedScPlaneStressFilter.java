@@ -392,7 +392,7 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
         cW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
         cDW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
       } else {
-         System.out.println("Tilt");
+        System.out.println("Tilt");
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
         // cW1 = 1;
