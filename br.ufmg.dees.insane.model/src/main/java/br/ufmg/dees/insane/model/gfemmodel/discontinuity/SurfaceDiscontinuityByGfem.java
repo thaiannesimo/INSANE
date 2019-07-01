@@ -583,6 +583,9 @@ public class SurfaceDiscontinuityByGfem {
           if (dofLabel.startsWith("D")) {
             elementEnrichmentLabels.addElement("std");
           } else {
+            if (dofLabel.startsWith("e")) {
+              elementEnrichmentLabels.addElement("Poly");
+            }
             if (dofLabel.startsWith("Branch")) {
               elementEnrichmentLabels.addElement("Branch");
             }
@@ -596,7 +599,8 @@ public class SurfaceDiscontinuityByGfem {
         }
       }
       boolean isEnriched = false;
-      if (elementEnrichmentLabels.contains("Sign") 
+      if (elementEnrichmentLabels.contains("Poly") 
+          || elementEnrichmentLabels.contains("Sign")
           || elementEnrichmentLabels.contains("Branch") 
           || elementEnrichmentLabels.contains("Blend")) {
         isEnriched = true;
@@ -608,21 +612,24 @@ public class SurfaceDiscontinuityByGfem {
       boolean onlySignEnriched = false;
       boolean onlyBranchEnriched = false;
       int nStdDofs = 0;
+      int nPolyDofs = 0;
       int nSignDofs = 0;
       int nBranchDofs = 0;
       for (int i = 0; i < elementEnrichmentLabels.size(); i++) {
         String dofLabel = elementEnrichmentLabels.get(i);
         if (dofLabel.equalsIgnoreCase("std")) {
           nStdDofs++;
+        } else if (dofLabel.equalsIgnoreCase("Poly")) {
+          nPolyDofs++;
         } else if (dofLabel.equalsIgnoreCase("Sign")) {
           nSignDofs++;
         } else if (dofLabel.equalsIgnoreCase("Branch")) {
           nBranchDofs++;
         } 
       }
-      if (elementEnrichmentLabels.size() - nStdDofs == nSignDofs) {
+      if (elementEnrichmentLabels.size() - nPolyDofs - nStdDofs == nSignDofs) {
         onlySignEnriched = true;
-      } else if (elementEnrichmentLabels.size() - nStdDofs == nBranchDofs) {
+      } else if (elementEnrichmentLabels.size() - nPolyDofs - nStdDofs == nBranchDofs) {
         onlyBranchEnriched = true;
       }
       elm.getElementValues().put("ONLY_SIGN_ENRICHED", onlySignEnriched);
@@ -3703,6 +3710,8 @@ public class SurfaceDiscontinuityByGfem {
         String dofLabel = element.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getStringPointValue(j);
         if (dofLabel.startsWith("D")) {
           stdVariables.addElement(cont, element.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+        } else if (dofLabel.startsWith("e")) {
+          stdVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
         } else if (dofLabel.startsWith("Branch") || dofLabel.startsWith("Sign")) {
           enrVariables.addElement(cont, element.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
         }
@@ -3756,6 +3765,8 @@ public class SurfaceDiscontinuityByGfem {
         variables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
         String dofLabel = elm.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getStringPointValue(j);
         if (dofLabel.startsWith("D")) {
+          stdVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+        } else if (dofLabel.startsWith("e")) {
           stdVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
         } else if (dofLabel.startsWith("Branch") || dofLabel.startsWith("Sign")) {
           enrVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));

@@ -314,6 +314,11 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                 nodeDof.setEnriched(false);
                 nodeDof.setEnrichmentType(null);
               } else {
+                if (dofLabel.startsWith("e")) {
+                  nodeDof.setEnriched(true);
+                  nodeDof.setEnrichmentType("PolynomialEnrichment");
+                  nodeDof.setEnrichmentTypePurpose("Poly");
+                }
                 if (dofLabel.startsWith("Branch")) {
                   nodeDof.setEnriched(true);
                   nodeDof.setEnrichmentType("BranchEnrichment3D");
