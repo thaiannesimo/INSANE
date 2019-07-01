@@ -156,11 +156,11 @@ public class GFemElement extends ParametricElement {
    *         nodes.
    */
   public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue,
-      double infValue) {
+      double infValue, ArrayList<Degeneration> dgs) {
     ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
     IMatrix allValues = new IMatrix(nRow, nCols);
     for (int i = 0; i < nCols; i++) {
-      Degeneration dg = (this.elm.getDegenerations().get(i));
+      Degeneration dg = (dgs.get(i));
       coords.add(dg.getRepresentation().getNaturalcoords());
       IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(key);
       // IVector iv = getPointInternalVariables(dg);
