@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
@@ -12,7 +13,9 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
+import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
@@ -103,8 +106,6 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
    * Sets the information if an element contains a crack tip
    */
   public void setIsCrackTipInside(Element elm) {
-    //ArrayList<EnrichmentType> elmEnrichList = new ArrayList<EnrichmentType>();
-    //this.getCrackTipRedefinition().setEnrichmentAssociated(elmEnrichList);
     
     ListIterator<EnrichmentType> enrichList = ((GFemModel) this.getModel()).getEnrichList().listIterator();
     while(enrichList.hasNext()) {
@@ -122,11 +123,43 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
           if(ComputationalGeometry.isPointInPolygon(initialPoint, elm.getParametricElm().getIncidence())) {
             elm.setCrackTipInside(true);
             this.getCrackTipRedefinition().setEnrichmentAssociated(enrich);
-            //elmEnrichList.add(enrich);
             break;
           }
        }
     }   
   }
   
+  /** Returns a list of the closest degenerations from each element node.
+   * @param elm
+   * @return list of degenerations
+   */
+  public ArrayList<Degeneration> getSelectedDegenerations(Element elm){
+    ArrayList<Degeneration> selectedDgns = new ArrayList<Degeneration>();
+    IMatrix nodesNatCoords = elm.getShape().getNaturalNodalCoords();
+    
+    Degeneration aux = null;
+    
+    for(int i=0; i<elm.getParametricElm().getIncidence().size(); i++) {   
+      IPoint3d nodePointNatCoords = new IPoint3d(nodesNatCoords.getElement(0, i), nodesNatCoords.getElement(1, i), 0);
+      double smallestDistance = 0.0;
+      
+      ListIterator<Degeneration> dgnsList = elm.getDegenerations().listIterator();
+      while(dgnsList.hasNext()) {
+        Degeneration dgn = dgnsList.next();
+        double[] dgnNatCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
+        IPoint3d dgnCartesianCoords = new IPoint3d(dgnNatCoords); 
+        
+        double distance = nodePointNatCoords.distance(dgnCartesianCoords);
+        if(smallestDistance == 0) {
+          smallestDistance = distance;
+        }
+        if(distance <= smallestDistance) {
+          smallestDistance = distance;
+          aux = dgn;
+        }
+      }
+      selectedDgns.add(aux);
+    }
+    return selectedDgns;   
+  }
 }
