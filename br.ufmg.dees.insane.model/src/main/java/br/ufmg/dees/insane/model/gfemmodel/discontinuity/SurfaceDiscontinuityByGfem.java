@@ -56,6 +56,7 @@ import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.Displacemen
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.DisplacementCorrelationMethodLinearLeastSquare;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.BranchEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichmentForTetrahedron3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -173,11 +174,13 @@ public class SurfaceDiscontinuityByGfem {
   /** The tool box for geometric handling between solid 3D mesh and surface discontinuity. */
   private DiscontinuityGeometryHandler3D geometryHandler;
   
+  private PolynomialEnrichmentForTetrahedron3D polyEnrichment;
+  
   /** The sign enrichment. */
-  private SignEnrichment3D signEnrichment = new SignEnrichment3D();
+  private SignEnrichment3D signEnrichment;
   
   /** The branch enrichment. */
-  private BranchEnrichment3D branchEnrichment = new BranchEnrichment3D();
+  private BranchEnrichment3D branchEnrichment;
   
   /** The FEM Model. */
   private Model model;
@@ -187,16 +190,16 @@ public class SurfaceDiscontinuityByGfem {
   
   /** List of elements that interact with this discontinuity. If the element is separated or 
    * partially separated by discontinuity, then it will be put into list. */
-  private ArrayList<Element> elemDiscontinuity = new ArrayList<Element>();
+  private ArrayList<Element> elemDiscontinuity;
 
   /** List of sign function enriched nodes to represent this discontinuity. */
-  private ArrayList<Node> signFunctionEnrichedNodes = new ArrayList<Node>();
+  private ArrayList<Node> signFunctionEnrichedNodes;
   
   /** List of branch function enriched nodes to represent this discontinuity. */
-  private ArrayList<Node> branchFunctionEnrichedNodes = new ArrayList<Node>();
+  private ArrayList<Node> branchFunctionEnrichedNodes;
   
   /** List of blend branch function enriched nodes to represent this discontinuity. */
-  private ArrayList<Node> blendBranchFunctionEnrichedNodes = new ArrayList<Node>();
+  private ArrayList<Node> blendBranchFunctionEnrichedNodes;
   
   /** Number of integration points to be applied over solid integral computations. */
   private int numberOfIntegrationPoints;
@@ -293,6 +296,8 @@ public class SurfaceDiscontinuityByGfem {
    * The scale factor used to scale the displaced mesh.
    */
   private double displacedMeshScaleFactor;
+  
+  private int polynomialEnrichmentDegree;
 
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
@@ -312,10 +317,12 @@ public class SurfaceDiscontinuityByGfem {
    * @param treatBlendingElements option for applying blending elements treatment or not
    * @param offsetSurfaceDiscontinuity option for applying an offset to surface discontinuity
    * @param displacedMeshScaleFactor the scale factor used to scale the displaced mesh
+   * @param polynomialEnrichmentDegree the polynomial enrichment degree
    */
   public SurfaceDiscontinuityByGfem(String label, String solid, String surface, Model model, int numIntPoint, 
       int[] crackTipVertices, int numAddBranchEnrLayers, boolean discardBranchEnrichedElementsOnDcmComputations,
-      boolean treatBlendingElements, boolean offsetSurfaceDiscontinuity, double displacedMeshScaleFactor) {
+      boolean treatBlendingElements, boolean offsetSurfaceDiscontinuity, double displacedMeshScaleFactor, 
+      int polynomialEnrichmentDegree) {
     this.label = label;
     this.solid = solid;
     this.initialSurface = surface;
@@ -333,6 +340,13 @@ public class SurfaceDiscontinuityByGfem {
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
+    this.polyEnrichment = new PolynomialEnrichmentForTetrahedron3D();
+    this.signEnrichment = new SignEnrichment3D();
+    this.branchEnrichment = new BranchEnrichment3D();
+    this.elemDiscontinuity = new ArrayList<Element>();
+    this.signFunctionEnrichedNodes = new ArrayList<Node>();
+    this.branchFunctionEnrichedNodes = new ArrayList<Node>();
+    this.blendBranchFunctionEnrichedNodes = new ArrayList<Node>();
     this.surfaceGeometry = this.geometryHandler.getSurface3d();
     this.surfaceAuxiliary = new Surface3d();
     this.signEnrichment.setDiscontinuity(this);
@@ -350,6 +364,7 @@ public class SurfaceDiscontinuityByGfem {
     this.updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
     this.propagationCounter = 1;
     this.displacedMeshScaleFactor = displacedMeshScaleFactor;
+    this.polynomialEnrichmentDegree = polynomialEnrichmentDegree;
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(crackTipVertices);
@@ -365,10 +380,11 @@ public class SurfaceDiscontinuityByGfem {
    * @param treatBlendingElements option for applying blending elements treatment or not
    * @param offsetSurfaceDiscontinuity option for applying an offset to surface discontinuity
    * @param displacedMeshScaleFactor the scale factor used to scale the displaced mesh
+   * @param polynomialEnrichmentDegree the polynomial enrichment degree
    */
   public SurfaceDiscontinuityByGfem(String label, String solid, String surface, Model model, int numIntPoint, 
       int numAddBranchEnrLayers, boolean discardBranchEnrichedElementsOnDcmComputations, boolean treatBlendingElements,
-      boolean offsetSurfaceDiscontinuity, double displacedMeshScaleFactor) {
+      boolean offsetSurfaceDiscontinuity, double displacedMeshScaleFactor, int polynomialEnrichmentDegree) {
     this.label = label;
     this.solid = solid;
     this.initialSurface = surface;
@@ -386,6 +402,13 @@ public class SurfaceDiscontinuityByGfem {
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
+    this.polyEnrichment = new PolynomialEnrichmentForTetrahedron3D();
+    this.signEnrichment = new SignEnrichment3D();
+    this.branchEnrichment = new BranchEnrichment3D();
+    this.elemDiscontinuity = new ArrayList<Element>();
+    this.signFunctionEnrichedNodes = new ArrayList<Node>();
+    this.branchFunctionEnrichedNodes = new ArrayList<Node>();
+    this.blendBranchFunctionEnrichedNodes = new ArrayList<Node>();
     this.surfaceGeometry = this.geometryHandler.getSurface3d();
     this.surfaceAuxiliary = new Surface3d();
     this.signEnrichment.setDiscontinuity(this);
@@ -403,6 +426,7 @@ public class SurfaceDiscontinuityByGfem {
     this.updatedSurfaceVerticesOutside = new ArrayList<Point_3>();
     this.propagationCounter = 1;
     this.displacedMeshScaleFactor = displacedMeshScaleFactor;
+    this.polynomialEnrichmentDegree = polynomialEnrichmentDegree;
     this.storeOriginalInformationFromNodes();
     this.buildCrack();
     this.buildSurfaceDiscontinuityTip(null);

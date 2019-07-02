@@ -172,6 +172,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
               boolean discardBranchEnrichedElementsOnDcmComputations = false;
               boolean treatBlendingElements = false;
               boolean offsetSurfaceDiscontinuity = false;
+              int polynomialEnrichmentDegree = 0;
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
@@ -248,15 +249,25 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                 StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                 displacedMeshScaleFactor = Double.parseDouble(stk.nextToken());
               } // end of Read "<DisplacedMeshScaleFactor ...>"
+              
+              // Read "<PolynomialEnrichmentDegree ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "PolynomialEnrichmentDegree"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                polynomialEnrichmentDegree = Integer.parseInt(stk.nextToken());
+              } // end of Read "<PolynomialEnrichmentDegree ...>"
 
               if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
                 SurfaceDiscontinuityByGfem sd = null;
                 if (crackTipVertices == null) {
                   sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, numAddBranchEnrLayers, 
-                      discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, displacedMeshScaleFactor);
+                      discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, displacedMeshScaleFactor,
+                      polynomialEnrichmentDegree);
                 } else {
                   sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, crackTipVertices, 
-                      numAddBranchEnrLayers, discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, displacedMeshScaleFactor);
+                      numAddBranchEnrLayers, discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, 
+                      displacedMeshScaleFactor, polynomialEnrichmentDegree);
                 }
                 ((GFemModel) super.getModel()).getDiscontinuities2().add(sd);
                 Surface3d surf = sd.getSurfaceGeometry();

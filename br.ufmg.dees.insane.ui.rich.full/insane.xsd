@@ -1350,6 +1350,7 @@
 	<xs:element maxOccurs="1" minOccurs="0" ref="TreatBlendingElements" />
 	<xs:element maxOccurs="1" minOccurs="0" ref="OffsetSurfaceDiscontinuity" />
 	<xs:element maxOccurs="1" minOccurs="0" ref="DisplacedMeshScaleFactor" />
+	<xs:element maxOccurs="1" minOccurs="0" ref="PolynomialEnrichmentDegree" />
       </xs:sequence>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:string" use="required" />
@@ -1368,6 +1369,7 @@
   <xs:element name="TreatBlendingElements" type="xs:string" />
   <xs:element name="OffsetSurfaceDiscontinuity" type="xs:string" />
   <xs:element name="DisplacedMeshScaleFactor" type="xs:string" />
+  <xs:element name="PolynomialEnrichmentDegree" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for IS_WITH_CRACK_PROPAGATION -->
