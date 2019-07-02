@@ -83,7 +83,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
    * @param previous constitutive variables.
    * @throws Exception exception
    */
-  protected void unLoadLaw1(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+  /*protected void unLoadLaw1(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     Tensor currentStrainEigenvalues = (Tensor) cv.get(MlfoCmFixedScPlaneStressFilterCyclic.STRAIN_EIGENVALUES);
         
     // Getting the KAPPA values;
@@ -305,7 +305,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
     //armazenar sempre o maior cW1 e cW2
     //COMPARAR COM O PREVIOUS E PEGAR O MAIOR
 
-  }
+  }*/
   
   /**
    * The method computes the unload law.
@@ -412,13 +412,13 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
           System.out.println("Unload - damage");
           // Unloading
           ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD, aux);
-          cW2 = ((PopovicsSaenzIngraffea) mat).getAuxDamageUnload(aux, k1cur);
-          cDW2 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusUnload(aux, k1cur);
+          cW1 = ((PopovicsSaenzIngraffea) mat).getAuxDamageUnload(aux, k1cur);
+          cDW1 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusUnload(aux, k1cur);
         } else {
           System.out.println("Unload - elastic");
           // Unloading
-          cW2 = 0.0;
-          cDW2 = 0.0;
+          cW1 = 0.0;
+          cDW1 = 0.0;
         }
       } else if ((f1 < 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && f1p > 0.0 && Math.abs(k1cur - k01) > tol) {
         System.out.println("Reload");
@@ -434,7 +434,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
         // cDW1 = 1;
       }
       cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, f1);
-    } else if (aux < 0.0) {
+    } else if (aux <= 0.0) {
       // Computing conditions in direction 1 - compression;
       double k01 = Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C));
       double k01Tension = Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T));
@@ -479,13 +479,13 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
       }
       cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, f1);
-    } else if (aux == 0.0) {
+    } /*else if (aux == 0.0) {
       double k1cur = Math.abs((Double) cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_1));
       double f1 = ev1Cur - k1cur;
       cW1 = 0.0;
       cDW1 = 0.0;
       cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, f1);
-    }
+    }*/
     
     
     
@@ -537,7 +537,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
         cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
       }
       cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, f2);
-    } else if (aux < 0.0) {
+    } else if (aux <= 0.0) {
       // Computing conditions in direction 2 - compression;
       double k02 = Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C));
       double k02Tension = Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T));
@@ -581,13 +581,13 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
         cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
       }
       cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, f2);
-    } else if (aux == 0.0) {
+    } /*else if (aux == 0.0) {
       double k2cur = Math.abs((Double) cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
       double f2 = ev2Cur - k2cur;
       cW2 = 0.0;
       cDW2 = 0.0;
       cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, f2);
-    }
+    }*/
 
     cv.put(MlfoCmFixedScPlaneStressFilter.W_1, cW1);
     cv.put(MlfoCmFixedScPlaneStressFilter.DW_1, cDW1);
