@@ -203,13 +203,13 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    // if (eps == 0.0) {
       //sigmaUnload = 0.0;
    // } else {
-      /*if (auxEps <= 1.0) { // have to use modulus in auxEps?*/
+      if (auxEps <= 1.0) { // have to use modulus in auxEps?
         double auxNumerator = (sigmaUnloadStarts - sFocal) * k * auxEps;
         double auxDenominator = 1 + d * Math.pow(auxEps, r);
         sigmaUnload = sigmaUnloadStarts - (auxNumerator / auxDenominator);
-      /*} else {
+      } else {
         sigmaUnload = this.getSigmaMonotonic(eps);
-      }*/
+      }
    // }    
         
     return sigmaUnload;
@@ -253,13 +253,13 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     /*if (eps == 0.0) {
       sigmaReload = 0.0;
     } else {*/
-     // if (auxEps <= 1.0) { // have to use modulus in auxEps?
+      if (auxEps <= 1.0) { // have to use modulus in auxEps?
         double auxNumerator = (sReloadStarts - sigmaUnloadStarts) * k * auxEps;
         double auxDenominator = 1 + d * Math.pow(auxEps, r);
         sigmaReload = sReloadStarts - (auxNumerator / auxDenominator);
-      /*} else {
+      } else {
         sigmaReload = this.getSigmaMonotonic(eps);
-      }*/
+      }
     //}
         
     return sigmaReload;
