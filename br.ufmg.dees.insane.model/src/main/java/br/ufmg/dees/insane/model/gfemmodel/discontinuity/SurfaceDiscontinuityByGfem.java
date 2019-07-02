@@ -78,6 +78,7 @@ import br.ufmg.dees.insane.util.movingleastsquaresmethod.WeightingFunction;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.io.BufferedWriter;
@@ -1856,7 +1857,10 @@ public class SurfaceDiscontinuityByGfem {
    */
   @SuppressWarnings("unchecked")
   private void enrichingNodes() {
-    
+    ArrayList<Node> nodesToBeEnrichedWithPolynomialFunction = new ArrayList<Node>();
+    if (this.polynomialEnrichmentDegree > 1) {
+      nodesToBeEnrichedWithPolynomialFunction.addAll(model.getNodesList());
+    }
     ArrayList<Node> nodesToBeEnrichedWithSignFunction = new ArrayList<Node>();
     ArrayList<Node> nodesToBeEnrichedWithBranchFunction = new ArrayList<Node>();
     ArrayList<Node> nodesToBeEnrichedWithBlendBranchFunction = new ArrayList<Node>();
@@ -1895,6 +1899,207 @@ public class SurfaceDiscontinuityByGfem {
     
     ArrayList<String> dofLabels = elements.get(0).getAnalysisModel().getDofLabels().getPointValue();
     ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+    int nAdditionalPolyDofs = 0;
+    int nAdditionalSignDofs = 0;
+    if (this.polynomialEnrichmentDegree > 1) {
+      // Quadratic enrichment
+      if (this.polynomialEnrichmentDegree == 2) {
+        nAdditionalPolyDofs = 3;
+        nAdditionalSignDofs = 3;
+      }
+    }
+    
+    for (int i = 0; i < nodesToBeEnrichedWithPolynomialFunction.size(); i++) {
+      // Assigns polynomial enrichment.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.ENRICHMENT_TYPE)) {
+        ((ArrayList<EnrichmentType>) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.ENRICHMENT_TYPE))
+        .add(polyEnrichment);
+      } else {
+        enrich.add(polyEnrichment);
+        nodesToBeEnrichedWithPolynomialFunction.get(i).setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+      }
+
+      // Includes DOFLabels relating to polynomial enrichment.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.DOF_LABELS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((StringPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+            .addPointValue("PolynomialFunction" + "-" + label + "-" + dofLabels.get(j) + "-" + k);
+          }
+        }
+      } else {
+        StringPointValues spvDofLabels = new StringPointValues();
+        for (int j = 0; j < dofLabels.size(); j++) {
+          spvDofLabels.addPointValue(dofLabels.get(j));
+        }
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            spvDofLabels.addPointValue("PolynomialFunction" + "-" + label + "-" + dofLabels.get(j) + "-" + k);
+          }
+        }
+        nodesToBeEnrichedWithPolynomialFunction.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
+      }
+
+      // Includes restraint relating to polynomial enrichment.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((BooleanPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          }
+        }
+      }
+
+      // Includes mass relating to polynomial enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes damping relating to polynomial enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes spring relating to polynomial enrichment, if the node requires this
+      // information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes pre state variable relating to polynomial enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes element pre state variable relating to polynomial enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes pre derivede state variable relating to polynomial enrichment, if the
+      // node requires this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes state variable relating to polynomial enrichment, if the node requires
+      // this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes derived state variable relating to polynomial enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes second derived state variable relating to polynomial enrichment, if the
+      // node requires this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes unknown dual variable relating to polynomial enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+            .addPointValue(0.0);
+          }
+        }
+      }
+      
+      // Includes EQUATIONS relating to polynomial enrichment, if the node
+      // requires this information.
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey(Node.EQUATIONS)) {
+        for (int j = 0; j < dofLabels.size(); j++) {
+          for (int k = 0; k < nAdditionalPolyDofs; k++) {
+            ((IntPointValues) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            .addPointValue(0.0);
+          }
+        }
+      }
+
+      // Includes nodal loads relating to polynomial enrichment, if the node requires this
+      // information.
+      for (int j = 0; j < model.getLoadingList().size(); j++) {
+        if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithPolynomialFunction.get(i))) {
+          for (int k = 0; k < dofLabels.size(); k++) {
+            model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithPolynomialFunction.get(i)).addPointValue(0.0);
+            for (int l = 0; l < nAdditionalPolyDofs; l++) {
+              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithPolynomialFunction.get(i)).addPointValue(0.0);
+            }
+          }
+        }
+      }
+      
+      // Includes SCALING_FACTOR relating to polynomial enrichment, if the node
+      // requires this information.
+
+      List<Element> elmsList = ((List<Element>) nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().get("ELEMENTS_I_BELONG_TO"));
+      ListIterator<Element> elms = elmsList.listIterator();
+      double hMax = Double.NEGATIVE_INFINITY;
+      while (elms.hasNext()) {
+        Element elmNeighbor = elms.next();
+        double hCurrent = Math.sqrt(this.getVolumeOfTetra4(elmNeighbor));
+        if (hCurrent > hMax) {
+          hMax = hCurrent;
+        }
+      }
+      DoublePointValues dpv = new DoublePointValues();
+      dpv.addPointValue(hMax);
+      if (nodesToBeEnrichedWithPolynomialFunction.get(i).nodeValuesContainsKey("SCALING_FACTOR")) {
+        nodesToBeEnrichedWithPolynomialFunction.get(i).setNodeValues("SCALING_FACTOR", dpv);
+      } else {
+        nodesToBeEnrichedWithPolynomialFunction.get(i).getNodeValues().put("SCALING_FACTOR", dpv);
+      }
+    }
     
     for (int i = 0; i < nodesToBeEnrichedWithSignFunction.size(); i++) {
       // Assigns linear sign enrichment.
@@ -1911,7 +2116,12 @@ public class SurfaceDiscontinuityByGfem {
         for (int j = 0; j < dofLabels.size(); j++) {
           ((StringPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
           .addPointValue("SignFunction" + "-" + label + "-" + dofLabels.get(j));
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((StringPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.DOF_LABELS))
+            .addPointValue("SignFunction" + "-" + label + "-" + dofLabels.get(j) + "-" + k);
+          }
         }
+        
       } else {
         StringPointValues spvDofLabels = new StringPointValues();
         for (int j = 0; j < dofLabels.size(); j++) {
@@ -1919,121 +2129,167 @@ public class SurfaceDiscontinuityByGfem {
         }
         for (int j = 0; j < dofLabels.size(); j++) {
           spvDofLabels.addPointValue("SignFunction" + "-" + label + "-" + dofLabels.get(j));
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            spvDofLabels.addPointValue("SignFunction" + "-" + label + "-" + dofLabels.get(j) + "-" + k);
+          }
         }
         nodesToBeEnrichedWithSignFunction.get(i).setNodeValues(Node.DOF_LABELS, spvDofLabels);
       }
 
-      // Includes restraint relating to enrichment.
+      // Includes restraint relating to sign enrichment.
       if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.RESTRAINTS)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           ((BooleanPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
-          /*((BooleanPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.RESTRAINTS))
-                .addPointValue(((BooleanPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.RESTRAINTS))
-                    .getBooleanPointValue(j));*/
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((BooleanPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
+          }
         }
       }
 
-      // Includes mass relating to enrichment, if the node requires this
+      // Includes mass relating to sign enrichment, if the node requires this
       // information.
       if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_A)).addPointValue(0.0);
+          }
         }
       }
 
-      // Includes damping relating to enrichment, if the node requires this
+      // Includes damping relating to sign enrichment, if the node requires this
       // information.
       if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_B)).addPointValue(0.0);
+          }
         }
       }
 
-      // Includes spring relating to enrichment, if the node requires this
+      // Includes spring relating to sign enrichment, if the node requires this
       // information.
       if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.COEFFICIENTS_C)).addPointValue(0.0);
+          }
         }
       }
 
-      // Includes pre state variable relating to enrichment, if the node
+      // Includes pre state variable relating to sign enrichment, if the node
       // requires this information.
       if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
           .addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
         }
       }
 
-      // Includes element pre state variable relating to enrichment, if the node
+      // Includes element pre state variable relating to sign enrichment, if the node
       // requires this information.
       if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
           .addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(ElementNode.ELEMENT_PRE_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
         }
       }
 
-      // Includes pre derivede state variable relating to enrichment, if the
+      // Includes pre derivede state variable relating to sign enrichment, if the
       // node requires this information.
       if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
           .addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.PRE_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
         }
       }
 
-      // Includes state variable relating to enrichment, if the node requires
+      // Includes state variable relating to sign enrichment, if the node requires
       // this information.
       if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.STATE_VARIABLE)).addPointValue(0.0);
+          }
         }
       }
 
-      // Includes derived state variable relating to enrichment, if the node
+      // Includes derived state variable relating to sign enrichment, if the node
       // requires this information.
       if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
           .addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
         }
       }
 
-      // Includes second derived state variable relating to enrichment, if the
+      // Includes second derived state variable relating to sign enrichment, if the
       // node requires this information.
       if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
           .addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.SECOND_DERIVED_STATE_VARIABLE))
+            .addPointValue(0.0);
+          }
         }
       }
 
-      // Includes unknown dual variable relating to enrichment, if the node
+      // Includes unknown dual variable relating to sign enrichment, if the node
       // requires this information.
       if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
           .addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((DoublePointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.UNKNOWN_DUAL_VARIABLE))
+            .addPointValue(0.0);
+          }
         }
       }
       
-      // Includes EQUATIONS relating to enrichment, if the node
+      // Includes EQUATIONS relating to sign enrichment, if the node
       // requires this information.
       if (nodesToBeEnrichedWithSignFunction.get(i).nodeValuesContainsKey(Node.EQUATIONS)) {
         for (int j = 0; j < dofLabels.size(); j++) {
           ((IntPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.EQUATIONS))
           .addPointValue(0.0);
+          for (int k = 0; k < nAdditionalSignDofs; k++) {
+            ((IntPointValues) nodesToBeEnrichedWithSignFunction.get(i).getNodeValues().get(Node.EQUATIONS))
+            .addPointValue(0.0);
+          }
         }
       }
 
-      // Includes nodal loads relating to enrichment, if the node requires this
+      // Includes nodal loads relating to sign enrichment, if the node requires this
       // information.
       for (int j = 0; j < model.getLoadingList().size(); j++) {
         if (model.getLoadingList().get(j).getNodalValues().containsKey(nodesToBeEnrichedWithSignFunction.get(i))) {
           for (int k = 0; k < dofLabels.size(); k++) {
             model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithSignFunction.get(i)).addPointValue(0.0);
+            for (int l = 0; l < nAdditionalSignDofs; l++) {
+              model.getLoadingList().get(j).getNodalValues().get(nodesToBeEnrichedWithSignFunction.get(i)).addPointValue(0.0);
+            }
           }
         }
       }
@@ -2082,9 +2338,6 @@ public class SurfaceDiscontinuityByGfem {
           ((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
           ((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
           ((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS)).addPointValue(false);
-          /*((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS))
-              .addPointValue(((BooleanPointValues) nodesToBeEnrichedWithBranchFunction.get(i).getNodeValues().get(Node.RESTRAINTS))
-                  .getBooleanPointValue(j));*/
         }
       }
 

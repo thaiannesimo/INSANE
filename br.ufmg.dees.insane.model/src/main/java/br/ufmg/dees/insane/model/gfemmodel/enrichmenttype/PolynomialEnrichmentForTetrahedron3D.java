@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 
 import java.util.ArrayList;
 
@@ -44,6 +45,16 @@ import java.util.ArrayList;
  * @link https://doi.org/10.1002/nme.2419
  */
 public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
+  
+  private int polynomialEnrichmentDegree;
+
+  /**
+   * Sets the provided polynomial enrichment degree.
+   * @param polynomialEnrichmentDegree the polynomialEnrichmentDegree to set
+   */
+  public void setPolynomialEnrichmentDegree(int polynomialEnrichmentDegree) {
+    this.polynomialEnrichmentDegree = polynomialEnrichmentDegree;
+  }
 
   @Override
   public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ) {
@@ -71,8 +82,43 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
+    double a = naturalCoordsInGlobalCoords.getElement(0);
+    double b = naturalCoordsInGlobalCoords.getElement(1);
+    double c = naturalCoordsInGlobalCoords.getElement(2);
+
+    ArrayList<Double> multipliers = new ArrayList<Double>(); // for each nodal Dof (in this case all
+    // the nodal dofs have the same multiplier)
+
+    double xi = currentNode.getX();
+    double yi = currentNode.getY();
+    double zi = currentNode.getZ();
+
+    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+    double h = scf.getDoublePointValue(0);
+    
+    int exponent = this.polynomialEnrichmentDegree - 1;
+    int counter = this.polynomialEnrichmentDegree - 1;
+
+    for (int contParameter = 0; contParameter < counter; contParameter++) {
+      double mult1 = Math.pow(((a - xi) / h), exponent);
+      double mult2 = Math.pow(((b - yi) / h), exponent);
+      double mult3 = Math.pow(((c - zi) / h), exponent);
+      multipliers.add(mult1);
+      multipliers.add(mult2);
+      multipliers.add(mult3);
+      exponent++;
+    }
+
+    // all nodal dofs have the same multiplier, then:
+    ArrayList<ArrayList<Double>> generalMul = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalMul.add(multipliers);
+    }
+
+    return generalMul;
   }
 
   @Override
