@@ -32,7 +32,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing a material in tension according with Boone and Ingraffea tension law 
+ * A class representing a material in tension according with Boone and Ingraffea tension law. 
  * @author Samuel Silva Penna
  * @since 19/06/2019
  */

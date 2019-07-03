@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 /**
  * This class represents the conditions that define the load regime.
- * @author Lívia Ramos Santos Pereira
+ * @author Livia Ramos Santos Pereira
  * @since 02/05/2019
  */
 public class LoadConditions {
@@ -15,7 +15,7 @@ public class LoadConditions {
   }
   
   /**
-   * List of the model's load functions
+   * List of the model's load functions.
    */
   private ArrayList <LoadFunction> loadFunctionList;
   

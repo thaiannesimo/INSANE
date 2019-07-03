@@ -78,6 +78,14 @@ public class IsotropicConstitutiveModelFilter extends UnifiedConstitutiveModelFi
     return elasticTensor;
   }
   
+  /**
+   * Computes the stress tensor.
+   * 
+   * @param am AnalysisModel
+   * @param mat Material
+   * @param cv Constitutive variables
+   * @return the stress tensor
+   */
   public Tensor computeStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
     Tensor secantTensor = this.getSecantTensor(am, mat, cv);
     Tensor strainTensor = ((Tensor) cv.get(UnifiedConstitutiveModelFilter.STRAIN_TENSOR));
