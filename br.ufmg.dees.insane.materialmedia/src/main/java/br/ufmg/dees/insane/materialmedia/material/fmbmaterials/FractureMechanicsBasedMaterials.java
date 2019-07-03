@@ -146,9 +146,14 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public static final String S_RELOAD = "S_RELOAD";
   
   /**
-   * Stain on the reload point - Popovics e Saenz.
+   * Stain on the reload point - Popovics e Saenz - direction1.
    */
-  public static final String EPS_RELOAD = "EPS_RELOAD";
+  public static final String EPS_RELOAD_1 = "EPS_RELOAD_1";
+  
+  /**
+   * Stain on the reload point - Popovics e Saenz - direction2.
+   */
+  public static final String EPS_RELOAD_2 = "EPS_RELOAD_2";
   
   /**
    * Elastic modulus when the unload starts - Popovics e Saenz.
