@@ -261,6 +261,7 @@
         <xs:element ref="GlobalAnalysisModel" />
         <xs:element ref="MaterialList" />
         <xs:element ref="DegenerationList" />
+		<xs:element minOccurs="0" ref="Indexed" />								   
         <xs:element minOccurs="0" ref="EnrichmentList" />
         <xs:element minOccurs="0" ref="DiscontinuityList" />
         <xs:element minOccurs="0" ref="IsWithCrackPropagation" />
@@ -376,6 +377,7 @@
   <!-- ************************************************************************************************************************** -->
   <xs:element name="GlobalAnalysisModel" type="xs:string" />
 
+  <xs:element name="Indexed" type="xs:string" />
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for MATERIAL_LIST -->
   <!-- ************************************************************************************************************************** -->

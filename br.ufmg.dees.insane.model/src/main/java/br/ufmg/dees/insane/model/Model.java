@@ -127,6 +127,9 @@ public abstract class Model extends Observable {
   /** This Model's Elements list for Triangulation. */
   private final ArrayList<Element> elementsToTriangulation = new ArrayList<Element>();
 
+  /** Variable that warns if elements and nodes are indexed in its lists for faster search. */
+  private boolean indexed;
+
   /**
    * Returns the integration scheme.
    * @return the integration scheme.
@@ -205,6 +208,20 @@ public abstract class Model extends Observable {
    */
   public ArrayList<LoadCombination> getLoadCombinationsList() {
     return (loadCombinations);
+  }
+  
+  /**Return the boolean value of indexed flag.
+   * @return 
+   */
+  public boolean isIndexed() {
+    return indexed;
+  }
+
+  /**Sets the indexed flag.
+   * @param indexed boolean value for the flag
+   */
+  public void setIndexed(boolean indexed) {
+    this.indexed = indexed;
   }
 
   /**
@@ -559,12 +576,17 @@ public abstract class Model extends Observable {
    * @return The Element with the specified label.
    */
   public Element getElement(String a) {
-    Element elm;
-    ListIterator<Element> elms = elements.listIterator();
-    while (elms.hasNext()) {
-      elm = elms.next();
-      if (elm.getLabel().equals(a)) {
-        return (elm);
+    if (indexed) {
+      int elmNumber = Integer.parseInt(a);
+      return this.elements.get(elmNumber - 1);
+    } else {
+      Element elm;
+      ListIterator<Element> elms = elements.listIterator();
+      while (elms.hasNext()) {
+        elm = elms.next();
+        if (elm.getLabel().equals(a)) {
+          return (elm);
+        }
       }
     }
     return (null);
@@ -592,12 +614,17 @@ public abstract class Model extends Observable {
    * @return The Node with the specified label.
    */
   public Node getNode(String a) {
-    Node node;
-    ListIterator<Node> nds = nodes.listIterator();
-    while (nds.hasNext()) {
-      node = nds.next();
-      if (node.getLabel().equals(a)) {
-        return (node);
+    if (this.indexed) {
+      int nodeNumber = Integer.parseInt(a);
+      return this.nodes.get(nodeNumber - 1);
+    } else {
+      Node node;
+      ListIterator<Node> nds = nodes.listIterator();
+      while (nds.hasNext()) {
+        node = nds.next();
+        if (node.getLabel().equals(a)) {
+          return (node);
+        }
       }
     }
     return (null);
