@@ -438,6 +438,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /** Creating root element "Insane". */
   private static OMElement root;
+  
+  private static OMElement elementRoot;
 
   /** Creating root element "Model". */
   private static OMElement elmModel;
@@ -485,6 +487,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @throws Exception An Exception can be thrown
    */
   public void fillInsaneFromFile(String fileName) throws Exception {
+    elementRoot = readXmlFile(fileName);
     fillModelFromFile(fileName);
     fillSolutionFromFile(fileName);
     if (model instanceof NonLocalFemModel) {
@@ -558,9 +561,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void fillNodalDistributionType(String fileName) {
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      String ns = elementRoot.getNamespace().getNamespaceURI();
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       OMElement autoNodeDistElement = modelElement.getFirstChildWithName(new QName(ns, "AutomaticNodalDistribution"));
 
       if (!(autoNodeDistElement == null)) {
@@ -587,10 +589,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     List<Node> domainNodes = new ArrayList<Node>();
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       OMElement domainLimitsListElement = modelElement.getFirstChildWithName(new QName(ns, "DomainLimitsCoords"));
 
       if (!(domainLimitsListElement == null)) {
@@ -687,9 +688,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     if (((MfreeModel) model).getAutomaticNodalDistribution()) {
       try {
-        OMElement root = readXmlFile(fileName);
-        String ns = root.getNamespace().getNamespaceURI();
-        OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+        String ns = elementRoot.getNamespace().getNamespaceURI();
+        OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
         OMElement automaticNodalDist = modelElement.getFirstChildWithName(new QName(ns, "AutomaticNodalDistribution"));
 
         if (!(automaticNodalDist == null)) {
@@ -951,11 +951,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void fillConstraintImpositionMethodFromFile(String fileName) throws Exception {
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String c;
 
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "ConstraintImpositionMethod"));
       if (!(xmlElement == null)) {
@@ -985,12 +984,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     ComputeInteractionIntegral interacInteg;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
 
       // ***TAGS FOR SOLUTION DATA INPUT***
       // Read "<Solution ...>"
-      OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
+      OMElement solElement = elementRoot.getFirstChildWithName(new QName(ns, "Solution"));
       String solutionName = (solElement.getAttributeValue(new QName(null, "class"))).trim();
       solution = SolutionFactory.createInstance(solutionName);
       String text;
@@ -1709,14 +1707,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillModelFromFile(String fileName) throws Exception {
     MfreeShape mfs;
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // ***TAGS FOR MODEL DATA INPUT***
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       if (!(modelElement == null)) {
         mfs = null;
         if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModel")) {
@@ -1844,13 +1841,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     NonLocalFemModel nonlocalModel = (NonLocalFemModel) this.getModel();
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       OMElement xmlElement;
       String text;
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       // Read "<NonLocalParameters ...>"
       OMElement nlpElement = modelElement.getFirstChildWithName(new QName(ns, "NonLocalParameters"));
@@ -1936,12 +1932,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillLocalizationAnalysisFromFile(String fileName) throws Exception {
     LocalizationAnalysisDataManager localizationDm = null;
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       // Read "<LocalizationAnalysis>"
       OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "LocalizationAnalysis"));
@@ -1969,12 +1964,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillProblemDriverFromFile(String fileName) throws Exception {
     ProblemDriver probDriver;
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       // Read "<ProblemDriver ...>"
       OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
@@ -2002,12 +1996,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillGlobalAnalysisModelFromFile(String fileName) throws Exception {
     AnalysisModel globalAnalysisModel;
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       // Read "<AnalysisModel ...>"
       OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel"));
@@ -2038,11 +2031,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     IPoint3d coord;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       OMElement xmlElement;
 
       // ***TAGS FOR NODES DATA INPUT***
@@ -2310,11 +2302,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     BemNode bemNode;
     IPoint3d coord;
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       OMElement xmlElement;
 
       // ***TAGS FOR NODES DATA INPUT***
@@ -2487,11 +2478,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     boolean cloud = false;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       OMElement xmlElement;
 
       // ***TAGS FOR NODES DATA INPUT***
@@ -2613,11 +2603,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     InfluenceDomain id;
     WeightFunction wf;
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       OMElement xmlElement;
 
       // ***TAGS FOR NODES DATA INPUT***
@@ -2740,11 +2729,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     Material mat;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       OMElement xmlElement;
 
       // ***TAGS FOR MATERIALS DATA INPUT***
@@ -4792,11 +4780,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     IVolume area;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       OMElement xmlElement;
 
       // ***TAGS FOR DEGENERATION DATA INPUT***
@@ -5278,11 +5265,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     SubParametricElement.setInitialNodes(model.getNodesList());
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       OMElement xmlElement;
       boolean shiftStdIncidElement = false;
 
@@ -5763,15 +5749,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     ElementLoad elmLoad;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       OMElement xmlElement;
 
       // ***TAGS FOR LOADING DATA INPUT***
       // Read "<LoadingList ...>"
-      OMElement loadingListElement = root.getFirstChildWithName(new QName(ns, "LoadingList"));
+      OMElement loadingListElement = elementRoot.getFirstChildWithName(new QName(ns, "LoadingList"));
       if (!(loadingListElement == null)) {
         Iterator<OMElement> loadingListIter = loadingListElement.getChildElements();
         while (loadingListIter.hasNext()) {
@@ -6230,7 +6215,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // ***TAGS FOR LOADCOMBINATIONS DATA INPUT***
 
       // Read "<ScalarFunctions ...>"
-      OMElement scalarFunctionsElement = root.getFirstChildWithName(new QName(ns, "ScalarFunctions"));
+      OMElement scalarFunctionsElement = elementRoot.getFirstChildWithName(new QName(ns, "ScalarFunctions"));
       if (!(scalarFunctionsElement == null)) {
         Iterator<OMElement> scalarFunctionsIter = scalarFunctionsElement.getChildElements();
         while (scalarFunctionsIter.hasNext()) {
@@ -6311,7 +6296,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } // end of scalarFunctionsElement
 
       // Read "<LoadCombinations ...>"
-      OMElement loadCombinationsElement = root.getFirstChildWithName(new QName(ns, "LoadCombinations"));
+      OMElement loadCombinationsElement = elementRoot.getFirstChildWithName(new QName(ns, "LoadCombinations"));
       if (!(loadCombinationsElement == null)) {
         Iterator<OMElement> loadCombinationIter = loadCombinationsElement.getChildElements();
         while (loadCombinationIter.hasNext()) {
@@ -6507,15 +6492,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     Element cell;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       OMElement xmlElement;
 
       // ***TAGS FOR RESTRAINTs DATA INPUT***
       // Read "<RestraintsList ...>"
-      OMElement restraintsListElement = root.getFirstChildWithName(new QName(ns, "RestraintsList"));
+      OMElement restraintsListElement = elementRoot.getFirstChildWithName(new QName(ns, "RestraintsList"));
       if (!(restraintsListElement == null)) {
         Iterator<OMElement> restraintsListIter = restraintsListElement.getChildElements();
         while (restraintsListIter.hasNext()) {
@@ -6747,7 +6731,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } // end of RestraintsListElement
 
       // Read "<RestraintCombinations ...>"
-      OMElement restraintCombinationsElement = root.getFirstChildWithName(new QName(ns, "RestraintCombinations"));
+      OMElement restraintCombinationsElement = elementRoot.getFirstChildWithName(new QName(ns, "RestraintCombinations"));
       if (!(restraintCombinationsElement == null)) {
         Iterator<OMElement> restraintCombinationIter = restraintCombinationsElement.getChildElements();
         while (restraintCombinationIter.hasNext()) {
@@ -6790,14 +6774,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     GeometryDescription geoDescription;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // ***TAGS FOR MODEL DATA INPUT***
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       // Read "<GeometryDescription ...>"
       OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "GeometryDescription"));
@@ -6833,14 +6816,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     Vertice geoEntityVertex;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // ***TAGS FOR MODEL DATA INPUT***
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       OMElement xmlElement;
 
       // Read "<GeometryEntityList ...>"
@@ -6920,14 +6902,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     EnrichmentFunction enrFunction;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // ***TAGS FOR MODEL DATA INPUT***
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       OMElement xmlElement;
 
       // Read "<EnrichmentFunction ...>"
@@ -6978,14 +6959,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     ConstitutiveModel nonLinearConstModel;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // ***TAGS FOR MODEL DATA INPUT***
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       OMElement xmlElement;
 
       // Read "<EnrichmentFunction ...>"
@@ -7077,10 +7057,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillVoronoiCellPostProcessorFromFile(String fileName) throws Exception {
     String str = "";
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
 
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "VoronoiCellPostProcessor"));
       if (!(xmlElement == null)) {
@@ -7103,10 +7082,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillIntegrationSchemeFromFile(String fileName) throws Exception {
     String integrationScheme = "";
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
 
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "IntegrationScheme"));
       if (!(xmlElement == null)) {
@@ -7129,12 +7107,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillPenaltyParameterFromFile(String fileName) throws Exception {
     double penaltyParameter;
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       // Read "<PenaltyParameter ...>"
       OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "PenaltyParameter"));
@@ -7164,12 +7141,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillKappaCauchyFromFile(String fileName) throws Exception {
     double kappa;
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       // Read "<PenaltyParameter ...>"
       OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "KappaParameter"));
@@ -7195,12 +7171,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   public void fillEnrichmentListFromFile(String fileName) throws Exception {
     EnrichmentType enrich;
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       OMElement xmlElement;
 
       // Read "<EnrichmentType ...>"
@@ -7547,12 +7522,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   @SuppressWarnings("unchecked")
   public void fillDiscontinuityByGfemListFromFile(String fileName) throws Exception {
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
       OMElement xmlElement;
 
       // Read "<DiscontinuityList ...>"
@@ -7627,13 +7601,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void fillIsWithCrackPropagationFromFile(String fileName) throws Exception {
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String isWithCrackPropagation;
       String onlyOneCrack;
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       // Read "<IsWithCrackPropagation ...>"
       OMElement isWithCrackPropagationElement = modelElement.getFirstChildWithName(new QName(ns, "IsWithCrackPropagation"));
@@ -7665,14 +7638,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     CrackGrowthDirectionLaw dirLaw;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // ***TAGS FOR MODEL DATA INPUT***
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       // Read "<CrackGrowthDirectionLaw ...>"
       OMElement crackGrowthDirLaw = modelElement.getFirstChildWithName(new QName(ns, "CrackGrowthDirectionLaw"));
@@ -7714,14 +7686,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     CrackGrowthIncrementLaw incLaw;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
       String text;
 
       // ***TAGS FOR MODEL DATA INPUT***
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       // Read "<CrackGrowthIncrementLaw ...>"
       OMElement crackGrowthIncLaw = modelElement.getFirstChildWithName(new QName(ns, "CrackGrowthIncrementLaw"));
@@ -7763,13 +7734,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     PhenomenaDetector crackPropagation;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
 
       // ***TAGS FOR MODEL DATA INPUT***
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       // Read "<CrackPropagation ...>"
       OMElement crackPropag = modelElement.getFirstChildWithName(new QName(ns, "CrackPropagation"));
@@ -7808,13 +7778,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     ConstitutiveModel nonLinearConstModel;
 
     try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
+      String ns = elementRoot.getNamespace().getNamespaceURI();
 
       // ***TAGS FOR MODEL DATA INPUT***
 
       // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+      OMElement modelElement = elementRoot.getFirstChildWithName(new QName(ns, "Model"));
 
       // Read "<NonLinearConstitutiveModel ...>"
       OMElement nonLinearCModel = modelElement.getFirstChildWithName(new QName(ns, "NonLinearConstitutiveModel"));
