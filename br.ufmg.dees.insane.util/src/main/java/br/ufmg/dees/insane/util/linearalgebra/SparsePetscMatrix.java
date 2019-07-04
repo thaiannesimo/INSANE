@@ -48,10 +48,7 @@ public class SparsePetscMatrix extends IMatrix implements Serializable, Cloneabl
   
   private int sizeOfXuLocal;
   
-  private int sizeOfXuGlobal;
-  
   private int[] colPtrMapped;
-  
   private int iCache;
   private int jCache;
   private int kCache;
@@ -125,14 +122,6 @@ public class SparsePetscMatrix extends IMatrix implements Serializable, Cloneabl
     this.onnz = onnz;
   }
 
-  public int getSizeOfXuGlobal() {
-    return sizeOfXuGlobal;
-  }
-  
-  public void setSizeOfXuGlobal(int sizeOfXuGlobal) {
-    this.sizeOfXuGlobal = sizeOfXuGlobal;
-  }
-  
   public int getSizeOfXuLocal() {
     return sizeOfXuLocal;
   }
