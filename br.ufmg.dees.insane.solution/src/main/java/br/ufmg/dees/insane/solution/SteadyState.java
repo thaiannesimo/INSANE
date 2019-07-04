@@ -93,7 +93,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
   @Override
   public void setAssembler(Assembler asb) {
     this.assembler = asb;
+    long t1 = System.nanoTime();
     asb.init();
+    t1 = System.nanoTime() - t1;
+    System.out.println("Assembler init: " + t1);
   }
 
   /**
@@ -116,7 +119,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   @Override
   public void execute() throws Exception {
-    long startTime, endTime;
+    long startTime, t1, t2, t3, t4, t5;
     if (assembler.getSizeOfXu() != 0) {
       LinearEquationSystems sel = new LinearEquationSystems(this.getSolverType());
       sel.setBVector(new IVector(assembler.getSizeOfXu()));
@@ -124,13 +127,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
       if ((assembler instanceof GFemAssembler) && (this.restraintCombination != null)) {
         ((GFemAssembler) assembler).addRestraints(restraintCombination);
       }
+      
+      startTime = System.nanoTime();
       IVector v = assembler.getNp();
       sel.addToBVector(v);
       sel.addToBVector(assembler.getEp());
-      startTime = System.currentTimeMillis();
       sel.addToBVector(this.getCupXp());
-      endTime = System.currentTimeMillis();
-      System.out.println(endTime - startTime);
+      t1 = System.nanoTime() - startTime;
 
       if (this.assembler.getModel() instanceof MfreeModel || this.assembler.getModel() instanceof HpCloudModel) {
         if (!this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase("")) {
@@ -150,20 +153,18 @@ public class SteadyState extends Solution implements Observer, Serializable {
       //Assembling Cuu System
       startTime = System.nanoTime();
       IMatrix cuu = assembler.getCuu();
-      endTime = System.nanoTime();
-      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ns\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
+      t2 = System.nanoTime() - startTime;
       sel.setAMatrix(cuu);
       
       //Solving Cuu System
-      startTime = System.currentTimeMillis();
+      startTime = System.nanoTime();
       sel.solveEquations();
-      endTime = System.currentTimeMillis();
-      System.out.printf("\nSolving CUU(%6d x %6d) took %d ns\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
-      
+      t3 = System.nanoTime() - startTime;
       
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
       
+      startTime = System.nanoTime();
       sel.setAMatrix(assembler.getCpu());
       sel.setXVector(assembler.getXu());
       sel.solverB();
@@ -171,11 +172,16 @@ public class SteadyState extends Solution implements Observer, Serializable {
       sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
       sel.subFromBVector(assembler.getNu());
-
+      t4 = System.nanoTime() - startTime;
+      
       assembler.setNu(sel.getBVector());
       assembler.setXp();
+      startTime = System.nanoTime();
       assembler.update();
+      t5 = System.nanoTime() - startTime;
 
+      System.out.println("SteadyState: " + t1 + " " + t2 + " " + t3 + " " + t4 + " " + t5);
+      
       if (this.assembler.getModel() instanceof GFemModel || this.assembler.getModel() instanceof MfreeModel) {
         IVector desl = null;
         IVector desl1 = null;

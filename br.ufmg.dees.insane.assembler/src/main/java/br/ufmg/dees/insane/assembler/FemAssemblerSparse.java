@@ -292,7 +292,10 @@ public class FemAssemblerSparse extends FemAssembler {
   public void init() {
     this.getModel().init();
     this.numberEquations();
+    long t1 = System.nanoTime();
     this.setSparseDs();
+    t1 = System.nanoTime() - t1;
+    System.out.println("SparseDs: " + t1);
     this.initLoading();
   }
   

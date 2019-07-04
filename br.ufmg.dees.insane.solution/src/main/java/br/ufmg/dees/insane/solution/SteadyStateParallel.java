@@ -97,7 +97,7 @@ public class SteadyStateParallel extends ParallelSolution implements Observer, S
     
     this.assembler = (ParallelAssembler) asb;
     this.assembler.init();
-    int cores = 24;
+    int cores = 16;
     //int cores = Runtime.getRuntime().availableProcessors();
     ArrayList<ArrayList<Node>> domainNodeList = new ArrayList<ArrayList<Node>>();
     ArrayList<ArrayList<Element>> domainElementList = new ArrayList<ArrayList<Element>>();

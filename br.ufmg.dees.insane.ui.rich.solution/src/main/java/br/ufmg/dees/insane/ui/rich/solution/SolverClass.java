@@ -92,7 +92,12 @@ public class SolverClass implements Runnable {
       if (isSynchSolver) {
         p.addObserver(syncSolverManager);
       }
+      
+      long t1 = System.nanoTime();
       p.getSolution().setAssembler(a);
+      t1 = System.nanoTime() - t1;
+      
+      System.out.println("<SetAssemblerTime: " + t1);
 
       // Reading Local Models from file (local models files may be located at
       // the same folder where Global Model is located)
@@ -184,7 +189,7 @@ public class SolverClass implements Runnable {
           long start = System.nanoTime();
           p.getSolution().execute();
           long end = System.nanoTime();
-          System.out.println(end - start);
+          System.out.println("<SolutionExecute: " + (end - start));
         } catch (Exception e) {
           e.printStackTrace();
         }

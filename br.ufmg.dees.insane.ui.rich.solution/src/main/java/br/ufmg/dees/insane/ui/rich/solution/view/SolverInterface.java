@@ -186,7 +186,10 @@ public class SolverInterface extends JFrame {
           saveToPathTextField.setText(parentPath);
           loadPathTextField.setText(path);
           try {
+            long t1 = System.nanoTime();
             persistence.fillInsaneFromFile(path);
+            t1 = System.nanoTime() - t1;
+            System.out.println("<Persistence: " + t1);
           } catch (Exception e) {
             e.printStackTrace();
           }
