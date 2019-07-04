@@ -75,13 +75,12 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
 
   /** The FemModel of this Assembler. */
   private Model femmodel;
-  public int size;
   public int rank;
+  private int sizeOfXuGlobal;
+  private int sizeOfXpGlobal;
   private int sizeOfX;
   private int sizeOfXu;
   private int sizeOfXp;
-  private int sizeOfXuGlobal;
-  private int sizeOfXpGlobal;
   private int sizeOfXuLocal;
   private int sizeOfXuNonLocal;
   private int sizeOfXpLocal;
@@ -141,22 +140,26 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
     this.sizeOfXp = a;
   }
 
+  @Override
   public int getSizeOfXuGlobal() {
-    return sizeOfXuGlobal;
+    return this.sizeOfXuGlobal;
   }
 
+  @Override
   public void setSizeOfXuGlobal(int sizeOfXuGlobal) {
     this.sizeOfXuGlobal = sizeOfXuGlobal;
   }
-  
+
+  @Override
   public int getSizeOfXpGlobal() {
-    return sizeOfXpGlobal;
+    return this.sizeOfXpGlobal;
   }
 
+  @Override
   public void setSizeOfXpGlobal(int sizeOfXpGlobal) {
     this.sizeOfXpGlobal = sizeOfXpGlobal;
   }
-
+  
   public int getSizeOfXuLocal() {
     return sizeOfXuLocal;
   }
@@ -316,7 +319,6 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
     SparsePetscMatrix kr = new SparsePetscMatrix(this.rowPtr, this.colPtr);
     kr.setDnnz(this.dnnz);
     kr.setOnnz(this.onnz);
-    kr.setSizeOfXuGlobal(this.sizeOfXuGlobal);
     kr.setSizeOfXuLocal(this.sizeOfXuLocal);
     kr.setColPtrMapped(this.colPtrMapped);
     
@@ -834,7 +836,7 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
       }
       n.setNodeValues(Node.EQUATIONS, newEquations); 
     }
-    this.mapEquations(rank);
+    this.mapEquations();
   }
   
   
@@ -862,12 +864,28 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
   }
   
   @Override
-  public void initParallel(int rank) {
+  public void initParallelAssembler(int rank) {
+    long t1, t2, t3, t4;
     this.rank = rank;
+    
+    t1 = System.nanoTime();
     this.femmodel.init();
+    t1 = System.nanoTime() - t1;
+    
+    t2 = System.nanoTime();
     this.numberEquations();
+    t2 = System.nanoTime() - t2;
+    
+    t3 = System.nanoTime();
     this.setSparseDs();
+    t3 = System.nanoTime() - t3;
+    
+    //System.out.println("Rank: "+ rank + ". GlobalXu: " + this.sizeOfXuGlobal + ". GlobalXp: " + this.sizeOfXpGlobal + ". XuLocal: " + this.sizeOfXuLocal + ". XpLocal: " + this.sizeOfXpLocal );
+    t4 = System.nanoTime();
     this.initLoading();
+    t4 = System.nanoTime() - t4;
+    
+    System.out.println("<SparseDs_" + rank + " [" + t1 + "; " + t2 + "; " + t3 + "; " + t4 + "]");
   }
 
   @Override
@@ -2743,13 +2761,16 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
     return new Object[]{eptr, einc};
   }
 
-
+  /* (non-Javadoc)
+   * @see br.ufmg.dees.insane.assembler.ParallelAssembler#partitionDomains(int, java.util.ArrayList, java.util.ArrayList)
+   */
   public void partitionDomains(int cores, ArrayList<ArrayList<Node>> rankNodeList, ArrayList<ArrayList<Element>> rankElementList) {
     int i = 1;
     int nnElm = 0;
     int nElm = femmodel.getElementsList().size();
     int[] eptr = new int[nElm + 1];
-    ArrayList<Integer> eincList = new ArrayList<Integer>();  
+    ArrayList<Integer> eincList = new ArrayList<Integer>();
+    long start = System.nanoTime();
     for (Element e : this.femmodel.getElementsList()) { 
       for (ElementNode n : e.getIncidence()) {
         eincList.add(Integer.parseInt(n.getLabel()));
@@ -2764,12 +2785,18 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
     int[] epart = new int[femmodel.getElementsList().size()];
     int[] npart = new int[femmodel.getNodesList().size()];
     int[] nn = {femmodel.getNodesList().size()};
-   
-    System.out.println("*** Loading default x64 Metis class ***");
+    
+    System.out.println("<MetisStructure: " + (System.nanoTime() - start));
+    //System.out.println("*** Loading default x64 Metis class ***");
     System.loadLibrary("MetisJni");
     
+    start = System.nanoTime();
     MetisJni.partMeshDual(eptr, einc, nn, epart, npart, cores);
+    System.out.println("<MetisTime: " + (System.nanoTime() - start));
+    
+    start = System.nanoTime();
     this.readRank(npart, cores, rankNodeList, rankElementList);
+    System.out.println("<ReadingDomains: " + (System.nanoTime() - start));
   }
   
   
@@ -2779,7 +2806,7 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
    * @param cores number of cores requested for partitioning
    */
   @SuppressWarnings("unchecked")
-  private void readRank(int[] npart, int cores, ArrayList<ArrayList<Node>> rankNodeList, ArrayList<ArrayList<Element>> rankElementList) {    
+  public void readRank(int[] npart, int cores, ArrayList<ArrayList<Node>> rankNodeList, ArrayList<ArrayList<Element>> rankElementList) {    
     //Starting by reading nodes
     int nodeNumber = 1;
     HashMap<Integer, ArrayList<Node>> rankNodeMap = new HashMap<Integer, ArrayList<Node>>();
@@ -2875,7 +2902,7 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
   /**
    * Sets the Sparse Data Structure for Petsc Matrix.
    */
-  public void setSparseDs() {
+  private void setSparseDs() {
     // Auxiliary variables
     int[] elmEqs; // Element's equation numbers
     int nd; // Number of equations
@@ -2937,7 +2964,7 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
   }
  
   @Override
-  public void numberEquationsParallel(ArrayList<ArrayList<Node>> rankNodeList) {
+  public void numberDomainsEquations(ArrayList<ArrayList<Node>> rankNodeList) {
     this.initEquations();
 
     for (int k = 0; k < rankNodeList.size(); k++) {
@@ -2989,8 +3016,7 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
   /**
    * Produces the boolean vectors to identify DOF's location.
    */
-  @SuppressWarnings("unused")
-  private void mapEquations(int rank) {
+  public void mapEquations() {
     IntPointValues newEquations;
     IntPointValues oldEquations;
     int rankOwner;
@@ -3022,6 +3048,7 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
       }
     }
   }
+
   
   /**Method to Paint Domains in Insane's GUI.
    * @param epart array of element's rank
