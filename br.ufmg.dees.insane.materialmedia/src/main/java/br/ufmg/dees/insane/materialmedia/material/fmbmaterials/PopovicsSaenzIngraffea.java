@@ -633,10 +633,14 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    */
   public double getAuxPsUnload(double eps, double kappa) {
     
-   // double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     
     double es = 0.0;
     es = this.getSigmaUnload(eps, kappa) / eps;
+    
+    if (es > e0) {
+      es = e0;
+    }
     
     /*if (eps == 0.0) {
       es = e0;
@@ -652,10 +656,14 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    */
   public double getAuxPsReload(double eps, double kappa, int direction) {
     
-    //double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     
     double es = 0.0;
     es = this.getSigmaReload(eps, kappa, direction) / eps;
+    
+    if (es > e0) {
+      es = e0;
+    }
     
     /*if (eps == 0.0) {
       es = e0;
