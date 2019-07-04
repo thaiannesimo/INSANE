@@ -18,4 +18,9 @@ public abstract class ParallelSolution extends Solution {
   public abstract void executeParallel() throws Exception;
   
   public abstract void setAssemblerParallel(ParallelAssembler asb);
+  
+  /**
+   * 
+   */
+  public abstract void startParallelApplication();
 }
