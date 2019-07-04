@@ -54,6 +54,8 @@ public abstract class Model extends Observable {
   /** This Model's label. */
   private String label;
 
+  public boolean indexed;
+  
   /** This Model's Nodes list. */
   private final ArrayList<Node> nodes = new ArrayList<Node>();
 
@@ -589,11 +591,17 @@ public abstract class Model extends Observable {
    */
   public Node getNode(String a) {
     Node node;
-    ListIterator<Node> nds = nodes.listIterator();
-    while (nds.hasNext()) {
-      node = nds.next();
-      if (node.getLabel().equals(a)) {
-        return (node);
+    
+    if (indexed){
+      int index = Integer.parseInt(a) - 1;
+      return nodes.get(index);
+    } else {
+      ListIterator<Node> nds = nodes.listIterator();
+      while (nds.hasNext()) {
+        node = nds.next();
+        if (node.getLabel().equals(a)) {
+          return (node);
+        }
       }
     }
     return (null);
