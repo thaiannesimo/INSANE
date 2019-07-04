@@ -16,6 +16,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.solution.ParallelSolution;
+import br.ufmg.dees.insane.solution.ParallelSolutionApplication;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -42,29 +43,44 @@ import java.util.TreeSet;
 public class SolutionDataManager implements RemoteSolutionDataManager, Serializable {
   
   private static final long serialVersionUID = 1L;
-  public int size; 
-  public int rank;
-  private int numProcesses;
-  public ArrayList<ArrayList<Element>> rankElementList;
-  public ArrayList<ArrayList<Node>> rankNodeList;
+  private int size; 
+  private int rank;
+  private ArrayList<ArrayList<Element>> domainElementList;
+  private ArrayList<ArrayList<Node>> domainNodeList;
   private ArrayList<byte[]> data;
 
   private static Registry registry;
   
+  public void setSize(int size) {
+    this.size = size;
+  }
+  
+  public int getSize() {
+    return this.size;
+  }
+  
+  public void setRank(int rank) {
+    this.rank = rank;
+  }
+  
+  public int getRank() {
+    return this.rank;
+  }
+  
   public void setElementList(ArrayList<ArrayList<Element>> rankElementList) {
-    this.rankElementList = rankElementList;
+    this.domainElementList = rankElementList;
   }
   
   public ArrayList<ArrayList<Element>> getElementList() {
-    return rankElementList;
+    return domainElementList;
   }
   
   public void setNodeList(ArrayList<ArrayList<Node>> rankNodeList) {
-    this.rankNodeList = rankNodeList;
+    this.domainNodeList = rankNodeList;
   }
   
   public ArrayList<ArrayList<Node>> getNodeList() {
-    return rankNodeList;
+    return domainNodeList;
   }
   
   public ArrayList<byte[]> getData() {
@@ -73,14 +89,6 @@ public class SolutionDataManager implements RemoteSolutionDataManager, Serializa
   
   public void setData(ArrayList<byte[]> data) {
     this.data = data;
-  }
-
-  public int getNumProcesses() {
-    return numProcesses;
-  }
-
-  public void setNumProcesses(int numProcesses) {
-    this.numProcesses = numProcesses;
   }
 
   @Override
@@ -93,20 +101,59 @@ public class SolutionDataManager implements RemoteSolutionDataManager, Serializa
     this.data = data;
   }
 
+  
+  public void clearData() {
+    this.data = new ArrayList<byte[]>();
+  }
 
+  /**Remote Method Interface for sending data to ParallelSolutionApplication.
+   */
+  public void sendSerializedDomains() {
+    try {
+      registry = LocateRegistry.createRegistry(5099);
+      RemoteSolutionDataManager stub = (RemoteSolutionDataManager) UnicastRemoteObject.exportObject(this, 5099);
+      registry.bind("dataManager", stub);
+    } catch (Exception err) {
+      System.out.println(err);
+    }
+  }
+  
+  /**Remote Method Interface for getting data from INSANE app.
+   * @return return an arraylist of bytes to be deserialized
+   */
+  public void getSerializedDomains() {
+    try {
+      registry = LocateRegistry.getRegistry("localhost", 5099);
+    } catch (RemoteException e) {
+      e.printStackTrace();
+    }
+    try {
+      for (String bindingName : registry.list()) {
+        if (bindingName.equals("dataManager")) {
+          RemoteSolutionDataManager stub = (RemoteSolutionDataManager) registry.lookup(bindingName);
+          ArrayList<byte[]> rcv = stub.sendRemoteByte();
+          this.data = rcv;
+        }
+      }
+    } catch (RemoteException | NotBoundException e) {
+      e.printStackTrace();
+    }
+  }
+  
+  
   /**Performs the serialization.
    * @param solution instance of solution
    * @throws IOException Exception in IO
    */
-  public void writeData(Solution solution) throws IOException {
+  public void serializeDomains(Solution solution) throws IOException {
     
-    this.data = new ArrayList<byte[]>(this.numProcesses);
+    this.data = new ArrayList<byte[]>(this.size);
     ByteArrayOutputStream oS = new ByteArrayOutputStream();
     DataOutputStream dS = new DataOutputStream(oS);
     Model model = solution.getAssembler().getModel();
     
 
-    for (int j = 0; j < this.numProcesses; j++) {
+    for (int j = 0; j < this.size; j++) {
       //Writing Solution
       dS.writeUTF(solution.getClass().getSimpleName());
       
@@ -141,14 +188,14 @@ public class SolutionDataManager implements RemoteSolutionDataManager, Serializa
       }
       
       //Writing Node List
-      dS.writeInt(this.rankNodeList.get(j).size());
-      for (Node node : this.rankNodeList.get(j)) {
+      dS.writeInt(this.domainNodeList.get(j).size());
+      for (Node node : this.domainNodeList.get(j)) {
         node.serialize(dS);
       }
    
       //Writing Element List
-      dS.writeInt(this.rankElementList.get(j).size());
-      for (Element element : this.rankElementList.get(j)) {
+      dS.writeInt(this.domainElementList.get(j).size());
+      for (Element element : this.domainElementList.get(j)) {
         element.serialize(dS);
       }
       
@@ -185,7 +232,7 @@ public class SolutionDataManager implements RemoteSolutionDataManager, Serializa
    * @param data array of bytes containing the serialized problem
    * @throws IOException Exception in IO
    */
-  public ParallelSolution readData(byte[] data) throws IOException, Exception {
+  public ParallelSolution deserializeDomain(byte[] data) throws IOException, Exception {
     ByteArrayInputStream iS = new ByteArrayInputStream(data);
     DataInputStream dS = new DataInputStream(iS);
     
@@ -269,79 +316,13 @@ public class SolutionDataManager implements RemoteSolutionDataManager, Serializa
     //Writing Size of Xp
     assembler.setSizeOfXpGlobal(dS.readInt());
     
-    assembler.initParallel(this.rank);
+    long start = System.nanoTime();
+    assembler.initParallelAssembler(this.rank);
+    ParallelSolutionApplication.tempos.add(System.nanoTime() - start);
     
     return solution;
   }
   
-  
-  
-  /** Serializing Results from Parallel Solver.
-   * @param assembler solution's parallel assembler
-   * @return array of bytes with serialized results
-   * @throws IOException exception in I/O
-   */
-  public byte[] writeResults(ParallelAssembler assembler) throws IOException {
-    Model model = assembler.getModel();
-    int nDof = model.getGlobalAnalysisModel().getNumberOfDof(1);
-    int nLocalNodes = (assembler.getSizeOfXuLocal() + assembler.getSizeOfXpLocal());
-    int buffSize = 2 * nLocalNodes * Double.SIZE * nDof + nLocalNodes * 20 + 20;  
-    
-    MyByteArrayOutputStream oS = new MyByteArrayOutputStream(buffSize);
-    DataOutputStream dS = new DataOutputStream(oS);
-
-    //Writing number of local nodes
-    dS.writeInt(nLocalNodes);
-    
-    
-    //Writing Nodes displacements and state variable
-    for (Node node : model.getNodesList()) {
-      if ((int) node.getNodeValuesObject(Node.RANK) == this.rank) {
-        dS.writeUTF(node.getLabel());
-        for (double displacement : node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue()) {
-          dS.writeDouble(displacement);
-        }
-        
-        for (double reactions : node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue()) {
-          dS.writeDouble(reactions);
-        }
-      }
-    }
-    
-    byte[] bytes = oS.getBuffer();
-    dS.close();
-    return bytes;
-  }
-  
-  /**Method to Read Results from Parallel Solution.
-   * @param data array byte from serialized solution
-   * @param model model instance
-   * @throws IOException Exception in I/O
-   */
-  public void readResults(byte[] data, Model model) throws IOException {
-    ByteArrayInputStream iS = new ByteArrayInputStream(data);
-    DataInputStream dS = new DataInputStream(iS);
-    
-    //Reading number of nodes
-    int nodeSize = dS.readInt();
-    
-    for (int i = 0; i < nodeSize; i++) {
-      String nodeLabel = dS.readUTF();
-      Node node = model.getNode(nodeLabel);
-      //Setting State Variable
-      for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
-        double value = dS.readDouble();
-        node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, value);
-      }
-      
-      for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
-        double value = dS.readDouble();
-        node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).setPointValueAsDouble(j, value);
-      }
-    }
-    dS.close();
-  }
-
 
   private void writeLoading(DataOutputStream dS, FemLoading loading, int rank) throws IOException {
     //Writing Loading Label
@@ -505,128 +486,84 @@ public class SolutionDataManager implements RemoteSolutionDataManager, Serializa
     return loading;
   }
   
-  static void printMatrix(double[][] matrix) {
-    int a = matrix.length;
-    int b = matrix[0].length;
-
-    for (int i = 0; i < a; i++) {
-      String line = "";
-      for (int j = 0; j < b; j++) {
-        line = line + matrix[i][j] + " ";
-      }
-      System.out.println(line);
-    }
-  }
-  
-  /*public void writeVectors(int rank) throws FileNotFoundException {
-    File fold = new File("/home/gabriela/Documents/vectors" + rank);
-    fold.delete();
-    File fnew = new File("/home/gabriela/Documents/vectors" + rank);
-    PrintWriter pW = null;
-    try {     
-      pW = new PrintWriter(fnew);
-      //Printing DoF's maps to global index
-      pW.println(this.dofMapping.length);
-      for (int i = 0; i < this.dofMapping.length; i++) {
-        pW.println(this.dofMapping[i]);
-      }
-      
-      //Printing DoF's location
-      for (int i = 0; i < this.dofLocation.length; i++) {
-        int c = this.dofLocation[i] ? 1 : 0;
-        pW.println(c);
-      }
-      
-      //Printing Rows' Pointer
-      pW.println(ap.length);
-      for (int i = 0; i < ap.length; i++) {
-        pW.println(ap[i]);
-      }
-      
-      //Printing Columns' Pointer
-      pW.println(ai.length);
-      for (int i = 0; i < ai.length; i++) {
-        pW.println(ai[i]);
-      }
-      
-      //Printing Matrix Values
-      pW.println(ax.length);
-      for (int i = 0; i < ax.length; i++) {
-        pW.println(ax[i]);
-      }
-      
-      //Printing diagonal number of nonzeros
-      pW.println(this.dnnz.length);
-      for (int i = 0; i < dnnz.length; i ++) {
-        pW.println(dnnz[i]);
-      }
-      
-      //Printing off-diagonal number of nonzeros
-      pW.println(this.onnz.length);
-      for(int i = 0; i < onnz.length; i++) {
-        pW.println(onnz[i]);
-      }
-      
-      //Printing Force Vector
-      pW.println(this.f.length);
-      for(int i = 0; i < this.f.length; i++) {
-        pW.println(this.f[i]);
-      }
-      
-      //Printing Global Xu
-      pW.println(this.sizeOfXu);
-      
-      //Printing Local Xu
-      pW.println(this.sizeOfXuLocal);
-      
-      //Printing Nonlocal Xu
-      pW.println(this.sizeOfXuNonLocal);
-      
-    } finally {
-      pW.close();
-    }
-  }*/
-  
-  /**Remote Method Interface for sending data to ParallelSolutionApplication.
+  /**Serializing resulting dislocations and reactions from analysis.
+   * @param model instance of model
+   * @throws IOException Excpetion in I/O
    */
-  public void sendRemoteDataManager() {
-    try {
-      registry = LocateRegistry.createRegistry(5099);
-      RemoteSolutionDataManager stub = (RemoteSolutionDataManager) UnicastRemoteObject.exportObject(this, 5099);
-      registry.bind("dataManager", stub);
-    } catch (Exception err) {
-      System.out.println(err);
+  public void serializeResults(Model model) throws IOException {
+    int nDof = model.getGlobalAnalysisModel().getNumberOfDof(1);
+    int nLocalNodes = 0;
+    int buffSize = 2 * nLocalNodes * Double.SIZE * nDof + nLocalNodes * 20 + 20;  
+    
+    MyByteArrayOutputStream oS = new MyByteArrayOutputStream(buffSize);
+    DataOutputStream dS = new DataOutputStream(oS);
+    
+    for (Node node : model.getNodesList()) {
+      if ((int) node.getNodeValuesObject(Node.RANK) == this.rank) {
+        nLocalNodes++;
+      }
     }
-  }
-  
-  /**Remote Method Interface for getting data from INSANE app.
-   * @return return an arraylist of bytes to be deserialized
-   */
-  public ArrayList<byte[]> getRemoteDataManager() {
-    try {
-      registry = LocateRegistry.getRegistry("localhost", 5099);
-    } catch (RemoteException e) {
-      e.printStackTrace();
-    }
-    try {
-      for (String bindingName : registry.list()) {
-        if (bindingName.equals("dataManager")) {
-          RemoteSolutionDataManager stub = (RemoteSolutionDataManager) registry.lookup(bindingName);
-          ArrayList<byte[]> rcv = stub.sendRemoteByte();
-          return rcv;
+    
+    //System.out.println("Número de nós (Rank = " + this.rank + ": " + nLocalNodes);
+    //System.out.println("Número total de nós(Rank = " + this.rank + ": " + model.getNumberOfNodes());
+    //Writing number of local nodes
+    dS.writeInt(nLocalNodes);
+    
+    //Writing Nodes displacements and state variable
+    for (Node node : model.getNodesList()) {
+      if ((int) node.getNodeValuesObject(Node.RANK) == this.rank) {
+        
+        dS.writeUTF(node.getLabel());
+        for (double displacement : node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue()) {
+          dS.writeDouble(displacement);
+        }
+        
+        for (double reactions : node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue()) {
+          dS.writeDouble(reactions);
         }
       }
-    } catch (RemoteException | NotBoundException e) {
-      e.printStackTrace();
     }
-    return null;
+    
+    byte[] bytes = oS.getBuffer();
+    dS.close();
+    this.data.add(bytes);
   }
   
+  
+  /**Method to Read Results from Parallel Solution.
+   * @param model model instance
+   * @throws IOException Exception in I/O
+   */
+  public void deserializeResults(Model model) throws IOException {
+    for (byte[] data : this.getData()) {
+      ByteArrayInputStream iS = new ByteArrayInputStream(data);
+      DataInputStream dS = new DataInputStream(iS);
+      
+      //Reading number of nodes
+      int nodeSize = dS.readInt();
+      
+      for (int i = 0; i < nodeSize; i++) {
+        String nodeLabel = dS.readUTF();
+        Node node = model.getNode(nodeLabel);
+        //Setting State Variable
+        for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+          double value = dS.readDouble();
+          node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, value);
+        }
+        
+        for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+          double value = dS.readDouble();
+          node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).setPointValueAsDouble(j, value);
+        }
+      }
+      dS.close();
+    }
+  }
+
   
   /**Method to send remote results to INSANE.
-   * @param arrData arraylist of arrays byte with serialized results
    */
-  public void sendRemoteResults(ArrayList<byte[]> arrData) {
+  public void sendResults() {
     try {
       registry = LocateRegistry.getRegistry("localhost", 5099);
     } catch (RemoteException e) {
@@ -636,7 +573,7 @@ public class SolutionDataManager implements RemoteSolutionDataManager, Serializa
       for (String bindingName : registry.list()) {
         if (bindingName.equals("dataManager")) {
           RemoteSolutionDataManager stub = (RemoteSolutionDataManager) registry.lookup(bindingName);
-          stub.setRemoteByte(arrData);
+          stub.setRemoteByte(this.data);
 
         }
       }
@@ -645,6 +582,7 @@ public class SolutionDataManager implements RemoteSolutionDataManager, Serializa
     }
   }
   
+
   
   /**Own implementation of ByteArrayOutputStream with buffer size.
    * @author gabriela
