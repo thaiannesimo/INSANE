@@ -11,7 +11,6 @@
 
 package br.ufmg.dees.insane.solution;
 
-import br.ufmg.dees.insane.assembler.ParallelAssembler;
 import br.ufmg.dees.insane.solution.datamanager.SolutionDataManager;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -33,94 +32,110 @@ public class ParallelSolutionApplication {
    * @throws Exception Exception
    */
   public static void main(String[] args) throws Exception {
-    MPI.Init(args);
-    SolutionDataManager dataManager = new SolutionDataManager();
-    dataManager.rank = MPI.COMM_WORLD.getRank();
-    dataManager.size =  MPI.COMM_WORLD.getSize();
-    ParallelSolution solution = ParallelSolutionApplication.getParallelSolution(dataManager);
-    
-    long start;
+    long start, start2;
     long end;
+    long all;
+    all = System.nanoTime();
+    MPI.Init(args);
     
+    start = System.nanoTime();
+    ParallelSolution solution = ParallelSolutionApplication.getParallelSolution();
+    ParallelSolutionApplication.tempos.add(System.nanoTime() - start);
+   
     //Solving each LoadCombination
+    start2 = System.nanoTime();
     for (LoadCombination loadCombination: solution.getAssembler().getModel().getLoadCombinationsList()) {
       solution.setLoadCombination(loadCombination);
       start = System.nanoTime();
       solution.executeParallel();
       end = System.nanoTime();
       ParallelSolutionApplication.tempos.add(end - start);
-      
-      //Serializing Results
-      start = System.nanoTime();
-      dataManager.writeResults((ParallelAssembler) solution.getAssembler());
-      end = System.nanoTime();
-      ParallelSolutionApplication.tempos.add(end - start);
     }
-    ParallelSolutionApplication.gatterResults(dataManager, solution.getAssembler().getModel().getLoadCombinationsList().size());
+    ParallelSolutionApplication.tempos.add(System.nanoTime() - start2);
+    
+    start = System.nanoTime();
+    ParallelSolutionApplication.gatherResults(solution.dataManager);
+    ParallelSolutionApplication.tempos.add(System.nanoTime() - start);
     
     //Sending data to INSANE
     start = System.nanoTime();
-    dataManager.sendResults();
+    if (solution.dataManager.getRank() == 0) {
+      solution.dataManager.sendResults();
+    }
     end = System.nanoTime();
     ParallelSolutionApplication.tempos.add(end - start);
     
-    System.out.println("Rank " + dataManager.rank + " " + ParallelSolutionApplication.tempos.toString());
+    ParallelSolutionApplication.tempos.add(System.nanoTime() - all);
+    System.out.println("<Rank_" + solution.dataManager.getRank() + ": " + ParallelSolutionApplication.tempos.toString());
     MPI.Finalize();
-
   }
   
   /**Method to Receive and Scatter all ParallelSolutions.
-   * @param dataManager instance of SolutionDataManager
    * @return a new instance of ParallelSolution
    * @throws Exception Excpetion in MPI
    */
-  public static ParallelSolution getParallelSolution(SolutionDataManager dataManager) throws Exception {
+  public static ParallelSolution getParallelSolution() throws Exception {
     byte[] data = null;
     long start;
-    ArrayList<byte[]> dataToSend = null;
+    SolutionDataManager dataManager = new SolutionDataManager();
+    dataManager.setRank(MPI.COMM_WORLD.getRank());
+    dataManager.setSize(MPI.COMM_WORLD.getSize());
     //Receiving the DataManager from INSANE
-    if (dataManager.rank == 0) {
-      start = System.nanoTime();
-      dataToSend = dataManager.getDataManager();
-      ParallelSolutionApplication.tempos.add(System.nanoTime() - start);
-      data = ParallelSolutionApplication.scatterData(dataManager, dataToSend);
-    } else {
-     
-      data = ParallelSolutionApplication.scatterData(dataManager, dataToSend);
-    }
     start = System.nanoTime();
-    ParallelSolution solution = dataManager.readData(data);
+    if (dataManager.getRank() == 0) {
+      data = ParallelSolutionApplication.scatterData(dataManager);
+    } else {
+      data = ParallelSolutionApplication.scatterData(dataManager);
+    }
     ParallelSolutionApplication.tempos.add(System.nanoTime() - start);
+    
+    start = System.nanoTime();
+    ParallelSolution solution = dataManager.deserializeDomain(data);
+    ParallelSolutionApplication.tempos.add(System.nanoTime() - start);
+    
+    
+    solution.setDataManager(dataManager);
     dataManager.clearData();
     return solution;
   }
  
   /**MPI method to send data to others MPI processes.
    * @param dataManager Data Manager of the solution
-   * @param dataToSend ArrayList of bytes from the serialized problem
    * @return an instance of solution
    * @throws Exception Exception in I/O
    */
-  public static byte[] scatterData(SolutionDataManager dataManager, ArrayList<byte[]> dataToSend) throws Exception {
-    int rank = dataManager.rank;
-    int size = dataManager.size;
-    if (rank == 0) {
-      long start = System.nanoTime();
-      for (int i = 1; i < size; i++) {
-        byte[] send = dataToSend.get(i);
+  public static byte[] scatterData(SolutionDataManager dataManager) throws Exception {
+    long start;
+    
+    if (dataManager.getRank() == 0) {
+      
+      start = System.nanoTime();
+      dataManager.getSerializedDomains();
+      ParallelSolutionApplication.tempos.add(System.nanoTime() - start);
+    }
+    start = System.nanoTime();
+    MPI.COMM_WORLD.barrier();
+    ParallelSolutionApplication.tempos.add(System.nanoTime() - start);
+    
+    
+    if (dataManager.getRank() == 0) {
+      start = System.nanoTime();
+      for (int i = 1; i < dataManager.getSize(); i++) {
+        byte[] send = dataManager.getData().get(i);
         MPI.COMM_WORLD.send(send, send.length, MPI.BYTE, i, 1000);
       }
-      long end = System.nanoTime();
-      ParallelSolutionApplication.tempos.add(end - start);
-      return dataToSend.get(0);
+      ParallelSolutionApplication.tempos.add(System.nanoTime() - start);
+      
+      return dataManager.getData().get(0);
     } else {
-      long start = System.nanoTime();
+      
+      start = System.nanoTime();
       Status status = MPI.COMM_WORLD.probe(0, 1000);
       int length = status.getCount(MPI.BYTE);
       byte[] data = new byte[length];
       MPI.COMM_WORLD.recv(data, data.length, MPI.BYTE, 0, 1000);
-      long end = System.nanoTime();
-      ParallelSolutionApplication.tempos.add(end - start);
+      
+      ParallelSolutionApplication.tempos.add(System.nanoTime() - start);
       
       return data;
     }
@@ -128,17 +143,19 @@ public class ParallelSolutionApplication {
 
   /**MPI Method to gatter all results from ranks to rank 0.
    * @param dataManager the instance of SolutionDataManager
-   * @param numLoadCombination number of LoadCombinations
    * @throws Exception Exception in MPI
    */
-  public static void gatterResults(SolutionDataManager dataManager, int numLoadCombination) throws Exception {
-    int rank = dataManager.rank;
-    int size = dataManager.size;
+  public static void gatherResults(SolutionDataManager dataManager) throws Exception {
+    int numLoadConditions = dataManager.getData().size();
     //Rank 0 Receiving Results
-    if (rank == 0) {
-      long start = System.nanoTime();
-      for (int i = 1; i < size; i++) {
-        for (int j = 0; j < numLoadCombination; j++) {
+    
+    long start = System.nanoTime();
+    MPI.COMM_WORLD.barrier();
+    ParallelSolutionApplication.tempos.add(System.nanoTime() - start);
+    
+    if (dataManager.getRank() == 0) {
+      for (int i = 1; i < dataManager.getSize(); i++) {
+        for (int j = 0; j <  numLoadConditions; j++) {
           Status status = MPI.COMM_WORLD.probe(i, 100);
           int length = status.getCount(MPI.BYTE);
           byte[] data = new byte[length];
@@ -146,12 +163,10 @@ public class ParallelSolutionApplication {
           dataManager.getData().add(data);
         }
       }
-      long end = System.nanoTime();
-      ParallelSolutionApplication.tempos.add(end - start);
       
     //Other Ranks Sending Results  
     } else {
-      for (int i = 0; i < numLoadCombination; i++) {
+      for (int i = 0; i < dataManager.getData().size(); i++) {
         byte[] send = dataManager.getData().get(i);
         MPI.COMM_WORLD.send(send, send.length, MPI.BYTE, 0, 100);
       }
