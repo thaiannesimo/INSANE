@@ -608,7 +608,7 @@ public class SurfaceDiscontinuityByGfem {
           if (dofLabel.startsWith("D")) {
             elementEnrichmentLabels.addElement("std");
           } else {
-            if (dofLabel.startsWith("e")) {
+            if (dofLabel.startsWith("Poly")) {
               elementEnrichmentLabels.addElement("Poly");
             }
             if (dofLabel.startsWith("Branch")) {
@@ -1861,6 +1861,9 @@ public class SurfaceDiscontinuityByGfem {
     if (this.polynomialEnrichmentDegree > 1) {
       nodesToBeEnrichedWithPolynomialFunction.addAll(model.getNodesList());
     }
+    polyEnrichment.setPolynomialEnrichmentDegree(polynomialEnrichmentDegree);
+    signEnrichment.setPolynomialEnrichmentDegree(polynomialEnrichmentDegree);
+    
     ArrayList<Node> nodesToBeEnrichedWithSignFunction = new ArrayList<Node>();
     ArrayList<Node> nodesToBeEnrichedWithBranchFunction = new ArrayList<Node>();
     ArrayList<Node> nodesToBeEnrichedWithBlendBranchFunction = new ArrayList<Node>();
@@ -3987,7 +3990,7 @@ public class SurfaceDiscontinuityByGfem {
         String dofLabel = element.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getStringPointValue(j);
         if (dofLabel.startsWith("D")) {
           stdVariables.addElement(cont, element.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
-        } else if (dofLabel.startsWith("e")) {
+        } else if (dofLabel.startsWith("Poly")) {
           stdVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
         } else if (dofLabel.startsWith("Branch") || dofLabel.startsWith("Sign")) {
           enrVariables.addElement(cont, element.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
@@ -4043,7 +4046,7 @@ public class SurfaceDiscontinuityByGfem {
         String dofLabel = elm.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getStringPointValue(j);
         if (dofLabel.startsWith("D")) {
           stdVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
-        } else if (dofLabel.startsWith("e")) {
+        } else if (dofLabel.startsWith("Poly")) {
           stdVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
         } else if (dofLabel.startsWith("Branch") || dofLabel.startsWith("Sign")) {
           enrVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
@@ -6180,6 +6183,26 @@ public class SurfaceDiscontinuityByGfem {
    */
   public double getDisplacedMeshScaleFactor() {
     return displacedMeshScaleFactor;
+  }
+  
+  /**
+   * Returns the displacement for the provided point.
+   * @param b global coordinates of the provided point
+   * @param e1 is the element that owns the provided point
+   * @param pointIsAbove the value for the provided point position: above or below the surface discontinuity 
+   * @return the displacement for the provided point
+   */
+  public IMatrix giveMeDisplacement(double[] b, Element e1, Integer pointIsAbove) {
+    double[] g = e1.getNaturalCoords(new IPoint3d(b[0], b[1], b[2])).getCoords();
+    double[] nodalDisplacementOnDouble = e1.getStateVariables();
+    IVector displacement = null;
+    IMatrix shapeFunction = ((EnrichedShape3D) e1.getShape()).getShapeFunction(g, e1, pointIsAbove);
+    IMatrix cN = e1.getLocalCartesianNodalCoordsMatrix();
+    IMatrix localDerivates = new IMatrix(IMatrix.identity(3));
+    IMatrix shapeFunc = e1.getAnalysisModel().getStateVariablesOperator(localDerivates, shapeFunction, cN);
+    IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
+    displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
+    return displacement.toMatrix();
   }
   
 }

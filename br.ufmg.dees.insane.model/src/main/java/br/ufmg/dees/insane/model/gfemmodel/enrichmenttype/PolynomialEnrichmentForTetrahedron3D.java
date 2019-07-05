@@ -147,8 +147,38 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
+    double a = naturalCoordsInGlobalCoords.getElement(0);
+
+    ArrayList<Double> xDerivedMult = new ArrayList<Double>();
+
+    double xi = currentNode.getX();
+
+    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+    double h = scf.getDoublePointValue(0);
+    
+    int exponent = this.polynomialEnrichmentDegree - 1;
+    int counter = this.polynomialEnrichmentDegree - 1;
+
+    for (int contParameter = 0; contParameter < counter; contParameter++) {
+      double xDev1 = exponent * Math.pow((1 / h), exponent) * Math.pow((a - xi), (exponent - 1));
+      double xDev2 = 0;
+      double xDev3 = 0;
+      xDerivedMult.add(xDev1);
+      xDerivedMult.add(xDev2);
+      xDerivedMult.add(xDev3);
+      exponent++;
+    }
+
+    // all nodal dofs have the same multiplier, then:
+    ArrayList<ArrayList<Double>> generalXDerivedMult = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalXDerivedMult.add(xDerivedMult);
+    }
+
+    return generalXDerivedMult;
   }
 
   @Override
@@ -183,8 +213,38 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
+    double b = naturalCoordsInGlobalCoords.getElement(1);
+
+    ArrayList<Double> yDerivedMult = new ArrayList<Double>();
+
+    double yi = currentNode.getY();
+
+    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+    double h = scf.getDoublePointValue(0);
+    
+    int exponent = this.polynomialEnrichmentDegree - 1;
+    int counter = this.polynomialEnrichmentDegree - 1;
+
+    for (int contParameter = 0; contParameter < counter; contParameter++) {
+      double yDev1 = 0;
+      double yDev2 = exponent * Math.pow((1 / h), exponent) * Math.pow((b - yi), (exponent - 1));
+      double yDev3 = 0;
+      yDerivedMult.add(yDev1);
+      yDerivedMult.add(yDev2);
+      yDerivedMult.add(yDev3);
+      exponent++;
+    }
+
+    // all nodal dofs have the same multiplier, then:
+    ArrayList<ArrayList<Double>> generalYDerivedMult = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalYDerivedMult.add(yDerivedMult);
+    }
+
+    return generalYDerivedMult;
   }
 
   @Override
@@ -219,8 +279,38 @@ public class PolynomialEnrichmentForTetrahedron3D extends EnrichmentType {
 
   @Override
   public ArrayList<ArrayList<Double>> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode) {
-    // TODO Auto-generated method stub
-    return null;
+    double c = naturalCoordsInGlobalCoords.getElement(2);
+
+    ArrayList<Double> zDerivedMult = new ArrayList<Double>();
+
+    double zi = currentNode.getZ();
+
+    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+    double h = scf.getDoublePointValue(0);
+    
+    int exponent = this.polynomialEnrichmentDegree - 1;
+    int counter = this.polynomialEnrichmentDegree - 1;
+
+    for (int contParameter = 0; contParameter < counter; contParameter++) {
+      double zDev1 = 0;
+      double zDev2 = 0;
+      double zDev3 = exponent * Math.pow((1 / h), exponent) * Math.pow((c - zi), (exponent - 1));
+      zDerivedMult.add(zDev1);
+      zDerivedMult.add(zDev2);
+      zDerivedMult.add(zDev3);
+      exponent++;
+    }
+
+    // all nodal dofs have the same multiplier, then:
+    ArrayList<ArrayList<Double>> generalZDerivedMult = new ArrayList<ArrayList<Double>>();
+
+    int originalDofs = currentNode.getNumberOfOnlyFemDofs();
+
+    for (int i = 0; i < originalDofs; i++) {
+      generalZDerivedMult.add(zDerivedMult);
+    }
+
+    return generalZDerivedMult;
   }
 
   @Override
