@@ -3973,45 +3973,43 @@ public class SurfaceDiscontinuityByGfem {
     
     double[] naturalCoords = element.getNaturalCoords(new IPoint3d(point)).getCoords();
     
-    //int pointIsAbove = this.getGeometryHandler().pointAbove(new Point_3(point[0], point[1], point[2]));
+    int pointIsAbove = 1;
     
-    IMatrix shape = ((EnrichedShape) element.getShape()).getShapeFunction(naturalCoords, element);
+    IMatrix shape = ((EnrichedShape3D) element.getShape()).getShapeFunction(naturalCoords, element, pointIsAbove);
     IMatrix n = element.getAnalysisModel().getStateVariablesOperator(null, shape, null);
 
     IVector variables = new IVector(n.getNumCol());
-    IVector stdVariables = new IVector(variables.getSize());
-    IVector enrVariables = new IVector(variables.getSize());
-    stdVariables.zero();
-    enrVariables.zero();
+    IVector continuousVariables = new IVector(variables.getSize());
+    IVector discontinuousVariables = new IVector(variables.getSize());
+    continuousVariables.zero();
+    discontinuousVariables.zero();
     int cont = 0;
     for (int i = 0; i < element.getIncidence().size(); i++) {
       for (int j = 0; j < element.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
         variables.addElement(cont, element.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
         String dofLabel = element.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getStringPointValue(j);
-        if (dofLabel.startsWith("D")) {
-          stdVariables.addElement(cont, element.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
-        } else if (dofLabel.startsWith("Poly")) {
-          stdVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+        if (dofLabel.startsWith("D") || dofLabel.startsWith("Poly")) {
+          continuousVariables.addElement(cont, element.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
         } else if (dofLabel.startsWith("Branch") || dofLabel.startsWith("Sign")) {
-          enrVariables.addElement(cont, element.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+          discontinuousVariables.addElement(cont, element.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
         }
         cont++;
       }
     }
 
     //IVector displacement = n.mul(variables);
-    //IVector stdDisplacement = n.mul(stdVariables);
-    IVector enrDisplacement = n.mul(enrVariables);
+    //IVector continuousDisplacement = n.mul(continuousVariables);
+    IVector discontinuousDisplacement = n.mul(discontinuousVariables);
     
     /*System.out.println("///////////////////////////////////////////////////////////////////////////////////////// ");
     System.out.println("===> Total displacement at point " + point[0] + " "+ point[1] + " " + point[2] + " " + " = " + displacement.toString());
-    System.out.println("Standard part of displacement at " + point[0] + " "+ point[1] + " " + point[2] + " " + " = " + stdDisplacement.toString());
-    System.out.println("Enriched part of displacement at " + point[0] + " "+ point[1] + " " + point[2] + " " + " = " + enrDisplacement.toString());
-    System.out.println("======> The displacement jump at " + point[0] + " "+ point[1] + " " + point[2] + " " + " = " + enrDisplacement.toString());
+    System.out.println("Continuous part of displacement at " + point[0] + " "+ point[1] + " " + point[2] + " " + " = " + continuousDisplacement.toString());
+    System.out.println("Discontinuous part of displacement at " + point[0] + " "+ point[1] + " " + point[2] + " " + " = " + discontinuousDisplacement.toString());
+    System.out.println("======> The displacement jump at " + point[0] + " "+ point[1] + " " + point[2] + " " + " = " + discontinuousDisplacement.toString());
     System.out.println("======> The point is above crack " + " = " + pointIsAbove);
     System.out.println("///////////////////////////////////////////////////////////////////////////////////////// ");*/
     
-    return enrDisplacement;
+    return discontinuousDisplacement;
   }
   
   /**
@@ -4029,45 +4027,43 @@ public class SurfaceDiscontinuityByGfem {
     
     double[] naturalCoords = elm.getNaturalCoords(new IPoint3d(point)).getCoords();
     
-    //int pointIsAbove = this.getGeometryHandler().pointAbove(new Point_3(point[0], point[1], point[2]));
+    int pointIsAbove = 1;
     
-    IMatrix shape = ((EnrichedShape3D) elm.getShape()).getShapeFunctionOnSurfaceDiscontinuity(naturalCoords, elm);
+    IMatrix shape = ((EnrichedShape3D) element.getShape()).getShapeFunction(naturalCoords, element, pointIsAbove);
     IMatrix n = elm.getAnalysisModel().getStateVariablesOperator(null, shape, null);
 
     IVector variables = new IVector(n.getNumCol());
-    IVector stdVariables = new IVector(variables.getSize());
-    IVector enrVariables = new IVector(variables.getSize());
-    stdVariables.zero();
-    enrVariables.zero();
+    IVector continuousVariables = new IVector(variables.getSize());
+    IVector discontinuousVariables = new IVector(variables.getSize());
+    continuousVariables.zero();
+    discontinuousVariables.zero();
     int cont = 0;
     for (int i = 0; i < elm.getIncidence().size(); i++) {
       for (int j = 0; j < elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getSize(); j++) {
         variables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
         String dofLabel = elm.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS).getStringPointValue(j);
-        if (dofLabel.startsWith("D")) {
-          stdVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
-        } else if (dofLabel.startsWith("Poly")) {
-          stdVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+        if (dofLabel.startsWith("D") || dofLabel.startsWith("Poly")) {
+          continuousVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
         } else if (dofLabel.startsWith("Branch") || dofLabel.startsWith("Sign")) {
-          enrVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+          discontinuousVariables.addElement(cont, elm.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
         }
         cont++;
       }
     }
 
     /*IVector displacement = n.mul(variables);
-    IVector stdDisplacement = n.mul(stdVariables);*/
-    IVector enrDisplacement = n.mul(enrVariables);
+    IVector continuousDisplacement = n.mul(continuousVariables);*/
+    IVector discontinuousDisplacement = n.mul(discontinuousVariables);
     
     /*System.out.println("///////////////////////////////////////////////////////////////////////////////////////// ");
     System.out.println("===> Total displacement at point " + point[0] + " " + point[1] + " " + point[2] + " " + " = " + displacement.toString());
-    System.out.println("Standard part of displacement at " + point[0] + " " + point[1] + " " + point[2] + " " + " = " + stdDisplacement.toString());
-    System.out.println("Enriched part of displacement at " + point[0] + " " + point[1] + " " + point[2] + " " + " = " + enrDisplacement.toString());
-    System.out.println("======> The displacement jump at " + point[0] + " " + point[1] + " " + point[2] + " " + " = " + enrDisplacement.toString());
+    System.out.println("Continuous part of displacement at " + point[0] + " " + point[1] + " " + point[2] + " " + " = " + continuousDisplacement.toString());
+    System.out.println("Discontinuous part of displacement at " + point[0] + " " + point[1] + " " + point[2] + " " + " = " + discontinuousDisplacement.toString());
+    System.out.println("======> The displacement jump at " + point[0] + " " + point[1] + " " + point[2] + " " + " = " + discontinuousDisplacement.toString());
     //System.out.println("======> The point is above crack " + " = " + pointIsAbove);
     System.out.println("///////////////////////////////////////////////////////////////////////////////////////// ");*/
     
-    return enrDisplacement;
+    return discontinuousDisplacement;
   }
 
   /**
