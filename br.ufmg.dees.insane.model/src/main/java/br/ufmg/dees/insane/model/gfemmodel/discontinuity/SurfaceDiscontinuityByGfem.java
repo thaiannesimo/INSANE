@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.geometry.surface3d.Facet;
 import br.ufmg.dees.insane.geometry.surface3d.FacetEdge;
 import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
 import br.ufmg.dees.insane.geometry.surface3d.Vertex;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
@@ -5482,38 +5483,119 @@ public class SurfaceDiscontinuityByGfem {
    */
   private boolean verifiesPropagationCriterion(double ft) throws Exception {
     double tensileStrength = ft;
-    int countTipVertices = 0;
-    int countTrue = 0;
+    int numberOfTipVertices = 0;
+    int numberOfTipVerticesThatReachedPropagationCriteria = 0;
     ListIterator<Vertex> currentTipVertices = this.getSurfaceTip().listIterator();
     while (currentTipVertices.hasNext()) {
       Vertex currentTipVertex = currentTipVertices.next();
-      if (!currentTipVertex.isOutsideBoundaries()) {
+      if (currentTipVertex.isInsideBoundaries() && !currentTipVertex.isOnBoundary()) {
         Element elmThatOwnsVertex = this.getElementThatOwnsPoint(currentTipVertex.getCoords().getCoords());
         currentTipVertex.setElementThatOwnsMe(elmThatOwnsVertex.getLabel());
-        IPoint3d natCoords = elmThatOwnsVertex.getNaturalCoords(currentTipVertex.getCoords());
-        IVector stressVector = elmThatOwnsVertex.getPointDualInternalVariables(natCoords.getCoords());
-        IMatrix stressTensor = elmThatOwnsVertex.getAnalysisModel().getActiveDualInternalVariablesTensor(stressVector);
-        IMatrix stressTensor3D = new IMatrix(3, 3);
-        for (int i = 0; i < 3; i++) {
-          for (int j = 0; j < 3; j++) {
-            stressTensor3D.setElement(i, j, stressTensor.getElement(i, j));
-          }
-        }
-        IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor3D);
-        IMatrix principalStresses = eigenValues.getD();
-        for (int i = 0; i < principalStresses.getNumRow(); i++) {
-          for (int j = 0; j < principalStresses.getNumCol(); j++) {
-            if (i == j) {
-              if (principalStresses.getElement(i, j) >= tensileStrength) {
-                countTrue++;
+        Map<Element, List<Degeneration>> integrationPointsMap = getClosestIntegrationPointsAheadOfCrackTipVertex(currentTipVertex);
+        int countIntegrationPointsThatReachedPropagationCriteria = 0;
+        for (Element elm : integrationPointsMap.keySet()) {
+          ListIterator<Degeneration> dgns = integrationPointsMap.get(elm).listIterator();
+          boolean stopDgns = false;
+          while (dgns.hasNext() && !stopDgns) {
+            Degeneration dg = dgns.next();
+            IVector stresses = ((GFemElement) elm).getDegenerationDualInternalVariables(dg);
+            IMatrix stressTensor = elm.getAnalysisModel().getActiveDualInternalVariablesTensor(stresses);
+            IMatrix stressTensor3d = new IMatrix(3, 3);
+            for (int i = 0; i < 3; i++) {
+              for (int j = 0; j < 3; j++) {
+                stressTensor3d.setElement(i, j, stressTensor.getElement(i, j));
               }
             }
+            IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor3d);
+            IMatrix principalStresses = eigenValues.getD();
+            double sigma1 = Double.NEGATIVE_INFINITY;
+            for (int i = 0; i < principalStresses.getNumRow(); i++) {
+              for (int j = 0; j < principalStresses.getNumCol(); j++) {
+                if (i == j) {
+                  if (principalStresses.getElement(i, j) > sigma1) {
+                    sigma1 = principalStresses.getElement(i, j);
+                  }
+                }
+              }
+            }
+            if (sigma1 >= tensileStrength) {
+              countIntegrationPointsThatReachedPropagationCriteria++;
+              stopDgns = true;
+            }
           }
+        } 
+        numberOfTipVertices++;
+        if (countIntegrationPointsThatReachedPropagationCriteria > 0) {
+          numberOfTipVerticesThatReachedPropagationCriteria++;
         }
-        countTipVertices++;
       }
     }
-    return (countTrue >= countTipVertices);
+    if (numberOfTipVerticesThatReachedPropagationCriteria > 0) {
+      System.out.println("number of tip vertices = " + numberOfTipVertices);
+      System.out.println("number of tip vertices that reached propagation criterion = " + numberOfTipVerticesThatReachedPropagationCriteria);
+    }
+    return (numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices));
+  }
+  
+  /**
+   * Returns a list of integration points located ahead of the provided crack tip vertex and the element that owns the integration points.
+   * @param crackTipVertex the provided crack tip vertex
+   * @return a map containing a list of integration points located ahead of the provided crack tip vertex and the element that owns the integration points
+   */
+  private Map<Element, List<Degeneration>> getClosestIntegrationPointsAheadOfCrackTipVertex(Vertex crackTipVertex) {
+    Map<Element, List<Degeneration>> map = new HashMap<Element, List<Degeneration>>();
+    double multFactor = 0.5;
+    while (map.isEmpty()) {
+      IVector p = crackTipVertex.getCoords().toVector();
+      IVector dj = new IVector(3);
+      dj.set(crackTipVertex.getConormalVector());
+      dj.scale(crackTipVertex.getPrescribedCrackFrontAdvance());
+      IVector refPosition = p.add2(dj.scale2(multFactor));
+      IPoint3d refPoint = new IPoint3d(refPosition.getVector());
+      double radius = multFactor * crackTipVertex.getPrescribedCrackFrontAdvance();
+      List<Degeneration> dgList = new ArrayList<Degeneration>();
+      Element elm = this.getElementThatOwnsPoint(refPoint.getCoords());
+      List<Element> elmsList = new ArrayList<Element>();
+      elmsList.addAll(getNeighborsOf(elm));
+      elmsList.add(0, elm);
+      boolean stopElms = false;
+      ListIterator<Element> elms = elmsList.listIterator();
+      while (elms.hasNext() && !stopElms) {
+        Element el = elms.next();
+        ListIterator<Degeneration> dgns = el.getDegenerations().listIterator();
+        while (dgns.hasNext()) {
+          Degeneration dg = (Degeneration) dgns.next();
+          INaturalCoords nCoords = dg.getRepresentation().getNaturalcoords();
+          IVector cCoords = el.getCartesianPointCoords(nCoords.toDouble());
+          IPoint3d iPoint = new IPoint3d(cCoords.getVector());
+          if (pointIsInsideSphere(iPoint, refPoint, radius)) {
+            dgList.add(dg);
+          }
+        }
+        if (!dgList.isEmpty()) {
+          map.put(el, dgList);
+          stopElms = true;
+        }
+      }
+      if (map.isEmpty()) {
+        multFactor = multFactor * 2.0;
+      }
+    }
+    return map;
+  }
+  
+  /**
+   * Test if a provided point in inside the provided circle.
+   * @param point the provided point
+   * @param spherecenter the center of the provided sphere
+   * @param sphereRadius the radius of the provided sphere
+   * @return true if the provided point is inside the provided circle and false if it isn't
+   */
+  private boolean pointIsInsideSphere(IPoint3d point, IPoint3d spherecenter, double sphereRadius) {
+    double x1 = Math.pow((point.getX() - spherecenter.getX()), 2); 
+    double y1 = Math.pow((point.getY() - spherecenter.getY()), 2); 
+    double z1 = Math.pow((point.getZ() - spherecenter.getZ()), 2);
+    return ((x1 + y1 + z1) <= Math.pow(sphereRadius, 2));
   }
 
   /**
