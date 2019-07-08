@@ -222,8 +222,8 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     int dgNumber = 0;
     if(this.getIPNumber() == null) {
       int[] integrationOrderDefault = new int[3];
-      integrationOrderDefault[0] = 2;
-      integrationOrderDefault[1] = 2;
+      integrationOrderDefault[0] = 6;
+      integrationOrderDefault[1] = 6;
       dgNumber = integrationOrderDefault[0] * integrationOrderDefault[1];
       this.setIPNumber(integrationOrderDefault);
     } else {
