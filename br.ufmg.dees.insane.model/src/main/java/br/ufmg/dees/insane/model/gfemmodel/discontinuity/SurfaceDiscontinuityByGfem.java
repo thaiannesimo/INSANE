@@ -239,6 +239,11 @@ public class SurfaceDiscontinuityByGfem {
   private List<double[]> verticesDisplacementCorrelationMethodPoints;
   
   /**
+   * The list of the integration points used for crack initiation computations.
+   */
+  private List<double[]> integrationPointsForCrackInitiation;
+  
+  /**
    * The list of the Stress Intensity Factors computed at the tip of this surface discontinuity.
    */
   private Map<Vertex, double[]> sIFsAtVertices;
@@ -354,6 +359,7 @@ public class SurfaceDiscontinuityByGfem {
     this.signEnrichment.setDiscontinuity(this);
     this.branchEnrichment.setDiscontinuity(this);
     this.verticesDisplacementCorrelationMethodPoints = new ArrayList<double[]>();
+    this.integrationPointsForCrackInitiation = new ArrayList<double[]>();
     this.discardBranchEnrichedElementsOnDcmComputations = discardBranchEnrichedElementsOnDcmComputations;
     this.treatBlendingElements = treatBlendingElements;
     this.offsetSurfaceDiscontinuity = offsetSurfaceDiscontinuity;
@@ -416,6 +422,7 @@ public class SurfaceDiscontinuityByGfem {
     this.signEnrichment.setDiscontinuity(this);
     this.branchEnrichment.setDiscontinuity(this);
     this.verticesDisplacementCorrelationMethodPoints = new ArrayList<double[]>();
+    this.integrationPointsForCrackInitiation = new ArrayList<double[]>();
     this.discardBranchEnrichedElementsOnDcmComputations = discardBranchEnrichedElementsOnDcmComputations;
     this.treatBlendingElements = treatBlendingElements;
     this.offsetSurfaceDiscontinuity = offsetSurfaceDiscontinuity;
@@ -5482,6 +5489,7 @@ public class SurfaceDiscontinuityByGfem {
    * @throws Exception throws the exception
    */
   private boolean verifiesPropagationCriterion(double ft) throws Exception {
+    List<double[]> iPointsList = new ArrayList<double[]>();
     double tensileStrength = ft;
     int numberOfTipVertices = 0;
     int numberOfTipVerticesThatReachedPropagationCriteria = 0;
@@ -5522,6 +5530,9 @@ public class SurfaceDiscontinuityByGfem {
               countIntegrationPointsThatReachedPropagationCriteria++;
               stopDgns = true;
             }
+            INaturalCoords nCoords = dg.getRepresentation().getNaturalcoords();
+            IVector cCoords = elm.getCartesianPointCoords(nCoords.toDouble());
+            iPointsList.add(cCoords.getVector());
           }
         } 
         numberOfTipVertices++;
@@ -5534,7 +5545,11 @@ public class SurfaceDiscontinuityByGfem {
       System.out.println("number of tip vertices = " + numberOfTipVertices);
       System.out.println("number of tip vertices that reached propagation criterion = " + numberOfTipVerticesThatReachedPropagationCriteria);
     }
-    return (numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices));
+    boolean result = numberOfTipVerticesThatReachedPropagationCriteria >= Math.round(0.5 * numberOfTipVertices);
+    if (result == true) {
+      this.setIntegrationPointsForCrackInitiation(iPointsList);
+    }
+    return result;
   }
   
   /**
@@ -6281,6 +6296,22 @@ public class SurfaceDiscontinuityByGfem {
     IVector nodalDisplacementOnDoubleVec = new IVector(nodalDisplacementOnDouble);
     displacement = shapeFunc.mul(nodalDisplacementOnDoubleVec);
     return displacement.toMatrix();
+  }
+
+  /**
+   * Returns the list of the integration points used for crack initiation computations.
+   * @return the integrationPointsForCrackInitiation
+   */
+  public List<double[]> getIntegrationPointsForCrackInitiation() {
+    return integrationPointsForCrackInitiation;
+  }
+
+  /**
+   * Sets the list of the integration points used for crack initiation computations.
+   * @param integrationPointsForCrackInitiation the integrationPointsForCrackInitiation to set
+   */
+  public void setIntegrationPointsForCrackInitiation(List<double[]> integrationPointsForCrackInitiation) {
+    this.integrationPointsForCrackInitiation = integrationPointsForCrackInitiation;
   }
   
 }

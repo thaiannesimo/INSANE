@@ -133,6 +133,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
         fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity2();
         //fillVtkUpdatedTipPointsFileFromSurfaceDiscontinuity();
         //fillVtkTriangleError1FileFromSurfaceDiscontinuity();
+        fillVtkIntegrationPointsCrackInitiationFileFromSurfaceDiscontinuity();
       }
       
     }
@@ -1423,6 +1424,41 @@ public class PersistenceAsVtk extends PersistenceAsXml {
 
     } catch (Exception e) {
       System.out.println("Error fill file from Surface Discontinuities by GFEM output data");
+    }
+  }
+  
+  /**
+   * This method fills a VTK file with a list of the integration points used for crack initiation computations.
+   */
+  public void fillVtkIntegrationPointsCrackInitiationFileFromSurfaceDiscontinuity() {
+    if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
+      // define output filename
+      StringBuilder sbBaseFileName = new StringBuilder();
+      sbBaseFileName.append(super.getPath()).append(File.separator).append("RESULTS").append(File.separator).append("CRACK_INITIATION").append(File.separator);
+      File directory = new File(String.valueOf(sbBaseFileName));
+      if (!directory.exists()) {
+        directory.mkdir();
+      }
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      StringBuilder completeFilename1 = new StringBuilder(sbBaseFileName);
+      if (this.getSolution() instanceof StaticEquilibriumPath) { 
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        if (nStep > 0) {
+          completeFilename1.append("STEP-").append(fmt.format(nStep - 1));
+        }
+      }
+      completeFilename1.append("-Integration_Points");
+      completeFilename1.append(".vtk");
+      
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
+      
+      List<double[]> points = surfaceDiscontinuity.getIntegrationPointsForCrackInitiation();
+      if (!points.isEmpty()) {
+        surfaceDiscontinuity.writeVertexPointToVtkFile(completeFilename1.toString(), points);
+        surfaceDiscontinuity.getIntegrationPointsForCrackInitiation().clear();
+      }
     }
   }
   
