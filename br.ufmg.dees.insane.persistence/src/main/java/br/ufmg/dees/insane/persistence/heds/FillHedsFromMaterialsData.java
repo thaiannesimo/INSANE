@@ -26,6 +26,13 @@
 
 package br.ufmg.dees.insane.persistence.heds;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+
+import javax.xml.namespace.QName;
+
+import org.apache.axiom.om.OMElement;
+
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
@@ -39,13 +46,6 @@ import br.ufmg.dees.insane.materialmedia.material.Steel;
 import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
-
-import java.util.ArrayList;
-import java.util.Iterator;
-
-import javax.xml.namespace.QName;
-
-import org.apache.axiom.om.OMElement;
 
 /**
  * FillHedsFromMaterialsData class.

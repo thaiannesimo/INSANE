@@ -2,7 +2,6 @@ package br.ufmg.dees.insane.util.linearalgebra.solver;
 
 import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
 import insaneflame.FlameJni;
 
 public class Flame extends Solver {

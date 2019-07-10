@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.util.plotmodel;
 
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 import java.io.Serializable;
 import java.text.Format;
+
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * Class representing an Axis.

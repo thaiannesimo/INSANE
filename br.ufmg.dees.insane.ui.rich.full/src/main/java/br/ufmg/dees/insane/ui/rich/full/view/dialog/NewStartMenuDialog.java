@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.OpenBuiltUpCommand;
 import br.ufmg.dees.insane.ui.rich.crosssection.view.command.OpenCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.full.view.command.LoadMeshfreeCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.NewJoglFrameModelCommand;
 import br.ufmg.dees.insane.ui.rich.full.view.command.OpenNewPlaneGeoModelCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXmlCommand;
@@ -68,6 +69,7 @@ public class NewStartMenuDialog extends JFrame {
 
   // INSANE tools
   private final CmdButton toolSolverFromFile = new CmdButton();
+  private final CmdButton toolSolveMeshfreeFromFile = new CmdButton();
   private final CmdButton toolPosFromFile = new CmdButton();
   private final CmdButton toolXyzPlot = new CmdButton();
   private final CmdButton logoAbout = new CmdButton();
@@ -94,7 +96,7 @@ public class NewStartMenuDialog extends JFrame {
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
-    Dimension dim = new Dimension(475, 300);
+    Dimension dim = new Dimension(690, 300);
     this.setSize(dim);
     this.setPreferredSize(dim);
     this.setMaximumSize(dim);
@@ -110,7 +112,7 @@ public class NewStartMenuDialog extends JFrame {
     // panel
     panel = new JPanel();
     panel.setLayout(null);
-    panel.setBounds(0, 0, 475, 300);
+    panel.setBounds(0, 0, 690, 300);
     getContentPane().add(panel);
     panel.setBackground(background);
 
@@ -209,6 +211,24 @@ public class NewStartMenuDialog extends JFrame {
     JLabel lb4 = new JLabel("Solver by file");
     lb4.setBounds(30, 215, 150, 70);
     this.panel.add(lb4);
+    
+ // Meshfree Solver from File
+    this.toolSolveMeshfreeFromFile.setIcon(img53);
+    this.toolSolveMeshfreeFromFile.setToolTipText("Solve meshfree by file");
+    this.toolSolveMeshfreeFromFile.setBounds(490, 170, 70, 70);
+    this.toolSolveMeshfreeFromFile.setBackground(background);
+    this.toolSolveMeshfreeFromFile.setBorderPainted(true);
+    // this.toolSolverFromFile.setFocusable(false);
+    this.toolSolveMeshfreeFromFile.setFont(toolFont);
+    this.toolSolveMeshfreeFromFile.removeListeners();
+    this.toolSolveMeshfreeFromFile.addActionListener(frame);
+    this.toolSolveMeshfreeFromFile.setEnabled(true);
+    this.toolSolveMeshfreeFromFile.setCommand(new LoadMeshfreeCommand(frame));
+    this.panel.add(this.toolSolveMeshfreeFromFile);
+
+    JLabel lb8 = new JLabel("Solve meshfree by file");
+    lb8.setBounds(490, 215, 150, 70);
+    this.panel.add(lb8);
 
     // Post Processor from File
     ImageIcon img54 = new ImageIcon(Toolkit.getDefaultToolkit()

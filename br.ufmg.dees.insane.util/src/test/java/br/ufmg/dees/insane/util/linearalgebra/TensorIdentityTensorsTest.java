@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.util.linearalgebra;
 
-import junit.framework.TestCase;
-
 import org.junit.Before;
 import org.junit.Test;
+
+import junit.framework.TestCase;
 
 /**
  * Test for the reduced fourth-order identity tensors, obtained from a reduced

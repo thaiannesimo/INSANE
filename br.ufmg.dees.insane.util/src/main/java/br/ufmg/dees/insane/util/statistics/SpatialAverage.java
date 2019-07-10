@@ -26,12 +26,12 @@
 
 package br.ufmg.dees.insane.util.statistics;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
-
-import java.util.ArrayList;
 
 /**
  * A class representing a spatial average.

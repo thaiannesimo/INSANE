@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.Beam;
@@ -42,9 +45,6 @@ import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometricproperties.PrescribedGeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.util.ArrayList;
-import java.util.HashMap;
 
 /**
  * A class representing a cross section whose properties are given by the user.
@@ -343,6 +343,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     pdg.iz = this.iz;
     pdg.material = this.material;
     pdg.thickness = this.thickness;
+    pdg.setMeshFreeValues((HashMap<String, Object>) this.getMeshFreeValues().clone());
     return pdg;
   }
 

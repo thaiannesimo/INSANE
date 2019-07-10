@@ -366,9 +366,9 @@ public class SlfoCmMicropolarOrthotropicDamageFilterB extends SlfConstitutiveMod
   @Override
   public String[] getConstitutiveVariablesLabels() {
     String[] labels = new String[3];
-    labels[0] = "MaxEigenvalue";
-    labels[1] = "Damage";
-    labels[2] = "Angle";
+    labels[0] = SlfoCmMicropolarOrthotropicDamageFilterB.MAX_EIGENVALUE;
+    labels[1] = SlfoCmMicropolarOrthotropicDamageFilterB.SDAMAGE;
+    labels[2] = SlfoCmMicropolarOrthotropicDamageFilterB.MAX_EIGENVALUE_ANGLE;
     return labels;
   }
 

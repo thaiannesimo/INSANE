@@ -56,6 +56,8 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
   public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
   public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+  
+  public static final String HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
   /** Constructs this Constitutive Model. */
   public SlfiCmSiDamageMazars() {
@@ -147,6 +149,11 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
     double eqvs = this.getEquivalentStrain(strainEigenvalues);
     cv.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, eqvs);
 
+    // Persist the hardening softening potential
+    Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
+    double hspot = aux.getValue();
+    cv.put(SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL, hspot);
+    
     // Computing the historical variable.
     double preMaxStrain = (Double) previous.get(SlfiCmSiDamageMazars.KAPPA);
     if (preMaxStrain <= eqvs) {
@@ -207,9 +214,10 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
     cv.put(SlfiCmSiDamageMazars.SDAMAGE, curSDamage);
     cv.put(SlfiCmSiDamageMazars.TDAMAGE, curTDamage);
 
-    double[] consVar = new double[2];
+    double[] consVar = new double[3];
     consVar[0] = curEqvStrain;
     consVar[1] = curSDamage;
+    consVar[2] = (Double) cv.get(SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
@@ -229,9 +237,10 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {
-    String[] labels = new String[2];
-    labels[0] = "EquivalentStrain";
-    labels[1] = "Damage";
+    String[] labels = new String[3];
+    labels[0] = SlfiCmSiDamageMazars.EQUIVALENT_STRAIN;
+    labels[1] = SlfiCmSiDamageMazars.SDAMAGE;
+    labels[2] = SlfiCmSiDamageMazars.HARDENING_SOFTENING_POTENTIAL;
     return labels;
   }
 
@@ -255,6 +264,8 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
 
     cv.put(SlfiCmSiDamageMazars.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmSiDamageMazars.KAPPA, k0);
+    
+    cv.put(SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

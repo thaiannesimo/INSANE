@@ -35,6 +35,8 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Map;
 
+import Jama.Matrix;
+
 /**
  * A double precision, general, dynamically re-sizable, two-dimensional matrix
  * class. Row and column numbering begins with zero. The representation is row
@@ -1611,6 +1613,33 @@ public class IMatrix implements Serializable, Cloneable {
     inverse.mul(matU1, matL1);
     return inverse;
   }
+  
+  public final IMatrix inverseJama() {
+    if (this.numRow != this.numCol) {
+      throw (new MismatchedSizeException("IMatrix.inverse() demands a square matrix."));
+    }
+    
+    Matrix jamaMatrix = new Matrix(this.matrix);
+    Matrix jamaInverse = jamaMatrix.inverse();
+    IMatrix inverse = new IMatrix(jamaInverse.getArray());
+    
+    return inverse;
+  }
+  
+//  public final IMatrix inverseTestFlame() {
+//    if (this.numRow != this.numCol) {
+//      throw (new MismatchedSizeException("IMatrix.inverse() demands a square matrix."));
+//    }
+//    IMatrix inverse = new IMatrix(this.numRow, this.numCol);
+//    
+//    FlameMatrix flameMatrix = new FlameMatrix(this);
+//    
+//    IMatrix identity = IMatrix.identity(this.numRow);
+//    
+//    inverse = flameMatrix.flameSolve(identity, inverse);
+//    
+//    return inverse;
+//  }
 
   /**
    * Returns the inverse of this triangle lower matrix.
@@ -1792,8 +1821,8 @@ public class IMatrix implements Serializable, Cloneable {
 
   @Override
   public String toString() {
-    DecimalFormat exp = new DecimalFormat("0.00E00");
-    // DecimalFormat exp = new DecimalFormat("0");
+    DecimalFormat exp = new DecimalFormat("0.000000E00");
+//     DecimalFormat exp = new DecimalFormat("0");
     String result = "";
     result += "\n";
     for (int i = 0; i < numRow; i++) {

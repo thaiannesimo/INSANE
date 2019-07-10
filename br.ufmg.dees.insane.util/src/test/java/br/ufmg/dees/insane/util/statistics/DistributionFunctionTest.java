@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.statistics.distributionfunction.BellDistribution
 import br.ufmg.dees.insane.util.statistics.distributionfunction.GaussianDistribution;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.LinearDistribution;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.StepDistribution;
-
 import junit.framework.TestCase;
 
 /**

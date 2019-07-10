@@ -2,14 +2,14 @@ package br.ufmg.dees.insane.util.linearalgebra.solver;
 
 import static org.junit.Assert.assertArrayEquals;
 
+import org.junit.Test;
+
 import br.ufmg.dees.insane.util.linearalgebra.DenseColtMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.SparseColtMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
-
-import org.junit.Test;
 
 public class SolverTest {
 

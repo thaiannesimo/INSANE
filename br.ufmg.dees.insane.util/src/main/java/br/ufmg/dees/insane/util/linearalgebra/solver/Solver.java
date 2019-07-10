@@ -1,9 +1,9 @@
 package br.ufmg.dees.insane.util.linearalgebra.solver;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.util.ArrayList;
 
 public abstract class Solver {
 

@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.util.extrapolation;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-
-import java.util.ArrayList;
 
 /**
  * The class represents an extrapolation of values in two dimension.

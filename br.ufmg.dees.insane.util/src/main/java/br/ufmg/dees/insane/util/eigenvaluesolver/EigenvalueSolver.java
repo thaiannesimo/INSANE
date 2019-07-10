@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.util.eigenvaluesolver;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
-
-import java.io.Serializable;
 
 /**
  * A class for modal analysis.

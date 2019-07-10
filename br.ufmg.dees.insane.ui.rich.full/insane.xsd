@@ -261,6 +261,7 @@
         <xs:element ref="GlobalAnalysisModel" />
         <xs:element ref="MaterialList" />
         <xs:element ref="DegenerationList" />
+		<xs:element minOccurs="0" ref="Indexed" />								   
         <xs:element minOccurs="0" ref="EnrichmentList" />
         <xs:element minOccurs="0" ref="DiscontinuityList" />
         <xs:element minOccurs="0" ref="IsWithCrackPropagation" />
@@ -376,6 +377,7 @@
   <!-- ************************************************************************************************************************** -->
   <xs:element name="GlobalAnalysisModel" type="xs:string" />
 
+  <xs:element name="Indexed" type="xs:string" />
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for MATERIAL_LIST -->
   <!-- ************************************************************************************************************************** -->
@@ -556,14 +558,12 @@
         <xs:element minOccurs="0" ref="Conductivity" />
         <xs:element minOccurs="0" ref="SpecificHeat" />
         <xs:element minOccurs="0" ref="Emissivity" />
-        <!-- Lívia -->
         <xs:element minOccurs="0" ref="BETHA_REF" />
         <xs:element minOccurs="0" ref="K_REF" />
         <xs:element minOccurs="0" ref="R" />
         <xs:element minOccurs="0" ref="S_FOCAL" />
         <xs:element minOccurs="0" ref="EPS_FOCAL" />
         <xs:element minOccurs="0" ref="ED" />
-        <!-- Lívia -->
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
@@ -703,15 +703,13 @@
   <xs:element name="Conductivity" type="xs:double" />
   <xs:element name="SpecificHeat" type="xs:double" />
   <xs:element name="Emissivity" type="xs:double" />
-  <!-- Lívia -->
   <xs:element name="BETHA_REF" type="xs:double" />
   <xs:element name="K_REF" type="xs:double" />
   <xs:element name="R" type="xs:double" />
   <xs:element name="S_FOCAL" type="xs:double" />
   <xs:element name="EPS_FOCAL" type="xs:double" />
   <xs:element name="ED" type="xs:double" />
-  <!-- Lívia -->
-
+  
   <xs:element name="ShearProperties">
     <xs:complexType>
       <xs:all>

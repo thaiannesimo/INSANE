@@ -26,12 +26,6 @@
 
 package br.ufmg.dees.insane.persistence.heds;
 
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
-import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
-import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.StringTokenizer;
@@ -39,6 +33,12 @@ import java.util.StringTokenizer;
 import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMElement;
+
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
+import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
+import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * FillHedsFromSolutionData class.

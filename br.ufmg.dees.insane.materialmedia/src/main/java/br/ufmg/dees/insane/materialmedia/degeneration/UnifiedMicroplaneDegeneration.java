@@ -26,6 +26,10 @@
 
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Axisymmetric;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
@@ -41,10 +45,6 @@ import br.ufmg.dees.insane.util.geometricproperties.PrescribedGeometricPropertie
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.ListIterator;
 
 /**
  * This abstract class represents the Degeneration of one microplane.

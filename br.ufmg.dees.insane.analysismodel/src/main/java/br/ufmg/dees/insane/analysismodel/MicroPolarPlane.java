@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -111,6 +113,16 @@ public abstract class MicroPolarPlane extends MicroPolar {
     spv.addPointValue("Dy");
     spv.addPointValue("MRz");
     return spv;
+  }
+  
+  @Override
+  public ArrayList<StringPointValues> getDofLabels(int n) {
+    ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+    StringPointValues spv = this.getDofLabels();
+    for (int i = 0; i < n; i++) {
+      al.add(i, spv);
+    }
+    return al;
   }
 
   @Override

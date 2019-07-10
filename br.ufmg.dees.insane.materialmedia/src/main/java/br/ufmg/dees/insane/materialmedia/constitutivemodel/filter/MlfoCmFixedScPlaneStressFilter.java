@@ -27,6 +27,9 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
+import java.io.Serializable;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -35,9 +38,6 @@ import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
-import java.io.Serializable;
-import java.util.HashMap;
 
 /**
  * This class represents a smeared cracking fixed direction constitutive model with multiples loading functions.
@@ -80,9 +80,6 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
   public static final String IS_FIRST_2 = "IS_FIRST_2";
   
   private double tol = 0.000000001; 
-
-  //private boolean isFirst1 = true;
-  //private boolean isFirst2 = true;
 
   /** Constructs this Constitutive Model. */
   public MlfoCmFixedScPlaneStressFilter() {
@@ -185,10 +182,14 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     return h;
   }
 
-  
+
   @Override
   public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     IVector e = new IVector(el);
+
+//    Tensor strain = new Tensor(2);
+//    strain.setTensor(am.getActiveInternalVariablesTensor(e));
+//    cv.put(UnifiedConstitutiveModelFilter.STRAIN_TENSOR, strain);
 
     Tensor strainEigenvalues = new Tensor(2);
     if (!((Boolean) cv.get(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE))) {
@@ -250,6 +251,9 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
       cv.put(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES, strainEigenvalues);
     }
     this.unLoadLaw(e, am, mat, cv, previous);
+
+    // Tensor stress = this.computeStress(am, mat, cv);
+    // cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stress);
 
     Tensor stressEigenvalues = new Tensor(2);
     stressEigenvalues = this.getSecantTensor(am, mat, cv).ijkldotkl(strainEigenvalues);

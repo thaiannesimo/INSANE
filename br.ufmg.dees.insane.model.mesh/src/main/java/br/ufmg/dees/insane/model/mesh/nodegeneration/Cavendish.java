@@ -51,6 +51,7 @@ public class Cavendish {
   private LinkedList<IPoint3d> nodes = new LinkedList<IPoint3d>();
   private int initialNodeNumber;
 
+
   /**
    * Constructor.
    * @param d The desired average distance between nodes.
@@ -270,9 +271,15 @@ public class Cavendish {
    */
   public HalfEdgeDataStructure fillHeds() {
     newDataStructure = new HalfEdgeDataStructure();
+    //Initially set the vertices list of the data structure with the one of the object Boundary
+    newDataStructure.setVerticesList(this.boundary.getNewDataStructure().getVerticesList());
     ConstructVertex opmv = new ConstructVertex(newDataStructure);
     for (int i = 0; i < nodes.size(); i++) {
-      opmv.addVertex(nodes.get(i));
+      //Before creating a new vertex, a verification is made to check if it already exist
+      boolean isVertex = newDataStructure.verifyVertex(nodes.get(i), 0.000000001, 0.000000001, 0.000000001);
+      if (isVertex) {
+        opmv.addVertex(nodes.get(i));
+      }
     }
     return newDataStructure;
   }

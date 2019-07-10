@@ -26,19 +26,19 @@
 
 package br.ufmg.dees.insane.persistence.pdfreport.general;
 
-import br.ufmg.dees.insane.persistence.pdfreport.PdfReportTools;
-
-import com.itextpdf.text.Chunk;
-import com.itextpdf.text.Document;
-import com.itextpdf.text.Phrase;
-import com.itextpdf.text.pdf.PdfPTable;
-
 import java.util.ArrayList;
 import java.util.Iterator;
 
 import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMElement;
+
+import com.itextpdf.text.Chunk;
+import com.itextpdf.text.Document;
+import com.itextpdf.text.Phrase;
+import com.itextpdf.text.pdf.PdfPTable;
+
+import br.ufmg.dees.insane.persistence.pdfreport.PdfReportTools;
 
 /**
  * A class to create a pdf report file from a INSANE xml file for any type of finite element.

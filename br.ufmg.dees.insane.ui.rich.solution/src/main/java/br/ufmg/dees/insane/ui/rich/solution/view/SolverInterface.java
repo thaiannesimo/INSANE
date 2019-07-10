@@ -30,6 +30,8 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
+import br.ufmg.dees.insane.ui.rich.solution.MeshfreeSolverClass;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 
 import java.awt.Color;
@@ -77,13 +79,14 @@ public class SolverInterface extends JFrame {
   private JTextField loadPathTextField;
   private JTextField saveToPathTextField;
   private JFileChooser fileChooser = new JFileChooser();
-  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
+  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] {"xml", "dtm"}, "XML Files");
   private String path;
   private String parentPath = "";
   private String name;
   private String savePath;
   private String saveName;
   private PersistenceAsXml persistence = new PersistenceAsXml();
+  private DataModelPersistenceAsXml dataModelPersistence;
   private boolean isPathSet = false;
   private Thread t2 = new Thread();
   private final SolverInterface solverInterface;
@@ -147,6 +150,7 @@ public class SolverInterface extends JFrame {
     loadFileButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
         persistence = new PersistenceAsXml();
+//        dataModelPersistence = new DataModelPersistenceAsXml();
         fileChooser = new JFileChooser();
         fileChooser.setFileFilter(filter);
         fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
@@ -172,14 +176,14 @@ public class SolverInterface extends JFrame {
             ext = s.substring(i + 1).toLowerCase();
           }
           // Comparing the extension
-          if (!ext.equals("xml")) {
+          if (!ext.equals("xml") && !ext.equals("dtm")) {
             s = s + ".xml";
             File file = fileChooser.getSelectedFile();
             // Changing the file in case of no good extensions
             fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
           }
         }
-        if (fileChooser.getSelectedFile() != null) {
+        if (fileChooser.getSelectedFile() != null && !fileChooser.getSelectedFile().getName().endsWith(".dtm")) {
           path = fileChooser.getSelectedFile().getAbsolutePath();
           parentPath = fileChooser.getSelectedFile().getParent();
           name = fileChooser.getSelectedFile().getName();
@@ -190,6 +194,21 @@ public class SolverInterface extends JFrame {
           } catch (Exception e) {
             e.printStackTrace();
           }
+        } else if (fileChooser.getSelectedFile() != null && fileChooser.getSelectedFile().getName().endsWith(".dtm")) {
+          path = fileChooser.getSelectedFile().getAbsolutePath();
+          parentPath = fileChooser.getSelectedFile().getParent();
+          name = fileChooser.getSelectedFile().getName();
+          saveToPathTextField.setText(parentPath);
+          loadPathTextField.setText(path);
+          
+          try {
+            dataModelPersistence = new DataModelPersistenceAsXml();
+            dataModelPersistence.fillDataModelFromFile(path);
+          } catch (Exception e) {
+            e.printStackTrace();
+          }
+          
+          
         }
         // InsaneInterface.setSolverPath(parentPath);
       }
@@ -308,11 +327,19 @@ public class SolverInterface extends JFrame {
    * Solves.
    */
   private void solve() {
-    if (path != null) {
+    if (path != null && !(path.endsWith(".dtm"))) {
       String aux = saveName.replace(".xml", "");
       persistence.setPath(savePath);
       persistence.setSubPath(aux);
       persistence.setFileName(aux);
+      
+      //The csv path
+      File csvDirectoryPath = new File(persistence.getPath() + File.separator + aux + "-csv-results");
+      csvDirectoryPath.mkdir();
+      persistence.setCsvPath(csvDirectoryPath.getAbsolutePath());
+      persistence.setCsvBaseFileName(aux);
+      persistence.fillCsvFilesFromInputData();
+      
       final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
       SolverClass solver = new SolverClass(this.parent, persistence);
       Thread t1 = new Thread(console);

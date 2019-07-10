@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.util.xfem;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 import junit.framework.TestCase;
 
 /**

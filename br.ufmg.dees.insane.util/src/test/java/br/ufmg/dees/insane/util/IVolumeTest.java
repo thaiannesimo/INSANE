@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.util;
 
 import br.ufmg.dees.insane.util.geometry.IVolume;
-
 import junit.framework.TestCase;
 
 /**

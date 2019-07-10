@@ -26,15 +26,6 @@
 
 package br.ufmg.dees.insane.persistence.heds;
 
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -45,22 +36,32 @@ import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMElement;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
 /**
  * FillHedsFromNodesData class.
+ * 
  * @author Samuel Silva Penna
  */
 public class FillHedsFromNodesData {
 
   /**
    * This method fill the nodes list.
+   * 
    * @param modelElement tag.
    * @param ns namespace.
    * @param heModel data structure.
    * @param verticesMap auxiliary map.
    * @throws Exception The exception.
    */
-  public static void fillNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap,
-      OMElement modelElement, String ns) throws Exception {
+  public static void fillNodesListFromFile(HalfEdgeDataStructure heModel, HashMap<String, Vertex> verticesMap, OMElement modelElement, String ns) throws Exception {
     if (!heModel.getId().equals("BemModel") && !heModel.getId().equals("NonLocalBemModel")) {
       // Read "<NodesList ...>"
       OMElement nodesListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
@@ -83,6 +84,7 @@ public class FillHedsFromNodesData {
 
   /**
    * This method fill the nodes list.
+   * 
    * @throws Exception The exception.
    * @param nodeListElement tag.
    * @param ns namespace.
@@ -309,6 +311,7 @@ public class FillHedsFromNodesData {
 
   /**
    * This method fill the nodes list.
+   * 
    * @throws Exception The exception.
    * @param nodeListElement tag.
    * @param ns namespace.
@@ -525,6 +528,7 @@ public class FillHedsFromNodesData {
 
   /**
    * This method fill the Voronoi Vertices list.
+   * 
    * @throws Exception The exception.
    * @param cellsList tag.
    * @param ns namespace.

@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
+import java.util.HashMap;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Micromorphic;
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePoint;
@@ -36,9 +39,6 @@ import br.ufmg.dees.insane.materialmedia.materialpoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
-
-import java.util.HashMap;
-import java.util.ListIterator;
 
 /**
  * MicroplaneDegenerationMicrostretch.

@@ -163,6 +163,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
       sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
       sel.subFromBVector(assembler.getNu());
+      
+      //Printing the condition number
+//      System.out.println("-----------------------------------------------");
+//      System.out.println("Conditioning number of the stiffness matrix");
+//      System.out.println("K_UMFPACK  = " + ((SparseMatrix) cuu).getConditionNumber());
+//      System.out.println("K  = " + cuu.cond2norm());
+//      System.out.println("-----------------------------------------------");
 
       assembler.setNu(sel.getBVector());
       assembler.setXp();

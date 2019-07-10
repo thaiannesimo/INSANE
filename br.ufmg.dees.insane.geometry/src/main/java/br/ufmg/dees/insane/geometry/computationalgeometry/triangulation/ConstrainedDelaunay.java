@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.geometry.computationalgeometry.triangulation;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.geometry.meshboundary.VariableDistanceBoundary;
@@ -45,6 +46,25 @@ public class ConstrainedDelaunay extends Delaunay {
    */
   public ConstrainedDelaunay(LinkedList<Vertex> vertices) {
     super(vertices);
+    super.setDelaunay(this);
+    tris = new Vector<TriangleD>();
+    nodes = new Vector<NodeD>();
+    edges = new Vector<EdgeD>();
+  }
+  
+  /**
+   * Construct a Delaunay triangulation from the provided vertices list. 
+   * The provided half-edge data structure will be filled with the method 
+   * fillHalfEdge3. Instead of filling a new empty half-edge data structure, 
+   * the provided data structure is filled after the triangulation. This 
+   * has to be used triangulation performed by faces of the original data 
+   * structure.
+   * 
+   * @param vertices a vertices list
+   * @param heds the original half-edge data structure
+   */
+  public ConstrainedDelaunay(LinkedList<Vertex> vertices, HalfEdgeDataStructure heds) {
+    super(vertices, heds);
     super.setDelaunay(this);
     tris = new Vector<TriangleD>();
     nodes = new Vector<NodeD>();

@@ -392,6 +392,23 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
     dv[1] = wn;
     IVector dam = new IVector(dv);
     cv.put(Degeneration.DAMAGE_VALUES, dam);
+    
+    double[] consVar = new double[2];
+    consVar[0] = wp;
+    consVar[1] = wn;
+    IVector aux = new IVector(consVar);
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+  }
+  
+  /**
+   * Returns the constitutive variables labels.
+   * @return Returns the constitutive variables labels.
+   */
+  public String[] getConstitutiveVariablesLabels() {
+    String[] labels = new String[2];
+    labels[0] = MlfiCmVolumetricDamageModelFilter.W_P;
+    labels[1] = MlfiCmVolumetricDamageModelFilter.W_N;
+    return labels;
   }
 
   /**
