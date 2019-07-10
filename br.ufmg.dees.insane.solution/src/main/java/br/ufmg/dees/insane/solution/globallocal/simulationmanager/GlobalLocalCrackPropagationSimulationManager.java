@@ -215,18 +215,46 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       sendMessage();
 
       // Updates the last values of kI (for convergence analysis):
-      double kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
-      double kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
-      tolerance = kICurrentCycle - kIPreviousCycle;
+      double kICurrentCycle;
+      double kIPreviousCycle;
+      double kIICurrentCycle;
+      double kIIPreviousCycle;
+      double tolerancekI;
+      double tolerancekII;
+
+      // Mix mode analysis
+      if (this.convergencekII = true) {
+        kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
+        kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
+        tolerancekI = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
+
+        kIICurrentCycle = this.allkII.get(this.allkII.size() - 1);
+        kIIPreviousCycle = this.allkII.get(this.allkII.size() - 2);
+        tolerancekII = (kIICurrentCycle - kIIPreviousCycle) / kIICurrentCycle;
+
+        if (Math.abs(tolerancekI) > Math.abs(tolerancekII)) {
+          tolerance = tolerancekI;
+        } else {
+          tolerance = tolerancekII;
+        }
+      }
+
+      else {
+        // Mode I analysis
+        kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
+        kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
+        tolerance = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
+
+      }
 
       // Prints the current values of kI and kII
-      System.out.println("kI (Cycle Number " + (this.cycleNumber + 1) + ") = " + kICurrentCycle);
-      System.out.println("kII (Cycle Number " + (this.cycleNumber + 1) + ") = " + this.allkII.get(this.allkI.size() - 1));
+      System.out.println("kI (Cycle Number " + (this.cycleNumber + 1) + ") = " + this.allkI.get(this.allkI.size() - 1));
+      System.out.println("kII (Cycle Number " + (this.cycleNumber + 1) + ") = " + this.allkII.get(this.allkII.size() - 1));
 
       // Updates the cycle number:
       this.cycleNumber = this.cycleNumber + 1;
 
-    } while (Math.abs(tolerance) > 0.001);
+    } while (Math.abs(tolerance) > 0.01);
 
   }
 
@@ -675,7 +703,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // Updates the last values of kI (for convergence analysis):
       double kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
       double kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
-      tolerance = kICurrentCycle - kIPreviousCycle;
+      tolerance = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
 
       // Prints the current values of kI and kII
       System.out.println("kI (Cycle Number " + (this.cycleNumber + 1) + ") = " + kICurrentCycle);
@@ -684,7 +712,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // Updates the cycle number:
       this.cycleNumber = this.cycleNumber + 1;
 
-    } while (Math.abs(tolerance) > 0.001);
+    } while (Math.abs(tolerance) > 0.01);
 
   }
 

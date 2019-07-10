@@ -26,7 +26,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\ArquivosEntrada";
+  static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\INSANE_Mestrado\\ArquivosEntrada";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -41,10 +41,8 @@ public class GlobalLocalCrackPropagationPersistence {
   // # MAIN TO CALL THE TESTS #
   /**
    * Main method to run the tests.
-   * 
    * <p>
    * ATTENTION! Take a look at each method to see what they're doing.
-   * 
    * <p>
    * *NOTE 1*: If you change the models, take a look at each test method and see
    * if they are checking what needs to be checked.
@@ -88,18 +86,21 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setKappaParameter(0);
     simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
-    // simulationManager.setGlobalLocalCycles(3);
     simulationManager.setEvaluationModel("Local");
     // simulationManager.setKappaParameter(1E7);
 
-    // IRREGULAR MESH
-    simulationManager.setAdaptiveLocalModel(false);
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(5.0, 10.0, 0.0));
-    simulationManager.setLocalProblemHeight(1.6);
-    simulationManager.setLocalProblemWidth(22.0);
+    // MALHA LOCAL 
+    simulationManager.setAdaptiveLocalModel(true);
+    // simulationManager.setLocalProblemCenterPoint(new IPoint3d(5.0, 10.0,
+    // 0.0));
+    // simulationManager.setLocalProblemHeight(1.6);
+    // simulationManager.setLocalProblemWidth(22.0);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
+
+    // CONVERGÊNCIA DE KII: true apenas para modo misto
+    simulationManager.setConvergencekII(false);
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
@@ -185,7 +186,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double crackIncrement = 0.556;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 4;
+    int crackPropagationSteps = 10;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp
@@ -257,4 +258,3 @@ public class GlobalLocalCrackPropagationPersistence {
   }
 
 }
-

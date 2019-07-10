@@ -149,6 +149,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected int crackPropagationSteps;
   protected String evaluationModel;
   protected boolean isAdaptiveLocalModel = true;
+  protected boolean convergencekII = false;
 
   /**
    * The type of mesh refinement of the local model - Transfinite Mapping or
@@ -760,6 +761,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
 
   public void setAdaptiveLocalModel(boolean isAdaptiveLocalModel) {
     this.isAdaptiveLocalModel = isAdaptiveLocalModel;
+  }
+
+  public boolean isConvergencekII() {
+    return convergencekII;
+  }
+
+  public void setConvergencekII(boolean convergencekII) {
+    this.convergencekII = convergencekII;
   }
 
 } // end class

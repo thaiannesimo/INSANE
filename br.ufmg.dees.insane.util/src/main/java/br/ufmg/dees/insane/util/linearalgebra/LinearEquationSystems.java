@@ -1,5 +1,4 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -573,8 +572,8 @@ public class LinearEquationSystems implements Serializable {
     IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
     ke.normPrincDiag(tij, k);
     kn.set(ke);
-//    System.out.println("Condition number is: " + kn.cond2norm());
-
+    System.out.println("Condition number is: " + kn.cond2norm());
+//
     babuskaPerturb = 1e-10;
     ke.addPerturbDiag(babuskaPerturb);
 
