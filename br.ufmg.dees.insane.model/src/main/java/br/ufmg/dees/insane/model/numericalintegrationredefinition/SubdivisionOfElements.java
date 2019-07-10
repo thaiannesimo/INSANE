@@ -48,9 +48,6 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   /** Triangulation below the crack*/
   private Triangulation triangulationBelow;
   
-  /** Array of parametric coordinates for a triangle with 3 integration points */
-  private double[] parametricGaussCoords;
-  
   /**
    * The constructor of this class. 
    */
@@ -335,7 +332,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       repr.setCm(this.getElementToRedefine().getConstitutiveModel());
       repr.init();
       repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(),
-          elm.getDegenerations().get(i).getMaterial());
+          elm.getDegenerations().get(i).getMaterial());   
       
       (elm.getDegenerations().get(k - 1)).setRepresentation(repr);
       (elm.getDegenerations().get(k - 1)).setLabel("IP-" + k + "-" +elm.getLabel());
@@ -391,25 +388,4 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   
     return area;
   }
-  
-  /** Returns the parametric coordinate of a point in a given position (x, y or z)
-   * @param a access to the x, y or z position
-   * @return parametric Gauss coordinate of a triangle
-   */
-  public double getParamentricCoord(int a) {
-    parametricGaussCoords = new double[9];
-    
-    parametricGaussCoords[0] = 0.1666666666667;
-    parametricGaussCoords[1] = 0.1666666666667;
-    parametricGaussCoords[2] = 0;
-    parametricGaussCoords[3] = 0.6666666666667;
-    parametricGaussCoords[4] = 0.1666666666667;
-    parametricGaussCoords[5] = 0;
-    parametricGaussCoords[6] = 0.1666666666667;
-    parametricGaussCoords[7] = 0.6666666666667;
-    parametricGaussCoords[8] = 0;
-
-    return parametricGaussCoords[a];
-  }
-
 }
