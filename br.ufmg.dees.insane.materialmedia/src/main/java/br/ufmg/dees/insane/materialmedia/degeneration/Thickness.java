@@ -26,6 +26,10 @@
 
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.PlaneStrain;
@@ -39,10 +43,6 @@ import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometricproperties.PrescribedGeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.ListIterator;
 
 /**
  * A class representing Thickness Degeneration.

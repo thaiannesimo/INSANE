@@ -26,15 +26,15 @@
 
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometricproperties.PrescribedGeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-
-import java.util.ArrayList;
-import java.util.HashMap;
 
 /**
  * A class representing a cross section whose properties are given by the user.
@@ -384,8 +384,7 @@ public class ComposedDegeneration extends Degeneration implements java.io.Serial
 
   @Override
   public void setDegenerationValues(String key, double d) {
-    Double od = new Double(d);
-    degenerationValues.put(key, od);
+    degenerationValues.put(key, d);
   }
 
   public void setDegenerationValues(HashMap<String, Double> map) {

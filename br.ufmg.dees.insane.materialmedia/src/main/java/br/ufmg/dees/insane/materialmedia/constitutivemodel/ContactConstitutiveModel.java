@@ -65,9 +65,9 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
     previous.put(ContactConstitutiveModel.SLIP_REFERENCE, new IVector(nIv));
     previous.put(ContactConstitutiveModel.ELASTIC_MODULUS, new IVector(nIv));
 
-    cv.put(ContactConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
+    cv.put(ContactConstitutiveModel.LOADING_FUNCTION, 0.0);
 
-    previous.put(ContactConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
+    previous.put(ContactConstitutiveModel.LOADING_FUNCTION, 0.0);
     previous.put(ContactConstitutiveModel.SLIP_PREVIOUS, new IVector(nIv));
 
   }

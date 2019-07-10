@@ -162,6 +162,8 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
       cv.put(SlfiCmSiDamageMazars.KAPPA, preMaxStrain);
     }
     this.unLoadLaw(e, am, mat, cv, previous);
+    Tensor stressTensor = computeStress(am, mat, cv);
+    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stressTensor);
   }
 
   /**
@@ -203,7 +205,7 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
       curSDamage = prevSDamage;
       curTDamage = 0.0;
     } else {
-      System.out.println("Loading/Unloading default case: SLFICMSIDamageMazars");
+      //System.out.println("Loading/Unloading default case: SLFICMSIDamageMazars");
       curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
       curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
     }
@@ -244,23 +246,23 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmSiDamageMazars.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmSiDamageMazars.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmSiDamageMazars.SDAMAGE, 0.0);
+    previous.put(SlfiCmSiDamageMazars.TDAMAGE, 0.0);
 
-    previous.put(SlfiCmSiDamageMazars.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmSiDamageMazars.LOADING_FUNCTION, 0.0);
     double k0 = mat.getDamageLaw().getKappa0();
     previous.put(SlfiCmSiDamageMazars.KAPPA, k0);
 
-    cv.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmSiDamageMazars.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmSiDamageMazars.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmSiDamageMazars.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmSiDamageMazars.SDAMAGE, 0.0);
+    cv.put(SlfiCmSiDamageMazars.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmSiDamageMazars.STRAIN_TENSOR, strcv);
     Tensor evC = new Tensor(2);
     cv.put(SlfiCmSiDamageMazars.STRAIN_EIGENVALUES, evC);
 
-    cv.put(SlfiCmSiDamageMazars.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmSiDamageMazars.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmSiDamageMazars.KAPPA, k0);
     
     cv.put(SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));

@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
@@ -436,6 +437,27 @@ public abstract class Plane extends AnalysisModel {
       return true;
     }
     return false;
+  }
+  
+  @Override
+  public Tensor getDualInternalVariablesOperatorTensorExpanded(Tensor s) {
+    double a = s.getValue(1, 1, 1, 1);
+    double b = s.getValue(1, 1, 2, 2);
+    double c = s.getValue(1, 2, 1, 2);
+    s.setValue(3, 3, 3, 3, a);
+    s.setValue(1, 1, 3, 3, b);
+    s.setValue(2, 2, 3, 3, b);
+    s.setValue(3, 3, 1, 1, b);
+    s.setValue(3, 3, 2, 2, b);
+    s.setValue(1, 3, 1, 3, c);
+    s.setValue(1, 3, 3, 1, c);
+    s.setValue(2, 3, 2, 3, c);
+    s.setValue(2, 3, 3, 2, c);
+    s.setValue(3, 1, 1, 3, c);
+    s.setValue(3, 1, 3, 1, c);
+    s.setValue(3, 2, 2, 3, c);
+    s.setValue(3, 2, 3, 2, c);
+    return s;
   }
 
 }

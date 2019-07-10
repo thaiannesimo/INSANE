@@ -26,16 +26,13 @@
 
 package br.ufmg.dees.insane.persistence.pdfreport;
 
-import br.ufmg.dees.insane.persistence.pdfreport.framed.BeamPdfReport;
-import br.ufmg.dees.insane.persistence.pdfreport.framed.GridPdfReport;
-import br.ufmg.dees.insane.persistence.pdfreport.framed.PlaneFramePdfReport;
-import br.ufmg.dees.insane.persistence.pdfreport.framed.PlaneTrussPdfReport;
-import br.ufmg.dees.insane.persistence.pdfreport.framed.SpaceFramePdfReport;
-import br.ufmg.dees.insane.persistence.pdfreport.framed.SpaceTrussPdfReport;
-import br.ufmg.dees.insane.persistence.pdfreport.general.ElementsPdfReport;
-import br.ufmg.dees.insane.persistence.pdfreport.general.MaterialsPdfReport;
-import br.ufmg.dees.insane.persistence.pdfreport.general.NodesPdfReport;
-import br.ufmg.dees.insane.persistence.pdfreport.general.SectionsPdfReport;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.GregorianCalendar;
+
+import javax.xml.namespace.QName;
+
+import org.apache.axiom.om.OMElement;
 
 import com.itextpdf.text.BadElementException;
 import com.itextpdf.text.BaseColor;
@@ -56,13 +53,16 @@ import com.itextpdf.text.pdf.PdfReader;
 import com.itextpdf.text.pdf.PdfStamper;
 import com.itextpdf.text.pdf.PdfWriter;
 
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.util.GregorianCalendar;
-
-import javax.xml.namespace.QName;
-
-import org.apache.axiom.om.OMElement;
+import br.ufmg.dees.insane.persistence.pdfreport.framed.BeamPdfReport;
+import br.ufmg.dees.insane.persistence.pdfreport.framed.GridPdfReport;
+import br.ufmg.dees.insane.persistence.pdfreport.framed.PlaneFramePdfReport;
+import br.ufmg.dees.insane.persistence.pdfreport.framed.PlaneTrussPdfReport;
+import br.ufmg.dees.insane.persistence.pdfreport.framed.SpaceFramePdfReport;
+import br.ufmg.dees.insane.persistence.pdfreport.framed.SpaceTrussPdfReport;
+import br.ufmg.dees.insane.persistence.pdfreport.general.ElementsPdfReport;
+import br.ufmg.dees.insane.persistence.pdfreport.general.MaterialsPdfReport;
+import br.ufmg.dees.insane.persistence.pdfreport.general.NodesPdfReport;
+import br.ufmg.dees.insane.persistence.pdfreport.general.SectionsPdfReport;
 
 /**
  * A class to create a pdf report file from a INSANE xml file.

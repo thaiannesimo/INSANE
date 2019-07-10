@@ -26,11 +26,10 @@
 
 package br.ufmg.dees.insane.util.geometricproperties;
 
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.IVolume;
-
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IVolume;
 import junit.framework.TestCase;
 
 /**

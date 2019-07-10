@@ -26,6 +26,24 @@
 
 package br.ufmg.dees.insane.persistence.datamodelpersistence;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Map.Entry;
+import java.util.Observable;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -49,7 +67,6 @@ import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationMicr
 import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
-import br.ufmg.dees.insane.materialmedia.material.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.BondLaw;
 import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgEs;
@@ -57,38 +74,39 @@ import br.ufmg.dees.insane.materialmedia.material.CohesiveLawHillerborgLs;
 import br.ufmg.dees.insane.materialmedia.material.CohesiveLawXu;
 import br.ufmg.dees.insane.materialmedia.material.Concrete;
 import br.ufmg.dees.insane.materialmedia.material.ConcreteCohesiveCrack;
-import br.ufmg.dees.insane.materialmedia.material.DeBorstMaterial;
-import br.ufmg.dees.insane.materialmedia.material.DeVreeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.DoerrBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.DruckerPrager;
 import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialmedia.material.EligehausenBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialmedia.material.ExponentialSoftening;
-import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.HawkinsBondLaw;
-import br.ufmg.dees.insane.materialmedia.material.IfiMaterial;
-import br.ufmg.dees.insane.materialmedia.material.JuMaterial;
-import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMaterial;
-import br.ufmg.dees.insane.materialmedia.material.LemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LinearBondLaw;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.MazarsLemaitreMaterial;
-import br.ufmg.dees.insane.materialmedia.material.MazarsMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Ottosen;
 import br.ufmg.dees.insane.materialmedia.material.PolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialmedia.material.PolarVonMises;
-import br.ufmg.dees.insane.materialmedia.material.PseudoRankineDamage;
-import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Steel;
 import br.ufmg.dees.insane.materialmedia.material.StretchPolarMicroplaneDamage;
-import br.ufmg.dees.insane.materialmedia.material.ThermoForceMaterial;
-import br.ufmg.dees.insane.materialmedia.material.VolumetricDeviatoricMaterial;
-import br.ufmg.dees.insane.materialmedia.material.VolumetricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.VonMises;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.BidissipativeMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeBorstMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.IfiMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.ThermoForceMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricDeviatoricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawBiLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuumPolynomial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
@@ -151,22 +169,6 @@ import br.ufmg.dees.insane.util.radialfunction.UnitaryRadius;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.xfem.Segment;
-
-import java.io.File;
-import java.io.FileWriter;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Map.Entry;
-import java.util.Observable;
-import java.util.StringTokenizer;
-import javax.xml.namespace.QName;
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
 
 /**
  * A class for the persistence of a discrete model.

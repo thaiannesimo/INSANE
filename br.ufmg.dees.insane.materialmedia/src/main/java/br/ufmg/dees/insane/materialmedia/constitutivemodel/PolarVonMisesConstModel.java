@@ -205,10 +205,10 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
       e.printStackTrace();
     }
     previous.put(PolarVonMisesConstModel.PLASTIC_DEFORM, new IVector(am.getNumberOfInternalVariables()));
-    previous.put(PolarVonMisesConstModel.PLASTIC_MULTIPLIER, new Double(0.0));
+    previous.put(PolarVonMisesConstModel.PLASTIC_MULTIPLIER, 0.0);
     cv.put(PolarVonMisesConstModel.PLASTIC_DEFORM, new IVector(am.getNumberOfInternalVariables()));
-    cv.put(PolarVonMisesConstModel.PLASTIC_MULTIPLIER, new Double(0.0));
-    cv.put(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER, new Double(0.0));
+    cv.put(PolarVonMisesConstModel.PLASTIC_MULTIPLIER, 0.0);
+    cv.put(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER, 0.0);
     cv.put(PolarVonMisesConstModel.DF_DSIG, new IVector(am.getNumberOfInternalVariables()));
   }
 

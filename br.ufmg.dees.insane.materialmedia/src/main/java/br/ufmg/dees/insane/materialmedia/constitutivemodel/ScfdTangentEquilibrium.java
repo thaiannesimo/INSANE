@@ -61,7 +61,7 @@ public class ScfdTangentEquilibrium extends ScFixedDirectionConstitutiveModel im
 
   @Override
   public String getLabel() {
-    return "SCFDTangentEquilibrium";
+    return this.getClass().getSimpleName();
   }
 
   @Override

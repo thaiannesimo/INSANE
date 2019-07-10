@@ -29,7 +29,9 @@ package br.ufmg.dees.insane.ui.rich.solution;
 import java.awt.Toolkit;
 import java.util.Iterator;
 import java.util.ResourceBundle;
+
 import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssembler;
@@ -69,13 +71,13 @@ public class MeshfreeSolverClass implements Runnable {
       //Initialization of the assembler
       MeshfreeAssembler a = null;
       if (this.dmP.getDiscreteModel() instanceof SmoothedPimMeshfreeModel) {
-        if (dmP.getSolution().getSolverType() == 200) {
+        if (dmP.getSolution().getSolverType().getIndex() == 200) {
           a = new SmoothedMeshfreeAssemblerSparse();
         } else {
           a = new SmoothedMeshfreeAssembler();
         }
       } else if (this.dmP.getDiscreteModel() instanceof MeshfreeModel) {
-        if (dmP.getSolution().getSolverType() == 200) {
+        if (dmP.getSolution().getSolverType().getIndex() == 200) {
           a = new MeshfreeAssemblerSparse();
         } else {
           a = new MeshfreeAssembler();

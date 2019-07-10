@@ -87,7 +87,7 @@ public class DrawRectangleDialog extends JDialog {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
     this.state = (CrossSectionViewState) ((IView) intFrame.getView()).getViewState();
-    this.bundle = ResourceBundle.getBundle("UiRichCrosssection",
+    this.bundle = ResourceBundle.getBundle("UiRichCrossSection",
         intFrame.getOwner().getLocale());
     initComponents();
   }
@@ -100,10 +100,10 @@ public class DrawRectangleDialog extends JDialog {
         .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
-    this.setSize(new Dimension(250, 105));
-    this.setPreferredSize(new Dimension(250, 105));
-    this.setMaximumSize(new Dimension(250, 105));
-    this.setMinimumSize(new Dimension(250, 105));
+    this.setSize(new Dimension(250, 125));
+    this.setPreferredSize(new Dimension(250, 125));
+    this.setMaximumSize(new Dimension(250, 125));
+    this.setMinimumSize(new Dimension(250, 125));
 
     this.setResizable(false);
     this.setTitle(bundle.getString("dlgDRTitle"));
@@ -178,11 +178,7 @@ public class DrawRectangleDialog extends JDialog {
         ((CrossSectionController) ((IView) intFrame.getView()).getController()).getVertexComposer().setCrossSection(cS);
         ((CrossSectionController) ((IView) intFrame.getView()).getController()).fit();
         ((IView) intFrame.getView()).getDrawingArea().recompose();
-        // ((IViewJOGL)
-        // intFrame.getView()).getControllerJOGL().setDataStructure(((CrossSectionController)
-        // ((IViewJOGL)
-        // intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure());
-
+        ((IView) intFrame.getView()).getDrawingArea().display();
         close();
       }
     });
@@ -196,6 +192,8 @@ public class DrawRectangleDialog extends JDialog {
     cancelButton.addActionListener(new ActionListener() {
 
       public void actionPerformed(ActionEvent event) {
+        ((IView) intFrame.getView()).getDrawingArea().recompose();
+        ((IView) intFrame.getView()).getDrawingArea().display();
         close();
       }
     });
@@ -206,7 +204,7 @@ public class DrawRectangleDialog extends JDialog {
    * The method disposes this dialog.
    */
   private void close() {
-    this.dispose();
+    this.setVisible(false);
   }
 
   /**

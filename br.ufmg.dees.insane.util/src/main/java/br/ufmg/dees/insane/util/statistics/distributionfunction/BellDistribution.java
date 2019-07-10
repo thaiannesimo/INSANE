@@ -26,9 +26,9 @@
 
 package br.ufmg.dees.insane.util.statistics.distributionfunction;
 
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
 import java.util.HashMap;
+
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class representing alpha function of a nonlocal analysis.

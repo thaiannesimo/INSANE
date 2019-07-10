@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -143,6 +143,9 @@ public class MlfoCmRotationalScAxisymmetricFilter extends MlfConstitutiveModelFi
     secantTensor.setElement(7, 7, e3322);
     secantTensor.setElement(8, 8, e3333);
     secantTensor.setElement(0, 4, e1212);
+    secantTensor.setElement(1, 3, e1212);
+    secantTensor.setElement(3, 1, e1212);
+    secantTensor.setElement(4, 0, e1212);
     // secantTensor.setElement(0, 8, e1313);
     // secantTensor.setElement(4, 8, e2323);
 

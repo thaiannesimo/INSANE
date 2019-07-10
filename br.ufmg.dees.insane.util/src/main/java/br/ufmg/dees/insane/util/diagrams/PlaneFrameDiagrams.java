@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.util.diagrams;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -35,9 +38,6 @@ import br.ufmg.dees.insane.util.pointvalues.PointValueArray;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarfunction.Increment;
-
-import java.util.ArrayList;
-import java.util.HashMap;
 
 /**
  * A class to evaluate force and displacement diagrams in a given plane frame

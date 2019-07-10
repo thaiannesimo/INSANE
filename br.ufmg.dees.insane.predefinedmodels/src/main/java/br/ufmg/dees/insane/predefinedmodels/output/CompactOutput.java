@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.predefinedmodels.output;
 
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunction;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfepCmVonMises;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.SlfepCmVonMises;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -43,9 +43,9 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.predefinedmodels.geometry.GeometryEdge;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.MethodSelector;
-import br.ufmg.dees.insane.predefinedmodels.main.Solver.SecondBieSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.MethodSelector;
+import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel.SecondBieSelector;
 import br.ufmg.dees.insane.predefinedmodels.selectors.AnalysisSelector;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -79,14 +79,14 @@ public class CompactOutput {
    */
   public static void writeTestSolution(Model model, Solution solution, String subPath, float seconds) {
 
-    if (Solver.getWrite()) {
+    if (SolverPreDefinedModel.getWrite()) {
 
       String name = model.getLabel();
 
       try {
 
-        (new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\")).mkdirs();
-        File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + subPath + "\\", name + ".txt");
+        (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\")).mkdirs();
+        File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + subPath + "\\", name + ".txt");
         if (file.exists()) {
           (file).delete();
         }
@@ -98,30 +98,30 @@ public class CompactOutput {
 
         out.write(
             "------------------------------------------------------------------------------------------------\n\n");
-        out.write(printModelInfo(model, subPath, Solver.getWrite()));
-        out.write(printSolutionInfo(solution, Solver.getWrite()));
+        out.write(printModelInfo(model, subPath, SolverPreDefinedModel.getWrite()));
+        out.write(printSolutionInfo(solution, SolverPreDefinedModel.getWrite()));
         out.write(
             "\n\n------------------------------------------------------------------------------------------------");
-        out.write(printCoordinates(model, Solver.getWrite()));
-        out.write(printNodalLoads(model, Solver.getWrite()));
-        out.write(printElementsNodesNumbers(model, Solver.getWrite()));
+        out.write(printCoordinates(model, SolverPreDefinedModel.getWrite()));
+        out.write(printNodalLoads(model, SolverPreDefinedModel.getWrite()));
+        out.write(printElementsNodesNumbers(model, SolverPreDefinedModel.getWrite()));
 
-        if (Solver.getSolve()) {
+        if (SolverPreDefinedModel.getSolve()) {
 
-          out.write(printStateVariables(model, Solver.getWrite()));
-          out.write(printPreviousVariable(model, Degeneration.IVAR, Solver.getWrite()));
-          out.write(printPreviousVariable(model, Degeneration.DIVAR, Solver.getWrite()));
+          out.write(printStateVariables(model, SolverPreDefinedModel.getWrite()));
+          out.write(printPreviousVariable(model, Degeneration.IVAR, SolverPreDefinedModel.getWrite()));
+          out.write(printPreviousVariable(model, Degeneration.DIVAR, SolverPreDefinedModel.getWrite()));
 
           if (model.getConstitutiveModelsList().get(0) instanceof UcmSingleLoadingFunction) {
             if (((UcmSingleLoadingFunction) model.getConstitutiveModelsList().get(0))
                 .getFilter() instanceof SlfepCmVonMises) {
-              out.write(printPreviousVariable(model, SlfepCmVonMises.PLASTIC_STRAIN, Solver.getWrite()));
+              out.write(printPreviousVariable(model, SlfepCmVonMises.PLASTIC_STRAIN, SolverPreDefinedModel.getWrite()));
             }
           }
 
         }
 
-        out.write(printDateAndExectutionTime(seconds, Solver.getWrite()));
+        out.write(printDateAndExectutionTime(seconds, SolverPreDefinedModel.getWrite()));
 
         out.close();
 
@@ -257,7 +257,7 @@ public class CompactOutput {
    */
   public static String printNodalLoads(Model model, boolean print) {
     String s = "";
-    if (Solver.getMethod().equals(MethodSelector.FEM)) {
+    if (SolverPreDefinedModel.getMethod().equals(MethodSelector.FEM)) {
       if (print) {
         s += "\n\nNODAL LOADS INFORMATION";
         for (Node n : model.getNodesList()) {
@@ -318,10 +318,10 @@ public class CompactOutput {
 
     String s = "";
 
-    if (Solver.getMethod().equals(MethodSelector.BEM)) {
+    if (SolverPreDefinedModel.getMethod().equals(MethodSelector.BEM)) {
 
-      if (print && (Solver.getSecondBie().equals(SecondBieSelector.DIVBIE)
-          || Solver.getSecondBie().equals(SecondBieSelector.IVBIE))) {
+      if (print && (SolverPreDefinedModel.getSecondBie().equals(SecondBieSelector.DIVBIE)
+          || SolverPreDefinedModel.getSecondBie().equals(SecondBieSelector.IVBIE))) {
         s += "\n\n" + key + "\n";
         for (Node n : model.getNodesList()) {
           BemNode bn = (BemNode) n;
@@ -372,7 +372,7 @@ public class CompactOutput {
 
       }
 
-    } else if (Solver.getMethod().equals(MethodSelector.FEM)) {
+    } else if (SolverPreDefinedModel.getMethod().equals(MethodSelector.FEM)) {
 
       s += "\n\n" + key + "\n";
       if (key.equals(Degeneration.IVAR)) {
@@ -387,10 +387,10 @@ public class CompactOutput {
               if (e.getIncidence().get(i).getLabel().equals(n.getLabel())) {
                 IMatrix mIVars = null;
                 k++;
-                if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
+                if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
                   mIVars = e.getNodalPointInternalVariables();
                 }
-                if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
+                if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
                   mIVars = e.getExtrapolatedValues(Degeneration.IVAR,
                       e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0,
                       0.0);
@@ -424,10 +424,10 @@ public class CompactOutput {
                 if (e.getIncidence().get(i).getLabel().equals(n.getLabel())) {
                   IMatrix mdiVars = null;
                   k++;
-                  if (Solver.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
+                  if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STEADY_STATE)) {
                     mdiVars = e.getNodalPointDualInternalVariables();
                   }
-                  if (Solver.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
+                  if (SolverPreDefinedModel.getAnalysis().equals(AnalysisSelector.STATIC_EQUILIBRIUM_PATH)) {
                     mdiVars = e.getExtrapolatedValues(Degeneration.DIVAR,
                         e.getAnalysisModel().getNumberOfInternalVariables(), e.getDegenerations().size(), false, 0.0,
                         0.0);
@@ -464,10 +464,10 @@ public class CompactOutput {
   private static void setFileInformation(File file, String subPath) {
     if (!file.exists()) {
       compactOutputFilesInformation
-          .add("[CREATED FILE] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+          .add("[CREATED FILE] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
     } else {
       compactOutputFilesInformation
-          .add("[MODIFIED RESULTS IN] " + file.getAbsolutePath().replace(Solver.MAIN_FOLDER + "RESULTS\\", "\\"));
+          .add("[MODIFIED RESULTS IN] " + file.getAbsolutePath().replace(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\", "\\"));
     }
   }
 
@@ -514,7 +514,7 @@ public class CompactOutput {
     if (print) {
       s += "\n";
       s += node.getLabel();
-      if (Solver.getMethod().equals(MethodSelector.BEM)) {
+      if (SolverPreDefinedModel.getMethod().equals(MethodSelector.BEM)) {
 
         BemNode bn = ((BemNode) node);
         if (!bn.isInternal()) {
@@ -533,7 +533,7 @@ public class CompactOutput {
           }
         }
 
-      } else if (Solver.getMethod().equals(MethodSelector.FEM)) {
+      } else if (SolverPreDefinedModel.getMethod().equals(MethodSelector.FEM)) {
 
         if (node.getNodeValues().containsKey(Node.RESTRAINTS)) {
           ArrayList<Boolean> bpv = node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
@@ -565,7 +565,7 @@ public class CompactOutput {
       s += "\n\n";
       s += element.getLabel();
 
-      if (Solver.getMethod().equals(MethodSelector.BEM)) {
+      if (SolverPreDefinedModel.getMethod().equals(MethodSelector.BEM)) {
 
         BemElement be = ((BemElement) element);
         if (be.isActive()) {
@@ -620,7 +620,7 @@ public class CompactOutput {
           }
         }
 
-      } else if (Solver.getMethod().equals(MethodSelector.FEM)) {
+      } else if (SolverPreDefinedModel.getMethod().equals(MethodSelector.FEM)) {
 
         s += " >> " + element.getShape().getClass().getSimpleName() + " >> ";
         for (ElementNode en : element.getIncidence()) {
@@ -672,7 +672,7 @@ public class CompactOutput {
         stateVar += fmt.format(dispComp) + " \t";
       }
 
-      if (Solver.getMethod().equals(MethodSelector.BEM)) {
+      if (SolverPreDefinedModel.getMethod().equals(MethodSelector.BEM)) {
 
         BemNode bn = (BemNode) n;
 
@@ -728,8 +728,8 @@ public class CompactOutput {
 
       try {
 
-        (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-        File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "node" + n.getLabel() + ".txt");
+        (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
+        File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\", "node" + n.getLabel() + ".txt");
 
         if (file.exists() && currentStep == 0) {
           file.delete();
@@ -785,8 +785,8 @@ public class CompactOutput {
 
     try {
 
-      (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "Discontinuity_track.txt");
+      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
+      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\", "Discontinuity_track.txt");
 
       if (file.exists() && currentStep == 0) {
         file.delete();
@@ -966,8 +966,8 @@ public class CompactOutput {
 
     try {
 
-      (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "reaction_results.txt");
+      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
+      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\", "reaction_results.txt");
 
       if (file.exists() && currentStep == 0) {
         file.delete();
@@ -1056,7 +1056,7 @@ public class CompactOutput {
         uMean[i] = uMean[i] + dispComp;
       }
 
-      if (Solver.getMethod().equals(MethodSelector.BEM)) {
+      if (SolverPreDefinedModel.getMethod().equals(MethodSelector.BEM)) {
 
         BemNode bn = (BemNode) n;
 
@@ -1106,7 +1106,7 @@ public class CompactOutput {
 
         }
 
-      } else if (Solver.getMethod().equals(MethodSelector.FEM)) {
+      } else if (SolverPreDefinedModel.getMethod().equals(MethodSelector.FEM)) {
 
         try {
 
@@ -1198,8 +1198,8 @@ public class CompactOutput {
 
     try {
 
-      (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "ResultsSummary.txt");
+      (new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
+      File file = new File(SolverPreDefinedModel.MAIN_FOLDER + "RESULTS\\" + path + "\\", "ResultsSummary.txt");
 
       if (file.exists()) {
         file.delete();

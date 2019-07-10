@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Q8;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
 import junit.framework.TestCase;
 
 /**

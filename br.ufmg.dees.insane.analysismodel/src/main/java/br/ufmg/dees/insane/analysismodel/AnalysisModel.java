@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStressMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshfree;
@@ -36,9 +39,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
-
-import java.io.Serializable;
-import java.util.ArrayList;
 
 /**
  * A class representing an analysis model.
@@ -165,6 +165,18 @@ public abstract class AnalysisModel implements Serializable {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
+  /**
+   * METHOD FOR EXPANDED (WITH ENERGETICALLY INACTIVE TERMS) ELASTIC TENSOR Mounts the constitutive operator for the analysis model type, using the informed matrix of material properties. The
+   * operator is represented by a fourth-order tensor for a classic continuum. In case of a generalized continuum, the
+   * dimension of the tensor depends on the peculiar continuum model.
+   * @param s Elastic tensor.
+   * @return The tensor representing the transformation between the dual internal variables tensor and the internal
+   *         variables tensor.
+   */
+  public Tensor getDualInternalVariablesOperatorTensorExpanded(Tensor s) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
   /**
    * Mounts the matrix of the material properties for the analysis model type.
    * @param tensor The tensor to be reduced.

@@ -26,14 +26,14 @@
 
 package br.ufmg.dees.insane.persistence.documentation;
 
-import br.ufmg.dees.insane.materialmedia.material.Material;
-
-import com.bea.xml.stream.util.ArrayIterator;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Set;
+
+import com.bea.xml.stream.util.ArrayIterator;
+
+import br.ufmg.dees.insane.materialmedia.material.Material;
 
 /**
  * A class to handle the documentation of INSANE system.

@@ -28,6 +28,39 @@ package br.ufmg.dees.insane.materialmedia.material;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.BidissipativeMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DamageableMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeBorstMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.IfiMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.JuMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamage;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMisesDruckerPragerMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsModifiedDamage;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.SimoJuMicropolarMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.ThermoForceMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricDeviatoricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmBilinear;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmBilinearCarreira;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmBilinearIngraffea;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreira;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraBilinear;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffea;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmShearMaterial;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmStandardTrilinear;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmTrilinear;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenz;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -216,8 +249,7 @@ public abstract class Material implements Serializable, Documentable {
    * @param d The values to set.
    */
   public void setMaterialValues(String key, double d) {
-    Double od = new Double(d);
-    materialValues.put(key, od);
+    materialValues.put(key, d);
   }
 
   /**
@@ -324,6 +356,9 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new FmbmBilinearIngraffea(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05));
     imats.add(new FmbmCarreira(20000.0, 0.2, 20.0, 0.002, 2.0, 0.00028, 0.05));
     imats.add(new FmbmCarreiraBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05));
+    //livia start
+    imats.add(new PopovicsSaenz(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05, 0.5, 2.0));
+    //livia end
     imats.add(new FmbmCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
     imats.add(new FmbmShearMaterial(20000.0, 0.2, 8333.33, 1.0, 0.00002, 0.05, 0.05, 20.0, 2.0));
     imats.add(new FmbmStandardTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.5, 2.0, 0.05, 0.00002, 0.05));
@@ -463,6 +498,11 @@ public abstract class Material implements Serializable, Documentable {
     if (FmbmCarreiraBilinear.class.getSimpleName().equals(mat)) {
       material = new FmbmCarreiraBilinear();
     }
+    //livia start
+    if (PopovicsSaenz.class.getSimpleName().equals(mat)) {
+      material = new PopovicsSaenz();
+    }
+    //livia end
     if (FmbmBilinearIngraffea.class.getSimpleName().equals(mat)) {
       material = new FmbmBilinearIngraffea();
     }
@@ -662,6 +702,11 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof FmbmCarreiraBilinear) {
       return FmbmCarreiraBilinear.class.getSimpleName();
     }
+    //livia start
+    if (mat instanceof PopovicsSaenz) {
+      return PopovicsSaenz.class.getSimpleName();
+    }
+    //livia end
     if (mat instanceof FmbmBilinearIngraffea) {
       return FmbmBilinearIngraffea.class.getSimpleName();
     }
@@ -767,6 +812,11 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof MazarsMisesDruckerPragerMaterial) {
       return MazarsMisesDruckerPragerMaterial.class.getSimpleName();
     }
+    //Livia start
+    if (mat instanceof PopovicsSaenz) {
+      return PopovicsSaenz.class.getSimpleName();
+    }
+    //Livia end
     return null;
   }
 
@@ -871,6 +921,11 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof FmbmShearMaterial) {
       return false;
     }
+    //LIVIA START
+    if (mat instanceof PopovicsSaenz) {
+      return false;
+    }
+    //LIVIA END
     if (mat instanceof ExponentialSoftening) {
       return false;
     }

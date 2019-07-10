@@ -3,7 +3,7 @@
  */
 package br.ufmg.dees.insane.util.linearalgebra;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
 
 import org.junit.Before;
 import org.junit.Test;

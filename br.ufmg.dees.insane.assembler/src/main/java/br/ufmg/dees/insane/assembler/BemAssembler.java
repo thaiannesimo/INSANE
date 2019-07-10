@@ -1224,5 +1224,5 @@ public abstract class BemAssembler implements Assembler {
       elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
     }
   }
-
+  
 }

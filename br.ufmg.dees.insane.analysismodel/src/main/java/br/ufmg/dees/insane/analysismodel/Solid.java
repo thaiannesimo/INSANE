@@ -1108,5 +1108,9 @@ public class Solid extends AnalysisModel implements Serializable {
     temperatureAffectedInternalVariables.addPointValue(false);
     return temperatureAffectedInternalVariables;
   }
+  
+  public Tensor getDualInternalVariablesOperatorTensorExpanded(Tensor s) {
+    return s;
+  }
 
 }

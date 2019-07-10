@@ -97,6 +97,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshJoglController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglView;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshJoglViewState;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.BreakIntrefaceCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.BreakMeshInInterfaceElementsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideAndCreateMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.GenerateGridBasedMeshCommand;
@@ -224,6 +225,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
   private Command cmdPointBased = new PointBasedMeshCommand(this);
 
   private Command cmdBreakMeshInInterfaceElements = new BreakMeshInInterfaceElementsCommand(this);
+  private Command BreakIntrefaceCommand = new BreakIntrefaceCommand(this);
 
   // Inquiry Commands
   private Command cmdDistance = new ShowDistanceBetweenVerticesCommand(this);
@@ -258,7 +260,6 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
   private static CmdMenu itemInquiry = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Information24.gif")));
   private static CmdMenu itemDist = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Distance.gif")));
   private static CmdMenu itemListElements = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Report16.gif")));
-
   // Menu Window
   private static JMenu menuWindow = new JMenu();
   private static CmdMenu itemCascade = new CmdMenu();
@@ -425,6 +426,7 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
   private static CmdButton btnRefinement = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ref25.gif")));
 
   private static CmdButton btnBreakMesh = new CmdButton("B");
+  private static CmdButton btnHMesh = new CmdButton("H");
 
   // ToolBar OnOff
   private static JToolBar onOffToolBar = new JToolBar();
@@ -1518,6 +1520,12 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
     btnBreakMesh.setCommand(cmdBreakMeshInInterfaceElements);
     btnBreakMesh.addActionListener(this);
 
+    meshToolBar.add(btnHMesh);
+    setDimensionButtons(btnHMesh);
+    btnHMesh.removeListeners();
+    btnHMesh.setCommand(BreakIntrefaceCommand);
+    btnHMesh.addActionListener(this);
+
     meshToolBar.addSeparator();
 
     return meshToolBar;
@@ -2190,6 +2198,14 @@ public class InternalInterfacePlaneMesh extends InternalInterfaceMesh implements
    */
   public void setMeshType(String meshType) {
     this.meshType = meshType;
+  }
+
+  public Command getCmdBreakMeshInInterfaceElements() {
+    return cmdBreakMeshInInterfaceElements;
+  }
+
+  public void setCmdBreakMeshInInterfaceElements(Command cmdBreakMeshInInterfaceElements) {
+    this.cmdBreakMeshInInterfaceElements = cmdBreakMeshInInterfaceElements;
   }
 
 }

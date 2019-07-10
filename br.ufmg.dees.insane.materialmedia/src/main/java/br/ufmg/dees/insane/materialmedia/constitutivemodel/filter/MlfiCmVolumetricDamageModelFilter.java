@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.VolumetricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -256,8 +256,8 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
     cv.put(MlfiCmVolumetricDamageModelFilter.TRACE_STRAIN_TENSOR, tre);
     double trp = this.getPositiveTrace(strain);
     double trn = this.getNegativeTrace(strain);
-    cv.put(MlfiCmVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR, new Double(trp));
-    cv.put(MlfiCmVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR, new Double(trn));
+    cv.put(MlfiCmVolumetricDamageModelFilter.POSITIVE_TRACE_STRAIN_TENSOR, trp);
+    cv.put(MlfiCmVolumetricDamageModelFilter.NEGATIVE_TRACE_STRAIN_TENSOR, trn);
 
     double kpPrev = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.KAPPA_P);
     double knPrev = (Double) previous.get(MlfiCmVolumetricDamageModelFilter.KAPPA_N);
@@ -276,7 +276,7 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
     this.unLoadLaw(e, am, mat, cv, previous);
 
     Tensor stress = this.computeStressTensor(am, mat, cv, previous);
-    cv.put(MlfiCmVolumetricDamageModelFilter.STRESS_TENSOR, stress);
+    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stress);
   }
 
   /**

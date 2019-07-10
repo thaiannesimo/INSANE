@@ -56,12 +56,14 @@ public class UcmMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor tangentOperator;
     Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv));
+      
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
     Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
     Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv);
     Tensor delta = new Tensor(damageGrad.mijvecnkl(loadingGrad));
     Tensor deltaL = new Tensor(hardSoft.nmdotnmijkl(delta));
     tangentOperator = new Tensor(secantOperator.add2(deltaL));
+        
     IMatrix r = am.reduceToMatrix(tangentOperator);
     if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
       IMatrix t = new IMatrix((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
@@ -71,14 +73,20 @@ public class UcmMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
       tt.mul(t);
       r = tt;
     }
-
+    if (cv.containsKey("ELEMENT_TRANSFORMATION_MATRIX")) {
+      IMatrix t = new IMatrix((IMatrix) cv.get("ELEMENT_TRANSFORMATION_MATRIX"));
+      IMatrix tt = new IMatrix(t);
+      tt.transpose();
+      tt.mul(r);
+      tt.mul(t);
+      r = tt;
+    }
     if (this.getFilter().isSymmetrized()) {
       IMatrix rt = new IMatrix(r);
       rt.transpose();
       r.add(rt);
       r.scale(0.5);
     }
-
     return r;
   }
 
@@ -121,6 +129,19 @@ public class UcmMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
     ct.mul(aux, l);
     cpm.modifyInternalVariableOperator(ct, matProps);
     return ct;
+  }
+  
+  @Override
+  public Tensor mountCtTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+    Tensor secantOperator = this.getFilter().getSecantTensor(am, mat, cv);
+    secantOperator = am.getDualInternalVariablesOperatorTensorExpanded(secantOperator);
+    Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
+    Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
+    Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv);
+    Tensor delta = new Tensor(damageGrad.mijvecnkl(loadingGrad));
+    Tensor deltaL = new Tensor(hardSoft.nmdotnmijkl(delta));
+    Tensor tangentOperator = new Tensor(secantOperator.add2(deltaL));
+    return tangentOperator;
   }
 
   @Override

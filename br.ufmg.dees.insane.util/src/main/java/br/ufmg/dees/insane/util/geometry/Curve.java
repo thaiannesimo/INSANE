@@ -28,8 +28,6 @@ package br.ufmg.dees.insane.util.geometry;
 
 import java.io.Serializable;
 
-import javax.naming.OperationNotSupportedException;
-
 /**
  * A class representing a curve.
  *

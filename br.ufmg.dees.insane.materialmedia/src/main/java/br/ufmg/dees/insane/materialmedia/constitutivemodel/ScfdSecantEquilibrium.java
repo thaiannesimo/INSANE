@@ -51,7 +51,7 @@ public class ScfdSecantEquilibrium extends ScFixedDirectionConstitutiveModel imp
 
   @Override
   public String getLabel() {
-    return "SCFDSecantEquilibrium";
+    return this.getClass().getSimpleName();
   }
 
   @Override

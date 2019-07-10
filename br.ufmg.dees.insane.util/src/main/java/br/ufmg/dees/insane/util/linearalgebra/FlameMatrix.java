@@ -34,7 +34,7 @@ import java.util.Map;
  * matrix column after column in a single vector (FORTRAN style).
  * 
  * @author Marcella Andrade, Ramon P Silva
- * @since Apr 2015, last modified June 2015.
+ * @since Apr 2015, last modified February 2019.
  */
 public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
 
@@ -172,6 +172,10 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
     }
   }
 
+  public double[] getFlameVector() {
+    return this.flameVector;
+  }
+  
   /**
    * Modifies the value at the specified row and column of this matrix.
    * 
@@ -196,79 +200,6 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
     return flameVector[i + j * getNumRow()];
   }
 
-  /**
-   * LU Solve utilizing FLAME Library; this method takes the IVector and the
-   * permutation vector produced and solves the equation (LU)*x = b by placing
-   * the solution vector x into this vector. This vector should be the same
-   * length or longer than b.
-   * 
-   * @param b The b vector in the equation A*x = b
-   * @param x The x vector in the equation Ax=b;
-   * @return the solution vector (double[] x)
-   */
-  public double[] flameSolve(IVector b, double[] x) {
-    return flameLu(this.flameVector, b.getVector(), x);
-  }
-
-  /**
-   * LU Solve utilizing FLAME Library; this method takes the IVector and the
-   * permutation vector produced and solves the equation (LU)*x = b by placing
-   * the solution vector x into this vector. This vector should be the same
-   * length or longer than b.
-   * 
-   * @param b The b vector in the equation A*x = b
-   * @param x The x vector in the equation Ax=b;
-   * @return the solution vector (IVector)
-   */
-  public IVector flameSolve(IVector b, IVector x) {
-    IVector y = new IVector(flameLu(this.flameVector, b.getVector(), x.getVector()));
-    return y;
-  }
-
-  /**
-   * LU native solver by using the FLAME Library; equation (LU)*x = b by placing
-   * the solution into vector x. This vector should be the same length or longer
-   * than b. This matrix will be <b>destroyed</b> at the end.
-   * 
-   * @param b The right hand side double[] vector b in the equation A*x = b;
-   * @param x The solution double[] vector x in the equation A*x = b;
-   * @return x the solution vector (double[]).
-   */
-  public double[] flameSolve(double[] b, double[] x) {
-    return flameLu(this.flameVector, b, x);
-  }
-
-  /**
-   * LU Solve utilizing FLAME Library; this method takes the IVector and the
-   * permutation vector produced and solves the equation (LU)*x = b by placing
-   * the solution vector x into this vector. This vector should be the same
-   * length or longer than b.
-   * 
-   * @param b The double vector b in the equation A*x = b;
-   * @param x The double vector x in the equation A*x = b;
-   * @param m The order of the linear system.
-   * @param nb The number of right hand sides.
-   * @return x the solution vector.
-   */
-  public double[] flameSolve(double[] b, double[] x, int m, int nb) {
-    return flameLu(this.flameVector, b, x, m, nb);
-  }
-
-  /**
-   * LU Solve utilizing FLAME Library; this method takes the IVector and the
-   * permutation vector produced and solves the equation (LU)*x = b by placing
-   * the solution vector x into this vector. This vector should be the same
-   * length or longer than b.
-   * 
-   * @param b The double vector b in the equation A*x = b;
-   * @param x The double vector x in the equation A*x = b;
-   * @return x the solution vector.
-   */
-  public IMatrix flameSolve(IMatrix b, IMatrix x) {
-    flameLu(this.flameVector, b.toVector().getVector(), x.toVector().getVector());
-    return x;
-  }
-
   @Override
   public void dump(String msg) {
     Map<String, String> envMap = System.getenv();
@@ -288,25 +219,6 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
     }
   }
 
-  /**
-   * Matrix condition (2 norm). Uses the SVD native method from libFlame.
-   * 
-   * @return ratio of largest to smallest singular value.
-   */
-  @Override
-  public double cond2norm() {
-    return flameSvdCond2Norm(this.flameVector, this.getNumRow(), this.getNumCol());
-  }
-
-  /**
-   * Two norm. Uses the SVD native method from libFlame.
-   * 
-   * @return maximum singular value.
-   */
-  @Override
-  public double norm2() {
-    return flameSvdNorm2(this.flameVector, this.getNumRow(), this.getNumCol());
-  }
 
   /**
    * Scales this matrix by the scale factor s.

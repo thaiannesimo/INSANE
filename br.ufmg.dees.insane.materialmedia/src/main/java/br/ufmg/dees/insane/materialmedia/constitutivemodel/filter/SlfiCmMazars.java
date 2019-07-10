@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.MazarsDamage;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamage;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -349,6 +349,8 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
       cv.put(SlfiCmMazars.KAPPA, preMaxStrain);
     }
     this.unLoadLaw(e, am, mat, cv, previous);
+    Tensor stressTensor = computeStress(am, mat, cv);
+    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stressTensor);
   }
 
   /**
@@ -452,19 +454,19 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmMazars.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmMazars.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmMazars.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmMazars.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmMazars.SDAMAGE, 0.0);
+    previous.put(SlfiCmMazars.TDAMAGE, 0.0);
 
-    previous.put(SlfiCmMazars.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmMazars.LOADING_FUNCTION, 0.0);
     double k0 = ((MazarsDamage) mat).getMaterialValues(MazarsDamage.KAPPA_0);
     previous.put(SlfiCmMazars.KAPPA, k0);
     
     previous.put(SlfiCmMazars.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
-    cv.put(SlfiCmMazars.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmMazars.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmMazars.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmMazars.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmMazars.SDAMAGE, 0.0);
+    cv.put(SlfiCmMazars.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmMazars.STRAIN_TENSOR, strcv);
     cv.put(SlfiCmMazars.STRESS_TENSOR, strcv);
@@ -477,7 +479,7 @@ public class SlfiCmMazars extends IsotropicConstitutiveModelFilter implements Se
     cv.put(SlfiCmMazars.D_ALPHA_T, 0.0);
     cv.put(SlfiCmMazars.D_ALPHA_C, 0.0);
 
-    cv.put(SlfiCmMazars.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmMazars.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmMazars.KAPPA, k0);
     
     cv.put(SlfiCmMazars.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
