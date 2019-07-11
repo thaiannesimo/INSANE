@@ -858,6 +858,34 @@ public final class ComputationalGeometry {
 
     return false;
   }
+  
+  /**
+   * Return true if the given point is contained on the boundary of
+   * the given polygon.
+   * 
+   * @param point
+   *          The point to check.
+   * @param vertices
+   *          The polygon to check.
+   * @return true if the point on the boundary, false otherwise.
+   *         Adapted from *isPointInOrOnPolygon* Developed by Leandro Lopes
+   */
+  public static boolean isPointOnPolygon(IPoint3d point, List<? extends IPoint3d> vertices) {
+	  IPoint3d pInitial;
+	  IPoint3d pFinal;
+	  for (int i = 0; i < vertices.size(); i++) {
+		  pInitial = vertices.get(i);
+		  if ((i + 1) != vertices.size()) {
+			  pFinal = vertices.get(i + 1);
+		  } else {
+			  pFinal = vertices.get(0);
+		  }
+		  if (isPointOnStraightLine(point, pInitial, pFinal)) {
+			  return true;
+		  }
+	  }
+  return false;
+  }
 
   /**
    * Returns True if there is intersection between the straight line defined by pInitialL1 and
@@ -2096,6 +2124,47 @@ public final class ComputationalGeometry {
     } else {
       return 2; // counterclock wise
     }
+  }
+  
+  /** Returns TRUE if a point is above a reference line or FALSE otherwise,
+   * considering a two dimensional space.
+   * @param p Point to be checked
+   * @param ref Reference line
+   * @return true or false
+   */
+  public static boolean isPointAboveLine(IPoint3d p, IPoint3d firstPLine, IPoint3d secondPLine) {
+    if(p.getX()>=firstPLine.getX() && p.getY()>=firstPLine.getY() || 
+        p.getX()>=secondPLine.getX() && p.getY()>=secondPLine.getY()) {
+      return true;
+    }
+    
+    return false;
+  }
+  
+  /** Returns the area of a convex polygon. 
+   * @param vertexList List of vertices ordered in a clock-wise or anti clock-wise
+   * manner
+   * @param n Number of edges
+   * @return Polygon area
+   */
+  public static double getPolygonArea(LinkedList<Vertex> vertexList, int n) {
+    double areaAux = 0.0;
+    double [] coordsX = new double[vertexList.size()];
+    double [] coordsY = new double[vertexList.size()];
+    
+    for (int i=0; i<vertexList.size(); i++) {
+      coordsX[i] = vertexList.get(i).getCoords().getX();
+      coordsY[i] = vertexList.get(i).getCoords().getY();
+    }
+    
+    int j = n-1;
+    for(int k=0; k<n; k++) {
+      areaAux += (coordsX[j] + coordsX[k]) * (coordsY[j] - coordsY[k]);
+      j = k;
+    }
+    double area = Math.abs(areaAux/2);
+    
+    return area;
   }
 
 } // end of this class
