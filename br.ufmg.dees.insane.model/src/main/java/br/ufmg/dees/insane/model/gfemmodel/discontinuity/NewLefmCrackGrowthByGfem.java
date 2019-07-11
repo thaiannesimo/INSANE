@@ -299,11 +299,26 @@ public class NewLefmCrackGrowthByGfem {
         if (ComputationalGeometry.isPointInOrOnPolygon(lastPoint, elements.get(i).getVertices())) {
           elemDiscontinuity.add(elements.get(i));
           onlyOneElement = true;
+          // BRUNA BEGIN
+          if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices()) 
+        		  && ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())){
+        	  elements.get(i).setFullyDivided(true);
+          } else if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())
+        		  && ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())){
+        	  elements.get(i).setCrackTipInside(true);
+          } else if(!ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())
+		  && !ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())){
+        	  elements.get(i).setCrackTipInside(true);
+          }
+          // BRUNA END
           break;
         } else {
           if (ComputationalGeometry.isPointInPolygon(firstPoint, elements.get(i).getVertices())) {
             isFirstPointInsideElem = true;
             elemDiscontinuity.add(elements.get(i));
+            // BRUNA BEGIN
+            elements.get(i).setCrackTipInside(true);
+            // BRUNA END
             break;
           } else {
             boolean stop = false;
@@ -317,6 +332,11 @@ public class NewLefmCrackGrowthByGfem {
               if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
                 elemDiscontinuity.add(elements.get(i));
                 stop = true;
+                // BRUNA BEGIN
+                if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())){
+                	elements.get(i).setFullyDivided(true);
+                }
+                // BRUNA END
                 break;
               }
             }
@@ -337,6 +357,9 @@ public class NewLefmCrackGrowthByGfem {
           if (ComputationalGeometry.isPointInPolygon(lastPoint, elements.get(i).getVertices())) {
             isLastPointInsideElem = true;
             elemDiscontinuity.add(elements.get(i));
+            // BRUNA BEGIN
+            elements.get(i).setCrackTipInside(true);
+            // BRUNA END
             break;
           } else {
             boolean stop = false;
@@ -350,6 +373,11 @@ public class NewLefmCrackGrowthByGfem {
               if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
                 elemDiscontinuity.add(elements.get(i));
                 stop = true;
+                // BRUNA BEGIN
+                if(ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())){
+                	elements.get(i).setFullyDivided(true);
+                }
+                // BRUNA END                
                 break;
               }
             }
@@ -372,6 +400,9 @@ public class NewLefmCrackGrowthByGfem {
           if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
             if (!elemDiscontinuity.contains(elements.get(i))) {
               elemDiscontinuity.add(elements.get(i));
+              // BRUNA BEGIN
+              elements.get(i).setFullyDivided(true);
+              // BRUNA END
               break;
             }
           }

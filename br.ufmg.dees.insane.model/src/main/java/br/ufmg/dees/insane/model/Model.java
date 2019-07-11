@@ -26,6 +26,11 @@
 
 package br.ufmg.dees.insane.model;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
@@ -36,18 +41,19 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
-
-import java.util.ArrayList;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
 
 /**
  * Class representing Model.
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2003
+ */
+/**
+ * @author bruna
+ *
  */
 public abstract class Model extends Observable {
 
@@ -123,6 +129,9 @@ public abstract class Model extends Observable {
   /** This Model's Elements list for Triangulation. */
   private final ArrayList<Element> elementsToTriangulation = new ArrayList<Element>();
 
+  /** This Model's Numerical Integration Data Manager. */
+  private NumericalIntegrationDataManager NumericalIntegrationDataManager;
+  
   /**
    * Returns the integration scheme.
    * @return the integration scheme.
@@ -933,4 +942,25 @@ public abstract class Model extends Observable {
     return penaltyParameter;
   }
 
+  /**
+   * Gets the numerical integration data manager.
+   * @return The numerical integration data manager
+   */
+  public NumericalIntegrationDataManager getNumericalIntegrationDataManager() {
+    return NumericalIntegrationDataManager;
+  }
+
+  /**
+   * @param numericalIntegrationDataManager The numerical integration data manager to set
+   */
+  public void setNumericalIntegrationDataManager(NumericalIntegrationDataManager numericalIntegrationDataManager) {
+    NumericalIntegrationDataManager = numericalIntegrationDataManager;
+  }
+
+  /**
+   * @return the discontinuities for a GFem Model.
+   */
+  public ArrayList<DiscontinuityByGfem> getDiscontinuities(){
+    return null;
+  }
 }
