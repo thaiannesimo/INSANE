@@ -1341,7 +1341,7 @@ public class BemElement extends ParametricElement {
   }
 
   @Override
-  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
+  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue, ArrayList<Degeneration> dgs) {
 
     int numRows = ((IVector) ((BemNode) getIncidence().get(0).getNode()).getDgn().getRepresentation().getConstitutiveVariables().get(key)).getSize();
     IMatrix values = new IMatrix(numRows, getIncidence().size());
