@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.util.pointvalues;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 import java.io.Serializable;
 import java.util.ArrayList;
-
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * Class representing PointValues.

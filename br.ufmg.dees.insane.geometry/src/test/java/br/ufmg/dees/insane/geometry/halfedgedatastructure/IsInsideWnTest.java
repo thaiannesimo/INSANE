@@ -26,15 +26,13 @@
 
 package br.ufmg.dees.insane.geometry.halfedgedatastructure;
 
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import static org.junit.Assert.*;
 import java.util.LinkedList;
+
 import org.junit.Test;
 
 
@@ -70,18 +68,18 @@ public class IsInsideWnTest {
     Edge e3 = new Edge("e3", v3, v4);
     Edge e4 = new Edge("e4", v4, v1);
     
-    //Setting the edges of the hole
-    Edge e5 = new Edge("e5", v5, v8);
-    Edge e6 = new Edge("e6", v8, v7);
-    Edge e7 = new Edge("e7", v7, v6);
-    Edge e8 = new Edge("e8", v6, v5);
-    
     //Setting the half-edges of the face
     LinkedList<HalfEdge> faceHalfEdges = new LinkedList<HalfEdge>();
     faceHalfEdges.add(e1.getRightHalfEdge());
     faceHalfEdges.add(e2.getRightHalfEdge());
     faceHalfEdges.add(e3.getRightHalfEdge());
     faceHalfEdges.add(e4.getRightHalfEdge());
+    
+    //Setting the edges of the hole
+    Edge e5 = new Edge("e5", v5, v8);
+    Edge e6 = new Edge("e6", v8, v7);
+    Edge e7 = new Edge("e7", v7, v6);
+    Edge e8 = new Edge("e8", v6, v5);
     
     //Setting the half-edges of the hole
     LinkedList<HalfEdge> holeHalfEdges = new LinkedList<HalfEdge>();
@@ -115,6 +113,10 @@ public class IsInsideWnTest {
     boolean testP2 = p2.isInsideWn(face);
     boolean testP3 = p3.isInsideWn(face);
     
+    assertTrue(testP1);
+    assertFalse(testP2);
+    assertFalse(testP3);
+    
     System.out.println("------------------------------------------------------");
     String string1 = "Testing the method isInsideWn \n";
     string1 += "Result from testing p1 is " + testP1 + "\n";
@@ -123,10 +125,6 @@ public class IsInsideWnTest {
     
     System.out.println(string1);
     System.out.println("------------------------------------------------------");
-    
-    assertTrue(testP1);
-    assertFalse(testP2);
-    assertFalse(testP3);
     
   }
 
@@ -140,9 +138,11 @@ public class IsInsideWnTest {
     Vertex p1 = new Vertex("p1", new IPoint3d(1, 2));
     Vertex p2 = new Vertex("p2", new IPoint3d(5, 2));
     
-    
     boolean testP1 = p1.isLeft(a, b);
     boolean testP2 = p2.isLeft(a, b);
+    
+    assertTrue(testP1);
+    assertFalse(testP2);
     
     System.out.println("------------------------------------------------------");
     String string1 = "Testing the method isLeft \n";
@@ -157,9 +157,6 @@ public class IsInsideWnTest {
     
     System.out.println(string1);
     System.out.println("------------------------------------------------------");
-    
-    assertTrue(testP1);
-    assertFalse(testP2);
     
   }
 

@@ -26,12 +26,12 @@
 
 package br.ufmg.dees.insane.geometry.halfedgedatastructure.construction;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * A class that extracts the boundary edges from 

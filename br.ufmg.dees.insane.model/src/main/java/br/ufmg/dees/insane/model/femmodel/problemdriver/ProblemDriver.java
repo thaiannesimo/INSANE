@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScni;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.MeshfreeSolidMech;
 import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearMeshfreeSolidMech;

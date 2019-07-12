@@ -47,10 +47,8 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
   /**
    * This constructor receives four points.
    * 
-   * @param p1
-   *          point 1
-   * @param p2
-   *          point 2
+   * @param p1 point 1
+   * @param p2 point 2
    */
   public LinearCurve(IPoint3d p1, IPoint3d p2) {
     this.pIni = p1;
@@ -103,8 +101,7 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
   /**
    * Returns a point in the curve given the parameter 0 <= t <= 1.
    * 
-   * @param t
-   *          the parameterized variable.
+   * @param t the parameterized variable.
    * @return an array of IPoint3d with the discrete points of this curve
    */
   public IPoint3d getPoint(double t) {
@@ -149,27 +146,27 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
 
   @Override
   public boolean isPointOnCurve(IPoint3d point) {
-    
+
     double x = point.getX();
     double y = point.getY();
     double z = point.getZ();
-    
+
     double x1 = this.pIni.getX();
     double y1 = this.pIni.getY();
     double z1 = this.pIni.getZ();
-    
+
     double x2 = this.pEnd.getX();
     double y2 = this.pEnd.getY();
     double z2 = this.pEnd.getZ();
-    
-    double length = this.pIni.distance(pEnd);
-//    double length2 = this.pIni.distance(point);
-    
-    //TODO How to set this tolerance?
+
+    // double length = this.pIni.distance(pEnd);
+    // double length2 = this.pIni.distance(point);
+
+    // TODO How to set this tolerance?
     double toll = 0.0000001;
-    
+
     boolean isInside = false;
-    
+
     if (z != 0 || z1 != 0 || z2 != 0) {
       throw new UnsupportedOperationException("The method isPointOnCurve is available only in the plane (x,y)");
     } else {
@@ -182,9 +179,9 @@ public class LinearCurve extends Curve implements Serializable, Cloneable {
         }
       }
     }
-    
+
     return isInside;
-    
+
   }
-  
+
 }

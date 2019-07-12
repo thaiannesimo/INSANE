@@ -26,6 +26,11 @@
 
 package br.ufmg.dees.insane.persistence.heds;
 
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.persistence.Persistence;
+import br.ufmg.dees.insane.persistence.ValidateSaxStream;
+
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
@@ -48,10 +53,6 @@ import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
 
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.persistence.Persistence;
-import br.ufmg.dees.insane.persistence.ValidateSaxStream;
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**

@@ -26,10 +26,6 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.topology;
 
-import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.ConstrainedDelaunay;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -39,6 +35,10 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.meshboundary.Boundary;
 import br.ufmg.dees.insane.model.mesh.nodegeneration.Cavendish;
+
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
 /**
  * A class representing a random nodal distribution for meshfree models. 

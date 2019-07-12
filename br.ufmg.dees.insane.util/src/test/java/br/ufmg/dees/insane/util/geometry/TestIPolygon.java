@@ -23,6 +23,9 @@ public class TestIPolygon {
   private IPoint3d p3;
   private IPoint3d p4;
   
+  /** Setup.
+   * @throws Exception e
+   */
   @Before
   public void setUp() throws Exception {
     p1 = new IPoint3d(1.2485698563324600E-01, 1.4859668752654700E-02);

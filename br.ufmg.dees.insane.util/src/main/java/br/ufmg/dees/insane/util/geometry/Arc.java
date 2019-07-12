@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.util.geometry;
 
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Collections;
-
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class representing an arc.

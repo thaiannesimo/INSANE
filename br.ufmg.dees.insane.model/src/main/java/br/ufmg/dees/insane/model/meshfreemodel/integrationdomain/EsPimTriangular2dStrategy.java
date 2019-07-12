@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -38,6 +35,9 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.femmodel.shape.L2;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * The class {@link EsPimTriangular2dStrategy} represents a strategy for the 

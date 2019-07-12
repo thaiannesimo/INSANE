@@ -84,8 +84,6 @@ public class CrackDirectionComposer implements Composable {
     if (directionVisualizable.isOn()) {
       if (((PostpController) ((IView) view).getController()).getVisibleVerticesList().size() == 0) {
         composeDirectionDiscontinuitySurface();
-      } else {
-        
       }
     }
   }

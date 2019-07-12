@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.util.loads;
 
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
-
-import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 /**
  * A class representing a load.

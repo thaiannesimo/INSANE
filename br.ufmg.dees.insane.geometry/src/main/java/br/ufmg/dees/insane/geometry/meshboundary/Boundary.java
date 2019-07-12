@@ -73,6 +73,7 @@ public class Boundary {
    * 
    * @param dataStructure The dataStructure to be set.
    */
+  @SuppressWarnings("unchecked")
   public Boundary(HalfEdgeDataStructure dataStructure) {
     super();
     this.originalDataStructure = dataStructure;

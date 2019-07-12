@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.util;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import junit.framework.TestCase;
 
 /**

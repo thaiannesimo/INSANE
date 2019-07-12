@@ -26,17 +26,17 @@
 
 package br.ufmg.dees.insane.persistence.heds;
 
-import java.util.LinkedList;
-
-import javax.xml.namespace.QName;
-
-import org.apache.axiom.om.OMElement;
-
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+
+import java.util.LinkedList;
+
+import javax.xml.namespace.QName;
+
+import org.apache.axiom.om.OMElement;
 
 /**
  * FillHedsFromModelData class.

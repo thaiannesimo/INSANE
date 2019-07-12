@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.util.linearalgebra;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.util.Map;
-
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A double precision, general, dynamically-resizable, one-dimensional vector
@@ -496,32 +496,6 @@ public class IVector implements Serializable, Cloneable {
     }
     return sum;
   }
-
-  /**
-   * Multiplies the transpose of vector v1 (ie, v1 becomes a row vector with
-   * respect to the multiplication) times matrix m1 and places the result into
-   * this vector (this = transpose(v1)*m1).
-   * 
-   * @param m1 The matrix in the multiplication
-   * @param v1 The vector that is temporarily transposed
-   */
-//  public final void mul(IVector v1, IMatrix m1) {
-//
-//    if (m1.getNumRow() != v1.getSize()) {
-//      throw (new MismatchedSizeException());
-//    }
-//    if (this.size != m1.getNumCol()) {
-//      throw (new MismatchedSizeException());
-//    }
-//
-//    for (int i = 0; i < v1.getSize(); i++) {
-//      double sum = 0;
-//      for (int j = 0; j < m1.getNumCol(); j++) {
-//        sum = sum + v1.getElement(j) * m1.getElement(j, i);
-//      }
-//      this.vector[i] = sum;
-//    }
-//  }
 
   /**
    * Multiplies the transpose of vector v1 (ie, v1 becomes a row vector with

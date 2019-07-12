@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.util;
 
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
 import junit.framework.TestCase;
 
 /**

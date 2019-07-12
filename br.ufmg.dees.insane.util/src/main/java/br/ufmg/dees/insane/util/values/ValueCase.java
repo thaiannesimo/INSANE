@@ -26,9 +26,9 @@
 
 package br.ufmg.dees.insane.util.values;
 
-import java.io.Serializable;
-
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
+
+import java.io.Serializable;
 
 /**
  * A class representing a load case.

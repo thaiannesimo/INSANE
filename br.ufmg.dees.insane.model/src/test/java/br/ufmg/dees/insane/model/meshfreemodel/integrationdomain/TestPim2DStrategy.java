@@ -26,11 +26,9 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
-import static org.junit.Assert.*;
-import java.util.LinkedList;
-
-import org.junit.Before;
-import org.junit.Test;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
@@ -43,9 +41,13 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
-import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.LinkedList;
+
+import org.junit.Before;
+import org.junit.Test;
 
 /**
  * A JUnit test class for the class Pim_2D_Strategy.

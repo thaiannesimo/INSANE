@@ -26,6 +26,17 @@
 
 package br.ufmg.dees.insane.persistence.pdfreport.framed;
 
+import br.ufmg.dees.insane.persistence.XmlTools;
+import br.ufmg.dees.insane.persistence.pdfreport.PdfReport;
+import br.ufmg.dees.insane.persistence.pdfreport.PdfReportTools;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import com.itextpdf.text.Chunk;
+import com.itextpdf.text.DocumentException;
+import com.itextpdf.text.Element;
+import com.itextpdf.text.Phrase;
+import com.itextpdf.text.pdf.PdfPTable;
+
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -36,17 +47,6 @@ import java.util.StringTokenizer;
 import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMElement;
-
-import com.itextpdf.text.Chunk;
-import com.itextpdf.text.DocumentException;
-import com.itextpdf.text.Element;
-import com.itextpdf.text.Phrase;
-import com.itextpdf.text.pdf.PdfPTable;
-
-import br.ufmg.dees.insane.persistence.XmlTools;
-import br.ufmg.dees.insane.persistence.pdfreport.PdfReport;
-import br.ufmg.dees.insane.persistence.pdfreport.PdfReportTools;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class to create a pdf report file from a INSANE xml file for a framed model.

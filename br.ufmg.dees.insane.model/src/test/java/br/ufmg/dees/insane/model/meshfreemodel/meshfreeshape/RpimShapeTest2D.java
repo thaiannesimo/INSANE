@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.meshfreeshape;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
 
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions2D;

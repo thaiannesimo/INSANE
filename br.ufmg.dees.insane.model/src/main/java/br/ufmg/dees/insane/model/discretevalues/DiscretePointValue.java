@@ -26,12 +26,7 @@
 
 package br.ufmg.dees.insane.model.discretevalues;
 
-import java.util.ArrayList;
-
-import br.ufmg.dees.insane.analysismodel.LineValueAm;
 import br.ufmg.dees.insane.analysismodel.PointValueAm;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.PointIntegrationCell;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.values.PointValue;

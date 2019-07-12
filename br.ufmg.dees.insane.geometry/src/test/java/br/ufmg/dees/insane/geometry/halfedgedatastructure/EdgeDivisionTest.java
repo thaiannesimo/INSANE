@@ -26,15 +26,15 @@
 
 package br.ufmg.dees.insane.geometry.halfedgedatastructure;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
-import java.awt.List;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 import java.util.LinkedList;
 
 import org.junit.Before;
 import org.junit.Test;
-
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A JUnit test case for the method divideEdge of the class 

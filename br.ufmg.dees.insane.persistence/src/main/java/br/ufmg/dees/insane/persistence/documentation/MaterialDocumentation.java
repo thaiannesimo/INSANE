@@ -26,12 +26,12 @@
 
 package br.ufmg.dees.insane.persistence.documentation;
 
+import br.ufmg.dees.insane.materialmedia.material.Material;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Set;
-
-import br.ufmg.dees.insane.materialmedia.material.Material;
 
 /**
  * A class to handle the documentation of a {@link Material} in the INSANE
