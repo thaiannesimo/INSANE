@@ -28,10 +28,10 @@ package br.ufmg.dees.insane.analysismodel.meshfree;
 
 import static org.junit.Assert.assertEquals;
 
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
 import org.junit.Before;
 import org.junit.Test;
-
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
  * The class {@link TestMicroPolarPlaneStressMeshfree} represents a unit test 
@@ -48,6 +48,9 @@ public class TestMicroPolarPlaneStressMeshfree {
   private MicroPolarPlaneStressMeshfree am;
   private final double delta = 1E-14;
   
+  /**Setup.
+   * @throws Exception e
+   */
   @Before
   public void setUp() throws Exception {
     this.am = new MicroPolarPlaneStressMeshfree();

@@ -44,8 +44,10 @@ public class PlaneStressMeshfreeTest {
   private PlaneStressMeshfree planeStressAm;
   private IMatrix shape;
   private IMatrix smoothShape;
-  private double[] normal;
 
+  /** Setup.
+   * @throws Exception e
+   */
   @Before
   public void setUp() throws Exception {
     

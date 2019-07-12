@@ -36,24 +36,24 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
  */
 public class PointValueAm extends ValueAnalysisModel {
 
-	private static final long serialVersionUID = 1L;
+  private static final long serialVersionUID = 1L;
 
-	@Override
-	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+  @Override
+  public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
+    // TODO Auto-generated method stub
+    return 0;
+  }
 
-	@Override
-	public IMatrix getJacobian(IMatrix dl, IMatrix cN) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public IMatrix getJacobian(IMatrix dl, IMatrix cN) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
-	@Override
-	public IMatrix invertJacobian(IMatrix a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+  @Override
+  public IMatrix invertJacobian(IMatrix a) {
+    // TODO Auto-generated method stub
+    return null;
+  }
 
 }
