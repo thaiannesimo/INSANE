@@ -215,7 +215,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
   /** Checker if this element is divided by a crack. */
   private boolean isSplit = false;
   
-  //BRUNA BEGIN
   /** Checker if the element is fully divided by a crack. */
   private boolean isFullyDivided = false;
   
@@ -224,7 +223,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
   
   /** Check if this element has its numerical integration redefined. */
   private boolean isRedefined = false;
-  //BRUNA END
   
   private int integrationPointType = 0;
 
@@ -2344,7 +2342,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
     this.isSplit = isSplit;
   }
 
-  // BRUNA BEGIN
   /**
    * @return the isCrackTipInside
    */
@@ -2353,7 +2350,7 @@ public abstract class Element implements Serializable, Comparable<Element> {
   }
 
   /**
-   * @param isSplit the isSplit to set
+   * @param isSplit the isCrackTipInside to set
    */
   public void setCrackTipInside(boolean isCrackTipInside) {
     this.isCrackTipInside = isCrackTipInside;
@@ -2373,7 +2370,6 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public void setFullyDivided(boolean isFullyDivided) {
     this.isFullyDivided = isFullyDivided;
   }
-  // BRUNA END
   
   /**
    * Returns the IntegrationPointType of this Element (working for
