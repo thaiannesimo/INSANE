@@ -782,6 +782,9 @@ public class MeshfreeInternalInterfaceAttributes extends InternalInterfaceAttrib
     setDefault();
   }
   
+  /** Sets the discrete model.
+   * @param discreteModel discrete model
+   */
   public void setModel(MeshfreeModel discreteModel) {
     
     HalfEdgeDataStructure model = discreteModel.getDomainTopology();

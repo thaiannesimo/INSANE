@@ -26,12 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.solution;
 
-import java.awt.Toolkit;
-import java.util.Iterator;
-import java.util.ResourceBundle;
-
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssembler;
@@ -41,6 +35,12 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+
+import java.awt.Toolkit;
+import java.util.Iterator;
+import java.util.ResourceBundle;
+
+import javax.swing.JOptionPane;
 
 /**
  * Solver class for meshfree problems.
@@ -55,6 +55,11 @@ public class MeshfreeSolverClass implements Runnable {
   private SynchronizedSolverManager syncSolverManager;
   private final DiscreteModelPersistenceAsXml dmP;
 
+  /**
+   * Constructor.
+   * @param parent parent interface.
+   * @param dmP persistence.
+   */
   public MeshfreeSolverClass(Interface parent, DiscreteModelPersistenceAsXml dmP) {
     this.parent = parent;
     this.syncSolverManager = new SynchronizedSolverManager();

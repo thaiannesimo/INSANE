@@ -28,16 +28,10 @@ package br.ufmg.dees.insane.ui.rich.full.view;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
-import br.ufmg.dees.insane.commons.dialogs.DrawBuiltUpFrameDialog;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
-import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
-import br.ufmg.dees.insane.ui.rich.attributes.MeshfreeInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.solution.MeshfreeSolverClass;
-import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowMeshfreeConsoleWriter;
 
 import java.awt.Color;
@@ -85,7 +79,7 @@ public class MeshfreeSolverInterface extends JFrame {
   private JTextField loadPathTextField;
   private JTextField saveToPathTextField;
   private JFileChooser fileChooser = new JFileChooser();
-  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] {"xml", "dtm"}, "XML Files");
+  private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml", "dtm" }, "XML Files");
   private String path;
   private String parentPath = "";
   private String name;
@@ -123,11 +117,10 @@ public class MeshfreeSolverInterface extends JFrame {
     this.setLocation(230, 200);
     this.setResizable(false);
     this.setTitle("Meshfree Solver");
-//    this.setTitle(bundle.getString("siSolverTitle"));
+    // this.setTitle(bundle.getString("siSolverTitle"));
     this.toFront();
 
-    Image ico = Toolkit.getDefaultToolkit()
-        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
     loadPanel = new JPanel();
@@ -145,9 +138,8 @@ public class MeshfreeSolverInterface extends JFrame {
 
     // Load Panel
     loadPanel.setLayout(null);
-    loadPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(150, 150, 150), 1),
-        bundle.getString("siLoad"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", Font.PLAIN, 12), new Color(0, 0, 0)));
+    loadPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(150, 150, 150), 1), bundle.getString("siLoad"), TitledBorder.DEFAULT_JUSTIFICATION,
+        TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12), new Color(0, 0, 0)));
 
     loadFileButton.setText(bundle.getString("siLoadFile"));
     loadFileButton.setFont(new Font("Arial", Font.PLAIN, 12));
@@ -156,8 +148,8 @@ public class MeshfreeSolverInterface extends JFrame {
 
     loadFileButton.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
-//        dataModelPersistence = new DataModelPersistenceAsXml();
-//        discreteModelPersistence = new DiscreteModelPersistenceAsXml();
+        // dataModelPersistence = new DataModelPersistenceAsXml();
+        // discreteModelPersistence = new DiscreteModelPersistenceAsXml();
         fileChooser = new JFileChooser();
         fileChooser.setFileFilter(filter);
         fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
@@ -191,36 +183,34 @@ public class MeshfreeSolverInterface extends JFrame {
           }
         }
         if (fileChooser.getSelectedFile() != null && fileChooser.getSelectedFile().getName().endsWith(".xml")) {
-          
+
           path = fileChooser.getSelectedFile().getAbsolutePath();
           parentPath = fileChooser.getSelectedFile().getParent();
           name = fileChooser.getSelectedFile().getName();
           saveToPathTextField.setText(parentPath);
           loadPathTextField.setText(path);
-          
+
           try {
-        	  discreteModelPersistence = new DiscreteModelPersistenceAsXml();
-              discreteModelPersistence.fillInsaneFromFile(path);
+            discreteModelPersistence = new DiscreteModelPersistenceAsXml();
+            discreteModelPersistence.fillInsaneFromFile(path);
           } catch (Exception e) {
-			// TODO: handle exception
-		}
-          
-          
+            // TODO: handle exception
+          }
+
         } else if (fileChooser.getSelectedFile() != null && fileChooser.getSelectedFile().getName().endsWith(".dtm")) {
           path = fileChooser.getSelectedFile().getAbsolutePath();
           parentPath = fileChooser.getSelectedFile().getParent();
           name = fileChooser.getSelectedFile().getName();
           saveToPathTextField.setText(parentPath);
           loadPathTextField.setText(path);
-          
+
           try {
             dataModelPersistence = new DataModelPersistenceAsXml();
             dataModelPersistence.fillDataModelFromFile(path);
           } catch (Exception e) {
             e.printStackTrace();
           }
-          
-          
+
         }
       }
     });
@@ -234,9 +224,8 @@ public class MeshfreeSolverInterface extends JFrame {
 
     // Save Panel
     savePanel.setLayout(null);
-    savePanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(150, 150, 150), 1),
-        bundle.getString("siSave"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION,
-        new Font("Arial", Font.PLAIN, 12), new Color(0, 0, 0)));
+    savePanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(150, 150, 150), 1), bundle.getString("siSave"), TitledBorder.DEFAULT_JUSTIFICATION,
+        TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12), new Color(0, 0, 0)));
 
     saveToButton.setText(bundle.getString("siSaveTo"));
     saveToButton.setFont(new Font("Arial", Font.PLAIN, 12));
@@ -289,7 +278,7 @@ public class MeshfreeSolverInterface extends JFrame {
 
     // Buttons Solve and Close
     solveButton.setText("Solve/Generate discrete model");
-//    solveButton.setText(bundle.getString("siSolve"));
+    // solveButton.setText(bundle.getString("siSolve"));
     solveButton.setFont(new Font("Arial", Font.PLAIN, 12));
     getContentPane().add(solveButton);
     solveButton.setBounds(262, 130, 230, 23);
@@ -340,11 +329,11 @@ public class MeshfreeSolverInterface extends JFrame {
    */
   private void solve() {
 
-    if (path != null && path.endsWith(".dtm")) {   
-      
+    if (path != null && path.endsWith(".dtm")) {
+
       try {
-        
-        //Generation of the discrete model
+
+        // Generation of the discrete model
         dataModelPersistence.getDataManager().generateDiscreteModel();
         discreteModelPersistence = new DiscreteModelPersistenceAsXml();
         discreteModelPersistence.setDiscreteModel(dataModelPersistence.getDataManager().getDiscreteModel());
@@ -352,99 +341,98 @@ public class MeshfreeSolverInterface extends JFrame {
       } catch (Exception e1) {
         e1.printStackTrace();
       }
-      
-      String aux = saveName.replace(".dtm", "");  
-      
-      //------------------------------------------------------------------------
-      //Domain visualization
-//      MeshfreeInternalInterfaceAttributes intFrame = new MeshfreeInternalInterfaceAttributes();
-//      intFrame.setPath(fileChooser.getSelectedFile().getPath());
-//      intFrame.setModelName(fileChooser.getSelectedFile().getName());
-//      intFrame.validate();
-//
-//      PlaneStaticAnalysis combinable = new PlaneStaticAnalysis();
-//      combinable.setAnalysisModel("PlaneStress");
-//      intFrame.setCombinable(combinable);
-//
-//      intFrame.setModel(discreteModelPersistence.getDiscreteModel());
-//      intFrame.setInitialInterface();
-//      intFrame.setTitle(intFrame.getLabel() + "-" + "AAA");
-//      this.parent.addInternalFrame(intFrame);
-//      ((InsaneInterface) this.parent).getItemSave().setVisible(true);
-//      ((InsaneInterface) this.parent).getItemSaveAs().setVisible(true);
-//      intFrame.toFront();
-      //------------------------------------------------------------------------
-      
-      //------------------------------------------------------------------------
-      //Writing the XML discrete model
+
+      String aux = saveName.replace(".dtm", "");
+
+      // ------------------------------------------------------------------------
+      // Domain visualization
+      // MeshfreeInternalInterfaceAttributes intFrame = new MeshfreeInternalInterfaceAttributes();
+      // intFrame.setPath(fileChooser.getSelectedFile().getPath());
+      // intFrame.setModelName(fileChooser.getSelectedFile().getName());
+      // intFrame.validate();
+      //
+      // PlaneStaticAnalysis combinable = new PlaneStaticAnalysis();
+      // combinable.setAnalysisModel("PlaneStress");
+      // intFrame.setCombinable(combinable);
+      //
+      // intFrame.setModel(discreteModelPersistence.getDiscreteModel());
+      // intFrame.setInitialInterface();
+      // intFrame.setTitle(intFrame.getLabel() + "-" + "AAA");
+      // this.parent.addInternalFrame(intFrame);
+      // ((InsaneInterface) this.parent).getItemSave().setVisible(true);
+      // ((InsaneInterface) this.parent).getItemSaveAs().setVisible(true);
+      // intFrame.toFront();
+      // ------------------------------------------------------------------------
+
+      // ------------------------------------------------------------------------
+      // Writing the XML discrete model
       discreteModelPersistence.init();
-      //File newdirPath = new File(fileChooser.getSelectedFile().getPath().replaceAll(".dtm", "") + "-DiscreteModel"); 
-      //newdirPath.mkdir();
+      // File newdirPath = new File(fileChooser.getSelectedFile().getPath().replaceAll(".dtm", "") + "-DiscreteModel");
+      // newdirPath.mkdir();
       String path = fileChooser.getSelectedFile().getPath().replaceAll(saveName, "");
-//      //The csv path
-//      File csvDirectoryPath = new File(path + File.separator + "csv files");
-//      csvDirectoryPath.mkdir();
-//      discreteModelPersistence.setCsvPath(csvDirectoryPath.getAbsolutePath());
-//      discreteModelPersistence.setCsvBaseFileName(aux);
-      //String path = newdirPath.getAbsolutePath();
-      //String modelName = aux + "-DiscreteModel";
+      // //The csv path
+      // File csvDirectoryPath = new File(path + File.separator + "csv files");
+      // csvDirectoryPath.mkdir();
+      // discreteModelPersistence.setCsvPath(csvDirectoryPath.getAbsolutePath());
+      // discreteModelPersistence.setCsvBaseFileName(aux);
+      // String path = newdirPath.getAbsolutePath();
+      // String modelName = aux + "-DiscreteModel";
       discreteModelPersistence.setPath(path);
       path += File.separator + aux + ".xml";
       discreteModelPersistence.fillFileFromInputData();
       discreteModelPersistence.serializeTreeIntoXmlDocument(path);
-//      discreteModelPersistence.fillCsvFilesFromInputData();
-      //------------------------------------------------------------------------
-      
-      
-//      discreteModelPersistence.setPath(savePath);
-//      discreteModelPersistence.setSubPath(aux);
-//      discreteModelPersistence.setFileName(aux);
-//      final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, discreteModelPersistence);
-//      MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, discreteModelPersistence);
-//      Thread t1 = new Thread(console);
-//      t2 = new Thread(solver);
-//      console.setCurrentThread(t2);
-//      t1.start();
-//      t2.start();
-//      Thread n = new Thread() {
-//        @Override
-//        public void run() {
-//          long startTime = System.currentTimeMillis();
-//          String str = bundle.getString("siStartSolve");
-//          console.getConsole().getTextArea().append(str + "\n\n");
-//          while (t2.isAlive()) {
-//            try {
-//              sleep(100);
-//            } catch (InterruptedException e) {
-//              e.printStackTrace();
-//            }
-//          }
-//          long endTime = System.currentTimeMillis();
-//          double dif = (endTime - startTime) / 1000.0;
-//          console.getConsole().getTextArea()
-//              .append("\n" + bundle.getString("siSolvedIn") + " " + dif + " " + bundle.getString("siSeconds"));
-//          console.getConsole().getTextArea().append("\n" + bundle.getString("siEndSolve"));
-//          console.getConsole().getTextAreaScrollPane().getVerticalScrollBar()
-//              .setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
-//        }
-//      };
-//      n.start();
-      
+      // discreteModelPersistence.fillCsvFilesFromInputData();
+      // ------------------------------------------------------------------------
+
+      // discreteModelPersistence.setPath(savePath);
+      // discreteModelPersistence.setSubPath(aux);
+      // discreteModelPersistence.setFileName(aux);
+      // final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, discreteModelPersistence);
+      // MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, discreteModelPersistence);
+      // Thread t1 = new Thread(console);
+      // t2 = new Thread(solver);
+      // console.setCurrentThread(t2);
+      // t1.start();
+      // t2.start();
+      // Thread n = new Thread() {
+      // @Override
+      // public void run() {
+      // long startTime = System.currentTimeMillis();
+      // String str = bundle.getString("siStartSolve");
+      // console.getConsole().getTextArea().append(str + "\n\n");
+      // while (t2.isAlive()) {
+      // try {
+      // sleep(100);
+      // } catch (InterruptedException e) {
+      // e.printStackTrace();
+      // }
+      // }
+      // long endTime = System.currentTimeMillis();
+      // double dif = (endTime - startTime) / 1000.0;
+      // console.getConsole().getTextArea()
+      // .append("\n" + bundle.getString("siSolvedIn") + " " + dif + " " + bundle.getString("siSeconds"));
+      // console.getConsole().getTextArea().append("\n" + bundle.getString("siEndSolve"));
+      // console.getConsole().getTextAreaScrollPane().getVerticalScrollBar()
+      // .setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
+      // }
+      // };
+      // n.start();
+
     } else if (path != null && (path.endsWith("xml"))) {
-      
-      //Solving the meshfree discrete model
+
+      // Solving the meshfree discrete model
       String aux = saveName.replace(".xml", "");
       discreteModelPersistence.setPath(savePath);
       discreteModelPersistence.setSubPath(aux);
       discreteModelPersistence.setFileName(aux);
-      
-      //The csv path
+
+      // The csv path
       File csvDirectoryPath = new File(discreteModelPersistence.getPath() + File.separator + aux + "-csv-results");
       csvDirectoryPath.mkdir();
       discreteModelPersistence.setCsvPath(csvDirectoryPath.getAbsolutePath());
       discreteModelPersistence.setCsvBaseFileName(aux);
       discreteModelPersistence.fillCsvFilesFromInputData();
-      
+
       final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, discreteModelPersistence);
       MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, discreteModelPersistence);
       Thread t1 = new Thread(console);
@@ -467,11 +455,9 @@ public class MeshfreeSolverInterface extends JFrame {
           }
           long endTime = System.currentTimeMillis();
           double dif = (endTime - startTime) / 1000.0;
-          console.getConsole().getTextArea()
-              .append("\n" + bundle.getString("siSolvedIn") + " " + dif + " " + bundle.getString("siSeconds"));
+          console.getConsole().getTextArea().append("\n" + bundle.getString("siSolvedIn") + " " + dif + " " + bundle.getString("siSeconds"));
           console.getConsole().getTextArea().append("\n" + bundle.getString("siEndSolve"));
-          console.getConsole().getTextAreaScrollPane().getVerticalScrollBar()
-              .setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
+          console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
         }
       };
       n.start();
@@ -484,8 +470,7 @@ public class MeshfreeSolverInterface extends JFrame {
   }
 
   /**
-   * Reads the Insane.properties file and returns the specified Locale. If there
-   * is an error reading the file, returns the system default Locale.
+   * Reads the Insane.properties file and returns the specified Locale. If there is an error reading the file, returns the system default Locale.
    * 
    * @return The Locale specified in the properties file.
    */

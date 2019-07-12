@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.ui.rich.full.view.MeshfreeSolverInterface;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 
 /**
+ * Dialog for load a file.
  * @author Lapo Gori
  * @since july 2017
  *
@@ -39,7 +40,7 @@ public class LoadMeshfreeCommand extends LoadSolverCommand {
 
   /**
    * Default constructor.
-   * @param frame
+   * @param frame parent interface
    */
   public LoadMeshfreeCommand(InsaneInterface frame) {
     super(frame);
