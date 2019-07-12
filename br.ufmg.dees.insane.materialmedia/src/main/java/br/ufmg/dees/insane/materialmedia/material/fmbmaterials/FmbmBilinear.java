@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.materialmedia.material.fmbmaterials;
 
+import br.ufmg.dees.insane.materialmedia.material.Material;
+
 import java.io.Serializable;
 import java.util.HashMap;
-
-import br.ufmg.dees.insane.materialmedia.material.Material;
 
 /**
  * A class representing Fracture Mechanics Based Material Bilinear.

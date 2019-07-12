@@ -219,7 +219,7 @@ public class MlfoCmRotationalScPlaneStressFilter extends MlfConstitutiveModelFil
         previous.put(MlfoCmRotationalScPlaneStressFilter.KAPPA_1, et);
         previous.put(MlfoCmRotationalScPlaneStressFilter.LOADING_FUNCTION_1, -et);
         cv.put(MlfoCmRotationalScPlaneStressFilter.IS_FIRST_1, false);
-      } else if(currentStrainEigenvalues.getElement(0, 0) < 0.0){
+      } else if (currentStrainEigenvalues.getElement(0, 0) < 0.0) {
         cv.put(MlfoCmRotationalScPlaneStressFilter.KAPPA_1, ec);
         previous.put(MlfoCmRotationalScPlaneStressFilter.KAPPA_1, ec);
         previous.put(MlfoCmRotationalScPlaneStressFilter.LOADING_FUNCTION_1, -ec);
@@ -233,7 +233,7 @@ public class MlfoCmRotationalScPlaneStressFilter extends MlfConstitutiveModelFil
         previous.put(MlfoCmRotationalScPlaneStressFilter.KAPPA_2, et);
         previous.put(MlfoCmRotationalScPlaneStressFilter.LOADING_FUNCTION_2, -et);
         cv.put(MlfoCmRotationalScPlaneStressFilter.IS_FIRST_2, false);
-      } else if(currentStrainEigenvalues.getElement(1, 1) < 0.0) {
+      } else if (currentStrainEigenvalues.getElement(1, 1) < 0.0) {
         cv.put(MlfoCmRotationalScPlaneStressFilter.KAPPA_2, ec);
         previous.put(MlfoCmRotationalScPlaneStressFilter.KAPPA_2, ec);
         previous.put(MlfoCmRotationalScPlaneStressFilter.LOADING_FUNCTION_2, -ec);
