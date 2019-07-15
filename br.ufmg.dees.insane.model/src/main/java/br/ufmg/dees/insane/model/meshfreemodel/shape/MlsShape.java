@@ -26,13 +26,12 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.shape;
 
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.util.ArrayList;
-import java.util.ListIterator;
 
 /**
  * A class representing a Moving Least Square (MLS) shape function.

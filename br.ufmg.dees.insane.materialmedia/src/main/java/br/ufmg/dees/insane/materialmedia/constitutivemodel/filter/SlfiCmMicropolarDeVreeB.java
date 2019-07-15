@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
-import java.io.Serializable;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -37,8 +34,12 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMicro
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
+import java.io.Serializable;
+import java.util.HashMap;
+
 /**
- * A class representing a "de Vree" isotropic damage model for a micro-polar continuum.<br>
+ * A class representing a "de Vree" isotropic damage model for a micro-polar
+ * continuum.<br>
  * IT IS NOT VALID FOR A THREE-DIMENSIONAL PROBLEM.
  * @author Lapo Gori
  * @since May 2015
@@ -71,8 +72,9 @@ public class SlfiCmMicropolarDeVreeB extends IsotropicConstitutiveModelFilter im
   public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
     /*
-     * Generates the loading function potential, represented by a second-order tensor of dimension 6, composed as n = |
-     * df/dgamma | | -------------------------- | | df/dkappa |
+     * Generates the loading function potential, represented by a second-order
+     * tensor of dimension 6, composed as n = | df/dgamma | |
+     * -------------------------- | | df/dkappa |
      */
 
     // The general strain tensor, second-order with dimension 6
@@ -86,39 +88,42 @@ public class SlfiCmMicropolarDeVreeB extends IsotropicConstitutiveModelFilter im
     Tensor gammaD = gamma.deviatoric();
 
     // The micro-curvature tensor and its deviatoric part
-     Tensor kappa = generalizedStrainTensor.getMicropolarSubTensor(2);
-     Tensor kappaD = kappa.deviatoric();
+    Tensor kappa = generalizedStrainTensor.getMicropolarSubTensor(2);
+    Tensor kappaD = kappa.deviatoric();
 
     // The trace of the strain and micro-curvature tensors
     double traceGamma = gamma.trace();
-     double traceKappa = kappa.trace(); //It is zero for the plane problem
-     double traceG = traceGamma + traceKappa;
-//    double traceG = traceGamma;
+    double traceKappa = kappa.trace(); // It is zero for the plane problem
+    double traceG = traceGamma + traceKappa;
+    // double traceG = traceGamma;
 
     /*
-     * The J2 invariants for the strain and micro-curvature tensors. They are calculated referring to a PLANE PROBLEM:
-     * J2Gamma = 0.25 (gammaD . gammaD + gammaD . gammaDT) J2Kappa = 0.5 (kappaD . kappaD) J2 = J2Gamma + J2Kappa
+     * The J2 invariants for the strain and micro-curvature tensors. They are
+     * calculated referring to a PLANE PROBLEM: J2Gamma = 0.25 (gammaD . gammaD
+     * + gammaD . gammaDT) J2Kappa = 0.5 (kappaD . kappaD) J2 = J2Gamma +
+     * J2Kappa
      */
     Tensor taux1 = gammaD.ijdotij(gammaD).scale2(0.25);
     Tensor taux2 = gammaD.ijdotij(gammaD.transpose()).scale2(0.25);
     double j2Gamma = taux1.add2(taux2).getValue();
-     double j2Kappa = ((kappaD.ijdotij(kappaD)).scale2(0.5)).getValue();
-     double j2 = j2Gamma + j2Kappa;
-//    double j2 = j2Gamma;
+    double j2Kappa = ((kappaD.ijdotij(kappaD)).scale2(0.5)).getValue();
+    double j2 = j2Gamma + j2Kappa;
+    // double j2 = j2Gamma;
 
     Tensor n = new Tensor(2, 6);
     if (j2 != 0.0 && traceG != 0.0) { // Check if the J2 and the trace are different from zero
 
       /*
-       * The derivatives of the J2 invariants. They are calculated referring to a PLANE PROBLEM: dJ2/dgamma = 0.5
-       * (gammaD + gammaDT) dJ2/dkappa = kappaD
+       * The derivatives of the J2 invariants. They are calculated referring to
+       * a PLANE PROBLEM: dJ2/dgamma = 0.5 (gammaD + gammaDT) dJ2/dkappa =
+       * kappaD
        */
       Tensor dJ2dgamma = (gammaD.add2(gammaD.transpose())).scale2(0.5);
-       Tensor dJ2dkappa = kappaD;
+      Tensor dJ2dkappa = kappaD;
 
       /*
-       * The derivative of the loading function with respect to the strain tensor They are calculated referring to a
-       * PLANE PROBLEM
+       * The derivative of the loading function with respect to the strain
+       * tensor They are calculated referring to a PLANE PROBLEM
        */
       double aux1 = (k - 1.0) / (2.0 * k * (1.0 - 2.0 * v));
       double aux2 = 1.0 / Math.sqrt(Math.pow((k - 1.0) * traceG / (1.0 - 2.0 * v), 2) + 12.0 * k * j2 / Math.pow(1.0 + v, 2));
@@ -130,20 +135,21 @@ public class SlfiCmMicropolarDeVreeB extends IsotropicConstitutiveModelFilter im
       Tensor dfdgamma = aux6.add2(aux7).scale2(aux2 / (4.0 * k)).add2(aux5);
 
       /*
-       * The derivative of the loading function with respect to the micro-curvature tensor. Its calculated referring to
-       * a PLANE PROBLEM
+       * The derivative of the loading function with respect to the
+       * micro-curvature tensor. Its calculated referring to a PLANE PROBLEM
        */
-//       Tensor dfdkappa = dJ2dkappa.scale2(aux2 * aux4 / (4.0 * k));
-       Tensor aux8 = dJ2dkappa.scale2(aux4);
-       Tensor dfdkappa = aux6.add2(aux8).scale2(aux2 / (4.0 * k)).add2(aux5);
+      // Tensor dfdkappa = dJ2dkappa.scale2(aux2 * aux4 / (4.0 * k));
+      Tensor aux8 = dJ2dkappa.scale2(aux4);
+      Tensor dfdkappa = aux6.add2(aux8).scale2(aux2 / (4.0 * k)).add2(aux5);
 
       /*
-       * Copy the tensors of the derivatives of the loading function with respect to the strain and micro-curvature and
-       * compose the generalized derivative of the loading function.
+       * Copy the tensors of the derivatives of the loading function with
+       * respect to the strain and micro-curvature and compose the generalized
+       * derivative of the loading function.
        */
-//       IMatrix nMat = new IMatrix(6, 6);
+      // IMatrix nMat = new IMatrix(6, 6);
       n.setMicropolarSubTensor(dfdgamma, 1);
-       n.setMicropolarSubTensor(dfdkappa, 2);
+      n.setMicropolarSubTensor(dfdkappa, 2);
 
     }
 
@@ -175,25 +181,27 @@ public class SlfiCmMicropolarDeVreeB extends IsotropicConstitutiveModelFilter im
     Tensor gammaD = gamma.deviatoric();
 
     // The micro-curvature tensor and its deviatoric part
-     Tensor kappa = generalizedStrainTensor.getMicropolarSubTensor(2);
-     Tensor kappaD = kappa.deviatoric();
+    Tensor kappa = generalizedStrainTensor.getMicropolarSubTensor(2);
+    Tensor kappaD = kappa.deviatoric();
 
     // The trace of the strain and micro-curvature tensors
     double traceGamma = gamma.trace();
-     double traceKappa = kappa.trace(); //It is zero for the plane problem
-     double traceG = traceGamma + traceKappa;
-//    double traceG = traceGamma;
+    double traceKappa = kappa.trace(); // It is zero for the plane problem
+    double traceG = traceGamma + traceKappa;
+    // double traceG = traceGamma;
 
     /*
-     * The J2 invariants for the strain and micro-curvature tensors. They are calculated referring to a PLANE PROBLEM:
-     * J2Gamma = 0.25 (gammaD . gammaD + gammaD . gammaDT) J2Kappa = 0.5 (kappaD . kappaD) J2 = J2Gamma + J2Kappa
+     * The J2 invariants for the strain and micro-curvature tensors. They are
+     * calculated referring to a PLANE PROBLEM: J2Gamma = 0.25 (gammaD . gammaD
+     * + gammaD . gammaDT) J2Kappa = 0.5 (kappaD . kappaD) J2 = J2Gamma +
+     * J2Kappa
      */
     Tensor taux1 = gammaD.ijdotij(gammaD).scale2(0.25);
     Tensor taux2 = gammaD.ijdotij(gammaD.transpose()).scale2(0.25);
     double j2Gamma = taux1.add2(taux2).getValue();
-     double j2Kappa = ((kappaD.ijdotij(kappaD)).scale2(0.5)).getValue();
-     double j2 = j2Gamma + j2Kappa;
-//    double j2 = j2Gamma;
+    double j2Kappa = ((kappaD.ijdotij(kappaD)).scale2(0.5)).getValue();
+    double j2 = j2Gamma + j2Kappa;
+    // double j2 = j2Gamma;
 
     // The equivalent strain measure
     double aux1 = (k - 1.0) / (2.0 * k * (1.0 - 2.0 * v));
@@ -309,27 +317,27 @@ public class SlfiCmMicropolarDeVreeB extends IsotropicConstitutiveModelFilter im
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmMicropolarDeVreeB.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmMicropolarDeVreeB.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmMicropolarDeVreeB.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmMicropolarDeVreeB.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmMicropolarDeVreeB.SDAMAGE, 0.0);
+    previous.put(SlfiCmMicropolarDeVreeB.TDAMAGE, 0.0);
     Tensor strp = new Tensor(2, 6);
     previous.put(SlfiCmMicropolarDeVreeB.GENERALIZED_STRAIN_TENSOR, strp);
-    previous.put(SlfiCmMicropolarDeVreeB.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    previous.put(SlfiCmMicropolarDeVreeB.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
-    previous.put(SlfiCmMicropolarDeVreeB.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmMicropolarDeVreeB.LOADING_FUNCTION, 0.0);
     double k0 = ((DeVreeMicropolarMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmMicropolarDeVreeB.KAPPA, k0);
 
-    cv.put(SlfiCmMicropolarDeVreeB.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmMicropolarDeVreeB.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmMicropolarDeVreeB.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmMicropolarDeVreeB.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmMicropolarDeVreeB.SDAMAGE, 0.0);
+    cv.put(SlfiCmMicropolarDeVreeB.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2, 6);
     cv.put(SlfiCmMicropolarDeVreeB.GENERALIZED_STRAIN_TENSOR, strcv);
 
-    cv.put(SlfiCmMicropolarDeVreeB.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmMicropolarDeVreeB.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmMicropolarDeVreeB.KAPPA, k0);
 
-    cv.put(SlfiCmMicropolarDeVreeB.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    cv.put(SlfiCmMicropolarDeVreeB.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

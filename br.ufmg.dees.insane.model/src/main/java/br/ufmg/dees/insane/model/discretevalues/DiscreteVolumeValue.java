@@ -26,10 +26,9 @@
 
 package br.ufmg.dees.insane.model.discretevalues;
 
-import java.util.ArrayList;
-
-import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.util.values.PointValue;
+
+import java.util.ArrayList;
 
 /**
  * A class representing a field value in a volume.

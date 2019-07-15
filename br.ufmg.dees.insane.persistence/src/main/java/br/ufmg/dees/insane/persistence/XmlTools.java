@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.persistence;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.StringTokenizer;
@@ -33,8 +35,6 @@ import java.util.StringTokenizer;
 import javax.xml.namespace.QName;
 
 import org.apache.axiom.om.OMElement;
-
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class to help handle xml file of the INSANE system.

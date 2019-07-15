@@ -53,7 +53,6 @@ public class FmbmCarreiraCompression extends FractureMechanicsBasedMaterials imp
    * @param ni ni
    * @param fc fc
    * @param ec ec
-   * @param bth bth
    */
   public FmbmCarreiraCompression(double e0, double ni, double fc, double ec) {
     String label = this.getClass().getSimpleName();

@@ -26,11 +26,7 @@
 
 package br.ufmg.dees.insane.model.discretevalues;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.analysismodel.AreaValueAm;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.shape.Q16;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.femmodel.shape.Q8;
@@ -41,6 +37,9 @@ import br.ufmg.dees.insane.model.femmodel.shape.T6;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.QuadrilateralIntCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.TriangularIntCell;
 import br.ufmg.dees.insane.util.values.PointValue;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * A class representing a generic value distributed in an area.

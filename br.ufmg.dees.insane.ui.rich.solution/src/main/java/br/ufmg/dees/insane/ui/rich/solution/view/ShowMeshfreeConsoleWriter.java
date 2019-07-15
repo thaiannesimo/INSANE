@@ -26,16 +26,15 @@
 
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
-import java.util.ResourceBundle;
-
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
-import br.ufmg.dees.insane.persistence.datamodelpersistence.Persistence;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
 
+import java.util.ResourceBundle;
+
 /**
+ * ShowMeshfreeConsoleWriter.
  * @author Lapo Gori
  * @since 17 de jul de 2017
  *
@@ -46,10 +45,11 @@ public class ShowMeshfreeConsoleWriter implements Runnable {
   private final Interface parent;
   private InsaneStepConsoleWriter console;
   private Thread currentThread;
-  
+
   /**
-   * @param p
-   * @param parent
+   * ShowMeshfreeConsoleWriter.
+   * @param parent parent interface
+   * @param p persistence
    */
   public ShowMeshfreeConsoleWriter(Interface parent, DiscreteModelPersistenceAsXml p) {
     this.p = p;
@@ -77,7 +77,7 @@ public class ShowMeshfreeConsoleWriter implements Runnable {
       System.out.println(bundle.getString("gmThreadError") + " Show Console Writer");
     }
   }
-  
+
   /**
    * .
    * @return the console

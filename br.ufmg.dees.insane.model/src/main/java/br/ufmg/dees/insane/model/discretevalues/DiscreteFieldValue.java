@@ -26,13 +26,11 @@
 
 package br.ufmg.dees.insane.model.discretevalues;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.analysismodel.ValueAnalysisModel;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.values.PointValue;
+
+import java.util.ArrayList;
 
 /**
  * A class representing a generic field values on a meshfree domain. It can be 

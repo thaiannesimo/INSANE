@@ -26,12 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.generalvalue;
 
-import static org.junit.Assert.*;
-
-import java.util.ArrayList;
-
-import org.junit.Before;
-import org.junit.Test;
+import static org.junit.Assert.assertTrue;
 
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
@@ -48,6 +43,11 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
+
+import java.util.ArrayList;
+
+import org.junit.Before;
+import org.junit.Test;
 
 /**
  * A JUnit test for the class LoadEquivalentNodalValues for mesh free loads.

@@ -26,13 +26,13 @@
 
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
-import java.io.Serializable;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class representing MaterialPoint.

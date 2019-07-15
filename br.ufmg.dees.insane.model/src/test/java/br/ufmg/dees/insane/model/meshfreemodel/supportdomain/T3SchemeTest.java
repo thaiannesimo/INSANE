@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertTrue;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;

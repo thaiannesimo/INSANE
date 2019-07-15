@@ -3,12 +3,7 @@
  */
 package br.ufmg.dees.insane.model.meshfreemodel.meshfreeshape;
 
-import static org.junit.Assert.*;
-
-import java.util.ArrayList;
-
-import org.junit.Before;
-import org.junit.Test;
+import static org.junit.Assert.assertEquals;
 
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.Polynomial2D;
@@ -19,6 +14,11 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.radialfunction.MultiquadricRf;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
+
+import java.util.ArrayList;
+
+import org.junit.Before;
+import org.junit.Test;
 
 /**
  * A JUnit test case for the class RPimPolyReproductionShape.

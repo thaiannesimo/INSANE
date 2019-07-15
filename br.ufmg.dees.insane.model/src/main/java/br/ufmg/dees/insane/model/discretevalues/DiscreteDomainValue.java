@@ -26,12 +26,12 @@
 
 package br.ufmg.dees.insane.model.discretevalues;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.ArrayList;
 
 /**
  * A class representing a generic value in a domain. 

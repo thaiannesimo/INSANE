@@ -26,12 +26,12 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+import java.util.ArrayList;
 
 /**
  * A class representing an analysis model for a micro-polar continuum in a plane state.

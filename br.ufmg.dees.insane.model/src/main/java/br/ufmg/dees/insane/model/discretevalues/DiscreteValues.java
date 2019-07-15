@@ -26,14 +26,13 @@
 
 package br.ufmg.dees.insane.model.discretevalues;
 
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.util.values.PointValue;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
-
-import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
-import br.ufmg.dees.insane.util.values.PointValue;
 
 /**
  * A class representing a set of values for a meshfree model. A map 

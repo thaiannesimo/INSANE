@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
@@ -41,6 +38,9 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IPolygon;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * The class {@link NsPimQuadrilateral2dStrategy} represents a strategy 

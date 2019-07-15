@@ -26,17 +26,11 @@
 
 package br.ufmg.dees.insane.model.datamodel;
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.ListIterator;
-import java.util.Map.Entry;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteLineValue;
@@ -55,6 +49,11 @@ import br.ufmg.dees.insane.util.values.DomainLineValue;
 import br.ufmg.dees.insane.util.values.DomainPointValue;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.values.ValuesSet;
+
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.ListIterator;
+import java.util.Map.Entry;
 
 /**
  * A class performing the generation of a PIM discrete model from 
@@ -343,7 +342,6 @@ public class PimModelGenerator extends MeshfreeModelGenerator {
 
     Degeneration dg;
     AnalysisModel am;
-    ConstitutiveModel cm;
     Face face;
     HashMap<String, Object> attributesMap;
 

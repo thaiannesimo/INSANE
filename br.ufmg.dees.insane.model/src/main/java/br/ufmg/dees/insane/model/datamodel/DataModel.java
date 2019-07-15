@@ -26,11 +26,11 @@
 
 package br.ufmg.dees.insane.model.datamodel;
 
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.model.datamodel.physicalmodel.PhysicalModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomainStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
+
+import java.util.HashMap;
 
 /**
  * A class representing a data model, i.e., an object containing a 

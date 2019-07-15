@@ -26,16 +26,6 @@
 
 package br.ufmg.dees.insane.persistence;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.ListIterator;
-import java.util.StringTokenizer;
-
-import javax.xml.namespace.QName;
-
-import org.apache.axiom.om.OMElement;
-
 import br.ufmg.dees.insane.persistence.pdfreport.PdfReportTools;
 import br.ufmg.dees.insane.util.diagrams.BarDiagrams;
 import br.ufmg.dees.insane.util.diagrams.SectionProperties;
@@ -47,6 +37,16 @@ import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValueArray;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.scalarfunction.Increment;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.ListIterator;
+import java.util.StringTokenizer;
+
+import javax.xml.namespace.QName;
+
+import org.apache.axiom.om.OMElement;
 
 /**
  * A class to construct force and displacement diagrams from XML file data.

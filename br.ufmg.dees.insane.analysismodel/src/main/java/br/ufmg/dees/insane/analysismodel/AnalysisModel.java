@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStrainMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStressMeshfree;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshfree;
@@ -39,6 +36,9 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+import java.io.Serializable;
+import java.util.ArrayList;
 
 /**
  * A class representing an analysis model.
@@ -71,6 +71,20 @@ public abstract class AnalysisModel implements Serializable {
    */
   public abstract IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
 
+  /**
+   * Returns the Internal Variable operator matrix related to analysis model type.
+   * @param d The matrix containing derivates of the shape functions.
+   * @param d2 The matrix containing local second derivates of shape functions.
+   * @param n The vector containing shape functions.
+   * @param c The matrix containing nodal coordinates.
+   * @param u The vector containing the nodal state variables
+   * @return The matrix representing the transformation between internal
+   *         variable and state variable (usually indicated as B)
+   */
+  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
   /**
    * Returns the matrix representing the internal variables operator 
    * according to the analysis model (the matrix B). This method receives 
@@ -116,22 +130,6 @@ public abstract class AnalysisModel implements Serializable {
       IMatrix coords) {
     throw new UnsupportedOperationException("Operation not supported");
   }
-
-  /**
-   * Returns the Internal Variable operator matrix related to analysis model type.
-   * @param d The matrix containing derivates of the shape functions.
-   * @param d2 The matrix containing local second derivates of shape functions.
-   * @param n The vector containing shape functions.
-   * @param c The matrix containing nodal coordinates.
-   * @param u The vector containing the nodal state variables
-   * @return The matrix representing the transformation between internal
-   *         variable and state variable (usually indicated as B)
-   */
-  public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-
-
 
   /**
    * Mounts the matrix of the material properties for the analysis model type.
@@ -286,6 +284,17 @@ public abstract class AnalysisModel implements Serializable {
   public abstract IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c);
 
   /**
+   * getStateVariablesOperator.
+   * @param d IMatrix
+   * @param n IMatrix
+   * @param c IMatrix
+   * @return IMatrix
+   */
+  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
    * Returns the state variables operator matrix according to this analysis model. This method 
    * should be used by meshfree methods, for which the shape functions and their derivatives 
    * are stored inside the same matrix.
@@ -311,17 +320,6 @@ public abstract class AnalysisModel implements Serializable {
     }
 
     return this.getStateVariablesOperator(dphi, phi, coords);
-  }
-
-  /**
-   * getStateVariablesOperator.
-   * @param d IMatrix
-   * @param n IMatrix
-   * @param c IMatrix
-   * @return IMatrix
-   */
-  public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
-    throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**
@@ -396,10 +394,20 @@ public abstract class AnalysisModel implements Serializable {
   }
 
   /**
+   * Returns the integration factor according to analysis model type.
+   * 
+   * @param gps The GeometricProperties of Degeneration
+   * @return The integration factor according to analysis model type
+   */
+  public double getIntegrationFactor(GeometricProperties gps) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
    * Returns the integration factor according to the analysis model type. This method 
    * should be used with meshfree models, for which the shape functions and their 
    * derivatives are collected in a single matrix.
-   * @param shapeFunctions a matrix containing the shape functions and their derivatives
+   * @param shape a matrix containing the shape functions and their derivatives
    * @param cartesianNodalCoordsMatrix a matrix containing cartesian nodal coordinates
    * @param geometricProperties the geometric properties of the degeneration at which the 
    *        integration factor must be evaluated
@@ -413,16 +421,6 @@ public abstract class AnalysisModel implements Serializable {
     shape.getRow(0, phi);
 
     return this.getIntegrationFactor(phi, cartesianNodalCoordsMatrix, geometricProperties);
-  }
-
-  /**
-   * Returns the integration factor according to analysis model type.
-   * 
-   * @param gps The GeometricProperties of Degeneration
-   * @return The integration factor according to analysis model type
-   */
-  public double getIntegrationFactor(GeometricProperties gps) {
-    throw new UnsupportedOperationException("Operation not supported");
   }
 
   /**

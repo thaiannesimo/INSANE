@@ -99,10 +99,10 @@ public class IPolygon implements Serializable {
   public void setLabel(String label) {
     this.label = label;
   }
-  
+
   /**
-   * This method returns the centroid of a polygon in the plane x-y. 
-   * @return an instance of the class {@link IPoint3d}
+   * Returns the centroid of a polygon in the plane x-y.
+   * @return an instance of the class IPoint3d
    */
   public IPoint3d getCentroid() {
     ArrayList<IPoint3d> points = this.pointsList;
@@ -120,15 +120,15 @@ public class IPolygon implements Serializable {
     double aux = p1.getX() * p2.getY() - p2.getX() * p1.getY();
     cx = cx + (p1.getX() + p2.getX()) * aux;
     cy = cy + (p1.getY() + p2.getY()) * aux;
-    
+
     double area = this.getSignedArea();
     cx = cx / (6.0 * area);
     cy = cy / (6.0 * area);
     return new IPoint3d(cx, cy);
   }
-  
+
   /**
-   * This method returns the signed area of a polygon in the plane x-y.
+   * Returns the signed area of a polygon in the plane x-y.
    * @return a {@link Double} value
    */
   public double getSignedArea() {
@@ -146,8 +146,7 @@ public class IPolygon implements Serializable {
   }
 
   /**
-   * This method returns the area of a polygon in the plane x-y, 
-   * calculated with the Shoelace Formula.
+   * Returns the area of a polygon in the plane x-y, calculated with the Shoelace Formula.
    * @return a {@link Double} value
    */
   public double getArea() {

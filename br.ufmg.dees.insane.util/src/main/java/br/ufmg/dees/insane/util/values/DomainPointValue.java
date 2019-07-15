@@ -54,7 +54,7 @@ public class DomainPointValue extends DomainValue implements Serializable {
   
   /**
    * Construct a domain point value and set the point value.
-   * @param pv
+   * @param pv domain pint value
    */
   public DomainPointValue(PointValue pv) {
     super();

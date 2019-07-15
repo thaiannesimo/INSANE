@@ -387,12 +387,12 @@ public class Edge implements Serializable, Comparable<Edge> {
 
     return isSimilar;
   }  
+  
   /**
    * Check if this edge lies on the domain boundary.
    * @return true if this edge lies on the domain boundary
    */
   public boolean isOuter() {
-    
     //The condition
     boolean isOuter = false;
     

@@ -44,6 +44,10 @@ public class TestWendland2d3dC2 {
   private double radius;
   private final double toll = 1E-14;
   
+  /**
+   * Setup.
+   * @throws Exception e
+   */
   @Before
   public void setUp() throws Exception {
     this.radialFunction = new Wendland2d3dC2();

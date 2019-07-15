@@ -26,12 +26,7 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.integrationdomain;
 
-import static org.junit.Assert.*;
-
-import java.util.LinkedList;
-
-import org.junit.Before;
-import org.junit.Test;
+import static org.junit.Assert.assertEquals;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
@@ -48,6 +43,11 @@ import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.LinkedList;
+
+import org.junit.Before;
+import org.junit.Test;
 
 /**
  * The class {@link TestEsPim2dStrategy} represents a unit test for the 

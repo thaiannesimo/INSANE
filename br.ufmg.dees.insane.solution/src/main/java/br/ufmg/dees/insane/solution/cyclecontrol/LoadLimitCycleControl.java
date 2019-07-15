@@ -49,7 +49,7 @@ public class LoadLimitCycleControl extends CycleControl {
   private String nodeCycleControl;
   
   /**
-   * Direction wher you control the load limit
+   * Direction wher you control the load limit.
    */
   private int directionCycleControl;
   
@@ -65,17 +65,14 @@ public class LoadLimitCycleControl extends CycleControl {
   @Override
   public void setUpCycle() {
     double loadLimit = 0.0;
-    
-   /* if (this.getStep().getIterativeStrategy() instanceof DisplacementControl) {
-      DisplacementControl dC = (DisplacementControl) this.getStep().getIterativeStrategy();
-      String labelNode = dC.getNodeControl();
-      Model model = this.getStep().getAssembler().getModel();
-      Node nodeControl = model.getNode(labelNode);
-      int directionControl = dC.getDirectionControl(); //1 - dx//2 - dy//3 - dz
-      PointValues equations = nodeControl.getNodeValues(Node.EQUATIONS);
-      int eq = equations.getIntPointValue(directionControl - 1);
-      loadLimit = this.getStep().getP().getElement(eq - 1);
-    }*/
+
+    /*
+     * if (this.getStep().getIterativeStrategy() instanceof DisplacementControl) { DisplacementControl dC = (DisplacementControl)
+     * this.getStep().getIterativeStrategy(); String labelNode = dC.getNodeControl(); Model model = this.getStep().getAssembler().getModel(); Node
+     * nodeControl = model.getNode(labelNode); int directionControl = dC.getDirectionControl(); //1 - dx//2 - dy//3 - dz PointValues equations =
+     * nodeControl.getNodeValues(Node.EQUATIONS); int eq = equations.getIntPointValue(directionControl - 1); loadLimit =
+     * this.getStep().getP().getElement(eq - 1); }
+     */
     
     Model model = this.getStep().getAssembler().getModel();
     Node nodeControl = model.getNode(this.getNodeCycleControl());

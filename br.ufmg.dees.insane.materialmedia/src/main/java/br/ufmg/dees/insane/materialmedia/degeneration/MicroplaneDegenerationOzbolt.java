@@ -26,11 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
-import java.text.NumberFormat;
-import java.util.HashMap;
-import java.util.ListIterator;
-import java.util.Locale;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.MicroplanePointOzbolt;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelOzbolt;
@@ -40,6 +35,11 @@ import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.text.NumberFormat;
+import java.util.HashMap;
+import java.util.ListIterator;
+import java.util.Locale;
 
 /**
  * MicroplaneDegenerationOzbolt.

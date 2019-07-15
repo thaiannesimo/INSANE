@@ -26,12 +26,12 @@
 
 package br.ufmg.dees.insane.util.geometry;
 
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.io.Serializable;
 import java.util.List;
-
-import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A 3 element point that is represented by double precision floating point

@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.model.meshfreemodel.supportdomain;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -37,6 +34,9 @@ import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.xfem.Segment;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * A class representing a strategy for support nodes selection 

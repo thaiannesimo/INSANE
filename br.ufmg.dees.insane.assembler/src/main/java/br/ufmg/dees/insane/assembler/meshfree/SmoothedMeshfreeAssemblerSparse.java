@@ -146,12 +146,12 @@ public class SmoothedMeshfreeAssemblerSparse extends SmoothedMeshfreeAssembler {
         }
       }
     }
-//    //Printing the condition number
-//    System.out.println("-----------------------------------------------");
-//    System.out.println("Conditioning number of the stiffness matrix");
-////    System.out.println("K = " + kr.cond2norm());
-//    System.out.println("K = " + ((SparseMatrix) kr).getConditionNumber());
-//    System.out.println("-----------------------------------------------");
+    // //Printing the condition number
+    // System.out.println("-----------------------------------------------");
+    // System.out.println("Conditioning number of the stiffness matrix");
+    //// System.out.println("K = " + kr.cond2norm());
+    // System.out.println("K = " + ((SparseMatrix) kr).getConditionNumber());
+    // System.out.println("-----------------------------------------------");
     return kr;
   }
 

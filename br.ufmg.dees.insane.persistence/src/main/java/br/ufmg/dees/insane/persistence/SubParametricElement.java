@@ -26,13 +26,13 @@
 
 package br.ufmg.dees.insane.persistence;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
+
+import java.util.ArrayList;
 
 /**
  * A class that represents sub-parametric elements.

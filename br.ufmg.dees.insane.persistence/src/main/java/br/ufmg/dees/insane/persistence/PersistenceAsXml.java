@@ -26,40 +26,6 @@
 
 package br.ufmg.dees.insane.persistence;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.io.Serializable;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.Observable;
-import java.util.Observer;
-import java.util.Set;
-import java.util.StringTokenizer;
-
-import javax.xml.namespace.QName;
-import javax.xml.stream.XMLInputFactory;
-import javax.xml.stream.XMLOutputFactory;
-import javax.xml.stream.XMLStreamReader;
-import javax.xml.stream.XMLStreamWriter;
-
-import org.apache.axiom.om.OMAbstractFactory;
-import org.apache.axiom.om.OMDocument;
-import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.OMFactory;
-import org.apache.axiom.om.OMNamespace;
-import org.apache.axiom.om.OMXMLBuilderFactory;
-import org.apache.axiom.om.OMXMLParserWrapper;
-
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Beam;
 import br.ufmg.dees.insane.analysismodel.CompositeAnalysisModel;
@@ -172,7 +138,7 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.ThermoForce
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
-import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzBilinear;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenz;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawBiLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuumPolynomial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
@@ -392,15 +358,48 @@ import br.ufmg.dees.insane.util.weightfunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightfunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightfunction.Wendland;
 import br.ufmg.dees.insane.util.xfem.Segment;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Observable;
+import java.util.Observer;
+import java.util.Set;
+import java.util.StringTokenizer;
+
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
+import javax.xml.namespace.QName;
+import javax.xml.stream.XMLInputFactory;
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamReader;
+import javax.xml.stream.XMLStreamWriter;
+
+import org.apache.axiom.om.OMAbstractFactory;
+import org.apache.axiom.om.OMDocument;
+import org.apache.axiom.om.OMElement;
+import org.apache.axiom.om.OMFactory;
+import org.apache.axiom.om.OMNamespace;
+import org.apache.axiom.om.OMXMLBuilderFactory;
+import org.apache.axiom.om.OMXMLParserWrapper;
+
 /**
- * A class representing PersistenceAiosXML using XML Schema for validation and
- * Axiom (Axis2) to handle xml files. The Class ValidateSAXStream, validates the
- * xml file against the Insane XML Schema
+ * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to handle xml files. The Class ValidateSAXStream,
+ * validates the xml file against the Insane XML Schema
  * 
- * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca,
- *         Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
+ * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
  * @since September 2003.
  */
 public class PersistenceAsXml extends Observable implements Persistence, Observer, Serializable {
@@ -440,7 +439,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /** Creating root element "Insane". */
   private static OMElement root;
-  
+
   private static OMElement elementRoot;
 
   /** Creating root element "Model". */
@@ -452,8 +451,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private static HashMap<String, HalfEdgeDataStructure> crossSectionData;
 
   /**
-   * Variable used to determine whether the data to be written in the XML
-   * document relate to the input data.
+   * Variable used to determine whether the data to be written in the XML document relate to the input data.
    */
   private boolean inputData = false;
 
@@ -461,7 +459,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * The CSV file writer.
    */
   private FileWriter csvFileWriter;
-  
+
   /**
    * A csv file.
    */
@@ -476,13 +474,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private double theta0;
   private double lambda;
 
-  
   /**
    * The path pointing to the directory where the csv files will be saved to.
    */
   private String csvPath;
   private String csvBaseFileName;
-  
+
   private File csvNodesOutputFile;
   private File csvIntPointsOutputFile;
   final String NEW_LINE_SEPARATOR = "\n";
@@ -504,8 +501,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is
-   * used to handle the reading of the xml
+   * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is used to handle the reading of the xml
    * 
    * @param fileName The output file name
    * @throws Exception An Exception can be thrown
@@ -578,8 +574,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Fills the nodal distribution mode: True: Automatic Nodal Distribution;
-   * False: Manual Nodal Distribution.
+   * Fills the nodal distribution mode: True: Automatic Nodal Distribution; False: Manual Nodal Distribution.
    * 
    * @param fileName the with data.
    */
@@ -599,8 +594,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Fills the external domain limits vertices. If nodal distribution type is
-   * manual, also identifies and fills the external nodes, which is necessary
+   * Fills the external domain limits vertices. If nodal distribution type is manual, also identifies and fills the external nodes, which is necessary
    * when creating the Voronoi cells.
    * 
    * @param fileName the with data.
@@ -695,10 +689,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Fills the necessary information to create the automatic node distribution.
-   * Finally creates instances of the first Node, first mFreeNode and first
-   * Element at its respectively lists. So the original lists are cleaned and
-   * filled with the new created objects.
+   * Fills the necessary information to create the automatic node distribution. Finally creates instances of the first Node, first mFreeNode and first
+   * Element at its respectively lists. So the original lists are cleaned and filled with the new created objects.
    * 
    * @param fileName the with data.
    */
@@ -862,8 +854,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method calculates the Voronoi vertices for each node. This method is
-   * originated wrote for MeshFree Methods with SCNI (Stabilized Conforming
+   * This method calculates the Voronoi vertices for each node. This method is originated wrote for MeshFree Methods with SCNI (Stabilized Conforming
    * Nodal Integration) by Breno Faria, 2013.
    * 
    * @param fileName the with data.
@@ -912,10 +903,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method computes and fills a list of T3 triangle elements based on a
-   * set of nodes. This method is only necessary when using MFree with SCNI
-   * scheme. So it is possible to the INSANE Post Processor drawing the smoothed
-   * results.
+   * This method computes and fills a list of T3 triangle elements based on a set of nodes. This method is only necessary when using MFree with SCNI
+   * scheme. So it is possible to the INSANE Post Processor drawing the smoothed results.
    * 
    * @param elements the list to create the list of triangles elements
    */
@@ -967,8 +956,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method fills a String that identifies the constraint imposition method
-   * of the model, like Lagrange Multipliers or Penalty Method, if any is used.
+   * This method fills a String that identifies the constraint imposition method of the model, like Lagrange Multipliers or Penalty Method, if any is
+   * used.
    * 
    * @param fileName the with data.
    * @throws Exception The exception.
@@ -1284,13 +1273,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           step.setLoadFactorMultiplier(1.0);
         }
 
-        ((StaticEquilibriumPath) solution).setStep(step); 
-      } 
-    
+        ((StaticEquilibriumPath) solution).setStep(step);
+      }
+
       if (solution instanceof StaticCyclicEquilibriumPath) {
         fillCycleFromFile(ns, solElement);
       }
-    
+
       // end of reading step
 
       // Read "<ToleranceControl ...>"
@@ -1402,7 +1391,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         for (int i = 0; i < isList.size(); i++) {
           isVector[i] = isList.get(i);
         }
-        
+
         ((StaticEquilibriumPath) solution).setIterativeStrategy(isVector);
       } // end of if (!(iterStragListElement==null)){
 
@@ -1602,8 +1591,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
   }
 
-  /** This method read the informations about the cyclic loading
-   * @param ns string that defines the cycle 
+  /**
+   * This method read the informations about the cyclic loading
+   * @param ns string that defines the cycle
    * @param solElement solution element
    * @throws Exception
    */
@@ -1632,12 +1622,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         ((StaticCyclicEquilibriumPath) solution).getCycleControl().setnCycles(Integer.parseInt(text));
 
       }
-      
-      //Read "cycles"
+
+      // Read "cycles"
       if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof CountingStepsCycleControl) {
 
         OMElement scriptElement = cycleControlElement.getFirstChildWithName(new QName(ns, "Script"));
         if (!(scriptElement == null)) {
+          @SuppressWarnings("unchecked")
           Iterator<OMElement> iterCycle = scriptElement.getChildElements();
           int[] script = new int[2 * ((StaticCyclicEquilibriumPath) solution).getCycleControl().getnCycles()];
           int count = 0;
@@ -1656,16 +1647,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         }
       }
-      
+
       if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadLimitCycleControl) {
-        
+
         // Read "<NodeCycleControl ...>"
         OMElement nodeCycleControlElement = cycleControlElement.getFirstChildWithName(new QName(ns, "NodeCycleControl"));
         if (!(nodeCycleControlElement == null)) {
           text = nodeCycleControlElement.getText().trim();
           ((LoadLimitCycleControl) ((StaticCyclicEquilibriumPath) solution).getCycleControl()).setNodeCycleControl((text));
         }
-        
+
         // Read "<DirectionControl ...>"
         OMElement directionCycleControlElement = cycleControlElement.getFirstChildWithName(new QName(ns, "DirectionCycleControl"));
         if (!(directionCycleControlElement == null)) {
@@ -1683,7 +1674,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             String cycleN = cycle.getText().trim();
             StringTokenizer token = new StringTokenizer(cycleN, " \t\n\r");
             double percentUnloadStarts = Double.parseDouble(token.nextToken());
-            double percentReloadStarts =  Double.parseDouble(token.nextToken());
+            double percentReloadStarts = Double.parseDouble(token.nextToken());
             script[count] = percentUnloadStarts;
             script[count + 1] = percentReloadStarts;
             count += 2;
@@ -1693,7 +1684,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         }
       }
-      
+
       if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControl) {
 
         OMElement scriptElement = cycleControlElement.getFirstChildWithName(new QName(ns, "Script"));
@@ -1706,7 +1697,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             String cycleN = cycle.getText().trim();
             StringTokenizer token = new StringTokenizer(cycleN, " \t\n\r");
             double loadFactorUnloadStarts = Double.parseDouble(token.nextToken());
-            double loadFactorReloadStarts =  Double.parseDouble(token.nextToken());
+            double loadFactorReloadStarts = Double.parseDouble(token.nextToken());
             script[count] = loadFactorUnloadStarts;
             script[count + 1] = loadFactorReloadStarts;
             count += 2;
@@ -1716,11 +1707,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         }
       }
-      
+
     } catch (Exception e) {
       IConsole.println("Error fill cycle control");
     }
   }
+
   /**
    * This method fill the model.
    * 
@@ -2135,15 +2127,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
                 // Read "<MasterDOFs ...>"
                 /*
-                 * String for the assignment of master-slave relation between
-                 * degrees of freedom. The number of input values is the same of
-                 * the restraints. A false value means that no master-slave
-                 * relation exists for the considered DOF. Otherwise, the name
-                 * of the master node related to this one must be informed. Ex:
-                 * <MasterDOFs>false 3</MasterDOFs> indicates that the first dof
-                 * has no master-slave relation, while the second dof is related
-                 * to the same of the node "3". Works only for linear and
-                 * homogeneous relations, with no multiple slave relations.
+                 * String for the assignment of master-slave relation between degrees of freedom. The number of input values is the same of the
+                 * restraints. A false value means that no master-slave relation exists for the considered DOF. Otherwise, the name of the master node
+                 * related to this one must be informed. Ex: <MasterDOFs>false 3</MasterDOFs> indicates that the first dof has no master-slave
+                 * relation, while the second dof is related to the same of the node "3". Works only for linear and homogeneous relations, with no
+                 * multiple slave relations.
                  */
                 // TODO eventually generalize the approach
                 xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "MasterDOFs"));
@@ -2926,7 +2914,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(Steel.EPSILON_MAX, Double.parseDouble(text));
             }
-            
+
             // Read "<Yielding ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
             if (!(xmlElement == null)) {
@@ -2939,8 +2927,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(MicromorphicMaterial.YIELDING, Double.parseDouble(text));
             }
-            
-            
+
             // Read "<HardeningModulus ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
             if (!(xmlElement == null)) {
@@ -3616,44 +3603,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR, Double.parseDouble(text));
             }
-            
-            //livia start
-            // Read "<K_REF ...>" used in FractureMechanicsBasedMaterials
+
+            // Read "<K_REF ...>" used in materials PopovicsSaenz
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K_REF"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(FractureMechanicsBasedMaterials.K_REF, Double.parseDouble(text));
+              mat.setMaterialValues(PopovicsSaenz.K_REF, Double.parseDouble(text));
             }
-            // Read "<BETHA_REF ...>" used in FractureMechanicsBasedMaterials
+            // Read "<BETHA_REF ...>" used in materials PopovicsSaenz
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETHA_REF"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF, Double.parseDouble(text));
-            }  
-            // Read "<R ...>" constant used in FractureMechanicsBasedMaterials
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "R"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              mat.setMaterialValues(FractureMechanicsBasedMaterials.R, Double.parseDouble(text));
+              mat.setMaterialValues(PopovicsSaenz.BETHA_REF, Double.parseDouble(text));
             }
-            // Read "<S_FOCAL ...>" used in FractureMechanicsBasedMaterials
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              mat.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL, Double.parseDouble(text));
-            }  
-            // Read "<EPS_FOCAL ...>" constant used in FractureMechanicsBasedMaterials
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EPS_FOCAL"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL, Double.parseDouble(text));
-            }       
-            // Read "<ED ...>" constant used in FractureMechanicsBasedMaterials
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ED"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              mat.setMaterialValues(FractureMechanicsBasedMaterials.ED, Double.parseDouble(text));
-            }  
 
             // Read "<HardeningLaw ...>" used in elastoplastic materials
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningLaw"));
@@ -7861,8 +7823,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   // ***********************************************************************************************************
 
   /**
-   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is
-   * used to handle the creation of the xml.
+   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the creation of the xml.
    */
   public void fillFileFromModelInputData() {
     inputData = true;
@@ -7900,8 +7861,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is
-   * used to handle the creation of the xml.
+   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the creation of the xml.
    */
   public void fillFileFromModelOutputData() {
     fillFileFromSolution();
@@ -7972,32 +7932,32 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
       elmSolution.addAttribute("class", "" + solution.getClass().getSimpleName(), null);
       root.addChild(elmSolution);
-      
-      //Creating a cycle loading
+
+      // Creating a cycle loading
       if (solution instanceof StaticCyclicEquilibriumPath) {
 
-        //Creating a cycle control
+        // Creating a cycle control
         OMElement elmCycleControl = fac.createOMElement("CycleControl", omNs);
-        
-        elmCycleControl.addAttribute("type", "" + ((((StaticCyclicEquilibriumPath)solution).getCycleControl()).getClass()).getSimpleName(), null);
+
+        elmCycleControl.addAttribute("type", "" + ((((StaticCyclicEquilibriumPath) solution).getCycleControl()).getClass()).getSimpleName(), null);
         elmSolution.addChild(elmCycleControl);
-        
-        //Creating a number of cycles
+
+        // Creating a number of cycles
         OMElement elmNumCycles = fac.createOMElement("NumCycles", omNs);
-        
+
         elmNumCycles.addChild(fac.createOMText(String.valueOf(((StaticCyclicEquilibriumPath) solution).getCycleControl().getnCycles())));
         elmCycleControl.addChild(elmNumCycles);
-        
-        //If the solution has a counting steps cycle control
+
+        // If the solution has a counting steps cycle control
         if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof CountingStepsCycleControl) {
-          
+
           CountingStepsCycleControl countingSteps = (CountingStepsCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl());
-          
-          //Creating a Script
+
+          // Creating a Script
           OMElement elmScript = fac.createOMElement("Script", omNs);
           elmCycleControl.addChild(elmScript);
 
-          //Creating cycles
+          // Creating cycles
           for (int i = 0; i < countingSteps.getScript().length; i = i + 2) {
             OMElement elmCycle = fac.createOMElement("Cycle", omNs);
             elmCycle.addChild(fac.createOMText(String.valueOf(countingSteps.getScript()[i])));
@@ -8007,29 +7967,29 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
 
         }
-        
-        //If the solution has a load limit cycle control
+
+        // If the solution has a load limit cycle control
         if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadLimitCycleControl) {
-          
-          //Creating a node control
+
+          // Creating a node control
           OMElement elmNodeCycleControl = fac.createOMElement("NodeCycleControl", omNs);
-          
+
           elmNodeCycleControl.addChild(fac.createOMText(String.valueOf(((LoadLimitCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl())).getNodeCycleControl())));
           elmCycleControl.addChild(elmNodeCycleControl);
-                    
-          //Creating a node control
+
+          // Creating a node control
           OMElement elmDirectionCycleControl = fac.createOMElement("DirectionCycleControl", omNs);
-          
+
           elmDirectionCycleControl.addChild(fac.createOMText(String.valueOf(((LoadLimitCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl())).getDirectionCycleControl())));
           elmCycleControl.addChild(elmDirectionCycleControl);
-          
+
           LoadLimitCycleControl loadLimit = (LoadLimitCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl());
-          
-          //Creating a Script
+
+          // Creating a Script
           OMElement elmScript = fac.createOMElement("Script", omNs);
           elmCycleControl.addChild(elmScript);
 
-          //Creating cycles
+          // Creating cycles
           for (int i = 0; i < loadLimit.getScript().length; i = i + 2) {
             OMElement elmCycle = fac.createOMElement("Cycle", omNs);
             elmCycle.addChild(fac.createOMText(String.valueOf(loadLimit.getScript()[i])));
@@ -8039,17 +7999,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
 
         }
-        
+
         // If the solution has a load factor cycle control
         if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControl) {
-          
+
           LoadFactorCycleControl loadFactor = (LoadFactorCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl());
-          
-          //Creating a Script
+
+          // Creating a Script
           OMElement elmScript = fac.createOMElement("Script", omNs);
           elmCycleControl.addChild(elmScript);
 
-          //Creating cycles
+          // Creating cycles
           for (int i = 0; i < loadFactor.getScript().length; i = i + 2) {
             OMElement elmCycle = fac.createOMElement("Cycle", omNs);
             elmCycle.addChild(fac.createOMText(String.valueOf(loadFactor.getScript()[i])));
@@ -8059,8 +8019,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           }
 
         }
-        
-        
+
       }
 
       if (solution.getSolverType() != null) {
@@ -8154,7 +8113,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
       // Creating element "StepNumber"
 
-      if (solution instanceof StaticEquilibriumPath) { 
+      if (solution instanceof StaticEquilibriumPath) {
         // Creating element "NumMaxSteps"
         OMElement elmNumberMaxOfSteps = fac.createOMElement("NumMaxSteps", omNs);
         elmNumberMaxOfSteps.addChild(fac.createOMText(String.valueOf(((EquilibriumPath) solution).getNumMaxSteps())));
@@ -8640,14 +8599,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Steel.YIELDING))));
           elmMaterial.addChild(elmYielding);
         }
-        
+
         if (material.getMaterialValues().containsKey(Steel.HARDENING)) {
           // Creating element "Yielding"
           OMElement elmHardening = fac.createOMElement("Hardening", omNs);
           elmHardening.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Steel.HARDENING))));
           elmMaterial.addChild(elmHardening);
         }
-        
+
         if (material.getMaterialValues().containsKey(Steel.EPSILON_MAX)) {
           // Creating element "Yielding"
           OMElement elmEpsilonMax = fac.createOMElement("EpsilonMax", omNs);
@@ -8717,14 +8676,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmFck.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_CK))));
           elmMaterial.addChild(elmFck);
         }
-        
+
         if (material.getMaterialValues().containsKey(ConcreteNB1.RUSH)) {
           // Creating element "RushEffect"
           OMElement elmRush = fac.createOMElement("RushEffect", omNs);
           elmRush.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ConcreteNB1.RUSH))));
           elmMaterial.addChild(elmRush);
         }
-        
+
         if (material.getMaterialValues().containsKey(ConcreteNB1.GAMMA_C)) {
           // Creating element "Fck"
           OMElement elmgc = fac.createOMElement("Gamma_C", omNs);
@@ -8801,44 +8760,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.BTH))));
           elmMaterial.addChild(elmgf);
         }
-        //livia start
-        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.BETHA_REF)) {
-          // Creating element "BETHA_REF" strain factor to the reference point on the following branch - Popovics e Saenz.
-          OMElement elmBethaRef = fac.createOMElement("BETHA_REF", omNs);
-          elmBethaRef.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF))));
-          elmMaterial.addChild(elmBethaRef);
-        }
-        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.K_REF)) {
-          // Creating element "K_REF" stress factor to the reference point on the following branch - Popovics e Saenz.
-          OMElement elmKRef = fac.createOMElement("K_REF", omNs);
-          elmKRef.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.K_REF))));
-          elmMaterial.addChild(elmKRef);
-        }
-        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.R)) {
-          // Creating element "R" Stress constant - Popovics e Saenz.
-          OMElement elmR = fac.createOMElement("R", omNs);
-          elmR.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.R))));
-          elmMaterial.addChild(elmR);
-        }
-        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.S_FOCAL)) {
-          // Creating element "S_FOCAL" stress on the focal point - Popovics e Saenz
-          OMElement elmSFocal = fac.createOMElement("S_FOCAL", omNs);
-          elmSFocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL))));
-          elmMaterial.addChild(elmSFocal);
-        }
-        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_FOCAL)) {
-          // Creating element "EPS_FOCAL" strain on the focal point - Popovics e Saenz
-          OMElement elmEpsFocal = fac.createOMElement("EPS_FOCAL", omNs);
-          elmEpsFocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL))));
-          elmMaterial.addChild(elmEpsFocal);
-        }
-        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.ED)) {
-          // Creating element "ED" Elastic modulus when the unload starts - Popovics e Saenz.
-          OMElement elmED = fac.createOMElement("ED", omNs);
-          elmED.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.ED))));
-          elmMaterial.addChild(elmED);
-        }
-        //livia end
+
         if (material.getMaterialValues().containsKey(MazarsMaterial.ALPHA_T)) {
           OMElement elmgf = fac.createOMElement("Aph_T", omNs);
           elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.ALPHA_T))));
@@ -9288,6 +9210,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMisesDruckerPragerMaterial.K))));
           elmMaterial.addChild(elmMatPar);
         }
+
         if (material instanceof LeukartRammMaterial) {
           OMElement elmTagDamLaw = fac.createOMElement("LeukartDamageLaw", omNs);
           elmTagDamLaw.addAttribute("class", "" + ((LeukartRammMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
@@ -13909,19 +13832,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   } // end of serializeTreeIntoXMLDocument
 
   /**
-   * This method is actioned by Observable class when any insane parameters
-   * changes. The "newdir" indicates the full path to the result file.
+   * This method is actioned by Observable class when any insane parameters changes. The "newdir" indicates the full path to the result file.
    * 
    * @param o observable
    * @param arg object
    */
   public void update(Observable o, Object arg) {
     this.init();
-    
-    //Fill csv files from output data
+
+    // Fill csv files from output data
     this.fillCsvNodesListFromOutputData();
     this.fillCsvIntegrationPointsListFromOutputData();
-    
+
     if (path.equals("")) {
       File newdir0 = new File("RESULTS");
       if (newdir0.mkdir()) {
@@ -13986,13 +13908,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if (((StaticEquilibriumPath) solution).getStep().getLabel() == cont) {
           fmt = new DecimalFormat();
           fmt.applyPattern("000");
-          //Comment the following line to suppress the XML output
+          // Comment the following line to suppress the XML output
           this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
           cont += printSteps;
-          
-          //Writing the CSV file
-//          this.writeCsvFile(newdir0.getAbsolutePath() + File.separator + fileName);
-          
+
+          // Writing the CSV file
+          // this.writeCsvFile(newdir0.getAbsolutePath() + File.separator + fileName);
+
         }
       } else if (solution instanceof DynamicEquilibriumPath) {
         fmt = new DecimalFormat();
@@ -14010,13 +13932,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fileName += "-GlobalEnriched";
       }
 
-      
-
       this.setChanged();
       this.notifyObservers();
     } // end of else
-
-
 
   } // end of update
 
@@ -14025,20 +13943,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   private void writeCsvFile(String path) {
 
-    final String NEW_LINE_SEPARATOR = "\n";
-    final String COMMA_DELIMITER = ",";
-    
+    final String newLineSeparator = "\n";
+    // final String commaDelimiter = ",";
+
     FileWriter fileWriter;
-    
+
     if (this.csvFile == null) {
-      //If it doesn't exist, create the file
+      // If it doesn't exist, create the file
       this.csvFile = new File(path + File.separator + "data.csv");
-      
+
       try {
-        //Initialize the file writer
+        // Initialize the file writer
         fileWriter = new FileWriter(this.csvFile);
-      
-        //Write the header
+
+        // Write the header
         String header = "";
         header += "step,";
         header += "x,y,z,";
@@ -14049,25 +13967,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         header += "D,";
         header += "1/H,";
         header += "eq_strain";
-      
+
         fileWriter.append(header);
-        fileWriter.append(NEW_LINE_SEPARATOR);
-      
+        fileWriter.append(newLineSeparator);
+
         fileWriter.flush();
         fileWriter.close();
-      
+
       } catch (Exception e) {
         // TODO: handle exception
       }
     }
-    
-    //Writing the model output data
-    
+
+    // Writing the model output data
+
     try {
-      
+
       fileWriter = new FileWriter(this.csvFile, true);
-      
-      //Loop over the integration points
+
+      // Loop over the integration points
       ListIterator<Element> elements = this.model.getElementsList().listIterator();
       Element elm;
       while (elements.hasNext()) {
@@ -14076,24 +13994,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         Degeneration dg;
         while (dgs.hasNext()) {
           dg = dgs.next();
-          
-          //Writing the step
+
+          // Writing the step
           fileWriter.append(String.valueOf(((StaticEquilibriumPath) this.solution).getStep().getLabel()));
           fileWriter.append(COMMA_DELIMITER);
-          
-          //Writing the coordinates
+
+          // Writing the coordinates
           IVector coordsVec = elm.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
-          
+
           fileWriter.append(String.valueOf(coordsVec.getElement(0)));
           fileWriter.append(COMMA_DELIMITER);
           fileWriter.append(String.valueOf(coordsVec.getElement(1)));
           fileWriter.append(COMMA_DELIMITER);
           fileWriter.append(String.valueOf(coordsVec.getElement(2)));
           fileWriter.append(COMMA_DELIMITER);
-          
-          //Writing the deformation components
-          
-          //Reading the deformation tensor
+
+          // Writing the deformation components
+
+          // Reading the deformation tensor
           Tensor defTensor;
           if (dg.getRepresentation().getConstitutiveVariables().containsKey("STRAIN_TENSOR")) {
             defTensor = (Tensor) dg.getRepresentation().getConstitutiveVariables().get("STRAIN_TENSOR");
@@ -14105,40 +14023,36 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             throw new UnsupportedOperationException("Can't find a deformation tensor");
           }
           IVector defVector = dg.getRepresentation().getAnalysisModel().getActiveInternalVariablesVector(defTensor.getTensor());
-          
-          //Writing the components
+
+          // Writing the components
           for (int i = 0; i < defVector.getSize(); i++) {
             fileWriter.append(String.valueOf(defVector.getElement(i)));
             fileWriter.append(COMMA_DELIMITER);
           }
-          
-          //Writing the damage variable and the hardening modulus
+
+          // Writing the damage variable and the hardening modulus
           double damage = (double) dg.getRepresentation().getConstitutiveVariables().get("SDAMAGE");
           double h = (double) dg.getRepresentation().getConstitutiveVariables().get("HARDENING_SOFTENING_POTENTIAL");
           double eqStrain = (double) dg.getRepresentation().getConstitutiveVariables().get("EQUIVALENT_STRAIN");
-          
+
           fileWriter.append(String.valueOf(damage));
           fileWriter.append(COMMA_DELIMITER);
           fileWriter.append(String.valueOf(h));
           fileWriter.append(COMMA_DELIMITER);
           fileWriter.append(String.valueOf(eqStrain));
-          fileWriter.append(NEW_LINE_SEPARATOR);
-          
-          
-          fileWriter.flush(); 
-        }       
+          fileWriter.append(newLineSeparator);
+
+          fileWriter.flush();
+        }
       }
-      
+
       fileWriter.close();
-      
-      
-      //The 
+
+      // The
     } catch (IOException e) {
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
-
-
 
   }
 
@@ -14336,15 +14250,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     FileWriter fileWriter;
 
     if (this.csvNodesOutputFile == null) {
-      //If it doesn't exist, ceate a new file
+      // If it doesn't exist, ceate a new file
       this.csvNodesOutputFile = new File(this.path + File.separator + this.fileName + "-nodesresults.csv");
 
       try {
 
-        //Initialization of the file writer
+        // Initialization of the file writer
         fileWriter = new FileWriter(this.csvNodesOutputFile);
 
-        //Setting the header of the file
+        // Setting the header of the file
         String header = "";
         header += "step" + this.COMMA_DELIMITER;
         header += "node" + this.COMMA_DELIMITER;
@@ -14360,7 +14274,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         header = header.substring(0, header.length() - 1);
         header += this.NEW_LINE_SEPARATOR;
 
-        //Append the header
+        // Append the header
         fileWriter.append(header);
 
         fileWriter.flush();
@@ -14370,39 +14284,39 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // TODO: handle exception
       }
 
-    } //End of existence check
+    } // End of existence check
 
     try {
 
-      //Setting the file writer 
+      // Setting the file writer
       fileWriter = new FileWriter(this.csvNodesOutputFile, true);
 
-      //Auxiliary variables
+      // Auxiliary variables
       Node node;
       String step = "0";
 
-      //Setting the step
+      // Setting the step
       if (this.getSolution() instanceof SteadyState) {
         step = "0";
       } else if (this.getSolution() instanceof StaticEquilibriumPath) {
         step = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLabel());
       }
 
-      //Loop over the nodes
+      // Loop over the nodes
       ListIterator<Node> nodesList = this.getModel().getNodesList().listIterator();
       while (nodesList.hasNext()) {
-        //This node
+        // This node
         node = nodesList.next();
 
-        //Appending the step
+        // Appending the step
         fileWriter.append(step);
         fileWriter.append(this.COMMA_DELIMITER);
 
-        //The node name
+        // The node name
         fileWriter.append(node.getLabel());
         fileWriter.append(this.COMMA_DELIMITER);
 
-        //Reading the coordinates
+        // Reading the coordinates
         fileWriter.append(String.valueOf(node.getPoint().getX()));
         fileWriter.append(this.COMMA_DELIMITER);
         fileWriter.append(String.valueOf(node.getPoint().getY()));
@@ -14410,17 +14324,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fileWriter.append(String.valueOf(node.getPoint().getZ()));
         fileWriter.append(this.COMMA_DELIMITER);
 
-        //Reading the state variables
+        // Reading the state variables
         ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
         for (int i = 0; i < stateVariables.size() - 1; i++) {
           fileWriter.append(String.valueOf(stateVariables.get(i)));
           fileWriter.append(this.COMMA_DELIMITER);
         }
-        //Appending the last value
+        // Appending the last value
         fileWriter.append(String.valueOf(stateVariables.get(stateVariables.size() - 1)));
         fileWriter.append(this.NEW_LINE_SEPARATOR);
 
-      } //End loop over the nodes
+      } // End loop over the nodes
 
       fileWriter.flush();
       fileWriter.close();
@@ -14430,7 +14344,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
 
   }
-  
+
   /**
    * Fill the csv files representing the model input data.
    */
@@ -14441,10 +14355,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     System.out.println("----------------------------------------------------");
     final long startTimeTot = System.currentTimeMillis();
 
-    //Fill the nodes list
+    // Fill the nodes list
     this.fillCsvNodesListFromInputData();
 
-    //Fill the integration domains list
+    // Fill the integration domains list
     this.fillCsvElementsListFromInputData();
 
     final long endTimeTot = System.currentTimeMillis();
@@ -14452,7 +14366,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     System.out.println("Total time:");
     System.out.println(endTimeTot - startTimeTot + " ms");
     System.out.println("----------------------------------------------------");
-
 
   }
 
@@ -14466,16 +14379,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
     fmt.applyPattern("0.00000000000000E00");
-    
-    try { 
 
-      //Creates the nodes list file
+    try {
+
+      // Creates the nodes list file
       File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodeslist.csv");
 
-      //Setting the file writer 
-      FileWriter fileWriter = new FileWriter(file, false);
-
-      //Setting the header of the file
+      // Setting the header of the file
       String header = "";
       header += "node" + this.COMMA_DELIMITER;
       header += "x" + this.COMMA_DELIMITER;
@@ -14490,20 +14400,23 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       header = header.substring(0, header.length() - 1);
       header += this.NEW_LINE_SEPARATOR;
 
-      //Append the header
+      // Setting the file writer
+      FileWriter fileWriter = new FileWriter(file, false);
+
+      // Append the header
       fileWriter.append(header);
 
-      //Loop over the nodes
+      // Loop over the nodes
       ListIterator<Node> nodesList = this.getModel().getNodesList().listIterator();
       while (nodesList.hasNext()) {
-        //This node
+        // This node
         Node node = nodesList.next();
 
-        //The node name
+        // The node name
         fileWriter.append(node.getLabel());
         fileWriter.append(this.COMMA_DELIMITER);
 
-        //Reading the coordinates
+        // Reading the coordinates
         fileWriter.append(String.valueOf(fmt.format(node.getPoint().getX())));
         fileWriter.append(this.COMMA_DELIMITER);
         fileWriter.append(String.valueOf(fmt.format(node.getPoint().getY())));
@@ -14511,7 +14424,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fileWriter.append(String.valueOf(fmt.format(node.getPoint().getZ())));
         fileWriter.append(this.COMMA_DELIMITER);
 
-        //Reading the restraints
+        // Reading the restraints
         BooleanPointValues bpv = (BooleanPointValues) node.getNodeValues(Node.RESTRAINTS);
         ArrayList<Boolean> bpvs = bpv.getBooleanPointValue();
         for (int i = 0; i < bpvs.size() - 1; i++) {
@@ -14521,7 +14434,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fileWriter.append(String.valueOf(bpvs.get(bpvs.size() - 1)));
         fileWriter.append(this.NEW_LINE_SEPARATOR);
 
-      } //End of loop over the nodes
+      } // End of loop over the nodes
 
       fileWriter.flush();
       fileWriter.close();
@@ -14538,28 +14451,28 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     try {
 
-      //Creates the background cells list file
+      // Creates the background cells list file
       File file = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationdomains.csv");
 
-      //Setting the file writer 
+      // Setting the file writer
       FileWriter fileWriter = new FileWriter(file, false);
 
-      //Setting the header of the file
+      // Setting the header of the file
       String header = "";
       header += "element" + this.COMMA_DELIMITER;
       header += "incidence" + this.COMMA_DELIMITER;
 
-      //Append the header
+      // Append the header
       fileWriter.append(header);
       fileWriter.append(this.NEW_LINE_SEPARATOR);
-      
+
       ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
         Element element = elements.next();
         String label = element.getLabel();
         fileWriter.append(label);
         fileWriter.append(this.COMMA_DELIMITER);
-        
+
         ListIterator<ElementNode> nodes = element.getIncidence().listIterator();
         while (nodes.hasNext()) {
           ElementNode node = nodes.next();
@@ -14587,19 +14500,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
     fmt.applyPattern("0.00000000000000E00");
-    
+
     FileWriter fileWriter;
 
     if (this.csvNodesOutputFile == null) {
-      //If it doesn't exist, ceate a new file
+      // If it doesn't exist, ceate a new file
       this.csvNodesOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv");
 
       try {
 
-        //Initialization of the file writer
+        // Initialization of the file writer
         fileWriter = new FileWriter(this.csvNodesOutputFile);
 
-        //Setting the header of the file
+        // Setting the header of the file
         String header = "";
         header += "step" + this.COMMA_DELIMITER;
         header += "load-factor" + this.COMMA_DELIMITER;
@@ -14616,7 +14529,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         header = header.substring(0, header.length() - 1);
         header += this.NEW_LINE_SEPARATOR;
 
-        //Append the header
+        // Append the header
         fileWriter.append(header);
 
         fileWriter.flush();
@@ -14626,19 +14539,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         // TODO: handle exception
       }
 
-    } //End of existence check
+    } // End of existence check
 
     try {
 
-      //Setting the file writer 
+      // Setting the file writer
       fileWriter = new FileWriter(this.csvNodesOutputFile, true);
 
-      //Auxiliary variables
+      // Auxiliary variables
       Node node;
       String step = "0";
       String loadFactor = "1";
 
-      //Setting the step
+      // Setting the step
       if (this.getSolution() instanceof SteadyState) {
         step = "0";
         loadFactor = "1";
@@ -14647,25 +14560,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         loadFactor = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal());
       }
 
-      //Loop over the nodes
+      // Loop over the nodes
       ListIterator<Node> nodesList = this.getModel().getNodesList().listIterator();
       while (nodesList.hasNext()) {
-        //This node
+        // This node
         node = nodesList.next();
 
-        //Appending the step
+        // Appending the step
         fileWriter.append(step);
         fileWriter.append(this.COMMA_DELIMITER);
 
-        //Appending the load factor
+        // Appending the load factor
         fileWriter.append(loadFactor);
         fileWriter.append(this.COMMA_DELIMITER);
 
-        //The node name
+        // The node name
         fileWriter.append(node.getLabel());
         fileWriter.append(this.COMMA_DELIMITER);
 
-        //Reading the coordinates
+        // Reading the coordinates
         fileWriter.append(String.valueOf(fmt.format(node.getPoint().getX())));
         fileWriter.append(this.COMMA_DELIMITER);
         fileWriter.append(String.valueOf(fmt.format(node.getPoint().getY())));
@@ -14673,17 +14586,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         fileWriter.append(String.valueOf(fmt.format(node.getPoint().getZ())));
         fileWriter.append(this.COMMA_DELIMITER);
 
-        //Reading the state variables
+        // Reading the state variables
         ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
         for (int i = 0; i < stateVariables.size() - 1; i++) {
           fileWriter.append(String.valueOf(fmt.format(stateVariables.get(i))));
           fileWriter.append(this.COMMA_DELIMITER);
         }
-        //Appending the last value
+        // Appending the last value
         fileWriter.append(String.valueOf(fmt.format(stateVariables.get(stateVariables.size() - 1))));
         fileWriter.append(this.NEW_LINE_SEPARATOR);
 
-      } //End loop over the nodes
+      } // End loop over the nodes
 
       fileWriter.flush();
       fileWriter.close();
@@ -14694,6 +14607,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   }
 
+  /**
+   * Fil csv file.
+   */
   public void fillCsvIntegrationPointsListFromOutputData() {
 
     DecimalFormat fmt = new DecimalFormat();
@@ -14701,19 +14617,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
     fmt.applyPattern("0.00000000000000E00");
-    
+
     FileWriter fileWriter;
 
     if (this.csvIntPointsOutputFile == null) {
-      //If it doesn't exist, create a new file and set its header
+      // If it doesn't exist, create a new file and set its header
       this.csvIntPointsOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationpointsresults.csv");
 
       try {
 
-        //Initialization of the file writer
+        // Initialization of the file writer
         fileWriter = new FileWriter(this.csvIntPointsOutputFile);
 
-        //Setting the header
+        // Setting the header
         String header = "";
         header += "step" + this.COMMA_DELIMITER;
         header += "load-factor" + this.COMMA_DELIMITER;
@@ -14735,7 +14651,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         header += "Constitutive variables labels" + this.COMMA_DELIMITER;
         header += "Constitutive variables values" + this.NEW_LINE_SEPARATOR;
 
-        //Appending the header
+        // Appending the header
         fileWriter.append(header);
 
         fileWriter.flush();
@@ -14744,20 +14660,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       } catch (Exception e) {
         // TODO: handle exception
       }
-    } //End of existence check
+    } // End of existence check
 
     try {
 
-      //Setting the file writer 
+      // Setting the file writer
       fileWriter = new FileWriter(this.csvIntPointsOutputFile, true);
 
-      //Auxiliary variables
+      // Auxiliary variables
       String step = "0";
       String constVarLabels = "";
       String constVarValues = "";
       String loadFactor = "";
 
-      //Setting the step
+      // Setting the step
       if (this.getSolution() instanceof SteadyState) {
         step = "0";
         loadFactor = "1";
@@ -14766,25 +14682,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         loadFactor = String.valueOf(((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal());
       }
 
-      //Loop over the elements
+      // Loop over the elements
       ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
-        //This integration domain
+        // This integration domain
         Element element = elements.next();
-        
+
         ListIterator<Degeneration> degenerations = element.getDegenerations().listIterator();
         while (degenerations.hasNext()) {
           Degeneration dg = degenerations.next();
-          
-        //Appending the step
+
+          // Appending the step
           fileWriter.append(step);
           fileWriter.append(COMMA_DELIMITER);
-          
-          //Appending the load factor
+
+          // Appending the load factor
           fileWriter.append(loadFactor);
           fileWriter.append(this.COMMA_DELIMITER);
 
-          //Appending the coordinates
+          // Appending the coordinates
           fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getX())));
           fileWriter.append(this.COMMA_DELIMITER);
           fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getY())));
@@ -14792,12 +14708,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           fileWriter.append(String.valueOf(fmt.format(dg.getRepresentation().getCartesianCoords().getZ())));
           fileWriter.append(this.COMMA_DELIMITER);
 
-          //Appending the internal and dual-internal variables
+          // Appending the internal and dual-internal variables
 
           if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
             IVector defVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
 
-            //Appending the components
+            // Appending the components
             for (int i = 0; i < defVector.getSize(); i++) {
               fileWriter.append(String.valueOf(fmt.format(defVector.getElement(i))));
               fileWriter.append(COMMA_DELIMITER);
@@ -14805,21 +14721,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             IVector stressVector = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
 
-            //Appending the components
+            // Appending the components
             for (int i = 0; i < stressVector.getSize(); i++) {
               fileWriter.append(String.valueOf(fmt.format(stressVector.getElement(i))));
               fileWriter.append(COMMA_DELIMITER);
             }
 
           } else {
-            //Appending the internal variables
+            // Appending the internal variables
             IVector intVar = element.getPointInternalVariables(dg);
             for (int i = 0; i < intVar.getSize(); i++) {
               fileWriter.append(String.valueOf(fmt.format(intVar.getElement(i))));
               fileWriter.append(COMMA_DELIMITER);
             }
 
-            //Appending the dual internal variables
+            // Appending the dual internal variables
             IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
             for (int i = 0; i < dualIntVar.getSize(); i++) {
               fileWriter.append(String.valueOf(fmt.format(dualIntVar.getElement(i))));
@@ -14828,23 +14744,23 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
           }
 
-          //Appending the constitutive variables
+          // Appending the constitutive variables
           if (dg.getRepresentation().getCm() instanceof UnifiedConstitutiveModel) {
 
-            //The constitutive variables labels
+            // The constitutive variables labels
             String[] cvLabels = dg.getRepresentation().getCm().getConstitutiveVariablesLabels();
-            //Setting the field "Constitutive variables labels"
+            // Setting the field "Constitutive variables labels"
             constVarLabels = "";
             for (int i = 0; i < cvLabels.length; i++) {
               constVarLabels += cvLabels[i] + " ";
             }
             constVarLabels = constVarLabels.trim();
 
-            //Appending the labels
+            // Appending the labels
             fileWriter.append(constVarLabels);
             fileWriter.append(this.COMMA_DELIMITER);
 
-            //The constitutive variables
+            // The constitutive variables
             constVarValues = "";
             for (int i = 0; i < cvLabels.length; i++) {
               double value = (double) dg.getRepresentation().getConstitutiveVariables().get(cvLabels[i]);
@@ -14870,8 +14786,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     }
 
   }
-  
+
   /**
+   * Return the csv file path.
    * @return the csvPath
    */
   public String getCsvPath() {
@@ -14879,6 +14796,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * Csvfile path.
    * @param csvPath the csvPath to set
    */
   public void setCsvPath(String csvPath) {
@@ -14886,6 +14804,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * Csv file.
    * @return the csvBaseFileName
    */
   public String getCsvBaseFileName() {
@@ -14893,6 +14812,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
+   * Csv file..
    * @param csvBaseFileName the csvBaseFileName to set
    */
   public void setCsvBaseFileName(String csvBaseFileName) {
