@@ -13916,105 +13916,105 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    * @param arg object
    */
   public void update(Observable o, Object arg) {
-//    this.init();
-//    
-//    //Fill csv files from output data
-////    this.fillCsvNodesListFromOutputData();
-////    this.fillCsvIntegrationPointsListFromOutputData();
-//    
-//    if (path.equals("")) {
-//      File newdir0 = new File("RESULTS");
-//      if (newdir0.mkdir()) {
-//        // TODO
-//      }
-//      File newdir = new File(newdir0.getAbsolutePath() + File.separator + model.getLabel());
-//      if (newdir.mkdir()) {
-//        // TODO
-//      }
-//
-//      DecimalFormat fmt = new DecimalFormat();
-//      fmt.applyPattern("000");
-//
-//      this.fillFileFromModelOutputData();
-//
-//      if (solution instanceof StaticEquilibriumPath) {
-//        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
-//      } else if (solution instanceof DynamicEquilibriumPath) {
-//        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
-//      } else if (solution instanceof SteadyState) {
-//        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-//        q++;
-//      } else if (solution instanceof ModalVibration) {
-//        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
-//      } else if (solution instanceof GlobalLocal) {
-//        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-//      }
-//    } else {
-//
-//      File newdirPath = new File(path);
-//      if (newdirPath.mkdir()) {
-//        // TODO
-//      }
-//      File newdir0 = new File(newdirPath.getAbsolutePath() + File.separator + "RESULTS");
-//      if (newdir0.mkdir()) {
-//        // TODO
-//      }
-//      File newdir1;
-//      if (subPath != null) {
-//        newdir1 = new File(newdir0.getAbsolutePath() + File.separator + subPath);
-//      } else {
-//        newdir1 = new File(newdir0.getAbsolutePath() + File.separator);
-//      }
-//      if (newdir1.mkdir()) {
-//        // TODO
-//      }
-//      DecimalFormat fmt = new DecimalFormat();
-//      fmt.applyPattern("000");
-//      File newdir2;
-//
-//      if (solution instanceof DynamicEquilibriumPath) {
-//        int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath) solution).getLoadCombination().getLabel());
-//        newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
-//      } else {
-//        newdir2 = newdir1;
-//      }
-//      if (newdir2.mkdir()) {
-//        // TODO
-//      }
-//      this.fillFileFromModelOutputData();
-//      if (solution instanceof StaticEquilibriumPath) {
-//        if (((StaticEquilibriumPath) solution).getStep().getLabel() == cont) {
-//          fmt = new DecimalFormat();
-//          fmt.applyPattern("000");
-//          //Comment the following line to suppress the XML output
-//          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
-//          cont += printSteps;
-//          
-//          //Writing the CSV file
-////          this.writeCsvFile(newdir0.getAbsolutePath() + File.separator + fileName);
-//          
-//        }
-//      } else if (solution instanceof DynamicEquilibriumPath) {
-//        fmt = new DecimalFormat();
-//        fmt.applyPattern("000");
-//        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
-//      } else if (solution instanceof SteadyState || solution instanceof BemSteadyState) {
-//        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-//        q++;
-//      } else if (solution instanceof ModalVibration) {
-//        fmt = new DecimalFormat();
-//        fmt.applyPattern("000");
-//        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
-//      } else if (solution instanceof GlobalLocal) {
-//        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
-//        fileName += "-GlobalEnriched";
-//      }
-//
-//      
-//
-//      this.setChanged();
-//      this.notifyObservers();
-//    } // end of else
+    this.init();
+    
+    //Fill csv files from output data
+    this.fillCsvNodesListFromOutputData();
+    this.fillCsvIntegrationPointsListFromOutputData();
+    
+    if (path.equals("")) {
+      File newdir0 = new File("RESULTS");
+      if (newdir0.mkdir()) {
+        // TODO
+      }
+      File newdir = new File(newdir0.getAbsolutePath() + File.separator + model.getLabel());
+      if (newdir.mkdir()) {
+        // TODO
+      }
+
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+
+      this.fillFileFromModelOutputData();
+
+      if (solution instanceof StaticEquilibriumPath) {
+        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
+      } else if (solution instanceof DynamicEquilibriumPath) {
+        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
+      } else if (solution instanceof SteadyState) {
+        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+        q++;
+      } else if (solution instanceof ModalVibration) {
+        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
+      } else if (solution instanceof GlobalLocal) {
+        this.serializeTreeIntoXmlDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+      }
+    } else {
+
+      File newdirPath = new File(path);
+      if (newdirPath.mkdir()) {
+        // TODO
+      }
+      File newdir0 = new File(newdirPath.getAbsolutePath() + File.separator + "RESULTS");
+      if (newdir0.mkdir()) {
+        // TODO
+      }
+      File newdir1;
+      if (subPath != null) {
+        newdir1 = new File(newdir0.getAbsolutePath() + File.separator + subPath);
+      } else {
+        newdir1 = new File(newdir0.getAbsolutePath() + File.separator);
+      }
+      if (newdir1.mkdir()) {
+        // TODO
+      }
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      File newdir2;
+
+      if (solution instanceof DynamicEquilibriumPath) {
+        int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath) solution).getLoadCombination().getLabel());
+        newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
+      } else {
+        newdir2 = newdir1;
+      }
+      if (newdir2.mkdir()) {
+        // TODO
+      }
+      this.fillFileFromModelOutputData();
+      if (solution instanceof StaticEquilibriumPath) {
+        if (((StaticEquilibriumPath) solution).getStep().getLabel() == cont) {
+          fmt = new DecimalFormat();
+          fmt.applyPattern("000");
+          //Comment the following line to suppress the XML output
+          this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
+          cont += printSteps;
+          
+          //Writing the CSV file
+//          this.writeCsvFile(newdir0.getAbsolutePath() + File.separator + fileName);
+          
+        }
+      } else if (solution instanceof DynamicEquilibriumPath) {
+        fmt = new DecimalFormat();
+        fmt.applyPattern("000");
+        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
+      } else if (solution instanceof SteadyState || solution instanceof BemSteadyState) {
+        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+        q++;
+      } else if (solution instanceof ModalVibration) {
+        fmt = new DecimalFormat();
+        fmt.applyPattern("000");
+        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
+      } else if (solution instanceof GlobalLocal) {
+        this.serializeTreeIntoXmlDocument(newdir2.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+        fileName += "-GlobalEnriched";
+      }
+
+      
+
+      this.setChanged();
+      this.notifyObservers();
+    } // end of else
 
 
 
