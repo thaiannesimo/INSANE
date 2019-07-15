@@ -93,21 +93,10 @@ public class FlameMatrix extends IMatrix implements Serializable, Cloneable {
     if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows x64 or x32
       if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32 libraries
         System.out.println("*** Loading Windows x64 Flame solver classes ***");
-        System.loadLibrary("libwinpthread-1");
-        System.loadLibrary("libgcc_s_seh-1");
-        System.loadLibrary("libgcc_s_sjlj-1");
-        System.loadLibrary("libquadmath-0");
-        System.loadLibrary("libgfortran-3");
-        System.loadLibrary("libopenblas");
-        System.loadLibrary("libctest_win64");
+        System.loadLibrary("libinsaneflame_win64");
       } else { // x32 libraries
         System.out.println("***  *NOT* loading Windows x32 Flame solver classes ***");
-        // System.loadLibrary("libwinpthread-1");
-        // System.loadLibrary("libgcc_s_sjlj-1");
-        // System.loadLibrary("libquadmath-0");
-        // System.loadLibrary("libgfortran-3");
-        // System.loadLibrary("libopenblas");
-        // System.loadLibrary("libstest_win32");
+         System.loadLibrary("libinsaneflame");
       }
     } else { // Linux e MacOs x64
       System.out.println("*** Loading default x64 Flame solver class ***");
