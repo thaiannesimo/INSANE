@@ -707,14 +707,12 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof FmbmCarreiraBilinear) {
       return FmbmCarreiraBilinear.class.getSimpleName();
     }
-    //livia start
     if (mat instanceof PopovicsSaenzBilinear) {
       return PopovicsSaenzBilinear.class.getSimpleName();
     }
     if (mat instanceof PopovicsSaenzIngraffea) {
       return PopovicsSaenzIngraffea.class.getSimpleName();
     }
-    //livia end
     if (mat instanceof FmbmBilinearIngraffea) {
       return FmbmBilinearIngraffea.class.getSimpleName();
     }
@@ -820,14 +818,12 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof MazarsMisesDruckerPragerMaterial) {
       return MazarsMisesDruckerPragerMaterial.class.getSimpleName();
     }
-    //Livia start
     if (mat instanceof PopovicsSaenzBilinear) {
       return PopovicsSaenzBilinear.class.getSimpleName();
     }
     if (mat instanceof PopovicsSaenzIngraffea) {
       return PopovicsSaenzIngraffea.class.getSimpleName();
     }
-    //Livia end
     return null;
   }
 

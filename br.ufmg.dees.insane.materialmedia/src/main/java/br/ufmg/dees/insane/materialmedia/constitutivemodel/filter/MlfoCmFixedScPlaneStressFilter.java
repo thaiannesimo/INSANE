@@ -187,9 +187,9 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
   public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     IVector e = new IVector(el);
 
-//    Tensor strain = new Tensor(2);
-//    strain.setTensor(am.getActiveInternalVariablesTensor(e));
-//    cv.put(UnifiedConstitutiveModelFilter.STRAIN_TENSOR, strain);
+    // Tensor strain = new Tensor(2);
+    // strain.setTensor(am.getActiveInternalVariablesTensor(e));
+    // cv.put(UnifiedConstitutiveModelFilter.STRAIN_TENSOR, strain);
 
     Tensor strainEigenvalues = new Tensor(2);
     if (!((Boolean) cv.get(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE))) {
@@ -217,24 +217,24 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
       // Checking if starts cracking
       if (e1 >= 0) {
         if (Math.abs(et) - Math.abs(e1) < MlfoCmFixedScPlaneStressFilter.ZERO) {
-          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE,true);
           previous.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e1) < MlfoCmFixedScPlaneStressFilter.ZERO) {
-          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (e2 >= 0) {
         if (Math.abs(et) - Math.abs(e2) < MlfoCmFixedScPlaneStressFilter.ZERO) {
-          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e2) < MlfoCmFixedScPlaneStressFilter.ZERO) {
-          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, new Boolean(true));
+          cv.put(MlfoCmFixedScPlaneStressFilter.IS_DAMAGE, true);
           previous.put(MlfoCmFixedScPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
@@ -575,8 +575,8 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
     previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, cv.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1));
     previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, cv.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2));
-    //previous.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1, cv.get(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1));
-    //previous.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1, cv.get(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1));
+    previous.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1, cv.get(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1));
+    previous.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1, cv.get(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1));
   }
 
 }

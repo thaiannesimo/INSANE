@@ -51,6 +51,7 @@ public class FmbmBilinear extends FractureMechanicsBasedMaterials implements Ser
     this.setLabel(label);
     tensionLaw = new FmbmBilinearTension();
     compressionLaw = new FmbmBilinearCompression();
+    this.setMaterialValues(new HashMap<String, Double>(8));
   }
 
   /**
