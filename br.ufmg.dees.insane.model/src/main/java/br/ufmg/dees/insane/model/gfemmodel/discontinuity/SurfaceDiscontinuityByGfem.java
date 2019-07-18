@@ -3016,14 +3016,14 @@ public class SurfaceDiscontinuityByGfem {
             this.setPointsInDescendingOrder(newCrackTipPointsInside);
           }
           
-          List<Point_3> orderedCrackTipPointsInside = new ArrayList<Point_3>();
+          /*List<Point_3> orderedCrackTipPointsInside = new ArrayList<Point_3>();
           orderedCrackTipPointsInside.addAll(currentCrackTipPointsInside);
           orderedCrackTipPointsInside.addAll(newCrackTipPointsInside);
           
           Polyhedron_3 newCrackFrontInside = this.geometryHandler.advancingFrontSurfaceReconstruction(orderedCrackTipPointsInside);
           this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newCrackFrontInside);
           this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
-          writeSurface3dToVtkFile(surfaceAuxiliary, this.partialSurfaceFrontInsideBoundaries);
+          writeSurface3dToVtkFile(surfaceAuxiliary, this.partialSurfaceFrontInsideBoundaries);*/
           
           /*this.surfaceTipPointsInsideBoundaries.addAll(newCrackTipPointsInside);
           Polyhedron_3 newSurfaceInside = this.geometryHandler.advancingFrontSurfaceReconstruction(this.surfaceTipPointsInsideBoundaries);
@@ -5501,40 +5501,42 @@ public class SurfaceDiscontinuityByGfem {
         currentTipVertex.setElementThatOwnsMe(elmThatOwnsVertex.getLabel());
         Map<Element, List<Degeneration>> integrationPointsMap = getClosestIntegrationPointsAheadOfCrackTipVertex(currentTipVertex);
         int countIntegrationPointsThatReachedPropagationCriteria = 0;
-        for (Element elm : integrationPointsMap.keySet()) {
-          ListIterator<Degeneration> dgns = integrationPointsMap.get(elm).listIterator();
-          boolean stopDgns = false;
-          while (dgns.hasNext() && !stopDgns) {
-            Degeneration dg = dgns.next();
-            IVector stresses = ((GFemElement) elm).getDegenerationDualInternalVariables(dg);
-            IMatrix stressTensor = elm.getAnalysisModel().getActiveDualInternalVariablesTensor(stresses);
-            IMatrix stressTensor3d = new IMatrix(3, 3);
-            for (int i = 0; i < 3; i++) {
-              for (int j = 0; j < 3; j++) {
-                stressTensor3d.setElement(i, j, stressTensor.getElement(i, j));
+        if (!integrationPointsMap.isEmpty()) {
+          for (Element elm : integrationPointsMap.keySet()) {
+            ListIterator<Degeneration> dgns = integrationPointsMap.get(elm).listIterator();
+            boolean stopDgns = false;
+            while (dgns.hasNext() && !stopDgns) {
+              Degeneration dg = dgns.next();
+              IVector stresses = ((GFemElement) elm).getDegenerationDualInternalVariables(dg);
+              IMatrix stressTensor = elm.getAnalysisModel().getActiveDualInternalVariablesTensor(stresses);
+              IMatrix stressTensor3d = new IMatrix(3, 3);
+              for (int i = 0; i < 3; i++) {
+                for (int j = 0; j < 3; j++) {
+                  stressTensor3d.setElement(i, j, stressTensor.getElement(i, j));
+                }
               }
-            }
-            IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor3d);
-            IMatrix principalStresses = eigenValues.getD();
-            double sigma1 = Double.NEGATIVE_INFINITY;
-            for (int i = 0; i < principalStresses.getNumRow(); i++) {
-              for (int j = 0; j < principalStresses.getNumCol(); j++) {
-                if (i == j) {
-                  if (principalStresses.getElement(i, j) > sigma1) {
-                    sigma1 = principalStresses.getElement(i, j);
+              IEigenvalueDecomposition eigenValues = new IEigenvalueDecomposition(stressTensor3d);
+              IMatrix principalStresses = eigenValues.getD();
+              double sigma1 = Double.NEGATIVE_INFINITY;
+              for (int i = 0; i < principalStresses.getNumRow(); i++) {
+                for (int j = 0; j < principalStresses.getNumCol(); j++) {
+                  if (i == j) {
+                    if (principalStresses.getElement(i, j) > sigma1) {
+                      sigma1 = principalStresses.getElement(i, j);
+                    }
                   }
                 }
               }
+              if (sigma1 >= tensileStrength) {
+                countIntegrationPointsThatReachedPropagationCriteria++;
+                stopDgns = true;
+              }
+              INaturalCoords nCoords = dg.getRepresentation().getNaturalcoords();
+              IVector cCoords = elm.getCartesianPointCoords(nCoords.toDouble());
+              iPointsList.add(cCoords.getVector());
             }
-            if (sigma1 >= tensileStrength) {
-              countIntegrationPointsThatReachedPropagationCriteria++;
-              stopDgns = true;
-            }
-            INaturalCoords nCoords = dg.getRepresentation().getNaturalcoords();
-            IVector cCoords = elm.getCartesianPointCoords(nCoords.toDouble());
-            iPointsList.add(cCoords.getVector());
           }
-        } 
+        }
         numberOfTipVertices++;
         if (countIntegrationPointsThatReachedPropagationCriteria > 0) {
           numberOfTipVerticesThatReachedPropagationCriteria++;
@@ -5560,7 +5562,8 @@ public class SurfaceDiscontinuityByGfem {
   private Map<Element, List<Degeneration>> getClosestIntegrationPointsAheadOfCrackTipVertex(Vertex crackTipVertex) {
     Map<Element, List<Degeneration>> map = new HashMap<Element, List<Degeneration>>();
     double multFactor = 0.5;
-    while (map.isEmpty()) {
+    boolean stop = false;
+    while (map.isEmpty() && !stop) {
       IVector p = crackTipVertex.getCoords().toVector();
       IVector dj = new IVector(3);
       dj.set(crackTipVertex.getConormalVector());
@@ -5569,10 +5572,14 @@ public class SurfaceDiscontinuityByGfem {
       IPoint3d refPoint = new IPoint3d(refPosition.getVector());
       double radius = multFactor * crackTipVertex.getPrescribedCrackFrontAdvance();
       List<Degeneration> dgList = new ArrayList<Degeneration>();
-      Element elm = this.getElementThatOwnsPoint(refPoint.getCoords());
       List<Element> elmsList = new ArrayList<Element>();
-      elmsList.addAll(getNeighborsOf(elm));
-      elmsList.add(0, elm);
+      Element elm = this.getElementThatOwnsPoint(refPoint.getCoords());
+      if (elm == null) {
+        stop = true;
+      } else {
+        elmsList.addAll(getNeighborsOf(elm));
+        elmsList.add(0, elm);
+      }
       boolean stopElms = false;
       ListIterator<Element> elms = elmsList.listIterator();
       while (elms.hasNext() && !stopElms) {
