@@ -3604,6 +3604,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR, Double.parseDouble(text));
             }
 
+            //livia start
             // Read "<K_REF ...>" used in materials PopovicsSaenz
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K_REF"));
             if (!(xmlElement == null)) {
@@ -3616,7 +3617,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(PopovicsSaenz.BETHA_REF, Double.parseDouble(text));
             }
-
+            // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL, Double.parseDouble(text));
+            }
+            // Read "<EPS_SFOCAL ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EPS_FOCAL"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL, Double.parseDouble(text));
+            }
+            //livia end
+            
             // Read "<HardeningLaw ...>" used in elastoplastic materials
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningLaw"));
             if (!(xmlElement == null)) {
@@ -9199,6 +9213,34 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMaterial.addChild(elmMatPar);
         }
 
+        //livia start
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.K_REF)) {
+          OMElement elmKRef = fac.createOMElement("K_REF", omNs);
+          elmKRef.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.K_REF))));
+          elmMaterial.addChild(elmKRef);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.BETHA_REF)) {
+          OMElement elmBethaRef = fac.createOMElement("BETHA_REF", omNs);
+          elmBethaRef.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF))));
+          elmMaterial.addChild(elmBethaRef);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_FOCAL)) {
+          OMElement elmEPSfocal = fac.createOMElement("EPS_FOCAL", omNs);
+          elmEPSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL))));
+          elmMaterial.addChild(elmEPSfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.S_FOCAL)) {
+          OMElement elmSfocal = fac.createOMElement("S_FOCAL", omNs);
+          elmSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL))));
+          elmMaterial.addChild(elmSfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.ED)) {
+          OMElement elmED = fac.createOMElement("ED", omNs);
+          elmED.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.ED))));
+          elmMaterial.addChild(elmED);
+        }        
+        //livia end
+        
         if (material.getMaterialValues().containsKey(DeVreeMaterial.K_R)) {
           OMElement elmMatPar = fac.createOMElement("Kr", omNs);
           elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DeVreeMaterial.K_R))));
