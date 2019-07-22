@@ -379,8 +379,6 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -394,6 +392,8 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
+
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to handle xml files. The Class ValidateSAXStream,
@@ -3618,16 +3618,28 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               mat.setMaterialValues(PopovicsSaenz.BETHA_REF, Double.parseDouble(text));
             }
             // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL"));
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL_1"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL, Double.parseDouble(text));
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_1, Double.parseDouble(text));
+            }
+         // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL_2"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_2, Double.parseDouble(text));
             }
             // Read "<EPS_SFOCAL ...>" used in materials PopovicsSaenz
-            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EPS_FOCAL"));
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EPS_FOCAL_1"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL, Double.parseDouble(text));
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_1, Double.parseDouble(text));
+            }
+            // Read "<EPS_SFOCAL ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EPS_FOCAL_2"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_2, Double.parseDouble(text));
             }
             //livia end
             
@@ -9224,14 +9236,24 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmBethaRef.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF))));
           elmMaterial.addChild(elmBethaRef);
         }
-        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_FOCAL)) {
-          OMElement elmEPSfocal = fac.createOMElement("EPS_FOCAL", omNs);
-          elmEPSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL))));
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_FOCAL_1)) {
+          OMElement elmEPSfocal = fac.createOMElement("EPS_FOCAL_1", omNs);
+          elmEPSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_1))));
           elmMaterial.addChild(elmEPSfocal);
         }
-        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.S_FOCAL)) {
-          OMElement elmSfocal = fac.createOMElement("S_FOCAL", omNs);
-          elmSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL))));
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_FOCAL_2)) {
+          OMElement elmEPSfocal = fac.createOMElement("EPS_FOCAL_2", omNs);
+          elmEPSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_2))));
+          elmMaterial.addChild(elmEPSfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.S_FOCAL_1)) {
+          OMElement elmSfocal = fac.createOMElement("S_FOCAL_1", omNs);
+          elmSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_1))));
+          elmMaterial.addChild(elmSfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.S_FOCAL_2)) {
+          OMElement elmSfocal = fac.createOMElement("S_FOCAL_2", omNs);
+          elmSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_2))));
           elmMaterial.addChild(elmSfocal);
         }
         if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.ED)) {

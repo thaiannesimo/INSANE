@@ -383,6 +383,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
 
     double aux = currentStrainEigenvalues.getElement(0, 0);
     Tensor previousStrainEigenValues = (Tensor) previous.get(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES);
+    int direction = 1;
     //double previousAux = previousStrainEigenValues.getElement(0,0);
     if (aux > 0.0) {
       // Computing conditions in direction 1 - tension;
@@ -412,8 +413,8 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
           System.out.println("Unload - damage");
           // Unloading
           ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_1, aux);
-          cW1 = ((PopovicsSaenzIngraffea) mat).getAuxDamageUnload(aux, k1cur);
-          cDW1 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusUnload(aux, k1cur);
+          cW1 = ((PopovicsSaenzIngraffea) mat).getAuxDamageUnload(aux, k1cur, direction);
+          cDW1 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusUnload(aux, k1cur, direction);
         } else {
           System.out.println("Unload - elastic");
           // Unloading
@@ -424,7 +425,6 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
         System.out.println("Reload");
         // if (f1 <= 0.0 && k1p == 0.0 && f1p > 0.0 && k1cur != k01) {
         // Reloading
-        int direction = 1;
         cW1 = ((PopovicsSaenzIngraffea) mat).getAuxDamageReload(aux, k1cur, direction);
         cDW1 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusReload(aux, k1cur, direction);
       } else {
@@ -461,8 +461,8 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
           System.out.println("Unload - damage");
           // Unloading
           ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_1, aux);
-          cW1 = ((PopovicsSaenzIngraffea) mat).getAuxDamageUnload(aux, -k1cur);
-          cDW1 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusUnload(aux, -k1cur);
+          cW1 = ((PopovicsSaenzIngraffea) mat).getAuxDamageUnload(aux, -k1cur, direction);
+          cDW1 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusUnload(aux, -k1cur, direction);
         } else {
           System.out.println("Unload - elastic");
           // Unloading
@@ -472,7 +472,6 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
       } else if ((f1 < 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && f1p > 0.0 && Math.abs(k1cur - k01Tension) > tol) {
         // Reloading
         System.out.println("Reload");
-        int direction = 1;
         cW1 = ((PopovicsSaenzIngraffea) mat).getAuxDamageReload(aux, -k1cur, direction);
         cDW1 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusReload(aux, -k1cur, direction);
       } else {
@@ -495,6 +494,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
     
 
     aux = currentStrainEigenvalues.getElement(1, 1);
+    direction = 2;
     //previousAux = previousStrainEigenValues.getElement(1, 1);
     if (aux > 0.0) {
       // Computing conditions in direction 2 - tension;
@@ -520,8 +520,8 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
           System.out.println("Unload - damage");
           // Unloading
           ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_2, aux);
-          cW2 = ((PopovicsSaenzIngraffea) mat).getAuxDamageUnload(aux, k2cur);
-          cDW2 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusUnload(aux, k2cur);
+          cW2 = ((PopovicsSaenzIngraffea) mat).getAuxDamageUnload(aux, k2cur, direction);
+          cDW2 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusUnload(aux, k2cur, direction);
         } else {
           System.out.println("Unload - elastic");
           // Unloading
@@ -531,7 +531,6 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
       } else if ((f2 < 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && f2p > 0.0 && Math.abs(k2cur - k02) > tol) {
         // Reloading
         System.out.println("Reload");
-        int direction = 2;
         cW2 = ((PopovicsSaenzIngraffea) mat).getAuxDamageReload(aux, k2cur, direction);
         cDW2 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusReload(aux, k2cur, direction);
       } else {
@@ -565,8 +564,8 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
           System.out.println("Unload - damage");
           // Unloading
           ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_2, aux);
-          cW2 = ((PopovicsSaenzIngraffea) mat).getAuxDamageUnload(aux, -k2cur);
-          cDW2 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusUnload(aux, -k2cur);
+          cW2 = ((PopovicsSaenzIngraffea) mat).getAuxDamageUnload(aux, -k2cur, direction);
+          cDW2 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusUnload(aux, -k2cur, direction);
         } else {
           System.out.println("Unload - elastic");
           // Unloading
@@ -576,7 +575,6 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
       } else if ((f2 < 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && f2p > 0.0 && Math.abs(k2cur - k02Tension) > tol) {
         System.out.println("Reload");
         // Reloading
-        int direction = 2;
         cW2 = ((PopovicsSaenzIngraffea) mat).getAuxDamageReload(aux, -k2cur, direction);
         cDW2 = ((PopovicsSaenzIngraffea) mat).getAuxInelasticModulusReload(aux, -k2cur, direction);
       } else {
