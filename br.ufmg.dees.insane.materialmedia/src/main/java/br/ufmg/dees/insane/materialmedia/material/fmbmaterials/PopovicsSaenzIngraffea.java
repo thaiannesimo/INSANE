@@ -270,10 +270,10 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     
     double sigmaUnloadStarts = this.getSigmaMonotonic(kappa);
     
-    double epsReloadStarts = 0.0;
-    if (direction == 1) {
+    double epsReloadStarts = eps;
+    if (direction == 1 && this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_RELOAD_1) != null ) {
       epsReloadStarts = this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_RELOAD_1).doubleValue();
-    } else if (direction == 2) {
+    } else if (direction == 2 && this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_RELOAD_2) != null) {
       epsReloadStarts = this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_RELOAD_2).doubleValue();
     }
 
@@ -497,10 +497,10 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     double ec = -this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
     //this.setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD, previousEps);
 
-    double epsR = 0.0;
-    if (direction == 1) {
+    double epsR = eps;
+    if (direction == 1 && this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_RELOAD_1) != null ) {
       epsR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_RELOAD_1).doubleValue();
-    } else if (direction == 2) {
+    } else if (direction == 2 && this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_RELOAD_2) != null) {
       epsR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_RELOAD_2).doubleValue();
     }
     
