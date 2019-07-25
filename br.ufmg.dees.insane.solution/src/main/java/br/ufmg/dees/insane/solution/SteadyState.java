@@ -75,7 +75,10 @@ import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
+import java.io.FileWriter;
+import java.io.PrintWriter;
 import java.io.Serializable;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.Observable;
@@ -155,6 +158,18 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
       long startTime = System.currentTimeMillis();
       IMatrix cuu = assembler.getCuu();
+      
+    /*  PrintWriter out = new PrintWriter(new FileWriter("C:\\Users\\karli\\saida.txt"));
+      for(int r=0;r<cuu.getNumRow();r++)
+      {
+        for (int c=0; c<cuu.getNumCol(); c++)
+        {
+          out.printf("%10.1f", cuu.getElement(r, c));
+        }
+        out.println();
+      }
+      out.close();*/
+   
       long endTime = System.currentTimeMillis();
       System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(),
           (endTime - startTime));
@@ -224,7 +239,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       endTime = System.currentTimeMillis();
       System.out.println("\nSolver type: " + solverName + " took " + (endTime - startTime) + "ms");
      
-    System.out.println(((SparseMatrix) cuu).getConditionNumber());
+  //  System.out.println(((SparseMatrix) cuu).getConditionNumber());
       
       IVector xuEn = sel.getXVector();
       assembler.setXu(sel.getXVector());
@@ -294,23 +309,25 @@ public class SteadyState extends Solution implements Observer, Serializable {
       IVector desl = assembler.getX();
       
      
-      for (int k=0; k<desl.getSize();k++) {
+     /* for (int k=0; k<desl.getSize();k++) {
       System.out.println((k+1) + ":  " +desl.getElement(k));
-      }
+      }*/
       
       IVector forc = assembler.getE();
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("Strain Energy = " + strainEnergy);
       
-      System.out.println("Tens�o:");
+      //Calculo Tensao e deslocamento:
+      
+/*      System.out.println("Tens�o:");
       
       ArrayList <double[]> a = new ArrayList <double[]>();
       
-      double[] a1 = {3.9995,5,0};
-      double[] a2 = {3.999,5,0};
-      double[] a3 = {3.995,5,0};
-      double[] a4 = {3.99,5,0};
-      double[] a5 = {3.95,5,0};
+      double[] a1 = {3.9995,0,0};
+      double[] a2 = {3.999,0,0};
+      double[] a3 = {3.995,0,0};
+      double[] a4 = {3.99,0,0};
+      double[] a5 = {3.95,0,0};
       
       a.add(a1);
       a.add(a2);
@@ -325,8 +342,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
       	
       	if(iteracao == 0)
       	{
-      		aux1 = (GFemElement) assembler.getModel().getElementsList().get(25);
-      		/*ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
+      		aux1 = (GFemElement) assembler.getModel().getElementsList().get(21);
+      		ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
           	while (le.hasNext()) {
       			Element aux = le.next();
       			
@@ -340,12 +357,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
       					}
       				}
       			}
-          	}*/
+          	}
       	}
       	else 
       	{
-      		aux1 = (GFemElement) assembler.getModel().getElementsList().get(25);
-      		/*ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
+      		aux1 = (GFemElement) assembler.getModel().getElementsList().get(26);
+      		ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
           	while (le.hasNext()) {
       			Element aux = le.next();
       			
@@ -359,7 +376,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       					}
       				}
       			}
-          	}*/
+          	}
       	}
       	
       	for(int i = 0; i < a.size(); i++)
@@ -401,13 +418,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	    	if(i == 0)
 	    	{
 	    		b[0] = 5;
-	    		b[1] = 5.001;
+	    		b[1] = 0.001;
 	    		b[2] = 0;
 	    	}
 	    	else
 	    	{
 	    		b[0] = 5;
-	    		b[1] = 4.999;
+	    		b[1] = -0.001;
 	    		b[2] = 0;
 	    	}
 		    
@@ -418,7 +435,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		    {
 		    	aux = (GFemElement) assembler.getModel().getElementsList().get(25); 
 		    	
-			   /* ListIterator<Element> novoLe = ((ArrayList<Element>) father2.getElementValues("LOCAL_ELEMENTS")).listIterator();
+			    ListIterator<Element> novoLe = ((ArrayList<Element>) father2.getElementValues("LOCAL_ELEMENTS")).listIterator();
 		    	while (novoLe.hasNext()) {
 					Element aux3 = novoLe.next();
 					
@@ -432,13 +449,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
 							}
 						}
 					}
-		    	}*/
+		    	}
 		    }
 		    else
 		    {
-		    	aux = (GFemElement) assembler.getModel().getElementsList().get(25); 
+		    	aux = (GFemElement) assembler.getModel().getElementsList().get(20); 
 		    	
-		       /* ListIterator<Element> novoLe = ((ArrayList<Element>) father2.getElementValues("LOCAL_ELEMENTS")).listIterator();
+		        ListIterator<Element> novoLe = ((ArrayList<Element>) father2.getElementValues("LOCAL_ELEMENTS")).listIterator();
 		    	while (novoLe.hasNext()) {
 					Element aux3 = novoLe.next();
 					
@@ -452,7 +469,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 							}
 						}
 					}
-		    	}*/
+		    	}
 		    }
 		    	    
 		    IMatrix nFinal = new IMatrix(3,aux.getNumberOfDegreesOfFreedom()/3);
@@ -495,7 +512,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		    
 		    System.out.println((i +1) +": "+result);
 	    }
-      
+      */
 	    
        
 //      computeInteractionIntegral interacIntegral;

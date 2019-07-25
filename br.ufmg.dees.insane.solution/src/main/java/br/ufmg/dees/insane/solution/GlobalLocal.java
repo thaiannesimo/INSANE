@@ -812,19 +812,19 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         
         
         
-        
-        
+      //Calculo Tensao e deslocamento:  
+   /*     
         System.out.println("Tensao:");
         
         ArrayList <double[]> a = new ArrayList <double[]>();
         
         
         
-        double[] a1 = {3.9995,5,0};
-        double[] a2 = {3.999,5,0};
-        double[] a3 = {3.995,5,0};
-        double[] a4 = {3.99,5,0};
-        double[] a5 = {3.95,5,0};
+        double[] a1 = {3.9995,5,5};
+        double[] a2 = {3.999,5,5};
+        double[] a3 = {3.995,5,5};
+        double[] a4 = {3.99,5,5};
+        double[] a5 = {3.95,5,5};
         
         
         a.add(a1);
@@ -841,16 +841,16 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         	
         	if(iteracao == 0)
         	{
-        		father = (GFemElement) globalAssembler.getModel().getElementsList().get(25);
+        		father = (GFemElement) globalAssembler.getModel().getElementsList().get(245);
         		ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
             	while (le.hasNext()) {
         			Element aux = le.next();
         			
-        			if (aux.getIncidence().get(0).getX() >= 3.875 && aux.getIncidence().get(1).getX() <= 4)
+        			if (aux.getIncidence().get(0).getX() >= 3.75 && aux.getIncidence().get(1).getX() <= 4)
         			{
-        				if(aux.getIncidence().get(0).getY() >= 4.875 && aux.getIncidence().get(3).getY() <= 5)
+        				if(aux.getIncidence().get(0).getY() >= 4.75 && aux.getIncidence().get(3).getY() <= 5)
         				{
-        					if(aux.getIncidence().get(0).getZ() >= 0 && aux.getIncidence().get(4).getZ() <= 0.25)
+        					if(aux.getIncidence().get(0).getZ() >= 4.75 && aux.getIncidence().get(4).getZ() <= 5)
         					{
         						aux1 = (GFemElement) aux;
         					}
@@ -860,16 +860,16 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         	}
         	else 
         	{
-        		father = (GFemElement) globalAssembler.getModel().getElementsList().get(25);
+        		father = (GFemElement) globalAssembler.getModel().getElementsList().get(245);
         		ListIterator<Element> le = ((ArrayList<Element>) father.getElementValues("LOCAL_ELEMENTS")).listIterator();
             	while (le.hasNext()) {
         			Element aux = le.next();
         			
-        			if (aux.getIncidence().get(0).getX() >= 3.875 && aux.getIncidence().get(1).getX() <= 4)
+        			if (aux.getIncidence().get(0).getX() >= 3.75 && aux.getIncidence().get(1).getX() <= 4)
         			{
-        				if(aux.getIncidence().get(0).getY() >= 5 && aux.getIncidence().get(3).getY() <= 5.125)
+        				if(aux.getIncidence().get(0).getY() >= 5 && aux.getIncidence().get(3).getY() <= 5.25)
         				{
-        					if(aux.getIncidence().get(0).getZ() >= 0 && aux.getIncidence().get(4).getZ() <= 0.25)
+        					if(aux.getIncidence().get(0).getZ() >= 4.75 && aux.getIncidence().get(4).getZ() <= 5)
         					{
         						aux1 = (GFemElement) aux;
         					}
@@ -918,13 +918,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 	    	{
 	    		b[0] = 5;
 	    		b[1] = 5.001;
-	    		b[2] = 0;
+	    		b[2] = 5;
 	    	}
 	    	else
 	    	{
 	    		b[0] = 5;
 	    		b[1] = 4.999;
-	    		b[2] = 0;
+	    		b[2] = 5;
 	    	}
 		    
 		    GFemElement father2 = new GFemElement(); 
@@ -932,17 +932,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 		    
 		    if(i == 0)
 		    {
-		    	father2 = (GFemElement) globalAssembler.getModel().getElementsList().get(25); 
+		    	father2 = (GFemElement) globalAssembler.getModel().getElementsList().get(245); 
 		    	
 			    ListIterator<Element> novoLe = ((ArrayList<Element>) father2.getElementValues("LOCAL_ELEMENTS")).listIterator();
 		    	while (novoLe.hasNext()) {
 					Element aux3 = novoLe.next();
 					
-					if (aux3.getIncidence().get(0).getX() >= 4.875 && aux3.getIncidence().get(1).getX() <= 5)
+					if (aux3.getIncidence().get(0).getX() >= 4.75 && aux3.getIncidence().get(1).getX() <= 5)
 					{
-						if(aux3.getIncidence().get(0).getY() >= 5.0 && aux3.getIncidence().get(3).getY() <= 5.125)
+						if(aux3.getIncidence().get(0).getY() >= 5.0 && aux3.getIncidence().get(3).getY() <= 5.25)
 						{
-							if(aux3.getIncidence().get(0).getZ() >= 0.0 && aux3.getIncidence().get(4).getZ() <= 0.25)
+							if(aux3.getIncidence().get(0).getZ() >= 4.75 && aux3.getIncidence().get(4).getZ() <= 5)
 							{
 								aux = (GFemElement) aux3;
 							}
@@ -952,17 +952,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 		    }
 		    else
 		    {
-		    	father2 = (GFemElement) globalAssembler.getModel().getElementsList().get(25); 
+		    	father2 = (GFemElement) globalAssembler.getModel().getElementsList().get(245); 
 		    	
 		        ListIterator<Element> novoLe = ((ArrayList<Element>) father2.getElementValues("LOCAL_ELEMENTS")).listIterator();
 		    	while (novoLe.hasNext()) {
 					Element aux3 = novoLe.next();
 					
-					if (aux3.getIncidence().get(0).getX() >= 4.875 && aux3.getIncidence().get(1).getX() <= 5)
+					if (aux3.getIncidence().get(0).getX() >= 4.75 && aux3.getIncidence().get(1).getX() <= 5)
 					{
-						if(aux3.getIncidence().get(0).getY() >= 4.875 && aux3.getIncidence().get(3).getY() <= 5.0)
+						if(aux3.getIncidence().get(0).getY() >= 4.75 && aux3.getIncidence().get(3).getY() <= 5.0)
 						{
-							if(aux3.getIncidence().get(0).getZ() >= 0.0 && aux3.getIncidence().get(4).getZ() <= 0.25)
+							if(aux3.getIncidence().get(0).getZ() >= 4.75 && aux3.getIncidence().get(4).getZ() <= 5)
 							{
 								aux = (GFemElement) aux3;
 							}
@@ -1010,7 +1010,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 		    result.setElement(2, nZdW);
 		    
 		    System.out.println((i +1) +": "+result);
-	    }
+	    }*/
 	    
 	    
         

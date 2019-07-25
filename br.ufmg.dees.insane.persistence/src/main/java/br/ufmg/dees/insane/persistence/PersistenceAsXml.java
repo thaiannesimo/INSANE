@@ -240,6 +240,8 @@ import br.ufmg.dees.insane.model.femmodel.shape.T6QP;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.PlaneSurfaceDiscontinuityOnCentroid;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichment3DModeI;
+import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichment3DModeII;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeI;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentModeII;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
@@ -7653,8 +7655,166 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               }
             
           
-        
-     
+            
+            
+            
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichment3DModeII")) {
+              enrich = new CrackEnrichment3DModeII();
+              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichment3DModeII) enrich).setInitialPoint(initialPointCoordinates);
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> q = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  q.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichment3DModeII) enrich).setLambda(q.get(0));
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> q = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  q.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichment3DModeII) enrich).setQ(q.get(0));
+              }
+              
+              ArrayList<ArrayList<Double>> direction = new ArrayList<ArrayList<Double>>();
+
+
+              
+              OMElement directionList = enrichNode.getFirstChildWithName(new QName(ns, "DirectionList"));
+              
+             
+                         
+              if (!(directionList == null)) {
+                Iterator<OMElement> iteradorDirection = directionList.getChildElements();
+                while (iteradorDirection.hasNext()) {
+                  OMElement directionGL = iteradorDirection.next();
+                  if (!(directionGL == null) && (directionGL.getLocalName().trim().equals("Direction"))) {
+                    text = directionGL.getText().trim();
+                   // ArrayList<Double> cos = new ArrayList<Double>();
+                    StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                    
+                    ArrayList<Double> directionAux = new ArrayList<Double>();
+                    
+                    directionAux.add(Double.parseDouble(stk.nextToken()));
+                    directionAux.add(Double.parseDouble(stk.nextToken()));
+                    directionAux.add(Double.parseDouble(stk.nextToken()));
+                    
+                    direction.add(directionAux);    
+                    
+                 }
+                 
+                  
+                }
+              }
+                         
+                              
+               
+               
+               ((CrackEnrichment3DModeII) enrich).setDirection(direction);
+            }
+            
+            if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("CrackEnrichment3DModeI")) {
+              enrich = new CrackEnrichment3DModeI();
+              enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "InitialPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> initialPointCoordinates = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichment3DModeI) enrich).setInitialPoint(initialPointCoordinates);
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> q = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  q.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichment3DModeI) enrich).setLambda(q.get(0));
+              }
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Q"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                ArrayList<Double> q = new ArrayList<Double>();
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  q.add(Double.parseDouble(stk.nextToken()));
+                }
+                ((CrackEnrichment3DModeI) enrich).setQ(q.get(0));
+              }
+              
+             
+              ArrayList<ArrayList<Double>> direction = new ArrayList<ArrayList<Double>>();
+
+
+   
+              OMElement directionList = enrichNode.getFirstChildWithName(new QName(ns, "DirectionList"));
+              
+             
+                         
+              if (!(directionList == null)) {
+                Iterator<OMElement> iteradorDirection = directionList.getChildElements();
+                while (iteradorDirection.hasNext()) {
+                  OMElement directionGL = iteradorDirection.next();
+                  if (!(directionGL == null) && (directionGL.getLocalName().trim().equals("Direction"))) {
+                    text = directionGL.getText().trim();
+                   // ArrayList<Double> cos = new ArrayList<Double>();
+                    StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+                    
+                    ArrayList<Double> directionAux = new ArrayList<Double>();
+                    
+                    directionAux.add(Double.parseDouble(stk.nextToken()));
+                    directionAux.add(Double.parseDouble(stk.nextToken()));
+                    directionAux.add(Double.parseDouble(stk.nextToken()));
+                    
+                    direction.add(directionAux);    
+                    
+                 }
+                 
+                  
+                }
+              }
+                         
+                              
+               
+               
+               ((CrackEnrichment3DModeI) enrich).setDirection(direction);
+            }
+            
+            
+           
+ 
+          
+            
+      
+              
+    
         
             //Karla doutorado
             

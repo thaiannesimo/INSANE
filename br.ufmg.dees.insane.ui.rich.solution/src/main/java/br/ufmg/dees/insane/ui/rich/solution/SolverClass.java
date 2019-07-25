@@ -113,7 +113,7 @@ public class SolverClass implements Runnable {
       } else if (p.getModel() instanceof GFemModel) {
         if (p.getSolution() instanceof GlobalLocal) {
           if (((GlobalLocal) p.getSolution()).getGlobalSolverType() == 200 || ((GlobalLocal) p.getSolution()).getGlobalSolverType() == 201
-              || ((GlobalLocal) p.getSolution()).getLocalSolverType() == 200 || ((GlobalLocal) p.getSolution()).getLocalSolverType() == 201
+            //  || ((GlobalLocal) p.getSolution()).getLocalSolverType() == 200 || ((GlobalLocal) p.getSolution()).getLocalSolverType() == 201
               || ((GlobalLocal) p.getSolution()).getGlobalLocalSolverType() == 200
               || ((GlobalLocal) p.getSolution()).getGlobalLocalSolverType() == 201) {
             a = new GFemAssemblerSparse();

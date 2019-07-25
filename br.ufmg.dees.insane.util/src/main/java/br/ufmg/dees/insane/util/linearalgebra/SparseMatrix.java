@@ -275,16 +275,6 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
    * @return the solution vector.
    */
   public double[] babuskaSparseSolver(double[] f, double[] x) {
-
-    
- //Karla doutorado1
-    
-    
-    double [] x1=this.sparseSolver2(f, x);
- //   System.out.print("Número condição:"+this.getConditionNumber());
-    
-    
-    //Karla doutorado1
     
     SparseMatrix ke = new SparseMatrix(this);
     int n = this.getNumRow();
@@ -329,23 +319,24 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     // Normalized matrix
     SparseMatrix kn = new SparseMatrix(ke);
     
- //Karla doutorado1
+ //Karla doutorado 1
     
+   //Calculo do numero de condicao via metodo nativo do SuiteSparse
     
     double [] x2=kn.sparseSolver2(f, x);
-    System.out.print(kn.getConditionNumber());
+    System.out.print("\n Condition number SuiteSparse native: " + kn.getConditionNumber());
     
     
-    //Karla doutorado1
+ //Karla doutorado 1
 
     
     
     
-    //Karla doutorado2
+ //Karla doutorado 2
     
+    //Calculo do numero de condicao via autovalores
     
-    
-    /*   
+       
        int numRow = kn.getNumRow();
        int numCol = kn.getNumCol();
 
@@ -393,9 +384,9 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
          }
        }
        
-       System.out.println("Condition number by eigenvalues is: " + majorLambda/minorLambda);
-       */
-    //karla doutorado 2
+       System.out.println("\n Condition number by eigenvalues is: " + majorLambda/minorLambda);
+       
+ //karla doutorado 2
     
     
 
@@ -438,10 +429,9 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       x[i] = ui.getElement(i) * tij[i];
     }
 
-    //Karla doutorado
     
-   
- 
+//Karla doutorado antigo (desconsiderar)
+  
  /*   
     int numRow = kn.getNumRow();
     int numCol = kn.getNumCol();
@@ -494,7 +484,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     */
  // System.out.println("Condition number is: " + kn.cond2norm());
     
-    //karla doutorado
+//karla doutorado
     
     
     

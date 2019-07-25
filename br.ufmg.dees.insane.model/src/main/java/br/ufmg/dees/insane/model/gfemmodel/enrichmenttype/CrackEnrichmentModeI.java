@@ -161,6 +161,7 @@ public class CrackEnrichmentModeI extends EnrichmentType {
 		// For 3D problems
 		ArrayList<Double> multipliersZ = new ArrayList<Double>();
 		double phiZeta = Math.pow(r, lambda) * Math.sin(lambda * theta) / (2 * g);
+		double phiIZeta = Math.pow(ri, lambda) * Math.sin(lambda * thetai) / (2 * g);
 		if (localElement.getLocalCartesianNodalCoordsMatrix().getNumCol() == 3) {
 			multipliersZ.add(phiZeta);
 			multipliers.add(multipliersZ);
