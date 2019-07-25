@@ -637,17 +637,11 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
       } else if (this.assembler.getModel().getConstraintImpositionMethod().equalsIgnoreCase(Model.NITSCHE_METHOD)) {
         v = ((MfreeAssembler) this.assembler).getRNm();
         if (equilibriumType == (byte) 1) {
-          // v.add(((MfreeAssembler)
-          // this.assembler).getIncrementalRNmComplementary());
-          v.add(((MfreeAssembler) this.assembler).getRNmComplementary());
+          v.add(((MfreeAssembler) this.assembler).getIncrementalRNmComplementary());
         } else if (equilibriumType == (byte) 2) {
-          // v.add(((MfreeAssembler)
-          // this.assembler).getTotalRNmComplementary());
-          v.add(((MfreeAssembler) this.assembler).getRNmComplementary());
+          v.add(((MfreeAssembler) this.assembler).getTotalRNmComplementary());
         } else {
-          // v.add(((MfreeAssembler)
-          // this.assembler).getIncrementalRNmComplementary());
-          v.add(((MfreeAssembler) this.assembler).getRNmComplementary());
+          v.add(((MfreeAssembler) this.assembler).getIncrementalRNmComplementary());
         }
       }
       this.r.add(v);
