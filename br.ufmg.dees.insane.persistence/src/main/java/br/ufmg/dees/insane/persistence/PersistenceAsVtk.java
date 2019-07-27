@@ -122,13 +122,13 @@ public class PersistenceAsVtk extends PersistenceAsXml {
         computeSifs();
         fillFileFromSurfaceDiscontinuitiesByGfemOutputData();
         fillVtkFilesFromDisplacedMesh2(surfaceDiscontinuity.getDisplacedMeshScaleFactor());
-        //fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity();
+        fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity();
         //fillVtkEnrichedNodesFileFromSurfaceDiscontinuity();
         //fillVtkNormalVectorsFileFromSurfaceDiscontinuity();
         fillVtkSurfaceFrontFileFromSurfaceDiscontinuity();
         fillVtkSurfaceFileFromSurfaceDiscontinuity();
         fillSifsFileFromSurfaceDiscontinuity();
-        //fillVtkDcmPointsFileFromSurfaceDiscontinuity();
+        fillVtkDcmPointsFileFromSurfaceDiscontinuity();
         fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity1();
         fillVtkDcmTipVerticesDataFileFromSurfaceDiscontinuity2();
         //fillVtkUpdatedTipPointsFileFromSurfaceDiscontinuity();
@@ -176,6 +176,7 @@ public class PersistenceAsVtk extends PersistenceAsXml {
               boolean treatBlendingElements = false;
               boolean offsetSurfaceDiscontinuity = false;
               int polynomialEnrichmentDegree = 0;
+              double[] globalCrackFrontTangentVector = null;
 
               // Read "<label ...>"
               label = discontinuityNode.getAttributeValue(new QName(null, "label")).trim();
@@ -260,17 +261,30 @@ public class PersistenceAsVtk extends PersistenceAsXml {
                 StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
                 polynomialEnrichmentDegree = Integer.parseInt(stk.nextToken());
               } // end of Read "<PolynomialEnrichmentDegree ...>"
+              
+              // Read "<GlobalCrackFrontTangentVector ...>"
+              xmlElement = discontinuityNode.getFirstChildWithName(new QName(ns, "GlobalCrackFrontTangentVector"));
+              if (!(xmlElement == null)) {
+                String gcftv = xmlElement.getText().trim();
+                StringTokenizer stk = new StringTokenizer(gcftv, " ");
+                globalCrackFrontTangentVector = new double[stk.countTokens()];
+                int i = 0;
+                while (stk.hasMoreTokens()) {
+                  globalCrackFrontTangentVector[i] = Double.parseDouble(stk.nextToken());
+                  i++;
+                }
+              } // end of Read "<GlobalCrackFrontTangentVector ...>"
 
               if (DiscontinuityType.equals("SurfaceDiscontinuityByGfem")) {
                 SurfaceDiscontinuityByGfem sd = null;
                 if (crackTipVertices == null) {
                   sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, numAddBranchEnrLayers, 
                       discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, displacedMeshScaleFactor,
-                      polynomialEnrichmentDegree);
+                      polynomialEnrichmentDegree, globalCrackFrontTangentVector);
                 } else {
                   sd = new SurfaceDiscontinuityByGfem(label, solid, surface, super.getModel(), numIntPoints, crackTipVertices, 
                       numAddBranchEnrLayers, discardBranchEnrichedElementsOnDcmComputations, treatBlendingElements, offsetSurfaceDiscontinuity, 
-                      displacedMeshScaleFactor, polynomialEnrichmentDegree);
+                      displacedMeshScaleFactor, polynomialEnrichmentDegree, globalCrackFrontTangentVector);
                 }
                 ((GFemModel) super.getModel()).getDiscontinuities2().add(sd);
                 Surface3d surf = sd.getSurfaceGeometry();

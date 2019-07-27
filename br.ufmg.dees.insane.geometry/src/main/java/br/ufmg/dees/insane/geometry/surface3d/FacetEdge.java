@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.ListIterator;
 
 /**
  * A class that defines a straight facet edge for a 3D surface geometry.
@@ -164,7 +165,8 @@ public class FacetEdge {
     IPoint3d p1 = myVertices.get(1).getCoords();
     double distanceP0ToP1 = p0.distance(p1);
     IVector u = this.getMyNormalizedVector();
-    double distBetweenAlignedPoints = this.getMyLength() / (nPoints + 1);
+    double distBetweenAlignedPoints = this.getMyLength() / (nPoints - 1);
+    alignedPoints.add(p0);
     for (int i = 1; i < nPoints; i++) {
       double l = distBetweenAlignedPoints * i;
       IVector vi = new IVector(3);
@@ -201,7 +203,8 @@ public class FacetEdge {
     IPoint3d p0 = myVertices.get(0).getCoords();
     IPoint3d p1 = myVertices.get(1).getCoords();
     IVector u = p1.toVector().sub2(p0.toVector());
-    u.normalize();
+    double vectorLength = p0.distance(p1);
+    u.scale(1.0 / vectorLength);
     return u;
   }
   
@@ -221,11 +224,51 @@ public class FacetEdge {
     IVector vectorAc = vectorC.sub2(vectorA);
     
     double tolerance = 1.0e-4;
-    
+    //Verifies if the provided point is aligned with this facet edge
     IVector crossProduct = vectorAb.cross(vectorAc);
-    boolean result = Math.abs(crossProduct.norm()) <= tolerance; 
+    boolean isAligned = Math.abs(crossProduct.norm()) <= tolerance;
+    
+    boolean result = false;
+    if (isAligned) {
+      IPoint3d vtx0 = this.getMyVertices().get(0).getCoords();
+      IPoint3d vtx1 = this.getMyVertices().get(1).getCoords();
+      List<IPoint3d> listOfPoints = new ArrayList<IPoint3d>();
+      listOfPoints.add(vtx0);
+      listOfPoints.add(vtx1);
+      IPoint3d centroid = this.getCentroidOfPointsCloud(listOfPoints);
+      double limit = vtx0.distance(vtx1) / 2;
+      double dist = centroid.distance(new IPoint3d(point));
+      //Verifies if the provided point lies between the vertices belonging to this facet edge
+      if (dist <= limit) {
+        result = true;
+      }
+    }
     
     return result;
+  }
+  
+  /**
+   * Returns the centroid of the provided list of points.
+   * @param listOfPoints the provided list of points
+   * @return the centroid of the provided list of points
+   */
+  public IPoint3d getCentroidOfPointsCloud(List<IPoint3d> listOfPoints) {
+    double x = 0;
+    double y = 0;
+    double z = 0;
+    ListIterator<IPoint3d> points = listOfPoints.listIterator();
+    while (points.hasNext()) {
+      IPoint3d point = points.next();
+      x = x + point.getX();
+      y = y + point.getY();
+      z = z + point.getZ();
+    }
+    double xm = x / ((double) listOfPoints.size());
+    double ym = y / ((double) listOfPoints.size());
+    double zm = z / ((double) listOfPoints.size());
+    IPoint3d centroid = new IPoint3d(xm, ym, zm);
+    
+    return centroid;
   }
 
 }
