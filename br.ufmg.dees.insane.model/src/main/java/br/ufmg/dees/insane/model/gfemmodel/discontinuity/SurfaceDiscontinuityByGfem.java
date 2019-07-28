@@ -893,6 +893,7 @@ public class SurfaceDiscontinuityByGfem {
           }
         }
       }
+      List<Point_3> intersectionPointList = new ArrayList<Point_3>();
       Vector<Triangle_3> objectTriangles = this.geometryHandler.getM_objectTriangles();
       ListIterator<Element> elements = elms.listIterator();
       while (elements.hasNext()) {
@@ -907,42 +908,7 @@ public class SurfaceDiscontinuityByGfem {
         List<Triangle_3> elmBorderTriangles = new ArrayList<Triangle_3>();
         elmBorderTriangles.addAll(elmTriangles);
 
-        ListIterator<Element> neighbors = this.getNeighborsOf(elm).listIterator();
-        while (neighbors.hasNext()) {
-          Element neighbor = neighbors.next();
-          int neighborIndex = this.model.getElementsList().indexOf(neighbor);
-          int neighborTriangleStartIndex = neighborIndex * 4;
-          int neighborTriangleEndIndex = neighborTriangleStartIndex + 4;
-          List<Triangle_3> neighborTriangles = new ArrayList<Triangle_3>();
-          for (int j = neighborTriangleStartIndex; j < neighborTriangleEndIndex; j++) {
-            neighborTriangles.add(objectTriangles.get(j));
-          }
-          ListIterator<Triangle_3> elmTrianglesIterator = elmTriangles.listIterator();
-          while (elmTrianglesIterator.hasNext()) {
-            Triangle_3 elmTriangle = elmTrianglesIterator.next();
-            Point_3 pe0 = elmTriangle.vertex(0);
-            Point_3 pe1 = elmTriangle.vertex(1);
-            Point_3 pe2 = elmTriangle.vertex(2);
-            List<Node> elmPoints = new ArrayList<Node>();
-            elmPoints.add(this.model.getNode(pe0.x(), pe0.y(), pe0.z()));
-            elmPoints.add(this.model.getNode(pe1.x(), pe1.y(), pe1.z()));
-            elmPoints.add(this.model.getNode(pe2.x(), pe2.y(), pe2.z()));
-            ListIterator<Triangle_3> neighborTrianglesIterator = neighborTriangles.listIterator();
-            while (neighborTrianglesIterator.hasNext()) {
-              Triangle_3 neighborTriangle = neighborTrianglesIterator.next();
-              Point_3 pn0 = neighborTriangle.vertex(0);
-              Point_3 pn1 = neighborTriangle.vertex(1);
-              Point_3 pn2 = neighborTriangle.vertex(2);
-              List<Node> neighborPoints = new ArrayList<Node>();
-              neighborPoints.add(this.model.getNode(pn0.x(), pn0.y(), pn0.z()));
-              neighborPoints.add(this.model.getNode(pn1.x(), pn1.y(), pn1.z()));
-              neighborPoints.add(this.model.getNode(pn2.x(), pn2.y(), pn2.z()));
-              if (neighborPoints.containsAll(elmPoints)) {
-                elmBorderTriangles.remove(elmTriangle);
-              }
-            }
-          }
-        }
+        // test - 27-07-19
         ListIterator<Triangle_3> elmBorderTrianglesIterator = elmBorderTriangles.listIterator();
         while (elmBorderTrianglesIterator.hasNext()) {
           Triangle_3 elmBorderTriangle = elmBorderTrianglesIterator.next();
@@ -956,68 +922,73 @@ public class SurfaceDiscontinuityByGfem {
           Point_3 pointB = new Point_3(xB, yB, zB);
           Line_3 tipBorderLine = new Line_3(pointA, pointB);
           Object intersection = CGAL.Kernel.CGAL_Kernel.intersection(tipBorderLine, elmBorderTriangle);
-          boolean isEmpty = intersection.empty();
-          if (!isEmpty && intersection.is_Point_3()) {
+          if (intersection.is_Point_3()) {
             Point_3 intersectionPoint = intersection.get_Point_3();
-            //verifies if the intersection point lies inside de crack tip facet edges
-            double[] point = new double[3];
-            point[0] = intersectionPoint.x();
-            point[1] = intersectionPoint.y();
-            point[2] = intersectionPoint.z();
-            boolean intersectionPointIsInsideFacetEdge = tipFacetEdgeOutsideBoundaries.pointLiesInsideMe(point);
-            if (intersectionPointIsInsideFacetEdge) {
-              Vertex boundaryVertex = new Vertex();
-              boundaryVertex.setLabel(9999900 + borderVertexCounter); 
-              boundaryVertex.setCoords(new IPoint3d(intersectionPoint.x(), intersectionPoint.y(), intersectionPoint.z()));
-              boundaryVertex.setInsideBoundaries(true);
-              boundaryVertex.setOutsideBoundaries(false);
-              boundaryVertex.setOnBoundary(true);
-              boundaryVertex.setTipVertex(true);
-              boundaryVertex.setMySurface(this.getSurfaceGeometry());
-              Vertex neighborVertexInsideBoundary = null;
-              if (tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).isInsideBoundaries()) {
-                neighborVertexInsideBoundary = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0);
-              } else {
-                neighborVertexInsideBoundary = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1);
-              }
-              IVector normal = neighborVertexInsideBoundary.getNormalVector();
-              IVector tangent = tipFacetEdgeOutsideBoundaries.getMyNormalizedVector();
-              if (neighborVertexInsideBoundary.getTangentVector().dot(tangent) < 0) {
-                tangent.scale(-1.0); 
-              }
-              IVector conormal = normal.cross(tangent);
-              boundaryVertex.setNormalVector(normal);
-              boundaryVertex.setTangentVector(tangent);
-              boundaryVertex.setConormalVector(conormal);
-              List<Facet> facetsA = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).getFacetsIbelongTo();
-              List<Facet> facetsB = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1).getFacetsIbelongTo();
-              List<Facet> facetsAb = new ArrayList<Facet>();
-              facetsAb.addAll(facetsA);
-              facetsAb.addAll(facetsB);
-              final Set<Facet> setToReturn = new HashSet<Facet>();
-              final Set<Facet> set1 = new HashSet<Facet>();
-              for (Facet currentFacet : facetsAb) {
-                if (!set1.add(currentFacet)) {
-                  setToReturn.add(currentFacet);
-                }
-              }
-              List<Facet> facetsThatOwnsBoundaryVertex = new ArrayList<Facet>(setToReturn);
-              boundaryVertex.setFacetsIbelongTo(facetsThatOwnsBoundaryVertex);
-              ListIterator<Facet> facetsThatOwnsBoundaryVertexIterator = facetsThatOwnsBoundaryVertex.listIterator();
-              while (facetsThatOwnsBoundaryVertexIterator.hasNext()) {
-                Facet facetThatOwnsBoundaryVertex = facetsThatOwnsBoundaryVertexIterator.next();
-                if (!facetThatOwnsBoundaryVertex.getMyVertices().contains(boundaryVertex)) {
-                  facetThatOwnsBoundaryVertex.addVertex(boundaryVertex);
-                }
-              }
-              tipFacetEdgeOutsideBoundaries.addVertex(boundaryVertex);
-              if (!boundaryVertices.contains(boundaryVertex)) {
-                boundaryVertices.add(boundaryVertex);
-              }
-              borderVertexCounter++;
-            }
+            intersectionPointList.add(intersectionPoint);
           }
         }
+      }
+      Vertex vtxRef = getReferenceVertexCloserToSurfaceTipCentroid();
+      Point_3 pointRef = new Point_3(vtxRef.getCoords().getX(), vtxRef.getCoords().getY(), vtxRef.getCoords().getZ());
+      Point_3 intersectionPoint = getPointFurtherFromProvidedPoint(pointRef, intersectionPointList);
+      // test - 27-07-19
+
+      //verifies if the intersection point lies inside de crack tip facet edges
+      double[] point = new double[3];
+      point[0] = intersectionPoint.x();
+      point[1] = intersectionPoint.y();
+      point[2] = intersectionPoint.z();
+      boolean intersectionPointIsInsideFacetEdge = tipFacetEdgeOutsideBoundaries.pointLiesInsideMe(point);
+      if (intersectionPointIsInsideFacetEdge) {
+        Vertex boundaryVertex = new Vertex();
+        boundaryVertex.setLabel(9999900 + borderVertexCounter); 
+        boundaryVertex.setCoords(new IPoint3d(intersectionPoint.x(), intersectionPoint.y(), intersectionPoint.z()));
+        boundaryVertex.setInsideBoundaries(true);
+        boundaryVertex.setOutsideBoundaries(false);
+        boundaryVertex.setOnBoundary(true);
+        boundaryVertex.setTipVertex(true);
+        boundaryVertex.setMySurface(this.getSurfaceGeometry());
+        Vertex neighborVertexInsideBoundary = null;
+        if (tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).isInsideBoundaries()) {
+          neighborVertexInsideBoundary = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0);
+        } else {
+          neighborVertexInsideBoundary = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1);
+        }
+        IVector normal = neighborVertexInsideBoundary.getNormalVector();
+        IVector tangent = tipFacetEdgeOutsideBoundaries.getMyNormalizedVector();
+        if (neighborVertexInsideBoundary.getTangentVector().dot(tangent) < 0) {
+          tangent.scale(-1.0); 
+        }
+        IVector conormal = normal.cross(tangent);
+        boundaryVertex.setNormalVector(normal);
+        boundaryVertex.setTangentVector(tangent);
+        boundaryVertex.setConormalVector(conormal);
+        List<Facet> facetsA = tipFacetEdgeOutsideBoundaries.getMyVertices().get(0).getFacetsIbelongTo();
+        List<Facet> facetsB = tipFacetEdgeOutsideBoundaries.getMyVertices().get(1).getFacetsIbelongTo();
+        List<Facet> facetsAb = new ArrayList<Facet>();
+        facetsAb.addAll(facetsA);
+        facetsAb.addAll(facetsB);
+        final Set<Facet> setToReturn = new HashSet<Facet>();
+        final Set<Facet> set1 = new HashSet<Facet>();
+        for (Facet currentFacet : facetsAb) {
+          if (!set1.add(currentFacet)) {
+            setToReturn.add(currentFacet);
+          }
+        }
+        List<Facet> facetsThatOwnsBoundaryVertex = new ArrayList<Facet>(setToReturn);
+        boundaryVertex.setFacetsIbelongTo(facetsThatOwnsBoundaryVertex);
+        ListIterator<Facet> facetsThatOwnsBoundaryVertexIterator = facetsThatOwnsBoundaryVertex.listIterator();
+        while (facetsThatOwnsBoundaryVertexIterator.hasNext()) {
+          Facet facetThatOwnsBoundaryVertex = facetsThatOwnsBoundaryVertexIterator.next();
+          if (!facetThatOwnsBoundaryVertex.getMyVertices().contains(boundaryVertex)) {
+            facetThatOwnsBoundaryVertex.addVertex(boundaryVertex);
+          }
+        }
+        tipFacetEdgeOutsideBoundaries.addVertex(boundaryVertex);
+        if (!boundaryVertices.contains(boundaryVertex)) {
+          boundaryVertices.add(boundaryVertex);
+        }
+        borderVertexCounter++;
       }
     }
     List<Vertex> boundaryVerticesToExclude = new ArrayList<Vertex>();
@@ -3060,14 +3031,14 @@ public class SurfaceDiscontinuityByGfem {
             this.setPointsInDescendingOrder(newCrackTipPointsInside);
           }
           
-          /*List<Point_3> orderedCrackTipPointsInside = new ArrayList<Point_3>();
+          List<Point_3> orderedCrackTipPointsInside = new ArrayList<Point_3>();
           orderedCrackTipPointsInside.addAll(currentCrackTipPointsInside);
           orderedCrackTipPointsInside.addAll(newCrackTipPointsInside);
           
           Polyhedron_3 newCrackFrontInside = this.geometryHandler.advancingFrontSurfaceReconstruction(orderedCrackTipPointsInside);
           this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newCrackFrontInside);
           this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
-          writeSurface3dToVtkFile(surfaceAuxiliary, this.partialSurfaceFrontInsideBoundaries);*/
+          writeSurface3dToVtkFile(surfaceAuxiliary, this.partialSurfaceFrontInsideBoundaries);
           
           /*this.surfaceTipPointsInsideBoundaries.addAll(newCrackTipPointsInside);
           Polyhedron_3 newSurfaceInside = this.geometryHandler.advancingFrontSurfaceReconstruction(this.surfaceTipPointsInsideBoundaries);
