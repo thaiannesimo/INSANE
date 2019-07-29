@@ -638,7 +638,6 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
   /** Method that returns the inelastic modulus on a reload curve.
    * @param eps previous uniaxial strain.
    * @param kappa historic variable.
-   * @param previousEps previous uniaxial strain.
    * @return iM inelastic modulus.
    */
   public double getAuxInelasticModulusReload(double eps, double kappa, int direction) { //new derivada do dano
@@ -824,7 +823,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     
     double d = 0.0;
-    d = 1.0 -(this.getPs(eps) / e0);
+    d = 1.0 - (this.getPs(eps) / e0);
     
     return d;
   }
@@ -844,7 +843,6 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
   /** Method that return the auxiliar damage on a reload curve.
    * @param eps current uniaxial strain.
    * @param kappa historic variable.
-   * @param previousEps previous uniaxial strain.
    * @return auxD auxiliar damage.
    */
   public double getAuxDamageReload(double eps, double kappa, int direction) {
