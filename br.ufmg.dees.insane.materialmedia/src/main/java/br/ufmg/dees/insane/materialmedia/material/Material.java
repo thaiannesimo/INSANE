@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmBilinearIngra
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreira;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraBilinear;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffea;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffeaElastic;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmShearMaterial;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmStandardTrilinear;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmTrilinear;
@@ -360,6 +361,7 @@ public abstract class Material implements Serializable, Documentable {
     //livia start
     imats.add(new PopovicsSaenzBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05, 0.5, 2.0));
     imats.add(new PopovicsSaenzIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 0.5, 2.0));
+    imats.add(new FmbmCarreiraIngraffeaElastic(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
     //livia end
     imats.add(new FmbmCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
     imats.add(new FmbmShearMaterial(20000.0, 0.2, 8333.33, 1.0, 0.00002, 0.05, 0.05, 20.0, 2.0));
@@ -501,6 +503,9 @@ public abstract class Material implements Serializable, Documentable {
       material = new FmbmCarreiraBilinear();
     }
     //livia start
+    if (FmbmCarreiraIngraffeaElastic.class.getSimpleName().equals(mat)) {
+      material = new FmbmCarreiraIngraffeaElastic();
+    }
     if (PopovicsSaenzBilinear.class.getSimpleName().equals(mat)) {
       material = new PopovicsSaenzBilinear();
     }
@@ -933,6 +938,9 @@ public abstract class Material implements Serializable, Documentable {
       return false;
     }
     if (mat instanceof PopovicsSaenzIngraffea) {
+      return false;
+    }
+    if (mat instanceof FmbmCarreiraIngraffeaElastic) {
       return false;
     }
     //LIVIA END
