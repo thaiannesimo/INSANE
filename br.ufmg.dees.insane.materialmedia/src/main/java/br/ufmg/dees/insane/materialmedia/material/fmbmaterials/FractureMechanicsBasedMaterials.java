@@ -373,6 +373,28 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public double getInelasticModulus(double eps) {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }
+  
+  //livia start
+  public double getAuxDamageUnload(double eps, double kappa, int direction) {
+    double auxD = 0.0;
+    return auxD;
+  }
+  
+  public double getAuxDamageReload(double eps, double kappa, int direction) {
+    double auxD = 0.0;
+    return auxD;
+  }
+
+  public double getAuxInelasticModulusUnload(double eps, double kappa, int direction) {
+    double auxI = 0.0;
+    return auxI;
+  }
+  
+  public double getAuxInelasticModulusReload(double eps, double kappa, int direction) {
+    double auxI = 0.0;
+    return auxI;
+  }
+  //livia end
 
   /**
    * The method return the isC12.
