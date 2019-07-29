@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.Vector;
 
-import CGAL.Kernel.Point_3;
+//import CGAL.Kernel.Point_3;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;

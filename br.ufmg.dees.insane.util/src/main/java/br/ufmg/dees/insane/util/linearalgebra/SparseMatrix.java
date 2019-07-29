@@ -112,6 +112,18 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   native double[] suiteSparseSolver2(int[] ap, int[] ai, double[] ax, double[] b, double[] x, double[] info,
       double[] control);
 
+  /**
+   * A native solver based on the Spectra library by. It uses the Eigen package.
+   * 
+   * @param ap The column pointer, size n+1.
+   * @param ai A vector of integers, size nnz, containing the row pointer within
+   *           each column.
+   * @param ax A vector of doubles, size nnz, containing the value of the sparse
+   *           matrix at the position specified by ap(j), ai(k).
+   * @return The condition number of this matrix.
+   */
+  native double getSpectraConditionNumber(int[] ap, int[] ai, double[] ax);
+
   static {
     System.out.println(System.getProperty("os.name") + "-" + System.getProperty("os.arch"));
     if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows
@@ -140,6 +152,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       }
     } else { // Linux e MacOs x64
       System.out.println("*** Loading default x64 sparse solver class ***");
+      System.loadLibrary("insanespectrajni");
       System.loadLibrary("stest");
     }
   }
@@ -261,7 +274,13 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
    * @return the condition number of this matrix.
    */
   public double getConditionNumber() {
-    return info[67];
+    //return info[67];
+    long startTime = System.currentTimeMillis();
+    double condNum = getSpectraConditionNumber(this.ap, this.ai, this.ax);
+    long endTime = System.currentTimeMillis();
+    System.out.printf("\ngetSpectraConditionNumber() took %d ms\n", (endTime - startTime));
+    System.out.flush();
+    return condNum;
   }
 
   /**
@@ -323,9 +342,9 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     
    //Calculo do numero de condicao via metodo nativo do SuiteSparse
     
-    double [] x2=kn.sparseSolver2(f, x);
-    System.out.print("\n Condition number SuiteSparse native: " + kn.getConditionNumber());
-    
+    //double [] x2=kn.sparseSolver2(f, x);
+    //System.out.print("\n Condition number SuiteSparse native: " + kn.getConditionNumber());
+    System.out.print("\n Condition number Spectra native: " + kn.getConditionNumber());
     
  //Karla doutorado 1
 
@@ -336,7 +355,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     
     //Calculo do numero de condicao via autovalores
     
-       
+/*       
        int numRow = kn.getNumRow();
        int numCol = kn.getNumCol();
 
@@ -385,7 +404,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
        }
        
        System.out.println("\n Condition number by eigenvalues is: " + majorLambda/minorLambda);
-       
+*/       
  //karla doutorado 2
     
     
