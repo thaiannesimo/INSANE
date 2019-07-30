@@ -63,7 +63,7 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
     while (itElm.hasNext()) {
       Element elm = itElm.next();
       //this.setIsCrackTipInside(elm);
-      if(elm.isFullyDivided() && !elm.isRedefined()) {
+      if(elm.isFullyDivided()) {
         getSplitRedefinition().setElementToRedefine(elm);
         getSplitRedefinition().setup();
       }
