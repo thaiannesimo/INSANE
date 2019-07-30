@@ -143,13 +143,13 @@ public class FmbmCarreiraIngraffeaElastic extends FractureMechanicsBasedMaterial
       }
     }
     
-    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_01) != null) {
+   /* if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_01) != null) {
     System.out.println("EPS_01 = " + this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_01).doubleValue());
     }
     
     if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_02) != null) {
     System.out.println("EPS_02 = " + this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_02).doubleValue());
-    }
+    }*/
     
     return sigma;
    
