@@ -1829,11 +1829,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement splitType = sstElement.getFirstChildWithName(new QName(ns, "Type"));
           if(!(splitType == null)){
             text = splitType.getText().trim();
-            if(text.equals("SubdivisionOfElements")) {
-              splitStrategy = new SubdivisionOfElements();
-              numIntegrationDm.setSplitRedefinition(splitStrategy);
-              splitStrategy.setModel(model);
-            }
+            splitStrategy = NumericalIntegrationRedefinition.createInstance(text);
+            numIntegrationDm.setSplitRedefinition(splitStrategy);
+            splitStrategy.setModel(model);
           }
           
           // Read <IPNumber>
@@ -1859,11 +1857,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement crackTipType = ctstElement.getFirstChildWithName(new QName(ns, "Type"));
           if(!(crackTipType == null)){
             text = crackTipType.getText().trim();
-            if(text.equals("MappingAndSubdivisionOfElements")) {
-              crackTipStrategy = new MappingAndSubdivisionOfElements();
-              numIntegrationDm.setCrackTipRedefinition(crackTipStrategy);
-              crackTipStrategy.setModel(model);
-            }
+            crackTipStrategy = NumericalIntegrationRedefinition.createInstance(text);
+            numIntegrationDm.setCrackTipRedefinition(crackTipStrategy);
+            crackTipStrategy.setModel(model);
           }  
           
           // Read <IPNumber>
@@ -13665,7 +13661,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   // intVar = elm.getNodalPointInternalVariables();
                   // intDualVar = elm.getNodalPointDualInternalVariables();
                   int nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
-                  int nCols = elm.getDegenerations().size();
+                  int nCols = dgs.size();
                   intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0, dgs);
                   intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0, dgs);
                 }
