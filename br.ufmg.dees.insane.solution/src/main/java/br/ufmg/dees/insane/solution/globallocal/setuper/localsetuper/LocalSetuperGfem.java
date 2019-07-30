@@ -14,6 +14,8 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
 import br.ufmg.dees.insane.model.mesh.nodegeneration.LineBasedMesh;
 import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
+import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
+import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalCrackPropagationSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -60,6 +62,8 @@ public class LocalSetuperGfem extends LocalSetuper {
         simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
         simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(), simulationManager.getKappaParameter(), simulationManager.getPenaltyParameter());
 
+    this.setUpNumericalIntegrationDataManager(localModel);
+    
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
     simulationManager.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
@@ -406,6 +410,8 @@ public class LocalSetuperGfem extends LocalSetuper {
 
       crack.buildNotch();
     }
+    
+    this.setUpElmsWithKinks(listOfCracks);
   }
 
   /**
@@ -656,6 +662,69 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     return globalElementsForLocalModel;
 
+  }
+  
+  /** 
+   * Configuration of the numerical integration data manager for each local model.
+   * @param localModel
+   * 
+   * @author Bruna Caroline
+   */
+  public void setUpNumericalIntegrationDataManager(GFemModel localModel) {
+    NumericalIntegrationDataManager numIntegrationDM = new NumericalIntegrationDataManager(localModel);   
+    NumericalIntegrationDataManager globalNumIntegrationDM;
+    globalNumIntegrationDM = simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumericalIntegrationDataManager();
+    
+    String splitRedefinitionType = globalNumIntegrationDM.getSplitRedefinition().getClass().getSimpleName();
+    NumericalIntegrationRedefinition splitStrategy = null;
+    splitStrategy = NumericalIntegrationRedefinition.createInstance(splitRedefinitionType);
+    numIntegrationDM.setSplitRedefinition(splitStrategy);
+    splitStrategy.setModel(localModel);
+    splitStrategy.setIPNumber(globalNumIntegrationDM.getSplitRedefinition().getIPNumber());
+    
+    String crackTipRedefinitionType = globalNumIntegrationDM.getCrackTipRedefinition().getClass().getSimpleName();
+    NumericalIntegrationRedefinition crackTipStrategy = null;
+    crackTipStrategy = NumericalIntegrationRedefinition.createInstance(crackTipRedefinitionType);
+    numIntegrationDM.setCrackTipRedefinition(crackTipStrategy);
+    crackTipStrategy.setModel(localModel);
+    crackTipStrategy.setIPNumber(globalNumIntegrationDM.getCrackTipRedefinition().getIPNumber());
+    
+    localModel.setNumericalIntegrationDataManager(numIntegrationDM);
+  }
+  
+  /**
+   * Sets elements that contains a kink inside.
+   * @param listOfCracks List of discontinuities
+   * 
+   * @author Bruna Caroline
+   */
+  public void setUpElmsWithKinks(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
+    
+    for (int i = 0; i < (listOfCracks.size() - 1); i++) {
+      if(listOfCracks.get(i).getLastPoint().isTheSame(listOfCracks.get(i+1).getFirstPoint())) {        
+        ListIterator<Element> elemsList = listOfCracks.get(i).getElemDiscontinuity().listIterator();
+        while(elemsList.hasNext()) {
+          Element elem = elemsList.next();
+          if(elem.isCrackTipInside()) {
+            elem.setCrackTipInside(false);
+            IPoint3d kink = listOfCracks.get(i).getLastPoint();
+            listOfCracks.get(i);
+            IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT); 
+            listOfCracks.get(i+1);
+            IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+            if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
+              elem.setFullyDivided(true);
+              System.out.println("Verifyied KINK INSIDE on element " + elem.getLabel());
+            } else {
+              elem.setKinkInside(true);
+              elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
+              System.out.println("Set KINK INSIDE on element " + elem.getLabel());
+            }
+          }
+        }
+      }
+
+    }
   }
 
   // # END LOCAL SETUPER METHODS #
