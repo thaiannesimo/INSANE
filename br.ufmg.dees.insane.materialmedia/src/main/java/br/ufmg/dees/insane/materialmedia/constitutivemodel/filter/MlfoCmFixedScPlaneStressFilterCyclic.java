@@ -618,10 +618,10 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
     
     cv.put(Degeneration.DAMAGE_VALUES, new IVector(dv)); 
     
-   /* System.out.println("cW1 " + cW1);
+   System.out.println("cW1 " + cW1);
     System.out.println("cW2 " + cW2);
     System.out.println("cDW1 " + cDW1);
-    System.out.println("cDW2 " + cDW2);*/
+    System.out.println("cDW2 " + cDW2);
 
   }
 
