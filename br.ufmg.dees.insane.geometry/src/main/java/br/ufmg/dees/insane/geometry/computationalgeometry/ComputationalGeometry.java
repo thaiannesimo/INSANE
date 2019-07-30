@@ -869,6 +869,8 @@ public final class ComputationalGeometry {
    *          The polygon to check.
    * @return true if the point on the boundary, false otherwise.
    *         Adapted from *isPointInOrOnPolygon* Developed by Leandro Lopes
+   *         
+   * @author Bruna Caroline
    */
   public static boolean isPointOnPolygon(IPoint3d point, List<? extends IPoint3d> vertices) {
 	  IPoint3d pInitial;
@@ -2127,17 +2129,19 @@ public final class ComputationalGeometry {
   }
   
   /** Returns TRUE if a point is above a reference line or FALSE otherwise,
-   * considering a two dimensional space.
+   * considering a two dimensional space. Adapted from class IPoint3d.
    * @param p Point to be checked
    * @param ref Reference line
    * @return true or false
+   * 
+   * @author Bruna Caroline
    */
   public static boolean isPointAboveLine(IPoint3d p, IPoint3d firstPLine, IPoint3d secondPLine) {
-    if(p.getX()>=firstPLine.getX() && p.getY()>=firstPLine.getY() || 
-        p.getX()>=secondPLine.getX() && p.getY()>=secondPLine.getY()) {
+    double calc = ((secondPLine.getY() - firstPLine.getY()) * (p.getX() - firstPLine.getX())
+        - (p.getY() - firstPLine.getY()) * (secondPLine.getX() - firstPLine.getX()));
+    if (calc < 0) {
       return true;
-    }
-    
+    }   
     return false;
   }
   
@@ -2146,6 +2150,8 @@ public final class ComputationalGeometry {
    * manner
    * @param n Number of edges
    * @return Polygon area
+   * 
+   * @author Bruna Caroline
    */
   public static double getPolygonArea(LinkedList<Vertex> vertexList, int n) {
     double areaAux = 0.0;
@@ -2165,6 +2171,39 @@ public final class ComputationalGeometry {
     double area = Math.abs(areaAux/2);
     
     return area;
+  }
+  
+  /**
+   * Return TRUE if the points are colinears and FALSE otherwise.
+   * @param point1
+   * @param point2
+   * @param point3
+   * @return TRUE or FALSE
+   * 
+   * @author Bruna Caroline
+   */
+  public static boolean isPointsCollinear(IPoint3d point1, IPoint3d point2, IPoint3d point3) {
+    IMatrix matrix = new IMatrix(3,3);
+    matrix.setElement(0, 0, point1.getX());
+    matrix.setElement(0, 1, point1.getY());
+    matrix.setElement(0, 2, 1);
+    
+    matrix.setElement(1, 0, point2.getX());
+    matrix.setElement(1, 1, point2.getY());
+    matrix.setElement(1, 2, 1);
+    
+    matrix.setElement(2, 0, point3.getX());
+    matrix.setElement(2, 1, point3.getY());
+    matrix.setElement(2, 2, 1);
+    
+    double det = matrix.determinantLu();
+    double tolerance = 1.0e-3;
+    
+    if(Math.abs(det) < tolerance) {
+      return true;
+    }
+    
+    return false;
   }
 
 } // end of this class
