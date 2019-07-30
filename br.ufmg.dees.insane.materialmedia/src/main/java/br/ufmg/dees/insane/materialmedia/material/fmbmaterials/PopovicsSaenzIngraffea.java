@@ -151,13 +151,14 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    * @param kappa historic variable
    * @return sigma the uniaxial stress
    */
-  public double getSigmaUnload(double eps, double kappa, int direction) {
+  public double getSigmaUnload(double eps, double kappa) {
     
     double sigmaUnloadStarts = this.getSigmaMonotonic(kappa);
     double fc = -this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double ec = -this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+    int direction = this.getMaterialValues(FractureMechanicsBasedMaterials.DIRECTION).intValue();
     double et = ft / e0;
     
     double sFocal = 0.0;
@@ -255,10 +256,11 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    * @param previousEps the previous current uniaxial strain
    * @return sigma the uniaxial stress
    */
-  public double getSigmaReload(double eps, double kappa, int direction) {
+  public double getSigmaReload(double eps, double kappa) {
     
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double ec = -this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
+    int direction = this.getMaterialValues(FractureMechanicsBasedMaterials.DIRECTION).intValue();
     //this.setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD, previousEps);//vai vir como parametro de entrada
       
     double eD;
@@ -277,7 +279,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
       epsReloadStarts = this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_RELOAD_2).doubleValue();
     }
 
-    double sReloadStarts = this.getSigmaUnload(epsReloadStarts, kappa, direction);
+    double sReloadStarts = this.getSigmaUnload(epsReloadStarts, kappa);
     double k = eD * (epsReloadStarts - kappa) / (sReloadStarts - sigmaUnloadStarts);
     //double auxEps = Math.abs((epsReloadStarts - eps) / (epsReloadStarts - kappa));
     double auxEps = ((epsReloadStarts - eps) / (epsReloadStarts - kappa));
@@ -387,12 +389,13 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    * @param kappa historic variable
    * @return pt tangent modulus
    */
-  public double getAuxPtUnload(double eps, double kappa, int direction) { //precisa??
+  public double getAuxPtUnload(double eps, double kappa) { //precisa??
    
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double fc = -this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double ec = -this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+    int direction = this.getMaterialValues(FractureMechanicsBasedMaterials.DIRECTION).intValue();
     //double epsR = this.getMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD).doubleValue();
     //double sigmaR = this.getMaterialValues(FractureMechanicsBasedMaterials.S_RELOAD).doubleValue();
     double et = ft / e0;
@@ -491,10 +494,11 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    * @param previousEps previous uniaxial strain.
    * @return pt tangent modulus
    */
-  public double getAuxPtReload(double eps, double kappa, int direction) { //precisa??
+  public double getAuxPtReload(double eps, double kappa) { //precisa??
    
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double ec = -this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
+    int direction = this.getMaterialValues(FractureMechanicsBasedMaterials.DIRECTION).intValue();
     //this.setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD, previousEps);
 
     double epsR = eps;
@@ -504,7 +508,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
       epsR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_RELOAD_2).doubleValue();
     }
     
-    double sigmaR = this.getSigmaUnload(epsR, kappa, direction);
+    double sigmaR = this.getSigmaUnload(epsR, kappa);
     this.setMaterialValues(FractureMechanicsBasedMaterials.S_RELOAD, sigmaR);
     double epsD = kappa;
     double sigmaD = this.getSigmaMonotonic(epsD);
@@ -619,13 +623,13 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    * @param kappa historic variable.
    * @return iM inelastic modulus.
    */
-  public double getAuxInelasticModulusUnload(double eps, double kappa, int direction) { //new derivada do dano
+  public double getAuxInelasticModulusUnload(double eps, double kappa) { //new derivada do dano
 
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double iM = 0.0;
    
-    iM = this.getAuxPsUnload(eps, kappa, direction) / (eps);
-    iM = iM - (this.getAuxPtUnload(eps, kappa, direction) / eps);
+    iM = this.getAuxPsUnload(eps, kappa) / (eps);
+    iM = iM - (this.getAuxPtUnload(eps, kappa) / eps);
     iM = iM / e0;
     
     /*if (eps == 0.0) {
@@ -640,13 +644,13 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    * @param kappa historic variable.
    * @return iM inelastic modulus.
    */
-  public double getAuxInelasticModulusReload(double eps, double kappa, int direction) { //new derivada do dano
+  public double getAuxInelasticModulusReload(double eps, double kappa) { //new derivada do dano
 
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double iM = 0.0;
    
-    iM = this.getAuxPsReload(eps, kappa, direction) / (eps);
-    iM = iM - (this.getAuxPtReload(eps, kappa, direction) / eps);
+    iM = this.getAuxPsReload(eps, kappa) / (eps);
+    iM = iM - (this.getAuxPtReload(eps, kappa) / eps);
     iM = iM / e0;
     
     /*if (eps == 0.0) {
@@ -699,7 +703,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    * @param kappa historic variable.
    * @return ps secant modulus.
    */
-  public double getAuxPsUnload(double eps, double kappa, int direction) {
+  public double getAuxPsUnload(double eps, double kappa) {
     
    /* double fc = -this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double ec = -this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();*/
@@ -734,7 +738,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    // double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     
     double es = 0.0;
-    es = this.getSigmaUnload(eps, kappa, direction) / eps;
+    es = this.getSigmaUnload(eps, kappa) / eps;
     //es = (this.getSigmaMonotonic(kappa) - this.getSigmaUnload(eps, kappa)) / (kappa - eps);
     //es = (this.getSigmaUnload(eps, kappa) - sFocal) / (eps - epsFocal);
        
@@ -758,7 +762,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    * @param direction direction of degradation.
    * @return es secant modulus.
    */
-  public double getAuxPsReload(double eps, double kappa, int direction) {
+  public double getAuxPsReload(double eps, double kappa) {
     
     /*double fc = -this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double ec = -this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();*/
@@ -802,7 +806,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     //double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     
     double es = 0.0;
-    es = this.getSigmaReload(eps, kappa, direction) / eps;
+    es = this.getSigmaReload(eps, kappa) / eps;
     //es = (this.getSigmaReload(eps, kappa, direction) - sReloadStarts) / (eps - epsReloadStarts);
     //es = (this.getSigmaReload(eps, kappa, direction) - sFocal) / (eps - epsFocal);
     
@@ -833,10 +837,10 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    * @param kappa historic variable.
    * @return auxD auxiliar damage.
    */
-  public double getAuxDamageUnload(double eps, double kappa, int direction) {
+  public double getAuxDamageUnload(double eps, double kappa) {
     double auxD = 0.0;
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    auxD = 1.0 - (this.getAuxPsUnload(eps, kappa, direction) / e0);
+    auxD = 1.0 - (this.getAuxPsUnload(eps, kappa) / e0);
     return auxD;
   }  
   
@@ -845,10 +849,10 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    * @param kappa historic variable.
    * @return auxD auxiliar damage.
    */
-  public double getAuxDamageReload(double eps, double kappa, int direction) {
+  public double getAuxDamageReload(double eps, double kappa) {
     double auxD = 0.0;
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    auxD = 1.0 - (this.getAuxPsReload(eps, kappa, direction) / e0);
+    auxD = 1.0 - (this.getAuxPsReload(eps, kappa) / e0);
     return auxD;
   }  
   
