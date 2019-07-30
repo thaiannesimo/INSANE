@@ -31,6 +31,26 @@ public abstract class NumericalIntegrationRedefinition {
     
   }
 
+  /** Creates an instance of Numerical Integration Redefinition according to its label
+   * @param redefinitionType the string label of the numerical integration redefinition to be created
+   * @return An instance of Numerical Integration Redefinition
+   */
+  public static NumericalIntegrationRedefinition createInstance(String redefinitionType) {
+    NumericalIntegrationRedefinition numIntRedefinition = null;
+    
+    //Split strategies
+    if(redefinitionType.equals(SubdivisionOfElements.class.getSimpleName())) {
+      numIntRedefinition = new SubdivisionOfElements();
+    }
+    
+    //Crack tip strategies
+    if(redefinitionType.equals(MappingAndSubdivisionOfElements.class.getSimpleName())) {
+      numIntRedefinition = new MappingAndSubdivisionOfElements();
+    }
+    
+    return numIntRedefinition;
+  }
+  
   /**
    * Initialize.
    */
