@@ -169,6 +169,31 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
    * Elastic modulus when the unload starts - Popovics e Saenz.
    */
   public static final String ED = "ED";
+  
+  /**
+   * Last elastic strain using as reference in elastic reload/unload in direction 1. //TESTING
+   */
+  public static final String EPS_01 = "EPS_01";
+  
+  /**
+   * Last elastic strain using as reference in elastic reload/unload in direction 2. //TESTING
+   */
+  public static final String EPS_02 = "EPS_02";
+  
+  /**
+   * Last elastic stress using as reference in elastic reload/unload in direction 1. //TESTING
+   */
+  public static final String SIGMA_01 = "SIGMA_01";
+  
+  /**
+   * Last elastic stress using as reference in elastic reload/unload in direction 2. //TESTING
+   */
+  public static final String SIGMA_02 = "SIGMA_02";
+  
+  /**
+   * Show the direction of the material that is evaluating - 1 or 2.
+   */
+  public static final String DIRECTION = "DIRECTION";
 
   /** The variable controls the material shear modulus in a cracked state. */
   private boolean isC12 = false;
@@ -375,22 +400,22 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   }
   
   //livia start
-  public double getAuxDamageUnload(double eps, double kappa, int direction) {
+  public double getAuxDamageUnload(double eps, double kappa) {
     double auxD = 0.0;
     return auxD;
   }
   
-  public double getAuxDamageReload(double eps, double kappa, int direction) {
+  public double getAuxDamageReload(double eps, double kappa) {
     double auxD = 0.0;
     return auxD;
   }
 
-  public double getAuxInelasticModulusUnload(double eps, double kappa, int direction) {
+  public double getAuxInelasticModulusUnload(double eps, double kappa) {
     double auxI = 0.0;
     return auxI;
   }
   
-  public double getAuxInelasticModulusReload(double eps, double kappa, int direction) {
+  public double getAuxInelasticModulusReload(double eps, double kappa) {
     double auxI = 0.0;
     return auxI;
   }
