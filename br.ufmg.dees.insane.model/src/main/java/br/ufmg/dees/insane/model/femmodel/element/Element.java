@@ -226,6 +226,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
   /** Checker if this element contains a crack tip. */
   private boolean isCrackTipInside = false;
   
+  /** Checker if this element contains a kink. */
+  private boolean isKinkInside = false;
+  
   /** Checker if this element has its numerical integration redefined. */
   private boolean isRedefined = false;
   
@@ -2266,6 +2269,20 @@ public abstract class Element implements Serializable, Comparable<Element> {
    */
   public void setFullyDivided(boolean isFullyDivided){
 	  this.isFullyDivided = isFullyDivided;
+  }
+  
+  /**
+   * @return the isKinkInside
+   */
+  public boolean isKinkInside(){
+    return isKinkInside;
+  }
+  
+  /**
+   * @param isKinkInside the isKinkInside to set
+   */
+  public void setKinkInside(boolean isKinkInside){
+    this.isKinkInside= isKinkInside;
   }
   
   /** Return true if the element ad its numerical integration redefined or false otherwise. Utilized for numerical
