@@ -685,7 +685,7 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
         // Unloading
         System.out.println("Unload");
         cW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
-        cDW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
+        cDW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2); //pq nao DW_2
       } else if ((f2 < 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && f2p > 0.0 && Math.abs(k2cur - k02) > tol) {
         // Reloading
         System.out.println("Reload");
