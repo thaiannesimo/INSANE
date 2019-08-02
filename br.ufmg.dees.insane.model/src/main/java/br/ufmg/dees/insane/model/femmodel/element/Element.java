@@ -2411,5 +2411,9 @@ public abstract class Element implements Serializable, Comparable<Element> {
   public void setRedefined(boolean isRedefined) {
     this.isRedefined = isRedefined;
   }
+  
+  public ArrayList<ElementNode> getCornerVertices(){
+	  return null;
+  }
 
 }

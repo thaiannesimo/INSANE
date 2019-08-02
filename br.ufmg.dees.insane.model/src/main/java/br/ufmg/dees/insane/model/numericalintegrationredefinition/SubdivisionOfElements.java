@@ -96,12 +96,12 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     IPoint3d pIni = new IPoint3d();
     IPoint3d pFin = new IPoint3d();
     
-    for (int j = 0; j < this.getElementToRedefine().getIncidence().size(); j++) {
-      pIni = this.getElementToRedefine().getParametricElm().getIncidence().get(j).getNode().getPoint();
-      if ((j + 1) != this.getElementToRedefine().getParametricElm().getIncidence().size()) {
-        pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(j + 1).getNode().getPoint();
+    for (int j = 0; j < this.getElementToRedefine().getCornerVertices().size(); j++) {
+      pIni = this.getElementToRedefine().getParametricElm().getCornerVertices().get(j).getNode().getPoint();
+      if ((j + 1) != this.getElementToRedefine().getParametricElm().getCornerVertices().size()) {
+        pFin = this.getElementToRedefine().getParametricElm().getCornerVertices().get(j + 1).getNode().getPoint();
       } else {
-        pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(0).getNode().getPoint();
+        pFin = this.getElementToRedefine().getParametricElm().getCornerVertices().get(0).getNode().getPoint();
       }
 
       // verifying if the crack intersects the edge
@@ -127,8 +127,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    * on the vertices list.
    */
   public void fillIncidenceVertices() {
-    for(int i=0; i<this.getElementToRedefine().getParametricElm().getIncidence().size(); i++) {
-      Node node = this.getElementToRedefine().getParametricElm().getIncidence().get(i).getNode();
+    for(int i=0; i<this.getElementToRedefine().getParametricElm().getCornerVertices().size(); i++) {
+      Node node = this.getElementToRedefine().getParametricElm().getCornerVertices().get(i).getNode();
       Vertex elmNode = new Vertex();
       double [] coords = new double [3];
       coords[0] = node.getPoint().getX();
