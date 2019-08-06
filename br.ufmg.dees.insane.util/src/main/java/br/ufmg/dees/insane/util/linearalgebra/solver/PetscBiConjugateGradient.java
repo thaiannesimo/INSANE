@@ -18,6 +18,4 @@ public class PetscBiConjugateGradient extends Solver {
     
     return this.x;
   }
-
-
 }
