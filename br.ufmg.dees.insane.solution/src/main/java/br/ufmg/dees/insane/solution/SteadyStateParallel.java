@@ -97,7 +97,7 @@ public class SteadyStateParallel extends ParallelSolution implements Observer, S
     
     this.assembler = (ParallelAssembler) asb;
     this.assembler.init();
-    int cores = 16;
+    int cores = 6;
     //int cores = Runtime.getRuntime().availableProcessors();
     ArrayList<ArrayList<Node>> domainNodeList = new ArrayList<ArrayList<Node>>();
     ArrayList<ArrayList<Element>> domainElementList = new ArrayList<ArrayList<Element>>();
@@ -423,7 +423,7 @@ public class SteadyStateParallel extends ParallelSolution implements Observer, S
       pb.command("/home/gabriela/programas/openmpi/bin/mpirun", "--hostfile", "/home/gabriela/hostfile",
           "--mca", "btl", "self,vader,tcp",
           "-np", "" + cores, "" + javaExec, 
-          "-Xmx4g",
+          "-Xms6g",
           "-Djava.library.path=/home/gabriela/git/insane/br.ufmg.dees.insane.util/src/main/resources/br/ufmg/dees/insane/util/libies_linux_xeon",
           "-jar", "/home/gabriela/solutionapp.jar")
           

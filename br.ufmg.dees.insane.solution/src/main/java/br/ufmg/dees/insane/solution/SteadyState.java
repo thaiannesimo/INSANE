@@ -172,10 +172,11 @@ public class SteadyState extends Solution implements Observer, Serializable {
       sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
       sel.subFromBVector(assembler.getNu());
-      t4 = System.nanoTime() - startTime;
+      
       
       assembler.setNu(sel.getBVector());
       assembler.setXp();
+      t4 = System.nanoTime() - startTime;
       startTime = System.nanoTime();
       assembler.update();
       t5 = System.nanoTime() - startTime;
