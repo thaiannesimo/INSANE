@@ -2412,7 +2412,10 @@ public abstract class Element implements Serializable, Comparable<Element> {
     this.isRedefined = isRedefined;
   }
   
-  public ArrayList<ElementNode> getCornerVertices(){
+  /** Return the list of element's corner vertices.
+ * @return the corner vertices list
+ */
+public ArrayList<ElementNode> getCornerVertices(){
 	  return null;
   }
 

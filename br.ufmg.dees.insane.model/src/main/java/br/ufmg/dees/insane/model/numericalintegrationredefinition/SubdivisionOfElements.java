@@ -96,7 +96,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     IPoint3d pIni = new IPoint3d();
     IPoint3d pFin = new IPoint3d();
     
-    for (int j = 0; j < this.getElementToRedefine().getCornerVertices().size(); j++) {
+    for (int j = 0; j < this.getElementToRedefine().getParametricElm().getCornerVertices().size(); j++) {
       pIni = this.getElementToRedefine().getParametricElm().getCornerVertices().get(j).getNode().getPoint();
       if ((j + 1) != this.getElementToRedefine().getParametricElm().getCornerVertices().size()) {
         pFin = this.getElementToRedefine().getParametricElm().getCornerVertices().get(j + 1).getNode().getPoint();
