@@ -65,7 +65,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
   //public static final String FICTITIUS_W2 = "FICTITIUS_W2";
   
   
-  //private double tol = 0.0000001; //originalmente era 10-9
+  private double tol = 0.0000001; //originalmente era 10-9
   
   /** Constructs this Constitutive Model. */
   public MlfoCmFixedScPlaneStressFilterCyclic() {
@@ -381,7 +381,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
     double ev2Cur = Math.abs(currentStrainEigenvalues.getElement(1, 1));
 
     double aux = currentStrainEigenvalues.getElement(0, 0);
-    double tol = Math.abs(aux / 100);
+    //double tol = Math.abs(aux / 100);
     //Tensor previousStrainEigenValues = (Tensor) previous.get(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES);
     int direction = 1;
     ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.DIRECTION, direction);
@@ -515,7 +515,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
     
 
     aux = currentStrainEigenvalues.getElement(1, 1);
-    tol = Math.abs(aux / 100);
+    //tol = Math.abs(aux / 100);
     direction = 2;
     ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.DIRECTION, direction);
     //previousAux = previousStrainEigenValues.getElement(1, 1);
