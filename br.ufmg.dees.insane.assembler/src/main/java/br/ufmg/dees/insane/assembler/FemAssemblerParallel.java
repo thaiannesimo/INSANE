@@ -2761,42 +2761,46 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
     return new Object[]{eptr, einc};
   }
 
-  /* (non-Javadoc)
-   * @see br.ufmg.dees.insane.assembler.ParallelAssembler#partitionDomains(int, java.util.ArrayList, java.util.ArrayList)
-   */
+  @Override
   public void partitionDomains(int cores, ArrayList<ArrayList<Node>> rankNodeList, ArrayList<ArrayList<Element>> rankElementList) {
-    int i = 1;
-    int nnElm = 0;
-    int nElm = femmodel.getElementsList().size();
-    int[] eptr = new int[nElm + 1];
-    ArrayList<Integer> eincList = new ArrayList<Integer>();
-    long start = System.nanoTime();
-    for (Element e : this.femmodel.getElementsList()) { 
-      for (ElementNode n : e.getIncidence()) {
-        eincList.add(Integer.parseInt(n.getLabel()));
-        nnElm++;
+    if (cores == 1) {
+      int[] npart = new int[femmodel.getNodesList().size()];
+      for (int i = 0; i < npart.length; i++) {
+        npart[i] = 0;
       }
-      eptr[i] = nnElm;
-      i++;
+      this.readRank(npart, cores, rankNodeList, rankElementList);
+    } else {
+      int i = 1;
+      int nnElm = 0;
+      int nElm = femmodel.getElementsList().size();
+      int[] eptr = new int[nElm + 1];
+      ArrayList<Integer> eincList = new ArrayList<Integer>();
+      long start = System.nanoTime();
+      for (Element e : this.femmodel.getElementsList()) { 
+        for (ElementNode n : e.getIncidence()) {
+          eincList.add(Integer.parseInt(n.getLabel()));
+          nnElm++;
+        }
+        eptr[i] = nnElm;
+        i++;
+      }
+      int[] einc = new int[eincList.size()];
+      einc = eincList.stream().mapToInt(j -> j).toArray();
+      System.out.println("<MetisStructure: " + (System.nanoTime() - start));
+      //System.out.println("*** Loading default x64 Metis class ***");
+      System.loadLibrary("MetisJni");
+      
+      int[] epart = new int[femmodel.getElementsList().size()];
+      int[] npart = new int[femmodel.getNodesList().size()];
+      int[] nn = {femmodel.getNodesList().size()};
+      start = System.nanoTime();
+      MetisJni.partMeshDual(eptr, einc, nn, epart, npart, cores);
+      System.out.println("<MetisTime: " + (System.nanoTime() - start));
+      
+      start = System.nanoTime();
+      this.readRank(npart, cores, rankNodeList, rankElementList);
+      System.out.println("<ReadingDomains: " + (System.nanoTime() - start));
     }
-    int[] einc = new int[eincList.size()];
-    einc = eincList.stream().mapToInt(j -> j).toArray();
-    
-    int[] epart = new int[femmodel.getElementsList().size()];
-    int[] npart = new int[femmodel.getNodesList().size()];
-    int[] nn = {femmodel.getNodesList().size()};
-    
-    System.out.println("<MetisStructure: " + (System.nanoTime() - start));
-    //System.out.println("*** Loading default x64 Metis class ***");
-    System.loadLibrary("MetisJni");
-    
-    start = System.nanoTime();
-    MetisJni.partMeshDual(eptr, einc, nn, epart, npart, cores);
-    System.out.println("<MetisTime: " + (System.nanoTime() - start));
-    
-    start = System.nanoTime();
-    this.readRank(npart, cores, rankNodeList, rankElementList);
-    System.out.println("<ReadingDomains: " + (System.nanoTime() - start));
   }
   
   
@@ -3050,25 +3054,25 @@ public class FemAssemblerParallel implements ParallelAssembler, Serializable {
   }
 
   
-  /**Method to Paint Domains in Insane's GUI.
-   * @param epart array of element's rank
-   */
- /* public void paintElements(int[] epart) {
-    //Create Materials
-    Material mat = this.femmodel.getMaterialsList().get(0);
-    int numProcess = this.dataManager.getNumProcesses();
-    for (int i = 0; i < numProcess; i++) {
-      Material newMat = Material.createInstance(mat.getClass().getSimpleName());
-      newMat.setLabel("Material" + (i + 1));
-      newMat.setMaterialValues(Material.ELASTICITY, mat.getMaterialValues(Material.ELASTICITY));
-      newMat.setMaterialValues(Material.POISSON, mat.getMaterialValues(Material.POISSON));
-      this.femmodel.add(newMat);
-    }
-    
-    //for (Element e : this.femmodel.getElementsList()) {    
-    //e.Mat
-    //}
-  }*/
+//  /**Method to Paint Domains in Insane's GUI.
+//   * @param epart array of element's rank
+//   */
+//  public void paintElements(int[] epart) {
+//    //Create Materials
+//    Material mat = this.femmodel.getMaterialsList().get(0);
+//    int numProcess = this.dataManager.getNumProcesses();
+//    for (int i = 0; i < numProcess; i++) {
+//      Material newMat = Material.createInstance(mat.getClass().getSimpleName());
+//      newMat.setLabel("Material" + (i + 1));
+//      newMat.setMaterialValues(Material.ELASTICITY, mat.getMaterialValues(Material.ELASTICITY));
+//      newMat.setMaterialValues(Material.POISSON, mat.getMaterialValues(Material.POISSON));
+//      this.femmodel.add(newMat);
+//    }
+//    
+//    //for (Element e : this.femmodel.getElementsList()) {    
+//    //e.Mat
+//    //}
+//  }
   
 
 
