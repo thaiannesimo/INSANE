@@ -157,10 +157,10 @@ public class FmbmCarreiraIngraffeaElastic extends FractureMechanicsBasedMaterial
 
   public double getSigmaUnloadReload(double eps, double kappa) {
     double sigma = 0.0;
-    double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
+    //double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     //double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
     //double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+    //double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     
     int direction = this.getMaterialValues(FractureMechanicsBasedMaterials.DIRECTION).intValue();
     //double et = ft / e0;
