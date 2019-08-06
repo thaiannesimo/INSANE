@@ -485,7 +485,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void fillInsaneFromFile(String fileName) throws Exception {
     this.elementRoot = readXmlFile(fileName);
-    this.ns = root.getNamespace().getNamespaceURI();
+    this.ns = elementRoot.getNamespace().getNamespaceURI();
     fillModelFromFile(fileName);
     fillSolutionFromFile(fileName);
     if (model instanceof NonLocalFemModel) {
