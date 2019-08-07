@@ -379,7 +379,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
     double cDW2 = 0.0;
     double ev1Cur = Math.abs(currentStrainEigenvalues.getElement(0, 0));
     double ev2Cur = Math.abs(currentStrainEigenvalues.getElement(1, 1));
-
+    
     double aux = currentStrainEigenvalues.getElement(0, 0);
     //double tol = Math.abs(aux / 100);
     //Tensor previousStrainEigenValues = (Tensor) previous.get(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES);
@@ -724,7 +724,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
     previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
     previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, cv.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1));
     previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, cv.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2));
-    
+       
     previous.put(Degeneration.DAMAGE_VALUES, cv.get(Degeneration.DAMAGE_VALUES)); //new
   }
 
