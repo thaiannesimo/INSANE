@@ -99,7 +99,10 @@
       <artifactId>stax-utils</artifactId>
       <version>20060502</version>
     </dependency>
-
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+    </dependency>
 
     <!-- JOGL dependencies -->
     <dependency>
