@@ -65,7 +65,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
   //public static final String FICTITIUS_W2 = "FICTITIUS_W2";
   
   
-  private double tol = 0.0000001; //originalmente era 10-9
+  private double tol = 0.000000001; //originalmente era 10-9
   
   /** Constructs this Constitutive Model. */
   public MlfoCmFixedScPlaneStressFilterCyclic() {
@@ -395,7 +395,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
       double k1p = k1cur - k1prev;
       double f1p = f1 - ((Double) previous.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1));
 
-      if ((f1 < 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && (f1p > 0.0 || Math.abs(f1p) < tol) && Math.abs(k1cur - k01) < tol) {
+      if ((f1 < 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && (f1p > 0.0 || Math.abs(f1p) < tol) && Math.abs(k1cur - k01) < tol) { // && ev1Cur <= k0
         System.out.println("Elastic");
         // if (f1 <= 0.0 && k1p == 0.0 && f1p >= 0.0 && k1cur == k01) {
         // Elastic behavior
