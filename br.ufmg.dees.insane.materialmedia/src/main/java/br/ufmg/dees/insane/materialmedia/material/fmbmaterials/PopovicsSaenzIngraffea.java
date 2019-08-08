@@ -661,7 +661,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
     double et = ft / e0;
     double kIngraffea = (h * ft) / gf;
-    double es = 0.0;
+    double es = 0.0; // setar como e0 e eliminar o unload elastic 0;0
 
     // Tension
     // tension law Ingrafea
