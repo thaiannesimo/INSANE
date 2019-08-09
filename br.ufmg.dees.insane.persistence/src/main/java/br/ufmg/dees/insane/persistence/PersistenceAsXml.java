@@ -1805,83 +1805,76 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     NumericalIntegrationDataManager numIntegrationDm = null;
     NumericalIntegrationRedefinition splitStrategy = null;
     NumericalIntegrationRedefinition crackTipStrategy = null;
-        
-    try {
-      OMElement root = readXmlFile(fileName);
-      String ns = root.getNamespace().getNamespaceURI();
-      String text;
 
-      // Read "<Model ...>"
-      OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+    OMElement root = readXmlFile(fileName);
+    String ns = root.getNamespace().getNamespaceURI();
+    String text;
 
-      // Read "<NumericalIntegrationRedefition>"
-      OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "NumIntegrationRedefinition"));
-      if (!(xmlElement == null)) {
-          numIntegrationDm = new NumericalIntegrationDataManager(this.getModel());
-          model.setNumericalIntegrationDataManager(numIntegrationDm);
-      }
-      
-        // Read "<SplitStrategy>"
-        OMElement sstElement = xmlElement.getFirstChildWithName(new QName(ns, "SplitStrategy"));
-        if(!(sstElement == null)) {
-          
-          // Read "<Type>"
-          OMElement splitType = sstElement.getFirstChildWithName(new QName(ns, "Type"));
-          if(!(splitType == null)){
-            text = splitType.getText().trim();
-            splitStrategy = NumericalIntegrationRedefinition.createInstance(text);
-            numIntegrationDm.setSplitRedefinition(splitStrategy);
-            splitStrategy.setModel(model);
-          }
-          
-          // Read <IPNumber>
-          OMElement splitIPNumber = sstElement.getFirstChildWithName(new QName(ns, "IPNumber"));
-          if(!(splitIPNumber == null)) {
-            text = splitIPNumber.getText().trim();
-            StringTokenizer stk = new StringTokenizer(text, " ");
-            int[] ipnumber = new int[stk.countTokens()];
-            int i=0;
-            while (stk.hasMoreTokens()) {
-              ipnumber[i] = Integer.parseInt(stk.nextToken());
-              i++;
-            }
-            splitStrategy.setIPNumber(ipnumber);
-          }
-        }
-        
-        // Read "<CrackTipStrategy>"
-        OMElement ctstElement = xmlElement.getFirstChildWithName(new QName(ns, "CrackTipStrategy"));
-        if(!(ctstElement == null)) {
-          
-          // Read <Type>
-          OMElement crackTipType = ctstElement.getFirstChildWithName(new QName(ns, "Type"));
-          if(!(crackTipType == null)){
-            text = crackTipType.getText().trim();
-            crackTipStrategy = NumericalIntegrationRedefinition.createInstance(text);
-            numIntegrationDm.setCrackTipRedefinition(crackTipStrategy);
-            crackTipStrategy.setModel(model);
-          }  
-          
-          // Read <IPNumber>
-          OMElement crackTipIPNumber = ctstElement.getFirstChildWithName(new QName(ns, "IPNumber"));
-          if(!(crackTipIPNumber == null)) {
-            text = crackTipIPNumber.getText().trim();
-            StringTokenizer stk = new StringTokenizer(text, " ");
-            int[] ipnumber = new int[stk.countTokens()];
-            int i=0;
-            while (stk.hasMoreTokens()) {
-              ipnumber[i] = Integer.parseInt(stk.nextToken());
-              i++;
-            }
-            crackTipStrategy.setIPNumber(ipnumber);
-          }        
-          
-       } // end of if (!(xmlElement==null))
-    } catch (Exception e) {
-      System.out.println("Error fill Numerical Integration Data Manager!");
-      System.out.println(e.getLocalizedMessage());
-      throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+    // Read "<Model ...>"
+    OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+    // Read "<NumericalIntegrationRedefition>"
+    OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "NumIntegrationRedefinition"));
+    if (!(xmlElement == null)) {
+        numIntegrationDm = new NumericalIntegrationDataManager(this.getModel());
+        model.setNumericalIntegrationDataManager(numIntegrationDm);
     }
+    
+    // Read "<SplitStrategy>"
+    OMElement sstElement = xmlElement.getFirstChildWithName(new QName(ns, "SplitStrategy"));
+    if(!(sstElement == null)) {
+    	
+    	// Read "<Type>"
+        OMElement splitType = sstElement.getFirstChildWithName(new QName(ns, "Type"));
+        if(!(splitType == null)){
+          text = splitType.getText().trim();
+          splitStrategy = NumericalIntegrationRedefinition.createInstance(text);
+          numIntegrationDm.setSplitRedefinition(splitStrategy);
+          splitStrategy.setModel(model);
+        }
+          
+        // Read <IPNumber>
+        OMElement splitIPNumber = sstElement.getFirstChildWithName(new QName(ns, "IPNumber"));
+        if(!(splitIPNumber == null)) {
+          text = splitIPNumber.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " ");
+          int[] ipnumber = new int[stk.countTokens()];
+          int i=0;
+          while (stk.hasMoreTokens()) {
+            ipnumber[i] = Integer.parseInt(stk.nextToken());
+            i++;
+          }
+          splitStrategy.setIPNumber(ipnumber);
+        }
+      }
+        
+      // Read "<CrackTipStrategy>"
+      OMElement ctstElement = xmlElement.getFirstChildWithName(new QName(ns, "CrackTipStrategy"));
+      if(!(ctstElement == null)) {
+         
+        // Read <Type>
+        OMElement crackTipType = ctstElement.getFirstChildWithName(new QName(ns, "Type"));
+        if(!(crackTipType == null)){
+          text = crackTipType.getText().trim();
+          crackTipStrategy = NumericalIntegrationRedefinition.createInstance(text);
+          numIntegrationDm.setCrackTipRedefinition(crackTipStrategy);
+          crackTipStrategy.setModel(model);
+        }  
+          
+        // Read <IPNumber>
+        OMElement crackTipIPNumber = ctstElement.getFirstChildWithName(new QName(ns, "IPNumber"));
+        if(!(crackTipIPNumber == null)) {
+          text = crackTipIPNumber.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " ");
+          int[] ipnumber = new int[stk.countTokens()];
+          int i=0;
+          while (stk.hasMoreTokens()) {
+            ipnumber[i] = Integer.parseInt(stk.nextToken());
+            i++;
+          }
+          crackTipStrategy.setIPNumber(ipnumber);
+        }                  
+      }
   }
 
 
