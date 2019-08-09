@@ -6,6 +6,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.shape.Q12;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
@@ -64,15 +65,21 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
     ListIterator<Element> itElm = this.getModel().getElementsList().listIterator();
     while (itElm.hasNext()) {
       Element elm = itElm.next();
-      this.setIsCrackTipInside(elm);
-      if(elm.isFullyDivided() && !elm.isRedefined()) {
-        getSplitRedefinition().setElementToRedefine(elm);
-        getSplitRedefinition().setup();
+      if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q4.class.getSimpleName()) ||
+          elm.getShape().getOriginalShape().getClass().getSimpleName().equals(T3.class.getSimpleName())) {
+        this.setIsCrackTipInside(elm);
+        if(elm.isFullyDivided() && !elm.isRedefined()) {
+          getSplitRedefinition().setElementToRedefine(elm);
+          getSplitRedefinition().setup();
+        }
+        if(elm.isCrackTipInside()) {
+          getCrackTipRedefinition().setElementToRedefine(elm);
+          getCrackTipRedefinition().setup();
+        }
+      }else {
+        System.out.println("Error compute Numerical Integration!");
       }
-      if(elm.isCrackTipInside()) {
-        getCrackTipRedefinition().setElementToRedefine(elm);
-        getCrackTipRedefinition().setup();
-      }
+
     } 
   }
   
