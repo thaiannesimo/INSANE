@@ -144,31 +144,6 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         nodesBelowCrack.add(elmNode);
       }
     }
-    //Vertex elm1A = new Vertex();
-    //elm1A = nodesAboveCrack.get(2);
-    //Vertex elm2A = new Vertex();
-    //elm2A = nodesAboveCrack.get(1);
-    //Vertex elm3A = new Vertex();
-    //elm3A = nodesAboveCrack.get(3);
-    //nodesAboveCrack.remove(3);
-    //nodesAboveCrack.remove(2);
-    //nodesAboveCrack.remove(1);
-    //nodesAboveCrack.add(elm1A);
-    //nodesAboveCrack.add(elm2A);
-    //nodesAboveCrack.add(elm3A);
-    
-    //Vertex elm1B = new Vertex();
-    //elm1B = nodesBelowCrack.get(2);
-    //Vertex elm2B = new Vertex();
-    //elm2B = nodesBelowCrack.get(1);
-    //Vertex elm3B = new Vertex();
-    //elm3B = nodesBelowCrack.get(3);
-    //nodesBelowCrack.remove(3);
-    //nodesBelowCrack.remove(2);
-    //nodesBelowCrack.remove(1);
-    //nodesBelowCrack.add(elm1B);
-    //nodesBelowCrack.add(elm2B);
-    //nodesBelowCrack.add(elm3B);
   }
   
   /** 
