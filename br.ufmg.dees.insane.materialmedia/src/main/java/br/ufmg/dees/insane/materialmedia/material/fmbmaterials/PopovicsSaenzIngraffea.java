@@ -215,7 +215,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     
     double eD;
     if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.ED) == null) {
-      eD = e0 * Math.pow(Math.E, (-kappa / (10 * ec)));
+      eD = e0 * Math.pow(Math.E, (-kappa / (10.0 * ec)));
     } else {
       eD = this.getMaterialValues().get(FractureMechanicsBasedMaterials.ED).doubleValue();
     }
@@ -262,7 +262,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
       
     double eD;
     if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.ED) == null) {
-      eD = e0 * Math.pow(Math.E, (-kappa / (10 * ec)));
+      eD = e0 * Math.pow(Math.E, (-kappa / (10.0 * ec)));
     } else {
       eD = this.getMaterialValues().get(FractureMechanicsBasedMaterials.ED).doubleValue();
     }
@@ -452,7 +452,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     
     double eD;
     if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.ED) == null) {
-      eD = e0 * Math.pow(Math.E, (-kappa / (10 * ec)));
+      eD = e0 * Math.pow(Math.E, (-kappa / (10.0 * ec)));
     } else {
       eD = this.getMaterialValues().get(FractureMechanicsBasedMaterials.ED).doubleValue();
     }
@@ -507,7 +507,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     
     double eD;
     if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.ED) == null) {
-      eD = e0 * Math.pow(Math.E, (-kappa / (10 * ec)));
+      eD = e0 * Math.pow(Math.E, (-kappa / (10.0 * ec)));
     } else {
       eD = this.getMaterialValues().get(FractureMechanicsBasedMaterials.ED).doubleValue();
     }
