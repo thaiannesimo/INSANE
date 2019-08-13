@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -56,7 +55,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
   private String label;
 
   /** The discontinuity represented by this discontinuous enrichment. */
-  private LefmCrackGrowthByGfem discontinuityCrack;
+
   private DiscontinuityByGfem discontinuity;
   private String discontinuityType;
 
@@ -457,16 +456,6 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
   @Override
   public void setEnrichmentParameterZ(ArrayList<Integer> parZ) {
     // TODO Auto-generated method stub
-
-  }
-
-  /**
-   * @param discontinuity
-   *          the discontinuity to set
-   */
-  public void setDiscontinuity(LefmCrackGrowthByGfem discontinuity) {
-    this.discontinuityCrack = discontinuity;
-    this.discontinuityType = "crackgrowthByGFEM";
 
   }
 
