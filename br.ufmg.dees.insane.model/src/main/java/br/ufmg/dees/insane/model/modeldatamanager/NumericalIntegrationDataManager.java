@@ -163,6 +163,10 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
     if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q4.class.getSimpleName())) {
       nodesNatCoords = elm.getShape().getNaturalNodalCoords();
     }
+    
+    if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(T3.class.getSimpleName())) {
+      nodesNatCoords = elm.getShape().getNaturalNodalCoords();
+    }
   
     Degeneration aux = null;
     
