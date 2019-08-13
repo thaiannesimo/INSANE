@@ -26,16 +26,16 @@
 
 package br.ufmg.dees.insane.model.femmodel.element;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Q12;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
-import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * A class representing a parametric element.
@@ -216,6 +216,9 @@ public abstract class ParametricElement extends Element {
   
   public ArrayList<ElementNode> getCornerVertices(){
 	  ArrayList<ElementNode> cornerVertices = new ArrayList<ElementNode>();
+	  if(this.getShape().getOriginalShape().getClass().getSimpleName().equals(T3.class.getSimpleName())) {
+	    cornerVertices = this.getIncidence();
+	  }
 	  if(this.getShape().getOriginalShape().getClass().getSimpleName().equals(Q4.class.getSimpleName())){
 		  cornerVertices = this.getIncidence();
 	  }	  
