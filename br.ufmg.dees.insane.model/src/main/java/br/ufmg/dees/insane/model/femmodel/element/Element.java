@@ -2415,8 +2415,8 @@ public abstract class Element implements Serializable, Comparable<Element> {
   /** Return the list of element's corner vertices.
  * @return the corner vertices list
  */
-public ArrayList<ElementNode> getCornerVertices(){
-	  return null;
+  public ArrayList<ElementNode> getCornerVertices(){
+	  throw new UnsupportedOperationException("Operation not supported");
   }
 
 }
