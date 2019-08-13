@@ -13359,7 +13359,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if(this.getModel().getNumericalIntegrationDataManager() != null) {
               if(elm.isFullyDivided() ||elm.isCrackTipInside()) {
                 dgs = this.getModel().getNumericalIntegrationDataManager().getSelectedDegenerations(elm);
-              }          
+              }else {
+                dgs = elm.getDegenerations();
+              }
             } else {
              dgs = elm.getDegenerations();
             }
