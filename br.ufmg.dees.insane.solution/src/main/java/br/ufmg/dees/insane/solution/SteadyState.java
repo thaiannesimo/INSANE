@@ -331,7 +331,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 //           strainEnergy2 += u;
 //           strainEnergyElement +=u;
 //          }
-////          System.out.println("Strain Energy of Element " + aux.getLabel() + " " + strainEnergyElement);
+//          System.out.println("Strain Energy of Element " + aux.getLabel() + " " + strainEnergyElement);
 //        }
 //        System.out.println("Strain Energy new = " + strainEnergy2);
 

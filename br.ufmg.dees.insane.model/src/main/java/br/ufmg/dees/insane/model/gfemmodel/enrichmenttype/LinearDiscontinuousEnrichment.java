@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.util.pointvalues.PointValues;
  *      mechanics. Computer Methods in Applied Mechanics and Engineering 266, p.
  *      23-39, 2013.
  */
+
 public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
   /** The label of this Enrichment. */
