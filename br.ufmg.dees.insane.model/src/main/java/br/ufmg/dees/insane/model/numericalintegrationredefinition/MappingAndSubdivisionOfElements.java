@@ -10,6 +10,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
@@ -17,8 +18,10 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.numericalintegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalintegration.PolarMappingGaussPoint;
+import br.ufmg.dees.insane.util.numericalintegration.TriangularGaussPoint;
 
 import java.util.LinkedList;
 
@@ -38,6 +41,9 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
   /** Triangulation. */
   private Triangulation triangulation;
   
+  /** Crack tip point. */
+  private IPoint3d crackTip;
+  
   /**
    * The constructor of this class. 
    */
@@ -47,8 +53,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
 
   @Override
   public void setup() {
-    verticesList = new LinkedList<Vertex>();
-    
+    verticesList = new LinkedList<Vertex>();    
     fillIncidenceVertices();
     fillIntersectionVertices();
     fillTriangulation();
@@ -59,7 +64,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
    * Sets the intersection vertices between edges and the crack on the vertices list.
    */
   public void fillIntersectionVertices() {
-    IPoint3d crackTip = new IPoint3d();
+    crackTip = new IPoint3d();
     Vertex crackTipVertex = new Vertex();
     IPoint3d intersectionPoint = new IPoint3d();
     Vertex crackIntersectionVertex = new Vertex();
@@ -70,7 +75,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     crackTip.setZ(enrich.getInitialPoint().get(2));
     crackTipVertex.setCoords(crackTip);
     crackTipVertex.setId("CrackTip");
-    verticesList.add(crackTipVertex);        
+    verticesList.add(crackTipVertex);  
     
     intersectionPoint = enrich.getCrackIntersectionPoint();
     crackIntersectionVertex.setCoords(intersectionPoint);
@@ -82,12 +87,12 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     IPoint3d crackExtensionPoint = new IPoint3d();
     Vertex crackExtensionVertex = new Vertex();
     
-    for (int j = 0; j < this.getElementToRedefine().getIncidence().size(); j++) {
-      pIni = this.getElementToRedefine().getParametricElm().getIncidence().get(j).getNode().getPoint();
-      if ((j + 1) != this.getElementToRedefine().getParametricElm().getIncidence().size()) {
-        pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(j + 1).getNode().getPoint();
+    for (int j = 0; j < this.getElementToRedefine().getCornerVertices().size(); j++) {
+      pIni = this.getElementToRedefine().getParametricElm().getCornerVertices().get(j).getNode().getPoint();
+      if ((j + 1) != this.getElementToRedefine().getParametricElm().getCornerVertices().size()) {
+        pFin = this.getElementToRedefine().getParametricElm().getCornerVertices().get(j + 1).getNode().getPoint();
       } else {
-        pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(0).getNode().getPoint();
+        pFin = this.getElementToRedefine().getParametricElm().getCornerVertices().get(0).getNode().getPoint();
       }
       crackExtensionPoint = ComputationalGeometry.intersectionIncludingExtension(crackTip, intersectionPoint, pIni, pFin);
       
@@ -107,8 +112,8 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
    * Sets the incidence vertices for the triangulation on the vertices list.
    */
   public void fillIncidenceVertices() {
-    for(int i=0; i<this.getElementToRedefine().getParametricElm().getIncidence().size(); i++) {
-      Node node = this.getElementToRedefine().getParametricElm().getIncidence().get(i).getNode();
+    for(int i=0; i<this.getElementToRedefine().getParametricElm().getCornerVertices().size(); i++) {
+      Node node = this.getElementToRedefine().getParametricElm().getCornerVertices().get(i).getNode();
       Vertex elmNode = new Vertex();
       double [] coords = new double [3];
       coords[0] = node.getPoint().getX();
@@ -122,7 +127,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
   
   /** Computes the triangulation from a vertices list and stores data on a half edge data structure.
    */
-  public void fillTriangulation(){   
+  public void fillTriangulation(){
     triangulation = new Triangulation(verticesList);
     Delaunay delaunay = new Delaunay(verticesList);
     triangulation.setDelaunay(delaunay);
@@ -161,7 +166,22 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
         Vertex vertex = triangulation.getHalfEdge().getVertices(face).get(j);
         node.setPoint(vertex.getCoords());
         node.setLabel(vertex.getId());
-        elm.addNode(node);
+        elm.addNode(node);       
+      }
+      
+      if(!elm.getNode(0).isTheSame(crackTip)) {
+        Node aux0 = elm.getNode(0);
+        Node aux1 = elm.getNode(1);
+        Node aux2 = elm.getNode(2);
+        if(elm.getNode(1).isTheSame(crackTip)) {
+          elm.setNode((ElementNode) aux1, 0);
+          elm.setNode((ElementNode) aux2, 1);
+          elm.setNode((ElementNode) aux0, 2);
+        } else {
+          elm.setNode((ElementNode) aux2, 0);
+          elm.setNode((ElementNode) aux0, 1);
+          elm.setNode((ElementNode) aux1, 2);
+        }
       }
       
       // initializing a fictitious element
@@ -191,24 +211,51 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
   public void initFictitiousElement(ParametricElement elm) {
     
     double elmNaturalArea = this.getNaturalArea(elm);
-
     int k = 1;
-    IntegrationPoint ip = new PolarMappingGaussPoint();
-    int intNumber = elm.getIntegrationOrder()[0]*elm.getIntegrationOrder()[1];
-    for (int i = 0; i < intNumber; i++) {
-        Representation representation = new Representation();
+    
+    if(!elm.getIncidence().get(0).isTheSame(crackTip) && !elm.getIncidence().get(1).isTheSame(crackTip) && !elm.getIncidence().get(2).isTheSame(crackTip)) {
+      IntegrationPoint ip = new AreaGaussPoint();
+      IntegrationPoint tip = new TriangularGaussPoint();
+          
+      for (int i = 0; i < elm.getIntegrationOrder()[0]; i++) {
+        Representation repr = new Representation();
         INaturalCoords nc = new INaturalCoords();
-        nc.setCsi1(ip.getCoord(intNumber - 1, (2 * i)));
-        nc.setCsi2(ip.getCoord(intNumber - 1, (2 * i +1)));
-        representation.setNaturalcoords(nc);
-        representation.setWeight(ip.getWeight(intNumber - 1, i) * elmNaturalArea);
-        representation.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
-        representation.setCm(this.getElementToRedefine().getConstitutiveModel());
-        // initializing hash maps
-        representation.init();
-        (elm.getDegenerations().get(k - 1)).setRepresentation(representation);
+        
+        // case with 3 integration points
+        if(this.getIPNumber()[0] == 3) {
+          nc.setCsi1(tip.getCoord(elm.getIntegrationOrder()[0] - 1, (2 * i)));
+          nc.setCsi2(tip.getCoord(elm.getIntegrationOrder()[0] - 1, (2 * i + 1)));
+          repr.setWeight((tip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
+        } else {
+        nc.setCsi1(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i)));
+        nc.setCsi2(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i + 1)));
+        repr.setWeight((ip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
+        }
+        repr.setNaturalcoords(nc);        
+        repr.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
+        repr.setCm(this.getElementToRedefine().getConstitutiveModel());
+        repr.init();        
+        (elm.getDegenerations().get(k - 1)).setRepresentation(repr);
         (elm.getDegenerations().get(k - 1)).setLabel("IP-" + k + "-" +elm.getLabel());
         k++;
+      }
+    } else {
+      IntegrationPoint ip = new PolarMappingGaussPoint();
+      int intNumber = elm.getIntegrationOrder()[0]*elm.getIntegrationOrder()[1];
+      for (int i = 0; i < intNumber; i++) {
+          Representation repr = new Representation();
+          INaturalCoords nc = new INaturalCoords();
+          nc.setCsi1(ip.getCoord(intNumber - 1, (2 * i)));
+          nc.setCsi2(ip.getCoord(intNumber - 1, (2 * i +1)));
+          repr.setNaturalcoords(nc);
+          repr.setWeight(ip.getWeight(intNumber - 1, i) * elmNaturalArea);
+          repr.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
+          repr.setCm(this.getElementToRedefine().getConstitutiveModel());
+          repr.init();
+          (elm.getDegenerations().get(k - 1)).setRepresentation(repr);
+          (elm.getDegenerations().get(k - 1)).setLabel("IP-" + k + "-" +elm.getLabel());
+          k++;
+      }
     }
   }
   
