@@ -67,7 +67,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     crackTip = new IPoint3d();
     Vertex crackTipVertex = new Vertex();
     IPoint3d intersectionPoint = new IPoint3d();
-    Vertex crackIntersectionVertex = new Vertex();
+    Vertex intersectionVertex = new Vertex();
     EnrichmentType enrich = this.getEnrichmentAssociated(); 
     
     crackTip.setX(enrich.getInitialPoint().get(0));
@@ -78,14 +78,16 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     verticesList.add(crackTipVertex);  
     
     intersectionPoint = enrich.getCrackIntersectionPoint();
-    crackIntersectionVertex.setCoords(intersectionPoint);
-    crackIntersectionVertex.setId("CrackIntersection");
-    verticesList.add(crackIntersectionVertex);    
+    intersectionVertex.setCoords(intersectionPoint);
+    intersectionVertex.setId("CrackIntersection");
+    verticesList.add(intersectionVertex);
     
     IPoint3d pIni = new IPoint3d();
     IPoint3d pFin = new IPoint3d();
-    IPoint3d crackExtensionPoint = new IPoint3d();
-    Vertex crackExtensionVertex = new Vertex();
+    IPoint3d extensionPoint = new IPoint3d();
+    Vertex extensionVertex = new Vertex();
+    
+    IPoint3d extensionSegmentPoint = this.getCrackExtensionSegmentPoint(intersectionPoint);
     
     for (int j = 0; j < this.getElementToRedefine().getCornerVertices().size(); j++) {
       pIni = this.getElementToRedefine().getParametricElm().getCornerVertices().get(j).getNode().getPoint();
@@ -94,14 +96,12 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       } else {
         pFin = this.getElementToRedefine().getParametricElm().getCornerVertices().get(0).getNode().getPoint();
       }
-      crackExtensionPoint = ComputationalGeometry.intersectionIncludingExtension(crackTip, intersectionPoint, pIni, pFin);
+      extensionPoint = ComputationalGeometry.intersection(crackTip, extensionSegmentPoint, pIni, pFin);
       
-      // verifying if there is an intersection and if this intersection is already stored
-      if((! (crackExtensionPoint == null)) && ((crackExtensionPoint.getX() != intersectionPoint.getX()) 
-          || (crackExtensionPoint.getY() != intersectionPoint.getY()) || (crackExtensionPoint.getZ() != intersectionPoint.getZ())) ) {
-        crackExtensionVertex.setCoords(crackExtensionPoint);
-        crackExtensionVertex.setId("CrackExtension");
-        verticesList.add(crackExtensionVertex);
+      if(! (extensionPoint == null)) {  
+        extensionVertex.setCoords(extensionPoint);
+        extensionVertex.setId("CrackExtension");
+        verticesList.add(extensionVertex);
         break;
       }
     }
@@ -169,6 +169,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
         elm.addNode(node);       
       }
       
+      // correctly ordering element nodes so the first one is always the crack tip - if it is contained on this element
       if(!elm.getNode(0).isTheSame(crackTip)) {
         Node aux0 = elm.getNode(0);
         Node aux1 = elm.getNode(1);
@@ -213,23 +214,26 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     double elmNaturalArea = this.getNaturalArea(elm);
     int k = 1;
     
+    // fictitious element that does not contain a crack tip node: conventional Gauss quadrature rule
     if(!elm.getIncidence().get(0).isTheSame(crackTip) && !elm.getIncidence().get(1).isTheSame(crackTip) && !elm.getIncidence().get(2).isTheSame(crackTip)) {
+      
       IntegrationPoint ip = new AreaGaussPoint();
-      IntegrationPoint tip = new TriangularGaussPoint();
-          
-      for (int i = 0; i < elm.getIntegrationOrder()[0]; i++) {
+      IntegrationPoint tip = new TriangularGaussPoint();     
+      int ipNumberGauss = this.getModel().getNumericalIntegrationDataManager().getSplitRedefinition().getIPNumber()[0];    
+      
+      for (int i = 0; i < ipNumberGauss; i++) {
         Representation repr = new Representation();
         INaturalCoords nc = new INaturalCoords();
         
         // case with 3 integration points
-        if(this.getIPNumber()[0] == 3) {
-          nc.setCsi1(tip.getCoord(elm.getIntegrationOrder()[0] - 1, (2 * i)));
-          nc.setCsi2(tip.getCoord(elm.getIntegrationOrder()[0] - 1, (2 * i + 1)));
-          repr.setWeight((tip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
+        if(ipNumberGauss == 3) {
+          nc.setCsi1(tip.getCoord(ipNumberGauss - 1, (2 * i)));
+          nc.setCsi2(tip.getCoord(ipNumberGauss - 1, (2 * i + 1)));
+          repr.setWeight((tip.getWeight(ipNumberGauss - 1, i)) * elmNaturalArea);
         } else {
-        nc.setCsi1(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i)));
-        nc.setCsi2(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i + 1)));
-        repr.setWeight((ip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
+        nc.setCsi1(ip.getCoord(ipNumberGauss - 1, (3 * i)));
+        nc.setCsi2(ip.getCoord(ipNumberGauss - 1, (3 * i + 1)));
+        repr.setWeight((ip.getWeight(ipNumberGauss - 1, i)) * elmNaturalArea);
         }
         repr.setNaturalcoords(nc);        
         repr.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
@@ -239,7 +243,10 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
         (elm.getDegenerations().get(k - 1)).setLabel("IP-" + k + "-" +elm.getLabel());
         k++;
       }
-    } else {
+    } 
+    
+    // fictitious element that contains a crack tip node: mapping method
+    else {
       IntegrationPoint ip = new PolarMappingGaussPoint();
       int intNumber = elm.getIntegrationOrder()[0]*elm.getIntegrationOrder()[1];
       for (int i = 0; i < intNumber; i++) {
@@ -267,25 +274,44 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
   public void initFictitiousDegenerations(ParametricElement elm, Degeneration auxDgn) {
     elm.addDegeneration(auxDgn);
     int dgNumber = 0;
-    if(this.getIPNumber() == null) {
-      int[] integrationOrderDefault = new int[3];
-      integrationOrderDefault[0] = 6;
-      integrationOrderDefault[1] = 6;
-      dgNumber = integrationOrderDefault[0] * integrationOrderDefault[1];
-      this.setIPNumber(integrationOrderDefault);
-    } else {
-      dgNumber = this.getIPNumber()[0];
-      if (this.getIPNumber()[1] != 0) {
-        dgNumber = dgNumber * this.getIPNumber()[1];
+    
+    // fictitious element that does not contain a crack tip node: conventional Gauss quadrature rule
+    if(!elm.getIncidence().get(0).isTheSame(crackTip) && !elm.getIncidence().get(1).isTheSame(crackTip) && !elm.getIncidence().get(2).isTheSame(crackTip)) {     
+      dgNumber = this.getModel().getNumericalIntegrationDataManager().getSplitRedefinition().getIPNumber()[0];
+      int[] io = new int[3];
+      io[0] = dgNumber;
+      if(dgNumber == 0) {
+        dgNumber = 3;
+        io[0] = dgNumber;
+      }      
+      for (int i = 1; i < dgNumber; i++) {
+        elm.addDegeneration(elm.getDegenerations().get(0));
       }
-      if (this.getIPNumber()[2] != 0) {
-        dgNumber = dgNumber * this.getIPNumber()[2];
-      }
-    }   
-    for (int i = 1; i < dgNumber; i++) {
-      elm.addDegeneration(elm.getDegenerations().get(0));
-    }    
-    elm.setIntegrationOrder(this.getIPNumber());
+      elm.setIntegrationOrder(io);
+    } 
+    
+    // fictitious element that contains a crack tip node: mapping method
+    else {
+      if(this.getIPNumber() == null) {
+        int[] integrationOrderDefault = new int[3];
+        integrationOrderDefault[0] = 6;
+        integrationOrderDefault[1] = 6;
+        dgNumber = integrationOrderDefault[0] * integrationOrderDefault[1];
+        this.setIPNumber(integrationOrderDefault);
+      } else {
+        dgNumber = this.getIPNumber()[0];
+        if (this.getIPNumber()[1] != 0) {
+          dgNumber = dgNumber * this.getIPNumber()[1];
+        }
+        if (this.getIPNumber()[2] != 0) {
+          dgNumber = dgNumber * this.getIPNumber()[2];
+        }
+      }   
+      for (int i = 1; i < dgNumber; i++) {
+        elm.addDegeneration(elm.getDegenerations().get(0));
+      }    
+      elm.setIntegrationOrder(this.getIPNumber());
+    }
   }
   
   /** Returns the natural area of a given fictitious element (face).
@@ -308,4 +334,47 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     return area;
   }
   
+  /** Returns the crack extension segment point to create a segment between crack tip and the extension point.
+   * @param crackIntersectionPoint Intersection point of the crack segment and an element edge
+   * @return crack extension segment point
+   */
+  public IPoint3d getCrackExtensionSegmentPoint(IPoint3d crackIntersectionPoint){
+    
+    double xCT = crackTip.getX();
+    double yCT = crackTip.getY();    
+    double xCI = crackIntersectionPoint.getX();
+    double yCI = crackIntersectionPoint.getY();
+    
+    double a = 0.0;
+    double b = 0.0;
+    double xCE = 0.0;
+    double yCE = 0.0;
+    
+    // vertical segment
+    if(xCT == xCI) {
+      a = (xCI-xCT)/(yCI-yCT);
+      b = xCT - a*yCT;
+      if(yCT < yCI) {
+        yCE = -1000*b;
+      } else {
+        yCE = 1000*b;
+      }
+      xCE = a*yCE + b;
+    } 
+    // horizontal or inclined segment
+    else {
+      a = (yCI-yCT)/(xCI-xCT);
+      b = yCT - a*xCT;
+      if(xCT < xCI) {
+        xCE = -1000*b;
+      } else {
+        xCE = 1000*b;
+      }
+      yCE = a*xCE + b;
+    }
+     
+    IPoint3d crackExtensionSegmentPoint = new IPoint3d(xCE, yCE);
+    
+    return crackExtensionSegmentPoint;
+  }
 }
