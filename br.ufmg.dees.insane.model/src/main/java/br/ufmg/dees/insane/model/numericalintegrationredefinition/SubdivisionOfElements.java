@@ -35,19 +35,19 @@ import java.util.ListIterator;
 public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
 
   /** List of vertices for triangulation above the crack. */
-  private LinkedList<Vertex> nodesAboveCrack;
+  private LinkedList<Vertex> nodesSide1Crack;
   
   /** List of vertices for triangulation below the crack. */
-  private LinkedList<Vertex> nodesBelowCrack;
+  private LinkedList<Vertex> nodesSide2Crack;
   
   /** Intersections points between crack and element edges. */
   private LinkedList<Vertex> intersectionPoints;
   
   /** Triangulation above the crack*/
-  private Triangulation triangulationAbove;
+  private Triangulation triangulationSide1;
   
   /** Triangulation below the crack*/
-  private Triangulation triangulationBelow;
+  private Triangulation triangulationSide2;
   
   /**
    * The constructor of this class. 
@@ -57,16 +57,16 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   
   @Override
   public void setup() { 
-    nodesAboveCrack = new LinkedList<Vertex>();
-    nodesBelowCrack = new LinkedList<Vertex>();
+    nodesSide1Crack = new LinkedList<Vertex>();
+    nodesSide2Crack = new LinkedList<Vertex>();
     
     fillIntersectionVertices();
     if(this.getElementToRedefine().isKinkInside()) {
       fillKinkVertex();
     }
     fillIncidenceVertices();
-    fillTriangulationAbove();
-    fillTriangulationBelow();
+    fillTriangulationSide1();
+    fillTriangulationSide2();
     getElementToRedefine().setRedefined(true);
     System.out.println("Set REDEFINED on element " + this.getElementToRedefine().getLabel());
     createFictitiousElements();
@@ -101,8 +101,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     }
     
     // adding intersections points to nodes to triangulation above and below the crack
-    nodesAboveCrack.addAll(intersectionPoints);  
-    nodesBelowCrack.addAll(intersectionPoints);
+    nodesSide1Crack.addAll(intersectionPoints);  
+    nodesSide2Crack.addAll(intersectionPoints);
   }
   
   /**
@@ -114,17 +114,17 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     kinkVertex.setId("Kink");
     kinkVertex.setCoords(kink);
     
-    nodesAboveCrack.add(kinkVertex);
-    nodesBelowCrack.add(kinkVertex);
+    nodesSide1Crack.add(kinkVertex);
+    nodesSide2Crack.add(kinkVertex);
   }
   
   /** 
-   * Sets the incidence vertices for each triangulation (above and below the crack) 
+   * Sets the incidence vertices for each triangulation (both sides of the crack) 
    * on the vertices list.
    */
   public void fillIncidenceVertices() {
-    for(int i=0; i<this.getElementToRedefine().getParametricElm().getCornerVertices().size(); i++) {
-      Node node = this.getElementToRedefine().getParametricElm().getCornerVertices().get(i).getNode();
+    for(int i=0; i<this.getElementToRedefine().getParametricElm().getIncidence().size(); i++) {
+      Node node = this.getElementToRedefine().getParametricElm().getIncidence().get(i).getNode();
       Vertex elmNode = new Vertex();
       double [] coords = new double [3];
       coords[0] = node.getPoint().getX();
@@ -132,51 +132,40 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       coords[2] = node.getPoint().getZ();
       elmNode.setCoords(coords);
       elmNode.setId(node.getLabel());
-      
-      // verifying if the element node is above or below the discontinuity
-      if(ComputationalGeometry.isPointAboveLine(elmNode.getCoords(), intersectionPoints.getFirst().getCoords(), intersectionPoints.getLast().getCoords())) {
-        nodesAboveCrack.add(elmNode);
+       
+      // verifying which side of the discontinuity the element node is
+      if(ComputationalGeometry.isPointLeft(elmNode.getCoords(), intersectionPoints.getFirst().getCoords(), intersectionPoints.getLast().getCoords())) {
+        nodesSide1Crack.add(elmNode);
       }else {
-        nodesBelowCrack.add(elmNode);
+        nodesSide2Crack.add(elmNode);
       }
     }
   }
   
-  /** 
-   * Sets the barycentre of each polygon (above and below the crack) on the
-   * vertices list.
-   */
-  public void fillBarycentreVertices() {
-    Vertex barycentreAboveCrack = ComputationalGeometry.barycentre(nodesAboveCrack);
-    nodesAboveCrack.add(barycentreAboveCrack);
-    Vertex barycentreBelowCrack = ComputationalGeometry.barycentre(nodesBelowCrack);
-    nodesBelowCrack.add(barycentreBelowCrack);
-  }
-  
-  /** Computes the triangulation ABOVE the crack from a vertices list and stores data on a 
+  /** Computes the triangulation SIDE 1 the crack from a vertices list and stores data on a 
    * half edge data structure.
    */
-  public void fillTriangulationAbove(){   
-    triangulationAbove = new Triangulation(nodesAboveCrack);
-    Delaunay delaunay = new Delaunay(nodesAboveCrack);
-    triangulationAbove.setDelaunay(delaunay);
-    triangulationAbove.compute();
-    triangulationAbove.fillHalfEdge();    
-    triangulationAbove.getHalfEdge().setId("HE-AboveCrack");
-    triangulationAbove.getHalfEdge().getSummary();
+  public void fillTriangulationSide1(){   
+    triangulationSide1 = new Triangulation(nodesSide1Crack);
+    Delaunay delaunay = new Delaunay(nodesSide1Crack);
+    triangulationSide1.setDelaunay(delaunay);
+    triangulationSide1.compute();
+    triangulationSide1.fillHalfEdge();    
+    triangulationSide1.getHalfEdge().setId("HE-Side 1");
+    triangulationSide1.getHalfEdge().getSummary();
   }
   
-  /** Computes the triangulation BELOW the crack from a vertices list and stores data on a 
+  /** Computes the triangulation SIDE 2 the crack from a vertices list and stores data on a 
    * half edge data structure.
    */
-  public void fillTriangulationBelow(){   
-    triangulationBelow = new Triangulation(nodesBelowCrack);
-    Delaunay delaunay = new Delaunay(nodesBelowCrack);
-    triangulationBelow.setDelaunay(delaunay);
-    triangulationBelow.compute();
-    triangulationBelow.fillHalfEdge();
-    triangulationBelow.getHalfEdge().setId("HE-BelowCrack");
-    triangulationBelow.getHalfEdge().getSummary();
+  public void fillTriangulationSide2(){   
+    triangulationSide2 = new Triangulation(nodesSide2Crack);
+    Delaunay delaunay = new Delaunay(nodesSide2Crack);
+    triangulationSide2.setDelaunay(delaunay);
+    triangulationSide2.compute();
+    triangulationSide2.fillHalfEdge();
+    triangulationSide2.getHalfEdge().setId("HE-Side 2");
+    triangulationSide2.getHalfEdge().getSummary();
   }
   
   /**
@@ -195,19 +184,19 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     // removing existing degenerations
     this.getElementToRedefine().getDegenerations().clear();
     
-    // CREATING FICTITIOUS ELEMENTS ABOVE CRACK
-    for(int i=0; i < triangulationAbove.getHalfEdge().getFacesList().size(); i++) {
-      Face face = triangulationAbove.getHalfEdge().getFacesList().get(i); 
+    // CREATING FICTITIOUS ELEMENTS SIDE 1 OF THE CRACK
+    for(int i=0; i < triangulationSide1.getHalfEdge().getFacesList().size(); i++) {
+      Face face = triangulationSide1.getHalfEdge().getFacesList().get(i); 
       ParametricElement fictitiousElm = new Triangular();
       Shape shp = new T3();
       fictitiousElm.setShape(shp);
-      fictitiousElm.setLabel(face.getId() + "-A");
+      fictitiousElm.setLabel(face.getId() + "-S1");
       fictitiousElm.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
       
       // associating vertices to element nodes
-      for (int j=0; j < triangulationAbove.getHalfEdge().getVertices(face).size(); j++) {
+      for (int j=0; j < triangulationSide1.getHalfEdge().getVertices(face).size(); j++) {
         Node node = new Node();
-        Vertex vertex = triangulationAbove.getHalfEdge().getVertices(face).get(j);
+        Vertex vertex = triangulationSide1.getHalfEdge().getVertices(face).get(j);
         node.setPoint(vertex.getCoords());
         node.setLabel(vertex.getId());
         fictitiousElm.addNode(node);
@@ -232,19 +221,19 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       }
     }
     
-    // CREATING FICTITIOUS ELEMENT BELOW CRACK
-    for(int i=0; i < triangulationBelow.getHalfEdge().getFacesList().size(); i++) {
-      Face face = triangulationBelow.getHalfEdge().getFacesList().get(i); 
+    // CREATING FICTITIOUS ELEMENT SIDE 2 OF THE CRACK
+    for(int i=0; i < triangulationSide2.getHalfEdge().getFacesList().size(); i++) {
+      Face face = triangulationSide2.getHalfEdge().getFacesList().get(i); 
       ParametricElement elm = new Triangular();
       Shape shp = new T3();
       elm.setShape(shp);
-      elm.setLabel(face.getId() + "-B");
+      elm.setLabel(face.getId() + "-S2");
       elm.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
       
       // associating vertices to element nodes
-      for (int j=0; j < triangulationBelow.getHalfEdge().getVertices(face).size(); j++) {
+      for (int j=0; j < triangulationSide2.getHalfEdge().getVertices(face).size(); j++) {
         Node node = new Node();
-        Vertex vertex = triangulationBelow.getHalfEdge().getVertices(face).get(j);
+        Vertex vertex = triangulationSide2.getHalfEdge().getVertices(face).get(j);
         node.setPoint(vertex.getCoords());
         node.setLabel(vertex.getId());
         elm.addNode(node);
