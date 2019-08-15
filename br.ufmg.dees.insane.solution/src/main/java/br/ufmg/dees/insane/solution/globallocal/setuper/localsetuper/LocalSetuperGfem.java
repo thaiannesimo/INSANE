@@ -62,8 +62,10 @@ public class LocalSetuperGfem extends LocalSetuper {
         simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
         simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(), simulationManager.getKappaParameter(), simulationManager.getPenaltyParameter());
 
-    this.setUpNumericalIntegrationDataManager(localModel);
-    
+    if(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNumericalIntegrationDataManager() != null) {
+      this.setUpNumericalIntegrationDataManager(localModel);
+    }
+   
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);
     simulationManager.getGlobalLocalDataManager().setLocalModelsList(localModelsList);
