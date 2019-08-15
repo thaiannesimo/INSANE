@@ -3,21 +3,9 @@ package br.ufmg.dees.insane.model.modeldatamanager;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-<<<<<<< HEAD
 import br.ufmg.dees.insane.model.femmodel.shape.Q12;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
-=======
-import br.ufmg.dees.insane.model.femmodel.shape.Q4;
-import br.ufmg.dees.insane.model.femmodel.shape.T3;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
->>>>>>> branch 'Humberto_GLPropagation_Bruna' of https://git.insane.dees.ufmg.br/insane/insane.git
 import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -69,26 +57,14 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
     ListIterator<Element> itElm = this.getModel().getElementsList().listIterator();
     while (itElm.hasNext()) {
       Element elm = itElm.next();
-<<<<<<< HEAD
-      if(elm.isFullyDivided()) {
+      if(elm.isFullyDivided() && !elm.isRedefined()) {
         getSplitRedefinition().setElementToRedefine(elm);
         getSplitRedefinition().setup();
-=======
-      if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q4.class.getSimpleName()) ||
-    		  elm.getShape().getOriginalShape().getClass().getSimpleName().equals(T3.class.getSimpleName())){
-          if(elm.isFullyDivided()) {
-              getSplitRedefinition().setElementToRedefine(elm);
-              getSplitRedefinition().setup();
-          }
-          if(elm.isCrackTipInside()) {
-              getCrackTipRedefinition().setElementToRedefine(elm);
-              getCrackTipRedefinition().setup();
-          }
-      } else {
-    	  System.out.println("Error compute Numerical Integration!");
->>>>>>> branch 'Humberto_GLPropagation_Bruna' of https://git.insane.dees.ufmg.br/insane/insane.git
       }
-
+      if(elm.isCrackTipInside()) {
+        getCrackTipRedefinition().setElementToRedefine(elm);
+        getCrackTipRedefinition().setup();
+      }
     } 
   }
   
@@ -127,6 +103,7 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
   public ArrayList<Degeneration> getSelectedDegenerations(Element elm){
     ArrayList<Degeneration> selectedDgns = new ArrayList<Degeneration>();
     IMatrix nodesNatCoords = new IMatrix();
+    nodesNatCoords = elm.getShape().getNaturalNodalCoords();
     
     if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q12.class.getSimpleName())) {
       IMatrix aux = elm.getShape().getNaturalNodalCoords();
@@ -142,9 +119,9 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
       nodesNatCoords.setElement(1, 3, aux.getElement(1, 9));
     }
     
-    if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q4.class.getSimpleName())) {
-      nodesNatCoords = elm.getShape().getNaturalNodalCoords();
-    }
+    //if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q4.class.getSimpleName())) {
+    
+    //}
     
     if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(T3.class.getSimpleName())) {
       nodesNatCoords = elm.getShape().getNaturalNodalCoords();
