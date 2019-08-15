@@ -57,6 +57,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   
   @Override
   public void setup() { 
+    nodesAboveCrack = new LinkedList<Vertex>();
+    nodesBelowCrack = new LinkedList<Vertex>();
     
     fillIntersectionVertices();
     if(this.getElementToRedefine().isKinkInside()) {
@@ -75,32 +77,13 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    */
   public void fillIntersectionVertices() {
     intersectionPoints = new LinkedList<Vertex>();
-    nodesAboveCrack = new LinkedList<Vertex>();
-    nodesBelowCrack = new LinkedList<Vertex>();
-    
-    //IPoint3d firstCrackPoint = new IPoint3d();
-    //IPoint3d lastCrackPoint = new IPoint3d();
-    
-    // getting first and last point of the discontinuity corresponding to this element
-    //ListIterator<NewLefmCrackGrowthByGfem> disc = ((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().listIterator(); 
-    //while (disc.hasNext()){
-     // NewLefmCrackGrowthByGfem discItem = disc.next();
-      //ListIterator<Element> elmList = discItem.getElemDiscontinuity().listIterator();
-      //while(elmList.hasNext()) {
-        //Element elmWithDisc = elmList.next();
-        //Element pElm = elmWithDisc.getParametricElm();
-        //if(pElm.getLabel().equals(this.getElementToRedefine().getLabel())) {
-          //firstCrackPoint = discItem.getFirstPoint();
-          //lastCrackPoint = discItem.getLastPoint();   
-        //}
-      //}
-    //}
+
     int k = 1;
-    ListIterator<NewLefmCrackGrowthByGfem> disc1 = ((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().listIterator(); 
-    while (disc1.hasNext()){
-      NewLefmCrackGrowthByGfem discItem1 = disc1.next();
-      IPoint3d int1 = (IPoint3d) this.getElementToRedefine().getParametricElm().getElementValues(discItem1.getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
-      IPoint3d int2 = (IPoint3d) this.getElementToRedefine().getParametricElm().getElementValues(discItem1.getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+    ListIterator<NewLefmCrackGrowthByGfem> discList = ((GFemModel) this.getModel()).getDiscontinuitiesNewLefmCrack().listIterator(); 
+    while (discList.hasNext()){
+      NewLefmCrackGrowthByGfem discItem = discList.next();
+      IPoint3d int1 = (IPoint3d) this.getElementToRedefine().getParametricElm().getElementValues(discItem.getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+      IPoint3d int2 = (IPoint3d) this.getElementToRedefine().getParametricElm().getElementValues(discItem.getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
       if(int1 != null && ComputationalGeometry.isPointOnPolygon(int1, this.getElementToRedefine().getParametricElm().getVertices())) {
         Vertex intersectionVertex = new Vertex();
         intersectionVertex.setId("I-" + k);
@@ -116,32 +99,6 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         k++;
       }
     }
-
-    // getting element edges
-    //int k = 1;
-    //IPoint3d pIni = new IPoint3d();
-    //IPoint3d pFin = new IPoint3d();
-    
-    //for (int j = 0; j < this.getElementToRedefine().getIncidence().size(); j++) {
-      //pIni = this.getElementToRedefine().getParametricElm().getIncidence().get(j).getNode().getPoint();
-      //if ((j + 1) != this.getElementToRedefine().getParametricElm().getIncidence().size()) {
-        //pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(j + 1).getNode().getPoint();
-      //} else {
-        //pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(0).getNode().getPoint();
-      //}
-
-      // verifying if the crack intersects the edge
-      //if(ComputationalGeometry.intersects(pIni, pFin, firstCrackPoint, lastCrackPoint)
-          //|| ComputationalGeometry.isPointOnStraightLine(firstCrackPoint, pIni, pFin)
-          //|| ComputationalGeometry.isPointOnStraightLine(lastCrackPoint, pIni, pFin)) {  
-        //IPoint3d intersection = ComputationalGeometry.intersectionIncludingExtension(pIni, pFin, firstCrackPoint, lastCrackPoint);
-        //Vertex intersectionVertex = new Vertex();
-        //intersectionVertex.setId("I-" + k);
-        //intersectionVertex.setCoords(intersection);
-        //intersectionPoints.add(intersectionVertex);
-        //k++;
-      //}
-    //}
     
     // adding intersections points to nodes to triangulation above and below the crack
     nodesAboveCrack.addAll(intersectionPoints);  
@@ -166,8 +123,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    * on the vertices list.
    */
   public void fillIncidenceVertices() {
-    for(int i=0; i<this.getElementToRedefine().getParametricElm().getIncidence().size(); i++) {
-      Node node = this.getElementToRedefine().getParametricElm().getIncidence().get(i).getNode();
+    for(int i=0; i<this.getElementToRedefine().getParametricElm().getCornerVertices().size(); i++) {
+      Node node = this.getElementToRedefine().getParametricElm().getCornerVertices().get(i).getNode();
       Vertex elmNode = new Vertex();
       double [] coords = new double [3];
       coords[0] = node.getPoint().getX();
@@ -183,31 +140,6 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         nodesBelowCrack.add(elmNode);
       }
     }
-    //Vertex elm1A = new Vertex();
-    //elm1A = nodesAboveCrack.get(2);
-    //Vertex elm2A = new Vertex();
-    //elm2A = nodesAboveCrack.get(1);
-    //Vertex elm3A = new Vertex();
-    //elm3A = nodesAboveCrack.get(3);
-    //nodesAboveCrack.remove(3);
-    //nodesAboveCrack.remove(2);
-    //nodesAboveCrack.remove(1);
-    //nodesAboveCrack.add(elm1A);
-    //nodesAboveCrack.add(elm2A);
-    //nodesAboveCrack.add(elm3A);
-    
-    //Vertex elm1B = new Vertex();
-    //elm1B = nodesBelowCrack.get(2);
-    //Vertex elm2B = new Vertex();
-    //elm2B = nodesBelowCrack.get(1);
-    //Vertex elm3B = new Vertex();
-    //elm3B = nodesBelowCrack.get(3);
-    //nodesBelowCrack.remove(3);
-    //nodesBelowCrack.remove(2);
-    //nodesBelowCrack.remove(1);
-    //nodesBelowCrack.add(elm1B);
-    //nodesBelowCrack.add(elm2B);
-    //nodesBelowCrack.add(elm3B);
   }
   
   /** 
