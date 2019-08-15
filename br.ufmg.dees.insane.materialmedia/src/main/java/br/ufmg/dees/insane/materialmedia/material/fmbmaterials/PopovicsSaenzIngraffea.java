@@ -476,6 +476,9 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     pt = pt - (d * k * r * (epsD - eps) * (sigmaD - sFocal) * Math.pow(auxEps, r - 1.0)) / ((epsD - epsFocal) * (epsD - epsFocal) * (Math.pow((d * Math.pow(auxEps, r) + 1.0), 2.0)));
     //}
       
+    if (Math.abs(d) < FractureMechanicsBasedMaterials.getZero()) {
+      pt = FractureMechanicsBasedMaterials.getZero();
+    }
     if (pt == 0.0) {
       pt = FractureMechanicsBasedMaterials.getZero();
     }
@@ -531,6 +534,10 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     pt = (k * (sigmaD - sigmaR)) / ((epsD - epsR) * (d * Math.pow(auxEps, r) + 1.0));
     pt = pt + (d * k * r * (epsR - eps) * (sigmaD - sigmaR) * Math.pow(auxEps, r - 1.0)) / ((epsD - epsR) * (epsD - epsR) * (Math.pow((d * Math.pow(auxEps, r) + 1.0), 2.0)));
     //}
+    
+    if (Math.abs(d) < FractureMechanicsBasedMaterials.getZero()) {
+      pt = FractureMechanicsBasedMaterials.getZero();
+    }
     
     if (pt == 0.0) {
       pt = FractureMechanicsBasedMaterials.getZero();
