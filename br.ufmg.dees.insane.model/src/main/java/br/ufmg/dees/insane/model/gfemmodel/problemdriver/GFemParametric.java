@@ -133,6 +133,7 @@ public class GFemParametric extends SolidMech {
         finalStiffnessMatrix.add(matrixT);
       }
     }
+//    System.out.println("stiffness matrix element " + e.getLabel() + ": " + finalStiffnessMatrix);
     return (finalStiffnessMatrix);
   }
 
