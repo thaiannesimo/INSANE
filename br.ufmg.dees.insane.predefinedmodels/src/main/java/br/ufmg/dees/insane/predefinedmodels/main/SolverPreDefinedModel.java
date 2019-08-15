@@ -57,7 +57,7 @@ public class SolverPreDefinedModel {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_OPEN_TEST;
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
@@ -98,12 +98,12 @@ public class SolverPreDefinedModel {
 
   private static String nonLinearInitialField = Degeneration.IVAR;
 
-  private static Integer discretizationFactorInitial = 1;
-  private static Integer discretizationFactorFinal = 1;
+  private static Integer discretizationFactorInitial = 0;
+  private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 160;
-  private static Integer numberOfStepsFinal = 160;
+  private static Integer numberOfStepsInitial = 100;
+  private static Integer numberOfStepsFinal = 100;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -1322,7 +1322,8 @@ public class SolverPreDefinedModel {
 
     BEM_CSDA_PETERSSON1981,
     BEM_CSDA_ARREAINGRAFFEA1982,
-    BEM_CSDA_SHI2000
+    BEM_CSDA_SHI2000,
+    BEM_CSDA_SIMPLE_OPEN_TEST
 
   }
 

@@ -962,52 +962,42 @@ public class BemModel extends Model implements java.io.Serializable {
   public void extrapolateToGeometricNodesStateVariables() {
 
     ListIterator<Node> nodes = geometricNodes.listIterator();
-
+    
     while (nodes.hasNext()) {
-
+      
       BemNode node = (BemNode) nodes.next();
-
+      
       IVector exDispl = new IVector(getGlobalAnalysisModel().getDominion());
-
-      if (this.getGlobalAnalysisModel() instanceof BemPlanePotential) {
-        exDispl.setSize(1);
-      }
-
+      
       double avrgR = 0.0;
-
-      ListIterator<BemElement> constElems = getListOfConstantElementsSharingANode(node).listIterator();
-
+      
+      ListIterator<BemElement> constElems = getListOfConstantInternalElementsSharingANode(node).listIterator();
+      
       while (constElems.hasNext()) {
 
         BemElement element = (BemElement) constElems.next();
-
+        
         if (element.isActive()) {
 
-          double dist = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
-
-          avrgR = avrgR + dist;
-
-          for (int i = 0; i < exDispl.getSize(); i++) {
+          double dR = node.getPoint().distance(element.getIncidence().get(0).getNode().getPoint());
+        
+          avrgR = avrgR + dR;
+        
+          for (int i = 0; i < exDispl.getSize(); i++) {         
             double du = element.getIncidence().get(0).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
-            exDispl.addElement(i, du * dist);
+            exDispl.addElement(i, du * dR);         
           }
-
+          
         }
-
+        
       }
-
+      
       if (avrgR != 0.0) {
         exDispl.scale(1.0 / avrgR);
       }
-
-      for (int k = 0; k < exDispl.getSize(); k++) {
-        if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(k)) {
-          exDispl.setElement(k, node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(k));
-        }
-      }
-
+      
       setSolutionOnNode(node, exDispl, Node.STATE_VARIABLE);
-
+      
     }
 
   }
