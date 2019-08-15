@@ -200,8 +200,8 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
    * Sets the incidence vertices for the triangulation on the vertices list.
    */
   public void fillIncidenceVertices() {
-    for(int i=0; i<this.getElementToRedefine().getParametricElm().getIncidence().size(); i++) {
-      Node node = this.getElementToRedefine().getParametricElm().getIncidence().get(i).getNode();
+    for(int i=0; i<this.getElementToRedefine().getParametricElm().getCornerVertices().size(); i++) {
+      Node node = this.getElementToRedefine().getParametricElm().getCornerVertices().get(i).getNode();
       Vertex elmNode = new Vertex();
       double [] coords = new double [3];
       coords[0] = node.getPoint().getX();

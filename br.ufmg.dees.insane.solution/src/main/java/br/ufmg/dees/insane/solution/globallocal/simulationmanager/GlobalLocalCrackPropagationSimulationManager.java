@@ -96,6 +96,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // LOOP OVER CRACK PROPAGATION STEPS
 
       for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {
+    	  this.allkI.clear();
+    	  this.allkII.clear();
         long parcialStartTime = System.currentTimeMillis();
 
         this.stepNumber = stepNumber;
@@ -223,7 +225,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       double tolerancekII;
 
       // Mix mode analysis
-      if (this.convergencekII = true) {
+      if (this.convergencekII == true) {
         kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
         kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
         tolerancekI = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
