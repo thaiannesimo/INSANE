@@ -13547,12 +13547,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             // }
             // }
             // }
-
             ArrayList<Degeneration> dgs = null;
-            if(elm.isFullyDivided() || elm.isCrackTipInside()){
-            	dgs = this.getModel().getNumericalIntegrationDataManager().getSelectedDegenerations(elm);
-            } else{
-            	dgs = elm.getDegenerations();
+            if(this.getModel().getNumericalIntegrationDataManager() != null) {
+              if(elm.isFullyDivided() ||elm.isCrackTipInside()) {
+                dgs = this.getModel().getNumericalIntegrationDataManager().getSelectedDegenerations(elm);
+              }else {
+                dgs = elm.getDegenerations();
+              }
+            } else {
+             dgs = elm.getDegenerations();
             }
             if (this.getSolution() instanceof StaticEquilibriumPath
                 && !(elm.getAnalysisModel() instanceof FrameElmAnalysis)) {
