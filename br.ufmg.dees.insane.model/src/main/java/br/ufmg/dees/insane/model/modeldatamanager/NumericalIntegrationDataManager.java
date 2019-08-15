@@ -1,16 +1,11 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
-import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode1;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableCrackEnrichmentMode2;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.femmodel.shape.Q12;
+import br.ufmg.dees.insane.model.femmodel.shape.Q4;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -62,7 +57,6 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
     ListIterator<Element> itElm = this.getModel().getElementsList().listIterator();
     while (itElm.hasNext()) {
       Element elm = itElm.next();
-      //this.setIsCrackTipInside(elm);
       if(elm.isFullyDivided()) {
         getSplitRedefinition().setElementToRedefine(elm);
         getSplitRedefinition().setup();
@@ -102,40 +96,35 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
     this.crackTipRedefinition = crackTipRedefinition;
   }
   
-//  /**
-//   * Sets the information if an element contains a crack tip
-//   */
-//  public void setIsCrackTipInside(Element elm) {
-    
-//    ListIterator<EnrichmentType> enrichList = ((GFemModel) this.getModel()).getEnrichList().listIterator();
-//    while(enrichList.hasNext()) {
-//     EnrichmentType enrich = enrichList.next();
-//      if(enrich instanceof StableEnrichmentType) {
-//      	enrich = enrich.getStableEnrichment();
-//      }
-//      if(enrich instanceof CrackEnrichmentMode1 ||enrich instanceof CrackEnrichmentMode2 ||
-//          enrich instanceof StableCrackEnrichmentMode1 || enrich instanceof StableCrackEnrichmentMode2) {
-
-//        IPoint3d initialPoint = new IPoint3d();
-//          initialPoint.setX(enrich.getInitialPoint().get(0));
-//          initialPoint.setY(enrich.getInitialPoint().get(1));
-//          initialPoint.setZ(enrich.getInitialPoint().get(2));  
-//          if(ComputationalGeometry.isPointInPolygon(initialPoint, elm.getParametricElm().getIncidence())) {
-//            elm.setCrackTipInside(true);
-//            this.getCrackTipRedefinition().setEnrichmentAssociated(enrich);
-//            break;
-//          }
-//       }
-//    }   
-//  }
-  
   /** Returns a list of the closest degenerations from each element node.
    * @param elm
    * @return list of degenerations
    */
   public ArrayList<Degeneration> getSelectedDegenerations(Element elm){
     ArrayList<Degeneration> selectedDgns = new ArrayList<Degeneration>();
-    IMatrix nodesNatCoords = elm.getShape().getNaturalNodalCoords();
+    IMatrix nodesNatCoords = new IMatrix();
+    
+    if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q12.class.getSimpleName())) {
+      IMatrix aux = elm.getShape().getNaturalNodalCoords();
+      nodesNatCoords = new IMatrix(2,4);
+      
+      nodesNatCoords.setElement(0, 0, aux.getElement(0, 0));
+      nodesNatCoords.setElement(0, 1, aux.getElement(0, 3));
+      nodesNatCoords.setElement(0, 2, aux.getElement(0, 6));
+      nodesNatCoords.setElement(0, 3, aux.getElement(0, 9));
+      nodesNatCoords.setElement(1, 0, aux.getElement(1, 0));
+      nodesNatCoords.setElement(1, 1, aux.getElement(1, 3));
+      nodesNatCoords.setElement(1, 2, aux.getElement(1, 6));
+      nodesNatCoords.setElement(1, 3, aux.getElement(1, 9));
+    }
+    
+    if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q4.class.getSimpleName())) {
+      nodesNatCoords = elm.getShape().getNaturalNodalCoords();
+    }
+    
+    if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(T3.class.getSimpleName())) {
+      nodesNatCoords = elm.getShape().getNaturalNodalCoords();
+    }
     
     Degeneration aux = null;
     
