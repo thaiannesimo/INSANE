@@ -2137,8 +2137,8 @@ public final class ComputationalGeometry {
    * @author Bruna Caroline
    */
   public static boolean isPointAboveLine(IPoint3d p, IPoint3d firstPLine, IPoint3d secondPLine) {
-    double calc = ((secondPLine.getY() - firstPLine.getY()) * (p.getX() - firstPLine.getX())
-        - (p.getY() - firstPLine.getY()) * (secondPLine.getX() - firstPLine.getX()));
+    double calc = ((secondPLine.getX() - firstPLine.getX()) * (p.getY() - firstPLine.getY())
+        - (p.getX() - firstPLine.getX()) * (secondPLine.getY() - firstPLine.getY()));
     if (calc < 0) {
       return true;
     }   
