@@ -1309,17 +1309,19 @@ public final class ComputationalGeometry {
   }
   
   /** Returns TRUE if a point is above a reference line or FALSE otherwise,
-   * considering a two dimensional space.
+   * considering a two dimensional space. Adapted from class IPoint3d.
    * @param p Point to be checked
    * @param ref Reference line
    * @return true or false
+   * 
+   * @author Bruna Caroline
    */
   public static boolean isPointAboveLine(IPoint3d p, IPoint3d firstPLine, IPoint3d secondPLine) {
-    if(p.getX()>=firstPLine.getX() && p.getY()>=firstPLine.getY() || 
-        p.getX()>=secondPLine.getX() && p.getY()>=secondPLine.getY()) {
+    double calc = ((secondPLine.getX() - firstPLine.getX()) * (p.getY() - firstPLine.getY())
+        - (p.getX() - firstPLine.getX()) * (secondPLine.getY() - firstPLine.getY()));
+    if (calc < 0) {
       return true;
-    }
-    
+    }   
     return false;
   }
   
