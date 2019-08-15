@@ -156,8 +156,9 @@ public class GFemModel extends FemModel {
       elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
       elem.init();
     }
-    // initializing data manager for numerical integration
-    this.getNumericalIntegrationDataManager().init();
+    if(this.getNumericalIntegrationDataManager() != null) {
+      this.getNumericalIntegrationDataManager().init();          
+    }       
   }
 
   @Override
@@ -166,24 +167,28 @@ public class GFemModel extends FemModel {
     if (withCrackPropagation) {
       if (this.getDiscontinuityType().equals(DiscontinuityByGfem.class.getSimpleName())) {
         this.evaluateCracksPropagation();
-        // numerical integration update
-        this.getNumericalIntegrationDataManager().compute();
+        if(this.getNumericalIntegrationDataManager() != null) {
+          this.getNumericalIntegrationDataManager().compute();          
+        }       
         if (!onlyOneCrack) {
           this.evaluateCracksNucleation();
-          // numerical integration update
-          this.getNumericalIntegrationDataManager().compute();
+          if(this.getNumericalIntegrationDataManager() != null) {
+            this.getNumericalIntegrationDataManager().compute();          
+          }       
         } else if (this.discontinuities.size() == 0) {
           this.evaluateCracksNucleation();
-          // numerical integration update
-          this.getNumericalIntegrationDataManager().compute();
+          if(this.getNumericalIntegrationDataManager() != null) {
+            this.getNumericalIntegrationDataManager().compute();          
+          }       
         }
 
       }
 
       else if (this.getDiscontinuityType().equals(NewLefmCrackGrowthByGfem.class.getSimpleName())) {
         this.evaluateCracksPropagationNewLefm();
-        // numerical integration update
-        this.getNumericalIntegrationDataManager().compute();
+        if(this.getNumericalIntegrationDataManager() != null) {
+          this.getNumericalIntegrationDataManager().compute();          
+        }       
       }
     }
   }
