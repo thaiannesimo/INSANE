@@ -1818,7 +1818,6 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (!(xmlElement == null)) {
         numIntegrationDm = new NumericalIntegrationDataManager(this.getModel());
         model.setNumericalIntegrationDataManager(numIntegrationDm);
-    }
     
     // Read "<SplitStrategy>"
     OMElement sstElement = xmlElement.getFirstChildWithName(new QName(ns, "SplitStrategy"));
@@ -1875,6 +1874,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           crackTipStrategy.setIPNumber(ipnumber);
         }                  
       }
+    }
   }
 
 
