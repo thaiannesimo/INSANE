@@ -26,6 +26,9 @@
 
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
+import java.util.HashMap;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.BemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.BemPlaneStrain;
@@ -34,6 +37,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveMo
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmOliver;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJu;
+import br.ufmg.dees.insane.materialmedia.localizationanalysis.CartesianParametrization;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCsda;
@@ -41,6 +45,7 @@ import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 /**
@@ -520,156 +525,184 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
             this.updateBandwidthFromInelasticLaw();
 
           } else {
-
+            
             if (((UnifiedConstitutiveModel) repr.getCm()).getFilter() instanceof SlfiCmOliver) {
+              
+              Material mat = this.getMaterial();
+              HashMap<Object, Object> cv = this.getRepresentation().getConstitutiveVariables();
+              UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) this.getRepresentation().getCm();
+                   
+              Tensor tangentOperator = cm.mountCtTensor(am, mat, cv);
 
-              IMatrix aux = am.getActiveInternalVariablesTensor(strain);
-              IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
-              IMatrix eigenvalues = new IMatrix(ievd.getD());
+              CartesianParametrization cp = new CartesianParametrization();
 
-              // e1 > e2: principal strains.
-              int maxEingevaluePos = 0;
-              double e1 = 0.0;
-              double e2 = 0.0;
-              if (eigenvalues.getElement(0, 0) > eigenvalues.getElement(1, 1)) {
-                e1 = eigenvalues.getElement(0, 0);
-                e2 = eigenvalues.getElement(1, 1);
-              } else {
-                maxEingevaluePos = 1;
-                e1 = eigenvalues.getElement(1, 1);
-                e2 = eigenvalues.getElement(0, 0);
-              }
-
-              // e1p = <e1>, e2p = <e2>.
-              double e1p = 0.0;
-              if (e1 > 0.0) {
-                e1p = e1;
-              }
-              double e2p = 0.0;
-              if (e2 > 0.0) {
-                e2p = e2;
-              }
-
-              IMatrix eigenvectors = new IMatrix(ievd.getV());
-
-              IVector firstPrincipalDir = new IVector(eigenvectors.getColumn(maxEingevaluePos));
-              firstPrincipalDir.setSize(am.getDominion());
-              firstPrincipalDir.scale(1.0 / firstPrincipalDir.norm());
-
-              double sin2Theta = -1.0 * ((e2 * (e1p - e2p)) + (e2p * (e1 - e2))) / (2.0 * (e1 - e2) * (e1p - e2p));
-              double theta = 0.0;
-              if (sin2Theta > 1.0) {
-                theta = 1.0;
-              } else if (sin2Theta >= 0.0 && sin2Theta <= 1.0) {
-                double sinTheta = Math.sqrt(sin2Theta);
-                theta = Math.asin(sinTheta);
-                if (prevDiscontNormal.norm() > 1e-3) {
-                  double alpha = Math.atan2(prevDiscontNormal.getElement(1), prevDiscontNormal.getElement(0));
-                  if (alpha > 0.5 * Math.PI && alpha < Math.PI) {
-                    theta = Math.PI - theta;
-                  }
-                  if (alpha < 0.0 && alpha > -0.5 * Math.PI) {
-                    theta = -1.0 * theta;
-                  }
-                  if (alpha < -0.5 * Math.PI && alpha > -1.0 * Math.PI) {
-                    theta = theta - Math.PI;
-                  }
-                }
-              }
-
-              double ett = (e1 - e2) * Math.sin(theta) * Math.sin(theta) + e2;
-
-              double ettp = (e1p - e2p) * Math.sin(theta) * Math.sin(theta) + e2p;
-
-              double gamma = 0.0;
-              if (am instanceof BemPlaneStress) {
-                gamma = this.getMaterial().getMaterialValues(Material.ELASTICITY);
-              } else if (am instanceof BemPlaneStrain) {
-                double nu = this.getMaterial().getMaterialValues(Material.POISSON);
-                gamma = this.getMaterial().getMaterialValues(Material.ELASTICITY) / (1.0 - nu * nu);
-              }
-
-              double h = 1.0 - dam - (r * ddamagedr);
-
-              double hcrit = (1.0 - dam) * (1.0 - (r * r / (r * r - gamma * ett * ettp)));
-
-              if (hcrit >= h) {
-                // Bifurcation condition achieved.
-                ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setBifurcation(hcrit, r);
+              boolean incipientWeakDiscontinuity = cp.checkStrainLocalization(tangentOperator);
+              
+              if (incipientWeakDiscontinuity) {
+                
+                this.setDiscontinuitySurface("DISCONTINUITY_SURFACE", cp.getSurfaceDirection());
                 this.setDiscontActiveStatus(true);
-                this.evaluateDiscontNormalOrientation(firstPrincipalDir, theta);
+                double x = cp.getSurfaceDirection().getElement(0);
+                double y = cp.getSurfaceDirection().getElement(1);
+                double[] aux = {x,y};
+                IVector normal = new IVector(aux);
+                normal.scale(1.0 / normal.norm());
+                this.setDiscontinuityNormalVector(normal);
                 this.updateBandwidthFromInelasticLaw();
+                
               }
-
+              
             }
 
-            if (((UnifiedConstitutiveModel) repr.getCm()).getFilter() instanceof SlfiCmSimoJu) {
-
-              IMatrix aux = am.getActiveInternalVariablesTensor(strain);
-              IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
-              IMatrix eigenvectors = new IMatrix(ievd.getV());
-              IMatrix eigenvalues = new IMatrix(ievd.getD());
-
-              int maxEingevaluePos = 0;
-              double e1 = 0.0;
-              double e2 = 0.0;
-              if (eigenvalues.getElement(0, 0) > eigenvalues.getElement(1, 1)) {
-                e1 = eigenvalues.getElement(0, 0);
-                e2 = eigenvalues.getElement(1, 1);
-              } else {
-                maxEingevaluePos = 1;
-                e1 = eigenvalues.getElement(1, 1);
-                e2 = eigenvalues.getElement(0, 0);
-              }
-
-              IVector firstPrincipalDir = new IVector(eigenvectors.getColumn(maxEingevaluePos));
-              firstPrincipalDir.setSize(am.getDominion());
-              firstPrincipalDir.scale(1.0 / firstPrincipalDir.norm());
-
-              double sin2Theta = -1.0 * e2 / (e1 - e2);
-              double theta = 0.0;
-              if (sin2Theta > 1.0) {
-                theta = 1.0;
-              } else if (sin2Theta >= 0.0 && sin2Theta <= 1.0) {
-                double sinTheta = Math.sqrt(sin2Theta);
-                theta = Math.asin(sinTheta);
-                if (prevDiscontNormal.norm() > 1e-3) {
-                  double alpha = Math.atan2(prevDiscontNormal.getElement(1), prevDiscontNormal.getElement(0));
-                  if (alpha > 0.5 * Math.PI && alpha < Math.PI) {
-                    theta = Math.PI - theta;
-                  }
-                  if (alpha < 0.0 && alpha > -0.5 * Math.PI) {
-                    theta = -1.0 * theta;
-                  }
-                  if (alpha < -0.5 * Math.PI && alpha > -1.0 * Math.PI) {
-                    theta = theta - Math.PI;
-                  }
-                }
-              }
-
-              double ett = (e1 - e2) * Math.sin(theta) * Math.sin(theta) + e2;
-
-              double gamma = 0.0;
-              if (am instanceof BemPlaneStress) {
-                gamma = this.getMaterial().getMaterialValues(Material.ELASTICITY);
-              } else if (am instanceof BemPlaneStrain) {
-                double nu = this.getMaterial().getMaterialValues(Material.POISSON);
-                gamma = this.getMaterial().getMaterialValues(Material.ELASTICITY) / (1.0 - nu * nu);
-              }
-
-              double h = 1.0 - dam - (r * ddamagedr);
-
-              double hcrit = (1.0 - dam) * (1.0 - (r * r / (r * r - gamma * ett * ett)));
-
-              if (hcrit >= h) {
-                // Bifurcation condition achieved.
-                ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setBifurcation(hcrit, r);
-                this.setDiscontActiveStatus(true);
-                this.evaluateDiscontNormalOrientation(firstPrincipalDir, theta);
-                this.updateBandwidthFromInelasticLaw();
-              }
-
-            }
+//            if (((UnifiedConstitutiveModel) repr.getCm()).getFilter() instanceof SlfiCmOliver) {
+//
+//              IMatrix aux = am.getActiveInternalVariablesTensor(strain);
+//              IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+//              IMatrix eigenvalues = new IMatrix(ievd.getD());
+//
+//              // e1 > e2: principal strains.
+//              int maxEingevaluePos = 0;
+//              double e1 = 0.0;
+//              double e2 = 0.0;
+//              if (eigenvalues.getElement(0, 0) > eigenvalues.getElement(1, 1)) {
+//                e1 = eigenvalues.getElement(0, 0);
+//                e2 = eigenvalues.getElement(1, 1);
+//              } else {
+//                maxEingevaluePos = 1;
+//                e1 = eigenvalues.getElement(1, 1);
+//                e2 = eigenvalues.getElement(0, 0);
+//              }
+//
+//              // e1p = <e1>, e2p = <e2>.
+//              double e1p = 0.0;
+//              if (e1 > 0.0) {
+//                e1p = e1;
+//              }
+//              double e2p = 0.0;
+//              if (e2 > 0.0) {
+//                e2p = e2;
+//              }
+//
+//              IMatrix eigenvectors = new IMatrix(ievd.getV());
+//
+//              IVector firstPrincipalDir = new IVector(eigenvectors.getColumn(maxEingevaluePos));
+//              firstPrincipalDir.setSize(am.getDominion());
+//              firstPrincipalDir.scale(1.0 / firstPrincipalDir.norm());
+//
+//              double sin2Theta = -1.0 * ((e2 * (e1p - e2p)) + (e2p * (e1 - e2))) / (2.0 * (e1 - e2) * (e1p - e2p));
+//              double theta = 0.0;
+//              if (sin2Theta > 1.0) {
+//                theta = 1.0;
+//              } else if (sin2Theta >= 0.0 && sin2Theta <= 1.0) {
+//                double sinTheta = Math.sqrt(sin2Theta);
+//                theta = Math.asin(sinTheta);
+//                if (prevDiscontNormal.norm() > 1e-3) {
+//                  double alpha = Math.atan2(prevDiscontNormal.getElement(1), prevDiscontNormal.getElement(0));
+//                  if (alpha > 0.5 * Math.PI && alpha < Math.PI) {
+//                    theta = Math.PI - theta;
+//                  }
+//                  if (alpha < 0.0 && alpha > -0.5 * Math.PI) {
+//                    theta = -1.0 * theta;
+//                  }
+//                  if (alpha < -0.5 * Math.PI && alpha > -1.0 * Math.PI) {
+//                    theta = theta - Math.PI;
+//                  }
+//                }
+//              }
+//
+//              double ett = (e1 - e2) * Math.sin(theta) * Math.sin(theta) + e2;
+//
+//              double ettp = (e1p - e2p) * Math.sin(theta) * Math.sin(theta) + e2p;
+//
+//              double gamma = 0.0;
+//              if (am instanceof BemPlaneStress) {
+//                gamma = this.getMaterial().getMaterialValues(Material.ELASTICITY);
+//              } else if (am instanceof BemPlaneStrain) {
+//                double nu = this.getMaterial().getMaterialValues(Material.POISSON);
+//                gamma = this.getMaterial().getMaterialValues(Material.ELASTICITY) / (1.0 - nu * nu);
+//              }
+//
+//              double h = 1.0 - dam - (r * ddamagedr);
+//
+//              double hcrit = (1.0 - dam) * (1.0 - (r * r / (r * r - gamma * ett * ettp)));
+//
+//              if (hcrit >= h) {
+//                // Bifurcation condition achieved.
+//                ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setBifurcation(hcrit, r);
+//                this.setDiscontActiveStatus(true);
+//                this.evaluateDiscontNormalOrientation(firstPrincipalDir, theta);
+//                this.updateBandwidthFromInelasticLaw();
+//              }
+//
+//            }
+//
+//            if (((UnifiedConstitutiveModel) repr.getCm()).getFilter() instanceof SlfiCmSimoJu) {
+//
+//              IMatrix aux = am.getActiveInternalVariablesTensor(strain);
+//              IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+//              IMatrix eigenvectors = new IMatrix(ievd.getV());
+//              IMatrix eigenvalues = new IMatrix(ievd.getD());
+//
+//              int maxEingevaluePos = 0;
+//              double e1 = 0.0;
+//              double e2 = 0.0;
+//              if (eigenvalues.getElement(0, 0) > eigenvalues.getElement(1, 1)) {
+//                e1 = eigenvalues.getElement(0, 0);
+//                e2 = eigenvalues.getElement(1, 1);
+//              } else {
+//                maxEingevaluePos = 1;
+//                e1 = eigenvalues.getElement(1, 1);
+//                e2 = eigenvalues.getElement(0, 0);
+//              }
+//
+//              IVector firstPrincipalDir = new IVector(eigenvectors.getColumn(maxEingevaluePos));
+//              firstPrincipalDir.setSize(am.getDominion());
+//              firstPrincipalDir.scale(1.0 / firstPrincipalDir.norm());
+//
+//              double sin2Theta = -1.0 * e2 / (e1 - e2);
+//              double theta = 0.0;
+//              if (sin2Theta > 1.0) {
+//                theta = 1.0;
+//              } else if (sin2Theta >= 0.0 && sin2Theta <= 1.0) {
+//                double sinTheta = Math.sqrt(sin2Theta);
+//                theta = Math.asin(sinTheta);
+//                if (prevDiscontNormal.norm() > 1e-3) {
+//                  double alpha = Math.atan2(prevDiscontNormal.getElement(1), prevDiscontNormal.getElement(0));
+//                  if (alpha > 0.5 * Math.PI && alpha < Math.PI) {
+//                    theta = Math.PI - theta;
+//                  }
+//                  if (alpha < 0.0 && alpha > -0.5 * Math.PI) {
+//                    theta = -1.0 * theta;
+//                  }
+//                  if (alpha < -0.5 * Math.PI && alpha > -1.0 * Math.PI) {
+//                    theta = theta - Math.PI;
+//                  }
+//                }
+//              }
+//
+//              double ett = (e1 - e2) * Math.sin(theta) * Math.sin(theta) + e2;
+//
+//              double gamma = 0.0;
+//              if (am instanceof BemPlaneStress) {
+//                gamma = this.getMaterial().getMaterialValues(Material.ELASTICITY);
+//              } else if (am instanceof BemPlaneStrain) {
+//                double nu = this.getMaterial().getMaterialValues(Material.POISSON);
+//                gamma = this.getMaterial().getMaterialValues(Material.ELASTICITY) / (1.0 - nu * nu);
+//              }
+//
+//              double h = 1.0 - dam - (r * ddamagedr);
+//
+//              double hcrit = (1.0 - dam) * (1.0 - (r * r / (r * r - gamma * ett * ett)));
+//
+//              if (hcrit >= h) {
+//                // Bifurcation condition achieved.
+//                ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setBifurcation(hcrit, r);
+//                this.setDiscontActiveStatus(true);
+//                this.evaluateDiscontNormalOrientation(firstPrincipalDir, theta);
+//                this.updateBandwidthFromInelasticLaw();
+//              }
+//
+//            }
 
           }
 
