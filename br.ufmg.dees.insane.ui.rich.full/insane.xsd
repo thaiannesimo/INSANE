@@ -8,9 +8,9 @@
   <xs:element name="Insane">
     <xs:complexType>
       <xs:all>
-        <xs:element minOccurs="1" ref="SimulationManager" />
+        <xs:element minOccurs="0" ref="SimulationManager" />
         <xs:element minOccurs="0" ref="Solution" />
-        <xs:element minOccurs="1" ref="Model" />
+        <xs:element minOccurs="0" ref="Model" />
         <xs:element minOccurs="0" ref="LoadingList" />
         <xs:element minOccurs="0" ref="RestraintsList" />
         <xs:element minOccurs="0" ref="ScalarFunctions" />
@@ -2522,22 +2522,30 @@
   </xs:element>
     
   <!-- ************************************************************************************************************************** -->
-  <!-- XML Schema for ADAPTIVITY_INFO-->
+  <!-- XML Schema for ADAPTIVITY_INFO -->
   <!-- ************************************************************************************************************************** -->
   <xs:element name="AdaptivityInfo">
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" ref="AdaptivityCriterion" />
-        <xs:element minOccurs="1" ref="WindowWidth" />
-        <xs:element minOccurs="1" ref="WindowHeight" />
-        <xs:element minOccurs="1" ref="WindowCenterPoint" />
+        <xs:element minOccurs="1" ref="Window" />
         <xs:element minOccurs="1" ref="MeshRefinementType" />
         <xs:element minOccurs="0" ref="NumberOfDivisions" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   
-  <xs:element name="AdaptivityCriterion" type="xs:integer"/>
+  <xs:element name="Window">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" ref="WindowWidth" />
+        <xs:element minOccurs="1" ref="WindowHeight" />
+        <xs:element minOccurs="1" ref="WindowCenterPoint" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="AdaptivityCriterion" type="xs:string"/>
   <xs:element name="WindowWidth" type="xs:double"/>
   <xs:element name="WindowHeight" type="xs:double"/>
   <xs:element name="WindowCenterPoint" type="xs:string"/>
@@ -2629,11 +2637,15 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="1" ref="Solution"/>
+        <xs:element minOccurs="1" ref="LocalProblemParameters"/>
+        <xs:element minOccurs="0" ref="EnrichedGlobalNodes"/>
         <xs:element minOccurs="0" ref="SolverInfo"/>
         <xs:element minOccurs="0" ref="SetuperInfo"/>
         <xs:element minOccurs="0" ref="CrackPropagationInfo"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  
+  <xs:element name="EnrichedGlobalNodes" type="xs:string"/>
   
 </xs:schema>

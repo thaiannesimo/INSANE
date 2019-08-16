@@ -149,7 +149,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected int crackPropagationSteps;
   protected String evaluationModel;
   protected boolean isAdaptiveLocalModel = true;
-  protected boolean convergencekII = false;
+  protected boolean convergencekII;
 
   /**
    * The type of mesh refinement of the local model - Transfinite Mapping or
@@ -171,6 +171,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    * Triggers the solution of a Global-Local analysis.
    * 
    * @author Gabriela Fonseca
+   * @throws Exception 
    */
   public abstract void execute();
 

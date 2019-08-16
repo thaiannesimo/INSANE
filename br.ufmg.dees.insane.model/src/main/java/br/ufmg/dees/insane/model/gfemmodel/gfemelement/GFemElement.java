@@ -66,8 +66,8 @@ public class GFemElement extends ParametricElement {
   private static final long serialVersionUID = 1L;
 
   /**
-   * The key talking for do values interpolation (load, restraints, ...) from element shape
-   * function.
+   * The key talking for do values interpolation (load, restraints, ...) from
+   * element shape function.
    */
   public static final String VALUES_INTERPOLATION_FROM_ELEMENT = "VALUES_INTERPOLATION_FROM_ELEMENT";
 
@@ -82,29 +82,32 @@ public class GFemElement extends ParametricElement {
   public static final String LOCAL_ELEMENTS = "LOCAL_ELEMENTS";
 
   /**
-   * The key informing how boundary from global element will transfer to local element. 0->don't
-   * transfer any information 1->transfer original Dirichlet boundary 2->transfer original Neumann
-   * boundary 3->transfer Dirichlet global answer 4->transfer Neumann global answer 5->transfer
-   * Dirichlet and Neumann global answer
+   * The key informing how boundary from global element will transfer to local
+   * element. 0->don't transfer any information 1->transfer original Dirichlet
+   * boundary 2->transfer original Neumann boundary 3->transfer Dirichlet global
+   * answer 4->transfer Neumann global answer 5->transfer Dirichlet and Neumann
+   * global answer
    */
   public static final String BOUNDARY_INFORMATION = "BOUNDARY_INFORMATION";
 
   /**
-   * The key informing in which step the element is been analysed. step 1-->global analysis step
-   * 2-->local analysis step 3-->global analysis using local enrichment
+   * The key informing in which step the element is been analysed. step
+   * 1-->global analysis step 2-->local analysis step 3-->global analysis using
+   * local enrichment
    */
   public static final String STEP_GL = "STEP_GL";
 
   /**
-   * The key informing what is the local name that the element is inside. null-->global element (no
-   * information about local) something-->the name of the local model (which was informed in input
-   * file)
+   * The key informing what is the local name that the element is inside.
+   * null-->global element (no information about local) something-->the name of
+   * the local model (which was informed in input file)
    */
   public static final String LOCAL_NAME = "LOCAL_NAME";
 
   /**
-   * The key informing what local elements are twins with the slave local element. null-->global
-   * element (no information about local) something-->twins elements
+   * The key informing what local elements are twins with the slave local
+   * element. null-->global element (no information about local)
+   * something-->twins elements
    */
   public static final String LOCAL_TWINS = "LOCAL_TWINS";
 
@@ -133,12 +136,10 @@ public class GFemElement extends ParametricElement {
   public IVector getPointInternalVariables(Degeneration dg) {
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     IVector displ = new IVector(this.getStateVariables());
-    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(
-        ((EnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
+    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((EnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
     IMatrix matrixB;
     IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
-    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG,
-        elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
+    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
         ((EnrichedShape) this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     return (matrixB.mul(t.mul(displ)));
@@ -148,14 +149,29 @@ public class GFemElement extends ParametricElement {
    * Return the Internal Variables in a provided point.
    * 
    * @param a The array containing the tree natural coordinates of the point.
-   * @return iv The IVector containing the internal variables in a provided point
+   * @return iv The IVector containing the internal variables in a provided
+   *         point
+   * @author Modified by Gabriela Fonseca 06/08/2019 -- strain energy of each
+   *         element.
    */
   public IVector getPointInternalVariables(double[] a) {
-    IMatrix c = this.getCartesianNodalCoordsMatrix();
 
-    IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
+    // Quem chama aqui é o filho! this = filho
+    
+    GFemElement e;
+    if (((GFemElement) this).isStep3()) {
+      GFemElement elementFather = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
+      e = elementFather;
+    } else {
+      e = this;
+    }
+
+    IMatrix c = e.getCartesianNodalCoordsMatrix();
+
+    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom()); // do pai, para a multiplicação bxdispl ser correta.
     t.setIdentity();
 
+    // Aqui o filho tem que chamar os métodos, para calcular B do pai
     IMatrix matrixB;
     IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
     IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(a, c);
@@ -163,16 +179,19 @@ public class GFemElement extends ParametricElement {
     matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
     matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
 
-    IVector displ = new IVector(this.getStateVariables());
+    // Aqui são os deslocamentos do elemento pai
+    IVector displ = new IVector(e.getStateVariables());
     return (matrixB.mul(t.mul(displ)));
   }
 
   /**
    * Return the Internal Variables in a provided point.
    * 
-   * @param a The array containing the tree natural coordinates of the point (GlobalElement).
+   * @param a The array containing the tree natural coordinates of the point
+   *          (GlobalElement).
    * @param e ElementSon where parameter a can be found.
-   * @return iv The IVector containing the internal variables in a provided point
+   * @return iv The IVector containing the internal variables in a provided
+   *         point
    */
   public IVector getPointInternalVariables(double[] a, Element e) {
     IMatrix c = this.getCartesianNodalCoordsMatrix();
@@ -189,8 +208,7 @@ public class GFemElement extends ParametricElement {
     locFatherInGlobal.mult(originalShapeFunction, cN);
 
     // --/--passndo a coordenada g do global para o local
-    double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
-        .getCoords();
+    double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1))).getCoords();
     // --/--
 
     IMatrix matrixB;
@@ -205,20 +223,21 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This
-   * method places all Extrapolated Internal Variables at each node in one column of output matrix.
+   * Return the IMatrix containing the Extrapolated Internal Variables in all
+   * element nodes. This method places all Extrapolated Internal Variables at
+   * each node in one column of output matrix.
    * 
-   * @param key The key of the internal values of the element (ex: strains -> Key = IVAR, stresses
-   *        -> Key = DIVAR).
+   * @param key The key of the internal values of the element (ex: strains ->
+   *          Key = IVAR, stresses -> Key = DIVAR).
    * @param nRow number of values
    * @param nCols number of integration points
    * @param isNormalized indicates if the extrapolated values are normalized
    * @param supValue superior value of normalization
    * @param infValue inferior value of normalization
-   * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+   * @return nodalInternalVar The Extrapolated Internal Variables in all element
+   *         nodes.
    */
-  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue,
-      double infValue) {
+  public IMatrix getExtrapolatedValues(String key, int nRow, int nCols, boolean isNormalized, double supValue, double infValue) {
     ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
     IMatrix allValues = new IMatrix(nRow, nCols);
     for (int i = 0; i < nCols; i++) {
@@ -272,8 +291,7 @@ public class GFemElement extends ParametricElement {
       int nDof = dofLabels.getSize();
       for (int i = 0; i < nDof; i++) {
         if (nDof == elm.getGlobalAnalysisModel().getNumberOfDof(1)) {
-          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE)
-              .getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
+          elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDofIndexes().getIntPointValue(i));
         } else {
           elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
         }
@@ -289,7 +307,8 @@ public class GFemElement extends ParametricElement {
    * 
    * @param a The array containing the tree natural coordinates of the point.
    * @param e element.
-   * @return iv The IVector containing the internal variables in a provided point
+   * @return iv The IVector containing the internal variables in a provided
+   *         point
    * @throws Exception e.
    */
   public IVector getPointDualInternalVariables(double[] a, Element e) throws Exception {
@@ -307,8 +326,7 @@ public class GFemElement extends ParametricElement {
     locFatherInGlobal.mult(originalShapeFunction, cN);
 
     // --/--passndo a coordenada g do global para o local
-    double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
-        .getCoords();
+    double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1))).getCoords();
     // --/--
 
     IMatrix matrixB;
@@ -329,7 +347,8 @@ public class GFemElement extends ParametricElement {
    * Return the Stresses in a provided point.
    * 
    * @param a The array containing the tree natural coordinates of point.
-   * @return sigma The IVector containing the dual internal variables in a provided point
+   * @return sigma The IVector containing the dual internal variables in a
+   *         provided point
    * @throws Exception An Exception can be thrown
    */
   public IVector getPointDualInternalVariables(double[] a) throws Exception {
@@ -341,7 +360,8 @@ public class GFemElement extends ParametricElement {
    * 
    * @param a The array containing the tree natural coordinates of point.
    * @param directionVector direction.
-   * @return sigma The IVector containing the dual internal variables in a provided point
+   * @return sigma The IVector containing the dual internal variables in a
+   *         provided point
    */
   public IVector getPointTraction(double[] a, IVector directionVector) {
 
@@ -370,17 +390,17 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Return the IMatrix containing the Internal Variables in all element nodes. This method places
-   * all Internal Variables at each node in one column of output matrix. This method was modified
-   * from original because for Gfem process is necessary add new parameters (incidence and
-   * naturalCoords in Global coords)
+   * Return the IMatrix containing the Internal Variables in all element nodes.
+   * This method places all Internal Variables at each node in one column of
+   * output matrix. This method was modified from original because for Gfem
+   * process is necessary add new parameters (incidence and naturalCoords in
+   * Global coords)
    * 
    * @return nodalInternalVar The Internal Variables in all element nodes.
    */
   public IMatrix getNodalPointInternalVariables() {
     IMatrix natCoords = this.getShape().getNaturalNodalCoords();
-    IMatrix nodalInternalVar = new IMatrix(this.getAnalysisModel().getNumberOfInternalVariables(),
-        natCoords.getNumCol());
+    IMatrix nodalInternalVar = new IMatrix(this.getAnalysisModel().getNumberOfInternalVariables(), natCoords.getNumCol());
     double[] aNodeNatCoord = new double[natCoords.getNumRow()];
     // to nodal points
     for (int i = 0; i < natCoords.getNumCol(); i++) {
@@ -394,16 +414,16 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Return the IMatrix containing the Internal Variables in all element nodes. This method places
-   * all Internal Variables at each node in one column of output matrix.
+   * Return the IMatrix containing the Internal Variables in all element nodes.
+   * This method places all Internal Variables at each node in one column of
+   * output matrix.
    * 
    * @return nodalInternalVar The Internal Variables in all element nodes.
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getNodalPointDualInternalVariables() throws Exception {
     IMatrix natCoords = this.getShape().getNaturalNodalCoords();
-    IMatrix nodalDualInternalVar = new IMatrix(this.getAnalysisModel().getNumberOfDualInternalVariables(),
-        natCoords.getNumCol());
+    IMatrix nodalDualInternalVar = new IMatrix(this.getAnalysisModel().getNumberOfDualInternalVariables(), natCoords.getNumCol());
     double[] aNodeNatCoord = new double[natCoords.getNumRow()];
     // this for is to look for all nodal points
     for (int i = 0; i < natCoords.getNumCol(); i++) {
@@ -535,10 +555,12 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Returns the Node in the specified position of the incidence of this Element.
+   * Returns the Node in the specified position of the incidence of this
+   * Element.
    * 
    * @param a The position of the desired Node in the incidence.
-   * @return The Node in the specified position of the incidence of this Element.
+   * @return The Node in the specified position of the incidence of this
+   *         Element.
    */
   public ElementNode getNode(int a) {
     return (this.elm.getNode(a));
@@ -688,27 +710,33 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Returns the incremental form of matrix A of this Element in the global coords.
+   * Returns the incremental form of matrix A of this Element in the global
+   * coords.
    * 
-   * @return The incremental form of matrix A of this Element in the global coords.
+   * @return The incremental form of matrix A of this Element in the global
+   *         coords.
    */
   public IMatrix getIncrementalA() {
     return this.getProblemDriver().getIncrementalA(this);
   }
 
   /**
-   * Returns the incremental form of matrix B of this Element in the global coords.
+   * Returns the incremental form of matrix B of this Element in the global
+   * coords.
    * 
-   * @return The incremental form of matrix B of this Element in the global coords.
+   * @return The incremental form of matrix B of this Element in the global
+   *         coords.
    */
   public IMatrix getIncrementalB() {
     return this.elm.getIncrementalB();
   }
 
   /**
-   * Returns the incremental form of matrix C of this Element in the global coords.
+   * Returns the incremental form of matrix C of this Element in the global
+   * coords.
    * 
-   * @return The incremental form of matrix C of this Element in the global coords.
+   * @return The incremental form of matrix C of this Element in the global
+   *         coords.
    * @throws Exception An Exception can be thrown
    */
   public IMatrix getIncrementalC() throws Exception {
@@ -880,7 +908,8 @@ public class GFemElement extends ParametricElement {
    * Return the Almansi Internal Variables in a provided point.
    * 
    * @param dg The Degeneration located in the point.
-   * @return The IVector containing the Almansi Internal Variables in a provided point
+   * @return The IVector containing the Almansi Internal Variables in a provided
+   *         point
    */
   public IVector getPointAlmansiInternalVariables(Degeneration dg) {
     return this.elm.getPointAlmansiInternalVariables(dg);
@@ -890,7 +919,8 @@ public class GFemElement extends ParametricElement {
    * Return the Green Internal Variables in a provided point.
    * 
    * @param dg The Degeneration located in the point.
-   * @return The IVector containing the Gree Internal Variables in a provided point
+   * @return The IVector containing the Gree Internal Variables in a provided
+   *         point
    */
   public IVector getPointGreenInternalVariables(Degeneration dg) {
     return this.elm.getPointGreenInternalVariables(dg);
@@ -900,44 +930,48 @@ public class GFemElement extends ParametricElement {
    * Return the Internal Variables in a provided degeneration.
    * 
    * @param dg The degeneration.
-   * @return The IVector containing the InternalVariables in a provided degeneration
+   * @return The IVector containing the InternalVariables in a provided
+   *         degeneration
    */
   public IVector getDegenerationInternalVariables(Degeneration dg) {
     return this.elm.getDegenerationInternalVariables(dg);
   }
 
   /**
-   * Return the Internal Variables in a provided material point of a degeneration.
+   * Return the Internal Variables in a provided material point of a
+   * degeneration.
    * 
    * @param dg The degeneration.
    * @param mplabel The material point label.
    * @param mp The material point label.
-   * @return The IVector containing the InternalVariables in a provided material point of a
-   *         degeneration.
+   * @return The IVector containing the InternalVariables in a provided material
+   *         point of a degeneration.
    */
   public IVector getMpInternalVariables(Degeneration dg, String mplabel, MaterialPoint mp) {
     return this.elm.getMpInternalVariables(dg, mplabel, mp);
   }
 
   /**
-   * Return the Internal Variables in a provided material point of a degeneration.
+   * Return the Internal Variables in a provided material point of a
+   * degeneration.
    * 
    * @param dg The degeneration.
    * @param mplabel The material point label.
-   * @return The IVector containing the InternalVariables in a provided material point of a
-   *         degeneration.
+   * @return The IVector containing the InternalVariables in a provided material
+   *         point of a degeneration.
    */
   public IVector getMpInternalVariables(Degeneration dg, String mplabel) {
     return this.elm.getMpInternalVariables(dg, mplabel);
   }
 
   /**
-   * Return the Dual Internal Variables in a provided material point of a degeneration.
+   * Return the Dual Internal Variables in a provided material point of a
+   * degeneration.
    * 
    * @param dg The degeneration.
    * @param mplabel The material point label.
-   * @return sigma The IVector containing the DualInternalVariables in a provided material point of
-   *         a degeneration.
+   * @return sigma The IVector containing the DualInternalVariables in a
+   *         provided material point of a degeneration.
    * @throws Exception An Exception can be thrown
    */
   public IVector getMpDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
@@ -1039,9 +1073,9 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Tells the element that the non-linear analysis iteration has ended. Then, the element makes
-   * what he is supposed to do (default: does nothing).<br> Used in FrameElement non-linear
-   * analysis.
+   * Tells the element that the non-linear analysis iteration has ended. Then,
+   * the element makes what he is supposed to do (default: does nothing).<br>
+   * Used in FrameElement non-linear analysis.
    */
   public void setIterationEnd() {
   }
@@ -1065,8 +1099,9 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Sets the dof indexes in the element according with global analysis model.<br> Method must be
-   * called after the method init() of the element.
+   * Sets the dof indexes in the element according with global analysis
+   * model.<br>
+   * Method must be called after the method init() of the element.
    */
   public void setElementGlobalIndexes() {
     this.elm.setElementGlobalIndexes();
@@ -1076,7 +1111,8 @@ public class GFemElement extends ParametricElement {
    * Generates a list of the elements that combine with a given analysis model.
    * 
    * @param am The given analysis model
-   * @return An array with the elements that combine with the given analysis model
+   * @return An array with the elements that combine with the given analysis
+   *         model
    */
   public static ArrayList<Element> getCombinables(AnalysisModel am) {
     ArrayList<Element> elementList = new ArrayList<Element>();
@@ -1164,9 +1200,9 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Inits the integration order of this element with the default integration order informed by the
-   * shape. If another integration order was previously informed, as to reduce it, this method does
-   * nothing.
+   * Inits the integration order of this element with the default integration
+   * order informed by the shape. If another integration order was previously
+   * informed, as to reduce it, this method does nothing.
    */
   private void initIntegrationOrder() {
     int[] integrationOrder = this.elm.getIntegrationOrder();
@@ -1264,17 +1300,14 @@ public class GFemElement extends ParametricElement {
     boolean isEnriched = false;
     for (int i = 0; i < this.getIncidence().size(); i++) {
       for (int j = 0; j < this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE").size(); j++) {
-        if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE")
-            .get(j) instanceof GlobalLocalEnrichment) {
+        if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE").get(j) instanceof GlobalLocalEnrichment) {
           isEnriched = true;
         } else {
-          
-          //GMF - Stable Global-Local Enrichment:
-          
-          if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE")
-              .get(j) instanceof StableEnrichmentType) {
-            StableEnrichmentType stableEnrich = (StableEnrichmentType) this.getIncidence().get(i).getNode()
-                .getArrayNodeValues("ENRICHMENT_TYPE").get(j);
+
+          // GMF - Stable Global-Local Enrichment:
+
+          if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE").get(j) instanceof StableEnrichmentType) {
+            StableEnrichmentType stableEnrich = (StableEnrichmentType) this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE").get(j);
             if (stableEnrich.getEnrich() instanceof GlobalLocalEnrichment) {
               isEnriched = true;
             }
@@ -1295,8 +1328,7 @@ public class GFemElement extends ParametricElement {
     ArrayList<ElementNode> nodesEnriched = new ArrayList<ElementNode>();
     for (int i = 0; i < this.getIncidence().size(); i++) {
       for (int j = 0; j < this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE").size(); j++) {
-        if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE")
-            .get(j) instanceof GlobalLocalEnrichment) {
+        if (this.getIncidence().get(i).getNode().getArrayNodeValues("ENRICHMENT_TYPE").get(j) instanceof GlobalLocalEnrichment) {
           nodesEnriched.add(this.getIncidence().get(i));
         }
       }
@@ -1356,10 +1388,10 @@ public class GFemElement extends ParametricElement {
    * Return the traction in a provided point.
    * 
    * @author Larissa Novelli
-   * 
    * @param a The array containing the tree natural coordinates of point.
    * @param directionVector direction.
-   * @return sigma The IVector containing the dual internal variables in a provided point
+   * @return sigma The IVector containing the dual internal variables in a
+   *         provided point
    */
   public IVector getPointTraction2(double[] a, IVector directionVector, Element eSon) {
 
@@ -1391,9 +1423,9 @@ public class GFemElement extends ParametricElement {
    * Return the Internal Variables in a provided point.
    * 
    * @author Larissa Novelli
-   * 
    * @param a The array containing the tree natural coordinates of the point.
-   * @return iv The IVector containing the internal variables in a provided point
+   * @return iv The IVector containing the internal variables in a provided
+   *         point
    */
   public IVector getPointInternalVariables2(double[] a, Element eSon) {
     IMatrix c = this.getCartesianNodalCoordsMatrix();
@@ -1416,20 +1448,16 @@ public class GFemElement extends ParametricElement {
    * Return the Internal Variables in a provided point.
    * 
    * @author Larissa Novelli
-   * 
    * @param dg The Degeneration located in the point.
    * @return The IVector containing the Internal Variables in a provided point
    */
   public IVector getPointInternalVariables2(Degeneration dg, Element eSon) {
     double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
     IVector displ = new IVector(this.getStateVariables());
-    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(
-        ((NewEnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this, eSon),
-        this.getCartesianNodalCoordsMatrix());
+    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((NewEnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this, eSon), this.getCartesianNodalCoordsMatrix());
     IMatrix matrixB;
     IMatrix dG = ((NewEnrichedShape) this.getShape()).getDerivedShapeFunction(a, this, eSon);
-    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG,
-        elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
+    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
         ((NewEnrichedShape) this.getShape()).getShapeFunction(a, this, eSon), this.getCartesianNodalCoordsMatrix());
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     return (matrixB.mul(t.mul(displ)));
@@ -1439,20 +1467,16 @@ public class GFemElement extends ParametricElement {
    * Return the Internal Variables in a provided point.
    * 
    * @author Larissa Novelli
-   * 
    * @param dg The Degeneration located in the point.
    * @return The IVector containing the Internal Variables in a provided point
    */
   public IVector getPointInternalVariablesAdditionalRepresentation(Degeneration dg, Element eSon) {
     double[] a = ((GlobalLocalDegeneration) dg).getAdditionalRepresentation().getNaturalcoords().toDouble();
     IVector displ = new IVector(this.getStateVariables());
-    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(
-        ((NewEnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this, eSon),
-        this.getCartesianNodalCoordsMatrix());
+    IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((NewEnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this, eSon), this.getCartesianNodalCoordsMatrix());
     IMatrix matrixB;
     IMatrix dG = ((NewEnrichedShape) this.getShape()).getDerivedShapeFunction(a, this, eSon);
-    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG,
-        elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
+    matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()),
         ((NewEnrichedShape) this.getShape()).getShapeFunction(a, this, eSon), this.getCartesianNodalCoordsMatrix());
     matrixB = dg.internalVariableOperatorModifier(matrixB);
     return (matrixB.mul(t.mul(displ)));

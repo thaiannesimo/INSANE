@@ -1,15 +1,22 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
+import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.notifications.OutputEvent;
 
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * This class runs a Global-Local analysis with a LEFM crack propagation .
@@ -19,7 +26,6 @@ import java.util.ArrayList;
  * The local model is built on the scope of "solveLocalProblem()" method.
  * <p>
  * *NOTE*: This simulation considers only one (fixed or adaptive) local problem
- * .
  * <p>
  * *NOTE*: Works only for two-dimensional problems.
  * 
@@ -72,6 +78,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    * propagation.
    * 
    * @author Gabriela Fonseca and Humberto Monteiro
+   * @throws Exception
    */
   @Override
   public void execute() {
@@ -96,6 +103,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // LOOP OVER CRACK PROPAGATION STEPS
 
       for (int stepNumber = 0; stepNumber < this.getCrackPropagationSteps(); stepNumber++) {
+        
+        this.allkI.clear();
+        this.allkII.clear();
+        
         long parcialStartTime = System.currentTimeMillis();
 
         this.stepNumber = stepNumber;
@@ -135,6 +146,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    * Executes the solution of Global-Local Cycles - until the convergence of kI.
    * 
    * @author Gabriela Fonseca
+   * @throws Exception
    */
   public void solveGlobalLocalCycles() {
 
@@ -175,6 +187,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE ENRICHED GLOBAL PROBLEM
     this.solveEnrichedGlobalProblem();
+
     sendMessage();
 
     // Updates the cycle number:
@@ -215,15 +228,15 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       sendMessage();
 
       // Updates the last values of kI (for convergence analysis):
-      double kICurrentCycle;
-      double kIPreviousCycle;
-      double kIICurrentCycle;
-      double kIIPreviousCycle;
-      double tolerancekI;
-      double tolerancekII;
+      double kICurrentCycle = 0.0;
+      double kIPreviousCycle = 0.0;
+      double kIICurrentCycle = 0.0;
+      double kIIPreviousCycle = 0.0;
+      double tolerancekI = 0.0;
+      double tolerancekII = 0.0;
 
       // Mix mode analysis
-      if (this.convergencekII = true) {
+      if (this.isConvergencekII() == true) {
         kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
         kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
         tolerancekI = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
@@ -335,6 +348,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
    * Runs the third stage of a Linear Global-Local analysis.
    * 
    * @author Gabriela Fonseca and Humberto Monteiro
+   * @throws Exception
    */
   public void solveEnrichedGlobalProblem() {
 
@@ -351,16 +365,105 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     globalSolution.setSolverType(this.getGlobalSolverType());
 
     try {
-
       globalSolution.execute();
-      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
-
-      IVector displacements = globalAssembler.getXu();
-      System.out.println("\nDisplacements: \n" + displacements);
-
     } catch (Exception e) {
+      // TODO Auto-generated catch block
       e.printStackTrace();
     }
+
+    // -----------------------------
+
+    System.out.println("\nEnergia de Deformação por elemento: \n");
+
+    ArrayList<Element> blendingElements = new ArrayList<Element>();
+
+    ArrayList<Node> enrichedGlNodes = this.getGlobalEnrichedNodes();
+    int numberOfEnrichedNodes = enrichedGlNodes.size();
+
+    for (int a = 0; a < numberOfEnrichedNodes; a++) {
+
+      Node auxNode = enrichedGlNodes.get(a);
+
+      ArrayList<Element> blendingElements1 = this.getGlobalLocalDataManager().getGlobalNodeCloud(auxNode);
+
+      for (int b = 0; b < blendingElements1.size(); b++) {
+        Element auxE = blendingElements1.get(b);
+
+        if (!blendingElements.contains(auxE)) {
+          blendingElements.add(auxE);
+        }
+      }
+    }
+
+    IMatrix originalDerivedShapeFunction = new IMatrix();
+
+    for (int i = 0; i < blendingElements.size(); i++) {
+
+      Element auxPai = blendingElements.get(i);
+
+      ListIterator<Element> le = ((ArrayList<Element>) auxPai.getElementValues("LOCAL_ELEMENTS")).listIterator();
+
+      double strainEnergyElement = 0;
+
+      while (le.hasNext()) {
+
+        Element aux = le.next();
+
+        ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
+        GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
+        IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
+        EnrichedShape shape = (EnrichedShape) aux.getShape();
+
+        while (gns.hasNext()) {
+          Degeneration degeneration = gns.next();
+          double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble(); // ver
+                                                                                                   // se
+                                                                                                   // está
+                                                                                                   // correto:
+                                                                                                   // PG
+                                                                                                   // do
+                                                                                                   // filho.
+          // Creio que está correto, pois EnrichedShape recebe PG em coord.
+          // naturais do filho e faz a troca para o sistema do pai
+
+          originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+          double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+          double weight = degeneration.getRepresentation().getWeight();
+          double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+          double coeff = aux.getElmCoefficient();
+          IVector stresses = null;
+          try {
+            stresses = aux.getPointDualInternalVariables(naturalCoords);
+          } catch (Exception e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+          }
+          IVector strains = aux.getPointInternalVariables(naturalCoords);
+          double u = stresses.getElement(0) * strains.getElement(0) + stresses.getElement(1) * strains.getElement(1) + stresses.getElement(2) * strains.getElement(2);
+          u = u * 0.5 * jac * weight * coeff * integrationFactor; // soma de u
+                                                                  // pelos PG
+                                                                  // dos
+                                                                  // elementos
+                                                                  // filhos
+                                                                  // (loop nos
+                                                                  // filhos +
+                                                                  // loop nos
+                                                                  // PG do
+                                                                  // filho)
+
+          strainEnergyElement += u;
+        }
+
+      }
+
+      System.out.println("Strain Energy of Element " + auxPai.getLabel() + " " + strainEnergyElement);
+    }
+    // ----------------------------------------
+
+    globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+
+    IVector displacements = globalAssembler.getXu();
+    System.out.println("\nDisplacements: \n" + displacements);
 
   }
 
