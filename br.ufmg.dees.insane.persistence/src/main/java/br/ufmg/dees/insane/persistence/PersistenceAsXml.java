@@ -9262,14 +9262,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMaterial.addChild(elmBethaRef);
         }
         if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_FOCAL_1)) {
-          OMElement elmEPSfocal = fac.createOMElement("EPS_FOCAL_1", omNs);
-          elmEPSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_1))));
-          elmMaterial.addChild(elmEPSfocal);
+          OMElement elmEpsfocal = fac.createOMElement("EPS_FOCAL_1", omNs);
+          elmEpsfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_1))));
+          elmMaterial.addChild(elmEpsfocal);
         }
         if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_FOCAL_2)) {
-          OMElement elmEPSfocal = fac.createOMElement("EPS_FOCAL_2", omNs);
-          elmEPSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_2))));
-          elmMaterial.addChild(elmEPSfocal);
+          OMElement elmEpsfocal = fac.createOMElement("EPS_FOCAL_2", omNs);
+          elmEpsfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_2))));
+          elmMaterial.addChild(elmEpsfocal);
         }
         if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.S_FOCAL_1)) {
           OMElement elmSfocal = fac.createOMElement("S_FOCAL_1", omNs);
@@ -9281,10 +9281,30 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_2))));
           elmMaterial.addChild(elmSfocal);
         }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_FOCAL_T)) {
+          OMElement elmEpsfocal = fac.createOMElement("EPS_FOCAL_T", omNs);
+          elmEpsfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_T))));
+          elmMaterial.addChild(elmEpsfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_FOCAL_C)) {
+          OMElement elmEpsfocal = fac.createOMElement("EPS_FOCAL_C", omNs);
+          elmEpsfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_C))));
+          elmMaterial.addChild(elmEpsfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.S_FOCAL_T)) {
+          OMElement elmSfocal = fac.createOMElement("S_FOCAL_T", omNs);
+          elmSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_T))));
+          elmMaterial.addChild(elmSfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.S_FOCAL_C)) {
+          OMElement elmSfocal = fac.createOMElement("S_FOCAL_C", omNs);
+          elmSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_C))));
+          elmMaterial.addChild(elmSfocal);
+        }
         if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.ED)) {
-          OMElement elmED = fac.createOMElement("ED", omNs);
-          elmED.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.ED))));
-          elmMaterial.addChild(elmED);
+          OMElement elmEd = fac.createOMElement("ED", omNs);
+          elmEd.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.ED))));
+          elmMaterial.addChild(elmEd);
         }        
         //livia end
         
