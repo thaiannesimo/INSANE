@@ -4563,12 +4563,13 @@ public class SurfaceDiscontinuityByGfem {
     double kapa = 3.0 - (4.0 * nu);
     double transverseElasticityModulus = (longitudinalElasticityModulus) / (2.0 * (1.0 + nu));
     IVector n1 = null;
-    if (this.globalCrackFrontTangentVector != null) {
-      
+    boolean n1IsFixed = false;
+    if (this.globalCrackFrontTangentVector != null && this.globalCrackFrontTangentVector.length == 3) {
       n1 = new IVector(3);
       n1.setElement(0, this.globalCrackFrontTangentVector[0]);
       n1.setElement(1, this.globalCrackFrontTangentVector[1]);
       n1.setElement(2, this.globalCrackFrontTangentVector[2]);
+      n1IsFixed = true;
     }
     ListIterator<Vertex> vertices = this.getSurfaceTip().listIterator();
     while (vertices.hasNext()) {
@@ -4580,7 +4581,7 @@ public class SurfaceDiscontinuityByGfem {
           
           // Finds the intersection between two planes
           // Normal vector of plane 1: the tangent vector of vertex
-          if (n1 == null) {
+          if (!n1IsFixed) {
             n1 = vertex.getTangentVector();
           }
           // Point on the plane 1: the vertex coordinates
