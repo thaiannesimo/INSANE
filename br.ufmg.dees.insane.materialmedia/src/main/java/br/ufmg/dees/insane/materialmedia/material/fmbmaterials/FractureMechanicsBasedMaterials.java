@@ -131,6 +131,26 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public static final String R = "R";
   
   /**
+   * Stress on the focal point - Popovics e Saenz - COMPRESSION.
+   */
+  public static final String S_FOCAL_C = "S_FOCAL_C";
+  
+  /**
+   * Stain on the focal point - Popovics e Saenz - COMPRESSION.
+   */
+  public static final String EPS_FOCAL_C = "EPS_FOCAL_C";
+  
+  /**
+   * Stress on the focal point - Popovics e Saenz - TENSION.
+   */
+  public static final String S_FOCAL_T = "S_FOCAL_T";
+  
+  /**
+   * Stain on the focal point - Popovics e Saenz - TENSION.
+   */
+  public static final String EPS_FOCAL_T = "EPS_FOCAL_T";
+  
+  /**
    * Stress on the focal point - Popovics e Saenz - direction 1.
    */
   public static final String S_FOCAL_1 = "S_FOCAL_1";
