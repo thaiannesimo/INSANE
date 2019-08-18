@@ -565,6 +565,10 @@
         <xs:element minOccurs="0" ref="EPS_FOCAL_1" />
         <xs:element minOccurs="0" ref="S_FOCAL_2" />
         <xs:element minOccurs="0" ref="EPS_FOCAL_2" />
+        <xs:element minOccurs="0" ref="S_FOCAL_C" />
+        <xs:element minOccurs="0" ref="EPS_FOCAL_C" />
+        <xs:element minOccurs="0" ref="S_FOCAL_T" />
+        <xs:element minOccurs="0" ref="EPS_FOCAL_T" />
         <xs:element minOccurs="0" ref="ED" />
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
@@ -712,6 +716,10 @@
   <xs:element name="EPS_FOCAL_1" type="xs:double" />
   <xs:element name="S_FOCAL_2" type="xs:double" />
   <xs:element name="EPS_FOCAL_2" type="xs:double" />
+    <xs:element name="S_FOCAL_C" type="xs:double" />
+  <xs:element name="EPS_FOCAL_C" type="xs:double" />
+  <xs:element name="S_FOCAL_T" type="xs:double" />
+  <xs:element name="EPS_FOCAL_T" type="xs:double" />
   <xs:element name="ED" type="xs:double" />
   
   <xs:element name="ShearProperties">
