@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.VolumetricMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -276,7 +276,7 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
     this.unLoadLaw(e, am, mat, cv, previous);
 
     Tensor stress = this.computeStressTensor(am, mat, cv, previous);
-    cv.put(MlfiCmVolumetricDamageModelFilter.STRESS_TENSOR, stress);
+    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stress);
   }
 
   /**
@@ -392,6 +392,23 @@ public class MlfiCmVolumetricDamageModelFilter extends MlfConstitutiveModelFilte
     dv[1] = wn;
     IVector dam = new IVector(dv);
     cv.put(Degeneration.DAMAGE_VALUES, dam);
+    
+    double[] consVar = new double[2];
+    consVar[0] = wp;
+    consVar[1] = wn;
+    IVector aux = new IVector(consVar);
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+  }
+  
+  /**
+   * Returns the constitutive variables labels.
+   * @return Returns the constitutive variables labels.
+   */
+  public String[] getConstitutiveVariablesLabels() {
+    String[] labels = new String[2];
+    labels[0] = MlfiCmVolumetricDamageModelFilter.W_P;
+    labels[1] = MlfiCmVolumetricDamageModelFilter.W_N;
+    return labels;
   }
 
   /**

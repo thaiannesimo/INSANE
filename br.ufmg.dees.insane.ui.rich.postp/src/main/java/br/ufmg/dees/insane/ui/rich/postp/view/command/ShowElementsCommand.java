@@ -72,7 +72,6 @@ public class ShowElementsCommand implements Command {
       this.state.getFaceVisualizable().setIsOn(true);
       GeneralInternalInterfacePostp.getShowElementsButton().setBackground(Color.cyan);
     }
-//    ((IView) this.parent.getView()).getDrawingArea().recompose();
     ((IView) this.parent.getView()).getDrawingArea().display();
   }
 

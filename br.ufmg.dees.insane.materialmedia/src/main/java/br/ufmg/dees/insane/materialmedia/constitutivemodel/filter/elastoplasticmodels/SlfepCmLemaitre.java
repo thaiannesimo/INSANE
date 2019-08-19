@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplastic
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.LemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Hardenable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -39,13 +39,18 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * This class represents the Lemaitre's Elastoplastic Damage Constitutive Model (1985). The implementation is based on
- * the paper "Aspects of ductile fracture and adaptive mesh refinement in damaged elasto-plastic materials" (Vaz Jr and
- * Owen, 2001). The papers "A continuous damage mechanics model for ductile fracture" and "Coupled elasto-plasticity and
- * damage constitutive equations" (Lemaitre 1985a,b) are used. The Section 6.14 - "Isotropic and Anisotropic Damage Law
- * of Evolution" (Lemaitre and Desmorat, 2001) - of the "Handbook of Materials Behavior Models" presents the Lemaitre's
- * parameters r and s to concrete. The paper "An one-dimensional implementation of a coupled elasto-plastic model for
- * ductile damage" (Esmaeili and �chsner, 2011) presents the matrix scheme and the Newton-Raphson iteration.
+ * This class represents the Lemaitre's Elastoplastic Damage Constitutive Model
+ * (1985). The implementation is based on the paper "Aspects of ductile fracture
+ * and adaptive mesh refinement in damaged elasto-plastic materials" (Vaz Jr and
+ * Owen, 2001). The papers "A continuous damage mechanics model for ductile
+ * fracture" and "Coupled elasto-plasticity and damage constitutive equations"
+ * (Lemaitre 1985a,b) are used. The Section 6.14 - "Isotropic and Anisotropic
+ * Damage Law of Evolution" (Lemaitre and Desmorat, 2001) - of the "Handbook of
+ * Materials Behavior Models" presents the Lemaitre's parameters r and s to
+ * concrete. The paper "An one-dimensional implementation of a coupled
+ * elasto-plastic model for ductile damage" (Esmaeili and �chsner, 2011)
+ * presents the matrix scheme and the Newton-Raphson iteration.
+ * 
  * @author Anelize Borges Monteiro, Samuel Silva Penna, Roque Pitangueira
  * @since 24/12/2012; last modified 10/02/2013
  */
@@ -81,6 +86,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   // Box 1. Stress update algorithm for damaged materials
   /**
    * returnMapping.
+   * 
    * @param e Strain
    * @param am Analysis Model
    * @param mat Material
@@ -105,6 +111,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
     Tensor elasticStrain = totalStrain.sub3(plasticStrain);
     Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
     Tensor sigmaE = (elasticTensor.scale2(1.0 - previousD)).ijkldotkl(elasticStrain); // Equation (14)
+                                                                                      
     cv.put(SlfepCmLemaitre.STRESS_TENSOR, sigmaE);
 
     // Check plastic consistency condition
@@ -127,7 +134,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
     double f = (j2 / (1.0 - previousD)) - (s0 + q);
     cv.put(SlfepCmLemaitre.LOADING_FUNCTION, f);
     if (f <= 0.00000001) {
-      //TODO
+      // TODO
     } else {
 
       // (ii). PLASTIC CORRECTOR (return mapping). Solve the system for
@@ -178,6 +185,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   // Box 2. Computation of the consistency parameter and damage variable.
   /**
    * algorithmNewtonRaphson.
+   * 
    * @param elasticStrain e
    * @param am am
    * @param mat mat
@@ -211,7 +219,8 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
       double dev3Int = dev2Int.getValue(1, 1);
       double j2Intermediate = Math.sqrt((3.0 / 2.0) * dev3Int);
 
-      // Stress tensor TRIAL - vindo do preditor elastico. chamada a tensao de tentativa dessa fase do algoritmo.
+      // Stress tensor TRIAL - vindo do preditor elastico. chamada a tensao de
+      // tentativa dessa fase do algoritmo.
       Tensor sigmaE = ((Tensor) cv.get(SlfepCmLemaitre.STRESS_TENSOR));
       double tra = sigmaE.getValue(1, 1) + sigmaE.getValue(2, 2) + sigmaE.getValue(3, 3);
       Tensor volTrial = new Tensor(2);
@@ -247,7 +256,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
       // Y segundo Vaz Jr
       double el = mat.getMaterialValues(Material.ELASTICITY);
       double ni = mat.getMaterialValues(LemaitreMaterial.POISSON);
-      double v1 = Math.pow(j2Intermediate, 2) / (2.0 * el * Math.pow((1.0 - d), 2)); // j2Algorithm j2Intermediate
+      double v1 = Math.pow(j2Intermediate, 2) / (2.0 * el * Math.pow((1.0 - d), 2)); // j2Algorithm - j2Intermediate
       double v2 = 0.0;
       if (j2Intermediate != 0) {
         v2 = Math.pow((thTrial / j2Intermediate), 2);
@@ -257,14 +266,16 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
       double v3 = ((2.0 / 3.0) * (1.0 + ni)) + (3.0 * (1.0 - (2.0 * ni)) * v2);
       double y = v1 * v3;
 
-      // Residual damage function (rZ) - equation para D - diretamente da lei de dano (7) usando o metodo de Euler
+      // Residual damage function (rZ) - equation para D - diretamente da lei de
+      // dano (7) usando o metodo de Euler
       double r = mat.getMaterialValues(LemaitreMaterial.CONSTANT_R);
       double s = mat.getMaterialValues(LemaitreMaterial.CONSTANT_S);
       double v4 = dGamma / (1.0 - d);
       double v5 = Math.pow(y / r, s);
       double residualZ = (d - dn) - (v4 * v5);
 
-      // Residual loading function (rX) - equation para dGamma - obtida combinando a yield function e as tensoes da eq. (18)
+      // Residual loading function (rX) - equation para dGamma - obtida
+      // combinando a yield function e as tensoes da eq. (18)
       double h = ((Hardenable) mat).getInelasticModulus(alpha);
       q = alpha * h;
       double s0 = mat.getMaterialValues(LemaitreMaterial.YIELDING);
@@ -322,7 +333,8 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
       double d2Gamma = ((jacobianInverse.getElement(0, 0) * residualX) + (jacobianInverse.getElement(0, 1) * residualZ));
       double d2D = ((jacobianInverse.getElement(1, 0) * residualX) + (jacobianInverse.getElement(1, 1) * residualZ));
 
-      // (v) COMPUTATING THE PLASTIC MULTIPLIER AND THE DAMAGE VARIABLE (dGamma and D)
+      // (v) COMPUTATING THE PLASTIC MULTIPLIER AND THE DAMAGE VARIABLE (dGamma
+      // and D)
 
       // Plastic multiplier
       dGamma += d2Gamma;
@@ -367,6 +379,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   // 09/01/2013
   /**
    * getStressBasedInelasticPotential.
+   * 
    * @param am Analysis model
    * @param mat Material
    * @param cv Constitutive variables
@@ -405,7 +418,8 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
     // Tensor complianceTensor = this.getComplianceTensor(am, mat, cv);
     // double aux = 1.0 / (1.0 - d);
     // double y = Math.pow(aux, 2) * ((1.0 / 2.0)) *
-    // (stressTensor.ijDOTij(complianceTensor.ijklDOTkl(stressTensor))).getElement(0, 0);
+    // (stressTensor.ijDOTij(complianceTensor.ijklDOTkl(stressTensor))).getElement(0,
+    // 0);
 
     // Calculo de m
     Tensor complianceTensor = this.getComplianceTensor(am, mat, cv);
@@ -421,6 +435,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   // 20/07/2012
   /**
    * getInelasticPotential.
+   * 
    * @param am Analysis model
    * @param mat Material
    * @param cv Constitutive variables
@@ -439,6 +454,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   // 09/01/2013
   /**
    * getStressBasedLoadingFunctionPotential.
+   * 
    * @param am Analysis model
    * @param mat Material
    * @param cv Constitutive variables
@@ -463,6 +479,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
   // 09/01/2013
   /**
    * getLoadingFunctionPotential.
+   * 
    * @param am Analysis model
    * @param mat Material
    * @param cv Constitutive variables
@@ -505,10 +522,12 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    this.returnMapping(e, am, mat, cv, previous);
   }
 
   /**
    * The method computes the unload law.
+   * 
    * @param e strain eigenvalues.
    * @param am analysis model.
    * @param mat material.
@@ -531,6 +550,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * getNumHardeningInternalVariables.
+   * 
    * @return Return the number of hardening internal variables.
    */
   public int getNumHardeningInternalVariables() {
@@ -539,6 +559,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * Returns the constitutive variables labels.
+   * 
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {
@@ -599,6 +620,7 @@ public class SlfepCmLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
   /**
    * getInternalVariables.
+   * 
    * @param am am
    * @param mat mat
    * @param alpha alpha

@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.MazarsMisesDruckerPragerMaterial;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMisesDruckerPragerMaterial;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -184,6 +184,8 @@ public class SlfiCmMazarsDruckerPrager extends IsotropicConstitutiveModelFilter 
       cv.put(SlfiCmMazarsDruckerPrager.KAPPA, preMaxStrain);
     }
     this.unLoadLaw(e, am, mat, cv, previous);
+    Tensor stressTensor = computeStress(am, mat, cv);
+    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stressTensor);
   }
 
   /**

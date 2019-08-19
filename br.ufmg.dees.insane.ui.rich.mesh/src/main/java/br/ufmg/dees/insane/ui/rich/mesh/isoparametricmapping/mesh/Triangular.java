@@ -237,7 +237,7 @@ public class Triangular {
       IVector formFunctions = t10.getShapeFunction(naturalCoords, boundaryKnots);
 
       IVector cartesianCoordinates = new IVector(3);
-      cartesianCoordinates.mult(formFunctions, boundaryKnots);
+      cartesianCoordinates.mul(formFunctions, boundaryKnots);
 
       int lastVertexId = this.getDataStructure().getVerticesList().size();
       Vertex vAux = new Vertex((lastVertexId + 1) + "", new IPoint3d(cartesianCoordinates.getElement(0),
@@ -293,7 +293,7 @@ public class Triangular {
             IVector formFunctions = t10.getShapeFunction(naturalCoords, boundaryKnots);
 
             IVector cartesianCoordinates = new IVector(3);
-            cartesianCoordinates.mult(formFunctions, boundaryKnots);
+            cartesianCoordinates.mul(formFunctions, boundaryKnots);
 
             auxiliarPoints[k] = new IPoint3d(cartesianCoordinates.getElement(0), cartesianCoordinates.getElement(1),
                 cartesianCoordinates.getElement(2));

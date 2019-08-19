@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.LemaitreChabocheMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMicropolarMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -217,9 +217,9 @@ public class SlfiCmMicropolarLemaitreChaboche extends IsotropicConstitutiveModel
    */
   public String[] getConstitutiveVariablesLabels() {
     String[] labels = new String[3];
-    labels[0] = "EquivalentStrain";
-    labels[1] = "Damage";
-    labels[2] = "HardeningSofteningPotential";
+    labels[0] = SlfiCmMicropolarLemaitreChaboche.EQUIVALENT_STRAIN;
+    labels[1] = SlfiCmMicropolarLemaitreChaboche.SDAMAGE;
+    labels[2] = SlfiCmMicropolarLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL;
     return labels;
   }
 

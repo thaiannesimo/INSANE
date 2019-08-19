@@ -997,9 +997,9 @@ public class MfreeModel extends FemModel {
           IVector force2 = new IVector(d);
           IVector force3 = new IVector(d);
           
-          force1.mult(shapeFunction1, prescribedT);
-          force2.mult(shapeFunction2, prescribedT);
-          force3.mult(shapeFunction3, prescribedT);
+          force1.mul(shapeFunction1, prescribedT);
+          force2.mul(shapeFunction2, prescribedT);
+          force3.mul(shapeFunction3, prescribedT);
 
           IVector force = new IVector(d);
           force.setElement(0, (force1.getElement(0) + force2.getElement(0)) * 0.5);

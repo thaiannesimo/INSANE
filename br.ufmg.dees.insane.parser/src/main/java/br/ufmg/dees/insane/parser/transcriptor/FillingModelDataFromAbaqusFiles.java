@@ -359,7 +359,7 @@ public class FillingModelDataFromAbaqusFiles {
                   classeE = "ParametricElement.Hexahedral.H8";
                 }
 
-                String nome = "E" + qV[0].trim();
+                String nome = "" + qV[0].trim();
                 aux = new ElementTranscription(incNos, nome, classeE, s, md);
 
                 el.add(aux);

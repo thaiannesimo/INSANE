@@ -570,15 +570,10 @@ public class SlfepCmMaterialPointVonMises extends ElastoPlasticConstitutiveModel
   }
 
   @Override
-  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-
-  }
-
-  @Override
   public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     this.closestPointProjection(e, cpm, mat, cv, previous);
   }
-
+  
   /**
    * The method computes the unload law.
    * @param e strain eigenvalues.

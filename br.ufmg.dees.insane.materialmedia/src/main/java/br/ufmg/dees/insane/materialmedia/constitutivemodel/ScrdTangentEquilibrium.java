@@ -61,7 +61,7 @@ public class ScrdTangentEquilibrium extends ScRotationalDirectionConstitutiveMod
 
   @Override
   public String getLabel() {
-    return "SCRDTangentEquilibrium";
+    return this.getClass().getSimpleName();
   }
 
   @Override

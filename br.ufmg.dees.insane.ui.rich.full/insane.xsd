@@ -25,6 +25,7 @@
   <xs:element name="Solution">
     <xs:complexType>
       <xs:all>
+      	<xs:element minOccurs="0" ref="CycleControl"/>
         <xs:element minOccurs="0" ref="Increment" />
         <xs:element minOccurs="0" ref="LoadingPath" />
         <xs:element minOccurs="0" ref="ElementSectionsList" />
@@ -78,6 +79,35 @@
     </xs:complexType>
   </xs:element>
 
+  <xs:element name="CycleControl">
+    <xs:complexType>
+      <xs:all>
+      	<xs:element minOccurs="0" ref="NodeCycleControl"/>
+      	<xs:element minOccurs="0" ref="DirectionCycleControl"/>
+      	<xs:element minOccurs="0" ref="NumCycles"/>
+		<xs:element minOccurs="0" ref="Script"/>
+      </xs:all>
+      <xs:attribute name="type" type="xs:NCName" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="NodeCycleControl" type="xs:string" />
+   
+  <xs:element name="DirectionCycleControl" type="xs:string" />
+  
+  <xs:element name="NumCycles" type="xs:string" />
+  
+  <xs:element name="Script">
+    <xs:complexType>
+      <xs:sequence>
+      	<xs:element minOccurs="0" maxOccurs="unbounded" ref="Cycle" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+    <xs:element name="Cycle" type="xs:string" />
+  
+  
   <xs:element name="Increment" type="xs:double" />
   <xs:element name="LoadingPath" type="xs:string" />
 
@@ -231,6 +261,7 @@
         <xs:element ref="GlobalAnalysisModel" />
         <xs:element ref="MaterialList" />
         <xs:element ref="DegenerationList" />
+		<xs:element minOccurs="0" ref="Indexed" />								   
         <xs:element minOccurs="0" ref="EnrichmentList" />
         <xs:element minOccurs="0" ref="DiscontinuityList" />
         <xs:element minOccurs="0" ref="IsWithCrackPropagation" />
@@ -346,6 +377,7 @@
   <!-- ************************************************************************************************************************** -->
   <xs:element name="GlobalAnalysisModel" type="xs:string" />
 
+  <xs:element name="Indexed" type="xs:string" />
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for MATERIAL_LIST -->
   <!-- ************************************************************************************************************************** -->
@@ -378,6 +410,8 @@
         <xs:element minOccurs="0" ref="Density" />
         <xs:element minOccurs="0" ref="DampingFactor" />
         <xs:element minOccurs="0" ref="Yielding" />
+        <xs:element minOccurs="0" ref="EpsilonMax" />
+        <xs:element minOccurs="0" ref="Hardening" />
         <xs:element minOccurs="0" ref="HardeningModulus" />
         <xs:element minOccurs="0" ref="KinematicModulus" />
         <xs:element minOccurs="0" ref="Frictional" />
@@ -386,6 +420,8 @@
         <xs:element minOccurs="0" ref="MC_Aproach" />
         <xs:element minOccurs="0" ref="Fctm" />
         <xs:element minOccurs="0" ref="Fck" />
+        <xs:element minOccurs="0" ref="RushEffect" />
+         <xs:element minOccurs="0" ref="Gamma_C" />
         <xs:element minOccurs="0" ref="Fc" />
         <xs:element minOccurs="0" ref="Ft" />
         <xs:element minOccurs="0" ref="Ftr1" />
@@ -522,6 +558,12 @@
         <xs:element minOccurs="0" ref="Conductivity" />
         <xs:element minOccurs="0" ref="SpecificHeat" />
         <xs:element minOccurs="0" ref="Emissivity" />
+        <xs:element minOccurs="0" ref="BETHA_REF" />
+        <xs:element minOccurs="0" ref="K_REF" />
+        <xs:element minOccurs="0" ref="R" />
+        <xs:element minOccurs="0" ref="S_FOCAL" />
+        <xs:element minOccurs="0" ref="EPS_FOCAL" />
+        <xs:element minOccurs="0" ref="ED" />
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
       <xs:attribute name="label" type="xs:NCName" use="required" />
@@ -545,6 +587,8 @@
   <xs:element name="Density" type="xs:double" />
   <xs:element name="DampingFactor" type="xs:double" />
   <xs:element name="Yielding" type="xs:double" />
+  <xs:element name="Hardening" type="xs:double" />
+  <xs:element name="EpsilonMax" type="xs:double" />
   <xs:element name="HardeningModulus" type="xs:double" />
   <xs:element name="KinematicModulus" type="xs:double" />
   <xs:element name="Frictional" type="xs:double" />
@@ -552,6 +596,8 @@
   <xs:element name="Calibration" type="xs:double" />
   <xs:element name="MC_Aproach" type="xs:double" />
   <xs:element name="Fck" type="xs:double" />
+  <xs:element name="RushEffect" type="xs:double" />
+  <xs:element name="Gamma_C" type="xs:double" />
   <xs:element name="Fc" type="xs:double" />
   <xs:element name="Ft" type="xs:double" />
   <xs:element name="Ftr1" type="xs:double" />
@@ -657,7 +703,13 @@
   <xs:element name="Conductivity" type="xs:double" />
   <xs:element name="SpecificHeat" type="xs:double" />
   <xs:element name="Emissivity" type="xs:double" />
-
+  <xs:element name="BETHA_REF" type="xs:double" />
+  <xs:element name="K_REF" type="xs:double" />
+  <xs:element name="R" type="xs:double" />
+  <xs:element name="S_FOCAL" type="xs:double" />
+  <xs:element name="EPS_FOCAL" type="xs:double" />
+  <xs:element name="ED" type="xs:double" />
+  
   <xs:element name="ShearProperties">
     <xs:complexType>
       <xs:all>

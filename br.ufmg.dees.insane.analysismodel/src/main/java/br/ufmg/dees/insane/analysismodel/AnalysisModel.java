@@ -26,6 +26,10 @@
 
 package br.ufmg.dees.insane.analysismodel;
 
+import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStrainMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.MicroPolarPlaneStressMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStrainMeshfree;
+import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -62,7 +66,8 @@ public abstract class AnalysisModel implements Serializable {
    * @param d2 The matrix containing local second derivates of shape functions.
    * @param n The vector containing shape functions in natural coordinates.
    * @param c The matrix containing nodal coordinates in cartesian system.
-   * @return The matrix representing the transformation between internal variable and state variable (B)
+   * @return The matrix representing the transformation between internal
+   *         variable and state variable (usually indicated as B)
    */
   public abstract IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
 
@@ -73,9 +78,56 @@ public abstract class AnalysisModel implements Serializable {
    * @param n The vector containing shape functions.
    * @param c The matrix containing nodal coordinates.
    * @param u The vector containing the nodal state variables
-   * @return The matrix representing the transformation between internal variable and state variable (B)
+   * @return The matrix representing the transformation between internal
+   *         variable and state variable (usually indicated as B)
    */
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Returns the matrix representing the internal variables operator 
+   * according to the analysis model (the matrix B). This method receives 
+   * as input a matrix containing the shape functions and their derivatives, 
+   * and a matrix containing cartesian nodal coordinates.
+   * @param shape a matrix containing the shape functions and their derivatives
+   * @param coords a matrix containing cartesian nodal coordinates
+   * @return the internal variables operator matrix
+   */
+  public IMatrix getMeshfreeInternalVariablesOperator(IMatrix shape, IMatrix coords) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * Returns the matrix representing the internal variables operator 
+   * according to the analysis model (the matrix B). This method receives 
+   * as input a matrix containing the shape functions and their derivatives, 
+   * a matrix containing cartesian nodal coordinates, and a doubles array 
+   * containing the components of the outward normal vector of the integration 
+   * cell which this analysis model is associated to.
+   * @param shape a matrix containing the shape functions and their derivatives
+   * @param coords a matrix containing cartesian nodal coordinates
+   * @param outwardNormal the array containing the components of the outward normal
+   * @param smoothingArea the smoothing area of the integration domain
+   * @return the matrix representing the transformation between internal
+   *         variable and state variable (usually indicated as B)
+   */
+  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shape, IMatrix coords, double[] outwardNormal, double smoothingArea) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Returns the matrix representing the smoothed internal variables operator of 
+   * a smoothing domain. This method receives as input three matrices, containing 
+   * the shape functions, the smoothed shape functions, and the coordinates 
+   * associated to the support nodes of the smoothing domain.
+   * @param shapes an instance of the class {@link IMatrix} containing the shape functions of the nodes of the smoothing domain
+   * @param smoothedShapes an instance of the class {@link IMatrix} containing the smoothed shape functions of the nodes of the smoothing domain
+   * @param coords an instance of the class {@link IMatrix} containing the coordinates of the support nodes of the smoothing domain
+   * @return an instance of the class {@link IMatrix}
+   */
+  public IMatrix getSmoothedInternalVariablesOperator(IMatrix shapes, IMatrix smoothedShapes,
+      IMatrix coords) {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
@@ -241,6 +293,34 @@ public abstract class AnalysisModel implements Serializable {
   public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  /**
+   * Returns the state variables operator matrix according to this analysis model. This method 
+   * should be used by meshfree methods, for which the shape functions and their derivatives 
+   * are stored inside the same matrix.
+   * @param shape a matrix containing the shape functions and their derivatives
+   * @param coords a matrix containing cartesian nodal coordinates
+   * @return the state variables operator matrix
+   */
+  public IMatrix getMeshfreeStateVariablesOperator(IMatrix shape, IMatrix coords) {
+
+    //Shape functions
+    IVector phi = new IVector(shape.getNumCol());
+    shape.getRow(0, phi);
+
+    //The matrix containing the shapes derivatives
+    IMatrix dphi;
+    
+    //Shape functions derivatives
+    if (shape.getNumRow() > 1) {
+      dphi = new IMatrix(shape.getNumRow() - 1, shape.getNumCol());
+      shape.copySubMatrix(1, 0, shape.getNumRow() - 1, shape.getNumCol(), 0, 0, dphi);
+    } else {
+      dphi = null;
+    }
+
+    return this.getStateVariablesOperator(dphi, phi, coords);
+  }
 
   /**
    * Mounts the Geometric operator matrix accordingly to the AnalysisModel. The geometric operator is a matrix that
@@ -311,6 +391,36 @@ public abstract class AnalysisModel implements Serializable {
    */
   public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
     throw new UnsupportedOperationException("Operation not supported");
+  }
+
+  /**
+   * Returns the integration factor according to analysis model type.
+   * 
+   * @param gps The GeometricProperties of Degeneration
+   * @return The integration factor according to analysis model type
+   */
+  public double getIntegrationFactor(GeometricProperties gps) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Returns the integration factor according to the analysis model type. This method 
+   * should be used with meshfree models, for which the shape functions and their 
+   * derivatives are collected in a single matrix.
+   * @param shape a matrix containing the shape functions and their derivatives
+   * @param cartesianNodalCoordsMatrix a matrix containing cartesian nodal coordinates
+   * @param geometricProperties the geometric properties of the degeneration at which the 
+   *        integration factor must be evaluated
+   * @return the integration factor
+   */
+  public double getMeshfreeIntegrationFactor(IMatrix shape, IMatrix cartesianNodalCoordsMatrix,
+      GeometricProperties geometricProperties) {
+
+    //Shape functions
+    IVector phi = new IVector(shape.getNumCol());
+    shape.getRow(0, phi);
+
+    return this.getIntegrationFactor(phi, cartesianNodalCoordsMatrix, geometricProperties);
   }
 
   /**
@@ -1159,6 +1269,15 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(MicroPolarPlaneStressMfree.class.getSimpleName())) {
       return new MicroPolarPlaneStressMfree();
     }
+    if (s.equals(MicroPolarPlaneStressMeshfree.class.getSimpleName())) {
+      return new MicroPolarPlaneStressMeshfree();
+    }
+    if (s.equals(MicroPolarPlaneStrain.class.getSimpleName())) {
+      return new MicroPolarPlaneStrain();
+    }
+    if (s.equals(MicroPolarPlaneStrainMeshfree.class.getSimpleName())) {
+      return new MicroPolarPlaneStrainMeshfree();
+    }
     if (s.equals(PlaneFrame.class.getSimpleName())) {
       return new PlaneFrame();
     }
@@ -1168,6 +1287,9 @@ public abstract class AnalysisModel implements Serializable {
     if (s.equals(PlaneStrainMfree.class.getSimpleName())) {
       return new PlaneStrainMfree();
     }
+    if (s.equals(PlaneStrainMeshfree.class.getSimpleName())) {
+      return new PlaneStrainMeshfree();
+    }
     if (s.equals(PlaneStrainSmearedCracking.class.getSimpleName())) {
       return new PlaneStrainSmearedCracking();
     }
@@ -1176,6 +1298,9 @@ public abstract class AnalysisModel implements Serializable {
     }
     if (s.equals(PlaneStressMfree.class.getSimpleName())) {
       return new PlaneStressMfree();
+    }
+    if (s.equals(PlaneStressMeshfree.class.getSimpleName())) {
+      return new PlaneStressMeshfree();
     }
     if (s.equals(HpCloudPlaneStrain.class.getSimpleName())) {
       return new HpCloudPlaneStrain();
@@ -1317,5 +1442,5 @@ public abstract class AnalysisModel implements Serializable {
   public Tensor getSkewDeviatoricProjector() {
     throw new UnsupportedOperationException("Operation not supported");
   }
-
 }
+
