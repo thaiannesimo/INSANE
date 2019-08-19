@@ -71,46 +71,25 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    * Sets the intersection vertices between edges and the crack on the vertices list.
    */
   public void fillIntersectionVertices() {
-    intersectionPoints = new LinkedList<Vertex>(); 
-    IPoint3d firstCrackPoint = new IPoint3d();
-    IPoint3d lastCrackPoint = new IPoint3d();
-    
-    // getting first and last point of the discontinuity corresponding to this element
-    ListIterator<DiscontinuityByGfem> disc = this.getModel().getDiscontinuities().listIterator(); 
-    while (disc.hasNext()){
-      DiscontinuityByGfem discItem = disc.next();
-      ListIterator<Element> elmList = discItem.getElemDiscontinuity().listIterator();
-      while(elmList.hasNext()) {
-        Element elmWithDisc = elmList.next();
-        Element pElm = elmWithDisc.getParametricElm();
-        if(pElm.getLabel().equals(this.getElementToRedefine().getLabel())) {
-          firstCrackPoint = discItem.getFirstPoint();
-          lastCrackPoint = discItem.getLastPoint();
-        }
-      }
-    }
+    intersectionPoints = new LinkedList<Vertex>();
 
-    // getting element edges
     int k = 1;
-    IPoint3d pIni = new IPoint3d();
-    IPoint3d pFin = new IPoint3d();
-    
-    for (int j = 0; j < this.getElementToRedefine().getParametricElm().getCornerVertices().size(); j++) {
-      pIni = this.getElementToRedefine().getParametricElm().getCornerVertices().get(j).getNode().getPoint();
-      if ((j + 1) != this.getElementToRedefine().getParametricElm().getCornerVertices().size()) {
-        pFin = this.getElementToRedefine().getParametricElm().getCornerVertices().get(j + 1).getNode().getPoint();
-      } else {
-        pFin = this.getElementToRedefine().getParametricElm().getCornerVertices().get(0).getNode().getPoint();
-      }
-
-      // verifying if the crack intersects the edge
-      if(ComputationalGeometry.intersects(pIni, pFin, firstCrackPoint, lastCrackPoint)
-          || ComputationalGeometry.isPointOnStraightLine(firstCrackPoint, pIni, pFin)
-          || ComputationalGeometry.isPointOnStraightLine(lastCrackPoint, pIni, pFin)) {  
-        IPoint3d intersection = ComputationalGeometry.intersectionIncludingExtension(pIni, pFin, firstCrackPoint, lastCrackPoint);
+    ListIterator<DiscontinuityByGfem> discList = this.getModel().getDiscontinuities().listIterator(); 
+    while (discList.hasNext()){
+      DiscontinuityByGfem discItem = discList.next();
+      IPoint3d int1 = (IPoint3d) this.getElementToRedefine().getParametricElm().getElementValues(discItem.getLabel() + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
+      IPoint3d int2 = (IPoint3d) this.getElementToRedefine().getParametricElm().getElementValues(discItem.getLabel() + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
+      if(int1 != null && ComputationalGeometry.isPointOnPolygon(int1, this.getElementToRedefine().getParametricElm().getVertices())) {
         Vertex intersectionVertex = new Vertex();
         intersectionVertex.setId("I-" + k);
-        intersectionVertex.setCoords(intersection);
+        intersectionVertex.setCoords(int1);
+        intersectionPoints.add(intersectionVertex);
+        k++;
+      }
+      if(int2 != null && ComputationalGeometry.isPointOnPolygon(int2, this.getElementToRedefine().getParametricElm().getVertices())) {
+        Vertex intersectionVertex = new Vertex();
+        intersectionVertex.setId("I-" + k);
+        intersectionVertex.setCoords(int2);
         intersectionPoints.add(intersectionVertex);
         k++;
       }
@@ -119,6 +98,56 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     // adding intersections points to nodes to triangulation on both sides of the crack
     nodesSide1Crack.addAll(intersectionPoints);  
     nodesSide2Crack.addAll(intersectionPoints);
+    
+    
+    //intersectionPoints = new LinkedList<Vertex>(); 
+    //IPoint3d firstCrackPoint = new IPoint3d();
+    //IPoint3d lastCrackPoint = new IPoint3d();
+    
+    // getting first and last point of the discontinuity corresponding to this element
+    //ListIterator<DiscontinuityByGfem> disc = this.getModel().getDiscontinuities().listIterator(); 
+    //while (disc.hasNext()){
+      //DiscontinuityByGfem discItem = disc.next();
+      //ListIterator<Element> elmList = discItem.getElemDiscontinuity().listIterator();
+      //while(elmList.hasNext()) {
+        //Element elmWithDisc = elmList.next();
+        //Element pElm = elmWithDisc.getParametricElm();
+        //if(pElm.getLabel().equals(this.getElementToRedefine().getLabel())) {
+          //firstCrackPoint = discItem.getFirstPoint();
+          //lastCrackPoint = discItem.getLastPoint();
+        //}
+     // }
+    //}
+
+    // getting element edges
+    //int k = 1;
+    //IPoint3d pIni = new IPoint3d();
+    //IPoint3d pFin = new IPoint3d();
+    
+    //for (int j = 0; j < this.getElementToRedefine().getParametricElm().getCornerVertices().size(); j++) {
+      //pIni = this.getElementToRedefine().getParametricElm().getCornerVertices().get(j).getNode().getPoint();
+      //if ((j + 1) != this.getElementToRedefine().getParametricElm().getCornerVertices().size()) {
+        //pFin = this.getElementToRedefine().getParametricElm().getCornerVertices().get(j + 1).getNode().getPoint();
+      //} else {
+        //pFin = this.getElementToRedefine().getParametricElm().getCornerVertices().get(0).getNode().getPoint();
+      //}
+
+      // verifying if the crack intersects the edge
+      //if(ComputationalGeometry.intersects(pIni, pFin, firstCrackPoint, lastCrackPoint)
+          //|| ComputationalGeometry.isPointOnStraightLine(firstCrackPoint, pIni, pFin)
+          //|| ComputationalGeometry.isPointOnStraightLine(lastCrackPoint, pIni, pFin)) {  
+        //IPoint3d intersection = ComputationalGeometry.intersectionIncludingExtension(pIni, pFin, firstCrackPoint, lastCrackPoint);
+        //Vertex intersectionVertex = new Vertex();
+        //intersectionVertex.setId("I-" + k);
+        //intersectionVertex.setCoords(intersection);
+        //intersectionPoints.add(intersectionVertex);
+        //k++;
+      //}
+    //}
+    
+    // adding intersections points to nodes to triangulation on both sides of the crack
+    //nodesSide1Crack.addAll(intersectionPoints);  
+    //nodesSide2Crack.addAll(intersectionPoints);
   }
   
   /** 
