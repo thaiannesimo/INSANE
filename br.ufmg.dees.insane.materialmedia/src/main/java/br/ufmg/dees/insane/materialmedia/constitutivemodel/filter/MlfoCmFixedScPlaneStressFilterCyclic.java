@@ -701,25 +701,29 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
     // mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C);
 
     boolean isFirst1 = (Boolean) cv.get(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1);
-    if (isFirst1 && Math.abs(currentStrainEigenvalues.getElement(0,0)) <= tol) {
+    if (isFirst1 && currentStrainEigenvalues.getElement(0,0) != 0.0) {
       if (currentStrainEigenvalues.getElement(0,0) > 0.0) {
         cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, et);
         previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, et);
+        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, -et);
       } else {
         cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, ec);
         previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_1, ec);
+        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, -ec);
       }
       cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_1, false);
     }
     
     boolean isFirst2 = (Boolean) cv.get(MlfoCmFixedScPlaneStressFilter.IS_FIRST_2);
-    if (isFirst2 && Math.abs(currentStrainEigenvalues.getElement(1,1)) <= tol) {
+    if (isFirst2 && currentStrainEigenvalues.getElement(1,1) != 0.0) {
       if (currentStrainEigenvalues.getElement(1,1) > 0.0) {
         cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, et);
         previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, et);
+        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, -et);
       } else {
         cv.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, ec);
         previous.put(MlfoCmFixedScPlaneStressFilter.KAPPA_2, ec);
+        previous.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, -ec);
       }
       cv.put(MlfoCmFixedScPlaneStressFilter.IS_FIRST_2, false);
     }
@@ -803,7 +807,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
       double k01 = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
       double k1cur = (Double) cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_1);
       double k1prev = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.KAPPA_1);
-      double f1 = ev1Cur - k1cur;
+      double f1 = aux - k1cur;
       double k1p = k1cur - k1prev;
       double f1p = f1 - ((Double) previous.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1));
       cv.put(MlfoCmFixedScPlaneStressFilterCyclic.LOADING_FUNCTION_POINT_1, f1p);
@@ -823,6 +827,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
       } else if ((f1 < 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && f1p < 0.0) { //TESTAR PARA f1p < 0.0
+        //tension unload - right
         if (k1cur > k01) {
           System.out.println("Unload - damage");
           // Unloading
@@ -838,6 +843,7 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
           cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
         }
       } else if ((f1 < 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && f1p > 0.0 && Math.abs(k1cur - k01) > tol) {
+        //Tension reload - right
         System.out.println("Reload");
         if ((Double) previous.get(MlfoCmFixedScPlaneStressFilterCyclic.LOADING_FUNCTION_POINT_1) < 0.0) {
           ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_1, auxPrevious);
@@ -846,7 +852,23 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
         // Reloading
         cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, k1cur);
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, k1cur);
-      } else {
+      } else if ((f1 > 0.0) && Math.abs(k1p) < tol && f1p > 0.0 && Math.abs(k1cur - ec) > tol) {
+        //compression - unload right and unload between right and left
+        if (aux < ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_T)) {
+          System.out.println("Unload compression right - right/left");
+          cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageUnload(aux, k1cur);
+          cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusUnload(aux, k1cur);   
+        } else {
+          System.out.println("Monotonic tension");
+          cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
+          cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
+        }             
+     } else if ((f1 > 0.0) && Math.abs(k1p) < tol && f1p < 0.0 && Math.abs(k1cur - ec) > tol) {
+       //compression - reload right
+       System.out.println("Reload compression right - right/left");
+       cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, k1cur);
+       cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, k1cur);
+     } else {
         System.out.println("Tilt");
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
@@ -856,35 +878,42 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
       cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1, f1);
     } else if (aux <= 0.0) {
       // Computing conditions in direction 1 - compression;
-      double k01 = Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C));
-      double k01Tension = Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T));
-      double k1cur = Math.abs((Double) cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_1));
-      double k1prev = Math.abs((Double) previous.get(MlfoCmFixedScPlaneStressFilter.KAPPA_1));
-      double f1 = ev1Cur - k1cur;
+      double k01 = (((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C));
+      double k01Tension = (((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T));
+      double k1cur = ((Double) cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_1));
+      double k1prev = ((Double) previous.get(MlfoCmFixedScPlaneStressFilter.KAPPA_1));
+      double f1 = aux - k1cur;
       double k1p = k1cur - k1prev;
       double f1p = f1 - ((Double) previous.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_1));
       cv.put(MlfoCmFixedScPlaneStressFilterCyclic.LOADING_FUNCTION_POINT_1, f1p);
 
-      if ((f1 < 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && (f1p > 0.0 || Math.abs(f1p) < tol) && Math.abs(k1cur - k01Tension) < tol) {
+      if ((f1 > 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && (f1p < 0.0 || Math.abs(f1p) < tol) && Math.abs(k1cur - ec) < tol) {
         // Elastic behavior
         System.out.println("Elastic");
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
-      } else if ((Math.abs(f1) < tol && (k1p > 0.0 || Math.abs(k1p) < tol) && Math.abs(f1p) < tol) || (Math.abs(f1) < tol && (k1p > 0.0 || Math.abs(k1p) < tol) && f1p > 0.0)) {
+      } else if ((Math.abs(f1) < tol && (k1p < 0.0 || Math.abs(k1p) < tol) && Math.abs(f1p) < tol) || (Math.abs(f1) < tol && (k1p < 0.0 || Math.abs(k1p) < tol) && f1p < 0.0)) {
         // Loading with damage
+        if (aux == 0.0) {
+        System.out.println("Damage - eps 0.0"); 
+        cW1 = 0.0;
+        cDW1 = 0.0;
+        } else {
         System.out.println("Damage");
         cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
         cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
-      } else if ((f1 < 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && f1p < 0.0) { //TESTAR PARA f1p < 0.0
+        }        
+      } else if ((f1 > 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && f1p > 0.0) { //TESTAR PARA f1p < 0.0
         // Unloading
-        if (k1cur > k01) {
+        if (Math.abs(k1cur) > Math.abs(ec)) {
+          //comp unload legt
           System.out.println("Unload - damage");
           // Unloading
           //((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_1, aux);
-          cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageUnload(aux, -k1cur);
-          cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusUnload(aux, -k1cur);
+          cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageUnload(aux, k1cur);
+          cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusUnload(aux, k1cur);
         } else if (aux == 0.0) {
-          System.out.println("Unload - elastic - eps 0.0");
+          System.out.println("Unload - elastic - eps 0.0"); //não se se será mais necessário
           // Unloading
           cW1 = 0.0;
           cDW1 = 0.0;
@@ -895,19 +924,34 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
           cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
           cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
         }
-      } else if ((f1 < 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && f1p > 0.0 && Math.abs(k1cur - k01Tension) > tol ) {
-        if (k1cur < k01) {
+      } else if ((f1 > 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && f1p < 0.0 && Math.abs(k1cur - ec) > tol) {
+        //reload left and left to right - compression
+       /* if (k1cur < k01) {
           System.out.println("Elastic - et to ec");
           cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
           cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));  
         } else {
-          // Reloading
+          // Reloading*/
           System.out.println("Reload");
           if ((Double) previous.get(MlfoCmFixedScPlaneStressFilterCyclic.LOADING_FUNCTION_POINT_1) < 0.0) {
             ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_1, auxPrevious);
           }
-          cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, -k1cur);
-          cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, -k1cur);
+          cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, k1cur);
+          cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, k1cur);
+      } else if ((f1 < 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && f1p > 0.0 && Math.abs(k1cur - et) > tol) {
+        //tension reload left
+        cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, k1cur);
+        cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, k1cur);
+      } else if ((f1 < 0.0 || Math.abs(f1) < tol) && Math.abs(k1p) < tol && f1p < 0.0 && Math.abs(k1cur - et) > tol) {
+        //tension unload left and left-right
+        if (Math.abs(aux) < Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_C))) {
+          System.out.println("Unload tension - left");
+        cW1 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageUnload(aux, k1cur);
+        cDW1 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusUnload(aux, k1cur);
+        } else {
+          System.out.println("Monotonic compression");
+          cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
+          cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));
         }
       } else {
         System.out.println("Tilt");
@@ -935,113 +979,161 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
     
 
     aux = currentStrainEigenvalues.getElement(1, 1);
-    auxPrevious = previousStrainEigenvalues.getElement(1, 1); 
-    //tol = Math.abs(aux / 100);
+    auxPrevious = previousStrainEigenvalues.getElement(1, 1);
+    //double tol = Math.abs(aux / 100);
+    //Tensor previousStrainEigenValues = (Tensor) previous.get(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES);
     direction = 2;
     ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.DIRECTION, direction);
-    //previousAux = previousStrainEigenValues.getElement(1, 1);
+    //double previousAux = previousStrainEigenValues.getElement(0,0);
     if (aux > 0.0) {
-      // Computing conditions in direction 2 - tension;
+      // Computing conditions in direction 1 - tension;
       double k02 = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
       double k2cur = (Double) cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2);
       double k2prev = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2);
-      double f2 = ev2Cur - k2cur;
+      double f2 = aux - k2cur;
       double k2p = k2cur - k2prev;
       double f2p = f2 - ((Double) previous.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2));
       cv.put(MlfoCmFixedScPlaneStressFilterCyclic.LOADING_FUNCTION_POINT_2, f2p);
 
-      if ((f2 < 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && (f2p > 0.0 || Math.abs(f2p) < tol) && Math.abs(k2cur - k02) < tol) {
-        // Elastic behavior
+      if ((f2 < 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && (f2p > 0.0 || Math.abs(f2p) < tol) && Math.abs(k2cur - k02) < tol) { // && ev1Cur <= k0
         System.out.println("Elastic");
+        // if (f1 <= 0.0 && k1p == 0.0 && f1p >= 0.0 && k1cur == k01) {
+        // Elastic behavior
         cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
         cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
       } else if ((Math.abs(f2) < tol && (k2p > 0.0 || Math.abs(k2p) < tol) && Math.abs(f2p) < tol) || (Math.abs(f2) < tol && (k2p > 0.0 || Math.abs(k2p) < tol) && f2p > 0.0)) {
         System.out.println("Damage");
+        // if (f1 == 0.0 && k1p >= 0.0 && f1p == 0.0 || f1 == 0.0 && k1p >= 0.0
+        // && f1p >
+        // 0.0) {
+        // Loading with damage
         cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
         cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
       } else if ((f2 < 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && f2p < 0.0) { //TESTAR PARA f1p < 0.0
-        // Unloading
+        //tension unload - right
         if (k2cur > k02) {
           System.out.println("Unload - damage");
           // Unloading
-          //((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_2, aux);
+          //((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_1, aux);
           cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageUnload(aux, k2cur);
           cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusUnload(aux, k2cur);
         } else {
           System.out.println("Unload - elastic");
-          //cW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
-          //cDW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
+          // Unloading
+         // cW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
+         // cDW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
           cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
           cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
         }
       } else if ((f2 < 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && f2p > 0.0 && Math.abs(k2cur - k02) > tol) {
+        //Tension reload - right
+        System.out.println("Reload");
+        if ((Double) previous.get(MlfoCmFixedScPlaneStressFilterCyclic.LOADING_FUNCTION_POINT_2) < 0.0) {
+          ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_2, auxPrevious);
+        }
+        // if (f1 <= 0.0 && k1p == 0.0 && f1p > 0.0 && k1cur != k01) {
         // Reloading
+        cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, k2cur);
+        cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, k2cur);
+      } else if ((f2 > 0.0) && Math.abs(k2p) < tol && f2p > 0.0 && Math.abs(k2cur - ec) > tol) {
+        //compression - unload right and unload between right and left
+        if (aux < ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_T)) {
+          System.out.println("Unload compression right - right/left");
+          cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageUnload(aux, k2cur);
+          cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusUnload(aux, k2cur);   
+        } else {
+          System.out.println("Monotonic tension");
+          cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
+          cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
+        }          
+     } else if ((f2 > 0.0) && Math.abs(k2p) < tol && f2p < 0.0 && Math.abs(k2cur - ec) > tol) {
+       //compression - reload right
+       cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, k2cur);
+       cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, k2cur);
+     } else {
+        System.out.println("Tilt");
+        cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
+        cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
+        // cW1 = 1;
+        // cDW1 = 1;
+      }
+      cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, f2);
+    } else if (aux <= 0.0) {
+      // Computing conditions in direction 1 - compression;
+      double k02 = (((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C));
+      double k02Tension = (((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T));
+      double k2cur = ((Double) cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
+      double k2prev = ((Double) previous.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
+      double f2 = aux - k2cur;
+      double k2p = k2cur - k2prev;
+      double f2p = f2 - ((Double) previous.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2));
+      cv.put(MlfoCmFixedScPlaneStressFilterCyclic.LOADING_FUNCTION_POINT_2, f2p);
+
+      if ((f2 > 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && (f2p < 0.0 || Math.abs(f2p) < tol) && Math.abs(k2cur - ec) < tol) {
+        // Elastic behavior
+        System.out.println("Elastic");
+        cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
+        cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
+      } else if ((Math.abs(f2) < tol && (k2p < 0.0 || Math.abs(k2p) < tol) && Math.abs(f2p) < tol) || (Math.abs(f2) < tol && (k2p < 0.0 || Math.abs(k2p) < tol) && f2p < 0.0)) {
+        // Loading with damage
+        if (aux == 0.0) {
+          System.out.println("Damage - eps 0.0"); 
+          cW2 = 0.0;
+          cDW2 = 0.0;
+          } else {
+          System.out.println("Damage");
+          cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
+          cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
+          }
+      } else if ((f2 > 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && f2p > 0.0) { //TESTAR PARA f1p < 0.0
+        // Unloading
+        if (Math.abs(k2cur) > Math.abs(ec)) {
+          //comp unload left
+          System.out.println("Unload - damage");
+          // Unloading
+          //((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_1, aux);
+          cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageUnload(aux, k2cur);
+          cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusUnload(aux, k2cur);
+        } else if (aux == 0.0) {
+          System.out.println("Unload - elastic - eps 0.0"); //não se se será mais necessário
+          // Unloading
+          cW2 = 0.0;
+          cDW2 = 0.0;
+        } else {
+          System.out.println("Unload - elastic");
+          //cW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
+          //cDW1 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_1);
+          cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
+          cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
+        }
+      } else if ((f2 > 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && f2p < 0.0 && Math.abs(k2cur - ec) > tol) {
+          //reload left and left to right - compression
+          /* if (k1cur < k01) {
+          System.out.println("Elastic - et to ec");
+          cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
+          cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));  
+        } else {
+          // Reloading*/
         System.out.println("Reload");
         if ((Double) previous.get(MlfoCmFixedScPlaneStressFilterCyclic.LOADING_FUNCTION_POINT_2) < 0.0) {
           ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_2, auxPrevious);
         }
         cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, k2cur);
         cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, k2cur);
-      } else {
-        System.out.println("Tilt");
-        cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
-        cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
-      }
-      cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, f2);
-    } else if (aux <= 0.0) {
-      // Computing conditions in direction 2 - compression;
-      double k02 = Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C));
-      double k02Tension = Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T));
-      double k2cur = Math.abs((Double) cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
-      double k2prev = Math.abs((Double) previous.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
-      double f2 = ev2Cur - k2cur;
-      double k2p = k2cur - k2prev;
-      double f2p = f2 - ((Double) previous.get(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2));
-      cv.put(MlfoCmFixedScPlaneStressFilterCyclic.LOADING_FUNCTION_POINT_2, f2p);
-
-      if ((f2 < 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && (f2p > 0.0 || Math.abs(f2p) < tol) && Math.abs(k2cur - k02Tension) < tol) {
-        System.out.println("Elastic");
-        // Elastic behavior
-        cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
-        cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
-      } else if ((Math.abs(f2) < tol && (k2p > 0.0 || Math.abs(k2p) < tol) && Math.abs(f2p) < tol) || (Math.abs(f2) < tol && (k2p > 0.0 || Math.abs(k2p) < tol) && f2p > 0.0)) {
-        System.out.println("Damage");
-        // Loading with damage
-        cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
-        cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
-      } else if ((f2 < 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && f2p < 0.0) { //TESTAR PARA f1p < 0.0
-        if (k2cur > k02) {
-          System.out.println("Unload - damage");
-          // Unloading
-          //((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_2, aux);
-          cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageUnload(aux, -k2cur);
-          cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusUnload(aux, -k2cur);
-        } else if (aux == 0.0) {
-          System.out.println("Unload - elastic - eps 0.0");
-          // Unloading
-          cW2 = 0.0;
-          cDW2 = 0.0;
+      } else if ((f2 < 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && f2p > 0.0 && Math.abs(k2cur - et) > tol) {
+        //tension reload left
+        cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, k2cur);
+        cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, k2cur);
+      } else if ((f2 < 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && f2p < 0.0 && Math.abs(k2cur - et) > tol) {
+        //tension unload left and left-right
+        if (Math.abs(aux) < Math.abs(((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_C))) {
+         System.out.println("Unload tension - left");
+         cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageUnload(aux, k2cur);
+         cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusUnload(aux, k2cur);
         } else {
-          System.out.println("Unload - elastic");
-          //cW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
-          //cDW2 = (Double) previous.get(MlfoCmFixedScPlaneStressFilter.W_2);
+          System.out.println("Monotonic compression");
           cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
           cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
-        }
-      } else if ((f2 < 0.0 || Math.abs(f2) < tol) && Math.abs(k2p) < tol && f2p > 0.0 && Math.abs(k2cur - k02Tension) > tol) {
-        if (k2cur < k02) {
-          System.out.println("Elastic - et to ec");
-          cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
-          cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));  
-        } else {
-          //System.out.println("Reload");
-          // Reloading
-          System.out.println("Reload");
-          if ((Double) previous.get(MlfoCmFixedScPlaneStressFilterCyclic.LOADING_FUNCTION_POINT_2) < 0.0) {
-            ((FractureMechanicsBasedMaterials) mat).setMaterialValues(FractureMechanicsBasedMaterials.EPS_RELOAD_2, auxPrevious);
-          }
-          cW2 = ((FractureMechanicsBasedMaterials) mat).getAuxDamageReload(aux, -k2cur);
-          cDW2 = ((FractureMechanicsBasedMaterials) mat).getAuxInelasticModulusReload(aux, -k2cur);
         }
       } else {
         System.out.println("Tilt");
@@ -1052,9 +1144,10 @@ public class MlfoCmFixedScPlaneStressFilterCyclic extends MlfoCmFixedScPlaneStre
           cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
           cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
         }
+        
       }
       cv.put(MlfoCmFixedScPlaneStressFilter.LOADING_FUNCTION_2, f2);
-    } /*else if (aux == 0.0) {
+    }  /*else if (aux == 0.0) {
       double k2cur = Math.abs((Double) cv.get(MlfoCmFixedScPlaneStressFilter.KAPPA_2));
       double f2 = ev2Cur - k2cur;
       cW2 = 0.0;
