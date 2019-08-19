@@ -201,18 +201,19 @@ public abstract class ParametricElement extends Element {
   
   public ArrayList<ElementNode> getCornerVertices(){
     ArrayList<ElementNode> cornerVertices = new ArrayList<ElementNode>();
-    if(this.getShape().getOriginalShape().getClass().getSimpleName().equals(T3.class.getSimpleName())) {
-      cornerVertices = this.getIncidence();
-    }
-    if(this.getShape().getOriginalShape().getClass().getSimpleName().equals(Q4.class.getSimpleName())){
-      cornerVertices = this.getIncidence();
-    }   
-    if(this.getShape().getOriginalShape().getClass().getSimpleName().equals(Q12.class.getSimpleName())){
-      cornerVertices.add(this.getIncidence().get(0));
-      cornerVertices.add(this.getIncidence().get(3));
-      cornerVertices.add(this.getIncidence().get(6));
-      cornerVertices.add(this.getIncidence().get(9));
-    }  
+    cornerVertices = this.getIncidence();
+    //if(this.getShape().getOriginalShape().getClass().getSimpleName().equals(T3.class.getSimpleName())) {
+      //cornerVertices = this.getIncidence();
+    //}
+    //if(this.getShape().getOriginalShape().getClass().getSimpleName().equals(Q4.class.getSimpleName())){
+      //cornerVertices = this.getIncidence();
+    //}   
+    //if(this.getShape().getOriginalShape().getClass().getSimpleName().equals(Q12.class.getSimpleName())){
+      //cornerVertices.add(this.getIncidence().get(0));
+      //cornerVertices.add(this.getIncidence().get(3));
+      //cornerVertices.add(this.getIncidence().get(6));
+      //cornerVertices.add(this.getIncidence().get(9));
+    //}  
     return cornerVertices;
   }
 
