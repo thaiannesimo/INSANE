@@ -8,12 +8,11 @@ import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalLinearWithCyclesSimulationManager;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -56,17 +55,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
     smTest.prepareTest();
     smTest.simulationManager.addObserver(p);
 
-    // // // Configuring persistence
-    // p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
-
-    // Configuring persistence
-    String path = System.getProperty("user.home") + File.separator + "InsaneSimulations";
-    p.setPath(path);
-    p.setModel(smTest.simulationManager.getGlobalLocalDataManager().getGlobalModel());
-    p.getModel().addObserver(p);
-    p.setSolution(smTest.simulationManager.getGlobalSolution());
-
-    // Setei o datamanager na persistencia
+    // // Configuring persistence
     p.setDataManager(smTest.simulationManager.getGlobalLocalDataManager());
 
     // Running tests
@@ -85,7 +74,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
     this.fillGlobalModel();
 
     // SimulationManager
-    simulationManager = GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
+    simulationManager = (GlobalLocalLinearWithCyclesSimulationManager) GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Alterar aqui:
