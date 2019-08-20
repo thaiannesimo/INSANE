@@ -4,6 +4,7 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.notifications.OutputEvent;
 
 /**
  * This class runs a Linear Global-Local analysis, considering multiple Global-Local cycles (Local
@@ -32,6 +33,9 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
   public void execute() {
 
     this.solveGlobalProblem();
+    sendMessage();
+    
+    
     this.solveGlobalLocalCycles();
   }
 
@@ -50,12 +54,14 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
-    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setLoadCombination(globalModel.getLoadCombination("LoadCombination1"));
     globalSolution.setSolverType(this.getGlobalSolverType());
 
     try {
 
       globalSolution.execute();
+      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
+
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
@@ -78,6 +84,8 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     // this.setUpLocalProblem();
 
     Model localModel = globalLocalDataManager.getLocalModelsList().get(0);
+    localSolution.update(localSolution, OutputEvent.CURRENT_SOLUTION);
+
 
     localAssembler.setModel(localModel);
 
@@ -118,12 +126,13 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     globalAssembler.setModel(globalModel);
 
     globalSolution.setAssembler(globalAssembler);
-    globalSolution.setLoadCombination(globalModel.getLoadCombination("lcomb"));
+    globalSolution.setLoadCombination(globalModel.getLoadCombination("LoadCombination1"));
     globalSolution.setSolverType(this.getGlobalSolverType());
 
     try {
 
       globalSolution.execute();
+      globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = globalAssembler.getXu();
       System.out.println("Displacements: \n" + displacements);
@@ -156,7 +165,10 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
       }
 
       this.solveLocalProblem();
+      sendMessage();
+      
       this.solveEnrichedGlobalProblem();
+      sendMessage();
 
     }
 
