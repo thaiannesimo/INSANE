@@ -96,8 +96,6 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     IPoint3d extensionPoint = new IPoint3d();
     Vertex extensionVertex = new Vertex();
     
-    IPoint3d extensionSegmentPoint = this.getCrackExtensionSegmentPoint(intersectionPoint);
-    
     for (int j = 0; j < this.getElementToRedefine().getIncidence().size(); j++) {
       pIni = this.getElementToRedefine().getParametricElm().getIncidence().get(j).getNode().getPoint();
       if ((j + 1) != this.getElementToRedefine().getParametricElm().getIncidence().size()) {
@@ -105,9 +103,9 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       } else {
         pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(0).getNode().getPoint();
       }
-      extensionPoint = ComputationalGeometry.intersection(crackTip, extensionSegmentPoint, pIni, pFin);
+      extensionPoint = ComputationalGeometry.intersection(crackTip, intersectionPoint, pIni, pFin);
       
-      if(! (extensionPoint == null)) {  
+      if(! (extensionPoint == null) && !extensionPoint.isTheSame(intersectionPoint) && ComputationalGeometry.isPointOnStraightLine(extensionPoint, pIni, pFin)) {  
         extensionVertex.setCoords(extensionPoint);
         extensionVertex.setId("Crack Extension");
         verticesList.add(extensionVertex);
