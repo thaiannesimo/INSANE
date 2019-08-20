@@ -87,8 +87,6 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     IPoint3d extensionPoint = new IPoint3d();
     Vertex extensionVertex = new Vertex();
     
-    IPoint3d extensionSegmentPoint = this.getCrackExtensionSegmentPoint(intersectionPoint);
-    
     for (int j = 0; j < this.getElementToRedefine().getCornerVertices().size(); j++) {
       pIni = this.getElementToRedefine().getParametricElm().getCornerVertices().get(j).getNode().getPoint();
       if ((j + 1) != this.getElementToRedefine().getParametricElm().getCornerVertices().size()) {
@@ -96,9 +94,9 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       } else {
         pFin = this.getElementToRedefine().getParametricElm().getCornerVertices().get(0).getNode().getPoint();
       }
-      extensionPoint = ComputationalGeometry.intersection(crackTip, extensionSegmentPoint, pIni, pFin);
+      extensionPoint = ComputationalGeometry.intersectionIncludingExtension(crackTip, intersectionPoint, pIni, pFin);
       
-      if(! (extensionPoint == null)) {  
+      if(! (extensionPoint == null) && !extensionPoint.isTheSame(intersectionPoint) && ComputationalGeometry.isPointOnStraightLine(extensionPoint, pIni, pFin)) {  
         extensionVertex.setCoords(extensionPoint);
         extensionVertex.setId("CrackExtension");
         verticesList.add(extensionVertex);
@@ -106,7 +104,6 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       }
     }
   }
-
   
   /** 
    * Sets the incidence vertices for the triangulation on the vertices list.
@@ -220,7 +217,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       IntegrationPoint ip = new AreaGaussPoint();
       IntegrationPoint tip = new TriangularGaussPoint();     
       int ipNumberGauss = this.getModel().getNumericalIntegrationDataManager().getSplitRedefinition().getIPNumber()[0];    
-      
+      //int ipNumberGauss = 13;
       for (int i = 0; i < ipNumberGauss; i++) {
         Representation repr = new Representation();
         INaturalCoords nc = new INaturalCoords();
@@ -278,6 +275,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     // fictitious element that does not contain a crack tip node: conventional Gauss quadrature rule
     if(!elm.getIncidence().get(0).isTheSame(crackTip) && !elm.getIncidence().get(1).isTheSame(crackTip) && !elm.getIncidence().get(2).isTheSame(crackTip)) {     
       dgNumber = this.getModel().getNumericalIntegrationDataManager().getSplitRedefinition().getIPNumber()[0];
+      //dgNumber = 13;
       int[] io = new int[3];
       io[0] = dgNumber;
       if(dgNumber == 0) {
@@ -332,49 +330,5 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     area = ComputationalGeometry.getPolygonArea(verticesNaturalCoords, elm.getVertices().size());
   
     return area;
-  }
-  
-  /** Returns the crack extension segment point to create a segment between crack tip and the extension point.
-   * @param crackIntersectionPoint Intersection point of the crack segment and an element edge
-   * @return crack extension segment point
-   */
-  public IPoint3d getCrackExtensionSegmentPoint(IPoint3d crackIntersectionPoint){
-    
-    double xCT = crackTip.getX();
-    double yCT = crackTip.getY();    
-    double xCI = crackIntersectionPoint.getX();
-    double yCI = crackIntersectionPoint.getY();
-    
-    double a = 0.0;
-    double b = 0.0;
-    double xCE = 0.0;
-    double yCE = 0.0;
-    
-    // vertical segment
-    if(xCT == xCI) {
-      a = (xCI-xCT)/(yCI-yCT);
-      b = xCT - a*yCT;
-      if(yCT < yCI) {
-        yCE = -1000*b;
-      } else {
-        yCE = 1000*b;
-      }
-      xCE = a*yCE + b;
-    } 
-    // horizontal or inclined segment
-    else {
-      a = (yCI-yCT)/(xCI-xCT);
-      b = yCT - a*xCT;
-      if(xCT < xCI) {
-        xCE = -1000*b;
-      } else {
-        xCE = 1000*b;
-      }
-      yCE = a*xCE + b;
-    }
-     
-    IPoint3d crackExtensionSegmentPoint = new IPoint3d(xCE, yCE);
-    
-    return crackExtensionSegmentPoint;
   }
 }
