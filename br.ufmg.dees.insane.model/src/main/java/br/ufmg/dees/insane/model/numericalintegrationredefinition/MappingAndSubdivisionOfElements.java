@@ -77,17 +77,30 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       NewLefmCrackGrowthByGfem discItem = discList.next();
       IPoint3d int1 = (IPoint3d) this.getElementToRedefine().getParametricElm().getElementValues(discItem.getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
       IPoint3d int2 = (IPoint3d) this.getElementToRedefine().getParametricElm().getElementValues(discItem.getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
-      if(int1 != null && ComputationalGeometry.isPointOnPolygon(int1, this.getElementToRedefine().getParametricElm().getVertices())) {
-        intersectionPoint = int1;
-        intersectionVertex.setId("Crack Intersection");
-        intersectionVertex.setCoords(intersectionPoint);
-        verticesList.add(intersectionVertex);
-      }
-      if(int2 != null && ComputationalGeometry.isPointInPolygon(int2, this.getElementToRedefine().getParametricElm().getVertices())) {
-        crackTip = int2;
-        crackTipVertex.setId("Crack Tip");
-        crackTipVertex.setCoords(crackTip);
-        verticesList.add(crackTipVertex);
+      if(int1 != null && int2 != null) {
+        if(ComputationalGeometry.isPointOnPolygon(int1, this.getElementToRedefine().getParametricElm().getVertices())) {
+          intersectionPoint = int1;
+          intersectionVertex.setId("Crack Intersection");
+          intersectionVertex.setCoords(intersectionPoint);
+          verticesList.add(intersectionVertex);
+          
+          crackTip = int2;
+          crackTipVertex.setId("Crack Tip");
+          crackTipVertex.setCoords(crackTip);
+          verticesList.add(crackTipVertex);
+          
+        }
+        if(ComputationalGeometry.isPointOnPolygon(int2, this.getElementToRedefine().getParametricElm().getVertices())) {
+          intersectionPoint = int2;
+          intersectionVertex.setId("Crack Intersection");
+          intersectionVertex.setCoords(intersectionPoint);
+          verticesList.add(intersectionVertex);
+          
+          crackTip = int1;
+          crackTipVertex.setId("Crack Tip");
+          crackTipVertex.setCoords(crackTip);
+          verticesList.add(crackTipVertex);
+        }      
       }
     }
 
@@ -103,7 +116,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       } else {
         pFin = this.getElementToRedefine().getParametricElm().getIncidence().get(0).getNode().getPoint();
       }
-      extensionPoint = ComputationalGeometry.intersection(crackTip, intersectionPoint, pIni, pFin);
+      extensionPoint = ComputationalGeometry.intersectionIncludingExtension(crackTip, intersectionPoint, pIni, pFin);
       
       if(! (extensionPoint == null) && !extensionPoint.isTheSame(intersectionPoint) && ComputationalGeometry.isPointOnStraightLine(extensionPoint, pIni, pFin)) {  
         extensionVertex.setCoords(extensionPoint);
