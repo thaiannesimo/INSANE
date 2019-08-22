@@ -151,7 +151,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    * @param kappa historic variable
    * @return sigma the uniaxial stress
    */
-  public double getSigmaUnload1(double eps, double kappa) {
+  public double getSigmaUnload(double eps, double kappa) {
     
     double sigmaUnloadStarts = this.getSigmaMonotonic(kappa);
     double fc = -this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
@@ -254,7 +254,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    * @param kappa historic variable
    * @return sigma the uniaxial stress
    */
-  public double getSigmaUnload(double eps, double kappa) {
+  public double getSigmaUnload1(double eps, double kappa) {
     
     double fc = -this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double ec = -this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
@@ -468,7 +468,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    * @param kappa historic variable
    * @return pt tangent modulus
    */
-  public double getAuxPtUnload1(double eps, double kappa) { //precisa??
+  public double getAuxPtUnload(double eps, double kappa) { //precisa??
    
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double fc = -this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
@@ -559,7 +559,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     //}
       
     if (Math.abs(d) < FractureMechanicsBasedMaterials.getZero()) {
-      pt = FractureMechanicsBasedMaterials.getZero();
+      pt = e0;
     }
     if (pt == 0.0) {
       pt = FractureMechanicsBasedMaterials.getZero();
@@ -573,7 +573,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
    * @param kappa historic variable
    * @return pt tangent modulus
    */
-  public double getAuxPtUnload(double eps, double kappa) { //precisa??
+  public double getAuxPtUnload1(double eps, double kappa) { //precisa??
    
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double fc = -this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
@@ -706,7 +706,7 @@ public class PopovicsSaenzIngraffea extends FractureMechanicsBasedMaterials impl
     //}
     
     if (Math.abs(d) < FractureMechanicsBasedMaterials.getZero()) {
-      pt = FractureMechanicsBasedMaterials.getZero();
+      pt = e0;
     }
     
     if (pt == 0.0) {
