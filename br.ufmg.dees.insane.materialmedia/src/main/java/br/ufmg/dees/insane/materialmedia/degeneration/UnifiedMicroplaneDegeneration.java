@@ -169,6 +169,14 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
     IMatrix c = ((UnifiedConstitutiveModel) this.getMaterialPoint(0).getCm()).mountC(am, this.getMaterial(), null);
     return am.modifyDualInternalVariablesOperator(c, this.getGeometricProperties());
   }
+  
+  @Override
+  public IMatrix mountA() throws Exception {
+    Representation repr = this.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    IMatrix c = ((UnifiedConstitutiveModel) this.getMaterialPoint(0).getCm()).mountA(am, this.getMaterial(), null);
+    return am.modifyDualInternalVariablesOperator(c, this.getGeometricProperties());
+  }
 
   @Override
   public IMatrix mountCs() throws Exception {

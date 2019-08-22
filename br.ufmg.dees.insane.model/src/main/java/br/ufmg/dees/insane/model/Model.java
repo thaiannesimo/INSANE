@@ -55,10 +55,10 @@ public abstract class Model extends Observable {
   private String label;
 
   /** This Model's Nodes list. */
-  private final ArrayList<Node> nodes = new ArrayList<Node>();
+  private final static ArrayList<Node> nodes = new ArrayList<Node>();
 
   /** This Model's Elements list. */
-  private final ArrayList<Element> elements = new ArrayList<Element>();
+  private final static ArrayList<Element> elements = new ArrayList<Element>();
 
   /** This Model's AnalysisModel list. */
   private final ArrayList<AnalysisModel> analysisModels = new ArrayList<AnalysisModel>();
@@ -545,8 +545,8 @@ public abstract class Model extends Observable {
    * Returns this Model's Elements list.
    * @return This Model's Elements list.
    */
-  public ArrayList<Element> getElementsList() {
-    return (elements);
+  public static ArrayList<Element> getElementsList() {
+    return elements;
   }
 
   /**
@@ -578,8 +578,8 @@ public abstract class Model extends Observable {
    * Returns this Model's Nodes list.
    * @return This Model's Nodes list.
    */
-  public ArrayList<Node> getNodesList() {
-    return (nodes);
+  public static ArrayList<Node> getNodesList() {
+    return nodes;
   }
 
   /**

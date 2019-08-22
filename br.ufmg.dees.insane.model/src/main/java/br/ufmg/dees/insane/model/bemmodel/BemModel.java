@@ -147,7 +147,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
     initNodes();
 
-    for (Element e : this.getElementsList()) {
+    for (Element e : getElementsList()) {
 
       // Associating BemNodes degeneration with the BemElements.
 
@@ -166,7 +166,7 @@ public class BemModel extends Model implements java.io.Serializable {
   /** Initializes BemNodes. */
   private void initNodes() {
 
-    for (Node n : this.getNodesList()) {
+    for (Node n : getNodesList()) {
 
       BemNode bn = (BemNode) n;
       bn.init(getGlobalAnalysisModel(), getMaterialsList().get(0), getConstitutiveModelsList().get(0));
@@ -194,7 +194,7 @@ public class BemModel extends Model implements java.io.Serializable {
   /** Initializes BemElements. */
   private void initElements() {
 
-    for (Element e : this.getElementsList()) {
+    for (Element e : getElementsList()) {
 
       BemElement be = (BemElement) e;
 
@@ -1131,7 +1131,7 @@ public class BemModel extends Model implements java.io.Serializable {
    */
   public void setSecondVariableSolutionOnNodes(IVector secondVariableVector, String key) {
 
-    for (Node n : this.getNodesList()) {
+    for (Node n : getNodesList()) {
       BemNode bn = (BemNode) n;
       if (nodeActiveInitialField(bn)) {
 
@@ -1225,7 +1225,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
     IVector vecDisp = new IVector(getNumberOfActiveBoundaryNodes() * getGlobalAnalysisModel().getDofLabels().getSize());
 
-    for (Node n : this.getNodesList()) {
+    for (Node n : getNodesList()) {
       BemNode bn = (BemNode) n;
       if (!bn.isInternal() && bn.isActive()) {
 
@@ -1310,7 +1310,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
     IVector vecDisp = new IVector(getNumberOfActiveBoundaryNodes() * getGlobalAnalysisModel().getDofLabels().getSize());
 
-    for (Node n : this.getNodesList()) {
+    for (Node n : getNodesList()) {
       BemNode bn = (BemNode) n;
       if (!bn.isInternal() && bn.isActive()) {
 
@@ -1380,7 +1380,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
     int vecSize = 0;
 
-    for (Element e : this.getElementsList()) {
+    for (Element e : getElementsList()) {
       BemElement be = (BemElement) e;
       if (!be.isInternal() && be.isActive()) {
         for (int i = 0; i < be.getIncidence().size(); i++) {
@@ -1393,7 +1393,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
     IVector vecTractions = new IVector(vecSize);
 
-    for (Element e : this.getElementsList()) {
+    for (Element e : getElementsList()) {
       BemElement be = (BemElement) e;
       if (!be.isInternal() && be.isActive()) {
 
@@ -1454,14 +1454,14 @@ public class BemModel extends Model implements java.io.Serializable {
 
     int size = 0;
 
-    for (Node n : this.getNodesList()) {
+    for (Node n : getNodesList()) {
       BemNode bn = (BemNode) n;
       size += ((IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(key)).getSize();
     }
 
     IVector vecSecondVariables = new IVector(size);
 
-    for (Node n : this.getNodesList()) {
+    for (Node n : getNodesList()) {
       BemNode bn = (BemNode) n;
 
       IVector vecNodalSecondVariable = (IVector) bn.getDgn().getRepresentation().getConstitutiveVariables(key);
@@ -1489,7 +1489,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
     int size = 0;
 
-    for (Node n : this.getNodesList()) {
+    for (Node n : getNodesList()) {
       BemNode bn = (BemNode) n;
       if (nodeActiveInitialField(bn)) {
 
@@ -1500,7 +1500,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
     IVector vecSecondVariables = new IVector(size);
 
-    for (Node n : this.getNodesList()) {
+    for (Node n : getNodesList()) {
       BemNode bn = (BemNode) n;
       if (nodeActiveInitialField(bn)) {
 

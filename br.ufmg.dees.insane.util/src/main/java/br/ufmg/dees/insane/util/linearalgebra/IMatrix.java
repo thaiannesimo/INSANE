@@ -859,8 +859,9 @@ public class IMatrix implements Serializable, Cloneable {
    * 
    * @param m1 the first matrix
    * @param m2 the second matrix
+   * @return 
    */
-  public final void mul(IMatrix m1, IMatrix m2) {
+  public final void mul(final IMatrix m1, final IMatrix m2) {
     if (m1.getNumCol() != m2.getNumRow() || m1.getNumRow() != this.numRow || m2.getNumCol() != this.numCol) {
       throw (new MismatchedSizeException("m1(" + m1.getNumRow() + " x " + m1.getNumCol() + ") . m2(" + m2.getNumRow()
           + " x " + m2.getNumCol() + ") != this(" + this.getNumRow() + " x " + this.getNumCol() + ")"));
@@ -2317,6 +2318,11 @@ public class IMatrix implements Serializable, Cloneable {
     }
     
     return nullCols;
+    
+  }
+
+  public void mulTransposeLeft(IVector shapeFunction, IVector shapeFunction2) {
+    // TODO Auto-generated method stub
     
   }
   

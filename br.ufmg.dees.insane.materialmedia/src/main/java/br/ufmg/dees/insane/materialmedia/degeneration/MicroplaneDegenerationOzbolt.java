@@ -145,6 +145,13 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
     AnalysisModel am = repr.getAnalysisModel();
     return ((MicroplaneConstModelOzbolt) this.getMaterialPoint(0).getCm()).mountC(am, this.getMaterial(), null);
   }
+  
+  @Override
+  public IMatrix mountA() throws Exception {
+    Representation repr = this.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    return ((MicroplaneConstModelOzbolt) this.getMaterialPoint(0).getCm()).mountA(am, this.getMaterial(), null);
+  }
 
   @Override
   public IMatrix mountCt() throws Exception {

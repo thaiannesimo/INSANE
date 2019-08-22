@@ -89,4 +89,10 @@ public class Solid extends Degeneration {
     // TODO Auto-generated method stub
   }
 
+  @Override
+  public IMatrix mountA() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 }

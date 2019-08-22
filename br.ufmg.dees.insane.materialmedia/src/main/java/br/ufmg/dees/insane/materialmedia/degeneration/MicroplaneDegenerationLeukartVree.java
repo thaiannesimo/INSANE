@@ -87,4 +87,10 @@ public class MicroplaneDegenerationLeukartVree extends MicroplaneDegenerationLeu
     return mpdg;
   }
 
+  @Override
+  public IMatrix mountA() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 }

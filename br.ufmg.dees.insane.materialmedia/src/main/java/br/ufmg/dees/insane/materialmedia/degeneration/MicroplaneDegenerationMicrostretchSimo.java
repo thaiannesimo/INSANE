@@ -145,4 +145,10 @@ public class MicroplaneDegenerationMicrostretchSimo extends MicroplaneDegenerati
     return mpdg;
   }
 
+  @Override
+  public IMatrix mountA() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 }

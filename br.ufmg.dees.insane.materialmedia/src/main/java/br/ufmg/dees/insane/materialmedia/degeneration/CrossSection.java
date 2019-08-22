@@ -66,6 +66,22 @@ public class CrossSection extends Degeneration implements Serializable {
     }
     return aux;
   }
+  
+  @Override
+  public IMatrix mountA() throws Exception {
+    IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
+    ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+    while (mps.hasNext()) {
+      MaterialPoint mpt = mps.next();
+      mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
+      mpt.setConstitutiveVariables(OnePointConstModel.STRAINS,
+          this.getMpInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(CrossSection.GENERALIZED_STRAINS)));
+      IMatrix aux4 = mpt.getCm().mountA(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
+      aux4.setScale(mpt.getVolumeValue());
+      aux.add(aux4);
+    }
+    return aux;
+  }
 
   @Override
   public IMatrix mountCt() throws Exception {

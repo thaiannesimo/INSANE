@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.MicroplaneConstModelM
 import br.ufmg.dees.insane.materialmedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialmedia.material.PolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MicroplaneMaterialPoint;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -117,6 +118,12 @@ public class MicroplaneDegenerationMicropolarVree extends MicroplaneDegeneration
     mpdg.setRadius(this.getRadius());
     mpdg.setThickness(this.getThickness());
     return mpdg;
+  }
+
+  @Override
+  public IMatrix mountA() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
   }
 
 }

@@ -140,6 +140,15 @@ public abstract class ConstitutiveModel {
    * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service -
    *           substitution of system.exit)
    */
+  
+  public IMatrix mountA(AnalysisModel am, Material material, HashMap<Object, Object> constitutiveVariables) throws Exception {
+  throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+  
+  public IMatrix mountA(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
+    throw new UnsupportedOperationException("Constitutive model not valid!");
+  }
+  
   public IMatrix mountC(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
     throw new UnsupportedOperationException("Constitutive model not valid!");
   }
@@ -891,5 +900,7 @@ public abstract class ConstitutiveModel {
     }
     return cm;
   }
+
+
 
 }

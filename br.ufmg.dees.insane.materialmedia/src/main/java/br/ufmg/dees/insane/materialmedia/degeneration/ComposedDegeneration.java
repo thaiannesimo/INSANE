@@ -272,6 +272,11 @@ public class ComposedDegeneration extends Degeneration implements java.io.Serial
     return am.modifyDualInternalVariablesOperator(repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
   }
 
+  public IMatrix mountA() throws Exception {
+    Representation repr = this.getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    return am.modifyDualInternalVariablesOperator(repr.getCm().mountA(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
+  }
   @Override
   public IMatrix mountCs() throws Exception {
     Representation repr = this.getRepresentation();

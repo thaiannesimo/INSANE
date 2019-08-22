@@ -271,6 +271,15 @@ public abstract class Degeneration implements Serializable {
   public IMatrix mountCs() throws Exception {
     throw new UnsupportedOperationException("Operation not supported");
   }
+  
+  public abstract IMatrix mountA() throws Exception;
+  
+  /**
+   * Mounts the auxiliar matrix for error estimation
+   * @return The matrix obtained fby the integration of the 
+   * multiplication of the shape function matrix for its transposed matrix
+   * @throws Exception An Exception can be thrown
+   */
 
   /**
    * Mounts the DualInternalVariable Vector.
@@ -534,5 +543,8 @@ public abstract class Degeneration implements Serializable {
     }
     return null;
   }
+
+
+
 
 }

@@ -48,7 +48,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
   private EigenvalueSolver myModal;
 
   /** The principal displacements of this solution. */
-  private IVector principalDisplacements;
+  private static IVector principalDisplacements;
 
   /** The principal accelerations of this solution. */
   private IVector principalAccelerations;
@@ -617,7 +617,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
    * Returns the principalDisplacements.
    * @return the principalDisplacements
    */
-  public IVector getPrincipalDisplacements() {
+  public static IVector getPrincipalDisplacements() {
     return principalDisplacements;
   }
 
@@ -626,7 +626,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
    * @param principalDisplacements the principalDisplacements to set
    */
   public void setPrincipalDisplacements(IVector principalDisplacements) {
-    this.principalDisplacements = principalDisplacements;
+    ModeSuperposition.principalDisplacements = principalDisplacements;
   }
 
   /**

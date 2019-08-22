@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.util.linearalgebra;
 
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.Serializable;
@@ -303,6 +304,16 @@ public class IVector implements Serializable, Cloneable {
    */
   public final double getElement(int index) {
     return this.vector[index];
+  }
+  
+  /**
+   * Retrieves the value at the specified index value of this vector.
+   * 
+   * @param index the index of the element to retrieve (zero indexed)
+   * @return the value at the indexed element
+   */
+  public final double getElement(Node i) {
+    return this.vector[i];
   }
 
   /**
