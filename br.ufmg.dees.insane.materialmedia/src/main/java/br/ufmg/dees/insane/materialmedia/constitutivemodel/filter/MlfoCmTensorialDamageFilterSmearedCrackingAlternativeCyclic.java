@@ -15,7 +15,7 @@ import java.util.HashMap;
  * @author Lívia Ramos Santos Pereira
  * @since 01/04/2019
  */
-public class MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic extends MlfoCmTensorialDamageFilterSmearedCracking {
+public class MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic extends MlfoCmTensorialDamageFilterSmearedCrackingCyclic {
 
   private static final long serialVersionUID = 1L;
 
