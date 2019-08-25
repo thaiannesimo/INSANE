@@ -702,33 +702,129 @@ public class LocalSetuperGfem extends LocalSetuper {
    */
   public void setUpElmsWithKinks(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
     
-    for (int i = 0; i < (listOfCracks.size() - 1); i++) {
-      if(listOfCracks.get(i).getLastPoint().isTheSame(listOfCracks.get(i+1).getFirstPoint())) {        
-        ListIterator<Element> elemsList = listOfCracks.get(i).getElemDiscontinuity().listIterator();
-        while(elemsList.hasNext()) {
-          Element elem = elemsList.next();
-          if(elem.isCrackTipInside()) {
-            elem.setCrackTipInside(false);
-            IPoint3d kink = listOfCracks.get(i).getLastPoint();
-            listOfCracks.get(i);
-            IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT); 
-            listOfCracks.get(i+1);
-            IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
-            if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
-              elem.setFullyDivided(true);
-              System.out.println("Verifyied KINK INSIDE on element " + elem.getLabel());
-            } else {
-              elem.setKinkInside(true);
-              elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
-              System.out.println("Set KINK INSIDE on element " + elem.getLabel());
+    // Single crack tip
+    if(simulationManager.getSingleOrDoubleCrackTip() == 1) {
+      for (int i = 0; i < (listOfCracks.size() - 1); i++) {
+        //if(listOfCracks.get(i).getLastPoint().isTheSame(listOfCracks.get(i+1).getFirstPoint())) {        
+          ListIterator<Element> elemsList = listOfCracks.get(i).getElemDiscontinuity().listIterator();
+          while(elemsList.hasNext()) {
+            Element elem = elemsList.next();
+            if(elem.isCrackTipInside()) {
+              elem.setCrackTipInside(false);
+              IPoint3d kink = listOfCracks.get(i).getLastPoint();
+              listOfCracks.get(i);
+              IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT); 
+              if(intersection1.isTheSame(kink)) {
+                intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT); 
+              }
+              listOfCracks.get(i+1);
+              IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+              if(intersection2.isTheSame(kink)) {
+                intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+              }
+              if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
+                elem.setFullyDivided(true);
+                System.out.println("Verifyied KINK INSIDE on element " + elem.getLabel());
+              } else {
+                elem.setFullyDivided(true);
+                elem.setKinkInside(true);
+                elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
+                System.out.println("Set KINK INSIDE on element " + elem.getLabel());
+              }
             }
-          }
+          //}
         }
       }
-
+    } 
+    
+    // Double crack tip
+    else {
+      for (int i = 0; i<(listOfCracks.size() - 2); i++) {
+        
+        // First discontinuity
+        if(i == 0) {
+          if(listOfCracks.get(i).getFirstPoint().isTheSame(listOfCracks.get(i+1).getFirstPoint())) {
+            ListIterator<Element> elemsList = listOfCracks.get(i).getElemDiscontinuity().listIterator();
+            while(elemsList.hasNext()) {
+              Element elem = elemsList.next();
+              if(elem.isCrackTipInside()) {
+                elem.setCrackTipInside(false);
+                if(ComputationalGeometry.isPointInPolygon(listOfCracks.get(i).getFirstPoint(), elem.getParametricElm().getIncidence())) {
+                  IPoint3d kink = listOfCracks.get(i).getFirstPoint();
+                  listOfCracks.get(i);
+                  IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT); 
+                  if(intersection1.isTheSame(kink)) {
+                    intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT); 
+                  }
+                  listOfCracks.get(i+1);
+                  IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+                  if(intersection2.isTheSame(kink)) {
+                    intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+                  }
+                  if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
+                    elem.setFullyDivided(true);
+                    System.out.println("Verifyied KINK INSIDE on element " + elem.getLabel());
+                  } else {
+                    elem.setFullyDivided(true);
+                    elem.setKinkInside(true);
+                    elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
+                    System.out.println("Set KINK INSIDE on element " + elem.getLabel());
+                  }
+                }
+                else {
+                  IPoint3d kink = listOfCracks.get(i).getLastPoint();
+                  listOfCracks.get(i);
+                  IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT); 
+                  if(intersection1.isTheSame(kink)) {
+                    intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT); 
+                  }
+                  listOfCracks.get(i+2);
+                  IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+2).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+                  if(intersection2.isTheSame(kink)) {
+                    intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+2).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+                  }
+                  if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
+                    elem.setFullyDivided(true);
+                    System.out.println("Verifyied KINK INSIDE on element " + elem.getLabel());
+                  } else {
+                    elem.setFullyDivided(true);
+                    elem.setKinkInside(true);
+                    elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
+                    System.out.println("Set KINK INSIDE on element " + elem.getLabel());
+                    }
+                  }
+                }
+              }
+            }
+          }
+        // Not first discontinuity
+        else {
+          //if(listOfCracks.get(i).getLastPoint().isTheSame(listOfCracks.get(i+2).getFirstPoint())) {
+            ListIterator<Element> elemsList = listOfCracks.get(i).getElemDiscontinuity().listIterator();
+            while(elemsList.hasNext()) {
+              Element elem = elemsList.next();
+              if(elem.isCrackTipInside()) {
+                elem.setCrackTipInside(false);
+                IPoint3d kink = listOfCracks.get(i).getLastPoint();
+                listOfCracks.get(i);
+                IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT); 
+                listOfCracks.get(i+2);
+                IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+2).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+                if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
+                  elem.setFullyDivided(true);
+                  System.out.println("Verifyied KINK INSIDE on element " + elem.getLabel());
+                } else {
+                  elem.setFullyDivided(true);
+                  elem.setKinkInside(true);
+                  elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
+                  System.out.println("Set KINK INSIDE on element " + elem.getLabel());
+                  }
+                }
+              }
+            }
+        }
+      }
     }
-  }
-
   // # END LOCAL SETUPER METHODS #
 
 }// end class
