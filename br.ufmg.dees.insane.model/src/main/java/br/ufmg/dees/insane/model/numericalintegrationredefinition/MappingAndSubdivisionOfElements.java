@@ -153,7 +153,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     triangulation.setDelaunay(delaunay);
     triangulation.compute();
     triangulation.fillHalfEdge();
-    triangulation.getHalfEdge().getSummary();
+    System.out.println(triangulation.getHalfEdge().getSummary());
   }
   
   /**
@@ -352,50 +352,6 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     area = ComputationalGeometry.getPolygonArea(verticesNaturalCoords, elm.getVertices().size());
   
     return area;
-  }
-  
-  /** Returns the crack extension segment point to create a segment between crack tip and the extension point.
-   * @param crackIntersectionPoint Intersection point of the crack segment and an element edge
-   * @return crack extension segment point
-   */
-  public IPoint3d getCrackExtensionSegmentPoint(IPoint3d crackIntersectionPoint){
-    
-    double xCT = crackTip.getX();
-    double yCT = crackTip.getY();    
-    double xCI = crackIntersectionPoint.getX();
-    double yCI = crackIntersectionPoint.getY();
-    
-    double a = 0.0;
-    double b = 0.0;
-    double xCE = 0.0;
-    double yCE = 0.0;
-    
-    // vertical segment
-    if(xCT == xCI) {
-      a = (xCI-xCT)/(yCI-yCT);
-      b = xCT - a*yCT;
-      if(yCT < yCI) {
-        yCE = -1000*b;
-      } else {
-        yCE = 1000*b;
-      }
-      xCE = a*yCE + b;
-    } 
-    // horizontal or inclined segment
-    else {
-      a = (yCI-yCT)/(xCI-xCT);
-      b = yCT - a*xCT;
-      if(xCT < xCI) {
-        xCE = -1000*b;
-      } else {
-        xCE = 1000*b;
-      }
-      yCE = a*xCE + b;
-    }
-     
-    IPoint3d crackExtensionSegmentPoint = new IPoint3d(xCE, yCE);
-    
-    return crackExtensionSegmentPoint;
   }
   
 }
