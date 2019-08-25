@@ -1864,7 +1864,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       }
     } 
 
-    mFunction = 1.0 - phiFunction; 
+    mFunction = 0.5 - phiFunction; 
 
     return mFunction;
 
@@ -1891,8 +1891,8 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
 
     IVector normal = new IVector(am.getDominion());
-        normal.setElement(0, n1);
-        normal.setElement(1, n2);
+    normal.setElement(0, n1);
+    normal.setElement(1, n2);
     //---------------------------------
 //    normal.setElement(0, +1.0);  
 //    normal.setElement(1, 0.0);
