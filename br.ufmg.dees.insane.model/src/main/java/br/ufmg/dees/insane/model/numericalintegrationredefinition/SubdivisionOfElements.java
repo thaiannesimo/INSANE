@@ -35,16 +35,16 @@ import java.util.ListIterator;
 public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
 
   /** List of vertices for triangulation on SIDE 1 of the crack. */
-  private LinkedList<Vertex> nodesSide1Crack;
+  private LinkedList<Vertex> nodesS1Crack;
   
   /** List of vertices for triangulation on SIDE 2 of the crack. */
-  private LinkedList<Vertex> nodesSide2Crack;
+  private LinkedList<Vertex> nodesS2Crack;
   
   /** List of vertices for triangulation on SIDE 3 of the crack. */
-  private LinkedList<Vertex> nodesSide3Crack;
+  private LinkedList<Vertex> nodesS3Crack;
   
   /** List of vertices for triangulation on SIDE 4 of the crack. */
-  private LinkedList<Vertex> nodesSide4Crack;
+  private LinkedList<Vertex> nodesS4Crack;
   
   /** Intersections points between crack and element edges. */
   private LinkedList<Vertex> intersectionPoints;
@@ -60,11 +60,17 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   
   @Override
   public void setup() {     
+    
+    // creating an auxiliary degeneration for copying essential data for new ones
+    Degeneration auxDgn = this.getElementToRedefine().getDegenerations().get(0);
+    
+    // removing existing degenerations
+    this.getElementToRedefine().getDegenerations().clear();
+    
     fillIntersectionVertices();
     fillIncidenceVertices();
-    fillTriangulationsData();
-    getElementToRedefine().setRedefined(true);
-    System.out.println("Set REDEFINED on element " + this.getElementToRedefine().getLabel());
+    fillTriangulationsData(auxDgn);
+    System.out.println("REDEFINED element " + this.getElementToRedefine().getLabel());
   }
   
   /** 
@@ -95,25 +101,25 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       }
     }
     
-    nodesSide1Crack = new LinkedList<Vertex>();
-    nodesSide2Crack = new LinkedList<Vertex>();
+    nodesS1Crack = new LinkedList<Vertex>();
+    nodesS2Crack = new LinkedList<Vertex>();
     
     // Case 1: element without kink, 2 sides
     if(!this.getElementToRedefine().isKinkInside()) {
       
       // storing nodes to triangulation on each side
-      nodesSide1Crack.addAll(intersectionPoints);  
-      nodesSide2Crack.addAll(intersectionPoints);     
+      nodesS1Crack.addAll(intersectionPoints);  
+      nodesS2Crack.addAll(intersectionPoints);     
     } 
     
     // Case 2: element with kink, 4 sides
     else {
       
-      nodesSide3Crack = new LinkedList<Vertex>();
-      nodesSide4Crack = new LinkedList<Vertex>();
+      nodesS3Crack = new LinkedList<Vertex>();
+      nodesS4Crack = new LinkedList<Vertex>();
       
-      nodesSide1Crack.clear();
-      nodesSide2Crack.clear();     
+      nodesS1Crack.clear();
+      nodesS2Crack.clear();     
       
       // storing kink vertex
       kink = (IPoint3d) this.getElementToRedefine().getParametricElm().getElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT);
@@ -169,21 +175,21 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       }
       
       // storing nodes to triangulation on each side
-      nodesSide1Crack.add(int1);
-      nodesSide1Crack.add(int2);
-      nodesSide1Crack.add(kinkVertex);
+      nodesS1Crack.add(int1);
+      nodesS1Crack.add(int2);
+      nodesS1Crack.add(kinkVertex);
       
-      nodesSide2Crack.add(int2);
-      nodesSide2Crack.add(int1ExtVertex);
-      nodesSide2Crack.add(kinkVertex);
+      nodesS2Crack.add(int2);
+      nodesS2Crack.add(int1ExtVertex);
+      nodesS2Crack.add(kinkVertex);
       
-      nodesSide3Crack.add(int1ExtVertex);
-      nodesSide3Crack.add(int2ExtVertex);
-      nodesSide3Crack.add(kinkVertex);
+      nodesS3Crack.add(int1ExtVertex);
+      nodesS3Crack.add(int2ExtVertex);
+      nodesS3Crack.add(kinkVertex);
       
-      nodesSide4Crack.add(int2ExtVertex);
-      nodesSide4Crack.add(int1);
-      nodesSide4Crack.add(kinkVertex);
+      nodesS4Crack.add(int2ExtVertex);
+      nodesS4Crack.add(int1);
+      nodesS4Crack.add(kinkVertex);
     }
   }
   
@@ -206,9 +212,9 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       // Case 1: element without kink
       if(!this.getElementToRedefine().isKinkInside()) {
         if(ComputationalGeometry.isPointLeft(elmNode.getCoords(), intersectionPoints.getFirst().getCoords(), intersectionPoints.getLast().getCoords())) {
-          nodesSide1Crack.add(elmNode);
+          nodesS1Crack.add(elmNode);
         }else {
-          nodesSide2Crack.add(elmNode);
+          nodesS2Crack.add(elmNode);
         }
       } 
       
@@ -220,42 +226,54 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         IPoint3d int2 = int2Vertex.getCoords();
         
         if(ComputationalGeometry.isPointLeft(node, int1, kink) && ComputationalGeometry.isPointLeft(node, kink, int2)) {
-          nodesSide1Crack.add(elmNode);
+          nodesS1Crack.add(elmNode);
         } else if(!ComputationalGeometry.isPointLeft(node, int1, kink) && ComputationalGeometry.isPointLeft(node, kink, int2)){
-          nodesSide4Crack.add(elmNode);
+          nodesS4Crack.add(elmNode);
         } else if(ComputationalGeometry.isPointLeft(node, int1, kink) && !ComputationalGeometry.isPointLeft(node, kink, int2)) {
-          nodesSide2Crack.add(elmNode);
+          nodesS2Crack.add(elmNode);
         } else if(!ComputationalGeometry.isPointLeft(node, int1, kink) && !ComputationalGeometry.isPointLeft(node, kink, int2)) {
-          nodesSide3Crack.add(elmNode);
+          nodesS3Crack.add(elmNode);
         }
 
       }
     }
   }
   
-  public void fillTriangulationsData() {
-    fillTriangulation(nodesSide1Crack);
-    fillTriangulation(nodesSide2Crack);
+  /** Sets triangulation data for elements with and without a kink inside.
+   * @param auxDgn Auxiliary degeneration
+   */
+  public void fillTriangulationsData(Degeneration auxDgn) {
+    int k = 1;
+    
+    fillTriangulation(k, nodesS1Crack, auxDgn);
+    k++;
+    fillTriangulation(k, nodesS2Crack, auxDgn);
+    k++;
     
     // Case 2: element with kink
     if(this.getElementToRedefine().isKinkInside()) {
-      fillTriangulation(nodesSide3Crack);
-      fillTriangulation(nodesSide4Crack);
+      fillTriangulation(k, nodesS3Crack, auxDgn);
+      k++;
+      fillTriangulation(k, nodesS4Crack, auxDgn);
+      k++;
     }
   }
   
   /** Computes the triangulation from a vertices list and stores data on a half edge data structure.
+   * @param numberOfTriangulation Number ID of the triangulation
+   * @param nodesToTriangulation List of nodes to triangulation
+   * @param auxDgn Auxiliary degeneration
    */
-  public void fillTriangulation(LinkedList<Vertex> nodesToTriangulation){   
+  public void fillTriangulation(int numberOfTriangulation, LinkedList<Vertex> nodesToTriangulation, Degeneration auxDgn){   
     Triangulation triangulation = new Triangulation(nodesToTriangulation);
     Delaunay delaunay = new Delaunay(nodesToTriangulation);
     triangulation.setDelaunay(delaunay);
     triangulation.compute();
     triangulation.fillHalfEdge();
-    triangulation.getHalfEdge().getSummary();
+    triangulation.getHalfEdge().setId("S" + numberOfTriangulation);
     System.out.println(triangulation.getHalfEdge().getSummary());
     
-    createFictitiousElements(triangulation);
+    createFictitiousElements(triangulation, auxDgn);
   }
   
   /**
@@ -265,21 +283,17 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    * 
    * All fictitious elements are triangular, according to the proposal of the subdivision 
    * of elements strategy.
+   * @param triangulation Triangulation
+   * @param auxDgn Auxiliary degeneration
    */
-  public void createFictitiousElements(Triangulation triangulation) {
-
-    // creating an auxiliary degeneration for copying essential data for new ones
-    Degeneration auxDgn = this.getElementToRedefine().getDegenerations().get(0);
-    
-    // removing existing degenerations
-    this.getElementToRedefine().getDegenerations().clear();
+  public void createFictitiousElements(Triangulation triangulation, Degeneration auxDgn) {
     
     for(int i=0; i < triangulation.getHalfEdge().getFacesList().size(); i++) {
       Face face = triangulation.getHalfEdge().getFacesList().get(i); 
       ParametricElement fictitiousElm = new Triangular();
       Shape shp = new T3();
       fictitiousElm.setShape(shp);
-      fictitiousElm.setLabel(face.getId());
+      fictitiousElm.setLabel(face.getId() + "-" + triangulation.getHalfEdge().getId());
       fictitiousElm.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
       
       // associating vertices to element nodes
@@ -343,6 +357,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   /** Initializes a fictitious element, creating new degenerations and associating them
    * with proper weights for the element stiffness matrix to be correctly computed.
    * @param elm Fictitious element to be initiated
+   * @param auxDgn Auxiliary degeneration
    */
   public void initFictitiousElement(ParametricElement elm, Degeneration auxDgn) {   
     
