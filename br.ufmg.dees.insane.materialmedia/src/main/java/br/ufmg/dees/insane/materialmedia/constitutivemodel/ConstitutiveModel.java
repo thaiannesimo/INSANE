@@ -1006,7 +1006,7 @@ public abstract class ConstitutiveModel {
     if ((constModel).equals("MLFOCMTDE_SCM_Pecknold_Alternative_Cyclic")) {
       cm = new UcmMultipleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("MLFOCMTDE_SCM_Pecknold_Alternative_Cyclic");
-      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternative();
+      MlfoCmTensorialDamageFilterSmearedCracking filter = new  MlfoCmTensorialDamageFilterSmearedCrackingAlternativeCyclic();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
       DamageEffectTensor det = null;
       det = new DamageEffectTensorDarwinPecknoldAlternative();
