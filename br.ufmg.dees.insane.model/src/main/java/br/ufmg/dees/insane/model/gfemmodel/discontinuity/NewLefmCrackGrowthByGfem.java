@@ -913,6 +913,16 @@ public class NewLefmCrackGrowthByGfem {
     for (Element element : this.elemDiscontinuity) {
       if (element.getIncidence().size() == 4) {
         int[] integrationOrder = { 8, 8, 0 };
+        //BRUNA BEGIN - APAGAR
+        if(element.isFullyDivided()) {
+          integrationOrder[0] = 12;
+          integrationOrder[1] = 12;
+        }
+        if(element.isCrackTipInside()) {
+          integrationOrder[0] = 24;
+          integrationOrder[1] = 24;
+        }
+        //BRUNA END - APAGAR
         ((ParametricElement) element).setIntegrationOrder(integrationOrder);
       } else if (element.getIncidence().size() == 3) {
         int[] integrationOrder = { 7, 0, 0 };
