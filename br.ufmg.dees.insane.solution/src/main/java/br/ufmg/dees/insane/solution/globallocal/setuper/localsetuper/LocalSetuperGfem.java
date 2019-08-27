@@ -610,12 +610,12 @@ public class LocalSetuperGfem extends LocalSetuper {
           for (int j = 0; j < incidence.size(); j++) {
             if (j != incidence.size() - 1) {
 
-              if (ComputationalGeometry.intersects2(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(j + 1))) {
+              if (ComputationalGeometry.intersects(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(j + 1))) {
                 crackSegmentIntersectsElement = true;
                 break;
               }
             } else {
-              if (ComputationalGeometry.intersects2(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(0))) {
+              if (ComputationalGeometry.intersects(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(0))) {
                 crackSegmentIntersectsElement = true;
                 break;
               }

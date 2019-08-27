@@ -26,7 +26,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "/home/users/insane/gabrielafonseca/Documents/ArquivosEntrada";
+  static final String ROOT_PATH = "C:\\Users\\gabri\\Documents\\ArquivosEntrada";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -79,7 +79,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setDivisionsNumber(3);
+    simulationManager.setDivisionsNumber(2);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(1);
     simulationManager.setGlobalSolverType(1);
@@ -89,15 +89,14 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setEvaluationModel("Local");
     // simulationManager.setKappaParameter(1E7);
 
-    // MALHA LOCAL 
+    // MALHA LOCAL
     simulationManager.setAdaptiveLocalModel(true);
-    // simulationManager.setLocalProblemCenterPoint(new IPoint3d(5.0, 10.0,
-    // 0.0));
-    // simulationManager.setLocalProblemHeight(1.6);
-    // simulationManager.setLocalProblemWidth(22.0);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.5, 1.125, 0.0));
+    simulationManager.setLocalProblemHeight(0.6);
+    simulationManager.setLocalProblemWidth(1.2);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
-    simulationManager.setStableGlobalLocalEnrichment(true);
+    simulationManager.setStableGlobalLocalEnrichment(false);
     System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
     // CONVERGÊNCIA DE KII: true apenas para modo misto
@@ -164,9 +163,9 @@ public class GlobalLocalCrackPropagationPersistence {
 
     IPoint3d firstPoint = new IPoint3d(0.0, 3.5, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
-    
+
     double firstTheta = 2.356194;
-    
+
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
     IPoint3d secondPoint = new IPoint3d(0.3535, 3.1465, 0.0);
