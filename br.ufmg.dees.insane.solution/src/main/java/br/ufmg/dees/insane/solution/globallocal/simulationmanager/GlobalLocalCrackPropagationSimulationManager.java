@@ -87,11 +87,27 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // Defines the initial crack tip(s) used to build the first local problem:
 
-      this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
+      // AQUI - Modelo com dois segmentos iniciais de trinca
+
+      this.listOfFirstPoints.add(this.getInitialFirstPoint());
       this.listOfLastPoints.add(this.getInitialSecondPoint());
 
-      this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
-      this.listOfFirstPoints.add(this.getInitialFirstPoint());
+      this.listOfFirstAngles.add(this.getInitialFirstTheta());
+      this.listOfLastAngles.add(this.getInitialSecondTheta());
+      
+   // Alterar aqui: Dados do segundo segmento:
+      IPoint3d firstPoint2 = new IPoint3d(3.94, 1.97, 0);
+      IPoint3d secondPoint2 = new IPoint3d(4.238511, 1.9401519, 0);
+      double firstTheta2 = 0.0;
+      double secondTheta2 = 6.183527;
+
+      this.listOfFirstPoints.add(firstPoint2);
+      this.listOfLastPoints.add(secondPoint2);
+      this.listOfFirstAngles.add(firstTheta2);
+      this.listOfLastAngles.add(secondTheta2);
+
+      this.setCurrentFirstCrackTip(firstPoint2);
+      this.setCurrentSecondCrackTip(secondPoint2);
 
       // LOOP OVER CRACK PROPAGATION STEPS
 
