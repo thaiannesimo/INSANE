@@ -549,17 +549,35 @@ public class LocalSetuperGfem extends LocalSetuper {
     NewLefmCrackGrowthByGfem firstCrack = new NewLefmCrackGrowthByGfem(simulationManager.getInitialFirstPoint(), simulationManager.getInitialSecondPoint(), "D0", localModel,
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
+    
+    // AQUI - Modelo com dois segmentos iniciais de trinca:
+    
+    NewLefmCrackGrowthByGfem firstCrack2 = new NewLefmCrackGrowthByGfem( ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfFirstPoints().get(1), ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfLastPoints().get(1), "D0", localModel,
+        ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfFirstAngles().get(1),  ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfLastAngles().get(1), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
+        simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
+    
+    
+    // AQUI: 
 
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
+    ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack2);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
 
     if (simulationManager.isAdaptiveLocalModel()) {
       firstCrack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
       firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
       firstCrack.setAdaptiveLocalModel(true);
-      firstCrack.setLastCrack(true);
+      firstCrack.setLastCrack(false);
       firstCrack.setInitialNotch(true);
       firstCrack.buildNotch();
+      
+      firstCrack2.setLabel("DTheta");
+      firstCrack2.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
+      firstCrack2.setEvaluationModel(simulationManager.getEvaluationModel());
+      firstCrack2.setAdaptiveLocalModel(true);
+      firstCrack2.setLastCrack(true);
+      firstCrack2.setInitialNotch(true);
+      firstCrack2.buildNotch();
 
     } else {
       firstCrack.setAdaptiveLocalModel(false);
