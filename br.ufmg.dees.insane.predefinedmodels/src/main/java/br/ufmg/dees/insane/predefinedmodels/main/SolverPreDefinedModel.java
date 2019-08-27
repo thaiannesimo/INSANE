@@ -57,7 +57,7 @@ public class SolverPreDefinedModel {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_GARCIA_ALVAREZ2012;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_PETERSSON1981;
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
@@ -102,8 +102,8 @@ public class SolverPreDefinedModel {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 70;
-  private static Integer numberOfStepsFinal = 70;
+  private static Integer numberOfStepsInitial = 80;
+  private static Integer numberOfStepsFinal = 80;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -1324,7 +1324,9 @@ public class SolverPreDefinedModel {
     BEM_CSDA_ARREAINGRAFFEA1982,
     BEM_CSDA_SHI2000,
     BEM_CSDA_SIMPLE_OPEN_TEST,
-    BEM_CSDA_GARCIA_ALVAREZ2012
+    BEM_CSDA_GARCIA_ALVAREZ2012,
+    BEM_CSDA_GALVEZETAL1998,
+    BEM_CSDA_WINKLERETAL2004
 
   }
 
