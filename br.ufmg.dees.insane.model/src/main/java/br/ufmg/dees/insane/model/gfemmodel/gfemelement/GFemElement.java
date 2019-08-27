@@ -1170,6 +1170,12 @@ public class GFemElement extends ParametricElement {
    */
   private void initIntegrationOrder() {
     int[] integrationOrder = this.elm.getIntegrationOrder();
+    //BRUNA BEGIN - APAGAR
+    if(elm.isKinkInside()) {
+      integrationOrder[0] = 8;
+      integrationOrder[1] = 8;
+    }
+    //BRUNA END - APAGAR
     if (integrationOrder == null) {
       integrationOrder = this.getShape().getDerivedIntegrationOrder();
     }
