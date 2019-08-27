@@ -64,7 +64,7 @@ public class LoadFactorCycleControl extends CycleControl {
     }
     
     // tolerance is 10% of the loadFactor
-    double tol = Math.abs(0.005 * this.getMaximumLoadFactor());
+    double tol = Math.abs(0.05 * this.getMaximumLoadFactor());
     System.out.println("tolerância " + tol);
     
     if (i < this.getScript().length) {
