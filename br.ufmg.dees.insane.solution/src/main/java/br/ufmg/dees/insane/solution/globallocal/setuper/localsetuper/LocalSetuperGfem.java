@@ -6,6 +6,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
@@ -578,6 +579,12 @@ public class LocalSetuperGfem extends LocalSetuper {
       firstCrack2.setLastCrack(true);
       firstCrack2.setInitialNotch(true);
       firstCrack2.buildNotch();
+      
+      ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = new ArrayList<NewLefmCrackGrowthByGfem>();
+      listOfCracks.add(firstCrack);
+      listOfCracks.add(firstCrack2);
+      
+      this.setUpElmsWithKinks(listOfCracks);
 
     } else {
       firstCrack.setAdaptiveLocalModel(false);
@@ -747,6 +754,8 @@ public class LocalSetuperGfem extends LocalSetuper {
               elem.setKinkInside(true);
               elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
               System.out.println("Set KINK INSIDE on element " + elem.getLabel());
+              int[] integrationOrder = { 12, 12, 0 };
+              ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
             }
           }
         }
