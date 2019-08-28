@@ -902,6 +902,10 @@ public class NewEquivalentNodalGeneralValue {
           //existing values at each node
           
           //Calculating MT
+          IVector mti = shapeFunction.mul(traction);
+          mti.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
+          mti.toMatrix(); //transforms the vector into column matrix;
+          feq_mt_md.setRowSum(1,mti.getElement(0));
           
           
         }
