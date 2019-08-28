@@ -96,10 +96,10 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.listOfLastAngles.add(this.getInitialSecondTheta());
       
    // Alterar aqui: Dados do segundo segmento:
-      IPoint3d firstPoint2 = new IPoint3d(3.94, 1.97, 0);
-      IPoint3d secondPoint2 = new IPoint3d(4.238511, 1.9401519, 0);
-      double firstTheta2 = 0.0;
-      double secondTheta2 = 6.183527;
+      IPoint3d firstPoint2 = new IPoint3d(5.0, 8.0, 0);
+      IPoint3d secondPoint2 = new IPoint3d(3.5, 6.0, 0);
+      double firstTheta2 = 0.927295218;
+      double secondTheta2 = 4.068887872;
 
       this.listOfFirstPoints.add(firstPoint2);
       this.listOfLastPoints.add(secondPoint2);
