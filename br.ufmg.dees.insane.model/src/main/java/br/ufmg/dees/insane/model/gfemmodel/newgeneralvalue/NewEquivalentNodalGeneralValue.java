@@ -30,6 +30,16 @@ import java.util.ArrayList;
  * @see Element
  * @see ElementValue
  */
+
+/**
+ * Class altered to also obtain the Matrix MT and MD to estimate kappa in the Cauchy boundary conditions according to Birner and Schweitzer (2019)
+ * 
+ * @author Felício Barros, Phillipe Alves, Roque Pitangueira modified by Larissa Novelli and Lais Benevides
+ * @since 2019
+ * @see Element
+ * @see ElementValue
+ */
+
 public class NewEquivalentNodalGeneralValue {
 
   private Element element;
@@ -205,6 +215,8 @@ public class NewEquivalentNodalGeneralValue {
       if (boundaryInfo.get(0) == 3) {
         // first edge
         IVector feq1 = new IVector(this.element.getNumberOfDegreesOfFreedom());
+        
+        
         feq1.zero();
         for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
           double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
@@ -756,13 +768,17 @@ public class NewEquivalentNodalGeneralValue {
    * Obtains the Equivalent nodal values based on the integration of the state variable shape
    * function matrix times the prescribed dual value vector.
    * 
-   * @return A vector with the Equivalent Nodal value
+   * @return A matrix with the Equivalent Nodal value of:
+   * RPM - Equivalent nodal forces - position 0 of matrix
+   * MT - Matrix referring to traction to estimate kappa - x and y (1 and 2 positions)
+   * MT - Matrix referring to global solution to estimate kappa - x and y (3 and 4 positions)
+   * 
    */
   @SuppressWarnings("unchecked")
-  public IVector getCauchyIntegral() {
+  public IMatrix getCauchyIntegral() {
 
-    IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
-    feq.zero();
+    IMatrix feq_mt_md = new IMatrix(5, this.element.getNumberOfDegreesOfFreedom());
+    feq_mt_md.setZero();
     int nrowns = 0;
     int ncol = 0;
     int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
@@ -792,7 +808,8 @@ public class NewEquivalentNodalGeneralValue {
 
     ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement) this.element)
         .getElementValues("BOUNDARY_INFORMATION"));
-    double kappa = 1E4;
+    
+    //double kappa = 1E4;
 
     IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
     IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
@@ -855,7 +872,8 @@ public class NewEquivalentNodalGeneralValue {
           IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
               masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
-          displacementOnPoint.scale(kappa);
+          
+          //displacementOnPoint.scale(kappa);
 
           // C-calculing traction
           // IVector directionVector = new IVector(2);
@@ -880,8 +898,12 @@ public class NewEquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(traction.add2(displacementOnPoint));
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq.add(feqi); // adds the contribution of each Gauss point for
-          // this edge
+          feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          //existing values at each node
+          
+          //Calculating MT
+          
+          
         }
       }
 
@@ -937,7 +959,8 @@ public class NewEquivalentNodalGeneralValue {
           IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
               masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
-          displacementOnPoint.scale(kappa);
+          
+          //displacementOnPoint.scale(kappa);
 
           // C-calculing traction
           // IVector directionVector = new IVector(2);
@@ -955,7 +978,11 @@ public class NewEquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(traction.add2(displacementOnPoint));
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq.add(feqi); // adds the contribution of each Gauss point for this edge
+          feq_mt_md.setRow(0,feqi); // adds the contribution of each Gauss point for this edge to line 0 in the matrix
+          
+          //Calculating MT
+          
+          
         }
       }
 
@@ -1013,7 +1040,8 @@ public class NewEquivalentNodalGeneralValue {
           IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
               masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
-          displacementOnPoint.scale(kappa);
+          
+          //displacementOnPoint.scale(kappa);
 
           // C-calculing traction
           // IVector directionVector = new IVector(2);

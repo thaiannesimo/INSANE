@@ -1268,6 +1268,20 @@ public class IMatrix implements Serializable, Cloneable {
       this.matrix[row][j] = vector.getElement(j);
     }
   }
+  
+  /**
+   * Adds the values from the vector with the values already in a specified row of this matrix.
+   * 
+   * @param row the row of this matrix into which the array values will be added
+   * @param vector the source vector
+   * @author Lais Benevides
+   * @since 2019
+   */
+  public final void setRowSum(int row, IVector vector) {
+    for (int j = 0; j < numCol; j++) {
+      this.matrix[row][j] += vector.getElement(j);
+    }
+  }
 
   /**
    * Sets this matrix to a uniform scale matrix; all of the values are reset.
