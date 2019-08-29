@@ -26,6 +26,10 @@
 
 package br.ufmg.dees.insane.materialmedia.material.damageablematerial;
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -33,10 +37,6 @@ import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanics
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
 
 /**
  * This class represents a maerial applied to damage models.
@@ -70,11 +70,25 @@ public class DamageableMaterial extends Material implements Damageable, Serializ
     this.setMaterialValues(new HashMap<String, Double>(3));
     this.setMaterialValues(Material.ELASTICITY, e0);
     this.setMaterialValues(Material.POISSON, ni);
+    this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
   }
 
   @Override
   public IMatrix getPs() {
-    return null;
+    IMatrix ps = new IMatrix(6, 6);
+    ps.setElement(0, 0, getPs(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+    ps.setElement(0, 1, this.getMaterialValues(Material.POISSON).doubleValue());
+    ps.setElement(0, 2, this.getMaterialValues(Material.POISSON).doubleValue());
+    ps.setElement(1, 0, this.getMaterialValues(Material.POISSON).doubleValue());
+    ps.setElement(1, 1, getPs(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+    ps.setElement(1, 2, this.getMaterialValues(Material.POISSON).doubleValue());
+    ps.setElement(2, 0, this.getMaterialValues(Material.POISSON).doubleValue());
+    ps.setElement(2, 1, this.getMaterialValues(Material.POISSON).doubleValue());
+    ps.setElement(2, 2, getPs(this.getMaterialValues(Material.ELASTICITY).doubleValue()));
+    ps.setElement(3, 3, this.getMaterialValues(Material.ELASTICITY).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    ps.setElement(4, 4, this.getMaterialValues(Material.ELASTICITY).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    ps.setElement(5, 5, this.getMaterialValues(Material.ELASTICITY).doubleValue() / (2.0 * (1 + this.getMaterialValues(Material.POISSON).doubleValue())));
+    return ps;
   }
 
   @Override
@@ -88,7 +102,7 @@ public class DamageableMaterial extends Material implements Damageable, Serializ
    * @return ps
    */
   protected double getPs(double e11) {
-    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.ELASTICITY).doubleValue();
     return e0;
   }
 
