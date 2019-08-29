@@ -46,9 +46,11 @@ import java.util.ArrayList;
 
 /**
  * A class defining a problem driver. AX" + BX' + CX = R - F
- * @author Luciana Camara, Roque Pitangueira, Flavio Fonseca
- * @since May 2005
+ * @author Luciana Camara, Roque Pitangueira, Flavio Fonseca modified by Lais Benevides
+ * @since 2019
  */
+
+
 public abstract class ProblemDriver implements Serializable {
 
   private static final long serialVersionUID = 1L;
@@ -153,11 +155,13 @@ public abstract class ProblemDriver implements Serializable {
   public abstract IVector getRNmComplementary(Element e) throws Exception;
 
   /**
-   * Mounts the problem equation's vector R (restraints' vector for penalty method implemented in GFemParametric).
+   * Mounts the problem equation's matrix R (restraints' vector for penalty method implemented in GFemParametric).
    * @param e The element for which the vector will be mounted
-   * @return a vector with the R values
+   * @return a matrix with the R values in line 0
+   *         MT in lines 1 and 2 (x and y) - Birner (2019)
+   *         MD in lines 3 and 4 (x and y) - Birner (2019)
    */
-  public abstract IVector getRpmCauchy(Element e);
+  public abstract IMatrix getRpmCauchy(Element e);
 
   /**
    * Mounts the problem equation's vector force Q (restraints' vector for Lagrange Multipliers method).

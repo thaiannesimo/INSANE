@@ -1269,7 +1269,7 @@ public class GFemElement extends ParametricElement {
    * 
    * @return penalty factor part from e matrix
    */
-  public IVector getRpmCauchy() {
+  public IMatrix getRpmCauchy() {
     return this.elm.getProblemDriver().getRpmCauchy(this);
   }
 

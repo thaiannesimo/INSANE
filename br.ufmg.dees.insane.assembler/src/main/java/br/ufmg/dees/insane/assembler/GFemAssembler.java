@@ -439,7 +439,13 @@ public class GFemAssembler extends FemAssembler {
   @Override
   public IVector getEp() {
     IVector efv = new IVector(this.getSizeOfXu());
+    IVector efv_rpm = new IVector(this.getSizeOfXu());
     efv.zero();
+    efv_rpm.zero();
+    
+    IMatrix eMD = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+    IMatrix eMT = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+    
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
       Element element = elements.next();
@@ -484,14 +490,30 @@ public class GFemAssembler extends FemAssembler {
       while (elements.hasNext()) {
         Element element = elements.next();
         int[] redEquations = this.getElementEquations(element);
-        IVector rpm = ((GFemElement) element).getRpmCauchy();
+        IMatrix rpm = ((GFemElement) element).getRpmCauchy();
         //rpm.scale(kappaFactor);
         // Adding elements' equivalent DualVariable vector to model's
         // equivalent DualVariable vector
         for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
           int a = redEquations[i];
           if (a > 0) {
-            efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(i));
+            efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(0,i));
+            
+            efv_rpm.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(0,i));
+            eMT.setElement(a - 1,0, efv.getElement(a - 1) + rpm.getElement(1,i));
+            eMT.setElement(a - 1,1, efv.getElement(a - 1) + rpm.getElement(2,i));
+            eMD.setElement(a - 1,0, efv.getElement(a - 1) + rpm.getElement(3,i));
+            eMD.setElement(a - 1,1, efv.getElement(a - 1) + rpm.getElement(4,i));
+            
+            
+            
+            double kappa = eMT.normF()/eMD.normF();
+            ((GFemModel) this.getModel()).setKappaParameter(kappa);
+            
+            efv_rpm.scale(kappa);
+            
+            efv.add(efv_rpm);
+            
           }
         }
       }

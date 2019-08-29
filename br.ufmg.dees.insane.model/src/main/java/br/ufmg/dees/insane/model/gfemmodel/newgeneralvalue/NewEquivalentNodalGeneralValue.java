@@ -904,10 +904,14 @@ public class NewEquivalentNodalGeneralValue {
           //Calculating MT
           IVector mti = shapeFunction.mul(traction);
           mti.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
-          mti.toMatrix(); //transforms the vector into column matrix;
-          feq_mt_md.setRowSum(1,mti.getElement(0));
+          feq_mt_md.addElement(1,i,mti.getElement(0)); //adds the value of mtx to the row 1, column i of the matrix
+          feq_mt_md.addElement(2,i,mti.getElement(1)); //adds the value of mty to the row 2, column i of the matrix
           
-          
+        //Calculating MD
+          IVector mdi = shapeFunction.mul(displacementOnPoint);
+          mdi.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
+          feq_mt_md.addElement(3,i,mdi.getElement(0)); //adds the value of mdx to the row 3, column i of the matrix
+          feq_mt_md.addElement(4,i,mdi.getElement(1)); //adds the value of mdy to the row 4, column i of the matrix
         }
       }
 
@@ -982,9 +986,20 @@ public class NewEquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(traction.add2(displacementOnPoint));
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRow(0,feqi); // adds the contribution of each Gauss point for this edge to line 0 in the matrix
+          feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          //existing values at each node
           
           //Calculating MT
+          IVector mti = shapeFunction.mul(traction);
+          mti.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
+          feq_mt_md.addElement(1,i,mti.getElement(0)); //adds the value of mtx to the row 1, column i of the matrix
+          feq_mt_md.addElement(2,i,mti.getElement(1)); //adds the value of mty to the row 2, column i of the matrix
+          
+        //Calculating MD
+          IVector mdi = shapeFunction.mul(displacementOnPoint);
+          mdi.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
+          feq_mt_md.addElement(3,i,mdi.getElement(0)); //adds the value of mdx to the row 3, column i of the matrix
+          feq_mt_md.addElement(4,i,mdi.getElement(1)); //adds the value of mdy to the row 4, column i of the matrix
           
           
         }
@@ -1063,7 +1078,20 @@ public class NewEquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(traction.add2(displacementOnPoint));
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq.add(feqi); // adds the contribution of each Gauss point for this edge
+          feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          //existing values at each node
+          
+          //Calculating MT
+          IVector mti = shapeFunction.mul(traction);
+          mti.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
+          feq_mt_md.addElement(1,i,mti.getElement(0)); //adds the value of mtx to the row 1, column i of the matrix
+          feq_mt_md.addElement(2,i,mti.getElement(1)); //adds the value of mty to the row 2, column i of the matrix
+          
+        //Calculating MD
+          IVector mdi = shapeFunction.mul(displacementOnPoint);
+          mdi.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
+          feq_mt_md.addElement(3,i,mdi.getElement(0)); //adds the value of mdx to the row 3, column i of the matrix
+          feq_mt_md.addElement(4,i,mdi.getElement(1)); //adds the value of mdy to the row 4, column i of the matrix
         }
       }
 
@@ -1121,7 +1149,7 @@ public class NewEquivalentNodalGeneralValue {
           IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
               masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
-          displacementOnPoint.scale(kappa);
+          //displacementOnPoint.scale(kappa);
 
           // C-calculing traction
           // IVector directionVector = new IVector(2);
@@ -1139,7 +1167,20 @@ public class NewEquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(traction.add2(displacementOnPoint));
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq.add(feqi); // adds the contribution of each Gauss point for this edge
+          feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          //existing values at each node
+          
+          //Calculating MT
+          IVector mti = shapeFunction.mul(traction);
+          mti.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
+          feq_mt_md.addElement(1,i,mti.getElement(0)); //adds the value of mtx to the row 1, column i of the matrix
+          feq_mt_md.addElement(2,i,mti.getElement(1)); //adds the value of mty to the row 2, column i of the matrix
+          
+        //Calculating MD
+          IVector mdi = shapeFunction.mul(displacementOnPoint);
+          mdi.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
+          feq_mt_md.addElement(3,i,mdi.getElement(0)); //adds the value of mdx to the row 3, column i of the matrix
+          feq_mt_md.addElement(4,i,mdi.getElement(1)); //adds the value of mdy to the row 4, column i of the matrix
         }
       }
     }
@@ -1204,7 +1245,7 @@ public class NewEquivalentNodalGeneralValue {
           IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
               masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
-          displacementOnPoint.scale(kappa);
+          //displacementOnPoint.scale(kappa);
 
           // C-calculing traction
           // IVector directionVector = new IVector(2);
@@ -1229,8 +1270,20 @@ public class NewEquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(traction.add2(displacementOnPoint));
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq.add(feqi); // adds the contribution of each Gauss point for
-          // this edge
+          feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          //existing values at each node
+          
+          //Calculating MT
+          IVector mti = shapeFunction.mul(traction);
+          mti.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
+          feq_mt_md.addElement(1,i,mti.getElement(0)); //adds the value of mtx to the row 1, column i of the matrix
+          feq_mt_md.addElement(2,i,mti.getElement(1)); //adds the value of mty to the row 2, column i of the matrix
+          
+        //Calculating MD
+          IVector mdi = shapeFunction.mul(displacementOnPoint);
+          mdi.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
+          feq_mt_md.addElement(3,i,mdi.getElement(0)); //adds the value of mdx to the row 3, column i of the matrix
+          feq_mt_md.addElement(4,i,mdi.getElement(1)); //adds the value of mdy to the row 4, column i of the matrix
         }
       }
 
@@ -1292,7 +1345,7 @@ public class NewEquivalentNodalGeneralValue {
           IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
               masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
-          displacementOnPoint.scale(kappa);
+          //displacementOnPoint.scale(kappa);
 
           // C-calculing traction
           // IVector directionVector = new IVector(2);
@@ -1310,7 +1363,20 @@ public class NewEquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(traction.add2(displacementOnPoint));
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq.add(feqi); // adds the contribution of each Gauss point for this edge
+          feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          //existing values at each node
+          
+          //Calculating MT
+          IVector mti = shapeFunction.mul(traction);
+          mti.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
+          feq_mt_md.addElement(1,i,mti.getElement(0)); //adds the value of mtx to the row 1, column i of the matrix
+          feq_mt_md.addElement(2,i,mti.getElement(1)); //adds the value of mty to the row 2, column i of the matrix
+          
+        //Calculating MD
+          IVector mdi = shapeFunction.mul(displacementOnPoint);
+          mdi.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
+          feq_mt_md.addElement(3,i,mdi.getElement(0)); //adds the value of mdx to the row 3, column i of the matrix
+          feq_mt_md.addElement(4,i,mdi.getElement(1)); //adds the value of mdy to the row 4, column i of the matrix
         }
       }
 
@@ -1375,7 +1441,7 @@ public class NewEquivalentNodalGeneralValue {
           IMatrix shapeFunction = ((NewEnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem,
               masterElement, this.element);
           IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);
-          displacementOnPoint.scale(kappa);
+          //displacementOnPoint.scale(kappa);
 
           // C-calculing traction
           // IVector directionVector = new IVector(2);
@@ -1393,12 +1459,25 @@ public class NewEquivalentNodalGeneralValue {
           n.transpose();
           IVector feqi = n.mul(traction.add2(displacementOnPoint));
           feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq.add(feqi); // adds the contribution of each Gauss point for this edge
+          feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          //existing values at each node
+          
+          //Calculating MT
+          IVector mti = shapeFunction.mul(traction);
+          mti.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
+          feq_mt_md.addElement(1,i,mti.getElement(0)); //adds the value of mtx to the row 1, column i of the matrix
+          feq_mt_md.addElement(2,i,mti.getElement(1)); //adds the value of mty to the row 2, column i of the matrix
+          
+        //Calculating MD
+          IVector mdi = shapeFunction.mul(displacementOnPoint);
+          mdi.scale(integrationPointsWeights.getElement(i) * (j)); //scale?
+          feq_mt_md.addElement(3,i,mdi.getElement(0)); //adds the value of mdx to the row 3, column i of the matrix
+          feq_mt_md.addElement(4,i,mdi.getElement(1)); //adds the value of mdy to the row 4, column i of the matrix
         }
       }
     }
 
-    return feq;
+    return feq_mt_md;
   }
 
   /**
