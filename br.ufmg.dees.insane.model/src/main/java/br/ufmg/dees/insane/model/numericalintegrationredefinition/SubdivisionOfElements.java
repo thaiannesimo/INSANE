@@ -175,21 +175,39 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       }
       
       // storing nodes to triangulation on each side
-      nodesS1Crack.add(int1);
-      nodesS1Crack.add(int2);
-      nodesS1Crack.add(kinkVertex);
-      
-      nodesS2Crack.add(int2);
-      nodesS2Crack.add(int1ExtVertex);
-      nodesS2Crack.add(kinkVertex);
-      
-      nodesS3Crack.add(int1ExtVertex);
-      nodesS3Crack.add(int2ExtVertex);
-      nodesS3Crack.add(kinkVertex);
-      
-      nodesS4Crack.add(int2ExtVertex);
-      nodesS4Crack.add(int1);
-      nodesS4Crack.add(kinkVertex);
+      if(ComputationalGeometry.isPointRight(kink, int1Point, int2Point)) {
+        nodesS1Crack.add(int2ExtVertex);
+        nodesS1Crack.add(int1ExtVertex);
+        nodesS1Crack.add(kinkVertex);
+        
+        nodesS2Crack.add(int1ExtVertex);
+        nodesS2Crack.add(int2);
+        nodesS2Crack.add(kinkVertex);
+        
+        nodesS3Crack.add(int2);
+        nodesS3Crack.add(int1);
+        nodesS3Crack.add(kinkVertex);
+        
+        nodesS4Crack.add(int1);
+        nodesS4Crack.add(int2ExtVertex);
+        nodesS4Crack.add(kinkVertex);
+      } else {
+        nodesS1Crack.add(int1);
+        nodesS1Crack.add(int2);
+        nodesS1Crack.add(kinkVertex);
+        
+        nodesS2Crack.add(int2);
+        nodesS2Crack.add(int1ExtVertex);
+        nodesS2Crack.add(kinkVertex);
+        
+        nodesS3Crack.add(int1ExtVertex);
+        nodesS3Crack.add(int2ExtVertex);
+        nodesS3Crack.add(kinkVertex);
+        
+        nodesS4Crack.add(int2ExtVertex);
+        nodesS4Crack.add(int1);
+        nodesS4Crack.add(kinkVertex);
+      }
     }
   }
   
@@ -211,7 +229,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       // verifying which side of the discontinuity the element node is
       // Case 1: element without kink
       if(!this.getElementToRedefine().isKinkInside()) {
-        if(ComputationalGeometry.isPointLeft(elmNode.getCoords(), intersectionPoints.getFirst().getCoords(), intersectionPoints.getLast().getCoords())) {
+        if(ComputationalGeometry.isPointRight(elmNode.getCoords(), intersectionPoints.getFirst().getCoords(), intersectionPoints.getLast().getCoords())) {
           nodesS1Crack.add(elmNode);
         }else {
           nodesS2Crack.add(elmNode);
@@ -225,13 +243,13 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         Vertex int2Vertex = intersectionPoints.get(1);
         IPoint3d int2 = int2Vertex.getCoords();
         
-        if(ComputationalGeometry.isPointLeft(node, int1, kink) && ComputationalGeometry.isPointLeft(node, kink, int2)) {
+        if(ComputationalGeometry.isPointRight(node, int1, kink) && ComputationalGeometry.isPointRight(node, kink, int2)) {
           nodesS1Crack.add(elmNode);
-        } else if(!ComputationalGeometry.isPointLeft(node, int1, kink) && ComputationalGeometry.isPointLeft(node, kink, int2)){
+        } else if(!ComputationalGeometry.isPointRight(node, int1, kink) && ComputationalGeometry.isPointRight(node, kink, int2)){
           nodesS4Crack.add(elmNode);
-        } else if(ComputationalGeometry.isPointLeft(node, int1, kink) && !ComputationalGeometry.isPointLeft(node, kink, int2)) {
+        } else if(ComputationalGeometry.isPointRight(node, int1, kink) && !ComputationalGeometry.isPointRight(node, kink, int2)) {
           nodesS2Crack.add(elmNode);
-        } else if(!ComputationalGeometry.isPointLeft(node, int1, kink) && !ComputationalGeometry.isPointLeft(node, kink, int2)) {
+        } else if(!ComputationalGeometry.isPointRight(node, int1, kink) && !ComputationalGeometry.isPointRight(node, kink, int2)) {
           nodesS3Crack.add(elmNode);
         }
 
