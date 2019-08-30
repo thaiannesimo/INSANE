@@ -1622,7 +1622,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         ((StaticCyclicEquilibriumPath) solution).getCycleControl().setnCycles(Integer.parseInt(text));
 
       }
-
+      
+      //Read "<TolCycles LoadFactor>"
+      
+      if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControl) {
+        OMElement tolElement = cycleControlElement.getFirstChildWithName(new QName(ns, "TolCycles"));
+        if (!(tolElement == null)) {
+          text = tolElement.getText().trim();
+          ((LoadFactorCycleControl)((StaticCyclicEquilibriumPath) solution).getCycleControl()).setTol(Double.parseDouble(text));
+        }
+      }
+        
       // Read "cycles"
       if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof CountingStepsCycleControl) {
 
@@ -7998,6 +8008,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         elmNumCycles.addChild(fac.createOMText(String.valueOf(((StaticCyclicEquilibriumPath) solution).getCycleControl().getnCycles())));
         elmCycleControl.addChild(elmNumCycles);
+        
+        // Creating a tolerance - load factor cycle control
+        if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControl) {
+          OMElement elmTolCycles = fac.createOMElement("TolCycles", omNs);
+
+          elmTolCycles.addChild(fac.createOMText(String.valueOf( ((LoadFactorCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl())).getTol())));
+          elmCycleControl.addChild(elmTolCycles);
+        }
 
         // If the solution has a counting steps cycle control
         if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof CountingStepsCycleControl) {
