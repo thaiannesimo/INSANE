@@ -85,6 +85,7 @@
       	<xs:element minOccurs="0" ref="NodeCycleControl"/>
       	<xs:element minOccurs="0" ref="DirectionCycleControl"/>
       	<xs:element minOccurs="0" ref="NumCycles"/>
+      	<xs:element minOccurs="0" ref="TolCycles"/>
 		<xs:element minOccurs="0" ref="Script"/>
       </xs:all>
       <xs:attribute name="type" type="xs:NCName" use="required" />
@@ -96,6 +97,7 @@
   <xs:element name="DirectionCycleControl" type="xs:string" />
   
   <xs:element name="NumCycles" type="xs:string" />
+  <xs:element name="TolCycles" type="xs:string" />
   
   <xs:element name="Script">
     <xs:complexType>
