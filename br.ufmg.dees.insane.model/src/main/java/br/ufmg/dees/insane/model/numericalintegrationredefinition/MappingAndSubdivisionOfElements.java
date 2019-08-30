@@ -153,7 +153,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     triangulation.setDelaunay(delaunay);
     triangulation.compute();
     triangulation.fillHalfEdge();
-    System.out.println(triangulation.getHalfEdge().getSummary());
+    //System.out.println(triangulation.getHalfEdge().getSummary());
   }
   
   /**
@@ -239,7 +239,8 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       
       IntegrationPoint ip = new AreaGaussPoint();
       IntegrationPoint tip = new TriangularGaussPoint();     
-      int ipNumberGauss = this.getModel().getNumericalIntegrationDataManager().getSplitRedefinition().getIPNumber()[0];    
+      //int ipNumberGauss = this.getModel().getNumericalIntegrationDataManager().getSplitRedefinition().getIPNumber()[0];    
+      int ipNumberGauss = 6;
       
       for (int i = 0; i < ipNumberGauss; i++) {
         Representation repr = new Representation();
@@ -297,7 +298,8 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     
     // fictitious element that does not contain a crack tip node: conventional Gauss quadrature rule
     if(!elm.getIncidence().get(0).isTheSame(crackTip) && !elm.getIncidence().get(1).isTheSame(crackTip) && !elm.getIncidence().get(2).isTheSame(crackTip)) {     
-      dgNumber = this.getModel().getNumericalIntegrationDataManager().getSplitRedefinition().getIPNumber()[0];
+      //dgNumber = this.getModel().getNumericalIntegrationDataManager().getSplitRedefinition().getIPNumber()[0];
+      dgNumber = 6;
       int[] io = new int[3];
       io[0] = dgNumber;
       if(dgNumber == 0) {
