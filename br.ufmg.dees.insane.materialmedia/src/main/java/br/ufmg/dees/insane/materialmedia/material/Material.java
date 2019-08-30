@@ -64,6 +64,7 @@ import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmStandardTrili
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmTrilinear;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzBilinear;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzIngraffea;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenzIngraffeaPsSecant;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -362,6 +363,7 @@ public abstract class Material implements Serializable, Documentable {
     //livia start
     imats.add(new PopovicsSaenzBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05, 0.5, 2.0));
     imats.add(new PopovicsSaenzIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 0.5, 2.0));
+    imats.add(new PopovicsSaenzIngraffeaPsSecant(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 0.5, 2.0));
     imats.add(new FmbmCarreiraIngraffeaElastic(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
     imats.add(new FmbmCarreiraIngraffeaLinearFocus(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
     //livia end
@@ -516,6 +518,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (PopovicsSaenzIngraffea.class.getSimpleName().equals(mat)) {
       material = new PopovicsSaenzIngraffea();
+    }
+    if ( PopovicsSaenzIngraffeaPsSecant.class.getSimpleName().equals(mat)) {
+      material = new  PopovicsSaenzIngraffeaPsSecant();
     }
     //livia end
     if (FmbmBilinearIngraffea.class.getSimpleName().equals(mat)) {
@@ -723,6 +728,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof PopovicsSaenzIngraffea) {
       return PopovicsSaenzIngraffea.class.getSimpleName();
     }
+    if (mat instanceof  PopovicsSaenzIngraffeaPsSecant) {
+      return  PopovicsSaenzIngraffeaPsSecant.class.getSimpleName();
+    }
     if (mat instanceof FmbmBilinearIngraffea) {
       return FmbmBilinearIngraffea.class.getSimpleName();
     }
@@ -834,6 +842,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof PopovicsSaenzIngraffea) {
       return PopovicsSaenzIngraffea.class.getSimpleName();
     }
+    if (mat instanceof  PopovicsSaenzIngraffeaPsSecant) {
+      return  PopovicsSaenzIngraffeaPsSecant.class.getSimpleName();
+    }
     return null;
   }
 
@@ -943,6 +954,9 @@ public abstract class Material implements Serializable, Documentable {
       return false;
     }
     if (mat instanceof PopovicsSaenzIngraffea) {
+      return false;
+    }
+    if (mat instanceof  PopovicsSaenzIngraffeaPsSecant) {
       return false;
     }
     if (mat instanceof FmbmCarreiraIngraffeaElastic) {
