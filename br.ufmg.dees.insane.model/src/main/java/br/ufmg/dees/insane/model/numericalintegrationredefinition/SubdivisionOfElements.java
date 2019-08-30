@@ -243,16 +243,27 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         Vertex int2Vertex = intersectionPoints.get(1);
         IPoint3d int2 = int2Vertex.getCoords();
         
-        if(ComputationalGeometry.isPointRight(node, int1, kink) && ComputationalGeometry.isPointRight(node, kink, int2)) {
-          nodesS1Crack.add(elmNode);
-        } else if(!ComputationalGeometry.isPointRight(node, int1, kink) && ComputationalGeometry.isPointRight(node, kink, int2)){
-          nodesS4Crack.add(elmNode);
-        } else if(ComputationalGeometry.isPointRight(node, int1, kink) && !ComputationalGeometry.isPointRight(node, kink, int2)) {
-          nodesS2Crack.add(elmNode);
-        } else if(!ComputationalGeometry.isPointRight(node, int1, kink) && !ComputationalGeometry.isPointRight(node, kink, int2)) {
-          nodesS3Crack.add(elmNode);
+        if(ComputationalGeometry.isPointRight(kink, int1, int2)) {
+          if(ComputationalGeometry.isPointRight(node, int1, kink) && ComputationalGeometry.isPointRight(node, kink, int2)) {
+            nodesS1Crack.add(elmNode);
+          } else if(!ComputationalGeometry.isPointRight(node, int1, kink) && ComputationalGeometry.isPointRight(node, kink, int2)){
+            nodesS2Crack.add(elmNode);
+          } else if(ComputationalGeometry.isPointRight(node, int1, kink) && !ComputationalGeometry.isPointRight(node, kink, int2)) {
+            nodesS4Crack.add(elmNode);
+          } else if(!ComputationalGeometry.isPointRight(node, int1, kink) && !ComputationalGeometry.isPointRight(node, kink, int2)) {
+            nodesS3Crack.add(elmNode);
+          }
+        } else {
+          if(ComputationalGeometry.isPointRight(node, int1, kink) && ComputationalGeometry.isPointRight(node, kink, int2)) {
+            nodesS1Crack.add(elmNode);
+          } else if(!ComputationalGeometry.isPointRight(node, int1, kink) && ComputationalGeometry.isPointRight(node, kink, int2)){
+            nodesS4Crack.add(elmNode);
+          } else if(ComputationalGeometry.isPointRight(node, int1, kink) && !ComputationalGeometry.isPointRight(node, kink, int2)) {
+            nodesS2Crack.add(elmNode);
+          } else if(!ComputationalGeometry.isPointRight(node, int1, kink) && !ComputationalGeometry.isPointRight(node, kink, int2)) {
+            nodesS3Crack.add(elmNode);
+          }
         }
-
       }
     }
   }
