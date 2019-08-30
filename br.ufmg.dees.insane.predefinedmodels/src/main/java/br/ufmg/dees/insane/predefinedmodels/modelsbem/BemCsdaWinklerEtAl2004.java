@@ -254,6 +254,7 @@ public class BemCsdaWinklerEtAl2004 extends BemModelInstance {
     ((BemProblemDriver) model.getProblemDriver()).setFundamentalSolution(new Kelvin2DPlaneStress());
     model.setGlobalAnalysisModel(new BemPlaneStress());
     model.setLabel(this.getClass().getSimpleName());
+    model.setCellGenCrit(new CellWithEmbeddedDiscontinuityGenerationCriteria());
 
   }
 

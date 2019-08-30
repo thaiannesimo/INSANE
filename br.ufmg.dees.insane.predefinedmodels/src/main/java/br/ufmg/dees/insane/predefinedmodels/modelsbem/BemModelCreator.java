@@ -193,6 +193,9 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_WINKLERETAL2004)) {
       modI = new BemCsdaWinklerEtAl2004();
     }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_SIMPLE_TENSILE_TEST)) {
+      modI = new BemCsdaSimpleTensileTest();
+    }
 
     // ----------------------------------------------------------------
 
