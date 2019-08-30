@@ -579,12 +579,13 @@ public class LocalSetuperGfem extends LocalSetuper {
       firstCrack2.setLastCrack(true);
       firstCrack2.setInitialNotch(true);
       firstCrack2.buildNotch();
-      
-      ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = new ArrayList<NewLefmCrackGrowthByGfem>();
+    
+    ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = new ArrayList<NewLefmCrackGrowthByGfem>();
       listOfCracks.add(firstCrack);
       listOfCracks.add(firstCrack2);
       
       this.setUpElmsWithKinks(listOfCracks);
+      this.enrichingNodesElmsWithKink(listOfCracks);
 
     } else {
       firstCrack.setAdaptiveLocalModel(false);
@@ -794,6 +795,8 @@ public class LocalSetuperGfem extends LocalSetuper {
                     elem.setKinkInside(true);
                     elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
                     System.out.println("Set KINK INSIDE on element " + elem.getLabel());
+                    int[] integrationOrder = { 12, 12, 0 };
+                    ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
                   }
                 }
                 else {
@@ -816,6 +819,8 @@ public class LocalSetuperGfem extends LocalSetuper {
                     elem.setKinkInside(true);
                     elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
                     System.out.println("Set KINK INSIDE on element " + elem.getLabel());
+                    int[] integrationOrder = { 12, 12, 0 };
+                    ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
                     }
                   }
                 }
@@ -842,6 +847,8 @@ public class LocalSetuperGfem extends LocalSetuper {
                 elem.setKinkInside(true);
                 elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
                 System.out.println("Set KINK INSIDE on element " + elem.getLabel());
+                int[] integrationOrder = { 12, 12, 0 };
+                ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
                 }
               }
             }
@@ -849,6 +856,37 @@ public class LocalSetuperGfem extends LocalSetuper {
         }
       }
     }
+  
+  public void enrichingNodesElmsWithKink(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
+    ArrayList<Node> nodesToBeEnrichedWithHeaviside = new ArrayList<Node>();
+
+    for(int i=0; i < listOfCracks.size(); i++) {
+      ArrayList<Node> oldNodesHeaviside = listOfCracks.get(i).getEnrichedNodesByHeaviside();
+      ArrayList<Node> oldNodesCrackFirstPoint = listOfCracks.get(i).getEnrichedNodesByCrackEnrFirstPoint();
+      ArrayList<Node> oldNodesCrackSecondPoint = listOfCracks.get(i).getEnrichedNodesByCrackEnrLastPoint();
+      
+      for(int j=0; j < listOfCracks.get(i).getElemDiscontinuity().size(); j++) {
+        if(listOfCracks.get(i).getElemDiscontinuity().get(j).isKinkInside()) {
+          for(int k=0; k<listOfCracks.get(i).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
+            Node node = listOfCracks.get(i).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
+            if(!oldNodesHeaviside.contains(node) && !oldNodesCrackFirstPoint.contains(node)
+                && !oldNodesCrackSecondPoint.contains(node)) {
+              nodesToBeEnrichedWithHeaviside.add(node);
+              oldNodesHeaviside.add(node);
+            }
+          }
+          listOfCracks.get(i).enrichingNodes(nodesToBeEnrichedWithHeaviside, null, null);
+        }
+      }
+    }
+
+    System.out.println("\nNodes enriched with Heaviside function on elements with kink:");
+    for(int m=0; m < nodesToBeEnrichedWithHeaviside.size(); m++) {
+      System.out.println(nodesToBeEnrichedWithHeaviside.get(m).getLabel());
+    }
+    
+    
+  }
   // # END LOCAL SETUPER METHODS #
 
 }// end class
