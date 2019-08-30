@@ -300,7 +300,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     triangulation.compute();
     triangulation.fillHalfEdge();
     triangulation.getHalfEdge().setId("S" + numberOfTriangulation);
-    System.out.println(triangulation.getHalfEdge().getSummary());
+    //System.out.println(triangulation.getHalfEdge().getSummary());
     
     createFictitiousElements(triangulation, auxDgn);
   }
@@ -375,7 +375,10 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       if (this.getIPNumber()[2] != 0) {
         dgNumber = dgNumber * this.getIPNumber()[2];
       }
-    }   
+    }
+    if(this.getElementToRedefine().isKinkInside()) {
+      dgNumber = 1;
+    }
     for (int i = 1; i < dgNumber; i++) {
       elm.addDegeneration(elm.getDegenerations().get(0));
     }
@@ -396,19 +399,23 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     IntegrationPoint ip = new AreaGaussPoint();
     IntegrationPoint tip = new TriangularGaussPoint();
         
-    for (int i = 0; i < elm.getIntegrationOrder()[0]; i++) {
+    int ipNumber = elm.getIntegrationOrder()[0];
+    if(this.getElementToRedefine().isKinkInside()) {
+      ipNumber = 1;
+    }
+    for (int i = 0; i < ipNumber; i++) {
       Representation repr = new Representation();
       INaturalCoords nc = new INaturalCoords();
       
       // case with 3 integration points
-      if(this.getIPNumber()[0] == 3) {
-        nc.setCsi1(tip.getCoord(elm.getIntegrationOrder()[0] - 1, (2 * i)));
-        nc.setCsi2(tip.getCoord(elm.getIntegrationOrder()[0] - 1, (2 * i + 1)));
-        repr.setWeight((tip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
+      if(ipNumber == 3) {
+        nc.setCsi1(tip.getCoord(ipNumber - 1, (2 * i)));
+        nc.setCsi2(tip.getCoord(ipNumber - 1, (2 * i + 1)));
+        repr.setWeight((tip.getWeight(ipNumber - 1, i)) * elmNaturalArea);
       } else {
-      nc.setCsi1(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i)));
-      nc.setCsi2(ip.getCoord(elm.getIntegrationOrder()[0] - 1, (3 * i + 1)));
-      repr.setWeight((ip.getWeight(elm.getIntegrationOrder()[0] - 1, i)) * elmNaturalArea);
+      nc.setCsi1(ip.getCoord(ipNumber - 1, (3 * i)));
+      nc.setCsi2(ip.getCoord(ipNumber - 1, (3 * i + 1)));
+      repr.setWeight((ip.getWeight(ipNumber - 1, i)) * elmNaturalArea);
       }
       repr.setNaturalcoords(nc);
       
