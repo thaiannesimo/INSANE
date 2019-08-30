@@ -912,7 +912,7 @@ public class NewLefmCrackGrowthByGfem {
 
     for (Element element : this.elemDiscontinuity) {
       if (element.getIncidence().size() == 4) {
-        int[] integrationOrder = { 8, 8, 0 };
+        int[] integrationOrder = { 2, 2, 0 };
         //BRUNA BEGIN - APAGAR
         if(element.isFullyDivided()) {
           integrationOrder[0] = 12;
@@ -3511,6 +3511,24 @@ public class NewLefmCrackGrowthByGfem {
   public void setSifsSecondCrackTip(ArrayList<Double> sifsSecondCrackTip) {
     this.sifsSecondCrackTip = sifsSecondCrackTip;
   }
+
+  public ArrayList<Node> getEnrichedNodesByCrackEnrFirstPoint() {
+    return enrichedNodesByCrackEnrFirstPoint;
+  }
+
+  public void setEnrichedNodesByCrackEnrFirstPoint(ArrayList<Node> enrichedNodesByCrackEnrFirstPoint) {
+    this.enrichedNodesByCrackEnrFirstPoint = enrichedNodesByCrackEnrFirstPoint;
+  }
+
+  public ArrayList<Node> getEnrichedNodesByCrackEnrLastPoint() {
+    return enrichedNodesByCrackEnrLastPoint;
+  }
+
+  public void setEnrichedNodesByCrackEnrLastPoint(ArrayList<Node> enrichedNodesByCrackEnrLastPoint) {
+    this.enrichedNodesByCrackEnrLastPoint = enrichedNodesByCrackEnrLastPoint;
+  }
+  
+  
 
   // ## END GETTERS AND SETTERS #
 }
