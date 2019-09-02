@@ -130,8 +130,8 @@ public class DiscontinuityByGfem {
   }
 
   /**
-   * The original constructor of a "linear" Discontinuity (Suitable to represent a
-   * notch).
+   * The original constructor of a "linear" Discontinuity (Suitable to represent
+   * a notch).
    * 
    * @param firstPoint
    *          The first point of this linear Discontinuity (notch).
@@ -169,9 +169,11 @@ public class DiscontinuityByGfem {
    * @param model
    *          The Model.
    * @param methodApproach
-   *          The String that distinguishes which method is used (GFEM or SGFEM).
+   *          The String that distinguishes which method is used (GFEM or
+   *          SGFEM).
    * @param heavisideApproach
-   *          The String that distinguishes which heaviside function is used (Standard or Linear).
+   *          The String that distinguishes which heaviside function is used
+   *          (Standard or Linear).
    * 
    **/
 
@@ -224,8 +226,6 @@ public class DiscontinuityByGfem {
 
     this.buildNotch();
   }
-
- 
 
   /**
    * Build a notch through the representation of a "linear" Discontinuity by the
@@ -343,7 +343,8 @@ public class DiscontinuityByGfem {
             pFin = elements.get(i).getVertices().get(0);
           }
           if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
-            if (!elemDiscontinuity.contains(elements.get(i)) && !isCrackOnEdgeOfFirstElement && !isCrackOnEdgeOfLastElement) {
+            if (!elemDiscontinuity.contains(elements.get(i)) && !isCrackOnEdgeOfFirstElement
+                && !isCrackOnEdgeOfLastElement) {
               elemDiscontinuity.add(elements.get(i));
               break;
             }
@@ -2639,28 +2640,109 @@ public class DiscontinuityByGfem {
     this.enrichedNodes = enrichedNodes;
   }
 
+  /**
+   * Determines if the notch/crack is modeled by G/XFEM or SGFEM
+   * 
+   * @return methodApproach string that identifies the method used to simulate
+   *         the notch/crack
+   */
+
   public String getMethodApproach() {
     return methodApproach;
   }
+
+  /**
+   * Modifies the string used to identify if the notch/crack is modeled by
+   * G/XFEM or SGFEM
+   * 
+   * @param methodApproach
+   *          string that identifies the method used to simulate the notch/crack
+   */
 
   public void setMethodApproach(String methodApproach) {
     this.methodApproach = methodApproach;
   }
 
+  /**
+   * Determines if the notch/crack is modeled using Standard Heaviside functions
+   * or linear Heaviside functions
+   * 
+   * @return heavisideApproach string that identifies the kind of Heaviside
+   *         functions used to simulate the notch/crack
+   */
+
   public String getHeavisideApproach() {
     return heavisideApproach;
   }
+
+  /**
+   * Modifies the string used to identify if the notch/crack is modeled using
+   * Standard Heaviside functions or linear Heaviside functions
+   * 
+   * @param heavisideApproach
+   *          string that identifies the kind of Heaviside functions used to
+   *          simulate the notch/crack
+   */
 
   public void setHeavisideApproach(String heavisideApproach) {
     this.heavisideApproach = heavisideApproach;
   }
 
+  /**
+   * @return boolean used to determine the correct value of Heaviside function
+   *         when a notch coincides with an elements edge
+   */
+
   public boolean isCrackOnEdgeAndElementsOnRight() {
     return isCrackOnEdgeAndElementsOnRight;
   }
 
+  /**
+   * Used to change the value of the boolean employed to determine the correct
+   * value of Heaviside function when a notch coincides with an elements edge
+   * 
+   * @param isCrackOnEdgeAndElementsOnRight
+   *          boolean to be setted
+   */
+
   public void setCrackOnEdgeAndElementsOnRight(boolean isCrackOnEdgeAndElementsOnRight) {
     this.isCrackOnEdgeAndElementsOnRight = isCrackOnEdgeAndElementsOnRight;
+  }
+
+  /**
+   * Returns the transformation matrix to the global coordinates system to the
+   * local crack system
+   * 
+   * @param pIni
+   *          initial point of the crack
+   * @param pFin
+   *          final point of the crack
+   * @param dominion
+   *          problem dimension
+   * @return l transformation matrix
+   */
+
+  public static IMatrix getLocalCrackMatrixTransformation(IPoint3d pIni, IPoint3d pFin, int dominion) {
+    IVector crackOrientation = new IVector(
+        new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
+    double scale = 1.0 / crackOrientation.norm();
+    crackOrientation.scale(scale);
+
+    // The transformation matrix of the global system (XYZ) to the crack local
+    // system (normal x tangential).
+
+    IMatrix l = new IMatrix(dominion, dominion);
+    if (dominion == 2) {
+      double cos = crackOrientation.getElement(1);
+      double sin = -crackOrientation.getElement(0);
+      l.setElement(0, 0, cos);
+      l.setElement(0, 1, sin);
+      l.setElement(1, 0, -sin);
+      l.setElement(1, 1, cos);
+    } else {
+      throw new UnsupportedOperationException("Operation not supported");
+    }
+    return l;
   }
 
 }
