@@ -26,7 +26,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\bu_ca\\OneDrive\\Documents\\Mestrado UFMG\\Insane\\Exemplos\\Dissertação\\Com Propagação - Gabriela\\Quina";
+  static final String ROOT_PATH = "C:\\Users\\bu_ca\\OneDrive\\Documents\\Mestrado UFMG\\Insane\\Exemplos\\Dissertação\\Com Propagação - Gabriela\\Ex9 Kink NUMINT";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -98,8 +98,7 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
-    //System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
-
+  
     // CONVERGÊNCIA DE KII: true apenas para modo misto
     simulationManager.setConvergencekII(true);
 
@@ -184,7 +183,7 @@ public class GlobalLocalCrackPropagationPersistence {
     int singleOrDoubleCrackTip = 1;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 0.1875;
+    double crackIncrement = 0.0;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
     int crackPropagationSteps = 1;
