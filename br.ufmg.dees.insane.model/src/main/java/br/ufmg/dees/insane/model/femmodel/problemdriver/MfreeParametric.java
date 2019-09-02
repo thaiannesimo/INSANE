@@ -707,7 +707,7 @@ public class MfreeParametric extends SolidMech {
   }
 
   @Override
-  public IVector getRpmCauchy(Element e) {
+  public IMatrix getRpmCauchy(Element e) {
     // TODO Auto-generated method stub
     return null;
   }

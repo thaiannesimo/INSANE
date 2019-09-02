@@ -582,7 +582,7 @@ public class BemProblemDriver extends ProblemDriver {
   }
 
   @Override
-  public IVector getRpmCauchy(Element e) {
+  public IMatrix getRpmCauchy(Element e) {
     // TODO Auto-generated method stub
     return null;
   }

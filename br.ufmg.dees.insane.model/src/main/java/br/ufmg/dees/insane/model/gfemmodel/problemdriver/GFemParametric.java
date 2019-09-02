@@ -667,10 +667,10 @@ public class GFemParametric extends SolidMech {
 
   @Override
   @SuppressWarnings("unchecked")
-  public IVector getRpmCauchy(Element e) {
+  public IMatrix getRpmCauchy(Element e) {
 
     ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
-    IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
+    IMatrix e1 = new IMatrix(5,e.getNumberOfDegreesOfFreedom());
 
     while (le.hasNext()) {
 
@@ -687,7 +687,7 @@ public class GFemParametric extends SolidMech {
           // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
           // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
           // }
-          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+          e1.setColumn(0,equivalenteNodalValues.getGFemEquivalentNodalValues());
         }
       }
 
@@ -698,7 +698,7 @@ public class GFemParametric extends SolidMech {
         while (it.hasNext()) {
           ElementValue el = it.next();
           EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
-          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+          e1.setColumn(0,equivalenteNodalValues.getGFemEquivalentNodalValues());
         }
       }
 
@@ -707,7 +707,7 @@ public class GFemParametric extends SolidMech {
         // ArrayList<Integer> boundaryInformation = (ArrayList<Integer>)
         // e.getElementValues("BOUNDARY_INFORMATION");
         EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
-        e1.add(equivalenteNodalValues.getCauchyIntegral());
+        e1.setColumn(0,equivalenteNodalValues.getCauchyIntegral());
       }
 
       // add Area Equivalent Node Values
@@ -721,7 +721,7 @@ public class GFemParametric extends SolidMech {
           // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
           // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
           // }
-          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+          e1.setColumn(0,equivalenteNodalValues.getGFemEquivalentNodalValues());
         }
       }
 
@@ -736,7 +736,7 @@ public class GFemParametric extends SolidMech {
           // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
           // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
           // }
-          e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+          e1.setColumn(0,equivalenteNodalValues.getGFemEquivalentNodalValues());
         }
       }
     }
