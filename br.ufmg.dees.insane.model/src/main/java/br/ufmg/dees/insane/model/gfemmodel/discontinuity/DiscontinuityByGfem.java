@@ -231,7 +231,7 @@ public class DiscontinuityByGfem {
    * Build a notch through the representation of a "linear" Discontinuity by the
    * nodal enrichment with discontinuous function.
    */
-  protected void buildNotch() {
+  public void buildNotch() {
     boolean onlyOneElement = false;
     boolean isCrackOnEdgeOfFirstElement = false;
     boolean isCrackOnEdgeOfLastElement = false;
