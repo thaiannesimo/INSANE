@@ -109,30 +109,10 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
     for (int i = 0; i < keys.size(); i++) {
       IPoint3d pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
       IPoint3d pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-//      if (((GFemElement) e).getDiscontinuityType().equals("DiscontinuityByGFEM")) {
-//        pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGFEM.ELM_FIRST_POINT);
-//        pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + DiscontinuityByGFEM.ELM_SECOND_POINT);
-//      } else if (((GFemElement) e).getDiscontinuityType().equals("crackGrowthByGFEM")) {
-//        pIni = (IPoint3d) e.getElementValues(keys.get(i) + "-" + crackGrowthByGFEM.ELM_FIRST_POINT);
-//        pFin = (IPoint3d) e.getElementValues(keys.get(i) + "-" + crackGrowthByGFEM.ELM_SECOND_POINT);
-//      }
-      IVector crackOrientation = new IVector(new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
-      double scale = 1.0 / crackOrientation.norm();
-      crackOrientation.scale(scale);
 
-      // The transformation matrix of the global system (XYZ) to the crack local system (normal x tangential).
       int dominion = e.getAnalysisModel().getDominion();
-      IMatrix l = new IMatrix(dominion, dominion);
-      if (dominion == 2) {
-        double cos = crackOrientation.getElement(1);
-        double sin = -crackOrientation.getElement(0);
-        l.setElement(0, 0, cos);
-        l.setElement(0, 1, sin);
-        l.setElement(1, 0, -sin);
-        l.setElement(1, 1, cos);
-      } else {
-        throw new UnsupportedOperationException("Operation not supported");
-      }
+      
+      IMatrix l = DiscontinuityByGfem.getLocalCrackMatrixTransformation(pIni, pFin, dominion);
       
       IMatrix lt = l.transpose3();
       
@@ -163,7 +143,10 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
             }
             column++;
           } 
-        }       
+        }   
+        
+        IMatrix nTest = new IMatrix(n.getNumRow(), numberOfDegreesOfFreedom);
+        nTest = ((GFemElement) e).getStatesVariablesOperatorOnCrack(naturalCoords, keys, i);
         
         IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
         IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, tGlobal.getNumCol());
