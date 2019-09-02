@@ -28,6 +28,7 @@ import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CkzKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.Heterosis;
@@ -49,7 +50,9 @@ import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -67,6 +70,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 import java.io.Serializable;
+import java.util.ListIterator;
 import java.util.Observer;
 
 /**
@@ -239,6 +243,39 @@ public class SteadyState extends Solution implements Observer, Serializable {
         int ngl = forc.getSize();
         System.out.println("\nStrain Energy = " + strainEnergy);
         System.out.println("Degrees of freedom = " + ngl);
+        
+        // COPIED FROM THAIANNE'S BRANCH - PRINTING STRAIN ENERGY BY ELEMENT
+        //Alternative to compute strain energy (by internal variables):
+        
+    double strainEnergy2 = 0.0;
+    IMatrix originalDerivedShapeFunction = new IMatrix();
+    for (int i = 0; i < assembler.getModel().getElementsList().size(); i++){
+      Element aux = assembler.getModel().getElementsList().get(i);
+      ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
+      GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
+      IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
+      EnrichedShape shape = (EnrichedShape) aux.getShape();
+      double strainEnergyElement = 0;
+      while (gns.hasNext()) {
+        Degeneration degeneration = gns.next();
+        double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+        originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
+            cartesianNodalCoordsMatrix);
+        double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix,
+            degeneration.getGeometricProperties());
+        double weight = degeneration.getRepresentation().getWeight();
+        double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+        double coeff = aux.getElmCoefficient();
+        IVector stresses = aux.getPointDualInternalVariables(naturalCoords);
+        IVector strains = aux.getPointInternalVariables(naturalCoords);
+        double u = stresses.getElement(0)*strains.getElement(0)+stresses.getElement(1)*strains.getElement(1)+stresses.getElement(2)*strains.getElement(2);
+        u = u * 0.5 * jac * weight * coeff * integrationFactor;
+       strainEnergy2 += u;
+       strainEnergyElement +=u;
+      }
+     System.out.println("Strain Energy of Element " + aux.getLabel() + " " + strainEnergyElement);
+    }
+    System.out.println("Strain Energy new = " + strainEnergy2);
       }
 
     } else {
