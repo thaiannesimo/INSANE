@@ -359,4 +359,11 @@ public class TrigonometricEnrichment extends EnrichmentType {
     return this.getAssociateFrequency().size();
   }
 
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
 }

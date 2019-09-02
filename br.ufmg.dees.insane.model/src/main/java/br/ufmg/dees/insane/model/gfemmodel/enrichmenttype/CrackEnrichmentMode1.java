@@ -1167,5 +1167,12 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
   public int getAddedDofs() {
     return 2;
   }
+
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
   
  }

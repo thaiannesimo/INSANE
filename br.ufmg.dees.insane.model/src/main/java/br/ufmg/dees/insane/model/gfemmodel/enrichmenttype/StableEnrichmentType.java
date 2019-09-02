@@ -1007,4 +1007,10 @@ public class StableEnrichmentType extends EnrichmentType {
 
   }
 
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    return this.enrich.getJumpAtEnrichmentFunctionOnCrack(naturalCoordsInGlobalCoords, currentNode);
+  }
+
 }

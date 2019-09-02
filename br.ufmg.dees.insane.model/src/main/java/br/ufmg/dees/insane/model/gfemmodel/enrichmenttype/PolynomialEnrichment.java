@@ -642,4 +642,12 @@ public class PolynomialEnrichment extends EnrichmentType {
   }
 
 
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+
 }

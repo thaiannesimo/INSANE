@@ -499,4 +499,24 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
     return 6;
   }
 
+  @Override
+  public ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
+      ElementNode currentNode) {
+    ArrayList<Double> enrichmentJump = new ArrayList<Double>();
+    double x = naturalCoordsInGlobalCoords.getVector()[0];
+    double y = naturalCoordsInGlobalCoords.getVector()[1];
+    double xI = currentNode.getX();
+    double yI = currentNode.getY();
+    PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+    double h = scf.getDoublePointValue(0);
+    enrichmentJump.add(1.0);
+    enrichmentJump.add(1.0);
+    enrichmentJump.add((x - xI) / h);
+    enrichmentJump.add((x - xI) / h);
+    enrichmentJump.add((y - yI) / h);
+    enrichmentJump.add((y - yI) / h);
+    enrichmentJump.trimToSize();
+    return enrichmentJump;
+  }
+
 }
