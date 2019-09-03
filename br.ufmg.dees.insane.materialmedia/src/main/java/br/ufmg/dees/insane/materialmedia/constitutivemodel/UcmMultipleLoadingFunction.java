@@ -56,12 +56,14 @@ public class UcmMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     Tensor tangentOperator;
     Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv));
+      
     Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
     Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
     Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv);
     Tensor delta = new Tensor(damageGrad.mijvecnkl(loadingGrad));
     Tensor deltaL = new Tensor(hardSoft.nmdotnmijkl(delta));
     tangentOperator = new Tensor(secantOperator.add2(deltaL));
+        
     IMatrix r = am.reduceToMatrix(tangentOperator);
     if (cv.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
       IMatrix t = new IMatrix((IMatrix) cv.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
@@ -85,7 +87,6 @@ public class UcmMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
       r.add(rt);
       r.scale(0.5);
     }
-
     return r;
   }
 

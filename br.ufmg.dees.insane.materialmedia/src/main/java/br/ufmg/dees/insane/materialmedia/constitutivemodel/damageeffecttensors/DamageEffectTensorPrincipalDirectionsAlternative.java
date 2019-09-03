@@ -5,20 +5,21 @@ import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.util.HashMap;
 
-/** Classe provisória que ilustra um tensor de efeito de dano.
- * escrito no sistema principal de dano e
- * o tensor referente às derivadas desse tensor
- * em relação às variáveis de dano* 
- * forma Esecante = alfa.E0
- * @author livia
+/** A class representing a Damage Effect Tensor in the principal directions of damage.
+ * SecantTensor = damageEffectTensor.getElasticTensor
+ * @author L�via Ramos Santos Pereira.
  * @since 01/04/2019
  */
-public class DamageEffectTensorPrincipaDirectionsAlternative extends DamageEffectTensorPrincipalDirections {
+public class DamageEffectTensorPrincipalDirectionsAlternative extends DamageEffectTensorPrincipalDirections {
   
-  /** Método alternativo para cálculo do tensor de efeito de dano.
-   * @param cv variáveis constitutivas
-   * @return damageEffect Tensor tensor de efeito de dano
+  /**
+   * The default constructor.
    */
+  public DamageEffectTensorPrincipalDirectionsAlternative() {
+    
+  }
+  
+  @Override
   public Tensor getDamageEffectTensor(HashMap<Object, Object> cv) {
     Tensor damageEffectTensor = new Tensor(4);
     
@@ -47,10 +48,7 @@ public class DamageEffectTensorPrincipaDirectionsAlternative extends DamageEffec
     return damageEffectTensor;
   }
 
-  /** Método alternativo para cálculo da derivada do tensor de efeito de dano em relação às variáveis de dano.
-   * @param cv variáveis constitutivas
-   * @return derivedDamageEffectTensor Derivada do tensor de efeito de dano em relação às variáveis de dano
-   */
+  @Override
   public Tensor getDerivedDamageEffectTensor(HashMap<Object, Object> cv) {
     Tensor derivedDamageEffectTensor = new Tensor(5);
     double fi1 = this.getFi1(cv);

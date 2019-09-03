@@ -570,11 +570,6 @@ public class SlfepCmMohrCoulomb extends SlfepCmDruckerPrager implements Serializ
   }
 
   @Override
-  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-
-  }
-
-  @Override
   protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
   }

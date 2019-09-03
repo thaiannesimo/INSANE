@@ -46,7 +46,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
-import java.util.ListIterator;
 import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
@@ -1712,10 +1711,10 @@ public class FillHedsFromElementsData {
             String key = intVar.getPointValue(j);
             if (v.getValues().containsKey(key)) {
               double value = ((Double) v.getValue(key)) / cont;
-              v.getValues().put(new String(key), new Double(value));
+              v.getValues().put(new String(key), value);
               key = intDualVar.getPointValue(j);
               value = ((Double) v.getValue(key)) / cont;
-              v.getValues().put(new String(key), new Double(value));
+              v.getValues().put(new String(key), value);
             } else {
               // v.getValues().put(new String(key), 0.0);
             }
@@ -1723,21 +1722,21 @@ public class FillHedsFromElementsData {
           }
         }
 
-        // // Smoothing node damage by max value.
-        // for (int i = 0; i < vertices.size(); i++) {
-        // Vertex v = vertices.get(i);
-        // double cont = v.getFacesID().size();
-        // for (int j = 0; j < damageVar.getSize(); j++) {
-        // String key = damageVar.getPointValue(j);
-        // if (v.getValues().containsKey(key)) {
-        // double value = ((Double) v.getValue(key)) / cont;
-        // v.getValues().put(new String(key), new Double(value));
-        // } else {
-        // v.getValues().put(new String(key), 0.0);
-        // }
-        //
-        // }
-        // }
+//        // Smoothing node damage by max value.
+//        for (int i = 0; i < vertices.size(); i++) {
+//          Vertex v = vertices.get(i);
+//          double cont = v.getFacesID().size();
+//          for (int j = 0; j < damageVar.getSize(); j++) {
+//            String key = damageVar.getPointValue(j);
+//            if (v.getValues().containsKey(key)) {
+//              double value = ((Double) v.getValue(key)) / cont;
+//              v.getValues().put(new String(key), new Double(value));
+//            } else {
+//              v.getValues().put(new String(key), 0.0);
+//            }
+//
+//          }
+//        }
 
       } // end of ElementListElement
     } catch (Exception e) {
@@ -1827,6 +1826,7 @@ public class FillHedsFromElementsData {
     faces.add(face);
   }
   
+ 
   /**
    * The method fill a face through their vertices and the face id and put it in the planar subdivision. Edges list of
    * the face are filled, as well as the half-Edges list and Loops list. At last the face is added in the model.
@@ -1838,7 +1838,8 @@ public class FillHedsFromElementsData {
   //O método está criando mais arestas do que existem na estruturas de dados
   public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId, Solid solid) {
     LinkedList<Edge> edges = heModel.getEdgesList();
-
+    int edgesIDcounter = edges.size();
+    
     int i;
     Edge edge;
     HalfEdge he;
@@ -1863,7 +1864,8 @@ public class FillHedsFromElementsData {
       // Starts creating the data structure
       if ((i + 1) == vertices.size()) {
         // A edge is create.
-        edge = new Edge(vertices.get(i), vertices.getFirst());
+        edge = new Edge(edgesIDcounter+"", vertices.get(i), vertices.getFirst());
+        edgesIDcounter++;
         edge.getRightHalfEdge().setLoop(loop);
         edge.getLeftHalfEdge().setLoop(loop);
         // Check if the edge exist. If it does, search the respective
@@ -1883,7 +1885,8 @@ public class FillHedsFromElementsData {
           edges.add(edge);
         }
       } else {
-        edge = new Edge(vertices.get(i), vertices.get(i + 1));
+        edge = new Edge(edgesIDcounter+"",vertices.get(i), vertices.get(i + 1));
+        edgesIDcounter++;
         edge.getRightHalfEdge().setLoop(loop);
         edge.getLeftHalfEdge().setLoop(loop);
         if (checkEdge(edge, solid.getEdgesList())) {
@@ -1915,13 +1918,16 @@ public class FillHedsFromElementsData {
    * @return the specified vertex
    */
   public static Vertex getVertex(String id, Solid solid) {
-    Vertex v = new Vertex();
-    for (int i = 0; i < solid.getVerticesList().size(); i++) {
-      if (id.equals((solid.getVerticesList().get(i)).getId())) {
-        v = (solid.getVerticesList().get(i));
-      }
-    }
-    return v;
+//    Vertex v = new Vertex();
+//    for (int i = 0; i < solid.getVerticesList().size(); i++) {
+//      if (id.equals((solid.getVerticesList().get(i)).getId())) {
+//        v = (solid.getVerticesList().get(i));
+//      }
+//    }
+//    return v;
+    int index = Integer.parseInt(id) - 1;
+    return solid.getVerticesList().get(index);
+   
   }
 
   /**
@@ -1931,13 +1937,15 @@ public class FillHedsFromElementsData {
    * @return the specified vertex
    */
   public static Vertex getVertex(LinkedList<Vertex> vertices, String id) {
-    Vertex v = null;
-    for (int i = 0; i < vertices.size(); i++) {
-      if (id.equals(vertices.get(i).getId())) {
-        v = vertices.get(i);
-      }
-    }
-    return v;
+//    Vertex v = null;
+//    for (int i = 0; i < vertices.size(); i++) {
+//      if (id.equals(vertices.get(i).getId())) {
+//        v = vertices.get(i);
+//      }
+//    }
+//    return v;
+    int index = Integer.parseInt(id) - 1;
+    return vertices.get(index);
   }
 
   /**
@@ -1947,16 +1955,28 @@ public class FillHedsFromElementsData {
    * @return compare true or false.
    */
   public static boolean checkVertex(Vertex vertex, LinkedList<Vertex> verticesList) {
+//    boolean compare = false;
+//    ListIterator<Vertex> itr = verticesList.listIterator();
+//    while (itr.hasNext()) {
+//      Vertex v = itr.next();
+//      if (v.getId().equals(vertex.getId())) {
+//        return true;
+//      } else {
+//        continue;
+//      }
+//    }
+    
     boolean compare = false;
-    ListIterator<Vertex> itr = verticesList.listIterator();
-    while (itr.hasNext()) {
-      Vertex v = itr.next();
-      if (v.getId().equals(vertex.getId())) {
-        return true;
-      } else {
-        continue;
+    if (verticesList != null && verticesList.size()>0) {
+      int index = Integer.parseInt(vertex.getId())-1;
+      if(verticesList.size()>index) {
+        Vertex vl = verticesList.get(index);
+        if (vertex.getId().equals(vl.getId())) {
+          compare = true;
+        }
       }
     }
+    
     return compare;
   }
 
@@ -1967,17 +1987,21 @@ public class FillHedsFromElementsData {
    * @return The vertex founded
    */
   public static Vertex searchVertex(Vertex vertex, LinkedList<Vertex> verticesList) {
-    Vertex v = new Vertex();
-    ListIterator<Vertex> itr = verticesList.listIterator();
-    while (itr.hasNext()) {
-      v = itr.next();
-      if (v.getId().equals(vertex.getId())) {
-        return v;
-      } else {
-        continue;
-      }
-    }
-    return null;
+//    Vertex v = new Vertex();
+//    ListIterator<Vertex> itr = verticesList.listIterator();
+//    while (itr.hasNext()) {
+//      v = itr.next();
+//      if (v.getId().equals(vertex.getId())) {
+//        return v;
+//      } else {
+//        continue;
+//      }
+//    }
+    
+    int index = Integer.parseInt(vertex.getId()) - 1;
+    Vertex v = verticesList.get(index);
+    
+    return v;
   }
 
   /**
@@ -1987,19 +2011,32 @@ public class FillHedsFromElementsData {
    * @return compare true or false.
    */
   public static boolean checkEdge(Edge edge, LinkedList<Edge> edgesList) {
+//    boolean compare = false;
+//    ListIterator<Edge> itr = edgesList.listIterator();
+//    while (itr.hasNext()) {
+//      Edge ed = itr.next();
+//      if (ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
+//        return true;
+//      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
+//        return true;
+//      } else {
+//        continue;
+//      }
+//    }
+
     boolean compare = false;
-    ListIterator<Edge> itr = edgesList.listIterator();
-    while (itr.hasNext()) {
-      Edge ed = itr.next();
-      if (ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
-        return true;
-      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
-        return true;
-      } else {
-        continue;
+    if (edgesList != null && edgesList.size()>0) {
+      int index = Integer.parseInt(edge.getId())-1;
+      if(edgesList.size()>index) {
+        Edge el = edgesList.get(index);
+        if (edge.getId().equals(el.getId())) {
+          compare = true;
+        }
       }
     }
+    
     return compare;
+    
   }
 
   /**
@@ -2009,16 +2046,19 @@ public class FillHedsFromElementsData {
    * @return The edge founded.
    */
   public static Edge searchEdge(Edge edge, LinkedList<Edge> edgesList) {
-    Edge edgeReturn = edge;
-    ListIterator<Edge> itr = edgesList.listIterator();
-    while (itr.hasNext()) {
-      Edge ed = itr.next();
-      if (ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
-        edgeReturn = ed;
-      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
-        edgeReturn = ed;
-      }
-    }
+//    Edge edgeReturn = edge;
+//    ListIterator<Edge> itr = edgesList.listIterator();
+//    while (itr.hasNext()) {
+//      Edge ed = itr.next();
+//      if (ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
+//        edgeReturn = ed;
+//      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
+//        edgeReturn = ed;
+//      }
+//    }
+    
+    int index = Integer.parseInt(edge.getId())-1;
+    Edge edgeReturn = edgesList.get(index);
     return edgeReturn;
   }
 

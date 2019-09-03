@@ -193,6 +193,8 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     }
 
     this.unLoadLaw(e, am, mat, cv, previous);
+    Tensor stressTensor = computeStress(am, mat, cv);
+    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stressTensor);
   }
 
   /**
@@ -281,9 +283,9 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
    */
   public String[] getConstitutiveVariablesLabels() {
     String[] labels = new String[3];
-    labels[0] = "EquivalentStrain";
-    labels[1] = "Damage";
-    labels[2] = "HardeningSofteningPotential";
+    labels[0] = SlfiCmDeVree.EQUIVALENT_STRAIN;
+    labels[1] = SlfiCmDeVree.SDAMAGE;
+    labels[2] = SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL;
     return labels;
   }
 

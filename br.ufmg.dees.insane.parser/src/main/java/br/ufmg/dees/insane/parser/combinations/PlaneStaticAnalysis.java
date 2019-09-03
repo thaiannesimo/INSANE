@@ -610,8 +610,6 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       // The model
       model = new FemModel();
 
-      model.setLocalizationDataManager(new LocalizationAnalysisDataManager(model));
-
       // the Model label
       model.setLabel(dataStructure.getId());
 

@@ -460,7 +460,7 @@ public class MfreeParametric extends SolidMech {
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shapeFem.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector prescribedStateVariable = new IVector(boundaryElementAnalysisModel.getDominion());
-      prescribedStateVariable.mult(shapeFunction, prescribedX);
+      prescribedStateVariable.mul(shapeFunction, prescribedX);
       IMatrix derivedShapeFunction = shapeFem.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix stateVariableFemOperator = globalAnalysisModel.getStateVariablesOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       stateVariableFemOperator.transpose();
@@ -1296,7 +1296,7 @@ public class MfreeParametric extends SolidMech {
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shapeFem.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector prescribedStateVariable = new IVector(boundaryElementAnalysisModel.getDominion());
-      prescribedStateVariable.mult(shapeFunction, prescribedX);
+      prescribedStateVariable.mul(shapeFunction, prescribedX);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       IVector phi = new IVector(aux.getNumCol());
       IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
@@ -1402,7 +1402,7 @@ public class MfreeParametric extends SolidMech {
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shapeFem.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector prescribedStateVariable = new IVector(analysisModel.getDominion());
-      prescribedStateVariable.mult(shapeFunction, prescribedX);
+      prescribedStateVariable.mul(shapeFunction, prescribedX);
       // Avliando pela funcao de forma do line 2d considerando apenas as funcoes N1 e N2 da barra e iguais tanto em x quanto em y
       // dominio de suporte da celula, 4 oou do ponto de Gauss???
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
@@ -1509,7 +1509,7 @@ public class MfreeParametric extends SolidMech {
       aux.getRow(0, phi);
       // first derivatives of phi
       IVector prescribedStateVariable = new IVector(analysisModel.getDominion());
-      prescribedStateVariable.mult(shapeFunction, prescribedX);
+      prescribedStateVariable.mul(shapeFunction, prescribedX);
       IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());
       aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
       // TODO I should have implemented the 2nd derivative
@@ -1618,7 +1618,7 @@ public class MfreeParametric extends SolidMech {
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
       IVector shapeFunction = shapeFem.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IVector prescribedForces = new IVector(boundaryElementAnalysisModel.getDominion());
-      prescribedForces.mult(shapeFunction, prescribedT);
+      prescribedForces.mul(shapeFunction, prescribedT);
       IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
       IVector phi = new IVector(aux.getNumCol());
       IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());

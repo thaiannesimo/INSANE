@@ -28,9 +28,11 @@ package br.ufmg.dees.insane.geometry.halfedgedatastructure;
 
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.LinearCurve;
 
 import java.io.Serializable;
 import java.util.HashMap;
+
 
 /**
  * This class represents an edge of a half-edge data structure.
@@ -321,6 +323,43 @@ public class Edge implements Serializable, Comparable<Edge> {
     double dz = this.getVStart().getCoords().getZ() - this.getVEnd().getCoords().getZ();
     return Math.sqrt(dx * dx + dy * dy + dz * dz);
   }
+  
+  /**
+   * Returns the mid point of this vertex.
+   * 
+   * @return the mid point of this vertex
+   */
+  public Vertex getMidPoint() {
+    
+    Vertex vertex = null;
+    
+    if (this.shapeCurve instanceof LinearCurve || this.shapeCurve == null) {
+      IPoint3d point = new IPoint3d((this.vStart.getCoords().getX() + this.vEnd.getCoords().getX()) / 2.0, 
+          (this.vStart.getCoords().getY() + this.vEnd.getCoords().getY()) / 2.0, 
+          (this.vStart.getCoords().getZ() + this.vEnd.getCoords().getZ()) / 2.0);
+      vertex = new Vertex("", point);
+    } else {
+      throw new UnsupportedOperationException("Operation not supported for non-linear edges");
+    }
+    
+    return vertex;
+  }
+  
+  /**
+   * Check if the informed point lies on this edge.
+   * @param point the point
+   * @return true if the point lies on the edge, false otherwise
+   */
+  public boolean isPointOnEdge(IPoint3d point) {
+    
+    if (this.shapeCurve != null) {
+      return this.shapeCurve.isPointOnCurve(point);
+    } else {
+      this.shapeCurve = new LinearCurve(this.vStart.getCoords(), this.vEnd.getCoords());
+      return this.shapeCurve.isPointOnCurve(point);
+    }
+    
+  }
 
   /**
    * A method to turn the Edges comparable, just to be possible a TreeSet of
@@ -347,8 +386,35 @@ public class Edge implements Serializable, Comparable<Edge> {
         || (this.getVStart().isTheSame(edge.getVEnd()) && this.getVEnd().isTheSame(edge.getVStart()));
 
     return isSimilar;
+  }  
+  
+  /**
+   * Check if this edge lies on the domain boundary.
+   * @return true if this edge lies on the domain boundary
+   */
+  public boolean isOuter() {
+    //The condition
+    boolean isOuter = false;
+    
+    if (this.getRightHalfEdge() == null) {
+      return true;
+    } else if (this.getRightHalfEdge().getLoop() == null) {
+      return true;
+    } else if (this.getRightHalfEdge().getLoop().getFace() == null) {
+      return true;
+    }
+    
+    if (this.getLeftHalfEdge() == null) {
+      return true;
+    } else if (this.getLeftHalfEdge().getLoop() == null) {
+      return true;
+    } else if (this.getLeftHalfEdge().getLoop().getFace() == null) {
+      return true;
+    }
+    
+    return isOuter;
   }
-
+  
   /**
    * intersec.
    * @param edge edge

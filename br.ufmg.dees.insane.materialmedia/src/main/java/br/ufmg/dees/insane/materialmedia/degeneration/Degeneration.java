@@ -75,10 +75,33 @@ public abstract class Degeneration implements Serializable {
   public static final String J = "J";
 
   /* The keys for mesh free data */
+  /**
+   * A key for the identification of the label of the 
+   * face which this degeneration belongs to.
+   */
+  public static final String FACE_ID = "FACE_ID";
+  
+  /**
+   * A key for the identification of the support nodes searching strategy 
+   * of this degeneration. 
+   */
+  public static final String SUPPORT_NODES_STRATEGY = "SUPPORT_NODES_STRATEGY";
 
   public static final String SUPPORT_DOMAIN = "SUPPORT_DOMAIN";
+  
+  public static final String INTEGRATION_CELL = "INTEGRATION_CELL";
+  
+  public static final String DOMAIN_VALUE = "DOMAIN_VALUE";
 
   public static final String SHAPE_FUNCTIONS = "SHAPE_FUNCTIONS";
+  
+  public static final String MESHFREE_SHAPE_FUNCTIONS = "MESHFREE_SHAPE_FUNCTIONS";
+  
+  public static final String MESHFREE_SMOOTHED_INTVAR_OPERATOR = "MESHFREE_SMOOTHED_INTVAR_OPERATOR";
+  
+  public static final String MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE = "MESHFREE_SHAPE_FUNCTIONS_FIRST_DERIVATIVE";
+  
+  public static final String MESHFREE_SHAPE_FUNCTIONS_SECOND_DERIVATIVE = "MESHFREE_SHAPE_FUNCTIONS_SECOND_DERIVATIVE";
 
   public static final String INTERNAL_VAR_OPERATOR = "INTERNAL_VAR_OPERATOR";
 
@@ -125,6 +148,15 @@ public abstract class Degeneration implements Serializable {
 
   /** The list of material points of this Degeneration. */
   private ArrayList<MaterialPoint> materialPoints = new ArrayList<MaterialPoint>();
+  
+  /** The mesh free values of this Degeneration. */
+  private HashMap<String, Object> meshFreeValues = new HashMap<>();
+  
+  /** 
+   * Constructs a Prescribed Degeneration.
+   */
+  public Degeneration() {
+  }
 
   /**
    * Returns the label of this Degeneration.
@@ -488,17 +520,6 @@ public abstract class Degeneration implements Serializable {
     throw new UnsupportedOperationException("Operation not supported");
   }
 
-  /** The mesh free values of this Degeneration. */
-  private HashMap<String, Object> meshFreeValues;
-
-  /** Constructs a Prescribed Degeneration. */
-  public Degeneration() {
-    // this.meshFreeValues = new HashMap<String, Object>(3);
-    // this.setDegenerationValues(Degeneration.COUPLING_ELEMENT, 0.0);
-    // this.setDegenerationValues(Degeneration.SHAPE_FUNCTIONS, 0.0);
-    // this.setDegenerationValues(Degeneration.SUPPORT_DOMAIN, 0.0);
-  }
-
   /**
    * Returns the degeneration values.
    * @return The degeneration values.
@@ -510,10 +531,10 @@ public abstract class Degeneration implements Serializable {
   /**
    * Stores a value into the degeneration map.
    * @param key The key of the map
-   * @param o The value to be stored
+   * @param obj The value to be stored
    */
-  public void setMeshFreeValues(String key, Object o) {
-    meshFreeValues.put(key, o);
+  public void addMeshFreeValue(String key, Object obj) {
+    meshFreeValues.put(key, obj);
   }
 
   /**
@@ -522,6 +543,10 @@ public abstract class Degeneration implements Serializable {
    */
   public void setMeshFreeValues(HashMap<String, Object> map) {
     meshFreeValues = map;
+  }
+  
+  public void findSupportDomain() {
+    //TODO
   }
 
   /**

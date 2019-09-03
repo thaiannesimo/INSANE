@@ -436,9 +436,15 @@ public class MicroPolarPlaneStress extends MicroPolarPlane {
   public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 
     /*
-     * Returns the 6 x 6 matrix | exx exy 0 0 0 0 | | eyx eyy 0 0 0 0 | | 0 0 ezz 0 0 0 | | 0 0 0 0 0 kxz*Lf| | 0 0 0 0
-     * 0 kyz*Lf| | 0 0 0 0 0 0 | taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf], where the term ezz is
-     * calculated as "v * (exx + eyy) / (v - 1)"
+     * Returns the 6 x 6 matrix 
+     * | exx exy 0 0 0 0 | 
+     * | eyx eyy 0 0 0 0 | 
+     * | 0 0 ezz 0 0 0 | 
+     * | 0 0 0 0 0 kxz*Lf| 
+     * | 0 0 0 0 0 kyz*Lf| 
+     * | 0 0 0 0 0 0 | 
+     * taking he values from the vector [exx exy eyx eyy kxz*Lf kyz*Lf], 
+     * where the term ezz is calculated as "v * (exx + eyy) / (v - 1)"
      */
 
     IMatrix tn = new IMatrix(6, 6);

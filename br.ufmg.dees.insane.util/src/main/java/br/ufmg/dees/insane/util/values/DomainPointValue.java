@@ -27,32 +27,40 @@
 package br.ufmg.dees.insane.util.values;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 
 /**
- * A class representing a load.
+ * A class representing a value on a point.
  * 
  * @author Debora Cordeiro, Roque Pitangueira
- * @since 19/10/2009
+ * @since 19/10/2009, modified on july 2017 by Lapo Gori
  */
-public class DomainPontualValue extends DomainValue implements Serializable {
+public class DomainPointValue extends DomainValue implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
   /**
-   * Default constructor. 
+   * Default empty constructor. 
    */
-  public DomainPontualValue() {
-    super.setList(new ArrayList<PointValue>());
+  public DomainPointValue() {
   }
 
   /**
-   * Constructor.
+   * Construct a domain point value and set its label.
    * @param id the label
    */
-  public DomainPontualValue(String id) {
-    super.setList(new ArrayList<PointValue>());
+  public DomainPointValue(String id) {
     super.setId(id);
   }
+  
+  /**
+   * Construct a domain point value and set the point value.
+   * @param pv domain pint value
+   */
+  public DomainPointValue(PointValue pv) {
+    super();
+    this.getList().add(pv);
+  }
+  
+  
 
 }

@@ -327,6 +327,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     return gp;
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public Object clone() throws CloneNotSupportedException {
     PrescribedDegeneration pdg = new PrescribedDegeneration();
@@ -343,6 +344,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     pdg.iz = this.iz;
     pdg.material = this.material;
     pdg.thickness = this.thickness;
+    pdg.setMeshFreeValues((HashMap<String, Object>) this.getMeshFreeValues().clone());
     return pdg;
   }
 

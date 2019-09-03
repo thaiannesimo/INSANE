@@ -91,6 +91,22 @@ public class ValidateSaxStream {
       return "Not validated! \n" + ex.getLocalizedMessage();
     }
   }
+  
+  /**
+   * Validate the xml input file containing the data model.
+   * @param filename the file name
+   * @return the result of the validation
+   */
+  public static String validateXmlDataModel(String filename) {
+    try {
+      String s = "insaneDataModel.xsd";
+      ValidateSaxStream vss = new ValidateSaxStream(s);
+      vss.validateSaxStream(vss.getSaxReader(), filename);
+      return "The Validation of " + filename + " is ok!";
+    } catch (Exception ex) {
+      return "Not validated! \n" + ex.getLocalizedMessage();
+    }
+  }
 
   /**
    * Validates SAXStream against the given schema. This function makes use of <code>ValidatorHandler</code> to validate

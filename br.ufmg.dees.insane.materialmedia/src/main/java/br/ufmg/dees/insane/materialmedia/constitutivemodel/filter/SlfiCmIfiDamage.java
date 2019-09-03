@@ -166,6 +166,8 @@ public class SlfiCmIfiDamage extends IsotropicConstitutiveModelFilter implements
     }
 
     this.unLoadLaw(e, am, mat, cv, previous);
+    Tensor stressTensor = computeStress(am, mat, cv);
+    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stressTensor);
   }
 
   /**
