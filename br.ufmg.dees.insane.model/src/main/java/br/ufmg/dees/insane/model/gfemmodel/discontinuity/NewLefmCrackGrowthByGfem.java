@@ -912,8 +912,7 @@ public class NewLefmCrackGrowthByGfem {
 
     for (Element element : this.elemDiscontinuity) {
       if (element.getIncidence().size() == 4) {
-        int[] integrationOrder = { 2, 2, 0 };
-        //BRUNA BEGIN - APAGAR
+        int[] integrationOrder = { 4, 4, 0 };
         if(element.isFullyDivided()) {
           integrationOrder[0] = 12;
           integrationOrder[1] = 12;
@@ -922,7 +921,6 @@ public class NewLefmCrackGrowthByGfem {
           integrationOrder[0] = 24;
           integrationOrder[1] = 24;
         }
-        //BRUNA END - APAGAR
         ((ParametricElement) element).setIntegrationOrder(integrationOrder);
       } else if (element.getIncidence().size() == 3) {
         int[] integrationOrder = { 7, 0, 0 };
