@@ -79,7 +79,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setDivisionsNumber(2);
+    simulationManager.setDivisionsNumber(3);
     simulationManager.setBoundaryInformationNumber(3);
     simulationManager.setLocalSolverType(1);
     simulationManager.setGlobalSolverType(1);
@@ -91,9 +91,9 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // MALHA LOCAL
     simulationManager.setAdaptiveLocalModel(true);
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.5, 1.125, 0.0));
-    simulationManager.setLocalProblemHeight(0.6);
-    simulationManager.setLocalProblemWidth(1.2);
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.5, 3.18, 0.0));
+    simulationManager.setLocalProblemHeight(1.5);
+    simulationManager.setLocalProblemWidth(4.0);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
@@ -180,7 +180,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double interactIntegRadiusMultiplier = 2.0;
     this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
-    int singleOrDoubleCrackTip = 2;
+    int singleOrDoubleCrackTip = 1;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
     double crackIncrement = 0.370;

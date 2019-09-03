@@ -123,7 +123,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
 
-    if (simulationManager.isAdaptiveLocalModel()) {
+    if (!simulationManager.isAdaptiveLocalModel()) {
 
       globalElementsForLocalModel = this.getGlobalElementsForAdaptiveLocalModel();
 
@@ -569,9 +569,9 @@ public class LocalSetuperGfem extends LocalSetuper {
    * that will be enriched with the local solution); (3) The local domain is
    * defined by the union of global elements sharing a "crackNode".
    * @see"A Two-Scale Approach for the Analysis of Propagating Three-Dimensional Fractures",
-   *        J.P.A Pereira, D.J. Kim, C.A. Duarte - 2012.
-   *        <p>
-   *        NOTE: This method also sets the global enriched nodes.
+   * J.P.A Pereira, D.J. Kim, C.A. Duarte - 2012.
+   * <p>
+   * NOTE: This method also sets the global enriched nodes.
    * 
    * @author Gabriela Fonseca
    * @return globalElementsForLocalModel A list with global elements that will
@@ -600,7 +600,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
         ArrayList<IPoint3d> globalVertices = globalElement.getVertices2();
 
-        if (ComputationalGeometry.isPointInPolygonByRayCast2(globalVertices, auxFirstPoint) || ComputationalGeometry.isPointInPolygonByRayCast2(globalVertices, auxLastPoint)) {
+        if (ComputationalGeometry.isPointInPolygon(auxFirstPoint, globalVertices) || ComputationalGeometry.isPointInPolygonByRayCast2(globalVertices, auxLastPoint)) {
           crackTipInsideElement = true;
         }
 
@@ -610,12 +610,12 @@ public class LocalSetuperGfem extends LocalSetuper {
           for (int j = 0; j < incidence.size(); j++) {
             if (j != incidence.size() - 1) {
 
-              if (ComputationalGeometry.intersects(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(j + 1))) {
+              if (ComputationalGeometry.intersects2(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(j + 1))) {
                 crackSegmentIntersectsElement = true;
                 break;
               }
             } else {
-              if (ComputationalGeometry.intersects(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(0))) {
+              if (ComputationalGeometry.intersects2(auxFirstPoint, auxLastPoint, incidence.get(j), incidence.get(0))) {
                 crackSegmentIntersectsElement = true;
                 break;
               }
@@ -652,7 +652,8 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
 
     }
-    simulationManager.setGlobalEnrichedNodes(globalCrackedNodes);
+    globalCrackedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(20));
+//    simulationManager.setGlobalEnrichedNodes(globalCrackedNodes);
 
     return globalElementsForLocalModel;
 
