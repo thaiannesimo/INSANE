@@ -376,8 +376,9 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         dgNumber = dgNumber * this.getIPNumber()[2];
       }
     }
+    // Element with kink inside
     if(this.getElementToRedefine().isKinkInside()) {
-      dgNumber = 1;
+      dgNumber = 6;
     }
     for (int i = 1; i < dgNumber; i++) {
       elm.addDegeneration(elm.getDegenerations().get(0));
@@ -400,8 +401,10 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     IntegrationPoint tip = new TriangularGaussPoint();
         
     int ipNumber = elm.getIntegrationOrder()[0];
+    
+    // Element with kink inside
     if(this.getElementToRedefine().isKinkInside()) {
-      ipNumber = 1;
+      ipNumber = 6;
     }
     for (int i = 0; i < ipNumber; i++) {
       Representation repr = new Representation();
