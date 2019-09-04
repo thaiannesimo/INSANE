@@ -415,6 +415,7 @@ public class LocalSetuperGfem extends LocalSetuper {
     }
     
     this.setUpElmsWithKinks(listOfCracks);
+    this.enrichingNodesElmsWithKink(listOfCracks);
   }
 
   /**
@@ -551,41 +552,16 @@ public class LocalSetuperGfem extends LocalSetuper {
         simulationManager.getInitialFirstTheta(), simulationManager.getInitialSecondTheta(), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
         simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
     
-    // AQUI - Modelo com dois segmentos iniciais de trinca:
-    
-    NewLefmCrackGrowthByGfem firstCrack2 = new NewLefmCrackGrowthByGfem( ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfFirstPoints().get(1), ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfLastPoints().get(1), "D0", localModel,
-        ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfFirstAngles().get(1),  ((GlobalLocalCrackPropagationSimulationManager) simulationManager).getListOfLastAngles().get(1), simulationManager.getFracModes(), simulationManager.getInteractIntegRadiusMultiplier(),
-        simulationManager.getSingleOrDoubleCrackTip(), simulationManager.getCrackIncrement());
-    
-    
-    // AQUI: 
-
     ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack);
-    ((GFemModel) localModel).getDiscontinuitiesNewLefmCrack().add(firstCrack2);
     ((GFemModel) localModel).setDiscontinuityType(NewLefmCrackGrowthByGfem.class.getSimpleName());
 
     if (simulationManager.isAdaptiveLocalModel()) {
       firstCrack.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
       firstCrack.setEvaluationModel(simulationManager.getEvaluationModel());
       firstCrack.setAdaptiveLocalModel(true);
-      firstCrack.setLastCrack(false);
+      firstCrack.setLastCrack(true);
       firstCrack.setInitialNotch(true);
       firstCrack.buildNotch();
-      
-      firstCrack2.setLabel("DTheta");
-      firstCrack2.setGlobalModel(simulationManager.getGlobalLocalDataManager().getGlobalModel());
-      firstCrack2.setEvaluationModel(simulationManager.getEvaluationModel());
-      firstCrack2.setAdaptiveLocalModel(true);
-      firstCrack2.setLastCrack(true);
-      firstCrack2.setInitialNotch(true);
-      firstCrack2.buildNotch();
-    
-    ArrayList<NewLefmCrackGrowthByGfem> listOfCracks = new ArrayList<NewLefmCrackGrowthByGfem>();
-      listOfCracks.add(firstCrack);
-      listOfCracks.add(firstCrack2);
-      
-      this.setUpElmsWithKinks(listOfCracks);
-      this.enrichingNodesElmsWithKink(listOfCracks);
 
     } else {
       firstCrack.setAdaptiveLocalModel(false);
@@ -857,35 +833,201 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
     }
   
+  /** Enriching nodes on elements with kink inside that have not been enriched before. 
+   * @param listOfCracks
+   * 
+   * @author Bruna Caroline
+   */
   public void enrichingNodesElmsWithKink(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
     ArrayList<Node> nodesToBeEnrichedWithHeaviside = new ArrayList<Node>();
-
-    for(int i=0; i < listOfCracks.size(); i++) {
-      ArrayList<Node> oldNodesHeaviside = listOfCracks.get(i).getEnrichedNodesByHeaviside();
-      ArrayList<Node> oldNodesCrackFirstPoint = listOfCracks.get(i).getEnrichedNodesByCrackEnrFirstPoint();
-      ArrayList<Node> oldNodesCrackSecondPoint = listOfCracks.get(i).getEnrichedNodesByCrackEnrLastPoint();
-      
-      for(int j=0; j < listOfCracks.get(i).getElemDiscontinuity().size(); j++) {
-        if(listOfCracks.get(i).getElemDiscontinuity().get(j).isKinkInside()) {
-          for(int k=0; k<listOfCracks.get(i).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
-            Node node = listOfCracks.get(i).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
-            if(!oldNodesHeaviside.contains(node) && !oldNodesCrackFirstPoint.contains(node)
-                && !oldNodesCrackSecondPoint.contains(node)) {
-              nodesToBeEnrichedWithHeaviside.add(node);
-              oldNodesHeaviside.add(node);
+    ArrayList<Node> oldNodesHeaviside = new ArrayList<Node>();
+    ArrayList<Node> oldNodesHeaviside2 = new ArrayList<Node>();
+    
+    // Single crack tip
+    if(simulationManager.getSingleOrDoubleCrackTip() == 1) {
+      for(int i=0; i < (listOfCracks.size() - 1); i++) {
+        oldNodesHeaviside = listOfCracks.get(i).getEnrichedNodesByHeaviside();
+        ArrayList<Node> oldNodesCrackLastPoint = listOfCracks.get(i+1).getEnrichedNodesByCrackEnrLastPoint();
+        
+        ArrayList<Node> nodesToBeEnrichedFirstCrackPoint = new ArrayList<Node>();
+        ArrayList<Node> nodesToBeEnrichedLastCrackPoint = new ArrayList<Node>();
+        
+        if(oldNodesCrackLastPoint.size()>0) {
+          for(int j=0; j < listOfCracks.get(i).getElemDiscontinuity().size(); j++) {
+            if(listOfCracks.get(i).getElemDiscontinuity().get(j).isKinkInside()) {
+              for(int k=0; k<listOfCracks.get(i).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
+                Node node = listOfCracks.get(i).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
+                if(!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPoint.contains(node)) {
+                  nodesToBeEnrichedWithHeaviside.add(node);
+                  oldNodesHeaviside.add(node);
+                }
+              }
+              if(nodesToBeEnrichedWithHeaviside.size()>0) {
+                listOfCracks.get(i).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+              }
+              break;
             }
           }
-          listOfCracks.get(i).enrichingNodes(nodesToBeEnrichedWithHeaviside, null, null);
+        } else {
+          nodesToBeEnrichedWithHeaviside.clear();
+          for(int j=0; j < listOfCracks.get(i).getElemDiscontinuity().size(); j++) {
+            if(listOfCracks.get(i).getElemDiscontinuity().get(j).isKinkInside()) {
+              for(int k=0; k<listOfCracks.get(i).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
+                Node node = listOfCracks.get(i).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
+                if(!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPoint.contains(node)) {
+                  nodesToBeEnrichedWithHeaviside.add(node);
+                  oldNodesHeaviside.add(node);
+                }
+              }
+              if(nodesToBeEnrichedWithHeaviside.size()>0) {
+                listOfCracks.get(i).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+              }
+              break;
+            }
+          }
         }
+
       }
     }
-
-    System.out.println("\nNodes enriched with Heaviside function on elements with kink:");
-    for(int m=0; m < nodesToBeEnrichedWithHeaviside.size(); m++) {
-      System.out.println(nodesToBeEnrichedWithHeaviside.get(m).getLabel());
-    }
     
-    
+    // Double crack tip
+    else {
+      for(int i=0; i < (listOfCracks.size() - 2); i++) {
+        
+        // First discontinuity
+        if(i == 0) {
+          oldNodesHeaviside = listOfCracks.get(i).getEnrichedNodesByHeaviside();
+          ArrayList<Node> oldNodesCrackLastPointTip1 = listOfCracks.get(i+1).getEnrichedNodesByCrackEnrLastPoint();
+          ArrayList<Node> oldNodesCrackLastPointTip2 = listOfCracks.get(i+2).getEnrichedNodesByCrackEnrLastPoint();
+          
+          // Initializing only to set as parameter enrichingNodes method
+          ArrayList<Node> nodesToBeEnrichedFirstCrackPoint = new ArrayList<Node>();
+          ArrayList<Node> nodesToBeEnrichedLastCrackPoint = new ArrayList<Node>();
+          
+          if(oldNodesCrackLastPointTip1.size()>0 && oldNodesCrackLastPointTip2.size()>0) {
+            for(int j=0; j < listOfCracks.get(i+1).getElemDiscontinuity().size(); j++) {
+              if(listOfCracks.get(i+1).getElemDiscontinuity().get(j).isKinkInside()) {
+                for(int k=0; k<listOfCracks.get(i+1).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
+                  Node node = listOfCracks.get(i+1).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
+                  if(!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPointTip1.contains(node)) {
+                    nodesToBeEnrichedWithHeaviside.add(node);
+                    oldNodesHeaviside.add(node);
+                  }
+                }
+                if(nodesToBeEnrichedWithHeaviside.size()>0) {
+                  listOfCracks.get(i+1).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+                }
+                break;
+              }
+            }
+            
+            nodesToBeEnrichedWithHeaviside.clear();
+            for(int j=0; j < listOfCracks.get(i+2).getElemDiscontinuity().size(); j++) {
+              if(listOfCracks.get(i+2).getElemDiscontinuity().get(j).isKinkInside()) {
+                for(int k=0; k<listOfCracks.get(i+2).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
+                  Node node = listOfCracks.get(i+2).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
+                  if(!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPointTip2.contains(node)) {
+                    nodesToBeEnrichedWithHeaviside.add(node);
+                    oldNodesHeaviside.add(node);
+                  }
+                }
+                if(nodesToBeEnrichedWithHeaviside.size()>0) {
+                  listOfCracks.get(i+2).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+                }             
+                break;
+              }
+            }
+          } else {
+            nodesToBeEnrichedWithHeaviside.clear();
+            oldNodesHeaviside2 = listOfCracks.get(i+1).getEnrichedNodesByHeaviside();
+            
+            for(int j=0; j < listOfCracks.get(i+1).getElemDiscontinuity().size(); j++) {
+              if(listOfCracks.get(i+1).getElemDiscontinuity().get(j).isKinkInside()) {
+                for(int k=0; k<listOfCracks.get(i+1).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
+                  Node node = listOfCracks.get(i+1).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
+                  if(!oldNodesHeaviside.contains(node) && !oldNodesHeaviside2.contains(node)) {
+                    nodesToBeEnrichedWithHeaviside.add(node);
+                    oldNodesHeaviside2.add(node);
+                  }
+                }
+                if(nodesToBeEnrichedWithHeaviside.size()>0) {
+                  listOfCracks.get(i+1).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+                }             
+                break;
+              }
+            }
+            
+            nodesToBeEnrichedWithHeaviside.clear();
+            oldNodesHeaviside2 = listOfCracks.get(i+2).getEnrichedNodesByHeaviside();
+            
+            for(int j=0; j < listOfCracks.get(i+2).getElemDiscontinuity().size(); j++) {
+              if(listOfCracks.get(i+2).getElemDiscontinuity().get(j).isKinkInside()) {
+                for(int k=0; k<listOfCracks.get(i+2).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
+                  Node node = listOfCracks.get(i+2).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
+                  if(!oldNodesHeaviside.contains(node) && !oldNodesHeaviside2.contains(node)) {
+                    nodesToBeEnrichedWithHeaviside.add(node);
+                    oldNodesHeaviside2.add(node);
+                  }
+                }
+                if(nodesToBeEnrichedWithHeaviside.size()>0) {
+                  listOfCracks.get(i+2).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+                }
+                break;
+              }
+            }
+          }
+        }
+        
+        // Not first discontinuity
+        else {
+          nodesToBeEnrichedWithHeaviside.clear();
+          
+          oldNodesHeaviside = listOfCracks.get(i).getEnrichedNodesByHeaviside();
+          ArrayList<Node> oldNodesCrackLastPointTip1 = listOfCracks.get(i+2).getEnrichedNodesByCrackEnrLastPoint();
+          
+          ArrayList<Node> nodesToBeEnrichedFirstCrackPoint = new ArrayList<Node>();
+          ArrayList<Node> nodesToBeEnrichedLastCrackPoint = new ArrayList<Node>();
+          
+          if(oldNodesCrackLastPointTip1.size()>0) {
+            for(int j=0; j < listOfCracks.get(i+2).getElemDiscontinuity().size(); j++) {
+              if(listOfCracks.get(i+1).getElemDiscontinuity().get(j).isKinkInside()) {
+                for(int k=0; k<listOfCracks.get(i+2).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
+                  Node node = listOfCracks.get(i+2).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
+                  if(!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPointTip1.contains(node)) {
+                    nodesToBeEnrichedWithHeaviside.add(node);
+                    oldNodesHeaviside.add(node);
+                  }
+                }
+                if(nodesToBeEnrichedWithHeaviside.size()>0) {
+                  listOfCracks.get(i+2).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+                }
+                break;
+              }
+            }
+          }
+          else {
+            nodesToBeEnrichedWithHeaviside.clear();
+            oldNodesHeaviside2 = listOfCracks.get(i+2).getEnrichedNodesByHeaviside();
+                
+            for(int j=0; j < listOfCracks.get(i+2).getElemDiscontinuity().size(); j++) {
+              if(listOfCracks.get(i+1).getElemDiscontinuity().get(j).isKinkInside()) {
+                for(int k=0; k<listOfCracks.get(i+2).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
+                  Node node = listOfCracks.get(i+2).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
+                  if(!oldNodesHeaviside.contains(node) && !oldNodesHeaviside2.contains(node)) {
+                    nodesToBeEnrichedWithHeaviside.add(node);
+                    oldNodesHeaviside.add(node);
+                  }
+                }
+                if(nodesToBeEnrichedWithHeaviside.size()>0) {
+                  listOfCracks.get(i+2).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+                }
+                break;
+              }
+            }
+          }
+        }
+      }
+    } 
   }
   // # END LOCAL SETUPER METHODS #
 
