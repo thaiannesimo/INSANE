@@ -123,7 +123,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     ArrayList<Element> globalElementsForLocalModel = new ArrayList<Element>();
 
-    if (!simulationManager.isAdaptiveLocalModel()) {
+    if (simulationManager.isAdaptiveLocalModel()) {
 
       globalElementsForLocalModel = this.getGlobalElementsForAdaptiveLocalModel();
 
