@@ -42,12 +42,6 @@ public class DamageLawExponentialForCsda extends InelasticLaw implements Seriali
   /** Fracture energy per unit of area. */
   private double gf;
 
-  /** Initial elastic limit for equivalent strain. */
-  private double ro;
-
-  /** The size parameter for continuum regime. */
-  private double l;
-
   /** The initial localization bandwidth at the bifurcation time. */
   private double hb;
 
@@ -61,16 +55,22 @@ public class DamageLawExponentialForCsda extends InelasticLaw implements Seriali
   private double qb;
 
   /** The strain-like variable at the bifurcation time. */
-  private double rb;
+  private double ab;
 
   /** The stress-like variable at the strong discontinuity initiation time. */
   private double qsd;
 
   /** The strain-like variable at the strong discontinuity initiation time. */
-  private double rsd;
+  private double asd;
+  
+  /** The unidimensional yield stress */
+  private double sy;
+  
+  /** The intrinsic hardening modulus */
+  private double intrinsicH;
 
   /**
-   * The parameter that defines the weak discontinuity regime range: qsd = beta * qb (qsd = the stress-like variable for
+   * The parameter that defines the weak discontinuity regime range: qsd = beta * (sy - qb) + qb (qsd = the stress-like variable for
    * SD regime).
    */
   private double beta;
@@ -102,38 +102,6 @@ public class DamageLawExponentialForCsda extends InelasticLaw implements Seriali
    */
   public double getGf() {
     return gf;
-  }
-
-  /**
-   * Set the initial elastic limit for equivalent strain.
-   * @param e A double.
-   */
-  public void setRo(double e) {
-    this.ro = e;
-  }
-
-  /**
-   * Get the initial elastic limit for equivalent strain.
-   * @return ro A double.
-   */
-  public double getRo() {
-    return ro;
-  }
-
-  /**
-   * Set the size parameter for continuum regime.
-   * @param bandwidth A double.
-   */
-  public void setL(double bandwidth) {
-    this.l = bandwidth;
-  }
-
-  /**
-   * Get the size parameter for continuum regime.
-   * @return l A double.
-   */
-  public double getL() {
-    return l;
   }
 
   /**
@@ -186,18 +154,18 @@ public class DamageLawExponentialForCsda extends InelasticLaw implements Seriali
 
   /**
    * Set the strain-like variable at the bifurcation time.
-   * @param r A double.
+   * @param a A double.
    */
-  public void setRb(double r) {
-    this.rb = r;
+  public void setAb(double a) {
+    this.ab = a;
   }
 
   /**
    * Get the strain-like variable at the bifurcation time.
-   * @return rb A double.
+   * @return ab A double.
    */
-  public double getRb() {
-    return rb;
+  public double getAb() {
+    return ab;
   }
 
   /**
@@ -218,18 +186,50 @@ public class DamageLawExponentialForCsda extends InelasticLaw implements Seriali
 
   /**
    * Set the strain-like variable at the strong discontinuity initiation time.
-   * @param r A double.
+   * @param a A double.
    */
-  public void setRsd(double r) {
-    this.rsd = r;
+  public void setAsd(double a) {
+    this.asd = a;
   }
 
   /**
    * Get the strain-like variable at the strong discontinuity initiation time.
-   * @return rsd A double.
+   * @return asd A double.
    */
-  public double getRsd() {
-    return rsd;
+  public double getAsd() {
+    return asd;
+  }
+  
+  /**
+   * Set the unidimensioanl yied stress.
+   * @param sy A double.
+   */
+  public void setSy(double sy) {
+    this.sy = sy;
+  }
+
+  /**
+   * Get the unidimensioanl yied stress.
+   * @return sy A double.
+   */
+  public double getSy() {
+    return sy;
+  }
+  
+  /**
+   * Set the intrinsic hardening modulus.
+   * @param intrinsicH A double.
+   */
+  public void setIntrinsicH(double intrinsicH) {
+    this.intrinsicH = intrinsicH;
+  }
+
+  /**
+   * Get the intrinsic hardening modulus.
+   * @return intrinsicH A double.
+   */
+  public double getIntrinsicH() {
+    return intrinsicH;
   }
 
   /**
@@ -332,7 +332,6 @@ public class DamageLawExponentialForCsda extends InelasticLaw implements Seriali
   public DamageLawExponentialForCsda(double gf, double ro, double k, double beta, boolean sd) {
     this.setLabel("DamageLawExponentialForVarBandwidthCSDA");
     this.setGf(gf);
-    this.setRo(ro);
     this.setK(k);
     this.setBeta(beta);
     this.setDirectStrongDiscontRegime(sd);
@@ -595,7 +594,7 @@ public class DamageLawExponentialForCsda extends InelasticLaw implements Seriali
    * @param eps A double with the current equivalent strain (the strain-like variable r).
    */
   public void setBifurcation(double hcrit, double eps) {
-    double c = 1.0 / ((gf / (ro * ro * l)) - 0.5);
+    //double c = 1.0 / ((gf / (ro * ro * l)) - 0.5);
     double q = ro * Math.exp(c * (1.0 - (eps / ro)));
     this.setRb(eps);
     this.setQb(q);
