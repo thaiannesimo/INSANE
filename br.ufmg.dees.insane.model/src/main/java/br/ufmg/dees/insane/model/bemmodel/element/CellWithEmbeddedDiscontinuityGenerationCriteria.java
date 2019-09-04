@@ -30,8 +30,12 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveMo
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
+import br.ufmg.dees.insane.materialmedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCsda;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinearForCsda;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -111,7 +115,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 
       // ---------- Cells generation interruption: needs improvement ----------
 
-      if (true) {
+      if (node.getPoint().getY() > 300) {
         return false;
       }
 
@@ -235,12 +239,30 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 
     Material mat = Material.createInstance(model.getMaterialsList().get(0).getLabel());
     mat.setMaterialValues(model.getMaterialsList().get(0).getMaterialValues());
-    double gf = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getGf();
-    double ro = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getRo();
-    double kparam = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getK();
-    double beta = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getBeta();
-    boolean sd = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getDirectStrongDiscontRegime();
-    mat.setDamageLaw(new DamageLawExponentialForCsda(gf, ro, kparam, beta, sd));
+
+    if (mat instanceof SimoJuMaterial) {
+
+      double gf = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getGf();
+      double ro = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getRo();
+      double kparam = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getK();
+      double beta = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getBeta();
+      boolean sd = ((DamageLawExponentialForCsda) model.getMaterialsList().get(0).getDamageLaw()).getDirectStrongDiscontRegime();
+      mat.setDamageLaw(new DamageLawExponentialForCsda(gf, ro, kparam, beta, sd));
+      
+    } else if (mat instanceof VonMises){
+      
+      double sy = ((HardeningLawLinearForCsda) model.getMaterialsList().get(0).getDamageLaw()).getSy();
+      double hardeningModulus = ((HardeningLawLinearForCsda) model.getMaterialsList().get(0).getDamageLaw()).getInelaticModulus();
+      double gf = ((HardeningLawLinearForCsda) model.getMaterialsList().get(0).getDamageLaw()).getGf();
+      double k = ((HardeningLawLinearForCsda) model.getMaterialsList().get(0).getDamageLaw()).getK();
+      double beta = ((HardeningLawLinearForCsda) model.getMaterialsList().get(0).getDamageLaw()).getBeta();
+      boolean sd = ((HardeningLawLinearForCsda) model.getMaterialsList().get(0).getDamageLaw()).getDirectStrongDiscontRegime();
+      
+     mat.setDamageLaw(new HardeningLawLinearForCsda(sy, hardeningModulus, gf, k, beta, sd));
+     
+    }
+
+
     model.add(mat);
 
     // ---------------------

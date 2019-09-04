@@ -1064,7 +1064,8 @@ public class FillHedsFromElementsData {
               createFace(heModel, vList, label, solid);
 
             } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.BemCell.BQ1")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemConstantElement.BemCell.BQ1")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemConstantElement.BemCell.BQ1")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElementWithEmbeddedDiscont.BemCell.BQ1")) {
               solid.setValue("Shape", "BQ1");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {

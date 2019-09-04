@@ -209,6 +209,10 @@ public abstract class AnalysisSelector {
         SolverPreDefinedModel.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
         return;
       }
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES_WITH_STRONG_DISCONT)) {
+        SolverPreDefinedModel.setAnalysisType(STATIC_EQUILIBRIUM_PATH);
+        return;
+      }
       System.out.print("\n\nCould not defined analysis type by using the problem materials. \n\n");
       throw new UnsupportedOperationException();
     }

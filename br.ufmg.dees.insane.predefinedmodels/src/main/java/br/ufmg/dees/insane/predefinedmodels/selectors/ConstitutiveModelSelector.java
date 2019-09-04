@@ -243,6 +243,10 @@ public class ConstitutiveModelSelector {
         SolverPreDefinedModel.setMaterialType(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_OLIVER);
         return;
       }
+      if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES_WITH_STRONG_DISCONT)) {
+        SolverPreDefinedModel.setMaterialType(MaterialSelector.M_ELASTOPLASTIC_VON_MISES_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES);
+        return;
+      }
       System.out.print("\n\nCould not defined constitutive " + "model by using the problem materials. \n\n");
       throw new UnsupportedOperationException();
     }

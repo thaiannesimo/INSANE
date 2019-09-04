@@ -67,18 +67,21 @@ public class BemCsdaSimpleTensileTest extends BemModelInstance {
 //  private static double ft = 1.0;
 //  private static double gf = 0.0001;
   
-  private static double dE = 10000.0;
-  private static double dNu = 0.0;
+  private static double sy = 2.0;
+  private static double hardeningModulus = -2000.0;
+  
+  private static double dE = 20000.0;
+  private static double dNu = 0.2;
 
   private static double ft = 1.0;
-  private static double gf = 0.035;
+  private static double gf = 0.0035;
 
   private static Double l = 1.0;
   private static double t = 1.0;
 
   private static double q = 1.0;
 
-  private static Double[] dispCtrlParameters = new Double[] { 4., 1., +5.5 };
+  private static Double[] dispCtrlParameters = new Double[] { 4., 1., +0.0005 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -221,7 +224,7 @@ public class BemCsdaSimpleTensileTest extends BemModelInstance {
     double tol = 0.00001;
 
     double x1 = l - tol;
-    double x2 = l + tol;
+    double x2 = (2*l) + tol;
     double y1 = - tol;
     double y2 = + tol;
 
@@ -229,7 +232,7 @@ public class BemCsdaSimpleTensileTest extends BemModelInstance {
 
       BemElement elem = (BemElement) model.getElementsList().get(i);
 
-      if (elem.isInternal()) {
+      if (elem.isInternal() && elem.isActive()) {
 
         int count = 0;
         int lastInc = 0;
@@ -245,7 +248,7 @@ public class BemCsdaSimpleTensileTest extends BemModelInstance {
         if (count > 1) {
 
           elem.setActive(true);
-          for (int j = 0; j < elem.getIncidence().size(); j++) { 
+          for (int j = 0; j < elem.getIncidence().size(); j++) {
             ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
           }
 
@@ -259,7 +262,7 @@ public class BemCsdaSimpleTensileTest extends BemModelInstance {
             initDiscontEdge.add(elem.getIncidence().get(lastInc));
             ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
             ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
-            }
+          }
 
         }
 
@@ -305,8 +308,14 @@ public class BemCsdaSimpleTensileTest extends BemModelInstance {
       return true;
     }
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
-      double[] param = new double[] { 1e10, -0.10 * dE };
+      double[] param = new double[] { sy, hardeningModulus };
       MaterialSelector.setLinearVonMises(model, 0, dE, dNu, param);
+      return true;
+    }
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES_WITH_STRONG_DISCONT)) {
+      boolean sd = true;
+      double[] param = new double[] {sy, hardeningModulus, gf, 0.01, 0.9};
+      MaterialSelector.setLinearForCsdaVonMises(model, 0, dE, dNu, param, sd);
       return true;
     }
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {
@@ -317,9 +326,9 @@ public class BemCsdaSimpleTensileTest extends BemModelInstance {
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU_WITH_STRONG_DISCONT) 
         || SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_OLIVER_WITH_STRONG_DISCONT)) {
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
-      // If sd = true, strong discontinuity regime directly begins after 
+      // If sd = true, strong discontinuity regime directly begins after
       // the elastic regime and no bifurcation analysis is performed.
-      boolean sd = false;
+      boolean sd = true;
       double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;

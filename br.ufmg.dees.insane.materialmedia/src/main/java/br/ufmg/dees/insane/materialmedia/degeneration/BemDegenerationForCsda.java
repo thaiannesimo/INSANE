@@ -37,10 +37,13 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveMo
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmOliver;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.localizationanalysis.CartesianParametrization;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.SimoJuMaterial;
+import br.ufmg.dees.insane.materialmedia.material.VonMises;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCsda;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinearForCsda;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -292,7 +295,9 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
     this.setDiscontinuityBandwidth(k);
     this.setDisplacementJumpVector(new IVector(this.getRepresentation().getAnalysisModel().getDominion()));
     this.setDiscontinuityNormalVector(new IVector(this.getRepresentation().getAnalysisModel().getDominion()));
-    ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setL(k);
+    if(this.getMaterial().getLabel().equals("SimoJuMaterial")){
+      ((DamageLawExponentialForCsda) this.getMaterial().getDamageLaw()).setL(k);
+    }
     super.init();
   }
 
@@ -778,6 +783,39 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         }
 
       }
+      
+      if (((UnifiedConstitutiveModel) repr.getCm()).getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
+        
+        double eps = ((IVector) repr.getConstitutiveVariables(ElastoPlasticConstitutiveModelFilter.ALPHA)).getElement(0);
+
+        if (eps != 0.0) {
+
+          IVector strain = (IVector) repr.getConstitutiveVariables().get(Degeneration.IVAR);
+          IVector stress = (IVector) repr.getConstitutiveVariables().get(Degeneration.DIVAR);
+
+          if (((HardeningLawLinearForCsda) this.getMaterial().getDamageLaw()).getDirectStrongDiscontRegime()) {
+
+            IMatrix aux = am.getActiveDualInternalVariablesTensor(stress);
+            IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+            IMatrix eigenvectors = new IMatrix(ievd.getV());
+            IMatrix eigenvalues = new IMatrix(ievd.getD());
+
+            int maxEingevaluePos = 0;
+            if (eigenvalues.getElement(0, 0) < eigenvalues.getElement(1, 1)) {
+              maxEingevaluePos = 1;
+            }
+
+            IVector firstPrincipalDir = new IVector(eigenvectors.getColumn(maxEingevaluePos));
+            firstPrincipalDir.setSize(am.getDominion());
+            firstPrincipalDir.scale(1.0 / firstPrincipalDir.norm());
+
+            this.setDiscontActiveStatus(true);
+            this.evaluateDiscontNormalOrientation(firstPrincipalDir, 0.0);
+            this.updateBandwidthFromInelasticLaw();
+
+          }
+        }
+      }
     }
 
   }
@@ -819,6 +857,10 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
 
       this.setDiscontinuityBandwidth(((DamageLawExponentialForCsda) mat.getDamageLaw()).getH());
 
+    } else if (mat instanceof VonMises && mat.getDamageLaw() instanceof HardeningLawLinearForCsda){
+      
+      this.setDiscontinuityBandwidth(((HardeningLawLinearForCsda) mat.getDamageLaw()).getH());
+      
     }
 
   }

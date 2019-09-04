@@ -47,12 +47,6 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
   /** Fracture energy per unit of area. */
   private double gf;
 
-  /** Initial elastic limit for equivalent strain. */
-  private double ro;
-
-  /** The size parameter for continuum regime. */
-  private double l;
-
   /** The initial localization bandwidth at the bifurcation time. */
   private double hb;
 
@@ -66,16 +60,22 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
   private double qb;
 
   /** The strain-like variable at the bifurcation time. */
-  private double rb;
+  private double ab;
 
   /** The stress-like variable at the strong discontinuity initiation time. */
   private double qsd;
 
   /** The strain-like variable at the strong discontinuity initiation time. */
-  private double rsd;
+  private double asd;
+  
+  /** The unidimensional yield stress. */
+  private double sy;
+  
+  /** The intrinsic hardening modulus. */
+  private double intrinsicH;
 
   /**
-   * The parameter that defines the weak discontinuity regime range: qsd = beta * qb (qsd = the stress-like variable for
+   * The parameter that defines the weak discontinuity regime range: qsd = qb + beta * (sy - qb) (qsd = the stress-like variable for
    * SD regime).
    */
   private double beta;
@@ -107,38 +107,6 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    */
   public double getGf() {
     return gf;
-  }
-
-  /**
-   * Set the initial elastic limit for equivalent strain.
-   * @param e A double.
-   */
-  public void setRo(double e) {
-    this.ro = e;
-  }
-
-  /**
-   * Get the initial elastic limit for equivalent strain.
-   * @return ro A double.
-   */
-  public double getRo() {
-    return ro;
-  }
-
-  /**
-   * Set the size parameter for continuum regime.
-   * @param bandwidth A double.
-   */
-  public void setL(double bandwidth) {
-    this.l = bandwidth;
-  }
-
-  /**
-   * Get the size parameter for continuum regime.
-   * @return l A double.
-   */
-  public double getL() {
-    return l;
   }
 
   /**
@@ -191,18 +159,18 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
 
   /**
    * Set the strain-like variable at the bifurcation time.
-   * @param r A double.
+   * @param a A double.
    */
-  public void setRb(double r) {
-    this.rb = r;
+  public void setAb(double a) {
+    this.ab = a;
   }
 
   /**
    * Get the strain-like variable at the bifurcation time.
-   * @return rb A double.
+   * @return ab A double.
    */
-  public double getRb() {
-    return rb;
+  public double getAb() {
+    return ab;
   }
 
   /**
@@ -223,18 +191,50 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
 
   /**
    * Set the strain-like variable at the strong discontinuity initiation time.
-   * @param r A double.
+   * @param asd A double.
    */
-  public void setRsd(double r) {
-    this.rsd = r;
+  public void setAsd(double asd) {
+    this.asd = asd;
   }
 
   /**
    * Get the strain-like variable at the strong discontinuity initiation time.
-   * @return rsd A double.
+   * @return asd A double.
    */
-  public double getRsd() {
-    return rsd;
+  public double getAsd() {
+    return asd;
+  }
+  
+  /**
+   * Set the unidimensional yield stress.
+   * @param sy A double.
+   */
+  public void setSy(double sy) {
+    this.sy = sy;
+  }
+
+  /**
+   * Get the the unidimensional yield stress.
+   * @return sy A double.
+   */
+  public double getSy() {
+    return sy;
+  }
+  
+  /**
+   * Set the intrinsic hardening modulus.
+   * @param intrinsicH A double.
+   */
+  public void setIntrinsicH(double intrinsicH) {
+    this.intrinsicH = intrinsicH;
+  }
+
+  /**
+   * Get the intrinsic hardening modulus.
+   * @return intrinsicH A double.
+   */
+  public double getIntrinsicH() {
+    return intrinsicH;
   }
 
   /**
@@ -380,6 +380,21 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
     this.setInelaticModulus(inelaticModulus);
   }
   
+  /**
+   * Constructs a HSELinear.
+   * @param inelaticModulus the hardening/softening to set.
+   */
+  public HardeningLawLinearForCsda(double sy, double hardeningModulus, double gf, double k, double beta, boolean sd) {
+    this.setLabel("HSELinear");
+    this.sy = sy;
+    this.hardeningModulus = hardeningModulus;
+    this.gf = gf;
+    this.k = k;
+    this.beta = beta;
+    this.directStrgReg = sd;
+    this.intrinsicH = -0.5 * ((sy * sy) / gf);
+  }
+  
   @Override
   public double getInelasticModulus(double eps) {
     double dw = 0.0;
@@ -398,7 +413,12 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
     }
     return dw;
   }
-
+  
+  /**
+   * Returns the derivative of the scalar damage variable during continuum dissipation regime.
+   * @param eps A double with the current equivalent strain (the strain-like variable r).
+   * @return dw The derivative dD/dr.
+   */
   public double getInelasticModulusForContinuumRegime(double e) {
     double hsm = InelasticLaw.ZERO;
     double eps = this.getKappa0() + e;
@@ -409,31 +429,92 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
   }
   
   /**
+   * Returns the derivative of the scalar damage variable for weak discontinuity regime.
+   * @param eps A double with the current equivalent strain (the strain-like variable r).
+   * @return dw The derivative dD/dr.
+   */
+  private double getInelasticModulusForWeakDiscontRegime(double eps) {
+    double dw = 0.0;
+    
+    if (eps >= asd) {
+      setStrongDiscontRegime(true);
+      return getInelasticModulusForStrongDiscontRegime(eps);
+    }
+    
+    double ratio = (k - hb) / (qsd - qb);
+    double aux = -ratio * intrinsicH * (eps - ab);
+    h = hb * Math.exp(aux);
+    dw = intrinsicH * h;
+
+    dw = dw * this.getRateThreshold();
+
+    return dw;
+  }
+  
+  /**
+   * Returns the derivative of the scalar damage variable for strong discontinuity regime.
+   * @param eps A double with the current equivalent strain (the strain-like variable r).
+   * @return dw The derivative dD/dr.
+   */
+  private double getInelasticModulusForStrongDiscontRegime(double eps) {
+    double dw = 0.0;
+    
+    h = k;
+    
+    dw = intrinsicH * k;
+
+    dw = dw * this.getRateThreshold();
+
+    return dw;
+  }
+  
+  /**
+   * Returns the derivative of the scalar damage variable for non-variable bandwidth
+   * in strong discontinuity approach.
+   * @param eps A double with the current equivalent strain (the strain-like variable r).
+   * @return dw The derivative dD/dr.
+   */
+  private double getInelasticModulusForDirectStrongDiscontRegime(double e) {
+
+    double dw = 0.0;
+    
+    h = k;
+    
+    double eps = this.getKappa0() + e;
+    if (eps >= this.getKappa0()) {
+      dw = intrinsicH * k;
+    }
+
+    dw = dw * this.getRateThreshold();
+
+    return dw;
+  }
+  
+  /**
    * Sets bifurcation and store relevant values of bifurcation time.
    * @param hcrit A double with the critical hardening modulus from bifurcation analysis.
    * @param eps A double with the current equivalent strain (the strain-like variable r).
    */
   public void setBifurcation(double hcrit, double eps) {
-    //double c = 1.0 / ((gf / (ro * ro * l)) - 0.5);
-    double q = ro * Math.exp(c * (1.0 - (eps / ro)));
-    this.setRb(eps);
+    this.setAb(eps);
+    double q = -this.hardeningModulus*eps;
     this.setQb(q);
     this.setBifurcationRegime(true);
-    double intrinsicH = -1.0 * ro * q / gf;
+    this.setIntrinsicH(intrinsicH);
     if (Math.abs(hcrit / intrinsicH) > k) {
       // weak discontinuity regime:
       this.setHb(Math.abs(hcrit / intrinsicH));
-      this.setQsd(beta * q);
-      double ratio = (hb - k) / (qb - qsd);
-      double a = -1.0 * ro * ratio / gf;
-      double b = -1.0 * ro * (k - (ratio * qsd)) / gf;
-      this.setRsd(rb - (1.0 / b) * Math.log((qb / qsd) * ((b + a * qsd) / (b + a * qb))));
+      double qsd = qb + (beta*(sy - qb));
+      this.setQsd(qsd);
+      double ratio = (k - hb) / (qsd - qb);
+      double asd = ab - ((1/(ratio * intrinsicH))*Math.log(k/hb));
+      this.setAsd(asd);
     } else {
       // strong discontinuity regime:
       this.setStrongDiscontRegime(true);
       this.setHb(k);
       this.setQsd(q);
-      this.setRsd(eps);
+      this.setAsd(eps);
     }
     this.setH(hb);
   }

@@ -61,6 +61,9 @@ import java.util.ArrayList;
  *              Ithaca, USA.
  * */
 public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
+  
+  private static double sy = 2.0;
+  private static double hardeningModulus = -2000.0;
 
   private static double dE = 32000.0;
   private static double dNu = 0.18;
@@ -518,6 +521,12 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES)) {
       double[] param = new double[] { 1e10, -0.10 * dE };
       MaterialSelector.setLinearVonMises(model, 0, dE, dNu, param);
+      return true;
+    }
+    if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES_WITH_STRONG_DISCONT)) {
+      boolean sd = true;
+      double[] param = new double[] {sy, hardeningModulus, gf, 0.01, 0.9};
+      MaterialSelector.setLinearForCsdaVonMises(model, 0, dE, dNu, param, sd);
       return true;
     }
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_SIMO_JU)) {

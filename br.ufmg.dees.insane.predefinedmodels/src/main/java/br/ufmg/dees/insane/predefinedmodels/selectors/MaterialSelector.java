@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponent
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCsda;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawExponential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinearForCsda;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
@@ -63,6 +64,7 @@ public class MaterialSelector {
   public static final String M_SIMO_JU_WITH_STRONG_DISCONT = "M_SIMO_JU_WITH_STRONG_DISCONT";
   public static final String M_OLIVER_WITH_STRONG_DISCONT = "M_OLIVER_WITH_STRONG_DISCONT";
   public static final String M_OLIVER = "OLIVER";
+  public static final String M_ELASTOPLASTIC_VON_MISES_WITH_STRONG_DISCONT = "VON_MISES_WITH_STRONG_DISCONT";
 
   /**
    * set.
@@ -85,6 +87,11 @@ public class MaterialSelector {
       if (SolverPreDefinedModel.getMaterial().equals(M_ELASTOPLASTIC_VON_MISES)) {
         model.add(new VonMises());
         // model.add(new VonMises());
+        return;
+      }
+      
+      if (SolverPreDefinedModel.getMaterial().equals(M_ELASTOPLASTIC_VON_MISES_WITH_STRONG_DISCONT)) {
+        model.add(new VonMises());
         return;
       }
 
@@ -158,6 +165,24 @@ public class MaterialSelector {
     model.getMaterialsList().get(pos).setMaterialValues(ElastoPlasticMaterial.POISSON, dnu);
     model.getMaterialsList().get(pos).setMaterialValues(ElastoPlasticMaterial.YIELDING, params[0]);
     ((ElastoPlasticMaterial) model.getMaterialsList().get(pos)).setInelasticLaw(new HardeningLawLinear(params[1]));
+
+  }
+  
+  /**
+   * setLinearVonMises.
+   * @param model A model.
+   * @param pos An int.
+   * @param de A double.
+   * @param dnu A double.
+   * @param params A double[].
+   */
+  public static void setLinearForCsdaVonMises(Model model, int pos, double de, double dnu, double[] params, boolean sd) {
+
+    model.getMaterialsList().get(pos).setMaterialValues(ElastoPlasticMaterial.ELASTICITY, de);
+    model.getMaterialsList().get(pos).setMaterialValues(ElastoPlasticMaterial.POISSON, dnu);
+    model.getMaterialsList().get(pos).setMaterialValues(ElastoPlasticMaterial.YIELDING, params[0]);
+    ((ElastoPlasticMaterial) model.getMaterialsList().get(pos)).
+    setInelasticLaw(new HardeningLawLinearForCsda(params[0], params[1], params[2], params[3], params[4], sd));
 
   }
 
