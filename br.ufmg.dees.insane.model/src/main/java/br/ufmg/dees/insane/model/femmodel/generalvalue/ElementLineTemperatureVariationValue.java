@@ -114,7 +114,7 @@ public class ElementLineTemperatureVariationValue extends ElementValue implement
         elementRestAnalysisModelLabel = "Line_2D";
         break;
       case 3:
-        elementRestAnalysisModelLabel = "Line_3D";
+        elementRestAnalysisModelLabel = "Line3D";
         break;
       default:
         break;
@@ -123,13 +123,13 @@ public class ElementLineTemperatureVariationValue extends ElementValue implement
     } else if (modelLabel.equalsIgnoreCase("MfreeModel")) {
       switch (dominion) {
       case 1:
-        elementRestAnalysisModelLabel = "Line_1D";
+        elementRestAnalysisModelLabel = "Line1D";
         break;
       case 2:
-        elementRestAnalysisModelLabel = "Line_2D";
+        elementRestAnalysisModelLabel = "Line2D";
         break;
       case 3:
-        elementRestAnalysisModelLabel = "Line_3D";
+        elementRestAnalysisModelLabel = "Line3D";
         break;
       default:
         break;

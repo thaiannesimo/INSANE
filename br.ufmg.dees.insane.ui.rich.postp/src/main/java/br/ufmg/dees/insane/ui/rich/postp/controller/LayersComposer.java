@@ -153,13 +153,13 @@ public class LayersComposer implements Composable {
             isLine = true;
           } else if (aux.trim().equals("SpaceFrame")) {
             isLine = true;
-          } else if (aux.trim().equals("Line_1D")) {
+          } else if (aux.trim().equals("Line1D")) {
             isLine = true;
-          } else if (aux.trim().equals("Line_2D")) {
+          } else if (aux.trim().equals("Line2D")) {
             isLine = true;
-          } else if (aux.trim().equals("Line_3D")) {
+          } else if (aux.trim().equals("Line3D")) {
             isLine = true;
-          } else if (aux.trim().equals("HeatTransfer_1D")) {
+          } else if (aux.trim().equals("HeatTransfer1D")) {
             isLine = true;
           }
 

@@ -170,7 +170,7 @@ public class ContoursElementResultsComposer implements Composable {
             isLine = true;
           } else if (aux.trim().equals("Line_2D")) {
             isLine = true;
-          } else if (aux.trim().equals("Line_3D")) {
+          } else if (aux.trim().equals("Line3D")) {
             isLine = true;
           } else if (aux.trim().equals("HeatTransfer_1D")) {
             isLine = true;
