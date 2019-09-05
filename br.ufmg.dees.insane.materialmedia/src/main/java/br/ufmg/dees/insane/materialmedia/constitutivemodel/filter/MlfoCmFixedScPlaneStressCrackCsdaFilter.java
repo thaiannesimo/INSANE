@@ -176,7 +176,6 @@ public class MlfoCmFixedScPlaneStressCrackCsdaFilter extends MlfConstitutiveMode
   @Override
   public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     IVector el = (IVector) cv.get("LOCAL_STRAINS");
-    //IVector e = new IVector(el);
 
     Tensor strainEigenvalues = new Tensor(2);
     if (!((Boolean) cv.get(MlfoCmFixedScPlaneStressCrackCsdaFilter.IS_DAMAGE))) {
