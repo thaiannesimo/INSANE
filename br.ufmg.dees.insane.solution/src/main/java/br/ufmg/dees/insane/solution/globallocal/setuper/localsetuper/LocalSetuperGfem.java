@@ -853,34 +853,36 @@ public class LocalSetuperGfem extends LocalSetuper {
         ArrayList<Node> nodesToBeEnrichedLastCrackPoint = new ArrayList<Node>();
         
         if(oldNodesCrackLastPoint.size()>0) {
-          for(int j=0; j < listOfCracks.get(i).getElemDiscontinuity().size(); j++) {
-            if(listOfCracks.get(i).getElemDiscontinuity().get(j).isKinkInside()) {
-              for(int k=0; k<listOfCracks.get(i).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
-                Node node = listOfCracks.get(i).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
+          for(int j=0; j < listOfCracks.get(i+1).getElemDiscontinuity().size(); j++) {
+            if(listOfCracks.get(i+1).getElemDiscontinuity().get(j).isKinkInside()) {
+              for(int k=0; k<listOfCracks.get(i+1).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
+                Node node = listOfCracks.get(i+1).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
                 if(!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPoint.contains(node)) {
                   nodesToBeEnrichedWithHeaviside.add(node);
                   oldNodesHeaviside.add(node);
                 }
               }
               if(nodesToBeEnrichedWithHeaviside.size()>0) {
-                listOfCracks.get(i).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+                listOfCracks.get(i+1).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
               }
               break;
             }
           }
         } else {
           nodesToBeEnrichedWithHeaviside.clear();
-          for(int j=0; j < listOfCracks.get(i).getElemDiscontinuity().size(); j++) {
-            if(listOfCracks.get(i).getElemDiscontinuity().get(j).isKinkInside()) {
-              for(int k=0; k<listOfCracks.get(i).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
-                Node node = listOfCracks.get(i).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
-                if(!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPoint.contains(node)) {
+          oldNodesHeaviside2 = listOfCracks.get(i+1).getEnrichedNodesByHeaviside();
+          
+          for(int j=0; j < listOfCracks.get(i+1).getElemDiscontinuity().size(); j++) {
+            if(listOfCracks.get(i+1).getElemDiscontinuity().get(j).isKinkInside()) {
+              for(int k=0; k<listOfCracks.get(i+1).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
+                Node node = listOfCracks.get(i+1).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
+                if(!oldNodesHeaviside.contains(node) && !oldNodesHeaviside2.contains(node)) {
                   nodesToBeEnrichedWithHeaviside.add(node);
-                  oldNodesHeaviside.add(node);
+                  oldNodesHeaviside2.add(node);
                 }
               }
               if(nodesToBeEnrichedWithHeaviside.size()>0) {
-                listOfCracks.get(i).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
+                listOfCracks.get(i+1).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
               }
               break;
             }
@@ -1015,7 +1017,7 @@ public class LocalSetuperGfem extends LocalSetuper {
                   Node node = listOfCracks.get(i+2).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
                   if(!oldNodesHeaviside.contains(node) && !oldNodesHeaviside2.contains(node)) {
                     nodesToBeEnrichedWithHeaviside.add(node);
-                    oldNodesHeaviside.add(node);
+                    oldNodesHeaviside2.add(node);
                   }
                 }
                 if(nodesToBeEnrichedWithHeaviside.size()>0) {
