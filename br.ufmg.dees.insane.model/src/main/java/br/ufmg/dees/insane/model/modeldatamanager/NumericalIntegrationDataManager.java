@@ -70,21 +70,15 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
     ListIterator<Element> itElm = this.getModel().getElementsList().listIterator();
     while (itElm.hasNext()) {
       Element elm = itElm.next();
-      if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q4.class.getSimpleName()) ||
-          elm.getShape().getOriginalShape().getClass().getSimpleName().equals(T3.class.getSimpleName())) {
-        this.setIsCrackTipInside(elm);
-        if(elm.isFullyDivided() && !elm.isRedefined()) {
-          getSplitRedefinition().setElementToRedefine(elm);
-          getSplitRedefinition().setup();
-        }
-        if(elm.isCrackTipInside()) {
-          getCrackTipRedefinition().setElementToRedefine(elm);
-          getCrackTipRedefinition().setup();
-        }
-      }else {
-        System.out.println("Error compute Numerical Integration!");
+      this.setIsCrackTipInside(elm);
+      if(elm.isFullyDivided() && !elm.isRedefined()) {
+        getSplitRedefinition().setElementToRedefine(elm);
+        getSplitRedefinition().setup();
       }
-
+      if(elm.isCrackTipInside()) {
+        getCrackTipRedefinition().setElementToRedefine(elm);
+        getCrackTipRedefinition().setup();
+      }
     } 
   }
   
