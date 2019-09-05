@@ -5,8 +5,13 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.shape.Q12;
+import br.ufmg.dees.insane.model.femmodel.shape.Q16;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
+import br.ufmg.dees.insane.model.femmodel.shape.Q8;
+import br.ufmg.dees.insane.model.femmodel.shape.Q9;
+import br.ufmg.dees.insane.model.femmodel.shape.T10;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
+import br.ufmg.dees.insane.model.femmodel.shape.T6;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
@@ -146,7 +151,25 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
     ArrayList<Degeneration> selectedDgns = new ArrayList<Degeneration>();
     IMatrix nodesNatCoords = new IMatrix();
     
-    if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q12.class.getSimpleName())) {
+    if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q4.class.getSimpleName())) {
+      nodesNatCoords = elm.getShape().getNaturalNodalCoords();
+    }
+    else if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q8.class.getSimpleName()) ||
+        elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q9.class.getSimpleName())) {
+      IMatrix aux = elm.getShape().getNaturalNodalCoords();
+      nodesNatCoords = new IMatrix(2,4);
+      
+      nodesNatCoords.setElement(0, 0, aux.getElement(0, 0));
+      nodesNatCoords.setElement(0, 1, aux.getElement(0, 2));
+      nodesNatCoords.setElement(0, 2, aux.getElement(0, 4));
+      nodesNatCoords.setElement(0, 3, aux.getElement(0, 6));
+      nodesNatCoords.setElement(1, 0, aux.getElement(1, 0));
+      nodesNatCoords.setElement(1, 1, aux.getElement(1, 2));
+      nodesNatCoords.setElement(1, 2, aux.getElement(1, 4));
+      nodesNatCoords.setElement(1, 3, aux.getElement(1, 6));
+    }
+    else if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q12.class.getSimpleName()) ||
+        elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q16.class.getSimpleName())) {
       IMatrix aux = elm.getShape().getNaturalNodalCoords();
       nodesNatCoords = new IMatrix(2,4);
       
@@ -159,15 +182,32 @@ public class NumericalIntegrationDataManager extends ModelDataManager{
       nodesNatCoords.setElement(1, 2, aux.getElement(1, 6));
       nodesNatCoords.setElement(1, 3, aux.getElement(1, 9));
     }
-    
-    if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(Q4.class.getSimpleName())) {
+    else if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(T3.class.getSimpleName())) {
       nodesNatCoords = elm.getShape().getNaturalNodalCoords();
     }
-    
-    if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(T3.class.getSimpleName())) {
-      nodesNatCoords = elm.getShape().getNaturalNodalCoords();
+    else if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(T6.class.getSimpleName())) {
+      IMatrix aux = elm.getShape().getNaturalNodalCoords();
+      nodesNatCoords = new IMatrix(2,3);
+      
+      nodesNatCoords.setElement(0, 0, aux.getElement(0, 0));
+      nodesNatCoords.setElement(0, 1, aux.getElement(0, 2));
+      nodesNatCoords.setElement(0, 2, aux.getElement(0, 4));
+      nodesNatCoords.setElement(1, 0, aux.getElement(1, 0));
+      nodesNatCoords.setElement(1, 1, aux.getElement(1, 2));
+      nodesNatCoords.setElement(1, 2, aux.getElement(1, 4));
     }
-  
+    else if(elm.getShape().getOriginalShape().getClass().getSimpleName().equals(T10.class.getSimpleName())) {
+      IMatrix aux = elm.getShape().getNaturalNodalCoords();
+      nodesNatCoords = new IMatrix(2,3);
+      
+      nodesNatCoords.setElement(0, 0, aux.getElement(0, 0));
+      nodesNatCoords.setElement(0, 1, aux.getElement(0, 3));
+      nodesNatCoords.setElement(0, 2, aux.getElement(0, 6));
+      nodesNatCoords.setElement(1, 0, aux.getElement(1, 0));
+      nodesNatCoords.setElement(1, 1, aux.getElement(1, 3));
+      nodesNatCoords.setElement(1, 2, aux.getElement(1, 6));
+    }
+    
     Degeneration aux = null;
     
     for(int i=0; i<elm.getParametricElm().getCornerVertices().size(); i++) {   
