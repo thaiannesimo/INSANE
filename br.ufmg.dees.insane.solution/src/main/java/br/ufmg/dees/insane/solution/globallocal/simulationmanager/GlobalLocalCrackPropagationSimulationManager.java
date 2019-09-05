@@ -92,27 +92,11 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // Defines the initial crack tip(s) used to build the first local problem:
 
-      // AQUI - Modelo com dois segmentos iniciais de trinca
-
-      this.listOfFirstPoints.add(this.getInitialFirstPoint());
+      this.setCurrentSecondCrackTip(this.getInitialSecondPoint());
       this.listOfLastPoints.add(this.getInitialSecondPoint());
 
-      this.listOfFirstAngles.add(this.getInitialFirstTheta());
-      this.listOfLastAngles.add(this.getInitialSecondTheta());
-      
-   // Alterar aqui: Dados do segundo segmento:
-      IPoint3d firstPoint2 = new IPoint3d(5.0, 8.0, 0);
-      IPoint3d secondPoint2 = new IPoint3d(3.5, 6.0, 0);
-      double firstTheta2 = 0.927295218;
-      double secondTheta2 = 4.068887872;
-
-      this.listOfFirstPoints.add(firstPoint2);
-      this.listOfLastPoints.add(secondPoint2);
-      this.listOfFirstAngles.add(firstTheta2);
-      this.listOfLastAngles.add(secondTheta2);
-
-      this.setCurrentFirstCrackTip(firstPoint2);
-      this.setCurrentSecondCrackTip(secondPoint2);
+      this.setCurrentFirstCrackTip(this.getInitialFirstPoint());
+      this.listOfFirstPoints.add(this.getInitialFirstPoint());
 
       // LOOP OVER CRACK PROPAGATION STEPS
 
@@ -457,9 +441,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // Adds all the cracks to the local model:
     ((LocalSetuperGfem) localSetuper).addListOfCracks(listOfCracks);
-    
-    this.setUpElmsWithKinks(listOfCracks);
-    this.enrichingNodesElmsWithKink(listOfCracks);
 
     // ArrayList<NewLefmCrackGrowthByGfem> used for the output file:
     ((GFemModel) globalLocalDataManager.getLocalModelsList().get(0)).setDiscontinuitiesNewLefmCrack(listOfCracks);
@@ -835,72 +816,6 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
   public void setCurrentSecondCrackTip(IPoint3d currentSecondCrackTip) {
     this.currentSecondCrackTip = currentSecondCrackTip;
-  }
-  
-  /**
-   * Sets elements that contains a kink inside.
-   * @param listOfCracks List of discontinuities
-   * 
-   * @author Bruna Caroline
-   */
-  public void setUpElmsWithKinks(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
-    for (int i = 0; i < (listOfCracks.size() - 1); i++) {
-      ListIterator<Element> elemsList = listOfCracks.get(i).getElemDiscontinuity().listIterator();
-      while(elemsList.hasNext()) {
-        Element elem = elemsList.next();
-        if(elem.isCrackTipInside()) {
-          elem.setCrackTipInside(false);
-          IPoint3d kink = listOfCracks.get(i).getLastPoint();
-          listOfCracks.get(i);
-          IPoint3d intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT); 
-          if(intersection1.isTheSame(kink)) {
-            intersection1 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT); 
-          }
-          listOfCracks.get(i+1);
-          IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
-          if(intersection2.isTheSame(kink)) {
-            intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+1).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
-          }
-          if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
-            elem.setFullyDivided(true);
-            System.out.println("Verifyied KINK INSIDE on element " + elem.getLabel());
-          } else {
-            elem.setFullyDivided(true);
-            elem.setKinkInside(true);
-            elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
-            System.out.println("Set KINK INSIDE on element " + elem.getLabel());
-            int[] integrationOrder = { 10, 10, 0 };
-            ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
-            }
-          }
-        }
-      }
-    } 
-  
-  public void enrichingNodesElmsWithKink(ArrayList<NewLefmCrackGrowthByGfem> listOfCracks) {
-    ArrayList<Node> nodesToBeEnrichedWithHeaviside = new ArrayList<Node>();
-
-    for(int i=0; i < (listOfCracks.size() - 1); i++) {
-      ArrayList<Node> oldNodesHeaviside = listOfCracks.get(i).getEnrichedNodesByHeaviside();
-      //ArrayList<Node> oldNodesCrackFirstPoint = listOfCracks.get(i+1).getEnrichedNodesByCrackEnrFirstPoint();
-      ArrayList<Node> oldNodesCrackLastPoint = listOfCracks.get(i+1).getEnrichedNodesByCrackEnrLastPoint();
-      
-      ArrayList<Node> nodesToBeEnrichedFirstCrackPoint = new ArrayList<Node>();
-      ArrayList<Node> nodesToBeEnrichedLastCrackPoint = new ArrayList<Node>();
-      
-      for(int j=0; j < listOfCracks.get(i).getElemDiscontinuity().size(); j++) {
-        if(listOfCracks.get(i).getElemDiscontinuity().get(j).isKinkInside()) {
-          for(int k=0; k<listOfCracks.get(i).getElemDiscontinuity().get(j).getIncidence().size(); k++) {
-            Node node = listOfCracks.get(i).getElemDiscontinuity().get(j).getIncidence().get(k).getNode();
-            if(!oldNodesHeaviside.contains(node) && !oldNodesCrackLastPoint.contains(node)) {
-              nodesToBeEnrichedWithHeaviside.add(node);
-              oldNodesHeaviside.add(node);
-            }
-          }
-          listOfCracks.get(i).enrichingNodes(nodesToBeEnrichedWithHeaviside, nodesToBeEnrichedFirstCrackPoint, nodesToBeEnrichedLastCrackPoint);
-        }
-      }
-    }    
   }
 
   // # END METHODS #
