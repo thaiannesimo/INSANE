@@ -766,6 +766,8 @@ public class LocalSetuperGfem extends LocalSetuper {
                   if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
                     elem.setFullyDivided(true);
                     System.out.println("Verifyied KINK INSIDE on element " + elem.getLabel());
+                    int[] integrationOrder = { 12, 12, 0 };
+                    ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
                   } else {
                     elem.setFullyDivided(true);
                     elem.setKinkInside(true);
@@ -790,6 +792,8 @@ public class LocalSetuperGfem extends LocalSetuper {
                   if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
                     elem.setFullyDivided(true);
                     System.out.println("Verifyied KINK INSIDE on element " + elem.getLabel());
+                    int[] integrationOrder = { 12, 12, 0 };
+                    ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
                   } else {
                     elem.setFullyDivided(true);
                     elem.setKinkInside(true);
@@ -818,6 +822,8 @@ public class LocalSetuperGfem extends LocalSetuper {
               if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
                 elem.setFullyDivided(true);
                 System.out.println("Verifyied KINK INSIDE on element " + elem.getLabel());
+                int[] integrationOrder = { 12, 12, 0 };
+                ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
               } else {
                 elem.setFullyDivided(true);
                 elem.setKinkInside(true);
