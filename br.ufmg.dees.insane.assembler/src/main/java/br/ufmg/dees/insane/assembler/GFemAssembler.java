@@ -438,13 +438,12 @@ public class GFemAssembler extends FemAssembler {
 
   @Override
   public IVector getEp() {
-    IVector efv = new IVector(this.getSizeOfXu());
-    IVector efv_rpm = new IVector(this.getSizeOfXu());
-    efv.zero();
-    efv_rpm.zero();
     
-    IMatrix eMD = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-    IMatrix eMT = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
+    IVector efv = new IVector(this.getSizeOfXu());
+    efv.zero();
+    
+    IVector eMD = new IVector(this.getSizeOfXu());
+    IVector eMT = new IVector(this.getSizeOfXu());
     
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
@@ -480,16 +479,22 @@ public class GFemAssembler extends FemAssembler {
       }
     }
     // Adding forces related with cauchy
-    double kappaFactor = ((GFemModel) this.getModel()).getKappaParameter(); // taking
+    //int boundaryInformationNumber = ((GlobalLocalSimulationManager) this.)
+    //double kappaFactor = ((GFemModel) this.getModel()).getKappaParameter(); // taking
     // penalty
     // factor
     // from
     // model
-    if (kappaFactor != 0) {
+   // if (kappaFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
         Element element = elements.next();
         int[] redEquations = this.getElementEquations(element);
+        
+        GFemElement masterElement = ((GFemElement) element.getElementValues("GLOBAL_ELEMENT"));        
+        int[] redEquationsofmaster = this.getElementEquations(masterElement);
+
+        
         IMatrix rpm = ((GFemElement) element).getRpmCauchy();
         //rpm.scale(kappaFactor);
         // Adding elements' equivalent DualVariable vector to model's
@@ -499,24 +504,23 @@ public class GFemAssembler extends FemAssembler {
           if (a > 0) {
             efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(0,i));
             
-            efv_rpm.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(0,i));
-            eMT.setElement(a - 1,0, efv.getElement(a - 1) + rpm.getElement(1,i));
-            eMT.setElement(a - 1,1, efv.getElement(a - 1) + rpm.getElement(2,i));
-            eMD.setElement(a - 1,0, efv.getElement(a - 1) + rpm.getElement(3,i));
-            eMD.setElement(a - 1,1, efv.getElement(a - 1) + rpm.getElement(4,i));
+            int b = redEquationsofmaster[i];
+            if (b > 0) {
             
+              eMT.setElement(b-1,eMT.getElement(b-1) +rpm.getElement(i,1));
+              eMT.setElement(b-1,eMT.getElement(b-1) +rpm.getElement(i,2));
             
-            
-            double kappa = eMT.normF()/eMD.normF();
+            }
+            double kappa = eMT.norm()/eMD.norm();
             ((GFemModel) this.getModel()).setKappaParameter(kappa);
             
-            efv_rpm.scale(kappa);
+            efv.scale(kappa);
             
-            efv.add(efv_rpm);
+            efv.add(efv);
             
           }
         }
-      }
+      //}
     }
     return (efv);
   }

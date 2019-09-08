@@ -707,7 +707,7 @@ public class GFemParametric extends SolidMech {
         // ArrayList<Integer> boundaryInformation = (ArrayList<Integer>)
         // e.getElementValues("BOUNDARY_INFORMATION");
         EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
-        e1.setColumn(0,equivalenteNodalValues.getCauchyIntegral());
+        e1.setColumn(0,equivalenteNodalValues.getCauchyIntegral().getRowInVectorForm(0));
       }
 
       // add Area Equivalent Node Values

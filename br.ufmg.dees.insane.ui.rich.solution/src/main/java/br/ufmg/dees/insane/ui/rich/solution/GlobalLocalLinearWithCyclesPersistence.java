@@ -85,7 +85,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
     simulationManager.setLocalSolverType(1); // manter = 1
     simulationManager.setGlobalSolverType(1); // manter = 1
 
-    simulationManager.setKappaParameter(1e5);
+    //simulationManager.setKappaParameter(1e5);
     // simulationManager.setPenaltyParameter(1E10); // via Dirichlet
 
     simulationManager.setMeshRefinementType("TransfiniteMapping"); // manter
