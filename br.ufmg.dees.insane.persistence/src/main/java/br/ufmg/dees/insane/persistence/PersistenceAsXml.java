@@ -184,6 +184,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawPotentia
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Hardenable;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawExponential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinear;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawLinearForCsda;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawPotential;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawSouza;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
@@ -4301,7 +4302,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         double k0 = yielding / elasticity;
         ((HardeningLawLinear) inl).setKappa0(k0);
       }
-    }
+    } 
     if (inl instanceof HardeningLawExponential) {
       internalXmlElement = inlXmlElement.getFirstChildWithName(new QName(ns, "ALPHA"));
       if (!(internalXmlElement == null)) {
@@ -9403,7 +9404,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawLinear) inelasticLaw).getInelaticModulus())));
       elmIlv.addChild(elmMatPar);
     }
+    if (inelasticLaw instanceof HardeningLawLinearForCsda) {
+      elmIlv = fac.createOMElement("HardeningVariables", omNs);
+      OMElement elmMatPar = fac.createOMElement("Yielding", omNs);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.YIELDING))));
+      elmIlv.addChild(elmMatPar);
 
+      elmMatPar = fac.createOMElement("HardeningModulus", omNs);
+      elmMatPar.addChild(fac.createOMText(String.valueOf(((HardeningLawLinearForCsda) inelasticLaw).getInelaticModulus())));
+      elmIlv.addChild(elmMatPar);
+    }
     if (inelasticLaw instanceof HardeningLawExponential) {
       elmIlv = fac.createOMElement("HardeningVariables", omNs);
       OMElement elmMatPar = fac.createOMElement("Yielding", omNs);

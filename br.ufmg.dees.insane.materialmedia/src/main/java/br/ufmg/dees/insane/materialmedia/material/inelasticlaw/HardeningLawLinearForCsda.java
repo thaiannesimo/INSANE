@@ -38,7 +38,7 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
 
   private static final long serialVersionUID = 1L;
 
-  public static final String DESCRIPTION = "Hardening Law Linear";
+  public static final String DESCRIPTION = "Hardening Law Linear for Csda";
 
   private double hardeningModulus;
   
@@ -344,7 +344,7 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    * Constructs a HSELinear.
    */
   public HardeningLawLinearForCsda() {
-    this.setLabel("HSELinear");
+    this.setLabel("HSELinearForCsda");
   }
 
   /**
@@ -352,7 +352,7 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    * @param parameters The parameters of the Inelastic Law
    */
   public HardeningLawLinearForCsda(HashMap<String, Double> parameters) {
-    this.setLabel("HSELinear");
+    this.setLabel("HSELinearForCsda");
     super.setInelasticLawValues(parameters);
 
     this.setInelaticModulus(parameters.get(InelasticLaw.HARDENING_MODULUS));
@@ -376,7 +376,7 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    * @param inelaticModulus the hardening/softening to set.
    */
   public HardeningLawLinearForCsda(double inelaticModulus) {
-    this.setLabel("HSELinear");
+    this.setLabel("HSELinearForCsda");
     this.setInelaticModulus(inelaticModulus);
   }
   
@@ -385,7 +385,7 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    * @param inelaticModulus the hardening/softening to set.
    */
   public HardeningLawLinearForCsda(double sy, double hardeningModulus, double gf, double k, double beta, boolean sd) {
-    this.setLabel("HSELinear");
+    this.setLabel("HSELinearForCsda");
     this.sy = sy;
     this.hardeningModulus = hardeningModulus;
     this.gf = gf;

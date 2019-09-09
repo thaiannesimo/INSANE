@@ -68,13 +68,13 @@ public class BemCsdaSimpleTensileTest extends BemModelInstance {
 //  private static double gf = 0.0001;
   
   private static double sy = 2.0;
-  private static double hardeningModulus = -2000.0;
+  private static double hardeningModulus = -1000.0;
   
   private static double dE = 20000.0;
   private static double dNu = 0.2;
 
-  private static double ft = 1.0;
-  private static double gf = 0.0035;
+  private static double ft = 2.0;
+  private static double gf = 0.001;
 
   private static Double l = 1.0;
   private static double t = 1.0;
