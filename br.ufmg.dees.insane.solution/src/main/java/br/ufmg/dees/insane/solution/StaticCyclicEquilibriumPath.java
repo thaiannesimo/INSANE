@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.cyclecontrol.CycleControl;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
@@ -45,6 +46,7 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
   /** Variable responsible for the cyclic process. 
    */
   private CycleControl cycleControl;
+  public static int aditionalSteps=0;
   
   
   /**
@@ -78,7 +80,6 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
     this.step.setConstantLoad(this.getAssembler().setConstantLoad());
 
     //CountingStepsCycleControl countingSteps = new CountingStepsCycleControl(this,(StandardNewtonRaphson)step);
-    
     do {
       if (step.getAssembler() instanceof XFemAssembler) {
         this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
@@ -91,6 +92,10 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
       }
 
       System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
+      //livia
+      if (this.getCurrentStep() == 245) {
+        System.out.println("entra aqui!");
+      }
 
       iterativeStrategy[cont].setStep(step);
       step.setLabel(this.getCurrentStep());
@@ -109,7 +114,8 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
         step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);
       }
-    } while (this.getCurrentStep() <= this.getNumMaxSteps());
+    } while (this.getCurrentStep() <= (this.getNumMaxSteps()+aditionalSteps));
+    aditionalSteps=0;
   }
 
 

@@ -36,7 +36,7 @@ import java.util.HashMap;
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna, Ramon Silva (mesh free)
  * @since July 2005, last modified July 2013
  */
-public class GeneralizedDisplacementControl implements IterativeStrategy {
+public class GeneralizedDisplacementControl  extends IterativeStrategyAdapter  implements IterativeStrategy {
   private static final long serialVersionUID = 1L;
   private Step step;
   private double loadFactor;

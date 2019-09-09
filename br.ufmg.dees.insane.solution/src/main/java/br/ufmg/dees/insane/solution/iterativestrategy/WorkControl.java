@@ -36,7 +36,7 @@ import java.util.HashMap;
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
-public class WorkControl implements IterativeStrategy {
+public class WorkControl  extends IterativeStrategyAdapter  implements IterativeStrategy {
 
   private static final long serialVersionUID = 1L;
 

@@ -85,6 +85,7 @@
       	<xs:element minOccurs="0" ref="NodeCycleControl"/>
       	<xs:element minOccurs="0" ref="DirectionCycleControl"/>
       	<xs:element minOccurs="0" ref="NumCycles"/>
+      	<xs:element minOccurs="0" ref="TolCycles"/>
 		<xs:element minOccurs="0" ref="Script"/>
       </xs:all>
       <xs:attribute name="type" type="xs:NCName" use="required" />
@@ -96,6 +97,7 @@
   <xs:element name="DirectionCycleControl" type="xs:string" />
   
   <xs:element name="NumCycles" type="xs:string" />
+  <xs:element name="TolCycles" type="xs:string" />
   
   <xs:element name="Script">
     <xs:complexType>
@@ -561,8 +563,14 @@
         <xs:element minOccurs="0" ref="BETHA_REF" />
         <xs:element minOccurs="0" ref="K_REF" />
         <xs:element minOccurs="0" ref="R" />
-        <xs:element minOccurs="0" ref="S_FOCAL" />
-        <xs:element minOccurs="0" ref="EPS_FOCAL" />
+        <xs:element minOccurs="0" ref="S_FOCAL_1" />
+        <xs:element minOccurs="0" ref="EPS_FOCAL_1" />
+        <xs:element minOccurs="0" ref="S_FOCAL_2" />
+        <xs:element minOccurs="0" ref="EPS_FOCAL_2" />
+        <xs:element minOccurs="0" ref="S_FOCAL_C" />
+        <xs:element minOccurs="0" ref="EPS_FOCAL_C" />
+        <xs:element minOccurs="0" ref="S_FOCAL_T" />
+        <xs:element minOccurs="0" ref="EPS_FOCAL_T" />
         <xs:element minOccurs="0" ref="ED" />
       </xs:choice>
       <xs:attribute name="class" type="xs:NCName" use="required" />
@@ -706,8 +714,14 @@
   <xs:element name="BETHA_REF" type="xs:double" />
   <xs:element name="K_REF" type="xs:double" />
   <xs:element name="R" type="xs:double" />
-  <xs:element name="S_FOCAL" type="xs:double" />
-  <xs:element name="EPS_FOCAL" type="xs:double" />
+  <xs:element name="S_FOCAL_1" type="xs:double" />
+  <xs:element name="EPS_FOCAL_1" type="xs:double" />
+  <xs:element name="S_FOCAL_2" type="xs:double" />
+  <xs:element name="EPS_FOCAL_2" type="xs:double" />
+    <xs:element name="S_FOCAL_C" type="xs:double" />
+  <xs:element name="EPS_FOCAL_C" type="xs:double" />
+  <xs:element name="S_FOCAL_T" type="xs:double" />
+  <xs:element name="EPS_FOCAL_T" type="xs:double" />
   <xs:element name="ED" type="xs:double" />
   
   <xs:element name="ShearProperties">
