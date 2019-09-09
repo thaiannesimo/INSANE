@@ -41,25 +41,34 @@ public abstract class IterativeStrategyAdapter implements IterativeStrategy{
    */
   private static final long serialVersionUID = 1L;
   
+  private boolean isControlOn = false;
+  
+  
   private int iterationCounter;
-  
   private int innerCounter=0;
+  private double scale = 0.5;
+  private double scaleI = 0.5;
+  private double scaleF = 0.01;
   
+  /**
+   * @return the scale of the load factor control
+   */
   public double getLoadFactorControl() {
     double control = 1.0;
-//    if(this.getIterationCounter()>15) {
-//      control=0.5;
-//      StaticCyclicEquilibriumPath.aditionalSteps+=1;
-//      
-//      if(innerCounter>10) {
-//        control=0.5;
-//      }
-//      if(innerCounter>15) {
-//        control=0.01;
-//        innerCounter=0;
-//      }
-//      innerCounter++;
-//    } 
+    if(isControlOn) {
+      if(this.getIterationCounter()>15) {
+        control=scale;
+        StaticCyclicEquilibriumPath.aditionalSteps+=1;
+        if(innerCounter>10) {
+          control=scaleI;
+        }
+        if(innerCounter>15) {
+          control=scaleF;
+          innerCounter=0;
+        }
+        innerCounter++;
+      }
+    }
     return control;
   }
 
