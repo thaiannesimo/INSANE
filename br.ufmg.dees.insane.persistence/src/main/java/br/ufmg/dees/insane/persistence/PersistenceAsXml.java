@@ -8465,7 +8465,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // Creating element "Localization Analysis"
       if (model.getLocalizationDataManager() != null) {
         OMElement elmLocalizationAnalysis = fac.createOMElement("LocalizationAnalysis", omNs);
-        elmLocalizationAnalysis.addChild(fac.createOMText(String.valueOf(true)));
+        elmLocalizationAnalysis.addChild(fac.createOMText(String.valueOf(model.getLocalizationDataManager().isActive())));
         elmModel.addChild(elmLocalizationAnalysis);
         docOutput = root;
       }
