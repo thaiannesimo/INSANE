@@ -47,19 +47,19 @@ public abstract class IterativeStrategyAdapter implements IterativeStrategy{
   
   public double getLoadFactorControl() {
     double control = 1.0;
-    if(this.getIterationCounter()>15) {
-      control=0.5;
-      StaticCyclicEquilibriumPath.aditionalSteps+=1;
-      
-      if(innerCounter>10) {
-        control=0.5;
-      }
-      if(innerCounter>15) {
-        control=0.01;
-        innerCounter=0;
-      }
-      innerCounter++;
-    } 
+//    if(this.getIterationCounter()>15) {
+//      control=0.5;
+//      StaticCyclicEquilibriumPath.aditionalSteps+=1;
+//      
+//      if(innerCounter>10) {
+//        control=0.5;
+//      }
+//      if(innerCounter>15) {
+//        control=0.01;
+//        innerCounter=0;
+//      }
+//      innerCounter++;
+//    } 
     return control;
   }
 
