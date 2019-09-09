@@ -486,6 +486,8 @@ public class GFemAssembler extends FemAssembler {
     // from
     // model
    //if (kappaFactor != 0) {
+    boolean isCauchy = true; //mudar para Persistence
+    if (isCauchy == true) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
         Element element = elements.next();
@@ -520,7 +522,7 @@ public class GFemAssembler extends FemAssembler {
             
           }
         }
-      //}
+      }
     }
     return (efv);
   }
