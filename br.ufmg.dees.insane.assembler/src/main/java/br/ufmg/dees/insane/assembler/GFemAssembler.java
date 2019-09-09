@@ -485,7 +485,7 @@ public class GFemAssembler extends FemAssembler {
     // factor
     // from
     // model
-   // if (kappaFactor != 0) {
+   //if (kappaFactor != 0) {
       elements = this.getModel().getElementsList().listIterator();
       while (elements.hasNext()) {
         Element element = elements.next();
