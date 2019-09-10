@@ -170,7 +170,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
           lf = is.getPredictor();
         }
       } else {
-        lf = ((DisplacementControl)is).getCorrector();
+        lf = is.getCorrector();
       }
       
       this.assignStepState(lf);
