@@ -7506,6 +7506,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       String isWithCrackPropagation;
       String onlyOneCrack;
       String crackPropagationType;
+      String methodApproach;
+      String heavisideApproach;
 
       // Read "<Model ...>"
       OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
@@ -7529,6 +7531,19 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           crackPropagationType = xmlElement.getText().trim();
           ((GFemModel) model).setDiscontinuityType(crackPropagationType);
         }
+        // Read "<EnrichmentMethod ... >"
+        xmlElement = isWithCrackPropagationElement.getFirstChildWithName(new QName(ns, "EnrichmentMethod"));
+        if (!(xmlElement == null)) {
+          methodApproach = xmlElement.getText().trim();
+          ((GFemModel) model).setCohesiveCrackMethodApproach(methodApproach);
+        } // end of Read "<EnrichmentMethod ... >
+
+        // Read "<HeavisideType ... >"
+        xmlElement = isWithCrackPropagationElement.getFirstChildWithName(new QName(ns, "HeavisideType"));
+        if (!(xmlElement == null)) {
+          heavisideApproach = xmlElement.getText().trim();
+          ((GFemModel) model).setCohesiveCrackHeavisideApproach(heavisideApproach);
+        } // end of Read "<HeavisideType ... >
         // end of if (!(element==null))
       } // end of if (!(xmlElement==null))
     } catch (Exception e) {
@@ -10744,6 +10759,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       OMElement elmOnlyOneCrack = fac.createOMElement("OnlyOneCrack", "http://www.dees.ufmg.br", null);
       elmOnlyOneCrack.addChild(fac.createOMText(String.valueOf(((GFemModel) model).isOnlyOneCrack())));
       elmIsWithCrackPropagation.addChild(elmOnlyOneCrack);
+      
+      OMElement approachMethodTitle = fac.createOMElement("EnrichmentMethod", "http://www.dees.ufmg.br", null);
+      approachMethodTitle.addChild(fac.createOMText(((GFemModel) model).getCohesiveCrackMethodApproach().trim()));
+      elmIsWithCrackPropagation.addChild(approachMethodTitle);
+
+      OMElement heavisideApproachTitle = fac.createOMElement("HeavisideType", "http://www.dees.ufmg.br", null);
+      heavisideApproachTitle.addChild(fac.createOMText(((GFemModel) model).getCohesiveCrackHeavisideApproach().trim()));
+      elmIsWithCrackPropagation.addChild(heavisideApproachTitle);
 
       elmModel.addChild(elmIsWithCrackPropagation);
       docOutput = root;
