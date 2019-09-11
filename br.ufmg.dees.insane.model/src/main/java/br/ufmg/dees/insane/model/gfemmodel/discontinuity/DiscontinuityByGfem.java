@@ -1195,6 +1195,55 @@ public class DiscontinuityByGfem {
   }
 
   /**
+   * The constructor of a "not necessarily linear" Discontinuity (Suitable to
+   * represent a crack identified by nucleation phenomenon).
+   * 
+   * @param label
+   *          Discontinuity's label.
+   * @param model
+   *          The Model.
+   * @param element
+   *          An any element that is crossed by this discontinuity (Identified
+   *          by nucleation phenomenon).
+   * @param methodApproach
+   *          The String that distinguishes which method is used (GFEM or
+   *          SGFEM).
+   * @param heavisideApproach
+   *          The String that distinguishes which heaviside function is used
+   *          (Standard or Linear).
+   */
+
+  public DiscontinuityByGfem(String label, Model model, Element element, String methodApproach,
+      String heavisideApproach) {
+    this.label = label;
+    this.model = model;
+    this.elements = model.getElementsList();
+    this.methodApproach = methodApproach;
+    this.heavisideApproach = heavisideApproach;
+    if (this.methodApproach.trim().equals("GFEM") && this.heavisideApproach.trim().equals("Standard")) {
+      enrich = new DiscontinuousEnrichment();
+      ((DiscontinuousEnrichment) enrich).setLabel(label);
+      ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
+    } else if (this.methodApproach.trim().equals("GFEM") && this.heavisideApproach.trim().equals("Linear")) {
+      enrich = new LinearDiscontinuousEnrichment();
+      ((LinearDiscontinuousEnrichment) enrich).setLabel(label);
+      ((LinearDiscontinuousEnrichment) enrich).setDiscontinuity(this);
+    } else if (this.methodApproach.trim().equals("SGFEM") && this.heavisideApproach.trim().equals("Standard")) {
+      enrich = new DiscontinuousEnrichment();
+      ((DiscontinuousEnrichment) enrich).setLabel(label);
+      ((DiscontinuousEnrichment) enrich).setDiscontinuity(this);
+      enrich = new StableEnrichmentType(enrich);
+      ((StableEnrichmentType) enrich).setK(0.8);
+    } else if (this.methodApproach.trim().equals("SGFEM") && this.heavisideApproach.trim().equals("Linear")) {
+      enrich = new LinearDiscontinuousEnrichment();
+      ((LinearDiscontinuousEnrichment) enrich).setLabel(label);
+      ((LinearDiscontinuousEnrichment) enrich).setDiscontinuity(this);
+      enrich = new StableEnrichmentType(enrich);
+    }
+    this.buildCrack(element);
+  }
+
+  /**
    * Build a crack through the representation of a "not necessarily linear"
    * Discontinuity by the nodal enrichment with discontinuous function.
    * 

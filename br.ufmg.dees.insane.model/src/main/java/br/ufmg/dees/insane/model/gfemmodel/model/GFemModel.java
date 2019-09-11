@@ -83,6 +83,20 @@ public class GFemModel extends FemModel {
   private boolean onlyOneCrack = false;
 
   /**
+   * Determines if the simulation of a cohesive crack is made under GFEM
+   * approach or SGFEMs
+   */
+
+  private String cohesiveCrackMethodApproach;
+
+  /**
+   * Determines if the Standard or Linear Heaviside function is used for
+   * simulating a cohesive crack
+   */
+
+  private String cohesiveCrackHeavisideApproach;
+
+  /**
    * @return Enrichment's list.
    */
   public ArrayList<EnrichmentType> getEnrichList() {
@@ -129,14 +143,14 @@ public class GFemModel extends FemModel {
   public void update() throws Exception {
     super.update();
     if (withCrackPropagation) {
-        this.evaluateCracksPropagation();
-        if (!onlyOneCrack) {
-          this.evaluateCracksNucleation();
-        } else if (this.discontinuities.size() == 0) {
-          this.evaluateCracksNucleation();
-        }
-      } 
-    
+      this.evaluateCracksPropagation();
+      if (!onlyOneCrack) {
+        this.evaluateCracksNucleation();
+      } else if (this.discontinuities.size() == 0) {
+        this.evaluateCracksNucleation();
+      }
+    }
+
   }
 
   /**
@@ -412,7 +426,8 @@ public class GFemModel extends FemModel {
       Element elm = elements.next();
       if (!elm.isSplit()) {
         if (elm.checksStrainLocalization()) {
-          this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm));
+          this.discontinuities.add(new DiscontinuityByGfem("D" + (discontinuities.size() + 1), this, elm,
+              cohesiveCrackMethodApproach, cohesiveCrackHeavisideApproach));
           if (onlyOneCrack) {
             break;
           }
@@ -420,7 +435,7 @@ public class GFemModel extends FemModel {
       }
     }
   }
-  
+
   public String getDiscontinuityType() {
     return discontinuityType;
   }
@@ -431,14 +446,56 @@ public class GFemModel extends FemModel {
       ((GFemElement) this.getElementsList().get(i)).setDiscontinuityType(discontinuityType);
     }
   }
-  
+
   /**
-   * Method responsible for evaluating the cracks propagation for LEFMcrackGrowthByGfem
+   * Method responsible for evaluating the cracks propagation for
+   * LEFMcrackGrowthByGfem
    */
   private void evaluateCracksPropagationLEFM() throws Exception {
     for (int i = 0; i < discontinuitiesLefmCrack.size(); i++) {
       discontinuitiesLefmCrack.get(i).update();
     }
+  }
+
+  /**
+   * @return string that identifies the method used to simulate cohesive crack
+   *         model (GFEM or SGFEM)
+   */
+
+  public String getCohesiveCrackMethodApproach() {
+    return cohesiveCrackMethodApproach;
+  }
+
+  /**
+   * Sets the method used to simulate cohesive crack model (GFEM or SGFEM)
+   * 
+   * @param cohesiveCrackMethodApproach
+   *          string that identifies one of the methods
+   */
+
+  public void setCohesiveCrackMethodApproach(String cohesiveCrackMethodApproach) {
+    this.cohesiveCrackMethodApproach = cohesiveCrackMethodApproach;
+  }
+
+  /**
+   * @return string that identifies the Heaviside function used to simulate
+   *         cohesive crack model (Standard or linear)
+   */
+
+  public String getCohesiveCrackHeavisideApproach() {
+    return cohesiveCrackHeavisideApproach;
+  }
+
+  /**
+   * Sets the Heaviside function used to simulate cohesive crack model (Standard
+   * or Linear)
+   * 
+   * @param cohesiveCrackHeavisideApproach
+   *          string that identifies Heaviside function approach
+   */
+
+  public void setCohesiveCrackHeavisideApproach(String cohesiveCrackHeavisideApproach) {
+    this.cohesiveCrackHeavisideApproach = cohesiveCrackHeavisideApproach;
   }
 
 }
