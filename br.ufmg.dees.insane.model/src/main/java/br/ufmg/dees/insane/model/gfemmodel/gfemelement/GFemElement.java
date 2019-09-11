@@ -1421,63 +1421,58 @@ public class GFemElement extends ParametricElement {
    */
   public IVector getCrackOpening(double[] p, String crackLabel) {
     IMatrix cN = this.getCartesianNodalCoordsMatrix();
-    IMatrix localDerivates = ((EnrichedShape) this.getShape()).getOriginalShape().getDerivedShapeFunction(p, cN);
-    IVector shape = ((EnrichedShape) this.getShape()).getOriginalShape().getShapeFunction(p, cN);
-    IMatrix n = this.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
+    // IMatrix localDerivates = ((EnrichedShape)
+    // this.getShape()).getOriginalShape().getDerivedShapeFunction(p, cN);
+    // IVector shape = ((EnrichedShape)
+    // this.getShape()).getOriginalShape().getShapeFunction(p, cN);
+    // IMatrix n =
+    // this.getAnalysisModel().getStateVariablesOperator(localDerivates, shape,
+    // cN);
+    IMatrix nCrack = this.getStatesVariablesOperatorOnCrack(p, crackLabel);
 
-    IVector crackDOFs = new IVector(n.getNumCol());
+    // IVector crackDOFs = new IVector(n.getNumCol());
+    IVector crackTest = new IVector(nCrack.getNumCol());
 
     int dominion = this.getAnalysisModel().getDominion();
 
+    // PointValues dofLabels;
+    // PointValues degreesOfFreedom;
+    // for (int i = 0; i < this.getIncidence().size(); i++) {
+    // dofLabels =
+    // this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS);
+    // degreesOfFreedom =
+    // this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE);
+    // int k = 0;
+    // for (int j = 0; j < dofLabels.getSize(); j++) {
+    // if (dofLabels.getStringPointValue(j).contains("-" + crackLabel + "-")) {
+    // crackDOFs.setElement(dominion * i + k,
+    // degreesOfFreedom.getDoublePointValue(j));
+    // k++;
+    // }
+    // }
+    // }
+
     PointValues dofLabels;
     PointValues degreesOfFreedom;
+
+    int k = 0;
     for (int i = 0; i < this.getIncidence().size(); i++) {
       dofLabels = this.getIncidence().get(i).getNode().getNodeValues(Node.DOF_LABELS);
       degreesOfFreedom = this.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE);
-      int k = 0;
       for (int j = 0; j < dofLabels.getSize(); j++) {
-        if (dofLabels.getStringPointValue(j).contains("-" + crackLabel + "-")) {
-          crackDOFs.setElement(dominion * i + k, degreesOfFreedom.getDoublePointValue(j));
-          k++;
-        }
+        crackTest.setElement(k, degreesOfFreedom.getDoublePointValue(j));
+        k++;
       }
     }
 
-    IVector globalDisplacements = n.mul(crackDOFs);
+//    IVector globalDisplacements = n.mul(crackDOFs);
+    IVector globalTest = nCrack.mul(crackTest);
     IPoint3d pIni = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_FIRST_POINT);
     IPoint3d pFin = (IPoint3d) this.getElementValues(crackLabel + "-" + DiscontinuityByGfem.ELM_SECOND_POINT);
-    // if (discontinuityType.equals("DiscontinuityByGFEM")) {
-    // pIni = (IPoint3d) this.getElementValues(crackLabel + "-" +
-    // DiscontinuityByGFEM.ELM_FIRST_POINT);
-    // pFin = (IPoint3d) this.getElementValues(crackLabel + "-" +
-    // DiscontinuityByGFEM.ELM_SECOND_POINT);
-    // } else if (discontinuityType.equals("LefmCrackGrowthByGfem")) {
-    // pIni = (IPoint3d) this.getElementValues(crackLabel + "-" +
-    // crackGrowthByGFEM.ELM_FIRST_POINT);
-    // pFin = (IPoint3d) this.getElementValues(crackLabel + "-" +
-    // crackGrowthByGFEM.ELM_SECOND_POINT);
-    // }
 
-    IVector crackOrientation = new IVector(
-        new IPoint3d(pFin.getX() - pIni.getX(), pFin.getY() - pIni.getY(), pFin.getZ() - pIni.getZ()));
-    double scale = 1.0 / crackOrientation.norm();
-    crackOrientation.scale(scale);
+    IMatrix l = DiscontinuityByGfem.getLocalCrackMatrixTransformation(pIni, pFin, dominion);
 
-    // The transformation matrix of the global system (XYZ) to the crack local
-    // system (normal x tangential).
-    IMatrix l = new IMatrix(dominion, dominion);
-    if (dominion == 2) {
-      double cos = crackOrientation.getElement(1);
-      double sin = -crackOrientation.getElement(0);
-      l.setElement(0, 0, cos);
-      l.setElement(0, 1, sin);
-      l.setElement(1, 0, -sin);
-      l.setElement(1, 1, cos);
-    } else {
-      throw new UnsupportedOperationException("Operation not supported");
-    }
-
-    IVector localDisplacements = l.mul(globalDisplacements);
+    IVector localDisplacements = l.mul(globalTest);
 
     return localDisplacements;
   }
@@ -1589,7 +1584,7 @@ public class GFemElement extends ParametricElement {
    * @by Thaianne Oliveira
    */
 
-  public IMatrix getStatesVariablesOperatorOnCrack(double[] crackNaturalCoords, ArrayList<String> keys, int i) {
+  public IMatrix getStatesVariablesOperatorOnCrack(double[] crackNaturalCoords, String key) {
     IMatrix nCrack = new IMatrix(2, this.getNumberOfDegreesOfFreedom());
     IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
     IVector naturalCoordsInGlobalCoords = this.getCartesianPointCoords(crackNaturalCoords);
@@ -1604,14 +1599,16 @@ public class GFemElement extends ParametricElement {
       dofLabels = this.getIncidence().get(j).getNode().getNodeValues(Node.DOF_LABELS);
       enrichmentArray = this.getIncidence().get(j).getNode().getArrayNodeValues(Node.ENRICHMENT_TYPE);
       int contEnrichArray = enrichmentArray.size();
-      if (contEnrichArray == 1) {
-        enrich = enrichmentArray.get(0);
-        jumpFunction = enrich.getJumpAtEnrichmentFunctionOnCrack(naturalCoordsInGlobalCoords,
-            this.getIncidence().get(j));
+      for (int n = 0; n < contEnrichArray; n++) {
+        enrich = enrichmentArray.get(n);
+        if (enrich.isThisACohesiveCrackEnrichment()) {
+          jumpFunction = enrich.getJumpAtEnrichmentFunctionOnCrack(naturalCoordsInGlobalCoords,
+              this.getIncidence().get(j));
+        }
       }
       int m = 0;
       for (int k = 0; k < dofLabels.getSize(); k++) {
-        if (dofLabels.getStringPointValue(k).contains("-" + keys.get(i) + "-")) {
+        if (dofLabels.getStringPointValue(k).contains("-" + key + "-")) {
           if (k % 2 == 0) {
             nCrack.setElement(0, column, shapeFunction.getElement(j) * jumpFunction.get(m));
           } else {
