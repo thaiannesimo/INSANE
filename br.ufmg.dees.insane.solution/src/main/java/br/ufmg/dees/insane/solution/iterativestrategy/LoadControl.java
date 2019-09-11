@@ -36,7 +36,7 @@ import java.util.HashMap;
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
-public class LoadControl implements IterativeStrategy, Serializable {
+public class LoadControl  extends IterativeStrategyAdapter implements IterativeStrategy, Serializable {
 
   private static final long serialVersionUID = 1L;
 
