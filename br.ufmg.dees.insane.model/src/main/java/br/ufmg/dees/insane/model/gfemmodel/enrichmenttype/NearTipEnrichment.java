@@ -657,6 +657,12 @@ public class NearTipEnrichment extends EnrichmentType {
     // TODO Auto-generated method stub
     return null;
   }
+
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    // TODO Auto-generated method stub
+    return false;
+  }
   
   
 

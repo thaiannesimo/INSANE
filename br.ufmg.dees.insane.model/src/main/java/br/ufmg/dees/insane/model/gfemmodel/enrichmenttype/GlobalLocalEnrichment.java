@@ -756,5 +756,11 @@ public class GlobalLocalEnrichment extends EnrichmentType {
     return null;
   }
 
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    // TODO Auto-generated method stub
+    return false;
+  }
+
 
 }

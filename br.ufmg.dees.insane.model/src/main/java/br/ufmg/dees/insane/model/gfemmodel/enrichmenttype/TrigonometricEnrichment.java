@@ -366,4 +366,10 @@ public class TrigonometricEnrichment extends EnrichmentType {
     return null;
   }
 
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    // TODO Auto-generated method stub
+    return false;
+  }
+
 }

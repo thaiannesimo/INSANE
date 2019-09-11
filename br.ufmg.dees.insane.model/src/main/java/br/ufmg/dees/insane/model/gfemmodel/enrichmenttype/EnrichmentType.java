@@ -408,4 +408,15 @@ public abstract class EnrichmentType {
   public abstract ArrayList<Double> getJumpAtEnrichmentFunctionOnCrack(IVector naturalCoordsInGlobalCoords,
       ElementNode currentNode);
 
+  /**
+   * Method create to identify the types of enrichment functions used in the
+   * simulation of cohesive crack growth, in order to construct the variables
+   * states operator correctly on the jump
+   * 
+   * @return true if the enrichment is used in that kind of model, and false if
+   *         it is not
+   */
+
+  public abstract boolean isThisACohesiveCrackEnrichment();
+
 }

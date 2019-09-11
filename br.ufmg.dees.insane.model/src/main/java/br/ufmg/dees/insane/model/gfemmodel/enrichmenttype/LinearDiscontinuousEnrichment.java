@@ -519,4 +519,9 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
     return enrichmentJump;
   }
 
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    return true;
+  }
+
 }

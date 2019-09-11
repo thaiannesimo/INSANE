@@ -713,4 +713,10 @@ public class CrackEnrichmentMode2 extends EnrichmentType {
     return null;
   }
 
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    // TODO Auto-generated method stub
+    return false;
+  }
+
 }

@@ -1013,4 +1013,9 @@ public class StableEnrichmentType extends EnrichmentType {
     return this.enrich.getJumpAtEnrichmentFunctionOnCrack(naturalCoordsInGlobalCoords, currentNode);
   }
 
+  @Override
+  public boolean isThisACohesiveCrackEnrichment() {
+    return this.enrich.isThisACohesiveCrackEnrichment();
+  }
+
 }
