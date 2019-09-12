@@ -124,6 +124,9 @@ public class GFemParametric extends SolidMech {
             degeneration.getGeometricProperties());
         double weight = degeneration.getRepresentation().getWeight();
         double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+        if(e.isRedefined()) {
+          jac = 1.0;
+        }
         double coeff = aux.getElmCoefficient();
         stiffnessMatrix.setScale(weight * jac * integrationFactor * coeff);
         IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
