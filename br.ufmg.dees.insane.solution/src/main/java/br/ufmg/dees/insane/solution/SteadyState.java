@@ -329,6 +329,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
                 degeneration.getGeometricProperties());
             double weight = degeneration.getRepresentation().getWeight();
             double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+            if(aux.isRedefined()) {
+              jac = 1.0;
+            }
             double coeff = aux.getElmCoefficient();
             IVector stresses = aux.getPointDualInternalVariables(naturalCoords);
             IVector strains = aux.getPointInternalVariables(naturalCoords);
