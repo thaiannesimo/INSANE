@@ -57,6 +57,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     fillIntersectionVertices();
     fillTriangulation();
     createFictitiousElements();  
+    getElementToRedefine().setRedefined(true);
   }
   
   /** 
