@@ -62,8 +62,8 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     fillIncidenceVertices();
     fillTriangulationSide1();
     fillTriangulationSide2();
-    getElementToRedefine().setRedefined(true);
     createFictitiousElements();
+    getElementToRedefine().setRedefined(true);
   }
   
   /** 
