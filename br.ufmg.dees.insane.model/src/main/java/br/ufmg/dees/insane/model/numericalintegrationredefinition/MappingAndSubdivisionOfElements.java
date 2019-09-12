@@ -7,7 +7,6 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
@@ -208,7 +207,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
    */
   public void initFictitiousElement(ParametricElement elm) {
     
-    double elmNaturalArea = this.getNaturalArea(elm);
+    double elmArea = ComputationalGeometry.getPolygonArea(elm.getVertices(), elm.getVertices().size());
     int k = 1;
     
     // fictitious element that does not contain a crack tip node: conventional Gauss quadrature rule
@@ -225,11 +224,11 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
         if(ipNumberGauss == 3) {
           nc.setCsi1(tip.getCoord(ipNumberGauss - 1, (2 * i)));
           nc.setCsi2(tip.getCoord(ipNumberGauss - 1, (2 * i + 1)));
-          repr.setWeight((tip.getWeight(ipNumberGauss - 1, i)) * elmNaturalArea);
+          repr.setWeight((tip.getWeight(ipNumberGauss - 1, i)) * elmArea);
         } else {
         nc.setCsi1(ip.getCoord(ipNumberGauss - 1, (3 * i)));
         nc.setCsi2(ip.getCoord(ipNumberGauss - 1, (3 * i + 1)));
-        repr.setWeight((ip.getWeight(ipNumberGauss - 1, i)) * elmNaturalArea);
+        repr.setWeight((ip.getWeight(ipNumberGauss - 1, i)) * elmArea);
         }
         repr.setNaturalcoords(nc);        
         repr.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
@@ -251,7 +250,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
           nc.setCsi1(ip.getCoord(intNumber - 1, (2 * i)));
           nc.setCsi2(ip.getCoord(intNumber - 1, (2 * i +1)));
           repr.setNaturalcoords(nc);
-          repr.setWeight(ip.getWeight(intNumber - 1, i) * elmNaturalArea);
+          repr.setWeight(ip.getWeight(intNumber - 1, i) * elmArea);
           repr.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
           repr.setCm(this.getElementToRedefine().getConstitutiveModel());
           repr.init();
@@ -309,24 +308,5 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       elm.setIntegrationOrder(this.getIPNumber());
     }
   }
-  
-  /** Returns the natural area of a given fictitious element (face).
-   * @param elm Element to have its area calculated
-   * @return area
-   */
-  public double getNaturalArea(Element elm) {
-    double area = 0.0;
-    LinkedList<Vertex> verticesNaturalCoords = new LinkedList<Vertex>();
 
-    for (int i=0; i < elm.getIncidence().size(); i++) {
-      Node node = elm.getIncidence().get(i).getNode();
-      Vertex vertex = new Vertex();
-      IPoint3d naturalCoordsGlobal = this.getElementToRedefine().getNaturalCoords(node.getPoint());     
-      vertex.setCoords(naturalCoordsGlobal);
-      verticesNaturalCoords.add(vertex);
-    }
-    area = ComputationalGeometry.getPolygonArea(verticesNaturalCoords, elm.getVertices().size());
-  
-    return area;
-  }
 }
