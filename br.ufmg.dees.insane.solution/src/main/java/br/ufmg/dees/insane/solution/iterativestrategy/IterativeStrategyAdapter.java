@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.solution.iterativestrategy;
 
 import br.ufmg.dees.insane.solution.StaticCyclicEquilibriumPath;
+import br.ufmg.dees.insane.util.io.IConsole;
 
 /**
  * A class defining a iterative strategy.
@@ -34,21 +35,20 @@ import br.ufmg.dees.insane.solution.StaticCyclicEquilibriumPath;
  * @since September 2019
  */
 public abstract class IterativeStrategyAdapter implements IterativeStrategy{
-
   
   /**
    * 
    */
   private static final long serialVersionUID = 1L;
   
-  private boolean isControlOn = true;
-  
+  private boolean isControlOn = false;
   
   private int iterationCounter;
   private int innerCounter=0;
-  private double scaleS = 0.25;
+  
+  private double scaleS = 0.01;
   private double scaleI = 0.5;
-  private double scaleF = 0.1;
+  private double scaleF = 0.25;
   
   /**
    * @return the scale of the load factor control
@@ -59,17 +59,20 @@ public abstract class IterativeStrategyAdapter implements IterativeStrategy{
       if (this.getIterationCounter() > 15) {
         control = scaleS;
         StaticCyclicEquilibriumPath.aditionalSteps += 1;
-        if (innerCounter > 10) {
+        if (innerCounter > 20) {
           control = scaleI;
         }
-        if (innerCounter > 15) {
+        if (innerCounter > 35) {
           control = scaleF;
-          if (innerCounter > 20) {
+          if (innerCounter > 50) {
             innerCounter = 0;
           }
         }
         innerCounter++;
+        IConsole.println("Scale: "+control);
       }
+     
+      
     }
     return control;
   }
