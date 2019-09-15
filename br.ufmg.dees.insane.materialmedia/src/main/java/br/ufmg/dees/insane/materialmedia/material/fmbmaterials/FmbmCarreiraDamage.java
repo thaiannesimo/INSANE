@@ -73,7 +73,7 @@ public class FmbmCarreiraDamage extends FractureMechanicsBasedMaterials implemen
     this.setMaterialValues(FractureMechanicsBasedMaterials.F_T, ft);
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
     this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.ALPHA, alpha);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE, alpha);
   }
   
   public double getSigmaMonotonic(double e11) {
@@ -83,8 +83,7 @@ public class FmbmCarreiraDamage extends FractureMechanicsBasedMaterials implemen
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-    double alpha = this.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA).doubleValue();
-    int direction = this.getMaterialValues(FractureMechanicsBasedMaterials.DIRECTION).intValue();
+    double alpha = this.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE).doubleValue();
     double k = (h * ft) / gf;
     double sigma = 0.0;
     double et = ft / e0;
@@ -131,7 +130,7 @@ public class FmbmCarreiraDamage extends FractureMechanicsBasedMaterials implemen
     double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
-    double alpha = this.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA).doubleValue();
+    double alpha = this.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE).doubleValue();
     double et = ft / e0;
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
     double k = (h * ft) / gf;
@@ -235,7 +234,7 @@ public class FmbmCarreiraDamage extends FractureMechanicsBasedMaterials implemen
     double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-    double alpha = this.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA).doubleValue();
+    double alpha = this.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE).doubleValue();
     double k = (h * ft) / gf;
     double x = 0.0;
     double et = ft / e0;
