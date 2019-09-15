@@ -116,6 +116,11 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public static final String GF_S = "Gf_s";
   
   /**
+   * Varianble from damage - FmbmCarreiraDamage;
+   */
+  public static final String ALPHA_DAMAGE = "ALPHA_DAMAGE";
+  
+  /**
    * Stress factor to the reference point on the following branch - Popovics e Saenz.
    */
   public static final String K_REF = "K_REF";
