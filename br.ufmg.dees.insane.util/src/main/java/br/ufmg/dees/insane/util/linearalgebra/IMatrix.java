@@ -35,6 +35,8 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Map;
 
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+
 /**
  * A double precision, general, dynamically re-sizable, two-dimensional matrix
  * class. Row and column numbering begins with zero. The representation is row
@@ -2379,5 +2381,59 @@ public class IMatrix implements Serializable, Cloneable {
       }
 
     }
+  }
+
+  /**
+   * A method to compute the scaled condition number of a Matrix by eigenvalues
+   * decomposition
+   * 
+   * @param k
+   *          matrix where the condition number will be computed
+   * @return condition number
+   */
+
+  public double getScaledConditionNumberMatrixByEigenValues(IMatrix k) {
+//    IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
+//    IVector tij = new IVector(k.getNumRow());
+//    tij.setAllElements(1);
+//
+//    IMatrix kn = (IMatrix) k.clone();
+//    kn.sqrt();
+//
+//    tij.divideBy(kn);
+//
+//    ke.normPrincDiag(tij, k);
+//    kn.set(ke);
+
+    // Computation of Condition Number by eigenvalues of a Matrix
+    
+    //kn if the latter is active
+
+    IEigenvalueDecomposition iEigen = new IEigenvalueDecomposition(k);
+    IMatrix eigenvaluesMatrix = iEigen.getD();
+    IVector eigenvalues = new IVector(eigenvaluesMatrix.getNumRow());
+    for (int i = 0; i < eigenvaluesMatrix.getNumRow(); i++) {
+      for (int j = 0; j < eigenvaluesMatrix.getNumCol(); j++) {
+        if (i == j) {
+          eigenvalues.addElement(i, eigenvaluesMatrix.getElement(i, j));
+        }
+      }
+    }
+
+    double minorLambda = Math.abs(eigenvalues.getElement(0));
+    double majorLambda = Math.abs(eigenvalues.getElement(0));
+
+    // Searching for the smallest and the biggest eingenvalue
+
+    for (int i = 0; i < eigenvalues.getSize(); i++) {
+      if (Math.abs(minorLambda) > Math.abs(eigenvalues.getElement(i))) {
+        minorLambda = Math.abs(eigenvalues.getElement(i));
+      }
+      if (Math.abs(majorLambda) < Math.abs(eigenvalues.getElement(i))) {
+        majorLambda = Math.abs(eigenvalues.getElement(i));
+      }
+    }
+
+    return majorLambda / minorLambda;
   }
 }

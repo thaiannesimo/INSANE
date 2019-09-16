@@ -39,6 +39,7 @@
         <xs:element minOccurs="0" ref="ReturnMappingAlgorithm" />
         <xs:element minOccurs="0" ref="StepNumber" />
         <xs:element minOccurs="0" ref="FinalLoadFactor" />
+		<xs:element minOccurs="0" ref="ConditionNumber" />
         <xs:element minOccurs="0" ref="ModalProblem" />
         <xs:element minOccurs="0" ref="StepStartTime" />
         <xs:element minOccurs="0" ref="StepEndTime" />
@@ -158,6 +159,7 @@
   <xs:element name="DirectionControl" type="xs:string" />
   <xs:element name="StepNumber" type="xs:integer" />
   <xs:element name="FinalLoadFactor" type="xs:double" />
+  <xs:element name="ConditionNumber" type="xs:double" />
   <xs:element name="ReturnMappingAlgorithm" type="xs:string" />
 
   <xs:element name="ModalProblem">

@@ -78,6 +78,7 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
   private ToleranceControl toleranceControl = new ToleranceControl();
   private SolverAdapter solverAdapter;
   private double loadFactorMultiplier;
+  private double conditionNumber;
 
   /**
    * Constructor method.
@@ -658,6 +659,17 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
   @Override
   public void setLoadFactorMultiplier(double loadFactorMultiplier) {
     this.loadFactorMultiplier = loadFactorMultiplier;
+  }
+  
+  @Override
+  public double getConditionNumber() {
+    return this.conditionNumber;
+  }
+
+  @Override
+  public void setConditionNumber(double cN) {
+    this.conditionNumber = cN;
+    
   }
 
 }

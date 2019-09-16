@@ -88,6 +88,9 @@ public class GraphicCommand implements Command {
       if (model.getValues().containsKey("FinalLoadFactor")) {
         keys.add("FinalLoadFactor");
       }
+      if (model.getValues().containsKey("ConditionNumber")) {
+        keys.add("ConditionNumber");
+      }
       if (model.getValues().containsKey("StepStartTime")) {
         keys.add("StepStartTime");
       }

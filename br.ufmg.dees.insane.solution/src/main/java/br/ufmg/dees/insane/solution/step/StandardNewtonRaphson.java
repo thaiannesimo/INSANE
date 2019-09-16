@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.FlameMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -85,6 +86,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   protected double loadFactorMultiplier;
 
   protected int stepCount = 0;
+  
+  protected double conditionNumber;
 
   /**
    * Constructor method.
@@ -187,7 +190,11 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
             + this.loadFactorTotal + "\n");
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
-//      System.out.println("Condition number is: " + this.cuu.cond2norm());
+        
+        // Computing condition number in G/XFEM Analysis
+        
+        double scn = cuu.getScaledConditionNumberMatrixByEigenValues(cuu);
+        this.setConditionNumber(scn);
         return;
       }
     }
@@ -699,6 +706,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   @Override
   public void setLoadFactorMultiplier(double loadFactorMultiplier) {
     this.loadFactorMultiplier = loadFactorMultiplier;
+  }
+
+  @Override
+  public double getConditionNumber() {
+    return this.conditionNumber;
+  }
+
+  @Override
+  public void setConditionNumber(double cN) {
+    this.conditionNumber = cN;
+    
   }
 
 }

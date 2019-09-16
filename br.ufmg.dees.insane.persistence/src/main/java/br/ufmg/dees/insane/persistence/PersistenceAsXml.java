@@ -8048,6 +8048,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         elmFinalLoadFactor.addChild(
             fac.createOMText(String.valueOf((((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal()))));
         elmSolution.addChild(elmFinalLoadFactor);
+        
+     // Creating element "ConditionNumber"
+        OMElement elmConditionNumber = fac.createOMElement("ConditionNumber", "http://www.dees.ufmg.br", null);
+        elmConditionNumber.addChild(
+            fac.createOMText(String.valueOf((((StaticEquilibriumPath) solution).getStep().getConditionNumber()))));
+        elmSolution.addChild(elmConditionNumber);
 
       } else if (solution instanceof DynamicEquilibriumPath) {
         // Creating element "StepStartTime"
