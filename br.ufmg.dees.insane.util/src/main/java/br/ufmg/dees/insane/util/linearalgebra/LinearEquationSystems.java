@@ -591,34 +591,34 @@ public class LinearEquationSystems implements Serializable {
     ke.normPrincDiag(tij, k); 
     kn.set(ke);
     
-//    //Computation of Condition Number by eigenvalues of a Matrix
-//  
-//    IEigenvalueDecomposition iEigen = new IEigenvalueDecomposition(kn);
-//    IMatrix eigenvaluesMatrix = iEigen.getD();
-//    IVector eigenvalues = new IVector(eigenvaluesMatrix.getNumRow());
-//    for (int i = 0; i < eigenvaluesMatrix.getNumRow(); i++){
-//      for (int j = 0; j < eigenvaluesMatrix.getNumCol(); j++){
-//        if (i == j){
-//          eigenvalues.addElement(i, eigenvaluesMatrix.getElement(i, j));
-//       }
-//      }
-//    }
-//    
-//    double minorLambda =  Math.abs(eigenvalues.getElement(0));
-//    double majorLambda = Math.abs(eigenvalues.getElement(0));
-//    
-//    // Searching for the smallest and the biggest eingenvalue
-//    
-//    for (int i = 0; i < eigenvalues.getSize(); i++){
-//      if (Math.abs(minorLambda) > Math.abs(eigenvalues.getElement(i))){
-//        minorLambda = Math.abs(eigenvalues.getElement(i));
-//      }
-//      if (Math.abs(majorLambda) < Math.abs(eigenvalues.getElement(i))){
-//       majorLambda = Math.abs(eigenvalues.getElement(i));
-//      }
-//    }
-//    
-//    System.out.println("Condition number by eigenvalues is: " + majorLambda/minorLambda);
+    //Computation of Condition Number by eigenvalues of a Matrix
+  
+    IEigenvalueDecomposition iEigen = new IEigenvalueDecomposition(kn);
+    IMatrix eigenvaluesMatrix = iEigen.getD();
+    IVector eigenvalues = new IVector(eigenvaluesMatrix.getNumRow());
+    for (int i = 0; i < eigenvaluesMatrix.getNumRow(); i++){
+      for (int j = 0; j < eigenvaluesMatrix.getNumCol(); j++){
+        if (i == j){
+          eigenvalues.addElement(i, eigenvaluesMatrix.getElement(i, j));
+       }
+      }
+    }
+    
+    double minorLambda =  Math.abs(eigenvalues.getElement(0));
+    double majorLambda = Math.abs(eigenvalues.getElement(0));
+    
+    // Searching for the smallest and the biggest eingenvalue
+    
+    for (int i = 0; i < eigenvalues.getSize(); i++){
+      if (Math.abs(minorLambda) > Math.abs(eigenvalues.getElement(i))){
+        minorLambda = Math.abs(eigenvalues.getElement(i));
+      }
+      if (Math.abs(majorLambda) < Math.abs(eigenvalues.getElement(i))){
+       majorLambda = Math.abs(eigenvalues.getElement(i));
+      }
+    }
+    
+    System.out.println("Condition number by eigenvalues is: " + majorLambda/minorLambda);
     
     //Computation of Condition Number by 2-norm of a Matrix
     
