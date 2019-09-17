@@ -2153,14 +2153,14 @@ public final class ComputationalGeometry {
    * 
    * @author Bruna Caroline
    */
-  public static double getPolygonArea(LinkedList<Vertex> vertexList, int n) {
+  public static double getPolygonArea(List<? extends IPoint3d> vertexList, int n) {
     double areaAux = 0.0;
     double [] coordsX = new double[vertexList.size()];
     double [] coordsY = new double[vertexList.size()];
     
     for (int i=0; i<vertexList.size(); i++) {
-      coordsX[i] = vertexList.get(i).getCoords().getX();
-      coordsY[i] = vertexList.get(i).getCoords().getY();
+      coordsX[i] = vertexList.get(i).getX();
+      coordsY[i] = vertexList.get(i).getY();
     }
     
     int j = n-1;
