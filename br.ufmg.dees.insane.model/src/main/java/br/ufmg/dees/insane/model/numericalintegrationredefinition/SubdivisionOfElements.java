@@ -7,7 +7,6 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.element.Triangular;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -70,6 +69,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     fillIntersectionVertices();
     fillIncidenceVertices();
     fillTriangulationsData(auxDgn);
+    getElementToRedefine().setRedefined(true);
     System.out.println("REDEFINED element " + this.getElementToRedefine().getLabel());
   }
   
@@ -394,7 +394,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    */
   public void initFictitiousElement(ParametricElement elm, Degeneration auxDgn) {   
     
-    double elmNaturalArea = this.getNaturalArea(elm);
+    double elmArea = ComputationalGeometry.getPolygonArea(elm.getVertices(), elm.getVertices().size());
     
     int k = 1;
     IntegrationPoint ip = new AreaGaussPoint();
@@ -414,11 +414,11 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       if(ipNumber == 3) {
         nc.setCsi1(tip.getCoord(ipNumber - 1, (2 * i)));
         nc.setCsi2(tip.getCoord(ipNumber - 1, (2 * i + 1)));
-        repr.setWeight((tip.getWeight(ipNumber - 1, i)) * elmNaturalArea);
+        repr.setWeight((tip.getWeight(ipNumber - 1, i)) * elmArea);
       } else {
       nc.setCsi1(ip.getCoord(ipNumber - 1, (3 * i)));
       nc.setCsi2(ip.getCoord(ipNumber - 1, (3 * i + 1)));
-      repr.setWeight((ip.getWeight(ipNumber - 1, i)) * elmNaturalArea);
+      repr.setWeight((ip.getWeight(ipNumber - 1, i)) * elmArea);
       }
       repr.setNaturalcoords(nc);
       
@@ -434,23 +434,4 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     }
   }
   
-  /** Returns the natural area of a given fictitious element (face).
-   * @param elm Element to have its area calculated
-   * @return area
-   */
-  public double getNaturalArea(Element elm) {
-    double area = 0.0;
-    LinkedList<Vertex> verticesNaturalCoords = new LinkedList<Vertex>();
-
-    for (int i=0; i < elm.getIncidence().size(); i++) {
-      Node node = elm.getIncidence().get(i).getNode();
-      Vertex vertex = new Vertex();
-      IPoint3d naturalCoordsGlobal = this.getElementToRedefine().getNaturalCoords(node.getPoint());     
-      vertex.setCoords(naturalCoordsGlobal);
-      verticesNaturalCoords.add(vertex);
-    }
-    area = ComputationalGeometry.getPolygonArea(verticesNaturalCoords, elm.getVertices().size());
-  
-    return area;
-  }
 }
