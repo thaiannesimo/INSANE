@@ -91,6 +91,7 @@ public class GFemParametric extends SolidMech {
     ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
     // ArrayList<Element> localElements = ((ArrayList<Element>)
     // e.getElementValues("LOCAL_ELEMENTS"));
+    double auxVerifier = 0.0;
     int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
     IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
     while (le.hasNext()) {
@@ -120,8 +121,12 @@ public class GFemParametric extends SolidMech {
         double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
         double weight = degeneration.getRepresentation().getWeight();
         double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+        if(e.isRedefined()) {
+          jac = 1.0;
+        }
         double coeff = aux.getElmCoefficient();
         stiffnessMatrix.setScale(weight * jac * integrationFactor * coeff);
+        auxVerifier += weight * jac * integrationFactor * coeff;
         IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
         stiffnessMatrix.mul(matrixT);
         matrixT.transpose();
@@ -129,6 +134,7 @@ public class GFemParametric extends SolidMech {
         finalStiffnessMatrix.add(matrixT);
       }
     }
+    System.out.println("Area Element " +e.getLabel() + ": " + auxVerifier);
     return (finalStiffnessMatrix);
   }
 
