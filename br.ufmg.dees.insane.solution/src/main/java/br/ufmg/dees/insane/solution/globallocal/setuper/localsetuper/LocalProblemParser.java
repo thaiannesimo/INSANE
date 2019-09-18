@@ -78,7 +78,7 @@ public class LocalProblemParser {
   public static GFemModel translateMeshToModel(HalfEdgeDataStructure localHeds, String localLabel,
       AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Material localMaterial,
       Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel, LoadCombination localLoadCombination,
-      ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, double penaltyParameter) {
+      ArrayList<EnrichmentType> localEnrichmentsList, boolean isCauchy, double kappaParameter, double penaltyParameter) {
 
     GFemModel localModel = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver,
         localDegeneration, localConstitutiveModel, localEnrichmentsList, kappaParameter, penaltyParameter);
@@ -97,7 +97,9 @@ public class LocalProblemParser {
 
     localModel.add(localConstitutiveModel);
 
-    localModel.setKappaParameter(kappaParameter);
+    //localModel.setKappaParameter(kappaParameter);
+    
+    localModel.setCauchy(isCauchy);
 
     localModel.setPenaltyParameter(penaltyParameter);
 
@@ -310,7 +312,7 @@ public class LocalProblemParser {
       element.setMyProblemDriver(localProblemDriver);
       element.setConstitutiveModel(localConstitutiveModel);
       element.addDegeneration(localDegeneration);
-      element.setElementValues("kappaParameter", kappaParameter);
+      //element.setElementValues("kappaParameter", kappaParameter);
       element.setElementValues("penaltyParameter", penaltyParameter);
 
       incidence.clear();

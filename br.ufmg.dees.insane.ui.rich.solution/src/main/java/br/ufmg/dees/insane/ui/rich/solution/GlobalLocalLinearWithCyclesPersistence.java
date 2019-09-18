@@ -88,6 +88,8 @@ public class GlobalLocalLinearWithCyclesPersistence {
     //simulationManager.setKappaParameter(1e5);
     // simulationManager.setPenaltyParameter(1E10); // via Dirichlet
 
+    simulationManager.setCauchy(true);
+    
     simulationManager.setMeshRefinementType("TransfiniteMapping"); // manter
 
     // MALHA LOCAL

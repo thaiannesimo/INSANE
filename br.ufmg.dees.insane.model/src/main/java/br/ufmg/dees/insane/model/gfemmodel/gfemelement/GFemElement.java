@@ -1351,6 +1351,21 @@ public class GFemElement extends ParametricElement {
         }
       }
     }
+    return answer;
+  }
+    public boolean isStep2() {
+      boolean answer = false;
+      if ((this.elementValuesContainsKey("GLOBAL_ELEMENT"))) {
+        if (((GFemElement) this.getElementValues("GLOBAL_ELEMENT")).elementValuesContainsKey("STEP_GL")) {
+          int step = ((Integer) ((GFemElement) this.getElementValues("GLOBAL_ELEMENT")).getElementValues("STEP_GL"));
+          if (step == 2) {
+            answer = true;
+          }
+        }
+      }
+      return answer;
+    }
+
 
     // if(this.elementValuesContainsKey(STEP_GL)) {
     // int step = (int) this.getElementValues(STEP_GL);
@@ -1358,8 +1373,6 @@ public class GFemElement extends ParametricElement {
     // answer = true;
     // }
     // }
-    return answer;
-  }
 
   @Override
   public void setListOfSegments(List<Segment> listOfSegments) {

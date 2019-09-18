@@ -1456,17 +1456,94 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
           
-        //Calculating MT
-          IVector mti = shapeFunction.mul(traction);
+          //Calculating MT
+          IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          double tx = traction.getElement(0);
+          double ty = traction.getElement(1);
+          
+          IVector nx = shapeFunction.getRowInVectorForm(0);
+          nx.scale(tx);
+          
+          IVector ny = shapeFunction.getRowInVectorForm(1);
+          ny.scale(ty);
+
+          int bx = 0;
+          int by = 1;
+          
+          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+            
+            if (a % 2 == 0) {
+              if (a == 0) {
+                mti.addElement(a, nx.getElement(a));
+              }
+              else
+              {
+                bx++;
+                mti.addElement(a, nx.getElement(a - bx));
+              }
+            }
+            else
+            {
+              if (a == 1) {
+                mti.addElement(a, ny.getElement(a - 1));
+              }
+              else
+              {
+                by++;
+                mti.addElement(a, ny.getElement(a - by));
+              }
+            }
+          }
+            
+          
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.addElement(1,i,mti.getElement(0)); //adds the value of mtx to the row 1, column i of the matrix
-          feq_mt_md.addElement(1,i+1,mti.getElement(1)); //adds the value of mty to the row 1, column i+1 of the matrix
+          feq_mt_md.setRow(1, mti); //adds the value of mt to the row 1 of the matrix
           
         //Calculating MD
-          IVector mdi = shapeFunction.mul(displacementOnPoint);
-          mdi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.addElement(2,i,mdi.getElement(0)); //adds the value of mdx to the row 2, column i of the matrix
-          feq_mt_md.addElement(2,i+1,mdi.getElement(1)); //adds the value of mdy to the row 2, column i+1 of the matrix
+          IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          double ux = displacementOnPoint.getElement(0);
+          double uy = displacementOnPoint.getElement(1);
+          
+          IVector nx_ = shapeFunction.getRowInVectorForm(0);
+          nx_.scale(ux);
+          
+          IVector ny_ = shapeFunction.getRowInVectorForm(1);
+          ny_.scale(uy);
+
+          int cx = 0;
+          int cy = 1;
+          
+          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+            
+            if (a % 2 == 0) {
+              if (a == 0) {
+                mdi.addElement(a, nx_.getElement(a));
+              }
+              else
+              {
+                cx++;
+                mdi.addElement(a, nx_.getElement(a - cx));
+              }
+            }
+            else
+            {
+              if (a == 1) {
+                mdi.addElement(a, ny_.getElement(a - 1));
+              }
+              else
+              {
+                cy++;
+                mdi.addElement(a, ny_.getElement(a - cy));
+              }
+            }
+          }
+            
+          
+          mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
+          feq_mt_md.setRow(2, mdi); //adds the value of md to the row 2 of the matrix}
+        
+          
+
         }
       }
 
@@ -1545,17 +1622,91 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
           
-        //Calculating MT
-          IVector mti = shapeFunction.mul(traction);
+          //Calculating MT
+          IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          double tx = traction.getElement(0);
+          double ty = traction.getElement(1);
+          
+          IVector nx = shapeFunction.getRowInVectorForm(0);
+          nx.scale(tx);
+          
+          IVector ny = shapeFunction.getRowInVectorForm(1);
+          ny.scale(ty);
+
+          int bx = 0;
+          int by = 1;
+          
+          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+            
+            if (a % 2 == 0) {
+              if (a == 0) {
+                mti.addElement(a, nx.getElement(a));
+              }
+              else
+              {
+                bx++;
+                mti.addElement(a, nx.getElement(a - bx));
+              }
+            }
+            else
+            {
+              if (a == 1) {
+                mti.addElement(a, ny.getElement(a - 1));
+              }
+              else
+              {
+                by++;
+                mti.addElement(a, ny.getElement(a - by));
+              }
+            }
+          }
+            
+          
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.addElement(1,i,mti.getElement(0)); //adds the value of mtx to the row 1, column i of the matrix
-          feq_mt_md.addElement(1,i+1,mti.getElement(1)); //adds the value of mty to the row 1, column i+1 of the matrix
+          feq_mt_md.setRow(1, mti); //adds the value of mt to the row 1 of the matrix
           
         //Calculating MD
-          IVector mdi = shapeFunction.mul(displacementOnPoint);
-          mdi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.addElement(2,i,mdi.getElement(0)); //adds the value of mdx to the row 2, column i of the matrix
-          feq_mt_md.addElement(2,i+1,mdi.getElement(1)); //adds the value of mdy to the row 2, column i+1 of the matrix
+          IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          double ux = displacementOnPoint.getElement(0);
+          double uy = displacementOnPoint.getElement(1);
+          
+          IVector nx_ = shapeFunction.getRowInVectorForm(0);
+          nx_.scale(ux);
+          
+          IVector ny_ = shapeFunction.getRowInVectorForm(1);
+          ny_.scale(uy);
+
+          int cx = 0;
+          int cy = 1;
+          
+          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+            
+            if (a % 2 == 0) {
+              if (a == 0) {
+                mdi.addElement(a, nx_.getElement(a));
+              }
+              else
+              {
+                cx++;
+                mdi.addElement(a, nx_.getElement(a - cx));
+              }
+            }
+            else
+            {
+              if (a == 1) {
+                mdi.addElement(a, ny_.getElement(a - 1));
+              }
+              else
+              {
+                cy++;
+                mdi.addElement(a, ny_.getElement(a - cy));
+              }
+            }
+          }
+            
+          
+          mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
+          feq_mt_md.setRow(2, mdi); //adds the value of md to the row 2 of the matrix}
         }
       }
 
@@ -1637,16 +1788,90 @@ public abstract class EquivalentNodalGeneralValue {
           //existing values at each node
           
         //Calculating MT
-          IVector mti = shapeFunction.mul(traction);
-          mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.addElement(1,i,mti.getElement(0)); //adds the value of mtx to the row 1, column i of the matrix
-          feq_mt_md.addElement(1,i+1,mti.getElement(1)); //adds the value of mty to the row 1, column i+1 of the matrix
+        IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+        double tx = traction.getElement(0);
+        double ty = traction.getElement(1);
+        
+        IVector nx = shapeFunction.getRowInVectorForm(0);
+        nx.scale(tx);
+        
+        IVector ny = shapeFunction.getRowInVectorForm(1);
+        ny.scale(ty);
+
+        int bx = 0;
+        int by = 1;
+        
+        for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
           
-        //Calculating MD
-          IVector mdi = shapeFunction.mul(displacementOnPoint);
-          mdi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.addElement(2,i,mdi.getElement(0)); //adds the value of mdx to the row 2, column i of the matrix
-          feq_mt_md.addElement(2,i+1,mdi.getElement(1)); //adds the value of mdy to the row 2, column i+1 of the matrix
+          if (a % 2 == 0) {
+            if (a == 0) {
+              mti.addElement(a, nx.getElement(a));
+            }
+            else
+            {
+              bx++;
+              mti.addElement(a, nx.getElement(a - bx));
+            }
+          }
+          else
+          {
+            if (a == 1) {
+              mti.addElement(a, ny.getElement(a - 1));
+            }
+            else
+            {
+              by++;
+              mti.addElement(a, ny.getElement(a - by));
+            }
+          }
+        }
+          
+        
+        mti.scale(integrationPointsWeights.getElement(i) * (j)); 
+        feq_mt_md.setRow(1, mti); //adds the value of mt to the row 1 of the matrix
+        
+      //Calculating MD
+        IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+        double ux = displacementOnPoint.getElement(0);
+        double uy = displacementOnPoint.getElement(1);
+        
+        IVector nx_ = shapeFunction.getRowInVectorForm(0);
+        nx_.scale(ux);
+        
+        IVector ny_ = shapeFunction.getRowInVectorForm(1);
+        ny_.scale(uy);
+
+        int cx = 0;
+        int cy = 1;
+        
+        for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          
+          if (a % 2 == 0) {
+            if (a == 0) {
+              mdi.addElement(a, nx_.getElement(a));
+            }
+            else
+            {
+              cx++;
+              mdi.addElement(a, nx_.getElement(a - cx));
+            }
+          }
+          else
+          {
+            if (a == 1) {
+              mdi.addElement(a, ny_.getElement(a - 1));
+            }
+            else
+            {
+              cy++;
+              mdi.addElement(a, ny_.getElement(a - cy));
+            }
+          }
+        }
+          
+        
+        mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
+        feq_mt_md.setRow(2, mdi); //adds the value of md to the row 2 of the matrix}
         }
       }
 
@@ -1727,19 +1952,91 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
           
-        //Calculating MT
-          shapeFunction.transpose();
-          IVector mti = shapeFunction.mul(traction);
+          //Calculating MT
+          IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          double tx = traction.getElement(0);
+          double ty = traction.getElement(1);
+          
+          IVector nx = shapeFunction.getRowInVectorForm(0);
+          nx.scale(tx);
+          
+          IVector ny = shapeFunction.getRowInVectorForm(1);
+          ny.scale(ty);
+
+          int bx = 0;
+          int by = 1;
+          
+          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+            
+            if (a % 2 == 0) {
+              if (a == 0) {
+                mti.addElement(a, nx.getElement(a));
+              }
+              else
+              {
+                bx++;
+                mti.addElement(a, nx.getElement(a - bx));
+              }
+            }
+            else
+            {
+              if (a == 1) {
+                mti.addElement(a, ny.getElement(a - 1));
+              }
+              else
+              {
+                by++;
+                mti.addElement(a, ny.getElement(a - by));
+              }
+            }
+          }
+            
+          
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.addElement(1,i,mti.getElement(0)); //adds the value of mtx to the row 1, column i of the matrix
-          feq_mt_md.addElement(1,i+1,mti.getElement(1)); //adds the value of mty to the row 1, column i+1 of the matrix
+          feq_mt_md.setRow(1, mti); //adds the value of mt to the row 1 of the matrix
           
         //Calculating MD
-          IVector mdi = shapeFunction.mul(displacementOnPoint);
-          mdi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.addElement(2,i,mdi.getElement(0)); //adds the value of mdx to the row 2, column i of the matrix
-          feq_mt_md.addElement(2,i+1,mdi.getElement(1)); //adds the value of mdy to the row 2, column i+1 of the matrix
-        }
+          IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          double ux = displacementOnPoint.getElement(0);
+          double uy = displacementOnPoint.getElement(1);
+          
+          IVector nx_ = shapeFunction.getRowInVectorForm(0);
+          nx_.scale(ux);
+          
+          IVector ny_ = shapeFunction.getRowInVectorForm(1);
+          ny_.scale(uy);
+
+          int cx = 0;
+          int cy = 1;
+          
+          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+            
+            if (a % 2 == 0) {
+              if (a == 0) {
+                mdi.addElement(a, nx_.getElement(a));
+              }
+              else
+              {
+                cx++;
+                mdi.addElement(a, nx_.getElement(a - cx));
+              }
+            }
+            else
+            {
+              if (a == 1) {
+                mdi.addElement(a, ny_.getElement(a - 1));
+              }
+              else
+              {
+                cy++;
+                mdi.addElement(a, ny_.getElement(a - cy));
+              }
+            }
+          }
+            
+          
+          mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
+          feq_mt_md.setRow(2, mdi); //adds the value of md to the row 2 of the matrix
       }
 
     }
@@ -1825,17 +2122,91 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
           
-        //Calculating MT
-          IVector mti = shapeFunction.mul(traction);
+          //Calculating MT
+          IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          double tx = traction.getElement(0);
+          double ty = traction.getElement(1);
+          
+          IVector nx = shapeFunction.getRowInVectorForm(0);
+          nx.scale(tx);
+          
+          IVector ny = shapeFunction.getRowInVectorForm(1);
+          ny.scale(ty);
+
+          int bx = 0;
+          int by = 1;
+          
+          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+            
+            if (a % 2 == 0) {
+              if (a == 0) {
+                mti.addElement(a, nx.getElement(a));
+              }
+              else
+              {
+                bx++;
+                mti.addElement(a, nx.getElement(a - bx));
+              }
+            }
+            else
+            {
+              if (a == 1) {
+                mti.addElement(a, ny.getElement(a - 1));
+              }
+              else
+              {
+                by++;
+                mti.addElement(a, ny.getElement(a - by));
+              }
+            }
+          }
+            
+          
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.addElement(1,i,mti.getElement(0)); //adds the value of mtx to the row 1, column i of the matrix
-          feq_mt_md.addElement(1,i+1,mti.getElement(1)); //adds the value of mty to the row 1, column i+1 of the matrix
+          feq_mt_md.setRow(1, mti); //adds the value of mt to the row 1 of the matrix
           
         //Calculating MD
-          IVector mdi = shapeFunction.mul(displacementOnPoint);
-          mdi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.addElement(2,i,mdi.getElement(0)); //adds the value of mdx to the row 2, column i of the matrix
-          feq_mt_md.addElement(2,i+1,mdi.getElement(1)); //adds the value of mdy to the row 2, column i+1 of the matrix
+          IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          double ux = displacementOnPoint.getElement(0);
+          double uy = displacementOnPoint.getElement(1);
+          
+          IVector nx_ = shapeFunction.getRowInVectorForm(0);
+          nx_.scale(ux);
+          
+          IVector ny_ = shapeFunction.getRowInVectorForm(1);
+          ny_.scale(uy);
+
+          int cx = 0;
+          int cy = 1;
+          
+          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+            
+            if (a % 2 == 0) {
+              if (a == 0) {
+                mdi.addElement(a, nx_.getElement(a));
+              }
+              else
+              {
+                cx++;
+                mdi.addElement(a, nx_.getElement(a - cx));
+              }
+            }
+            else
+            {
+              if (a == 1) {
+                mdi.addElement(a, ny_.getElement(a - 1));
+              }
+              else
+              {
+                cy++;
+                mdi.addElement(a, ny_.getElement(a - cy));
+              }
+            }
+          }
+            
+          
+          mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
+          feq_mt_md.setRow(2, mdi); //adds the value of md to the row 2 of the matrix}
         }
       }
 
@@ -1917,17 +2288,91 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
           
-        //Calculating MT
-          IVector mti = shapeFunction.mul(traction);
+          //Calculating MT
+          IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          double tx = traction.getElement(0);
+          double ty = traction.getElement(1);
+          
+          IVector nx = shapeFunction.getRowInVectorForm(0);
+          nx.scale(tx);
+          
+          IVector ny = shapeFunction.getRowInVectorForm(1);
+          ny.scale(ty);
+
+          int bx = 0;
+          int by = 1;
+          
+          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+            
+            if (a % 2 == 0) {
+              if (a == 0) {
+                mti.addElement(a, nx.getElement(a));
+              }
+              else
+              {
+                bx++;
+                mti.addElement(a, nx.getElement(a - bx));
+              }
+            }
+            else
+            {
+              if (a == 1) {
+                mti.addElement(a, ny.getElement(a - 1));
+              }
+              else
+              {
+                by++;
+                mti.addElement(a, ny.getElement(a - by));
+              }
+            }
+          }
+            
+          
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.addElement(1,i,mti.getElement(0)); //adds the value of mtx to the row 1, column i of the matrix
-          feq_mt_md.addElement(1,i+1,mti.getElement(1)); //adds the value of mty to the row 1, column i+1 of the matrix
+          feq_mt_md.setRow(1, mti); //adds the value of mt to the row 1 of the matrix
           
         //Calculating MD
-          IVector mdi = shapeFunction.mul(displacementOnPoint);
-          mdi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.addElement(2,i,mdi.getElement(0)); //adds the value of mdx to the row 2, column i of the matrix
-          feq_mt_md.addElement(2,i+1,mdi.getElement(1)); //adds the value of mdy to the row 2, column i+1 of the matrix
+          IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          double ux = displacementOnPoint.getElement(0);
+          double uy = displacementOnPoint.getElement(1);
+          
+          IVector nx_ = shapeFunction.getRowInVectorForm(0);
+          nx_.scale(ux);
+          
+          IVector ny_ = shapeFunction.getRowInVectorForm(1);
+          ny_.scale(uy);
+
+          int cx = 0;
+          int cy = 1;
+          
+          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+            
+            if (a % 2 == 0) {
+              if (a == 0) {
+                mdi.addElement(a, nx_.getElement(a));
+              }
+              else
+              {
+                cx++;
+                mdi.addElement(a, nx_.getElement(a - cx));
+              }
+            }
+            else
+            {
+              if (a == 1) {
+                mdi.addElement(a, ny_.getElement(a - 1));
+              }
+              else
+              {
+                cy++;
+                mdi.addElement(a, ny_.getElement(a - cy));
+              }
+            }
+          }
+            
+          
+          mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
+          feq_mt_md.setRow(2, mdi); //adds the value of md to the row 2 of the matrix
         }
       }
 
@@ -2008,22 +2453,95 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
           
-        //Calculating MT
-          IVector mti = shapeFunction.mul(traction);
+          //Calculating MT
+          IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          double tx = traction.getElement(0);
+          double ty = traction.getElement(1);
+          
+          IVector nx = shapeFunction.getRowInVectorForm(0);
+          nx.scale(tx);
+          
+          IVector ny = shapeFunction.getRowInVectorForm(1);
+          ny.scale(ty);
+
+          int bx = 0;
+          int by = 1;
+          
+          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+            
+            if (a % 2 == 0) {
+              if (a == 0) {
+                mti.addElement(a, nx.getElement(a));
+              }
+              else
+              {
+                bx++;
+                mti.addElement(a, nx.getElement(a - bx));
+              }
+            }
+            else
+            {
+              if (a == 1) {
+                mti.addElement(a, ny.getElement(a - 1));
+              }
+              else
+              {
+                by++;
+                mti.addElement(a, ny.getElement(a - by));
+              }
+            }
+          }
+            
+          
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.addElement(1,i,mti.getElement(0)); //adds the value of mtx to the row 1, column i of the matrix
-          feq_mt_md.addElement(1,i+1,mti.getElement(1)); //adds the value of mty to the row 1, column i+1 of the matrix
+          feq_mt_md.setRow(1, mti); //adds the value of mt to the row 1 of the matrix
           
         //Calculating MD
-          IVector mdi = shapeFunction.mul(displacementOnPoint);
-          mdi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.addElement(2,i,mdi.getElement(0)); //adds the value of mdx to the row 2, column i of the matrix
-          feq_mt_md.addElement(2,i+1,mdi.getElement(1)); //adds the value of mdy to the row 2, column i+1 of the matrix
+          IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          double ux = displacementOnPoint.getElement(0);
+          double uy = displacementOnPoint.getElement(1);
+          
+          IVector nx_ = shapeFunction.getRowInVectorForm(0);
+          nx_.scale(ux);
+          
+          IVector ny_ = shapeFunction.getRowInVectorForm(1);
+          ny_.scale(uy);
+
+          int cx = 0;
+          int cy = 1;
+          
+          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+            
+            if (a % 2 == 0) {
+              if (a == 0) {
+                mdi.addElement(a, nx_.getElement(a));
+              }
+              else
+              {
+                cx++;
+                mdi.addElement(a, nx_.getElement(a - cx));
+              }
+            }
+            else
+            {
+              if (a == 1) {
+                mdi.addElement(a, ny_.getElement(a - 1));
+              }
+              else
+              {
+                cy++;
+                mdi.addElement(a, ny_.getElement(a - cy));
+              }
+            }
+          }
+            
+          
+          mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
+          feq_mt_md.setRow(2, mdi); //adds the value of md to the row 2 of the matrix
         }
-      }
-
+      } 
+     }
     }
-
     return feq_mt_md;
   }
 

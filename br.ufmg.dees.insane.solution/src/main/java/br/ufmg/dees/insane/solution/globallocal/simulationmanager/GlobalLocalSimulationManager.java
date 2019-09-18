@@ -95,6 +95,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    */
   protected double kappaParameter;
   
+  protected boolean isCauchy;
 
   /**
    * Penalty parameter for transfer of boundary conditions from the global
@@ -772,5 +773,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   public void setConvergencekII(boolean convergencekII) {
     this.convergencekII = convergencekII;
   }
+
+  public boolean isCauchy() {
+    return isCauchy;
+  }
+
+  public void setCauchy(boolean isCauchy) {
+    this.isCauchy = isCauchy;
+  }
+  
 
 } // end class

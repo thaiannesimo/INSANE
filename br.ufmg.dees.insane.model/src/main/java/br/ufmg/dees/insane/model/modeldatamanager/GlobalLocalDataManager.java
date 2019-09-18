@@ -1,5 +1,8 @@
 package br.ufmg.dees.insane.model.modeldatamanager;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
+
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
@@ -27,9 +30,6 @@ import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-
 /**
  * This class manages all the model-type data (nodes, elements, degenerations etc.) of the so called
  * Global-Local analysis. It is responsible for storing the models data and for performing the
@@ -47,6 +47,7 @@ public class GlobalLocalDataManager extends ModelDataManager {
 
   /** A list of local models of a Global-Local analysis. */
   private ArrayList<Model> localModelsList;
+  
 
   // # END ATTRIBUTES #
 

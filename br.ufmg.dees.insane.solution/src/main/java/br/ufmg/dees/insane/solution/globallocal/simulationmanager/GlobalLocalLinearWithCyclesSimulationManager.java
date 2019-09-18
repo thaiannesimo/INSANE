@@ -33,6 +33,9 @@ import java.util.ListIterator;
  */
 public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSimulationManager {
 
+  
+  private int sizeGlobalXu;
+  
   // # BEGIN METHODS #
 
   /**
@@ -73,6 +76,9 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = globalAssembler.getXu();
+      
+      this.sizeGlobalXu = globalAssembler.getXu().getSize();
+      
       System.out.println("\nDisplacements: \n" + displacements);
 
     } catch (Exception e) {
@@ -101,6 +107,10 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
     localSolution.setSolverType(this.getLocalSolverType());
 
+    localModel.setGlobalLocalDataManager(globalLocalDataManager);
+    
+    localModel.setSizeOFGlobalXu(this.sizeGlobalXu);
+    
     try {
 
       localSolution.execute();

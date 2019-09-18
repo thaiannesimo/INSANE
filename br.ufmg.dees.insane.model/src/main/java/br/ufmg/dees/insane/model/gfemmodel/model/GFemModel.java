@@ -21,6 +21,9 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.model;
 
+import java.util.ArrayList;
+import java.util.ListIterator;
+
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.generalvalue.FemValues;
@@ -28,10 +31,8 @@ import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.modeldatamanager.GlobalLocalDataManager;
 import br.ufmg.dees.insane.util.values.ValueCombination;
-
-import java.util.ArrayList;
-import java.util.ListIterator;
 
 /**
  * Class representing a GFEM model.
@@ -46,7 +47,13 @@ public class GFemModel extends FemModel {
   private double penaltyParameter;
 
   private double kappaParameter;
-
+  
+  private boolean isCauchy;
+  
+  private int sizeOFGlobalXu;
+  
+  private GlobalLocalDataManager globalLocalDataManager;
+  
   private final ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
 
   /** This FemModel's current restraintCombination. */
@@ -468,6 +475,30 @@ public class GFemModel extends FemModel {
 
   public void setDiscontinuitiesNewLefmCrack(ArrayList<NewLefmCrackGrowthByGfem> discontinuitiesNewLefmCrack) {
     this.discontinuitiesNewLefmCrack = discontinuitiesNewLefmCrack;
+  }
+
+  public boolean isCauchy() {
+    return isCauchy;
+  }
+
+  public void setCauchy(boolean isCauchy) {
+    this.isCauchy = isCauchy;
+  }
+
+  public GlobalLocalDataManager getGlobalLocalDataManager() {
+    return globalLocalDataManager;
+  }
+
+  public void setGlobalLocalDataManager(GlobalLocalDataManager globalLocalDataManager) {
+    this.globalLocalDataManager = globalLocalDataManager;
+  }
+
+  public int getSizeOFGlobalXu() {
+    return sizeOFGlobalXu;
+  }
+
+  public void setSizeOFGlobalXu(int sizeOFGlobalXu) {
+    this.sizeOFGlobalXu = sizeOFGlobalXu;
   }
 
 }
