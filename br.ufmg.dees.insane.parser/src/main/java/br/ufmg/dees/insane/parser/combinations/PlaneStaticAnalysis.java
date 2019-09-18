@@ -426,6 +426,7 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
 
       StaticEquilibriumPath sep = new StaticEquilibriumPath();
       sep.setStaticEquilibriumPath(this.getSolutionMap());
+      sep.setSolverType(200);
       return sep;
     }
   }

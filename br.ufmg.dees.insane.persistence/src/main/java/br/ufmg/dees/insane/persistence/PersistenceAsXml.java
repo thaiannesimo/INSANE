@@ -2929,6 +2929,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(Concrete.L_C_S, Double.parseDouble(text));
             }
+            // Read "<Etr1 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Etr1"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(Concrete.E_T_R1, Double.parseDouble(text));
+            }
+            // Read "<Etr3 ...>"
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Etr3"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(Concrete.E_T_R3, Double.parseDouble(text));
+            }
             // Read "<alpha ...>"
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "alpha"));
             if (!(xmlElement == null)) {
@@ -9533,6 +9545,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement elmLCS = fac.createOMElement("lcs", "http://www.dees.ufmg.br", null);
           elmLCS.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.L_C_S))));
           elmMaterial.addChild(elmLCS);
+        }
+        
+        if (material.getMaterialValues().containsKey(Concrete.E_T_R1)) {
+          // Creating element "etcr"
+          OMElement elmLCs = fac.createOMElement("Etr1", omNs);
+          elmLCs.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E_T_R1))));
+          elmMaterial.addChild(elmLCs);
+        }
+        
+        if (material.getMaterialValues().containsKey(Concrete.E_T_R3)) {
+          // Creating element "etu"
+          OMElement elmLCs = fac.createOMElement("Etr3", omNs);
+          elmLCs.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E_T_R3))));
+          elmMaterial.addChild(elmLCs);
         }
 
         if (material.getMaterialValues().containsKey(ConcreteCohesiveCrack.FRACTURE_ENERGY)) {

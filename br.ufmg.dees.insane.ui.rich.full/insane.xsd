@@ -372,6 +372,8 @@
         <xs:element minOccurs="0" ref="Ftr1" />
         <xs:element minOccurs="0" ref="Ftr3" />
         <xs:element minOccurs="0" ref="lcs" />
+        <xs:element minOccurs="0" ref="Etr1" />
+        <xs:element minOccurs="0" ref="Etr3" />
         <xs:element minOccurs="0" ref="alpha" />
         <xs:element minOccurs="0" ref="sp1" />
         <xs:element minOccurs="0" ref="sp2" />
@@ -542,6 +544,8 @@
   <xs:element name="Ftr1" type="xs:double" />
   <xs:element name="Ftr3" type="xs:double" />
   <xs:element name="lcs" type="xs:double" />
+  <xs:element name="Etr1" type="xs:double" />
+  <xs:element name="Etr3" type="xs:double" />
   <xs:element name="alpha" type="xs:double" />
   <xs:element name="sp1" type="xs:double" />
   <xs:element name="sp2" type="xs:double" />

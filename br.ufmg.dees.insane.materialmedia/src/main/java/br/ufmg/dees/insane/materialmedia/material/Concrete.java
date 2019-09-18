@@ -96,6 +96,12 @@ public abstract class Concrete extends Material implements Damageable {
 
   /** The tension resistance limit of this Material . */
   public static final String L_C_S = "lcs";
+  
+  /** The strain associated with tension Ftr1. */
+  public static final String E_T_R1 = "Etr1";
+
+  /** The strain associated with tension Ftr3. */
+  public static final String E_T_R3 = "Etr3";
 
   /** The fracture energy of this Material . */
   public static final String GF = "gf";
