@@ -33,9 +33,9 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /**
- * A class representing Concrete with damage tension law and Carreira compression law.
+ * A class representing Concrete with damage tension law, Carreira compression law and elastic cyclics.
  * @author Lívia Ramos
- * @since 15/09/2019
+ * @since 17/09/2019
  */
 public class FmbmCarreiraDamageElastic extends FractureMechanicsBasedMaterials implements Serializable, Documentable {
 
@@ -84,6 +84,7 @@ public class FmbmCarreiraDamageElastic extends FractureMechanicsBasedMaterials i
     double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
     double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
     double alpha = this.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE).doubleValue();
+    int direction = this.getMaterialValues(FractureMechanicsBasedMaterials.DIRECTION).intValue();
     double k = (h * ft) / gf;
     double sigma = 0.0;
     double et = ft / e0;
@@ -118,8 +119,59 @@ public class FmbmCarreiraDamageElastic extends FractureMechanicsBasedMaterials i
       sigma = FractureMechanicsBasedMaterials.getZero();
     }
     
+    if (e11 > 0.0) {
+      if (Math.abs(sigma - e0 * e11) < Math.abs(ft / 100.0)) {
+        if (direction == 1) {
+          this.setMaterialValues(FractureMechanicsBasedMaterials.EPS_01, e11);
+          this.setMaterialValues(FractureMechanicsBasedMaterials.SIGMA_01, sigma);
+        } else if (direction == 2) {
+          this.setMaterialValues(FractureMechanicsBasedMaterials.EPS_02, e11);
+          this.setMaterialValues(FractureMechanicsBasedMaterials.SIGMA_02, sigma);
+        }
+      }
+    }
+    
+    if (e11 < 0.0) {
+      if (Math.abs(sigma - e0 * e11) < Math.abs(fc / 100.0)) {
+        if (direction == 1) {
+          this.setMaterialValues(FractureMechanicsBasedMaterials.EPS_01, e11);
+          this.setMaterialValues(FractureMechanicsBasedMaterials.SIGMA_01, sigma);
+        } else if (direction == 2) {
+          this.setMaterialValues(FractureMechanicsBasedMaterials.EPS_02, e11);
+          this.setMaterialValues(FractureMechanicsBasedMaterials.SIGMA_02, sigma);
+        }
+      }
+    }
+    
     return sigma;
    
+  }
+  
+  public double getSigmaUnloadReload(double eps, double kappa) {
+    double sigma = 0.0;
+    
+    int direction = this.getMaterialValues(FractureMechanicsBasedMaterials.DIRECTION).intValue();
+   
+    double sigmaUnload = this.getSigmaMonotonic(kappa);
+    double eps0 = 0.0;
+    double sigma0 = 0.0;
+    
+    if (direction == 1) {
+      eps0 = this.getMaterialValues(FractureMechanicsBasedMaterials.EPS_01).doubleValue();
+      sigma0 = this.getMaterialValues(FractureMechanicsBasedMaterials.SIGMA_01).doubleValue();
+    } else if (direction == 2) {
+      eps0 = this.getMaterialValues(FractureMechanicsBasedMaterials.EPS_02).doubleValue();
+      sigma0 = this.getMaterialValues(FractureMechanicsBasedMaterials.SIGMA_02).doubleValue();
+    }
+        
+     double epsElastic = sigmaUnload * eps0 / sigma0;
+
+    
+    double epsPlastic = kappa - epsElastic;
+    
+    sigma = (sigmaUnload * (eps - epsPlastic)) / epsElastic;
+    
+    return sigma;
   }
 
   @Override
@@ -226,42 +278,79 @@ public class FmbmCarreiraDamageElastic extends FractureMechanicsBasedMaterials i
     return x;
   }
 
+  public double getAuxInelasticModulusUnload(double eps, double kappa) {
+    double auxIm = 0.0;
+    
+    int direction = this.getMaterialValues(FractureMechanicsBasedMaterials.DIRECTION).intValue();
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+      
+    double sigmaUnload = this.getSigmaMonotonic(kappa);
+    double eps0 = 0.0;
+    double sigma0 = 0.0;
+    
+    if (direction == 1) {
+      eps0 = this.getMaterialValues(FractureMechanicsBasedMaterials.EPS_01).doubleValue();
+      sigma0 = this.getMaterialValues(FractureMechanicsBasedMaterials.SIGMA_01).doubleValue();
+    } else if (direction == 2) {
+      eps0 = this.getMaterialValues(FractureMechanicsBasedMaterials.EPS_02).doubleValue();
+      sigma0 = this.getMaterialValues(FractureMechanicsBasedMaterials.SIGMA_02).doubleValue();
+    }
+    
+    
+     double epsElastic = sigmaUnload * eps0 / sigma0;
+        
+    double epsPlastic = kappa - epsElastic;
+    
+    auxIm = sigmaUnload / (epsElastic * eps);
+    auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
+    auxIm = -auxIm / e0;
+    
+    return auxIm;
+  }  
+  
+  /** Method that return the auxiliar damage on a reload curve.
+   * @param eps current uniaxial strain.
+   * @param kappa historic variable.
+   * @return auxD auxiliar damage.
+   */
+  public double getAuxInelasticModulusReload(double eps, double kappa) {
+    double auxIm = 0.0;
+    
+    int direction = this.getMaterialValues(FractureMechanicsBasedMaterials.DIRECTION).intValue();
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+       
+    double sigmaUnload = this.getSigmaMonotonic(kappa);
+    double eps0 = 0.0;
+    double sigma0 = 0.0;
+    
+    if (direction == 1) {
+      eps0 = this.getMaterialValues(FractureMechanicsBasedMaterials.EPS_01).doubleValue();
+      sigma0 = this.getMaterialValues(FractureMechanicsBasedMaterials.SIGMA_01).doubleValue();
+    } else if (direction == 2) {
+      eps0 = this.getMaterialValues(FractureMechanicsBasedMaterials.EPS_02).doubleValue();
+      sigma0 = this.getMaterialValues(FractureMechanicsBasedMaterials.SIGMA_02).doubleValue();
+    }
+    
+    
+     double epsElastic = sigmaUnload * eps0 / sigma0;
+        
+    double epsPlastic = kappa - epsElastic;
+    
+    auxIm = sigmaUnload / (epsElastic * eps);
+    auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
+    auxIm = -auxIm / e0;
+    
+    return auxIm;
+  } 
+  
   @Override
   protected double getPs(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
-    double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
-    double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-    double alpha = this.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE).doubleValue();
-    double k = (h * ft) / gf;
     double x = 0.0;
-    double et = ft / e0;
-
-    double kc;
-    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
-      kc = 1.0 / (1.0 - (fc / (e0 * ec)));
-    } else {
-      kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
-    }
-
-    // tension law Damage
-    if (e11 > 0.0) {
-      if (e11 < ft / e0) {
-        x = e0;
-      }
-      if (e11 >= ft / e0) {
-        x = (ft * (alpha * Math.exp(-k * (e11 - et)) - alpha + 1.0)) / e11;
-      }
-    }
-
-    // Carreira
-    if (e11 < 0.0) {
-      x = ((fc * kc * (-e11 / ec)) / (kc - 1.0 + Math.pow((-e11 / ec), kc))) / -e11;
-    }
-
-    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZero()) {
+    
+    x = this.getSigmaMonotonic(e11) / e11;
+  
+    if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZero()) {//?????????
       x = e0;
     }
 
@@ -270,42 +359,37 @@ public class FmbmCarreiraDamageElastic extends FractureMechanicsBasedMaterials i
     }
 
     return x;
+
+  }
+  
+  /** Method that returns the secant modulus on an unload curve.
+   * @param eps current uniaxial strain.
+   * @param kappa historic variable.
+   * @return ps secant modulus.
+   */
+  public double getAuxPsUnloadReload(double eps, double kappa) {
+    
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    double es = 0.0;
+    es = this.getSigmaUnloadReload(eps, kappa) / eps;
+   
+    if (Math.abs(es) > e0) {
+      es = e0;
+    }
+    
+    if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { // lets es close but different to zero
+      es = FractureMechanicsBasedMaterials.getZero();
+    }
+
+    return es;
   }
 
   @Override
   public double getDamage(double e11) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-    double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
-    double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
-    double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-    double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
-    double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
-    double k = (h * ft) / gf;
     double x = 0.0;
-    double et = ft / e0;
-    this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
-
-    double kc;
-    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
-      kc = 1.0 / (1.0 - (fc / (e0 * ec)));
-    } else {
-      kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
-    }
-
-    // tension law Damage
-    if (e11 > 0.0) {
-      if (e11 < ft / e0) {
-        x = 0.0;
-      }
-      if (e11 >= ft / e0) {
-        x = 1.0 - (this.getPs(e11) / e0);
-      }
-    }
-
-    // Carreira
-    if (e11 < 0.0) {
-      x = 1.0 - (1.0 / (e0 * (-e11))) * ((fc * kc * ((-e11) / (ec))) / (kc - 1.0 + Math.pow((-e11) / ec, kc)));
-    }
+        
+    x = 1.0 - (this.getPs(e11) / e0);
 
     if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZero()) {
       x = 0.0;
@@ -317,5 +401,30 @@ public class FmbmCarreiraDamageElastic extends FractureMechanicsBasedMaterials i
 
     return x;
   }
+  /** Method that return the auxiliar damage on an unload curve.
+   * @param eps current uniaxial strain.
+   * @param kappa historic variable.
+   * @return auxD auxiliar damage.
+   */
+  public double getAuxDamageUnload(double eps, double kappa) {
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    double auxD = 0.0;
+    
+    auxD = 1 - (this.getAuxPsUnloadReload(eps, kappa) / e0);
+    return auxD;
+  }  
+  
+  /** Method that return the auxiliar damage on a reload curve.
+   * @param eps current uniaxial strain.
+   * @param kappa historic variable.
+   * @return auxD auxiliar damage.
+   */
+  public double getAuxDamageReload(double eps, double kappa) {
+    double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+    double auxD = 0.0;
+    
+    auxD = 1 - (this.getAuxPsUnloadReload(eps, kappa) / e0);
+    return auxD;
+  } 
 
 }
