@@ -517,9 +517,9 @@ public class GFemAssembler extends FemAssembler {
             if (b > 0) {
             
          
-              eMT.setElement(b-1,eMT.getElement(b-1) +rpm.getElement(i,1));
+              eMT.setElement(b-1,eMT.getElement(b-1) +rpm.getElement(1,i));
              
-              eMD.setElement(b-1,eMD.getElement(b-1) +rpm.getElement(i,2));
+              eMD.setElement(b-1,eMD.getElement(b-1) +rpm.getElement(2,i));
 
               
             }
