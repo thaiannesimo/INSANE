@@ -111,6 +111,8 @@ public class GlobalLocalLinearWithCyclesSimulationManager extends GlobalLocalSim
     
     localModel.setSizeOFGlobalXu(this.sizeGlobalXu);
     
+    //localModel.setKappaParameter( ((GFemModel) localAssembler.getModel()).setKappaParameter(kappa););
+    
     try {
 
       localSolution.execute();

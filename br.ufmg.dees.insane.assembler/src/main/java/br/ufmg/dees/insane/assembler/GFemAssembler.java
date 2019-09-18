@@ -502,7 +502,7 @@ public class GFemAssembler extends FemAssembler {
         GFemElement masterElement = ((GFemElement) element.getElementValues("GLOBAL_ELEMENT"));        
         int[] redEquationsofmaster = this.getElementEquations(masterElement);
 
-        
+        IVector efv_aux = new IVector (this.getSizeOfXu());
         IMatrix rpm = ((GFemElement) element).getRpmCauchy();
         //rpm.scale(kappaFactor);
         // Adding elements' equivalent DualVariable vector to model's
@@ -511,7 +511,7 @@ public class GFemAssembler extends FemAssembler {
           int a = redEquations[i];
           if (a > 0) {
             
-            efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(0,i));
+            efv_aux.setElement(a - 1, efv_aux.getElement(a - 1) + rpm.getElement(0,i));
             
             int b = redEquationsofmaster[i];
             if (b > 0) {
@@ -532,9 +532,9 @@ public class GFemAssembler extends FemAssembler {
         double kappa = eMT.norm()/eMD.norm();
         ((GFemModel) this.getModel()).setKappaParameter(kappa);
         
-        efv.scale(kappa);
+        efv_aux.scale(kappa);
         
-        efv.add(efv);
+        efv.add(efv_aux);
       }
     }
     return (efv);
