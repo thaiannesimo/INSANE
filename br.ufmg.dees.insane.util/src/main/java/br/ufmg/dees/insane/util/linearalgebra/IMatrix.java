@@ -253,6 +253,18 @@ public class IMatrix implements Serializable, Cloneable {
   }
 
   /**
+   * This method defines the square root for absolute values of DIAGONAL
+   * matrices. Made to allow the determination of scaled condition number in
+   * non-linear analysis
+   */
+  public void sqrtAbs() {
+    int i = 0;
+    for (i = 0; i < this.getNumRow(); i++) {
+      this.getMatrix()[i][i] = Math.sqrt(Math.abs(this.getMatrix()[i][i]));
+    }
+  }
+
+  /**
    * This method divides the current matrix by the matrix given as parameter,
    * term by term.
    * 
@@ -2389,27 +2401,42 @@ public class IMatrix implements Serializable, Cloneable {
    * 
    * @param k
    *          matrix where the condition number will be computed
+   * @return scaled condition number
+   */
+
+  public double getScaledConditionNumberMatrixByEigenValues() {
+    
+    //Jacobi Preconditioner
+    
+    IMatrix ke = new IMatrix(this.getNumRow(), this.getNumCol());
+    IVector tij = new IVector(this.getNumRow());
+    tij.setAllElements(1);
+
+    IMatrix kn = (IMatrix) this.clone();
+    kn.sqrtAbs();
+
+    tij.divideBy(kn);
+
+    ke.normPrincDiag(tij, this);
+    kn.set(ke);
+
+    // Computation of Condition Number by eigenvalues of a Matrix
+
+    return kn.getConditionNumberMatrixByEigenValues();
+  }
+
+  /**
+   * A method to compute the condition number of a Matrix by eigenvalues
+   * decomposition
+   * 
+   * @param k
+   *          matrix where the condition number will be computed
    * @return condition number
    */
 
-  public double getScaledConditionNumberMatrixByEigenValues(IMatrix k) {
-//    IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
-//    IVector tij = new IVector(k.getNumRow());
-//    tij.setAllElements(1);
-//
-//    IMatrix kn = (IMatrix) k.clone();
-//    kn.sqrt();
-//
-//    tij.divideBy(kn);
-//
-//    ke.normPrincDiag(tij, k);
-//    kn.set(ke);
+  public double getConditionNumberMatrixByEigenValues() {
 
-    // Computation of Condition Number by eigenvalues of a Matrix
-    
-    //kn if the latter is active
-
-    IEigenvalueDecomposition iEigen = new IEigenvalueDecomposition(k);
+    IEigenvalueDecomposition iEigen = new IEigenvalueDecomposition(this);
     IMatrix eigenvaluesMatrix = iEigen.getD();
     IVector eigenvalues = new IVector(eigenvaluesMatrix.getNumRow());
     for (int i = 0; i < eigenvaluesMatrix.getNumRow(); i++) {
@@ -2436,4 +2463,5 @@ public class IMatrix implements Serializable, Cloneable {
 
     return majorLambda / minorLambda;
   }
+
 }
