@@ -591,34 +591,9 @@ public class LinearEquationSystems implements Serializable {
     ke.normPrincDiag(tij, k); 
     kn.set(ke);
     
-    //Computation of Condition Number by eigenvalues of a Matrix
-  
-    IEigenvalueDecomposition iEigen = new IEigenvalueDecomposition(kn);
-    IMatrix eigenvaluesMatrix = iEigen.getD();
-    IVector eigenvalues = new IVector(eigenvaluesMatrix.getNumRow());
-    for (int i = 0; i < eigenvaluesMatrix.getNumRow(); i++){
-      for (int j = 0; j < eigenvaluesMatrix.getNumCol(); j++){
-        if (i == j){
-          eigenvalues.addElement(i, eigenvaluesMatrix.getElement(i, j));
-       }
-      }
-    }
-    
-    double minorLambda =  Math.abs(eigenvalues.getElement(0));
-    double majorLambda = Math.abs(eigenvalues.getElement(0));
-    
-    // Searching for the smallest and the biggest eingenvalue
-    
-    for (int i = 0; i < eigenvalues.getSize(); i++){
-      if (Math.abs(minorLambda) > Math.abs(eigenvalues.getElement(i))){
-        minorLambda = Math.abs(eigenvalues.getElement(i));
-      }
-      if (Math.abs(majorLambda) < Math.abs(eigenvalues.getElement(i))){
-       majorLambda = Math.abs(eigenvalues.getElement(i));
-      }
-    }
-    
-    System.out.println("Condition number by eigenvalues is: " + majorLambda/minorLambda);
+    //Computation of Condition Number by Eigenvalues
+     
+    System.out.println("Condition number by eigenvalues is: " + kn.getConditionNumberMatrixByEigenValues());
     
     //Computation of Condition Number by 2-norm of a Matrix
     
@@ -836,6 +811,56 @@ public class LinearEquationSystems implements Serializable {
     x = (IVector) tij.vecDotVec(ui);
     return x;
   }
+  
+  /**
+   * This method solves a linear system by the Babuska procedure KU = F. The
+   * internal linear systems are solved by the Crout method
+   * 
+   * @param k
+   *          Matrix K
+   * @param f
+   *          Vector F
+   * @return Vector U, the result
+   */
+  public IVector babuskaSolverWithCroutWithoutPreConditioner(IMatrix k, IVector f) {
+
+    IMatrix ke = (IMatrix) k.clone();
+    
+    babuskaPerturb = 1e-10;
+    ke.addPerturbDiag(babuskaPerturb);
+
+    IMatrix lu = (IMatrix) k.clone();
+    IVector permutation = new IVector(k.getNumRow());
+    ke.lud(lu, permutation);
+
+    IVector u0 = new IVector(f.getSize());
+    u0 = croutSolver(ke, f, lu, permutation);
+
+    IVector r0 = (IVector) f.clone();
+    IVector temp1 = k.mul(u0);
+    r0.sub(temp1);
+
+    IVector e0 = new IVector(f.getSize());
+    e0 = croutSolver(ke, r0, lu, permutation);
+
+    IVector ri = (IVector) r0.clone();
+    IVector ui = (IVector) u0.clone();
+    IVector ei = (IVector) e0.clone();
+    babuskaTol = 1e-10;
+
+    double var = k.mul(e0).dot(e0) / k.mul(u0).dot(u0);
+
+    while (Math.abs(var) > babuskaTol) {
+      ri.sub(k.mul(ei));
+      ei = croutSolver(ke, ri, lu, permutation);
+      ui.add(ei);
+      var = (k.mul(ei).dot(ei) / k.mul(ui).dot(ui));
+      System.out.println(" Babuska= " + Math.abs(var));
+    }
+    x = (IVector) ui;
+    return x;
+  }
+
 
   /**
    * This method solves a linear system by the Pre-Conditioned Conjugate
