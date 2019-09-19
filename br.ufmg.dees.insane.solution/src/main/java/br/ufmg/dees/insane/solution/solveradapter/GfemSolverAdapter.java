@@ -45,7 +45,8 @@ public class GfemSolverAdapter extends SolverAdapter {
     // IVector res = sel.babuskaSolverWithPCCGDiag(c, p);
     // IVector res = sel.babuskaSolverWithPCCGCholInc(c, p);
     // IVector res = sel.babuskaSolverWithCholesky(c, p);
-    IVector res = sel.babuskaSolverWithCrout(c, p);
+//    IVector res = sel.babuskaSolverWithCrout(c, p);
+    IVector res = sel.babuskaSolverWithCroutWithoutPreConditioner(c, p);
     // IVector res = sel.preconditionedConjugateGradientsSolver(c, p);
     return res;
   }
@@ -57,7 +58,8 @@ public class GfemSolverAdapter extends SolverAdapter {
     // IVector res = sel.babuskaSolverWithPCCGDiag(c, q);
     // IVector res = sel.babuskaSolverWithPCCGCholInc(c, q);
     // IVector res = sel.babuskaSolverWithCholesky(c, q);
-    IVector res = sel.babuskaSolverWithCrout(c, q);
+//    IVector res = sel.babuskaSolverWithCrout(c, q);
+    IVector res = sel.babuskaSolverWithCroutWithoutPreConditioner(c, q);
     // IVector res = sel.preconditionedConjugateGradientsSolver(c, q);
     return res;
   }
