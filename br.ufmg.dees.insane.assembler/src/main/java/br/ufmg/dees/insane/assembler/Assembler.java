@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;

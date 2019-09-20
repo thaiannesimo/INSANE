@@ -26,11 +26,15 @@
 
 package br.ufmg.dees.insane.ui.rich.solution;
 
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssembler;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
@@ -74,7 +78,7 @@ public class MeshfreeSolverClass implements Runnable {
     try {
 
       //Initialization of the assembler
-      MeshfreeAssembler a = null;
+      Assembler a = null;
       if (this.dmP.getDiscreteModel() instanceof SmoothedPimMeshfreeModel) {
         if (dmP.getSolution().getSolverType().getIndex() == 200) {
           a = new SmoothedMeshfreeAssemblerSparse();
@@ -87,7 +91,13 @@ public class MeshfreeSolverClass implements Runnable {
         } else {
           a = new MeshfreeAssembler();
         }
-      } 
+      } else if (this.dmP.getDiscreteModel() instanceof CoupledMeshfreeFemModel) {
+        if (dmP.getSolution().getSolverType().getIndex() == 200) {
+          a = new FemAssemblerSparse();
+        } else {
+          a = new FemAssembler();
+        }
+      }
 
       dmP.setId("Main");
       dmP.init();

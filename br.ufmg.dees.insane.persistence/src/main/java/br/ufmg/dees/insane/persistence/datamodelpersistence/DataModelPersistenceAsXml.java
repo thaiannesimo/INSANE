@@ -109,7 +109,7 @@ public class DataModelPersistenceAsXml extends Persistence {
    * Fills the data model from an input file.
    * @param path the path of the input file
    */
-  public void fillDataModelFromFile(String path) {
+  public void fillInsaneFromFile(String path) {
 
     System.out.println("----------------------------------------------------");
     System.out.println("Filling the data model from the input file");

@@ -223,7 +223,7 @@ import javanet.staxutils.StaxUtilsXMLOutputFactory;
  * @since july 2017
  *
  */
-public class Persistence extends Observable implements Observer {
+public abstract class Persistence extends Observable implements Observer {
 
   /**
    * The label of this persistence.
@@ -443,6 +443,8 @@ public class Persistence extends Observable implements Observer {
   public static void setDocOutput(OMElement docOutput) {
     Persistence.docOutput = docOutput;
   }
+  
+  public abstract void fillInsaneFromFile(String path);
 
   /**
    * Fill a solution from the input file.
@@ -4335,6 +4337,11 @@ public class Persistence extends Observable implements Observer {
   public void update(Observable o, Object arg) {
     // TODO Auto-generated method stub
 
+  }
+
+  public static Persistence CreateInstance(String path2) {
+    // TODO Auto-generated method stub
+    return new CoupledMeshfreeFemModelPersistenceAsXml();
   }
 
 }

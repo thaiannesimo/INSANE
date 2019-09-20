@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.commons.command.SetPathLoadingSolverFilesCommand;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DataModelPersistenceAsXml;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
+import br.ufmg.dees.insane.persistence.datamodelpersistence.Persistence;
 import br.ufmg.dees.insane.ui.rich.solution.MeshfreeSolverClass;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowMeshfreeConsoleWriter;
 
@@ -86,7 +87,7 @@ public class MeshfreeSolverInterface extends JFrame {
   private String savePath;
   private String saveName;
   private DataModelPersistenceAsXml dataModelPersistence;
-  private DiscreteModelPersistenceAsXml discreteModelPersistence;
+  private Persistence discreteModelPersistence;
   private boolean isPathSet = false;
   private Thread t2 = new Thread();
   private final MeshfreeSolverInterface solverInterface;
@@ -191,7 +192,7 @@ public class MeshfreeSolverInterface extends JFrame {
           loadPathTextField.setText(path);
 
           try {
-            discreteModelPersistence = new DiscreteModelPersistenceAsXml();
+            discreteModelPersistence = Persistence.CreateInstance(path);
             discreteModelPersistence.fillInsaneFromFile(path);
           } catch (Exception e) {
             // TODO: handle exception
@@ -418,7 +419,7 @@ public class MeshfreeSolverInterface extends JFrame {
       // };
       // n.start();
 
-    } else if (path != null && (path.endsWith("xml"))) {
+    } else if (path != null && (path.endsWith("xml")) && discreteModelPersistence != null) {
 
       // Solving the meshfree discrete model
       String aux = saveName.replace(".xml", "");
@@ -435,6 +436,49 @@ public class MeshfreeSolverInterface extends JFrame {
 
       final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, discreteModelPersistence);
       MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, discreteModelPersistence);
+      Thread t1 = new Thread(console);
+      t2 = new Thread(solver);
+      console.setCurrentThread(t2);
+      t1.start();
+      t2.start();
+      Thread n = new Thread() {
+        @Override
+        public void run() {
+          long startTime = System.currentTimeMillis();
+          String str = bundle.getString("siStartSolve");
+          console.getConsole().getTextArea().append(str + "\n\n");
+          while (t2.isAlive()) {
+            try {
+              sleep(100);
+            } catch (InterruptedException e) {
+              e.printStackTrace();
+            }
+          }
+          long endTime = System.currentTimeMillis();
+          double dif = (endTime - startTime) / 1000.0;
+          console.getConsole().getTextArea().append("\n" + bundle.getString("siSolvedIn") + " " + dif + " " + bundle.getString("siSeconds"));
+          console.getConsole().getTextArea().append("\n" + bundle.getString("siEndSolve"));
+          console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
+        }
+      };
+      n.start();
+    } else if (path != null && (path.endsWith("xml")) && coupledModelPersistence != null) {
+
+      // Solving the meshfree discrete model
+      String aux = saveName.replace(".xml", "");
+      coupledModelPersistence.setPath(savePath);
+      coupledModelPersistence.setSubPath(aux);
+      coupledModelPersistence.setFileName(aux);
+
+      // The csv path
+      File csvDirectoryPath = new File(coupledModelPersistence.getPath() + File.separator + aux + "-csv-results");
+      csvDirectoryPath.mkdir();
+      coupledModelPersistence.setCsvPath(csvDirectoryPath.getAbsolutePath());
+      coupledModelPersistence.setCsvBaseFileName(aux);
+      coupledModelPersistence.fillCsvFilesFromInputData();
+
+      final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, coupledModelPersistence);
+      MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, coupledModelPersistence);
       Thread t1 = new Thread(console);
       t2 = new Thread(solver);
       console.setCurrentThread(t2);

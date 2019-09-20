@@ -185,45 +185,45 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   /**
    * A list of loadings.
    */
-  private ArrayList<DiscreteValues> loadingsList = new ArrayList<>();
+  protected ArrayList<DiscreteValues> loadingsList = new ArrayList<>();
 
   /**
    * A list of restraints.
    */
-  private ArrayList<DiscreteValues> restraintsList = new ArrayList<>();
+  protected ArrayList<DiscreteValues> restraintsList = new ArrayList<>();
 
   /**
    * The child for discrete model.
    */
-  private OMElement elmDiscreteModel;
+  protected OMElement elmDiscreteModel;
 
   /**
    * The child for the discrete model parameters.
    */
-  private OMElement elmDiscreteModelParameters;
+  protected OMElement elmDiscreteModelParameters;
 
   /**
    * Integer used in the update method.
    */
-  private int q = 0;
+  protected int q = 0;
 
   /**
    * A counter used in the update method.
    */
-  private int cont = 0;
+  protected int cont = 0;
 
-  private static int printSteps = 1;
+  protected static int printSteps = 1;
 
   /**
    * The path pointing to the directory where the csv files will be saved to.
    */
-  private String csvPath;
+  protected String csvPath;
 
-  private String csvBaseFileName;
+  protected String csvBaseFileName;
 
-  private File csvNodesOutputFile;
+  protected File csvNodesOutputFile;
 
-  private File csvIntPointsOutputFile;
+  protected File csvIntPointsOutputFile;
 
   final String NEW_LINE_SEPARATOR = "\n";
 
@@ -549,7 +549,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
       if (!(elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
         text = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")).getText().trim();
         ProblemDriver pbd = ProblemDriver.createInstance(text);
-
+        if (pbd == null) {
+          throw new Exception("Invalid ProblemDriver");
+        }
         //Adding the problem driver to the discrete model
         this.discreteModel.setProblemDriver(pbd);
 
