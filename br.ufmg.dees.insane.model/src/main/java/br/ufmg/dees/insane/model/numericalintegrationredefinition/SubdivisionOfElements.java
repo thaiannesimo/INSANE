@@ -5,6 +5,9 @@ import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Delaunay
 import br.ufmg.dees.insane.geometry.computationalgeometry.triangulation.Triangulation;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -15,11 +18,15 @@ import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalintegration.TriangularGaussPoint;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.GaussianDistribution;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
@@ -47,6 +54,12 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   /** Triangulation on the SIDE 2 of the crack*/
   private Triangulation triangulationSide2;
   
+  /** List of faces created after triangulation */
+  private ArrayList<Face> facesList;
+  
+  /** List of previous degenerations, before applying subdivision method */
+  private ArrayList<Degeneration> previousDegenerations;
+  
   /**
    * The constructor of this class. 
    */
@@ -60,9 +73,11 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     
     fillIntersectionVertices();
     fillIncidenceVertices();
-    fillTriangulationSide1();
-    fillTriangulationSide2();
+    fillTriangulationData();
     createFictitiousElements();
+    if(!this.getElementToRedefine().getConstitutiveModel().getClass().getSimpleName().equals(LinearElasticConstModel.class.getSimpleName())) {
+      extrapolateNonLinearData();
+    }    
     getElementToRedefine().setRedefined(true);
   }
   
@@ -122,31 +137,43 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       }
     }
   }
-  
-  /** Computes the triangulation on SIDE 1 of the crack from a vertices list and stores data on a 
+
+  /** Computes the triangulation from a vertices list and stores data on a 
    * half edge data structure.
    */
-  public void fillTriangulationSide1(){   
+  public void fillTriangulationData(){  
+    
+    facesList = new ArrayList<Face>();
+    
     triangulationSide1 = new Triangulation(nodesSide1Crack);
-    Delaunay delaunay = new Delaunay(nodesSide1Crack);
-    triangulationSide1.setDelaunay(delaunay);
+    Delaunay delaunay1 = new Delaunay(nodesSide1Crack);
+    triangulationSide1.setDelaunay(delaunay1);
     triangulationSide1.compute();
     triangulationSide1.fillHalfEdge();    
     triangulationSide1.getHalfEdge().setId("HE-Side 1");
     triangulationSide1.getHalfEdge().getSummary();
-  }
-  
-  /** Computes the triangulation on SIDE 2 of the crack from a vertices list and stores data on a 
-   * half edge data structure.
-   */
-  public void fillTriangulationSide2(){   
+    
     triangulationSide2 = new Triangulation(nodesSide2Crack);
-    Delaunay delaunay = new Delaunay(nodesSide2Crack);
-    triangulationSide2.setDelaunay(delaunay);
+    Delaunay delaunay2 = new Delaunay(nodesSide2Crack);
+    triangulationSide2.setDelaunay(delaunay2);
     triangulationSide2.compute();
     triangulationSide2.fillHalfEdge();
     triangulationSide2.getHalfEdge().setId("HE-Side 2");
     triangulationSide2.getHalfEdge().getSummary();
+    
+    for(int i = 0; i<triangulationSide1.getHalfEdge().getFacesList().size(); i++) {
+      Face face = triangulationSide1.getHalfEdge().getFacesList().get(i);
+      face.setInternalVertices(triangulationSide1.getHalfEdge().getVertices(face));
+    }
+    
+    for(int i = 0; i<triangulationSide2.getHalfEdge().getFacesList().size(); i++) {
+      Face face = triangulationSide2.getHalfEdge().getFacesList().get(i);
+      face.setInternalVertices(triangulationSide2.getHalfEdge().getVertices(face));
+    }
+    
+    facesList.addAll(triangulationSide1.getHalfEdge().getFacesList());
+    facesList.addAll(triangulationSide2.getHalfEdge().getFacesList());
+    
   }
   
   /**
@@ -162,22 +189,25 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     // creating an auxiliary degeneration for copying essential data for new ones
     Degeneration auxDgn = this.getElementToRedefine().getDegenerations().get(0);
     
-    // removing existing degenerations
+    // storing old degenerations 
+    previousDegenerations = new ArrayList<Degeneration>();
+    previousDegenerations.addAll(this.getElementToRedefine().getDegenerations());
+    
+    // removing old degenerations from list
     this.getElementToRedefine().getDegenerations().clear();
     
-    // CREATING FICTITIOUS ELEMENTS SIDE 1
-    for(int i=0; i < triangulationSide1.getHalfEdge().getFacesList().size(); i++) {
-      Face face = triangulationSide1.getHalfEdge().getFacesList().get(i); 
+    for(int i=0; i < facesList.size(); i++) {
+      Face face = facesList.get(i); 
       ParametricElement fictitiousElm = new Triangular();
       Shape shp = new T3();
       fictitiousElm.setShape(shp);
-      fictitiousElm.setLabel(face.getId() + "-A");
+      fictitiousElm.setLabel(face.getId());
       fictitiousElm.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
       
       // associating vertices to element nodes
-      for (int j=0; j < triangulationSide1.getHalfEdge().getVertices(face).size(); j++) {
+      for (int j=0; j < face.getInternalVertices().size(); j++) {
         Node node = new Node();
-        Vertex vertex = triangulationSide1.getHalfEdge().getVertices(face).get(j);
+        Vertex vertex = face.getInternalVertices().get(j);
         node.setPoint(vertex.getCoords());
         node.setLabel(vertex.getId());
         fictitiousElm.addNode(node);
@@ -202,43 +232,35 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       }
     }
     
-    // CREATING FICTITIOUS ELEMENT SIDE 2
-    for(int i=0; i < triangulationSide2.getHalfEdge().getFacesList().size(); i++) {
-      Face face = triangulationSide2.getHalfEdge().getFacesList().get(i); 
-      ParametricElement elm = new Triangular();
-      Shape shp = new T3();
-      elm.setShape(shp);
-      elm.setLabel(face.getId() + "-B");
-      elm.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
-      
-      // associating vertices to element nodes
-      for (int j=0; j < triangulationSide2.getHalfEdge().getVertices(face).size(); j++) {
-        Node node = new Node();
-        Vertex vertex = triangulationSide2.getHalfEdge().getVertices(face).get(j);
-        node.setPoint(vertex.getCoords());
-        node.setLabel(vertex.getId());
-        elm.addNode(node);
+  }
+  
+  /** Sets the integration order and initialize the correct degenerations
+   * Default integration order for mapping method: 2 x 2 Gauss points
+   * @param elm Fictitious element that has its degenerations initialized
+   * @param auxDgn auxiliary degeneration to provide its previous properties
+   */
+  public void initFictitiousDegenerations(ParametricElement elm, Degeneration auxDgn) {
+    elm.addDegeneration(auxDgn);
+    int dgNumber = 0;   
+    if(this.getIPNumber() == null) {
+      int[] integrationOrderDefault = new int[3];
+      integrationOrderDefault[0] = 3;
+      dgNumber = 3;
+      this.setIPNumber(integrationOrderDefault);
+    } else {
+      dgNumber = this.getIPNumber()[0];
+      if (this.getIPNumber()[1] != 0) {
+        dgNumber = dgNumber * this.getIPNumber()[1];
       }
-      
-      // initializing a fictitious element
-      initFictitiousDegenerations(elm, auxDgn);
-      initFictitiousElement(elm, auxDgn);   
-      
-      // changing fictitious natural coordinates to element natural coordinates
-      for (int k=0; k<elm.getDegenerations().size(); k++) {
-        Degeneration dgn = elm.getDegenerations().get(k);
-        
-        double[] dgnNaturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
-        IVector dgnCartesianCoordsVec = elm.getCartesianPointCoords(dgnNaturalCoords);
-        IPoint3d dgnCartesianCoords = new IPoint3d(dgnCartesianCoordsVec.toDoubleArray());
-        INaturalCoords dgnNaturalCoordsGlobal = this.getElementToRedefine().getNaturalCoords2(dgnCartesianCoords);
-        // setting new natural coordinates
-        dgn.getRepresentation().setNaturalcoords(dgnNaturalCoordsGlobal);
-        // adding to real element degenerations
-        this.getElementToRedefine().addDegeneration(dgn);
+      if (this.getIPNumber()[2] != 0) {
+        dgNumber = dgNumber * this.getIPNumber()[2];
       }
+    }   
+    for (int i = 1; i < dgNumber; i++) {
+      elm.addDegeneration(elm.getDegenerations().get(0));
     }
     
+    elm.setIntegrationOrder(this.getIPNumber());
   }
   
   /** Initializes a fictitious element, creating new degenerations and associating them
@@ -281,33 +303,52 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     }
   }
   
-  /** Sets the integration order and initialize the correct degenerations
-   * Default integration order for mapping method: 2 x 2 Gauss points
-   * @param elm Fictitious element that has its degenerations initialized
-   * @param auxDgn auxiliary degeneration to provide its previous properties
+  /**
+   * Extrapolates non linear data from a list of previous degenerations to a new degeneration
    */
-  public void initFictitiousDegenerations(ParametricElement elm, Degeneration auxDgn) {
-    elm.addDegeneration(auxDgn);
-    int dgNumber = 0;   
-    if(this.getIPNumber() == null) {
-      int[] integrationOrderDefault = new int[3];
-      integrationOrderDefault[0] = 3;
-      dgNumber = 3;
-      this.setIPNumber(integrationOrderDefault);
-    } else {
-      dgNumber = this.getIPNumber()[0];
-      if (this.getIPNumber()[1] != 0) {
-        dgNumber = dgNumber * this.getIPNumber()[1];
-      }
-      if (this.getIPNumber()[2] != 0) {
-        dgNumber = dgNumber * this.getIPNumber()[2];
-      }
-    }   
-    for (int i = 1; i < dgNumber; i++) {
-      elm.addDegeneration(elm.getDegenerations().get(0));
-    }
+  public void extrapolateNonLinearData() {
     
-    elm.setIntegrationOrder(this.getIPNumber());
+    // Storing data from the distribution function
+    DistributionFunction distributionFunction = new GaussianDistribution();
+    distributionFunction.setConstant(1.0);
+    distributionFunction.setDiml(1.0);
+    
+    // Storing data on current degenerations
+    ListIterator<Degeneration> currentDgnList = this.getElementToRedefine().getDegenerations().listIterator();
+    while (currentDgnList.hasNext()) {
+      Degeneration currentDgn = currentDgnList.next();
+      double[] coords = currentDgn.getRepresentation().getNaturalcoords().toDouble();
+      IVector v = this.getElementToRedefine().getCartesianPointCoords(coords);
+      IPoint3d cartesianCoords = new IPoint3d(v.toDoubleArray());
+      currentDgn.getRepresentation().setCartesianCoords(cartesianCoords);
+      currentDgn.getRepresentation().setConstitutiveVariables(Degeneration.ALPHA, distributionFunction);
+     }
+    
+    // Storing data on previous degenerations
+    IMatrix cartesianNodalCoordsMatrix = this.getElementToRedefine().getLocalCartesianNodalCoordsMatrix();
+    Shape shape = this.getElementToRedefine().getShape();
+    ListIterator<Degeneration> previousDgnList = previousDegenerations.listIterator();
+    while (previousDgnList.hasNext()) {
+      Degeneration dgn = previousDgnList.next();
+      double[] coords = dgn.getRepresentation().getNaturalcoords().toDouble();
+      IVector v = this.getElementToRedefine().getCartesianPointCoords(coords);
+      IPoint3d cartesianCoords = new IPoint3d(v.toDoubleArray());
+      dgn.getRepresentation().setCartesianCoords(cartesianCoords);
+      dgn.getRepresentation().setConstitutiveVariables(Degeneration.ALPHA, distributionFunction);
+      double[] naturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
+      double weight = dgn.getRepresentation().getWeight();
+      double jac = this.getElementToRedefine().getAnalysisModel().getJacobianTransformation(
+          shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix), cartesianNodalCoordsMatrix);
+      dgn.getRepresentation().setConstitutiveVariables(Degeneration.W, weight);
+      dgn.getRepresentation().setConstitutiveVariables(Degeneration.J, jac);
+     }
+    
+    // Getting degeneration average values
+    for(int i = 0; i<this.getElementToRedefine().getDegenerations().size(); i++) {
+      Degeneration dgn = this.getElementToRedefine().getDegenerations().get(i);
+      UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) this.getElementToRedefine().getConstitutiveModel()).getFilter();
+      filter.getDegenerationAverageValues(dgn, previousDegenerations);
+    }
   }
 
 }
