@@ -526,8 +526,8 @@ public class GFemAssembler extends FemAssembler {
             }           
           }                    
          }        
-        efv.add(efv);
-        efv_aux.add(efv_aux);
+//        efv.add(efv);
+//        efv_aux.add(efv_aux);
       }
       double kappa = eMT.norm()/eMD.norm();
       //((GFemModel) this.getModel()).setKappaParameter(1E5);
