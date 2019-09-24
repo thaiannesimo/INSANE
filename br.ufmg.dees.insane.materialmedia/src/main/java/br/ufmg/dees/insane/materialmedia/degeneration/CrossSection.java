@@ -107,22 +107,25 @@ public class CrossSection extends Degeneration implements Serializable {
       IVector strains = this.getMpInternalVariables(mpt.getLabel(), v);
       mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strains);
     }
+    double newLn = this.atualizaLn();
+    this.getRepresentation().getConstitutiveVariables().put(CrossSection.LN, newLn);
+    this.atualizaCoordenadas();
+    
+    
     IMatrix aux = this.mountCs();
     IVector vec = aux.mul(v);
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, vec);
-    double newLn = this.atualizaLn(v);
-    this.getRepresentation().getConstitutiveVariables().put(CrossSection.LN, newLn);
-    this.atualizaCoordenadas();
+  
     return vec;
   }
   
-  public ArrayList<MaterialPoint> percorreTracionados(IVector v) {
+  public ArrayList<MaterialPoint> percorreTracionados() {
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     ArrayList<MaterialPoint> mptTracao = new ArrayList<>();
     while (mps.hasNext()) {
       MaterialPoint mpt = mps.next();
-      IVector strains = this.getMpInternalVariables(mpt.getLabel(), v);
+      IVector strains = (IVector)mpt.getConstitutiveVariables(OnePointConstModel.STRAINS);
       if (strains.getElement(0) > 0) {
         mptTracao.add(mpt);
       }
@@ -130,12 +133,12 @@ public class CrossSection extends Degeneration implements Serializable {
     return mptTracao;
   }
   
-  public ArrayList<MaterialPoint> percorreComprimidos(IVector v) {
+  public ArrayList<MaterialPoint> percorreComprimidos() {
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     ArrayList<MaterialPoint> mptCompressao = new ArrayList<>();
     while (mps.hasNext()) {
       MaterialPoint mpt = mps.next();
-      IVector strains = this.getMpInternalVariables(mpt.getLabel(), v);
+      IVector strains = (IVector)mpt.getConstitutiveVariables(OnePointConstModel.STRAINS);
       if (strains.getElement(0) < 0) {
         mptCompressao.add(mpt);
       }
@@ -143,9 +146,9 @@ public class CrossSection extends Degeneration implements Serializable {
     return mptCompressao;
   }
   
-  public double atualizaLn(IVector v) {
-    ArrayList<MaterialPoint> mpCompressao = this.percorreComprimidos(v);
-    ArrayList<MaterialPoint> mpTracao = this.percorreTracionados(v);
+  public double atualizaLn() {
+    ArrayList<MaterialPoint> mpCompressao = this.percorreComprimidos();
+    ArrayList<MaterialPoint> mpTracao = this.percorreTracionados();
     ArrayList<Double> distanceY = new ArrayList<>(); 
     double menorDistanceY = 0;
     IPoint3d pointMpMenor = new IPoint3d(); 
