@@ -534,7 +534,7 @@ public class GFemAssembler extends FemAssembler {
       ((GFemModel) this.getModel()).setKappaParameter(kappa);
       
       efv_aux.scale(kappa);
-      efv.add2(efv_aux);
+      efv.add(efv_aux);
     }
     return (efv);
   }
