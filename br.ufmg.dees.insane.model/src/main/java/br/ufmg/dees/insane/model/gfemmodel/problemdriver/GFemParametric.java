@@ -670,7 +670,7 @@ public class GFemParametric extends SolidMech {
   public IMatrix getRpmCauchy(Element e) {
 
     ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
-    IMatrix e1 = new IMatrix(3,e.getNumberOfDegreesOfFreedom());
+    IMatrix e1 = new IMatrix(4,e.getNumberOfDegreesOfFreedom());
 
     while (le.hasNext()) {
 
@@ -688,7 +688,7 @@ public class GFemParametric extends SolidMech {
           // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
           // }
           e1.setRowSum(0,equivalenteNodalValues.getGFemEquivalentNodalValues());
-          e1.add(equivalenteNodalValues.getCauchyIntegral());
+          //e1.add(equivalenteNodalValues.getCauchyIntegral());
           
         }
       }
@@ -701,7 +701,7 @@ public class GFemParametric extends SolidMech {
           ElementValue el = it.next();
           EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
           e1.setRowSum(0,equivalenteNodalValues.getGFemEquivalentNodalValues());
-          e1.add(equivalenteNodalValues.getCauchyIntegral());
+          //e1.add(equivalenteNodalValues.getCauchyIntegral());
         }
       }
 
@@ -711,6 +711,7 @@ public class GFemParametric extends SolidMech {
         // e.getElementValues("BOUNDARY_INFORMATION");
         EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
         e1.setRowSum(0,equivalenteNodalValues.getCauchyIntegral().getRowInVectorForm(0));
+        e1.setRowSum(1,equivalenteNodalValues.getCauchyIntegral().getRowInVectorForm(1));
         e1.add(equivalenteNodalValues.getCauchyIntegral());
       }
 
@@ -726,7 +727,7 @@ public class GFemParametric extends SolidMech {
           // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
           // }
           e1.setRowSum(0,equivalenteNodalValues.getGFemEquivalentNodalValues());
-          e1.add(equivalenteNodalValues.getCauchyIntegral());
+          //e1.add(equivalenteNodalValues.getCauchyIntegral());
         }
       }
 
@@ -742,7 +743,7 @@ public class GFemParametric extends SolidMech {
           // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
           // }
           e1.setRowSum(0,equivalenteNodalValues.getGFemEquivalentNodalValues());
-          e1.add(equivalenteNodalValues.getCauchyIntegral());
+          //e1.add(equivalenteNodalValues.getCauchyIntegral());
         }
       }
     }

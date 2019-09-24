@@ -1337,7 +1337,7 @@ public abstract class EquivalentNodalGeneralValue {
   @SuppressWarnings("unchecked")
   public IMatrix getCauchyIntegral() {
 
-    IMatrix feq_mt_md = new IMatrix(3,this.element.getNumberOfDegreesOfFreedom());
+    IMatrix feq_mt_md = new IMatrix(4,this.element.getNumberOfDegreesOfFreedom());
     feq_mt_md.setZero();
     int nrowns = 0;
     int ncol = 0;
@@ -1451,10 +1451,13 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
           n.transpose();
-          IVector feqi = n.mul(traction.add2(displacementOnPoint));
-          feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          IVector feqi_t = n.mul(traction);
+          IVector feqi_d = n.mul(displacementOnPoint);
+          feqi_t.scale(integrationPointsWeights.getElement(i) * (j));
+          feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
+          feq_mt_md.setRowSum(0,feqi_t); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
+          feq_mt_md.setRowSum(1,feqi_d);
           
           //Calculating MT
           IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
@@ -1497,7 +1500,7 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRow(1, mti); //adds the value of mt to the row 1 of the matrix
+          feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
           
         //Calculating MD
           IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
@@ -1540,7 +1543,7 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRow(2, mdi); //adds the value of md to the row 2 of the matrix}
+          feq_mt_md.setRowSum(3, mdi); //adds the value of md to the row 3 of the matrix}
         
           
 
@@ -1617,10 +1620,13 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
           n.transpose();
-          IVector feqi = n.mul(traction.add2(displacementOnPoint));
-          feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          IVector feqi_t = n.mul(traction);
+          IVector feqi_d = n.mul(displacementOnPoint);
+          feqi_t.scale(integrationPointsWeights.getElement(i) * (j));
+          feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
+          feq_mt_md.setRowSum(0,feqi_t); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
+          feq_mt_md.setRowSum(1,feqi_d);
           
           //Calculating MT
           IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
@@ -1663,7 +1669,7 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRow(1, mti); //adds the value of mt to the row 1 of the matrix
+          feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
           
         //Calculating MD
           IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
@@ -1706,7 +1712,7 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRow(2, mdi); //adds the value of md to the row 2 of the matrix}
+          feq_mt_md.setRowSum(3, mdi); //adds the value of md to the row 3 of the matrix}
         }
       }
 
@@ -1782,96 +1788,99 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
           n.transpose();
-          IVector feqi = n.mul(traction.add2(displacementOnPoint));
-          feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          IVector feqi_t = n.mul(traction);
+          IVector feqi_d = n.mul(displacementOnPoint);
+          feqi_t.scale(integrationPointsWeights.getElement(i) * (j));
+          feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
+          feq_mt_md.setRowSum(0,feqi_t); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
+          feq_mt_md.setRowSum(1,feqi_d);
           
-        //Calculating MT
-        IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
-        double tx = traction.getElement(0);
-        double ty = traction.getElement(1);
-        
-        IVector nx = shapeFunction.getRowInVectorForm(0);
-        nx.scale(tx);
-        
-        IVector ny = shapeFunction.getRowInVectorForm(1);
-        ny.scale(ty);
+          //Calculating MT
+          IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          double tx = traction.getElement(0);
+          double ty = traction.getElement(1);
+          
+          IVector nx = shapeFunction.getRowInVectorForm(0);
+          nx.scale(tx);
+          
+          IVector ny = shapeFunction.getRowInVectorForm(1);
+          ny.scale(ty);
 
-        int bx = 0;
-        int by = 1;
-        
-        for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          int bx = 0;
+          int by = 1;
           
-          if (a % 2 == 0) {
-            if (a == 0) {
-              mti.addElement(a, nx.getElement(a));
+          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+            
+            if (a % 2 == 0) {
+              if (a == 0) {
+                mti.addElement(a, nx.getElement(a));
+              }
+              else
+              {
+                bx++;
+                mti.addElement(a, nx.getElement(a - bx));
+              }
             }
             else
             {
-              bx++;
-              mti.addElement(a, nx.getElement(a - bx));
+              if (a == 1) {
+                mti.addElement(a, ny.getElement(a - 1));
+              }
+              else
+              {
+                by++;
+                mti.addElement(a, ny.getElement(a - by));
+              }
             }
           }
-          else
-          {
-            if (a == 1) {
-              mti.addElement(a, ny.getElement(a - 1));
-            }
-            else
-            {
-              by++;
-              mti.addElement(a, ny.getElement(a - by));
-            }
-          }
-        }
+            
           
-        
-        mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-        feq_mt_md.setRow(1, mti); //adds the value of mt to the row 1 of the matrix
-        
-      //Calculating MD
-        IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
-        double ux = displacementOnPoint.getElement(0);
-        double uy = displacementOnPoint.getElement(1);
-        
-        IVector nx_ = shapeFunction.getRowInVectorForm(0);
-        nx_.scale(ux);
-        
-        IVector ny_ = shapeFunction.getRowInVectorForm(1);
-        ny_.scale(uy);
+          mti.scale(integrationPointsWeights.getElement(i) * (j)); 
+          feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
+          
+        //Calculating MD
+          IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          double ux = displacementOnPoint.getElement(0);
+          double uy = displacementOnPoint.getElement(1);
+          
+          IVector nx_ = shapeFunction.getRowInVectorForm(0);
+          nx_.scale(ux);
+          
+          IVector ny_ = shapeFunction.getRowInVectorForm(1);
+          ny_.scale(uy);
 
-        int cx = 0;
-        int cy = 1;
-        
-        for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          int cx = 0;
+          int cy = 1;
           
-          if (a % 2 == 0) {
-            if (a == 0) {
-              mdi.addElement(a, nx_.getElement(a));
+          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+            
+            if (a % 2 == 0) {
+              if (a == 0) {
+                mdi.addElement(a, nx_.getElement(a));
+              }
+              else
+              {
+                cx++;
+                mdi.addElement(a, nx_.getElement(a - cx));
+              }
             }
             else
             {
-              cx++;
-              mdi.addElement(a, nx_.getElement(a - cx));
+              if (a == 1) {
+                mdi.addElement(a, ny_.getElement(a - 1));
+              }
+              else
+              {
+                cy++;
+                mdi.addElement(a, ny_.getElement(a - cy));
+              }
             }
           }
-          else
-          {
-            if (a == 1) {
-              mdi.addElement(a, ny_.getElement(a - 1));
-            }
-            else
-            {
-              cy++;
-              mdi.addElement(a, ny_.getElement(a - cy));
-            }
-          }
-        }
+            
           
-        
-        mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
-        feq_mt_md.setRow(2, mdi); //adds the value of md to the row 2 of the matrix}
+          mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
+          feq_mt_md.setRowSum(3, mdi); //adds the value of md to the row 3 of the matrix}
         }
       }
 
@@ -1947,10 +1956,13 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
           n.transpose();
-          IVector feqi = n.mul(traction.add2(displacementOnPoint));
-          feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          IVector feqi_t = n.mul(traction);
+          IVector feqi_d = n.mul(displacementOnPoint);
+          feqi_t.scale(integrationPointsWeights.getElement(i) * (j));
+          feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
+          feq_mt_md.setRowSum(0,feqi_t); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
+          feq_mt_md.setRowSum(1,feqi_d);
           
           //Calculating MT
           IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
@@ -1993,7 +2005,7 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRow(1, mti); //adds the value of mt to the row 1 of the matrix
+          feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
           
         //Calculating MD
           IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
@@ -2036,7 +2048,7 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRow(2, mdi); //adds the value of md to the row 2 of the matrix
+          feq_mt_md.setRowSum(3, mdi); //adds the value of md to the row 3 of the matrix}
       }
 
     }
@@ -2117,10 +2129,13 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
           n.transpose();
-          IVector feqi = n.mul(traction.add2(displacementOnPoint));
-          feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          IVector feqi_t = n.mul(traction);
+          IVector feqi_d = n.mul(displacementOnPoint);
+          feqi_t.scale(integrationPointsWeights.getElement(i) * (j));
+          feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
+          feq_mt_md.setRowSum(0,feqi_t); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
+          feq_mt_md.setRowSum(1,feqi_d);
           
           //Calculating MT
           IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
@@ -2163,7 +2178,7 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRow(1, mti); //adds the value of mt to the row 1 of the matrix
+          feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
           
         //Calculating MD
           IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
@@ -2206,7 +2221,7 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRow(2, mdi); //adds the value of md to the row 2 of the matrix}
+          feq_mt_md.setRowSum(3, mdi); //adds the value of md to the row 3 of the matrix}
         }
       }
 
@@ -2283,10 +2298,13 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
           n.transpose();
-          IVector feqi = n.mul(traction.add2(displacementOnPoint));
-          feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          IVector feqi_t = n.mul(traction);
+          IVector feqi_d = n.mul(displacementOnPoint);
+          feqi_t.scale(integrationPointsWeights.getElement(i) * (j));
+          feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
+          feq_mt_md.setRowSum(0,feqi_t); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
+          feq_mt_md.setRowSum(1,feqi_d);
           
           //Calculating MT
           IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
@@ -2329,7 +2347,7 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRow(1, mti); //adds the value of mt to the row 1 of the matrix
+          feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
           
         //Calculating MD
           IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
@@ -2372,7 +2390,7 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRow(2, mdi); //adds the value of md to the row 2 of the matrix
+          feq_mt_md.setRowSum(3, mdi); //adds the value of md to the row 3 of the matrix}
         }
       }
 
@@ -2448,10 +2466,13 @@ public abstract class EquivalentNodalGeneralValue {
           IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
           n.transpose();
-          IVector feqi = n.mul(traction.add2(displacementOnPoint));
-          feqi.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRowSum(0,feqi); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          IVector feqi_t = n.mul(traction);
+          IVector feqi_d = n.mul(displacementOnPoint);
+          feqi_t.scale(integrationPointsWeights.getElement(i) * (j));
+          feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
+          feq_mt_md.setRowSum(0,feqi_t); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
+          feq_mt_md.setRowSum(1,feqi_d);
           
           //Calculating MT
           IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
@@ -2494,7 +2515,7 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRow(1, mti); //adds the value of mt to the row 1 of the matrix
+          feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
           
         //Calculating MD
           IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
@@ -2537,7 +2558,7 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRow(2, mdi); //adds the value of md to the row 2 of the matrix
+          feq_mt_md.setRowSum(3, mdi); //adds the value of md to the row 3 of the matrix}
         }
       } 
      }
