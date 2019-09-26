@@ -58,6 +58,9 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
+import javax.xml.namespace.QName;
+
+import org.apache.axiom.om.OMElement;
 
 /**
  * Solver Interface.
@@ -184,20 +187,27 @@ public class MeshfreeSolverInterface extends JFrame {
           }
         }
         if (fileChooser.getSelectedFile() != null && fileChooser.getSelectedFile().getName().endsWith(".xml")) {
-
+          
           path = fileChooser.getSelectedFile().getAbsolutePath();
           parentPath = fileChooser.getSelectedFile().getParent();
           name = fileChooser.getSelectedFile().getName();
           saveToPathTextField.setText(parentPath);
           loadPathTextField.setText(path);
-
+          
           try {
-            discreteModelPersistence = Persistence.CreateInstance(path);
-            discreteModelPersistence.fillInsaneFromFile(path);
-          } catch (Exception e) {
-            // TODO: handle exception
+            OMElement root = Persistence.readXmlFile(path);
+            String ns = root.getNamespace().getNamespaceURI();
+            OMElement elmDiscreteModel = root.getFirstChildWithName(new QName(ns, "DiscreteModel"));
+            if (!(elmDiscreteModel == null)) {
+              //Read the model type
+              String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
+              discreteModelPersistence = Persistence.createInstance(discreteModelType);
+              discreteModelPersistence.fillInsaneFromFile(path);
+            }
+          } catch (Exception e1) {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
           }
-
         } else if (fileChooser.getSelectedFile() != null && fileChooser.getSelectedFile().getName().endsWith(".dtm")) {
           path = fileChooser.getSelectedFile().getAbsolutePath();
           parentPath = fileChooser.getSelectedFile().getParent();
@@ -207,7 +217,7 @@ public class MeshfreeSolverInterface extends JFrame {
 
           try {
             dataModelPersistence = new DataModelPersistenceAsXml();
-            dataModelPersistence.fillDataModelFromFile(path);
+            dataModelPersistence.fillInsaneFromFile(path);
           } catch (Exception e) {
             e.printStackTrace();
           }
@@ -337,7 +347,7 @@ public class MeshfreeSolverInterface extends JFrame {
         // Generation of the discrete model
         dataModelPersistence.getDataManager().generateDiscreteModel();
         discreteModelPersistence = new DiscreteModelPersistenceAsXml();
-        discreteModelPersistence.setDiscreteModel(dataModelPersistence.getDataManager().getDiscreteModel());
+        ((DiscreteModelPersistenceAsXml) discreteModelPersistence).setDiscreteModel(dataModelPersistence.getDataManager().getDiscreteModel());
         discreteModelPersistence.setSolution(dataModelPersistence.getSolution());
       } catch (Exception e1) {
         e1.printStackTrace();
@@ -367,7 +377,7 @@ public class MeshfreeSolverInterface extends JFrame {
 
       // ------------------------------------------------------------------------
       // Writing the XML discrete model
-      discreteModelPersistence.init();
+      ((DiscreteModelPersistenceAsXml) discreteModelPersistence).init();
       // File newdirPath = new File(fileChooser.getSelectedFile().getPath().replaceAll(".dtm", "") + "-DiscreteModel");
       // newdirPath.mkdir();
       String path = fileChooser.getSelectedFile().getPath().replaceAll(saveName, "");
@@ -380,7 +390,7 @@ public class MeshfreeSolverInterface extends JFrame {
       // String modelName = aux + "-DiscreteModel";
       discreteModelPersistence.setPath(path);
       path += File.separator + aux + ".xml";
-      discreteModelPersistence.fillFileFromInputData();
+      ((DiscreteModelPersistenceAsXml) discreteModelPersistence).fillFileFromInputData();
       discreteModelPersistence.serializeTreeIntoXmlDocument(path);
       // discreteModelPersistence.fillCsvFilesFromInputData();
       // ------------------------------------------------------------------------
@@ -434,51 +444,8 @@ public class MeshfreeSolverInterface extends JFrame {
       discreteModelPersistence.setCsvBaseFileName(aux);
       discreteModelPersistence.fillCsvFilesFromInputData();
 
-      final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, discreteModelPersistence);
-      MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, discreteModelPersistence);
-      Thread t1 = new Thread(console);
-      t2 = new Thread(solver);
-      console.setCurrentThread(t2);
-      t1.start();
-      t2.start();
-      Thread n = new Thread() {
-        @Override
-        public void run() {
-          long startTime = System.currentTimeMillis();
-          String str = bundle.getString("siStartSolve");
-          console.getConsole().getTextArea().append(str + "\n\n");
-          while (t2.isAlive()) {
-            try {
-              sleep(100);
-            } catch (InterruptedException e) {
-              e.printStackTrace();
-            }
-          }
-          long endTime = System.currentTimeMillis();
-          double dif = (endTime - startTime) / 1000.0;
-          console.getConsole().getTextArea().append("\n" + bundle.getString("siSolvedIn") + " " + dif + " " + bundle.getString("siSeconds"));
-          console.getConsole().getTextArea().append("\n" + bundle.getString("siEndSolve"));
-          console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
-        }
-      };
-      n.start();
-    } else if (path != null && (path.endsWith("xml")) && coupledModelPersistence != null) {
-
-      // Solving the meshfree discrete model
-      String aux = saveName.replace(".xml", "");
-      coupledModelPersistence.setPath(savePath);
-      coupledModelPersistence.setSubPath(aux);
-      coupledModelPersistence.setFileName(aux);
-
-      // The csv path
-      File csvDirectoryPath = new File(coupledModelPersistence.getPath() + File.separator + aux + "-csv-results");
-      csvDirectoryPath.mkdir();
-      coupledModelPersistence.setCsvPath(csvDirectoryPath.getAbsolutePath());
-      coupledModelPersistence.setCsvBaseFileName(aux);
-      coupledModelPersistence.fillCsvFilesFromInputData();
-
-      final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, coupledModelPersistence);
-      MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, coupledModelPersistence);
+      final ShowMeshfreeConsoleWriter console = new ShowMeshfreeConsoleWriter(parent, ((DiscreteModelPersistenceAsXml) discreteModelPersistence));
+      MeshfreeSolverClass solver = new MeshfreeSolverClass(this.parent, ((DiscreteModelPersistenceAsXml) discreteModelPersistence));
       Thread t1 = new Thread(console);
       t2 = new Thread(solver);
       console.setCurrentThread(t2);

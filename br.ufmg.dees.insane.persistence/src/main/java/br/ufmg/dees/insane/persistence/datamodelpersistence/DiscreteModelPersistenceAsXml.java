@@ -287,7 +287,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
     if (!(elmDiscreteModel == null)) {
       //Read the model type
-      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "model")).trim();
+      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
 
       //Model instance
       this.discreteModel = (MeshfreeModel) Model.createInstance(discreteModelType);

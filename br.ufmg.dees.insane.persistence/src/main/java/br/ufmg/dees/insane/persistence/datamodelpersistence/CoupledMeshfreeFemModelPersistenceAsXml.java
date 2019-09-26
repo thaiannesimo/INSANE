@@ -119,11 +119,24 @@ import br.ufmg.dees.insane.model.discretevalues.DiscreteVolumeValue;
 import br.ufmg.dees.insane.model.femmodel.element.Bar;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.load.ElementAreaInitialStrainLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementAreaLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementAreaTemperatureVariationLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLineInitialStrainLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLineTemperatureVariationLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementVolumeInitialStrainLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementVolumeLoad;
+import br.ufmg.dees.insane.model.femmodel.load.ElementVolumeTemperatureVariationLoad;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
+import br.ufmg.dees.insane.model.femmodel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.hpcloudmodel.model.HpCloudModel;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
@@ -140,6 +153,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
+import br.ufmg.dees.insane.model.mfreemodel.MfreeModel;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
@@ -148,6 +162,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
@@ -156,6 +171,9 @@ import br.ufmg.dees.insane.util.radialfunction.ExponentialRf;
 import br.ufmg.dees.insane.util.radialfunction.MultiquadricRf;
 import br.ufmg.dees.insane.util.radialfunction.RadialFunction;
 import br.ufmg.dees.insane.util.radialfunction.UnitaryRadius;
+import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
+import br.ufmg.dees.insane.util.scalarfunction.HarmonicFunction;
+import br.ufmg.dees.insane.util.scalarfunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.xfem.Segment;
@@ -349,7 +367,9 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
           if (!(xmlElement == null)) {
             text = xmlElement.getText().trim();
             StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-            elm.addNode(this.getDiscreteModel().getNode(stk.nextToken()));
+            while (stk.hasMoreTokens()) {
+              elm.addNode(this.getDiscreteModel().getNode(stk.nextToken()));
+            }
           }
         } // end a Read "<Incidence ...>"
 
@@ -422,4 +442,168 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       } // end of each Element
     } // end of while (ElementListIter.hasNext())
   } // end of ElementListElement
+  
+/**  
+  @Override
+  public void fillLoadingsListFromFile(OMElement omElement, String ns) {
+    Node node;
+    FemLoading load;
+    LoadCombination loadComb;
+    ScalarFunction scalarFunction;
+    LoadCase loadCas;
+    OMElement xmlElement;
+    String text;
+    
+    try {
+
+      // ***TAGS FOR LOADING DATA INPUT***
+      // Read "<LoadingList ...>"
+      OMElement loadingListElement = omElement.getFirstChildWithName(new QName(ns, "LoadingList"));
+      if (!(loadingListElement == null)) {
+        Iterator<OMElement> loadingListIter = loadingListElement.getChildElements();
+        while (loadingListIter.hasNext()) {
+          OMElement loadingNode = loadingListIter.next();
+          // read each Loading
+          if (!(loadingNode == null) && (loadingNode.getLocalName().trim().equals("Loading"))) {
+            load = new FemLoading();
+            load.setLabel(loadingNode.getAttributeValue(new QName(null, "label")).trim());
+            // read all Loads
+            Iterator<OMElement> loadIter = loadingNode.getChildElements();
+            while (loadIter.hasNext()) {
+              // Read each "<NodeLoad ...>"
+              xmlElement = loadIter.next();
+              if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("NodeLoad"))) {
+                text = xmlElement.getText().trim();
+                node = this.getDiscreteModel().getNode(xmlElement.getAttributeValue(new QName(null, "node")).trim());
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                DoublePointValues dpv = new DoublePointValues();
+                int cont = stk.countTokens();
+                for (int i = 0; i < cont; i++) {
+                  dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+                }
+                load.setNodalValues(node, dpv);
+              } // end of Read each "<NodeLoad ...>"
+            }
+            this.getDiscreteModel().add(load);
+          }
+        }
+      }
+
+      // ***TAGS FOR LOADCOMBINATIONS DATA INPUT***
+
+      // Read "<ScalarFunctions ...>"
+      OMElement scalarFunctionsElement = omElement.getFirstChildWithName(new QName(ns, "ScalarFunctions"));
+      if (!(scalarFunctionsElement == null)) {
+        Iterator<OMElement> scalarFunctionsIter = scalarFunctionsElement.getChildElements();
+        while (scalarFunctionsIter.hasNext()) {
+          OMElement scalarFunctionNode = scalarFunctionsIter.next();
+          // read each ScalarFunction
+          if (!(scalarFunctionNode == null) && (scalarFunctionNode.getLocalName().trim().equals("ScalarFunction"))) {
+            text = scalarFunctionNode.getAttributeValue(new QName(null, "type")).trim();
+            String label = scalarFunctionNode.getAttributeValue(new QName(null, "label")).trim();
+            scalarFunction = null;
+            if (text.equals("ConstantFunction")) {
+              if (this.getDiscreteModel().getScalarFunction(label) == null) {
+                scalarFunction = new ConstantFunction();
+              }
+            } else if (text.equals("RampFunction")) {
+              if (this.getDiscreteModel().getScalarFunction(label) == null) {
+                scalarFunction = new RampFunction();
+              }
+            } else if (text.equals("HarmonicFunction")) {
+              if (this.getDiscreteModel().getScalarFunction(label) == null) {
+                scalarFunction = new HarmonicFunction();
+              }
+            } else {
+              throw new Exception("Invalid ScalarFunction Element");
+            }
+            scalarFunction.setLabel(label);
+
+            // Read "<Amplitude>"
+            xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Amplitude"));
+            if (!(xmlElement == null)) {
+              scalarFunction.setAmplitude(Double.parseDouble(xmlElement.getText().trim()));
+            } // end of Read "<Amplitude>"
+
+            // Read "<PhaseAngle>"
+            xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "PhaseAngle"));
+            if (!(xmlElement == null)) {
+              scalarFunction.setPhaseAngle(Double.parseDouble(xmlElement.getText().trim()));
+            } // end of Read "<PhaseAngle>"
+
+            // Read "<Period>"
+            xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Period"));
+            if (!(xmlElement == null)) {
+              scalarFunction.setPeriod(Double.parseDouble(xmlElement.getText().trim()));
+            } // end of Read "<Period>"
+
+            // Read "<Frequency>"
+            xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Frequency"));
+            if (!(xmlElement == null)) {
+              ((HarmonicFunction) scalarFunction).setFrequency(Double.parseDouble(xmlElement.getText().trim()));
+            } // end of Read "<Frequency>"
+
+            // Read "<EndAmplitude>"
+            xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "EndAmplitude"));
+            if (!(xmlElement == null)) {
+              ((RampFunction) scalarFunction).setEndAmplitude(Double.parseDouble(xmlElement.getText().trim()));
+            } // end of Read "<EndAmplitude>"
+
+            // Read "<Duration>"
+            xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Duration"));
+            if (!(xmlElement == null)) {
+              ((RampFunction) scalarFunction).setDuration(Double.parseDouble(xmlElement.getText().trim()));
+            } // end of Read "<Duration>"
+
+            // Read "<FunctionStart>"
+            xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "FunctionStart"));
+            if (!(xmlElement == null)) {
+              scalarFunction.setStart(Double.parseDouble(xmlElement.getText().trim()));
+            } // end of Read "<FunctionStart>"
+
+            // Read "<FunctionEnd>"
+            xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "FunctionEnd"));
+            if (!(xmlElement == null)) {
+              scalarFunction.setEnd(Double.parseDouble(xmlElement.getText().trim()));
+            } // end of Read "<FunctionEnd>"
+
+            this.getDiscreteModel().add(scalarFunction);
+          } // end of read each ScalarFunction
+        } // end of while (scalarFunctionsIter.hasNext())
+      } // end of scalarFunctionsElement
+
+      // Read "<LoadCombinations ...>"
+      OMElement loadCombinationsElement = omElement.getFirstChildWithName(new QName(ns, "LoadCombinations"));
+      if (!(loadCombinationsElement == null)) {
+        Iterator<OMElement> loadCombinationIter = loadCombinationsElement.getChildElements();
+        while (loadCombinationIter.hasNext()) {
+          OMElement loadCombinationNode = loadCombinationIter.next();
+          // read each LoadCombination
+          if (!(loadCombinationNode == null) && (loadCombinationNode.getLocalName().trim().equals("LoadCombination"))) {
+            loadCas = null;
+            loadComb = new LoadCombination();
+            loadComb.setLabel(loadCombinationNode.getAttributeValue(new QName(null, "label")).trim());
+            // read all LoadCases
+            Iterator<OMElement> loadCaseIter = loadCombinationNode.getChildElements();
+            while (loadCaseIter.hasNext()) {
+              // Read each "<LoadCase ...>"
+              xmlElement = loadCaseIter.next();
+              if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LoadCase"))) {
+                text = xmlElement.getText().trim();
+                loadCas = new LoadCase();
+                loadCas.setLabel(xmlElement.getAttributeValue(new QName(null, "loading")).trim());
+                loadCas.setIsIncremental(Boolean.parseBoolean(xmlElement.getAttributeValue(new QName(null, "inc")).trim()));
+                loadCas.setScalarFunction(this.getDiscreteModel().getScalarFunction(xmlElement.getAttributeValue(new QName(null, "scalarFunction")).trim()));
+                loadComb.add(loadCas);
+              } // end of Read each "<LoadCase ...>"
+            } // end of while (LoadCaseIter.hasNext()) {
+            this.getDiscreteModel().add(loadComb);
+          } // end of each LoadCombination
+        } // end of while (LoadCombinationIter.hasNext()) {
+      } // end of LoadCombinationsElement
+    } catch (Exception e) {
+      System.out.println("Error fill loadings.");
+    }
+  }
+  */
 }

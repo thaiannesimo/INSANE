@@ -85,17 +85,17 @@ public class MeshfreeSolverClass implements Runnable {
         } else {
           a = new SmoothedMeshfreeAssembler();
         }
-      } else if (this.dmP.getDiscreteModel() instanceof MeshfreeModel) {
-        if (dmP.getSolution().getSolverType().getIndex() == 200) {
-          a = new MeshfreeAssemblerSparse();
-        } else {
-          a = new MeshfreeAssembler();
-        }
       } else if (this.dmP.getDiscreteModel() instanceof CoupledMeshfreeFemModel) {
         if (dmP.getSolution().getSolverType().getIndex() == 200) {
           a = new FemAssemblerSparse();
         } else {
           a = new FemAssembler();
+        }
+      } else if (this.dmP.getDiscreteModel() instanceof MeshfreeModel) {
+        if (dmP.getSolution().getSolverType().getIndex() == 200) {
+          a = new MeshfreeAssemblerSparse();
+        } else {
+          a = new MeshfreeAssembler();
         }
       }
 

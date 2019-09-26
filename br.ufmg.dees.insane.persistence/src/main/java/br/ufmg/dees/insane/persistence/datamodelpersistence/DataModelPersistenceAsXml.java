@@ -1223,4 +1223,22 @@ public class DataModelPersistenceAsXml extends Persistence {
     this.dataManager = dataManager;
   }
 
+  @Override
+  public void setCsvPath(String absolutePath) {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void setCsvBaseFileName(String aux) {
+    // TODO Auto-generated method stub
+    
+  }
+
+  @Override
+  public void fillCsvFilesFromInputData() {
+    // TODO Auto-generated method stub
+    
+  }
+
 }

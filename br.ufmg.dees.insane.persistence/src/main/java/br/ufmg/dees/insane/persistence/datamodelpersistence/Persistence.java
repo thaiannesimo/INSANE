@@ -4200,7 +4200,7 @@ public abstract class Persistence extends Observable implements Observer {
    * @return The xml file root element - an Axiom OMElement object
    * @throws Exception An Exception can be thrown
    */
-  public OMElement readXmlFile(String filename) throws Exception {
+  public static OMElement readXmlFile(String filename) throws Exception {
     // create the parser
     XMLStreamReader parser;
     try {
@@ -4338,10 +4338,26 @@ public abstract class Persistence extends Observable implements Observer {
     // TODO Auto-generated method stub
 
   }
-
-  public static Persistence CreateInstance(String path2) {
-    // TODO Auto-generated method stub
-    return new CoupledMeshfreeFemModelPersistenceAsXml();
+  
+  /**
+   * Create an instance for each type of persistence.
+   * @param type of persistence
+   * @return instance of persistence
+   */
+  public static Persistence createInstance(String type) {
+    if (type.equals("CoupledMeshfreeFemModel")) {
+      return new CoupledMeshfreeFemModelPersistenceAsXml();
+    } else if (type.equals("MeshfreeModel")) {
+      return new DiscreteModelPersistenceAsXml();
+    } else {
+      return null;
+    }
   }
+
+  public abstract void setCsvPath(String absolutePath);
+
+  public abstract void setCsvBaseFileName(String aux);
+
+  public abstract void fillCsvFilesFromInputData();
 
 }
