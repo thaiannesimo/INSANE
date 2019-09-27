@@ -31,6 +31,8 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.MazarsDamage;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation2D;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -542,6 +544,66 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
     dgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.TDAMAGE, nonLocalValues.getElement(2));
     dgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.KAPPA, nonLocalValues.getElement(3));
     dgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.LOADING_FUNCTION, nonLocalValues.getElement(4));
+    
+    dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.SDAMAGE, nonLocalValues.getElement(1));
+    dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.TDAMAGE, nonLocalValues.getElement(2));
+    dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.KAPPA, nonLocalValues.getElement(3));
+    dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.LOADING_FUNCTION, nonLocalValues.getElement(4));
+    
+  }
+  
+  public void extrapolate(Degeneration currentDgn, ArrayList<Degeneration> previousDegenerations) {
+    ArrayList<INaturalCoords> dgnNatCoords = new ArrayList<INaturalCoords>();
+    ArrayList<Double> valuesEqvStrain = new ArrayList<Double>();
+    ArrayList<Double> valuesSdamage = new ArrayList<Double>();
+    ArrayList<Double> valuesTdamage = new ArrayList<Double>();
+    ArrayList<Double> valuesKappa = new ArrayList<Double>();
+    ArrayList<Double> valuesLoadingFunction = new ArrayList<Double>();
+    
+    for (int i = 0; i<previousDegenerations.size(); i++) {
+      Degeneration dgn = previousDegenerations.get(i);
+      dgnNatCoords.add(dgn.getRepresentation().getNaturalcoords());
+      double eqvStrain = (Double) dgn.getRepresentation().getConstitutiveVariables(SLFICMMazars.EQUIVALENT_STRAIN);
+      double sdamage = (Double) dgn.getRepresentation().getConstitutiveVariables(SLFICMMazars.SDAMAGE);
+      double tdamage = (Double) dgn.getRepresentation().getConstitutiveVariables(SLFICMMazars.TDAMAGE);
+      double kappa = (Double) dgn.getRepresentation().getConstitutiveVariables(SLFICMMazars.KAPPA);
+      double loadingFunction = (Double) dgn.getRepresentation().getConstitutiveVariables(SLFICMMazars.LOADING_FUNCTION);
+      
+      valuesEqvStrain.add(eqvStrain);
+      valuesSdamage.add(sdamage);
+      valuesTdamage.add(tdamage);
+      valuesKappa.add(kappa);
+      valuesLoadingFunction.add(loadingFunction);
+    }
+    
+    LagrangeanExtrapolation2D extraEqvStrain = new LagrangeanExtrapolation2D(dgnNatCoords, valuesEqvStrain);
+    LagrangeanExtrapolation2D extraSdamage = new LagrangeanExtrapolation2D(dgnNatCoords, valuesSdamage);
+    LagrangeanExtrapolation2D extraTdamage = new LagrangeanExtrapolation2D(dgnNatCoords, valuesTdamage);
+    LagrangeanExtrapolation2D extraKappa = new LagrangeanExtrapolation2D(dgnNatCoords, valuesKappa);
+    LagrangeanExtrapolation2D extraLoadingFunction = new LagrangeanExtrapolation2D(dgnNatCoords, valuesLoadingFunction);
+    
+    IPoint3d currentDgnNatCoords = new IPoint3d(currentDgn.getRepresentation().getNaturalcoords().getCsi1(), currentDgn.getRepresentation().getNaturalcoords().getCsi2());
+    
+    double extrapolatedValueEqvStrain = extraEqvStrain.extrapolateTo(currentDgnNatCoords);
+    double extrapolatedValueSdamage = extraSdamage.extrapolateTo(currentDgnNatCoords);
+    double extrapolatedValueTdamage = extraTdamage.extrapolateTo(currentDgnNatCoords);
+    double extrapolatedValueKappa = extraKappa.extrapolateTo(currentDgnNatCoords);
+    double extrapolatedValueLoadingFunction = extraLoadingFunction.extrapolateTo(currentDgnNatCoords);
+
+
+    currentDgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.EQUIVALENT_STRAIN, extrapolatedValueEqvStrain);
+    currentDgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.SDAMAGE, extrapolatedValueSdamage);
+    currentDgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.TDAMAGE, extrapolatedValueTdamage);
+    currentDgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.KAPPA, extrapolatedValueKappa);
+    currentDgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.LOADING_FUNCTION, extrapolatedValueLoadingFunction);
+    
+    currentDgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.EQUIVALENT_STRAIN, extrapolatedValueEqvStrain);
+    currentDgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.SDAMAGE, extrapolatedValueSdamage);
+    currentDgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.TDAMAGE, extrapolatedValueTdamage);
+    currentDgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.KAPPA, extrapolatedValueKappa);
+    currentDgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.LOADING_FUNCTION, extrapolatedValueLoadingFunction);
+    
   }
   
 }
