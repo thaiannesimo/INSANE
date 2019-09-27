@@ -7,6 +7,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
@@ -16,6 +17,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation2D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -23,8 +25,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalintegration.TriangularGaussPoint;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.ConstantDistribution;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
-import br.ufmg.dees.insane.util.statistics.distributionfunction.GaussianDistribution;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -76,7 +78,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     fillTriangulationData();
     createFictitiousElements();
     if(!this.getElementToRedefine().getConstitutiveModel().getClass().getSimpleName().equals(LinearElasticConstModel.class.getSimpleName())) {
-      extrapolateNonLinearData();
+      extrapolateNonLinearData2();
     }    
     getElementToRedefine().setRedefined(true);
   }
@@ -309,9 +311,9 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   public void extrapolateNonLinearData() {
     
     // Storing data from the distribution function
-    DistributionFunction distributionFunction = new GaussianDistribution();
+    DistributionFunction distributionFunction = new ConstantDistribution();
     distributionFunction.setConstant(1.0);
-    distributionFunction.setDiml(1.0);
+    distributionFunction.setDiml(0.3);
     
     // Storing data on current degenerations
     ListIterator<Degeneration> currentDgnList = this.getElementToRedefine().getDegenerations().listIterator();
@@ -348,6 +350,24 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       Degeneration dgn = this.getElementToRedefine().getDegenerations().get(i);
       UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) this.getElementToRedefine().getConstitutiveModel()).getFilter();
       filter.getDegenerationAverageValues(dgn, previousDegenerations);
+      //try {
+        //filter.updateConstitutivesVariables(this.getElementToRedefine().getPointInternalVariables(dgn), this.getElementToRedefine().getAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(), dgn.getRepresentation().getPreviousVariables());
+      //} catch (Exception e) {
+        //e.printStackTrace();
+      //}
+    }
+  }
+  
+  public void extrapolateNonLinearData2() {
+    for(int i = 0; i<this.getElementToRedefine().getDegenerations().size(); i++) {
+      Degeneration dgn = this.getElementToRedefine().getDegenerations().get(i);
+      UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) this.getElementToRedefine().getConstitutiveModel()).getFilter();
+      filter.extrapolate(dgn, previousDegenerations);
+      try {
+        filter.updateConstitutivesVariables(this.getElementToRedefine().getPointInternalVariables(dgn), this.getElementToRedefine().getAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(), dgn.getRepresentation().getPreviousVariables());
+      } catch (Exception e) {
+      e.printStackTrace();
+      }
     }
   }
 
