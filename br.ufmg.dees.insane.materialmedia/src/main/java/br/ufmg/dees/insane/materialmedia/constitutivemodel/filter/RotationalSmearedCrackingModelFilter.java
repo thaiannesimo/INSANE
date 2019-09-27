@@ -268,4 +268,10 @@ public class RotationalSmearedCrackingModelFilter extends ConstitutiveModelFilte
     
   }
 
+  @Override
+  public void extrapolate(Degeneration dgn, ArrayList<Degeneration> previousDegenerations) {
+    // TODO Auto-generated method stub
+    
+  }
+
 }
