@@ -292,4 +292,11 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
     // TODO Auto-generated method stub
     
   }
+
+  @Override
+  public void extrapolate(Degeneration dgn, ArrayList<Degeneration> previousDegenerations) {
+    // TODO Auto-generated method stub
+    
+  }
+
 }

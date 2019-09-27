@@ -198,4 +198,10 @@ public class SORotationalDamageFilter extends ConstitutiveModelFilter implements
     // TODO Auto-generated method stub
     
   }
+
+  @Override
+  public void extrapolate(Degeneration dgn, ArrayList<Degeneration> previousDegenerations) {
+    // TODO Auto-generated method stub
+    
+  }
 }

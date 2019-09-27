@@ -188,4 +188,10 @@ public class SOFixedDamageFilter extends ConstitutiveModelFilter implements Seri
     // TODO Auto-generated method stub
     
   }
+
+  @Override
+  public void extrapolate(Degeneration dgn, ArrayList<Degeneration> previousDegenerations) {
+    // TODO Auto-generated method stub
+    
+  }
 }

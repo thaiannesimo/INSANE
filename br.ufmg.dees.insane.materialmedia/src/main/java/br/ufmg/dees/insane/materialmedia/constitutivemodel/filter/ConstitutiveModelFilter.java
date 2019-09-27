@@ -79,4 +79,5 @@ public abstract class ConstitutiveModelFilter implements Serializable {
    */
   public abstract void getDegenerationAverageValues(Degeneration dgn, ArrayList<Degeneration> previousDegenerations);
   
+  public abstract void extrapolate(Degeneration dgn, ArrayList<Degeneration> previousDegenerations);
 }
