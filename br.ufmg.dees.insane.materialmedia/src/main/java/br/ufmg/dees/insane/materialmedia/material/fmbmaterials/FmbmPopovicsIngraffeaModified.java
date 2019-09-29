@@ -37,14 +37,14 @@ import java.util.HashMap;
  * @author Lívia Ramos
  * @since 15/09/2019
  */
-public class FmbmPopovicsDamage extends FractureMechanicsBasedMaterials implements Serializable, Documentable {
+public class FmbmPopovicsIngraffeaModified extends FractureMechanicsBasedMaterials implements Serializable, Documentable {
 
   private static final long serialVersionUID = 1L;
 
   /**
    * Constructs a Concrete Carreira Material in compression and Damage Material in tension.
    */
-  public FmbmPopovicsDamage() {
+  public FmbmPopovicsIngraffeaModified() {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(6, 1));
@@ -61,7 +61,7 @@ public class FmbmPopovicsDamage extends FractureMechanicsBasedMaterials implemen
    * @param ec ec
    * @param bth bth
    */
-  public FmbmPopovicsDamage(double e0, double ni, double lc, double gf, double fc, double ft, double ec, 
+  public FmbmPopovicsIngraffeaModified(double e0, double ni, double lc, double gf, double fc, double ft, double ec, 
       double bth, double alpha, double kref, double bethaRef, double s1, double eps1, double s2, double eps2) {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
