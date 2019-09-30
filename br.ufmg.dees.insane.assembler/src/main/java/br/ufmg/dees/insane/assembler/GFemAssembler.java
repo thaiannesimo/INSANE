@@ -503,7 +503,7 @@ public class GFemAssembler extends FemAssembler {
         
         GFemElement masterElement = ((GFemElement) element.getElementValues("GLOBAL_ELEMENT"));        
         int[] redEquationsofmaster = this.getElementEquations(masterElement);
-
+        //int j = masterElement.getNumberOfDegreesOfFreedom();
         
         IMatrix rpm = ((GFemElement) element).getRpmCauchy();
         //rpm.scale(kappaFactor);
@@ -516,14 +516,20 @@ public class GFemAssembler extends FemAssembler {
             efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(0,i));
             efv_aux.setElement(a - 1, efv_aux.getElement(a - 1) + rpm.getElement(1,i));
             
-            int b = redEquationsofmaster[i];
-            if (b > 0) {
-            
-         
-              eMT.setElement(b-1,eMT.getElement(b-1) +rpm.getElement(2,i));
-             
-              eMD.setElement(b-1,eMD.getElement(b-1) +rpm.getElement(3,i));             
-            }           
+            for (int j =0; j <masterElement.getNumberOfDegreesOfFreedom(); j++) {
+              
+              int b = redEquationsofmaster[j]; //problema: se nó estiver enriquecido o numero de
+              //graus de liberdade é diferente
+              
+              if (b > 0) {
+              
+           
+                eMT.setElement(b-1,eMT.getElement(b-1) +rpm.getElement(2,j));
+               
+                eMD.setElement(b-1,eMD.getElement(b-1) +rpm.getElement(3,j));             
+              }           
+            }
+           
           }                    
          }        
 //        efv.add(efv);
@@ -531,6 +537,15 @@ public class GFemAssembler extends FemAssembler {
       }
       double kappa = eMT.norm()/eMD.norm();
       //((GFemModel) this.getModel()).setKappaParameter(1E5);
+      //double kappa = kappa/10000;
+      //double kappa = kappa/1000;
+      //double kappa = kappa/100;
+      //double kappa = kappa/10;
+      //double kappa = kappa*10;
+      //double kappa = kappa*100;
+      //double kappa = kappa*1000;
+      //double kappa = kappa*10000;
+      
       ((GFemModel) this.getModel()).setKappaParameter(kappa);
       
       efv_aux.scale(kappa);

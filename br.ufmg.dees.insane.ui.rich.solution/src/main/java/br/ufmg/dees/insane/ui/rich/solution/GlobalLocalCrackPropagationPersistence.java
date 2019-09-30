@@ -26,7 +26,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\gabri\\Documents\\ArquivosEntrada";
+  static final String ROOT_PATH = "C:\\Users\\PC\\Desktop\\INSANE\\Crack Propagation\\Modo I";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -79,28 +79,29 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
 
     // Local Model properties
-    simulationManager.setDivisionsNumber(2);
-    simulationManager.setBoundaryInformationNumber(3);
+    simulationManager.setDivisionsNumber(3);
+    simulationManager.setBoundaryInformationNumber(5);
     simulationManager.setLocalSolverType(1);
     simulationManager.setGlobalSolverType(1);
-    simulationManager.setKappaParameter(0);
-    simulationManager.setPenaltyParameter(1E10);
+    //simulationManager.setKappaParameter(0);
+    simulationManager.setCauchy(true);
+    //simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setEvaluationModel("Local");
     // simulationManager.setKappaParameter(1E7);
 
     // MALHA LOCAL
-    simulationManager.setAdaptiveLocalModel(true);
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.5, 1.125, 0.0));
-    simulationManager.setLocalProblemHeight(0.6);
-    simulationManager.setLocalProblemWidth(1.2);
+    simulationManager.setAdaptiveLocalModel(true); //true = propagação de trinca p novo modelo local
+    //simulationManager.setLocalProblemCenterPoint(new IPoint3d(5.0, 8.0, 0.0));
+    //simulationManager.setLocalProblemHeight(3.0);
+    //simulationManager.setLocalProblemWidth(5.0);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
     simulationManager.setStableGlobalLocalEnrichment(false);
     System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
     // CONVERGÊNCIA DE KII: true apenas para modo misto
-    simulationManager.setConvergencekII(true);
+    simulationManager.setConvergencekII(false);
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
@@ -131,25 +132,25 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Enrichment
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    EnrichmentType enrich = new PolynomialEnrichment();
-    enrich.setLabel("Poly1");
-    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-    enrichmentParametersX.add(1);
-    enrichmentParametersX.add(0);
+//    EnrichmentType enrich = new PolynomialEnrichment();
+//    enrich.setLabel("Poly1");
+//    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+//    enrichmentParametersX.add(0);
+//    enrichmentParametersX.add(0);
+//
+//    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+//    enrichmentParametersY.add(0);
+//    enrichmentParametersY.add(0);
+//
+//    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+//    enrichmentParametersZ.add(0);
+//    enrichmentParametersZ.add(0);
+//
+//    enrich.setEnrichmentParameterX(enrichmentParametersX);
+//    enrich.setEnrichmentParameterY(enrichmentParametersY);
+//    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
 
-    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-    enrichmentParametersY.add(0);
-    enrichmentParametersY.add(1);
-
-    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
-    enrichmentParametersZ.add(0);
-    enrichmentParametersZ.add(0);
-
-    enrich.setEnrichmentParameterX(enrichmentParametersX);
-    enrich.setEnrichmentParameterY(enrichmentParametersY);
-    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-
-    enrichList.add(enrich);
+    //enrichList.add(enrich);
 
     simulationManager.setLocalEnrichmentsList(enrichList);
 
@@ -161,32 +162,32 @@ public class GlobalLocalCrackPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 3.5, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 8.0, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 2.356194;
+    double firstTheta = 0.0;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(0.3535, 3.1465, 0.0);
+    IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 5.497787;
+    double secondTheta = 3.141593;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
-    int fracModes = 4;
+    int fracModes = 4; //modos de fratura; 4 = modo I e II; 1: só calcula KI; 4: calcula KI e KII
     this.simulationManager.setFracModes(fracModes);
 
-    double interactIntegRadiusMultiplier = 2.0;
+    double interactIntegRadiusMultiplier = 2.0; //item 3.4 dissertação Gabriela
     this.simulationManager.setInteractIntegRadiusMultiplier(interactIntegRadiusMultiplier);
 
-    int singleOrDoubleCrackTip = 2;
+    int singleOrDoubleCrackTip = 1;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 0.370;
+    double crackIncrement = 0.333; //tamanho do elemento local
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 1;
+    int crackPropagationSteps = 10;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp
