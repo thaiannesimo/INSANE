@@ -107,16 +107,19 @@ public class CrossSection extends Degeneration implements Serializable {
       IVector strains = this.getMpInternalVariables(mpt.getLabel(), v);
       mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strains);
     }
-    double newLn = this.atualizaLn();
-    this.getRepresentation().getConstitutiveVariables().put(CrossSection.LN, newLn);
-    this.atualizaCoordenadas();
-    
     
     IMatrix aux = this.mountCs();
     IVector vec = aux.mul(v);
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, vec);
-  
+   
+    this.atualizaLn();
+    double newLn = (Double) this.getRepresentation().getConstitutiveVariables(CrossSection.LN);
+    double prevLn = (Double) this.getRepresentation().getPreviousVariables(CrossSection.LN);
+    if (newLn != prevLn) {
+      this.atualizaCoordenadas();
+    }
+    
     return vec;
   }
   
@@ -146,47 +149,50 @@ public class CrossSection extends Degeneration implements Serializable {
     return mptCompressao;
   }
   
-  public double atualizaLn() {
+  public void atualizaLn() {
     ArrayList<MaterialPoint> mpCompressao = this.percorreComprimidos();
     ArrayList<MaterialPoint> mpTracao = this.percorreTracionados();
     ArrayList<Double> distanceY = new ArrayList<>(); 
     double menorDistanceY = 0;
-    IPoint3d pointMpMenor = new IPoint3d(); 
-    double[] coordsZ = this.calculaZ();
+    MaterialPoint MpCompressao = new MaterialPoint(); 
+    MaterialPoint MpTracao = new MaterialPoint(); 
 
-    for (int i = 0; i < coordsZ.length; i++) {
-      for (int j = 0; j < mpCompressao.size(); j++) {
-        for (int k = 0; k < mpTracao.size(); k++) {
-          IPoint3d pointCompressao = mpCompressao.get(j).getPoint();
-          IPoint3d pointTracao = mpTracao.get(k).getPoint();
-          if (pointCompressao.getZ() == coordsZ[i] && pointTracao.getZ() == coordsZ[i]) {
-            distanceY.add(Math.abs(pointCompressao.getY()) - Math.abs(pointTracao.getY()));
-            if (distanceY.size() == 1) {
-              menorDistanceY = distanceY.get(0);
-              if (Math.abs(pointCompressao.getY()) < Math.abs(pointTracao.getY())) {
-                pointMpMenor = pointCompressao;
-              } else {
-                pointMpMenor = pointTracao;
-              }
-            } else if (Math.abs(distanceY.get(distanceY.size() - 1)) < Math.abs(menorDistanceY)) {
-              menorDistanceY = distanceY.get(distanceY.size() - 1);
-              if (Math.abs(mpCompressao.get(j).getPoint().getY()) < Math.abs(mpTracao.get(k).getPoint().getY())) {
-                pointMpMenor = pointCompressao;
-              } else {
-                pointMpMenor = pointTracao;
-              }
-
-            }
-          }
+    for (int i = 0; i < mpCompressao.size(); i++) {
+      for (int j = 0; j < mpTracao.size(); j++) {
+        IPoint3d pointCompressao = ((IPoint3d) mpCompressao.get(i).getConstitutiveVariables().get(OnePointConstModel.COORDS)); 
+        IPoint3d pointTracao = ((IPoint3d) mpTracao.get(j).getConstitutiveVariables().get(OnePointConstModel.COORDS));
+        if (pointCompressao.getY() != pointTracao.getY()) {
+          distanceY.add(pointCompressao.distance(pointTracao));
+        }
+        if (distanceY.size() == 1) {
+          menorDistanceY = distanceY.get(0);
+          MpCompressao = mpCompressao.get(i);
+          MpTracao = mpTracao.get(j);
+        } else if (Math.abs(distanceY.get(distanceY.size() - 1)) < Math.abs(menorDistanceY)) {
+          menorDistanceY = distanceY.get(distanceY.size() - 1);
+          MpCompressao = mpCompressao.get(i);
+          MpTracao = mpTracao.get(j);
         }
       }
     }
+    
     double newln = 0;
-    if (menorDistanceY != 0) {
-      newln = menorDistanceY / 2 + pointMpMenor.getY();
+    if (Math.abs(MpCompressao.getPoint().getY()) != Math.abs(MpTracao.getPoint().getY())) {
+      double yMpCompressao = ((IPoint3d) MpCompressao.getConstitutiveVariables().get(OnePointConstModel.COORDS)).getY();
+      double yMpTracao = ((IPoint3d) MpTracao.getConstitutiveVariables().get(OnePointConstModel.COORDS)).getY(); 
+      if (yMpCompressao < 0 && yMpTracao < 0 && Math.abs(yMpCompressao) < Math.abs(yMpTracao)) {
+        newln = - menorDistanceY / 2 + yMpCompressao;
+      } else if (yMpCompressao < 0 && yMpTracao < 0 && Math.abs(yMpCompressao) > Math.abs(yMpTracao)) {
+        newln = - menorDistanceY / 2 + yMpTracao;
+      } else if (yMpCompressao > 0 && yMpTracao > 0 && Math.abs(yMpCompressao) < Math.abs(yMpTracao)){
+        newln = menorDistanceY / 2 + yMpCompressao;
+      } else if (yMpCompressao > 0 && yMpTracao > 0 && Math.abs(yMpCompressao) > Math.abs(yMpTracao)) {
+        newln = menorDistanceY / 2 + yMpTracao;
+
+      }
     }
+    
     this.getRepresentation().getConstitutiveVariables().put(CrossSection.LN, newln);
-    return newln;
   }
   
   public double[] calculaZ() {
@@ -220,8 +226,8 @@ public class CrossSection extends Degeneration implements Serializable {
     while (mps.hasNext()) {
       MaterialPoint mpt = mps.next();
       double mptY = ((IPoint3d) mpt.getConstitutiveVariables().get(OnePointConstModel.COORDS)).getY();
-      double newLN = ((Double) this.getRepresentation().getConstitutiveVariables().get(CrossSection.LN));
-      double newcoord = mptY - newLN;
+      double newLn = ((Double) this.getRepresentation().getConstitutiveVariables().get(CrossSection.LN));
+      double newcoord = mptY - newLn;
       double[] newcoords = new double[3];
       newcoords[0] = mpt.getPoint().getX();
       newcoords[1] = newcoord;
@@ -247,8 +253,8 @@ public class CrossSection extends Degeneration implements Serializable {
     this.getRepresentation().setPreviousVariables(new HashMap<Object, Object>(1));
     this.getRepresentation().getPreviousVariables().put(CrossSection.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
     this.getRepresentation().getConstitutiveVariables().put(CrossSection.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
-    this.getRepresentation().getPreviousVariables().put(CrossSection.LN, new IVector(2));
-    this.getRepresentation().getConstitutiveVariables().put(CrossSection.LN, new IVector(2));
+    this.getRepresentation().getPreviousVariables().put(CrossSection.LN, new Double(0.0));
+    this.getRepresentation().getConstitutiveVariables().put(CrossSection.LN, new Double(0.0));
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     while (mps.hasNext()) {
       MaterialPoint mp = mps.next();

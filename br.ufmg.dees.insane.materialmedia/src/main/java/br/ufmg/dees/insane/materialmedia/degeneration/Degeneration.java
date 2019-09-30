@@ -27,11 +27,13 @@
 package br.ufmg.dees.insane.materialmedia.degeneration;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.OnePointConstModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.util.geometricproperties.DomainDiscretizedGeometricProperties;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometricproperties.IGeometricPoint;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
@@ -372,9 +374,9 @@ public abstract class Degeneration implements Serializable {
    */
   public IVector getMpInternalVariables(String mplabel, IVector dgintvar, MaterialPoint mp) {
     IMatrix pointCoords = new IMatrix(3, 1);
-    pointCoords.setElement(0, 0, mp.getPoint().getX());
-    pointCoords.setElement(1, 0, mp.getPoint().getY());
-    pointCoords.setElement(2, 0, mp.getPoint().getZ());
+    pointCoords.setElement(0, 0, ((IPoint3d) mp.getConstitutiveVariables().get(OnePointConstModel.COORDS)).getX());
+    pointCoords.setElement(1, 0, ((IPoint3d) mp.getConstitutiveVariables().get(OnePointConstModel.COORDS)).getY());
+    pointCoords.setElement(2, 0, ((IPoint3d) mp.getConstitutiveVariables().get(OnePointConstModel.COORDS)).getZ());
     IMatrix aux2 = mp.getContinuousPointModel().getInternalVariableOperator(null, null, null, pointCoords);
     return aux2.mul(dgintvar);
   }
