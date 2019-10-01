@@ -521,8 +521,7 @@ public class GFemAssembler extends FemAssembler {
               int b = redEquationsofmaster[j];
               
               if (b > 0) {
-              
-           
+                         
                 eMT.setElement(b-1,eMT.getElement(b-1) +rpm.getElement(2,j));
                
                 eMD.setElement(b-1,eMD.getElement(b-1) +rpm.getElement(3,j));             

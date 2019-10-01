@@ -101,7 +101,7 @@ public class GlobalLocalCrackPropagationPersistence {
     System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
     // CONVERGÊNCIA DE KII: true apenas para modo misto
-    simulationManager.setConvergencekII(false);
+    simulationManager.setConvergencekII(true);
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
@@ -187,7 +187,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double crackIncrement = 0.333; //tamanho do elemento local
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 7;
+    int crackPropagationSteps = 10;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp
