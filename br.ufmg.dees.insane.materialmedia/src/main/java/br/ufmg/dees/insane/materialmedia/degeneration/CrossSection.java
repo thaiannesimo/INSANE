@@ -246,6 +246,16 @@ public class CrossSection extends Degeneration implements Serializable {
       mp.update();
     }
   }
+  
+  @Override
+  public IVector getMpInternalVariables(String mplabel, IVector dgintvar, MaterialPoint mp) {
+    IMatrix pointCoords = new IMatrix(3, 1);
+    pointCoords.setElement(0, 0, ((IPoint3d) mp.getConstitutiveVariables().get(OnePointConstModel.COORDS)).getX());
+    pointCoords.setElement(1, 0, ((IPoint3d) mp.getConstitutiveVariables().get(OnePointConstModel.COORDS)).getY());
+    pointCoords.setElement(2, 0, ((IPoint3d) mp.getConstitutiveVariables().get(OnePointConstModel.COORDS)).getZ());
+    IMatrix aux2 = mp.getContinuousPointModel().getInternalVariableOperator(null, null, null, pointCoords);
+    return aux2.mul(dgintvar);
+  }
 
   @Override
   public void init() {

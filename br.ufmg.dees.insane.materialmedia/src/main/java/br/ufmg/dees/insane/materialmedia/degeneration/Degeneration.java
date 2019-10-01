@@ -372,15 +372,17 @@ public abstract class Degeneration implements Serializable {
    * @param mp material point.
    * @return The IVector containing the InternalVariables in a provided material point.
    */
+ 
   public IVector getMpInternalVariables(String mplabel, IVector dgintvar, MaterialPoint mp) {
     IMatrix pointCoords = new IMatrix(3, 1);
-    pointCoords.setElement(0, 0, ((IPoint3d) mp.getConstitutiveVariables().get(OnePointConstModel.COORDS)).getX());
-    pointCoords.setElement(1, 0, ((IPoint3d) mp.getConstitutiveVariables().get(OnePointConstModel.COORDS)).getY());
-    pointCoords.setElement(2, 0, ((IPoint3d) mp.getConstitutiveVariables().get(OnePointConstModel.COORDS)).getZ());
+    pointCoords.setElement(0, 0, ((IPoint3d) mp.getPoint()).getX());
+    pointCoords.setElement(1, 0, ((IPoint3d) mp.getPoint()).getY());
+    pointCoords.setElement(2, 0, ((IPoint3d) mp.getPoint()).getZ());
     IMatrix aux2 = mp.getContinuousPointModel().getInternalVariableOperator(null, null, null, pointCoords);
     return aux2.mul(dgintvar);
   }
-
+  
+  
   /**
    * Returns the Dual Internal Variables in a provided material point.
    * @param mplabel The material point.
