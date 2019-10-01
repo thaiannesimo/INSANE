@@ -149,7 +149,7 @@ public class GlobalSetuperGfem extends GlobalSetuper {
     // defined
     // in the scope of getGlobalElementsForAdaptiveLocalModel() -
     // LocalSetuperGfem class.
-    if (simulationManager.isAdaptiveLocalModel()) {
+    if (!simulationManager.isAdaptiveLocalModel()) {
 
       ArrayList<IPoint3d> polygonVertices = ((LocalSetuperGfem) simulationManager.getLocalProblemSetuper()).getLocalProblemPolygon();
 
@@ -190,41 +190,6 @@ public class GlobalSetuperGfem extends GlobalSetuper {
         }
 
       }
-    
-    
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(16));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(17));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(82));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(119));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(18));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(19));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(16));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(83));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(120));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(20));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(21));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(84));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(121));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(22));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(23));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(85));
-//    globalEnrichedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(122));
-    
-    
-//
-      globalEnrichedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(300));
-      globalEnrichedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(301));
-      globalEnrichedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(302));
-      globalEnrichedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(303));
-      globalEnrichedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(304));
-      globalEnrichedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(305));
-      globalEnrichedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(306));
-      globalEnrichedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(307));
-      globalEnrichedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(308));
-      globalEnrichedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(309));
-      globalEnrichedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(310));
-      globalEnrichedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(311));
-      globalEnrichedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(312));
 
       simulationManager.setGlobalEnrichedNodes(globalEnrichedNodes);
     }

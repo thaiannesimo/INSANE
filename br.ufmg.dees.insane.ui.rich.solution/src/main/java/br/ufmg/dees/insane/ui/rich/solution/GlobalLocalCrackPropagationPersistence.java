@@ -91,16 +91,16 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // MALHA LOCAL
     simulationManager.setAdaptiveLocalModel(true);
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.5, 3.18, 0.0));
-    simulationManager.setLocalProblemHeight(1.5);
-    simulationManager.setLocalProblemWidth(4.0);
+//    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.5, 3.30 ,0.0));
+//    simulationManager.setLocalProblemHeight(1.40);
+//    simulationManager.setLocalProblemWidth(4.0);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
-    simulationManager.setStableGlobalLocalEnrichment(false);
+    simulationManager.setStableGlobalLocalEnrichment(true);
     System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
     // CONVERGÊNCIA DE KII: true apenas para modo misto
-    simulationManager.setConvergencekII(true);
+    simulationManager.setConvergencekII(false);
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
@@ -183,10 +183,10 @@ public class GlobalLocalCrackPropagationPersistence {
     int singleOrDoubleCrackTip = 1;
     this.simulationManager.setSingleOrDoubleCrackTip(singleOrDoubleCrackTip);
 
-    double crackIncrement = 0.370;
+    double crackIncrement = 0.083;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 1;
+    int crackPropagationSteps = 8;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp
