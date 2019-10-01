@@ -518,8 +518,7 @@ public class GFemAssembler extends FemAssembler {
             
             for (int j =0; j <masterElement.getNumberOfDegreesOfFreedom(); j++) {
               
-              int b = redEquationsofmaster[j]; //problema: se nó estiver enriquecido o numero de
-              //graus de liberdade é diferente
+              int b = redEquationsofmaster[j];
               
               if (b > 0) {
               

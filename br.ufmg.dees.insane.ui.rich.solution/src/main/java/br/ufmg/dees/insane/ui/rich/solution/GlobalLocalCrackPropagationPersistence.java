@@ -187,7 +187,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double crackIncrement = 0.333; //tamanho do elemento local
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 10;
+    int crackPropagationSteps = 7;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp
