@@ -7,7 +7,6 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFICMMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
@@ -17,7 +16,6 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
-import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation2D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -25,8 +23,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.numericalintegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalintegration.TriangularGaussPoint;
-import br.ufmg.dees.insane.util.statistics.distributionfunction.ConstantDistribution;
 import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.GaussianDistribution;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -78,7 +76,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     fillTriangulationData();
     createFictitiousElements();
     if(!this.getElementToRedefine().getConstitutiveModel().getClass().getSimpleName().equals(LinearElasticConstModel.class.getSimpleName())) {
-      extrapolateNonLinearData2();
+      extrapolateNonLinearData();
     }    
     getElementToRedefine().setRedefined(true);
   }
@@ -311,7 +309,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   public void extrapolateNonLinearData() {
     
     // Storing data from the distribution function
-    DistributionFunction distributionFunction = new ConstantDistribution();
+    DistributionFunction distributionFunction = new GaussianDistribution();
     distributionFunction.setConstant(1.0);
     distributionFunction.setDiml(0.3);
     
