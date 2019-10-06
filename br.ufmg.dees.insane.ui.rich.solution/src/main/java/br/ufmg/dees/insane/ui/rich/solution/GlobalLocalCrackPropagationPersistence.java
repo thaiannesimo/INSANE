@@ -26,7 +26,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\PC\\Desktop\\INSANE\\Crack Propagation\\Modo Misto";
+  static final String ROOT_PATH = "C:\\Users\\PC\\Desktop\\INSANE\\Crack Propagation\\Modo I";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -80,12 +80,12 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Local Model properties
     simulationManager.setDivisionsNumber(3);
-    simulationManager.setBoundaryInformationNumber(3);
+    simulationManager.setBoundaryInformationNumber(5);
     simulationManager.setLocalSolverType(1);
     simulationManager.setGlobalSolverType(1);
     //simulationManager.setKappaParameter(0);
-    //simulationManager.setCauchy(true);
-    simulationManager.setPenaltyParameter(1E10);
+    simulationManager.setCauchy(true);
+    //simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setEvaluationModel("Local");
     // simulationManager.setKappaParameter(1E7);
@@ -101,7 +101,7 @@ public class GlobalLocalCrackPropagationPersistence {
     System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
     // CONVERGÊNCIA DE KII: true apenas para modo misto
-    simulationManager.setConvergencekII(true);
+    simulationManager.setConvergencekII(false);
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
@@ -132,23 +132,23 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Enrichment
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    EnrichmentType enrich = new PolynomialEnrichment();
-    enrich.setLabel("Poly1");
-    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-    enrichmentParametersX.add(1);
-    enrichmentParametersX.add(0);
-
-    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-    enrichmentParametersY.add(0);
-    enrichmentParametersY.add(1);
-
-    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
-    enrichmentParametersZ.add(0);
-    enrichmentParametersZ.add(0);
-
-    enrich.setEnrichmentParameterX(enrichmentParametersX);
-    enrich.setEnrichmentParameterY(enrichmentParametersY);
-    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+//    EnrichmentType enrich = new PolynomialEnrichment();
+//    enrich.setLabel("Poly1");
+//    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+//    enrichmentParametersX.add(1);
+//    enrichmentParametersX.add(0);
+//
+//    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+//    enrichmentParametersY.add(0);
+//    enrichmentParametersY.add(1);
+//
+//    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+//    enrichmentParametersZ.add(0);
+//    enrichmentParametersZ.add(0);
+//
+//    enrich.setEnrichmentParameterX(enrichmentParametersX);
+//    enrich.setEnrichmentParameterY(enrichmentParametersY);
+//    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
 
     //enrichList.add(enrich);
 
