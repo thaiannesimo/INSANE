@@ -260,6 +260,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       sel.setBVector(new IVector(assembler.getSizeOfXp()));
 
       sel.subFromBVector(assembler.getEu());
+      sel.subFromBVector(assembler.getHu());
       sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
       sel.subFromBVector(assembler.getNu());
@@ -303,9 +304,9 @@ public class SteadyState extends Solution implements Observer, Serializable {
     return (fed);
   }
 
-  @Override
-  public void addObserver(Observer arg0) {
-  }
+//  @Override
+//  public void addObserver(Observer arg0) {
+//  }
 
   @Override
   public LoadCombination getLoadCombination() {
