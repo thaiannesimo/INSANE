@@ -48,6 +48,8 @@ public class SharedModelThermoMecDataManager extends ThermoMechanicalDataManager
    */
   private void setModel(Model model) {
     this.model = model;
+    this.thermalModel = this.model;
+    this.mechanicalModel = this.model;
     super.addModel(MODEL, model);
   }
 
@@ -88,6 +90,8 @@ public class SharedModelThermoMecDataManager extends ThermoMechanicalDataManager
    * @param model the model to be shared by both physics
    */
   public void setThermalModel(Model model) {
+    this.model = model;
+    this.thermalModel = model;
     this.setModel(model);
   }
   
@@ -104,6 +108,8 @@ public class SharedModelThermoMecDataManager extends ThermoMechanicalDataManager
    * @param model the model to be shared by both physics
    */
   public void setMechanicalModel(Model model) {
+    this.model = model;
+    this.mechanicalModel = model;
     this.setModel(model);    
   }
   
