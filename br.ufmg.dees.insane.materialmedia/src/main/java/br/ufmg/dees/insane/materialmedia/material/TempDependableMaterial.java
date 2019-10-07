@@ -46,7 +46,7 @@ public abstract class TempDependableMaterial extends Material implements Tempera
   
   
   protected Material material; //The inner object that will be temperature dependent.
-  protected Double temperature; //The temperature at which the properties are evaluated.
+  protected double temperature; //The temperature at which the properties are evaluated.
   
   public Material getMaterial() {
     return material;
