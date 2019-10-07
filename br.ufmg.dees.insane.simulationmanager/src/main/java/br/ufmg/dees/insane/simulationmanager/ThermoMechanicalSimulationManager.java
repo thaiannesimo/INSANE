@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.simulationmanager;
 
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Observable;
 import java.util.Observer;
@@ -60,6 +59,10 @@ public abstract class ThermoMechanicalSimulationManager extends FemSimulationMan
   private FemLoading constTempVarLoading;
   private FemLoading propTempVarLoading;
   private boolean continueAnalysis;
+  private final int filesWritingInterval = 1000;
+  private int ThermalFileCont;
+  private int MecFileCont;
+  private boolean skipMechanicalSolution;
   
   public static final String THERMO_MECHANICAL_SOLUTION = "THERMO_MECHANICAL_SOLUTION";
 
@@ -67,6 +70,9 @@ public abstract class ThermoMechanicalSimulationManager extends FemSimulationMan
     this.thermalSolutionObserver = new ThermalSolutionObserver();
     this.mechanicalSolutionObserver = new MechanicalSolutionObserver();
     this.continueAnalysis = true; //reset this variable for the next combination
+    this.ThermalFileCont = 0;
+    this.MecFileCont = 0;
+    this.skipMechanicalSolution = false;
   }
   
   /**
@@ -79,15 +85,31 @@ public abstract class ThermoMechanicalSimulationManager extends FemSimulationMan
     this.mechanicalSolution = solution.getMechanicalSolution();
     this.addSolution(THERMO_MECHANICAL_SOLUTION, solution);
   }
+  
+  /**
+   * Set the thermal observer on the thermal object
+   * dispatching the update method
+   * @param thermalObserver The observer of the thermal analysis
+   */
+  protected void setThermalObserver(Observer thermalObserver) {
+    this.thermalSolution.addObserver(thermalObserver);    
+  }
+  
+  /**
+   * Set the mechanical observer on the mechanical object
+   * dispatching the update method
+   * @param mechanicalObserver The observer of the mechanical analysis
+   */
+  protected void setMechanicalObserver(Observer mechanicalObserver) {
+    this.mechanicalSolution.addObserver(mechanicalObserver);
+  }  
 
   @Override
   protected void solveCombinations() {
 
     //Register the observers of the solution objects:
-    this.thermalSolution.addObserver(this.thermalSolutionObserver);
-    this.mechanicalSolution.addObserver(this.mechanicalSolutionObserver);
-
-    //MultiphysicsSet activeMultiphysicsBcSet;
+    setThermalObserver(this.thermalSolutionObserver);
+    setMechanicalObserver(this.mechanicalSolutionObserver);
 
     Iterator<MultiphysicsSet> multiphysicsBcSetIterator = dataManager.getConditions()
         .getBoundaryConditionsSetsList(Conditions.multiphysicsBcs).iterator();        
@@ -231,9 +253,19 @@ public abstract class ThermoMechanicalSimulationManager extends FemSimulationMan
      * and solves the mechanical problem. 
      */
     public void update(Observable o, Object arg) {
-    
-      //Generate the thermal output file
-      generateThermalOutputFile(dataManager.getThermalModel(), thermalSolution, thermalSolution.getLoadCombination());
+                
+      if( (ThermalFileCont % filesWritingInterval == 0) ) {
+        System.out.println("writing file " + ThermalFileCont + " from the thermal analysis");
+        //Generate the thermal output file
+        generateThermalOutputFile(dataManager.getThermalModel(), thermalSolution, thermalSolution.getLoadCombination());
+        ThermalFileCont++;
+        skipMechanicalSolution = false;
+      } else {
+        System.out.println("skipping file " + ThermalFileCont + " from the thermal analysis");
+        ThermalFileCont++;
+        skipMechanicalSolution = true;
+      }
+      
       
       if (continueAnalysis) {
         //Add the temperature variation relative to the initial temperatures
@@ -246,7 +278,12 @@ public abstract class ThermoMechanicalSimulationManager extends FemSimulationMan
         setCurrentTemperaturesOnMechanicalModel();
               
         //Solve the mechanical problem
-        solveMechanicalProblem(activeMultiphysicsBcSet);
+        if (! skipMechanicalSolution) {
+          solveMechanicalProblem(activeMultiphysicsBcSet);          
+        } else {
+          System.out.println("mechanical solution skipped");
+          MecFileCont++;
+        }       
         
         //Remove the auxiliary constant temperature variation loading
         removeAuxiliaryTempVarLoadCase(constTempVarLoading.getLabel(), activeMultiphysicsBcSet.getMechanicalSetId());
@@ -275,8 +312,16 @@ public abstract class ThermoMechanicalSimulationManager extends FemSimulationMan
 
     @Override
     public void update(Observable o, Object arg) {
-      //Generate the mechanical output file
-      generateMechanicalOutputFile(dataManager.getMechanicalModel(), mechanicalSolution, mechanicalSolution.getLoadCombination());   
+      
+      if( (MecFileCont % filesWritingInterval == 0) ) {
+        //Generate the mechanical output file
+        System.out.println("writing file " + MecFileCont + " from the mechanical analysis");
+        generateMechanicalOutputFile(dataManager.getMechanicalModel(), mechanicalSolution, mechanicalSolution.getLoadCombination());   
+        MecFileCont++;
+      } else {
+        System.out.println("skipping file " + MecFileCont + " from the mechanical analysis");
+        MecFileCont++;
+      }
 
       //In the case of a non-linear mechanical solution, check if it converged
       if (o instanceof StaticEquilibriumPath) {
