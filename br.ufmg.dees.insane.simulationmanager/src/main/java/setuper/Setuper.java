@@ -76,8 +76,6 @@ public abstract class Setuper  implements Serializable {
    */
   public void setUpAssembler(Model model, Solution solution) {
     Assembler assembler = initAssembler(model, solution);
-    //Set the model on the assembler
-    assembler.setModel(model);   
     //Set the solution on the assembler:
     solution.setAssembler(assembler);
   }
