@@ -340,12 +340,14 @@ import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.InfluenceLine;
 import br.ufmg.dees.insane.solution.LinearHeatTransferNewmarkBeta;
+import br.ufmg.dees.insane.solution.LinearQuasiStatic;
 import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
 import br.ufmg.dees.insane.solution.MultiphysicsSolution;
 import br.ufmg.dees.insane.solution.NewmarkBeta;
 import br.ufmg.dees.insane.solution.NonIncrementalEqPath;
+import br.ufmg.dees.insane.solution.NonLinearHeatTransferNewmarkBeta;
 import br.ufmg.dees.insane.solution.NonLinearNewmarkBeta;
 import br.ufmg.dees.insane.solution.NonLinearWilsonTheta;
 import br.ufmg.dees.insane.solution.QuasiStaticEquilibriumPath;
@@ -1566,6 +1568,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     try {
       if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
         solution = new SteadyState();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("LinearQuasiStatic")) {
+        solution = new LinearQuasiStatic();       
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("InfluenceLine")) {
         solution = new InfluenceLine();
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("StaticEquilibriumPath")) {
@@ -1592,6 +1596,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         solution = new NonLinearWilsonTheta();
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("LinearHeatTransferNewmarkBeta")) {
         solution = new LinearHeatTransferNewmarkBeta();
+      } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLinearHeatTransferNewmarkBeta")) {
+        solution = new NonLinearHeatTransferNewmarkBeta();
       } else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocal")) {
         solution = new GlobalLocal();
         ((GlobalLocal) solution).setGlobalPath(fileName);
@@ -2063,7 +2069,11 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         if (solution instanceof DynamicEquilibriumPath) {
           ((NewmarkBeta) solution).setNewmarkFactor(Double.parseDouble(text));
         } else if (solution instanceof ThermalDirectIntegration) {
-          ((LinearHeatTransferNewmarkBeta) solution).setNewmarkFactor(Double.parseDouble(text));
+          if (solution instanceof LinearHeatTransferNewmarkBeta) {
+            ((LinearHeatTransferNewmarkBeta) solution).setNewmarkFactor(Double.parseDouble(text));
+          } else if (solution instanceof NonLinearHeatTransferNewmarkBeta) {
+            ((NonLinearHeatTransferNewmarkBeta) solution).setNewmarkFactor(Double.parseDouble(text));
+          }         
         }  
       }
 
