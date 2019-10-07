@@ -44,6 +44,9 @@ import setuper.SinglePhysicsFemSetuper;
  * @modified June 2018
  */
 public final class SinglePhysicsFemSimManager extends FemSimulationManager {
+  
+  //Auxiliary variables
+  private int fileSeq, filePrintInterval;
 
   //Local references
   private Solution solution;
@@ -66,6 +69,8 @@ public final class SinglePhysicsFemSimManager extends FemSimulationManager {
   public SinglePhysicsFemSimManager() {
     super();
     this.initDataManager();
+    fileSeq = 0;
+    filePrintInterval = 1000;
   }
   
   /**
@@ -94,13 +99,13 @@ public final class SinglePhysicsFemSimManager extends FemSimulationManager {
     this.addDataManager(DATA_MANAGER, dataManager);
   }
 
-  @Override
-  public void solve() {
-    //Register itself to hear the events dispatched by the solution object
-    this.solution.addObserver(this);
-    //Call the solve method implemented on the superclass
-    super.solve();
-  }
+//  @Override
+//  public void solve() {
+//    //Register itself to hear the events dispatched by the solution object
+//    //this.solution.addObserver(this);
+//    //Call the solve method implemented on the superclass
+//    super.solve();
+//  }
 
   /**
    * Auxiliary method for looping over the combinations, solving each one.
@@ -145,14 +150,21 @@ public final class SinglePhysicsFemSimManager extends FemSimulationManager {
   public void setSolution(Solution solution) {
     this.solution = solution;
     super.addSolution(SOLUTION, solution);
+    this.solution.addObserver(this);
+    //this.dataManager.getModel().addObserver(this);
   }
 
   @Override
   public void update(Observable o, Object arg) {
-    generateOutput(
-        dataManager.getModel(),
-        solution,
-        solution.getLoadCombination());
+    if (fileSeq % filePrintInterval == 0) {
+      generateOutput(
+          dataManager.getModel(),
+          solution,
+          solution.getLoadCombination());
+      fileSeq++;
+    } else {
+      fileSeq++;
+    }
   }
 
   @Override
