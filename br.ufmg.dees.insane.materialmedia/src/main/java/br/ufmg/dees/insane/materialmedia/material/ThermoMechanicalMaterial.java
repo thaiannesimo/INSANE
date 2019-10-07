@@ -162,6 +162,15 @@ public class ThermoMechanicalMaterial extends MultiphysicsMaterial implements Te
       return mechanicalMaterial.getMaterialValues(am);
     }
   }
+  
+  @Override
+  public double[] getMaterialValueAsVector(String key) {
+    if (activePhysics == THERMAL) {
+      return thermalMaterial.getMaterialValueAsVector(key);
+    } else {
+      return mechanicalMaterial.getMaterialValueAsVector(key);
+    }
+  }
 
   //TODO: include exception handling
   @Override
