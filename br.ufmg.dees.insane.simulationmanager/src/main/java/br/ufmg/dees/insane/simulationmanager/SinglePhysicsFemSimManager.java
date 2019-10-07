@@ -99,13 +99,6 @@ public final class SinglePhysicsFemSimManager extends FemSimulationManager {
     this.addDataManager(DATA_MANAGER, dataManager);
   }
 
-//  @Override
-//  public void solve() {
-//    //Register itself to hear the events dispatched by the solution object
-//    //this.solution.addObserver(this);
-//    //Call the solve method implemented on the superclass
-//    super.solve();
-//  }
 
   /**
    * Auxiliary method for looping over the combinations, solving each one.
@@ -151,7 +144,6 @@ public final class SinglePhysicsFemSimManager extends FemSimulationManager {
     this.solution = solution;
     super.addSolution(SOLUTION, solution);
     this.solution.addObserver(this);
-    //this.dataManager.getModel().addObserver(this);
   }
 
   @Override
