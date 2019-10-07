@@ -412,7 +412,7 @@ public class ThermoMechanicalPd extends MultiphysicsProblemDriver {
       return mechanicalProblemDriver.getCoefficientCLabel();
     }
   }
-  
+
   public boolean isCombinable(AnalysisModel a) {
     if (activePhysics == THERMAL) {
       return thermalProblemDriver.isCombinable(a);
@@ -420,5 +420,8 @@ public class ThermoMechanicalPd extends MultiphysicsProblemDriver {
       return mechanicalProblemDriver.isCombinable(a);
     }
   }
+  
+  
+  
 
 }
