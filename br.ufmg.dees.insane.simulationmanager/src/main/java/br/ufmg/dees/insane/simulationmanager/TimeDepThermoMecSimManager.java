@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.conditions.CombinationSet;
 import br.ufmg.dees.insane.conditions.MultiphysicsSet;
 import br.ufmg.dees.insane.initialconditions.InitialConditionSet;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
+import br.ufmg.dees.insane.solution.LinearQuasiStatic;
 import br.ufmg.dees.insane.solution.QuasiStaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.ThermalDirectIntegration;
@@ -60,10 +60,10 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
   //protected ThermalDirectIntegration thermalSolution;
   //protected QuasiStaticEquilibriumPath mechanicalSolution;
   //protected ClonedModelsThermoMecDataManager dataManager;
-  private double currentTime, previousTime;
+  private double currentTime;
   private String originalLabel;
   private LoadCombination auxLc;
-  private int contMec;
+  private int contMec; 
   
   public static final String THERMAL_SOLUTION = "THERMAL_SOLUTION";
   public static final String MECHANICAL_SOLUTION = "MECHANICAL_SOLUTION";
@@ -115,7 +115,6 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
     super();
     this.initDataManager();
     currentTime = 0;
-    previousTime = 0;
     contMec = 0;
   }
   
@@ -147,10 +146,8 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
     return mecBcSet.getDualVarBcId();    
   }
 
-  @Override //subir metodo ?
+  @Override
   protected void performThermoMechanicalSolution(MultiphysicsSet activeMultiphysicsBcSet) {
-    //implementacao igual a da classe steady state. verificar se o metodo pode subir
-    
     //This label will be used further to name the mechanical output files
     this.originalLabel = getMechanicalCombinationLabel(activeMultiphysicsBcSet);
     
@@ -161,7 +158,9 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
     this.mountAuxiliaryLoadCombination(mechanicalCombinationSet);    
     
     //Set the current time on the mechanical solution
-    ((QuasiStaticEquilibriumPath)mechanicalSolution).setTime(currentTime);
+    if(mechanicalSolution instanceof QuasiStaticEquilibriumPath) {
+      ((QuasiStaticEquilibriumPath)mechanicalSolution).setTime(currentTime);
+    }
 
     // Start the thermomechanical by the thermal analysis.
     // The mechanical solution will be called automatically after the thermal analysis
@@ -178,9 +177,6 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
      dataManager.getMechanicalModel().remove(auxLc);
   }
 
-  
-  //subir metodo!!! modificar o metodo da classe thermo-mechanical SM para atender a ambas as classes
-  //ajustar parametros para unificar os métodos.
   @Override
   protected void solveThermalProblem(MultiphysicsSet activeMultiphysicsBcSet) {
   //Get the thermal boundary condition set label from the multiphysics set
@@ -290,7 +286,9 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
   protected String solveMechanicalProblem(MultiphysicsSet activeMultiphysicsBcSet) {
 
     //Set the current time on the mechanical solution
+    if(mechanicalSolution instanceof QuasiStaticEquilibriumPath) {
     ((QuasiStaticEquilibriumPath)mechanicalSolution).setTime(currentTime);
+    }
     
     //Get the mechanical combinations set label from the active multiphysics set
     String mechanicalCombSetId = activeMultiphysicsBcSet.getMechanicalSetId();
@@ -299,11 +297,12 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
     CombinationSet mechanicalCombinationSet = dataManager.getConditions().getCombinationSet(mechanicalCombSetId);
  
     if(contMec > 0) {        
-        System.out.println();
-        System.out.println(contMec + "chamada direta:");
-        System.out.println();
         try {
-          ((QuasiStaticEquilibriumPath)mechanicalSolution).execute(currentTime);
+          if(mechanicalSolution instanceof QuasiStaticEquilibriumPath) {
+            ((QuasiStaticEquilibriumPath)mechanicalSolution).execute(currentTime);
+          } else if(mechanicalSolution instanceof LinearQuasiStatic) {
+            ((LinearQuasiStatic)mechanicalSolution).execute(currentTime);
+          }          
           contMec++;
         } catch (Exception e) {
           // TODO Auto-generated catch block
@@ -312,9 +311,6 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
     } else {
     //solve the mechanical set
       try {
-        System.out.println();
-        System.out.println(contMec + "chamada via setuper:");
-        System.out.println();
         this.solveBoundaryAndInitialConditionsSet(mechanicalCombinationSet, mechanicalSetuper, dataManager.getMechanicalModel(), mechanicalSolution, dataManager.getConditions());
         contMec++;
       } catch (Exception e) {
@@ -335,7 +331,6 @@ public class TimeDepThermoMecSimManager extends ThermoMechanicalSimulationManage
     
     //Update the time auxiliary variables
     double[] timeVector = ((ThermalDirectIntegration)thermalSolution).getTimeVector();
-    this.previousTime = timeVector[0];
     this.currentTime = timeVector[1];
     
     this.setChanged();
