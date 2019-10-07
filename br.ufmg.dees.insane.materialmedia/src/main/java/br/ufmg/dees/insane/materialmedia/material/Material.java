@@ -317,6 +317,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new FMBMBilinearIngraffea(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.05, 0.00002, 0.05)); // double e0, double ni, double e2, double fc, double ft, double h, double gf, double bth
     imats.add(new FMBMCarreira(20000.0, 0.2, 20.0, 0.002, 2.0, 0.00028, 0.05)); // double e0, double ni, double fc, double ec, double ft, double et, double bth
     imats.add(new FMBMCarreiraBilinear(20000.0, 2000.0, 20.0, 0.002, 2.0, 0.2, 0.05, 0.00002, 0.05)); // double e0, double e2, double fc, double ec, double ft, double ni, double lc, double gf, double bth
+    imats.add(new FMBMCarreiraTrilinear(20000.0, 0.2, 20.0, 0.002, 2.0, 1.0, 0.001, 0.0002, 0.0007, 0.05)); // double e0, double ni, double fc, double ec, double ft, double ftr1, double ftr3, double etr1, double etr3, double bth
     imats.add(new FMBMCarreiraIngraffea(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05)); // double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth
     imats.add(new FMBMShearMaterial(20000.0, 0.2, 8333.33, 1.0, 0.00002, 0.05, 0.05, 20.0, 2.0)); // double e0, double ni, double d0II, double tu, double gfs, double lc, double bth, double fc, double ft
     imats.add(new FMBMStandardTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 0.5, 2.0, 0.05, 0.00002, 0.05)); // double e0, double ni, double e2, double fc, double ft, double alpha, double sp1, double lc, double gf, double bth
@@ -471,6 +472,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (FMBMCarreiraBilinear.class.getSimpleName().equals(mat)) {
       material = new FMBMCarreiraBilinear();
+    }
+    if (FMBMCarreiraTrilinear.class.getSimpleName().equals(mat)) {
+      material = new FMBMCarreiraTrilinear();
     }
     if (FMBMBilinearIngraffea.class.getSimpleName().equals(mat)) {
       material = new FMBMBilinearIngraffea();
@@ -672,6 +676,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof FMBMCarreiraBilinear) {
       return FMBMCarreiraBilinear.class.getSimpleName();
     }
+    if (mat instanceof FMBMCarreiraTrilinear) {
+      return FMBMCarreiraTrilinear.class.getSimpleName();
+    }
     if (mat instanceof FMBMBilinearIngraffea) {
       return FMBMBilinearIngraffea.class.getSimpleName();
     }
@@ -859,6 +866,9 @@ public abstract class Material implements Serializable, Documentable {
       return false;
     }
     if (mat instanceof FMBMCarreiraBilinear) {
+      return false;
+    }
+    if (mat instanceof FMBMCarreiraTrilinear) {
       return false;
     }
     if (mat instanceof FMBMBilinearIngraffea) {
