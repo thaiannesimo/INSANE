@@ -81,6 +81,7 @@ public class SharedModelSteadyStateTermoMecSetuper extends SinglePhysicsFemSetup
       auxElement = elementListIterator.next();
       auxElement.setDofLabels();
       auxElement.setElementGlobalIndexes();
+      auxElement.init();
     }
   }
   
@@ -106,8 +107,9 @@ public class SharedModelSteadyStateTermoMecSetuper extends SinglePhysicsFemSetup
     this.setPhysicsOnMaterials(model);
     
     //init the assembler using the mechanical solution class
-    this.setUpAssembler(model, mechanicalSolution);
-
+    super.setUpAssembler(model, mechanicalSolution); //alteracao nesse linha de this para super. O objetivo é chamar o método da superclasse Setuper!!!
+    //conferir se é necessário criar a referência ao modelo  no objeto de assembler criado!!
+    
     //Set the active physics key
     this.activePhysics = THERMAL;
 
