@@ -1,5 +1,7 @@
 package br.ufmg.dees.insane.solution;
 
+import java.util.Observer;
+
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
@@ -19,7 +21,24 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 
 public class LinearQuasiStatic extends SteadyState {
   
+  private boolean firstStep;
+  private IMatrix cuu;
+  
+  
   private static final long serialVersionUID = 1L;
+ 
+  public void execute() throws Exception {
+    firstStep = true;
+    this.execute(0.0);    
+  }
+  
+  private void calculateCuu(Assembler assembler, LinearEquationSystems sel) throws Exception {
+    long startTime = System.currentTimeMillis();
+    this.cuu = assembler.getCuu();
+    long endTime = System.currentTimeMillis();
+    System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
+    sel.setAMatrix(cuu);
+  }
 
   public void execute(double time) throws Exception {
     
@@ -55,11 +74,10 @@ public class LinearQuasiStatic extends SteadyState {
         }
       }
 
-      long startTime = System.currentTimeMillis();
-      IMatrix cuu = assembler.getCuu();
-      long endTime = System.currentTimeMillis();
-      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
-      sel.setAMatrix(cuu);
+      //As the analysis is linear, the stiffness matrix can be calculated only once
+      if (firstStep) {
+        this.calculateCuu(assembler, sel);
+      }
 
       // Choice of the solver:
       String solverName = new String();
@@ -126,6 +144,7 @@ public class LinearQuasiStatic extends SteadyState {
       sel.setXVector(assembler.getXu());
       sel.solverB();
       sel.subFromBVector(assembler.getEu());
+      sel.subFromBVector(assembler.getHu());
       sel.addToBVector(this.getCppXp());
       // Subtracting possibles dual variables previously set.
       sel.subFromBVector(assembler.getNu());
@@ -133,6 +152,9 @@ public class LinearQuasiStatic extends SteadyState {
       assembler.setNu(sel.getBVector());
       assembler.setXp();
       assembler.update();
+      this.hasChanged();
+      this.setChanged();
+      this.notifyObservers();      
 
       if (assembler.getModel() instanceof GFemModel || assembler.getModel() instanceof MfreeModel) {
         IVector desl = null;
@@ -170,6 +192,9 @@ public class LinearQuasiStatic extends SteadyState {
       assembler.setNu(sel.getBVector());
       assembler.setXp();
       assembler.update();
+      this.hasChanged();
+      this.setChanged();
+      this.notifyObservers();
     }
   }
 
