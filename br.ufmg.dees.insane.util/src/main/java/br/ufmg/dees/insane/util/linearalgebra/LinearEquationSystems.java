@@ -104,6 +104,9 @@ public class LinearEquationSystems implements Serializable {
    * @param a The IVector to be subtracted from the B IVector of this Solution.
    */
   public void subFromBVector(IVector a) {
+    if (b.getSize() == 0) {
+      return;
+    }
     b.sub(a);
   }
 
