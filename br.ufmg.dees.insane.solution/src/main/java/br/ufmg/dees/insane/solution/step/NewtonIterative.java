@@ -114,6 +114,7 @@ public class NewtonIterative extends Observable implements Step, Cloneable, Seri
       
       //Calculates the internal forces vector
       f = assembler.getFp();
+      f.scale(-1.0);
       
       //Calculates the residue at the beginning of the iteration
       q = p.sub2(f);
@@ -132,7 +133,8 @@ public class NewtonIterative extends Observable implements Step, Cloneable, Seri
       //Notify
       this.hasChanged();
       this.setChanged();
-      this.notifyObservers();
+      this.notifyObservers();      
+      assembler.update();
 
       if (!convResult) {
         System.out.println("\nIteration = " + currentIteration + "; Error = " + currentError + "\n");
