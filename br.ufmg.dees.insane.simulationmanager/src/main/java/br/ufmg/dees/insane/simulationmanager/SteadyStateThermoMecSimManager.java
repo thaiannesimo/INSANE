@@ -25,6 +25,9 @@
  */
 package br.ufmg.dees.insane.simulationmanager;
 
+import java.util.Observable;
+import java.util.Observer;
+
 import br.ufmg.dees.insane.conditions.BoundaryConditionsSet;
 import br.ufmg.dees.insane.conditions.CombinationSet;
 import br.ufmg.dees.insane.conditions.MultiphysicsSet;
@@ -48,6 +51,8 @@ public class SteadyStateThermoMecSimManager extends ThermoMechanicalSimulationMa
   private ThermoMechanicalSolution solution;
   private SharedModelSteadyStateTermoMecSetuper setuper;
   private Model model;
+  private SharedModelThermalObserver sharedModelThermalObserver;
+  private SharedModelMechanicalObserver sharedModelMechanicalObserver;
   
   public static final String DATA_MANAGER = "DATA_MANAGER";
   public static final String SETUPER = "SETUPER";
@@ -64,6 +69,8 @@ public class SteadyStateThermoMecSimManager extends ThermoMechanicalSimulationMa
     super();
     this.initSetupers();
     this.initDataManager();
+    sharedModelThermalObserver = new SharedModelThermalObserver();
+    sharedModelMechanicalObserver = new SharedModelMechanicalObserver();
   }
   
 
@@ -96,11 +103,12 @@ public class SteadyStateThermoMecSimManager extends ThermoMechanicalSimulationMa
     //Instantiate the data manager
     this.dataManager = new SharedModelThermoMecDataManager();
     super.addDataManager(DATA_MANAGER, dataManager);
-    this.model = dataManager.getModel(SharedModelThermoMecDataManager.MODEL);    
+    //this.model = dataManager.getModel(SharedModelThermoMecDataManager.MODEL);    
   }
   
   @Override
   protected void setUp() {
+    this.model = dataManager.getModel(SharedModelThermoMecDataManager.MODEL);
     setuper.setUpAssembler(model, solution);
     //Begin the solution by the thermal analysis
     this.activePhysics = THERMAL;
@@ -135,12 +143,14 @@ public class SteadyStateThermoMecSimManager extends ThermoMechanicalSimulationMa
   }
   
   @Override
-  protected void solveThermalProblem(MultiphysicsSet activeMultiphysicsBcSet) {
+  protected void solveThermalProblem(MultiphysicsSet activeMultiphysicsBcSet) {    
     //Get the thermal boundary condition set label from the multiphysics set
     String thermalSetId = activeMultiphysicsBcSet.getThermalSetId();   
     
     //Get the thermal conditions set (boundary conditions + initial conditions)
     CombinationSet thermalCombSet = dataManager.getConditions().getCombinationSet(thermalSetId);
+    
+    this.activePhysics = THERMAL;
     
     //Solve the thermal set
     try {
@@ -153,6 +163,9 @@ public class SteadyStateThermoMecSimManager extends ThermoMechanicalSimulationMa
   
   @Override
   protected String solveMechanicalProblem(MultiphysicsSet activeMultiphysicsBcSet) {
+    //Set the thermal observer
+    this.dataManager.getThermalModel().addObserver(sharedModelThermalObserver);
+    
     //Reset the keys on the dual physics classes
     this.setEnvironmentToMechanical();
     
@@ -164,6 +177,8 @@ public class SteadyStateThermoMecSimManager extends ThermoMechanicalSimulationMa
     
     //Reset the model before applying the initial and boundary conditions
     ((SharedModelSteadyStateTermoMecSetuper)setuper).resetToDefaultValues(model);
+    
+    this.activePhysics = MECHANICAL;
     
     //solve the mechanical set
     try {
@@ -225,7 +240,7 @@ public class SteadyStateThermoMecSimManager extends ThermoMechanicalSimulationMa
     // Start the thermomechanical by the thermal analysis.
     // The mechanical solution will be called automatically after the thermal analysis
     // by the thermal solution observer.
-    this.solveThermalProblem(activeMultiphysicsBcSet);    
+    this.solveThermalProblem(activeMultiphysicsBcSet);
   }
 
   @Override
@@ -248,6 +263,67 @@ public class SteadyStateThermoMecSimManager extends ThermoMechanicalSimulationMa
     SolutionOutputMessage solutionOutMes = new SolutionOutputMessage(mechanicalModel, mechanicalSolution, mechanicalLc);    
     solutionOutMes.setOutputFileTypeString("-MECHANICAL-LOAD_COMBINATION-");
     this.notifyObservers(solutionOutMes); 
+  }
+  
+  /**
+   * Set the thermal observer on the thermal object
+   * dispatching the update method
+   * @param thermalObserver The observer of the thermal analysis
+   */
+  protected void setThermalObserver(Observer thermalObserver) {
+    //Set the inner thermal observer
+    this.dataManager.getThermalModel().addObserver(sharedModelThermalObserver);
     
+    //Set the outer thermal observer
+    this.sharedModelThermalObserver.addObserver(thermalObserver);    
+  }
+  
+  /**
+   * Set the mechanical observer on the mechanical object
+   * dispatching the update method
+   * @param mechanicalObserver The observer of the mechanical analysis
+   */
+  protected void setMechanicalObserver(Observer mechanicalObserver) {
+    //Set the inner mechanical observer
+    this.dataManager.getMechanicalModel().addObserver(sharedModelMechanicalObserver);
+    
+  //Set the outer mechanical observer
+    this.sharedModelMechanicalObserver.addObserver(mechanicalObserver);    
+  }
+  
+  /**
+   * Inner class to observe the shared model object and notify
+   * the correct observer.
+   * @author Guilherme Botelho
+   *
+   */
+  private class SharedModelThermalObserver extends Observable implements Observer {
+
+    @Override
+    public void update(Observable o, Object arg) {
+      if(activePhysics == THERMAL) {
+        this.setChanged();
+        this.hasChanged();
+        this.notifyObservers(arg);
+      }
+    } 
+  }
+  
+  /**
+   * Inner class to observe the shared model object and notify
+   * the correct observer.
+   * @author Guilherme Botelho
+   *
+   */
+  private class SharedModelMechanicalObserver extends Observable implements Observer {
+
+    @Override
+    public void update(Observable o, Object arg) {
+      if(activePhysics == MECHANICAL) {
+        this.setChanged();
+        this.hasChanged();
+        this.notifyObservers(arg);
+      }
+    }
   }
 }
