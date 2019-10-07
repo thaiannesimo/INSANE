@@ -29,8 +29,10 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.ThermoMechanicalAm;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.ThermoMechanicalMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -135,9 +137,9 @@ public class ThermoMechanicalCm extends MultiphysicsConstitutiveModel {
   @Override
   public void check(Material mat) throws MaterialNotValid {
     if (activePhysics == THERMAL) {
-      thermalConstitutiveModel.check(mat);
+      thermalConstitutiveModel.check(((ThermoMechanicalMaterial)mat).getThermalMaterial());
     } else {
-      mechanicalConstitutiveModel.check(mat);
+      mechanicalConstitutiveModel.check(((ThermoMechanicalMaterial)mat).getMechanicalMaterial());
     }
   }
   
@@ -149,6 +151,15 @@ public class ThermoMechanicalCm extends MultiphysicsConstitutiveModel {
       mechanicalConstitutiveModel.update(previous, cv);
     }
   }
+  
+//  @Override
+//  public String getLabel() {
+//    if (activePhysics == THERMAL) {
+//      return thermalConstitutiveModel.getLabel();
+//    } else {
+//      return mechanicalConstitutiveModel.getLabel();
+//    }
+//  }
   
   @Override
   public int getNumberOfVariables() {
@@ -180,89 +191,89 @@ public class ThermoMechanicalCm extends MultiphysicsConstitutiveModel {
   
   public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     if (activePhysics == THERMAL) {
-      return thermalConstitutiveModel.mountC(am, mat, cv);
+      return thermalConstitutiveModel.mountC(((ThermoMechanicalAm)am).getThermalAnalysisModel(), ((ThermoMechanicalMaterial)mat).getThermalMaterial(), cv);
     } else {
-      return mechanicalConstitutiveModel.mountC(am, mat, cv);
+      return mechanicalConstitutiveModel.mountC(((ThermoMechanicalAm)am).getMechanicalAnalysisModel(), ((ThermoMechanicalMaterial)mat).getMechanicalMaterial(), cv);
     }
   }
   
   public IMatrix mountC(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
     if (activePhysics == THERMAL) {
-      return thermalConstitutiveModel.mountC(cpm, mat, cv);
+      return thermalConstitutiveModel.mountC(cpm, ((ThermoMechanicalMaterial)mat).getThermalMaterial(), cv);
     } else {
-      return mechanicalConstitutiveModel.mountC(cpm, mat, cv);
+      return mechanicalConstitutiveModel.mountC(cpm, ((ThermoMechanicalMaterial)mat).getMechanicalMaterial(), cv);
     }
   }
   
   public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     if (activePhysics == THERMAL) {
-      return thermalConstitutiveModel.mountCt(am, mat, cv);
+      return thermalConstitutiveModel.mountCt(((ThermoMechanicalAm)am).getThermalAnalysisModel(), ((ThermoMechanicalMaterial)mat).getThermalMaterial(), cv);
     } else {
-      return mechanicalConstitutiveModel.mountCt(am, mat, cv);
+      return mechanicalConstitutiveModel.mountCt(((ThermoMechanicalAm)am).getMechanicalAnalysisModel(), ((ThermoMechanicalMaterial)mat).getMechanicalMaterial(), cv);
     }
   }
   
   public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     if (activePhysics == THERMAL) {
-      return thermalConstitutiveModel.mountCt(cpm, mat, cv,previous);
+      return thermalConstitutiveModel.mountCt(cpm, ((ThermoMechanicalMaterial)mat).getThermalMaterial(), cv,previous);
     } else {
-      return mechanicalConstitutiveModel.mountCt(cpm, mat, cv,previous);
+      return mechanicalConstitutiveModel.mountCt(cpm, ((ThermoMechanicalMaterial)mat).getMechanicalMaterial(), cv,previous);
     }
   }
   
   public Tensor mountCtTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
     if (activePhysics == THERMAL) {
-      return thermalConstitutiveModel.mountCtTensor(cpm, mat, cv);
+      return thermalConstitutiveModel.mountCtTensor(cpm, ((ThermoMechanicalMaterial)mat).getThermalMaterial(), cv);
     } else {
-      return mechanicalConstitutiveModel.mountCtTensor(cpm, mat, cv);
+      return mechanicalConstitutiveModel.mountCtTensor(cpm, ((ThermoMechanicalMaterial)mat).getMechanicalMaterial(), cv);
     }
   }
   
   public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
     if (activePhysics == THERMAL) {
-      return thermalConstitutiveModel.mountCs(am, mat, cv);
+      return thermalConstitutiveModel.mountCs(((ThermoMechanicalAm)am).getThermalAnalysisModel(), ((ThermoMechanicalMaterial)mat).getThermalMaterial(), cv);
     } else {
-      return mechanicalConstitutiveModel.mountCs(am, mat, cv);
+      return mechanicalConstitutiveModel.mountCs(((ThermoMechanicalAm)am).getMechanicalAnalysisModel(), ((ThermoMechanicalMaterial)mat).getMechanicalMaterial(), cv);
     }
   }
   
   public IMatrix mountCs(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
     if (activePhysics == THERMAL) {
-      return thermalConstitutiveModel.mountCs(cpm, mat, cv);
+      return thermalConstitutiveModel.mountCs(cpm, ((ThermoMechanicalMaterial)mat).getThermalMaterial(), cv);
     } else {
-      return mechanicalConstitutiveModel.mountCs(cpm, mat, cv);
+      return mechanicalConstitutiveModel.mountCs(cpm, ((ThermoMechanicalMaterial)mat).getMechanicalMaterial(), cv);
     }
   }
     
   public Tensor mountCsTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
     if (activePhysics == THERMAL) {
-      return thermalConstitutiveModel.mountCsTensor(cpm, mat, cv);
+      return thermalConstitutiveModel.mountCsTensor(cpm, ((ThermoMechanicalMaterial)mat).getThermalMaterial(), cv);
     } else {
-      return mechanicalConstitutiveModel.mountCsTensor(cpm, mat, cv);
+      return mechanicalConstitutiveModel.mountCsTensor(cpm, ((ThermoMechanicalMaterial)mat).getMechanicalMaterial(), cv);
     }
   }
   
   public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     if (activePhysics == THERMAL) {
-      return thermalConstitutiveModel.mountDualInternalVariableVector(e, am, mat, cv, previous);
+      return thermalConstitutiveModel.mountDualInternalVariableVector(e, ((ThermoMechanicalAm)am).getThermalAnalysisModel(), ((ThermoMechanicalMaterial)mat).getThermalMaterial(), cv, previous);
     } else {
-      return mechanicalConstitutiveModel.mountDualInternalVariableVector(e, am, mat, cv, previous);
+      return mechanicalConstitutiveModel.mountDualInternalVariableVector(e, ((ThermoMechanicalAm)am).getMechanicalAnalysisModel(), ((ThermoMechanicalMaterial)mat).getMechanicalMaterial(), cv, previous);
     }
   }
   
   public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     if (activePhysics == THERMAL) {
-      return thermalConstitutiveModel.mountDualInternalVariableVector(e, cpm, mat, cv, previous);
+      return thermalConstitutiveModel.mountDualInternalVariableVector(e, cpm, ((ThermoMechanicalMaterial)mat).getThermalMaterial(), cv, previous);
     } else {
-      return mechanicalConstitutiveModel.mountDualInternalVariableVector(e, cpm, mat, cv, previous);
+      return mechanicalConstitutiveModel.mountDualInternalVariableVector(e, cpm, ((ThermoMechanicalMaterial)mat).getMechanicalMaterial(), cv, previous);
     }
   }
   
   public void check(AnalysisModel am) throws AnalysisModelNotValid {
     if (activePhysics == THERMAL) {
-      thermalConstitutiveModel.check(am);
+      thermalConstitutiveModel.check(((ThermoMechanicalAm)am).getThermalAnalysisModel());
     } else {
-      mechanicalConstitutiveModel.check(am);
+      mechanicalConstitutiveModel.check(((ThermoMechanicalAm)am).getMechanicalAnalysisModel());
     }
   }
   
@@ -276,17 +287,17 @@ public class ThermoMechanicalCm extends MultiphysicsConstitutiveModel {
   
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
     if (activePhysics == THERMAL) {
-      thermalConstitutiveModel.init(previous, cv, am, mat);
+      thermalConstitutiveModel.init(previous, cv, ((ThermoMechanicalAm)am).getThermalAnalysisModel(), ((ThermoMechanicalMaterial)mat).getThermalMaterial());
     } else {
-      mechanicalConstitutiveModel.init(previous, cv, am, mat);
+      mechanicalConstitutiveModel.init(previous, cv, ((ThermoMechanicalAm)am).getMechanicalAnalysisModel() , ((ThermoMechanicalMaterial)mat).getMechanicalMaterial());
     }
   }
   
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
     if (activePhysics == THERMAL) {
-      thermalConstitutiveModel.init(previous, cv, cpm, mat);
+      thermalConstitutiveModel.init(previous, cv, cpm, ((ThermoMechanicalMaterial)mat).getThermalMaterial());
     } else {
-      mechanicalConstitutiveModel.init(previous, cv, cpm, mat);
+      mechanicalConstitutiveModel.init(previous, cv, cpm, ((ThermoMechanicalMaterial)mat).getMechanicalMaterial());
     }
   }
   
