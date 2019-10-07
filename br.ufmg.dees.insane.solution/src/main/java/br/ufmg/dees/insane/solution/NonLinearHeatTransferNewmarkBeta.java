@@ -58,6 +58,8 @@ public class NonLinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
   //The time-interpolation weight factor
   private double newmarkFactor;
   
+  private int printSteps;  
+
   //The linear equation system to be solved on every iteration in each time-step
   private final LinearEquationSystems sel = new LinearEquationSystems();
 
@@ -89,7 +91,6 @@ public class NonLinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
   //Unknown thermal flux on the current and on the next time-step
   private IVector QuS;
   private IVector QuSp1;
-
 
   //The equivalent conductivity matrix on the current time-step
   private IMatrix ktildeUuS;
@@ -129,6 +130,8 @@ public class NonLinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
     this.setCurrentStep(0);
     this.getTimeVector()[0] = 0.0;
     this.getTimeVector()[1] = 0.0;
+    
+    this.setPrintSteps(1);
 
     //Add the loading corresponding to the initial state (Fp)
     this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[0]);
@@ -143,7 +146,7 @@ public class NonLinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
 
     //The fluxes on the boundary where the temperatures were prescribed (Fu)
     this.QuS = this.getAssembler().getNu();      
-
+    
     //Persist the initial condition at time t=0s
     this.getAssembler().update();
     this.hasChanged();
@@ -198,7 +201,18 @@ public class NonLinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
       
       //Mount the independent vector of this time-step being solved
       independentVector = this.mountIndependentVector();
-
+      
+      //Get the eigenvalue
+//      IMatrix kchapeu = calculateKtildeUu();
+//      IMatrix kchapeuINV = kchapeu.inverse();
+//      IMatrix ftildes = new IMatrix(ftildeUuS);
+//      IMatrix A = kchapeuINV.mul2(ftildes);      
+//      IEigenvalueDecomposition eigMatrix = new IEigenvalueDecomposition(A);
+//      double[] eigenvalues = eigMatrix.getRealEigenvalues();
+//      IVector eigenvaluesVector = new IVector(eigenvalues);
+//      System.out.println("Maximum eigenvalue = " + eigenvaluesVector.getMax());
+//      System.out.println("Eigenvalues = " + eigenvalues);
+      
       //Calculates the temperature distribution
       boolean convergence = this.nonLinearTempIterativeSolver();
       if (convergence == false) {
@@ -219,9 +233,12 @@ public class NonLinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
       //Notify changes
       this.getAssembler().setXp();
       this.getAssembler().update();
-      this.hasChanged();
-      this.setChanged();
-      this.notifyObservers(this);
+      if (this.getCurrentStep() % this.getPrintSteps() == 0) {
+        this.hasChanged();
+        this.setChanged();      
+        this.notifyObservers(this);
+      }
+      
 
       //Updates the matrices and vector for the next iteration        
       this.UuS.set(this.UuSp1);
@@ -241,6 +258,8 @@ public class NonLinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
       //ftildePpS.set(ftildePpSp1);
     }
   }
+  
+  
 
   /**
    * An auxiliary method for setting the loading.
@@ -310,8 +329,8 @@ public class NonLinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
   private boolean nonLinearTempIterativeSolver() throws Exception {
     
     int currentIteration = 1;
-    int numMaxIterations = 100;
-    double tolerance = 1E-8;
+    int numMaxIterations = 1000000;
+    double tolerance = 1E-12;
     IVector residual;
     IVector tempIncr;
     
@@ -323,7 +342,7 @@ public class NonLinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
       ktildeUpSp1 = calculateKtildeUp();
       
       //Mount the tangent matrix for the current iteration
-      tuuSp1 = this.mountIncrementalKtildeUu();      
+      tuuSp1 = this.mountIncrementalKtildeUu();
 
       //Mount the residual vector
       residual = this.mountResidualVector(independentVector);
@@ -343,7 +362,7 @@ public class NonLinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
         System.out.println("\nIteration = " + currentIteration + "; Error = " + currentError + "\n");
         currentIteration++;
       } else {
-        System.out.println("\nConverged after " + currentIteration + " iter." + "\n");
+        System.out.println("\nStep " + this.getCurrentStep() + " converged after " + currentIteration + " iter." + "\n");
         return convResult;
       }
     }
@@ -634,5 +653,15 @@ public class NonLinearHeatTransferNewmarkBeta extends ThermalDirectIntegration {
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
 
+  }
+  
+  public int getPrintSteps() {
+    return printSteps;
+  }
+
+
+
+  public void setPrintSteps(int printSteps) {
+    this.printSteps = printSteps;
   }
 }
