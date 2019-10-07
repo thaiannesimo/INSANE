@@ -353,8 +353,7 @@ public class FemAssembler implements Assembler, Serializable {
       Node node = nodes.next();
       if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE) && node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
         for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-          //double value = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i) + node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i);
-          double value = node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i);
+          double value = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i) + node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i);
           ((DoublePointValues) node.getNodeValues(Node.STATE_VARIABLE)).setPointValueAsDouble(i, value);
         }
       }
@@ -1154,6 +1153,7 @@ public class FemAssembler implements Assembler, Serializable {
       Iterator<Element> elmTempVarIter = elmTempVarKeys.iterator();
       while (elmTempVarIter.hasNext()) {
         Element elm = elmTempVarIter.next();
+        Object previousElTempVarList = elm.getElementValues(Element.ELEMENT_TEMPERATURE_VARIATION);
         ArrayList<ElementLoad> elList = eltvmap.get(elm);
         ListIterator<ElementLoad> elIter = elList.listIterator();
         ArrayList<ElementLoad> elTempVarList = new ArrayList<ElementLoad>();
@@ -1168,6 +1168,9 @@ public class FemAssembler implements Assembler, Serializable {
           //in a non-linear thermo-mechanical analysis.
           el.scale(lcase.getValue(time));
           elTempVarList.add(el);
+          if (!(previousElTempVarList == null)) {
+            elTempVarList.addAll((ArrayList<ElementTemperatureVariationLoad>)previousElTempVarList);
+          }          
         }
         elm.getElementValues().put(Element.ELEMENT_TEMPERATURE_VARIATION, elTempVarList);
       }
@@ -1547,57 +1550,6 @@ public class FemAssembler implements Assembler, Serializable {
       }
     }
     return propLoading;
-  }
-  
-
-  
-  
-  private IVector setTempVarPropLoad(LoadCombination lcomb, double loadFactor) throws Exception {
-    IVector propTempVarLoading = new IVector(this.getSizeOfXu());
-    IVector efv = new IVector(this.getSizeOfXu());
-    propTempVarLoading.zero();
-    Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
-    while (ite.hasNext()) {
-      LoadCase lcase = ite.next();
-      if (lcase.isIncremental()) {
-        this.setTempVarLoading(lcase, loadFactor);
-        efv = this.getHp();
-        propTempVarLoading.add(efv);
-      }
-    }
-    return propTempVarLoading;
-  }
-
-  private IVector setTempVarConstLoad(LoadCombination lcomb, double loadFactor) throws Exception {
-    IVector constTempVarLoading = new IVector(this.getSizeOfXu());
-    IVector efv = new IVector(this.getSizeOfXu());
-    constTempVarLoading.zero();
-    Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
-    while (ite.hasNext()) {
-      LoadCase lcase = ite.next();
-      if (! lcase.isIncremental()) {
-        this.setTempVarLoading(lcase, loadFactor);
-        efv = this.getHp();
-        constTempVarLoading.add(efv);
-      }
-    }
-    return constTempVarLoading;
-  }
-  
-  private IVector setTempVarConstLoad(LoadCombination lcomb) throws Exception {
-    IVector constTempVarLoading = new IVector(this.getSizeOfXu());
-    IVector efv = new IVector(this.getSizeOfXu());
-    constTempVarLoading.zero();
-    Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
-    while (ite.hasNext()) {
-      LoadCase lcase = ite.next();
-      if (! lcase.isIncremental()) {
-        this.setTempVarLoading(lcase);
-        efv = this.getHp();
-        constTempVarLoading.add(efv);
-      }
-    }
-    return constTempVarLoading;
   }
   
 
