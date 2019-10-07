@@ -145,7 +145,7 @@ public abstract class ThermoMechanicalDataManager extends DataManager {
   }
   
   /**
-   * This method sets the TEMPERATURE on the mechanical model just afet
+   * This method sets the TEMPERATURE on the mechanical model just afer
    * a new temperature distribution is obtained in a thermo-mechanical problem.
    */  
   public void setCurrentTemperaturesOnMechanicalModel() {
