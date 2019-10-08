@@ -6,6 +6,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSimoJu;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.io.IConsole;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.statistics.SpatialAverage;
@@ -18,6 +19,9 @@ public class SlfNonLocalUnidimensionalElastoplasticConstitutiveModel extends Slf
   
   private static final long serialVersionUID = 1L;
 
+  private boolean isReforcement = true;
+  
+  
   public SlfNonLocalUnidimensionalElastoplasticConstitutiveModel() {
 
   }
@@ -56,22 +60,26 @@ public class SlfNonLocalUnidimensionalElastoplasticConstitutiveModel extends Slf
     ArrayList<Object> values = new ArrayList<Object>();
     ArrayList<Object> weights = new ArrayList<Object>();
     ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
-    for (int i = 0; i < degenerations.size(); i++) {
-      Degeneration dg = degenerations.get(i);
-      points.add(i, dg.getRepresentation().getCartesianCoords());
+//    if( ((boolean)cv.get("IsReinforcement"))) {
+      for (int i = 0; i < degenerations.size(); i++) {
+        Degeneration dg = degenerations.get(i);
+        points.add(i, dg.getRepresentation().getCartesianCoords());
 
-      double strain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfNonLocalUnidimensionalElastoplasticConstitutiveModel.EQUIVALENT_STRAIN);
+        double strain = (Double) dg.getRepresentation().getConstitutiveVariables(SlfNonLocalUnidimensionalElastoplasticConstitutiveModel.EQUIVALENT_STRAIN);
 
-      double[] vec = new double[1];
-      vec[0] = strain;
+        double[] vec = new double[1];
+        vec[0] = strain;
 
-      IVector localValues = new IVector(vec);
-      values.add(i, localValues);
+        IVector localValues = new IVector(vec);
+        values.add(i, localValues);
 
-      double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
-      double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
-      weights.add(i, w * j);
-    }
+        double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
+        double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
+        weights.add(i, w * j);
+      }
+//    }
+    
+
     SpatialAverage nlocal = new SpatialAverage();
     nlocal.setPoints(points);
     nlocal.setValues(values);

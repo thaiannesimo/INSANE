@@ -234,6 +234,11 @@ public class SlfUnidimensionalElastoplasticConstitutiveModel extends IsotropicCo
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
+    
+    
+    previous.put("IsReinforcement", true);
+    cv.put("IsReinforcement", true);
+    
   }
 
   @Override
@@ -246,6 +251,7 @@ public class SlfUnidimensionalElastoplasticConstitutiveModel extends IsotropicCo
     previous.put(SlfUnidimensionalElastoplasticConstitutiveModel.PLASTIC_STRAIN, cv.get(SlfUnidimensionalElastoplasticConstitutiveModel.PLASTIC_STRAIN));
     previous.put(SlfUnidimensionalElastoplasticConstitutiveModel.LOADING_FUNCTION, cv.get(SlfUnidimensionalElastoplasticConstitutiveModel.LOADING_FUNCTION));
     previous.put(SlfUnidimensionalElastoplasticConstitutiveModel.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfUnidimensionalElastoplasticConstitutiveModel.HARDENING_SOFTENING_POTENTIAL)); ///////
+    previous.put("IsReinforcement", cv.get("IsReinforcement"));
   }
   
 }
