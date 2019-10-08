@@ -373,93 +373,93 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // -----------------------------
 
-    System.out.println("\nEnergia de Deformação por elemento: \n");
-
-    ArrayList<Element> blendingElements = new ArrayList<Element>();
-
-    ArrayList<Node> enrichedGlNodes = this.getGlobalEnrichedNodes();
-    int numberOfEnrichedNodes = enrichedGlNodes.size();
-
-    for (int a = 0; a < numberOfEnrichedNodes; a++) {
-
-      Node auxNode = enrichedGlNodes.get(a);
-
-      ArrayList<Element> blendingElements1 = this.getGlobalLocalDataManager().getGlobalNodeCloud(auxNode);
-
-      for (int b = 0; b < blendingElements1.size(); b++) {
-        Element auxE = blendingElements1.get(b);
-
-        if (!blendingElements.contains(auxE)) {
-          blendingElements.add(auxE);
-        }
-      }
-    }
-
-    IMatrix originalDerivedShapeFunction = new IMatrix();
-
-    for (int i = 0; i < blendingElements.size(); i++) {
-
-      Element auxPai = blendingElements.get(i);
-
-      ListIterator<Element> le = ((ArrayList<Element>) auxPai.getElementValues("LOCAL_ELEMENTS")).listIterator();
-
-      double strainEnergyElement = 0;
-
-      while (le.hasNext()) {
-
-        Element aux = le.next();
-
-        ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
-        GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
-        IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
-        EnrichedShape shape = (EnrichedShape) aux.getShape();
-
-        while (gns.hasNext()) {
-          Degeneration degeneration = gns.next();
-          double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble(); // ver
-                                                                                                   // se
-                                                                                                   // está
-                                                                                                   // correto:
-                                                                                                   // PG
-                                                                                                   // do
-                                                                                                   // filho.
-          // Creio que está correto, pois EnrichedShape recebe PG em coord.
-          // naturais do filho e faz a troca para o sistema do pai
-
-          originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-          double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-          double weight = degeneration.getRepresentation().getWeight();
-          double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
-          double coeff = aux.getElmCoefficient();
-          IVector stresses = null;
-          try {
-            stresses = aux.getPointDualInternalVariables(naturalCoords);
-          } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-          }
-          IVector strains = aux.getPointInternalVariables(naturalCoords);
-          double u = stresses.getElement(0) * strains.getElement(0) + stresses.getElement(1) * strains.getElement(1) + stresses.getElement(2) * strains.getElement(2);
-          u = u * 0.5 * jac * weight * coeff * integrationFactor; // soma de u
-                                                                  // pelos PG
-                                                                  // dos
-                                                                  // elementos
-                                                                  // filhos
-                                                                  // (loop nos
-                                                                  // filhos +
-                                                                  // loop nos
-                                                                  // PG do
-                                                                  // filho)
-
-          strainEnergyElement += u;
-        }
-
-      }
-
-      System.out.println("Strain Energy of Element " + auxPai.getLabel() + " " + strainEnergyElement);
-    }
-    // ----------------------------------------
-
+//    System.out.println("\nEnergia de Deformação por elemento: \n");
+//
+//    ArrayList<Element> blendingElements = new ArrayList<Element>();
+//
+//    ArrayList<Node> enrichedGlNodes = this.getGlobalEnrichedNodes();
+//    int numberOfEnrichedNodes = enrichedGlNodes.size();
+//
+//    for (int a = 0; a < numberOfEnrichedNodes; a++) {
+//
+//      Node auxNode = enrichedGlNodes.get(a);
+//
+//      ArrayList<Element> blendingElements1 = this.getGlobalLocalDataManager().getGlobalNodeCloud(auxNode);
+//
+//      for (int b = 0; b < blendingElements1.size(); b++) {
+//        Element auxE = blendingElements1.get(b);
+//
+//        if (!blendingElements.contains(auxE)) {
+//          blendingElements.add(auxE);
+//        }
+//      }
+//    }
+//
+//    IMatrix originalDerivedShapeFunction = new IMatrix();
+//
+//    for (int i = 0; i < blendingElements.size(); i++) {
+//
+//      Element auxPai = blendingElements.get(i);
+//
+//      ListIterator<Element> le = ((ArrayList<Element>) auxPai.getElementValues("LOCAL_ELEMENTS")).listIterator();
+//
+//      double strainEnergyElement = 0;
+//
+//      while (le.hasNext()) {
+//
+//        Element aux = le.next();
+//
+//        ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
+//        GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
+//        IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
+//        EnrichedShape shape = (EnrichedShape) aux.getShape();
+//
+//        while (gns.hasNext()) {
+//          Degeneration degeneration = gns.next();
+//          double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble(); // ver
+//                                                                                                   // se
+//                                                                                                   // está
+//                                                                                                   // correto:
+//                                                                                                   // PG
+//                                                                                                   // do
+//                                                                                                   // filho.
+//          // Creio que está correto, pois EnrichedShape recebe PG em coord.
+//          // naturais do filho e faz a troca para o sistema do pai
+//
+//          originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+//          double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+//          double weight = degeneration.getRepresentation().getWeight();
+//          double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+//          double coeff = aux.getElmCoefficient();
+//          IVector stresses = null;
+//          try {
+//            stresses = aux.getPointDualInternalVariables(naturalCoords);
+//          } catch (Exception e) {
+//            // TODO Auto-generated catch block
+//            e.printStackTrace();
+//          }
+//          IVector strains = aux.getPointInternalVariables(naturalCoords);
+//          double u = stresses.getElement(0) * strains.getElement(0) + stresses.getElement(1) * strains.getElement(1) + stresses.getElement(2) * strains.getElement(2);
+//          u = u * 0.5 * jac * weight * coeff * integrationFactor; // soma de u
+//                                                                  // pelos PG
+//                                                                  // dos
+//                                                                  // elementos
+//                                                                  // filhos
+//                                                                  // (loop nos
+//                                                                  // filhos +
+//                                                                  // loop nos
+//                                                                  // PG do
+//                                                                  // filho)
+//
+//          strainEnergyElement += u;
+//        }
+//
+//      }
+//
+//      System.out.println("Strain Energy of Element " + auxPai.getLabel() + " " + strainEnergyElement);
+//    }
+//    // ----------------------------------------
+//
     globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
     IVector displacements = globalAssembler.getXu();

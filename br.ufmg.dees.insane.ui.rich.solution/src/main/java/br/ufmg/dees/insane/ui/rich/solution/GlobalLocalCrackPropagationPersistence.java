@@ -1,7 +1,11 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
+import java.io.File;
+import java.io.FilenameFilter;
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
-import br.ufmg.dees.insane.analysismodel.GFemPlaneStress;
+import br.ufmg.dees.insane.analysismodel.GFemPlaneStrain;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
@@ -17,16 +21,12 @@ import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.globallocal.simulationmanager.GlobalLocalSimulationManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
-
 public class GlobalLocalCrackPropagationPersistence {
   // -------- # INPUT - CHANGE THE KEY BEFORE RUNNING THE TESTS # -------
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\PC\\Desktop\\INSANE\\Crack Propagation\\Modo I";
+  static final String ROOT_PATH = "C:\\Users\\PC\\Desktop\\INSANE\\Crack Propagation\\Modo Misto";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -101,13 +101,13 @@ public class GlobalLocalCrackPropagationPersistence {
     System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
     // CONVERGÊNCIA DE KII: true apenas para modo misto
-    simulationManager.setConvergencekII(false);
+    simulationManager.setConvergencekII(true);
 
     // Label
     simulationManager.setLocalLabel("GfemModel");
 
     // AnalysisModel
-    AnalysisModel am = new GFemPlaneStress();
+    AnalysisModel am = new GFemPlaneStrain();
     simulationManager.setLocalAnalysisModel(am);
 
     // ProblemDriver
@@ -132,23 +132,23 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Enrichment
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-//    EnrichmentType enrich = new PolynomialEnrichment();
-//    enrich.setLabel("Poly1");
-//    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-//    enrichmentParametersX.add(1);
-//    enrichmentParametersX.add(0);
-//
-//    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-//    enrichmentParametersY.add(0);
-//    enrichmentParametersY.add(1);
-//
-//    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
-//    enrichmentParametersZ.add(0);
-//    enrichmentParametersZ.add(0);
-//
-//    enrich.setEnrichmentParameterX(enrichmentParametersX);
-//    enrich.setEnrichmentParameterY(enrichmentParametersY);
-//    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+    EnrichmentType enrich = new PolynomialEnrichment();
+    enrich.setLabel("Poly1");
+    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+    enrichmentParametersX.add(1);
+    enrichmentParametersX.add(0);
+
+    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+    enrichmentParametersY.add(0);
+    enrichmentParametersY.add(1);
+
+    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+    enrichmentParametersZ.add(0);
+    enrichmentParametersZ.add(0);
+
+    enrich.setEnrichmentParameterX(enrichmentParametersX);
+    enrich.setEnrichmentParameterY(enrichmentParametersY);
+    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
 
     //enrichList.add(enrich);
 
@@ -172,7 +172,7 @@ public class GlobalLocalCrackPropagationPersistence {
     IPoint3d secondPoint = new IPoint3d(3.5, 8.0, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 3.141593;
+    double secondTheta = 0.0;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
     int fracModes = 4; //modos de fratura; 4 = modo I e II; 1: só calcula KI; 4: calcula KI e KII
