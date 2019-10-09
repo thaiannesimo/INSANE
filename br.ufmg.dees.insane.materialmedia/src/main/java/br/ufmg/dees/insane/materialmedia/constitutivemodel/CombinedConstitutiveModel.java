@@ -30,41 +30,16 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Line2D;
 import br.ufmg.dees.insane.analysismodel.Line3D;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
-import br.ufmg.dees.insane.continuouspointmodel.EulerPoint;
-import br.ufmg.dees.insane.continuouspointmodel.KirchhoffPlatePoint;
-import br.ufmg.dees.insane.continuouspointmodel.MicroplanePoint;
-import br.ufmg.dees.insane.continuouspointmodel.ReissnerMindlinPlatePoint;
-import br.ufmg.dees.insane.continuouspointmodel.TimoPoint;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MLFICMVolumetricDamageModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.MicromorphicElastoPlasticConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMDruckerPrager;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMDruckerPragerMixH;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMLemaitre;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMMaterialPointVonMises;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMMicropolarVonMises;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMMohrCoulomb;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMOttosen;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMRankine;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMTresca;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVMisesMixHardening;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVonMises;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCM_UnidimensionalPlasticity;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFMMLeukartRamm;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFOCMSpaceFrameFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.MLFICM_NonLocal_VolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialmedia.material.CombinedMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
 import java.io.Serializable;
 import java.util.HashMap;
-
 
 /**
  * This class represents a combined constitutive model.
@@ -120,15 +95,14 @@ public class CombinedConstitutiveModel extends ConstitutiveModel implements Seri
     }
 
     // Constitutive matrix for the concrete element
-    Tensor elasticTensorConc = ucmConcrete.getFilter().getElasticTensor(amConcrete, matConcrete, cvConcrete);
-    IMatrix matrixCconc = amConcrete.reduceToMatrix(elasticTensorConc);
+    IMatrix matrixCconc = ucmConcrete.mountC(amConcrete, matConcrete, cvConcrete);
     
     // Constitutive matrix for the smeared reinforcement    
     // Creates the matrix in the local system
-    Tensor elasticTensorSteel = ucmSteel.getFilter().getElasticTensor(amSteel, matSteel, cvSteel);
+    IMatrix elasticMatrixSteel = ucmSteel.mountC(amSteel, matSteel, cvSteel);
     
     IMatrix matrixCsteelLocal = new IMatrix(matrixCconc.getNumRow(), matrixCconc.getNumCol());
-    matrixCsteelLocal.addElement(0, 0, elasticTensorSteel.getValue(1, 1, 1, 1));
+    matrixCsteelLocal.addElement(0, 0, elasticMatrixSteel.getElement(1, 1));
     
     // Obtains the stress transformation matrix for the reinforcement
     IMatrix matrixTsteel = amSteel.getStressTransformationMatrix(((CombinedMaterial) mat).getEigenVectors());
@@ -172,23 +146,14 @@ public class CombinedConstitutiveModel extends ConstitutiveModel implements Seri
     }
     
     // Secant constitutive matrix for the concrete element
-    Tensor secantOperatorConcrete = ucmConcrete.getFilter().getSecantTensor(amConcrete, matConcrete, cvConcrete);
-    IMatrix matrixCsConc = amConcrete.reduceToMatrix(secantOperatorConcrete);
-    if (cvConcrete.containsKey(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX)) {
-      IMatrix tConcrete = new IMatrix((IMatrix) cvConcrete.get(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX));
-      IMatrix ttConcrete = new IMatrix(tConcrete);
-      ttConcrete.transpose();
-      ttConcrete.mul(matrixCsConc);
-      ttConcrete.mul(tConcrete);
-      matrixCsConc = ttConcrete;
-    }
+    IMatrix matrixCsConc = ucmConcrete.mountCs(amConcrete, matConcrete, cvConcrete);
     
     // Secant constitutive matrix for the smeared reinforcement    
     // Creates the matrix in the local system
-    Tensor secantTensorSteel = ucmSteel.getFilter().getElasticTensor(amSteel, matSteel, cvSteel);
+    IMatrix secantMatrixSteel = ucmSteel.mountCs(amSteel, matSteel, cvSteel);
     
     IMatrix matrixCsSteelLocal = new IMatrix(matrixCsConc.getNumRow(), matrixCsConc.getNumCol());
-    matrixCsSteelLocal.addElement(0, 0, secantTensorSteel.getValue(1, 1, 1, 1));
+    matrixCsSteelLocal.addElement(0, 0, secantMatrixSteel.getElement(1, 1));
     
     // Obtains the stress transformation matrix for the reinforcement
     IMatrix matrixTsteel = amSteel.getStressTransformationMatrix(((CombinedMaterial) mat).getEigenVectors());
@@ -236,10 +201,10 @@ public class CombinedConstitutiveModel extends ConstitutiveModel implements Seri
     
     // Tangent constitutive matrix for the smeared reinforcement
     // Creates the matrix in the local system
-    IMatrix tensorCtSteel = this.ucmSteel.mountCt(amSteel, matSteel, cvSteel);
+    IMatrix tangentMatrixSteel = this.ucmSteel.mountCt(amSteel, matSteel, cvSteel);
     
     IMatrix matrixCtSteelLocal = new IMatrix(matrixCtConc.getNumRow(), matrixCtConc.getNumCol());
-    matrixCtSteelLocal.addElement(0, 0, tensorCtSteel.getElement(0, 0));
+    matrixCtSteelLocal.addElement(0, 0, tangentMatrixSteel.getElement(0, 0));
     
     // Obtains the stress transformation matrix for the reinforcement
     IMatrix matrixTsteel = amSteel.getStressTransformationMatrix(((CombinedMaterial) mat).getEigenVectors());
