@@ -132,11 +132,7 @@ public abstract class Degeneration implements Serializable {
 
   /** The form Factor in Y direction. */
   public static final String FORM_FACTOR_Z = "FORM_FACTOR_Z";
-  
-  //BEGIN_CHANGE
-  public static final String DISCONTINUITY_SURFACE = "DiscontinuitySurface";
-  //END_CHANGE
-  
+
   /** The label of this Degeneration. */
   private String label;
 
@@ -269,24 +265,6 @@ public abstract class Degeneration implements Serializable {
    */
   public Material getMaterial() {
     return this.getMaterialPoint(0).getMaterial();
-  }
-  
-  
-  /**
-   * Returns the material list of the degeneration.
-   * @return the material list
-   */
-  public ArrayList<Material> getMaterialsList() {
-    ArrayList<Material> list = new ArrayList<Material>();
-    ListIterator<MaterialPoint> materialPoints = this.getMaterialPoints().listIterator();
-    while (materialPoints.hasNext()) {
-      MaterialPoint mp = materialPoints.next();
-      Material mat = mp.getMaterial();
-      if (!list.contains(mat)) {
-        list.add(mp.getMaterial());
-      }
-    }
-    return list;
   }
 
   /**
@@ -581,14 +559,5 @@ public abstract class Degeneration implements Serializable {
     }
     return null;
   }
-  
-  //BEGIN_CHANGE
-  public IVector getDiscontinuitySurface(String s) {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-  
-  public void setDiscontinuitySurface(String s, IVector n) {
-    throw new UnsupportedOperationException("Operation not supported");
-  }
-  //END_CHANGE
+
 }

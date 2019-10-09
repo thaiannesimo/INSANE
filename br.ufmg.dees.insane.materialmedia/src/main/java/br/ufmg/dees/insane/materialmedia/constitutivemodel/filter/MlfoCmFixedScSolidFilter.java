@@ -330,36 +330,36 @@ public class MlfoCmFixedScSolidFilter extends MlfConstitutiveModelFilter impleme
       // Checking if starts cracking
       if (e1 >= 0) {
         if (Math.abs(et) - Math.abs(e1) < MlfoCmFixedScSolidFilter.ZERO) {
-          cv.put(MlfoCmFixedScSolidFilter.IS_DAMAGE, true);
+          cv.put(MlfoCmFixedScSolidFilter.IS_DAMAGE, new Boolean(true));
           previous.put(MlfoCmFixedScSolidFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e1) < MlfoCmFixedScSolidFilter.ZERO) {
-          cv.put(MlfoCmFixedScSolidFilter.IS_DAMAGE, true);
+          cv.put(MlfoCmFixedScSolidFilter.IS_DAMAGE, new Boolean(true));
           previous.put(MlfoCmFixedScSolidFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (e2 >= 0) {
         if (Math.abs(et) - Math.abs(e2) < MlfoCmFixedScSolidFilter.ZERO) {
-          cv.put(MlfoCmFixedScSolidFilter.IS_DAMAGE, true);
+          cv.put(MlfoCmFixedScSolidFilter.IS_DAMAGE, new Boolean(true));
           previous.put(MlfoCmFixedScSolidFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e2) < MlfoCmFixedScSolidFilter.ZERO) {
-          cv.put(MlfoCmFixedScSolidFilter.IS_DAMAGE, true);
+          cv.put(MlfoCmFixedScSolidFilter.IS_DAMAGE, new Boolean(true));
           previous.put(MlfoCmFixedScSolidFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }
 
       if (e3 >= 0) {
         if (Math.abs(et) - Math.abs(e3) < MlfoCmFixedScSolidFilter.ZERO) {
-          cv.put(MlfoCmFixedScSolidFilter.IS_DAMAGE, true);
+          cv.put(MlfoCmFixedScSolidFilter.IS_DAMAGE, new Boolean(true));
           previous.put(MlfoCmFixedScSolidFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       } else {
         if (Math.abs(ec) - Math.abs(e3) < MlfoCmFixedScSolidFilter.ZERO) {
-          cv.put(MlfoCmFixedScSolidFilter.IS_DAMAGE, true);
+          cv.put(MlfoCmFixedScSolidFilter.IS_DAMAGE, new Boolean(true));
           previous.put(MlfoCmFixedScSolidFilter.TRANSFORMATION_MATRIX, transMatrix);
         }
       }

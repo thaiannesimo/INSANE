@@ -255,7 +255,7 @@ public class FemAssemblerSparse extends FemAssembler {
       ap[i + 1] = count;
     }
 
-    /*double ratio = (n + 1.0) * 4.0 + nnz * 12.0;
+    double ratio = (n + 1.0) * 4.0 + nnz * 12.0;
     ratio = ratio / (n * n * 8.0) * 100.0;
     System.out.printf("\n\n T O T A L   S Y S T E M   D A T A\n\n");
     System.out.printf("     NUMBER OF NODES . . . . . . . . . . . . . . . . (N) = ");
@@ -267,7 +267,7 @@ public class FemAssemblerSparse extends FemAssembler {
     System.out.printf("     NUMBER OF NON ZERO MATRIX ELEMENTS  . . . . . (NNZ) = ");
     System.out.printf("%6d\n\n", nnz);
     System.out.printf("     STORAGE RATIO . . . . . . . . . . . . . . . . . (%%) = ");
-    System.out.printf("%6.1f\n\n", ratio);*/
+    System.out.printf("%6.1f\n\n", ratio);
 
   }
 

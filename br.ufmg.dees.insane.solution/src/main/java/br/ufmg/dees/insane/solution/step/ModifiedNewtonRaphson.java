@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 
 import java.io.Serializable;
 import java.util.Observable;
@@ -48,7 +47,7 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
   private static final long serialVersionUID = 1L;
 
   private Assembler assembler;
-  private LinearEquationSystems sel;
+  private final LinearEquationSystems sel;
   private int numMaxIterations;
   private int currentIteration;
   private double currentError;
@@ -78,13 +77,13 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
   private ToleranceControl toleranceControl = new ToleranceControl();
   private SolverAdapter solverAdapter;
   private double loadFactorMultiplier;
-  private SolverType solverType;
 
   /**
    * Constructor method.
    */
   public ModifiedNewtonRaphson() {
     this.loadFactorTotal = 0.0;
+    this.sel = new LinearEquationSystems();
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
   }
@@ -100,6 +99,7 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
     this.tolerance = tolerance;
     this.convType = convType;
     this.loadFactorTotal = 0.0;
+    this.sel = new LinearEquationSystems();
     this.convResult = false;
     this.loadFactorMultiplier = 1.0;
   }
@@ -121,15 +121,11 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
    * @throws Exception e
    */
   private void setXpXq() throws Exception {
-    this.sel = new LinearEquationSystems(this.solverType);
-    this.sel.setAMatrix(this.cuu);
-    sel.setBVector(p);
-    sel.solveEquations();
-    dxp = sel.getXVector();
-    
-    sel.setBVector(q);
-    sel.solveEquations();
-    dxq = sel.getXVector();
+    IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
+    IVector permutation = new IVector(this.cuu.getNumRow());
+    this.cuu.lud(lu, permutation);
+    dxp = sel.croutSolver(this.cuu, p, lu, permutation);
+    dxq = sel.croutSolver(this.cuu, q, lu, permutation);
   }
 
   @Override
@@ -409,6 +405,11 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
   }
 
   @Override
+  public LinearEquationSystems getLes() {
+    return this.sel;
+  }
+
+  @Override
   public double getTolerance() {
     return tolerance;
   }
@@ -612,16 +613,6 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
   @Override
   public void setLoadFactorMultiplier(double loadFactorMultiplier) {
     this.loadFactorMultiplier = loadFactorMultiplier;
-  }
-
-  @Override
-  public void setSolverType(SolverType solverType) {
-    this.solverType = solverType;
-  }
-
-  @Override
-  public SolverType getSolverType() {
-    return this.solverType;
   }
 
 }

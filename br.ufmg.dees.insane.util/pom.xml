@@ -55,6 +55,26 @@
     <artifactId>jama</artifactId>
     <version>1.0.3</version>
     </dependency>
+    <dependency>
+      <groupId>org.jfree</groupId>
+      <artifactId>jfreechart</artifactId>
+      <version>1.5.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.jfree</groupId>
+      <artifactId>jcommon</artifactId>
+      <version>1.0.24</version>
+    </dependency>
+    <dependency>
+      <groupId>jeigen</groupId>
+      <artifactId>Jeigen-onefat</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>jeigen</groupId>
+      <artifactId>jna</artifactId>
+      <version>4.1.0</version>
+    </dependency>
   </dependencies>
   
 </project>

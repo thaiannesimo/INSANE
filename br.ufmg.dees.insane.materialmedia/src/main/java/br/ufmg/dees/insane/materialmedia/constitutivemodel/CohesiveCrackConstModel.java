@@ -213,17 +213,17 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     // }
 
     if (providedKapa < 0) {
-      cv.put(CohesiveCrackConstModel.ISLOADING, Boolean.valueOf(false));
-      cv.put(CohesiveCrackConstModel.ISUNLOADING, Boolean.valueOf(false));
-      cv.put(CohesiveCrackConstModel.ISCLOSED, Boolean.valueOf(true));
+      cv.put(CohesiveCrackConstModel.ISLOADING, new Boolean(false));
+      cv.put(CohesiveCrackConstModel.ISUNLOADING, new Boolean(false));
+      cv.put(CohesiveCrackConstModel.ISCLOSED, new Boolean(true));
     } else if (providedKapa <= previousKapa) {
-      cv.put(CohesiveCrackConstModel.ISLOADING, Boolean.valueOf(false));
-      cv.put(CohesiveCrackConstModel.ISUNLOADING, Boolean.valueOf(true));
-      cv.put(CohesiveCrackConstModel.ISCLOSED, Boolean.valueOf(false));
+      cv.put(CohesiveCrackConstModel.ISLOADING, new Boolean(false));
+      cv.put(CohesiveCrackConstModel.ISUNLOADING, new Boolean(true));
+      cv.put(CohesiveCrackConstModel.ISCLOSED, new Boolean(false));
     } else {
-      cv.put(CohesiveCrackConstModel.ISLOADING, Boolean.valueOf(true));
-      cv.put(CohesiveCrackConstModel.ISUNLOADING, Boolean.valueOf(false));
-      cv.put(CohesiveCrackConstModel.ISCLOSED, Boolean.valueOf(false));
+      cv.put(CohesiveCrackConstModel.ISLOADING, new Boolean(true));
+      cv.put(CohesiveCrackConstModel.ISUNLOADING, new Boolean(false));
+      cv.put(CohesiveCrackConstModel.ISCLOSED, new Boolean(false));
     }
 
     if (function > 0) {
@@ -302,20 +302,20 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
       e.printStackTrace();
     }
     previous.put(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS, new IVector(2));
-    previous.put(CohesiveCrackConstModel.KAPPA, 0.0);
-    previous.put(CohesiveCrackConstModel.ISLOADING, true);
-    previous.put(CohesiveCrackConstModel.ISUNLOADING, Boolean.valueOf(false));
-    previous.put(CohesiveCrackConstModel.ISCLOSED, Boolean.valueOf(false));
-    previous.put(CohesiveCrackConstModel.HAVECHANGED, 0);
+    previous.put(CohesiveCrackConstModel.KAPPA, new Double(0));
+    previous.put(CohesiveCrackConstModel.ISLOADING, new Boolean(true));
+    previous.put(CohesiveCrackConstModel.ISUNLOADING, new Boolean(false));
+    previous.put(CohesiveCrackConstModel.ISCLOSED, new Boolean(false));
+    previous.put(CohesiveCrackConstModel.HAVECHANGED, new Integer(0));
     cv.put(CohesiveCrackConstModel.COHESIVE_CRACK_DISPLACEMENTS, new IVector(2));
-    cv.put(CohesiveCrackConstModel.KAPPA, 0.0);
-    cv.put(CohesiveCrackConstModel.PROVIDED_KAPA, 0.0);
-    cv.put(CohesiveCrackConstModel.PREVIOUS_KAPA, 1.0e-15); // -1.0e15
+    cv.put(CohesiveCrackConstModel.KAPPA, new Double(0));
+    cv.put(CohesiveCrackConstModel.PROVIDED_KAPA, new Double(0));
+    cv.put(CohesiveCrackConstModel.PREVIOUS_KAPA, new Double(1.0e-15)); // -1.0e15
     cv.put(CohesiveCrackConstModel.INITIAL_CRACK_SHEAR_STIFFNESS, ((ConcreteCohesiveCrack) mat).getMaterialValues(CohesiveCrackConstModel.INITIAL_CRACK_SHEAR_STIFFNESS));
-    cv.put(CohesiveCrackConstModel.ISLOADING, Boolean.valueOf(true));
-    cv.put(CohesiveCrackConstModel.ISUNLOADING, Boolean.valueOf(false));
-    cv.put(CohesiveCrackConstModel.ISCLOSED, Boolean.valueOf(false));
-    cv.put(CohesiveCrackConstModel.HAVECHANGED, 0);
+    cv.put(CohesiveCrackConstModel.ISLOADING, new Boolean(true));
+    cv.put(CohesiveCrackConstModel.ISUNLOADING, new Boolean(false));
+    cv.put(CohesiveCrackConstModel.ISCLOSED, new Boolean(false));
+    cv.put(CohesiveCrackConstModel.HAVECHANGED, new Integer(0));
   }
 
   /**
@@ -338,16 +338,16 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
     double loadingFunction = providedKapa - this.getKapa(cv);
 
     if (loadingFunction >= 0) {
-      cv.put(CohesiveCrackConstModel.ISLOADING, Boolean.valueOf(true));
-      cv.put(CohesiveCrackConstModel.ISUNLOADING, Boolean.valueOf(false));
-      cv.put(CohesiveCrackConstModel.ISCLOSED, Boolean.valueOf(false));
+      cv.put(CohesiveCrackConstModel.ISLOADING, new Boolean(true));
+      cv.put(CohesiveCrackConstModel.ISUNLOADING, new Boolean(false));
+      cv.put(CohesiveCrackConstModel.ISCLOSED, new Boolean(false));
     } else if (loadingFunction < 0) {
-      cv.put(CohesiveCrackConstModel.ISLOADING, Boolean.valueOf(false));
-      cv.put(CohesiveCrackConstModel.ISUNLOADING, Boolean.valueOf(true));
-      cv.put(CohesiveCrackConstModel.ISCLOSED, Boolean.valueOf(false));
+      cv.put(CohesiveCrackConstModel.ISLOADING, new Boolean(false));
+      cv.put(CohesiveCrackConstModel.ISUNLOADING, new Boolean(true));
+      cv.put(CohesiveCrackConstModel.ISCLOSED, new Boolean(false));
     }
     if (providedKapa < 0) {
-      cv.put(CohesiveCrackConstModel.ISCLOSED, Boolean.valueOf(true));
+      cv.put(CohesiveCrackConstModel.ISCLOSED, new Boolean(true));
     }
   }
 

@@ -291,26 +291,26 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmDeVree.EQUIVALENT_STRAIN, 0.0);
-    previous.put(SlfiCmDeVree.SDAMAGE, 0.0);
-    previous.put(SlfiCmDeVree.TDAMAGE, 0.0);
+    previous.put(SlfiCmDeVree.EQUIVALENT_STRAIN, new Double(0.0));
+    previous.put(SlfiCmDeVree.SDAMAGE, new Double(0.0));
+    previous.put(SlfiCmDeVree.TDAMAGE, new Double(0.0));
 
-    previous.put(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL, 0.0);
+    previous.put(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
-    previous.put(SlfiCmDeVree.LOADING_FUNCTION, 0.0);
+    previous.put(SlfiCmDeVree.LOADING_FUNCTION, new Double(0.0));
     double k0 = ((DeVreeMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmDeVree.KAPPA, k0);
 
-    cv.put(SlfiCmDeVree.EQUIVALENT_STRAIN, 0.0);
-    cv.put(SlfiCmDeVree.SDAMAGE, 0.0);
-    cv.put(SlfiCmDeVree.TDAMAGE, 0.0);
+    cv.put(SlfiCmDeVree.EQUIVALENT_STRAIN, new Double(0.0));
+    cv.put(SlfiCmDeVree.SDAMAGE, new Double(0.0));
+    cv.put(SlfiCmDeVree.TDAMAGE, new Double(0.0));
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmDeVree.STRAIN_TENSOR, strcv);
 
-    cv.put(SlfiCmDeVree.LOADING_FUNCTION, 0.0);
+    cv.put(SlfiCmDeVree.LOADING_FUNCTION, new Double(0.0));
     cv.put(SlfiCmDeVree.KAPPA, k0);
 
-    cv.put(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL, 0.0);
+    cv.put(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

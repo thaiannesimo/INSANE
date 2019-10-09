@@ -38,7 +38,6 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
-import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -255,9 +254,8 @@ public class BemTestsAuxiliaryClass {
   public static IVector evaluateSolutionVector(BemExplicit eAssembler) {
     IVector fed = new IVector(eAssembler.getCup().getNumRow());
     fed.mul(eAssembler.getCup(), eAssembler.getXp());
-    LinearEquationSystems sel = new LinearEquationSystems(SolverType.Crout);
-    sel.setSystem(eAssembler.getCuu(), fed);
-    sel.solveEquations();
+    LinearEquationSystems sel = new LinearEquationSystems();
+    sel.croutSolver(eAssembler.getCuu(), fed);
     return sel.getXVector();
   }
 

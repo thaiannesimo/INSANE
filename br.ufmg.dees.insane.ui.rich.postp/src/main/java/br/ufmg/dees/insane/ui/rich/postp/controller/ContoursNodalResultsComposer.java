@@ -469,17 +469,20 @@ public class ContoursNodalResultsComposer implements Composable {
           Vertex v = he.getVertex();
 
           if (((Double) v.getValue(meshvisualizable.getXKey())) == null) {
-            v.setValue(meshvisualizable.getXKey(), 0.0);
+            v.setValue(meshvisualizable.getXKey(), new Double(0));
           }
           if (((Double) v.getValue(meshvisualizable.getYKey())) == null) {
-            v.setValue(meshvisualizable.getYKey(), 0.0);
+            v.setValue(meshvisualizable.getYKey(), new Double(0));
           }
           if (((Double) v.getValue(meshvisualizable.getZKey())) == null) {
-            v.setValue(meshvisualizable.getZKey(), 0.0);
+            v.setValue(meshvisualizable.getZKey(), new Double(0));
           }
-          double x = v.getCoords().getX() + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
-          double y = v.getCoords().getY() + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
-          double z = v.getCoords().getZ() + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
+          double x = v.getCoords().getX()
+              + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
+          double y = v.getCoords().getY()
+              + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
+          double z = v.getCoords().getZ()
+              + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
           IPoint3d p = new IPoint3d(x, y, z);
 
           calc.addVertex(p, value);
@@ -600,20 +603,23 @@ public class ContoursNodalResultsComposer implements Composable {
         HalfEdge he = loop.getHalfEdgeList().get(j);
         Vertex v = he.getVertex();
         if (((Double) v.getValue(meshvisualizable.getXKey())) == null) {
-          v.setValue(meshvisualizable.getXKey(), 0.0);
+          v.setValue(meshvisualizable.getXKey(), new Double(0));
         }
         if (((Double) v.getValue(meshvisualizable.getYKey())) == null) {
-          v.setValue(meshvisualizable.getYKey(), 0.0);
+          v.setValue(meshvisualizable.getYKey(), new Double(0));
         }
         if (((Double) v.getValue(meshvisualizable.getZKey())) == null) {
-          v.setValue(meshvisualizable.getZKey(), 0.0);
+          v.setValue(meshvisualizable.getZKey(), new Double(0));
         }
-
+        
         double[] coords = new double[3];
-        coords[0] = v.getCoords().getX() + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
-        coords[1] = v.getCoords().getY() + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
-        coords[2] = v.getCoords().getZ() + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
-
+        coords[0] = v.getCoords().getX()
+            + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
+        coords[1] = v.getCoords().getY()
+            + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
+        coords[2] = v.getCoords().getZ()
+            + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
+        
         double value = 0.0;
         if (v.getValues().containsKey(key)) {
           value = ((Double) v.getValue(key)).doubleValue();
@@ -628,7 +634,7 @@ public class ContoursNodalResultsComposer implements Composable {
             value = this.scaleColorsState.getSpecifiedMin();
           }
         }
-
+        
         IPoint3d p = new IPoint3d(coords);
         calc.addVertex(p, value);
       }
@@ -669,7 +675,7 @@ public class ContoursNodalResultsComposer implements Composable {
               gl.glVertex3d(p.getX(), p.getY(), p.getZ());
             }
             gl.glEnd();
-            // gl.glFlush();
+            gl.glFlush();
             gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
             inc -= 0.001;
           }
@@ -698,7 +704,7 @@ public class ContoursNodalResultsComposer implements Composable {
             gl.glDisable(GL2.GL_LINE_WIDTH);
             gl.glEnd();
             gl.glDisable(GL2.GL_LINE_SMOOTH);
-            // gl.glFlush();
+            gl.glFlush();
           }
         }
       }
@@ -726,7 +732,7 @@ public class ContoursNodalResultsComposer implements Composable {
             gl.glVertex3d(p.getX(), p.getY(), p.getZ());
           }
           gl.glEnd();
-          // gl.glFlush();
+          gl.glFlush();
           gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
           inc -= 0.001;
         }
@@ -752,7 +758,7 @@ public class ContoursNodalResultsComposer implements Composable {
               gl.glVertex3d(p.getX(), p.getY(), p.getZ());
             }
             gl.glEnd();
-            // gl.glFlush();
+            gl.glFlush();
             gl.glDisable(GL2.GL_POLYGON_OFFSET_FILL);
             inc -= 0.001;
           }
@@ -914,7 +920,9 @@ public class ContoursNodalResultsComposer implements Composable {
   private double findMaxNodeValueSelection() {
     double vMax;
     if ((((PostpController) this.view.getController()).getVisibleVerticesList().get(0)).getValues().containsKey(key)) {
-      vMax = (Double) modelFemMesh.getVertex((((PostpController) this.view.getController()).getVisibleVerticesList().get(0)).getId()).getValue(key);
+      vMax = (Double) modelFemMesh
+          .getVertex((((PostpController) this.view.getController()).getVisibleVerticesList().get(0)).getId())
+          .getValue(key);
     } else {
       vMax = 0.0;
     }
@@ -938,7 +946,9 @@ public class ContoursNodalResultsComposer implements Composable {
   private double findMinNodeValueSelection() {
     double vMin;
     if ((((PostpController) this.view.getController()).getVisibleVerticesList().get(0)).getValues().containsKey(key)) {
-      vMin = (Double) modelFemMesh.getVertex((((PostpController) this.view.getController()).getVisibleVerticesList().get(0)).getId()).getValue(key);
+      vMin = (Double) modelFemMesh
+          .getVertex((((PostpController) this.view.getController()).getVisibleVerticesList().get(0)).getId())
+          .getValue(key);
     } else {
       vMin = 0.0;
     }

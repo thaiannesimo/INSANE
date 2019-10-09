@@ -37,6 +37,9 @@ public class MaterialTranscription {
   private double e;
   private double n;
   private double g;
+  private double ft;
+  private double fractureEnery;
+  private double initCrackShearStiff;
   private String id;
   private String classM;
 
@@ -157,6 +160,54 @@ public class MaterialTranscription {
    */
   public void setClassM(String classM) {
     this.classM = classM;
+  }
+
+  /**
+   * Returns thr ft.
+   * @return the ft
+   */
+  public double getFt() {
+    return ft;
+  }
+
+  /**
+   * Sets the ft.
+   * @param ft the ft to set
+   */
+  public void setFt(double ft) {
+    this.ft = ft;
+  }
+
+  /**
+   * Returns the fractureEnery.
+   * @return the fractureEnery
+   */
+  public double getFractureEnery() {
+    return fractureEnery;
+  }
+
+  /**
+   * Sets the fractureEnery.
+   * @param fractureEnery the fractureEnery to set
+   */
+  public void setFractureEnery(double fractureEnery) {
+    this.fractureEnery = fractureEnery;
+  }
+
+  /**
+   * Returns the initCrackShearStiff.
+   * @return the initCrackShearStiff
+   */
+  public double getInitCrackShearStiff() {
+    return initCrackShearStiff;
+  }
+
+  /**
+   * Sets the initCrackShearStiff.
+   * @param initCrackShearStiff the initCrackShearStiff to set
+   */
+  public void setInitCrackShearStiff(double initCrackShearStiff) {
+    this.initCrackShearStiff = initCrackShearStiff;
   }
 
 }

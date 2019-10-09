@@ -82,10 +82,11 @@ import javax.swing.event.InternalFrameListener;
  * 
  * @author Samuel Silva Penna
  */
-public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements ActionListener, InternalFrameListener, Observer {
+public class InternalInterfaceXyzPlot extends InsaneInternalInterface
+    implements ActionListener, InternalFrameListener, Observer {
 
   private static final long serialVersionUID = 1L;
-  
+
   private Locale currentLocale;
   private InsaneProperties properties = new InsaneProperties();
   private IView view = new XyzPlotView(this);
@@ -117,25 +118,35 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
   // Buttons
   private static CmdButton saveSeqs = new CmdButton("Save");
   private static CmdButton openSequences = new CmdButton("Open");
-  private static CmdButton listData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/iNotePadIcon.gif")));
+  private static CmdButton listData = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/iNotePadIcon.gif")));
   private static CmdButton controlSeqs = new CmdButton("ControlSeqs");
   private static CmdButton addSeqs = new CmdButton("AddSequences");
   private static CmdButton openMaxValues = new CmdButton("OpenMaxValues");
 
   // Tool bar zoom
   private static JToolBar zoomToolBar = new JToolBar();
-  private static CmdButton fit = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
-  private static CmdButton zoom = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
-  private static CmdButton zoomIn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
-  private static CmdButton zoomOut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
-  private static CmdButton zoomAll = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-  private static CmdButton zoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
-  private static CmdButton redraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
+  private static CmdButton fit = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
+  private static CmdButton zoom = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
+  private static CmdButton zoomIn = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
+  private static CmdButton zoomOut = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
+  private static CmdButton zoomAll = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
+  private static CmdButton zoomPrevious = new CmdButton(new ImageIcon(
+      ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+  private static CmdButton redraw = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 
   // Tool bar plan
   private static JToolBar mouseToolBar = new JToolBar();
-  private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
-  private static CmdButton rotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
+  private static CmdButton moveButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
+  private static CmdButton rotationButton = new CmdButton(
+      new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
 
   /**
    * The constructor method. <br>
@@ -477,7 +488,6 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
 
   /**
    * Sets all labels.
-   * 
    * @param currentLocale current locale
    */
   public void setAllLabels(Locale currentLocale) {
@@ -491,7 +501,6 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
 
   /**
    * The currentLocale.
-   * 
    * @return the currentLocale.
    */
   public Locale getCurrentLocale() {
@@ -500,7 +509,6 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
 
   /**
    * setCurrentLocale.
-   * 
    * @param currentLocale the currentLocale to set.
    */
   public void setCurrentLocale(Locale currentLocale) {
@@ -509,7 +517,6 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
 
   /**
    * (non-Javadoc).
-   * 
    * @param arg0 arg.
    */
   public void internalFrameActivated(InternalFrameEvent arg0) {
@@ -518,7 +525,6 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
 
   /**
    * (non-Javadoc).
-   * 
    * @param arg0 arg.
    */
   public void internalFrameClosed(InternalFrameEvent arg0) {
@@ -527,7 +533,6 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
 
   /**
    * (non-Javadoc).
-   * 
    * @param arg0 arg.
    */
   public void internalFrameClosing(InternalFrameEvent arg0) {
@@ -536,7 +541,6 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
 
   /**
    * (non-Javadoc).
-   * 
    * @param arg0 arg.
    */
   public void internalFrameDeactivated(InternalFrameEvent arg0) {
@@ -545,7 +549,6 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
 
   /**
    * (non-Javadoc).
-   * 
    * @param arg0 arg.
    */
   public void internalFrameDeiconified(InternalFrameEvent arg0) {
@@ -554,7 +557,6 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
 
   /**
    * (non-Javadoc).
-   * 
    * @param arg0 arg.
    */
   public void internalFrameIconified(InternalFrameEvent arg0) {
@@ -563,7 +565,6 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
 
   /**
    * (non-Javadoc).
-   * 
    * @param arg0 arg.
    */
   public void internalFrameOpened(InternalFrameEvent arg0) {
@@ -572,7 +573,6 @@ public class InternalInterfaceXyzPlot extends InsaneInternalInterface implements
 
   /**
    * (non-Javadoc).
-   * 
    * @return HEDS
    */
   public HalfEdgeDataStructure getModel() {

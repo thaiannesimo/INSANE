@@ -87,6 +87,7 @@ public abstract class InelasticLaw implements Serializable {
   public static final String FY = "fy";
   /* HardeningLawLinear */
   /* HardeningLawSouza */
+
   private String label;
   private double kappa0;
   private double damageThreshold = 1.0;

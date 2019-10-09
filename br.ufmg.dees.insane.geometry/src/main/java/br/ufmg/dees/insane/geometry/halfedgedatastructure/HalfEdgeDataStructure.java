@@ -116,7 +116,7 @@ public class HalfEdgeDataStructure implements Serializable {
       } else {
         this.getVerticesList().add(vertices.get(i));
       }
-      // Starts creating the data structure
+      // Starts creeating the data structure
       if ((i + 1) == vertices.size()) {
         // A edge is create.
         edge = new Edge(vertices.get(i), vertices.getFirst());
@@ -159,7 +159,7 @@ public class HalfEdgeDataStructure implements Serializable {
    * @param faceId faceId
    * @param conta conta
    */
-  public void fillModelFromAReplacedFace2k(LinkedList<Vertex> vertices, String faceId, int conta) {
+  public void fillModelFromAReplacedFace(LinkedList<Vertex> vertices, String faceId, int conta) {
     int i;
     Edge edge;
     HalfEdge he;
@@ -784,7 +784,8 @@ public class HalfEdgeDataStructure implements Serializable {
       halfEdgesFace = this.getHalfEdges(face);
 
       for (int j = 0; j < halfEdgesFace.size(); j++) {
-        if (((halfEdgesFace.get(j).getEdge().equals(heL.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heL.getVertex()))) || ((halfEdgesFace.get(j).getEdge().equals(heR.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heR.getVertex())))) {
+        if (((halfEdgesFace.get(j).getEdge().equals(heL.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heL.getVertex())))
+            || ((halfEdgesFace.get(j).getEdge().equals(heR.getEdge())) && (halfEdgesFace.get(j).getVertex().equals(heR.getVertex())))) {
           faceList.add(face);
         }
       }
@@ -2314,6 +2315,73 @@ public class HalfEdgeDataStructure implements Serializable {
 
   }
 
+  // public void replaceFace(LinkedList<Vertex> vertices, String faceId) {
+  // Face faceAntiga = this.getFace(faceId);
+  // int i;
+  // Edge edge;
+  // // a loop is created
+  // for (int j = 0; j < faceAntiga.getLoopList().size(); j++){
+  // Loop loop = faceAntiga.getLoopList().get(j);
+  // for (int k=0; k < loop.getHalfEdgeList().size(); k++){
+  // HalfEdge he = loop.getHalfEdgeList().get(k);
+  // if(he.getVertex().getId().equals(vertices.get(0).getId())){
+  // ;
+  // }
+  // }
+  // }
+  //
+  // // this for creates the edges and halfeEdges and add them to the model.
+  // for (i = 0; i < vertices.size(); i++) {
+  // // Check if the vertice was added. If it does, search the respective vertex
+  // and put it on the list.
+  // // If it doesn't just put it on the list.
+  // if (this.checkVertex(vertices.get(i), this.getVerticesList())) {
+  // Vertex v = (this.searchVertex(vertices.get(i), this.getVerticesList()));
+  // int cont = vertices.indexOf(vertices.get(i));
+  // vertices.remove(vertices.get(i));
+  // vertices.add(cont, v);
+  // } else {
+  // this.getVerticesList().add(vertices.get(i));
+  // }
+  // // Starts creeating the data structure
+  // if ((i + 1) == vertices.size()) {
+  // // A edge is create.
+  // edge = new Edge(vertices.get(i), vertices.getFirst());
+  // // Check if the edge exist. If it does, search the respective edge and put
+  // it on the list.
+  // // If it doesn't create the edge and put it on the list.
+  // if (this.checkEdge(edge, this.getEdgesList())) {
+  // edge = this.searchEdge(edge, this.getEdgesList());
+  // he = new HalfEdge(vertices.get(i), loop, edge);
+  // // The halfEdegs are created and add in the loop list of this face.
+  // loop.getHalfEdgeList().add(he);
+  // } else {
+  // he = new HalfEdge(vertices.get(i), loop, edge);
+  // loop.getHalfEdgeList().add(he);
+  // this.getEdgesList().add(edge);
+  // this.edgesList.add(edge);
+  // }
+  // } else {
+  // edge = new Edge(vertices.get(i), vertices.get(i + 1));
+  // if (this.checkEdge(edge, this.getEdgesList())) {
+  // edge = this.searchEdge(edge, this.getEdgesList());
+  // he = new HalfEdge(vertices.get(i), loop, edge);
+  // loop.getHalfEdgeList().add(he);
+  // } else {
+  // he = new HalfEdge(vertices.get(i), loop, edge);
+  // loop.getHalfEdgeList().add(he);
+  // this.getEdgesList().add(edge);
+  // this.edgesList.add(edge);
+  // }
+  // }
+  //
+  // }
+  // Face face = new Face(faceId, loop);
+  // loop.setFace(face);
+  // this.facesList.add(face);
+  // }
+  // }
+
   /**
    * This method copies the face.
    * 
@@ -2408,7 +2476,169 @@ public class HalfEdgeDataStructure implements Serializable {
     heds.getFacesList().add(face);
   }
   
+  /**
+   * This method replaces the incidence of the face.
+   * @param face face
+   * @param newEdge newEdge
+   * @param vStart vStart
+   * @param vEnd vEnd
+   * @param edgesToReplace edgesToReplace
+   * @param verticesToReplace verticesToReplace
+   */
+  public void relpaceEdge(Face face, Edge newEdge, Vertex vStart, Vertex vEnd, ArrayList<Edge> edgesToReplace, ArrayList<Vertex> verticesToReplace) {
 
+    for (int k = 0; k < face.getLoopList().get(0).getHalfEdgeList().size(); k++) {
+
+      HalfEdge halfEdge = face.getLoopList().get(0).getHalfEdgeList().get(k);
+      Edge edge = halfEdge.getEdge();
+      //Loop loop = face.getLoopList().get(0);
+      if (edge.getVStart().getId().equals(vStart.getId()) && edge.getVEnd().getId().equals(vEnd.getId())) {
+        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+          Edge edge1 = new Edge();
+          edge1 = newEdge;
+          // edge1.getRightHalfEdge().setLoop(loop);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
+          edgesToReplace.add(edge);
+          // verticesToReplace.add(edge.getVEnd());
+          // verticesToReplace.add(edge.getVStart());
+
+        } else {
+          Edge edge1 = new Edge();
+          edge1 = newEdge;
+          // edge1.getLeftHalfEdge().setLoop(loop);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getLeftHalfEdge());
+          edgesToReplace.add(edge);
+          // verticesToReplace.add(edge.getVEnd());
+          // verticesToReplace.add(edge.getVStart());
+
+        }
+
+      } else if (edge.getVStart().getId().equals(vEnd.getId()) && edge.getVEnd().getId().equals(vStart.getId())) {
+        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+          Edge edge1 = new Edge(newEdge.getVStart(), newEdge.getVEnd());
+          // edge1.getRightHalfEdge().setLoop(loop);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
+          edgesToReplace.add(edge);
+          // verticesToReplace.add(edge.getVEnd());
+          // verticesToReplace.add(edge.getVStart());
+
+        } else {
+          Edge edge1 = new Edge(newEdge.getVStart(), newEdge.getVEnd());
+          // edge1.getLeftHalfEdge().setLoop(loop);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getLeftHalfEdge());
+          edgesToReplace.add(edge);
+          // verticesToReplace.add(edge.getVEnd());
+          // verticesToReplace.add(edge.getVStart());
+
+        }
+
+      } else if (edge.getVStart().getId().equals(vStart.getId())) {
+        Edge edge1 = new Edge(newEdge.getVStart(), edge.getVEnd());
+        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+          this.addEdge(edge1);
+          // edge1.getRightHalfEdge().setLoop(loop);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
+          edgesToReplace.add(edge);
+
+        } else { // LeftHalfEdge
+          this.addEdge(edge1);
+          // edge1.getLeftHalfEdge().setLoop(loop);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getLeftHalfEdge());
+          edgesToReplace.add(edge);
+
+        }
+        verticesToReplace.add(edge.getVStart());
+        for (int i = 0; i < face.getOldEdgesVizinhas().size(); i++) {
+          Edge busca = face.getOldEdgesVizinhas().get(i);
+          if (busca.equals(edge)) {
+            face.getOldEdgesVizinhas().set(i, edge1);
+            Edge novaEdge = face.getNewEdgesVizinhas().get(i);
+            IPoint3d coords = ComputationalGeometry.intersection(newEdge.getVStart().getCoords(), newEdge.getVEnd().getCoords(), novaEdge.getVStart().getCoords(), novaEdge.getVEnd().getCoords());
+            this.getVertex(novaEdge.getVStart().getId()).setCoords(coords);
+          }
+        }
+
+      } else if (edge.getVStart().getId().equals(vEnd.getId())) {
+        Edge edge1 = new Edge(newEdge.getVEnd(), edge.getVEnd());
+        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+          this.addEdge(edge1);
+          // edge1.getRightHalfEdge().setLoop(loop);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
+          edgesToReplace.add(edge);
+
+        } else { // LeftHalfEdge
+          this.addEdge(edge1);
+          // edge1.getLeftHalfEdge().setLoop(loop);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getLeftHalfEdge());
+          edgesToReplace.add(edge);
+
+        }
+        verticesToReplace.add(edge.getVStart());
+        for (int i = 0; i < face.getOldEdgesVizinhas().size(); i++) {
+          Edge busca = face.getOldEdgesVizinhas().get(i);
+          if (busca.equals(edge)) {
+            face.getOldEdgesVizinhas().set(i, edge1);
+            Edge novaEdge = face.getNewEdgesVizinhas().get(i);
+            IPoint3d coords = ComputationalGeometry.intersection(newEdge.getVStart().getCoords(), newEdge.getVEnd().getCoords(), novaEdge.getVStart().getCoords(), novaEdge.getVEnd().getCoords());
+            this.getVertex(novaEdge.getVStart().getId()).setCoords(coords);
+          }
+        }
+
+      } else if (edge.getVEnd().getId().equals(vEnd.getId())) {
+        Edge edge1 = new Edge(edge.getVStart(), newEdge.getVEnd());
+        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+          this.addEdge(edge1);
+          // edge1.getRightHalfEdge().setLoop(loop);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
+          edgesToReplace.add(edge);
+
+        } else { // LeftHalfEdge
+          this.addEdge(edge1);
+          // edge1.getLeftHalfEdge().setLoop(loop);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getLeftHalfEdge());
+          edgesToReplace.add(edge);
+
+        }
+        verticesToReplace.add(edge.getVEnd());
+        for (int i = 0; i < face.getOldEdgesVizinhas().size(); i++) {
+          Edge busca = face.getOldEdgesVizinhas().get(i);
+          if (busca.equals(edge)) {
+            face.getOldEdgesVizinhas().set(i, edge1);
+            Edge novaEdge = face.getNewEdgesVizinhas().get(i);
+            IPoint3d coords = ComputationalGeometry.intersection(newEdge.getVStart().getCoords(), newEdge.getVEnd().getCoords(), novaEdge.getVStart().getCoords(), novaEdge.getVEnd().getCoords());
+            this.getVertex(novaEdge.getVEnd().getId()).setCoords(coords);
+          }
+        }
+
+      } else if (edge.getVEnd().getId().equals(vStart.getId())) {
+        Edge edge1 = new Edge(edge.getVStart(), newEdge.getVStart());
+        if (halfEdge.equals(edge.getRightHalfEdge())) { // RightHalfEdge
+          this.addEdge(edge1);
+          // edge1.getRightHalfEdge().setLoop(loop);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getRightHalfEdge());
+          edgesToReplace.add(edge);
+
+        } else { // LeftHalfEdge
+          this.addEdge(edge1);
+          // edge1.getLeftHalfEdge().setLoop(loop);
+          face.getLoopList().get(0).getHalfEdgeList().set(k, edge1.getLeftHalfEdge());
+          edgesToReplace.add(edge);
+
+        }
+        verticesToReplace.add(edge.getVEnd());
+        for (int i = 0; i < face.getOldEdgesVizinhas().size(); i++) {
+          Edge busca = face.getOldEdgesVizinhas().get(i);
+          if (busca.equals(edge)) {
+            face.getOldEdgesVizinhas().set(i, edge1);
+            Edge novaEdge = face.getNewEdgesVizinhas().get(i);
+            IPoint3d coords = ComputationalGeometry.intersection(newEdge.getVStart().getCoords(), newEdge.getVEnd().getCoords(), novaEdge.getVStart().getCoords(), novaEdge.getVEnd().getCoords());
+            this.getVertex(novaEdge.getVEnd().getId()).setCoords(coords);
+
+          }
+        }
+      }
+    }
+  }
   
   /**
    * This method replaces the incidence of the face.
@@ -2419,7 +2649,7 @@ public class HalfEdgeDataStructure implements Serializable {
    * @param edgesToReplace edgesToReplace
    * @param verticesToReplace verticesToReplace
    */
-  public void replaceEdge(Face face, Edge newEdge, Vertex vStart, Vertex vEnd, ArrayList<Edge> edgesToReplace, ArrayList<Vertex> verticesToReplace) {
+  public void relpaceEdge2(Face face, Edge newEdge, Vertex vStart, Vertex vEnd, ArrayList<Edge> edgesToReplace, ArrayList<Vertex> verticesToReplace) {
 
     for (int k = 0; k < face.getLoopList().get(0).getHalfEdgeList().size(); k++) {
 
@@ -2565,5 +2795,4 @@ public class HalfEdgeDataStructure implements Serializable {
       }
     }
   }
-  
 }

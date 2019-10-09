@@ -541,7 +541,7 @@ public class GFemElement extends ParametricElement {
   }
 
   /**
-   * Inits this element.
+   * Initiates this element.
    */
   public void init() {
 
@@ -558,13 +558,25 @@ public class GFemElement extends ParametricElement {
     if (integrationOrder[2] != 0) {
       dgNumber = dgNumber * integrationOrder[2];
     }
-    for (int i = 1; i < dgNumber; i++) {
-      this.addDegeneration(this.getDegenerations().get(0));
+    
+    if (this.getElementValues().containsKey("SurfaceDiscontinuityByGfem")) { //if the element belongs to a SurfaceDiscontinuityByGfem analysis, initiates it
+      if ((boolean)this.getElementValues("SurfaceDiscontinuityByGfem") == true) {
+        if (this.elm.getDegenerations().isEmpty()) {
+          for (int i = 1; i < dgNumber; i++) {
+            this.addDegeneration(this.getDegenerations().get(0));
+          }
+          this.initDegenerations();
+        }
+      }
+    } else { // default initiation
+      for (int i = 1; i < dgNumber; i++) {
+        this.addDegeneration(this.getDegenerations().get(0));
+      }
+      this.initDegenerations();
     }
-
+    
     this.elm.setIntegrationOrder(integrationOrder);
 
-    this.initDegenerations();
     ListIterator<Degeneration> dgs = this.elm.getDegenerations().listIterator();
     while (dgs.hasNext()) {
       Degeneration dgn = dgs.next();
@@ -580,6 +592,49 @@ public class GFemElement extends ParametricElement {
     this.setElementValues("LOCAL_ELEMENTS", localElements);
 
   }
+  
+  /**
+   * Inits this element. TEST!!!
+   */
+  /*public void init() {
+
+    int[] integrationOrder = this.elm.getIntegrationOrder();
+
+    // initializing integration order
+    this.initIntegrationOrder();
+
+    // creating correct number of degenerations
+    int dgNumber = integrationOrder[0];
+    if (integrationOrder[1] != 0) {
+      dgNumber = dgNumber * integrationOrder[1];
+    }
+    if (integrationOrder[2] != 0) {
+      dgNumber = dgNumber * integrationOrder[2];
+    }
+    this.elm.setIntegrationOrder(integrationOrder);
+    
+    if (this.elm.getDegenerations().isEmpty()) {
+      for (int i = 1; i < dgNumber; i++) {
+        this.addDegeneration(this.getDegenerations().get(0));
+      }
+      this.initDegenerations();
+    }
+
+    ListIterator<Degeneration> dgs = this.elm.getDegenerations().listIterator();
+    while (dgs.hasNext()) {
+      Degeneration dgn = dgs.next();
+      dgn.init();
+    }
+    this.setDofLabels();
+    this.setElementGlobalIndexes();
+    this.setProblemDriver();
+
+    // setting local elements
+    ArrayList<Element> localElements = new ArrayList<Element>();
+    localElements.add(this);
+    this.setElementValues("LOCAL_ELEMENTS", localElements);
+
+  }*/
 
   /**
    * Assigns initial state.

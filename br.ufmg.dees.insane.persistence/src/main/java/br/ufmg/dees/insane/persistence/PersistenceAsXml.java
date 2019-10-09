@@ -4909,6 +4909,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
               PrescribedDegeneration xFemPdg = new XfemPrescribedDegeneration();
               dg = xFemPdg;
+            } else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim()
+                .equals("Solid")) {
+              Solid sdg = new Solid();
+              dg = sdg;
             } else {
               throw new Exception("Invalid Degeneration Class");
             }
