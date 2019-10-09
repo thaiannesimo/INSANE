@@ -100,7 +100,7 @@ public class GlobalLocalCrackPropagationPersistence {
     System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
     // CONVERGÊNCIA DE KII: true apenas para modo misto
-    simulationManager.setConvergencekII(false);
+    simulationManager.setConvergencekII(true);
 
     // Label
     simulationManager.setLocalLabel("GfemModel");

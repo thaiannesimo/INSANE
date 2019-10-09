@@ -177,7 +177,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
-    // sendMessage();
+//    sendMessage();
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();
@@ -215,7 +215,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
       // SOLVES THE LOCAL PROBLEM
       this.solveLocalProblem();
-      // sendMessage();
+//      sendMessage();
 
       // Calculates the Stress Intensity Factors for the current Global-Local
       // Cycle
@@ -373,91 +373,174 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // -----------------------------
 
-    System.out.println("\nEnergia de Deformação por elemento: \n");
-
-    ArrayList<Element> blendingElements = new ArrayList<Element>();
-
-    ArrayList<Node> enrichedGlNodes = this.getGlobalEnrichedNodes();
-    int numberOfEnrichedNodes = enrichedGlNodes.size();
-
-    for (int a = 0; a < numberOfEnrichedNodes; a++) {
-
-      Node auxNode = enrichedGlNodes.get(a);
-
-      ArrayList<Element> blendingElements1 = this.getGlobalLocalDataManager().getGlobalNodeCloud(auxNode);
-
-      for (int b = 0; b < blendingElements1.size(); b++) {
-        Element auxE = blendingElements1.get(b);
-
-        if (!blendingElements.contains(auxE)) {
-          blendingElements.add(auxE);
-        }
-      }
-    }
-
-    IMatrix originalDerivedShapeFunction = new IMatrix();
-
-    for (int i = 0; i < blendingElements.size(); i++) {
-
-      Element auxPai = blendingElements.get(i);
-
-      ListIterator<Element> le = ((ArrayList<Element>) auxPai.getElementValues("LOCAL_ELEMENTS")).listIterator();
-
-      double strainEnergyElement = 0;
-
-      while (le.hasNext()) {
-
-        Element aux = le.next();
-
-        ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
-        GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
-        IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
-        EnrichedShape shape = (EnrichedShape) aux.getShape();
-
-        while (gns.hasNext()) {
-          Degeneration degeneration = gns.next();
-          double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble(); // ver
-                                                                                                   // se
-                                                                                                   // está
-                                                                                                   // correto:
-                                                                                                   // PG
-                                                                                                   // do
-                                                                                                   // filho.
-          // Creio que está correto, pois EnrichedShape recebe PG em coord.
-          // naturais do filho e faz a troca para o sistema do pai
-
-          originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-          double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-          double weight = degeneration.getRepresentation().getWeight();
-          double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
-          double coeff = aux.getElmCoefficient();
-          IVector stresses = null;
-          try {
-            stresses = aux.getPointDualInternalVariables(naturalCoords);
-          } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-          }
-          IVector strains = aux.getPointInternalVariables(naturalCoords);
-          double u = stresses.getElement(0) * strains.getElement(0) + stresses.getElement(1) * strains.getElement(1) + stresses.getElement(2) * strains.getElement(2);
-          u = u * 0.5 * jac * weight * coeff * integrationFactor; // soma de u
-                                                                  // pelos PG
-                                                                  // dos
-                                                                  // elementos
-                                                                  // filhos
-                                                                  // (loop nos
-                                                                  // filhos +
-                                                                  // loop nos
-                                                                  // PG do
-                                                                  // filho)
-
-          strainEnergyElement += u;
-        }
-
-      }
-
-      System.out.println("Strain Energy of Element " + auxPai.getLabel() + " " + strainEnergyElement);
-    }
+    // if (this.stepNumber == 0) {
+    //
+    // System.out.println("\nEnergia de Deformação por elemento: \n");
+    //
+    // ArrayList<Element> blendingElements = new ArrayList<Element>();
+    // blendingElements =
+    // globalLocalDataManager.getGlobalModel().getElementsList();
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(5));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(6));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(7));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(8));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(9));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(10));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(11));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(12));
+    // //
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(41));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(42));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(43));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(44));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(45));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(46));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(47));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(48));
+    // //
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(77));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(78));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(79));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(80));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(81));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(82));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(83));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(84));
+    // //
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(113));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(114));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(115));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(116));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(117));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(118));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(119));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(120));
+    // //
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(149));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(150));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(151));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(152));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(153));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(154));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(155));
+    // //
+    // blendingElements.add(globalLocalDataManager.getGlobalModel().getElementsList().get(156));
+    //
+    // IMatrix originalDerivedShapeFunction = new IMatrix();
+    //
+    // for (int i = 0; i < blendingElements.size(); i++) {
+    //
+    // Element auxPai = blendingElements.get(i);
+    //
+    // ListIterator<Element> le = ((ArrayList<Element>)
+    // auxPai.getElementValues("LOCAL_ELEMENTS")).listIterator();
+    //
+    // double strainEnergyElement = 0;
+    //
+    // while (le.hasNext()) {
+    //
+    // Element aux = le.next();
+    //
+    // ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
+    // GFemAnalysisModel analysisModel = (GFemAnalysisModel)
+    // aux.getAnalysisModel();
+    // IMatrix cartesianNodalCoordsMatrix =
+    // aux.getLocalCartesianNodalCoordsMatrix();
+    // EnrichedShape shape = (EnrichedShape) aux.getShape();
+    //
+    // while (gns.hasNext()) {
+    // Degeneration degeneration = gns.next();
+    // double[] naturalCoords =
+    // degeneration.getRepresentation().getNaturalcoords().toDouble(); // ver
+    // // se
+    // // está
+    // // correto:
+    // // PG
+    // // do
+    // // filho.
+    // // Creio que está correto, pois EnrichedShape recebe PG em coord.
+    // // naturais do filho e faz a troca para o sistema do pai
+    //
+    // originalDerivedShapeFunction =
+    // shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
+    // cartesianNodalCoordsMatrix);
+    // double integrationFactor = analysisModel.getIntegrationFactor(null,
+    // cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+    // double weight = degeneration.getRepresentation().getWeight();
+    // double jac =
+    // analysisModel.getJacobianTransformation(originalDerivedShapeFunction,
+    // cartesianNodalCoordsMatrix);
+    // double coeff = aux.getElmCoefficient();
+    // IVector stresses = null;
+    // try {
+    // stresses = aux.getPointDualInternalVariables(naturalCoords);
+    // } catch (Exception e) {
+    // // TODO Auto-generated catch block
+    // e.printStackTrace();
+    // }
+    // IVector strains = aux.getPointInternalVariables(naturalCoords);
+    // double u = stresses.getElement(0) * strains.getElement(0) +
+    // stresses.getElement(1) * strains.getElement(1) + stresses.getElement(2) *
+    // strains.getElement(2);
+    // u = u * 0.5 * jac * weight * coeff * integrationFactor; // soma de u
+    // // pelos PG
+    // // dos
+    // // elementos
+    // // filhos
+    // // (loop nos
+    // // filhos +
+    // // loop nos
+    // // PG do
+    // // filho)
+    //
+    // strainEnergyElement += u;
+    // }
+    //
+    // }
+    //
+    // System.out.println("Strain Energy of Element " + auxPai.getLabel() + " "
+    // + strainEnergyElement);
+    // }
+    // }
     // ----------------------------------------
 
     globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
