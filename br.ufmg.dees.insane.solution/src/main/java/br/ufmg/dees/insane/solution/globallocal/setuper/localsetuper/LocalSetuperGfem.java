@@ -640,6 +640,7 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
     }
 
+    globalCrackedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(12));
     for (Node node : globalCrackedNodes) {
       ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(node);
 

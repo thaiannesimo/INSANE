@@ -96,7 +96,7 @@ public class GlobalLocalCrackPropagationPersistence {
 //    simulationManager.setLocalProblemWidth(4.0);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
-    simulationManager.setStableGlobalLocalEnrichment(false);
+    simulationManager.setStableGlobalLocalEnrichment(true);
     System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
     // CONVERGÊNCIA DE KII: true apenas para modo misto
@@ -186,7 +186,7 @@ public class GlobalLocalCrackPropagationPersistence {
     double crackIncrement = 0.083;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 8;
+    int crackPropagationSteps = 7;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp
