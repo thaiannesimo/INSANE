@@ -94,6 +94,9 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       stiffnessMatrix.mul(k1, matrixB);
       double weight = degeneration.getRepresentation().getWeight();
       double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+      if(e.isRedefined()) {
+        jac = 1.0;
+      }
       double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient() * integrationFactor;
       stiffnessMatrix.setScale(weight * jac * coeff);
@@ -206,6 +209,9 @@ public class GFemPhysicallyNonLinear extends GFemParametric {
       stiffnessMatrix.mul(k1, matrixB);
       double weight = degeneration.getRepresentation().getWeight();
       double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+      if(e.isRedefined()) {
+        jac = 1.0;
+      }
       double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix,
           degeneration.getGeometricProperties());
       double coeff = e.getElmCoefficient();
