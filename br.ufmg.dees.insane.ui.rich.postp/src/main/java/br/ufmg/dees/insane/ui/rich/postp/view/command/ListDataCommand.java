@@ -97,107 +97,104 @@ public class ListDataCommand implements Command {
     fsym.setDecimalSeparator(',');
     numberFormat.setDecimalFormatSymbols(fsym);
 
-    String data="";
+    String data = "";
     for (int i = 0; i < selection.size(); i++) {
-     
+
       Object obj = null;
-      if(((ArrayList<Object>)selection.get(i)).size()>0) {
-        obj = ((ArrayList<Object>)selection.get(i)).get(0);
+      if (((ArrayList<Object>) selection.get(i)).size() > 0) {
+        obj = ((ArrayList<Object>) selection.get(i)).get(0);
       }
-      
-      if(obj!= null) {
-        
-        
-        if( obj instanceof Vertex) {
-          //ArrayList<Vertex> verticesList = 
-          
-          ArrayList<Vertex> vertexList = ((ArrayList<Vertex>)selection.get(i));
-          
+
+      if (obj != null) {
+
+        if (obj instanceof Vertex) {
+          // ArrayList<Vertex> verticesList =
+
+          ArrayList<Vertex> vertexList = ((ArrayList<Vertex>) selection.get(i));
+
+          // creating heads
+          ArrayList<String> heads = new ArrayList<String>();
+          heads.add("Node");
+          heads.add("Coord-X");
+          heads.add("Coord-Y");
+          heads.add("Coord-Z");
+          for (int k = 0; k < vertexList.get(vertexList.size() - 1).getKeys().size(); k++) {
+            String key = vertexList.get(0).getKeys().get(k);
+            if (vertexList.get(vertexList.size() - 1).getValue(key) instanceof Double) {
+              heads.add(key);
+            }
+            if (vertexList.get(vertexList.size() - 1).getValue(key) instanceof Boolean) {
+              heads.add(key);
+            }
+          }
+
+          String head = "";
+          // writing heads
+          for (int k = 0; k < heads.size(); k++) {
+            head += alignmentLeft(heads.get(k), 25);
+          }
+          head += "\n";
+          data += head;
+
+          DecimalFormat fmt = new DecimalFormat("0.000000000E00");
           for (int j = 0; j < vertexList.size(); j++) {
             Vertex vertex = vertexList.get(j);
-            
             String text = "";
-            text += "  " + "Node: " + vertex.getId() + "\n";
-            text += "\n";
-            text += "  " + "Coords: \n";
-            text += "  " + "X: " + vertex.getCoords().getX() + "\n" + "  " + "Y: " + vertex.getCoords().getY() + "\n" + "  "
-                + "Z: " + vertex.getCoords().getZ() + "\n";
-            text += "\n";
-            text += "  " + "Values:\n";
-            text += "  " + "Number of Values: " + (vertex.getKeys().size()) + "\n";
-
-            for (int k = 0; k < vertex.getKeys().size(); k++) {
-              text += "  " + vertex.getKeys().get(k) + ": " + vertex.getValue(vertex.getKeys().get(k)) + "\n";
+            text += alignmentLeft(vertex.getId(), 25);
+            text += alignmentLeft(vertex.getCoords().getX() + "", 25);
+            text += alignmentLeft(vertex.getCoords().getY() + "", 25);
+            text += alignmentLeft(vertex.getCoords().getZ() + "", 25);
+            for (int k = 4; k < heads.size(); k++) {
+              String value = "";
+              if (vertex.getValue(heads.get(k)) instanceof Double) {
+                value = fmt.format(vertex.getValue(heads.get(k))) + "";
+              } else {
+                value = vertex.getValue(heads.get(k)) + "";
+              }
+              text += alignmentLeft(value, 25);
             }
-            data += text+"\n\n"+"******************************************************"+"\n\n";
+            data += text + "\n";
 
-            
           }
-          
-          
-          
-          
-          
-          
+
         }
-        
-        if( obj instanceof Face) {
-         // ArrayList<Face> facesList = 
-              
-              
-              
+
+        if (obj instanceof Face) {
+          // ArrayList<Face> facesList =
         }
-        
-       if( obj instanceof Edge) {
-         //ArrayList<Edge> edgesList = 
-          
-         
-         
-         
+
+        if (obj instanceof Edge) {
+          // ArrayList<Edge> edgesList =
+
         }
-        
-        
-        
+
       }
-      
-    
-      
-      
+
     }
-    
-    
-    
-    
-    
-//    
-//    
-//    
-//    String data = "";
-//    data += "---------------------------------------------------------------------------------------------------------------------------\n";
-//    data += "Graphic Data: " + xyPlot.getTitle() + "\n";
-//    data += "No. Sequences: " + (xyPlot.getSequencesList()).size() + "\n";
-//    for (int i = 0; i < xyPlot.getSequencesList().size(); i++) {
-//      data += "---------------------------------------------------------------------------------------------------------------------------\n";
-//      ISequence seq = xyPlot.getSequencesList().get(i);
-//      data += "Sequence: " + seq.getLabel() + "\n";
-//
-//      Axis axisX = xyPlot.getAxisList().get(0);
-//      Axis axisY = xyPlot.getAxisList().get(1);
-//
-//      data += "---------------------------------------------------------------------------------------------------------------------------\n";
-//      data += "Point" + "\t" + axisX.getLabel() + "\t\t" + axisY.getLabel() + "\n";
-//      data += "---------------------------------------------------------------------------------------------------------------------------\n";
-//      data += "%BEGIN_TABLE\n";
-//      for (int j = 0; j < seq.getPointsList().size(); j++) {
-//        String x = numberFormat.format(seq.getPointsList().get(j).getX());
-//        String y = numberFormat.format(seq.getPointsList().get(j).getY());
-//        data += (j + 1) + "\t" + x.replace(".", "") + "\t\t" + y.replace(".", "") + "\n";
-//      }
-//      data += "%END_TABLE\n";
-//      data += "\n\n";
-//    }
+   
+    intFrame.getView().getController().setSelectedVerticesList(new ArrayList<>());
+    intFrame.getView().getController().setSelectedEdgesList(new ArrayList<>());
+    intFrame.getView().getController().setSelectedFacesList(new ArrayList<>());
+    intFrame.getView().getController().setSelections(new ArrayList<>());
     return data;
   }
+  
+  protected static String alignmentLeft(String d, int n){
+    char[] aux = d.toCharArray();
+    for(int i=aux.length;i<n;i++){
+      d = d + " ";
+    }
+    return d;
+  }
+  
+  protected static String alignmentRight(String d, int n){
+    char[] aux = d.toCharArray();
+    for(int i=aux.length;i<n;i++){
+      d = " "+d;
+    }
+    return d;
+  }
+  
 
   @Override
   public void undo() {
