@@ -348,11 +348,6 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       Degeneration dgn = this.getElementToRedefine().getDegenerations().get(i);
       UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) this.getElementToRedefine().getConstitutiveModel()).getFilter();
       filter.getDegenerationAverageValues(dgn, previousDegenerations);
-      //try {
-        //filter.updateConstitutivesVariables(this.getElementToRedefine().getPointInternalVariables(dgn), this.getElementToRedefine().getAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(), dgn.getRepresentation().getPreviousVariables());
-      //} catch (Exception e) {
-        //e.printStackTrace();
-      //}
     }
   }
   
