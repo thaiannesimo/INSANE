@@ -26,6 +26,18 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.controller;
 
+import java.awt.Color;
+import java.awt.Point;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.ListIterator;
+
+import com.jogamp.opengl.GL2;
+import com.jogamp.opengl.GLAutoDrawable;
+import com.jogamp.opengl.glu.GLU;
+import com.jogamp.opengl.glu.GLUtessellator;
+import com.jogamp.opengl.util.gl2.GLUT;
+
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.draw.Draw;
 import br.ufmg.dees.insane.commons.draw.FaceDraw;
@@ -43,18 +55,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpView;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
-
-import com.jogamp.opengl.GL2;
-import com.jogamp.opengl.GLAutoDrawable;
-import com.jogamp.opengl.glu.GLU;
-import com.jogamp.opengl.glu.GLUtessellator;
-import com.jogamp.opengl.util.gl2.GLUT;
-
-import java.awt.Color;
-import java.awt.Point;
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.ListIterator;
 
 /**
  * The class compose the faces.
@@ -74,7 +74,7 @@ public class FacesComposer implements Composable {
   private MeshVisualizable meshVisualizable;
 
   /* Internal variables */
-  private LinkedList<Face> selectedFaces = new LinkedList<Face>();
+//  private LinkedList<Face> selectedFaces = new LinkedList<Face>();
   private ArrayList<Draw> facesDraw = new ArrayList<Draw>();
   private ArrayList<Draw> facesDraw2 = new ArrayList<Draw>();
 
@@ -238,7 +238,7 @@ public class FacesComposer implements Composable {
       FaceDraw fD = (FaceDraw) facesDraw.get(i);
       Face f = (Face) fD.getRepresents();
 
-      if (this.getSelectedFaces().contains(f)) {
+      if (this.view.getController().getSelectedFacesList().contains(f)) {
         fD.setSelected(true);
         fD.setColor(selectionVisualizable.getFaceSelectedColor());
       } else {
@@ -334,8 +334,8 @@ public class FacesComposer implements Composable {
     gl.glEnable(GL2.GL_DEPTH_TEST);
     for (int k = 0; k < this.facesDraw.size(); k++) {
       FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
-
-      if (selectedFaces.contains(face.getRepresents())) {
+      PostpController controller = (PostpController)this.view.getController();
+      if (controller.getSelectedFacesList().contains(face.getRepresents())) {
         face.setColor(this.view.getViewState().getSelectionVisualizable().getFaceSelectedColor());
       } else {
         face.setColor(faceVisualizable.getColor());
@@ -450,13 +450,11 @@ public class FacesComposer implements Composable {
         draw = fcs.next();
         Face aux = (Face) ((FaceDraw) draw).getRepresents();
         if (((FaceDraw) draw).contains(p)) {
-          if (selectedFaces.contains(aux)) {
-            selectedFaces.remove(aux);
+          if (this.view.getController().getSelectedFacesList().contains(aux)) {
             this.view.getController().getSelectedFacesList().remove(aux);
             return;
           } else {
-            selectedFaces.add(aux);
-            this.view.getController().getSelections().add(aux);
+            this.view.getController().getSelectedFacesList().add(aux);
             return;
           }
         }
@@ -475,7 +473,7 @@ public class FacesComposer implements Composable {
     ListIterator<Face> fcs = modelFemMesh.getFacesList().listIterator();
     while (fcs.hasNext()) {
       Face aux = fcs.next();
-      selectedFaces.add(aux);
+      this.view.getController().getSelectedFacesList().add(aux);
     }
     this.view.getDrawingArea().recompose();
   }
@@ -504,24 +502,6 @@ public class FacesComposer implements Composable {
   @Override
   public void setVisualizable(Visualizable visualizable) {
     this.faceVisualizable = (FaceVisualizable) visualizable;
-  }
-
-  /**
-   * The method return the getSelectedFaces.
-   * 
-   * @return the selectedFaces
-   */
-  public LinkedList<Face> getSelectedFaces() {
-    return selectedFaces;
-  }
-
-  /**
-   * The method sets the LinkedList.
-   * 
-   * @param selectedFaces the selectedFaces to set
-   */
-  public void setSelectedFaces(LinkedList<Face> selectedFaces) {
-    this.selectedFaces = selectedFaces;
   }
 
   @Override

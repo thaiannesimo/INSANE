@@ -62,7 +62,6 @@ public class VerticesComposer implements Composable {
   private PostpController controller;
   private ArrayList<Draw> verticesDraw = new ArrayList<Draw>();
   private ArrayList<Draw> selectedVerticesDraw = new ArrayList<Draw>();
-  private LinkedList<Vertex> selectedVertex = new LinkedList<Vertex>();
   public static final String VERTICES_COMPOSER = "VERTICES_COMPOSER";
   private LinkedList<Vertex> vertices;
   private VertexVisualizable vertexVisualizable;
@@ -219,10 +218,8 @@ public class VerticesComposer implements Composable {
         PointDraw draw = (PointDraw) verticesDraw.get(i);
         if (draw.contains(p) && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-          controller.getSelections().add((Vertex) draw.getRepresents());
         } else if (draw.contains(p) && controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
-          controller.getSelections().remove((Vertex) draw.getRepresents());
         }
       } // end of "for"
       da.recompose();
@@ -284,24 +281,6 @@ public class VerticesComposer implements Composable {
   @Override
   public void setVisualizable(Visualizable visualizable) {
     this.vertexVisualizable = (VertexVisualizable) visualizable;
-  }
-
-  /**
-   * The method return the getSelectedVertex.
-   * 
-   * @return the selectedVertex
-   */
-  public LinkedList<Vertex> getSelectedVertex() {
-    return selectedVertex;
-  }
-
-  /**
-   * The method sets the LinkedList.
-   * 
-   * @param selectedVertex the selectedVertex to set
-   */
-  public void setSelectedVertex(LinkedList<Vertex> selectedVertex) {
-    this.selectedVertex = selectedVertex;
   }
 
   @Override

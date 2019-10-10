@@ -26,23 +26,32 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
-import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.INotePad;
-import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.JInternalFrame;
+
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.INotePad;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
 /**
  * A class to show data from selection.
  * 
- * @author Samuel
+ * @author Samuel 
+ * @since october 10th 2019
  *
  */
 public class ListDataCommand implements Command {
 
+  private final ResourceBundle bundle;
   private GeneralInternalInterfacePostp intFrame;
-  // private StepPostp model;
-  // private PostpModel postpModel;
+  private ArrayList<Object> selection;
 
   /**
    * The Constructor method for this class.
@@ -51,8 +60,10 @@ public class ListDataCommand implements Command {
    */
   public ListDataCommand(JInternalFrame parent) {
     this.intFrame = (GeneralInternalInterfacePostp) parent;
+    this.selection =  this.intFrame.getView().getController().getSelections();
+    this.bundle = ResourceBundle.getBundle("UiRichPostp", parent.getLocale());
   }
-
+  
   @Override
   public void execute() {
     Thread r = new Thread() {
@@ -61,7 +72,8 @@ public class ListDataCommand implements Command {
         intFrame = ((GeneralInternalInterfacePostp) (intFrame.getOwner()).getDesktop().getSelectedFrame());
         INotePad window = new INotePad();
         window.setCurrentThread(this);
-        // window.getTextArea().append(getData(intFrame.getPlotModel()));
+        window.setTitle(bundle.getString("dlgInformationTitle"));
+        window.getTextArea().append(getData(selection));
         window.setVisible(true);
         window.load();
       }
@@ -69,52 +81,110 @@ public class ListDataCommand implements Command {
     r.start();
   }
 
-  // /**
-  // * @param xyPlot the model.
-  // * @return data.
-  // */
-  // private String getData(PlotModel xyPlot) {
-  // DecimalFormat numberFormat = new DecimalFormat();
-  // numberFormat.setDecimalSeparatorAlwaysShown(false);
-  // numberFormat.setGroupingUsed(true);
-  // numberFormat.setMaximumFractionDigits(15);
-  // numberFormat.setMinimumFractionDigits(15);
-  // DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-  // fsym.setDecimalSeparator(',');
-  // numberFormat.setDecimalFormatSymbols(fsym);
-  //
-  // String data = "";
-  // data +=
-  // "---------------------------------------------------------------------------------------------------------------------------\n";
-  // data += "Graphic Data: " + xyPlot.getTitle() + "\n";
-  // data += "No. Sequences: " + (xyPlot.getSequencesList()).size() + "\n";
-  // for (int i = 0; i < xyPlot.getSequencesList().size(); i++) {
-  // data +=
-  // "---------------------------------------------------------------------------------------------------------------------------\n";
-  // ISequence seq = xyPlot.getSequencesList().get(i);
-  // data += "Sequence: " + seq.getLabel() + "\n";
-  //
-  // Axis axisX = xyPlot.getAxisList().get(0);
-  // Axis axisY = xyPlot.getAxisList().get(1);
-  //
-  // data +=
-  // "---------------------------------------------------------------------------------------------------------------------------\n";
-  // data += "Point" + "\t" + axisX.getLabel() + "\t\t" + axisY.getLabel() +
-  // "\n";
-  // data +=
-  // "---------------------------------------------------------------------------------------------------------------------------\n";
-  // data += "%BEGIN_TABLE\n";
-  // for (int j = 0; j < seq.getPointsList().size(); j++) {
-  // String x = numberFormat.format(seq.getPointsList().get(j).getX());
-  // String y = numberFormat.format(seq.getPointsList().get(j).getY());
-  // data += (j + 1) + "\t" + x.replace(".", "") + "\t\t" + y.replace(".", "") +
-  // "\n";
-  // }
-  // data += "%END_TABLE\n";
-  // data += "\n\n";
-  // }
-  // return data;
-  // }
+  /**
+   * @param xyPlot the model.
+   * @return data.
+   */
+  @SuppressWarnings("unchecked")
+  private String getData(ArrayList<Object> selection) {
+    DecimalFormat numberFormat = new DecimalFormat();
+    numberFormat.setDecimalSeparatorAlwaysShown(false);
+    numberFormat.setGroupingUsed(true);
+    numberFormat.setMaximumFractionDigits(15);
+    numberFormat.setMinimumFractionDigits(15);
+    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+    fsym.setDecimalSeparator(',');
+    numberFormat.setDecimalFormatSymbols(fsym);
+
+    String data="";
+    for (int i = 0; i < selection.size(); i++) {
+      Object obj = ((ArrayList<Object>)selection.get(i)).get(0);
+     
+      
+      if( obj instanceof Vertex) {
+        //ArrayList<Vertex> verticesList = 
+        
+        ArrayList<Vertex> vertexList = ((ArrayList<Vertex>)selection.get(i));
+        
+        for (int j = 0; j < vertexList.size(); j++) {
+          Vertex vertex = vertexList.get(j);
+          
+          String text = "";
+          text += "  " + "Node: " + vertex.getId() + "\n";
+          text += "\n";
+          text += "  " + "Coords: \n";
+          text += "  " + "X: " + vertex.getCoords().getX() + "\n" + "  " + "Y: " + vertex.getCoords().getY() + "\n" + "  "
+              + "Z: " + vertex.getCoords().getZ() + "\n";
+          text += "\n";
+          text += "  " + "Values:\n";
+          text += "  " + "Number of Values: " + (vertex.getKeys().size()) + "\n";
+
+          for (int k = 0; k < vertex.getKeys().size(); k++) {
+            text += "  " + vertex.getKeys().get(k) + ": " + vertex.getValue(vertex.getKeys().get(k)) + "\n";
+          }
+          data = text;
+
+          
+        }
+        
+        
+        
+        
+        
+        
+      }
+      
+      if( obj instanceof Face) {
+       // ArrayList<Face> facesList = 
+            
+            
+            
+      }
+      
+     if( obj instanceof Edge) {
+       //ArrayList<Edge> edgesList = 
+        
+       
+       
+       
+      }
+      
+      
+    }
+    
+    
+    
+    
+    
+//    
+//    
+//    
+//    String data = "";
+//    data += "---------------------------------------------------------------------------------------------------------------------------\n";
+//    data += "Graphic Data: " + xyPlot.getTitle() + "\n";
+//    data += "No. Sequences: " + (xyPlot.getSequencesList()).size() + "\n";
+//    for (int i = 0; i < xyPlot.getSequencesList().size(); i++) {
+//      data += "---------------------------------------------------------------------------------------------------------------------------\n";
+//      ISequence seq = xyPlot.getSequencesList().get(i);
+//      data += "Sequence: " + seq.getLabel() + "\n";
+//
+//      Axis axisX = xyPlot.getAxisList().get(0);
+//      Axis axisY = xyPlot.getAxisList().get(1);
+//
+//      data += "---------------------------------------------------------------------------------------------------------------------------\n";
+//      data += "Point" + "\t" + axisX.getLabel() + "\t\t" + axisY.getLabel() + "\n";
+//      data += "---------------------------------------------------------------------------------------------------------------------------\n";
+//      data += "%BEGIN_TABLE\n";
+//      for (int j = 0; j < seq.getPointsList().size(); j++) {
+//        String x = numberFormat.format(seq.getPointsList().get(j).getX());
+//        String y = numberFormat.format(seq.getPointsList().get(j).getY());
+//        data += (j + 1) + "\t" + x.replace(".", "") + "\t\t" + y.replace(".", "") + "\n";
+//      }
+//      data += "%END_TABLE\n";
+//      data += "\n\n";
+//    }
+    return data;
+  }
 
   @Override
   public void undo() {

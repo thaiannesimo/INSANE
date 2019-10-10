@@ -190,10 +190,8 @@ public class DegenerationComposer implements Composable {
         VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
         if (draw.contains(p) && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-          controller.getSelections().add((Vertex) draw.getRepresents());
         } else if (draw.contains(p) && controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
-          controller.getSelections().remove((Vertex) draw.getRepresents());
         }
       } // end of "for"
       da.recompose();

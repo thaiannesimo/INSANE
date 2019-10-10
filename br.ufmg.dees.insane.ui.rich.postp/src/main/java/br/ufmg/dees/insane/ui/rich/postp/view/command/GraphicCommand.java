@@ -128,14 +128,14 @@ public class GraphicCommand implements Command {
 
       this.vs = ((IView) this.intFrame.getView()).getViewState();
 
-      ArrayList<Object> aux = ((IView) ((GeneralInternalInterfacePostp) this.intFrame).getView()).getController()
-          .getSelections();
-      ArrayList<Vertex> selection = new ArrayList<Vertex>();
-      for (int i = 0; i < aux.size(); i++) {
-        if (aux.get(i) instanceof Vertex) {
-          selection.add((Vertex) aux.get(i));
-        }
-      }
+//      ArrayList<Object> aux = ((IView) ((GeneralInternalInterfacePostp) this.intFrame).getView()).getController().getSelections();
+      ArrayList<Vertex> selection = ((IView) ((GeneralInternalInterfacePostp) this.intFrame).getView()).getController().getSelectedVerticesList();
+//      for (int i = 0; i < aux.size(); i++) {
+//        if (aux.get(i) instanceof Vertex) {
+//          selection.add((Vertex) aux.get(i));
+//        }
+//      }
+      
       AddGraphicDialog dlg = new AddGraphicDialog(this.intFrame, this.vs);
       dlg.setPostpModel(this.postpModel);
       dlg.setKeysValues(keysString);
