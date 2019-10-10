@@ -504,6 +504,9 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
     previous.put(SLFICMMazars.KAPPA, cv.get(SLFICMMazars.KAPPA));
   }
 
+  /* (non-Javadoc)
+   * @see br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter#getDegenerationAverageValues(br.ufmg.dees.insane.materialmedia.degeneration.Degeneration, java.util.ArrayList)
+   */
   public void getDegenerationAverageValues(Degeneration dgn, ArrayList<Degeneration> previousDegenerations) {
     ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     ArrayList<Object> values = new ArrayList<Object>();
@@ -512,11 +515,12 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
     for (int i = 0; i<previousDegenerations.size(); i++) {
       Degeneration dg = previousDegenerations.get(i);
       points.add(i, dg.getRepresentation().getCartesianCoords());
-      double eqvStrain = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMMazars.EQUIVALENT_STRAIN);
-      double sdamage = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMMazars.SDAMAGE);
-      double tdamage = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMMazars.TDAMAGE);
-      double kappa = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMMazars.KAPPA);
-      double loadingFunction = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMMazars.LOADING_FUNCTION);
+      double eqvStrain = (Double) dg.getRepresentation().getPreviousVariables(SLFICMMazars.EQUIVALENT_STRAIN);
+      double sdamage = (Double) dg.getRepresentation().getPreviousVariables(SLFICMMazars.SDAMAGE);
+      double tdamage = (Double) dg.getRepresentation().getPreviousVariables(SLFICMMazars.TDAMAGE);
+      double kappa = (Double) dg.getRepresentation().getPreviousVariables(SLFICMMazars.KAPPA);
+      double loadingFunction = (Double) dg.getRepresentation().getPreviousVariables(SLFICMMazars.LOADING_FUNCTION);
+      //double sdamageCurrent = (Double) dg.getRepresentation().getConstitutiveVariables(SLFICMMazars.SDAMAGE);
       
       double[] vec = new double[5];
       vec[0] = eqvStrain;
@@ -539,18 +543,27 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
     nlocal.setOrigin((IPoint3d) dgn.getRepresentation().getCartesianCoords());
     nlocal.setDistributionFunction((DistributionFunction) dgn.getRepresentation().getConstitutiveVariables().get(Degeneration.ALPHA));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    dgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
-    dgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.SDAMAGE, nonLocalValues.getElement(1));
-    dgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.TDAMAGE, nonLocalValues.getElement(2));
-    dgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.KAPPA, nonLocalValues.getElement(3));
-    dgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.LOADING_FUNCTION, nonLocalValues.getElement(4));
-    
+   
     dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
     dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.SDAMAGE, nonLocalValues.getElement(1));
     dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.TDAMAGE, nonLocalValues.getElement(2));
     dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.KAPPA, nonLocalValues.getElement(3));
     dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.LOADING_FUNCTION, nonLocalValues.getElement(4));
+    dgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.SDAMAGE, nonLocalValues.getElement(1));
     
+    //Degeneration teste = previousDegenerations.get(0);
+    //dgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.EQUIVALENT_STRAIN, teste.getRepresentation().getConstitutiveVariables(SLFICMMazars.EQUIVALENT_STRAIN));
+    //dgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.SDAMAGE, teste.getRepresentation().getConstitutiveVariables(SLFICMMazars.SDAMAGE));
+    //dgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.TDAMAGE, teste.getRepresentation().getConstitutiveVariables(SLFICMMazars.TDAMAGE));
+    //dgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.KAPPA, teste.getRepresentation().getConstitutiveVariables(SLFICMMazars.KAPPA));
+    //dgn.getRepresentation().getConstitutiveVariables().put(SLFICMMazars.LOADING_FUNCTION, teste.getRepresentation().getConstitutiveVariables(SLFICMMazars.LOADING_FUNCTION));
+    
+    //dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.EQUIVALENT_STRAIN, teste.getRepresentation().getConstitutiveVariables(SLFICMMazars.EQUIVALENT_STRAIN));
+    //dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.SDAMAGE, teste.getRepresentation().getConstitutiveVariables(SLFICMMazars.SDAMAGE));
+    //dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.TDAMAGE, teste.getRepresentation().getConstitutiveVariables(SLFICMMazars.TDAMAGE));
+    //dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.KAPPA, teste.getRepresentation().getConstitutiveVariables(SLFICMMazars.KAPPA));
+    //dgn.getRepresentation().getPreviousVariables().put(SLFICMMazars.LOADING_FUNCTION, teste.getRepresentation().getConstitutiveVariables(SLFICMMazars.LOADING_FUNCTION));
+ 
   }
   
   public void extrapolate(Degeneration currentDgn, ArrayList<Degeneration> previousDegenerations) {
