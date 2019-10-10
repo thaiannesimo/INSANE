@@ -25,7 +25,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
   static String glsmType = "GlobalLocalLinearWithCyclesSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "/home/users/insane/gabrielafonseca/Documents/ArquivosEntrada";
+  static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\Arquivo";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -81,12 +81,13 @@ public class GlobalLocalLinearWithCyclesPersistence {
 
     // Local Model properties
     simulationManager.setDivisionsNumber(2);
-    simulationManager.setBoundaryInformationNumber(5); // 5 = cauchy
+    simulationManager.setBoundaryInformationNumber(3); // 5 = cauchy , 3 =
+                                                       // dirichlet
     simulationManager.setLocalSolverType(1); // manter = 1
     simulationManager.setGlobalSolverType(1); // manter = 1
 
-    simulationManager.setKappaParameter(1e5);
-    // simulationManager.setPenaltyParameter(1E10); // via Dirichlet
+//    simulationManager.setKappaParameter(1e5);
+    simulationManager.setPenaltyParameter(1E10); // via Dirichlet
 
     simulationManager.setMeshRefinementType("TransfiniteMapping"); // manter
 
