@@ -1823,6 +1823,44 @@ public class IMatrix implements Serializable, Cloneable {
     inv.mul(ata.inverse(), at);
     return inv;
   }
+  
+  /**
+   * If the number of rows of this matrix is equal the number of rows of
+   * provided follower matrix, then attaches the provided matrix (follower) at
+   * left side of this matrix.
+   * 
+   * @param follower The provided matrix to append at left side of this matrix.
+   */
+  public void followedByAtLeft(IMatrix follower) {
+    IMatrix answer = null;
+    if (this.numRow == 1 && this.numCol == 1) {
+      if (follower != null) {
+        this.setSize(follower.numRow, follower.numCol);
+        answer = (IMatrix) follower.clone();
+      }
+    } else {
+      if (follower == null) {
+        answer = (IMatrix) this.clone();
+      } else {
+        assert this.numRow == follower.numRow : "The number of rows don't matches!";
+        int rows = follower.getNumRow();
+        int cols = follower.getNumCol();
+        answer = new IMatrix(this.getNumRow(), this.getNumCol() + cols);
+        for (int i = 0; i < this.numRow; i++) {
+          for (int j = 0; j < this.numCol; j++) {
+            answer.setElement(i, j + cols, this.getElement(i, j));
+          }
+        }
+        for (int i = 0; i < rows; i++) {
+          for (int j = 0; j < cols; j++) {
+            answer.setElement(i, j, follower.getElement(i, j));
+          }
+        }
+        this.setSize(this.numRow, this.numCol + cols);
+      }
+    }
+    this.set(answer);
+  }
 
   /**
    * If the number of rows of this matrix is equal the number of rows of provided follower matrix, then attaches the provided matrix (follower) at

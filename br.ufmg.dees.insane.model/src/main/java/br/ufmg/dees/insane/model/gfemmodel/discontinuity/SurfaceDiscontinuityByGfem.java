@@ -60,7 +60,6 @@ import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.PolynomialEnrichmentForTetrahedron3D;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.SignEnrichment3D;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
-import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape3D;
 import br.ufmg.dees.insane.util.analyticalstressintensityfactor.CompactTensionSpecimen;
 import br.ufmg.dees.insane.util.analyticalstressintensityfactor.SingleEdgeNotchedTension;
@@ -71,6 +70,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver;
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.BasisFunction;
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.CubicSplineWeightingFunction1D;
 import br.ufmg.dees.insane.util.movingleastsquaresmethod.MovingLeastSquaresApproximation;
@@ -79,7 +79,6 @@ import br.ufmg.dees.insane.util.movingleastsquaresmethod.WeightingFunction;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.io.BufferedWriter;
@@ -102,7 +101,6 @@ import java.util.ListIterator;
 import java.util.Map;
 import java.util.Set;
 import java.util.Vector;
-
 import jeigen.DenseMatrix;
 
 import org.apache.commons.math3.analysis.UnivariateFunction;
@@ -4886,8 +4884,13 @@ public class SurfaceDiscontinuityByGfem {
       LinearEquationSystems le = new LinearEquationSystems();
       le.setAMatrix(m);
       le.setBVector(v);
-      le.croutSolver();
+      le.setSolverType(Solver.getSolverType("Crout"));
+      le.solveEquations();
       IVector result = le.getXVector();
+      
+      /*IMatrix aInverse = m.inverseJeigen();
+      IVector result = aInverse.mul(v);*/
+      
       double[] p = new double[3];
       p[0] = result.getElement(0);
       p[1] = result.getElement(1);

@@ -173,6 +173,7 @@ public class XmlWritterVtkToFemModel {
       text.println("        <OffsetSurfaceDiscontinuity>" + "false" + "</OffsetSurfaceDiscontinuity>");
       text.println("        <DisplacedMeshScaleFactor>" + Double.valueOf(1.0) + "</DisplacedMeshScaleFactor>");
       text.println("        <PolynomialEnrichmentDegree>" + Integer.valueOf(0) + "</PolynomialEnrichmentDegree>");
+      text.println("        <GlobalCrackFrontTangentVector>" + "</GlobalCrackFrontTangentVector>");
       text.println("      </Discontinuity>");
       text.println("    </DiscontinuityList>");
     }

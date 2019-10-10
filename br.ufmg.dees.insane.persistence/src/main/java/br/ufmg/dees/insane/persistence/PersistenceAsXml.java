@@ -81,6 +81,7 @@ import br.ufmg.dees.insane.materialmedia.degeneration.MicroplaneDegenerationOzbo
 import br.ufmg.dees.insane.materialmedia.degeneration.NonLinearPrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PlaneShellThickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Solid;
 import br.ufmg.dees.insane.materialmedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialmedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.XfemPrescribedDegeneration;
@@ -432,21 +433,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private String subPath = null;
 
   /** creating the axiom factory. */
-  private static OMFactory fac;
+  protected static OMFactory fac;
 
   /** creating a namespace. */
   private static OMNamespace omNs;
 
   /** Creating root element "Insane". */
-  private static OMElement root;
+  protected static OMElement root;
 
   private static OMElement elementRoot;
 
   /** Creating root element "Model". */
-  private static OMElement elmModel;
+  protected static OMElement elmModel;
 
   /** The OMElement (root xml element=insane) which will be serialized. */
-  private static OMElement docOutput;
+  protected static OMElement docOutput;
 
   private static HashMap<String, HalfEdgeDataStructure> crossSectionData;
 

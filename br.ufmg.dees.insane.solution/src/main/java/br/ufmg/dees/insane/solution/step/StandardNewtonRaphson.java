@@ -230,7 +230,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   /**
    * Evaluates XP and XQ.
    **/
-  protected void getXpAndXq() {
+  protected void getXpAndXq() {  
     if (this.getAssembler().getModel() instanceof GFemModel 
         && !((GFemModel) this.getAssembler().getModel()).getDiscontinuities2().isEmpty()) {
       IMatrix cuuInv = cuu.inverseJeigen();

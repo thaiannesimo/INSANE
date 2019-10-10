@@ -179,7 +179,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
         String label = (String) combinable.getSolutionMap().get("SOLVER_TYPE");
         solverTypeComboBox.setSelectedItem(label);
       } catch (NullPointerException e) {
-        solverTypeComboBox.setSelectedIndex(0);
+        solverTypeComboBox.setSelectedIndex(3);
       }
     }
     solverTypeComboBox.addActionListener(this);
@@ -460,7 +460,7 @@ public class NewProcessorDialog extends JDialog implements ActionListener, Chang
         }
 
         FemModel femModel = intFrame.getFemModel();
-        femAssembler = combinable.initAssembler(femModel, solverTypeLabel);
+        femAssembler = combinable.initAssembler(femModel, solverTypeLabel, solution);
         femAssembler.setModel(femModel);
         solution.setAssembler(femAssembler);
         intFrame.setSolution(solution);
