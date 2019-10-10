@@ -60,7 +60,7 @@ public class ListDataCommand implements Command {
    */
   public ListDataCommand(JInternalFrame parent) {
     this.intFrame = (GeneralInternalInterfacePostp) parent;
-    this.selection =  this.intFrame.getView().getController().getSelections();
+    
     this.bundle = ResourceBundle.getBundle("UiRichPostp", parent.getLocale());
   }
   
@@ -70,6 +70,7 @@ public class ListDataCommand implements Command {
       @Override
       public void run() {
         intFrame = ((GeneralInternalInterfacePostp) (intFrame.getOwner()).getDesktop().getSelectedFrame());
+        selection =  intFrame.getView().getController().getSelections();
         INotePad window = new INotePad();
         window.setCurrentThread(this);
         window.setTitle(bundle.getString("dlgInformationTitle"));
@@ -98,56 +99,68 @@ public class ListDataCommand implements Command {
 
     String data="";
     for (int i = 0; i < selection.size(); i++) {
-      Object obj = ((ArrayList<Object>)selection.get(i)).get(0);
      
+      Object obj = null;
+      if(((ArrayList<Object>)selection.get(i)).size()>0) {
+        obj = ((ArrayList<Object>)selection.get(i)).get(0);
+      }
       
-      if( obj instanceof Vertex) {
-        //ArrayList<Vertex> verticesList = 
+      if(obj!= null) {
         
-        ArrayList<Vertex> vertexList = ((ArrayList<Vertex>)selection.get(i));
         
-        for (int j = 0; j < vertexList.size(); j++) {
-          Vertex vertex = vertexList.get(j);
+        if( obj instanceof Vertex) {
+          //ArrayList<Vertex> verticesList = 
           
-          String text = "";
-          text += "  " + "Node: " + vertex.getId() + "\n";
-          text += "\n";
-          text += "  " + "Coords: \n";
-          text += "  " + "X: " + vertex.getCoords().getX() + "\n" + "  " + "Y: " + vertex.getCoords().getY() + "\n" + "  "
-              + "Z: " + vertex.getCoords().getZ() + "\n";
-          text += "\n";
-          text += "  " + "Values:\n";
-          text += "  " + "Number of Values: " + (vertex.getKeys().size()) + "\n";
+          ArrayList<Vertex> vertexList = ((ArrayList<Vertex>)selection.get(i));
+          
+          for (int j = 0; j < vertexList.size(); j++) {
+            Vertex vertex = vertexList.get(j);
+            
+            String text = "";
+            text += "  " + "Node: " + vertex.getId() + "\n";
+            text += "\n";
+            text += "  " + "Coords: \n";
+            text += "  " + "X: " + vertex.getCoords().getX() + "\n" + "  " + "Y: " + vertex.getCoords().getY() + "\n" + "  "
+                + "Z: " + vertex.getCoords().getZ() + "\n";
+            text += "\n";
+            text += "  " + "Values:\n";
+            text += "  " + "Number of Values: " + (vertex.getKeys().size()) + "\n";
 
-          for (int k = 0; k < vertex.getKeys().size(); k++) {
-            text += "  " + vertex.getKeys().get(k) + ": " + vertex.getValue(vertex.getKeys().get(k)) + "\n";
+            for (int k = 0; k < vertex.getKeys().size(); k++) {
+              text += "  " + vertex.getKeys().get(k) + ": " + vertex.getValue(vertex.getKeys().get(k)) + "\n";
+            }
+            data += text+"\n\n"+"******************************************************"+"\n\n";
+
+            
           }
-          data = text;
-
           
+          
+          
+          
+          
+          
+        }
+        
+        if( obj instanceof Face) {
+         // ArrayList<Face> facesList = 
+              
+              
+              
+        }
+        
+       if( obj instanceof Edge) {
+         //ArrayList<Edge> edgesList = 
+          
+         
+         
+         
         }
         
         
         
-        
-        
-        
       }
       
-      if( obj instanceof Face) {
-       // ArrayList<Face> facesList = 
-            
-            
-            
-      }
-      
-     if( obj instanceof Edge) {
-       //ArrayList<Edge> edgesList = 
-        
-       
-       
-       
-      }
+    
       
       
     }
