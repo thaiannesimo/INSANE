@@ -183,20 +183,19 @@ public class EdgesComposer implements Composable {
 
   @Override
   public void select(IPoint3d p) {
-     if (edgeVisualizable.isSelectable()) {
+    if (edgeVisualizable.isSelectable()) {
 
-    for (int i = 0; i < edgesDraw.size(); i++) {
-      LineDraw draw = edgesDraw.get(i);
+      for (int i = 0; i < edgesDraw.size(); i++) {
+        LineDraw draw = edgesDraw.get(i);
 
-      if (draw.contains(p) & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-        this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
-      } else if (draw.contains(p)
-          & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
-        this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
-      }
-    } // end of "for"
-    this.view.getDrawingArea().recompose();
-     } // end of "if"
+        if (draw.contains(p) & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+          this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
+        } else if (draw.contains(p) & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
+          this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
+        }
+      } // end of "for"
+      this.view.getDrawingArea().recompose();
+    } // end of "if"
   }
 
   @Override

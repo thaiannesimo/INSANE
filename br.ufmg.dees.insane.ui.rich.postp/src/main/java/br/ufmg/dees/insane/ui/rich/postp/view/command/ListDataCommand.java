@@ -26,13 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
-import java.util.ResourceBundle;
-
-import javax.swing.JInternalFrame;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.INotePad;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
@@ -40,12 +33,19 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.ResourceBundle;
+
+import javax.swing.JInternalFrame;
+
+
 /**
  * A class to show data from selection.
  * 
- * @author Samuel 
+ * @author Samuel
  * @since october 10th 2019
- *
  */
 public class ListDataCommand implements Command {
 
@@ -60,18 +60,19 @@ public class ListDataCommand implements Command {
    */
   public ListDataCommand(JInternalFrame parent) {
     this.intFrame = (GeneralInternalInterfacePostp) parent;
-    
+
     this.bundle = ResourceBundle.getBundle("UiRichPostp", parent.getLocale());
   }
-  
+
   @Override
   public void execute() {
     Thread r = new Thread() {
       @Override
       public void run() {
         intFrame = ((GeneralInternalInterfacePostp) (intFrame.getOwner()).getDesktop().getSelectedFrame());
-        selection =  intFrame.getView().getController().getSelections();
+        selection = intFrame.getView().getController().getSelections();
         INotePad window = new INotePad();
+        window.getTextArea().setFont(new java.awt.Font("Monospaced", 0, 14));
         window.setCurrentThread(this);
         window.setTitle(bundle.getString("dlgInformationTitle"));
         window.getTextArea().append(getData(selection));
@@ -83,6 +84,7 @@ public class ListDataCommand implements Command {
   }
 
   /**
+   * Creating data to write.
    * @param xyPlot the model.
    * @return data.
    */
@@ -112,38 +114,66 @@ public class ListDataCommand implements Command {
 
           ArrayList<Vertex> vertexList = ((ArrayList<Vertex>) selection.get(i));
 
+          // Defining column
+          ArrayList<Integer> cols = new ArrayList<Integer>();
+          int colStandard = 25;
+
           // creating heads
           ArrayList<String> heads = new ArrayList<String>();
-          heads.add("Node");
-          heads.add("Coord-X");
-          heads.add("Coord-Y");
-          heads.add("Coord-Z");
+          // head NODE
+          String key = "NODE";
+          heads.add(key);
+
+          cols.add(((vertexList.get(vertexList.size() - 1).getId().length() > 4) ? vertexList.get(vertexList.size() - 1).getId().length() : 4) + 5);
+          // head COORD-X
+          key = "COORD-X";
+          heads.add(key);
+          cols.add(key.length() + 9);
+          // head COORD-Y
+          key = "COORD-Y";
+          heads.add(key);
+          cols.add(key.length() + 9);
+          // head COORD-Z
+          key = "COORD-Z";
+          heads.add(key);
+          cols.add(key.length() + 9);
           for (int k = 0; k < vertexList.get(vertexList.size() - 1).getKeys().size(); k++) {
-            String key = vertexList.get(0).getKeys().get(k);
+            key = vertexList.get(0).getKeys().get(k);
             if (vertexList.get(vertexList.size() - 1).getValue(key) instanceof Double) {
               heads.add(key);
+              if (key.length() > colStandard) {
+                cols.add(key.length() + 5);
+              } else {
+                cols.add(colStandard);
+              }
             }
             if (vertexList.get(vertexList.size() - 1).getValue(key) instanceof Boolean) {
               heads.add(key);
+              cols.add(key.length() + 5);
             }
           }
 
           String head = "";
+          head += alignmentLeft(heads.get(0), cols.get(0));
+          head += alignmentLeft(heads.get(1), cols.get(1));
+          head += alignmentLeft(heads.get(2), cols.get(2));
+          head += alignmentLeft(heads.get(3), cols.get(3));
           // writing heads
-          for (int k = 0; k < heads.size(); k++) {
-            head += alignmentLeft(heads.get(k), 25);
+          for (int k = 4; k < heads.size(); k++) {
+            head += alignmentLeft(heads.get(k), cols.get(k));
           }
           head += "\n";
           data += head;
 
-          DecimalFormat fmt = new DecimalFormat("0.000000000E00");
+          DecimalFormat fmt = new DecimalFormat("0.000000000E000");
+          DecimalFormat fmtCoords = new DecimalFormat("0.000000000");
           for (int j = 0; j < vertexList.size(); j++) {
             Vertex vertex = vertexList.get(j);
             String text = "";
-            text += alignmentLeft(vertex.getId(), 25);
-            text += alignmentLeft(vertex.getCoords().getX() + "", 25);
-            text += alignmentLeft(vertex.getCoords().getY() + "", 25);
-            text += alignmentLeft(vertex.getCoords().getZ() + "", 25);
+            text += alignmentLeft(vertex.getId(), cols.get(0));
+            text += alignmentLeft(fmtCoords.format(vertex.getCoords().getX()) + "", cols.get(1));
+            text += alignmentLeft(fmtCoords.format(vertex.getCoords().getY()) + "", cols.get(2));
+            text += alignmentLeft(fmtCoords.format(vertex.getCoords().getZ()) + "", cols.get(3));
             for (int k = 4; k < heads.size(); k++) {
               String value = "";
               if (vertex.getValue(heads.get(k)) instanceof Double) {
@@ -151,7 +181,7 @@ public class ListDataCommand implements Command {
               } else {
                 value = vertex.getValue(heads.get(k)) + "";
               }
-              text += alignmentLeft(value, 25);
+              text += alignmentLeft(value, cols.get(k));
             }
             data += text + "\n";
 
@@ -171,30 +201,29 @@ public class ListDataCommand implements Command {
       }
 
     }
-   
+
     intFrame.getView().getController().setSelectedVerticesList(new ArrayList<>());
     intFrame.getView().getController().setSelectedEdgesList(new ArrayList<>());
     intFrame.getView().getController().setSelectedFacesList(new ArrayList<>());
     intFrame.getView().getController().setSelections(new ArrayList<>());
     return data;
   }
-  
-  protected static String alignmentLeft(String d, int n){
+
+  protected static String alignmentLeft(String d, int n) {
     char[] aux = d.toCharArray();
-    for(int i=aux.length;i<n;i++){
+    for (int i = aux.length; i < n; i++) {
       d = d + " ";
     }
     return d;
   }
-  
-  protected static String alignmentRight(String d, int n){
+
+  protected static String alignmentRight(String d, int n) {
     char[] aux = d.toCharArray();
-    for(int i=aux.length;i<n;i++){
-      d = " "+d;
+    for (int i = aux.length; i < n; i++) {
+      d = " " + d;
     }
     return d;
   }
-  
 
   @Override
   public void undo() {

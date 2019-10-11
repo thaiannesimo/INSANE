@@ -133,7 +133,7 @@ public class Insane {
    * @param args The arguments
    */
   public static void main(String[] args) {
-    //settingLibraryPath();
+//    settingLibraryPath();
     Locale currentLocale = getLocale();
     try {
       splash = SplashScreen.getInstance();
@@ -235,6 +235,7 @@ public class Insane {
     // setting system properties
     System.setProperty("sun.java2d.noddraw", "true");
     System.setProperty("sun.java2d.ddforcevram", "false");
+    //System.setProperty("jogamp.gluegen.UseTempJarCache", "false");
 
     new Insane(currentLocale);
   }
