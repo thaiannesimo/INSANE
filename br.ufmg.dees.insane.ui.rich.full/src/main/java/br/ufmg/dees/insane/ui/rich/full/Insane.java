@@ -133,7 +133,7 @@ public class Insane {
    * @param args The arguments
    */
   public static void main(String[] args) {
-//    settingLibraryPath();
+    //settingLibraryPath();
     Locale currentLocale = getLocale();
     try {
       splash = SplashScreen.getInstance();
