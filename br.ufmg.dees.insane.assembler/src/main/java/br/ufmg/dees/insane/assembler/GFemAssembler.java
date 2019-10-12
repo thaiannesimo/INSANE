@@ -484,7 +484,7 @@ public class GFemAssembler extends FemAssembler {
     }
     // Adding forces related with cauchy
     
-    double kappaFactor = ((GFemModel) this.getModel()).getKappaParameter(); // taking
+    
     boolean isCauchy = ((GFemModel) this.getModel()).isCauchy();
     // penalty
     // factor
@@ -494,27 +494,7 @@ public class GFemAssembler extends FemAssembler {
     
     if (isCauchy == true) {
       
-        if (kappaFactor != 0) {
-        elements = this.getModel().getElementsList().listIterator();
-        while (elements.hasNext()) {
-          Element element = elements.next();
-          int[] redEquations = this.getElementEquations(element);
-          GFemElement masterElement = ((GFemElement) element.getElementValues("GLOBAL_ELEMENT"));
-          int[] redEquationsofmaster = this.getElementEquations(masterElement);
-          IMatrix rpm = ((GFemElement) element).getRpmCauchy();
-          //rpm.scale(kappaFactor);
-          // Adding elements' equivalent DualVariable vector to model's
-          // equivalent DualVariable vector
-          for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-            int a = redEquations[i];
-            if (a > 0) {
-              efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(1,i));
-            }
-          }
-        }
-      }
-      else
-      {    
+        
         elements = this.getModel().getElementsList().listIterator();    
         
         while (elements.hasNext()) {
@@ -554,7 +534,7 @@ public class GFemAssembler extends FemAssembler {
   //        efv_aux.add(efv_aux);
         }
         double kappa = eMT.norm()/eMD.norm();
-        //kappa = 1E10;
+        kappa = 1E10;
         //kappa = kappa/10000;
         //kappa = kappa/1000;
         //kappa = kappa/100;
@@ -569,7 +549,7 @@ public class GFemAssembler extends FemAssembler {
         
         efv_aux.scale(kappa);
         efv.add(efv_aux);
-       }
+       
     }
     return (efv);
   }
