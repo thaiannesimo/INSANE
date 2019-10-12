@@ -554,7 +554,7 @@ public class GFemAssembler extends FemAssembler {
   //        efv_aux.add(efv_aux);
         }
         double kappa = eMT.norm()/eMD.norm();
-        kappa = 1E10;
+        //kappa = 1E10;
         //kappa = kappa/10000;
         //kappa = kappa/1000;
         //kappa = kappa/100;
