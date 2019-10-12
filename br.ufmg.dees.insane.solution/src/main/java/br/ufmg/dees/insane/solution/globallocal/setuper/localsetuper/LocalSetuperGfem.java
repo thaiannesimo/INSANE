@@ -569,9 +569,9 @@ public class LocalSetuperGfem extends LocalSetuper {
    * that will be enriched with the local solution); (3) The local domain is
    * defined by the union of global elements sharing a "crackNode".
    * @see"A Two-Scale Approach for the Analysis of Propagating Three-Dimensional Fractures",
-   *        J.P.A Pereira, D.J. Kim, C.A. Duarte - 2012.
-   *        <p>
-   *        NOTE: This method also sets the global enriched nodes.
+   * J.P.A Pereira, D.J. Kim, C.A. Duarte - 2012.
+   * <p>
+   * NOTE: This method also sets the global enriched nodes.
    * 
    * @author Gabriela Fonseca
    * @return globalElementsForLocalModel A list with global elements that will
@@ -600,7 +600,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
         ArrayList<IPoint3d> globalVertices = globalElement.getVertices2();
 
-        if (ComputationalGeometry.isPointInPolygonByRayCast2(globalVertices, auxFirstPoint) || ComputationalGeometry.isPointInPolygonByRayCast2(globalVertices, auxLastPoint)) {
+        if (ComputationalGeometry.isPointInPolygon(auxFirstPoint, globalVertices) || ComputationalGeometry.isPointInPolygonByRayCast2(globalVertices, auxLastPoint)) {
           crackTipInsideElement = true;
         }
 
