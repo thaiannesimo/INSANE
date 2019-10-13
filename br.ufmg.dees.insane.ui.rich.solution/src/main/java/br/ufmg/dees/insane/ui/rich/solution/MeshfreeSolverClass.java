@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.FemAssembler;
-import br.ufmg.dees.insane.assembler.FemAssemblerSparse;
+import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledMeshfreeFemAssembler;
+import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledMeshfreeFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssembler;
@@ -87,9 +87,9 @@ public class MeshfreeSolverClass implements Runnable {
         }
       } else if (this.dmP.getDiscreteModel() instanceof CoupledMeshfreeFemModel) {
         if (dmP.getSolution().getSolverType().getIndex() == 200) {
-          a = new FemAssemblerSparse();
+          a = new CoupledMeshfreeFemAssembler();
         } else {
-          a = new FemAssembler();
+          a = new CoupledMeshfreeFemAssembler();
         }
       } else if (this.dmP.getDiscreteModel() instanceof MeshfreeModel) {
         if (dmP.getSolution().getSolverType().getIndex() == 200) {

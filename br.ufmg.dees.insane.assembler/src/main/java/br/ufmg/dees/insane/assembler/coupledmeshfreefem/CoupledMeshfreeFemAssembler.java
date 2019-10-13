@@ -26,18 +26,10 @@
 
 package br.ufmg.dees.insane.assembler.coupledmeshfreefem;
 
-import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
-import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
-import br.ufmg.dees.insane.util.loads.LoadCase;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
-
-import java.io.Serializable;
-import java.util.ArrayList;
 
 /**
  * A class responsible to assembly the system of equations for coupled models 
@@ -47,664 +39,193 @@ import java.util.ArrayList;
  * @since September 2019
  */
 
-public class CoupledMeshfreeFemAssembler implements Assembler, Serializable {
-
+public class CoupledMeshfreeFemAssembler extends MeshfreeAssembler {
+  
   private static final long serialVersionUID = 1L;
-
-
-  /**
-   * The model associated to this assembler.
-   */
-  private CoupledMeshfreeFemModel model;
-
-  /**
-   * The size of the vector Xu. It is the same of the number of unknown degrees of freedom of the model.
-   */
-  private int sizeOfXu;
-
-  /**
-   * The size of the vector X. It is the same of the number of total degrees of freedom of the model.
-   */
-  private int sizeOfX;
-
-  /**
-   * The size of the vector Xp. It is the same of the number of prescribed degrees of freedom of the model.
-   */
-  private int sizeOfXp;
-
-  /**
-   * Indicates if the equation system is singular or not.
-   */
-  private boolean isSingular = false;
-
-  @Override
-  public Model getModel() {
-    return this.model;
-  }
-
-  @Override
-  public void setModel(Model model) {
-    this.model = (CoupledMeshfreeFemModel) model;
-  }
-
-  @Override
-  public int getSizeOfX() {
-    return this.sizeOfX;
-  }
-
-  @Override
-  public void setSizeOfX(int a) {
-    this.sizeOfX = a;
-  }
-
-  @Override
-  public int getSizeOfXu() {
-    return this.sizeOfXu;
-  }
-
-  @Override
-  public void setSizeOfXu(int a) {
-    this.sizeOfXu = a;
-  }
-
-  @Override
-  public int getSizeOfXp() {
-    return this.sizeOfXp;
-  }
-
-  @Override
-  public void setSizeOfXp(int a) {
-    this.sizeOfXp = a;
-  }
-
-  @Override
-  public void setSingular(boolean a) {
-    this.isSingular = a;
-  }
-
-  @Override
-  public boolean isSingular() {
-    return this.isSingular;
-  }
-
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.assembler.Assembler#getA()
-   */
-  @Override
-  public IMatrix getA() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.assembler.Assembler#getApu()
-   */
-  @Override
-  public IMatrix getApu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.assembler.Assembler#getAup()
-   */
-  @Override
-  public IMatrix getAup() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.assembler.Assembler#getApp()
-   */
-  @Override
-  public IMatrix getApp() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.assembler.Assembler#getAuu()
-   */
-  @Override
-  public IMatrix getAuu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.assembler.Assembler#getB()
-   */
-  @Override
-  public IMatrix getB() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.assembler.Assembler#getBpu()
-   */
-  @Override
-  public IMatrix getBpu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.assembler.Assembler#getBup()
-   */
-  @Override
-  public IMatrix getBup() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.assembler.Assembler#getBpp()
-   */
-  @Override
-  public IMatrix getBpp() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  /*
-   * (non-Javadoc)
-   * 
-   * @see br.ufmg.dees.insane.assembler.Assembler#getBuu()
-   */
-  @Override
-  public IMatrix getBuu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
+  
+  private FemAssembler fa = new FemAssembler();
+  
   @Override
   public IMatrix getC() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix c = this.fa.getC();
+    c.add(super.getC());
+    return c;
   }
 
   @Override
   public IMatrix getCpu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix cpu = this.fa.getCpu();
+    cpu.add(super.getCpu());
+    return cpu;
   }
-
+  
   @Override
   public IMatrix getCup() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix cup = this.fa.getCup();
+    cup.add(super.getCup());
+    return cup;
   }
 
   @Override
   public IMatrix getCpp() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix cpp = this.fa.getCpp();
+    cpp.add(super.getCpp());
+    return cpp;
   }
-
+  
   @Override
   public IMatrix getCuu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix cuu = this.fa.getCuu();
+    cuu.add(super.getCuu());
+    return cuu;
   }
 
   @Override
   public IVector getX() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public void setXu(IVector xu) {
-    // TODO Auto-generated method stub
-    
-  }
+    IVector x = this.fa.getX();
+    x.add(super.getX());
+    return x;
+  }  
 
   @Override
   public IVector getXu() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public void setXp() {
-    // TODO Auto-generated method stub
-    
-  }
-
+    IVector xu = this.fa.getXu();
+    xu.add(super.getXu());
+    return xu;
+  }  
+  
   @Override
   public IVector getXp() {
-    // TODO Auto-generated method stub
-    return null;
+    IVector xp = this.fa.getXp();
+    xp.add(super.getXp());
+    return xp;
   }
-
-  @Override
-  public IVector getDerivedX() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public void setDerivedXu(IVector xu) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public IVector getDerivedXu() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public void setDerivedXp() {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public IVector getDerivedXp() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IVector getSecondDerivedX() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public void setSecondDerivedXu(IVector xu) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public IVector getSecondDerivedXu() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public void setSecondDerivedXp() {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public IVector getSecondDerivedXp() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
+ 
   @Override
   public IVector getN() {
-    // TODO Auto-generated method stub
-    return null;
+    IVector n = this.fa.getN();
+    n.add(super.getN());
+    return n;
   }
-
+  
   @Override
   public IVector getNp() {
-    // TODO Auto-generated method stub
-    return null;
+    IVector np = this.fa.getNp();
+    np.add(super.getNp());
+    return np;
   }
-
-  @Override
-  public void setNu(IVector ru) {
-    // TODO Auto-generated method stub
-    
-  }
-
+  
   @Override
   public IVector getNu() {
-    // TODO Auto-generated method stub
-    return null;
+    IVector nu = this.fa.getNu();
+    nu.add(super.getNu());
+    return nu;
   }
 
   @Override
   public IVector getE() {
-    // TODO Auto-generated method stub
-    return null;
+    IVector e = this.fa.getE();
+    e.add(super.getE());
+    return e;
   }
-
+  
   @Override
   public IVector getEp() {
-    // TODO Auto-generated method stub
-    return null;
+    IVector ep = this.fa.getEp();
+    ep.add(super.getEp());
+    return ep;
   }
 
   @Override
   public IVector getEu() {
-    // TODO Auto-generated method stub
-    return null;
+    IVector eu = this.fa.getEu();
+    eu.add(super.getEu());
+    return eu;
   }
 
   @Override
   public IVector getFp() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IVector fp = this.fa.getFp();
+    fp.add(super.getFp());
+    return fp;
   }
 
   @Override
   public IMatrix getIncrementalC() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix incC = this.fa.getIncrementalC();
+    incC.add(super.getIncrementalC());
+    return incC;
   }
-
+  
   @Override
   public IMatrix getIncrementalCpu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix incCpu = this.fa.getIncrementalCpu();
+    incCpu.add(super.getIncrementalCpu());
+    return incCpu;
   }
 
   @Override
   public IMatrix getIncrementalCup() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix incCup = this.fa.getIncrementalCup();
+    incCup.add(super.getIncrementalCup());
+    return incCup;
   }
 
   @Override
   public IMatrix getIncrementalCpp() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix incCpp = this.fa.getIncrementalCpp();
+    incCpp.add(super.getIncrementalCpp());
+    return incCpp;
   }
 
   @Override
   public IMatrix getIncrementalCuu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix incCuu = this.fa.getIncrementalCuu();
+    incCuu.add(super.getIncrementalCuu());
+    return incCuu;
   }
-
+  
   @Override
   public IMatrix getTotalC() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix totalC = this.fa.getTotalC();
+    totalC.add(super.getTotalC());
+    return totalC;
   }
-
+  
   @Override
   public IMatrix getTotalCpu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix totalCpu = this.fa.getTotalCpu();
+    totalCpu.add(super.getTotalCpu());
+    return totalCpu;
   }
 
   @Override
   public IMatrix getTotalCup() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix totalCup = this.fa.getTotalCup();
+    totalCup.add(super.getTotalCup());
+    return totalCup;
   }
 
   @Override
   public IMatrix getTotalCpp() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix totalCpp = this.fa.getTotalCpp();
+    totalCpp.add(super.getTotalCpp());
+    return totalCpp;
   }
 
   @Override
   public IMatrix getTotalCuu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
+    IMatrix totalCuu = this.fa.getTotalCuu();
+    totalCuu.add(super.getTotalCuu());
+    return totalCuu;
   }
-
-  @Override
-  public IMatrix getIncrementalA() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getIncrementalApu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getIncrementalAup() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getIncrementalApp() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getIncrementalAuu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getTotalA() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getTotalApu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getTotalAup() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getTotalApp() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getTotalAuu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getIncrementalB() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getIncrementalBpu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getIncrementalBup() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getIncrementalBpp() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getIncrementalBuu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getTotalB() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getTotalBpu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getTotalBup() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getTotalBpp() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IMatrix getTotalBuu() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public void numberEquations() {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void numberEquations(Node node) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void numberEquations(ArrayList<Node> nodesList) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void initEquations() {
-    // TODO Auto-generated method stub
-    
-  }
-
+  
   @Override
   public void init() {
-    // TODO Auto-generated method stub
-    
+    super.init();
+    this.fa.setModel(this.getModel());
+    this.fa.setSizeOfX(this.getSizeOfX());
+    this.fa.setSizeOfXp(this.getSizeOfXp());
+    this.fa.setSizeOfXu(this.getSizeOfXu());
   }
-
-  @Override
-  public void init(Node node) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void init(ArrayList<Node> nodesList) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void assignInitialState() {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void initLoading() {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void addLoading(LoadCombination lc) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void addLoading(LoadCombination lc, double time) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void setLoading(LoadCase lcase) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void setLoading(LoadCase lcase, double time) {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public IVector setProportionalLoad() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IVector setProportionalLoad(double time) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IVector setConstantLoad() throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public IVector setConstantLoad(double time) throws Exception {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  @Override
-  public void update() throws Exception {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void clean() {
-    // TODO Auto-generated method stub
-    
-  }
-
-  @Override
-  public void setIterationEnd() {
-    // TODO Auto-generated method stub
-    
-  }
-  
-  
-
 }
