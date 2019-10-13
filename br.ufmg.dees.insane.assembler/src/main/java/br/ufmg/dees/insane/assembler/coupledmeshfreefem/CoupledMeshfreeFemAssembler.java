@@ -80,6 +80,7 @@ public class CoupledMeshfreeFemAssembler extends MeshfreeAssembler {
     return cuu;
   }
 
+/**
   @Override
   public IVector getX() {
     IVector x = this.fa.getX();
@@ -149,7 +150,8 @@ public class CoupledMeshfreeFemAssembler extends MeshfreeAssembler {
     fp.add(super.getFp());
     return fp;
   }
-
+**/
+  
   @Override
   public IMatrix getIncrementalC() throws Exception {
     IMatrix incC = this.fa.getIncrementalC();
