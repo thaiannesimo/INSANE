@@ -155,7 +155,7 @@ public class Facet {
    * @return the normalVector
    */
   public IVector getNormalVector() {
-    if (this.normalVector.isZero(0.000000000001)) {
+    if (Math.abs(this.normalVector.norm()) <=  0.000000000001) {
       this.computeNormalVector();
     }
     return normalVector;

@@ -30,8 +30,6 @@ import java.io.Serializable;
 import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.GFemAssembler;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategyAdapter;
@@ -230,22 +228,15 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   /**
    * Evaluates XP and XQ.
    **/
-  protected void getXpAndXq() {  
-    if (this.getAssembler().getModel() instanceof GFemModel 
-        && !((GFemModel) this.getAssembler().getModel()).getDiscontinuities2().isEmpty()) {
-      IMatrix cuuInv = cuu.inverseJeigen();
-      dxp = cuuInv.mul(p);
-      dxq = cuuInv.mul(q);
-    } else {
-      LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
-      sel.setSystem(cuu, p);
-      sel.solveEquations();
-      dxp = sel.getXVector();
+  protected void getXpAndXq() {
+    LinearEquationSystems sel = new LinearEquationSystems(this.solverType);
+    sel.setSystem(cuu, p);
+    sel.solveEquations();
+    dxp = sel.getXVector();
 
-      sel.setBVector(q);
-      sel.solveEquations();
-      dxq = sel.getXVector();
-    }
+    sel.setBVector(q);
+    sel.solveEquations();
+    dxq = sel.getXVector();
   }
 
   @Override

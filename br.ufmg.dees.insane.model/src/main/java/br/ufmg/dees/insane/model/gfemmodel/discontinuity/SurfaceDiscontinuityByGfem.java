@@ -4676,7 +4676,7 @@ public class SurfaceDiscontinuityByGfem {
             this.addVerticesDisplacementCorrelationMethodPoint(pga); 
             Element currentElmThatHasPga = this.getElementThatOwnsPoint(pga);
             IVector globalDispJumpRa = this.getGlobalDisplacementJumpOnSurfaceDiscontinuity(pga, currentElmThatHasPga);
-            /*Facet currentFacet = getFacetThatContainsPoint(pga);
+            Facet currentFacet = getFacetThatContainsPoint(pga);
             IVector currentFacetNormalVector = null;
             if (currentFacet != null) {
               currentFacetNormalVector = currentFacet.getNormalVector();
@@ -4685,8 +4685,8 @@ public class SurfaceDiscontinuityByGfem {
             }
             if (globalDispJumpRa.dot(currentFacetNormalVector) < 0) {
               globalDispJumpRa.scale(-1);
-              System.out.println("======> The displacement jump at " + pga[0] + " " + pga[1] + " " + pga[2] + " " + " = " + globalDispJumpRa.toString() + " was multiplied by -1");
-            }*/
+              //System.out.println("======> The displacement jump at " + pga[0] + " " + pga[1] + " " + pga[2] + " " + " = " + globalDispJumpRa.toString() + " was multiplied by -1");
+            }
             IMatrix rotation = new IMatrix(3, 3);
             rotation.setRow(0, vertex.getConormalVector().toDoubleArray());
             rotation.setRow(1, vertex.getNormalVector().toDoubleArray());
