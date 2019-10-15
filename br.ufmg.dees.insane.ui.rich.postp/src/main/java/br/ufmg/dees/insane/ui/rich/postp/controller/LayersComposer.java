@@ -453,7 +453,7 @@ public class LayersComposer implements Composable {
             return;
           } else {
             selectedFaces.add(aux);
-            this.view.getController().getSelections().add(aux);
+            this.view.getController().getSelectedFacesList().add(aux);
             return;
           }
         }

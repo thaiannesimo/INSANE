@@ -39,6 +39,8 @@ public class LoadFactorCycleControl extends CycleControl {
    */
   private int i = 0;
   
+  private double tol;
+  
   /**
    * The constructor of this class.
    * @param eqPath equilibrium path
@@ -64,7 +66,8 @@ public class LoadFactorCycleControl extends CycleControl {
     }
     
     // tolerance is 10% of the loadFactor
-    double tol = Math.abs(0.05 * this.getMaximumLoadFactor());
+    //double tol = Math.abs(0.05 * this.getMaximumLoadFactor());
+    double tol = this.getTol() * this.getMaximumLoadFactor();
     System.out.println("tolerância " + tol);
     
     if (i < this.getScript().length) {
@@ -144,6 +147,15 @@ public class LoadFactorCycleControl extends CycleControl {
   public void setI(int i) {
     this.i = i;
   }
+
+  public double getTol() {
+    return tol;
+  }
+
+  public void setTol(double tol) {
+    this.tol = tol;
+  }
+  
   
 }
 

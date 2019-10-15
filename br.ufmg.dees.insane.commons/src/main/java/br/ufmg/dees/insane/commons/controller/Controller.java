@@ -63,11 +63,11 @@ public abstract class Controller {
   private IView view;
   private ArrayList<Composable> composers = new ArrayList<Composable>();
 
-  private ArrayList<Object> selections = new ArrayList<Object>();
   private Vertex barycenter = new Vertex("", new IPoint3d(0.0, 0.0, 0.0));
   private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
   private LinkedList<Vertex> vertices = new LinkedList<Vertex>();
 
+  private ArrayList<Object> selections = new ArrayList<Object>();
   private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
   private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
   private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
@@ -376,6 +376,9 @@ public abstract class Controller {
    * @return the selections
    */
   public ArrayList<Object> getSelections() {
+    this.selections.add(selectedEdgesList);
+    this.selections.add(selectedFacesList);
+    this.selections.add(selectedVerticesList);
     return selections;
   }
 

@@ -64,9 +64,6 @@ public class SelectClearCommand implements Command {
 
   @Override
   public void execute() {
-    ((IView) this.parent.getView()).getController().deSelectAll();
-    ((IView) this.parent.getView()).getDrawingArea().display();
-
     ((IView) this.parent.getView()).getViewState().getFaceVisualizable().setSelectable(false);
     ((IView) this.parent.getView()).getViewState().getEdgeVisualizable().setSelectable(false);
     ((IView) this.parent.getView()).getViewState().getVertexVisualizable().setSelectable(false);
@@ -81,6 +78,9 @@ public class SelectClearCommand implements Command {
     GeneralInternalInterfacePostp.getElementSelectButton().setBackground(Color.LIGHT_GRAY);
     GeneralInternalInterfacePostp.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);
     GeneralInternalInterfacePostp.getDegenerationSelectButton().setBackground(Color.LIGHT_GRAY);
+    
+    ((IView) this.parent.getView()).getController().deSelectAll();
+    ((IView) this.parent.getView()).getDrawingArea().display();
   }
 
   @Override

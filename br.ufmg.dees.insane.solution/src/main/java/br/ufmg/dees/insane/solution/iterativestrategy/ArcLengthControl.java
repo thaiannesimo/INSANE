@@ -35,8 +35,9 @@ import java.util.HashMap;
  * A class defining an Arc Length Control.
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
+ * @
  */
-public abstract class ArcLengthControl implements IterativeStrategy {
+public abstract class ArcLengthControl  extends IterativeStrategyAdapter implements IterativeStrategy {
 
   private static final long serialVersionUID = 1L;
 
