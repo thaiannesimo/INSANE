@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.ui.rich.postp.GeneralInternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
@@ -58,7 +59,7 @@ public class TriangulateCommand implements Command {
   private GeneralInternalInterfacePostp intFrame;
   private LinkedList<HalfEdgeDataStructure> hedts = new LinkedList<HalfEdgeDataStructure>();
   private HalfEdgeDataStructure heModel;
-  private LinkedList<Face> faces;
+  private ArrayList<Face> faces;
   private boolean check = true;
 
   private double l = 5;
@@ -77,9 +78,8 @@ public class TriangulateCommand implements Command {
    */
   public void execute() {
     check = true;
-    Face face = ((PostpController) ((IView) this.intFrame.getView()).getController()).getFacesComposer()
-        .getSelectedFaces().get(0);
-    faces = ((PostpController) ((IView) this.intFrame.getView()).getController()).getFacesComposer().getSelectedFaces();
+    Face face = ((PostpController) ((IView) this.intFrame.getView()).getController()).getSelectedFacesList().get(0);
+    faces = ((PostpController) ((IView) this.intFrame.getView()).getController()).getSelectedFacesList();
 
     Iterator<Face> it = faces.iterator();
     while (it.hasNext()) {
