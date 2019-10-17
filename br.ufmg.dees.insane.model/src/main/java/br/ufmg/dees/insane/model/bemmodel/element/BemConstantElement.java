@@ -202,10 +202,10 @@ public class BemConstantElement extends BemElement {
         }
       }
       if (count != 0) {
-        node.setDgn(((BemNode) this.getIncidence().get(inc).getNode()).getDgn());
+       // node.setDgn(((BemNode) this.getIncidence().get(inc).getNode()).getDgn()); // modificado tirar comentario depois Tiago
         for (int i = 0; i < this.getIncidence().size(); i++) {
           if (!((BemNode) this.getIncidence().get(i).getNode()).isInternal()) {
-            ((BemNode) this.getIncidence().get(i).getNode()).setDgn(null);
+            // ((BemNode) this.getIncidence().get(i).getNode()).setDgn(null); // modificado tirar comentario depois Tiago
           }
         }
       }

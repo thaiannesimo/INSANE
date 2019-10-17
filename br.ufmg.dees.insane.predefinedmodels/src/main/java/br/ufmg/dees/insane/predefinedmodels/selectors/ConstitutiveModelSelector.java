@@ -51,6 +51,7 @@ public class ConstitutiveModelSelector {
   public static final String AUTO = "AUTO";
   public static final String CM_LINEAR_ELASTIC = "CM_LINEAR_ELASTIC";
   public static final String CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES = "CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES";
+  public static final String CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES_FOR_CSDA = "CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES_FOR_CSDA";
   public static final String CM_UNIFIED_SLF_MAZARS = "CM_UNIFIED_SLF_MAZARS";
   public static final String CM_UNIFIED_SLF_MAZARS_LEMAITRE = "CM_UNIFIED_SLF_MAZARS_LEMAITRE";
   public static final String CM_UNIFIED_MLF_OSCM_FD = "CM_UNIFIED_MLF_OSCM_FD";
@@ -80,6 +81,13 @@ public class ConstitutiveModelSelector {
 
       if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES)) {
         ConstitutiveModel cm = ConstitutiveModel.createInstance("SLFOCM_Plasticity_VonMises", "");
+        ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(new ClosestPointProjection());
+        model.add(cm);
+        return;
+      }
+      
+      if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES_FOR_CSDA)) {
+        ConstitutiveModel cm = ConstitutiveModel.createInstance("SLFOCM_Plasticity_VonMises_For_Csda", "");
         ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(new ClosestPointProjection());
         model.add(cm);
         return;
@@ -244,7 +252,7 @@ public class ConstitutiveModelSelector {
         return;
       }
       if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES_WITH_STRONG_DISCONT)) {
-        SolverPreDefinedModel.setMaterialType(MaterialSelector.M_ELASTOPLASTIC_VON_MISES_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES);
+        SolverPreDefinedModel.setMaterialType(MaterialSelector.M_ELASTOPLASTIC_VON_MISES_WITH_STRONG_DISCONT, CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES_FOR_CSDA);
         return;
       }
       System.out.print("\n\nCould not defined constitutive " + "model by using the problem materials. \n\n");

@@ -115,8 +115,8 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 
       // ---------- Cells generation interruption: needs improvement ----------
 
-      if (true) {
-        //node.getPoint().getY() > 300
+      if (node.getPoint().getX() > 4.85) {
+        //node.getPoint().getX() > 8.0
         return false;
       }
 
@@ -191,7 +191,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 
     // ---------- Cells growth control: needs improvement ----------
 
-    if (refDirection.norm() >= 8.0) {
+    if (refDirection.norm() >= 15.0) {
       stopGrowingElementSize = true;
     }
     if (!stopGrowingElementSize) {
@@ -210,22 +210,42 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     n1.setInternal(true);
     n1.setActive(true);
     n1.setLabel("GN" + (model.getGeometricNodesList().size() + 1));
-    model.getGeometricNodesList().add(n1);
+    if(refElem.getIncidence().get(0).getNode().getPoint().getX() > 4.7){
+      
+    }else{
+      model.getGeometricNodesList().add(n1);
+    }
+
+
 
     IPoint3d p2 = new IPoint3d(refPoint.getX() - 0.5 * refDirection.getElement(1), refPoint.getY() + 0.5 * refDirection.getElement(0));
     BemNode n2 = new BemNode(p2);
     n2.setInternal(true);
     n2.setActive(true);
     n2.setLabel("GN" + (model.getGeometricNodesList().size() + 1));
-    model.getGeometricNodesList().add(n2);
+    if(refElem.getIncidence().get(0).getNode().getPoint().getX() > 4.7){
+      
+    }else{
+      model.getGeometricNodesList().add(n2);
+    }
+
 
     BemElementWithEmbeddedDiscont newElem = new BemElementWithEmbeddedDiscont();
     ((BemNode) refElem.getGeomIncOfDiscontFinalEdge().get(1).getNode()).setDgn(null);
     ((BemNode) refElem.getGeomIncOfDiscontFinalEdge().get(0).getNode()).setDgn(null);
     newElem.addNode(refElem.getGeomIncOfDiscontFinalEdge().get(1).getNode());
     newElem.addNode(refElem.getGeomIncOfDiscontFinalEdge().get(0).getNode());
-    newElem.addNode(n1);
-    newElem.addNode(n2);
+    if(refElem.getIncidence().get(0).getNode().getPoint().getX() > 4.7){
+      BemNode b1 = (BemNode) model.getNode("3");
+      BemNode b2 = (BemNode) model.getNode("4");
+      newElem.addNode(b1); 
+      newElem.addNode(b2); 
+    }else{
+      newElem.addNode(n1); 
+      newElem.addNode(n2); 
+    }
+//    newElem.addNode(n1); 
+//    newElem.addNode(n2); 
     newElem.setInternal(true);
     newElem.setAnalysisModel(model.getGlobalAnalysisModel());
     newElem.setConstitutiveModel(model.getConstitutiveModelsList().get(0));
@@ -272,10 +292,20 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     ((BemNode) newElem.getIncidence().get(0).getNode()).init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
     newElem.addDegeneration(((BemNode) newElem.getIncidence().get(0).getNode()).getDgn());
     model.add(newElem.getIncidence().get(0).getNode());
-
-    for (int i = 0; i < newElem.getGeometricIncidences().size(); i++) {
-      ((BemNode) newElem.getGeometricIncidences().get(i).getNode()).init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
+    
+    if(refElem.getIncidence().get(0).getNode().getPoint().getX() > 4.7){
+      for (int i = 0; i < newElem.getGeometricIncidences().size()-2; i++) {
+        ((BemNode) newElem.getGeometricIncidences().get(i).getNode()).init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
+      }
+    }else{
+      for (int i = 0; i < newElem.getGeometricIncidences().size(); i++) {
+        ((BemNode) newElem.getGeometricIncidences().get(i).getNode()).init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
+      }
     }
+
+//    for (int i = 0; i < newElem.getGeometricIncidences().size(); i++) {
+//      ((BemNode) newElem.getGeometricIncidences().get(i).getNode()).init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
+//    }
 
     ArrayList<ElementNode> iieInitialEdge = new ArrayList<ElementNode>();
     iieInitialEdge.add(newElem.getGeometricIncidences().get(0));

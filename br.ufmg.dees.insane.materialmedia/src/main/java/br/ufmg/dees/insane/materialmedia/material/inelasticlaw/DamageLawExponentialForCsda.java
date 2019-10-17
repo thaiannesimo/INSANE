@@ -28,6 +28,18 @@ package br.ufmg.dees.insane.materialmedia.material.inelasticlaw;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.BemPlaneStrain;
+import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
 /**
  * A class representing Damage Material of the type Exponential
  * and compatible with the Strong Discontinuity Approach.
@@ -621,6 +633,89 @@ public class DamageLawExponentialForCsda extends InelasticLaw implements Seriali
       this.setRsd(eps);
     }
     this.setH(hb);
+  }
+  
+  public double getCriticalHardeningModulus(IVector strain, Degeneration dg){
+    
+    Representation repr = ((BemDegenerationForCsda) dg).getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    
+    double dam = (Double) repr.getConstitutiveVariables(IsotropicConstitutiveModelFilter.SDAMAGE);
+    double r = (Double) repr.getConstitutiveVariables(IsotropicConstitutiveModelFilter.KAPPA);
+    
+    IVector prevDiscontNormal = ((BemDegenerationForCsda) dg).getPrevDiscontinuityNormalVector();
+    
+    // Bifurcation condition achieved.
+    IMatrix aux = am.getActiveInternalVariablesTensor(strain);
+    IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
+    IMatrix eigenvalues = new IMatrix(ievd.getD());
+
+    // e1 > e2: principal strains.
+    int maxEingevaluePos = 0;
+    double e1 = 0.0;
+    double e2 = 0.0;
+    if (eigenvalues.getElement(0, 0) > eigenvalues.getElement(1, 1)) {
+      e1 = eigenvalues.getElement(0, 0);
+      e2 = eigenvalues.getElement(1, 1);
+    } else {
+      maxEingevaluePos = 1;
+      e1 = eigenvalues.getElement(1, 1);
+      e2 = eigenvalues.getElement(0, 0);
+    }
+
+    // e1p = <e1>, e2p = <e2>.
+    double e1p = 0.0;
+    if (e1 > 0.0) {
+      e1p = e1;
+    }
+    double e2p = 0.0;
+    if (e2 > 0.0) {
+      e2p = e2;
+    }
+
+    IMatrix eigenvectors = new IMatrix(ievd.getV());
+
+    IVector firstPrincipalDir = new IVector(eigenvectors.getColumn(maxEingevaluePos));
+    firstPrincipalDir.setSize(am.getDominion());
+    firstPrincipalDir.scale(1.0 / firstPrincipalDir.norm());
+
+    double sin2Theta = -1.0 * ((e2 * (e1p - e2p)) + (e2p * (e1 - e2))) / (2.0 * (e1 - e2) * (e1p - e2p));
+    double theta = 0.0;
+    if (sin2Theta > 1.0) {
+      theta = 1.0;
+    } else if (sin2Theta >= 0.0 && sin2Theta <= 1.0) {
+      double sinTheta = Math.sqrt(sin2Theta);
+      theta = Math.asin(sinTheta);
+      if (prevDiscontNormal.norm() > 1e-3) {
+        double alpha = Math.atan2(prevDiscontNormal.getElement(1), prevDiscontNormal.getElement(0));
+        if (alpha > 0.5 * Math.PI && alpha < Math.PI) {
+          theta = Math.PI - theta;
+        }
+        if (alpha < 0.0 && alpha > -0.5 * Math.PI) {
+          theta = -1.0 * theta;
+        }
+        if (alpha < -0.5 * Math.PI && alpha > -1.0 * Math.PI) {
+          theta = theta - Math.PI;
+        }
+      }
+    }
+
+    double ett = (e1 - e2) * Math.sin(theta) * Math.sin(theta) + e2;
+
+    double ettp = (e1p - e2p) * Math.sin(theta) * Math.sin(theta) + e2p;
+
+    double gamma = 0.0;
+    if (am instanceof BemPlaneStress) {
+      gamma = ((BemDegenerationForCsda) dg).getMaterial().getMaterialValues(Material.ELASTICITY);
+    } else if (am instanceof BemPlaneStrain) {
+      double nu = ((BemDegenerationForCsda) dg).getMaterial().getMaterialValues(Material.POISSON);
+      gamma = ((BemDegenerationForCsda) dg).getMaterial().getMaterialValues(Material.ELASTICITY) / (1.0 - nu * nu);
+    }
+
+    double hcrit = (1.0 - dam) * (1.0 - (r * r / (r * r - gamma * ett * ettp)));
+    
+    return hcrit;
+    
   }
   
 

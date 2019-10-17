@@ -57,13 +57,13 @@ public class SolverPreDefinedModel {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_SIMPLE_TENSILE_TEST;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_TRACTION_AND_OR_BIAXIAL_COMPRESSION;
   private static MethodSelector method = MethodSelector.AUTO;
 
   private static AssemblerSelector assembler = AssemblerSelector.IMPLICIT;
   private static int threadsToAssembly = 8;
 
-  private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES;
+  private static String material = MaterialSelector.M_ELASTOPLASTIC_VON_MISES_WITH_STRONG_DISCONT;
   private static String constitutiveModel = ConstitutiveModelSelector.AUTO;
   
   private static ConstModelType cmt = ConstModelType.LOCAL;
@@ -102,8 +102,8 @@ public class SolverPreDefinedModel {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 80;
-  private static Integer numberOfStepsFinal = 80;
+  private static Integer numberOfStepsInitial = 70;
+  private static Integer numberOfStepsFinal = 70;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -116,7 +116,7 @@ public class SolverPreDefinedModel {
   // same approximation.
 
   private static String shapeType1D = ShapeTypeSelector.LINEAR;
-  private static String shapeType2D = ShapeTypeSelector.CONSTANT;
+  private static String shapeType2D = ShapeTypeSelector.CELL_WITH_EMBEDDED_DISCONT;
   private static String shapeType3D = ShapeTypeSelector.NONE;
 
   private static ElementsGeometry2DSelector elementsGeometry2D = ElementsGeometry2DSelector.QUADRILATERAL;
@@ -125,7 +125,7 @@ public class SolverPreDefinedModel {
 
   private static boolean domainDiscretization = true;
 
-  private static boolean progressiveCellActivation = false;
+  private static boolean progressiveCellActivation = true;
 
   private static boolean allowStrayNodes = false;
   
@@ -1327,7 +1327,8 @@ public class SolverPreDefinedModel {
     BEM_CSDA_GARCIA_ALVAREZ2012,
     BEM_CSDA_GALVEZETAL1998,
     BEM_CSDA_WINKLERETAL2004,
-    BEM_CSDA_SIMPLE_TENSILE_TEST
+    BEM_CSDA_SIMPLE_TENSILE_TEST,
+    BEM_CSDA_TRACTION_AND_OR_BIAXIAL_COMPRESSION
 
   }
 

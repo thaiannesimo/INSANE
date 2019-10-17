@@ -29,12 +29,26 @@ package br.ufmg.dees.insane.materialmedia.material.inelasticlaw;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.analysismodel.BemPlaneStrain;
+import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+
 /**
  * A class representing Damage Material of the type BiLinear.
  * @author Samuel Silva Penna
  * @since March 2013
  */
-public class HardeningLawLinearForCsda extends InelasticLaw implements Serializable {
+public class HardeningLawLinearForCsda extends InelasticLaw implements Serializable, HardenableForCsda {
 
   private static final long serialVersionUID = 1L;
 
@@ -67,6 +81,9 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
 
   /** The strain-like variable at the strong discontinuity initiation time. */
   private double asd;
+  
+  /** The strain-like variable at the complete stress relief time. */
+  private double au;
   
   /** The unidimensional yield stress. */
   private double sy;
@@ -203,6 +220,22 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    */
   public double getAsd() {
     return asd;
+  }
+  
+  /**
+   * Set the strain-like variable at the complete stress relief time.
+   * @param au A double.
+   */
+  public void setAu(double au) {
+    this.au = au;
+  }
+
+  /**
+   * Get the strain-like variable at the the complete stress relief time.
+   * @return au A double.
+   */
+  public double getAu() {
+    return au;
   }
   
   /**
@@ -419,13 +452,16 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    * @param eps A double with the current equivalent strain (the strain-like variable r).
    * @return dw The derivative dD/dr.
    */
-  public double getInelasticModulusForContinuumRegime(double e) {
-    double hsm = InelasticLaw.ZERO;
-    double eps = this.getKappa0() + e;
-    if (eps >= this.getKappa0()) {
-      hsm = hardeningModulus;
+  public double getInelasticModulusForContinuumRegime(double eps) {
+    
+    double h = 0.0;
+
+    if (eps >= 0.0) {
+      h = hardeningModulus;
     }
-    return hsm;
+    
+    return h;
+
   }
   
   /**
@@ -434,21 +470,20 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    * @return dw The derivative dD/dr.
    */
   private double getInelasticModulusForWeakDiscontRegime(double eps) {
-    double dw = 0.0;
+    
+    double h = 0.0;
     
     if (eps >= asd) {
       setStrongDiscontRegime(true);
       return getInelasticModulusForStrongDiscontRegime(eps);
     }
     
-    double ratio = (k - hb) / (qsd - qb);
-    double aux = -ratio * intrinsicH * (eps - ab);
-    h = hb * Math.exp(aux);
-    dw = intrinsicH * h;
+    double ratio = (k - hb) / (beta * sy);
+    double hAux = hb * Math.exp(-ratio * intrinsicH * (eps - ab));
+    h = hAux * intrinsicH;
 
-    dw = dw * this.getRateThreshold();
-
-    return dw;
+    return h;
+    
   }
   
   /**
@@ -457,15 +492,13 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    * @return dw The derivative dD/dr.
    */
   private double getInelasticModulusForStrongDiscontRegime(double eps) {
-    double dw = 0.0;
     
-    h = k;
+    double h = 0.0;
     
-    dw = intrinsicH * k;
+    h = k*intrinsicH;
 
-    dw = dw * this.getRateThreshold();
-
-    return dw;
+    return h;
+    
   }
   
   /**
@@ -474,20 +507,115 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    * @param eps A double with the current equivalent strain (the strain-like variable r).
    * @return dw The derivative dD/dr.
    */
-  private double getInelasticModulusForDirectStrongDiscontRegime(double e) {
+  private double getInelasticModulusForDirectStrongDiscontRegime(double eps) {
+    
+    double h = 0.0;
+    
+    if (eps >= 0.0) {
+      h = k*intrinsicH;
+    }
 
+    return h;
+    
+  }
+
+  public double getInternalVariable(double eps) {
     double dw = 0.0;
+    if (!this.bifurcated && !this.directStrgReg) {
+      dw = getInternalVariableForContinuumRegime(eps);
+      return dw;
+    } else if (!this.strgReg && !this.directStrgReg) {
+      dw = getInternalVariableForWeakDiscontRegime(eps);
+      return dw;
+    } else if (!this.directStrgReg) {
+      dw = getInternalVariableForStrongDiscontRegime(eps);
+      return dw;
+    } else if (this.directStrgReg) {
+      dw = getInternalVariableForDirectStrongDiscontRegime(eps);
+      return dw;
+    }
+    return dw;
+  }
+  
+  /**
+   * Returns the derivative of the scalar damage variable during continuum dissipation regime.
+   * @param eps A double with the current equivalent strain (the strain-like variable r).
+   * @return dw The derivative dD/dr.
+   */
+  public double getInternalVariableForContinuumRegime(double eps) {
+    
+    double q = 0.0;
+    
+    if(eps >= 0.0){
+      q = -hardeningModulus*eps;
+    }
+    
+    return q;
+    
+  }
+  
+  /**
+   * Returns the derivative of the scalar damage variable for weak discontinuity regime.
+   * @param eps A double with the current equivalent strain (the strain-like variable r).
+   * @return dw The derivative dD/dr.
+   */
+  private double getInternalVariableForWeakDiscontRegime(double eps) {
+    
+    double q = 0.0;
+    
+    if (eps >= asd) {
+      setStrongDiscontRegime(true);
+      return getInternalVariableForStrongDiscontRegime(eps);
+    }
+    
+    double ratio = (k - hb) / (beta * sy);
+    
+    h = hb * Math.exp(-ratio * intrinsicH * (eps - ab));
+    q = qb + ((hb/ratio) * ((h/hb) - 1.0));
+
+    return q;
+    
+  }
+  
+  /**
+   * Returns the derivative of the scalar damage variable for strong discontinuity regime.
+   * @param eps A double with the current equivalent strain (the strain-like variable r).
+   * @return dw The derivative dD/dr.
+   */
+  private double getInternalVariableForStrongDiscontRegime(double eps) {
+    
+    double q = 0.0;
     
     h = k;
     
-    double eps = this.getKappa0() + e;
-    if (eps >= this.getKappa0()) {
-      dw = intrinsicH * k;
+    if(eps < au){
+      q = qb + (beta * sy) - (k * intrinsicH * (eps - asd));
+    } else {
+      q = sy;
     }
 
-    dw = dw * this.getRateThreshold();
+    return q;
+    
+  }
+  
+  /**
+   * Returns the derivative of the scalar damage variable for non-variable bandwidth
+   * in strong discontinuity approach.
+   * @param eps A double with the current equivalent strain (the strain-like variable r).
+   * @return dw The derivative dD/dr.
+   */
+  private double getInternalVariableForDirectStrongDiscontRegime(double eps) {
+    
+    double q = 0.0;
+    
+    h = k;
+    
+    if (eps >= 0.0) {
+      q = -k * intrinsicH * eps;
+    }
 
-    return dw;
+    return q;
+    
   }
   
   /**
@@ -500,23 +628,154 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
     double q = -this.hardeningModulus*eps;
     this.setQb(q);
     this.setBifurcationRegime(true);
-    this.setIntrinsicH(intrinsicH);
     if (Math.abs(hcrit / intrinsicH) > k) {
       // weak discontinuity regime:
       this.setHb(Math.abs(hcrit / intrinsicH));
-      double qsd = qb + (beta*(sy - qb));
+      double qsd = qb + (beta * sy);
       this.setQsd(qsd);
-      double ratio = (k - hb) / (qsd - qb);
+      double ratio = (k - hb) / (beta * sy);
       double asd = ab - ((1/(ratio * intrinsicH))*Math.log(k/hb));
       this.setAsd(asd);
+      double au = asd - ((((1 - beta) * sy) - qb)/(k * intrinsicH));
+      this.setAu(au);
     } else {
       // strong discontinuity regime:
       this.setStrongDiscontRegime(true);
       this.setHb(k);
       this.setQsd(q);
       this.setAsd(eps);
+      double au = asd - ((((1 - beta) * sy) - qb)/(k * intrinsicH));
+      this.setAu(au);
     }
     this.setH(hb);
+  }
+  
+  public double[] getCriticalHardeningModulus(IVector strain, Degeneration dg){
+    
+    Representation repr = ((BemDegenerationForCsda) dg).getRepresentation();
+    AnalysisModel am = repr.getAnalysisModel();
+    Material mat = ((BemDegenerationForCsda) dg).getMaterial();
+    HashMap<Object, Object> cv = repr.getConstitutiveVariables();
+    
+    Tensor m = ((UnifiedConstitutiveModel) repr.getCm()).getFilter().getInelasticGrad(am, mat, cv);
+    double s = 1.0;
+    double sBar = 1.0;
+    
+    double e = ((BemDegenerationForCsda) dg).getMaterial().getMaterialValues(Material.ELASTICITY);
+    double nu = ((BemDegenerationForCsda) dg).getMaterial().getMaterialValues(Material.POISSON);
+    
+    IMatrix mAux = new IMatrix(m.getTensor().getMatrix());
+    IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(mAux);
+    IMatrix eigenvalues = new IMatrix(ievd.getD());
+    IMatrix eigenvectors = new IMatrix(ievd.getV());
+    
+    double m1, m2, m3, mtt, mpp,
+      aCrit=0.0, sin2Theta=0.0, hCrit=0.0;
+    
+    int maxEingevaluePos = 0;
+    if (eigenvalues.getElement(0, 0) > eigenvalues.getElement(1, 1)) {
+      m1 = eigenvalues.getElement(0, 0);
+      m2 = eigenvalues.getElement(1, 1);
+      m3 = eigenvalues.getElement(2, 2);
+    } else {
+      m1 = eigenvalues.getElement(1, 1);
+      m2 = eigenvalues.getElement(0, 0);
+      m3 = eigenvalues.getElement(2, 2);
+      maxEingevaluePos = 1;
+    }
+    
+    IVector firstPrincipalDir = new IVector(eigenvectors.getColumn(maxEingevaluePos));
+    firstPrincipalDir.setSize(am.getDominion());
+    firstPrincipalDir.scale(1.0 / firstPrincipalDir.norm());
+    
+    if (am instanceof BemPlaneStress) {
+      
+      aCrit = (m2*(m1-m2)) + (m2*(m1-m2));
+      aCrit = aCrit/((m1-m2)*(m1-m2));
+      aCrit = aCrit*-0.5;
+
+    } else if (am instanceof BemPlaneStrain) {
+      
+      aCrit = (m1*(m2+(nu*m3))) + (m2*(m1-(2*m2)-(nu*m3))) 
+          + (nu*m3*(m1-m2));
+      aCrit = aCrit/((m1-m2)*(m1-m2));
+      aCrit = aCrit*-0.5; 
+      
+    }
+    
+    if(aCrit >= 0.0 && aCrit <= 1.0){
+      sin2Theta = aCrit;
+    } else if(aCrit > 1.0){
+      sin2Theta = 1.0;
+    } else if(aCrit < 0.0) {
+      sin2Theta = 0.0;
+    }
+    
+    mtt = ((m1 - m2)*sin2Theta) + m2;
+    mpp = m3;
+    
+    if (am instanceof BemPlaneStress) {
+      
+      hCrit = -e*(1/(s*sBar))*mtt*mtt;
+
+    } else if (am instanceof BemPlaneStrain) {
+      
+      hCrit = (mtt*(mtt + (nu*mpp))) + (mtt*((nu*mtt) + mpp));
+      hCrit = hCrit*(1/(s*sBar));
+      hCrit = hCrit*(-e/(1-(nu*nu)));
+      
+    }
+    
+    //---------------------------------------------------------------------------------------------
+    
+    IVector prevDiscontNormal = ((BemDegenerationForCsda) dg).getPrevDiscontinuityNormalVector();
+    
+    double theta = 0.0;
+    double sinTheta = Math.sqrt(sin2Theta);
+    double alpha = Math.atan2(firstPrincipalDir.getElement(1), firstPrincipalDir.getElement(0));
+    
+    if(prevDiscontNormal.norm() > 1e-3){
+      
+      double theta1 = Math.asin(sinTheta);
+      double theta2 = -Math.asin(sinTheta);
+      
+      theta1 = theta1 + alpha;
+      theta2 = theta2 + alpha;
+      
+      IVector vector1 = new IVector(2);
+      vector1.setElement(0, Math.cos(theta1));
+      vector1.setElement(1, Math.sin(theta1));
+      
+      IVector vector2 = new IVector(2);
+      vector2.setElement(0, Math.cos(theta2));
+      vector2.setElement(1, Math.sin(theta2));
+      
+      double cos1 = (vector1.getElement(0)*prevDiscontNormal.getElement(0) + 
+          vector1.getElement(1)*prevDiscontNormal.getElement(1))/(vector1.norm()*prevDiscontNormal.norm());
+      
+      double cos2 = (vector2.getElement(0)*prevDiscontNormal.getElement(0) + 
+          vector2.getElement(1)*prevDiscontNormal.getElement(1))/(vector2.norm()*prevDiscontNormal.norm());
+      
+      if(cos2 > cos1){
+        theta = theta2;
+      } else {
+        theta = theta1;
+      }
+      
+    }else{
+
+      theta = Math.asin(sinTheta);
+      theta = alpha + theta;
+      
+    }
+    
+    double[] aux = new double[2];
+    
+    aux[0] = hCrit;
+    aux[1] = theta;
+
+    return aux;
+    
   }
 
 }

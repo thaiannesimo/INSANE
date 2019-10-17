@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.materialmedia.localizationanalysis;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -47,6 +49,8 @@ public class CartesianParametrization extends AcousticTensorBased {
    */
   private IVector surfaceDirection;
   //private static final double zero = 1e-3;
+  
+  private ArrayList<IVector> surfaceDirectionInAllFaces;
   
   /**
    * Class constructor.
@@ -707,6 +711,81 @@ public class CartesianParametrization extends AcousticTensorBased {
    */
   public void setSurfaceDirection(IVector surfaceDirection) {
     this.surfaceDirection = surfaceDirection;
+  }
+  
+  /**
+   * Gets the vectors defining the surface of discontinuity in all faces.
+   * @return Vectors defining the surface of discontinuity in all faces
+   */
+  public ArrayList<IVector> getSurfaceDirectionInAllFaces() {
+    return surfaceDirectionInAllFaces;
+  }
+
+  /**
+   * Sets the vectors defining the surface of discontinuity in all faces.
+   * @param surfaceDirectionInAllFaces New vectors defining the surface of discontinuity in all faces
+   */
+  public void setSurfaceDirectionInAllFaces(ArrayList<IVector> surfaceDirectionInAllFaces) {
+    this.surfaceDirectionInAllFaces = surfaceDirectionInAllFaces;
+  }
+  
+  public boolean checkStrainLocalizationInAllFaces(Tensor ct) {
+    
+    ArrayList<IVector> aux = new ArrayList();
+    
+    boolean incipientWeakDiscontinuityXConstant, 
+    incipientWeakDiscontinuityYConstant, incipientWeakDiscontinuityZConstant;
+    
+    incipientWeakDiscontinuityXConstant = this.checkFaceWithXConstant(ct);
+    
+    if (incipientWeakDiscontinuityXConstant) {
+      IVector surfaceDirectionXConstant = new IVector(3);
+      double y = auxDirection.getElement(0);
+      double z = auxDirection.getElement(1);
+      surfaceDirectionXConstant.setElement(0, 1);
+      surfaceDirectionXConstant.setElement(1, y);
+      surfaceDirectionXConstant.setElement(2, z);
+      double norm = surfaceDirectionXConstant.norm();
+      surfaceDirectionXConstant = surfaceDirectionXConstant.scale2(1 / norm);
+      aux.add(surfaceDirectionXConstant);
+    }
+    
+    incipientWeakDiscontinuityYConstant = this.checkFaceWithYConstant(ct);
+    
+    if (incipientWeakDiscontinuityYConstant) {
+      IVector surfaceDirectionYConstant = new IVector(3);
+      double x = auxDirection.getElement(0);
+      double z = auxDirection.getElement(1);
+      surfaceDirectionYConstant.setElement(0, x);
+      surfaceDirectionYConstant.setElement(1, 1);
+      surfaceDirectionYConstant.setElement(2, z);
+      double norm = surfaceDirectionYConstant.norm();
+      surfaceDirectionYConstant = surfaceDirectionYConstant.scale2(1 / norm);
+      aux.add(surfaceDirectionYConstant);
+    }
+    
+    incipientWeakDiscontinuityZConstant = this.checkFaceWithZConstant(ct);
+    
+    if (incipientWeakDiscontinuityZConstant) {
+      IVector surfaceDirectionZConstant = new IVector(3);
+      double x = auxDirection.getElement(0);
+      double y = auxDirection.getElement(1);
+      surfaceDirectionZConstant.setElement(0, x);
+      surfaceDirectionZConstant.setElement(1, y);
+      surfaceDirectionZConstant.setElement(2, 1);
+      double norm = surfaceDirectionZConstant.norm();
+      surfaceDirectionZConstant = surfaceDirectionZConstant.scale2(1 / norm);
+      aux.add(surfaceDirectionZConstant);
+    }
+    
+    if(incipientWeakDiscontinuityXConstant || incipientWeakDiscontinuityYConstant
+        || incipientWeakDiscontinuityZConstant){
+      surfaceDirectionInAllFaces = aux;
+      return true;
+    }
+    
+    return false;
+    
   }
   
 }

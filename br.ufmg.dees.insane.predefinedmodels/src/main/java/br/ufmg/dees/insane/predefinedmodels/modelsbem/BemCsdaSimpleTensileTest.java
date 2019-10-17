@@ -68,20 +68,20 @@ public class BemCsdaSimpleTensileTest extends BemModelInstance {
 //  private static double gf = 0.0001;
   
   private static double sy = 2.0;
-  private static double hardeningModulus = -1000.0;
+  private static double hardeningModulus = -200.0;
   
-  private static double dE = 20000.0;
-  private static double dNu = 0.2;
+  private static double dE = 1500.0;
+  private static double dNu = 0.0;
 
   private static double ft = 2.0;
-  private static double gf = 0.001;
+  private static double gf = 0.02;
 
   private static Double l = 1.0;
   private static double t = 1.0;
 
   private static double q = 1.0;
 
-  private static Double[] dispCtrlParameters = new Double[] { 4., 1., +0.0005 };
+  private static Double[] dispCtrlParameters = new Double[] { 4., 1., +0.01 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -313,7 +313,7 @@ public class BemCsdaSimpleTensileTest extends BemModelInstance {
       return true;
     }
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES_WITH_STRONG_DISCONT)) {
-      boolean sd = true;
+      boolean sd = false;
       double[] param = new double[] {sy, hardeningModulus, gf, 0.01, 0.9};
       MaterialSelector.setLinearForCsdaVonMises(model, 0, dE, dNu, param, sd);
       return true;
@@ -328,7 +328,7 @@ public class BemCsdaSimpleTensileTest extends BemModelInstance {
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
       // If sd = true, strong discontinuity regime directly begins after
       // the elastic regime and no bifurcation analysis is performed.
-      boolean sd = true;
+      boolean sd = false;
       double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;

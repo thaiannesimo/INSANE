@@ -196,6 +196,9 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_SIMPLE_TENSILE_TEST)) {
       modI = new BemCsdaSimpleTensileTest();
     }
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_TRACTION_AND_OR_BIAXIAL_COMPRESSION)) {
+      modI = new BemCsdaTractionAndOrBiaxialCompression();
+    }
 
     // ----------------------------------------------------------------
 
