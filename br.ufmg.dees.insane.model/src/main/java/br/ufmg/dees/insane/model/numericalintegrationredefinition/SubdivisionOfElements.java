@@ -215,7 +215,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       
       // initializing a fictitious element
       initFictitiousDegenerations(fictitiousElm, auxDgn);
-      initFictitiousElement(fictitiousElm, auxDgn);    
+      initFictitiousElement(fictitiousElm);    
       
       // changing fictitious natural coordinates to element natural coordinates
       for (int k=0; k<fictitiousElm.getDegenerations().size(); k++) {
@@ -267,7 +267,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    * with proper weights for the element stiffness matrix to be correctly computed.
    * @param elm Fictitious element to be initiated
    */
-  public void initFictitiousElement(ParametricElement elm, Degeneration auxDgn) {   
+  public void initFictitiousElement(ParametricElement elm) {   
     
     double elmArea = ComputationalGeometry.getPolygonArea(elm.getVertices(), elm.getVertices().size());
 
@@ -311,7 +311,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     // Storing data from the distribution function
     DistributionFunction distributionFunction = new GaussianDistribution();
     distributionFunction.setConstant(1.0);
-    distributionFunction.setDiml(0.3);
+    distributionFunction.setDiml(30.0);
     
     // Storing data on current degenerations
     ListIterator<Degeneration> currentDgnList = this.getElementToRedefine().getDegenerations().listIterator();
@@ -348,19 +348,6 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       Degeneration dgn = this.getElementToRedefine().getDegenerations().get(i);
       UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) this.getElementToRedefine().getConstitutiveModel()).getFilter();
       filter.getDegenerationAverageValues(dgn, previousDegenerations);
-    }
-  }
-  
-  public void extrapolateNonLinearData2() {
-    for(int i = 0; i<this.getElementToRedefine().getDegenerations().size(); i++) {
-      Degeneration dgn = this.getElementToRedefine().getDegenerations().get(i);
-      UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) this.getElementToRedefine().getConstitutiveModel()).getFilter();
-      filter.extrapolate(dgn, previousDegenerations);
-      try {
-        filter.updateConstitutivesVariables(this.getElementToRedefine().getPointInternalVariables(dgn), this.getElementToRedefine().getAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(), dgn.getRepresentation().getPreviousVariables());
-      } catch (Exception e) {
-      e.printStackTrace();
-      }
     }
   }
 
