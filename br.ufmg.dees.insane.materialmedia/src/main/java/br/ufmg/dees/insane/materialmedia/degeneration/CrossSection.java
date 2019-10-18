@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.OnePointConstModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -106,12 +107,14 @@ public class CrossSection extends Degeneration implements Serializable {
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     while (mps.hasNext()) {
       MaterialPoint mpt = mps.next();
+      ((UnifiedConstitutiveModel) mpt.getCm()).getFilter().updateConstitutivesVariables(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());;
       IVector strains = this.getMpInternalVariables(mpt.getLabel(), v);
       mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strains);
     }
     
     IMatrix aux = this.mountCs();
-   
+    IVector vec = aux.mul(v);
+
     this.updateNeutralAxis();
     double newNa = (Double) this.getRepresentation().getConstitutiveVariables(CrossSection.NEUTRAL_AXIS);
     double previousNa = (Double) this.getRepresentation().getPreviousVariables(CrossSection.NEUTRAL_AXIS);
@@ -119,15 +122,15 @@ public class CrossSection extends Degeneration implements Serializable {
       this.updateCoordinates();
     }
     
-    ListIterator<MaterialPoint> mps1 = this.getMaterialPoints().listIterator();
-    while (mps1.hasNext()) {
-      MaterialPoint mpt = mps1.next();
-      IVector strains = this.getMpInternalVariables(mpt.getLabel(), v);
-      mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strains);
-    }
+    //ListIterator<MaterialPoint> mps1 = this.getMaterialPoints().listIterator();
+    //while (mps1.hasNext()) {
+    //  MaterialPoint mpt = mps1.next();
+    //  IVector strains = this.getMpInternalVariables(mpt.getLabel(), v);
+    //  mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strains);
+    //}
     
-    IMatrix aux1 = this.mountCs();
-    IVector vec = aux1.mul(v);
+    //IMatrix aux1 = this.mountCs();
+    //IVector vec = aux1.mul(v);
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
     this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, vec);
 
