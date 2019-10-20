@@ -4345,9 +4345,9 @@ public abstract class Persistence extends Observable implements Observer {
    * @return instance of persistence
    */
   public static Persistence createInstance(String type) {
-    if (type.equals("CoupledMeshfreeFemModel")) {
+    if (type.equals("CoupledMeshfreeFemModel") || type.equals("CoupledSmoothedPimMeshfreeFemModel")) {
       return new CoupledMeshfreeFemModelPersistenceAsXml();
-    } else if (type.equals("MeshfreeModel")) {
+    } else if (type.equals("MeshfreeModel") || type.equals("SmoothedPimMeshfreeModel")) {
       return new DiscreteModelPersistenceAsXml();
     } else {
       return null;

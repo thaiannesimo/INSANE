@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
+import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -1013,6 +1014,9 @@ public abstract class Model extends Observable {
     }
     if (st.equals(CoupledMeshfreeFemModel.class.getSimpleName())) {
       return new CoupledMeshfreeFemModel();
+    } 
+    if (st.equals(CoupledSmoothedPimMeshfreeFemModel.class.getSimpleName())) {
+      return new CoupledSmoothedPimMeshfreeFemModel();
     } 
     
     return null;
