@@ -21,6 +21,7 @@ import br.ufmg.dees.insane.util.numericalintegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalintegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.numericalintegration.TriangularGaussPoint;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
@@ -45,6 +46,21 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   /** List of vertices for triangulation on SIDE 4 of the crack. */
   private LinkedList<Vertex> nodesS4Crack;
   
+  /** Triangulation SIDE 1 of the crack. */
+  private Triangulation triangulationS1;
+  
+  /** Triangulation SIDE 1 of the crack. */
+  private Triangulation triangulationS2;
+  
+  /** Triangulation SIDE 1 of the crack. */
+  private Triangulation triangulationS3;
+  
+  /** Triangulation SIDE 1 of the crack. */
+  private Triangulation triangulationS4;
+  
+  /** List of faces created after triangulation. */
+  private ArrayList<Face> facesList;
+  
   /** Intersections points between crack and element edges. */
   private LinkedList<Vertex> intersectionPoints;
   
@@ -59,16 +75,11 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   
   @Override
   public void setup() {     
-    
-    // creating an auxiliary degeneration for copying essential data for new ones
-    Degeneration auxDgn = this.getElementToRedefine().getDegenerations().get(0);
-    
-    // removing existing degenerations
-    this.getElementToRedefine().getDegenerations().clear();
-    
+        
     fillIntersectionVertices();
     fillIncidenceVertices();
-    fillTriangulationsData(auxDgn);
+    fillTriangulationsData();
+    createFictitiousElements();
     getElementToRedefine().setRedefined(true);
     System.out.println("REDEFINED element " + this.getElementToRedefine().getLabel());
   }
@@ -271,20 +282,47 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
   /** Sets triangulation data for elements with and without a kink inside.
    * @param auxDgn Auxiliary degeneration
    */
-  public void fillTriangulationsData(Degeneration auxDgn) {
+  public void fillTriangulationsData() {
+    facesList = new ArrayList<Face>();
     int k = 1;
     
-    fillTriangulation(k, nodesS1Crack, auxDgn);
+    fillTriangulation(k, nodesS1Crack);
     k++;
-    fillTriangulation(k, nodesS2Crack, auxDgn);
+    fillTriangulation(k, nodesS2Crack);
     k++;
+    
+    for(int i = 0; i<triangulationS1.getHalfEdge().getFacesList().size(); i++) {
+      Face face = triangulationS1.getHalfEdge().getFacesList().get(i);
+      face.setInternalVertices(triangulationS1.getHalfEdge().getVertices(face));
+    }
+    
+    for(int i = 0; i<triangulationS2.getHalfEdge().getFacesList().size(); i++) {
+      Face face = triangulationS2.getHalfEdge().getFacesList().get(i);
+      face.setInternalVertices(triangulationS2.getHalfEdge().getVertices(face));
+    }
+    
+    facesList.addAll(triangulationS1.getHalfEdge().getFacesList());
+    facesList.addAll(triangulationS2.getHalfEdge().getFacesList());
     
     // Case 2: element with kink
     if(this.getElementToRedefine().isKinkInside()) {
-      fillTriangulation(k, nodesS3Crack, auxDgn);
+      fillTriangulation(k, nodesS3Crack);
       k++;
-      fillTriangulation(k, nodesS4Crack, auxDgn);
+      fillTriangulation(k, nodesS4Crack);
       k++;
+      
+      for(int i = 0; i<triangulationS3.getHalfEdge().getFacesList().size(); i++) {
+        Face face = triangulationS3.getHalfEdge().getFacesList().get(i);
+        face.setInternalVertices(triangulationS3.getHalfEdge().getVertices(face));
+      }
+      
+      for(int i = 0; i<triangulationS4.getHalfEdge().getFacesList().size(); i++) {
+        Face face = triangulationS4.getHalfEdge().getFacesList().get(i);
+        face.setInternalVertices(triangulationS4.getHalfEdge().getVertices(face));
+      }
+      
+      facesList.addAll(triangulationS3.getHalfEdge().getFacesList());
+      facesList.addAll(triangulationS4.getHalfEdge().getFacesList());
     }
   }
   
@@ -293,16 +331,13 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    * @param nodesToTriangulation List of nodes to triangulation
    * @param auxDgn Auxiliary degeneration
    */
-  public void fillTriangulation(int numberOfTriangulation, LinkedList<Vertex> nodesToTriangulation, Degeneration auxDgn){   
+  public void fillTriangulation(int numberOfTriangulation, LinkedList<Vertex> nodesToTriangulation){   
     Triangulation triangulation = new Triangulation(nodesToTriangulation);
     Delaunay delaunay = new Delaunay(nodesToTriangulation);
     triangulation.setDelaunay(delaunay);
     triangulation.compute();
     triangulation.fillHalfEdge();
     triangulation.getHalfEdge().setId("S" + numberOfTriangulation);
-    //System.out.println(triangulation.getHalfEdge().getSummary());
-    
-    createFictitiousElements(triangulation, auxDgn);
   }
   
   /**
@@ -315,20 +350,26 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    * @param triangulation Triangulation
    * @param auxDgn Auxiliary degeneration
    */
-  public void createFictitiousElements(Triangulation triangulation, Degeneration auxDgn) {
+  public void createFictitiousElements() {
     
-    for(int i=0; i < triangulation.getHalfEdge().getFacesList().size(); i++) {
-      Face face = triangulation.getHalfEdge().getFacesList().get(i); 
+    // creating an auxiliary degeneration for copying essential data for new ones
+    Degeneration auxDgn = this.getElementToRedefine().getDegenerations().get(0);
+    
+    // removing existing degenerations
+    this.getElementToRedefine().getDegenerations().clear();
+    
+    for(int i=0; i < facesList.size(); i++) {
+      Face face = facesList.get(i); 
       ParametricElement fictitiousElm = new Triangular();
       Shape shp = new T3();
       fictitiousElm.setShape(shp);
-      fictitiousElm.setLabel(face.getId() + "-" + triangulation.getHalfEdge().getId());
+      fictitiousElm.setLabel(face.getId());
       fictitiousElm.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
       
       // associating vertices to element nodes
-      for (int j=0; j < triangulation.getHalfEdge().getVertices(face).size(); j++) {
+      for (int j=0; j < face.getInternalVertices().size(); j++) {
         Node node = new Node();
-        Vertex vertex = triangulation.getHalfEdge().getVertices(face).get(j);
+        Vertex vertex = face.getInternalVertices().get(j);
         node.setPoint(vertex.getCoords());
         node.setLabel(vertex.getId());
         fictitiousElm.addNode(node);
