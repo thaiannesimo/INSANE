@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.analysismodel.meshfree;
 import static org.junit.Assert.assertEquals;
 
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
 import org.junit.Before;
 import org.junit.Test;
 

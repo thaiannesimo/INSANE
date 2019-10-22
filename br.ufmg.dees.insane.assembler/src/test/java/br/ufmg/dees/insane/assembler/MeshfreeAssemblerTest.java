@@ -26,10 +26,7 @@
 
 package br.ufmg.dees.insane.assembler;
 
-import static org.junit.Assert.*;
-
-import org.junit.Before;
-import org.junit.Test;
+import static org.junit.Assert.assertEquals;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.meshfree.PlaneStressMeshfree;
@@ -55,6 +52,9 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
+
+import org.junit.Before;
+import org.junit.Test;
 
 /**
  * A class for testing the MeshfreeAssembler class.
