@@ -143,14 +143,14 @@ public class CoupledMeshfreeFemAssembler extends MeshfreeAssembler {
     eu.add(super.getEu());
     return eu;
   }
-
+**/
+  
   @Override
   public IVector getFp() throws Exception {
     IVector fp = this.fa.getFp();
     fp.add(super.getFp());
     return fp;
   }
-**/
   
   @Override
   public IMatrix getIncrementalC() throws Exception {
