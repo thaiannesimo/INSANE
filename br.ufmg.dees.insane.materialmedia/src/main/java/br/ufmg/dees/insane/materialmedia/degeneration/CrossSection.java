@@ -57,8 +57,6 @@ public class CrossSection extends Degeneration implements Serializable {
   public static final String TENSION_STRAINS = "TENSION_STRAINS";
   public static final String COMPRESSION_STRAINS = "COMPRESSION_STRAINS";
 
-
-
   @Override
   public IMatrix mountC() throws Exception {
     IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());

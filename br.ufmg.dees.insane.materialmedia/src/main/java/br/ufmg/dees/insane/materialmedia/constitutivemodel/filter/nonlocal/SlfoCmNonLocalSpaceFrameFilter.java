@@ -70,7 +70,6 @@ public class SlfoCmNonLocalSpaceFrameFilter extends SlfoCmSpaceFrameFilter imple
       }
 //    }
     
-
     SpatialAverage nlocal = new SpatialAverage();
     nlocal.setPoints(points);
     nlocal.setValues(values);
