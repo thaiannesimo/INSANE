@@ -69,7 +69,7 @@ public class CrossSection extends Degeneration implements Serializable {
       IMatrix aux4 = mpt.getCm().mountC(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
       aux4.setScale(mpt.getVolumeValue());
       aux.add(aux4);
-    }
+    } 
     return aux;
   }
 

@@ -24,7 +24,7 @@ public class SlfoCmNonLocalSpaceFrameFilter extends SlfoCmSpaceFrameFilter imple
   private static final long serialVersionUID = 1L;
 
   public SlfoCmNonLocalSpaceFrameFilter() {
-
+ 
   }
 
   @Override
