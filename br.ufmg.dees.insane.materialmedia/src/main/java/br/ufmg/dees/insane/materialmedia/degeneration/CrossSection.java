@@ -105,7 +105,8 @@ public class CrossSection extends Degeneration implements Serializable {
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     while (mps.hasNext()) {
       MaterialPoint mpt = mps.next();
-      ((UnifiedConstitutiveModel) mpt.getCm()).getFilter().updateConstitutivesVariables(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());;
+      //((UnifiedConstitutiveModel) mpt.getCm()).getFilter().updateConstitutivesVariables(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
+      
       IVector strains = this.getMpInternalVariables(mpt.getLabel(), v);
       mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strains);
     }
@@ -230,6 +231,7 @@ public class CrossSection extends Degeneration implements Serializable {
       mpt.setConstitutiveVariables(OnePointConstModel.COORDS, newpoint);
     }
   }
+  
   @Override
   public void update() {
     this.getRepresentation().getPreviousVariables().put(CrossSection.GENERALIZED_STRAINS, this.getRepresentation().getConstitutiveVariables().get(CrossSection.GENERALIZED_STRAINS));
