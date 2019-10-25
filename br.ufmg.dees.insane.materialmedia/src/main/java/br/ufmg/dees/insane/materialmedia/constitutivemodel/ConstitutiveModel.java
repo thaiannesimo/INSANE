@@ -117,6 +117,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiC
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalOliver;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfiCmNonLocalSimoJu;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfoCmNonLocalOnePoint;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfoCmNonLocalSoDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.EquivalentStrain;
 import br.ufmg.dees.insane.materialmedia.equivalentstrain.JuVdEquivStrain;
@@ -1064,6 +1065,12 @@ public abstract class ConstitutiveModel {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_SpaceFrame");
       SlfoCmSpaceFrameFilter filter = new SlfoCmSpaceFrameFilter();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    if ((constModel).equals("SLFOCM_NonLocalOnePoint")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_NonLocalOnePoint");
+      SlfoCmSpaceFrameFilter filter = new SlfoCmNonLocalOnePoint();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
     if ((constModel).equals("SLFEPCM_UnidimensionalPlasticity")) {
