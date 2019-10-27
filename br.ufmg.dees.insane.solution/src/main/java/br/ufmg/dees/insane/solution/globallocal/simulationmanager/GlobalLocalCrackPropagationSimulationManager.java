@@ -324,6 +324,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
     localSolution.setSolverType(this.getLocalSolverType());
     
+    localModel.setGlobalLocalDataManager(globalLocalDataManager);
     localModel.setSizeOFGlobalXu(this.sizeGlobalXu);
     
 

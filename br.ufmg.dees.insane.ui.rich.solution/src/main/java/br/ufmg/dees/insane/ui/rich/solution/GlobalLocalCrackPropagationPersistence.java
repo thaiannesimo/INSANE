@@ -89,7 +89,7 @@ public class GlobalLocalCrackPropagationPersistence {
     //simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setEvaluationModel("Local");
-    //simulationManager.setKappaParameter(1E10);
+    
 
     // MALHA LOCAL
     simulationManager.setAdaptiveLocalModel(true); //true = propagação de trinca p novo modelo local

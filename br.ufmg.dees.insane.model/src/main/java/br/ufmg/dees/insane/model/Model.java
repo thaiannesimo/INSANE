@@ -51,6 +51,7 @@ import java.util.Observer;
  */
 public abstract class Model extends Observable {
 
+    
   /** This Model's label. */
   private String label;
 
@@ -932,5 +933,8 @@ public abstract class Model extends Observable {
   public double getPenaltyParameter() {
     return penaltyParameter;
   }
+  
+
+  
 
 }
