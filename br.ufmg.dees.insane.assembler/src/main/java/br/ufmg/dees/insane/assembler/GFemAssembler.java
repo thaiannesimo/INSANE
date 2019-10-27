@@ -496,13 +496,14 @@ public class GFemAssembler extends FemAssembler {
     
     if (isCauchy == true) {
       
-        
+        int n = 0;
         elements = this.getModel().getElementsList().listIterator();    
         
         while (elements.hasNext()) {
           Element element = elements.next();
         
-           
+          
+          
           int[] redEquations = this.getElementEquations(element);
           
           GFemElement masterElement = ((GFemElement) element.getElementValues("GLOBAL_ELEMENT"));        
@@ -517,24 +518,28 @@ public class GFemAssembler extends FemAssembler {
               
               efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(0,i));
               efv_aux.setElement(a - 1, efv_aux.getElement(a - 1) + rpm.getElement(1,i));
- 
-            }                    
+
+              if (n < eMD.getSize()) {
+                
+                for (int j = 0; j < masterElement.getNumberOfDegreesOfFreedom(); j++) {
+                  
+                  
+                  int b = redEquationsofmaster[j];
+                  
+                  if (b > 0) {
+                             
+                    eMT.setElement(b - 1, eMT.getElement(b - 1)  + rpm.getElement(2,j));
+                   
+                    eMD.setElement(b - 1, eMD.getElement(b - 1) + rpm.getElement(3,j));           
+                  }           
+                }
+            }                   
            }
-          
-          for (int j = 0; j < masterElement.getNumberOfDegreesOfFreedom(); j++) {
-            
-            int b = redEquationsofmaster[j];
-            
-            if (b > 0) {
-                       
-              eMT.setElement(b - 1, eMT.getElement(b - 1)  + rpm.getElement(2,j));
-             
-              eMD.setElement(b - 1, eMD.getElement(b - 1) + rpm.getElement(3,j));           
-            }           
-          }
-  //        efv.add(efv);
-  //        efv_aux.add(efv_aux);
+            n = n + 1;
+          }   
         }
+        
+        
         double kappa = eMT.norm()/eMD.norm();
         //kappa = 1E10;
         //kappa = kappa/10000;
