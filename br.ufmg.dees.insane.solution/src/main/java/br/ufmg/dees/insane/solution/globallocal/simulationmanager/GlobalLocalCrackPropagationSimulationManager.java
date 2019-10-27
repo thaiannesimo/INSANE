@@ -314,6 +314,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     // Considering only one local Model
     this.setUpLocalProblem();
+    
 
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
 
@@ -372,6 +373,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       // TODO Auto-generated catch block
       e.printStackTrace();
     }
+    
 
     // -----------------------------
 
@@ -465,6 +467,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
     IVector displacements = globalAssembler.getXu();
+    
     System.out.println("\nDisplacements: \n" + displacements);
 
   }
@@ -789,6 +792,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
         ((GlobalSetuperGfem) globalSetuper).setStep2();
         ((GlobalSetuperGfem) globalSetuper).eraseGlobalLocalDofs();
         ((LocalSetuperGfem) localSetuper).removeDegenerations();
+
 
       }
 

@@ -444,10 +444,12 @@ public class GFemAssembler extends FemAssembler {
     efv.zero();
     efv_aux.zero();
     
-    //IVector eMT = new  IVector (   ((GFemModel) this.getModel()).getSizeOFGlobalXu());
-    //IVector eMD = new  IVector (   ((GFemModel) this.getModel()).getSizeOFGlobalXu());
-    IVector eMT = new IVector (this.getSizeOfXu());
-    IVector eMD = new IVector (this.getSizeOfXu());
+    IVector eMT = new  IVector (   ((GFemModel) this.getModel()).getSizeOFGlobalXu());
+    IVector eMD = new  IVector (   ((GFemModel) this.getModel()).getSizeOFGlobalXu());
+    //IVector eMT = new IVector (this.getSizeOfXu());
+    //IVector eMD = new IVector (this.getSizeOfXu());
+    eMT.zero();
+    eMT.zero();
     
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
     while (elements.hasNext()) {
@@ -515,21 +517,21 @@ public class GFemAssembler extends FemAssembler {
               
               efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(0,i));
               efv_aux.setElement(a - 1, efv_aux.getElement(a - 1) + rpm.getElement(1,i));
-              
-              for (int j =0; j <masterElement.getNumberOfDegreesOfFreedom(); j++) {
-                
-                int b = redEquationsofmaster[j];
-                
-                if (b > 0) {
-                           
-                  eMT.setElement(b-1,eMT.getElement(b-1) +rpm.getElement(2,j));
-                 
-                  eMD.setElement(b-1,eMD.getElement(b-1) +rpm.getElement(3,j));             
-                }           
-              }
-             
+ 
             }                    
-           }        
+           }
+          
+          for (int j = 0; j < masterElement.getNumberOfDegreesOfFreedom(); j++) {
+            
+            int b = redEquationsofmaster[j];
+            
+            if (b > 0) {
+                       
+              eMT.setElement(b - 1, eMT.getElement(b - 1)  + rpm.getElement(2,j));
+             
+              eMD.setElement(b - 1, eMD.getElement(b - 1) + rpm.getElement(3,j));           
+            }           
+          }
   //        efv.add(efv);
   //        efv_aux.add(efv_aux);
         }
