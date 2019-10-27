@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.analysismodel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Solid;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
@@ -53,17 +52,13 @@ import br.ufmg.dees.insane.model.femmodel.load.EquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.LineEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.PointEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femmodel.load.VolumeEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.SolidMech;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
-import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
-import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
 
 import java.util.ArrayList;
@@ -687,8 +682,8 @@ public class GFemParametric extends SolidMech {
           // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
           // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
           // }
-          e1.setRowSum(0,equivalenteNodalValues.getGFemEquivalentNodalValues());
-          //e1.add(equivalenteNodalValues.getCauchyIntegral());
+          
+          e1.add(equivalenteNodalValues.getCauchyIntegral());
           
         }
       }
@@ -700,8 +695,8 @@ public class GFemParametric extends SolidMech {
         while (it.hasNext()) {
           ElementValue el = it.next();
           EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, el);
-          e1.setRowSum(0,equivalenteNodalValues.getGFemEquivalentNodalValues());
-          //e1.add(equivalenteNodalValues.getCauchyIntegral());
+          
+          e1.add(equivalenteNodalValues.getCauchyIntegral());
         }
       }
 
@@ -724,8 +719,8 @@ public class GFemParametric extends SolidMech {
           // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
           // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
           // }
-          e1.setRowSum(0,equivalenteNodalValues.getGFemEquivalentNodalValues());
-          //e1.add(equivalenteNodalValues.getCauchyIntegral());
+          
+          e1.add(equivalenteNodalValues.getCauchyIntegral());
         }
       }
 
@@ -740,8 +735,8 @@ public class GFemParametric extends SolidMech {
           // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
           // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
           // }
-          e1.setRowSum(0,equivalenteNodalValues.getGFemEquivalentNodalValues());
-          //e1.add(equivalenteNodalValues.getCauchyIntegral());
+          
+          e1.add(equivalenteNodalValues.getCauchyIntegral());
         }
       }
     }

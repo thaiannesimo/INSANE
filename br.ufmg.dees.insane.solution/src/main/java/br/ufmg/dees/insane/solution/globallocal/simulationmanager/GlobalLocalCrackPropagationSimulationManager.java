@@ -1,22 +1,15 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
-import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.notifications.OutputEvent;
 
 import java.util.ArrayList;
-import java.util.ListIterator;
 
 /**
  * This class runs a Global-Local analysis with a LEFM crack propagation .
@@ -68,6 +61,8 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
   /** The SIFs obtained after each Global-Local cycle. */
   ArrayList<Double> allkI = new ArrayList<Double>();
   ArrayList<Double> allkII = new ArrayList<Double>();
+  
+  private int sizeGlobalXu;
 
   // END ATTRIBUTES
 
@@ -297,6 +292,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       globalSolution.update(globalSolution, OutputEvent.CURRENT_SOLUTION);
 
       IVector displacements = globalAssembler.getXu();
+      
+      this.sizeGlobalXu = globalAssembler.getXu().getSize();
+      
       System.out.println("\nDisplacements: \n" + displacements);
 
     } catch (Exception e) {
@@ -325,6 +323,9 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     localSolution.setLoadCombination(localModel.getLoadCombination("lcomb"));
     localSolution.setSolverType(this.getLocalSolverType());
+    
+    localModel.setSizeOFGlobalXu(this.sizeGlobalXu);
+    
 
     try {
 
