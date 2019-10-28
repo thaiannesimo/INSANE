@@ -110,6 +110,12 @@ public abstract class Degeneration implements Serializable {
 
   /** The form Factor in Y direction. */
   public static final String FORM_FACTOR_Z = "FORM_FACTOR_Z";
+  
+  /** The reinforcement rate for the smeared reinforcement model. */ 
+  public static final String REINFOR_RATE = "REINFOR_RATE";
+  
+  /** The reinforcement angle for the smeared reinforcement model. */ 
+  public static final String REINFOR_ANGLE = "REINFOR_ANGLE";
 
   /** The label of this Degeneration. */
   private String label;
@@ -462,7 +468,8 @@ public abstract class Degeneration implements Serializable {
     idgs.add(new MicroplaneDegenerationLeukartSimo());
     idgs.add(new MicroplaneDegenerationOzbolt());
     idgs.add(new PrescribedDegeneration());
-    idgs.add(new PrescribedDegenerationBar());    
+    idgs.add(new PrescribedDegenerationBar());  
+    idgs.add(new PDsmearedReinforcement());
     idgs.add(new Solid());
     idgs.add(new Thickness());
     return idgs;
