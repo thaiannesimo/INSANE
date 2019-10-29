@@ -31,6 +31,8 @@ import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.OnePointConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.NonLocalApproach;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.SlfoCmNonLocalOnePoint;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -38,7 +40,6 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.ListIterator;
 
@@ -53,6 +54,7 @@ public class CrossSection extends Degeneration implements Serializable {
 
   /** The generalized strain of the CrossSection. */
   public static final String GENERALIZED_STRAINS = "GENERALIZED_STRAINS";
+  public static final String NONLOCAL_GENERALIZED_STRAINS = "NONLOCAL_GENERALIZED_STRAINS";
   public static final String NEUTRAL_AXIS = "NEUTRAL_AXIS";
   public static final String TENSION_STRAINS = "TENSION_STRAINS";
   public static final String COMPRESSION_STRAINS = "COMPRESSION_STRAINS";
@@ -101,13 +103,14 @@ public class CrossSection extends Degeneration implements Serializable {
 
   @Override
   public IVector mountDualInternalVariableVector(IVector v) throws Exception {
-    this.getRepresentation().getConstitutiveVariables().put(CrossSection.GENERALIZED_STRAINS, v);
+    ((SlfoCmNonLocalOnePoint)((UnifiedConstitutiveModel) this.getMaterialPoints().get(0).getCm()).getFilter()).updateNonLocalVariables(v,
+        this.getMaterialPoints().get(0).getContinuousPointModel(), null, this.getRepresentation().getConstitutiveVariables(), this.getRepresentation().getPreviousVariables());
     ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
     while (mps.hasNext()) {
       MaterialPoint mpt = mps.next();
-      //((UnifiedConstitutiveModel) mpt.getCm()).getFilter().updateConstitutivesVariables(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
-      
-      IVector strains = this.getMpInternalVariables(mpt.getLabel(), v);
+      IVector strains = this.getMpInternalVariables(mpt.getLabel(),(IVector)this.getRepresentation().getConstitutiveVariables().get(CrossSection.NONLOCAL_GENERALIZED_STRAINS));
+      // IVector strains = this.getMpInternalVariables(mpt.getLabel(),v);
+      ((UnifiedConstitutiveModel) mpt.getCm()).getFilter().updateConstitutivesVariables(strains, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
       mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strains);
     }
     
@@ -258,6 +261,7 @@ public class CrossSection extends Degeneration implements Serializable {
     this.getRepresentation().setConstitutiveVariables(new HashMap<Object, Object>(1));
     this.getRepresentation().setPreviousVariables(new HashMap<Object, Object>(1));
     this.getRepresentation().getPreviousVariables().put(CrossSection.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+    this.getRepresentation().getPreviousVariables().put(CrossSection.NONLOCAL_GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
     this.getRepresentation().getConstitutiveVariables().put(CrossSection.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
     this.getRepresentation().getPreviousVariables().put(CrossSection.NEUTRAL_AXIS, new Double(0.0));
     this.getRepresentation().getConstitutiveVariables().put(CrossSection.NEUTRAL_AXIS, new Double(0.0));

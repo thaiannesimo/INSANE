@@ -2,7 +2,6 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.continuouspointmodel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfoCmSpaceFrameFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
@@ -32,8 +31,7 @@ public class SlfoCmNonLocalOnePoint extends SlfoCmSpaceFrameFilter implements No
   }
   
   public void updateConstitutivesVariables(IVector e, ContinuousPointModel cm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    this.updateNonLocalVariables(e, cm, mat, cv, previous);
-
+    cv.put(SlfoCmSpaceFrameFilter.STRAINS, e);
     IVector strains = e;
     Tensor strainTensor = getActiveInternalVariablesTensor(strains);
     double eqvs = strainTensor.getElement(0, 0);
@@ -49,17 +47,9 @@ public class SlfoCmNonLocalOnePoint extends SlfoCmSpaceFrameFilter implements No
     ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
     for (int i = 0; i < degenerations.size(); i++) {
       Degeneration dg = degenerations.get(i);
-      ListIterator<MaterialPoint> mps = dg.getMaterialPoints().listIterator();
-      while (mps.hasNext()) {
-        MaterialPoint mpt = mps.next();
-        points.add(i, mpt.getPoint());
-      }
-      
-     
+      points.add(i, dg.getRepresentation().getCartesianCoords());
       IVector v = (IVector) dg.getRepresentation().getConstitutiveVariables().get(CrossSection.GENERALIZED_STRAINS);
       values.add(i, v);
-      
-
       double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
       double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
       weights.add(i, w * j);
@@ -72,7 +62,7 @@ public class SlfoCmNonLocalOnePoint extends SlfoCmSpaceFrameFilter implements No
     nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
     nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    cv.put(CrossSection.GENERALIZED_STRAINS, nonLocalValues);
+    cv.put(CrossSection.NONLOCAL_GENERALIZED_STRAINS, nonLocalValues);
   }
 
   private Tensor getActiveInternalVariablesTensor(IVector e) {
@@ -88,12 +78,13 @@ public class SlfoCmNonLocalOnePoint extends SlfoCmSpaceFrameFilter implements No
   @Override
   public void updateNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
     // TODO Auto-generated method stub
-    
+    System.out.println("");
   }
 
   @Override
   public void updateLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    // TODO Auto-generated method stub
+    cv.put(CrossSection.GENERALIZED_STRAINS, e);
+    System.out.println("");
     
   }
 

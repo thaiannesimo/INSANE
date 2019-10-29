@@ -27,12 +27,16 @@
 package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.OnePointConstModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.nonlocal.NonLocalApproach;
+import br.ufmg.dees.insane.materialmedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 import java.util.HashMap;
@@ -69,10 +73,26 @@ public class NonLocalFemAssembler extends FemAssembler {
       while (it.hasNext()) {
         Degeneration dgn = it.next();
         IVector intVar = element.getPointInternalVariables(dgn);
-        UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) dgn.getRepresentation().getCm();
-        UnifiedConstitutiveModelFilter filter = (UnifiedConstitutiveModelFilter) cm.getFilter();
-        ((NonLocalApproach) filter).updateLocalVariables(intVar, this.getModel().getGlobalAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(),
-            dgn.getRepresentation().getPreviousVariables());
+        
+        
+        if(dgn instanceof CrossSection) {
+          ListIterator<MaterialPoint> mps = dgn.getMaterialPoints().listIterator();
+          while (mps.hasNext()) {
+            MaterialPoint mpt = mps.next();
+            UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel)mpt.getCm();
+            UnifiedConstitutiveModelFilter filter = (UnifiedConstitutiveModelFilter) cm.getFilter();
+            ((NonLocalApproach) filter).updateLocalVariables(intVar, this.getModel().getGlobalAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(),
+                dgn.getRepresentation().getPreviousVariables());
+          } 
+        } else {
+
+          UnifiedConstitutiveModel cm = (UnifiedConstitutiveModel) dgn.getRepresentation().getCm();
+          UnifiedConstitutiveModelFilter filter = (UnifiedConstitutiveModelFilter) cm.getFilter();
+          ((NonLocalApproach) filter).updateLocalVariables(intVar, this.getModel().getGlobalAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(),
+              dgn.getRepresentation().getPreviousVariables());
+        }
+        
+        
       }
     }
   }
