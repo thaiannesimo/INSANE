@@ -308,6 +308,11 @@ public class SurfaceDiscontinuityByGfem {
    * The global tangent vector applied to each vertex at the crack front for DCM computation.
    */
   private double[] globalCrackFrontTangentVector;
+  
+  /**
+   * The file path defined by Insane PersistenceAsVtk.
+   */
+  private StringBuilder filePathFromPersistence;
 
   /**
    * The default constructor of class SurfaceDiscontinuityByGfem.
@@ -3044,6 +3049,8 @@ public class SurfaceDiscontinuityByGfem {
           this.surfaceAuxiliary.setMyBoundaries();
           this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
           writeSurface3dToVtkFile(surfaceAuxiliary, this.totalUpdatedSurfaceInsideBoundaries);*/
+          
+          buildTrianglesInElementsForCrackSurfaceIntegration();
 
           System.out.print("Updated surface tip vertices labels: ");
           currentTipVerticesIt = this.getSurfaceTip().listIterator();
@@ -6326,6 +6333,91 @@ public class SurfaceDiscontinuityByGfem {
    */
   public void setIntegrationPointsForCrackInitiation(List<double[]> integrationPointsForCrackInitiation) {
     this.integrationPointsForCrackInitiation = integrationPointsForCrackInitiation;
+  }
+  
+  /**
+   * Testing function.
+   */
+  @SuppressWarnings("unchecked")
+  public void buildTrianglesInElementsForCrackSurfaceIntegration() {
+    double tolerance = 1.0e-6;
+    StringBuilder path = new StringBuilder(this.filePathFromPersistence);
+    path.append("INTEGRATION_ON_CRACK").append(File.separator);
+    File directory = new File(String.valueOf(path));
+    if (!directory.exists()) {
+      directory.mkdir();
+    }
+    ListIterator<Element> elements = this.elemDiscontinuity.listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      int separated = (int) element.getElementValues("mTetrahedronIsSeparated");
+      int partSeparated = (int) element.getElementValues("mTetrahedronIsPartiallySeparated");
+      Vector<IMatrix> mPoints = (Vector<IMatrix>) element.getElementValues("mPoints");
+      if (separated == 1 || partSeparated == 1) {
+        List<Point_3> surfacePointsInsideElm = new ArrayList<Point_3>();
+        double pX = Double.MAX_VALUE;
+        double pY = Double.MAX_VALUE;
+        double pZ = Double.MAX_VALUE;
+        Point_3 refPoint = new Point_3(pX, pY, pZ);
+        for (int i = 4; i < mPoints.size(); i++) {
+          IMatrix point = mPoints.get(i);
+          double x = point.getElement(0, 0);
+          double y = point.getElement(1, 0);
+          double z = point.getElement(2, 0);
+          Point_3 cPoint = new Point_3(x, y, z);
+          if (!cPoint.equals(refPoint)) {  
+            refPoint = cPoint;
+            surfacePointsInsideElm.add(cPoint);
+          }
+        }
+        List<Point_3> surfacePointsInsideElmRef = new ArrayList<Point_3>();
+        surfacePointsInsideElmRef.addAll(surfacePointsInsideElm);
+        ListIterator<Point_3> it = surfacePointsInsideElm.listIterator(); 
+        List<Point_3> surfacePointsInsideElmFinal = new ArrayList<Point_3>();
+        surfacePointsInsideElmFinal.addAll(surfacePointsInsideElm);
+        List<Point_3> surfacePointsToBeRemoved = new ArrayList<Point_3>();
+        while (it.hasNext()) {
+          Point_3 p = it.next();
+          ListIterator<Point_3> itRef = surfacePointsInsideElmRef.listIterator();
+          while (itRef.hasNext()) {
+            Point_3 pRef = itRef.next();
+            if (p.hashCode() != pRef.hashCode() && Math.abs(pRef.x() - p.x()) < tolerance 
+                && Math.abs(pRef.y() - p.y()) < tolerance && Math.abs(pRef.z() - p.z()) < tolerance) {
+              surfacePointsInsideElmFinal.remove(pRef);
+              surfacePointsToBeRemoved.add(p);
+            }
+          }
+          surfacePointsInsideElmRef.removeAll(surfacePointsToBeRemoved);
+        }
+        Polyhedron_3 crack = this.geometryHandler.advancingFrontSurfaceReconstruction(surfacePointsInsideElmFinal);
+        this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, crack);
+        this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.001, Math.PI / 2.4, null);
+        StringBuilder fileName = new StringBuilder(path);
+        fileName.append("Surface_Discontinuity-").append(element.getLabel()).append(".vtk");
+        writeSurface3dToVtkFile(surfaceAuxiliary, fileName.toString());
+        List<double[]> listOfPoints = new ArrayList<double[]>();
+        ListIterator<Point_3> itFinal = surfacePointsInsideElmFinal.listIterator();
+        while (itFinal.hasNext()) {
+          Point_3 pFinal = itFinal.next();
+          double[] point = new double[3];
+          point[0] = pFinal.x();
+          point[1] = pFinal.y();
+          point[2] = pFinal.z();
+          listOfPoints.add(point);
+        }
+        StringBuilder fileName2 = new StringBuilder(path);
+        fileName2.append("Surface_Discontinuity_Points-").append(element.getLabel()).append(".vtk");
+        this.writeVertexPointToVtkFile(fileName2.toString(), listOfPoints);
+      }
+    }
+  }
+
+  /**
+   * Sets the file path defined by Insane PersistenceAsVtk.
+   * @param filePathFromPersistence the filePathFromPersistence to set
+   */
+  public void setFilePathFromPersistence(StringBuilder filePathFromPersistence) {
+    this.filePathFromPersistence = filePathFromPersistence;
   }
   
 }

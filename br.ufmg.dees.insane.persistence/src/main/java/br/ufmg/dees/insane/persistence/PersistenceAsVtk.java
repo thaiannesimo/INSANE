@@ -118,9 +118,10 @@ public class PersistenceAsVtk extends PersistenceAsXml {
     super.fillFileFromModelOutputData();
     if (super.getModel() instanceof GFemModel) {
       if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0) {
-        SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
         computeSifs();
+        setPathToSurfaceDiscontinuityByGfem();
         fillFileFromSurfaceDiscontinuitiesByGfemOutputData();
+        SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
         fillVtkFilesFromDisplacedMesh2(surfaceDiscontinuity.getDisplacedMeshScaleFactor());
         fillVtkTipNormalVectorsFileFromSurfaceDiscontinuity();
         //fillVtkEnrichedNodesFileFromSurfaceDiscontinuity();
@@ -1523,6 +1524,28 @@ public class PersistenceAsVtk extends PersistenceAsXml {
       } catch (IOException ex) {
         ex.printStackTrace();
       }
+    }
+  }
+  
+  private void setPathToSurfaceDiscontinuityByGfem() {
+    if (((GFemModel) super.getModel()).getDiscontinuities2().size() != 0 
+        && ((SurfaceDiscontinuityByGfem)((GFemModel) super.getModel()).getDiscontinuities2().get(0)).getSurfaceTip() != null) {
+      StringBuilder sbBaseFileName = new StringBuilder();
+      sbBaseFileName.append(super.getPath()).append(File.separator).append("RESULTS").append(File.separator);
+      DecimalFormat fmt = new DecimalFormat();
+      fmt.applyPattern("000");
+      if (this.getSolution() instanceof StaticEquilibriumPath) { 
+        int nStep = ((StaticEquilibriumPath) super.getSolution()).getStep().getLabel();
+        if (nStep > 0) {
+          sbBaseFileName.append("STEP-").append(fmt.format(nStep)).append(File.separator);
+        }
+      }
+      File directory = new File(String.valueOf(sbBaseFileName));
+      if (!directory.exists()) {
+        directory.mkdir();
+      }
+      SurfaceDiscontinuityByGfem surfaceDiscontinuity = ((GFemModel) super.getModel()).getDiscontinuities2().get(0);
+      surfaceDiscontinuity.setFilePathFromPersistence(sbBaseFileName);
     }
   }
 
