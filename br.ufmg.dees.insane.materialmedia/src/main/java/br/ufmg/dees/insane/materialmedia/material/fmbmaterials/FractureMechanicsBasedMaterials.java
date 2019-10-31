@@ -48,10 +48,10 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import java.util.ArrayList;
 
 /**
- * A class representing MicroplaneMaterial.
+ * A class representing a fracture mechanics Based Material.
  * 
- * @author Flavio Fonseca, Roque Pitangueira
- * @since September 2007
+ * @author Samuel Silva Penna
+ * @since 08/07/2008
  */
 public abstract class FractureMechanicsBasedMaterials extends Material implements Damageable {
 
