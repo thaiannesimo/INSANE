@@ -58,6 +58,6 @@ public class LinearMaterial extends Material {
     } else if (cm instanceof OnePointConstModel) {
       return true;
     }
-    return false;
+    return true;
   }
 }

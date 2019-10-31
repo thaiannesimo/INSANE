@@ -585,6 +585,9 @@ public abstract class Degeneration implements Serializable {
     if (deg instanceof PrescribedDegenerationBar) {
       return PrescribedDegenerationBar.class.getSimpleName();
     }
+    if (deg instanceof PDsmearedReinforcement) {
+      return PDsmearedReinforcement.class.getSimpleName();
+    }
     if (deg instanceof PrescribedDegeneration) {
       return PrescribedDegeneration.class.getSimpleName();
     }
