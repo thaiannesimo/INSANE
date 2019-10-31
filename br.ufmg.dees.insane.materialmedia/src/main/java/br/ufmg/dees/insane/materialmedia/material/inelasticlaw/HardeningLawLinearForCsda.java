@@ -452,15 +452,24 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    * @param eps A double with the current equivalent strain (the strain-like variable r).
    * @return dw The derivative dD/dr.
    */
-  public double getInelasticModulusForContinuumRegime(double eps) {
+  public double getInelasticModulusForContinuumRegime(double e) {
     
-    double h = 0.0;
-
-    if (eps >= 0.0) {
-      h = hardeningModulus;
+//    double dw = 0.0;
+//
+//    if (eps > InelasticLaw.ZERO) {
+//      dw = hardeningModulus;
+//    }
+//    
+//    dw = dw * this.getRateThreshold();
+//    
+//    return dw;
+    
+    double hsm = InelasticLaw.ZERO;
+    double eps = this.getKappa0() + e;
+    if (eps >= this.getKappa0()) {
+      hsm = hardeningModulus;
     }
-    
-    return h;
+    return hsm;
 
   }
   
@@ -471,18 +480,20 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    */
   private double getInelasticModulusForWeakDiscontRegime(double eps) {
     
-    double h = 0.0;
+    double dw = 0.0;
     
     if (eps >= asd) {
       setStrongDiscontRegime(true);
       return getInelasticModulusForStrongDiscontRegime(eps);
     }
     
-    double ratio = (k - hb) / (beta * sy);
-    double hAux = hb * Math.exp(-ratio * intrinsicH * (eps - ab));
-    h = hAux * intrinsicH;
+    double r = (k - hb) / (beta * sy);
+    double hAux = hb * Math.exp(-r * intrinsicH * (eps - ab));
+    dw = hAux * intrinsicH;
+    
+    dw = dw * this.getRateThreshold();
 
-    return h;
+    return dw;
     
   }
   
@@ -493,11 +504,13 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    */
   private double getInelasticModulusForStrongDiscontRegime(double eps) {
     
-    double h = 0.0;
+    double dw = 0.0;
     
-    h = k*intrinsicH;
+    dw = k*intrinsicH;
+    
+    dw = dw * this.getRateThreshold();
 
-    return h;
+    return dw;
     
   }
   
@@ -509,13 +522,15 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    */
   private double getInelasticModulusForDirectStrongDiscontRegime(double eps) {
     
-    double h = 0.0;
+    double dw = 0.0;
     
-    if (eps >= 0.0) {
-      h = k*intrinsicH;
+    if (eps > 0.0) {
+      dw = k*intrinsicH;
     }
+    
+    dw = dw * this.getRateThreshold();
 
-    return h;
+    return dw;
     
   }
 
@@ -544,13 +559,13 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    */
   public double getInternalVariableForContinuumRegime(double eps) {
     
-    double q = 0.0;
+    double w = 0.0;
     
-    if(eps >= 0.0){
-      q = -hardeningModulus*eps;
+    if(eps > 0.0){
+      w = -hardeningModulus*eps;
     }
     
-    return q;
+    return w;
     
   }
   
@@ -561,19 +576,19 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    */
   private double getInternalVariableForWeakDiscontRegime(double eps) {
     
-    double q = 0.0;
+    double w = 0.0;
     
     if (eps >= asd) {
       setStrongDiscontRegime(true);
       return getInternalVariableForStrongDiscontRegime(eps);
     }
     
-    double ratio = (k - hb) / (beta * sy);
+    double r = (k - hb) / (beta * sy);
     
-    h = hb * Math.exp(-ratio * intrinsicH * (eps - ab));
-    q = qb + ((hb/ratio) * ((h/hb) - 1.0));
-
-    return q;
+    h = hb * Math.exp(-r * intrinsicH * (eps - ab));
+    w = qb + ((Math.exp(-r * intrinsicH * (eps - ab)) - 1.0) * (hb/r));
+    
+    return w;
     
   }
   
@@ -584,17 +599,17 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    */
   private double getInternalVariableForStrongDiscontRegime(double eps) {
     
-    double q = 0.0;
+    double w = 0.0;
     
     h = k;
     
     if(eps < au){
-      q = qb + (beta * sy) - (k * intrinsicH * (eps - asd));
-    } else {
-      q = sy;
+      w = qb + (beta * sy) - (k * intrinsicH * (eps - asd));
+    } else if (eps >= au){
+      w = sy;
     }
 
-    return q;
+    return w;
     
   }
   
@@ -606,15 +621,15 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    */
   private double getInternalVariableForDirectStrongDiscontRegime(double eps) {
     
-    double q = 0.0;
+    double w = 0.0;
     
     h = k;
     
-    if (eps >= 0.0) {
-      q = -k * intrinsicH * eps;
+    if (eps > 0.0) {
+      w = -k * intrinsicH * eps;
     }
 
-    return q;
+    return w;
     
   }
   
@@ -624,8 +639,8 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
    * @param eps A double with the current equivalent strain (the strain-like variable r).
    */
   public void setBifurcation(double hcrit, double eps) {
-    this.setAb(eps);
     double q = -this.hardeningModulus*eps;
+    this.setAb(eps);
     this.setQb(q);
     this.setBifurcationRegime(true);
     if (Math.abs(hcrit / intrinsicH) > k) {
@@ -633,10 +648,10 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
       this.setHb(Math.abs(hcrit / intrinsicH));
       double qsd = qb + (beta * sy);
       this.setQsd(qsd);
-      double ratio = (k - hb) / (beta * sy);
-      double asd = ab - ((1/(ratio * intrinsicH))*Math.log(k/hb));
+      double r = (k - hb) / (beta * sy);
+      double asd = ab - ((1/(r * intrinsicH)) * Math.log(k/hb));
       this.setAsd(asd);
-      double au = asd - ((((1 - beta) * sy) - qb)/(k * intrinsicH));
+      double au = asd - ((((1 - beta) * sy) - qb) / (k * intrinsicH));
       this.setAu(au);
     } else {
       // strong discontinuity regime:
@@ -644,7 +659,7 @@ public class HardeningLawLinearForCsda extends InelasticLaw implements Serializa
       this.setHb(k);
       this.setQsd(q);
       this.setAsd(eps);
-      double au = asd - ((((1 - beta) * sy) - qb)/(k * intrinsicH));
+      double au = asd - ((((1 - beta) * sy) - qb) / (k * intrinsicH));
       this.setAu(au);
     }
     this.setH(hb);

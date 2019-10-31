@@ -761,7 +761,7 @@ public class BemDegenerationForCsda extends PrescribedDegeneration {
         double eps = ((IVector) repr.getConstitutiveVariables(ElastoPlasticConstitutiveModelFilter.ALPHA)).getElement(0);
         double q = ((IVector) repr.getConstitutiveVariables(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES)).getElement(0);
 
-        if (eps != 0.0) {
+        if (eps > 0.0) {
 
           IVector strain = (IVector) repr.getConstitutiveVariables().get(Degeneration.IVAR);
           IVector stress = (IVector) repr.getConstitutiveVariables().get(Degeneration.DIVAR);

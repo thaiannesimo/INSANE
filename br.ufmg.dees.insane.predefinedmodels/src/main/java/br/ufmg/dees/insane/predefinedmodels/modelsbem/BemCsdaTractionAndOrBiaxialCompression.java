@@ -69,23 +69,33 @@ public class BemCsdaTractionAndOrBiaxialCompression extends BemModelInstance {
   private static double dE = 120*sy;
   private static double dNu = 0.0;
   
-  private static double a = 5.0;
+  private static double a = 500.0;
   private static double l = 2*a;
   
-  private static double w = l/50;
-  private static double h1 = l/30;
-  private static double h2 = h1;
+  private static double w = l/70;
+  private static double h1 = l/20;
 
   private static double gf = (l*sy)/44; //0.01;
   private static double ft = 2.0;
   
-  private static int nA = 45;//25; //100;
-  private static int nL = 2*nA;
-  private static int nH1 = (int) ((nL*h1)/(l-w-h1));
-  private static int nW = 1;
-  private static int n4 = (int) ((nL*(l-3.905))/(l-(h1+w)));
-  private static int n2 = (int) ((nL*3.659)/(l-(h1+w)));
+  private static double theta = 0.6013;
   
+  private static double x9 = (w * Math.pow(Math.cos(theta), 2))*(1 + (0.5 * Math.tan(theta))); 
+  private static double y9 = h1 + (w * Math.cos(theta) * Math.sin(theta))*(1 + (0.5 * Math.tan(theta))); ;
+  
+  private static double x10 = x9 - (w * Math.cos(theta) * Math.sin(theta));
+  private static double y10 = y9 + (w * Math.pow(Math.cos(theta), 2));
+      
+  private static double y3 = 379.8964;// h1 + co;
+  private static double y4 = 393.9191;
+  
+  private static int nA = 15;//25; //100;
+  private static int n2 = (int) (2*((y3*nA)/a));
+  private static int n4 = (int) (2*(((l-y4)*nA)/a));
+  private static int n6 = (int) (2*(((l-(w+h1))*nA)/a));
+  private static int nH1 = (int) (2*((h1*nA)/a));
+  private static int nW = 1;
+
   private static double t = 1.0;
 
   private static double q = 1.0;
@@ -110,10 +120,10 @@ public class BemCsdaTractionAndOrBiaxialCompression extends BemModelInstance {
     GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_TT, new IPoint3d(a, 0.0)); 
     cornersGeometryI.add(c02);
     
-    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FF, new IPoint3d(a, 3.66)); // a = 100.0; 73.235
+    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FF, new IPoint3d(a, y3)); // a = 100.0; 73.235
     cornersGeometryI.add(c03);
     
-    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_FF, new IPoint3d(a, 3.905)); // a = 100.0; 78.131
+    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_FF, new IPoint3d(a, y4)); // a = 100.0; 78.131
     cornersGeometryI.add(c04);
     
     GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, new IPoint3d(a, l)); 
@@ -128,12 +138,11 @@ public class BemCsdaTractionAndOrBiaxialCompression extends BemModelInstance {
     GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_FF, new IPoint3d(0.0, h1)); 
     cornersGeometryI.add(c08);
     
-    GeometryCorner c09 = new GeometryCorner("c09", new IPoint3d(w, h2)); 
+    GeometryCorner c09 = new GeometryCorner("c09", new IPoint3d(x9, y9)); 
     cornersGeometryI.add(c09);
     
-    GeometryCorner c10 = new GeometryCorner("c10", new IPoint3d(w, h2+w)); 
+    GeometryCorner c10 = new GeometryCorner("c10", new IPoint3d(x10, y10)); 
     cornersGeometryI.add(c10);
-    
     
     // Instantiating geometry edges:
 
@@ -159,7 +168,7 @@ public class BemCsdaTractionAndOrBiaxialCompression extends BemModelInstance {
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC05C06);
     
-    GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, nL, 
+    GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, n6, 
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC06C07);
 
@@ -232,8 +241,8 @@ public class BemCsdaTractionAndOrBiaxialCompression extends BemModelInstance {
         Geometry.getGeometryEdge("edgeC05C06", mesh.get(0).getEdgesGeometry()), model);
     
 //    BemModel model = mesh.get(0).getModel();
-//
-//    double[] dDisp1 = new double[] { 0.0, 0.5 };
+
+//    double[] dDisp1 = new double[] { 0.0, +0.06*l };
 //    BemLoadings.applyConstantDisp(dDisp1, Geometry.getGeometryEdge("edgeC05C06", mesh.get(0).getEdgesGeometry()),
 //        model);
 
@@ -282,7 +291,7 @@ public class BemCsdaTractionAndOrBiaxialCompression extends BemModelInstance {
             }
             initDiscontEdge.add(elem.getIncidence().get(lastInc));
             ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
-            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.9);
+            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
           }
 
         }

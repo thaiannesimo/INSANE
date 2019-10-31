@@ -77,8 +77,8 @@ public class SolverPreDefinedModel {
 
   private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
-  private static int maxNumberOfIterations = 100000;
-  private static double convergenceTolerance = 1E-4;
+  private static int maxNumberOfIterations = 1000000;
+  private static double convergenceTolerance = 1E-4; //1E-4;
   private static int convergenceType = 1;
 
   private static boolean toleranceControl = false;
@@ -102,8 +102,8 @@ public class SolverPreDefinedModel {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 70;
-  private static Integer numberOfStepsFinal = 70;
+  private static Integer numberOfStepsInitial = 72;
+  private static Integer numberOfStepsFinal = 72;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;

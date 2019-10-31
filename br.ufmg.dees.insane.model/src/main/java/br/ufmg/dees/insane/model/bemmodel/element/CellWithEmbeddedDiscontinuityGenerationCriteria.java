@@ -115,8 +115,8 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 
       // ---------- Cells generation interruption: needs improvement ----------
 
-      if (node.getPoint().getX() > 4.85) {
-        //node.getPoint().getX() > 8.0
+      if (node.getPoint().getX() > 490.0) {
+        //node.getPoint().getX() > 490.0
         return false;
       }
 
@@ -210,7 +210,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     n1.setInternal(true);
     n1.setActive(true);
     n1.setLabel("GN" + (model.getGeometricNodesList().size() + 1));
-    if(refElem.getIncidence().get(0).getNode().getPoint().getX() > 4.7){
+    if(refElem.getIncidence().get(0).getNode().getPoint().getX() > 480.0){
       
     }else{
       model.getGeometricNodesList().add(n1);
@@ -223,7 +223,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     n2.setInternal(true);
     n2.setActive(true);
     n2.setLabel("GN" + (model.getGeometricNodesList().size() + 1));
-    if(refElem.getIncidence().get(0).getNode().getPoint().getX() > 4.7){
+    if(refElem.getIncidence().get(0).getNode().getPoint().getX() > 480.0){
       
     }else{
       model.getGeometricNodesList().add(n2);
@@ -235,7 +235,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     ((BemNode) refElem.getGeomIncOfDiscontFinalEdge().get(0).getNode()).setDgn(null);
     newElem.addNode(refElem.getGeomIncOfDiscontFinalEdge().get(1).getNode());
     newElem.addNode(refElem.getGeomIncOfDiscontFinalEdge().get(0).getNode());
-    if(refElem.getIncidence().get(0).getNode().getPoint().getX() > 4.7){
+    if(refElem.getIncidence().get(0).getNode().getPoint().getX() > 480.0){
       BemNode b1 = (BemNode) model.getNode("3");
       BemNode b2 = (BemNode) model.getNode("4");
       newElem.addNode(b1); 
@@ -293,7 +293,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
     newElem.addDegeneration(((BemNode) newElem.getIncidence().get(0).getNode()).getDgn());
     model.add(newElem.getIncidence().get(0).getNode());
     
-    if(refElem.getIncidence().get(0).getNode().getPoint().getX() > 4.7){
+    if(refElem.getIncidence().get(0).getNode().getPoint().getX() > 480.0){
       for (int i = 0; i < newElem.getGeometricIncidences().size()-2; i++) {
         ((BemNode) newElem.getGeometricIncidences().get(i).getNode()).init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
       }

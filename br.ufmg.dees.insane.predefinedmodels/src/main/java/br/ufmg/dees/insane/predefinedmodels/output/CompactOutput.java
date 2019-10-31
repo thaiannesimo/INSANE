@@ -893,8 +893,11 @@ public class CompactOutput {
 
     double tol = 0.000001;
 
-    double b = 60.0;
-    double t = 10.0;
+//    double b = 60.0; BemCsdaShi2000
+//    double t = 10.0; BemCsdaShi2000
+    
+    double b = 500.0;
+    double t = 1.0;
 
     int numClampedElem = 0;
 
@@ -955,7 +958,9 @@ public class CompactOutput {
 
     }
     
-    double displParam = 0.2;
+//    double displParam = 0.2; BemCsdaShi2000
+    
+    double displParam = 0.06 * 1000;
 
     disp += fmt.format(loadFactorTotal * displParam);
     disp += " \t";

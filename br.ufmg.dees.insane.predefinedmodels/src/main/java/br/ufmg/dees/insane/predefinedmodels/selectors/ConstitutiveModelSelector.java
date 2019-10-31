@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ClosestPointProjection;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.CuttingPlane;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.NonLocalBemModel;
 import br.ufmg.dees.insane.predefinedmodels.main.SolverPreDefinedModel;
@@ -89,6 +90,7 @@ public class ConstitutiveModelSelector {
       if (SolverPreDefinedModel.getConstitutiveModel().equals(CM_UNIFIED_SLF_ELASTOPLASTIC_VON_MISES_FOR_CSDA)) {
         ConstitutiveModel cm = ConstitutiveModel.createInstance("SLFOCM_Plasticity_VonMises_For_Csda", "");
         ((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(new ClosestPointProjection());
+        //((ElastoPlasticConstitutiveModelFilter) ((UnifiedConstitutiveModel) cm).getFilter()).setReturnMappingAlgorithm(new CuttingPlane());
         model.add(cm);
         return;
       }
