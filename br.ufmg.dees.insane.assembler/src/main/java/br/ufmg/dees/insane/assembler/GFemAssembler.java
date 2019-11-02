@@ -512,7 +512,7 @@ public class GFemAssembler extends FemAssembler {
           //rpm.scale(kappaFactor);
           // Adding elements' equivalent DualVariable vector to model's
           // equivalent DualVariable vector
-          for (int i = 0; i < masterElement.getNumberOfDegreesOfFreedom(); i++) {
+          for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
             int a = redEquations[i];
             if (a > 0) {
               
@@ -541,7 +541,7 @@ public class GFemAssembler extends FemAssembler {
         
         
         double kappa = eMT.norm()/eMD.norm();
-        //kappa = 1E10;
+        kappa = 1E10;
         
         ((GFemModel) this.getModel()).setKappaParameter(kappa);
         System.out.print("\nkappa parameter:" + kappa);

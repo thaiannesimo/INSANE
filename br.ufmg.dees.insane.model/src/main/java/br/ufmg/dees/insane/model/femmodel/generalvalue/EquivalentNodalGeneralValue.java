@@ -1337,7 +1337,8 @@ public abstract class EquivalentNodalGeneralValue {
   @SuppressWarnings("unchecked")
   public IMatrix getCauchyIntegral() {
 
-    GFemElement masterElement_2 = ((GFemElement) element.getElementValues("GLOBAL_ELEMENT"));
+    GFemElement masterElement_2 = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+    
     IMatrix feq_mt_md = new IMatrix(4,masterElement_2.getNumberOfDegreesOfFreedom());
     feq_mt_md.setZero();
     int nrowns = 0;
@@ -1410,6 +1411,7 @@ public abstract class EquivalentNodalGeneralValue {
           // B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
           IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
           GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+          
           double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
 
           // pega deslocamentos nodais do elemento mestre
@@ -1449,16 +1451,17 @@ public abstract class EquivalentNodalGeneralValue {
           IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
           double j = p0.distance(p1) / 2;
 
-          IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+          IMatrix n = this.getStateVariableFunctionMatrix(rst,element.getIncidence());
 
           n.transpose();
           IVector feqi_t = n.mul(traction);
           IVector feqi_d = n.mul(displacementOnPoint);
           feqi_t.scale(integrationPointsWeights.getElement(i) * (j));
           feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRowSum(0,feqi_t); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
-          //existing values at each node
-          feq_mt_md.setRowSum(1,feqi_d);
+          for (int c =0; c<feqi_t.getSize(); c++) {
+            feq_mt_md.addElement(0,c,feqi_t.getElement(c));
+            feq_mt_md.addElement(1,c,feqi_t.getElement(c));
+          }
           
           //Calculating MT
           IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
@@ -1618,16 +1621,17 @@ public abstract class EquivalentNodalGeneralValue {
           IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
           double j = p1.distance(p2) / 2;
 
-          IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+          IMatrix n = this.getStateVariableFunctionMatrix(rst,element.getIncidence());
 
           n.transpose();
           IVector feqi_t = n.mul(traction);
           IVector feqi_d = n.mul(displacementOnPoint);
           feqi_t.scale(integrationPointsWeights.getElement(i) * (j));
           feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRowSum(0,feqi_t); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
-          //existing values at each node
-          feq_mt_md.setRowSum(1,feqi_d);
+          for (int c =0; c<feqi_t.getSize(); c++) {
+            feq_mt_md.addElement(0,c,feqi_t.getElement(c));
+            feq_mt_md.addElement(1,c,feqi_t.getElement(c));
+          }
           
           //Calculating MT
           IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
@@ -1786,16 +1790,17 @@ public abstract class EquivalentNodalGeneralValue {
           IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
           double j = p2.distance(p3) / 2;
 
-          IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+          IMatrix n = this.getStateVariableFunctionMatrix(rst,element.getIncidence());
 
           n.transpose();
           IVector feqi_t = n.mul(traction);
           IVector feqi_d = n.mul(displacementOnPoint);
           feqi_t.scale(integrationPointsWeights.getElement(i) * (j));
           feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRowSum(0,feqi_t); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
-          //existing values at each node
-          feq_mt_md.setRowSum(1,feqi_d);
+          for (int c =0; c<feqi_t.getSize(); c++) {
+            feq_mt_md.addElement(0,c,feqi_t.getElement(c));
+            feq_mt_md.addElement(1,c,feqi_t.getElement(c));
+          }
           
           //Calculating MT
           IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
@@ -1921,6 +1926,7 @@ public abstract class EquivalentNodalGeneralValue {
           // B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
           IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));
           GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+          
           double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
 
           // pega deslocamentos nodais do elemento mestre
@@ -1954,16 +1960,20 @@ public abstract class EquivalentNodalGeneralValue {
           IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
           double j = p3.distance(p0) / 2;
 
-          IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+          IMatrix n = this.getStateVariableFunctionMatrix(rst,element.getIncidence());
 
           n.transpose();
           IVector feqi_t = n.mul(traction);
           IVector feqi_d = n.mul(displacementOnPoint);
           feqi_t.scale(integrationPointsWeights.getElement(i) * (j));
           feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRowSum(0,feqi_t); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
+          for (int c =0; c<feqi_t.getSize(); c++) {
+            feq_mt_md.addElement(0,c,feqi_t.getElement(c));
+            feq_mt_md.addElement(1,c,feqi_t.getElement(c));
+          }
+           // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
-          feq_mt_md.setRowSum(1,feqi_d);
+          
           
           //Calculating MT
           IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
@@ -2134,9 +2144,10 @@ public abstract class EquivalentNodalGeneralValue {
           IVector feqi_d = n.mul(displacementOnPoint);
           feqi_t.scale(integrationPointsWeights.getElement(i) * (j));
           feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRowSum(0,feqi_t); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
-          //existing values at each node
-          feq_mt_md.setRowSum(1,feqi_d);
+          for (int c =0; c<feqi_t.getSize(); c++) {
+            feq_mt_md.addElement(0,c,feqi_t.getElement(c));
+            feq_mt_md.addElement(1,c,feqi_t.getElement(c));
+          }
           
           //Calculating MT
           IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
@@ -2303,10 +2314,10 @@ public abstract class EquivalentNodalGeneralValue {
           IVector feqi_d = n.mul(displacementOnPoint);
           feqi_t.scale(integrationPointsWeights.getElement(i) * (j));
           feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRowSum(0,feqi_t); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
-          //existing values at each node
-          feq_mt_md.setRowSum(1,feqi_d);
-          
+          for (int c =0; c<feqi_t.getSize(); c++) {
+            feq_mt_md.addElement(0,c,feqi_t.getElement(c));
+            feq_mt_md.addElement(1,c,feqi_t.getElement(c));
+          }
           //Calculating MT
           IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double tx = traction.getElement(0);
@@ -2471,9 +2482,10 @@ public abstract class EquivalentNodalGeneralValue {
           IVector feqi_d = n.mul(displacementOnPoint);
           feqi_t.scale(integrationPointsWeights.getElement(i) * (j));
           feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
-          feq_mt_md.setRowSum(0,feqi_t); // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
-          //existing values at each node
-          feq_mt_md.setRowSum(1,feqi_d);
+          for (int c =0; c<feqi_t.getSize(); c++) {
+            feq_mt_md.addElement(0,c,feqi_t.getElement(c));
+            feq_mt_md.addElement(1,c,feqi_t.getElement(c));
+          }
           
           //Calculating MT
           IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
