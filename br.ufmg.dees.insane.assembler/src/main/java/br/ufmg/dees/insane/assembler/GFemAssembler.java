@@ -512,7 +512,7 @@ public class GFemAssembler extends FemAssembler {
           //rpm.scale(kappaFactor);
           // Adding elements' equivalent DualVariable vector to model's
           // equivalent DualVariable vector
-          for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+          for (int i = 0; i < masterElement.getNumberOfDegreesOfFreedom(); i++) {
             int a = redEquations[i];
             if (a > 0) {
               

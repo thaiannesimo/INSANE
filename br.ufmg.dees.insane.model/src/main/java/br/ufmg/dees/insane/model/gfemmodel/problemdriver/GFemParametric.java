@@ -665,7 +665,8 @@ public class GFemParametric extends SolidMech {
   public IMatrix getRpmCauchy(Element e) {
 
     ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
-    IMatrix e1 = new IMatrix(4,e.getNumberOfDegreesOfFreedom());
+    GFemElement masterElement = ((GFemElement) e.getElementValues("GLOBAL_ELEMENT"));
+    IMatrix e1 = new IMatrix(4,masterElement.getNumberOfDegreesOfFreedom());
 
     while (le.hasNext()) {
 

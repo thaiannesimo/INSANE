@@ -27,7 +27,7 @@ public class GlobalLocalCrackPropagationPersistence {
   static String glsmType = "GlobalLocalCrackPropagationSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\PC\\OneDrive\\TCC\\Crack Propagation_Global-Local\\Modo I";
+  static final String ROOT_PATH = "C:\\Users\\PC\\OneDrive\\TCC\\Crack Propagation_Global-Local\\Modo I\\SEM ENRIQUECIMENTO";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -81,12 +81,12 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Local Model properties
     simulationManager.setDivisionsNumber(3);
-    simulationManager.setBoundaryInformationNumber(5);
+    simulationManager.setBoundaryInformationNumber(5); //If Cauchy = 5; if Dirchlet = 3
     simulationManager.setLocalSolverType(1);
     simulationManager.setGlobalSolverType(1);
     simulationManager.setCauchy(true);
     //simulationManager.setKappaParameter(1E10);
-    //simulationManager.setPenaltyParameter(1E10);
+    //simulationManager.setPenaltyParameter(1E6);
     simulationManager.setMeshRefinementType("TransfiniteMapping");
     simulationManager.setEvaluationModel("Local");
     
@@ -108,7 +108,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setLocalLabel("GfemModel");
 
     // AnalysisModel
-    AnalysisModel am = new GFemPlaneStress();
+    AnalysisModel am = new GFemPlaneStrain();
     simulationManager.setLocalAnalysisModel(am);
 
     // ProblemDriver

@@ -1337,7 +1337,8 @@ public abstract class EquivalentNodalGeneralValue {
   @SuppressWarnings("unchecked")
   public IMatrix getCauchyIntegral() {
 
-    IMatrix feq_mt_md = new IMatrix(4,this.element.getNumberOfDegreesOfFreedom());
+    GFemElement masterElement_2 = ((GFemElement) element.getElementValues("GLOBAL_ELEMENT"));
+    IMatrix feq_mt_md = new IMatrix(4,masterElement_2.getNumberOfDegreesOfFreedom());
     feq_mt_md.setZero();
     int nrowns = 0;
     int ncol = 0;
@@ -1460,7 +1461,7 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(1,feqi_d);
           
           //Calculating MT
-          IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double tx = traction.getElement(0);
           double ty = traction.getElement(1);
           
@@ -1473,7 +1474,7 @@ public abstract class EquivalentNodalGeneralValue {
           int bx = 0;
           int by = 1;
           
-          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          for (int a = 0; a < masterElement.getNumberOfDegreesOfFreedom(); a++ ) {
             
             if (a % 2 == 0) {
               if (a == 0) {
@@ -1503,7 +1504,7 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
           
         //Calculating MD
-          IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          IVector mdi = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double ux = displacementOnPoint.getElement(0);
           double uy = displacementOnPoint.getElement(1);
           
@@ -1516,7 +1517,7 @@ public abstract class EquivalentNodalGeneralValue {
           int cx = 0;
           int cy = 1;
           
-          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          for (int a = 0; a < masterElement.getNumberOfDegreesOfFreedom(); a++ ) {
             
             if (a % 2 == 0) {
               if (a == 0) {
@@ -1629,7 +1630,7 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(1,feqi_d);
           
           //Calculating MT
-          IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double tx = traction.getElement(0);
           double ty = traction.getElement(1);
           
@@ -1642,7 +1643,7 @@ public abstract class EquivalentNodalGeneralValue {
           int bx = 0;
           int by = 1;
           
-          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          for (int a = 0; a < masterElement.getNumberOfDegreesOfFreedom(); a++ ) {
             
             if (a % 2 == 0) {
               if (a == 0) {
@@ -1672,7 +1673,7 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
           
         //Calculating MD
-          IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          IVector mdi = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double ux = displacementOnPoint.getElement(0);
           double uy = displacementOnPoint.getElement(1);
           
@@ -1685,7 +1686,7 @@ public abstract class EquivalentNodalGeneralValue {
           int cx = 0;
           int cy = 1;
           
-          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          for (int a = 0; a < masterElement.getNumberOfDegreesOfFreedom(); a++ ) {
             
             if (a % 2 == 0) {
               if (a == 0) {
@@ -1797,7 +1798,7 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(1,feqi_d);
           
           //Calculating MT
-          IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double tx = traction.getElement(0);
           double ty = traction.getElement(1);
           
@@ -1810,7 +1811,7 @@ public abstract class EquivalentNodalGeneralValue {
           int bx = 0;
           int by = 1;
           
-          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          for (int a = 0; a < masterElement.getNumberOfDegreesOfFreedom(); a++ ) {
             
             if (a % 2 == 0) {
               if (a == 0) {
@@ -1840,7 +1841,7 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
           
         //Calculating MD
-          IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          IVector mdi = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double ux = displacementOnPoint.getElement(0);
           double uy = displacementOnPoint.getElement(1);
           
@@ -1853,7 +1854,7 @@ public abstract class EquivalentNodalGeneralValue {
           int cx = 0;
           int cy = 1;
           
-          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          for (int a = 0; a < masterElement.getNumberOfDegreesOfFreedom(); a++ ) {
             
             if (a % 2 == 0) {
               if (a == 0) {
@@ -1965,7 +1966,7 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(1,feqi_d);
           
           //Calculating MT
-          IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double tx = traction.getElement(0);
           double ty = traction.getElement(1);
           
@@ -1978,7 +1979,7 @@ public abstract class EquivalentNodalGeneralValue {
           int bx = 0;
           int by = 1;
           
-          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          for (int a = 0; a < masterElement.getNumberOfDegreesOfFreedom(); a++ ) {
             
             if (a % 2 == 0) {
               if (a == 0) {
@@ -2008,7 +2009,7 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
           
         //Calculating MD
-          IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          IVector mdi = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double ux = displacementOnPoint.getElement(0);
           double uy = displacementOnPoint.getElement(1);
           
@@ -2021,7 +2022,7 @@ public abstract class EquivalentNodalGeneralValue {
           int cx = 0;
           int cy = 1;
           
-          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          for (int a = 0; a < masterElement.getNumberOfDegreesOfFreedom(); a++ ) {
             
             if (a % 2 == 0) {
               if (a == 0) {
@@ -2138,7 +2139,7 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(1,feqi_d);
           
           //Calculating MT
-          IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double tx = traction.getElement(0);
           double ty = traction.getElement(1);
           
@@ -2151,7 +2152,7 @@ public abstract class EquivalentNodalGeneralValue {
           int bx = 0;
           int by = 1;
           
-          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          for (int a = 0; a < masterElement.getNumberOfDegreesOfFreedom(); a++ ) {
             
             if (a % 2 == 0) {
               if (a == 0) {
@@ -2181,7 +2182,7 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
           
         //Calculating MD
-          IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          IVector mdi = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double ux = displacementOnPoint.getElement(0);
           double uy = displacementOnPoint.getElement(1);
           
@@ -2194,7 +2195,7 @@ public abstract class EquivalentNodalGeneralValue {
           int cx = 0;
           int cy = 1;
           
-          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          for (int a = 0; a < masterElement.getNumberOfDegreesOfFreedom(); a++ ) {
             
             if (a % 2 == 0) {
               if (a == 0) {
@@ -2307,7 +2308,7 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(1,feqi_d);
           
           //Calculating MT
-          IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double tx = traction.getElement(0);
           double ty = traction.getElement(1);
           
@@ -2320,7 +2321,7 @@ public abstract class EquivalentNodalGeneralValue {
           int bx = 0;
           int by = 1;
           
-          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          for (int a = 0; a < masterElement.getNumberOfDegreesOfFreedom(); a++ ) {
             
             if (a % 2 == 0) {
               if (a == 0) {
@@ -2350,7 +2351,7 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
           
         //Calculating MD
-          IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          IVector mdi = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double ux = displacementOnPoint.getElement(0);
           double uy = displacementOnPoint.getElement(1);
           
@@ -2363,7 +2364,7 @@ public abstract class EquivalentNodalGeneralValue {
           int cx = 0;
           int cy = 1;
           
-          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          for (int a = 0; a < masterElement.getNumberOfDegreesOfFreedom(); a++ ) {
             
             if (a % 2 == 0) {
               if (a == 0) {
@@ -2475,7 +2476,7 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(1,feqi_d);
           
           //Calculating MT
-          IVector mti = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double tx = traction.getElement(0);
           double ty = traction.getElement(1);
           
@@ -2488,7 +2489,7 @@ public abstract class EquivalentNodalGeneralValue {
           int bx = 0;
           int by = 1;
           
-          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          for (int a = 0; a < masterElement.getNumberOfDegreesOfFreedom(); a++ ) {
             
             if (a % 2 == 0) {
               if (a == 0) {
@@ -2518,7 +2519,7 @@ public abstract class EquivalentNodalGeneralValue {
           feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
           
         //Calculating MD
-          IVector mdi = new IVector(this.element.getNumberOfDegreesOfFreedom());
+          IVector mdi = new IVector(masterElement.getNumberOfDegreesOfFreedom());
           double ux = displacementOnPoint.getElement(0);
           double uy = displacementOnPoint.getElement(1);
           
@@ -2531,7 +2532,7 @@ public abstract class EquivalentNodalGeneralValue {
           int cx = 0;
           int cy = 1;
           
-          for (int a = 0; a < this.element.getNumberOfDegreesOfFreedom(); a++ ) {
+          for (int a = 0; a < masterElement.getNumberOfDegreesOfFreedom(); a++ ) {
             
             if (a % 2 == 0) {
               if (a == 0) {
