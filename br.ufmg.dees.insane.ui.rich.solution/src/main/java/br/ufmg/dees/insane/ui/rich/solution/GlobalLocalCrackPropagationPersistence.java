@@ -151,7 +151,7 @@ public class GlobalLocalCrackPropagationPersistence {
     enrich.setEnrichmentParameterY(enrichmentParametersY);
     enrich.setEnrichmentParameterZ(enrichmentParametersZ);
 
-    //enrichList.add(enrich);
+    enrichList.add(enrich);
 
     simulationManager.setLocalEnrichmentsList(enrichList);
 

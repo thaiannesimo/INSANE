@@ -1337,9 +1337,20 @@ public abstract class EquivalentNodalGeneralValue {
   @SuppressWarnings("unchecked")
   public IMatrix getCauchyIntegral() {
 
-    GFemElement masterElement_2 = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+    int nrow_matrix = 4;
+    int ncolum_matrix = 0;
     
-    IMatrix feq_mt_md = new IMatrix(4,masterElement_2.getNumberOfDegreesOfFreedom());
+    int sizelocal = ((GFemElement) this.element).getNumberOfDegreesOfFreedom();
+    GFemElement masterElement_1 = ((GFemElement) element.getElementValues("GLOBAL_ELEMENT"));    
+    int sizeglobal = masterElement_1.getNumberOfDegreesOfFreedom();
+    
+    if (sizeglobal > sizelocal) {
+      ncolum_matrix = sizeglobal;
+    }
+    else {
+      ncolum_matrix = sizelocal;
+    }
+    IMatrix feq_mt_md = new IMatrix(nrow_matrix,ncolum_matrix);
     feq_mt_md.setZero();
     int nrowns = 0;
     int ncol = 0;

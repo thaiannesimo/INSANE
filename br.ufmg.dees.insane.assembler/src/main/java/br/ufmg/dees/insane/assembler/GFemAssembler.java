@@ -541,7 +541,7 @@ public class GFemAssembler extends FemAssembler {
         
         
         double kappa = eMT.norm()/eMD.norm();
-        kappa = 1E10;
+        //kappa = 1E10;
         
         ((GFemModel) this.getModel()).setKappaParameter(kappa);
         System.out.print("\nkappa parameter:" + kappa);
