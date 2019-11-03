@@ -444,10 +444,19 @@ public class GFemAssembler extends FemAssembler {
     efv.zero();
     efv_aux.zero();
     
-    IVector eMT = new  IVector (   ((GFemModel) this.getModel()).getSizeOFGlobalXu());
-    IVector eMD = new  IVector (   ((GFemModel) this.getModel()).getSizeOFGlobalXu());
-    //IVector eMT = new IVector (this.getSizeOfXu());
-    //IVector eMD = new IVector (this.getSizeOfXu());
+    int sizevector = 0;
+    
+    int sizelocal = this.getSizeOfXu();
+    int sizeglobal =  ((GFemModel) this.getModel()).getSizeOFGlobalXu();
+    
+    if (sizeglobal > sizelocal) {
+      sizevector = sizeglobal;
+    }
+    else {
+      sizevector = sizelocal;
+    }
+    IVector eMT = new  IVector (sizevector);
+    IVector eMD = new  IVector (sizevector);
     eMT.zero();
     eMT.zero();
     
@@ -496,7 +505,7 @@ public class GFemAssembler extends FemAssembler {
     
     if (isCauchy == true) {
       
-        int n = 0;
+        
         elements = this.getModel().getElementsList().listIterator();    
         
         while (elements.hasNext()) {
@@ -517,26 +526,17 @@ public class GFemAssembler extends FemAssembler {
             if (a > 0) {
               
               efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(0,i));
-              efv_aux.setElement(a - 1, efv_aux.getElement(a - 1) + rpm.getElement(1,i));
-
-              if (n < eMD.getSize()) {
-                
-                for (int j = 0; j < masterElement.getNumberOfDegreesOfFreedom(); j++) {
-                  
-                  
-                  int b = redEquationsofmaster[j];
-                  
-                  if (b > 0) {
-                             
-                    eMT.setElement(b - 1, eMT.getElement(b - 1)  + rpm.getElement(2,j));
-                   
-                    eMD.setElement(b - 1, eMD.getElement(b - 1) + rpm.getElement(3,j));           
-                  }           
-                }
-            }                   
-           }
-            n = n + 1;
-          }   
+              efv_aux.setElement(a - 1, efv_aux.getElement(a - 1) + rpm.getElement(1,i));  
+            }   
+          }
+          for (int j = 0; j < masterElement.getNumberOfDegreesOfFreedom(); j++) {
+            int b = redEquationsofmaster[j];
+            if (b > 0) {
+                       
+              eMT.setElement(b - 1, eMT.getElement(b - 1)  + rpm.getElement(2,j));
+              eMD.setElement(b - 1, eMD.getElement(b - 1) + rpm.getElement(3,j));           
+            }           
+          }
         }
         
         

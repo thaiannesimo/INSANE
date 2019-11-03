@@ -1471,7 +1471,7 @@ public abstract class EquivalentNodalGeneralValue {
           feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
           for (int c =0; c<feqi_t.getSize(); c++) {
             feq_mt_md.addElement(0,c,feqi_t.getElement(c));
-            feq_mt_md.addElement(1,c,feqi_t.getElement(c));
+            feq_mt_md.addElement(1,c,feqi_d.getElement(c));
           }
           
           //Calculating MT
@@ -1515,7 +1515,10 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
+          for (int c =0; c<mti.getSize(); c++) {
+            feq_mt_md.addElement(2,c,mti.getElement(c)); 
+          }
+          
           
         //Calculating MD
           IVector mdi = new IVector(masterElement.getNumberOfDegreesOfFreedom());
@@ -1558,7 +1561,9 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRowSum(3, mdi); //adds the value of md to the row 3 of the matrix}
+          for (int c =0; c<mdi.getSize(); c++) {
+            feq_mt_md.addElement(3,c,mdi.getElement(c)); 
+          }
         
           
 
@@ -1641,7 +1646,7 @@ public abstract class EquivalentNodalGeneralValue {
           feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
           for (int c =0; c<feqi_t.getSize(); c++) {
             feq_mt_md.addElement(0,c,feqi_t.getElement(c));
-            feq_mt_md.addElement(1,c,feqi_t.getElement(c));
+            feq_mt_md.addElement(1,c,feqi_d.getElement(c));
           }
           
           //Calculating MT
@@ -1685,7 +1690,9 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
+          for (int c =0; c<mti.getSize(); c++) {
+            feq_mt_md.addElement(2,c,mti.getElement(c)); 
+          }
           
         //Calculating MD
           IVector mdi = new IVector(masterElement.getNumberOfDegreesOfFreedom());
@@ -1728,7 +1735,9 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRowSum(3, mdi); //adds the value of md to the row 3 of the matrix}
+          for (int c =0; c<mdi.getSize(); c++) {
+            feq_mt_md.addElement(3,c,mdi.getElement(c)); 
+          }
         }
       }
 
@@ -1810,7 +1819,7 @@ public abstract class EquivalentNodalGeneralValue {
           feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
           for (int c =0; c<feqi_t.getSize(); c++) {
             feq_mt_md.addElement(0,c,feqi_t.getElement(c));
-            feq_mt_md.addElement(1,c,feqi_t.getElement(c));
+            feq_mt_md.addElement(1,c,feqi_d.getElement(c));
           }
           
           //Calculating MT
@@ -1854,7 +1863,9 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
+          for (int c =0; c<mti.getSize(); c++) {
+            feq_mt_md.addElement(2,c,mti.getElement(c)); 
+          }
           
         //Calculating MD
           IVector mdi = new IVector(masterElement.getNumberOfDegreesOfFreedom());
@@ -1897,7 +1908,9 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRowSum(3, mdi); //adds the value of md to the row 3 of the matrix}
+          for (int c =0; c<mdi.getSize(); c++) {
+            feq_mt_md.addElement(3,c,mdi.getElement(c)); 
+          }
         }
       }
 
@@ -1980,7 +1993,7 @@ public abstract class EquivalentNodalGeneralValue {
           feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
           for (int c =0; c<feqi_t.getSize(); c++) {
             feq_mt_md.addElement(0,c,feqi_t.getElement(c));
-            feq_mt_md.addElement(1,c,feqi_t.getElement(c));
+            feq_mt_md.addElement(1,c,feqi_d.getElement(c));
           }
            // store the contribution of each Gauss point for this edge to line 0 in the matrix or sums with the 
           //existing values at each node
@@ -2027,7 +2040,9 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
+          for (int c =0; c<mti.getSize(); c++) {
+            feq_mt_md.addElement(2,c,mti.getElement(c)); 
+          }
           
         //Calculating MD
           IVector mdi = new IVector(masterElement.getNumberOfDegreesOfFreedom());
@@ -2070,7 +2085,9 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRowSum(3, mdi); //adds the value of md to the row 3 of the matrix}
+          for (int c =0; c<mdi.getSize(); c++) {
+            feq_mt_md.addElement(3,c,mdi.getElement(c)); 
+          }
       }
 
     }
@@ -2157,7 +2174,7 @@ public abstract class EquivalentNodalGeneralValue {
           feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
           for (int c =0; c<feqi_t.getSize(); c++) {
             feq_mt_md.addElement(0,c,feqi_t.getElement(c));
-            feq_mt_md.addElement(1,c,feqi_t.getElement(c));
+            feq_mt_md.addElement(1,c,feqi_d.getElement(c));
           }
           
           //Calculating MT
@@ -2201,7 +2218,9 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
+          for (int c =0; c<mti.getSize(); c++) {
+            feq_mt_md.addElement(2,c,mti.getElement(c)); 
+          }
           
         //Calculating MD
           IVector mdi = new IVector(masterElement.getNumberOfDegreesOfFreedom());
@@ -2244,7 +2263,9 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRowSum(3, mdi); //adds the value of md to the row 3 of the matrix}
+          for (int c =0; c<mdi.getSize(); c++) {
+            feq_mt_md.addElement(3,c,mdi.getElement(c)); 
+          }
         }
       }
 
@@ -2327,7 +2348,7 @@ public abstract class EquivalentNodalGeneralValue {
           feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
           for (int c =0; c<feqi_t.getSize(); c++) {
             feq_mt_md.addElement(0,c,feqi_t.getElement(c));
-            feq_mt_md.addElement(1,c,feqi_t.getElement(c));
+            feq_mt_md.addElement(1,c,feqi_d.getElement(c));
           }
           //Calculating MT
           IVector mti = new IVector(masterElement.getNumberOfDegreesOfFreedom());
@@ -2370,7 +2391,9 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
+          for (int c =0; c<mti.getSize(); c++) {
+            feq_mt_md.addElement(2,c,mti.getElement(c)); 
+          }
           
         //Calculating MD
           IVector mdi = new IVector(masterElement.getNumberOfDegreesOfFreedom());
@@ -2413,7 +2436,9 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRowSum(3, mdi); //adds the value of md to the row 3 of the matrix}
+          for (int c =0; c<mdi.getSize(); c++) {
+            feq_mt_md.addElement(3,c,mdi.getElement(c)); 
+          }
         }
       }
 
@@ -2495,7 +2520,7 @@ public abstract class EquivalentNodalGeneralValue {
           feqi_d.scale(integrationPointsWeights.getElement(i) * (j));
           for (int c =0; c<feqi_t.getSize(); c++) {
             feq_mt_md.addElement(0,c,feqi_t.getElement(c));
-            feq_mt_md.addElement(1,c,feqi_t.getElement(c));
+            feq_mt_md.addElement(1,c,feqi_d.getElement(c));
           }
           
           //Calculating MT
@@ -2539,7 +2564,9 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mti.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRowSum(2, mti); //adds the value of mt to the row 2 of the matrix
+          for (int c =0; c<mti.getSize(); c++) {
+            feq_mt_md.addElement(2,c,mti.getElement(c)); 
+          }
           
         //Calculating MD
           IVector mdi = new IVector(masterElement.getNumberOfDegreesOfFreedom());
@@ -2582,7 +2609,10 @@ public abstract class EquivalentNodalGeneralValue {
             
           
           mdi.scale(integrationPointsWeights.getElement(i) * (j)); 
-          feq_mt_md.setRowSum(3, mdi); //adds the value of md to the row 3 of the matrix}
+          for (int c =0; c<mdi.getSize(); c++) {
+            feq_mt_md.addElement(3,c,mdi.getElement(c)); 
+          }
+          
         }
       } 
      }
