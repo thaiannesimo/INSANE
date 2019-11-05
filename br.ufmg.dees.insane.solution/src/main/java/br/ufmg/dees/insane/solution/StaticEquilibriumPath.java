@@ -47,12 +47,17 @@ import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
+import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.pointvalues.IntPointValues;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -75,6 +80,9 @@ public class StaticEquilibriumPath extends EquilibriumPath {
   public static final String CONVERGENCE_TYPE = "CONVERGENCE_TYPE";
   public static final String ITERATIVE_STRATEGY = "ITERATIVE_STRATEGY";
 
+  private IVector lastXu;
+
+  private boolean changeNodeControl = false;
   /**
    * The constructor of this class.
    */
@@ -132,8 +140,10 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
     this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
     this.step.setConstantLoad(this.getAssembler().setConstantLoad());
-
+    ArrayList<Double> lambda = new ArrayList<Double>();
+    ArrayList<Double> dx = new ArrayList<Double>();
     do {
+
       if (step.getAssembler() instanceof XFemAssembler) {
         this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
         this.step.setConstantLoad(this.getAssembler().setConstantLoad());
@@ -149,6 +159,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
       iterativeStrategy[cont].setStep(step);
       step.setLabel(this.getCurrentStep());
       step.execute();
+
       step.getAssembler().setIterationEnd();
       if (!(step.getConvergence())) {
         break;
@@ -158,7 +169,112 @@ public class StaticEquilibriumPath extends EquilibriumPath {
         step.getAssembler().update();
         this.setCurrentStep(this.getCurrentStep() + 1);
       }
+
+      double norm = step.getAssembler().getXu().norm();
+      System.out.println("Step " + this.getCurrentStep() + " " + norm);
+      
+      // ---------------------- GMF ------------------------------------
+      
+      if(this.changeNodeControl == true) {
+
+      // Variáveis (a serem determinadas) que armazenarão o nó e a direção de
+      // controle para o passo seguinte
+      Node nodeControl = null;
+      int directionControl = 0;
+
+      // Vetor de deslocamentos obtido ao final do passo corrente
+      IVector currentXu = step.getAssembler().getXu();
+
+      // DETERMINAÇÃO DO NOVO NÓ DE CONTROLE, A PARTIR DO SEGUNDO PASSO
+      if (this.getCurrentStep() > 1) {
+
+        // Para a determinação do passo 2, preciso criar o vetor lastXu (um
+        // vetor de zeros, a ser usado para computar)
+        // a diferença relativa
+        if (this.getCurrentStep() == 2) {
+          this.lastXu = new IVector(step.getAssembler().getSizeOfXu());
+        }
+
+        // Lista que armazenará as diferenças relativas entre as componentes de
+        // deslocamento
+        ArrayList<Double> relativeDifferencesList = new ArrayList<Double>();
+
+        double currentStepDisp = 0.0;
+        double lastStepDisp = 0.0;
+
+        // Percorre o vetor xU do passo corrente
+        for (int i = 0; i < currentXu.getSize(); i++) {
+
+          currentStepDisp = currentXu.getElement(i);
+          lastStepDisp = this.lastXu.getElement(i);
+
+          // Diferença absoluta entre componentes do vetor Xu do passo corrente
+          // e do passo anterior
+          double difference = currentStepDisp - lastStepDisp;
+          double relativeDifference = difference / lastStepDisp;
+          relativeDifferencesList.add(relativeDifference);
+        }
+
+        // Encontrar o nó correspondente ao maior deslocamento relativo
+        // encontrado:
+        // Nó que possui uma das equações igual a (a+1)
+        int a = 0;
+        for (int j = 0; j < relativeDifferencesList.size(); j++) {
+          if (relativeDifferencesList.get(j) > relativeDifferencesList.get(a)  ) {
+            
+            DisplacementControl dispControl = (DisplacementControl) step.getIterativeStrategy();
+            if(dispControl.getLoadFactor() < 0 && currentXu.getElement(j) < 0) {
+              a =j;
+              
+            } else if (dispControl.getLoadFactor() > 0 && currentXu.getElement(j) > 1E-9) {
+              a = j;
+            }
+            
+            
+          }
+        }
+        
+        
+
+        // Percorre a lista de nós do modelo
+        ArrayList<Node> nodesList = step.getAssembler().getModel().getNodesList();
+        for (int b = 0; b < nodesList.size(); b++) {
+
+          Node auxNode = nodesList.get(b);
+          // Equações do nó corrente
+          IntPointValues nodeEquations = (IntPointValues) auxNode.getNodeValues(Node.EQUATIONS);
+          int equationX = nodeEquations.getIntPointValue(0);
+          int equationY = nodeEquations.getIntPointValue(1);
+
+          // Encontra a equação e determina o nó de controle
+          if (equationX == (a + 1)) {
+            nodeControl = auxNode;
+            directionControl = 1;
+            break;
+          } else if (equationY == (a + 1)) {
+            nodeControl = auxNode;
+            directionControl = 2;
+            break;
+          }
+
+        }
+
+        // Chama a classe Displacement control e altera os objetos relativos ao
+        // nó e à direção de controle
+        DisplacementControl dispControl = (DisplacementControl) step.getIterativeStrategy();
+        dispControl.setNodeControl(nodeControl.getLabel());
+        dispControl.setDirectionControl(directionControl);
+      }
+
+      // Atualiza a variável lastXu, para ser usada no próximo passo da análise
+      this.lastXu = step.getAssembler().getXu();
+
+     
+
+      }
+      // ---------------------- GMF ------------------------------------
     } while (this.getCurrentStep() <= this.getNumMaxSteps());
+
   }
 
   /**
@@ -255,6 +371,22 @@ public class StaticEquilibriumPath extends EquilibriumPath {
   @Override
   public void setRestraintCombination(ValueCombination rc) {
     // TODO Auto-generated method stub
+  }
+
+  public IVector getLastXu() {
+    return lastXu;
+  }
+
+  public void setLastXu(IVector lastXu) {
+    this.lastXu = lastXu;
+  }
+
+  public boolean isChangeNodeControl() {
+    return changeNodeControl;
+  }
+
+  public void setChangeNodeControl(boolean changeNodeControl) {
+    this.changeNodeControl = changeNodeControl;
   }
 
 }

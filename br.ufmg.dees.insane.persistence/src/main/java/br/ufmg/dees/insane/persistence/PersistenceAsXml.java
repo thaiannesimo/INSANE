@@ -396,10 +396,12 @@ import org.apache.axiom.om.OMXMLParserWrapper;
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
- * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to handle xml files. The Class ValidateSAXStream,
- * validates the xml file against the Insane XML Schema
+ * A class representing PersistenceAiosXML using XML Schema for validation and
+ * Axiom (Axis2) to handle xml files. The Class ValidateSAXStream, validates the
+ * xml file against the Insane XML Schema
  * 
- * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
+ * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca,
+ *         Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
  * @since September 2003.
  */
 public class PersistenceAsXml extends Observable implements Persistence, Observer, Serializable {
@@ -451,7 +453,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   private static HashMap<String, HalfEdgeDataStructure> crossSectionData;
 
   /**
-   * Variable used to determine whether the data to be written in the XML document relate to the input data.
+   * Variable used to determine whether the data to be written in the XML
+   * document relate to the input data.
    */
   private boolean inputData = false;
 
@@ -501,7 +504,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is used to handle the reading of the xml
+   * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is
+   * used to handle the reading of the xml
    * 
    * @param fileName The output file name
    * @throws Exception An Exception can be thrown
@@ -574,7 +578,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Fills the nodal distribution mode: True: Automatic Nodal Distribution; False: Manual Nodal Distribution.
+   * Fills the nodal distribution mode: True: Automatic Nodal Distribution;
+   * False: Manual Nodal Distribution.
    * 
    * @param fileName the with data.
    */
@@ -594,7 +599,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Fills the external domain limits vertices. If nodal distribution type is manual, also identifies and fills the external nodes, which is necessary
+   * Fills the external domain limits vertices. If nodal distribution type is
+   * manual, also identifies and fills the external nodes, which is necessary
    * when creating the Voronoi cells.
    * 
    * @param fileName the with data.
@@ -689,8 +695,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Fills the necessary information to create the automatic node distribution. Finally creates instances of the first Node, first mFreeNode and first
-   * Element at its respectively lists. So the original lists are cleaned and filled with the new created objects.
+   * Fills the necessary information to create the automatic node distribution.
+   * Finally creates instances of the first Node, first mFreeNode and first
+   * Element at its respectively lists. So the original lists are cleaned and
+   * filled with the new created objects.
    * 
    * @param fileName the with data.
    */
@@ -854,7 +862,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method calculates the Voronoi vertices for each node. This method is originated wrote for MeshFree Methods with SCNI (Stabilized Conforming
+   * This method calculates the Voronoi vertices for each node. This method is
+   * originated wrote for MeshFree Methods with SCNI (Stabilized Conforming
    * Nodal Integration) by Breno Faria, 2013.
    * 
    * @param fileName the with data.
@@ -903,8 +912,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method computes and fills a list of T3 triangle elements based on a set of nodes. This method is only necessary when using MFree with SCNI
-   * scheme. So it is possible to the INSANE Post Processor drawing the smoothed results.
+   * This method computes and fills a list of T3 triangle elements based on a
+   * set of nodes. This method is only necessary when using MFree with SCNI
+   * scheme. So it is possible to the INSANE Post Processor drawing the smoothed
+   * results.
    * 
    * @param elements the list to create the list of triangles elements
    */
@@ -956,8 +967,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * This method fills a String that identifies the constraint imposition method of the model, like Lagrange Multipliers or Penalty Method, if any is
-   * used.
+   * This method fills a String that identifies the constraint imposition method
+   * of the model, like Lagrange Multipliers or Penalty Method, if any is used.
    * 
    * @param fileName the with data.
    * @throws Exception The exception.
@@ -1381,6 +1392,22 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
               }
             }
+            // -------GMF--------
+
+            // Read "<changeNodeControl ...>"
+            xmlElement = isNode.getFirstChildWithName(new QName(ns, "ChangeNodeControl"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              if (text.equals("true")) {
+                ((StaticEquilibriumPath) solution).setChangeNodeControl(true);
+              } else if (text.equals("false")) {
+                ((StaticEquilibriumPath) solution).setChangeNodeControl(false);
+              }
+
+            }
+
+            // -------GMF--------
+
             String isLoadFactor = (isNode.getAttributeValue(new QName(null, "LoadFactor"))).trim();
             is.setLoadFactor(Double.parseDouble(isLoadFactor));
             isList.add(is);
@@ -1593,6 +1620,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /**
    * This method read the informations about the cyclic loading
+   * 
    * @param ns string that defines the cycle
    * @param solElement solution element
    * @throws Exception
@@ -1622,17 +1650,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         ((StaticCyclicEquilibriumPath) solution).getCycleControl().setnCycles(Integer.parseInt(text));
 
       }
-      
-      //Read "<TolCycles LoadFactor>"
-      
+
+      // Read "<TolCycles LoadFactor>"
+
       if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControl) {
         OMElement tolElement = cycleControlElement.getFirstChildWithName(new QName(ns, "TolCycles"));
         if (!(tolElement == null)) {
           text = tolElement.getText().trim();
-          ((LoadFactorCycleControl)((StaticCyclicEquilibriumPath) solution).getCycleControl()).setTol(Double.parseDouble(text));
+          ((LoadFactorCycleControl) ((StaticCyclicEquilibriumPath) solution).getCycleControl()).setTol(Double.parseDouble(text));
         }
       }
-        
+
       // Read "cycles"
       if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof CountingStepsCycleControl) {
 
@@ -2137,11 +2165,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
                 // Read "<MasterDOFs ...>"
                 /*
-                 * String for the assignment of master-slave relation between degrees of freedom. The number of input values is the same of the
-                 * restraints. A false value means that no master-slave relation exists for the considered DOF. Otherwise, the name of the master node
-                 * related to this one must be informed. Ex: <MasterDOFs>false 3</MasterDOFs> indicates that the first dof has no master-slave
-                 * relation, while the second dof is related to the same of the node "3". Works only for linear and homogeneous relations, with no
-                 * multiple slave relations.
+                 * String for the assignment of master-slave relation between
+                 * degrees of freedom. The number of input values is the same of
+                 * the restraints. A false value means that no master-slave
+                 * relation exists for the considered DOF. Otherwise, the name
+                 * of the master node related to this one must be informed. Ex:
+                 * <MasterDOFs>false 3</MasterDOFs> indicates that the first dof
+                 * has no master-slave relation, while the second dof is related
+                 * to the same of the node "3". Works only for linear and
+                 * homogeneous relations, with no multiple slave relations.
                  */
                 // TODO eventually generalize the approach
                 xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "MasterDOFs"));
@@ -3614,7 +3646,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR, Double.parseDouble(text));
             }
 
-            //livia start
+            // livia start
             // Read "<K_REF ...>" used in materials PopovicsSaenz
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K_REF"));
             if (!(xmlElement == null)) {
@@ -3633,7 +3665,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_1, Double.parseDouble(text));
             }
-         // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
+            // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL_2"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
@@ -3657,7 +3689,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_C, Double.parseDouble(text));
             }
-         // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
+            // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL_T"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
@@ -3675,9 +3707,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_T, Double.parseDouble(text));
             }
-            
-            //livia end
-            
+
+            // livia end
+
             // Read "<HardeningLaw ...>" used in elastoplastic materials
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningLaw"));
             if (!(xmlElement == null)) {
@@ -7884,7 +7916,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   // ***********************************************************************************************************
 
   /**
-   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the creation of the xml.
+   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is
+   * used to handle the creation of the xml.
    */
   public void fillFileFromModelInputData() {
     inputData = true;
@@ -7922,7 +7955,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   }
 
   /**
-   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the creation of the xml.
+   * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is
+   * used to handle the creation of the xml.
    */
   public void fillFileFromModelOutputData() {
     fillFileFromSolution();
@@ -8008,12 +8042,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         elmNumCycles.addChild(fac.createOMText(String.valueOf(((StaticCyclicEquilibriumPath) solution).getCycleControl().getnCycles())));
         elmCycleControl.addChild(elmNumCycles);
-        
+
         // Creating a tolerance - load factor cycle control
         if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControl) {
           OMElement elmTolCycles = fac.createOMElement("TolCycles", omNs);
 
-          elmTolCycles.addChild(fac.createOMText(String.valueOf( ((LoadFactorCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl())).getTol())));
+          elmTolCycles.addChild(fac.createOMText(String.valueOf(((LoadFactorCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl())).getTol())));
           elmCycleControl.addChild(elmTolCycles);
         }
 
@@ -9268,7 +9302,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMaterial.addChild(elmMatPar);
         }
 
-        //livia start
+        // livia start
         if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.K_REF)) {
           OMElement elmKRef = fac.createOMElement("K_REF", omNs);
           elmKRef.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.K_REF))));
@@ -9323,9 +9357,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement elmEd = fac.createOMElement("ED", omNs);
           elmEd.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.ED))));
           elmMaterial.addChild(elmEd);
-        }        
-        //livia end
-        
+        }
+        // livia end
+
         if (material.getMaterialValues().containsKey(DeVreeMaterial.K_R)) {
           OMElement elmMatPar = fac.createOMElement("Kr", omNs);
           elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DeVreeMaterial.K_R))));
@@ -13959,7 +13993,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   } // end of serializeTreeIntoXMLDocument
 
   /**
-   * This method is actioned by Observable class when any insane parameters changes. The "newdir" indicates the full path to the result file.
+   * This method is actioned by Observable class when any insane parameters
+   * changes. The "newdir" indicates the full path to the result file.
    * 
    * @param o observable
    * @param arg object
@@ -14040,7 +14075,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           cont += printSteps;
 
           // Writing the CSV file
-          // this.writeCsvFile(newdir0.getAbsolutePath() + File.separator + fileName);
+          // this.writeCsvFile(newdir0.getAbsolutePath() + File.separator +
+          // fileName);
 
         }
       } else if (solution instanceof DynamicEquilibriumPath) {
@@ -14916,6 +14952,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /**
    * Return the csv file path.
+   * 
    * @return the csvPath
    */
   public String getCsvPath() {
@@ -14924,6 +14961,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /**
    * Csvfile path.
+   * 
    * @param csvPath the csvPath to set
    */
   public void setCsvPath(String csvPath) {
@@ -14932,6 +14970,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /**
    * Csv file.
+   * 
    * @return the csvBaseFileName
    */
   public String getCsvBaseFileName() {
@@ -14940,6 +14979,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
   /**
    * Csv file..
+   * 
    * @param csvBaseFileName the csvBaseFileName to set
    */
   public void setCsvBaseFileName(String csvBaseFileName) {
