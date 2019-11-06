@@ -36,6 +36,8 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PDsmearedReinforcement;
+import br.ufmg.dees.insane.materialmedia.material.CombinedMaterial;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.crosssection.InternalInterfaceCrossSection;
@@ -106,7 +108,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
   private int matIndex;
   private String[] degenerationNames;
   private JComboBox<String> cmbMatMedia, cmbDegMedia;
-  private JComboBox<String> cmbReinfDegMedia;
+  private JComboBox<String> cmbReinfMatMedia;
 
   /**
    * Default constructor.
@@ -334,14 +336,14 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
       
       // ComboBox for the reinforcement
 
-      cmbReinfDegMedia = new JComboBox<String>();
+      cmbReinfMatMedia = new JComboBox<String>();
       for (int i = 0; i < idMaterialList.size(); i++) {
-        cmbReinfDegMedia.addItem(idMaterialList.get(i));
+        cmbReinfMatMedia.addItem(idMaterialList.get(i));
       }
       
-      this.setDimensionComponent(cmbReinfDegMedia, dimComboBox);
-      cmbReinfDegMedia.setEnabled(false);
-      panel3.add(cmbReinfDegMedia);
+      this.setDimensionComponent(cmbReinfMatMedia, dimComboBox);
+      cmbReinfMatMedia.setEnabled(false);
+      panel3.add(cmbReinfMatMedia);
       
       // btn add new material
 
@@ -571,9 +573,9 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
       propertiesPanel.add(panel1);
       
       // ComboBox for the reinforcement material
-      cmbReinfDegMedia = new JComboBox<String>();
+      cmbReinfMatMedia = new JComboBox<String>();
       for (int i = 0; i < idReinfMatList.size(); i++) {
-        cmbReinfDegMedia.addItem(idReinfMatList.get(i));
+        cmbReinfMatMedia.addItem(idReinfMatList.get(i));
       }      
 
       panel3 = new JPanel();
@@ -582,10 +584,10 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
       
       this.setDimensionComponent(panel3, dimPanelCombo);
       
-      cmbReinfDegMedia.setPreferredSize(dimComboBox);
-      cmbReinfDegMedia.setEnabled(false);
-      cmbReinfDegMedia.addActionListener(this);
-      panel3.add(cmbReinfDegMedia);
+      cmbReinfMatMedia.setPreferredSize(dimComboBox);
+      cmbReinfMatMedia.setEnabled(false);
+      cmbReinfMatMedia.addActionListener(this);
+      panel3.add(cmbReinfMatMedia);
       
       // btn add new material
       
@@ -847,24 +849,32 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
   public void actionPerformed(ActionEvent e) {
 
     if (e.getSource() == btnApply) {
-      String mat = degenerationsList.get(this.matIndex);
+      String deg = degenerationsList.get(this.matIndex);
 
       ArrayList<String> keys = new ArrayList<String>();
-      Iterator<String> itr = combinable.getDegenerationValues(mat).keySet().iterator();
+      Iterator<String> itr = combinable.getDegenerationValues(deg).keySet().iterator();
       while (itr.hasNext()) {
         keys.add(itr.next());
       }
       Collections.sort(keys);
 
-      int cont = combinable.getDegenerationValues(mat).keySet().size();
+      int cont = combinable.getDegenerationValues(deg).keySet().size();
 
       for (int i = 0; i < cont; i++) {
         Double value = ((Double) table.getComponentValue(i));
-        combinable.setDegenerationValues(mat, keys.get(i), value);
+        combinable.setDegenerationValues(deg, keys.get(i), value);
         // combinable.getDegenerationValues(mat).put(keys.get(i), value);
       }
       
-      combinable.setMaterialAtDegeneration(mat, "PrescribedDegeneration", cmbMatMedia.getSelectedItem() + "");
+      if (combinable.getDegenerationsMap().get(deg) instanceof PDsmearedReinforcement) { //VERIFICAR ESSE RACIOCÍNIO
+        Material mConcrete = combinable.getMaterialsMap().get(cmbMatMedia.getSelectedItem() + "");
+        Material mSteel = combinable.getMaterialsMap().get(cmbReinfMatMedia.getSelectedItem() + "");
+        combinable.addMaterial("combinedMat", "CombinedMaterial", combinable.getValidMaterialMap("CombinedMaterial")); //COMO ADICIONO MATERIAL?
+        
+      }
+      combinable.setMaterialAtDegeneration(deg, "PrescribedDegeneration", cmbMatMedia.getSelectedItem() + "");
+      
+      
 
       table.setEnabled(false);
 
