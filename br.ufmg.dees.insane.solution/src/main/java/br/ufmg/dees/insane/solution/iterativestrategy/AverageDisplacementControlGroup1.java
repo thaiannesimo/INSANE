@@ -5,6 +5,12 @@ import br.ufmg.dees.insane.solution.step.Step;
 import java.io.Serializable;
 import java.util.HashMap;
 
+/**
+ * 
+ * Classe que representa o método de controle que controla a média de todos os deslocamentos da malha (Questão 2, letra (a)).
+ * @author Álefe, Gabriel, Gabriela, Hugo, Pâmela e Renata
+ *
+ */
 public class AverageDisplacementControlGroup1 extends IterativeStrategyAdapter implements IterativeStrategy, Serializable {
 
   private static final long serialVersionUID = 1L;
@@ -63,8 +69,8 @@ public class AverageDisplacementControlGroup1 extends IterativeStrategyAdapter i
 
   public double getPredictor() {
 
-    // Norma do vetor Up
-    double normOfUp = this.step.getDxp().norm();
+    // Média do vetor Up
+    double normOfUp = this.step.getDxp().getAverage();
 
     lambda = (loadFactor / normOfUp);
     return lambda;
@@ -77,9 +83,9 @@ public class AverageDisplacementControlGroup1 extends IterativeStrategyAdapter i
     // Mantido da classe Displacement Control
     double control = this.getLoadFactorControl();
 
-    // Normas dos vetores Up e Uq
-    double normOfUp = this.step.getDxp().norm();
-    double normOfUq = this.step.getDxq().norm();
+    // Médias dos vetores Up e Uq
+    double normOfUp = this.step.getDxp().getAverage();
+    double normOfUq = this.step.getDxq().getAverage();
 
     lambda = (-normOfUq / normOfUp);
 

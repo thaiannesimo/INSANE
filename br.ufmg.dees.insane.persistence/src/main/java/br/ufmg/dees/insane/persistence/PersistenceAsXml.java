@@ -292,12 +292,15 @@ import br.ufmg.dees.insane.solution.WilsonTheta;
 import br.ufmg.dees.insane.solution.cyclecontrol.CountingStepsCycleControl;
 import br.ufmg.dees.insane.solution.cyclecontrol.LoadFactorCycleControl;
 import br.ufmg.dees.insane.solution.cyclecontrol.LoadLimitCycleControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.AverageDisplacementControlGroup1;
+import br.ufmg.dees.insane.solution.iterativestrategy.AverageDisplacementControlGroup2;
 import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.GeneralizedDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.InitialOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.MaxDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.MfreeDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.MfreeGeneralizedDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.OrthogonalResidueControl;
@@ -1356,6 +1359,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               is = new OrthogonalResidueControl();
             } else if (isClass.equals("WorkControl")) {
               is = new WorkControl();
+            } else if (isClass.equals("MaxDisplacementControl")) {
+              is = new MaxDisplacementControl();
+            } else if (isClass.equals("AverageDisplacementControlGroup1")) {
+              is = new AverageDisplacementControlGroup1();
+            } else if (isClass.equals("AverageDisplacementControlGroup2")) {
+              is = new AverageDisplacementControlGroup2();
             } else {
               throw new Exception("Invalid IterativeStrategy Class");
             }
@@ -1365,48 +1374,69 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             if (!(xmlElement == null)) {
               // TODO
             }
+            
+            // Read "<NodesControlList ...>"
+            xmlElement = isNode.getFirstChildWithName(new QName(ns, "NodesControlList"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              StringTokenizer stk = new StringTokenizer(text, " ");
+              ArrayList<String> gen = new ArrayList<String>();
+              int cont = stk.countTokens();
+              for (int i = 0; i < cont; i++) {
+                gen.add(stk.nextToken());
+              }
+              ((AverageDisplacementControlGroup2) is).setNodesControlList(gen);
+            }
 
             // Read "<NodeControl ...>"
             xmlElement = isNode.getFirstChildWithName(new QName(ns, "NodeControl"));
             if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              ((DisplacementControl) is).setNodeControl(text);
+              if (isClass.equals("DisplacementControl")) {
+                text = xmlElement.getText().trim();
+                ((DisplacementControl) is).setNodeControl(text);
+              } else if (isClass.equals("MaxDisplacementControl")) {
+                text = xmlElement.getText().trim();
+                ((MaxDisplacementControl) is).setNodeControl(text);
+              }
             }
 
             // Read "<DirectionControl ...>"
             xmlElement = isNode.getFirstChildWithName(new QName(ns, "DirectionControl"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              try {
-                ((DisplacementControl) is).setDirectionControl(Integer.parseInt(text));
-              } catch (NumberFormatException e) {
-                text = text.toLowerCase();
-                if (text.equals("x")) {
-                  ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_X);
-                } else if (text.equals("y")) {
-                  ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_Y);
-                } else if (text.equals("z")) {
-                  ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_Z);
-                } else {
-                  throw new Exception("Invalid Direction Control");
+
+              if (isClass.equals("DisplacementControl")) {
+                try {
+                  ((DisplacementControl) is).setDirectionControl(Integer.parseInt(text));
+                } catch (NumberFormatException e) {
+                  text = text.toLowerCase();
+                  if (text.equals("x")) {
+                    ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_X);
+                  } else if (text.equals("y")) {
+                    ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_Y);
+                  } else if (text.equals("z")) {
+                    ((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_Z);
+                  } else {
+                    throw new Exception("Invalid Direction Control");
+                  }
+                }
+              } else if (isClass.equals("MaxDisplacementControl")) {
+                try {
+                  ((MaxDisplacementControl) is).setDirectionControl(Integer.parseInt(text));
+                } catch (NumberFormatException e) {
+                  text = text.toLowerCase();
+                  if (text.equals("x")) {
+                    ((MaxDisplacementControl) is).setDirectionControl(MaxDisplacementControl.DIRECTION_X);
+                  } else if (text.equals("y")) {
+                    ((MaxDisplacementControl) is).setDirectionControl(MaxDisplacementControl.DIRECTION_Y);
+                  } else if (text.equals("z")) {
+                    ((MaxDisplacementControl) is).setDirectionControl(MaxDisplacementControl.DIRECTION_Z);
+                  } else {
+                    throw new Exception("Invalid Direction Control");
+                  }
                 }
               }
             }
-            // -------GMF--------
-
-            // Read "<changeNodeControl ...>"
-            xmlElement = isNode.getFirstChildWithName(new QName(ns, "ChangeNodeControl"));
-            if (!(xmlElement == null)) {
-              text = xmlElement.getText().trim();
-              if (text.equals("true")) {
-                ((StaticEquilibriumPath) solution).setChangeNodeControl(true);
-              } else if (text.equals("false")) {
-                ((StaticEquilibriumPath) solution).setChangeNodeControl(false);
-              }
-
-            }
-
-            // -------GMF--------
 
             String isLoadFactor = (isNode.getAttributeValue(new QName(null, "LoadFactor"))).trim();
             is.setLoadFactor(Double.parseDouble(isLoadFactor));
@@ -8276,6 +8306,25 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               elmDirectionControl.addChild(fac.createOMText("z"));
             }
             elmIterativeStrategy.addChild(elmDirectionControl);
+          } else if (((StaticEquilibriumPath) solution).getIterativeStrategy()[i].getClass().getSimpleName().equals("MaxDisplacementControl")) {
+
+            // Creating element "NodeControl"
+            OMElement elmNodeControl = fac.createOMElement("NodeControl", omNs);
+            elmNodeControl.addChild(fac.createOMText(String.valueOf(((MaxDisplacementControl) ((StaticEquilibriumPath) solution).getIterativeStrategy()[i]).getNodeControl())));
+            elmIterativeStrategy.addChild(elmNodeControl);
+
+            // Creating element "DirectionControl"
+            OMElement elmDirectionControl = fac.createOMElement("DirectionControl", omNs);
+            int direction = ((MaxDisplacementControl) ((StaticEquilibriumPath) solution).getIterativeStrategy()[i]).getDirectionControl();
+            if (direction == MaxDisplacementControl.DIRECTION_X) {
+              elmDirectionControl.addChild(fac.createOMText("x"));
+            } else if (direction == MaxDisplacementControl.DIRECTION_Y) {
+              elmDirectionControl.addChild(fac.createOMText("y"));
+            } else if (direction == MaxDisplacementControl.DIRECTION_Z) {
+              elmDirectionControl.addChild(fac.createOMText("z"));
+            }
+            elmIterativeStrategy.addChild(elmDirectionControl);
+
           }
         }
 
