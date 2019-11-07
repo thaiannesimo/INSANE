@@ -138,11 +138,9 @@ public class MaxDisplacementControl extends IterativeStrategyAdapter implements 
       eqCtrl = this.getDisplacementControlEquation();
       lambda = (loadFactor / dxp.getElement(eqCtrl - 1));
     } else {
-      IVector xu = this.step.getAssembler().getXu();
       double max = 0;
       double aux;
-      // IVector dx = this.step.getDx();
-      for (int i = 0; i < xu.getSize(); i++) {
+      for (int i = 0; i < this.lastDisp.getSize(); i++) {
         double ratio = (this.lastDisp.getElement(i) - this.penDisp.getElement(i)) / this.penDisp.getElement(i);
         aux = Math.abs(ratio);
         if (aux > max && lastDisp.getElement(i) > 10e-9) {

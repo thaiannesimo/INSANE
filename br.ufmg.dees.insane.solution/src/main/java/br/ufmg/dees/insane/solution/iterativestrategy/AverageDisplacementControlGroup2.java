@@ -18,20 +18,10 @@ import java.util.HashMap;
 public class AverageDisplacementControlGroup2 extends IterativeStrategyAdapter implements IterativeStrategy, Serializable {
 
   private static final long serialVersionUID = 1L;
-
   public static final String LOAD_FACTOR = "LOAD_FACTOR";
-
   private Step step;
-
   private double loadFactor;
-
   private double lambda;
-
-  // Lista contendo os nós que serão usados para o cálculo da média
-  /**
-   * 
-   */
-
   ArrayList<String> nodesControlList;
 
   /**
@@ -57,7 +47,7 @@ public class AverageDisplacementControlGroup2 extends IterativeStrategyAdapter i
    * @return keys
    */
   public String[] getKeys() {
-    String[] keys = new String[3];
+    String[] keys = new String[1];
     keys[0] = DisplacementControl.LOAD_FACTOR;
 
     return keys;
@@ -68,11 +58,11 @@ public class AverageDisplacementControlGroup2 extends IterativeStrategyAdapter i
    * 
    * @param loadFactor the displacement adopted to the Displacement Control
    *          Strategy
-   * @param nodeControl node label
-   * @param directionControl direction
+   * @param nodesControlList nodes labels list
    */
-  public AverageDisplacementControlGroup2(double loadFactor, String nodeControl, int directionControl) {
+  public AverageDisplacementControlGroup2(double loadFactor, ArrayList<String> nodesControlList) {
     this.loadFactor = loadFactor;
+    this.nodesControlList = nodesControlList;
 
   }
 
@@ -80,10 +70,10 @@ public class AverageDisplacementControlGroup2 extends IterativeStrategyAdapter i
 
   public double getPredictor() {
 
- // Lista de nós que serão usados para o controle da média dos deslocamentos
+    // Lista de nós que serão usados para o controle da média dos deslocamentos
     ArrayList<Node> controlNodes = this.getControlNodes();
 
-    // Vetor uP
+    // Vetor de deslocamentos incógnitos devidos a P
     IVector uP = this.step.getDxp();
 
     // Vetor que irá armazenar as componentes de Up dos nós desejados
@@ -127,10 +117,10 @@ public class AverageDisplacementControlGroup2 extends IterativeStrategyAdapter i
   @Override
 
   public double getCorrector() throws Exception {
-    
+
     // Lista de nós que serão usados para o controle da média dos deslocamentos
     ArrayList<Node> controlNodes = this.getControlNodes();
-    
+
     // Vetores uP e uQ
     IVector uP = this.step.getDxp();
     IVector uQ = this.step.getDxq();
@@ -169,10 +159,10 @@ public class AverageDisplacementControlGroup2 extends IterativeStrategyAdapter i
     }
 
     // Média do vetor Up dos nós selecionados
-    double averageUp = selectedUp.norm();
+    double averageUp = selectedUp.getAverage();
 
     // Média do vetor Uq dos nós selecionados
-    double averageUq = selectedUq.norm();
+    double averageUq = selectedUq.getAverage();
 
     // Mantido da classe Displacement Control
     double control = this.getLoadFactorControl();
@@ -189,7 +179,7 @@ public class AverageDisplacementControlGroup2 extends IterativeStrategyAdapter i
    * Retorna a lista de nós que serão usados para o controle da média dos
    * deslocamentos, a partir da lista de labels lida no arquivo de entrada.
    * 
-   * @return ArrayList<Node> 
+   * @return ArrayList<Node>
    */
   public ArrayList<Node> getControlNodes() {
 
