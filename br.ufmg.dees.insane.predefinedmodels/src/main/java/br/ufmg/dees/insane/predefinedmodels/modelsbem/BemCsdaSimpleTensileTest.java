@@ -74,7 +74,7 @@ public class BemCsdaSimpleTensileTest extends BemModelInstance {
   private static double dNu = 0.5;
 
   private static double ft = 2.0;
-  private static double gf = 0.02;
+  private static double gf = 0.002;
 
   private static Double l = 1.0;
   private static double t = 1.0;
@@ -321,7 +321,7 @@ public class BemCsdaSimpleTensileTest extends BemModelInstance {
     }
     if (SolverPreDefinedModel.getMaterial().equals(MaterialSelector.M_ELASTOPLASTIC_VON_MISES_WITH_STRONG_DISCONT)) {
       boolean sd = false;
-      double[] param = new double[] {sy, hardeningModulus, gf, 0.01, 0.1};
+      double[] param = new double[] {sy, hardeningModulus, gf, 0.01, 0.01};
       MaterialSelector.setLinearForCsdaVonMises(model, 0, dE, dNu, param, sd);
       return true;
     }

@@ -102,8 +102,8 @@ public class SolverPreDefinedModel {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 72;
-  private static Integer numberOfStepsFinal = 72;
+  private static Integer numberOfStepsInitial = 1000;
+  private static Integer numberOfStepsFinal = 1000;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
