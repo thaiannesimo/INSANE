@@ -113,13 +113,13 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
       
       // ---------- Cells generation interruption: needs improvement ----------
 
-      if (node.getPoint().getY() > 190.0) {
-        return false;
-      }
+//      if (node.getPoint().getY() > 190.0) {
+//        return false;
+//      }
       
       // ----------------------------------------------------------------------
 
-      //return ((BemDegenerationForCsda) node.getDgn()).getDiscontActiveStatus();
+      return ((BemDegenerationForCsda) node.getDgn()).getDiscontActiveStatus();
       
       // *)
       
@@ -187,13 +187,13 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 
     // ---------- Cells growth control: needs improvement ----------
     
-    if (refDirection.norm() >= 8.0) {
-      stopGrowingElementSize = true;
-    }
-    if (!stopGrowingElementSize) {
-      refDirection.scale(newElementScaleFactor);
-      newElementScaleFactor = newElementScaleFactor * 1.000;
-    }
+//    if (refDirection.norm() >= 8.0) {
+//      stopGrowingElementSize = true;
+//    }
+//    if (!stopGrowingElementSize) {
+//      refDirection.scale(newElementScaleFactor);
+//      newElementScaleFactor = newElementScaleFactor * 1.000;
+//    }
     
     // -------------------------------------------------------------
 

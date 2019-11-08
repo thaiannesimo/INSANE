@@ -55,7 +55,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_ARREAINGRAFFEA1982;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_BOCCA1990;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -104,8 +104,8 @@ public class Solver {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 100;
-  private static Integer numberOfStepsFinal = 100;
+  private static Integer numberOfStepsInitial = 200;
+  private static Integer numberOfStepsFinal = 200;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -1316,6 +1316,7 @@ public class Solver {
     BEM_CSDA_PETERSSON1981,
     BEM_CSDA_ARREAINGRAFFEA1982,
     BEM_CSDA_SHI2000,
+    BEM_CSDA_BOCCA1990,
     BEM_CSDA_GARCIAALVAREZETAL2012,
     BEM_CSDA_SIMPLE_OPEN_TEST,
     BEM_CSDA_BENDING_TEST,
