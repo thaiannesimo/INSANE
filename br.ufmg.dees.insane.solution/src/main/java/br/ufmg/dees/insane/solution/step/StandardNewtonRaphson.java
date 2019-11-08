@@ -81,7 +81,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   protected int label;
   protected SolverType solverType;
 
-  protected ToleranceControl toleranceControl = new ToleranceControl();
+  protected ToleranceControl toleranceControl;
   protected SolverAdapter solverAdapter;
   protected double loadFactorMultiplier;
 
@@ -120,8 +120,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
   @Override
   public void execute() throws Exception {
-    int tempCount = 1;
-
     x = assembler.getXu();
     initialX = x;
     dx = new IVector(x.getSize());
