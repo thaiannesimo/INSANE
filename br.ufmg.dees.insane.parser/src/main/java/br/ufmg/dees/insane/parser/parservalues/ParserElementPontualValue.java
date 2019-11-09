@@ -26,14 +26,14 @@
 
 package br.ufmg.dees.insane.parser.parservalues;
 
-import java.util.ArrayList;
-
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.scalarfunction.IValue;
+
+import java.util.ArrayList;
 
 /**
  * The class parser area element values from information of an element to an

@@ -138,7 +138,6 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.ThermoForce
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
-import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenz;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawBiLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuumPolynomial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
@@ -3616,16 +3615,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             //livia start
             // Read "<K_REF ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ALPHA_DAMAGE"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE, Double.parseDouble(text));
+            }
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K_REF"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(PopovicsSaenz.K_REF, Double.parseDouble(text));
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.K_REF, Double.parseDouble(text));
             }
             // Read "<BETHA_REF ...>" used in materials PopovicsSaenz
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETHA_REF"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(PopovicsSaenz.BETHA_REF, Double.parseDouble(text));
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF, Double.parseDouble(text));
             }
             // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL_1"));
@@ -9269,6 +9273,13 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         }
 
         //livia start
+        
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.ALPHA_DAMAGE)) {
+          OMElement elmAlphaDamage = fac.createOMElement("ALPHA_DAMAGE", omNs);
+          elmAlphaDamage.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE))));
+          elmMaterial.addChild(elmAlphaDamage);
+        }
+        
         if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.K_REF)) {
           OMElement elmKRef = fac.createOMElement("K_REF", omNs);
           elmKRef.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.K_REF))));
@@ -13968,8 +13979,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     this.init();
 
     // Fill csv files from output data
-    this.fillCsvNodesListFromOutputData();
-    this.fillCsvIntegrationPointsListFromOutputData();
+//    this.fillCsvNodesListFromOutputData();
+//    this.fillCsvIntegrationPointsListFromOutputData();
 
     if (path.equals("")) {
       File newdir0 = new File("RESULTS");
@@ -14632,7 +14643,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     if (this.csvNodesOutputFile == null) {
       // If it doesn't exist, ceate a new file
-      this.csvNodesOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv");
+      String pathAux = this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv";
+      this.csvNodesOutputFile = new File(pathAux);
 
       try {
 

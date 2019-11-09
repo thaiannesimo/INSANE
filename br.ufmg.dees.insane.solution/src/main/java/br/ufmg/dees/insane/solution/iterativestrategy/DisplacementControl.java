@@ -26,13 +26,13 @@
 
 package br.ufmg.dees.insane.solution.iterativestrategy;
 
-import java.io.Serializable;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
+
+import java.io.Serializable;
+import java.util.HashMap;
 
 /**
  * A class defining a Displacement Control.
@@ -56,8 +56,6 @@ public class DisplacementControl extends IterativeStrategyAdapter implements Ite
   private int directionControl;
   private int eqCtrl;
   private double lambda;
-  
-  private boolean flag = false;
   
   /**
    * Constructor method.
@@ -107,10 +105,6 @@ public class DisplacementControl extends IterativeStrategyAdapter implements Ite
 
   public double getPredictor() {
     eqCtrl = this.getDisplacementControlEquation();
-//    double control = 1.0;
-//    if(flag) {
-//      control=0.5;
-//    }
     IVector xp = this.step.getDxp();
     lambda = (loadFactor/ xp.getElement(eqCtrl - 1));
     return lambda;
@@ -121,7 +115,8 @@ public class DisplacementControl extends IterativeStrategyAdapter implements Ite
   public double getCorrector() throws Exception {
     eqCtrl = this.getDisplacementControlEquation();
     double control = this.getLoadFactorControl();
-    lambda = (-this.step.getDxq().getElement(eqCtrl - 1) / this.step.getDxp().getElement(eqCtrl - 1))*control;
+    lambda = (-this.step.getDxq().getElement(eqCtrl - 1) / this.step.getDxp().getElement(eqCtrl - 1));
+    lambda = lambda*control;
     return lambda;
   }
 

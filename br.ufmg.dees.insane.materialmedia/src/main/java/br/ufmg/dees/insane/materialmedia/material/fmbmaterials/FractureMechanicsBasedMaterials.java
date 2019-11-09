@@ -48,10 +48,10 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import java.util.ArrayList;
 
 /**
- * A class representing MicroplaneMaterial.
+ * A class representing a fracture mechanics Based Material.
  * 
- * @author Flavio Fonseca, Roque Pitangueira
- * @since September 2007
+ * @author Samuel Silva Penna
+ * @since 08/07/2008
  */
 public abstract class FractureMechanicsBasedMaterials extends Material implements Damageable {
 
@@ -114,6 +114,11 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
 
   /** The fracture energy in mode II of this material. */
   public static final String GF_S = "Gf_s";
+  
+  /**
+   * Varianble from damage - FmbmCarreiraDamage;
+   */
+  public static final String ALPHA_DAMAGE = "ALPHA_DAMAGE";
   
   /**
    * Stress factor to the reference point on the following branch - Popovics e Saenz.
