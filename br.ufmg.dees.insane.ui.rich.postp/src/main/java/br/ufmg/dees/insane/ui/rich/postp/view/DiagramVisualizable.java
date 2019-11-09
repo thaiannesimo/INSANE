@@ -382,6 +382,7 @@ public class DiagramVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns the isValuesOn.
    * @return the isValuesOn
    */
   public boolean isValuesOn() {
@@ -389,6 +390,7 @@ public class DiagramVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the isValuesOn.
    * @param isValuesOn the isValuesOn to set
    */
   public void setValuesOn(boolean isValuesOn) {
@@ -396,6 +398,7 @@ public class DiagramVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Returns the valuesColor.
    * @return the valuesColor
    */
   public Color getValuesColor() {
@@ -403,6 +406,7 @@ public class DiagramVisualizable implements Visualizable, Serializable {
   }
 
   /**
+   * Sets the valuesColor.
    * @param valuesColor the valuesColor to set
    */
   public void setValuesColor(Color valuesColor) {

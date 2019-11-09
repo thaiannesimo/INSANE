@@ -31,6 +31,8 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
+import java.util.ArrayList;
+
 /**
  * A class representing an analysis model for a micro-polar continuum in a plane state.
  * @author Lapo Gori
@@ -111,6 +113,16 @@ public abstract class MicroPolarPlane extends MicroPolar {
     spv.addPointValue("Dy");
     spv.addPointValue("MRz");
     return spv;
+  }
+  
+  @Override
+  public ArrayList<StringPointValues> getDofLabels(int n) {
+    ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+    StringPointValues spv = this.getDofLabels();
+    for (int i = 0; i < n; i++) {
+      al.add(i, spv);
+    }
+    return al;
   }
 
   @Override

@@ -57,6 +57,9 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   /** The values of this Degeneration. */
   private HashMap<String, Double> degenerationValues;
+  //BEGIN_CHANGE
+  private HashMap<String, IVector> discontinuitySurface;
+  //END_CHANGE
 
   /** Constructs a Prescribed Degeneration. */
   public PrescribedDegeneration() { // Default: Secao (0.2 x 0.4)m
@@ -69,6 +72,10 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     this.setDegenerationValues(Degeneration.INERTIA_Y, 2.667e-4);
     this.setDegenerationValues(Degeneration.INERTIA_Z, 1.067e-3);
     this.setDegenerationValues(Degeneration.THICKNESS, 1.0);
+    //BEGIN_CHANGE
+    this.discontinuitySurface = new HashMap<String, IVector>(1);
+    this.setDiscontinuitySurface(Degeneration.DISCONTINUITY_SURFACE, new IVector(3));
+    //END_CHANGE
   }
 
   /** The area of this Degeneration. */
@@ -320,6 +327,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     return gp;
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public Object clone() throws CloneNotSupportedException {
     PrescribedDegeneration pdg = new PrescribedDegeneration();
@@ -336,6 +344,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
     pdg.iz = this.iz;
     pdg.material = this.material;
     pdg.thickness = this.thickness;
+    pdg.setMeshFreeValues((HashMap<String, Object>) this.getMeshFreeValues().clone());
     return pdg;
   }
 
@@ -446,8 +455,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
   @Override
   public void setDegenerationValues(String key, double d) {
-    Double od = new Double(d);
-    degenerationValues.put(key, od);
+    degenerationValues.put(key, d);
   }
 
   public void setDegenerationValues(HashMap<String, Double> map) {
@@ -512,5 +520,14 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
     this.getDegenerationValues().put(s, value);
   }
-
+  
+  //BEGIN_CHANGE
+  public IVector getDiscontinuitySurface(String s) {
+    return discontinuitySurface.get(s);
+  }
+  
+  public void setDiscontinuitySurface(String s, IVector n) {
+    this.discontinuitySurface.put(DISCONTINUITY_SURFACE, n);
+  }
+  //END_CHANGE
 }

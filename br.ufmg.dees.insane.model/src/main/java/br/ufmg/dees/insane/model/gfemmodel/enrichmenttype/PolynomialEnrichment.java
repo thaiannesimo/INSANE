@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.CrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.LEFMcrackGrowthByGfem;
 import br.ufmg.dees.insane.model.mfreemodel.node.MfreeNode;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -570,5 +571,11 @@ public class PolynomialEnrichment extends EnrichmentType {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+  public void setDiscontinuity(CrackGrowthByGfem crackGrowthByGfem2, ArrayList<Integer> parX, ArrayList<Integer> parY,
+      ArrayList<Integer> parZ) {
+    // TODO Auto-generated method stub
+    
+  }
 
 }

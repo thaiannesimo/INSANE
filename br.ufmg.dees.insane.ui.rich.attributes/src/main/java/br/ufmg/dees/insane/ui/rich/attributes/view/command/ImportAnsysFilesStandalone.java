@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.transcriptor.TranscriptionAnsysToModelData;
 import br.ufmg.dees.insane.parser.transcriptor.XmlWritterAnsysToFemModel;
-import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXml;
+import br.ufmg.dees.insane.persistence.heds.PersistenceHalfEdgeAsXml;
 
 import java.io.File;
 import java.io.IOException;

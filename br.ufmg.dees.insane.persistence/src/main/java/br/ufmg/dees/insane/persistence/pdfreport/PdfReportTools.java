@@ -52,7 +52,8 @@ import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLStreamReader;
 
 import org.apache.axiom.om.OMElement;
-import org.apache.axiom.om.impl.builder.StAXOMBuilder;
+import org.apache.axiom.om.OMXMLParserWrapper;
+import org.apache.axiom.om.impl.llom.factory.OMXMLBuilderFactory;
 
 /**
  * A class with public methods to help pdf creation.
@@ -372,7 +373,7 @@ public class PdfReportTools {
       }
       parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
       // create the builder
-      StAXOMBuilder builder = new StAXOMBuilder(parser);
+      OMXMLParserWrapper builder = OMXMLBuilderFactory.createStAXOMBuilder(null, parser);
       // create the document element
       OMElement elem = builder.getDocumentElement();
       return elem;

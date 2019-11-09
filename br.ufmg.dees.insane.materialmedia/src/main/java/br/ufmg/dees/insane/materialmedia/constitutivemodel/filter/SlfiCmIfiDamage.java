@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.IfiMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.IfiMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -166,6 +166,8 @@ public class SlfiCmIfiDamage extends IsotropicConstitutiveModelFilter implements
     }
 
     this.unLoadLaw(e, am, mat, cv, previous);
+    Tensor stressTensor = computeStress(am, mat, cv);
+    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stressTensor);
   }
 
   /**
@@ -235,23 +237,23 @@ public class SlfiCmIfiDamage extends IsotropicConstitutiveModelFilter implements
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmIfiDamage.SCALAR_VALUE, new Double(0.0));
-    previous.put(SlfiCmIfiDamage.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmIfiDamage.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmIfiDamage.SCALAR_VALUE, 0.0);
+    previous.put(SlfiCmIfiDamage.SDAMAGE, 0.0);
+    previous.put(SlfiCmIfiDamage.TDAMAGE, 0.0);
     Tensor strp = new Tensor(2);
     previous.put(SlfiCmIfiDamage.STRAIN_TENSOR, strp);
 
-    previous.put(SlfiCmIfiDamage.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmIfiDamage.LOADING_FUNCTION, 0.0);
     double k0 = ((IfiMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmIfiDamage.KAPPA, k0);
 
-    cv.put(SlfiCmIfiDamage.SCALAR_VALUE, new Double(0.0));
-    cv.put(SlfiCmIfiDamage.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmIfiDamage.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmIfiDamage.SCALAR_VALUE, 0.0);
+    cv.put(SlfiCmIfiDamage.SDAMAGE, 0.0);
+    cv.put(SlfiCmIfiDamage.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmIfiDamage.STRAIN_TENSOR, strcv);
 
-    cv.put(SlfiCmIfiDamage.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmIfiDamage.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmIfiDamage.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));

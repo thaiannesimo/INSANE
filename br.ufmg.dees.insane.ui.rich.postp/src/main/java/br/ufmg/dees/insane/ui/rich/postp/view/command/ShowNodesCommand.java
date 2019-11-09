@@ -73,7 +73,7 @@ public class ShowNodesCommand implements Command {
       this.state.getVertexStateVisualizable().setIsOn(true);
       GeneralInternalInterfacePostp.getShowNodesButton().setBackground(Color.CYAN);
     }
-    ((IView) this.parent.getView()).getDrawingArea().recompose();
+    ((IView) this.parent.getView()).getDrawingArea().display();
   }
 
   @Override

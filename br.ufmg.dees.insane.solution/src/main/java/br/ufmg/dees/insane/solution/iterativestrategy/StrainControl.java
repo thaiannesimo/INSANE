@@ -39,7 +39,7 @@ import java.util.HashMap;
  * @author Rodrigo Peixoto, Filipe Emanuel, Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since June 2013
  */
-public class StrainControl implements IterativeStrategy, Serializable {
+public class StrainControl  extends IterativeStrategyAdapter  implements IterativeStrategy, Serializable {
 
   private static final long serialVersionUID = 1L;
 

@@ -39,7 +39,7 @@ import java.util.HashMap;
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
-public class DisplacementControl implements IterativeStrategy, Serializable {
+public class DisplacementControl extends IterativeStrategyAdapter implements IterativeStrategy, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -56,7 +56,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
   private int directionControl;
   private int eqCtrl;
   private double lambda;
-
+  
   /**
    * Constructor method.
    */
@@ -106,7 +106,7 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
   public double getPredictor() {
     eqCtrl = this.getDisplacementControlEquation();
     IVector xp = this.step.getDxp();
-    lambda = loadFactor / xp.getElement(eqCtrl - 1);
+    lambda = (loadFactor/ xp.getElement(eqCtrl - 1));
     return lambda;
   }
 
@@ -114,7 +114,9 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 
   public double getCorrector() throws Exception {
     eqCtrl = this.getDisplacementControlEquation();
-    lambda = -this.step.getDxq().getElement(eqCtrl - 1) / this.step.getDxp().getElement(eqCtrl - 1);
+    double control = this.getLoadFactorControl();
+    lambda = (-this.step.getDxq().getElement(eqCtrl - 1) / this.step.getDxp().getElement(eqCtrl - 1));
+    lambda = lambda*control;
     return lambda;
   }
 
@@ -189,15 +191,12 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
    * @return the eqCtrl.
    */
   public int getDisplacementControlEquation() {
-
     int eqNumber = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
-
     if (this.step.getAssembler().getModel() instanceof BemModel) {
       return eqNumber - ((BemModel) this.step.getAssembler().getModel()).getNumberOfRestrictedDoFsUntilADefinedEqNumber(eqNumber);
     } else {
       return eqNumber;
     }
-
   }
 
 }

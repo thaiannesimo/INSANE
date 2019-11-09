@@ -32,20 +32,18 @@ import java.util.Arrays;
 /**
  * Represented tensors as matrix. The tensor representation follows.
  * 
- * <P>Second order:<br> 
+ * <P>Second order:<br>
  * Tij<br>
  * [ t11 t12 t13 ]<br>
  * [ t21 t22 t23 ]<br>
  * [ t31 t32 t33 ]<br>
  * 
- * <P>Third order: 
- * Tijk<br>
+ * <P>Third order: Tijk<br>
  * [ t111 t112 t113 | t211 t212 t213 | t311 t312 t313 ]<br>
  * [ t121 t122 t123 | t221 t222 t223 | t321 t322 t323 ]<br>
  * [ t131 t132 t133 | t231 t232 t233 | t331 t332 t333 ]<br>
  * 
- * <P>Fourth order:
- * Tijkl<br>
+ * <P>Fourth order: Tijkl<br>
  * [ t1111 t1112 t1113 | t1211 t1212 t1213 | t1311 t1312 t1313 ]<br>
  * [ t1121 t1122 t1123 | t1221 t1222 t1223 | t1321 t1322 t1323 ]<br>
  * [ t1131 t1132 t1133 | t1231 t1232 t1233 | t1331 t1332 t1333 ]<br>
@@ -58,9 +56,8 @@ import java.util.Arrays;
  * [ t3121 t3122 t3123 | t3221 t3222 t3223 | t3321 t3322 t3323 ]<br>
  * [ t3131 t3132 t3133 | t3231 t3232 t3233 | t3331 t3332 t3333 ]<br>
  * 
- * <P>Row and column numbering begins with zero. In the operations with tensors,
- * the indices of the first tensor are ijkl and the indices of the second tensor
- * are mnop.
+ * <P>Row and column numbering begins with zero. In the operations with tensors, the indices of the first tensor are ijkl and the indices of the second
+ * tensor are mnop.
  * 
  * @author Jamile Fuina, Samuel Penna, Anderson Renato Vobornik Wolenski
  * @since 22/04/2008
@@ -73,8 +70,7 @@ public class Tensor implements Serializable {
   private IMatrix tensor;
 
   /**
-   * Defines the range of variation of each index. It is an array with a number
-   * of elements equal to the order of the tensor.
+   * Defines the range of variation of each index. It is an array with a number of elements equal to the order of the tensor.
    */
   private int[] dimension;
 
@@ -267,8 +263,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Constructs a new tensor with the indicated order and set of dimensions, one
-   * for each index.
+   * Constructs a new tensor with the indicated order and set of dimensions, one for each index.
    * 
    * @param order The order of this tensor.
    * @param dimension The array of dimensions.
@@ -280,8 +275,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Constructs a new tensor with the indicated order and set of dimensions, one
-   * for each index.
+   * Constructs a new tensor with the indicated order and set of dimensions, one for each index.
    * 
    * @param order The order of the constructed tensor, that informs the number of indexes
    * @param dimension The array of dimensions of the constructed tensor, that informs the range of variation of each index
@@ -350,11 +344,9 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the contractions between this first order tensor with another first
-   * order tensor C = Ai Bi resulting in a zero order tensor.
+   * Returns the contractions between this first order tensor with another first order tensor C = Ai Bi resulting in a zero order tensor.
    * 
-   * <P>The Unit Testing was performed in this method. (5-OK!). 
-   * This method is equal the method iDOTi
+   * <P>The Unit Testing was performed in this method. (5-OK!). This method is equal the method iDOTi
    * 
    * @param b The first order tensor.
    * @return The zero order tensor.
@@ -364,8 +356,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction C = Ai Bi. 
-   * The Unit Testing was performed in this method.
+   * Performs the tensor contraction C = Ai Bi. The Unit Testing was performed in this method.
    * 
    * @param a a first order tensor
    * @param b a first order tensor
@@ -383,8 +374,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Cj = Ai Bij, where A is this tensor. The
-   * Unit Testing was performed in this method.
+   * Performs the tensor contraction Cj = Ai Bij, where A is this tensor. The Unit Testing was performed in this method.
    * 
    * @param b a second order tensor
    * @return a first order tensor
@@ -394,8 +384,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Cj = Ai Bij. The Unit Testing was performed
-   * in this method.
+   * Performs the tensor contraction Cj = Ai Bij. The Unit Testing was performed in this method.
    * 
    * @param a a first order tensor
    * @param b a second order tensor
@@ -417,8 +406,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the scalar product of a first order tensor (this) with another one
-   * of third order Cjk = Ai Bijk resulting in a second order tensor.
+   * Returns the scalar product of a first order tensor (this) with another one of third order Cjk = Ai Bijk resulting in a second order tensor.
    * 
    * @param b The third order tensor.
    * @return the second order tensor.
@@ -428,8 +416,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Cjk = Ai Bijk. The Unit Testing was
-   * performed in this method.
+   * Performs the tensor contraction Cjk = Ai Bijk. The Unit Testing was performed in this method.
    * 
    * @param a a first order tensor
    * @param b a second order tensor
@@ -454,8 +441,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the scalar product of this first order tensor with another one of
-   * fourth order Cjkl = Ai Bijkl resulting in a third order tensor.
+   * Returns the scalar product of this first order tensor with another one of fourth order Cjkl = Ai Bijkl resulting in a third order tensor.
    * 
    * @param b The fourth order tensor.
    * @return the third order tensor.
@@ -465,8 +451,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Cjkl = Ai Bijkl. The Unit Testing was
-   * performed in this method.
+   * Performs the tensor contraction Cjkl = Ai Bijkl. The Unit Testing was performed in this method.
    * 
    * @param a a first order tensor
    * @param b a fourth order tensor
@@ -494,8 +479,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the scalar product of this second order tensor with another one of
-   * first order Ci = Aij Bj resulting in a first order tensor.
+   * Returns the scalar product of this second order tensor with another one of first order Ci = Aij Bj resulting in a first order tensor.
    * 
    * @param b The first order tensor.
    * @return the first order tensor.
@@ -505,8 +489,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Ci = Aij Bj. The Unit Testing was performed
-   * in this method.
+   * Performs the tensor contraction Ci = Aij Bj. The Unit Testing was performed in this method.
    * 
    * @param a a second order tensor
    * @param b a first order tensor
@@ -528,8 +511,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the scalar product of a second order tensor (this) with another one
-   * of second order C = Aij Bij resulting in a zero order tensor.
+   * Returns the scalar product of a second order tensor (this) with another one of second order C = Aij Bij resulting in a zero order tensor.
    * 
    * @param b The second order tensor.
    * @return the zero order tensor.
@@ -539,8 +521,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction C = Aij Bij. The Unit Testing was performed
-   * in this method.
+   * Performs the tensor contraction C = Aij Bij. The Unit Testing was performed in this method.
    * 
    * @param a a second order tensor
    * @param b a second order tensor
@@ -562,8 +543,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Ck = Aij Bijk, where Aij is this tensor The
-   * Unit Testing was performed in this method.
+   * Performs the tensor contraction Ck = Aij Bijk, where Aij is this tensor The Unit Testing was performed in this method.
    * 
    * @param b a third order tensor
    * @return a first order tensor
@@ -573,8 +553,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Ck = Aij Bijk. The Unit Testing was
-   * performed in this method.
+   * Performs the tensor contraction Ck = Aij Bijk. The Unit Testing was performed in this method.
    * 
    * @param a a second order tensor
    * @param b a third order tensor
@@ -599,8 +578,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Ckl = Aij Bijkl, where Aij is this tensor.
-   * The Unit Testing was performed in this method.
+   * Performs the tensor contraction Ckl = Aij Bijkl, where Aij is this tensor. The Unit Testing was performed in this method.
    * 
    * @param b a fourth order tensor
    * @return a third order tensor
@@ -610,8 +588,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Ckl = Aij Bijkl. The Unit Testing was
-   * performed in this method.
+   * Performs the tensor contraction Ckl = Aij Bijkl. The Unit Testing was performed in this method.
    * 
    * @param a a second order tensor
    * @param b a fourth order tensor
@@ -639,9 +616,8 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * This method return the result of a dot product between this second order
-   * tensor and a sixth order tensor Rijkl = Pnm x Qnmijkl resulting in a fourth
-   * order tensor.
+   * This method return the result of a dot product between this second order tensor and a sixth order tensor Rijkl = Pnm x Qnmijkl resulting in a
+   * fourth order tensor.
    * 
    * @param b a sixth order tensor.
    * @return a sixth order tensor.
@@ -651,8 +627,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the dot product between a second order tensor and a sixth order
-   * tensor Cijkl = Anm Bnmijkl reusulting in a fourth ordert tensor.
+   * Returns the dot product between a second order tensor and a sixth order tensor Cijkl = Anm Bnmijkl reusulting in a fourth ordert tensor.
    * 
    * @param a The second order tensor
    * @param b The sixth order tensor
@@ -692,8 +667,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Cij = Aijk Bk, where Aijk is this tensor.
-   * The Unit Testing was performed in this method.
+   * Performs the tensor contraction Cij = Aijk Bk, where Aijk is this tensor. The Unit Testing was performed in this method.
    * 
    * @param b a first order tensor
    * @return a second order tensor
@@ -703,8 +677,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Cij = Aijk Bk. The Unit Testing was
-   * performed in this method.
+   * Performs the tensor contraction Cij = Aijk Bk. The Unit Testing was performed in this method.
    * 
    * @param a a third order tensor
    * @param b a first order tensor
@@ -729,8 +702,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Ci = Aijk Bjk, where Aijk is this tensor.
-   * The Unit Testing was performed in this method.
+   * Performs the tensor contraction Ci = Aijk Bjk, where Aijk is this tensor. The Unit Testing was performed in this method.
    * 
    * @param b a second order tensor
    * @return a first order tensor
@@ -740,8 +712,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Ci = Aijk Bjk. The Unit Testing was
-   * performed in this method.
+   * Performs the tensor contraction Ci = Aijk Bjk. The Unit Testing was performed in this method.
    * 
    * @param a a third order tensor
    * @param b a second order tensor
@@ -766,8 +737,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor product C = Aijk Bijk, where Aijk is this tensor. The
-   * Unit Testing was performed in this method.
+   * Performs the tensor product C = Aijk Bijk, where Aijk is this tensor. The Unit Testing was performed in this method.
    * 
    * @param b a third order tensor
    * @return a zero order tensor
@@ -777,8 +747,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor product C = Aijk Bijk. The Unit Testing was performed
-   * in this method.
+   * Performs the tensor product C = Aijk Bijk. The Unit Testing was performed in this method.
    * 
    * @param a a third order tensor
    * @param b a third order tensor
@@ -803,19 +772,17 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Cl = Aijk Bijkl, where Aijk is this tensor.
-   * The Unit Testing was performed in this method.
+   * Performs the tensor contraction Cl = Aijk Bijkl, where Aijk is this tensor. The Unit Testing was performed in this method.
    * 
    * @param b a fourth order tensor
    * @return a first order tensor
    */
   public Tensor ijkdotijkl(Tensor b) {
-    return this.ijkdotijkl(this, b);  
+    return this.ijkdotijkl(this, b);
   }
 
   /**
-   * Performs the tensor contraction Cl = Aijk Bijkl. The Unit Testing was
-   * performed in this method.
+   * Performs the tensor contraction Cl = Aijk Bijkl. The Unit Testing was performed in this method.
    * 
    * @param a a third order tensor
    * @param b a fourth order tensor
@@ -843,8 +810,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the contractions between this fourth order tensor with another
-   * first order tensor Cijk = Aijkl Cl resulting in a TRANSPOSED third order
+   * Returns the contractions between this fourth order tensor with another first order tensor Cijk = Aijkl Cl resulting in a TRANSPOSED third order
    * tensor.
    * 
    * <P>The Unit Testing was performed in this method. (4-OK!!!!)
@@ -869,8 +835,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the scalar product of this fourth order tensor with another one of
-   * first order Cijk = Aijkl Cl resulting in a third order tensor.
+   * Returns the scalar product of this fourth order tensor with another one of first order Cijk = Aijkl Cl resulting in a third order tensor.
    * 
    * @param b The first order tensor.
    * @return the third order tensor.
@@ -880,8 +845,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the scalar product of a fourth order tensor with another one of
-   * first order Cijk = Aijkl Cl resulting in a third order tensor.
+   * Returns the scalar product of a fourth order tensor with another one of first order Cijk = Aijkl Cl resulting in a third order tensor.
    * 
    * @param a The fourth order tensor.
    * @param b The first order tensor.
@@ -909,8 +873,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the scalar product of a fourth order tensor with another one of
-   * second order Cij = Aijkl Bkl resulting in a second order tensor.
+   * Returns the scalar product of a fourth order tensor with another one of second order Cij = Aijkl Bkl resulting in a second order tensor.
    * 
    * @param b The second third order tensor.
    * @return The second order tensor.
@@ -920,8 +883,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Cij = Aijkl Bkl. The Unit Testing was
-   * performed in this method.
+   * Performs the tensor contraction Cij = Aijkl Bkl. The Unit Testing was performed in this method.
    * 
    * @param a a fourth order tensor
    * @param b a second order tensor
@@ -949,8 +911,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Ci = Aijkl Bjkl, where Aijkl is this
-   * tensor. The Unit Testing was performed in this method.
+   * Performs the tensor contraction Ci = Aijkl Bjkl, where Aijkl is this tensor. The Unit Testing was performed in this method.
    * 
    * @param b a third order tensor
    * @return a first order tensor
@@ -960,8 +921,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction Ci = Aijkl Bjkl. The Unit Testing was
-   * performed in this method.
+   * Performs the tensor contraction Ci = Aijkl Bjkl. The Unit Testing was performed in this method.
    * 
    * @param a a fourth order tensor
    * @param b a third order tensor
@@ -989,8 +949,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction C = Aijkl Bijkl, where Aijkl is this
-   * tensor. The Unit Testing was performed in this method.
+   * Performs the tensor contraction C = Aijkl Bijkl, where Aijkl is this tensor. The Unit Testing was performed in this method.
    * 
    * @param b a fourth order tensor
    * @return a zero order tensor
@@ -1000,8 +959,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensor contraction C = Aijkl Bijkl. The Unit Testing was
-   * performed in this method.
+   * Performs the tensor contraction C = Aijkl Bijkl. The Unit Testing was performed in this method.
    * 
    * @param a a fourth order tensor
    * @param b a fourth order tensor
@@ -1027,19 +985,16 @@ public class Tensor implements Serializable {
     t.setValue(c);
     return t;
   }
-  
-  
+
   /**
-   * Performs the tensor contraction Cijkl = Aijmn Bmnkl, between this 
-   * tensor and the informed tensor.
-   * @param b a fourth order tensor   
+   * Performs the tensor contraction Cijkl = Aijmn Bmnkl, between this tensor and the informed tensor.
+   * @param b a fourth order tensor
    * @return a fourth order tensor
    */
   public Tensor ijmndotmnkl(Tensor b) {
     return this.ijmndotmnkl(this, b);
   }
-  
-  
+
   /**
    * Performs the tensor contraction Cijkl = Aijmn Bmnkl between the informed tensors.
    * @param a a fourth order tensor
@@ -1051,12 +1006,12 @@ public class Tensor implements Serializable {
     int dimJ = a.getDimension()[1];
     int dimM = a.getDimension()[2];
     int dimN = a.getDimension()[3];
-    
+
     int dimK = b.getDimension()[2];
     int dimL = b.getDimension()[3];
-    
-    int[] dim = {dimI, dimJ, dimK, dimL};
-    
+
+    int[] dim = { dimI, dimJ, dimK, dimL };
+
     Tensor t = new Tensor(4, dim);
     for (int i = 1; i < dimI + 1; i++) {
       for (int j = 1; j < dimJ + 1; j++) {
@@ -1066,27 +1021,25 @@ public class Tensor implements Serializable {
             for (int m = 1; m < dimM + 1; m++) {
               for (int n = 1; n < dimN + 1; n++) {
                 c += a.getValue(i, j, m, n) * b.getValue(m, n, k, l);
-              } //Loop n
-            } //Loop m
+              } // Loop n
+            } // Loop m
             t.setValue(i, j, k, l, c);
-          } //Loop l
-        } //Loop k
-      } //Loop j
-    } //Loop i
+          } // Loop l
+        } // Loop k
+      } // Loop j
+    } // Loop i
     return t;
   }
-  
+
   /**
-   * Performs the tensor contraction Cijkl = Aijmn Bklmn, between this 
-   * tensor and the informed tensor.
-   * @param b a fourth order tensor   
+   * Performs the tensor contraction Cijkl = Aijmn Bklmn, between this tensor and the informed tensor.
+   * @param b a fourth order tensor
    * @return a fourth order tensor
    */
   public Tensor ijmndotklmn(Tensor b) {
     return this.ijmndotklmn(this, b);
   }
-  
-  
+
   /**
    * Performs the tensor contraction Cijkl = Aijmn Bklmn between the informed tensors.
    * @param a a fourth order tensor
@@ -1098,12 +1051,12 @@ public class Tensor implements Serializable {
     int dimJ = a.getDimension()[1];
     int dimM = a.getDimension()[2];
     int dimN = a.getDimension()[3];
-    
+
     int dimK = b.getDimension()[0];
     int dimL = b.getDimension()[1];
-    
-    int[] dim = {dimI, dimJ, dimK, dimL};
-    
+
+    int[] dim = { dimI, dimJ, dimK, dimL };
+
     Tensor t = new Tensor(4, dim);
     for (int i = 1; i < dimI + 1; i++) {
       for (int j = 1; j < dimJ + 1; j++) {
@@ -1113,19 +1066,18 @@ public class Tensor implements Serializable {
             for (int m = 1; m < dimM + 1; m++) {
               for (int n = 1; n < dimN + 1; n++) {
                 c += a.getValue(i, j, m, n) * b.getValue(k, l, m, n);
-              } //Loop n
-            } //Loop m
+              } // Loop n
+            } // Loop m
             t.setValue(i, j, k, l, c);
-          } //Loop l
-        } //Loop k
-      } //Loop j
-    } //Loop i
+          } // Loop l
+        } // Loop k
+      } // Loop j
+    } // Loop i
     return t;
   }
 
   /**
-   * This method return the result of a product between two second order tensors
-   * Cijkl = Aij x Bkl resulting in a fourth order tensor.
+   * This method return the result of a product between two second order tensors Cijkl = Aij x Bkl resulting in a fourth order tensor.
    * 
    * @param b The second order tensor.
    * @return The fourth order tensor.
@@ -1151,14 +1103,13 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Performs the tensorial product between this second-order tensor 
-   * and the informed second-order tensor, resulting in the following 
-   * fourth-order tensor.
+   * Performs the tensorial product between this second-order tensor and the informed second-order tensor, resulting in the following fourth-order
+   * tensor.
    * 
    * <p>C_ijkl = A_ik B_lj
    * 
    * @param b a second-order tensor
-   * @return a fourth-order tensor 
+   * @return a fourth-order tensor
    */
   public Tensor ikveclj(Tensor b) {
     int dimI = this.getDimension()[0];
@@ -1181,8 +1132,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * This method return the result of a product between two third order tensors
-   * Rmnijkl = Pmij x Qnkl resulting in a sixth order tensor.
+   * This method return the result of a product between two third order tensors Rmnijkl = Pmij x Qnkl resulting in a sixth order tensor.
    * 
    * @param b a third order tensor.
    * @return a sixth order tensor.
@@ -1282,8 +1232,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Set a value in a specified position in a third order tensor (Tnij).
-   * Modified for extended tensor definition.
+   * Set a value in a specified position in a third order tensor (Tnij). Modified for extended tensor definition.
    * 
    * @param n position n = 1,2,...;
    * @param i position i = 1,2,...;
@@ -1297,8 +1246,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Set a value in a specified position in a fourth order tensor (Tijkl).
-   * Modified for extended tensor definition.
+   * Set a value in a specified position in a fourth order tensor (Tijkl). Modified for extended tensor definition.
    * 
    * @param i position i = 1,2,...;
    * @param j position j = 1,2,...;
@@ -1395,8 +1343,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Return a value in a specified position. Modified for extended tensor
-   * definition.
+   * Return a value in a specified position. Modified for extended tensor definition.
    * 
    * @param n index
    * @param i index
@@ -1411,8 +1358,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Return a value in a specified position. Modified for extended tensor
-   * definition.
+   * Return a value in a specified position. Modified for extended tensor definition.
    * 
    * @param i index
    * @param j index
@@ -1538,8 +1484,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Sets the value of this tensor equal to the negation of the Tensor
-   * parameter.
+   * Sets the value of this tensor equal to the negation of the Tensor parameter.
    * 
    * @param t1 The source tensor.
    * @return the negation of the tensor t1.
@@ -1638,10 +1583,8 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the scalar product of a third order tensor with another one of
-   * third order, resulting in a fourth order tensor. PS: If some of the third
-   * order tensors will be transposed, these will not have to be transposed
-   * before calling the method.
+   * Returns the scalar product of a third order tensor with another one of third order, resulting in a fourth order tensor. PS: If some of the third
+   * order tensors will be transposed, these will not have to be transposed before calling the method.
    * 
    * @param m2 The second third order tensor.
    * @return the fourth order tensor.
@@ -1683,8 +1626,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the scalar product of a third order tensor (this) with another one
-   * of first order, resulting in a second order tensor.
+   * Returns the scalar product of a third order tensor (this) with another one of first order, resulting in a second order tensor.
    * 
    * @param m2 The first order tensor.
    * @return the second order tensor.
@@ -1707,8 +1649,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the scalar product of a transpose third order tensor (this) with
-   * another one of first order, resulting in a second order tensor.
+   * Returns the scalar product of a transpose third order tensor (this) with another one of first order, resulting in a second order tensor.
    * 
    * <P>PS: The third order tensor (this) does not have to be transposed.
    * 
@@ -1809,8 +1750,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the kronecker product between the this tensor and the tensor t2.
-   * The kronecker product creates higher dimensional objects.
+   * Returns the kronecker product between the this tensor and the tensor t2. The kronecker product creates higher dimensional objects.
    * 
    * @param t2 The second tensor.
    * @return The kronecker product.
@@ -1840,7 +1780,7 @@ public class Tensor implements Serializable {
   public int getNumCol() {
     return this.tensor.getNumCol();
   }
-  
+
   /**
    * Returns the number of rows of the tensor t1.
    * 
@@ -1861,8 +1801,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the value of the scalar multiplication of the scale factor with the
-   * this tensor.
+   * Returns the value of the scalar multiplication of the scale factor with the this tensor.
    * 
    * @param s The scalar value
    * @return The value of the scalar multiplication of the scale factor with the this tensor.
@@ -1873,8 +1812,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the value of the scalar multiplication of the scale factor with the
-   * this tensor.
+   * Returns the value of the scalar multiplication of the scale factor with the this tensor.
    * 
    * @param s The scalar value
    * @return The value of the scalar multiplication of the scale factor with the this tensor.
@@ -1905,8 +1843,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * This method return the result of a product between two second order tensor
-   * resulting in a fourth order tensor: Rijkl = Pij x Qkl.
+   * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
    * 
    * @param m2 a second order tensor.
    * @return a fourth order tensor.
@@ -1927,8 +1864,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * This method return the result of a product between two second order tensor
-   * resulting in a fourth order tensor: Rijkl = Pij x Qkl.
+   * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
    * 
    * @param m2 a second order tensor.
    * @return a fourth order tensor.
@@ -1946,8 +1882,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * This method return the result of a product between two fourth order tensor
-   * resulting in a fourth order tensor: Rijkl = Pijnm x Qnmkl.
+   * This method return the result of a product between two fourth order tensor resulting in a fourth order tensor: Rijkl = Pijnm x Qnmkl.
    * 
    * @param t a fourth order tensor.
    * @return a fourth order tensor.
@@ -1973,9 +1908,95 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * This method return the result of a dot product between a fifth order tensor
-   * and a second order tensor resulting in a third order tensor: Rmij = Pmijkl
-   * x Qkl.
+   * Return the result of a product between a fifth order tensor. and a fourth order tensor resulting in a fifth order tensor: 
+   * Rijklm = Pijkpq x
+   * Qlmpq. 02/05/2019
+   * @param t a fourth order tensor.
+   * @return a fifth order tensor.
+   */
+  public Tensor ijkpqdotlmpq(Tensor t) {
+    Tensor r = new Tensor(5);
+    for (int i = 1; i <= 3; i++) {
+      for (int j = 1; j <= 3; j++) {
+        for (int k = 1; k <= 3; k++) {
+          for (int l = 1; l <= 3; l++) {
+            for (int m = 1; m <= 3; m++) {
+              double value = 0.0;
+              for (int p = 1; p <= 3; p++) {
+                for (int q = 1; q <= 3; q++) {
+                  value += this.getValue(i, j, k, p, q) * t.getValue(l, m, p, q);
+                }
+              }
+              r.setValue(i, j, k, l, m, value);
+            }
+          }
+        }
+      }
+    }
+    return r;
+  }
+
+  /**
+   * This method return the result of a product between a fifth order tensor and a fourth order tensor resulting in a fifth order tensor: Rijklm =
+   * Pijkpq x Qpqlm.
+   * 
+   * @param t a fourth order tensor.
+   * @return a fifth order tensor.
+   */
+  public Tensor ijkpqdotpqlm(Tensor t) {
+    Tensor r = new Tensor(5);
+    for (int i = 1; i <= 3; i++) {
+      for (int j = 1; j <= 3; j++) {
+        for (int k = 1; k <= 3; k++) {
+          for (int l = 1; l <= 3; l++) {
+            for (int m = 1; m <= 3; m++) {
+              double value = 0.0;
+              for (int p = 1; p <= 3; p++) {
+                for (int q = 1; q <= 3; q++) {
+                  value += this.getValue(i, j, k, p, q) * t.getValue(p, q, l, m);
+                }
+              }
+              r.setValue(i, j, k, l, m, value);
+            }
+          }
+        }
+      }
+    }
+    return r;
+  }
+
+  /**
+   * This method return the result of a product between a fourth order tensor and a fifth order tensor resulting in a fifth order tensor: Rijklm =
+   * Pjkpq x Qipqlm.
+   * 
+   * @param t a fifth order tensor.
+   * @return a fifth order tensor.
+   */
+  public Tensor jkpqdotilmpq(Tensor t) {
+    Tensor r = new Tensor(5);
+    for (int i = 1; i <= 3; i++) {
+      for (int j = 1; j <= 3; j++) {
+        for (int k = 1; k <= 3; k++) {
+          for (int l = 1; l <= 3; l++) {
+            for (int m = 1; m <= 3; m++) {
+              double value = 0.0;
+              for (int p = 1; p <= 3; p++) {
+                for (int q = 1; q <= 3; q++) {
+                  value += this.getValue(j, k, p, q) * t.getValue(i, l, m, p, q);
+                }
+              }
+              r.setValue(i, j, k, l, m, value);
+            }
+          }
+        }
+      }
+    }
+    return r;
+  }
+
+  /**
+   * This method return the result of a dot product between a fifth order tensor and a second order tensor resulting in a third order tensor: Rmij =
+   * Pmijkl x Qkl.
    * 
    * @param m2 a third order tensor.
    * @return a third order tensor.
@@ -2006,8 +2027,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * This method return the result of a dot product between a second order
-   * tensor and a sixth order tensor resulting in a fourth order tensor: Rijkl =
+   * This method return the result of a dot product between a second order tensor and a sixth order tensor resulting in a fourth order tensor: Rijkl =
    * Pnm x Qnmijkl.
    * 
    * @param m2 a sixth order tensor.
@@ -2037,8 +2057,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * This method return the result of a dot product between a second order
-   * tensor and a sixth order tensor resulting in a fourth order tensor: Rijkl =
+   * This method return the result of a dot product between a second order tensor and a sixth order tensor resulting in a fourth order tensor: Rijkl =
    * Pnm x Qnmijkl.
    * 
    * @param m2 a sixth order tensor.
@@ -2065,9 +2084,8 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * This method return the result of a kronecker product between a fourth order
-   * tensor and a second order tensor resulting in a sixth order tensor: Rnmijkl
-   * = Qijkl x Pnm.
+   * This method return the result of a kronecker product between a fourth order tensor and a second order tensor resulting in a sixth order tensor:
+   * Rnmijkl = Qijkl x Pnm.
    * 
    * @param p a second order tensor.
    * @return r sixth order tensor.
@@ -2159,10 +2177,8 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * This method transform a second order tensor in a column matrix in
-   * accordance with the tensor definition. Enter the tensor T: [t11 t12 t13] T
-   * = [t21 t22 t23] [t31 t32 t33] returns the column matrix v: [t11] [t12]
-   * [t13] [t21] v = [t22] [t23] [t31] [t32] [t33]
+   * This method transform a second order tensor in a column matrix in accordance with the tensor definition. Enter the tensor T: [t11 t12 t13] T =
+   * [t21 t22 t23] [t31 t32 t33] returns the column matrix v: [t11] [t12] [t13] [t21] v = [t22] [t23] [t31] [t32] [t33]
    * 
    * @return a column matrix.
    */
@@ -2186,22 +2202,18 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * This method transform a "sub" second order tensor of a third order tensor
-   * in a column matrix in accordance with the tensor definition. Enter the
+   * This method transform a "sub" second order tensor of a third order tensor in a column matrix in accordance with the tensor definition. Enter the
    * tensor third order Tmij:
    * 
-   * <P>n=1 n=2 n=3 ______________ ______________ ______________ 
-   * T =<br>
+   * <P>n=1 n=2 n=3 ______________ ______________ ______________ T =<br>
    * [ t111 t112 t113 | t211 t212 t213 | t311 t312 t313 ]<br>
    * [ t121 t122 t123 | t221 t222 t223 | t321 t322 t323 ]<br>
    * [ t131 t132 t133 | t231 t232 t233 | t331 t332 t333 ]<br>
    * 
    * <P>Returns the column matrix v respective to the parameter n:
    * 
-   * <P>if n = 1 if n = 2 if n = 3 [t111] [t211] [t311] [t112] [t212] [t312] [t113]
-   * [t213] [t313] [t121] [t221] [t321] v = [t122] ; v = [t222] ; v = [t322] ;
-   * [t123] [t223] [t323] [t131] [t231] [t331] [t132] [t232] [t332] [t133]
-   * [t233] [t333]
+   * <P>if n = 1 if n = 2 if n = 3 [t111] [t211] [t311] [t112] [t212] [t312] [t113] [t213] [t313] [t121] [t221] [t321] v = [t122] ; v = [t222] ; v =
+   * [t322] ; [t123] [t223] [t323] [t131] [t231] [t331] [t132] [t232] [t332] [t133] [t233] [t333]
    * 
    * @param n index
    * @return a column matrix.
@@ -2268,8 +2280,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the sum between one fourth order tensor and other fourth order
-   * tensor.
+   * Returns the sum between one fourth order tensor and other fourth order tensor.
    * 
    * @param tensor4 The fourth order tensor.
    * @return The fourth order tensor.
@@ -2299,8 +2310,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the sum between one fourth order tensor and other fourth order
-   * tensor.
+   * Returns the sum between one fourth order tensor and other fourth order tensor.
    * 
    * @param tensor4 The fourth order tensor.
    * @param otherTensor The fourth order tensor.
@@ -2320,8 +2330,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the contractions between a third order tensor with another third
-   * order tensor, resulting in a fourth order tensor.
+   * Returns the contractions between a third order tensor with another third order tensor, resulting in a fourth order tensor.
    * 
    * <P>The Unit Testing was performed in this method. (1-OK!!!!)
    * 
@@ -2347,8 +2356,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the contractions between a third order tensor with another first
-   * order tensor, resulting in a second order tensor.
+   * Returns the contractions between a third order tensor with another first order tensor, resulting in a second order tensor.
    * 
    * <P>Unit testing performed in this method. (2-OK!!!!)
    * 
@@ -2370,8 +2378,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the contractions between a first order tensor with another third
-   * order tensor, resulting in a second order tensor.
+   * Returns the contractions between a first order tensor with another third order tensor, resulting in a second order tensor.
    * 
    * <P>Unit testing performed in this method. (OK!!!!)
    * 
@@ -2393,8 +2400,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the contractions between a third order tensor with another second
-   * order tensor, resulting in a first order tensor.
+   * Returns the contractions between a third order tensor with another second order tensor, resulting in a first order tensor.
    * 
    * @param t2 The second order tensor.
    * @return The first order tensor.
@@ -2466,8 +2472,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the scalar product of a fourth order tensor with another one of
-   * second order, resulting in a second order tensor.
+   * Returns the scalar product of a fourth order tensor with another one of second order, resulting in a second order tensor.
    * 
    * @param m2 The second third order tensor.
    * @return the second order tensor.
@@ -2498,8 +2503,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the deviatoric part of this second order tensor tensor. The Unit
-   * Testing was performed in this method.
+   * Returns the deviatoric part of this second order tensor tensor. The Unit Testing was performed in this method.
    * 
    * @return the deviatoric part of this tensor
    */
@@ -2512,8 +2516,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the second order identity tensor, for the informed dimension. The
-   * Unit Testing was performed in this method.
+   * Returns the second order identity tensor, for the informed dimension. The Unit Testing was performed in this method.
    * 
    * @param dim the informed dimension of the tensor
    * @return the second order identity tensor
@@ -2525,8 +2528,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the second order identity tensor, for the default dimension, equal
-   * to 3. The Unit Testing was performed in this method.
+   * Returns the second order identity tensor, for the default dimension, equal to 3. The Unit Testing was performed in this method.
    * 
    * @return the second order identity tensor
    */
@@ -2536,8 +2538,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the fourth order identity tensor such that A = ID : A, where A is a
-   * fourth order tensor, for the informed dimension. The Unit Testing was
+   * Returns the fourth order identity tensor such that A = ID : A, where A is a fourth order tensor, for the informed dimension. The Unit Testing was
    * performed in this method.
    * 
    * @param dim the specified dimension of the tensor
@@ -2560,13 +2561,11 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Return the fourth-order identity tensor mounted using the informed
-   * second-order identity tensor "id", with the rule
+   * Return the fourth-order identity tensor mounted using the informed second-order identity tensor "id", with the rule
    * 
    * <P>ID_ijkl = id_ik id_jl
    * 
-   * <P>This method should be used in case of reduced problems (e.g., plane-stress)
-   * where only active components are considered.
+   * <P>This method should be used in case of reduced problems (e.g., plane-stress) where only active components are considered.
    * 
    * @param id The informed second-order identity tensor
    * @return The fourth-order identity tensor
@@ -2587,8 +2586,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the fourth order identity tensor such that A = ID : A, where A is a
-   * fourth order tensor, for the default dimension. The Unit Testing was
+   * Returns the fourth order identity tensor such that A = ID : A, where A is a fourth order tensor, for the default dimension. The Unit Testing was
    * performed in this method.
    * 
    * @return the fourth order identity tensor
@@ -2599,9 +2597,8 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the fourth order identity tensor such that At = ID* : A, where A is
-   * a fourth order tensor, for the informed dimension. The Unit Testing was
-   * performed in this method.
+   * Returns the fourth order identity tensor such that At = ID* : A, where A is a fourth order tensor, for the informed dimension. The Unit Testing
+   * was performed in this method.
    * 
    * @param dim the specified dimension of the tensor
    * @return the fourth order identity tensor
@@ -2623,13 +2620,11 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Return the fourth-order transpose identity tensor mounted using the
-   * informed second-order identity tensor "id", with the rule
+   * Return the fourth-order transpose identity tensor mounted using the informed second-order identity tensor "id", with the rule
    * 
    * <P>ID_ijkl = id_il id_jk
    * 
-   * <P>This method should be used in case of reduced problems (e.g., plane-stress)
-   * where only active components are considered.
+   * <P>This method should be used in case of reduced problems (e.g., plane-stress) where only active components are considered.
    * 
    * @param id The informed second-order identity tensor
    * @return The fourth-order identity tensor
@@ -2650,9 +2645,8 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the fourth order identity tensor such that At = ID* : A, where A is
-   * a fourth order tensor, for the default dimension. The Unit Testing was
-   * performed in this method.
+   * Returns the fourth order identity tensor such that At = ID* : A, where A is a fourth order tensor, for the default dimension. The Unit Testing
+   * was performed in this method.
    * 
    * @return the fourth order identity tensor
    */
@@ -2662,8 +2656,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the fourth order symmetric identity tensor, for the informed
-   * dimension.
+   * Returns the fourth order symmetric identity tensor, for the informed dimension.
    * 
    * @param dim the dimension
    * @return the fourth order symmetric identity tensor
@@ -2680,10 +2673,8 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the fourth order symmetric identity tensor mounted from the
-   * informed second-order identity tensor. This method should be called by
-   * specific analysis models. For example, a stress-plane analysis model should
-   * call this method using a reduced second-order identity tensor.
+   * Returns the fourth order symmetric identity tensor mounted from the informed second-order identity tensor. This method should be called by
+   * specific analysis models. For example, a stress-plane analysis model should call this method using a reduced second-order identity tensor.
    * 
    * <P>id =<br>
    * | 1 0 0 |<br>
@@ -2706,8 +2697,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the fourth order symmetric identity tensor, for the default
-   * dimension 3.
+   * Returns the fourth order symmetric identity tensor, for the default dimension 3.
    * 
    * @return the fourth order symmetric identity tensor
    */
@@ -2717,8 +2707,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the fourth order skew-symmetric identity tensor, for the informed
-   * dimension.
+   * Returns the fourth order skew-symmetric identity tensor, for the informed dimension.
    * 
    * @param dim the dimension
    * @return the fourth order skew-symmetric identity tensor
@@ -2735,8 +2724,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the fourth order skew-symmetric identity tensor, for the default
-   * dimension 3.
+   * Returns the fourth order skew-symmetric identity tensor, for the default dimension 3.
    * 
    * @return the fourth order skew-symmetric identity tensor
    */
@@ -2746,10 +2734,8 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the fourth order skew-symmetric identity tensor mounted from the
-   * informed second-order identity tensor. This method should be called by
-   * specific analysis models. For example, a stress-plane analysis model should
-   * call this method using a reduced second-order identity tensor.
+   * Returns the fourth order skew-symmetric identity tensor mounted from the informed second-order identity tensor. This method should be called by
+   * specific analysis models. For example, a stress-plane analysis model should call this method using a reduced second-order identity tensor.
    * 
    * <P>id =<br>
    * | 1 0 0 |<br>
@@ -2772,8 +2758,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Return the trace of this tensor. Must be a second order tensor! The Unit
-   * Testing was performed in this method.
+   * Return the trace of this tensor. Must be a second order tensor! The Unit Testing was performed in this method.
    * 
    * @return the trace of this tensor
    */
@@ -2804,9 +2789,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the transposition of this tensor. 
-   * It is limited to second order tensors! 
-   * The Unit Testing was performed in this method.
+   * Returns the transposition of this tensor. It is limited to second order tensors! The Unit Testing was performed in this method.
    * 
    * @return the transposed tensor
    */
@@ -2825,22 +2808,16 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns a sub-tensor of this tensor. The sub-tensor is identified by means
-   * of two arrays, containing the initial and final values of its indexes
+   * Returns a sub-tensor of this tensor. The sub-tensor is identified by means of two arrays, containing the initial and final values of its indexes
    * inside the global tensor.
    * 
    * <P>Ex1: Second-order tensor with dimension 4
    * 
-   * <P>S = | 1 2 3 0 |
-   *        | 4 5 6 0 |
-   *        | 7 8 9 0 |
-   *        | 0 0 0 101 |
+   * <P>S = | 1 2 3 0 | | 4 5 6 0 | | 7 8 9 0 | | 0 0 0 101 |
    * 
    * <P>The command getSubTensor({1, 1}, {3, 3}) returns the tensor
    * 
-   * <P>S1 = | 1 2 3 |
-   *         | 4 5 6 |
-   *         | 7 8 9 |
+   * <P>S1 = | 1 2 3 | | 4 5 6 | | 7 8 9 |
    * 
    * <P>while the command getSubTensor({4, 4}, {4, 4}) return the tensor
    * 
@@ -2886,9 +2863,9 @@ public class Tensor implements Serializable {
       // The dimension of the second index of this tensor
       int dimJ = this.getDimension()[0];
       // The dimension of the third index of this tensor
-      //int dimK = this.getDimension()[0];
+      // int dimK = this.getDimension()[0];
       // The dimension of the fourth index of this tensor
-      //int dimL = this.getDimension()[0];
+      // int dimL = this.getDimension()[0];
 
       // The initial value of the first index
       int iIn = initialInd[0];
@@ -2921,8 +2898,7 @@ public class Tensor implements Serializable {
 
       for (int i = iIn; i < iF + 1; i++) {
         for (int j = jIn; j < jF + 1; j++) {
-          this.getTensor().copySubMatrix((i - 1) * dimI + kIn - 1, (j - 1) * dimJ + kIn - 1, rK, rL, (i - iIn) * rK,
-              (j - jIn) * rL, targetMatrix);
+          this.getTensor().copySubMatrix((i - 1) * dimI + kIn - 1, (j - 1) * dimJ + kIn - 1, rK, rL, (i - iIn) * rK, (j - jIn) * rL, targetMatrix);
         }
       }
 
@@ -2933,10 +2909,8 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Put the tensor "subTensor" inside this tensor. The position of the
-   * sub-tensor insided the target tensor is given by two arrays containing the
-   * initial and final values of the sub-tensor indexes inside the global
-   * tensor.
+   * Put the tensor "subTensor" inside this tensor. The position of the sub-tensor insided the target tensor is given by two arrays containing the
+   * initial and final values of the sub-tensor indexes inside the global tensor.
    * 
    * @param subTensor The sub-tensor
    * @param initialInd The initial values of the indexes of the sub-tensor w.r.t. the global tensor
@@ -2972,9 +2946,9 @@ public class Tensor implements Serializable {
       // The dimension of the second index of this tensor
       int dimJ = this.getDimension()[0];
       // The dimension of the third index of this tensor
-      //int dimK = this.getDimension()[0];
+      // int dimK = this.getDimension()[0];
       // The dimension of the fourth index of this tensor
-      //int dimL = this.getDimension()[0];
+      // int dimL = this.getDimension()[0];
 
       // The initial value of the first index
       int iIn = initialInd[0];
@@ -2993,9 +2967,9 @@ public class Tensor implements Serializable {
       // The final value of the fourth index
       int lF = finalInd[3];
       // The range of the first index
-      //int rI = iF - iIn + 1;
+      // int rI = iF - iIn + 1;
       // The range of the second index
-      //int rJ = jF - jIn + 1;
+      // int rJ = jF - jIn + 1;
       // The range of the third index
       int rK = kF - kIn + 1;
       // The range of the fourth index
@@ -3005,16 +2979,14 @@ public class Tensor implements Serializable {
 
       for (int i = iIn; i < iF + 1; i++) {
         for (int j = jIn; j < jF + 1; j++) {
-          subTensor.getTensor().copySubMatrix((i - iIn) * rK, (j - jIn) * rL, rK, rL, (i - 1) * dimI + kIn - 1,
-              (j - 1) * dimJ + kIn - 1, targetMatrix);
+          subTensor.getTensor().copySubMatrix((i - iIn) * rK, (j - jIn) * rL, rK, rL, (i - 1) * dimI + kIn - 1, (j - 1) * dimJ + kIn - 1, targetMatrix);
         }
       }
     }
   }
 
   /**
-   * Returns the trace of the stress tensor (or of the micro-deformation
-   * tensor), contained in the generalized stress tensor (or strain tensor) with
+   * Returns the trace of the stress tensor (or of the micro-deformation tensor), contained in the generalized stress tensor (or strain tensor) with
    * order 2 and dimension 6.
    * 
    * @return trace
@@ -3030,9 +3002,8 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the trace of the couple-stress tensor (or of the micro-curvature
-   * tensor), contained in the generalized stress tensor (or strain tensor) with
-   * order 2 and dimension 6.
+   * Returns the trace of the couple-stress tensor (or of the micro-curvature tensor), contained in the generalized stress tensor (or strain tensor)
+   * with order 2 and dimension 6.
    * 
    * @return trace
    */
@@ -3047,17 +3018,13 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns a sub-tensor of this generalized second-order or fourth-order
-   * tensor of the micro-polar continuum theory.
+   * Returns a sub-tensor of this generalized second-order or fourth-order tensor of the micro-polar continuum theory.
    * 
-   * <P>The generalized strain or stress tensor (second-order) is represented by a
-   * 6x6 matrix; its sub-tensors, represented by 3x3 matrices are the strain (or
-   * stress) and the micro-curvature (or couple-stress) tensors.
+   * <P>The generalized strain or stress tensor (second-order) is represented by a 6x6 matrix; its sub-tensors, represented by 3x3 matrices are the
+   * strain (or stress) and the micro-curvature (or couple-stress) tensors.
    * 
-   * <P>The generalized constitutive operator, a fourth-order tensor with dimension
-   * 6, is represented by a 36x36 matrix. Its sub-tensors, fourth-order tensors
-   * with dimension 3, represented by 9x9 matrices are the constitutive
-   * operators A and C
+   * <P>The generalized constitutive operator, a fourth-order tensor with dimension 6, is represented by a 36x36 matrix. Its sub-tensors, fourth-order
+   * tensors with dimension 3, represented by 9x9 matrices are the constitutive operators A and C
    * 
    * @param n indicates the first or the second sub-tensor
    * @return the sub-tensor
@@ -3115,11 +3082,9 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Set the sub-tensors of this generalized second-order tensor of the
-   * micro-polar theory. The generalized tensor is represented by a 6x6 matrix
-   * while its two sub-tensors by two 3x3 matrices. The first sub-tensor
-   * contains the stress or strain tensor, while the second one the
-   * couple-stress or micro-curvature tensor.
+   * Set the sub-tensors of this generalized second-order tensor of the micro-polar theory. The generalized tensor is represented by a 6x6 matrix
+   * while its two sub-tensors by two 3x3 matrices. The first sub-tensor contains the stress or strain tensor, while the second one the couple-stress
+   * or micro-curvature tensor.
    * 
    * @param t the sub-tensor
    * @param n the sub-tensor position
@@ -3145,8 +3110,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the sub-tensor of this tensor, contained in the first 3 x 3
-   * quadrant of the matrix representation of this tensor.
+   * Returns the sub-tensor of this tensor, contained in the first 3 x 3 quadrant of the matrix representation of this tensor.
    * 
    * @return the sub-tensor
    */
@@ -3161,8 +3125,7 @@ public class Tensor implements Serializable {
   }
 
   /**
-   * Returns the sub-tensor of this tensor, contained in the fourth 3 x 3
-   * quadrant of the matrix representation of this tensor.
+   * Returns the sub-tensor of this tensor, contained in the fourth 3 x 3 quadrant of the matrix representation of this tensor.
    * 
    * @return the sub-tensor
    */

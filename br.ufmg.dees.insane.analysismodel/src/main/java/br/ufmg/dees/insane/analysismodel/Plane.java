@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 import java.util.ArrayList;
@@ -172,45 +173,13 @@ public abstract class Plane extends AnalysisModel {
     double exy = s.getElement(2);
     double angle = 0.0;
 
-    if (Math.abs(ex) < Plane.ZERO) {
-      ex = 0.0;
-    }
-    if (Math.abs(ey) < Plane.ZERO) {
-      ey = 0.0;
-    }
-    if (Math.abs(exy) < Plane.ZERO) {
-      exy = 0.0;
-    }
-
-    if (exy > 0.0 && ex > ey) {
-      angle = 0.5 * Math.atan(exy / (ex - ey));
-    } else if (exy < 0.0 && ex > ey) {
-      angle = -0.5 * Math.atan(exy / (ex - ey));
-    } else if (exy > 0.0 && ex < ey) {
-      angle = 0.5 * Math.atan(exy / (ex - ey));
-    } else if (exy == 0.0 && ex < ey) {
-      angle = 0.5 * Math.PI;
-    } else if (exy == 0.0 && ex > ey) {
-      angle = 0.0;
-    } else if (exy == 0.0 && ex < ey) {
-      angle = 0.5 * Math.PI;
-    } else if (exy < 0.0 && ex < ey) {
-      angle = -0.5 * Math.atan(exy / (ex - ey));
-    }
-
+    angle = 0.5 * Math.atan2(exy,(ex - ey));
+    
     return angle;
   }
 
   @Override
   public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
-
-    // [ l1 m1 n1 ] eigenvector 1
-    // eigenVectors = [ l2 m2 n2 ] eigenvector 2
-    // [ l3 m3 n3 ] eigenvector 3
-
-    // [ l1*l1 m1*m1 l1*m1 ]
-    // transfomation = [ l2*l2 m2*m2 l2*m2 ]
-    // [ 2*l1*l2 2*m1*m2 l1*m2+l2*m1 ]
 
     IMatrix te = new IMatrix(3, 3);
     te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
@@ -230,10 +199,6 @@ public abstract class Plane extends AnalysisModel {
 
   @Override
   public IMatrix getStressTransformationMatrix(IMatrix eigenVectors) {
-
-    // [ l1*l1 m1*m1 l1*m1 ]
-    // eigenvectors = [ l2*l2 m2*m2 l2*m2 ]
-    // [ 2*l1*l2 2*m1*m2 l1*m2+l2*m1 ]
 
     IMatrix ts = new IMatrix(3, 3);
     ts.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
@@ -472,6 +437,27 @@ public abstract class Plane extends AnalysisModel {
       return true;
     }
     return false;
+  }
+  
+  @Override
+  public Tensor getDualInternalVariablesOperatorTensorExpanded(Tensor s) {
+    double a = s.getValue(1, 1, 1, 1);
+    double b = s.getValue(1, 1, 2, 2);
+    double c = s.getValue(1, 2, 1, 2);
+    s.setValue(3, 3, 3, 3, a);
+    s.setValue(1, 1, 3, 3, b);
+    s.setValue(2, 2, 3, 3, b);
+    s.setValue(3, 3, 1, 1, b);
+    s.setValue(3, 3, 2, 2, b);
+    s.setValue(1, 3, 1, 3, c);
+    s.setValue(1, 3, 3, 1, c);
+    s.setValue(2, 3, 2, 3, c);
+    s.setValue(2, 3, 3, 2, c);
+    s.setValue(3, 1, 1, 3, c);
+    s.setValue(3, 1, 3, 1, c);
+    s.setValue(3, 2, 2, 3, c);
+    s.setValue(3, 2, 3, 2, c);
+    return s;
   }
 
 }

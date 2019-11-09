@@ -51,7 +51,7 @@ public class ScrdSecantEquilibrium extends ScRotationalDirectionConstitutiveMode
 
   @Override
   public String getLabel() {
-    return "SCRDSecantEquilibrium";
+    return this.getClass().getSimpleName();
   }
 
   @Override

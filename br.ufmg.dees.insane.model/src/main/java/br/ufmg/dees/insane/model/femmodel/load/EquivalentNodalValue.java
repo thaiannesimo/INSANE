@@ -549,7 +549,7 @@ public abstract class EquivalentNodalValue {
       // 3-calcula o valor em coordenadas globais as coordenadas do ponto
       // de gauss
       IVector glCoordFromLocalElem = new IVector(cN.getNumCol());
-      glCoordFromLocalElem.mult(localShape.getShapeFunction(rst, cN), cN);
+      glCoordFromLocalElem.mul(localShape.getShapeFunction(rst, cN), cN);
 
       // B-pega essas coordenadas globais e transforma em coordenadas
       // locais do elemento global
@@ -576,7 +576,7 @@ public abstract class EquivalentNodalValue {
       IVector shapeFunction = masterShape.getShapeFunction(naturalCoords, natCoordsInGlobCoords,
           cartesianNodalCoordsMatrix, incidence);
       IVector displacementOnPoint = new IVector(shapeFunction.getSize());
-      displacementOnPoint.mult(shapeFunction, nodalDisplacement);
+      displacementOnPoint.mul(shapeFunction, nodalDisplacement);
 
       // this.element.getNaturalCoords(new IPoint3d(x, y, z)).getCoords();
 

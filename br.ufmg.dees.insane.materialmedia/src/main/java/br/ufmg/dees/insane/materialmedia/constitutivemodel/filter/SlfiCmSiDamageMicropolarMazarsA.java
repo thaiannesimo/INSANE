@@ -205,6 +205,11 @@ public class SlfiCmSiDamageMicropolarMazarsA extends IsotropicConstitutiveModelF
     // Equivalent strain
     double eqvs = this.getEquivalentStrain(symGammaEigVal);
     cv.put(SlfiCmSiDamageMicropolarMazarsA.EQUIVALENT_STRAIN, eqvs);
+    
+    // Persist the hardening softening potential
+    Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
+    double hspot = aux.getValue();
+    cv.put(SlfiCmSiDamageMicropolarMazarsA.HARDENING_SOFTENING_POTENTIAL, hspot);
 
     // Computing the historical variable.
     double preMaxStrain = (Double) previous.get(SlfiCmSiDamageMicropolarMazarsA.KAPPA);
@@ -264,9 +269,10 @@ public class SlfiCmSiDamageMicropolarMazarsA extends IsotropicConstitutiveModelF
     cv.put(SlfiCmSiDamageMicropolarMazarsA.SDAMAGE, curSDamage);
     cv.put(SlfiCmSiDamageMicropolarMazarsA.TDAMAGE, curTDamage);
 
-    double[] consVar = new double[2];
+    double[] consVar = new double[3];
     consVar[0] = curEqvStrain;
     consVar[1] = curSDamage;
+    consVar[2] = (Double) cv.get(SlfiCmSiDamageMicropolarMazarsA.HARDENING_SOFTENING_POTENTIAL);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
@@ -286,33 +292,36 @@ public class SlfiCmSiDamageMicropolarMazarsA extends IsotropicConstitutiveModelF
    * @return Returns the constitutive variables labels.
    */
   public String[] getConstitutiveVariablesLabels() {
-    String[] labels = new String[2];
-    labels[0] = "EquivalentStrain";
-    labels[1] = "Damage";
+    String[] labels = new String[3];
+    labels[0] = SlfiCmSiDamageMicropolarMazarsA.EQUIVALENT_STRAIN;
+    labels[1] = SlfiCmSiDamageMicropolarMazarsA.SDAMAGE;
+    labels[2] = SlfiCmSiDamageMicropolarMazarsA.HARDENING_SOFTENING_POTENTIAL;
     return labels;
   }
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmSiDamageMicropolarMazarsA.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmSiDamageMicropolarMazarsA.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmSiDamageMicropolarMazarsA.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmSiDamageMicropolarMazarsA.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmSiDamageMicropolarMazarsA.SDAMAGE, 0.0);
+    previous.put(SlfiCmSiDamageMicropolarMazarsA.TDAMAGE, 0.0);
 
-    previous.put(SlfiCmSiDamageMicropolarMazarsA.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmSiDamageMicropolarMazarsA.LOADING_FUNCTION, 0.0);
     double k0 = mat.getDamageLaw().getKappa0();
     previous.put(SlfiCmSiDamageMicropolarMazarsA.KAPPA, k0);
 
-    cv.put(SlfiCmSiDamageMicropolarMazarsA.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmSiDamageMicropolarMazarsA.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmSiDamageMicropolarMazarsA.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmSiDamageMicropolarMazarsA.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmSiDamageMicropolarMazarsA.SDAMAGE, 0.0);
+    cv.put(SlfiCmSiDamageMicropolarMazarsA.TDAMAGE, 0.0);
     previous.put(SlfiCmSiDamageMicropolarMazarsA.GENERALIZED_STRAIN_TENSOR, new Tensor(2, 6));
     previous.put(SlfiCmSiDamageMicropolarMazarsA.GENERALIZED_STRESS_TENSOR, new Tensor(2, 6));
     previous.put(SlfiCmSiDamageMicropolarMazarsA.SYM_STRAIN_EIGENVALUES, new Tensor(2, 3));
     previous.put(SlfiCmSiDamageMicropolarMazarsA.STRESS_EIGENVALUES, new Tensor(2, 3));
     previous.put(SlfiCmSiDamageMicropolarMazarsA.SYM_STRAIN_EIGENVECTORS, new IMatrix(3, 3));
 
-    cv.put(SlfiCmSiDamageMicropolarMazarsA.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmSiDamageMicropolarMazarsA.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmSiDamageMicropolarMazarsA.KAPPA, k0);
+    
+    cv.put(SlfiCmSiDamageMicropolarMazarsA.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

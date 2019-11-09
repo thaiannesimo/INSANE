@@ -36,6 +36,9 @@ import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
+import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
@@ -81,6 +84,9 @@ public abstract class Model extends Observable {
   /** This Model's scalarFunction list. */
   private final ArrayList<ScalarFunction> scalarFunctions = new ArrayList<ScalarFunction>();
 
+  /** This Model's LocalizationDataManager. */
+  private LocalizationAnalysisDataManager LocalizationDataManager;
+  
   /** This Model's ProblemDriver. */
   private ProblemDriver probDriver;
 
@@ -122,6 +128,9 @@ public abstract class Model extends Observable {
 
   /** This Model's Elements list for Triangulation. */
   private final ArrayList<Element> elementsToTriangulation = new ArrayList<Element>();
+
+  /** Variable that warns if elements and nodes are indexed in its lists for faster search. */
+  private boolean indexed;
 
   /**
    * Returns the integration scheme.
@@ -201,6 +210,20 @@ public abstract class Model extends Observable {
    */
   public ArrayList<LoadCombination> getLoadCombinationsList() {
     return (loadCombinations);
+  }
+  
+  /**Return the boolean value of indexed flag.
+   * @return 
+   */
+  public boolean isIndexed() {
+    return indexed;
+  }
+
+  /**Sets the indexed flag.
+   * @param indexed boolean value for the flag
+   */
+  public void setIndexed(boolean indexed) {
+    this.indexed = indexed;
   }
 
   /**
@@ -360,6 +383,22 @@ public abstract class Model extends Observable {
    */
   public void add(ConstitutiveModel cm) {
     this.constitutiveModels.add(cm);
+  }
+  
+  /**
+   * Fill the scalar functions list with the informed list.
+   * @param sf a list of scalar functions
+   */
+  public void addScalarFunctions(ArrayList<ScalarFunction> sf) {
+	  this.scalarFunctions.addAll(sf);
+  }
+  
+  /**
+   * Fill the load combinations list with the informed list.
+   * @param lc a list of load combinations
+   */
+  public void addLoadCombinations(ArrayList<LoadCombination> lc) {
+	  this.loadCombinations.addAll(lc);
   }
 
   /**
@@ -555,12 +594,17 @@ public abstract class Model extends Observable {
    * @return The Element with the specified label.
    */
   public Element getElement(String a) {
-    Element elm;
-    ListIterator<Element> elms = elements.listIterator();
-    while (elms.hasNext()) {
-      elm = elms.next();
-      if (elm.getLabel().equals(a)) {
-        return (elm);
+    if (indexed) {
+      int elmNumber = Integer.parseInt(a);
+      return this.elements.get(elmNumber - 1);
+    } else {
+      Element elm;
+      ListIterator<Element> elms = elements.listIterator();
+      while (elms.hasNext()) {
+        elm = elms.next();
+        if (elm.getLabel().equals(a)) {
+          return (elm);
+        }
       }
     }
     return (null);
@@ -588,12 +632,17 @@ public abstract class Model extends Observable {
    * @return The Node with the specified label.
    */
   public Node getNode(String a) {
-    Node node;
-    ListIterator<Node> nds = nodes.listIterator();
-    while (nds.hasNext()) {
-      node = nds.next();
-      if (node.getLabel().equals(a)) {
-        return (node);
+    if (this.indexed) {
+      int nodeNumber = Integer.parseInt(a);
+      return this.nodes.get(nodeNumber - 1);
+    } else {
+      Node node;
+      ListIterator<Node> nds = nodes.listIterator();
+      while (nds.hasNext()) {
+        node = nds.next();
+        if (node.getLabel().equals(a)) {
+          return (node);
+        }
       }
     }
     return (null);
@@ -790,6 +839,14 @@ public abstract class Model extends Observable {
     }
     return null;
   }
+  
+  /**
+   * Add the informed degenerations to the list.
+   * @param dgs a list of degenerations
+   */
+  public void addDegenerations(ArrayList<Degeneration> dgs) {
+    this.degenerations.addAll(dgs);
+  }
 
   /**
    * Returns the material list of this Model.
@@ -814,6 +871,13 @@ public abstract class Model extends Observable {
     }
     return null;
   }
+  
+  /**
+   * The the informed materials to the list.
+   */
+  public void addMaterials(ArrayList<Material> materials) {
+    this.materials.addAll(materials);
+  }
 
   /**
    * Returns the ConstitutiveModel list of this Model.
@@ -832,7 +896,7 @@ public abstract class Model extends Observable {
     ListIterator<ConstitutiveModel> cms = this.getConstitutiveModelsList().listIterator();
     while (cms.hasNext()) {
       ConstitutiveModel cm = cms.next();
-      if (cm.getLabel().equals(label)) {
+      if (cm.getLabel().equals(label)) { 
         return cm;
       }
     }
@@ -931,6 +995,31 @@ public abstract class Model extends Observable {
    */
   public double getPenaltyParameter() {
     return penaltyParameter;
+  }
+  
+  /**
+   * Return an instance of the class Model.
+   * @param st a string defining the model
+   * @return an instance of the class model
+   */
+  public static Model createInstance(String st) {
+    
+    if (st.equals(MeshfreeModel.class.getSimpleName())) {
+      return new MeshfreeModel();
+    } 
+    if (st.equals(SmoothedPimMeshfreeModel.class.getSimpleName())) {
+      return new SmoothedPimMeshfreeModel();
+    }
+    
+    return null;
+  }
+
+  public LocalizationAnalysisDataManager getLocalizationDataManager() {
+    return LocalizationDataManager;
+  }
+
+  public void setLocalizationDataManager(LocalizationAnalysisDataManager localizationDataManager) {
+    LocalizationDataManager = localizationDataManager;
   }
 
 }

@@ -48,7 +48,7 @@ public class Line3D extends Line {
 
   @Override
   public String getLabel() {
-    return "Line_3D";
+    return this.getClass().getSimpleName();
   }
 
   @Override

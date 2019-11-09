@@ -168,12 +168,13 @@ public class IVector implements Serializable, Cloneable {
    */
   public final void add(IVector vector) {
 
-    if (this.size != vector.getSize()) {
+    if (this.getSize() != vector.getSize()) {
       throw (new MismatchedSizeException());
     }
 
     for (int i = 0; i < this.size; i++) {
-      this.vector[i] = this.vector[i] + vector.getElement(i);
+      double aux = this.getElement(i) + vector.getElement(i);
+      this.setElement(i, aux);
     }
   }
 
@@ -301,7 +302,7 @@ public class IVector implements Serializable, Cloneable {
    * @param index the index of the element to retrieve (zero indexed)
    * @return the value at the indexed element
    */
-  public final double getElement(int index) {
+  public double getElement(int index) {
     return this.vector[index];
   }
 
@@ -499,39 +500,13 @@ public class IVector implements Serializable, Cloneable {
   /**
    * Multiplies the transpose of vector v1 (ie, v1 becomes a row vector with
    * respect to the multiplication) times matrix m1 and places the result into
-   * this vector (this = transpose(v1)*m1).
-   * 
-   * @param m1 The matrix in the multiplication
-   * @param v1 The vector that is temporarily transposed
-   */
-  public final void mul(IVector v1, IMatrix m1) {
-
-    if (m1.getNumRow() != v1.getSize()) {
-      throw (new MismatchedSizeException());
-    }
-    if (this.size != m1.getNumCol()) {
-      throw (new MismatchedSizeException());
-    }
-
-    for (int i = 0; i < v1.getSize(); i++) {
-      double sum = 0;
-      for (int j = 0; j < m1.getNumCol(); j++) {
-        sum = sum + v1.getElement(j) * m1.getElement(j, i);
-      }
-      this.vector[i] = sum;
-    }
-  }
-
-  /**
-   * Multiplies the transpose of vector v1 (ie, v1 becomes a row vector with
-   * respect to the multiplication) times matrix m1 and places the result into
    * this vector (this = transpose(v1)*m1). !!! See the differences from
    * mul(IVector v1, IMatrix m1) !!!
    * 
    * @param m1 The matrix in the multiplication
    * @param v1 The vector that is temporarily transposed
    */
-  public final void mult(IVector v1, IMatrix m1) {
+  public final void mul(IVector v1, IMatrix m1) {
 
     if (m1.getNumRow() != v1.getSize()) {
       throw (new MismatchedSizeException());
@@ -552,7 +527,7 @@ public class IVector implements Serializable, Cloneable {
   /**
    * Negates the value of this vector: this = -this.
    */
-  public final void negate() {
+  public void negate() {
     for (int i = 0; i < this.size; i++) {
       this.vector[i] = this.vector[i] * -1;
     }
@@ -875,7 +850,7 @@ public class IVector implements Serializable, Cloneable {
    * @param index the index if the element to modify (zero indexed)
    * @param value the new vector element value
    */
-  public final void setElement(int index, double value) {
+  public void setElement(int index, double value) {
     this.vector[index] = value;
   }
 
@@ -885,7 +860,7 @@ public class IVector implements Serializable, Cloneable {
    * @param index the index if the element to modify (zero indexed)
    * @param value to be added
    */
-  public final void addElement(int index, double value) {
+  public void addElement(int index, double value) {
     this.vector[index] += value;
   }
 
@@ -931,11 +906,11 @@ public class IVector implements Serializable, Cloneable {
    * @param vector the other vector
    */
   public final void sub(IVector vector) {
-
+    
     if (this.size != vector.getSize()) {
       throw (new MismatchedSizeException("this vector size = " + this.size + " argument vector size = " + vector.size));
     }
-
+    
     for (int i = 0; i < this.size; i++) {
       this.vector[i] = this.vector[i] - vector.getElement(i);
     }

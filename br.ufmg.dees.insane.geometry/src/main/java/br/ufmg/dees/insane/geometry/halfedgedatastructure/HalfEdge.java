@@ -146,4 +146,33 @@ public class HalfEdge implements Serializable {
   public LinkedList<Vertex> getInternalVertices() {
     return internalVertices;
   }
+  
+  /**
+   * Check if this half-edge belongs to an outer edge.
+   * @return true if the h-e belongs to an outer edge
+   */
+  public boolean isOuter() {
+    
+    //The condition
+    boolean isOuter = false;
+    
+    if (this.edge.getRightHalfEdge() == null) {
+      return true;
+    } else if (this.edge.getRightHalfEdge().getLoop() == null) {
+      return true;
+    } else if (this.edge.getRightHalfEdge().getLoop().getFace() == null) {
+      return true;
+    }
+    
+    if (this.edge.getLeftHalfEdge() == null) {
+      return true;
+    } else if (this.edge.getLeftHalfEdge().getLoop() == null) {
+      return true;
+    } else if (this.edge.getLeftHalfEdge().getLoop().getFace() == null) {
+      return true;
+    }
+    
+    return isOuter;
+    
+  }
 }

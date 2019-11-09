@@ -187,6 +187,7 @@ public class INotePad extends JFrame implements ActionListener {
     panelTextArea = new JPanel(new BorderLayout());
     textArea = new JTextArea();
     scroll = new JScrollPane(textArea);
+    // textArea.setFont(new java.awt.Font("Monospaced", 0, 14));
     panelTextArea.add(scroll, "Center");
 
     panel = new JPanel(new BorderLayout());

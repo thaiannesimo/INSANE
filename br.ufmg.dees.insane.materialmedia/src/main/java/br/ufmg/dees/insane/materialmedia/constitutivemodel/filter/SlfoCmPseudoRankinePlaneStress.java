@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.PseudoRankineDamage;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.PseudoRankineDamage;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -530,11 +530,11 @@ public class SlfoCmPseudoRankinePlaneStress extends SlfoCmPseudoRankine implemen
     previous.put(SlfoCmPseudoRankinePlaneStress.INTEGRITY_TENSOR, integrity);
     previous.put(SlfoCmPseudoRankinePlaneStress.THERMODYNAMIC_FORCES, strp);
     previous.put(SlfoCmPseudoRankinePlaneStress.HARDENING_SOFTENING_MOD, strp);
-    previous.put(SlfoCmPseudoRankinePlaneStress.HARDENING_SOFTENING_VAR, new Double(0.0));
-    previous.put(SlfoCmPseudoRankinePlaneStress.HISTORICAL_VAR, new Double(0.0));
-    previous.put(SlfoCmPseudoRankinePlaneStress.SURFACE_FUNCTION, new Double(0.0));
+    previous.put(SlfoCmPseudoRankinePlaneStress.HARDENING_SOFTENING_VAR, 0.0);
+    previous.put(SlfoCmPseudoRankinePlaneStress.HISTORICAL_VAR, 0.0);
+    previous.put(SlfoCmPseudoRankinePlaneStress.SURFACE_FUNCTION, 0.0);
 
-    previous.put(SlfoCmPseudoRankinePlaneStress.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfoCmPseudoRankinePlaneStress.LOADING_FUNCTION, 0.0);
     double k0 = r0;
     previous.put(SlfoCmPseudoRankinePlaneStress.KAPPA, k0);
 
@@ -545,11 +545,11 @@ public class SlfoCmPseudoRankinePlaneStress extends SlfoCmPseudoRankine implemen
     cv.put(SlfoCmPseudoRankinePlaneStress.INTEGRITY_TENSOR, integrity);
     cv.put(SlfoCmPseudoRankinePlaneStress.THERMODYNAMIC_FORCES, strp);
     cv.put(SlfoCmPseudoRankinePlaneStress.HARDENING_SOFTENING_MOD, strp);
-    cv.put(SlfoCmPseudoRankinePlaneStress.HARDENING_SOFTENING_VAR, new Double(0.0));
-    cv.put(SlfoCmPseudoRankinePlaneStress.HISTORICAL_VAR, new Double(0.0));
-    cv.put(SlfoCmPseudoRankinePlaneStress.SURFACE_FUNCTION, new Double(0.0));
+    cv.put(SlfoCmPseudoRankinePlaneStress.HARDENING_SOFTENING_VAR, 0.0);
+    cv.put(SlfoCmPseudoRankinePlaneStress.HISTORICAL_VAR, 0.0);
+    cv.put(SlfoCmPseudoRankinePlaneStress.SURFACE_FUNCTION, 0.0);
 
-    cv.put(SlfoCmPseudoRankinePlaneStress.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfoCmPseudoRankinePlaneStress.LOADING_FUNCTION, 0.0);
     cv.put(SlfoCmPseudoRankinePlaneStress.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));

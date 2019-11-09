@@ -46,6 +46,7 @@ public class HardeningLawLinear extends InelasticLaw implements Serializable {
    * Constructs a HSELinear.
    */
   public HardeningLawLinear() {
+    super.setInelasticLawValues(getParametersDefault());
     this.setLabel("HSELinear");
   }
 
@@ -56,11 +57,20 @@ public class HardeningLawLinear extends InelasticLaw implements Serializable {
   public HardeningLawLinear(HashMap<String, Double> parameters) {
     this.setLabel("HSELinear");
     super.setInelasticLawValues(parameters);
-
     this.setInelaticModulus(parameters.get(InelasticLaw.HARDENING_MODULUS));
     super.setKappa0((parameters.get(InelasticLaw.FY)) / (parameters.get(InelasticLaw.ELASTIC_MODULUS)));
   }
 
+  /**
+   * Constructs a HSELinear.
+   * @param inelaticModulus the hardening/softening to set.
+   */
+  public HardeningLawLinear(double inelaticModulus) {
+    super.setInelasticLawValues(getParametersDefault());
+    this.setLabel("HSELinear");
+    this.setInelaticModulus(inelaticModulus);
+  }
+  
   /**
    * Return the list of parameters default.
    * @return the list of parameters default.
@@ -71,15 +81,6 @@ public class HardeningLawLinear extends InelasticLaw implements Serializable {
     parametersDefault.put(InelasticLaw.FY, 2.0);
     parametersDefault.put(InelasticLaw.ELASTIC_MODULUS, 20000.0);
     return parametersDefault;
-  }
-
-  /**
-   * Constructs a HSELinear.
-   * @param inelaticModulus the hardening/softening to set.
-   */
-  public HardeningLawLinear(double inelaticModulus) {
-    this.setLabel("HSELinear");
-    this.setInelaticModulus(inelaticModulus);
   }
 
   @Override
@@ -94,7 +95,13 @@ public class HardeningLawLinear extends InelasticLaw implements Serializable {
 
   @Override
   public double getDamage(double eps) {
-    throw new UnsupportedOperationException("Operation not supported");
+    double d = 0.0;
+    double k0 = this.getKappa0();
+    double e0 = this.getInelasticLawValues().get(InelasticLaw.ELASTIC_MODULUS);
+    if (eps > k0) {
+      d = 1.0 - (1.0 / (eps * e0)) * (k0 * e0 + (hardeningModulus * (eps - k0)));
+    }
+    return d;
   }
 
   /**

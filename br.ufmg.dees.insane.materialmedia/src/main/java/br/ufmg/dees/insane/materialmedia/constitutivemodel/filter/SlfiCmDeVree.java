@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.materialmedia.constitutivemodel.filter;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.DeVreeMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.DeVreeMaterial;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -193,6 +193,8 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
     }
 
     this.unLoadLaw(e, am, mat, cv, previous);
+    Tensor stressTensor = computeStress(am, mat, cv);
+    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stressTensor);
   }
 
   /**
@@ -281,34 +283,34 @@ public class SlfiCmDeVree extends IsotropicConstitutiveModelFilter implements Se
    */
   public String[] getConstitutiveVariablesLabels() {
     String[] labels = new String[3];
-    labels[0] = "EquivalentStrain";
-    labels[1] = "Damage";
-    labels[2] = "HardeningSofteningPotential";
+    labels[0] = SlfiCmDeVree.EQUIVALENT_STRAIN;
+    labels[1] = SlfiCmDeVree.SDAMAGE;
+    labels[2] = SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL;
     return labels;
   }
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmDeVree.EQUIVALENT_STRAIN, new Double(0.0));
-    previous.put(SlfiCmDeVree.SDAMAGE, new Double(0.0));
-    previous.put(SlfiCmDeVree.TDAMAGE, new Double(0.0));
+    previous.put(SlfiCmDeVree.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmDeVree.SDAMAGE, 0.0);
+    previous.put(SlfiCmDeVree.TDAMAGE, 0.0);
 
-    previous.put(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    previous.put(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
-    previous.put(SlfiCmDeVree.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfiCmDeVree.LOADING_FUNCTION, 0.0);
     double k0 = ((DeVreeMaterial) mat).getDamageLaw().getKappa0();
     previous.put(SlfiCmDeVree.KAPPA, k0);
 
-    cv.put(SlfiCmDeVree.EQUIVALENT_STRAIN, new Double(0.0));
-    cv.put(SlfiCmDeVree.SDAMAGE, new Double(0.0));
-    cv.put(SlfiCmDeVree.TDAMAGE, new Double(0.0));
+    cv.put(SlfiCmDeVree.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmDeVree.SDAMAGE, 0.0);
+    cv.put(SlfiCmDeVree.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
     cv.put(SlfiCmDeVree.STRAIN_TENSOR, strcv);
 
-    cv.put(SlfiCmDeVree.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfiCmDeVree.LOADING_FUNCTION, 0.0);
     cv.put(SlfiCmDeVree.KAPPA, k0);
 
-    cv.put(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    cv.put(SlfiCmDeVree.HARDENING_SOFTENING_POTENTIAL, 0.0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));

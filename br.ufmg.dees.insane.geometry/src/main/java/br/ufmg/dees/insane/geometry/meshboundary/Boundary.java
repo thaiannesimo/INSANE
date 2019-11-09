@@ -51,7 +51,7 @@ import java.util.LinkedList;
  * A class to represent the boundary of a plane region.
  * 
  * @author Gabriel Neves Alves Ferreira, Roque Luiz da Silva Pitangueira, Samuel Silva Penna
- * @since February, 2015.
+ * @since February 2015, modified on july 2017 by Lapo Gori
  */
 public class Boundary {
 
@@ -59,15 +59,25 @@ public class Boundary {
   private HalfEdgeDataStructure newDataStructure;
   private LinkedList<IPoint3d> boundaryNodes = new LinkedList<IPoint3d>();
   private LinkedList<Hole> holes = new LinkedList<Hole>();
+  
+  /**
+   * The list of vertices of the original data structure. This list is 
+   * used to preserve the initial numbering of the vertices. Otherwise 
+   * some methods related to the discrete models generation are not 
+   * able to properly treat the essential boundary conditions.
+   */
+  private LinkedList<Vertex> originalVertices;
 
   /**
    * The default constructor.
    * 
    * @param dataStructure The dataStructure to be set.
    */
+  @SuppressWarnings("unchecked")
   public Boundary(HalfEdgeDataStructure dataStructure) {
     super();
     this.originalDataStructure = dataStructure;
+    this.originalVertices = (LinkedList<Vertex>) dataStructure.getVerticesList().clone();
   }
 
   /**
@@ -121,7 +131,7 @@ public class Boundary {
       }
 
       curve.setNParts(np);
-      for (int k = 0; k < np; k++) {
+      for (int k = 0; k <= np; k++) {
         boolean add = false;
         if (boundaryNodes.isEmpty()) {
           add = true;
@@ -242,7 +252,8 @@ public class Boundary {
       for (int i = 0; i < faceAux.getLoopList().getFirst().getHalfEdgeList().size(); i++) {
 
         double edgeLenght = faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getLength();
-
+        //TODO Don't know the purpose of this code block. Commented because it was giving some 
+        //problems in the random vertex generations for PIM
         try {
           faceAux.getLoopList().getFirst().getHalfEdgeList().get(i).getEdge().getShapeCurve().setNParts(150);
           edgeLenght = 0;
@@ -415,9 +426,14 @@ public class Boundary {
     }
 
     newDataStructure = new HalfEdgeDataStructure();
+    newDataStructure.setVerticesList(this.originalVertices);
     ConstructVertex opMv = new ConstructVertex(newDataStructure);
     for (int i = 0; i < boundaryNodes.size(); i++) {
-      opMv.addVertex(boundaryNodes.get(i));
+      //Before creating a new vertex, a verification is made to check if it already exist
+      boolean isVertex = newDataStructure.verifyVertex(boundaryNodes.get(i), 0.000000001, 0.000000001, 0.000000001);
+      if (isVertex) {
+        opMv.addVertex(boundaryNodes.get(i));
+      }
     }
 
     computeHoles(l);

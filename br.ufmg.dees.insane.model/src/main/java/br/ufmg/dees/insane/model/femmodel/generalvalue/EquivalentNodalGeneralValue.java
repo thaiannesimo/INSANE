@@ -474,7 +474,7 @@ public abstract class EquivalentNodalGeneralValue {
 					// do ponto de gauss
 					IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
 					IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
-					glCoordFromLocalElemOld.mult(femShapeFunction, cN);
+					glCoordFromLocalElemOld.mul(femShapeFunction, cN);
 
 					IVector glCoordFromLocalElem = new IVector(3);
 					for (int a = 0; a < 2; a++) {
@@ -554,7 +554,7 @@ public abstract class EquivalentNodalGeneralValue {
 					// 3-calcula o valor em coordenadas globais as coordenadas
 					// do ponto de gauss
 					IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
-					glCoordFromLocalElemOld.mult(localShape.getShapeFunction(rst, cN), cN);
+					glCoordFromLocalElemOld.mul(localShape.getShapeFunction(rst, cN), cN);
 
 					IVector glCoordFromLocalElem = new IVector(3);
 					for (int a = 0; a < 2; a++) {
@@ -637,7 +637,7 @@ public abstract class EquivalentNodalGeneralValue {
 					// 3-calcula o valor em coordenadas globais as coordenadas
 					// do ponto de gauss
 					IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
-					glCoordFromLocalElemOld.mult(localShape.getShapeFunction(rst, cN), cN);
+					glCoordFromLocalElemOld.mul(localShape.getShapeFunction(rst, cN), cN);
 
 					IVector glCoordFromLocalElem = new IVector(3);
 					for (int a = 0; a < 2; a++) {
@@ -720,7 +720,7 @@ public abstract class EquivalentNodalGeneralValue {
 					// 3-calcula o valor em coordenadas globais as coordenadas
 					// do ponto de gauss
 					IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
-					glCoordFromLocalElemOld.mult(localShape.getShapeFunction(rst, cN), cN);
+					glCoordFromLocalElemOld.mul(localShape.getShapeFunction(rst, cN), cN);
 
 					IVector glCoordFromLocalElem = new IVector(3);
 					for (int a = 0; a < 2; a++) {
@@ -798,7 +798,7 @@ public abstract class EquivalentNodalGeneralValue {
 					cNL2.setElement(1, 0, this.element.getIncidence().get(1).getX());
 					cNL2.setElement(1, 1, this.element.getIncidence().get(1).getY());
 					IVector pointL2 = new IVector(2);
-					pointL2.mult(nL2, cNL2);
+					pointL2.mul(nL2, cNL2);
 					double[] rst = this.element.getNaturalCoords(new IPoint3d(pointL2.getElement(0), pointL2.getElement(1), 0.0)).getCoords();
 					// finish point
 
@@ -819,7 +819,7 @@ public abstract class EquivalentNodalGeneralValue {
 					// do ponto de gauss
 					IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
 					IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
-					glCoordFromLocalElemOld.mult(femShapeFunction, cN);
+					glCoordFromLocalElemOld.mul(femShapeFunction, cN);
 
 					IVector glCoordFromLocalElem = new IVector(3);
 					for (int a = 0; a < 2; a++) {
@@ -830,6 +830,7 @@ public abstract class EquivalentNodalGeneralValue {
 					} else {
 						glCoordFromLocalElem.setElement(2, 0);
 					}
+
 
 					// B-pega essas coordenadas globais e transforma em
 					// coordenadas locais do elemento global
@@ -895,7 +896,7 @@ public abstract class EquivalentNodalGeneralValue {
 					cNL2.setElement(1, 0, this.element.getIncidence().get(2).getX());
 					cNL2.setElement(1, 1, this.element.getIncidence().get(2).getY());
 					IVector pointL2 = new IVector(2);
-					pointL2.mult(nL2, cNL2);
+					pointL2.mul(nL2, cNL2);
 					double[] rst = this.element.getNaturalCoords(new IPoint3d(pointL2.getElement(0), pointL2.getElement(1), 0.0)).getCoords();
 					// finish point
 
@@ -913,7 +914,7 @@ public abstract class EquivalentNodalGeneralValue {
 					// 3-calcula o valor em coordenadas globais as coordenadas
 					// do ponto de gauss
 					IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
-					glCoordFromLocalElemOld.mult(localShape.getShapeFunction(rst, cN), cN);
+					glCoordFromLocalElemOld.mul(localShape.getShapeFunction(rst, cN), cN);
 
 					IVector glCoordFromLocalElem = new IVector(3);
 					for (int a = 0; a < 2; a++) {
@@ -988,7 +989,7 @@ public abstract class EquivalentNodalGeneralValue {
 					cNL2.setElement(1, 0, this.element.getIncidence().get(0).getX());
 					cNL2.setElement(1, 1, this.element.getIncidence().get(0).getY());
 					IVector pointL2 = new IVector(2);
-					pointL2.mult(nL2, cNL2);
+					pointL2.mul(nL2, cNL2);
 					double[] rst = this.element.getNaturalCoords(new IPoint3d(pointL2.getElement(0), pointL2.getElement(1), 0.0)).getCoords();
 					// finish point
 
@@ -1006,7 +1007,7 @@ public abstract class EquivalentNodalGeneralValue {
 					// 3-calcula o valor em coordenadas globais as coordenadas
 					// do ponto de gauss
 					IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
-					glCoordFromLocalElemOld.mult(localShape.getShapeFunction(rst, cN), cN);
+					glCoordFromLocalElemOld.mul(localShape.getShapeFunction(rst, cN), cN);
 
 					IVector glCoordFromLocalElem = new IVector(3);
 					for (int a = 0; a < 2; a++) {
@@ -1484,7 +1485,7 @@ public abstract class EquivalentNodalGeneralValue {
 				// ponto de gauss
 				IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
 				IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
-				glCoordFromLocalElemOld.mult(femShapeFunction, cN);
+				glCoordFromLocalElemOld.mul(femShapeFunction, cN);
 
 				IVector glCoordFromLocalElem = new IVector(3);
 //				for (int a = 0; a < 2; a++) {
@@ -1593,7 +1594,7 @@ public abstract class EquivalentNodalGeneralValue {
 				// ponto de gauss
 				IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
 				IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
-				glCoordFromLocalElemOld.mult(femShapeFunction, cN);
+				glCoordFromLocalElemOld.mul(femShapeFunction, cN);
 
 				IVector glCoordFromLocalElem = new IVector(3);
 //				for (int a = 0; a < 2; a++) {
@@ -1697,7 +1698,7 @@ public abstract class EquivalentNodalGeneralValue {
 				// ponto de gauss
 				IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
 				IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
-				glCoordFromLocalElemOld.mult(femShapeFunction, cN);
+				glCoordFromLocalElemOld.mul(femShapeFunction, cN);
 
 				IVector glCoordFromLocalElem = new IVector(3);
 //				for (int a = 0; a < 2; a++) {
@@ -1801,7 +1802,7 @@ public abstract class EquivalentNodalGeneralValue {
 				// ponto de gauss
 				IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
 				IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
-				glCoordFromLocalElemOld.mult(femShapeFunction, cN);
+				glCoordFromLocalElemOld.mul(femShapeFunction, cN);
 
 				IVector glCoordFromLocalElem = new IVector(3);
 //				for (int a = 0; a < 2; a++) {
@@ -2014,24 +2015,13 @@ public abstract class EquivalentNodalGeneralValue {
 		for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
 			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-			double[] rst = getParentElementNaturalCoords(naturalCoords); // natural
-			// coordinates
-			// in
-			// the
-			// parent
-			// element
-			// system
+			double[] rst = getParentElementNaturalCoords(naturalCoords); // natural coordinates in
+			                                                            // the parent element system
 
 			IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
 
-			double j = this.getTransformationFactor(naturalCoords); // The
-			// transformation
-			// factor
-			// between
-			// global
-			// and value
-			// natural
-			// system
+			double j = this.getTransformationFactor(naturalCoords); // The transformation factor
+			                                                        // between global and value natural system
 
 			if (element.getAnalysisModel() instanceof Axisymmetric) {
 				j *= this.getAxisymmetricFactor(naturalCoords);
@@ -2334,7 +2324,7 @@ public abstract class EquivalentNodalGeneralValue {
 					cNL2.setElement(1, 0, this.element.getIncidence().get(1).getX());
 					cNL2.setElement(1, 1, this.element.getIncidence().get(1).getY());
 					IVector pointL2 = new IVector(2);
-					pointL2.mult(nL2, cNL2);
+					pointL2.mul(nL2, cNL2);
 					double[] rst = this.element.getNaturalCoords(new IPoint3d(pointL2.getElement(0), pointL2.getElement(1), 0.0)).getCoords();
 					// finish point
 
@@ -2374,7 +2364,7 @@ public abstract class EquivalentNodalGeneralValue {
 					cNL2.setElement(1, 0, this.element.getIncidence().get(2).getX());
 					cNL2.setElement(1, 1, this.element.getIncidence().get(2).getY());
 					IVector pointL2 = new IVector(2);
-					pointL2.mult(nL2, cNL2);
+					pointL2.mul(nL2, cNL2);
 					double[] rst = this.element.getNaturalCoords(new IPoint3d(pointL2.getElement(0), pointL2.getElement(1), 0.0)).getCoords();
 					// finish point
 
@@ -2414,7 +2404,7 @@ public abstract class EquivalentNodalGeneralValue {
 					cNL2.setElement(1, 0, this.element.getIncidence().get(0).getX());
 					cNL2.setElement(1, 1, this.element.getIncidence().get(0).getY());
 					IVector pointL2 = new IVector(2);
-					pointL2.mult(nL2, cNL2);
+					pointL2.mul(nL2, cNL2);
 					double[] rst = this.element.getNaturalCoords(new IPoint3d(pointL2.getElement(0), pointL2.getElement(1), 0.0)).getCoords();
 					// finish point
 
@@ -3019,22 +3009,8 @@ public abstract class EquivalentNodalGeneralValue {
 			while (pfs.hasNext()) {
 				PointValue pf;
 				pf = pfs.next();
-				tnodal.setElement(k, ((pf.getValues()).getDoublePointValue(i))); // for
-				// all
-				// point
-				// values,
-				// puts
-				// in
-				// k
-				// position
-				// of
-				// tNi
-				// the
-				// values
-				// associated
-				// with
-				// DOF
-				// i
+				tnodal.setElement(k, ((pf.getValues()).getDoublePointValue(i))); // for all point values, puts
+				                                                // in k position of tNi the values associated with DOF i
 				k++;
 			}
 			double ti = valueFunction.dot(tnodal);

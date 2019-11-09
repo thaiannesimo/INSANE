@@ -29,12 +29,20 @@ package br.ufmg.dees.insane.model.femmodel.problemdriver;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametric;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudParametricScni;
 import br.ufmg.dees.insane.model.hpcloudmodel.problemdriver.HpCloudPhysicallyNonLinear;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.MeshfreeSolidMech;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearMeshfreeSolidMech;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.PhysicallyNonlinearSmoothedPim;
+import br.ufmg.dees.insane.model.meshfreemodel.problemdriver.SmoothedPim;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.xfemmodel.xfemproblemdriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -45,7 +53,7 @@ import java.util.ArrayList;
 /**
  * A class defining a problem driver. AX" + BX' + CX = R - F
  * @author Luciana Camara, Roque Pitangueira, Flavio Fonseca
- * @since May 2005
+ * @since May 2005, last modified february 2017
  */
 public abstract class ProblemDriver implements Serializable {
 
@@ -57,6 +65,7 @@ public abstract class ProblemDriver implements Serializable {
    */
   public abstract String getLabel();
 
+  
   /**
    * Returns the local stiffness.
    * @param e The element
@@ -78,14 +87,38 @@ public abstract class ProblemDriver implements Serializable {
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the A values
    */
-  public abstract IMatrix getA(Element e);
+  public IMatrix getA(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation matrix A.
+   * 
+   * @param sd the support domain for which the matrix will be mounted
+   * @return the matrix with the A values
+   */
+  public IMatrix getA(SupportDomain sd) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix B.
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the B values
    */
-  public abstract IMatrix getB(Element e);
+  public IMatrix getB(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation matrix B.
+   * 
+   * @param sd the support domain for which the matrix will be mounted
+   * @return the matrix with the B values
+   */
+  public IMatrix getB(SupportDomain sd) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix C.
@@ -93,14 +126,52 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the C values
    * @throws Exception An Exception can be thrown
    */
-  public abstract IMatrix getC(Element e) throws Exception;
+  public IMatrix getC(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation matrix C.
+   * 
+   * @param sd the support domain for which the matrix will be mounted
+   * @param intCell the integration cell containing the integration point associated to sd
+   * @return the matrix with the C values
+   * @throws Exception exception
+   */
+  public IMatrix getC(SupportDomain sd, IntegrationCell intCell) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation matrix C for the informed smoothing domain.
+   * @param sd a smoothing domain
+   * @return the stiffness matrix
+   * @throws Exception exception
+   */
+  public IMatrix getC(SmoothingDomain sd) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix R.
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the R values
    */
-  public abstract IVector getE(Element e);
+  public IVector getE(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation vector R.
+   * 
+   * @param sd the support domain for which the vector will be mounted
+   * @param domainValue the domain value which this sd is associated to
+   * @param ipCouter an index defining the integration point of the domain value that is being considered
+   * @return the vector with the R values
+   */
+  public IVector getE(SupportDomain sd, DiscreteDomainValue domainValue, int ipCounter) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix F.
@@ -108,21 +179,49 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the F values
    * @throws Exception An Exception can be thrown
    */
-  public abstract IVector getF(Element e) throws Exception;
+  public IVector getF(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation vector F.
+   * 
+   * @param sd the support domain for which the vector will be mounted
+   * @param intCell the integration cell which the support domain refers to
+   * @return the vector with the F values
+   * @throws Exception exception
+   */
+  public IVector getF(SupportDomain sd, IntegrationCell intCell) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation vector F.
+   * @param smoothingDomain the smoothing domain for which the vector will be mounted
+   * @return the vector with the F values
+   * @throws Exception exception
+   */
+  public IVector getF(SmoothingDomain smoothingDomain) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's force vector R (force restraints' vector for penalty method).
    * @param e The element for which the vector will be mounted
    * @return a vector with the R values
    */
-  public abstract IVector getRpm(Element e);
+  public IVector getRpm(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's force vector R (force restraints' vector for Nitsche's method).
    * @param e The element for which the vector will be mounted
    * @return a vector with the R values
    */
-  public abstract IVector getRNm(Element e);
+  public IVector getRNm(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's incremental form of the complementary force vector R (force restraints' vector for
@@ -131,7 +230,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a vector with the R values
    * @throws Exception exception
    */
-  public abstract IVector getIncrementalRNmComplementary(Element e) throws Exception;
+  public IVector getIncrementalRNmComplementary(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's incremental form of the complementary force vector R (force restraints' vector for
@@ -140,7 +241,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a vector with the R values
    * @throws Exception exception
    */
-  public abstract IVector getTotalRNmComplementary(Element e) throws Exception;
+  public IVector getTotalRNmComplementary(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's complementary force vector R (force restraints' vector for Nitsche's method).
@@ -148,21 +251,27 @@ public abstract class ProblemDriver implements Serializable {
    * @return a vector with the R values
    * @throws Exception exception
    */
-  public abstract IVector getRNmComplementary(Element e) throws Exception;
+  public IVector getRNmComplementary(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's vector R (restraints' vector for penalty method implemented in GFemParametric).
    * @param e The element for which the vector will be mounted
    * @return a vector with the R values
    */
-  public abstract IVector getRpmCauchy(Element e);
+  public IVector getRpmCauchy(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's vector force Q (restraints' vector for Lagrange Multipliers method).
    * @param e The element for which the vector will be mounted
    * @return a vector with the Q values
    */
-  public abstract IVector getQlm(Element e);
+  public IVector getQlm(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix Cpm (restraints' matrix for Penalty Method).
@@ -170,7 +279,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the Cpm values
    * @throws Exception exception for this method
    */
-  public abstract IMatrix getCpm(Element e) throws Exception;
+  public IMatrix getCpm(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix Nt.(n.C.B) (restraints' matrix for Nitsche Method).
@@ -178,7 +289,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the CNm values
    * @throws Exception exception for this method
    */
-  public abstract IMatrix getCnm(Element e) throws Exception;
+  public IMatrix getCnm(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's incremental matrix Cnm from Nitsche's method.
@@ -186,7 +299,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the Cnm values
    * @throws Exception An Exception can be thrown
    */
-  public abstract IMatrix getIncrementalCnm(Element e) throws Exception;
+  public IMatrix getIncrementalCnm(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's total matrix C from Nitsche's method.
@@ -194,7 +309,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the Cnm values
    * @throws Exception An Exception can be thrown
    */
-  public abstract IMatrix getTotalCnm(Element e) throws Exception;
+  public IMatrix getTotalCnm(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix beta.Nt.N (restraints' matrix for Nitsche Method).
@@ -202,7 +319,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the NtN values
    * @throws Exception exception for this method
    */
-  public abstract IMatrix getCpn(Element e) throws Exception;
+  public IMatrix getCpn(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix C (restraints' matrix for Penalty Method - Cauchy implemented in
@@ -211,7 +330,9 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the C values
    * @throws Exception exception for this method
    */
-  public abstract IMatrix getCpmCauchy(Element e) throws Exception;
+  public IMatrix getCpmCauchy(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's matrix Glm (restraints' matrix G for Lagrange Multipliers method).
@@ -219,21 +340,27 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the Glm values
    * @throws Exception exception for this method
    */
-  public abstract IMatrix getGlm(Element e) throws Exception;
+  public IMatrix getGlm(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's incremental matrix A.
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the A values
    */
-  public abstract IMatrix getIncrementalA(Element e);
+  public IMatrix getIncrementalA(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's incremental matrix B.
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the B values
    */
-  public abstract IMatrix getIncrementalB(Element e);
+  public IMatrix getIncrementalB(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's incremental matrix C.
@@ -241,21 +368,50 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the C values
    * @throws Exception An Exception can be thrown
    */
-  public abstract IMatrix getIncrementalC(Element e) throws Exception;
+  public IMatrix getIncrementalC(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation matrix C.
+   * 
+   * @param sd the support domain for which the matrix will be mounted
+   * @param intCell the integration cell containing the integration point associated to sd
+   * @return the matrix with the C values
+   * @throws Exception exception
+   */
+  public IMatrix getIncrementalC(SupportDomain sd, IntegrationCell intCell) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation matrix C.
+   * 
+   * @param sd the smoothing domain for which the matrix will be mounted
+   * @return the matrix with the C values
+   * @throws Exception exception
+   */
+  public IMatrix getIncrementalC(SmoothingDomain sd) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's total matrix A.
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the A values
    */
-  public abstract IMatrix getTotalA(Element e);
+  public IMatrix getTotalA(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's total matrix B.
    * @param e The element for which the matrix will be mounted
    * @return a matrix with the B values
    */
-  public abstract IMatrix getTotalB(Element e);
+  public IMatrix getTotalB(Element e) {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
 
   /**
    * Mounts the problem equation's total matrix C.
@@ -263,8 +419,33 @@ public abstract class ProblemDriver implements Serializable {
    * @return a matrix with the C values
    * @throws Exception An Exception can be thrown
    */
-  public abstract IMatrix getTotalC(Element e) throws Exception;
-
+  public IMatrix getTotalC(Element e) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation matrix C.
+   * 
+   * @param sd the support domain for which the matrix will be mounted
+   * @param intCell the integration cell containing the integration point associated to sd
+   * @return the matrix with the C values
+   * @throws Exception exception
+   */
+  public IMatrix getTotalC(SupportDomain sd, IntegrationCell intCell) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
+  /**
+   * Mounts the problem equation matrix C.
+   * 
+   * @param sd the smoothing domain for which the matrix will be mounted
+   * @return the matrix with the C values
+   * @throws Exception exception
+   */
+  public IMatrix getTotalC(SmoothingDomain sd) throws Exception {
+    throw new UnsupportedOperationException("Operation not supported");
+  }
+  
   /**
    * A method to obtain a descritive text for the state variable.
    * @return a String with the State Variable
@@ -413,10 +594,10 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("GeometricallyNonLinearPlaneFrameModel3")) {
       return new GeometricallyNonLinearPlaneFrameModel3();
     }
-    if (s.equals("GeometricallyNonLinearTL")) {
+    if (s.equals("GeometricallyNonLinearTl")) {
       return new GeometricallyNonLinearTl();
     }
-    if (s.equals("GeometricallyNonLinearUL")) {
+    if (s.equals("GeometricallyNonLinearUl")) {
       return new GeometricallyNonLinearUl();
     }
     if (s.equals("KirchhoffThinPlate")) {
@@ -431,7 +612,7 @@ public abstract class ProblemDriver implements Serializable {
     if (s.equals("PhysicallyNonLinear")) {
       return new PhysicallyNonLinear();
     }
-    if (s.equals("GFemPhysicallyNonLinear")) {
+    if (s.equals(GFemPhysicallyNonLinear.class.getSimpleName())) {
       return new GFemPhysicallyNonLinear();
     }
     if (s.equals("ReissnerMindlinThinPlate")) {
@@ -439,6 +620,18 @@ public abstract class ProblemDriver implements Serializable {
     }
     if (s.equals("RMThinPlateSubstituteShearStrain")) {
       return new RmThinPlateSubstituteShearStrain();
+    }
+    if (s.equals(SmoothedPim.class.getSimpleName())) {
+      return new SmoothedPim();
+    }
+    if (s.equals(PhysicallyNonlinearSmoothedPim.class.getSimpleName())) {
+      return new PhysicallyNonlinearSmoothedPim();
+    }
+    if (s.equals(MeshfreeSolidMech.class.getSimpleName())) {
+      return new MeshfreeSolidMech();
+    }
+    if (s.equals(PhysicallyNonlinearMeshfreeSolidMech.class.getSimpleName())) {
+      return new PhysicallyNonlinearMeshfreeSolidMech();
     }
 
     if (s.equals("FlatShell")) {

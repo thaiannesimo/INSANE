@@ -103,7 +103,7 @@ public class DegenerationComposer implements Composable {
    * The method compose the degeneration draw.
    */
   @SuppressWarnings("unchecked")
-  private void composeDegenenrationDraw() {
+  protected void composeDegenenrationDraw() {
     degenerationDraw = new ArrayList<Draw>();
     for (int i = 0; i < solidsList.size(); i++) {
       Solid solid = solidsList.get(i);
@@ -120,7 +120,7 @@ public class DegenerationComposer implements Composable {
    * The method compose the degeneration draw.
    */
   @SuppressWarnings("unchecked")
-  private void composeDegenenrationSelection() {
+  protected void composeDegenenrationSelection() {
     degenerationDraw = new ArrayList<Draw>();
     for (int i = 0; i < solidsList.size(); i++) {
       Solid solid = solidsList.get(i);
@@ -165,10 +165,8 @@ public class DegenerationComposer implements Composable {
       }
 
       if (this.getVisualizable().isLabelOn()) {
-        gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta),
-            (float) (v.getCoords().getZ()));
-        glut.glutBitmapString(degenerationVisualizable.getFontOpenGl(),
-            ((Vertex) degenerationDraw.get(i).getRepresents()).getId());
+        gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta), (float) (v.getCoords().getZ()));
+        glut.glutBitmapString(degenerationVisualizable.getFontOpenGl(), ((Vertex) degenerationDraw.get(i).getRepresents()).getId());
       }
 
       if (((DegenerationVisualizable) this.getVisualizable()).isCoordsOn()) {
@@ -180,8 +178,7 @@ public class DegenerationComposer implements Composable {
         numberFormat.setMaximumFractionDigits(3);
 
         gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-        glut.glutBitmapString(degenerationVisualizable.getFontOpenGl(),
-            "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+        glut.glutBitmapString(degenerationVisualizable.getFontOpenGl(), "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
       }
     }
   }
@@ -193,10 +190,8 @@ public class DegenerationComposer implements Composable {
         VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
         if (draw.contains(p) && !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
-          controller.getSelections().add((Vertex) draw.getRepresents());
         } else if (draw.contains(p) && controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
           controller.getSelectedVerticesList().remove((Vertex) draw.getRepresents());
-          controller.getSelections().remove((Vertex) draw.getRepresents());
         }
       } // end of "for"
       da.recompose();

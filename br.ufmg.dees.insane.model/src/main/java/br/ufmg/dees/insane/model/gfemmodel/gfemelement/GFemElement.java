@@ -198,7 +198,7 @@ public class GFemElement extends ParametricElement {
     Shape originalShape = ((EnrichedShape) this.getShape()).getOriginalShape();
     IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
     IVector locFatherInGlobal = new IVector(cN.getNumCol());
-    locFatherInGlobal.mult(originalShapeFunction, cN);
+    locFatherInGlobal.mul(originalShapeFunction, cN);
 
     // --/--passndo a coordenada g do global para o local
     double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1))).getCoords();
@@ -362,7 +362,7 @@ public class GFemElement extends ParametricElement {
       Shape originalShape = ((EnrichedShape) this.getShape()).getOriginalShape();
       IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
       IVector locFatherInGlobal = new IVector(cN.getNumCol());
-      locFatherInGlobal.mult(originalShapeFunction, cN);
+      locFatherInGlobal.mul(originalShapeFunction, cN);
 
       // --/--passndo a coordenada g do global para o local
       double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1))).getCoords();
@@ -391,7 +391,7 @@ public class GFemElement extends ParametricElement {
       Shape originalShape = ((EnrichedShape) e.getShape()).getOriginalShape();
       IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
       IVector locFatherInGlobal = new IVector(cN.getNumCol());
-      locFatherInGlobal.mult(originalShapeFunction, cN);
+      locFatherInGlobal.mul(originalShapeFunction, cN);
 
       // --/--passndo a coordenada g do global para o local
       double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1)))
@@ -450,7 +450,7 @@ public class GFemElement extends ParametricElement {
 
     // calculing traction vector
     IVector traction = new IVector(2);
-    traction.mult(directionVector, stressTensor);
+    traction.mul(directionVector, stressTensor);
 
     return traction;
   }
