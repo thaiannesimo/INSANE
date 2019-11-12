@@ -62,6 +62,7 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.NewStressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressMethod;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
@@ -162,14 +163,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
   @Override
   public void execute() throws Exception {
  
-//    double theta = 3.14159265358;
-//    StressIntensityFactors interacIntegral;
-//    StressMethod stressMeth;
-//    double KI = 0;
-//    double KII = 0;
-//    double integralRadiusMultiplier = 2.0;
-//    int[] fracModes = {1, 2};
-//    this.crackTipPoint = new IPoint3d(4.5, 5.0, 0.0);
+    double theta = 3.14159265358;
+    StressIntensityFactors interacIntegral;
+    double KI = 0;
+    double KII = 0;
+    double integralRadiusMultiplier = 2.0;
+    int[] fracModes = {1, 2};
+    this.crackTipPoint = new IPoint3d(8, 0, 0.0);
     
     // solving global problem
     if (globalAssembler.getSizeOfXu() != 0) {
@@ -243,11 +243,17 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
       double strainEnergy = (desl.dot(forc)) / 2;
       System.out.println("Strain Energy, 1st step = " + strainEnergy + "\n");
       
-//      interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
-//      KI = interacIntegral.getInteractionIntegral().get(0);
-//      KII = interacIntegral.getInteractionIntegral().get(1);
-//      System.out.println("mode-I SIF is " + KI);
-//      System.out.println("mode-II SIF is " + KII);
+      interacIntegral = new StressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+      KI = interacIntegral.getInteractionIntegral().get(0);
+      KII = interacIntegral.getInteractionIntegral().get(1);
+      System.out.println("mode-I SIF is " + KI);
+      System.out.println("mode-II SIF is " + KII);
+      
+      NewStressIntensityFactors interacIntegral1 = new NewStressIntensityFactors(crackTipPoint, theta, 2.5 * integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+      KI = interacIntegral1.getInteractionIntegral().get(0);
+      KII = interacIntegral1.getInteractionIntegral().get(1);
+      System.out.println("\nmode-I SIF is " + KI);
+      System.out.println("mode-II SIF is " + KII);
 //      
 //      ArrayList<Element> elem = new ArrayList<Element>();
 ////      elem.add(this.getAssembler().getModel().getElement("F312"));
@@ -518,10 +524,16 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
         double strainEnergy = (desl.dot(forc)) / 2;
         System.out.println("\nStrain Energy, 3rd step = " + strainEnergy + "\n");
         
-//        interacIntegral = new StressIntensityFactors(crackTipPoint, theta, integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
-//        KI = interacIntegral.getInteractionIntegral().get(0);
-//        KII = interacIntegral.getInteractionIntegral().get(1);
-//        System.out.println("mode-I SIF is " + KI);
+        interacIntegral = new StressIntensityFactors(crackTipPoint, theta, integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+        KI = interacIntegral.getInteractionIntegral().get(0);
+        KII = interacIntegral.getInteractionIntegral().get(1);
+        System.out.println("mode-I SIF is " + KI);
+        System.out.println("mode-II SIF is " + KII);
+        
+//        NewStressIntensityFactors interacIntegral1 = new NewStressIntensityFactors(crackTipPoint, theta, integralRadiusMultiplier, fracModes, this.getAssembler().getModel());
+//        KI = interacIntegral1.getInteractionIntegral().get(0);
+//        KII = interacIntegral1.getInteractionIntegral().get(1);
+//        System.out.println("\nmode-I SIF is " + KI);
 //        System.out.println("mode-II SIF is " + KII);
 //        
 //        ArrayList<Element> elem = new ArrayList<Element>();
