@@ -154,6 +154,26 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   
   private boolean conv = false;
   
+  private ArrayList<Integer> nunEqInternalDoF;
+  
+  private ArrayList<Integer> nunBoundaryAndInternalDiv;
+  
+  public void setNunEqInternalDoF(ArrayList<Integer> nunEqInternalDoF) {
+    this.nunEqInternalDoF = nunEqInternalDoF;
+  }
+  
+  public ArrayList<Integer> getNunEqInternalDoF() {
+    return this.nunEqInternalDoF;
+  }
+  
+  public void setNunBoundaryAndInternalDiv(ArrayList<Integer> nunBoundaryAndInternalDiv) {
+    this.nunBoundaryAndInternalDiv = nunBoundaryAndInternalDiv;
+  }
+  
+  public ArrayList<Integer> getNunBoundaryAndInternalDiv() {
+    return this.nunBoundaryAndInternalDiv;
+  }
+  
   public void setMbNcT(IMatrix mbNcT) {
     this.mbNcT = mbNcT;
   }

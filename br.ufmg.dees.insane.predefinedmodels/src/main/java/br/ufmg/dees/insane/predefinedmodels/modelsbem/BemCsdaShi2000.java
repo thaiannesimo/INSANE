@@ -80,21 +80,21 @@ public class BemCsdaShi2000 extends BemModelInstance {
   private static double a = 10.0;
   private static double s = 15.0;
   
-  private static int n = 8;
+  private static int n = 1; //8;
   
   private static double d = s + w + (n * w);
 
   private static double largeElemSize = 5.0;
   private static double smallElemSize = 1.0;
   
-  private static int neBsup = (int) (0.5 * b / largeElemSize);
-  private static int neA = (int) (a / smallElemSize);
-  private static int neHcoarse = (int) (0.5 * (h - d) / largeElemSize);
-  private static int neHref1 = (int) (0.5 * (d + s - w) / smallElemSize);
-  private static int neHref2 = (int) (0.5 * (d - s - w) / smallElemSize);
+  private static int neBsup = 1; //(int) (0.5 * b / largeElemSize);
+  private static int neA = 1; //(int) (a / smallElemSize);
+  private static int neHcoarse = 1; //(int) (0.5 * (h - d) / largeElemSize);
+  private static int neHref1 = 1; //(int) (0.5 * (d + s - w) / smallElemSize);
+  private static int neHref2 = 1; //(int) (0.5 * (d - s - w) / smallElemSize);
   
-  private static int neBinf = 4 * neBsup;
-  private static int neW = 1;
+  private static int neBinf = 1; //4 * neBsup;
+  private static int neW = 1; //1;
 
   private static double p = 1000.0;
 

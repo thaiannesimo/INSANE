@@ -12,6 +12,7 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponent
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other2;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other3;
 import br.ufmg.dees.insane.model.femmodel.shape.BQ1Other4;
@@ -29,15 +30,12 @@ public class CellNewIncidencesGenerationCriteria {
   /** Returns the internal element that will contain the new incidences.
    * @param model A BemModel.
    * @return newbes A list of new internal elements. */
-  public ArrayList<BemElement> check(BemModel model) {
+  public ArrayList<BemElement> check(BemModel model, BemElement element) {
 
     ArrayList<BemElement> newbes = new ArrayList<BemElement>();
-     
-    int elementListSize = model.getElementsList().size();
  
-    if(((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getDiscontActive() == true 
-        && ((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)).getIncidence().size() == 1){
-      newbes.add(((BemElementWithEmbeddedDiscontLinearDisplacements) model.getElementsList().get(elementListSize-1)));
+    if(element != null){
+      newbes.add(element);
       insertionOfNewIncidences(newbes, model); 
       initNewIncidences(newbes);
       initNewIncidencesDgn(newbes, model);
@@ -50,9 +48,17 @@ public class CellNewIncidencesGenerationCriteria {
   
   public void insertionOfNewIncidences(ArrayList<BemElement> newbes, BemModel model){
     
+    ArrayList<Integer> nunEqInternalDoF = newbes.get(0).getIncidence().get(0).getNode().getNodeValues(Node.EQUATIONS).getIntPointValue();
+    
+    ArrayList<Integer> nunBoundaryAndInternalDiv = newbes.get(0).getIncidence().get(0).getNode().getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
+    
+    ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).setNunEqInternalDoF(nunEqInternalDoF);
+    
+    ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).setNunBoundaryAndInternalDiv(nunBoundaryAndInternalDiv);
+    
+    model.getNodesList().remove(newbes.get(0).getIncidence().get(0).getNode());
+    
     ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getIncidence().clear();
-
-    model.getNodesList().remove(model.getNodesList().size()-1);
     
     IPoint3d pinit = ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getInitDiscontPoint();
     
