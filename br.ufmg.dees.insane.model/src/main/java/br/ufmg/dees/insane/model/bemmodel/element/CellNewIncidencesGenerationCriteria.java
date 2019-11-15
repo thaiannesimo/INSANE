@@ -30,7 +30,7 @@ public class CellNewIncidencesGenerationCriteria {
   /** Returns the internal element that will contain the new incidences.
    * @param model A BemModel.
    * @return newbes A list of new internal elements. */
-  public ArrayList<BemElement> check(BemModel model, BemElement element) {
+  public void check(BemModel model, BemElement element) {
 
     ArrayList<BemElement> newbes = new ArrayList<BemElement>();
  
@@ -41,8 +41,6 @@ public class CellNewIncidencesGenerationCriteria {
       initNewIncidencesDgn(newbes, model);
       ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).initDiscontParametersOfNewIncidences();
     }
-
-    return newbes;
 
   }
   
