@@ -30,6 +30,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.Plane;
+import br.ufmg.dees.insane.materialmedia.material.Material;
 
 /**
  * A class representing a smeared reinforcement whose properties are given by the user.
@@ -40,6 +41,8 @@ import br.ufmg.dees.insane.analysismodel.Plane;
 public class PDsmearedReinforcement extends PrescribedDegeneration implements java.io.Serializable {
 
   private static final long serialVersionUID = 1L;
+  private Material matMatrix;
+  private Material matReinforcement;
 
   /** Constructs a Prescribed Degeneration. */
   public PDsmearedReinforcement() { 
@@ -70,6 +73,36 @@ public class PDsmearedReinforcement extends PrescribedDegeneration implements ja
     degenerationValues.put(Degeneration.THICKNESS, super.getDegenerationValues().get(Degeneration.THICKNESS));
     
     return degenerationValues;
+  }
+
+  /**
+   * @return the matrix material
+   */
+  public Material getMatMatrix() {
+    return matMatrix;
+  }
+
+  /**
+   * Modify the matrix material
+   * @param matMatrix
+   */
+  public void setMatMatrix(Material matMatrix) {
+    this.matMatrix = matMatrix;
+  }
+
+  /**
+   * @return the reinforcement material
+   */
+  public Material getMatReinforcement() {
+    return matReinforcement;
+  }
+
+  /**
+   * Modify the reinforcement material
+   * @param matReinforcement
+   */
+  public void setMatReinforcement(Material matReinforcement) {
+    this.matReinforcement = matReinforcement;
   }
 
 }
