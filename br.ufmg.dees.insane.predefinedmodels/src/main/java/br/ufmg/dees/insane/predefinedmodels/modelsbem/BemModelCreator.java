@@ -179,6 +179,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_GARCIAALVAREZETAL2012_WITH_INCLINED_CELL)) {
       modI = new BemCsdaGarciaAlvarezetal2012WithInclinedCell();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_BOCCA1990)) {
+      modI = new BemCsdaBocca1990();
+    }
 
     // ----------------------------------------------------------------
 

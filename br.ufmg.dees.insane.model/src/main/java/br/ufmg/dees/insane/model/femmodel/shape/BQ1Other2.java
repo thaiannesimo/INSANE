@@ -99,20 +99,20 @@ public class BQ1Other2 extends BQ4 implements SubElementable, Serializable {
     
     IVector n = new IVector(2);
     
-//    n.setElement(0, m1); 
-//    n.setElement(1, m2); 
+    n.setElement(0, m1); 
+    n.setElement(1, m2); 
     
-    if(e < -1.0){
-      n.setElement(0, 1.0); 
-      n.setElement(1, 0.0); 
-    } else if (e > 1.0){
-      n.setElement(0, 0.0); 
-      n.setElement(1, 1.0); 
-    } else {
-      n.setElement(0, m1); 
-      n.setElement(1, m2); 
-    }
-    
+//    if(e < -1.0){
+//      n.setElement(0, 1.0); 
+//      n.setElement(1, 0.0); 
+//    } else if (e > 1.0){
+//      n.setElement(0, 0.0); 
+//      n.setElement(1, 1.0); 
+//    } else {
+//      n.setElement(0, m1); 
+//      n.setElement(1, m2); 
+//    }
+//    
 //  IVector n = new IVector(2);
 //  
 //  n.setElement(0, 0.5); 
