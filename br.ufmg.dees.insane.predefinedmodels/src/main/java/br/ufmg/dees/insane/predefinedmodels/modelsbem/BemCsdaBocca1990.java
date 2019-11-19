@@ -70,7 +70,7 @@ public class BemCsdaBocca1990 extends BemModelInstance {
   private static double ft = 2.0; //Tensile strength (in MPa)
   private static double gf = 0.1; //Fracture energy (in N/mm)
 
-  private static double w = 10.0; //Initial notch width (in mm)
+  private static double w = 5.0; //Initial notch width (in mm)
   private static double a = 40.0; //Initial notch length (in mm)
   
   private static double c = 160.0; //Distance between internal force and support (in mm)
@@ -78,11 +78,11 @@ public class BemCsdaBocca1990 extends BemModelInstance {
   // Beam dimensions (in mm):
   private static double l = 800.0;
   private static double b = 200.0;
-  private static double t = 10.0;
+  private static double t = 100.0;
   
   // Initial notch tip dimensions (in mm):
-  private static double e1 = 3.0;
-  private static double e2 = 3.0;
+  private static double e1 = 2.5;
+  private static double e2 = 1.5;
   
   private static double ld = 1.0; //Linear size for loads distribution
 
