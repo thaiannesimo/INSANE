@@ -32,6 +32,8 @@ import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
+import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidenceGenerationCriteriaForConstantCell;
+import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidencesGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
@@ -299,11 +301,11 @@ public class BemCsdaBocca1990 extends BemModelInstance {
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-    GeometrySurface surfA = new GeometrySurface("initCell01", 
+    GeometrySurface surfA = new GeometrySurface("sA", 
         edgeC06C07, edgeC07C26, edgeC26C25, edgeC25C06, +1, +1, +1, +1); 
     surfacesGeometryI.add(surfA);
     
-    GeometrySurface surfB = new GeometrySurface("initCell02", 
+    GeometrySurface surfB = new GeometrySurface("sB", 
         edgeC18C19, edgeC19C27, edgeC27C28, edgeC28C18, +1, +1, +1, +1); 
     surfacesGeometryI.add(surfB);
 
@@ -464,11 +466,13 @@ public class BemCsdaBocca1990 extends BemModelInstance {
 
   @Override
   public void setUpModelParameters(BemModel model) {
-
+    
     ((BemProblemDriver) model.getProblemDriver()).setFundamentalSolution(new Kelvin2DPlaneStress());
     model.setGlobalAnalysisModel(new BemPlaneStress());
     model.setLabel(this.getClass().getSimpleName());
     model.setCellGC(new CellWithEmbeddedDiscontinuityGenerationCriteria());
+    model.setCellNewIncidencesGC(new CellNewIncidencesGenerationCriteria());
+    model.setCellNewIncidenceGCForConstantCell(new CellNewIncidenceGenerationCriteriaForConstantCell());
 
   }
 
