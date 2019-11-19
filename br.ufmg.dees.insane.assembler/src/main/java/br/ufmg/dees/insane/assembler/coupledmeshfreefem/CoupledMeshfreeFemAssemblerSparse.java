@@ -60,7 +60,7 @@ public class CoupledMeshfreeFemAssemblerSparse extends MeshfreeAssemblerSparse {
   @Override
   public IMatrix getCuu() throws Exception {
     SparseMatrix cuu = (SparseMatrix) this.fas.getCuu();
-    //cuu.addSparse((SparseMatrix) super.getCuu());
+    cuu.add((SparseMatrix) super.getCuu());
     return cuu;
   }
   

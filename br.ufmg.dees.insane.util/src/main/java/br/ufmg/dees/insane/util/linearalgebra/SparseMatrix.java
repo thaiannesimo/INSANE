@@ -27,6 +27,11 @@
 package br.ufmg.dees.insane.util.linearalgebra;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -52,6 +57,9 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   private double[] info = new double[90];
   private double[] control = new double[20];
 
+  private int[] ic;
+  private List<Integer> jc;
+  
   /**
    * Constructs a SparseMatrix from a data structure previously set.
    * @param ap The column pointer, size n+1.
@@ -429,4 +437,220 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       return 0;
     }
   }
+
+  private void getCStructure(SparseMatrix a, SparseMatrix b) {
+    int[] ia = a.getAp();
+    int[] ja = a.getAi();
+    
+    int[] ib = b.getAp();
+    int[] jb = b.getAi();
+    
+    int na = a.getNumRow();
+    int ma = a.getNumCol();
+
+    int nb = b.getNumRow();
+    int mb = b.getNumCol();
+    
+    ic = new int[na + 1];
+    jc = new ArrayList<Integer>();    
+    
+    if (na != nb || ma != mb) {
+      throw (new MismatchedSizeException());
+    }
+    
+    int ip = 0;
+    int[] ix = new int[na];
+    
+    for (int i = 1; i <= ma; i++) {
+      List<Integer> auxJc = new ArrayList<Integer>();
+      int iaa = ia[i - 1];
+      int iab = ia[i] - 1;
+
+      int iba = ib[i - 1];
+      int ibb = ib[i] - 1;
+      
+      if (iab >= iaa) {
+        int jp = iaa;
+        while (jp <= iab) {
+          int j = ja[jp];
+          auxJc.add(j);
+          ip++;
+          ix[j] = i;
+          jp++;
+        }
+      }
+      
+      if (ibb >= iba) {
+        int jp = iba;
+        while (jp <= ibb) {
+          int j = jb[jp];
+          if (ix[j] != i) {
+            auxJc.add(j);
+            ip++;
+            ix[j] = i;
+          }
+          jp++;
+        }
+      }
+      Collections.sort(auxJc);
+      
+      for (int k = 0; k < auxJc.size(); k++) {
+        jc.add(auxJc.get(k));
+      }
+      ic[i] = ip;
+    }
+  }
+  
+/**
+  public void add(SparseMatrix a, SparseMatrix b) {
+    this.getCStructure(a, b);
+  
+    int[] ia = a.getAp();
+    int[] ja = a.getAi();
+    double[] an = a.getAx();
+    
+    int[] ib = b.getAp();
+    int[] jb = b.getAi();
+    double[] bn = b.getAx();
+    
+    int na = a.getNumRow();
+    int ma = a.getNumCol();
+
+    int nb = b.getNumRow();
+    int mb = b.getNumCol();
+    
+    if (na != nb || ma != mb) {
+      throw (new MismatchedSizeException());
+    }
+    
+    double[] x = new double[ma];
+    List<Double> cn = new ArrayList<Double>();
+
+    for (int i = 0; i < na; i++) {
+      int ih = i + 1;
+      int ica = ic[i];
+      int icb = ic[ih] - 1;
+      
+      if (icb >= ica) {
+        int ip = ica;
+        while (ip <= icb) {
+          x[jc.get(ip)] = 0;
+          ip++;
+        }
+        
+        int iaa = ia[i];
+        int iab = ia[ih] - 1;
+        
+        if (iab >= iaa) {
+          ip = iaa;
+          while (ip <= iab) {
+            x[ja[ip]] = an[ip];
+            ip++;
+          }
+        }
+        
+        int iba = ib[i];
+        int ibb = ib[ih] - 1;
+        
+        if (ibb >= iba) {
+          ip = iba;
+          int j = 0;
+          while (ip <= ibb) {
+            j = jb[ip];
+            x[j] = x[j] + bn[ip];
+            ip++;
+          }
+        }
+        
+        ip = ica;
+        while (ip <= icb) {
+          cn.add(ip, x[jc.get(ip)]);
+          ip++;
+        }
+      }
+    }
+  }
+*/
+  
+  public void add(SparseMatrix b) {
+    this.getCStructure(this, b);
+  
+    int[] ia = this.getAp();
+    int[] ja = this.getAi();
+    double[] an = this.getAx();
+    
+    int[] ib = b.getAp();
+    int[] jb = b.getAi();
+    double[] bn = b.getAx();
+    
+    int na = this.getNumRow();
+    int ma = this.getNumCol();
+
+    int nb = b.getNumRow();
+    int mb = b.getNumCol();
+    
+    if (na != nb || ma != mb) {
+      throw (new MismatchedSizeException());
+    }
+    
+    double[] x = new double[ma];
+    double[] cn = new double[this.jc.size()];
+
+    for (int i = 0; i < ma; i++) {
+      int ih = i + 1;
+      int ica = ic[i];
+      int icb = ic[ih] - 1;
+      
+      if (icb >= ica) {
+        int ip = ica;
+        while (ip <= icb) {
+          x[jc.get(ip)] = 0;
+          ip++;
+        }
+        
+        int iaa = ia[i];
+        int iab = ia[ih] - 1;
+        
+        if (iab >= iaa) {
+          ip = iaa;
+          while (ip <= iab) {
+            x[ja[ip]] = an[ip];
+            ip++;
+          }
+        }
+        
+        int iba = ib[i];
+        int ibb = ib[ih] - 1;
+        
+        if (ibb >= iba) {
+          ip = iba;
+          int j = 0;
+          while (ip <= ibb) {
+            j = jb[ip];
+            x[j] = x[j] + bn[ip];
+            ip++;
+          }
+        }
+        
+        ip = ica;
+        while (ip <= icb) {
+          cn[ip] = x[jc.get(ip)];
+          ip++;
+        }
+      }
+    }
+    
+    this.setAi(this.convertArrayListToVector(this.jc));
+    this.setAp(this.ic);
+    this.setAx(cn);
+  }
+  
+  private int[] convertArrayListToVector(List<Integer> list) {
+    int[] vector = new int[list.size()];
+    for (int i = 0; i < vector.length; i++) {
+      vector[i] = list.get(i);
+    }
+    return vector;
+  }
+  
 }
