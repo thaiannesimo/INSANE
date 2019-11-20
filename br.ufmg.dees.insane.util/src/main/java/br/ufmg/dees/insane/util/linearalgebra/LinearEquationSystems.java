@@ -801,7 +801,7 @@ public class LinearEquationSystems implements Serializable {
     tij.setAllElements(1);
 
     IMatrix kn = (IMatrix) k.clone();
-    kn.sqrt();
+    kn.sqrtAbs();
 
     tij.divideBy(kn);
 
