@@ -152,8 +152,7 @@ public class RepresentativeVolumeElement {
     boolean verifier = false;
     
     if (n.getX() == getSmallerX() || n.getX() == getGreaterX() 
-        || n.getY() == getSmallerX() || n.getY() == getGreaterY() 
-        || n.getZ() == getGreaterZ() || n.getZ() == getGreaterZ()) {
+        || n.getY() == getSmallerX() || n.getY() == getGreaterY()) {
       
       verifier = true;
    
@@ -185,12 +184,11 @@ public class RepresentativeVolumeElement {
     
     BooleanPointValues bpv = new BooleanPointValues();
     for (int i = 0; i < boundary.size(); i++) {
-      for (int j = 0; j < boundary.get(j).getNumberOfDegreesOfFreedom(); j++) {
-        
-                
+      for (int j = 0; j < boundary.get(i).getNumberOfDegreesOfFreedom(); j++) {
+        bpv.addPointValue(true);                   
       }
-    }
-    //boundary.get(i).setNodeValues(Node.RESTRAINTS, bpv);
+      boundary.get(i).setNodeValues(Node.RESTRAINTS, bpv);
+    }   
   }
   
   /**

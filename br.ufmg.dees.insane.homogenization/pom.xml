@@ -8,22 +8,17 @@
   </parent>
 
   <!-- Project Information -->
-  <artifactId>materialmedia</artifactId>
+  <artifactId>homogenization</artifactId>
   <packaging>jar</packaging>
-  <name>MaterialMedia</name>
-  <description>Insane Materia Media</description>
+  <name>Homogenization</name>
+  <description>Insane Homogenization</description>
 
   <dependencies>
 
     <!-- Insane dependencies -->
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>analysismodel</artifactId>
-      <version>${project.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>${project.groupId}</groupId>
-      <artifactId>continuouspointmodel</artifactId>
+      <artifactId>model</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
