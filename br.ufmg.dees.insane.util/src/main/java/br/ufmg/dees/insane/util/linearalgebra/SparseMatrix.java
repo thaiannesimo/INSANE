@@ -37,8 +37,8 @@ import java.util.Map;
 /**
  * A double precision, squared, sparse matrix. Numbering begins with zero. Uses the compressed column storage (CCS)
  * format.
- * @author Marcella Andrade, Ramon P Silva
- * @since May 2015, last modified July 2015.
+ * @author Marcella Andrade, Ramon P Silva, Samir Silva Saliba
+ * @since May 2015, last modified November 2019.
  */
 
 public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
@@ -437,8 +437,15 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       return 0;
     }
   }
-
-  private void getCStructure(SparseMatrix a, SparseMatrix b) {
+  
+  /**
+   * This is a auxiliary method to make a sparse matrix addition,
+   * it is responsible to assembly the vectors ic and jc (they are similar ap and ai), 
+   * that contain information about number of non zeros and positions, respectively.
+   * @param a first sparse matrix
+   * @param b second sparse matrix
+   */
+  private void getAddStructure(SparseMatrix a, SparseMatrix b) {
     int[] ia = a.getAp();
     int[] ja = a.getAi();
     
@@ -493,87 +500,21 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
         }
       }
       Collections.sort(auxJc);
-      
+
       for (int k = 0; k < auxJc.size(); k++) {
         jc.add(auxJc.get(k));
       }
       ic[i] = ip;
     }
   }
-  
-/**
-  public void add(SparseMatrix a, SparseMatrix b) {
-    this.getCStructure(a, b);
-  
-    int[] ia = a.getAp();
-    int[] ja = a.getAi();
-    double[] an = a.getAx();
-    
-    int[] ib = b.getAp();
-    int[] jb = b.getAi();
-    double[] bn = b.getAx();
-    
-    int na = a.getNumRow();
-    int ma = a.getNumCol();
 
-    int nb = b.getNumRow();
-    int mb = b.getNumCol();
-    
-    if (na != nb || ma != mb) {
-      throw (new MismatchedSizeException());
-    }
-    
-    double[] x = new double[ma];
-    List<Double> cn = new ArrayList<Double>();
-
-    for (int i = 0; i < na; i++) {
-      int ih = i + 1;
-      int ica = ic[i];
-      int icb = ic[ih] - 1;
-      
-      if (icb >= ica) {
-        int ip = ica;
-        while (ip <= icb) {
-          x[jc.get(ip)] = 0;
-          ip++;
-        }
-        
-        int iaa = ia[i];
-        int iab = ia[ih] - 1;
-        
-        if (iab >= iaa) {
-          ip = iaa;
-          while (ip <= iab) {
-            x[ja[ip]] = an[ip];
-            ip++;
-          }
-        }
-        
-        int iba = ib[i];
-        int ibb = ib[ih] - 1;
-        
-        if (ibb >= iba) {
-          ip = iba;
-          int j = 0;
-          while (ip <= ibb) {
-            j = jb[ip];
-            x[j] = x[j] + bn[ip];
-            ip++;
-          }
-        }
-        
-        ip = ica;
-        while (ip <= icb) {
-          cn.add(ip, x[jc.get(ip)]);
-          ip++;
-        }
-      }
-    }
-  }
-*/
-  
+  /**
+   * Sets the value of this sparse matrix to sum of itself and sparse matrix b.
+   * 
+   * @param b the other sparse matrix
+   */
   public void add(SparseMatrix b) {
-    this.getCStructure(this, b);
+    this.getAddStructure(this, b);
   
     int[] ia = this.getAp();
     int[] ja = this.getAi();
@@ -640,12 +581,18 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       }
     }
     
-    this.setAi(this.convertArrayListToVector(this.jc));
+    this.setAi(this.convertListToVector(this.jc));
     this.setAp(this.ic);
     this.setAx(cn);
+    this.setNumOfNonZeros(this.jc.size());
   }
   
-  private int[] convertArrayListToVector(List<Integer> list) {
+  /**
+   * Convert a List to a Vector of integer.
+   * @param list List of integer
+   * @return a vector of integer
+   */
+  private int[] convertListToVector(List<Integer> list) {
     int[] vector = new int[list.size()];
     for (int i = 0; i < vector.length; i++) {
       vector[i] = list.get(i);
