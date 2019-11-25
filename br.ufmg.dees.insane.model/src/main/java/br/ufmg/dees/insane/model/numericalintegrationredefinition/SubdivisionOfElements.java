@@ -78,7 +78,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         
     fillIntersectionVertices();
     fillIncidenceVertices();
-    fillTriangulationsData();
+    fillTriangulationData();
     createFictitiousElements();
     getElementToRedefine().setRedefined(true);
     System.out.println("REDEFINED element " + this.getElementToRedefine().getLabel());
@@ -279,17 +279,25 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     }
   }
   
-  /** Sets triangulation data for elements with and without a kink inside.
+  /** Computes the triangulation from a vertices list and stores data on a half edge data structure.
    * @param auxDgn Auxiliary degeneration
    */
-  public void fillTriangulationsData() {
+  public void fillTriangulationData() {
     facesList = new ArrayList<Face>();
-    int k = 1;
     
-    fillTriangulation(k, nodesS1Crack);
-    k++;
-    fillTriangulation(k, nodesS2Crack);
-    k++;
+    triangulationS1 = new Triangulation(nodesS1Crack);
+    Delaunay delaunayS1 = new Delaunay(nodesS1Crack);
+    triangulationS1.setDelaunay(delaunayS1);
+    triangulationS1.compute();
+    triangulationS1.fillHalfEdge();
+    triangulationS1.getHalfEdge().setId("S1");
+    
+    triangulationS2 = new Triangulation(nodesS2Crack);
+    Delaunay delaunayS2 = new Delaunay(nodesS2Crack);
+    triangulationS2.setDelaunay(delaunayS2);
+    triangulationS2.compute();
+    triangulationS2.fillHalfEdge();
+    triangulationS2.getHalfEdge().setId("S2");
     
     for(int i = 0; i<triangulationS1.getHalfEdge().getFacesList().size(); i++) {
       Face face = triangulationS1.getHalfEdge().getFacesList().get(i);
@@ -306,10 +314,19 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     
     // Case 2: element with kink
     if(this.getElementToRedefine().isKinkInside()) {
-      fillTriangulation(k, nodesS3Crack);
-      k++;
-      fillTriangulation(k, nodesS4Crack);
-      k++;
+      triangulationS3 = new Triangulation(nodesS3Crack);
+      Delaunay delaunayS3 = new Delaunay(nodesS3Crack);
+      triangulationS3.setDelaunay(delaunayS3);
+      triangulationS3.compute();
+      triangulationS3.fillHalfEdge();
+      triangulationS3.getHalfEdge().setId("S3");
+      
+      triangulationS4 = new Triangulation(nodesS4Crack);
+      Delaunay delaunayS4 = new Delaunay(nodesS4Crack);
+      triangulationS4.setDelaunay(delaunayS4);
+      triangulationS4.compute();
+      triangulationS4.fillHalfEdge();
+      triangulationS4.getHalfEdge().setId("S4");
       
       for(int i = 0; i<triangulationS3.getHalfEdge().getFacesList().size(); i++) {
         Face face = triangulationS3.getHalfEdge().getFacesList().get(i);
@@ -324,20 +341,6 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       facesList.addAll(triangulationS3.getHalfEdge().getFacesList());
       facesList.addAll(triangulationS4.getHalfEdge().getFacesList());
     }
-  }
-  
-  /** Computes the triangulation from a vertices list and stores data on a half edge data structure.
-   * @param numberOfTriangulation Number ID of the triangulation
-   * @param nodesToTriangulation List of nodes to triangulation
-   * @param auxDgn Auxiliary degeneration
-   */
-  public void fillTriangulation(int numberOfTriangulation, LinkedList<Vertex> nodesToTriangulation){   
-    Triangulation triangulation = new Triangulation(nodesToTriangulation);
-    Delaunay delaunay = new Delaunay(nodesToTriangulation);
-    triangulation.setDelaunay(delaunay);
-    triangulation.compute();
-    triangulation.fillHalfEdge();
-    triangulation.getHalfEdge().setId("S" + numberOfTriangulation);
   }
   
   /**
