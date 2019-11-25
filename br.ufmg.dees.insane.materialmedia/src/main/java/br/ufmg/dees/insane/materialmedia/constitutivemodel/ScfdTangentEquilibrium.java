@@ -27,7 +27,9 @@
 package br.ufmg.dees.insane.materialmedia.constitutivemodel;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.ConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.FixedSmearedCrackingModelFilter;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.FixedSmearedCrackingModelFilter2;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -43,9 +45,25 @@ public class ScfdTangentEquilibrium extends ScFixedDirectionConstitutiveModel im
 
   private static final long serialVersionUID = 1L;
 
+  private int symmetrizationModel;
+
   /** Constructs this Constitutive Model. */
   public ScfdTangentEquilibrium() {
-    FixedSmearedCrackingModelFilter filter = new FixedSmearedCrackingModelFilter();
+
+  }
+  
+  public void setFilter() {
+    ConstitutiveModelFilter filter = null;
+
+    // Modelo de simetrização padrão do INSANE
+    if (this.getSymmetrizationModel() == 1) {
+      filter = new FixedSmearedCrackingModelFilter();
+
+      // Modelo de simetrização modificado para o Trabalho de Implementação
+    } else if (this.getSymmetrizationModel() == 2) {
+      filter = new FixedSmearedCrackingModelFilter2();
+    }
+
     this.setFilter(filter);
   }
 
@@ -72,6 +90,7 @@ public class ScfdTangentEquilibrium extends ScFixedDirectionConstitutiveModel im
     IMatrix dSl = this.getFilter().getConstitutiveMatrix(am, mat, cv);
 
     // Local derived secant matrix
+    // derivada Dsl/ eL * eL
     IMatrix derivedMatrix = this.getFilter().getTangetOperatorMatrix(am, mat, cv);
 
     // Computing the local tangent matrix
@@ -87,12 +106,21 @@ public class ScfdTangentEquilibrium extends ScFixedDirectionConstitutiveModel im
     tet.mul(dSl);
     tet.mul(te);
 
+    // Simetrização: média da matriz e da transposta
     IMatrix temp = new IMatrix(tet);
     temp.transpose();
     temp.add(tet);
     temp.scale(0.5);
 
     return temp;
+  }
+
+  public int getSymmetrizationModel() {
+    return symmetrizationModel;
+  }
+
+  public void setSymmetrizationModel(int symmetrizationModel) {
+    this.symmetrizationModel = symmetrizationModel;
   }
 
 }

@@ -172,15 +172,12 @@ public class StaticEquilibriumPath extends EquilibriumPath {
         this.setCurrentStep(this.getCurrentStep() + 1);
       }
 
-      double norm = step.getAssembler().getXu().getAverage();
-      System.out.println("Step " + this.getCurrentStep() + " " + norm);
-
       // ---------------------- COMEÇO QUESTÃO 1 (GRUPO 1)
       // ------------------------------------
 
       // Chave que foi criada no arquivo de entrada para disparar a execução do
       // código:
-      
+
       if (this.changeNodeControl == true) {
 
         // Variáveis (a serem determinadas) que armazenarão o nó e a direção de
@@ -292,18 +289,17 @@ public class StaticEquilibriumPath extends EquilibriumPath {
       }
       // ---------------------- FIM QUESTÃO 1 (GRUPO 1)
       // ------------------------------------
-      
-      // Questão 1 - Grupo 2 
+
+      // Questão 1 - Grupo 2
       IVector xu = step.getAssembler().getXu();
       if (iterativeStrategy[cont] instanceof MaxDisplacementControl) {
         ((MaxDisplacementControl) iterativeStrategy[cont]).setLastDisp(xu);
         if ((this.getCurrentStep() - 1) == 1) {
           ((MaxDisplacementControl) iterativeStrategy[cont]).setPenDisp(new IVector(xu.getSize()));
         }
-        
+
       }
-      
-      
+
     } while (this.getCurrentStep() <= this.getNumMaxSteps());
 
   }
