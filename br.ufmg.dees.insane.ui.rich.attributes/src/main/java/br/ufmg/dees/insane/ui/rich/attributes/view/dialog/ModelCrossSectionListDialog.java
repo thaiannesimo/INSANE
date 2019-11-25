@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PDsmearedReinforcement;
-import br.ufmg.dees.insane.materialmedia.material.CombinedMaterial;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateMaterialCommand;
@@ -88,9 +87,9 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
   public static final int OK_OPTION = 0;
   public static final int CANCEL_OPTION = 1;
   private JButton btnClose;
-  private JButton btnAdd, btnRemove, btnModify, btnApply, btnAddMat, btnAddMat2;
+  private JButton btnAdd, btnRemove, btnModify, btnApply, btnAddMat, btnAddReinfMat;
 
-  private JPanel propertiesPanel, panel1, panel2, panel3;
+  private JPanel propertiesPanel, panel1, panel2;
 
   private JList<String> listPanel;
   private TwoPanelsTable table;
@@ -107,8 +106,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
   private ArrayList<String> degenerationsList;
   private int matIndex;
   private String[] degenerationNames;
-  private JComboBox<String> cmbMatMedia, cmbDegMedia;
-  private JComboBox<String> cmbReinfMatMedia;
+  private JComboBox<String> cmbMatMedia, cmbDegMedia, cmbReinfMatMedia;
 
   /**
    * Default constructor.
@@ -262,50 +260,34 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
     propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
     this.setDimensionComponent(propertiesPanel, dimPanelC2);
 
-    /*ArrayList<String> list = new ArrayList<String>();
+    ArrayList<String> list = new ArrayList<String>();
     for (int i = 0; i < 8; i++) {
       list.add(" ");
-    }*/
- 
-    // adicionado baseado no diálogo de materiais
-    ArrayList<String> keys = new ArrayList<String>();
-    HashMap<String, Double> degValues = combinable.getDegenerationValues(degenerationsList.get(0));
-    Iterator<String> itr = degValues.keySet().iterator();
-    while (itr.hasNext()) {
-      String st = itr.next();
-      keys.add(st);
     }
-    
-    Collections.sort(keys);
-    
-    table = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+
+    table = new TwoPanelsTable(propertiesPanel, list, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
     table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
     table.setColors(Color.BLACK, Color.GREEN);
     table.enable();
     table.setEnabled(false);
 
-    /*for (int i = 0; i < list.size(); i++) {
+    for (int i = 0; i < list.size(); i++) {
       table.setComponentValue(i, list.get(i));
-    }*/
-    
-    for (int i = 0; i < keys.size(); i++) {
-      table.setComponentValue(i, degValues.get(keys.get(i)));
     }
     
-    if (combinable.getDegenerationsMap().get(degenerationsList.get(0)) instanceof PDsmearedReinforcement) {
+    Dimension dimPanelCombo = new Dimension(270, 60);
+    Dimension dimComboBox = new Dimension(160, 25);
+
+    if (combinable.getDegenerationsMap().get(degenerationsList.get(0))instanceof PDsmearedReinforcement) {
       
-      // panel for the comboBox for the matrix
-      Dimension dimPanelCombo = new Dimension(270, 60);
-      Dimension dimComboBox = new Dimension(160, 25);
-      
+      // panel for the matrix material comboBox
       panel1 = new JPanel();
       panel1.setBorder(BorderFactory.createTitledBorder("Matrix material"));
       panel1.setLayout(new BoxLayout(panel1, BoxLayout.X_AXIS));
 
       this.setDimensionComponent(panel1, dimPanelCombo);
 
-      // ComboBox for the matrix
-  
+      // ComboBox for the matrix material
       ArrayList<String> idMaterialList = combinable.getMaterialsKeys();
 
       cmbMatMedia = new JComboBox<String>();
@@ -316,7 +298,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
       cmbMatMedia.setEnabled(false);
       panel1.add(cmbMatMedia);
 
-      // btn add new material
+      // btn add new material for the matrix material
       Dimension dimButtons = new Dimension(100, 25);
 
       btnAddMat = new JButton("New Mat");
@@ -324,42 +306,36 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
       btnAddMat.addActionListener(this);
       btnAddMat.setEnabled(false);
       panel1.add(btnAddMat);
-      
+
       propertiesPanel.add(panel1);
       
-      // panel for the comboBox for the matrix
-      panel3 = new JPanel();
-      panel3.setBorder(BorderFactory.createTitledBorder("Reinforcement material"));
-      panel3.setLayout(new BoxLayout(panel3, BoxLayout.X_AXIS));
+      // panel for the reinforcement material comboBox
+      panel2 = new JPanel();
+      panel2.setBorder(BorderFactory.createTitledBorder("Reinforcement material"));
+      panel2.setLayout(new BoxLayout(panel2, BoxLayout.X_AXIS));
 
-      this.setDimensionComponent(panel3, dimPanelCombo);
+      this.setDimensionComponent(panel2, dimPanelCombo);
       
-      // ComboBox for the reinforcement
-
+      // ComboBox for the reinforcement material
       cmbReinfMatMedia = new JComboBox<String>();
       for (int i = 0; i < idMaterialList.size(); i++) {
         cmbReinfMatMedia.addItem(idMaterialList.get(i));
       }
-      
       this.setDimensionComponent(cmbReinfMatMedia, dimComboBox);
       cmbReinfMatMedia.setEnabled(false);
-      panel3.add(cmbReinfMatMedia);
+      panel2.add(cmbReinfMatMedia);
       
-      // btn add new material
+      // button add new material for the reinforcement material
+      btnAddReinfMat = new JButton("New Mat");
+      this.setDimensionComponent(btnAddReinfMat, dimButtons);
+      btnAddReinfMat.addActionListener(this);
+      btnAddReinfMat.setEnabled(false);
+      panel2.add(btnAddReinfMat);
 
-      btnAddMat2 = new JButton("New Mat");
-      this.setDimensionComponent(btnAddMat2, dimButtons);
-      btnAddMat2.addActionListener(this);
-      btnAddMat2.setEnabled(false);
-      panel3.add(btnAddMat2);
-      
-
-      propertiesPanel.add(panel3);
+      propertiesPanel.add(panel2);
       
     } else {
       
-      Dimension dimPanelCombo = new Dimension(270, 60);
-      Dimension dimComboBox = new Dimension(160, 25);
       panel1 = new JPanel();
       panel1.setBorder(BorderFactory.createTitledBorder("Material"));
       panel1.setLayout(new BoxLayout(panel1, BoxLayout.X_AXIS));
@@ -387,10 +363,11 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
       panel1.add(btnAddMat);
 
       propertiesPanel.add(panel1);
+
     }
-
-    //updateCSSPropertiesPanel(degenerationsList.get(listPanel.getSelectedIndex()));
-
+    
+    updateCSSPropertiesPanel(degenerationsList.get(listPanel.getSelectedIndex()));
+    
     return propertiesPanel;
   }
 
@@ -478,190 +455,44 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
    * @param css the degeneration name
    */
   private void updateCSSPropertiesPanel(String css) {
-    HashMap<String, Double> degValues = combinable.getDegenerationValues(css);
+    HashMap<String, Double> matValues = combinable.getDegenerationValues(css);
 
-    if (degValues != null) {
-      ArrayList<String> keys = new ArrayList<String>();
+    ArrayList<String> keys = new ArrayList<String>();
 
-      Iterator<String> itr = degValues.keySet().iterator();
-      while (itr.hasNext()) {
-        String st = itr.next();
-        keys.add(st);
-      }
-
-      Collections.sort(keys);
-
-      //this.clearTableValues();
-      
-      table.updateLeftList(keys);
-      
-      for (int i = 0; i < keys.size(); i++) {
-        table.setComponentValue(i, degValues.get(keys.get(i)));
-      }
-
-      for (int i = 0; i < keys.size(); i++) {
-        table.setComponentValueL(i, keys.get(i));
-      }
-      
-      table.setEnabled(false);
-      table.setForeground(new Color(0, 255, 0));
-      table.setBackground(new Color(0, 0, 0));
-
-      table.repaint();
-      
-      if (combinable.getDegenerationsMap().get(css) instanceof PDsmearedReinforcement) {
-        try {
-          String MatMatrix = ((PDsmearedReinforcement) combinable.getDegenerationsMap().get(css)).getMatMatrix().getLabel();
-          cmbMatMedia.setSelectedItem(MatMatrix);
-          String MatReinf = ((PDsmearedReinforcement) combinable.getDegenerationsMap().get(css)).getMatReinforcement().getLabel();
-          cmbReinfMatMedia.setSelectedItem(MatReinf);
-        } catch (NullPointerException e) {
-          
-        }
-        
-      } else {
-        cmbMatMedia.setSelectedItem(combinable.getMaterialOfDegeneration((String) listPanel.getSelectedValue()));
-      }
-
-      
- 
+    Iterator<String> itr = matValues.keySet().iterator();
+    while (itr.hasNext()) {
+      String st = itr.next();
+      keys.add(st);
     }
-  }
 
-  /**
-   * Updates the cross section properties panel components.
-   * 
-   * @param deg The degeneration
-   */
-  private void updateCSSPropertiesPanelComponents(String deg) {////////////////////////////////////////////////
+    Collections.sort(keys);
 
-    if (combinable.getDegenerationsMap().get(deg) instanceof PDsmearedReinforcement) {
-    
-      propertiesPanel.removeAll();
-    
-      ArrayList<String> keys = new ArrayList<String>();
-      table = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160); 
-      table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
-      table.setColors(Color.BLACK, Color.GREEN);
-      table.enable();
-      table.setEnabled(false);
-      
-      Dimension dimPanelCombo = new Dimension(290, 50);
-      Dimension dimComboBox = new Dimension(270, 20);
-      
-      ArrayList<String> idMatList = combinable.getMaterialsKeys();
-      ArrayList<String> idReinfMatList = combinable.getMaterialsKeys();
- 
-      // ComboBox for the matrix material
-      cmbMatMedia = new JComboBox<String>();
-      for (int i = 0; i < idMatList.size(); i++) {
-        cmbMatMedia.addItem(idMatList.get(i));
-      }      
+    this.clearTableValues();
 
-      panel1 = new JPanel();
-      panel1.setBorder(BorderFactory.createTitledBorder("Matrix material"));
-      panel1.setLayout(new BoxLayout(panel1, BoxLayout.X_AXIS));
+    for (int i = 0; i < keys.size(); i++) {
+      table.setComponentValue(i, matValues.get(keys.get(i)));
+    }
 
-      this.setDimensionComponent(panel1, dimPanelCombo);
-      
-      cmbMatMedia.setPreferredSize(dimComboBox);
-      cmbMatMedia.setEnabled(false);
-      cmbMatMedia.addActionListener(this);
-      panel1.add(cmbMatMedia);
-      
-      // btn add new material
+    for (int i = 0; i < keys.size(); i++) {
+      table.setComponentValueL(i, keys.get(i));
+    }
 
-      Dimension dimButtons = new Dimension(100, 25);
-      btnAddMat = new JButton("New Mat");
-      this.setDimensionComponent(btnAddMat, dimButtons);
-      btnAddMat.addActionListener(this);
-      btnAddMat.setEnabled(false);
-      panel1.add(btnAddMat);
-
-      propertiesPanel.add(panel1);
-      
-      // ComboBox for the reinforcement material
-      cmbReinfMatMedia = new JComboBox<String>();
-      for (int i = 0; i < idReinfMatList.size(); i++) {
-        cmbReinfMatMedia.addItem(idReinfMatList.get(i));
-      }      
-
-      panel3 = new JPanel();
-      panel3.setBorder(BorderFactory.createTitledBorder("Reinforcement material"));
-      panel3.setLayout(new BoxLayout(panel3, BoxLayout.X_AXIS));
-      
-      this.setDimensionComponent(panel3, dimPanelCombo);
-      
-      cmbReinfMatMedia.setPreferredSize(dimComboBox);
-      cmbReinfMatMedia.setEnabled(false);
-      cmbReinfMatMedia.addActionListener(this);
-      panel3.add(cmbReinfMatMedia);
-      
-      // btn add new material
-      
-      btnAddMat2 = new JButton("New Mat");
-      this.setDimensionComponent(btnAddMat2, dimButtons);
-      btnAddMat2.addActionListener(this);
-      btnAddMat2.setEnabled(false);
-      panel3.add(btnAddMat2);
-
-      propertiesPanel.add(panel3);
-      
-      this.validate();
+    if (combinable.getDegenerationsMap().get(css) instanceof PDsmearedReinforcement) {
+      try {
+        String MatMatrix = ((PDsmearedReinforcement) combinable.getDegenerationsMap().get(css)).getMatMatrix().getLabel();
+        cmbMatMedia.setSelectedItem(MatMatrix);
+        String MatReinf = ((PDsmearedReinforcement) combinable.getDegenerationsMap().get(css)).getMatReinforcement().getLabel();
+        cmbReinfMatMedia.setSelectedItem(MatReinf);
+      } catch (NullPointerException e) {
+        
+      }
       
     } else {
-      
-      propertiesPanel.removeAll();
-      
-      ArrayList<String> keys = new ArrayList<String>();
-      table = new TwoPanelsTable(propertiesPanel, keys, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160); 
-      table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
-      table.setColors(Color.BLACK, Color.GREEN);
-      table.enable();
-      table.setEnabled(false);
-      
-      Dimension dimPanelCombo = new Dimension(290, 50);
-      Dimension dimComboBox = new Dimension(270, 20);
-      
-      ArrayList<String> idMatList = combinable.getMaterialsKeys();
- 
-      // ComboBox
-      cmbMatMedia = new JComboBox<String>();
-      for (int i = 0; i < idMatList.size(); i++) {
-        cmbMatMedia.addItem(idMatList.get(i));
-      }      
-
-      panel1 = new JPanel();
-      panel1.setBorder(BorderFactory.createTitledBorder("Material"));
-      panel1.setLayout(new BoxLayout(panel1, BoxLayout.X_AXIS));
-
-      this.setDimensionComponent(panel1, dimPanelCombo);
-      
-      cmbMatMedia.setPreferredSize(dimComboBox);
-      cmbMatMedia.setEnabled(false);
-      cmbMatMedia.addActionListener(this);
-      panel1.add(cmbMatMedia);
-      
-      // btn add new material
-
-      Dimension dimButtons = new Dimension(100, 25);
-      btnAddMat = new JButton("New Mat");
-      this.setDimensionComponent(btnAddMat, dimButtons);
-      btnAddMat.addActionListener(this);
-      btnAddMat.setEnabled(false);
-      panel1.add(btnAddMat);
-
-      propertiesPanel.add(panel1);
-      
-      this.validate();
-      
-      
+      cmbMatMedia.setSelectedItem(combinable.getMaterialOfDegeneration((String) listPanel.getSelectedValue()));
     }
-   
     
   }
-  
-  
+
   /**
    * Clear table.
    */
@@ -681,6 +512,121 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 
   }
 
+  /**
+   * Updates the cross section properties panel components.
+   * 
+   * @param css the degeneration name
+   */
+  private void updateCSSPropertiesPanelComponents(String css) {
+    
+    propertiesPanel.removeAll();
+    
+    ArrayList<String> list = new ArrayList<String>();
+    for (int i = 0; i < 8; i++) {
+      list.add(" ");
+    }
+
+    table = new TwoPanelsTable(propertiesPanel, list, TwoPanelsTable.COMPONENT_JTEXTFIELD, 160);
+    table.setHeader(bundle.getString("dlgMaterial_msg5"), bundle.getString("dlgMaterial_msg6"));
+    table.setColors(Color.BLACK, Color.GREEN);
+    table.enable();
+    table.setEnabled(false);
+
+    for (int i = 0; i < list.size(); i++) {
+      table.setComponentValue(i, list.get(i));
+    }
+
+    Dimension dimPanelCombo = new Dimension(270, 60);
+    Dimension dimComboBox = new Dimension(160, 25);
+    Dimension dimButtons = new Dimension(100, 25);
+    
+    ArrayList<String> idMaterialList = combinable.getMaterialsKeys();
+    
+    if (combinable.getDegenerationsMap().get(css) instanceof PDsmearedReinforcement) {
+      
+      // panel for the matrix material comboBox
+      panel1 = new JPanel();
+      panel1.setBorder(BorderFactory.createTitledBorder("Matrix material"));
+      panel1.setLayout(new BoxLayout(panel1, BoxLayout.X_AXIS));
+
+      this.setDimensionComponent(panel1, dimPanelCombo);
+
+      // ComboBox for the matrix material
+      cmbMatMedia = new JComboBox<String>();
+      for (int i = 0; i < idMaterialList.size(); i++) {
+        cmbMatMedia.addItem(idMaterialList.get(i));
+      }
+      this.setDimensionComponent(cmbMatMedia, dimComboBox);
+      cmbMatMedia.setEnabled(false);
+      panel1.add(cmbMatMedia);
+
+      // btn add new material for the matrix material
+
+      btnAddMat = new JButton("New Mat");
+      this.setDimensionComponent(btnAddMat, dimButtons);
+      btnAddMat.addActionListener(this);
+      btnAddMat.setEnabled(false);
+      panel1.add(btnAddMat);
+
+      propertiesPanel.add(panel1);
+      
+      // panel for the reinforcement material comboBox
+      panel2 = new JPanel();
+      panel2.setBorder(BorderFactory.createTitledBorder("Reinforcement material"));
+      panel2.setLayout(new BoxLayout(panel2, BoxLayout.X_AXIS));
+
+      this.setDimensionComponent(panel2, dimPanelCombo);
+      
+      // ComboBox for the reinforcement material
+      cmbReinfMatMedia = new JComboBox<String>();
+      for (int i = 0; i < idMaterialList.size(); i++) {
+        cmbReinfMatMedia.addItem(idMaterialList.get(i));
+      }
+      this.setDimensionComponent(cmbReinfMatMedia, dimComboBox);
+      cmbReinfMatMedia.setEnabled(false);
+      panel2.add(cmbReinfMatMedia);
+      
+      // button add new material for the reinforcement material
+      btnAddReinfMat = new JButton("New Mat");
+      this.setDimensionComponent(btnAddReinfMat, dimButtons);
+      btnAddReinfMat.addActionListener(this);
+      btnAddReinfMat.setEnabled(false);
+      panel2.add(btnAddReinfMat);
+
+      propertiesPanel.add(panel2);
+      
+      
+    } else {
+      
+      panel1 = new JPanel();
+      panel1.setBorder(BorderFactory.createTitledBorder("Material"));
+      panel1.setLayout(new BoxLayout(panel1, BoxLayout.X_AXIS));
+
+      this.setDimensionComponent(panel1, dimPanelCombo);
+
+      // ComboBox
+      cmbMatMedia = new JComboBox<String>();
+      for (int i = 0; i < idMaterialList.size(); i++) {
+        cmbMatMedia.addItem(idMaterialList.get(i));
+      }
+      this.setDimensionComponent(cmbMatMedia, dimComboBox);
+      cmbMatMedia.setEnabled(false);
+      panel1.add(cmbMatMedia);
+
+      // btn add new material
+      btnAddMat = new JButton("New Mat");
+      this.setDimensionComponent(btnAddMat, dimButtons);
+      btnAddMat.addActionListener(this);
+      btnAddMat.setEnabled(false);
+      panel1.add(btnAddMat);
+
+      propertiesPanel.add(panel1);
+      
+    }
+    
+    this.validate();
+  }
+  
   /**
    * Adds a new material.
    */
@@ -722,10 +668,9 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
       btnAddMat.setEnabled(true);
       
       if (combinable.getDegenerationsMap().get(degenerationsList.get(matIndex)) instanceof PDsmearedReinforcement) {
-        cmbDegMedia.setEnabled(true);
-        btnAddMat2.setEnabled(true);
+        cmbReinfMatMedia.setEnabled(true);
+        btnAddReinfMat.setEnabled(true);
       }
-      
 
     }
 
@@ -841,7 +786,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
       String deg = degenerationsList.get(this.matIndex);
       if (combinable.getDegenerationsMap().get(deg) instanceof PDsmearedReinforcement) { 
         cmbReinfMatMedia.setEnabled(true);
-        btnAddMat2.setEnabled(true);
+        btnAddReinfMat.setEnabled(true);
       }
     }
 
@@ -862,34 +807,34 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 
   @Override
   public void actionPerformed(ActionEvent e) {
-    String deg = degenerationsList.get(this.matIndex);
+
     if (e.getSource() == btnApply) {
-      
+      String mat = degenerationsList.get(this.matIndex);
+
       ArrayList<String> keys = new ArrayList<String>();
-      Iterator<String> itr = combinable.getDegenerationValues(deg).keySet().iterator();
+      Iterator<String> itr = combinable.getDegenerationValues(mat).keySet().iterator();
       while (itr.hasNext()) {
         keys.add(itr.next());
       }
       Collections.sort(keys);
 
-      int cont = combinable.getDegenerationValues(deg).keySet().size();
+      int cont = combinable.getDegenerationValues(mat).keySet().size();
 
       for (int i = 0; i < cont; i++) {
         Double value = ((Double) table.getComponentValue(i));
-        combinable.setDegenerationValues(deg, keys.get(i), value);
+        combinable.setDegenerationValues(mat, keys.get(i), value);
+        // combinable.getDegenerationValues(mat).put(keys.get(i), value);
+      }
 
+      if (combinable.getDegenerationsMap().get(mat) instanceof PDsmearedReinforcement) { 
+        Material matMatrix = combinable.getMaterialsMap().get(cmbMatMedia.getSelectedItem() + "");
+        ((PDsmearedReinforcement) combinable.getDegenerationsMap().get(mat)).setMatMatrix(matMatrix);
+        Material matReinf = combinable.getMaterialsMap().get(cmbReinfMatMedia.getSelectedItem() + "");
+        ((PDsmearedReinforcement) combinable.getDegenerationsMap().get(mat)).setMatReinforcement(matReinf);
+      } else {
+        combinable.setMaterialAtDegeneration(mat, "PrescribedDegeneration", cmbMatMedia.getSelectedItem() + "");
       }
       
-      if (combinable.getDegenerationsMap().get(deg) instanceof PDsmearedReinforcement) { 
-        Material matMatrix = combinable.getMaterialsMap().get(cmbMatMedia.getSelectedItem() + "");
-        ((PDsmearedReinforcement) combinable.getDegenerationsMap().get(deg)).setMatMatrix(matMatrix);
-        Material matReinf = combinable.getMaterialsMap().get(cmbReinfMatMedia.getSelectedItem() + "");
-        ((PDsmearedReinforcement) combinable.getDegenerationsMap().get(deg)).setMatReinforcement(matReinf);
-      } else {
-        combinable.setMaterialAtDegeneration(deg, "PrescribedDegeneration", cmbMatMedia.getSelectedItem() + "");
-      }
-
-
       table.setEnabled(false);
 
       btnApply.setEnabled(false);
@@ -900,13 +845,13 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
       listPanel.setEnabled(true);
       cmbMatMedia.setEnabled(false);
       btnAddMat.setEnabled(false);
-      if (combinable.getDegenerationsMap().get(deg) instanceof PDsmearedReinforcement) {
+      
+      if (combinable.getDegenerationsMap().get(mat) instanceof PDsmearedReinforcement) {
         cmbReinfMatMedia.setEnabled(false);
-        btnAddMat2.setEnabled(false);
+        btnAddReinfMat.setEnabled(false);
       }
 
       this.setVisible(true);
-      
     } else if (e.getSource() == btnAdd) {
       this.addDegeneration();
     } else if (e.getSource() == btnRemove) {
@@ -924,21 +869,28 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
       for (int i = 0; i < idMaterialList.size(); i++) {
         cmbMatMedia.addItem(idMaterialList.get(i));
       }
-      
+
       panel1.repaint();
       cmbMatMedia.repaint();
-      
-      if (combinable.getDegenerationsMap().get(deg) instanceof PDsmearedReinforcement) {
-        panel3.repaint();
-        cmbReinfMatMedia.repaint();
+
+    } else if (e.getSource() == btnAddReinfMat) {
+      CreateMaterialCommand mat = new CreateMaterialCommand(intFrame);
+      mat.execute();
+
+      // ComboBox
+      ArrayList<String> idMaterialList = combinable.getMaterialsKeys();
+      cmbReinfMatMedia.removeAllItems();
+
+      for (int i = 0; i < idMaterialList.size(); i++) {
+        cmbReinfMatMedia.addItem(idMaterialList.get(i));
       }
 
-    } else {
+      panel2.repaint();
+      cmbReinfMatMedia.repaint();
       
+    } else {
       this.setVisible(false);
       this.dispose();
-      
-      
     }
   }
 
