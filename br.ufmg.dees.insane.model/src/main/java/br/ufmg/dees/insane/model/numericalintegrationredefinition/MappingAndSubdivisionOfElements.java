@@ -238,24 +238,15 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     // fictitious element that does not contain a crack tip node: conventional Gauss quadrature rule
     if(!elm.getIncidence().get(0).isTheSame(crackTip) && !elm.getIncidence().get(1).isTheSame(crackTip) && !elm.getIncidence().get(2).isTheSame(crackTip)) {
       
-      IntegrationPoint ip = new AreaGaussPoint();
-      IntegrationPoint tip = new TriangularGaussPoint();     
+      IntegrationPoint ip = new AreaGaussPoint();  
       int ipNumberGauss = 6;
       
       for (int i = 0; i < ipNumberGauss; i++) {
         Representation repr = new Representation();
         INaturalCoords nc = new INaturalCoords();
-        
-        // case with 3 integration points
-        if(ipNumberGauss == 3) {
-          nc.setCsi1(tip.getCoord(ipNumberGauss - 1, (2 * i)));
-          nc.setCsi2(tip.getCoord(ipNumberGauss - 1, (2 * i + 1)));
-          repr.setWeight((tip.getWeight(ipNumberGauss - 1, i)) * elmArea);
-        } else {
         nc.setCsi1(ip.getCoord(ipNumberGauss - 1, (3 * i)));
         nc.setCsi2(ip.getCoord(ipNumberGauss - 1, (3 * i + 1)));
         repr.setWeight((ip.getWeight(ipNumberGauss - 1, i)) * elmArea);
-        }
         repr.setNaturalcoords(nc);        
         repr.setAnalysisModel(this.getElementToRedefine().getAnalysisModel());
         repr.setCm(this.getElementToRedefine().getConstitutiveModel());
