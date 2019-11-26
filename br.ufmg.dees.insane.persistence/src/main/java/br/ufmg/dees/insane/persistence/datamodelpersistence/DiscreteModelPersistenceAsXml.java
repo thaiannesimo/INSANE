@@ -123,6 +123,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.influencedomain.Radial;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CellBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
@@ -924,6 +925,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
                 if (!(xmlElement == null)) {
                   text = xmlElement.getText().trim();
                   ((EdgeBasedSmoothingDomain) intDom).setEdge(this.discreteModel.getDomainTopology().getEdge(text));
+                }
+              } else if (intDom instanceof CellBasedSmoothingDomain) {
+                //The <Face>
+                xmlElement = elmIntegrationDomain.getFirstChildWithName(new QName(ns, "Face"));
+                if (!(xmlElement == null)) {
+                  text = xmlElement.getText().trim();
+                  ((CellBasedSmoothingDomain) intDom).setFace(this.discreteModel.getDomainTopology().getFace(text));
                 }
               }
 

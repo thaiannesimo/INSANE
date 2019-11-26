@@ -52,8 +52,8 @@ import java.util.ListIterator;
  * The simplest approach is for EFG models, where each integration domain is composed 
  * by a single integration cell. 
  * 
- * @author Lapo Gori
- * @since february 2017
+ * @author Lapo Gori, Samir Silva Saliba
+ * @since february 2017, last modified November 2019.
  *
  */
 public class IntegrationDomain {
@@ -421,6 +421,9 @@ public class IntegrationDomain {
     }
     if (st.equals(EdgeBasedSmoothingDomain.class.getSimpleName())) {
       return new EdgeBasedSmoothingDomain();
+    }
+    if (st.equals(CellBasedSmoothingDomain.class.getSimpleName())) {
+      return new CellBasedSmoothingDomain();
     }
     return null;
   }
