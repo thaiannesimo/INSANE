@@ -87,7 +87,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
   private Assembler assembler;
   private LoadCombination loadCombination;
   private ValueCombination restraintCombination;
-
+  //BRUNA BEGIN
+  private double strainEnergy;
+  //BRUNA END
+  
   @Override
   public Assembler getAssembler() {
     return this.assembler;
@@ -240,6 +243,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
         forc.add(assembler.getN());
         double strainEnergy = (desl.dot(forc)) / 2;
+        this.setStrainEnergy(strainEnergy);
         int ngl = forc.getSize();
         System.out.println("\nStrain Energy = " + strainEnergy);
         System.out.println("Degrees of freedom = " + ngl);
@@ -385,5 +389,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
     }
     return despilacement;
   }
-
+  //BRUNA BEGIN
+  public void setStrainEnergy(double strainEnergy) {
+    this.strainEnergy = strainEnergy;
+  }
+  public double getStrainEnergy() {
+    return this.strainEnergy;
+  }
+  //BRUNA END
 }
