@@ -29,7 +29,7 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.util.ArrayList;
 
-public class RepresentativeVolumeElement {
+public abstract class RepresentativeVolumeElement {
 
   private ArrayList<Node> boundary = new ArrayList<>();
   private FemModel femModel;
@@ -147,20 +147,7 @@ public class RepresentativeVolumeElement {
    * @param n node
    * @return
    */
-  public boolean isNodeOnTheBoundary(Node n) {
-    
-    boolean verifier = false;
-    
-    if (n.getX() == getSmallerX() || n.getX() == getGreaterX() 
-        || n.getY() == getSmallerX() || n.getY() == getGreaterY()) {
-      
-      verifier = true;
-   
-    }
-    return verifier;
-    
-    
-  }
+  public abstract boolean isNodeOnTheBoundary(Node n);
   
   /**
    * Method that verifies the coordinates of each node of the RVE to select those located
@@ -191,18 +178,11 @@ public class RepresentativeVolumeElement {
     }   
   }
   
-  /**
-   * Method that sets the displacements on the contour of the RVE to represent a state
-   * of macroscopic strain E11 constant and equal to 1.
-   */
-  public void assignConstantE11State() {
-    for (int i = 0; i < boundary.size(); i++) {
-      Node n = boundary.get(i);
-      n.setNodeValues(Node.PRE_STATE_VARIABLE, n.getX());         
-    }
-    
+  public double getLenght() {
+    double l = this.getGreaterX() - this.getSmallerX();
+    return l;
   }
-
+  
   public ArrayList<Node> getBoundary() {
     return boundary;
   }
@@ -210,7 +190,4 @@ public class RepresentativeVolumeElement {
   public void setBoundary(ArrayList<Node> boundary) {
     this.boundary = boundary;
   } 
-  
-  
-  
 }
