@@ -190,7 +190,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 
     // ---------- Cells growth control: needs improvement ----------
     
-    if (refDirection.norm() >= 8.0) { // refDirection.norm() >= 8.0 - original
+    if (refDirection.norm() >= 10.0) { // refDirection.norm() >= 8.0 - original
       stopGrowingElementSize = true;
     }
     if (!stopGrowingElementSize) {
