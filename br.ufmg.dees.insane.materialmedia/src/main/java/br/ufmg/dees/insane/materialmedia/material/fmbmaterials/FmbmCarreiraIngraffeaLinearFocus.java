@@ -246,8 +246,10 @@ public class FmbmCarreiraIngraffeaLinearFocus extends FractureMechanicsBasedMate
   public double getAuxDamageUnload(double eps, double kappa) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double auxD = 0.0;
-    
     auxD = 1 - (this.getAuxPsUnloadReload(eps, kappa) / e0);
+    if(auxD<0.01) {
+      auxD = 0.01;
+    }
     return auxD;
   }  
   
@@ -259,8 +261,10 @@ public class FmbmCarreiraIngraffeaLinearFocus extends FractureMechanicsBasedMate
   public double getAuxDamageReload(double eps, double kappa) {
     double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
     double auxD = 0.0;
-    
     auxD = 1 - (this.getAuxPsUnloadReload(eps, kappa) / e0);
+    if(auxD<0.01) {
+      auxD = 0.01;
+    }
     return auxD;
   } 
 

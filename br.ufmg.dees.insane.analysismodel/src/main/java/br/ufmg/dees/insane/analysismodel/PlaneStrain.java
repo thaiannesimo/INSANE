@@ -145,8 +145,8 @@ public class PlaneStrain extends Plane implements Serializable {
     double gxy = e.getElement(3, 3);
 
     double a = 1.0 - vyz * vzy;
-    double b = vxy - vxz * vzy;
-    double c = vyx - vyz * vzx;
+    double b = vxy + vxz * vzy;
+    double c = vyx + vyz * vzx;
     double d = 1.0 - vxz * vzx;
 
     double k = 1.0 / (a * d - b * c);
@@ -162,7 +162,7 @@ public class PlaneStrain extends Plane implements Serializable {
     ds.setElement(2, 0, 0.0);
     ds.setElement(2, 1, 0.0);
     ds.setElement(2, 2, gxy / k);
-
+    
     ds.setScale(k);
 
     return ds;

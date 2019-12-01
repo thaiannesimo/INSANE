@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.solution.cyclecontrol.CycleControl;
-import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
@@ -64,7 +63,7 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
     step.setIterativeStrategy(iterativeStrategy[cont]);
     step.setSolverType(this.getSolverType());
 
-    System.out.println("Solving for Load Combination " + loadCombination.getLabel());
+    //System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 
     // Persisting initial conditions
     step.getAssembler().setXp();
@@ -91,10 +90,10 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
         }
       }
 
-      System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
+      //System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
       //livia
-      if (this.getCurrentStep() == 245) {
-        System.out.println("entra aqui!");
+      if (this.getCurrentStep() == 72) {
+       // System.out.println("entra aqui!");
       }
 
       iterativeStrategy[cont].setStep(step);
@@ -109,6 +108,7 @@ public class StaticCyclicEquilibriumPath extends StaticEquilibriumPath {
       if (!(step.getConvergence())) {
         break;
       } else {
+        // corrigir System.out.println(step.getAssembler().getModel().getElementsList().get(0).getDegenerations().get(0).EIGENVALUES_DIVAR.get + " ; " + step.getIterativeStrategy().getLoadFactor());
         LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
         step.getAssembler().addLoading(lcomb);
         step.getAssembler().update();

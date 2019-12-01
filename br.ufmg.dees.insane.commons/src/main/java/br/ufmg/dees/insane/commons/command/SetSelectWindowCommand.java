@@ -67,8 +67,7 @@ public class SetSelectWindowCommand implements Command {
   public void execute() {
     click++;
 
-    ResourceBundle bundle = ResourceBundle.getBundle("Commons",
-        parent.getOwner().getLocale());
+    ResourceBundle bundle = ResourceBundle.getBundle("Commons", parent.getOwner().getLocale());
     IPoint3d point = ((IView) parent.getView()).getDrawingArea().getWorldPoint();
     IPoint3d[] shp = new IPoint3d[4];
     if (click % 2 != 0) {
@@ -104,8 +103,7 @@ public class SetSelectWindowCommand implements Command {
       for (int k = 0; k < ds.getVerticesList().size(); k++) {
         IPoint3d p = ds.getVerticesList().get(k).getCoords();
         if (poly.contains(p.getX(), p.getY())) {
-          if (!((IView) parent.getView()).getController().getSelectedVerticesList()
-              .contains(ds.getVerticesList().get(k))) {
+          if (!((IView) parent.getView()).getController().getSelectedVerticesList().contains(ds.getVerticesList().get(k))) {
             if (((IView) parent.getView()).getViewState().getVertexVisualizable().isSelectable()) {
               ((IView) parent.getView()).getController().getSelectedVerticesList().add(ds.getVerticesList().get(k));
             }
@@ -113,10 +111,8 @@ public class SetSelectWindowCommand implements Command {
 
           LinkedList<Edge> eList = ds.getEdges(ds.getVerticesList().get(k));
           for (int j = 0; j < eList.size(); j++) {
-            if ((poly.contains(eList.get(j).getVStart().getCoords().getX(),
-                eList.get(j).getVStart().getCoords().getY()))
-                && (poly.contains(eList.get(j).getVEnd().getCoords().getX(),
-                    eList.get(j).getVEnd().getCoords().getY()))) {
+            if ((poly.contains(eList.get(j).getVStart().getCoords().getX(), eList.get(j).getVStart().getCoords().getY()))
+                && (poly.contains(eList.get(j).getVEnd().getCoords().getX(), eList.get(j).getVEnd().getCoords().getY()))) {
               if (!((IView) parent.getView()).getController().getSelectedEdgesList().contains(eList.get(j))) {
                 if (((IView) parent.getView()).getViewState().getEdgeVisualizable().isSelectable()) {
                   ((IView) parent.getView()).getController().getSelectedEdgesList().add(eList.get(j));
@@ -143,8 +139,7 @@ public class SetSelectWindowCommand implements Command {
       ((IView) parent.getView()).getDrawingArea().recompose();
 
       ((IView) parent.getView()).getDrawingArea().removeAllCommands();
-      Image img = Toolkit.getDefaultToolkit()
-          .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
+      Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
 
       ((IView) parent.getView()).getDrawingArea().setClickedCommand(new SetSelectWindowCommand(parent));
       ((IView) parent.getView()).getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
@@ -168,8 +163,7 @@ public class SetSelectWindowCommand implements Command {
 
     int modCount = 0;
     for (int i = 0; i < f.getLoopList().get(0).getHalfEdgeList().size(); i++) {
-      if (poly.contains(f.getLoopList().get(0).getHalfEdgeList().get(i).getVertex().getCoords().getX(),
-          f.getLoopList().get(0).getHalfEdgeList().get(i).getVertex().getCoords().getY())) {
+      if (poly.contains(f.getLoopList().get(0).getHalfEdgeList().get(i).getVertex().getCoords().getX(), f.getLoopList().get(0).getHalfEdgeList().get(i).getVertex().getCoords().getY())) {
         modCount++;
       }
     }

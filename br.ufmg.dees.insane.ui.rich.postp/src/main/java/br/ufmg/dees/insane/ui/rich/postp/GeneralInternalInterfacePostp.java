@@ -89,7 +89,11 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.GraphicCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.HideSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.InfluenceLineSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.InformationCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataAllFacesCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataAllVerticesCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataSelectedFacesCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataSelectedVerticesCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.MeshStateOnCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.MeshStateScaleCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ModelSelectionCommand;
@@ -194,6 +198,10 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   private final Command closeCmd = new CloseCommand(this);
 
   private final Command listDataCmd = new ListDataCommand(this);
+  private final Command ListDataSelectedVerticesCommand = new ListDataSelectedVerticesCommand(this);
+  private final Command ListDataAllVerticesCommand = new ListDataAllVerticesCommand(this);
+  private final Command ListDataSelectedFacesCommand = new ListDataSelectedFacesCommand(this);
+  private final Command ListDataAllFacesCommand = new ListDataAllFacesCommand(this);
   private final Command informationCmd = new InformationCommand(this);
 
   private final Command genSettingsCmd = new GeneralSettingsCommand(this);
@@ -344,10 +352,17 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   private static CmdMenu itemDiscontinuousElementsPlotContours = new CmdMenu("Discontinuos Contours");
   private static CmdMenu itemGraph = new CmdMenu("Graphic");
   private static CmdMenu itemMeshState = new CmdMenu("Mesh State");
-  private static CmdMenu itemInformation = new CmdMenu("Information");
+  
 
   // Menu Report
   private static JMenu menuReport = new JMenu("Report");
+  private static JMenu menuListData = new JMenu("List Data");
+  private static CmdMenu itemListDataAllVertices = new CmdMenu("All nodes");
+  private static CmdMenu itemListDataSelectedVertices = new CmdMenu("Selected nodes");
+  private static CmdMenu itemListDataAllFaces = new CmdMenu("All elements");
+  private static CmdMenu itemListDataSelectedFaces = new CmdMenu("Selected elements");
+  private static CmdMenu itemInformation = new CmdMenu("Information");
+  
   // private static CmdMenu itemJPEG = new CmdMenu("JPEG Image", new
   // ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
   // private static CmdMenu itemPNG = new CmdMenu("PNG Image", new
@@ -355,7 +370,8 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
   // private static CmdMenu itemPS = new CmdMenu("PostScript", new
   // ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
   private static CmdMenu itemXML = new CmdMenu("XML File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
-  private static CmdMenu itemListData = new CmdMenu("List Data");
+ 
+  
 
   // Menu Window
   private static JMenu menuWindow = new JMenu();
@@ -793,12 +809,30 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     // itemXML.addActionListener(this);
 
     // menuReport.addSeparator();
+    
+   
 
-    menuReport.add(itemListData);
-    itemListData.setCommand(listDataCmd);
-    itemListData.setMnemonic(KeyEvent.VK_D);
-    itemListData.removeListeners();
-    itemListData.addActionListener(this);
+    menuReport.add(menuListData);
+    
+    menuListData.add(itemListDataAllVertices);
+    itemListDataAllVertices.setCommand(ListDataAllVerticesCommand);
+    itemListDataAllVertices.removeListeners();
+    itemListDataAllVertices.addActionListener(this);
+    
+    menuListData.add(itemListDataSelectedVertices);
+    itemListDataSelectedVertices.setCommand(ListDataSelectedVerticesCommand);
+    itemListDataSelectedVertices.removeListeners();
+    itemListDataSelectedVertices.addActionListener(this);
+    
+    menuListData.add(itemListDataAllFaces);
+    itemListDataAllFaces.setCommand(ListDataAllFacesCommand);
+    itemListDataAllFaces.removeListeners();
+    itemListDataAllFaces.addActionListener(this);
+    
+    menuListData.add(itemListDataSelectedFaces);
+    itemListDataSelectedFaces.setCommand(ListDataSelectedFacesCommand);
+    itemListDataSelectedFaces.removeListeners();
+    itemListDataSelectedFaces.addActionListener(this);
 
     menuReport.add(itemInformation);
     itemInformation.setCommand(informationCmd);
@@ -1835,7 +1869,7 @@ public class GeneralInternalInterfacePostp extends InternalInterfacePostp implem
     // itemPNG.setText(bundle.getString("uiItemPNG"));
     // itemPS.setText(bundle.getString("uiItemPS"));
     itemXML.setText(bundle.getString("uiItemXML"));
-    itemListData.setText(bundle.getString("uiItemListData"));
+    menuListData.setText(bundle.getString("uiItemListData"));
 
     // Menu window
     menuWindow.setText(bundle.getString("uiMenuWindow"));

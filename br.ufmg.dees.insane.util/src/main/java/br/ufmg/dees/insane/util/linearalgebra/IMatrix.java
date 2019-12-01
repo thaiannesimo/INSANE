@@ -27,8 +27,6 @@
 
 package br.ufmg.dees.insane.util.linearalgebra;
 
-import Jama.Matrix;
-
 import static jeigen.Shortcuts.eye;
 
 import java.io.FileWriter;
@@ -40,7 +38,7 @@ import java.util.ArrayList;
 import java.util.Map;
 import jeigen.DenseMatrix;
 
-
+import Jama.Matrix;
 
 /**
  * A double precision, general, dynamically re-sizable, two-dimensional matrix class. Row and column numbering begins with zero. The representation is
