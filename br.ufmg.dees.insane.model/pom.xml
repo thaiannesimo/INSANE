@@ -73,7 +73,7 @@
     <dependency>
       <groupId>cgal</groupId>
       <artifactId>cgal</artifactId>
-      <version>4.12</version>
+      <version>5.0</version>
     </dependency>
 
   </dependencies>

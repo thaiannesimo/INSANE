@@ -38,6 +38,8 @@ import CGAL.Kernel.Vector_3;
 import CGAL.Polyhedron_3.Polyhedron_3;
 import CGAL.Polyhedron_3.Polyhedron_3_Facet_handle;
 import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_around_facet_circulator;
+import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle;
+import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_iterator;
 import CGAL.Polyhedron_3.Polyhedron_3_Vertex_handle;
 
 import br.ufmg.dees.insane.geometry.surface3d.Facet;
@@ -6389,25 +6391,73 @@ public class SurfaceDiscontinuityByGfem {
           }
           surfacePointsInsideElmRef.removeAll(surfacePointsToBeRemoved);
         }
-        Polyhedron_3 crack = this.geometryHandler.advancingFrontSurfaceReconstruction(surfacePointsInsideElmFinal);
+        
+        List<Point_3> surfacePointsInsideElmFinalTest = new ArrayList<Point_3>();
+        surfacePointsInsideElmFinalTest.addAll(surfacePointsInsideElmFinal);
+        /*Iterator<Point_3> pointIterator = surfacePointsInsideElmFinalTest.iterator();
+        long nbOfneighbors = 5;
+        CGAL.Point_set_processing_3.CGAL_Point_set_processing_3.jet_smooth_point_set(pointIterator, nbOfneighbors);
+        double removedPercentage = 0.10;
+        double epsilon = 0.5;
+        CGAL.Point_set_processing_3.CGAL_Point_set_processing_3.random_simplify_point_set(pointIterator, removedPercentage);
+        CGAL.Point_set_processing_3.CGAL_Point_set_processing_3.grid_simplify_point_set(pointIterator, epsilon);*/ 
+        
+        Polyhedron_3 crack = this.geometryHandler.advancingFrontSurfaceReconstruction(surfacePointsInsideElmFinalTest);
+        Facet facet = this.getSurfaceGeometry().getMyFacets().get(0);
+        double targetEdgeLength = 0.5 * Math.sqrt(facet.getMyArea());
+        int nbIter = 4;
+        isotropicRemeshing(crack, targetEdgeLength, nbIter);
+        
+        /*// Incrementally fill the holes
+        int nbHoles = 0;
+        for (CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle h : crack.halfedges()) {
+          if (h.is_border()) {
+            Vector<CGAL.Polyhedron_3.Polyhedron_3_Facet_handle>  patchFacets = new Vector<CGAL.Polyhedron_3.Polyhedron_3_Facet_handle>();
+            Vector<CGAL.Polyhedron_3.Polyhedron_3_Vertex_handle> patchVertices = new Vector<CGAL.Polyhedron_3.Polyhedron_3_Vertex_handle>();
+            //CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.triangulate_refine_and_fair_hole(crack, h, patchFacets, patchVertices);
+            CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.triangulate_and_refine_hole(crack, h, patchFacets, patchVertices);
+
+            System.out.println(" Number of facets in constructed patch: " + patchFacets.size());
+            System.out.println(" Number of vertices in constructed patch: " + patchVertices.size());
+            nbHoles++;
+          }
+        }
+        System.out.println(nbHoles + " holes have been filled");*/
+        
+        
         this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, crack);
-        this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.001, Math.PI / 2.4, null);
+        this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0, Math.PI / 2.4, null);
         StringBuilder fileName = new StringBuilder(path);
         fileName.append("Surface_Discontinuity-").append(element.getLabel()).append(".vtk");
         writeSurface3dToVtkFile(surfaceAuxiliary, fileName.toString());
-        List<double[]> listOfPoints = new ArrayList<double[]>();
-        ListIterator<Point_3> itFinal = surfacePointsInsideElmFinal.listIterator();
-        while (itFinal.hasNext()) {
-          Point_3 pFinal = itFinal.next();
+        
+        /*List<double[]> listOfPoints1 = new ArrayList<double[]>();
+        ListIterator<Point_3> itFinal1 = surfacePointsInsideElmFinalTest.listIterator();
+        while (itFinal1.hasNext()) {
+          Point_3 pFinal = itFinal1.next();
           double[] point = new double[3];
           point[0] = pFinal.x();
           point[1] = pFinal.y();
           point[2] = pFinal.z();
-          listOfPoints.add(point);
+          listOfPoints1.add(point);
         }
         StringBuilder fileName2 = new StringBuilder(path);
         fileName2.append("Surface_Discontinuity_Points-").append(element.getLabel()).append(".vtk");
-        this.writeVertexPointToVtkFile(fileName2.toString(), listOfPoints);
+        this.writeVertexPointToVtkFile(fileName2.toString(), listOfPoints1);
+        
+        List<double[]> listOfPoints2 = new ArrayList<double[]>();
+        ListIterator<Point_3> itFinal2 = surfacePointsInsideElmFinal.listIterator();
+        while (itFinal2.hasNext()) {
+          Point_3 pFinal = itFinal2.next();
+          double[] point = new double[3];
+          point[0] = pFinal.x();
+          point[1] = pFinal.y();
+          point[2] = pFinal.z();
+          listOfPoints2.add(point);
+        }
+        StringBuilder fileName3 = new StringBuilder(path);
+        fileName3.append("Surface_Discontinuity_Points_Original-").append(element.getLabel()).append(".vtk");
+        this.writeVertexPointToVtkFile(fileName3.toString(), listOfPoints2);*/
       }
     }
   }
@@ -6420,4 +6470,24 @@ public class SurfaceDiscontinuityByGfem {
     this.filePathFromPersistence = filePathFromPersistence;
   }
   
+  /**
+   * Do the remeshing of the provided mesh.
+   * @param mesh the provided mesh
+   * @param targetEdgeLength the target edge length used for remeshing
+   * @param nbIter the number of iterations
+   */
+  public void isotropicRemeshing(Polyhedron_3 mesh, double targetEdgeLength, int nbIter) {  
+    /*System.out.print("Split border...");
+    Vector<CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle> border = new Vector<CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle>();
+    CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.border_halfedges(mesh.facets().iterator(), mesh, border);
+    System.out.println("Number of constrained border edges : " + border.size());
+    CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.split_long_edges(border.iterator(), targetEdgeLength, mesh);
+    System.out.println(" done."); 
+    System.out.println("Start remeshing of " + " (" + mesh.size_of_facets() + " faces)..."); 
+    CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.isotropic_remeshing(mesh.facets().iterator(), targetEdgeLength, mesh, nbIter, border.iterator(), true);*/
+    CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.isotropic_remeshing(mesh.facets().iterator(), targetEdgeLength, mesh, nbIter);
+    //System.out.println("Remeshing done.");  
+  }
+  
 }
+  
