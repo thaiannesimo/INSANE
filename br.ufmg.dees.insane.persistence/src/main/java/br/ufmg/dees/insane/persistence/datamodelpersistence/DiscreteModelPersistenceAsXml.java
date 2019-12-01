@@ -3678,6 +3678,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
             elmIntDom.addChild(elmNode);
           } 
 
+          if (intDom instanceof CellBasedSmoothingDomain) {
+            //Create the <Fece>
+            OMElement elmNode = fac.createOMElement("Face", Persistence.getOmNs());
+            elmNode.addChild(fac.createOMText(((CellBasedSmoothingDomain) intDom).getFace().getId()));
+            elmIntDom.addChild(elmNode);
+          } 
+
           //Create the <Degeneration>
           OMElement elmDegeneration = fac.createOMElement("Degeneration", Persistence.getOmNs());
           elmDegeneration.addChild(fac.createOMText(((SmoothingDomain) intDom).getDg().getOriginalLabel()));
