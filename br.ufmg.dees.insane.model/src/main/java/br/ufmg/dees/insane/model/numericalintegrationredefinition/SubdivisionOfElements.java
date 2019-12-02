@@ -136,6 +136,35 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         nodesSide2Crack.add(elmNode);
       }
     }
+    
+    //if(nodesSide1Crack.size() == 4 && nodesSide2Crack.size() == 4) {
+    //Vertex elm1A = new Vertex();
+    //elm1A = nodesSide1Crack.get(2);
+    //Vertex elm2A = new Vertex();
+    //elm2A = nodesSide1Crack.get(3);
+    //Vertex elm3A = new Vertex();
+    //elm3A = nodesSide1Crack.get(1);
+    //nodesSide1Crack.remove(3);
+    //nodesSide1Crack.remove(2);
+    //nodesSide1Crack.remove(1);
+    //nodesSide1Crack.add(elm1A);
+    //nodesSide1Crack.add(elm2A);
+    //nodesSide1Crack.add(elm3A);
+    
+    //Vertex elm1B = new Vertex();
+    //elm1B = nodesSide2Crack.get(2);
+    //Vertex elm2B = new Vertex();
+    //elm2B = nodesSide2Crack.get(3);
+    //Vertex elm3B = new Vertex();
+    //elm3B = nodesSide2Crack.get(1);
+    //nodesSide2Crack.remove(3);
+    //nodesSide2Crack.remove(2);
+    //nodesSide2Crack.remove(1);
+    //nodesSide2Crack.add(elm1B);
+    //nodesSide2Crack.add(elm2B);
+    //nodesSide2Crack.add(elm3B);
+
+    //}
   }
 
   /** Computes the triangulation from a vertices list and stores data on a 
@@ -311,7 +340,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     // Storing data from the distribution function
     DistributionFunction distributionFunction = new GaussianDistribution();
     distributionFunction.setConstant(1.0);
-    distributionFunction.setDiml(30.0);
+    distributionFunction.setDiml(10.0);
     
     // Storing data on current degenerations
     ListIterator<Degeneration> currentDgnList = this.getElementToRedefine().getDegenerations().listIterator();
