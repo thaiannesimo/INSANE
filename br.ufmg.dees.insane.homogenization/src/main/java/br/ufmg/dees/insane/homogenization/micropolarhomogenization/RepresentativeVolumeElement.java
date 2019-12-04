@@ -189,5 +189,10 @@ public abstract class RepresentativeVolumeElement {
 
   public void setBoundary(ArrayList<Node> boundary) {
     this.boundary = boundary;
+  }
+
+  public FemModel getFemModel() {
+    return femModel;
   } 
+  
 }
