@@ -136,6 +136,35 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         nodesSide2Crack.add(elmNode);
       }
     }
+    
+    //if(nodesSide1Crack.size() == 4 && nodesSide2Crack.size() == 4) {
+    //Vertex elm1A = new Vertex();
+    //elm1A = nodesSide1Crack.get(2);
+    //Vertex elm2A = new Vertex();
+    //elm2A = nodesSide1Crack.get(3);
+    //Vertex elm3A = new Vertex();
+    //elm3A = nodesSide1Crack.get(1);
+    //nodesSide1Crack.remove(3);
+    //nodesSide1Crack.remove(2);
+    //nodesSide1Crack.remove(1);
+    //nodesSide1Crack.add(elm1A);
+    //nodesSide1Crack.add(elm2A);
+    //nodesSide1Crack.add(elm3A);
+    
+    //Vertex elm1B = new Vertex();
+    //elm1B = nodesSide2Crack.get(2);
+    //Vertex elm2B = new Vertex();
+    //elm2B = nodesSide2Crack.get(3);
+    //Vertex elm3B = new Vertex();
+    //elm3B = nodesSide2Crack.get(1);
+    //nodesSide2Crack.remove(3);
+    //nodesSide2Crack.remove(2);
+    //nodesSide2Crack.remove(1);
+    //nodesSide2Crack.add(elm1B);
+    //nodesSide2Crack.add(elm2B);
+    //nodesSide2Crack.add(elm3B);
+
+    //}
   }
 
   /** Computes the triangulation from a vertices list and stores data on a 
@@ -215,7 +244,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       
       // initializing a fictitious element
       initFictitiousDegenerations(fictitiousElm, auxDgn);
-      initFictitiousElement(fictitiousElm, auxDgn);    
+      initFictitiousElement(fictitiousElm);    
       
       // changing fictitious natural coordinates to element natural coordinates
       for (int k=0; k<fictitiousElm.getDegenerations().size(); k++) {
@@ -267,7 +296,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
    * with proper weights for the element stiffness matrix to be correctly computed.
    * @param elm Fictitious element to be initiated
    */
-  public void initFictitiousElement(ParametricElement elm, Degeneration auxDgn) {   
+  public void initFictitiousElement(ParametricElement elm) {   
     
     double elmArea = ComputationalGeometry.getPolygonArea(elm.getVertices(), elm.getVertices().size());
 
@@ -311,7 +340,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     // Storing data from the distribution function
     DistributionFunction distributionFunction = new GaussianDistribution();
     distributionFunction.setConstant(1.0);
-    distributionFunction.setDiml(0.3);
+    distributionFunction.setDiml(10.0);
     
     // Storing data on current degenerations
     ListIterator<Degeneration> currentDgnList = this.getElementToRedefine().getDegenerations().listIterator();
@@ -348,19 +377,6 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
       Degeneration dgn = this.getElementToRedefine().getDegenerations().get(i);
       UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) this.getElementToRedefine().getConstitutiveModel()).getFilter();
       filter.getDegenerationAverageValues(dgn, previousDegenerations);
-    }
-  }
-  
-  public void extrapolateNonLinearData2() {
-    for(int i = 0; i<this.getElementToRedefine().getDegenerations().size(); i++) {
-      Degeneration dgn = this.getElementToRedefine().getDegenerations().get(i);
-      UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) this.getElementToRedefine().getConstitutiveModel()).getFilter();
-      filter.extrapolate(dgn, previousDegenerations);
-      try {
-        filter.updateConstitutivesVariables(this.getElementToRedefine().getPointInternalVariables(dgn), this.getElementToRedefine().getAnalysisModel(), dgn.getMaterial(), dgn.getRepresentation().getConstitutiveVariables(), dgn.getRepresentation().getPreviousVariables());
-      } catch (Exception e) {
-      e.printStackTrace();
-      }
     }
   }
 
