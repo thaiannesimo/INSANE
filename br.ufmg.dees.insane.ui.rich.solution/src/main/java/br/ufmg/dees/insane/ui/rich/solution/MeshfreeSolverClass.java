@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledMeshfreeFemAssembler;
 import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledMeshfreeFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledSmoothedMeshfreeFemAssembler;
+import br.ufmg.dees.insane.assembler.coupledmeshfreefem.CoupledSmoothedMeshfreeFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssembler;
 import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssembler;
@@ -82,7 +83,11 @@ public class MeshfreeSolverClass implements Runnable {
       //Initialization of the assembler
       Assembler a = null;
       if (this.dmP.getDiscreteModel() instanceof CoupledSmoothedPimMeshfreeFemModel) {
-        a = new CoupledSmoothedMeshfreeFemAssembler();
+        if (dmP.getSolution().getSolverType().getIndex() == 200) {
+          a = new CoupledSmoothedMeshfreeFemAssemblerSparse();
+        } else {
+          a = new CoupledSmoothedMeshfreeFemAssembler();
+        }
       } else if (this.dmP.getDiscreteModel() instanceof SmoothedPimMeshfreeModel) {
         if (dmP.getSolution().getSolverType().getIndex() == 200) {
           a = new SmoothedMeshfreeAssemblerSparse();

@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.SparseMatrix;
 
 import java.util.ArrayList;
@@ -77,7 +78,14 @@ public class CoupledMeshfreeFemAssemblerSparse extends MeshfreeAssemblerSparse {
     totalCuu.add((SparseMatrix) super.getTotalCuu());
     return totalCuu;
   }
-  
+
+  @Override
+  public IVector getFp() throws Exception {
+    IVector fp = this.fas.getFp();
+    fp.add(super.getFp());
+    return fp;
+  }
+
   /**
    * Sets the Sparse Data Structure (SDS).
    */
