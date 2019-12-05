@@ -52,13 +52,19 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.construction.ConstructVertex;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.CombinedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ContactConstitutiveModelDI;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.degeneration.PDsmearedReinforcement;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.BondMaterial;
+import br.ufmg.dees.insane.materialmedia.material.CombinedMaterial;
 import br.ufmg.dees.insane.materialmedia.material.LinearBondLaw;
+import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropicBondSlip;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.VolumetricDeviatoricMaterial;
@@ -1068,8 +1074,49 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           element.setShape(super.getNCSQuadrilateralShape());
         }
         /*****************************************/
-        element.setConstitutiveModel(super.getConstitutiveModel());
-        element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
+        
+        // definicao do modelo constitutivo
+        if (!(super.getDegenerationsMap().get(face.getValue("DEGENERATION")) instanceof PDsmearedReinforcement)) {
+          element.setConstitutiveModel(super.getConstitutiveModel()); 
+        } else {
+          boolean aux = false;
+          for (int j = 0; j < model.getConstitutiveModelsList().size(); j++) {
+            if (model.getConstitutiveModelsList().get(j) instanceof CombinedConstitutiveModel) {
+              aux = true;
+              element.setConstitutiveModel(model.getConstitutiveModelsList().get(j));
+            }
+          }
+          
+          if (!aux) {///////////////////////////////////
+            /*UnifiedConstitutiveModel cmReinforcement = new SLFEPCMVonMises();
+            CombinedConstitutiveModel cmCombined = new CombinedConstitutiveModel();
+            cmCombined.setUcmConcrete((UnifiedConstitutiveModel) super.getConstitutiveModel());
+            cmCombined.setUcmSteel((UnifiedConstitutiveModel) cmReinforcement);
+            element.setConstitutiveModel(cmCombined);
+            model.getConstitutiveModelsList().add(cmCombined);*/
+          }
+          
+        }
+        
+        // definicao do material
+        if (!(super.getDegenerationsMap().get(face.getValue("DEGENERATION")) instanceof PDsmearedReinforcement)) {
+          element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
+        } else {
+          if (!model.getMaterialsList()
+              .contains(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial())) {
+            CombinedMaterial combinedMat = new CombinedMaterial();
+            combinedMat.setmConcrete(((PDsmearedReinforcement) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMatMatrix());
+            combinedMat.setmSteel(((PDsmearedReinforcement) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMatReinforcement());
+            ((PrescribedDegeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).setMaterial(combinedMat);
+            
+            element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
+            model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial());
+          } else {
+            element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
+          }
+        }
+          
+           
 
         /*****************************************/
         if (!model.getDegenerationsList()
@@ -2465,8 +2512,15 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
       if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))) == null) {
         a++;
       } else {
-        if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() == null) {
-          b++;
+        if (!(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))) instanceof PDsmearedReinforcement)) {
+          if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial() == null) {
+            b++;
+          }
+        } else if (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))) instanceof PDsmearedReinforcement) {
+          if (((PDsmearedReinforcement) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMatMatrix() == null  || 
+              ((PDsmearedReinforcement) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMatReinforcement() == null) {
+            b++;
+          }      
         } else if ((Material.requiresDamageLaw(
             ((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial()))
             && (((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial()

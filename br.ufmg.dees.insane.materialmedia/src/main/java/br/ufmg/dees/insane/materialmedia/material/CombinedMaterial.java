@@ -26,6 +26,10 @@
 
 package br.ufmg.dees.insane.materialmedia.material;
 
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.analysismodel.AnalysisModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 /**
@@ -35,7 +39,7 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
  * @since 30/09/2019
  * @version September, 2019
  */
-public abstract class CombinedMaterial extends Material {
+public class CombinedMaterial extends Material {
   
   private Material mSteel;
   private Material mConcrete;
@@ -43,6 +47,15 @@ public abstract class CombinedMaterial extends Material {
   private double reinforRate;
 
   private static final long serialVersionUID = 1L;
+  
+  
+  /**
+   * Class constructor
+   */
+  public CombinedMaterial() {
+    
+  }
+  
 
   /**
    * @return the steel material
@@ -102,6 +115,20 @@ public abstract class CombinedMaterial extends Material {
    */
   public void setReinforRate(double reinforRate) {
     this.reinforRate = reinforRate;
+  }
+
+
+  @Override
+  public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+
+  @Override
+  public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
+    // TODO Auto-generated method stub
+    return false;
   }
 
   
