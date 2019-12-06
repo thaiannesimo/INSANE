@@ -91,19 +91,19 @@ public class T2LScheme extends SupportNodesStrategy {
      */
     if (isInsideFace) {
       List<Vertex> vertex2l = new ArrayList<Vertex>();
-      ListIterator<Vertex> vertices = face.getVertices().listIterator();
-      while (vertices.hasNext()) {
-        Vertex vertex = (Vertex) vertices.next();
-        ListIterator<Edge> edges = domainTopology.getEdges(vertex).listIterator();
-        while (edges.hasNext()) {
-          Edge edge = (Edge) edges.next();
-          vertex2l.add(edge.getVStart());
-          vertex2l.add(edge.getVEnd());
+      ListIterator<Vertex> verticesFace = face.getVertices().listIterator();
+      while (verticesFace.hasNext()) {
+        Vertex vertexFace = (Vertex) verticesFace.next();
+        ListIterator<Edge> edgesFace = domainTopology.getEdges(vertexFace).listIterator();
+        while (edgesFace.hasNext()) {
+          Edge edgeFace = (Edge) edgesFace.next();
+          vertex2l.add(edgeFace.getVStart());
+          vertex2l.add(edgeFace.getVEnd());
         }
       }
       vertex2l = vertex2l.stream().distinct().collect(Collectors.toList());
-      for (Vertex vertex : vertex2l) {
-        sd.addNode((MeshfreeNode) vertex.getValue(MeshfreeModel.NODE));
+      for (Vertex vertexFace : vertex2l) {
+        sd.addNode((MeshfreeNode) vertexFace.getValue(MeshfreeModel.NODE));
       }
     } else {
       boolean isInsideEdge = false;
@@ -124,24 +124,23 @@ public class T2LScheme extends SupportNodesStrategy {
       if (isInsideEdge) {
         //Iteration over the list of faces containing this edge
         List<Vertex> vertex2l = new ArrayList<Vertex>();
-        ListIterator<Face> edgeFaces = domainTopology.getFacesWithTheEdge(edge).listIterator();
-        Face edgeFace;
-        while (edgeFaces.hasNext()) {
-          edgeFace = edgeFaces.next();
-          ListIterator<Vertex> vertices = edgeFace.getVertices().listIterator();
-          while (vertices.hasNext()) {
-            Vertex vertex = (Vertex) vertices.next();
-            ListIterator<Edge> edgs = domainTopology.getEdges(vertex).listIterator();
-            while (edgs.hasNext()) {
-              Edge edg = (Edge) edgs.next();
-              vertex2l.add(edg.getVStart());
-              vertex2l.add(edg.getVEnd());
-            }
-          }
-          vertex2l = vertex2l.stream().distinct().collect(Collectors.toList());
-          for (Vertex vertex : vertex2l) {
-            sd.addNode((MeshfreeNode) vertex.getValue(MeshfreeModel.NODE));
-          }
+        Vertex vertexStart = edge.getVStart();
+        Vertex vertexEnd = edge.getVEnd();
+        ListIterator<Edge> edgesVStart = domainTopology.getEdges(vertexStart).listIterator();
+        while (edgesVStart.hasNext()) {
+          Edge edgeVStart = (Edge) edgesVStart.next();
+          vertex2l.add(edgeVStart.getVStart());
+          vertex2l.add(edgeVStart.getVEnd());
+        }
+        ListIterator<Edge> edgesVEnd = domainTopology.getEdges(vertexEnd).listIterator();
+        while (edgesVEnd.hasNext()) {
+          Edge edgeVEnd = (Edge) edgesVEnd.next();
+          vertex2l.add(edgeVEnd.getVStart());
+          vertex2l.add(edgeVEnd.getVEnd());
+        }
+        vertex2l = vertex2l.stream().distinct().collect(Collectors.toList());
+        for (Vertex vertexEdge : vertex2l) {
+          sd.addNode((MeshfreeNode) vertexEdge.getValue(MeshfreeModel.NODE));
         }
       } else {
         boolean isOnVertex = false;
@@ -161,15 +160,15 @@ public class T2LScheme extends SupportNodesStrategy {
         if (isOnVertex) {
           //Read the edges that contain this vertex
           List<Vertex> vertex2l = new ArrayList<Vertex>();
-          ListIterator<Edge> edgs = domainTopology.getEdges(vertex).listIterator();
-          while (edgs.hasNext()) {
-            Edge edg = (Edge) edgs.next();
-            vertex2l.add(edg.getVStart());
-            vertex2l.add(edg.getVEnd());
+          ListIterator<Edge> edgesVertex = domainTopology.getEdges(vertex).listIterator();
+          while (edgesVertex.hasNext()) {
+            Edge edgeVertex = (Edge) edgesVertex.next();
+            vertex2l.add(edgeVertex.getVStart());
+            vertex2l.add(edgeVertex.getVEnd());
           }
           vertex2l = vertex2l.stream().distinct().collect(Collectors.toList());
-          for (Vertex vert : vertex2l) {
-            sd.addNode((MeshfreeNode) vert.getValue(MeshfreeModel.NODE));
+          for (Vertex vertexVertex : vertex2l) {
+            sd.addNode((MeshfreeNode) vertexVertex.getValue(MeshfreeModel.NODE));
           }
         } else {
           System.out.println("The degeneration doesn't belong to the geometrical model");
