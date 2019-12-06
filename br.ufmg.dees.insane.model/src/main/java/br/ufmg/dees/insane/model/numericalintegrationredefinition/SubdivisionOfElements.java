@@ -73,6 +73,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     
     fillIntersectionVertices();
     fillIncidenceVertices();
+    //fillBarycentreVertices();
     fillTriangulationData();
     createFictitiousElements();
     if(!this.getElementToRedefine().getConstitutiveModel().getClass().getSimpleName().equals(LinearElasticConstModel.class.getSimpleName())) {
@@ -136,35 +137,17 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
         nodesSide2Crack.add(elmNode);
       }
     }
-    
-    //if(nodesSide1Crack.size() == 4 && nodesSide2Crack.size() == 4) {
-    //Vertex elm1A = new Vertex();
-    //elm1A = nodesSide1Crack.get(2);
-    //Vertex elm2A = new Vertex();
-    //elm2A = nodesSide1Crack.get(3);
-    //Vertex elm3A = new Vertex();
-    //elm3A = nodesSide1Crack.get(1);
-    //nodesSide1Crack.remove(3);
-    //nodesSide1Crack.remove(2);
-    //nodesSide1Crack.remove(1);
-    //nodesSide1Crack.add(elm1A);
-    //nodesSide1Crack.add(elm2A);
-    //nodesSide1Crack.add(elm3A);
-    
-    //Vertex elm1B = new Vertex();
-    //elm1B = nodesSide2Crack.get(2);
-    //Vertex elm2B = new Vertex();
-    //elm2B = nodesSide2Crack.get(3);
-    //Vertex elm3B = new Vertex();
-    //elm3B = nodesSide2Crack.get(1);
-    //nodesSide2Crack.remove(3);
-    //nodesSide2Crack.remove(2);
-    //nodesSide2Crack.remove(1);
-    //nodesSide2Crack.add(elm1B);
-    //nodesSide2Crack.add(elm2B);
-    //nodesSide2Crack.add(elm3B);
-
-    //}
+  }
+  
+  /** 
+   * Sets the barycentre of each polygon (above and below the crack) on the
+   * vertices list.
+   */
+  public void fillBarycentreVertices() {
+    Vertex barycentreS1Crack = ComputationalGeometry.barycentre(nodesSide1Crack);
+    nodesSide1Crack.add(barycentreS1Crack);
+    Vertex barycentreS2Crack = ComputationalGeometry.barycentre(nodesSide2Crack);
+    nodesSide2Crack.add(barycentreS2Crack);
   }
 
   /** Computes the triangulation from a vertices list and stores data on a 
