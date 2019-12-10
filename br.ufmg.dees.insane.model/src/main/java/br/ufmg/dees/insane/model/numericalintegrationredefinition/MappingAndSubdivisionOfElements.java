@@ -276,10 +276,6 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
       dgNumber = 6;
       int[] io = new int[3];
       io[0] = dgNumber;
-      if(dgNumber == 0) {
-        dgNumber = 3;
-        io[0] = dgNumber;
-      }      
       for (int i = 1; i < dgNumber; i++) {
         elm.addDegeneration(elm.getDegenerations().get(0));
       }
