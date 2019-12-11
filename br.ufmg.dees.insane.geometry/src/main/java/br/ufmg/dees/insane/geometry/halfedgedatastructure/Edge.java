@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.LinearCurve;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 
@@ -460,4 +461,17 @@ public class Edge implements Serializable, Comparable<Edge> {
 
     return intersec;
   }
+
+  /**
+   * Return the two half edges of this edge.
+   * 
+   * @return heList The list with the half edges.
+   */
+  public ArrayList<HalfEdge> getHalfEdgesList() {
+    ArrayList<HalfEdge> heList = new ArrayList<>();
+    heList.add(this.leftHalfEdge);
+    heList.add(this.rightHalfEdge);
+    return heList;
+  }
+
 }
