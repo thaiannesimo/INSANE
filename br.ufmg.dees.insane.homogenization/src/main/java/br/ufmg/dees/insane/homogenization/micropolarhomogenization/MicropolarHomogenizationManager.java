@@ -24,12 +24,37 @@
 
 package br.ufmg.dees.insane.homogenization.micropolarhomogenization;
 
+import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
+import br.ufmg.dees.insane.model.mesostructuremodel.setuper.NonConformMeshMultiphaseElementTreatTypeSetuper;
+import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+
 public class MicropolarHomogenizationManager {
 
   private String distributionType;
   private double rveSize;
   private double subdivisionSize;
   
-  private PlaneRepresentativeVolumeElement rve;
+  
+  private ParticleDataManager pdm; //Lida com a distribuição das partículas
+  
+  /*
+   * Associa pontos de integração com propriedades de partículas ou da matriz
+   */
+  private NonConformMeshMultiphaseElementTreatTypeSetuper setuper; //herda de HeterogeneitySetuper
+  
+  /*
+   * Classe que cria a HEDS
+   * Utilizar a herdeira, RandonDistribution no construtor.
+   */
+  private NodalDistributionStrategy rd;
+  
+  private RepresentativeVolumeElement rve;
+  
+  /*
+   * Tranforma a HEDS em um fem model
+   * Instanciar, no construtor para PlaneStaticAnalisys 
+   */
+  private Combinable comb;
   
 }

@@ -120,7 +120,10 @@ public class StandaloneSolver2 {
 
           // Solving
           try {
-            Assembler a = null;
+            Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
+           // Assembler a = null;
+            
+          /*  
             if (p.getModel() instanceof FemModel
                 || ((RandomParticleDistributionModel) p.getModel()).getNumericalModel() instanceof FemModel) {
               if (p.getSolution().getSolverType() == 9) {
@@ -132,7 +135,7 @@ public class StandaloneSolver2 {
               } else {
                 a = new FemAssembler();
               }
-            }
+            }*/
 
             // Initializing persistence; conversation between assembler, model
             // and solution
