@@ -1883,8 +1883,17 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         }
       }
     } 
+    
+    if(this.getIncidence().get(0).getNode().getPoint().getY() > 60.0) {
+      mFunction = 1.0 - phiFunction;
+      mFunction = Math.abs(mFunction);
+      
+    }else {
+      mFunction = 0.0 - phiFunction;
+      mFunction = -1*Math.abs(mFunction);
+    }
 
-    mFunction = 1.0 - phiFunction; 
+    //mFunction = 0.5 - phiFunction; 
 
     return mFunction;
 

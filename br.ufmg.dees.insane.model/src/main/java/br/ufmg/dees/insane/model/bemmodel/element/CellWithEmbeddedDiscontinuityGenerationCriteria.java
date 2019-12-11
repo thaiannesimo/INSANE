@@ -114,7 +114,9 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
       
       // ---------- Cells generation interruption: needs improvement ----------
 
-      if (node.getPoint().getY() < 10.0 || node.getPoint().getY() > 190.0) { 
+      if (node.getPoint().getX() < 5.0 || node.getPoint().getX() > 55.0) { 
+        //node.getPoint().getX() > 498.0 Painel L
+        //node.getPoint().getY() < 7.0 || node.getPoint().getY() > 193.0 Bocca1990
         // node.getPoint().getY() > 195.0
         // node.getPoint().getY() > 295.0
         return false;
@@ -190,7 +192,7 @@ public class CellWithEmbeddedDiscontinuityGenerationCriteria extends CellGenerat
 
     // ---------- Cells growth control: needs improvement ----------
     
-    if (refDirection.norm() >= 10.0) { // refDirection.norm() >= 8.0 - original
+    if (refDirection.norm() >= 1.3) { // refDirection.norm() >= 8.0 - original
       stopGrowingElementSize = true;
     }
     if (!stopGrowingElementSize) {
