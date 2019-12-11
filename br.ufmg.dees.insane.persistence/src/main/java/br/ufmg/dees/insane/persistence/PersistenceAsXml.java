@@ -251,6 +251,7 @@ import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2D;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2DShifted;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape3DShifted;
 import br.ufmg.dees.insane.model.modeldatamanager.LocalizationAnalysisDataManager;
+import br.ufmg.dees.insane.model.modeldatamanager.ModelDataManager;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.BellShapedFunctionDirection;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.CrackGrowthDirectionLaw;
@@ -485,6 +486,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   final String NEW_LINE_SEPARATOR = "\n";
   final String COMMA_DELIMITER = ",";
 
+  /** A data manager which helps some models in the pre/post-processing stage/s. */
+  private ModelDataManager dataManager;
+  
   /**
    * Initialize this persistence.
    */
@@ -14944,6 +14948,15 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
    */
   public void setCsvBaseFileName(String csvBaseFileName) {
     this.csvBaseFileName = csvBaseFileName;
+  }
+
+  /**
+   * Returns the model data manager.
+   * 
+   * @return The data manager.
+   */
+  public ModelDataManager getDataManager() {
+    return dataManager;
   }
 
 }
