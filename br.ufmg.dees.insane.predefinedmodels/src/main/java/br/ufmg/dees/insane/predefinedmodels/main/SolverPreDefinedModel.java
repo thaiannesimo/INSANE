@@ -102,8 +102,8 @@ public class SolverPreDefinedModel {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 1000;
-  private static Integer numberOfStepsFinal = 1000;
+  private static Integer numberOfStepsInitial = 25;
+  private static Integer numberOfStepsFinal = 25;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -1328,7 +1328,8 @@ public class SolverPreDefinedModel {
     BEM_CSDA_GALVEZETAL1998,
     BEM_CSDA_WINKLERETAL2004,
     BEM_CSDA_SIMPLE_TENSILE_TEST,
-    BEM_CSDA_TRACTION_AND_OR_BIAXIAL_COMPRESSION
+    BEM_CSDA_TRACTION_AND_OR_BIAXIAL_COMPRESSION,
+    BEM_CSDA_SLOPE_STABILITY_PROBLEM
 
   }
 

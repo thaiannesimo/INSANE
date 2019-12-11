@@ -199,6 +199,10 @@ public class BemModelCreator {
     if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_TRACTION_AND_OR_BIAXIAL_COMPRESSION)) {
       modI = new BemCsdaTractionAndOrBiaxialCompression();
     }
+    
+    if (SolverPreDefinedModel.getProblem().equals(ModelSelector.BEM_CSDA_SLOPE_STABILITY_PROBLEM)) {
+      modI = new BemCsdaSlopeStabilityProblem();
+    }
 
     // ----------------------------------------------------------------
 

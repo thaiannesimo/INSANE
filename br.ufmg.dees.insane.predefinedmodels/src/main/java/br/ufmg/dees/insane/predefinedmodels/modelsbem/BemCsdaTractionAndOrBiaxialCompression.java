@@ -89,7 +89,7 @@ public class BemCsdaTractionAndOrBiaxialCompression extends BemModelInstance {
   private static double y3 = 379.8964;// h1 + co;
   private static double y4 = 393.9191;
   
-  private static int nA = 15;//25; //100;
+  private static int nA = 20; //100;
   private static int n2 = (int) (2*((y3*nA)/a));
   private static int n4 = (int) (2*(((l-y4)*nA)/a));
   private static int n6 = (int) (2*(((l-(w+h1))*nA)/a));
