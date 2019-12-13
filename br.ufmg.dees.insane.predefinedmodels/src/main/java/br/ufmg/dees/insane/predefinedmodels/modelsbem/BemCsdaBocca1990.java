@@ -31,9 +31,6 @@ import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
-import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
-import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidenceGenerationCriteriaForConstantCell;
-import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidencesGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.node.BemNode;
 import br.ufmg.dees.insane.model.bemmodel.problemdriver.BemProblemDriver;
@@ -86,7 +83,8 @@ public class BemCsdaBocca1990 extends BemModelInstance {
   
   private static double ld = 5.0; //Linear size for loads distribution
   
-  private static double ld2 = 1.1; //Linear size for loads distribution
+  private static double ld2 = 1.2
+      ; //Linear size for loads distribution
 
   private static int ne01 = 20; //Number of elements between c01 and c02
   private static int ne02 = 20; //Number of elements between c02 and c03
@@ -381,7 +379,7 @@ public class BemCsdaBocca1990 extends BemModelInstance {
             ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
           }
 
-          if (elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
+          if (elem instanceof BemElementWithEmbeddedDiscont) {
             ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
             if (lastInc == 0) {
               initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
@@ -389,8 +387,8 @@ public class BemCsdaBocca1990 extends BemModelInstance {
               initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
             }
             initDiscontEdge.add(elem.getIncidence().get(lastInc));
-            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
-            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
+            ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
           }
 
         }
@@ -429,7 +427,7 @@ public class BemCsdaBocca1990 extends BemModelInstance {
             ((BemNode) elem.getIncidence().get(j).getNode()).setActive(true);
           }
 
-          if (elem instanceof BemElementWithEmbeddedDiscontLinearDisplacements) {
+          if (elem instanceof BemElementWithEmbeddedDiscont) {
             ArrayList<ElementNode> initDiscontEdge = new ArrayList<ElementNode>();
             if (lastInc == 0) {
               initDiscontEdge.add(elem.getIncidence().get(elem.getIncidence().size() - 1));
@@ -437,8 +435,8 @@ public class BemCsdaBocca1990 extends BemModelInstance {
               initDiscontEdge.add(elem.getIncidence().get(lastInc - 1));
             }
             initDiscontEdge.add(elem.getIncidence().get(lastInc));
-            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
-            ((BemElementWithEmbeddedDiscontLinearDisplacements) elem).setInitDiscontPos(0.5);
+            ((BemElementWithEmbeddedDiscont) elem).setGeomIncOfDiscontInitialEdge(initDiscontEdge);
+            ((BemElementWithEmbeddedDiscont) elem).setInitDiscontPos(0.5);
           }
 
         }
@@ -473,8 +471,6 @@ public class BemCsdaBocca1990 extends BemModelInstance {
     model.setGlobalAnalysisModel(new BemPlaneStress());
     model.setLabel(this.getClass().getSimpleName());
     model.setCellGC(new CellWithEmbeddedDiscontinuityGenerationCriteria());
-    model.setCellNewIncidencesGC(new CellNewIncidencesGenerationCriteria());
-    model.setCellNewIncidenceGCForConstantCell(new CellNewIncidenceGenerationCriteriaForConstantCell());
 
   }
 
