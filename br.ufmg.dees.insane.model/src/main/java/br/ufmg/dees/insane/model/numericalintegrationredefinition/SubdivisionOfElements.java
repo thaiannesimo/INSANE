@@ -81,7 +81,7 @@ public class SubdivisionOfElements extends NumericalIntegrationRedefinition {
     fillTriangulationData();
     createFictitiousElements();
     getElementToRedefine().setRedefined(true);
-    System.out.println("REDEFINED element " + this.getElementToRedefine().getLabel());
+    System.out.println("Redefined Element: " + this.getElementToRedefine().getLabel());
   }
   
   /** 
