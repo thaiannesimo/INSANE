@@ -9,6 +9,8 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
+import java.util.ArrayList;
+
 public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElement {
 
   public PlaneRepresentativeVolumeElement(FemModel fm) {
@@ -32,7 +34,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
    * Method that sets the displacements on the RVE's contour to represent a state 
    * in which the macroscopic strain E11 is equal to 1. 
    */
-  public void assignConstantE11State() {
+  public void assignE11State() {
 
     DoublePointValues dpv = new DoublePointValues();
 
@@ -56,7 +58,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
    * Method that sets the displacements on the RVE's contour to represent a state 
    * in which the macroscopic strain E22 is equal to 1. 
    */
-  public void assignConstantE22State() {
+  public void assignE22State() {
 
     DoublePointValues dpv = new DoublePointValues();
 
@@ -80,7 +82,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
    * Method that sets the displacements on the RVE's contour to represent a state 
    * in which the symmetric macroscopic strain E12 is equal to 0.5. 
    */
-  public void assignConstantSymmetricalE12State() {
+  public void assignSymmetricalE12State() {
 
     DoublePointValues dpv = new DoublePointValues();
 
@@ -105,7 +107,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
    * Method that sets the displacements on the RVE's contour to represent a state 
    * in which the  macroscopic strain K13 is equal to 1. 
    */
-  public void assignConstantK13State() {
+  public void assignK13State() {
 
     DoublePointValues dpv = new DoublePointValues();
 
@@ -130,7 +132,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
    * Method that sets the displacements on the RVE's contour to represent a state 
    * in which the  macroscopic strain K23 is equal to 1. 
    */
-  public void assignConstantK23State() {
+  public void assignK23State() {
 
     DoublePointValues dpv = new DoublePointValues();
 
@@ -155,7 +157,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
    * Method that sets the displacements on the RVE's contour to represent a state 
    * in which the antisymmetric macroscopic strain E12 is equal to 0.05. 
    */
-  public void assignConstantAntiSymmetricalE12State() {
+  public void assignAntiSymmetricalE12State() {
 
     DoublePointValues dpv = new DoublePointValues();
 
@@ -178,13 +180,19 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
   }
 
   /**
-   * Method that returns the macroscopic micropolar stress component Sigma11.
+   * Method that returns the macroscopic micropolar stress components organized on an ArrayList.
    * @return
-   * @throws Exception 
    */
-  public double getMacroscopicSigma11() throws Exception {
+  public ArrayList<Double> getMacroscopicStresses() throws Exception {
     
-    double sum = 0.0;
+    ArrayList<Double> stresses = new ArrayList<>();
+    
+    double sigma11 = 0.0;
+    double sigma22 = 0.0;
+    double sigmaSym12 = 0.0;
+    double kappa13 = 0.0;
+    double kappa23 = 0.0;
+    double sigmaAssym12 = 0.0;
 
     for (int i = 0; i < this.getFemModel().getNumberOfElements(); i++) {
 
@@ -214,16 +222,30 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
         double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
         
         double s11 = ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration).getElement(0);
+        double s22 = ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration).getElement(1);
+        double s12 = ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration).getElement(2);
         
-        sum += s11 * jac * weight;
+        sigma11 += s11 * jac * weight;
+        sigma22 += s22 * jac * weight;
+        sigmaSym12 += s12 * jac * weight;
         
       }
 
     }
 
-    double sigma11 = sum / getArea();
+    sigma11 = sigma11 / getArea();
+    sigma22 = sigma22 / getArea();
+    sigmaSym12 = sigmaSym12 / getArea();
+    
+    stresses.add(sigma11);
+    stresses.add(sigma22);
+    stresses.add(sigmaSym12);
+    stresses.add(kappa13);
+    stresses.add(kappa23);
+    stresses.add(sigmaAssym12);
+    
 
-    return sigma11;
+    return stresses;
 
   }
   
