@@ -220,48 +220,46 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
       this.solveEnrichedGlobalProblem();
       sendMessage();
 
-      //BRUNA BEGIN
+      //Convergence by strain energy
       double strainEnergyCurrentCycle;
       double strainEnergyPreviousCycle;
       
       strainEnergyCurrentCycle = this.allStrainEnergy.get(allStrainEnergy.size() -1);
       strainEnergyPreviousCycle = this.allStrainEnergy.get(allStrainEnergy.size() -2);
       tolerance = (strainEnergyCurrentCycle - strainEnergyPreviousCycle) / strainEnergyCurrentCycle;
-      
-      //BRUNA END
-      
+     
       // Updates the last values of kI (for convergence analysis):
-      //double kICurrentCycle;
-      //double kIPreviousCycle;
-      //double kIICurrentCycle;
-      //double kIIPreviousCycle;
-      //double tolerancekI;
-      //double tolerancekII;
-
-      // Mix mode analysis
-      //if (this.convergencekII == true) {
-        //kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
-        //kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
-        //tolerancekI = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
-
-        //kIICurrentCycle = this.allkII.get(this.allkII.size() - 1);
-        //kIIPreviousCycle = this.allkII.get(this.allkII.size() - 2);
-        //tolerancekII = (kIICurrentCycle - kIIPreviousCycle) / kIICurrentCycle;
-
-        //if (Math.abs(tolerancekI) > Math.abs(tolerancekII)) {
-          //tolerance = tolerancekI;
-        //} else {
-          //tolerance = tolerancekII;
-        //}
-      //}
-
-      //else {
-        // Mode I analysis
-        //kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
-        //kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
-        //tolerance = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
-
-      //}
+//      double kICurrentCycle;
+//      double kIPreviousCycle;
+//      double kIICurrentCycle;
+//      double kIIPreviousCycle;
+//      double tolerancekI;
+//      double tolerancekII;
+//
+//      // Mix mode analysis
+//      if (this.convergencekII == true) {
+//        kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
+//        kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
+//        tolerancekI = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
+//
+//        kIICurrentCycle = this.allkII.get(this.allkII.size() - 1);
+//        kIIPreviousCycle = this.allkII.get(this.allkII.size() - 2);
+//        tolerancekII = (kIICurrentCycle - kIIPreviousCycle) / kIICurrentCycle;
+//
+//        if (Math.abs(tolerancekI) > Math.abs(tolerancekII)) {
+//          tolerance = tolerancekI;
+//        } else {
+//          tolerance = tolerancekII;
+//        }
+//      }
+//
+//      else {
+//        // Mode I analysis
+//        kICurrentCycle = this.allkI.get(this.allkI.size() - 1);
+//        kIPreviousCycle = this.allkI.get(this.allkI.size() - 2);
+//        tolerance = (kICurrentCycle - kIPreviousCycle) / kICurrentCycle;
+//
+//      }
 
       // Prints the current values of kI and kII
       System.out.println("kI (Cycle Number " + (this.cycleNumber + 1) + ") = " + this.allkI.get(this.allkI.size() - 1));
