@@ -725,12 +725,12 @@ public class LocalSetuperGfem extends LocalSetuper {
             }
             if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
               elem.setFullyDivided(true);
-              System.out.println("Verifyied KINK INSIDE on element " + elem.getLabel());
+              System.out.println("Verifyied kink inside on Element: " + elem.getLabel());
             } else {
               elem.setFullyDivided(true);
               elem.setKinkInside(true);
               elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
-              System.out.println("Set KINK INSIDE on element " + elem.getLabel());
+              System.out.println("Set kink inside on Element: " + elem.getLabel());
               int[] integrationOrder = { 12, 12, 0 };
               ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
             }
@@ -765,14 +765,14 @@ public class LocalSetuperGfem extends LocalSetuper {
                   }
                   if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
                     elem.setFullyDivided(true);
-                    System.out.println("Verifyied KINK INSIDE on element " + elem.getLabel());
+                    System.out.println("Verifyied kink inside on Element: " + elem.getLabel());
                     int[] integrationOrder = { 12, 12, 0 };
                     ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
                   } else {
                     elem.setFullyDivided(true);
                     elem.setKinkInside(true);
                     elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
-                    System.out.println("Set KINK INSIDE on element " + elem.getLabel());
+                    System.out.println("Set kink inside on Element: " + elem.getLabel());
                     int[] integrationOrder = { 12, 12, 0 };
                     ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
                   }
@@ -791,14 +791,14 @@ public class LocalSetuperGfem extends LocalSetuper {
                   }
                   if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
                     elem.setFullyDivided(true);
-                    System.out.println("Verifyied KINK INSIDE on element " + elem.getLabel());
+                    System.out.println("Verifyied kink inside on Element: " + elem.getLabel());
                     int[] integrationOrder = { 12, 12, 0 };
                     ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
                   } else {
                     elem.setFullyDivided(true);
                     elem.setKinkInside(true);
                     elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
-                    System.out.println("Set KINK INSIDE on element " + elem.getLabel());
+                    System.out.println("Set kink inside on Element: " + elem.getLabel());
                     int[] integrationOrder = { 12, 12, 0 };
                     ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
                     }
@@ -821,14 +821,14 @@ public class LocalSetuperGfem extends LocalSetuper {
               IPoint3d intersection2 = (IPoint3d) elem.getParametricElm().getElementValues(listOfCracks.get(i+2).getLabel() + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
               if(ComputationalGeometry.isPointsCollinear(intersection1, intersection2, kink)) {
                 elem.setFullyDivided(true);
-                System.out.println("Verifyied KINK INSIDE on element " + elem.getLabel());
+                System.out.println("Verifyied kink inside on Element: " + elem.getLabel());
                 int[] integrationOrder = { 12, 12, 0 };
                 ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
               } else {
                 elem.setFullyDivided(true);
                 elem.setKinkInside(true);
                 elem.setElementValues(NewLefmCrackGrowthByGfem.ELM_KINK_POINT, kink);
-                System.out.println("Set KINK INSIDE on element " + elem.getLabel());
+                System.out.println("Set kink inside on Element: " + elem.getLabel());
                 int[] integrationOrder = { 12, 12, 0 };
                 ((ParametricElement) elem).setIntegrationOrder(integrationOrder);
                 }
