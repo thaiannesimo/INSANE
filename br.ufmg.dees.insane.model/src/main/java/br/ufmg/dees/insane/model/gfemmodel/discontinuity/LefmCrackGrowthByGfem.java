@@ -1,17 +1,14 @@
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
-import java.util.ArrayList;
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.geometry.computationalgeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementLine;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.NewStressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.crackgrowth.sifcalculator.StressIntensityFactors;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode1;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.CrackEnrichmentMode2;
@@ -24,6 +21,9 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
 
 /**
  * A class representing a crack propagation procedure by GFEM. It is written according to
@@ -1998,7 +1998,7 @@ public class LefmCrackGrowthByGfem {
       throws Exception {
 
     ArrayList<Double> crackPropagationData = new ArrayList<Double>();
-    StressIntensityFactors interactionIntegral;
+    NewStressIntensityFactors interactionIntegral;
     double canPropagate = 0;
     double theta = 0;
     double k_I = 0;
@@ -2030,7 +2030,7 @@ public class LefmCrackGrowthByGfem {
 
       int[] fracModes = { this.fractureMode };
 
-      interactionIntegral = new StressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
+      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
           evaluationModel);
 
       k_I = interactionIntegral.getInteractionIntegral().get(this.fractureMode - 1);
@@ -2059,7 +2059,7 @@ public class LefmCrackGrowthByGfem {
 
       int[] fracModes = { 1, 2 };
 
-      interactionIntegral = new StressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
+      interactionIntegral = new NewStressIntensityFactors(crackTip, theta0, this.integralRadiusMultiplier, fracModes,
           evaluationModel);
 
       k_I = interactionIntegral.getInteractionIntegral().get(0);
