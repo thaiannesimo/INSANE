@@ -60,7 +60,7 @@ public class MappingAndSubdivisionOfElements extends NumericalIntegrationRedefin
     fillTriangulation();
     createFictitiousElements(); 
     getElementToRedefine().setRedefined(true);
-    System.out.println("REDEFINED crack tip NUMINT on element " + this.getElementToRedefine().getLabel());
+    System.out.println("Redefined crack tip num. int. on Element: " + this.getElementToRedefine().getLabel());
   }
   
   /** 
