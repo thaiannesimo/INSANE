@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationCell;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -85,20 +85,23 @@ public class CoupledSmoothedMeshfreeFemAssemblerSparse  extends SmoothedMeshfree
     fp.add(super.getFp());
     return fp;
   }
-  
+
   /**
    * Sets the Sparse Data Structure (SDS).
    */
   private void setSparseDs() {
 
+    // Auxiliary variables
+    ListIterator<IntegrationDomain> smoothingDomains = ((MeshfreeModel) this.getModel())
+        .getIntegrationDomains().listIterator();
     int n = this.getSizeOfXu(); // number of equations
     int[] equations;
-    Element e; // auxiliary
-    int[] elmEqs; // Element's equation numbers
     int nd; // Number of equations
     int a;
     int b; // auxiliary variables holding equations numbers
     int nnz = 0; // Number of non zeros
+    Element e; // auxiliary
+    int[] elmEqs; // Element's equation numbers
 
     // An entry in this array list refers to a column, which stores the number
     // all equations related to it.
@@ -110,34 +113,25 @@ public class CoupledSmoothedMeshfreeFemAssemblerSparse  extends SmoothedMeshfree
       graph.add(i, new TreeSet<Integer>());
     }
 
-    // Loop over support domains DOFs
-    ListIterator<IntegrationDomain> integrationDomains = ((MeshfreeModel) this.getModel()).getIntegrationDomains().listIterator();
-    while (integrationDomains.hasNext()) {
-      IntegrationDomain integrationDomain = integrationDomains.next();
-      ListIterator<IntegrationCell> integrationCells = integrationDomain.getIntegrationCells().listIterator();
-      while (integrationCells.hasNext()) {
-        IntegrationCell integrationCell = integrationCells.next();
-        ListIterator<Degeneration> degenerations = integrationCell.getDegenerations().listIterator();
-        while (degenerations.hasNext()) {
-          Degeneration degeneration = degenerations.next();
-          SupportDomain supportDomain = (SupportDomain) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
-          equations = this.getSupportDomainEquations(supportDomain);
-          nd = equations.length;
-          // Loop over element's equations
-          for (int i = 0; i < nd; i++) {
-            a = equations[i];
-            for (int j = 0; j < nd; j++) {
-              b = equations[j];
-              if (a > 0 && b > 0) {
-                if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown b (or vice-versa)
-                  nnz++; // counts only if it's a new coupling
-                }
-              } // end if
-            } // end for j
-          } // end for i
-        }
-      }
-    }
+    // Loop over elements' DOF's
+    while (smoothingDomains.hasNext()) {
+      SmoothingDomain smoothingDomain = (SmoothingDomain) smoothingDomains.next();
+      SupportDomain sd = (SupportDomain) smoothingDomain.getDg().getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+      equations = this.getSupportDomainEquations(sd);
+      nd = equations.length;
+      // Loop over element's equations
+      for (int i = 0; i < nd; i++) {
+        a = equations[i];
+        for (int j = 0; j < nd; j++) {
+          b = equations[j];
+          if (a > 0 && b > 0) {
+            if (graph.get(a - 1).add(b - 1)) { // equation a couples to unknown b (or vice-versa)
+              nnz++; // counts only if it's a new coupling
+            }
+          } // end if
+        } // end for j
+      } // end for i
+    } // end while
 
     ListIterator<Element> elements = this.getModel().getElementsList().listIterator();    
     // Loop over elements' DOF's
