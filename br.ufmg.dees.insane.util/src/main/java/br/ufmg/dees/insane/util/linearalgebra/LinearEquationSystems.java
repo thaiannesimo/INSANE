@@ -822,10 +822,23 @@ public class LinearEquationSystems implements Serializable {
    *          Vector F
    * @return Vector U, the result
    */
-  public IVector babuskaSolverWithCroutWithoutPreConditioner(IMatrix k, IVector f) {
+  public IVector babuskaSolverWithCroutWithSqrtAbsPreConditioner(IMatrix k, IVector f) {
+   
+    IMatrix ke = new IMatrix(k.getNumRow(), k.getNumCol());
+    IVector tij = new IVector(k.getNumRow());
+    tij.setAllElements(1);
 
-    IMatrix ke = (IMatrix) k.clone();
-    
+    IMatrix kn = (IMatrix) k.clone();
+    kn.sqrtAbs();
+
+    tij.divideBy(kn);
+
+    IVector fn = new IVector(tij.getSize());
+    fn = tij.vecDotVec(f);
+
+    ke.normPrincDiag(tij, k);
+    kn.set(ke);
+
     babuskaPerturb = 1e-10;
     ke.addPerturbDiag(babuskaPerturb);
 
@@ -834,10 +847,10 @@ public class LinearEquationSystems implements Serializable {
     ke.lud(lu, permutation);
 
     IVector u0 = new IVector(f.getSize());
-    u0 = croutSolver(ke, f, lu, permutation);
+    u0 = croutSolver(ke, fn, lu, permutation);
 
-    IVector r0 = (IVector) f.clone();
-    IVector temp1 = k.mul(u0);
+    IVector r0 = (IVector) fn.clone();
+    IVector temp1 = kn.mul(u0);
     r0.sub(temp1);
 
     IVector e0 = new IVector(f.getSize());
@@ -848,17 +861,54 @@ public class LinearEquationSystems implements Serializable {
     IVector ei = (IVector) e0.clone();
     babuskaTol = 1e-10;
 
-    double var = k.mul(e0).dot(e0) / k.mul(u0).dot(u0);
+    double var = kn.mul(e0).dot(e0) / kn.mul(u0).dot(u0);
 
     while (Math.abs(var) > babuskaTol) {
-      ri.sub(k.mul(ei));
+      ri.sub(kn.mul(ei));
       ei = croutSolver(ke, ri, lu, permutation);
       ui.add(ei);
-      var = (k.mul(ei).dot(ei) / k.mul(ui).dot(ui));
+      var = (kn.mul(ei).dot(ei) / kn.mul(ui).dot(ui));
       System.out.println(" Babuska= " + Math.abs(var));
     }
-    x = (IVector) ui;
+    x = (IVector) tij.vecDotVec(ui);
     return x;
+
+    
+    //    IMatrix ke = (IMatrix) k.clone();
+//    
+//    babuskaPerturb = 1e-10;
+//    ke.addPerturbDiag(babuskaPerturb);
+//
+//    IMatrix lu = (IMatrix) k.clone();
+//    IVector permutation = new IVector(k.getNumRow());
+//    ke.lud(lu, permutation);
+//
+//    IVector u0 = new IVector(f.getSize());
+//    u0 = croutSolver(ke, f, lu, permutation);
+//
+//    IVector r0 = (IVector) f.clone();
+//    IVector temp1 = k.mul(u0);
+//    r0.sub(temp1);
+//
+//    IVector e0 = new IVector(f.getSize());
+//    e0 = croutSolver(ke, r0, lu, permutation);
+//
+//    IVector ri = (IVector) r0.clone();
+//    IVector ui = (IVector) u0.clone();
+//    IVector ei = (IVector) e0.clone();
+//    babuskaTol = 1e-10;
+//
+//    double var = k.mul(e0).dot(e0) / k.mul(u0).dot(u0);
+//
+//    while (Math.abs(var) > babuskaTol) {
+//      ri.sub(k.mul(ei));
+//      ei = croutSolver(ke, ri, lu, permutation);
+//      ui.add(ei);
+//      var = (k.mul(ei).dot(ei) / k.mul(ui).dot(ui));
+//      System.out.println(" Babuska= " + Math.abs(var));
+//    }
+//    x = (IVector) ui;
+//    return x;
   }
 
 
