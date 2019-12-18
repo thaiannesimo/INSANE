@@ -1,5 +1,5 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
+* INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -104,7 +104,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
 
   // buttons
   private ArrayList<JRadioButton> btnTandQ = new ArrayList<JRadioButton>();
-  private JButton btnOK;
+  private JButton btnOk;
   private JButton btnCancel;
 
   /**
@@ -116,8 +116,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
   public SetsTwoDimensionalElementsDialog(InternalInterface parent, boolean modal) {
     super(parent.getOwner(), modal);
     this.intFrame = parent;
-    this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.commons.langpack.UiRichPrep",
-        intFrame.getOwner().getLocale());
+    this.bundle = ResourceBundle.getBundle("UiRichPrep", intFrame.getOwner().getLocale());
     this.oldDataStructure = this.intFrame.getView().getController().getModel();
     this.setsCombination();
     this.initComponents();
@@ -128,14 +127,13 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
    * of continuity.
    */
   private void setsCombination() {
-    ArrayList<NcsTriangular> validNCSTriangular = this.getValidNCSTriangular();
-    ArrayList<NcsQuadrilateral> validNCSQuadrilateral = this.getValidNCSQuadrilateral();
+    ArrayList<NcsTriangular> validNcsTriangular = this.getValidNcsTriangular();
+    ArrayList<NcsQuadrilateral> validNcsQuadrilateral = this.getValidNcsQuadrilateral();
 
-    for (int i = 0; i < validNCSTriangular.size(); i++) {
-      for (int j = 0; j < validNCSQuadrilateral.size(); j++) {
-        if (validNCSTriangular.get(i).getLineShape().getNumberOfNodes() == validNCSQuadrilateral.get(j).getLineShape()
-            .getNumberOfNodes()) {
-          combinations.add(validNCSTriangular.get(i).getType() + " and " + validNCSQuadrilateral.get(j).getType());
+    for (int i = 0; i < validNcsTriangular.size(); i++) {
+      for (int j = 0; j < validNcsQuadrilateral.size(); j++) {
+        if (validNcsTriangular.get(i).getLineShape().getNumberOfNodes() == validNcsQuadrilateral.get(j).getLineShape().getNumberOfNodes()) {
+          combinations.add(validNcsTriangular.get(i).getType() + " and " + validNcsQuadrilateral.get(j).getType());
         }
       }
     }
@@ -143,8 +141,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
 
   /** Initializes the components of the dialog. */
   private void initComponents() {
-    Image ico = Toolkit.getDefaultToolkit()
-        .getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+    Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
     this.setIconImage(ico);
 
     Dimension dim = new Dimension(300, (120 + (combinations.size() - 1) * 30));
@@ -163,8 +160,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
     // panel center decision
     panelCenterDecision = new JPanel();
     panelCenterDecision.setLayout(null);
-    panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Combination of elements",
-        TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+    panelCenterDecision.setBorder(BorderFactory.createTitledBorder(null, "Combination of elements", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
     panelCenterDecision.setBounds(9, 5, 275, (50 + (combinations.size() - 1) * 30));
     getContentPane().add(panelCenterDecision);
 
@@ -194,12 +190,12 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
     }
 
     // ok button
-    btnOK = new JButton();
-    btnOK.setText(bundle.getString("btnOk"));
-    btnOK.setFont(new Font("Arial", Font.PLAIN, 11));
-    getContentPane().add(btnOK);
-    btnOK.setBounds(35, (60 + (combinations.size() - 1) * 30), 80, 25);
-    btnOK.addActionListener(new ActionListener() {
+    btnOk = new JButton();
+    btnOk.setText(bundle.getString("btnOk"));
+    btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
+    getContentPane().add(btnOk);
+    btnOk.setBounds(35, (60 + (combinations.size() - 1) * 30), 80, 25);
+    btnOk.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent event) {
         for (int i = 0; i < btnTandQ.size(); i++) {
           if (btnTandQ.get(i).isSelected()) {
@@ -235,27 +231,31 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
   }
 
   /**
+   * Returns the validNCSTriangular.
+   * 
    * @return the validNCSTriangular
    */
-  private ArrayList<NcsTriangular> getValidNCSTriangular() {
-    ArrayList<NcsTriangular> validNCSTriangular = new ArrayList<NcsTriangular>();
-    validNCSTriangular.add(new T3());
-    validNCSTriangular.add(new T6());
-    validNCSTriangular.add(new T10());
-    return validNCSTriangular;
+  private ArrayList<NcsTriangular> getValidNcsTriangular() {
+    ArrayList<NcsTriangular> validNcsTriangular = new ArrayList<NcsTriangular>();
+    validNcsTriangular.add(new T3());
+    validNcsTriangular.add(new T6());
+    validNcsTriangular.add(new T10());
+    return validNcsTriangular;
   }
 
   /**
+   * Returns the validNCSQuadrilateral.
+   * 
    * @return the validNCSQuadrilateral
    */
-  private ArrayList<NcsQuadrilateral> getValidNCSQuadrilateral() {
-    ArrayList<NcsQuadrilateral> validNCSQuadrilateral = new ArrayList<NcsQuadrilateral>();
-    validNCSQuadrilateral.add(new Q4());
-    validNCSQuadrilateral.add(new Q8());
-    validNCSQuadrilateral.add(new Q9());
-    validNCSQuadrilateral.add(new Q12());
-    validNCSQuadrilateral.add(new Q16());
-    return validNCSQuadrilateral;
+  private ArrayList<NcsQuadrilateral> getValidNcsQuadrilateral() {
+    ArrayList<NcsQuadrilateral> validNcsQuadrilateral = new ArrayList<NcsQuadrilateral>();
+    validNcsQuadrilateral.add(new Q4());
+    validNcsQuadrilateral.add(new Q8());
+    validNcsQuadrilateral.add(new Q9());
+    validNcsQuadrilateral.add(new Q12());
+    validNcsQuadrilateral.add(new Q16());
+    return validNcsQuadrilateral;
   }
 
   /**
@@ -269,7 +269,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
     }
 
     if (!(lineShape instanceof L2)) {
-      ConstructVertex opMV;
+      ConstructVertex opMv;
       double[] g = new double[2];
       IVector n;
       IPoint3d coords;
@@ -288,7 +288,7 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
         internalVertices.clear();
 
         for (int j = 1; j < (lineShape.getNumberOfNodes() - 1); j++) {
-          opMV = new ConstructVertex(newDataStructure);
+          opMv = new ConstructVertex(newDataStructure);
 
           g[0] = lineShape.getNaturalNodalCoords().getElement(0, j);
 
@@ -299,21 +299,20 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
           coords.setY(n.getElement(0) * vStart.getCoords().getY() + n.getElement(1) * vEnd.getCoords().getY());
           coords.setZ(n.getElement(0) * vStart.getCoords().getZ() + n.getElement(1) * vEnd.getCoords().getZ());
 
-          opMV.addVertex(coords);
+          opMv.addVertex(coords);
 
-          internalVertices.add(opMV.getVertex());
+          internalVertices.add(opMv.getVertex());
         }
-        rightHalfEdge.getInternalVertices().addAll(internalVertices);
-        Collections.reverse(internalVertices);
         leftHalfEdge.getInternalVertices().addAll(internalVertices);
+        Collections.reverse(internalVertices);
+        rightHalfEdge.getInternalVertices().addAll(internalVertices);
       }
 
       ArrayList<Vertex> vertices = new ArrayList<Vertex>();
       for (int i = 0; i < newDataStructure.getFacesList().size(); i++) {
         vertices.clear();
         for (int j = 0; j < newDataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
-          vertices
-              .add(newDataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().get(j).getVertex());
+          vertices.add(newDataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().get(j).getVertex());
         }
         if (vertices.size() == 3) {
           planeAux = tAux;
@@ -322,11 +321,11 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
           planeAux = qAux;
           planeShape = qShape;
         }
-
+        
         internalVertices.clear();
 
         for (int j = (vertices.size() * (lineShape.getNumberOfNodes() - 1)); j < planeShape.getNumberOfNodes(); j++) {
-          opMV = new ConstructVertex(newDataStructure);
+          opMv = new ConstructVertex(newDataStructure);
 
           g[0] = planeShape.getNaturalNodalCoords().getElement(0, j);
           g[1] = planeShape.getNaturalNodalCoords().getElement(1, j);
@@ -340,9 +339,9 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
             coords.setZ(coords.getZ() + n.getElement(k) * vertices.get(k).getCoords().getZ());
           }
 
-          opMV.addVertex(coords);
+          opMv.addVertex(coords);
 
-          internalVertices.add(opMV.getVertex());
+          internalVertices.add(opMv.getVertex());
         }
         newDataStructure.getFacesList().get(i).getInternalVertices().addAll(internalVertices);
       }
@@ -350,6 +349,8 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
   }
 
   /**
+   * Returns the newDataStructure.
+   * 
    * @return the newDataStructure
    */
   public HalfEdgeDataStructure getNewDataStructure() {
@@ -357,6 +358,8 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
   }
 
   /**
+   * Returns the shapesList.
+   * 
    * @return the shapesList
    */
   public ArrayList<Shape> getShapesList() {
