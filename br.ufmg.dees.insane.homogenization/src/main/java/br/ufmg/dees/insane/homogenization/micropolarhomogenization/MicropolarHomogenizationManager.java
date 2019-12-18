@@ -57,4 +57,20 @@ public class MicropolarHomogenizationManager {
    */
   private Combinable comb;
   
+  /**
+   * Class Constructor.
+   * @param distributionType particles distribution type.
+   * @param rveSize RVE's size
+   * @param subSize subdivison size.
+   */
+  public MicropolarHomogenizationManager(String distributionType, double rveSize, double subSize) {
+    
+    this.distributionType = distributionType;
+    this.rveSize = rveSize;
+    this.subdivisionSize = subSize;
+    
+    
+    
+  }
+  
 }
