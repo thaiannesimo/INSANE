@@ -190,8 +190,8 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     double sigma11 = 0.0;
     double sigma22 = 0.0;
     double sigmaSym12 = 0.0;
-    double kappa13 = 0.0;
-    double kappa23 = 0.0;
+    double mu13 = 0.0;
+    double mu23 = 0.0;
     double sigmaAssym12 = 0.0;
 
     for (int i = 0; i < this.getFemModel().getNumberOfElements(); i++) {
@@ -209,17 +209,19 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
          * array containing the natural coordinates of the Integration Point
          */
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-        double[] cartesianCoord = degeneration.getRepresentation().getCartesianCoords().getCoords();
         
-       // IVector shapeFunction = e.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+        
+        // IVector shapeFunction = e.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         
         IMatrix derivedShapeFunction = e.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         
         double weight = degeneration.getRepresentation().getWeight();
         
-       // double thickness = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+        // double thickness = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
         
         double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+        
+
         
         double s11 = ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration).getElement(0);
         double s22 = ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration).getElement(1);
@@ -227,8 +229,18 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
         
         sigma11 += s11 * jac * weight;
         sigma22 += s22 * jac * weight;
+        
         sigmaSym12 += s12 * jac * weight;
         
+        double[] cartesianCoords = degeneration.getRepresentation().getCartesianCoords().getCoords();
+        
+        double x = cartesianCoords[0];
+        double y = cartesianCoords[1];
+        
+        mu13 += (-s11 * y) * jac * weight;
+        mu23 += (s22 * y) * jac * weight;
+        
+        sigmaAssym12 += (x * y * (s22 - s11) + s12 * (y * y - x * x)) * jac * weight;       
       }
 
     }
@@ -236,12 +248,14 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     sigma11 = sigma11 / getArea();
     sigma22 = sigma22 / getArea();
     sigmaSym12 = sigmaSym12 / getArea();
+    mu13 = mu13 / getArea();
+    mu23 = (30 / Math.pow(this.getLenght(), 2)) * mu23 / getArea();
     
     stresses.add(sigma11);
     stresses.add(sigma22);
     stresses.add(sigmaSym12);
-    stresses.add(kappa13);
-    stresses.add(kappa23);
+    stresses.add(mu13);
+    stresses.add(mu23);
     stresses.add(sigmaAssym12);
     
 
