@@ -105,8 +105,8 @@ public class PolynomialEnrichment extends EnrichmentType {
                                                              // case all
     // the nodal dofs have the same multiplier)
 
-    double xi = currentNode.getX()+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-    double yi = currentNode.getY()+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+    double xi = currentNode.getX();//+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+    double yi = currentNode.getY();//+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
     double zi = currentNode.getZ();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
@@ -145,8 +145,8 @@ public class PolynomialEnrichment extends EnrichmentType {
 
     ArrayList<Double> xDerivedMult = new ArrayList<Double>();
 
-    double xi = currentNode.getX()+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-    double yi = currentNode.getY()+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+    double xi = currentNode.getX();//+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+    double yi = currentNode.getY();//+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
     double zi = currentNode.getZ();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
@@ -243,8 +243,8 @@ public class PolynomialEnrichment extends EnrichmentType {
 
     ArrayList<Double> yDerivedMult = new ArrayList<Double>();
 
-    double xi = currentNode.getX()+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-    double yi = currentNode.getY()+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+    double xi = currentNode.getX();//+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+    double yi = currentNode.getY();//+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
     double zi = currentNode.getZ();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
@@ -291,8 +291,8 @@ public class PolynomialEnrichment extends EnrichmentType {
 
     ArrayList<Double> zDerivedMult = new ArrayList<Double>();
 
-    double xi = currentNode.getX()+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
-    double yi = currentNode.getY()+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
+    double xi = currentNode.getX();//+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0);
+    double yi = currentNode.getY();//+currentNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1);
     double zi = currentNode.getZ();
 
     PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
