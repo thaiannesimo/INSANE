@@ -25,6 +25,7 @@ package br.ufmg.dees.insane.homogenization.micropolarhomogenization;
 
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.util.ArrayList;
@@ -33,6 +34,7 @@ public abstract class RepresentativeVolumeElement {
 
   private ArrayList<Node> boundary = new ArrayList<>();
   private FemModel femModel;
+  private IMatrix constitutiveMatrix;
   
   public RepresentativeVolumeElement(FemModel fm) {
     this.femModel = fm;
@@ -193,6 +195,7 @@ public abstract class RepresentativeVolumeElement {
 
   public FemModel getFemModel() {
     return femModel;
-  } 
-  
+  }
+
+  public abstract IMatrix getConstitutiveMatrix();
 }
