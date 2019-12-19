@@ -130,7 +130,7 @@ public class LefmCrackGrowthByGfem {
   private int fractureMode;
 
   /** For SIF calculation. */
-  private StressIntensityFactors interacIntegral;
+  private NewStressIntensityFactors interacIntegral;
 
   /** Interaction Integral radius multiplier. */
   private double integralRadiusMultiplier;
@@ -3101,11 +3101,11 @@ public class LefmCrackGrowthByGfem {
     this.enrichedNodesByHeaviside = enrichedNodesHeaviside;
   }
 
-  public StressIntensityFactors getInteracIntegral() {
+  public NewStressIntensityFactors getInteracIntegral() {
     return interacIntegral;
   }
 
-  public void setInteracIntegral(StressIntensityFactors interacIntegral) {
+  public void setInteracIntegral(NewStressIntensityFactors interacIntegral) {
     this.interacIntegral = interacIntegral;
   }
 
