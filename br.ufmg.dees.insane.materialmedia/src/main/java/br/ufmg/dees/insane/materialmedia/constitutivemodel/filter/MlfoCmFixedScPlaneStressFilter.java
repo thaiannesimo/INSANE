@@ -520,7 +520,8 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     labels[0] = MlfoCmFixedScPlaneStressFilter.W_1;
     labels[1] = MlfoCmFixedScPlaneStressFilter.W_2;
     return labels;
-  }
+=======
+  }*/
   
   /**
    * The method computes the unload law.
@@ -759,6 +760,7 @@ public class MlfoCmFixedScPlaneStressFilter extends MlfConstitutiveModelFilter i
     dv[1] = cW2;
     IVector dam = new IVector(dv);
     cv.put(Degeneration.DAMAGE_VALUES, dam);
+>>>>>>> refs/heads/master
   }
 
   @Override
