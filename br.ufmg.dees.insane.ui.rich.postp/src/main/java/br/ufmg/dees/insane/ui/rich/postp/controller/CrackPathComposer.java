@@ -148,11 +148,9 @@ public class CrackPathComposer implements Composable {
         if (draw.contains(p)
             & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
           this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
-          this.view.getController().getSelections().add((Edge) draw.getRepresents());
         } else if (draw.contains(p)
             & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
           this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
-          this.view.getController().getSelections().remove((Edge) draw.getRepresents());
         }
       } // end of "for"
       this.view.getDrawingArea().recompose();
@@ -167,11 +165,9 @@ public class CrackPathComposer implements Composable {
         if (draw.contains(p)
             & !this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
           this.view.getController().getSelectedEdgesList().add((Edge) draw.getRepresents());
-          this.view.getController().getSelections().add((Edge) draw.getRepresents());
         } else if (draw.contains(p)
             & this.view.getController().getSelectedEdgesList().contains((Edge) draw.getRepresents())) {
           this.view.getController().getSelectedEdgesList().remove((Edge) draw.getRepresents());
-          this.view.getController().getSelections().remove((Edge) draw.getRepresents());
         }
       } // end of "for"
       this.view.getDrawingArea().recompose();

@@ -36,7 +36,7 @@ import java.util.HashMap;
  * @author Jamile Fuina, Roque Pitangueira
  * @since July 2005
  */
-public class OrthogonalResidueControl implements IterativeStrategy {
+public class OrthogonalResidueControl  extends IterativeStrategyAdapter implements IterativeStrategy {
 
   private static final long serialVersionUID = 1L;
   private Step step;

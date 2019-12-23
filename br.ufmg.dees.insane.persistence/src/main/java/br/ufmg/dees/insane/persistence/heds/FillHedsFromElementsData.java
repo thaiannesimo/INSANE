@@ -110,6 +110,8 @@ public class FillHedsFromElementsData {
           solid = new Solid(label);
           if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
             if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Mzc")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.ThinPlateElementQuadrilateral.Mzc")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ4")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ4")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q4")
@@ -344,10 +346,10 @@ public class FillHedsFromElementsData {
                 vList.add(v);
               }
               createFace(heModel, vList, label, solid);
-            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.MZC")
+            } else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Mzc")
                 || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.ThinPlateElementQuadrilateral.MZC")
-                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.ThinPlateElementQuadrilateral.Mzc")
+                || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Mzc")) {
               solid.setValue("Shape", "MZC");
               LinkedList<Vertex> vList = new LinkedList<Vertex>();
               for (int i = 0; i < incidence.size(); i++) {

@@ -138,7 +138,6 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.ThermoForce
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.VolumetricMaterial;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
-import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.PopovicsSaenz;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawBiLinear;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawContinuumPolynomial;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
@@ -379,8 +378,6 @@ import java.util.Observer;
 import java.util.Set;
 import java.util.StringTokenizer;
 
-import javanet.staxutils.StaxUtilsXMLOutputFactory;
-
 import javax.xml.namespace.QName;
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLOutputFactory;
@@ -394,6 +391,8 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.OMXMLBuilderFactory;
 import org.apache.axiom.om.OMXMLParserWrapper;
+
+import javanet.staxutils.StaxUtilsXMLOutputFactory;
 
 /**
  * A class representing PersistenceAiosXML using XML Schema for validation and Axiom (Axis2) to handle xml files. The Class ValidateSAXStream,
@@ -1622,7 +1621,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
         ((StaticCyclicEquilibriumPath) solution).getCycleControl().setnCycles(Integer.parseInt(text));
 
       }
-
+      
+      //Read "<TolCycles LoadFactor>"
+      
+      if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControl) {
+        OMElement tolElement = cycleControlElement.getFirstChildWithName(new QName(ns, "TolCycles"));
+        if (!(tolElement == null)) {
+          text = tolElement.getText().trim();
+          ((LoadFactorCycleControl)((StaticCyclicEquilibriumPath) solution).getCycleControl()).setTol(Double.parseDouble(text));
+        }
+      }
+        
       // Read "cycles"
       if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof CountingStepsCycleControl) {
 
@@ -3604,19 +3613,75 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               mat.setMaterialValues(GeneralIsotropicDeviatoricVolumetricDamageableMaterial.BETA_SHEAR_COSSERAT_DAMAGE_FACTOR, Double.parseDouble(text));
             }
 
+            //livia start
             // Read "<K_REF ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ALPHA_DAMAGE"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE, Double.parseDouble(text));
+            }
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K_REF"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(PopovicsSaenz.K_REF, Double.parseDouble(text));
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.K_REF, Double.parseDouble(text));
             }
             // Read "<BETHA_REF ...>" used in materials PopovicsSaenz
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETHA_REF"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
-              mat.setMaterialValues(PopovicsSaenz.BETHA_REF, Double.parseDouble(text));
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF, Double.parseDouble(text));
             }
-
+            // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL_1"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_1, Double.parseDouble(text));
+            }
+         // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL_2"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_2, Double.parseDouble(text));
+            }
+            // Read "<EPS_SFOCAL ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EPS_FOCAL_1"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_1, Double.parseDouble(text));
+            }
+            // Read "<EPS_SFOCAL ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EPS_FOCAL_2"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_2, Double.parseDouble(text));
+            }
+            // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL_C"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_C, Double.parseDouble(text));
+            }
+         // Read "<S_SFOCAL ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "S_FOCAL_T"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_T, Double.parseDouble(text));
+            }
+            // Read "<EPS_SFOCAL ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EPS_FOCAL_C"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_C, Double.parseDouble(text));
+            }
+            // Read "<EPS_SFOCAL ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EPS_FOCAL_T"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_T, Double.parseDouble(text));
+            }
+            
+            //livia end
+            
             // Read "<HardeningLaw ...>" used in elastoplastic materials
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningLaw"));
             if (!(xmlElement == null)) {
@@ -7947,6 +8012,14 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
         elmNumCycles.addChild(fac.createOMText(String.valueOf(((StaticCyclicEquilibriumPath) solution).getCycleControl().getnCycles())));
         elmCycleControl.addChild(elmNumCycles);
+        
+        // Creating a tolerance - load factor cycle control
+        if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof LoadFactorCycleControl) {
+          OMElement elmTolCycles = fac.createOMElement("TolCycles", omNs);
+
+          elmTolCycles.addChild(fac.createOMText(String.valueOf( ((LoadFactorCycleControl) (((StaticCyclicEquilibriumPath) solution).getCycleControl())).getTol())));
+          elmCycleControl.addChild(elmTolCycles);
+        }
 
         // If the solution has a counting steps cycle control
         if (((StaticCyclicEquilibriumPath) solution).getCycleControl() instanceof CountingStepsCycleControl) {
@@ -8396,7 +8469,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       // Creating element "Localization Analysis"
       if (model.getLocalizationDataManager() != null) {
         OMElement elmLocalizationAnalysis = fac.createOMElement("LocalizationAnalysis", omNs);
-        elmLocalizationAnalysis.addChild(fac.createOMText(String.valueOf(true)));
+        elmLocalizationAnalysis.addChild(fac.createOMText(String.valueOf(model.getLocalizationDataManager().isActive())));
         elmModel.addChild(elmLocalizationAnalysis);
         docOutput = root;
       }
@@ -9199,6 +9272,71 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMaterial.addChild(elmMatPar);
         }
 
+        //livia start
+        
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.ALPHA_DAMAGE)) {
+          OMElement elmAlphaDamage = fac.createOMElement("ALPHA_DAMAGE", omNs);
+          elmAlphaDamage.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE))));
+          elmMaterial.addChild(elmAlphaDamage);
+        }
+        
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.K_REF)) {
+          OMElement elmKRef = fac.createOMElement("K_REF", omNs);
+          elmKRef.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.K_REF))));
+          elmMaterial.addChild(elmKRef);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.BETHA_REF)) {
+          OMElement elmBethaRef = fac.createOMElement("BETHA_REF", omNs);
+          elmBethaRef.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.BETHA_REF))));
+          elmMaterial.addChild(elmBethaRef);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_FOCAL_1)) {
+          OMElement elmEpsfocal = fac.createOMElement("EPS_FOCAL_1", omNs);
+          elmEpsfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_1))));
+          elmMaterial.addChild(elmEpsfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_FOCAL_2)) {
+          OMElement elmEpsfocal = fac.createOMElement("EPS_FOCAL_2", omNs);
+          elmEpsfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_2))));
+          elmMaterial.addChild(elmEpsfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.S_FOCAL_1)) {
+          OMElement elmSfocal = fac.createOMElement("S_FOCAL_1", omNs);
+          elmSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_1))));
+          elmMaterial.addChild(elmSfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.S_FOCAL_2)) {
+          OMElement elmSfocal = fac.createOMElement("S_FOCAL_2", omNs);
+          elmSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_2))));
+          elmMaterial.addChild(elmSfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_FOCAL_T)) {
+          OMElement elmEpsfocal = fac.createOMElement("EPS_FOCAL_T", omNs);
+          elmEpsfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_T))));
+          elmMaterial.addChild(elmEpsfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_FOCAL_C)) {
+          OMElement elmEpsfocal = fac.createOMElement("EPS_FOCAL_C", omNs);
+          elmEpsfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_C))));
+          elmMaterial.addChild(elmEpsfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.S_FOCAL_T)) {
+          OMElement elmSfocal = fac.createOMElement("S_FOCAL_T", omNs);
+          elmSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_T))));
+          elmMaterial.addChild(elmSfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.S_FOCAL_C)) {
+          OMElement elmSfocal = fac.createOMElement("S_FOCAL_C", omNs);
+          elmSfocal.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_C))));
+          elmMaterial.addChild(elmSfocal);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.ED)) {
+          OMElement elmEd = fac.createOMElement("ED", omNs);
+          elmEd.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.ED))));
+          elmMaterial.addChild(elmEd);
+        }        
+        //livia end
+        
         if (material.getMaterialValues().containsKey(DeVreeMaterial.K_R)) {
           OMElement elmMatPar = fac.createOMElement("Kr", omNs);
           elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DeVreeMaterial.K_R))));
@@ -13841,8 +13979,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     this.init();
 
     // Fill csv files from output data
-    this.fillCsvNodesListFromOutputData();
-    this.fillCsvIntegrationPointsListFromOutputData();
+//    this.fillCsvNodesListFromOutputData();
+//    this.fillCsvIntegrationPointsListFromOutputData();
 
     if (path.equals("")) {
       File newdir0 = new File("RESULTS");
@@ -14505,7 +14643,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
     if (this.csvNodesOutputFile == null) {
       // If it doesn't exist, ceate a new file
-      this.csvNodesOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv");
+      String pathAux = this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv";
+      this.csvNodesOutputFile = new File(pathAux);
 
       try {
 

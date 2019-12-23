@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategyAdapter;
 import br.ufmg.dees.insane.solution.iterativestrategy.LoadControl;
 import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
 import br.ufmg.dees.insane.solution.solveradapter.SolverAdapter;
@@ -72,19 +73,18 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   protected double initialLoadFactor;
   protected int numEq;
   protected double tolerance;
-  protected IterativeStrategy is;
+  protected IterativeStrategyAdapter is;
   protected boolean convResult;
   protected byte convType;
   protected byte equilibriumType = 1;
   protected int label;
   protected SolverType solverType;
-
-  protected ToleranceControl toleranceControl = new ToleranceControl();
+  protected ToleranceControl toleranceControl = new ToleranceControl(false);
   protected SolverAdapter solverAdapter;
   protected double loadFactorMultiplier;
 
   protected int stepCount = 0;
-
+  
   /**
    * Constructor method.
    */
@@ -118,8 +118,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
   @Override
   public void execute() throws Exception {
-    int tempCount = 1;
-
     x = assembler.getXu();
     initialX = x;
     dx = new IVector(x.getSize());
@@ -141,13 +139,11 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
     currentIteration = 1;
     for (int j = 0; j < numMaxIterations; j++) {
-      // System.out.print("Iteration number" + j); //Test Lívia
-      // System.out.print(".");
-
+      
       if (toleranceControl.isControled()) {
         tolerance = toleranceControl.getTolerance(tolerance, j);
       }
-
+      
       if (equilibriumType == (byte) 1) {
         this.cuu = assembler.getIncrementalCuu();
       } else if (equilibriumType == (byte) 2) {
@@ -160,7 +156,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
       // this.getXPXQ();
       this.getXpAndXq();
-
+      
+      is.setIterationCounter(currentIteration);
       double lf;
       if (currentIteration == 1) {
         if (!(is instanceof LoadControl) && is.getStep().getLabel() == 1) {
@@ -171,26 +168,20 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
       } else {
         lf = is.getCorrector();
       }
+      
       this.assignStepState(lf);
 
       this.f = assembler.getFp();
 
       q.sub(r, this.f);
+      
       setConvergence();
       this.hasChanged();
       this.setChanged();
       this.notifyObservers();
-
       if (!convResult) {
-        if (tempCount == 50) {
-          tempCount = 0;
-          // System.out.println("\nStep = " + stepCount + "; Iter. = " +
-          // currentIteration + "; Error = " + currentError);
-        }
         currentIteration++;
-        tempCount++;
       } else {
-
         this.initialLoadFactor = this.loadFactorTotal;
         this.initialX = this.x;
         return;
@@ -496,7 +487,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
    * @param is the is to set
    */
   public void setIs(IterativeStrategy is) {
-    this.is = is;
+    this.is = (IterativeStrategyAdapter)is;
   }
 
   /**
@@ -558,7 +549,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
   @Override
   public void setIterativeStrategy(IterativeStrategy itestr) {
-    is = itestr;
+    is = (IterativeStrategyAdapter)itestr;
   }
 
   @Override
