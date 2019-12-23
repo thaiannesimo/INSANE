@@ -135,8 +135,8 @@ public class SlfiCmSiDamageMazarsCrackCsda extends IsotropicConstitutiveModelFil
   }
 
   @Override
-  public void updateConstitutivesVariables(IVector eg, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    IVector e = (IVector) cv.get("LOCAL_STRAINS");
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    e = (IVector) cv.get("LOCAL_STRAINS");
     Tensor strainTensor = new Tensor(2);
     strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
     cv.put(SlfiCmSiDamageMazarsCrackCsda.STRAIN_TENSOR, strainTensor);

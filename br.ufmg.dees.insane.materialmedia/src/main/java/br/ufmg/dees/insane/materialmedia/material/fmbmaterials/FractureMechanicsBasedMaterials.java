@@ -48,10 +48,10 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import java.util.ArrayList;
 
 /**
- * A class representing a fracture mechanics Based Material.
+ * A class representing MicroplaneMaterial.
  * 
- * @author Samuel Silva Penna
- * @since 08/07/2008
+ * @author Flavio Fonseca, Roque Pitangueira
+ * @since September 2007
  */
 public abstract class FractureMechanicsBasedMaterials extends Material implements Damageable {
 
@@ -116,11 +116,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public static final String GF_S = "Gf_s";
   
   /**
-   * Varianble from damage - FmbmCarreiraDamage;
-   */
-  public static final String ALPHA_DAMAGE = "ALPHA_DAMAGE";
-  
-  /**
    * Stress factor to the reference point on the following branch - Popovics e Saenz.
    */
   public static final String K_REF = "K_REF";
@@ -136,44 +131,14 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public static final String R = "R";
   
   /**
-   * Stress on the focal point - Popovics e Saenz - COMPRESSION.
+   * Stress on the focal point - Popovics e Saenz.
    */
-  public static final String S_FOCAL_C = "S_FOCAL_C";
+  public static final String S_FOCAL = "S_FOCAL";
   
   /**
-   * Stain on the focal point - Popovics e Saenz - COMPRESSION.
+   * Stain on the focal point - Popovics e Saenz.
    */
-  public static final String EPS_FOCAL_C = "EPS_FOCAL_C";
-  
-  /**
-   * Stress on the focal point - Popovics e Saenz - TENSION.
-   */
-  public static final String S_FOCAL_T = "S_FOCAL_T";
-  
-  /**
-   * Stain on the focal point - Popovics e Saenz - TENSION.
-   */
-  public static final String EPS_FOCAL_T = "EPS_FOCAL_T";
-  
-  /**
-   * Stress on the focal point - Popovics e Saenz - direction 1.
-   */
-  public static final String S_FOCAL_1 = "S_FOCAL_1";
-  
-  /**
-   * Stain on the focal point - Popovics e Saenz - direction 1.
-   */
-  public static final String EPS_FOCAL_1 = "EPS_FOCAL_1";
-  
-  /**
-   * Stress on the focal point - Popovics e Saenz - direction 2.
-   */
-  public static final String S_FOCAL_2 = "S_FOCAL_2";
-  
-  /**
-   * Stain on the focal point - Popovics e Saenz - direction 2.
-   */
-  public static final String EPS_FOCAL_2 = "EPS_FOCAL_2";
+  public static final String EPS_FOCAL = "EPS_FOCAL";
   
   /**
    * Stress on the reload point - Popovics e Saenz.
@@ -194,31 +159,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
    * Elastic modulus when the unload starts - Popovics e Saenz.
    */
   public static final String ED = "ED";
-  
-  /**
-   * Last elastic strain using as reference in elastic reload/unload in direction 1. //TESTING
-   */
-  public static final String EPS_01 = "EPS_01";
-  
-  /**
-   * Last elastic strain using as reference in elastic reload/unload in direction 2. //TESTING
-   */
-  public static final String EPS_02 = "EPS_02";
-  
-  /**
-   * Last elastic stress using as reference in elastic reload/unload in direction 1. //TESTING
-   */
-  public static final String SIGMA_01 = "SIGMA_01";
-  
-  /**
-   * Last elastic stress using as reference in elastic reload/unload in direction 2. //TESTING
-   */
-  public static final String SIGMA_02 = "SIGMA_02";
-  
-  /**
-   * Show the direction of the material that is evaluating - 1 or 2.
-   */
-  public static final String DIRECTION = "DIRECTION";
 
   /** The variable controls the material shear modulus in a cracked state. */
   private boolean isC12 = false;
@@ -423,28 +363,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public double getInelasticModulus(double eps) {
     throw new UnsupportedOperationException("This is not a valid parameter!");
   }
-  
-  //livia start
-  public double getAuxDamageUnload(double eps, double kappa) {
-    double auxD = 0.0;
-    return auxD;
-  }
-  
-  public double getAuxDamageReload(double eps, double kappa) {
-    double auxD = 0.0;
-    return auxD;
-  }
-
-  public double getAuxInelasticModulusUnload(double eps, double kappa) {
-    double auxI = 0.0;
-    return auxI;
-  }
-  
-  public double getAuxInelasticModulusReload(double eps, double kappa) {
-    double auxI = 0.0;
-    return auxI;
-  }
-  //livia end
 
   /**
    * The method return the isC12.

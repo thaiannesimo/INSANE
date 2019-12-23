@@ -174,12 +174,13 @@ public class MlfoCmFixedScPlaneStressCrackCsdaFilter extends MlfConstitutiveMode
   }
 
   @Override
-  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-    IVector el = (IVector) cv.get("LOCAL_STRAINS");
+  public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    el = (IVector) cv.get("LOCAL_STRAINS");
+    IVector e = new IVector(el);
 
     Tensor strainEigenvalues = new Tensor(2);
     if (!((Boolean) cv.get(MlfoCmFixedScPlaneStressCrackCsdaFilter.IS_DAMAGE))) {
-      IMatrix aux = am.getActiveInternalVariablesTensor(el);
+      IMatrix aux = am.getActiveInternalVariablesTensor(e);
       aux.trim(2, 2);
       IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
       IMatrix values = ievd.getD();
@@ -227,7 +228,7 @@ public class MlfoCmFixedScPlaneStressCrackCsdaFilter extends MlfConstitutiveMode
 
     } else {
       cv.put(MlfoCmFixedScPlaneStressCrackCsdaFilter.TRANSFORMATION_MATRIX, previous.get(MlfoCmFixedScPlaneStressCrackCsdaFilter.TRANSFORMATION_MATRIX));
-      IVector localStrain = ((IMatrix) cv.get(MlfoCmFixedScPlaneStressCrackCsdaFilter.TRANSFORMATION_MATRIX)).mul(el);
+      IVector localStrain = ((IMatrix) cv.get(MlfoCmFixedScPlaneStressCrackCsdaFilter.TRANSFORMATION_MATRIX)).mul(e);
 
       IMatrix values = am.getActiveInternalVariablesTensor(localStrain);
       values.trim(2, 2);
@@ -236,7 +237,7 @@ public class MlfoCmFixedScPlaneStressCrackCsdaFilter extends MlfConstitutiveMode
 
       cv.put(MlfoCmFixedScPlaneStressCrackCsdaFilter.STRAIN_EIGENVALUES, strainEigenvalues);
     }
-    this.unLoadLaw(el, am, mat, cv, previous);
+    this.unLoadLaw(e, am, mat, cv, previous);
 
     Tensor stressEigenvalues = new Tensor(2);
     stressEigenvalues = this.getSecantTensor(am, mat, cv).ijkldotkl(strainEigenvalues);

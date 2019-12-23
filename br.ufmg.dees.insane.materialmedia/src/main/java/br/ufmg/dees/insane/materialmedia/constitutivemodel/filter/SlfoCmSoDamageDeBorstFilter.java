@@ -56,8 +56,6 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
 
   /** The strain eigenvalues matrix. */
   public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
-  /** The strain eigenvalues matrix. */
-  public static final String EQUIVALENT_STRAIN_LOCAL = "EQUIVALENT_STRAIN_LOCAL";
 
   public static final String IS_DAMAGE = "IS_DAMAGE";
 
@@ -284,22 +282,6 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     dv[0] = curSDamage;
     IVector dam = new IVector(dv);
     cv.put(Degeneration.DAMAGE_VALUES, dam);
-    
-    double[] consVar = new double[1];
-    consVar[0] = (Double) cv.get(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN_LOCAL);
-    IVector aux = new IVector(consVar);
-    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
-    
-  }
-  
-  /**
-   * Returns the constitutive variables labels.
-   * @return Returns the constitutive variables labels.
-   */
-  public String[] getConstitutiveVariablesLabels() {
-    String[] labels = new String[1];
-    labels[0] = "LocalEquivalentStrain";
-    return labels;
   }
 
   @Override
@@ -322,7 +304,6 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     Tensor sEVp = new Tensor(2);
     previous.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, sEVp);
     previous.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, 0.0);
-    previous.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN_LOCAL, 0.0);
     IMatrix itmp = new IMatrix(nIv, nIv);
     itmp.setIdentity();
     previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, itmp);
@@ -337,7 +318,6 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
 
     Tensor sEVc = new Tensor(2);
     cv.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, sEVc);
-    cv.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN_LOCAL, 0.0);
     cv.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, 0.0);
     IMatrix itmc = new IMatrix(nIv, nIv);
     itmc.setIdentity();
@@ -352,7 +332,6 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
     cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
-    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
   @Override
