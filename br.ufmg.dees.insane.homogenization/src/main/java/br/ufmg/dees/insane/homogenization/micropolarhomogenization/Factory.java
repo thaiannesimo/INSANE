@@ -99,7 +99,7 @@ public class Factory {
     //Geração da Heds com os nós distribuídos aleatoriamente dentro do contorno do RVE
     HalfEdgeDataStructure heds = nodalDistribution.generateVertices(boundary);
     
-    Model model = new FemModel();
+    Model model = this.comb.buildFemModel(heds);
     
     
     
