@@ -267,4 +267,13 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     return this.getLenght() * this.getLenght();
   }
 
+  @Override
+  public IMatrix getConstitutiveMatrix() {
+    
+    IMatrix constMatrix = new IMatrix(6,6);
+    
+    // TODO Auto-generated method stub
+    return constMatrix;
+  }
+
 }

@@ -24,16 +24,28 @@
 
 package br.ufmg.dees.insane.homogenization.micropolarhomogenization;
 
-import br.ufmg.dees.insane.model.meshfreemodel.topology.NodalDistributionStrategy;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.model.mesostructuremodel.setuper.NonConformMeshMultiphaseElementTreatTypeSetuper;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 
-public class MicropolarHomogenizationManager {
+/**
+ * Class that uses the information about the RVE (size, particles sizes, distribution type, etc.)
+ * and create a PlaneRepresentativeVolumeElement. The aim is to create a FEM Model containing all
+ * the information needed to create the plane RVE.
+ * @author rarm1
+ *
+ */
+
+public class Factory {
 
   private String distributionType;
   private double rveSize;
   private double subdivisionSize;
+  
   
   
   private ParticleDataManager pdm; //Lida com a distribuição das partículas
@@ -43,11 +55,16 @@ public class MicropolarHomogenizationManager {
    */
   private NonConformMeshMultiphaseElementTreatTypeSetuper setuper; //herda de HeterogeneitySetuper
   
-  /*
+  /* Quando se declara esta variável como NodalDistributionStrategy
+   * e no construtor utiliza-se o construtor da classe RandomDistribution,
+   * não é possível utilizar o método setSubdivionSize da classe filha.
+   * 
    * Classe que cria a HEDS
-   * Utilizar a herdeira, RandonDistribution no construtor.
    */
-  private NodalDistributionStrategy rd;
+  
+  private RandomDistribution nodalDistribution;
+  
+  //private NodalDistributionStrategy nodalDistribution;
   
   private RepresentativeVolumeElement rve;
   
@@ -63,11 +80,28 @@ public class MicropolarHomogenizationManager {
    * @param rveSize RVE's size
    * @param subSize subdivison size.
    */
-  public MicropolarHomogenizationManager(String distributionType, double rveSize, double subSize) {
+  public Factory(String distributionType, double rveSize, double subSize) {
     
     this.distributionType = distributionType;
     this.rveSize = rveSize;
     this.subdivisionSize = subSize;
+    
+    double xmax = rveSize / 2;
+    double ymax = rveSize / 2;
+    double xmin = - rveSize / 2;
+    double ymin = - rveSize / 2;
+    
+    this.nodalDistribution = new RandomDistribution();
+    nodalDistribution.setSubdivisionSize(subSize);
+    
+    HalfEdgeDataStructure boundary = new HalfEdgeDataStructure();
+    
+    //Geração da Heds com os nós distribuídos aleatoriamente dentro do contorno do RVE
+    HalfEdgeDataStructure heds = nodalDistribution.generateVertices(boundary);
+    
+    Model model = new FemModel();
+    
+    
     
     
     
