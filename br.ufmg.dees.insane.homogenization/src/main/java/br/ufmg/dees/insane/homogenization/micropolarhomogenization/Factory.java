@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.model.mesostructuremodel.setuper.NonConformMeshMultiphaseElementTreatTypeSetuper;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
 
 /**
  * Class that uses the information about the RVE (size, particles sizes, distribution type, etc.)
@@ -80,30 +81,42 @@ public class Factory {
    * @param rveSize RVE's size
    * @param subSize subdivison size.
    */
-  public Factory(String distributionType, double rveSize, double subSize) {
+  public PlaneRepresentativeVolumeElement generateRve(String distributionType, double rveSize, double subSize) {
     
     this.distributionType = distributionType;
     this.rveSize = rveSize;
     this.subdivisionSize = subSize;
     
+    //Setting the half-edge data structure
+    //1 - Setting the halfe-edge boundary
     double xmax = rveSize / 2;
     double ymax = rveSize / 2;
     double xmin = - rveSize / 2;
     double ymin = - rveSize / 2;
+    HalfEdgeDataStructure boundary = new HalfEdgeDataStructure();
+    //TODO Fill the boudary
     
+    //2 - Filling the RVE half-edge data structure
     this.nodalDistribution = new RandomDistribution();
     nodalDistribution.setSubdivisionSize(subSize);
-    
-    HalfEdgeDataStructure boundary = new HalfEdgeDataStructure();
-    
-    //Geração da Heds com os nós distribuídos aleatoriamente dentro do contorno do RVE
     HalfEdgeDataStructure heds = nodalDistribution.generateVertices(boundary);
     
-    Model model = this.comb.buildFemModel(heds);
+    //Creating the FEM model
+    this.comb = new PlaneStaticAnalysis();
+    //TODO Fill the Combinable attributes
+    FemModel model = this.comb.buildFemModel(heds);
     
+    //Generating the particle distribution
+    this.pdm = new ParticleDataManager();
+    //TODO Fill the particle data manager
+    pdm.init(); //Or pdm.takeAndPlace
     
+    //Modifying the gauss points material values
+    this.setuper.setUp(model, pdm);
     
-    
+    //Setting and returning the RVE
+    PlaneRepresentativeVolumeElement rve = new PlaneRepresentativeVolumeElement(model);
+    return rve;
     
   }
   
