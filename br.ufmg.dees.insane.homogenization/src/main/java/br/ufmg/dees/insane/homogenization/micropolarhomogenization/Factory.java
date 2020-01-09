@@ -106,6 +106,7 @@ public class Factory {
     //TODO Fill the Combinable attributes
     FemModel model = this.comb.buildFemModel(heds);
     
+    if (true) {
     //Generating the particle distribution
     this.pdm = new ParticleDataManager();
     //TODO Fill the particle data manager
@@ -113,6 +114,7 @@ public class Factory {
     
     //Modifying the gauss points material values
     this.setuper.setUp(model, pdm);
+    };
     
     //Setting and returning the RVE
     PlaneRepresentativeVolumeElement rve = new PlaneRepresentativeVolumeElement(model);
