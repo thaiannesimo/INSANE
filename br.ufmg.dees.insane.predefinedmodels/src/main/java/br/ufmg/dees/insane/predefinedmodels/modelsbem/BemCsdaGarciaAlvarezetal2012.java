@@ -67,7 +67,7 @@ public class BemCsdaGarciaAlvarezetal2012 extends BemModelInstance {
   private static double gf = 0.08;
   
   private static double d = 160.0;
-  private static double e = 0.0; //0.625*d; // 0.3125*d; //Excentricidade: Comecar com e=0
+  private static double e = 0.3125*d;//0.0; //0.625*d; // 0.3125*d; //Excentricidade: Comecar com e=0
   private static double t = 50.0;
   private static double a = 0.25*d;
   private static double w1 = 2.0; //2.0 mm original
@@ -80,12 +80,12 @@ public class BemCsdaGarciaAlvarezetal2012 extends BemModelInstance {
   private static double meshSize = 1.0;
 
   //private static int neH = 20;
-  private static int neL0102 = 100;
+  private static int neL0102 = 125;
   private static int neL0203 = 20;
   private static int neL0304 = 1;
   private static int neL0405 = 20;
-  private static int neL0506 = 100;
-  private static int neL0607 = 100;
+  private static int neL0506 = 75;
+  private static int neL0607 = 50;
   private static int neL0708 = 100;
   private static int neL0809 = 1;
   private static int neL0910 = 100;
@@ -361,7 +361,7 @@ public class BemCsdaGarciaAlvarezetal2012 extends BemModelInstance {
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
       // If sd = true, strong discontinuity regime directly begins after 
       // the elastic regime and no bifurcation analysis is performed.
-      boolean sd = true;
+      boolean sd = false;
       double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;

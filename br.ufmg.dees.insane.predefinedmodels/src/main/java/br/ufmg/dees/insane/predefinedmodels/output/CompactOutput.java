@@ -1036,10 +1036,11 @@ public class CompactOutput {
 
     double tol = 0.000001;
 
-    double b = 60.0;
-    double t = 10.0;
-    
-    double displParam = 0.2;
+    //double b = 60.0;
+    //double t = 10.0;
+    double t = 12.7;
+   // double displParam = 0.2;
+    double displParam = 1.0;
 
     DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();

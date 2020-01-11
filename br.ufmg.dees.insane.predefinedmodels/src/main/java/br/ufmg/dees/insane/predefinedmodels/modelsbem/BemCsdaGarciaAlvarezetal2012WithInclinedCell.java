@@ -71,15 +71,17 @@ public class BemCsdaGarciaAlvarezetal2012WithInclinedCell extends BemModelInstan
   private static double t = 50.0;
   private static double a = 0.25*d;
   private static double w1 = 2.0; //2.0 mm original
-  private static double w2 = 1.0;
-  //private static double w3 = w1/3;//Original
-  private static double w3 = w1/10;
+//  private static double w2 = 1.0; //Original
+  private static double w2 = 0.5; // Test
+  private static double w3 = w1/5; //Original
+  //private static double w3 = 0.1; // Test
   
   private static Double l = 2.5*d;
   private static Double h = d;
   
-  private static double meshSize = 1.0;
+  private static double meshSize = 1.0; //Original
 
+  //Original parameters
   private static int neL0102 = 125;
   private static int neL0203 = 20;
   //private static int neL0405 = 1;//Original
@@ -90,10 +92,25 @@ public class BemCsdaGarciaAlvarezetal2012WithInclinedCell extends BemModelInstan
   private static int neL0910 = 100;
   private static int neL1112 = 100;
   private static int neL1201 = 50;
-
+  //Original parameters
+  
+  //Test
+//  private static int neL0102 = 200;
+//  private static int neL0203 = 50;
+//  //private static int neL0405 = 1;//Original
+//  private static int neL0405 = 3;
+//  private static int neL0607 = 50;
+//  private static int neL0708 = 120;
+//  private static int neL0809 = 10;
+//  private static int neL0910 = 160;
+//  private static int neL1112 = 160;
+//  private static int neL1201 = 10;
+  //Test
+  
   private static double q = 1000.0;
 
   private static Double[] dispCtrlParameters = new Double[] { 10., 2., -0.1 };
+  //private static Double[] dispCtrlParameters = new Double[] { 10., 2., -0.2 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------

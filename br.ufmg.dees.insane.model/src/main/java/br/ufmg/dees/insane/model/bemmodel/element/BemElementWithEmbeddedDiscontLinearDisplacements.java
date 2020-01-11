@@ -132,6 +132,10 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   
   private double discontBandwidth;
   
+  private double discontBandwidthForFirstNode;
+  
+  private double discontBandwidthForSecondNode;
+  
   private IVector displJump = new IVector(4);
   
   private IVector displJump1 = new IVector(2);
@@ -354,6 +358,30 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
    *  @return discontBandwidth A double. */
   public double getDiscontinuityBandwidth() {
     return discontBandwidth;
+  }
+  
+  /** Set the discontinuity bandwidth where the dissipative effects are distributed.
+   *  @param k A double. */
+  public void setDiscontinuityBandwidthForFirstNode(double k) {
+    discontBandwidthForFirstNode = k;
+  }
+
+  /** Get the discontinuity bandwidth where the dissipative effects are distributed.
+   *  @return discontBandwidth A double. */
+  public double getDiscontinuityBandwidthForFirstNode() {
+    return discontBandwidthForFirstNode;
+  }
+  
+  /** Set the discontinuity bandwidth where the dissipative effects are distributed.
+   *  @param k A double. */
+  public void setDiscontinuityBandwidthForSecondNode(double k) {
+    discontBandwidthForSecondNode = k;
+  }
+
+  /** Get the discontinuity bandwidth where the dissipative effects are distributed.
+   *  @return discontBandwidth A double. */
+  public double getDiscontinuityBandwidthForSecondNode() {
+    return discontBandwidthForSecondNode;
   }
   
   /** Set the displacement jump vector.
@@ -716,7 +744,31 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
    * @param e An IVector with the current regular part of strain.
    * @throws Exception An exception can be thrown.
    */
-    public void updateDisplacementJump() throws Exception { //Original
+  public void updateDisplacementJump() throws Exception { //Original
+    
+    if(((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial().getDamageLaw()).getStrongDiscontRegime() == true && 
+        ((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(1).getNode()).getDgn().getMaterial().getDamageLaw()).getStrongDiscontRegime() == false) {
+      
+      ((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(1).getNode()).getDgn().getMaterial()
+          .getDamageLaw()).setStrongDiscontRegime(true);
+      
+    } else if (((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial().getDamageLaw()).getStrongDiscontRegime() == false && 
+        ((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(1).getNode()).getDgn().getMaterial().getDamageLaw()).getStrongDiscontRegime() == true) {
+      
+      ((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial()
+          .getDamageLaw()).setStrongDiscontRegime(true);
+      
+    }
+
+    if(((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial()
+        .getDamageLaw()).getDirectStrongDiscontRegime() == false) {
+
+      this.updateBandwidthFromInelasticLaw(((BemNode) this.getIncidence().get(0).getNode()));
+      discontBandwidthForFirstNode = discontBandwidth;
+      this.updateBandwidthFromInelasticLaw(((BemNode) this.getIncidence().get(1).getNode()));
+      discontBandwidthForSecondNode = discontBandwidth;
+
+    }   
 
     int j = 0;
     IVector duJump = new IVector(displJump.getSize());
@@ -1051,6 +1103,19 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       IMatrix mMatrix;
 
       for(int i=0; i<getIncidence().size(); i++){
+        
+        //
+        if(((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(i).getNode()).getDgn().getMaterial()
+            .getDamageLaw()).getDirectStrongDiscontRegime() == false) {
+          
+          if(i == 0) {
+            discontBandwidth = discontBandwidthForFirstNode;
+          } else {
+            discontBandwidth = discontBandwidthForSecondNode;
+          }
+          
+        }
+        //
 
         ElementNode elementNode = this.getIncidence().get(i);
 
@@ -1165,6 +1230,19 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       //-----------------------------------------------------------------------------------
 
       for(int i=0; i<getIncidence().size(); i++){
+        
+        //
+        if(((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(i).getNode()).getDgn().getMaterial()
+            .getDamageLaw()).getDirectStrongDiscontRegime() == false) {
+          
+          if(i == 0) {
+            discontBandwidth = discontBandwidthForFirstNode;
+          } else {
+            discontBandwidth = discontBandwidthForSecondNode;
+          }
+          
+        }
+        //
 
         ElementNode elementNode = this.getIncidence().get(i);
 
@@ -1884,17 +1962,8 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       }
     } 
     
-//    if(this.getIncidence().get(0).getNode().getPoint().getY() > 60.0) {
-//      mFunction = 1.0 - phiFunction;
-//      mFunction = Math.abs(mFunction);
-//      
-//    }else {
-//      mFunction = 0.0 - phiFunction;
-//      mFunction = -1*Math.abs(mFunction);
-//    }
-
-    mFunction = 1.0 - phiFunction;
-
+    mFunction = 1.0 - phiFunction; 
+    
     return mFunction;
 
   }

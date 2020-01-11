@@ -1073,8 +1073,13 @@ public class BemImplicit extends BemAssembler {
             
             if(((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActive()){
               
-              ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth((
-                  (BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidth()); 
+//              ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth((
+//                  (BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidth()); 
+              //
+              ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateBandwidthFromInelasticLaw(bn);
+            ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth((
+            (BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidth()); 
+              //
               
             }
             
