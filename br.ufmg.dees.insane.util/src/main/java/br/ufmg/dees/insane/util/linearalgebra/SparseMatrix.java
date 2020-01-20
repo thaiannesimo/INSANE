@@ -240,15 +240,22 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
     return suiteSparseSolver2(this.ap, this.ai, this.ax, b, x, info, control);
   }
 
-  /**
-   * Returns an estimate of the condition number of this matrix, after solving
-   * the system of equation.
-   * 
-   * @return the condition number of this matrix.
-   */
-  public double getConditionNumber() {
-    return info[67];
-  }
+    /**
+     * Returns the condition number of this matrix, by calling a native library,
+     * namely, Spectra Lib. A copy of this matrix is used inside the native method.
+     * 
+     * @return the condition number of this matrix.
+     * @author ramon 29/07/2019
+     */
+    public double getConditionNumber() {
+      //return info[67];
+      long startTime = System.currentTimeMillis();
+      double condNum = getSpectraConditionNumber(this.ap, this.ai, this.ax);
+      long endTime = System.currentTimeMillis();
+      System.out.printf("\ngetSpectraConditionNumber() took %d ms\n", (endTime - startTime));
+      System.out.flush();
+      return condNum;
+    }
 
   /**
    * This method solves a linear system by the Babuska procedure TKT U = TF. The
