@@ -18,6 +18,65 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     // TODO Auto-generated constructor stub
   }
 
+  /* (non-Javadoc)
+   * @see br.ufmg.dees.insane.homogenization.micropolarhomogenization.RepresentativeVolumeElement#getConstitutiveMatrixLabels()
+   */
+  @Override
+  public ArrayList<String> getConstitutiveMatrixLabels() {
+    ArrayList<String> labels = new ArrayList<String>();
+    labels.add("C11");
+    labels.add("C12");
+    labels.add("C13");
+    labels.add("C14");
+    labels.add("C15");
+    labels.add("C16");
+    
+    labels.add("C21");
+    labels.add("C22");
+    labels.add("C23");
+    labels.add("C24");
+    labels.add("C25");
+    labels.add("C26");
+    
+    labels.add("C31");
+    labels.add("C32");
+    labels.add("C33");
+    labels.add("C34");
+    labels.add("C35");
+    labels.add("C36");
+    
+    labels.add("C41");
+    labels.add("C42");
+    labels.add("C43");
+    labels.add("C44");
+    labels.add("C45");
+    labels.add("C46");
+    
+    labels.add("C51");
+    labels.add("C52");
+    labels.add("C53");
+    labels.add("C54");
+    labels.add("C55");
+    labels.add("C56");
+    
+    labels.add("C61");
+    labels.add("C62");
+    labels.add("C63");
+    labels.add("C64");
+    labels.add("C65");
+    labels.add("C66");
+    
+    return labels;
+  }
+
+  /* (non-Javadoc)
+   * @see br.ufmg.dees.insane.homogenization.micropolarhomogenization.RepresentativeVolumeElement#getNumberOfStrainComponents()
+   */
+  @Override
+  public int getNumberOfStrainComponents() {
+    return 6;
+  }
+
   @Override
   public boolean isNodeOnTheBoundary(Node n) {
     boolean verifyer = false;
