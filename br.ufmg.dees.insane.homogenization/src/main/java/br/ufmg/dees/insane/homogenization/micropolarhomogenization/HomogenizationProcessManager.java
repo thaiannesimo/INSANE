@@ -57,7 +57,9 @@ public class HomogenizationProcessManager {
     
   }
   
-  
+  public void writeMatrixOnCsvFile(IMatrix matrix) {
+    //TODO
+  }
   
 
 }
