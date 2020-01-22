@@ -35,6 +35,19 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     return verifyer;
   }
 
+  public void assignState(int i) {
+    switch (i) {
+      case 0:
+        this.assignE11State();
+        break;
+      case 1:
+        this.assignAntiSymmetricalE12State();
+        //TODO
+      default:
+        break;
+    }
+  }
+  
   /**
    * Method that sets the displacements on the RVE's contour to represent a state 
    * in which the macroscopic strain E11 is equal to 1. 

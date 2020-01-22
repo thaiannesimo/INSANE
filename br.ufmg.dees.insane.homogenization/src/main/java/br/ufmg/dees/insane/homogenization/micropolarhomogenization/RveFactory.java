@@ -58,18 +58,18 @@ public class RveFactory {
 
 
   /** Deals with the particle distribution. */
-  private static ParticleDataManager pdm;
+  private ParticleDataManager pdm;
 
   /*
    * Associa pontos de integração com propriedades de partículas ou da matriz
    */
-  private static NonConformMeshMultiphaseElementTreatTypeSetuper setuper; //herda de HeterogeneitySetuper
+  private NonConformMeshMultiphaseElementTreatTypeSetuper setuper; //herda de HeterogeneitySetuper
 
   /* 
    * Classe que cria a HEDS. Instanciar para RandomDistribution
    */
 
-  private static RandomDistribution nodalDistribution;
+  private RandomDistribution nodalDistribution;
 
   //private NodalDistributionStrategy nodalDistribution;
 
@@ -79,7 +79,7 @@ public class RveFactory {
    * Tranforma a HEDS em um fem model
    * Instanciar para PlaneStaticAnalisys 
    */
-  private static Combinable comb;
+  private Combinable comb;
 
   /**
    * Method that returns a RVE. 
@@ -97,7 +97,7 @@ public class RveFactory {
    * @param particlesNu Particles's material's Poisson's coefficient.
    * @return
    */
-  public static PlaneRepresentativeVolumeElement generateRve(double rveSize, String distributionType, double minSieveSize, 
+  public PlaneRepresentativeVolumeElement generateRve(double rveSize, String distributionType, double minSieveSize, 
       double maxSieveSize, double fullerExp, double particleFraction, double distributionFactor, String particleType,
       double matrixE, double matrixNu, double particlesE, double particlesNu) {
 
