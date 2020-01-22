@@ -81,8 +81,6 @@ public class BemCsdaShi2000 extends BemModelInstance {
   private static double a = 10.0;
   private static double s = 15.0;
   
-  private static double aux = 1.0;
-  
   private static int n = 8;
   
   private static double d = s + w + (n * w);
@@ -166,34 +164,17 @@ public class BemCsdaShi2000 extends BemModelInstance {
     GeometryCorner c17 = new GeometryCorner("c17", Mesh.BPV_FF, new IPoint3d(0.0, 0.5 * (h - d))); 
     cornersGeometryI.add(c17);
     
-    
-    
-    GeometryCorner c18 = new GeometryCorner("c18", new IPoint3d(b - a - aux, 0.5 * (h + s + aux))); 
+    GeometryCorner c18 = new GeometryCorner("c18", new IPoint3d(b - a - w, 0.5 * (h + s + w))); 
     cornersGeometryI.add(c18);
     
-    GeometryCorner c19 = new GeometryCorner("c19", new IPoint3d(b - a - aux, 0.5 * (h + s - aux))); 
+    GeometryCorner c19 = new GeometryCorner("c19", new IPoint3d(b - a - w, 0.5 * (h + s - w))); 
     cornersGeometryI.add(c19);
     
-    GeometryCorner c20 = new GeometryCorner("c20", new IPoint3d(a + aux, 0.5 * (h - s - aux))); 
+    GeometryCorner c20 = new GeometryCorner("c20", new IPoint3d(a + w, 0.5 * (h - s - w))); 
     cornersGeometryI.add(c20);
     
-    GeometryCorner c21 = new GeometryCorner("c21", new IPoint3d(a + aux, 0.5 * (h - s + aux))); 
+    GeometryCorner c21 = new GeometryCorner("c21", new IPoint3d(a + w, 0.5 * (h - s + w))); 
     cornersGeometryI.add(c21);
-    
-    
-    
-    
-    GeometryCorner c22 = new GeometryCorner("c22", Mesh.BPV_FF, new IPoint3d(b - a, 0.5 * (h + s - aux))); 
-    cornersGeometryI.add(c22);
-    
-    GeometryCorner c23 = new GeometryCorner("c23", Mesh.BPV_FF, new IPoint3d(b - a, 0.5 * (h + s + aux))); 
-    cornersGeometryI.add(c23);
-    
-    GeometryCorner c24 = new GeometryCorner("c24", Mesh.BPV_FF, new IPoint3d(a, 0.5 * (h - s + aux))); 
-    cornersGeometryI.add(c24);
-    
-    GeometryCorner c25 = new GeometryCorner("c25", Mesh.BPV_FF, new IPoint3d(a, 0.5 * (h - s - aux))); 
-    cornersGeometryI.add(c25);
 
     // Instantiating geometry edges:
 
@@ -211,14 +192,8 @@ public class BemCsdaShi2000 extends BemModelInstance {
     GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_FF, c04, c05, neA, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC04C05);
     
-    
-    GeometryEdge edgeC05C22 = new GeometryLine("edgeC05C22", Mesh.BPV_FF, c05, c22, 1, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC05C22);
-    GeometryEdge edgeC22C23 = new GeometryLine("edgeC22C23", Mesh.BPV_FF, c22, c23, 1, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC22C23);
-    GeometryEdge edgeC23C06 = new GeometryLine("edgeC23C06", Mesh.BPV_FF, c23, c06, 1, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC23C06);
-    
+    GeometryEdge edgeC05C06 = new GeometryLine("edgeC05C06", Mesh.BPV_FF, c05, c06, neW, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC05C06);
     
     GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, neA, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC06C07);
@@ -244,14 +219,8 @@ public class BemCsdaShi2000 extends BemModelInstance {
     GeometryEdge edgeC13C14 = new GeometryLine("edgeC13C14", Mesh.BPV_FF, c13, c14, neA, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC13C14);
     
-    
-    GeometryEdge edgeC14C24 = new GeometryLine("edgeC14C24", Mesh.BPV_FF, c14, c24, 1, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC14C24);
-    GeometryEdge edgeC24C25 = new GeometryLine("edgeC24C25", Mesh.BPV_FF, c24, c25, 1, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC24C25);
-    GeometryEdge edgeC25C15 = new GeometryLine("edgeC25C15", Mesh.BPV_FF, c25, c15, 1, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC25C15);
-    
+    GeometryEdge edgeC14C15 = new GeometryLine("edgeC14C15", Mesh.BPV_FF, c14, c15, neW, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC14C15);
     
     GeometryEdge edgeC15C16 = new GeometryLine("edgeC15C16", Mesh.BPV_FF, c15, c16, neA, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC15C16);
@@ -262,32 +231,32 @@ public class BemCsdaShi2000 extends BemModelInstance {
     GeometryEdge edgeC17C01 = new GeometryLine("edgeC17C01", Mesh.BPV_FF, c17, c01, neHcoarse, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC17C01);
 
-    GeometryEdge edgeC23C18 = new GeometryLine("edgeC23C18", c23, c18, 1, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC23C18);
+    GeometryEdge edgeC06C18 = new GeometryLine("edgeC06C18", c06, c18, neW, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC06C18);
     
-    GeometryEdge edgeC18C19 = new GeometryLine("edgeC18C19", c18, c19, 1, Shapes.LINEAR); 
+    GeometryEdge edgeC18C19 = new GeometryLine("edgeC18C19", c18, c19, neW, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC18C19);
     
-    GeometryEdge edgeC19C22 = new GeometryLine("edgeC19C22", c19, c22, 1, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC19C22);
+    GeometryEdge edgeC19C05 = new GeometryLine("edgeC19C05", c19, c05, neW, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC19C05);
     
-    GeometryEdge edgeC25C20 = new GeometryLine("edgeC25C20", c25, c20, 1, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC25C20);
+    GeometryEdge edgeC15C20 = new GeometryLine("edgeC15C20", c15, c20, neW, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC15C20);
     
-    GeometryEdge edgeC20C21 = new GeometryLine("edgeC20C21", c20, c21, 1, Shapes.LINEAR); 
+    GeometryEdge edgeC20C21 = new GeometryLine("edgeC20C21", c20, c21, neW, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC20C21);
     
-    GeometryEdge edgeC21C24 = new GeometryLine("edgeC21C14", c21, c24, 1, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC21C24);
+    GeometryEdge edgeC21C14 = new GeometryLine("edgeC21C14", c21, c14, neW, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC21C14);
 
     // Instantiating geometry surfaces:
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
-    GeometrySurface surfA = new GeometrySurface("sA", edgeC19C22, edgeC22C23, edgeC23C18, edgeC18C19, +1, +1, +1, +1); 
+    GeometrySurface surfA = new GeometrySurface("sA", edgeC19C05, edgeC05C06, edgeC06C18, edgeC18C19, +1, +1, +1, +1); 
     surfacesGeometryI.add(surfA);
     
-    GeometrySurface surfB = new GeometrySurface("sB", edgeC21C24, edgeC24C25, edgeC25C20, edgeC20C21, +1, +1, +1, +1); 
+    GeometrySurface surfB = new GeometrySurface("sB", edgeC21C14, edgeC14C15, edgeC15C20, edgeC20C21, +1, +1, +1, +1); 
     surfacesGeometryI.add(surfB);
 
     // Instantiating geometry to mesh:
@@ -327,8 +296,8 @@ public class BemCsdaShi2000 extends BemModelInstance {
 
     double x1 = a - tol;
     double x2 = a + tol;
-    double y1 = 0.5 * (h - s - aux) - tol;
-    double y2 = 0.5 * (h - s + aux)  + tol;
+    double y1 = 0.5 * (h - s - w) - tol;
+    double y2 = 0.5 * (h - s + w)  + tol;
 
     for (int i = 0; i < model.getElementsList().size(); i++) {
 
@@ -374,8 +343,8 @@ public class BemCsdaShi2000 extends BemModelInstance {
     
     x1 = b -a - tol;
     x2 = b - a + tol;
-    y1 = 0.5 * (h + s - aux) - tol;
-    y2 = 0.5 * (h + s + aux)  + tol;
+    y1 = 0.5 * (h + s - w) - tol;
+    y2 = 0.5 * (h + s + w)  + tol;
 
     for (int i = 0; i < model.getElementsList().size(); i++) {
 
@@ -463,7 +432,7 @@ public class BemCsdaShi2000 extends BemModelInstance {
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
       // If sd = true, strong discontinuity regime directly begins after
       // the elastic regime and no bifurcation analysis is performed.
-      boolean sd = true;
+      boolean sd = false;
       double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;

@@ -73,8 +73,8 @@ public class BemCsdaGarciaAlvarezetal2012WithInclinedCell extends BemModelInstan
   private static double w1 = 2.0; //2.0 mm original
 //  private static double w2 = 1.0; //Original
   private static double w2 = 0.5; // Test
-  private static double w3 = w1/5; //Original
-  //private static double w3 = 0.1; // Test
+  //private static double w3 = w1/5; //Original
+  private static double w3 = w1/3; // Test
   
   private static Double l = 2.5*d;
   private static Double h = d;
@@ -85,7 +85,7 @@ public class BemCsdaGarciaAlvarezetal2012WithInclinedCell extends BemModelInstan
   private static int neL0102 = 125;
   private static int neL0203 = 20;
   //private static int neL0405 = 1;//Original
-  private static int neL0405 = 3;
+  private static int neL0405 = 1;// 3;
   private static int neL0607 = 20;
   private static int neL0708 = 75;
   private static int neL0809 = 50;
@@ -383,7 +383,7 @@ public class BemCsdaGarciaAlvarezetal2012WithInclinedCell extends BemModelInstan
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
       // If sd = true, strong discontinuity regime directly begins after 
       // the elastic regime and no bifurcation analysis is performed.
-      boolean sd = true;
+      boolean sd = false;
       double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;

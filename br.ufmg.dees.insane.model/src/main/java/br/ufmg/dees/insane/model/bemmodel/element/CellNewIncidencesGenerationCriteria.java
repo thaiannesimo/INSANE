@@ -152,31 +152,69 @@ public class CellNewIncidencesGenerationCriteria {
     boolean sd = ((DamageLawExponentialForCsda) model
         .getMaterialsList().get(0).getDamageLaw()).getDirectStrongDiscontRegime();
     
-    Material mat;
+    Material mat1, mat2;
     
+    double gf = ((DamageLawExponentialForCsda) model
+        .getMaterialsList().get(0).getDamageLaw()).getGf();
+    double ro = ((DamageLawExponentialForCsda) model
+        .getMaterialsList().get(0).getDamageLaw()).getRo();
+    double kparam = ((DamageLawExponentialForCsda) model
+        .getMaterialsList().get(0).getDamageLaw()).getK();
+    double beta = ((DamageLawExponentialForCsda) model
+        .getMaterialsList().get(0).getDamageLaw()).getBeta();
+    
+    mat1 = Material.createInstance(model.getMaterialsList().get(0).getLabel());
+    mat1.setMaterialValues(model.getMaterialsList().get(0).getMaterialValues());
+    
+    mat2 = Material.createInstance(model.getMaterialsList().get(0).getLabel());
+    mat2.setMaterialValues(model.getMaterialsList().get(0).getMaterialValues());
+
     if(sd == true) {
       
-      mat = Material.createInstance(model.getMaterialsList().get(0).getLabel());
-      mat.setMaterialValues(model.getMaterialsList().get(0).getMaterialValues());
-      double gf = ((DamageLawExponentialForCsda) model
-          .getMaterialsList().get(0).getDamageLaw()).getGf();
-      double ro = ((DamageLawExponentialForCsda) model
-          .getMaterialsList().get(0).getDamageLaw()).getRo();
-      double kparam = ((DamageLawExponentialForCsda) model
-          .getMaterialsList().get(0).getDamageLaw()).getK();
-      double beta = ((DamageLawExponentialForCsda) model
-          .getMaterialsList().get(0).getDamageLaw()).getBeta();
-      //boolean sd = ((DamageLawExponentialForCsda) model
-          //.getMaterialsList().get(0).getDamageLaw()).getDirectStrongDiscontRegime();
-      mat.setDamageLaw(new DamageLawExponentialForCsda(gf, ro, kparam, beta, sd));
-      model.add(mat);
+      mat1.setDamageLaw(new DamageLawExponentialForCsda(gf, ro, kparam, beta, sd));
+      model.add(mat1);
       
+      mat2.setDamageLaw(new DamageLawExponentialForCsda(gf, ro, kparam, beta, sd));
+      model.add(mat2);
+     
     }else {
-      mat = Material.createInstance(model.getMaterialsList().get(0).getLabel());
-      mat.setMaterialValues(model.getMaterialsList().get(0).getMaterialValues());
-      //mat = oldDegeneration.getMaterial();
-      mat.setDamageLaw((DamageLawExponentialForCsda) oldDegeneration.getMaterial().getDamageLaw());
-      model.add(mat);
+      
+      mat1.setDamageLaw(new DamageLawExponentialForCsda(gf, ro, kparam, beta, sd));
+      mat2.setDamageLaw(new DamageLawExponentialForCsda(gf, ro, kparam, beta, sd));
+      
+      double hb = ((DamageLawExponentialForCsda) oldDegeneration.getMaterial().getDamageLaw()).getHb();
+      double rb = ((DamageLawExponentialForCsda) oldDegeneration.getMaterial().getDamageLaw()).getRb();
+      double qb = ((DamageLawExponentialForCsda) oldDegeneration.getMaterial().getDamageLaw()).getQb();
+      double qsd = ((DamageLawExponentialForCsda) oldDegeneration.getMaterial().getDamageLaw()).getQsd();
+      double rsd = ((DamageLawExponentialForCsda) oldDegeneration.getMaterial().getDamageLaw()).getRsd();
+      double h = ((DamageLawExponentialForCsda) oldDegeneration.getMaterial().getDamageLaw()).getH();
+      double l = ((DamageLawExponentialForCsda) oldDegeneration.getMaterial().getDamageLaw()).getL();
+      boolean bifurcated = ((DamageLawExponentialForCsda) oldDegeneration.getMaterial().getDamageLaw()).getBifurcationRegime();
+      boolean strgReg = ((DamageLawExponentialForCsda) oldDegeneration.getMaterial().getDamageLaw()).getStrongDiscontRegime();
+      
+      ((DamageLawExponentialForCsda) mat1.getDamageLaw()).setHb(hb);
+      ((DamageLawExponentialForCsda) mat1.getDamageLaw()).setRb(rb);
+      ((DamageLawExponentialForCsda) mat1.getDamageLaw()).setQb(qb);
+      ((DamageLawExponentialForCsda) mat1.getDamageLaw()).setQsd(qsd);
+      ((DamageLawExponentialForCsda) mat1.getDamageLaw()).setRsd(rsd);
+      ((DamageLawExponentialForCsda) mat1.getDamageLaw()).setH(h);
+      ((DamageLawExponentialForCsda) mat1.getDamageLaw()).setL(l);
+      ((DamageLawExponentialForCsda) mat1.getDamageLaw()).setBifurcationRegime(bifurcated);
+      ((DamageLawExponentialForCsda) mat1.getDamageLaw()).setStrongDiscontRegime(strgReg);
+      
+      ((DamageLawExponentialForCsda) mat2.getDamageLaw()).setHb(hb);
+      ((DamageLawExponentialForCsda) mat2.getDamageLaw()).setRb(rb);
+      ((DamageLawExponentialForCsda) mat2.getDamageLaw()).setQb(qb);
+      ((DamageLawExponentialForCsda) mat2.getDamageLaw()).setQsd(qsd);
+      ((DamageLawExponentialForCsda) mat2.getDamageLaw()).setRsd(rsd);
+      ((DamageLawExponentialForCsda) mat2.getDamageLaw()).setH(h);
+      ((DamageLawExponentialForCsda) mat2.getDamageLaw()).setL(l);
+      ((DamageLawExponentialForCsda) mat2.getDamageLaw()).setBifurcationRegime(bifurcated);
+      ((DamageLawExponentialForCsda) mat2.getDamageLaw()).setStrongDiscontRegime(strgReg);
+      
+      model.add(mat1);
+      model.add(mat2);
+      
     }
     
     AnalysisModel am = model.getGlobalAnalysisModel();
@@ -190,16 +228,23 @@ public class CellNewIncidencesGenerationCriteria {
         BemDegenerationForCsda dgn = new BemDegenerationForCsda();
         dgn.setOriginalLabel("BEMDegenerationForCSDA");
         Representation rep = new Representation(cm, am);
-        dgn.setMaterial(mat);
-        rep.setCartesianCoords(be.getIncidence().get(i).getNode().getPoint());
         
-        if(sd == false) {
-          rep.setPreviousVariables(oldDegeneration.getRepresentation().getPreviousVariables());
-          rep.setConstitutiveVariables(oldDegeneration.getRepresentation().getConstitutiveVariables());
+        if(i == 0) {
+          dgn.setMaterial(mat1);
+        } else if (i == 1){
+          dgn.setMaterial(mat2);
         }
-        
+
+        rep.setCartesianCoords(be.getIncidence().get(i).getNode().getPoint());
         dgn.setRepresentation(rep);
         dgn.init(be.getInitialLocBandwidth());
+        
+        if(sd == false) {
+          HashMap pv = new HashMap(oldDegeneration.getRepresentation().getPreviousVariables());
+          HashMap cv = new HashMap(oldDegeneration.getRepresentation().getConstitutiveVariables());
+          rep.setPreviousVariables(pv);
+          rep.setConstitutiveVariables(cv);
+        }
 
         ((BemNode) be.getIncidence().get(i).getNode()).setDgn(dgn);
         
@@ -209,10 +254,19 @@ public class CellNewIncidencesGenerationCriteria {
       
     }
     
+    //((DamageLawExponentialForCsda) ((BemDegenerationForCsda) ((BemNode) be.getIncidence().get(0).getNode()).getDgn()).getMaterial().getDamageLaw()).setBeta(0.222);
+    
     for (int i = 0; i < be.getIncidence().size(); i++) {
       if(((BemDegenerationForCsda) ((BemNode) be.getIncidence().get(i).getNode()).getDgn()).getIsNewNode() == true){
-        ((BemNode) be.getIncidence().get(i).getNode())
-        .init(model.getGlobalAnalysisModel(), mat, model.getConstitutiveModelsList().get(0));
+        
+        if(i == 0) {
+          ((BemNode) be.getIncidence().get(i).getNode())
+          .init(model.getGlobalAnalysisModel(), mat1, model.getConstitutiveModelsList().get(0));
+        } else if(i == 1) {
+          ((BemNode) be.getIncidence().get(i).getNode())
+          .init(model.getGlobalAnalysisModel(), mat2, model.getConstitutiveModelsList().get(0));
+        }
+
         be.addDegeneration(((BemNode) be.getIncidence().get(i).getNode()).getDgn());
         model.add(be.getIncidence().get(i).getNode());
       }
