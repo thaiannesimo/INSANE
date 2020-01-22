@@ -27,26 +27,27 @@ import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
 public class HomogenizationProcessManager {
   
-  static double rveSize = 0.1;
-  static String distributionType = "Continuous";
-  static double minSieveSize = 0.02;
-  static double maxSieveSize = 0.05;
-  static double fullerExp = 4.0;
-  static double particleFraction = 0.3;
-  static double distributionFactor = 0.0;
-  static String particleType = "SphericalParticle";
-  static double matrixE = 2.0E8;
-  static double matrixNu = 0.2;
-  static double particlesE = 4.0E8;
-  static double particlesNu = 0.3;
-  
   /** Main method.
    * @param args -.
    */
   public static void main(String[] args) {
     
+    double rveSize = 0.1;
+    String distributionType = "Continuous";
+    double minSieveSize = 0.02;
+    double maxSieveSize = 0.05;
+    double fullerExp = 4.0;
+    double particleFraction = 0.3;
+    double distributionFactor = 0.0;
+    String particleType = "SphericalParticle";
+    double matrixE = 2.0E8;
+    double matrixNu = 0.2;
+    double particlesE = 4.0E8;
+    double particlesNu = 0.3;
     
-    PlaneRepresentativeVolumeElement planeRve = RveFactory.generateRve(rveSize, distributionType, minSieveSize, 
+    RveFactory rveFactory = new RveFactory();
+    
+    PlaneRepresentativeVolumeElement planeRve = rveFactory.generateRve(rveSize, distributionType, minSieveSize, 
         maxSieveSize, fullerExp, particleFraction, distributionFactor, particleType,
         matrixE, matrixNu, particlesE, particlesNu);
     
