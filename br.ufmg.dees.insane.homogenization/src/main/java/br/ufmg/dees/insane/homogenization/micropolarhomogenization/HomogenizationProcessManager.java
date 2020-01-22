@@ -23,9 +23,25 @@
 
 package br.ufmg.dees.insane.homogenization.micropolarhomogenization;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.pointvalues.StringPointValues;
 
 public class HomogenizationProcessManager {
+  
+  private File csvFile;
+  private String csvPath = System.getProperty("user.home");;
+  final String NEW_LINE_SEPARATOR = "\n";
+  final String COMMA_DELIMITER = ",";
   
   /** Main method.
    * @param args -.
@@ -57,9 +73,74 @@ public class HomogenizationProcessManager {
     
   }
   
-  public void writeMatrixOnCsvFile(IMatrix matrix) {
-    //TODO
-  }
+  public void writeMatrixOnCsvFile(IMatrix matrix, int rveSize, ArrayList<String> constitutiveMatrixLabels) {
+    FileWriter fileWriter;
+    
+    //Check if the csv file has already been created. If not, create one
+    if (this.csvFile == null) {
+      //TODO set the path
+      this.csvFile = new File(this.csvPath + File.separator + "results.csv");
+
+      try {
+
+        //Initialization of the file writer
+        fileWriter = new FileWriter(this.csvFile);
+
+        //Setting the header of the file
+        String header = "";
+        header += "RVE size" + this.COMMA_DELIMITER;
+        ListIterator<String> labels = constitutiveMatrixLabels.listIterator();
+        String label;
+        while (labels.hasNext()) {
+          header += labels.next() + this.COMMA_DELIMITER;
+        }
+        header += this.NEW_LINE_SEPARATOR;
+
+        //Append the header
+        fileWriter.append(header);
+
+        fileWriter.flush();
+        fileWriter.close();
+
+      } catch (Exception e) {
+        // TODO: handle exception
+      }
+    } //End of existence check
+    
+    try {
+
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      fmt.applyPattern("0.00000000000000E00");
+
+      //Setting the file writer 
+      fileWriter = new FileWriter(this.csvFile, true);
+      
+      //Appending the RVE size
+      fileWriter.append(String.valueOf(fmt.format(rveSize)));
+      fileWriter.append(this.COMMA_DELIMITER);
+      for (int i = 0; i < matrix.getNumRow(); i++) {
+        for (int j = 0; j < matrix.getNumCol() - 1; j++) {
+          fileWriter.append(String.valueOf(fmt.format(matrix.getElement(i, j))));
+          fileWriter.append(this.COMMA_DELIMITER);
+        }
+      }
+
+      //TODO adjust the new line separator
+      fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+      fileWriter.flush();
+      fileWriter.close();
+
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+    
+    
+    
+  }//End of writeMatrixOnCsvFile()
   
 
 }
