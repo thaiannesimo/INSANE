@@ -1,0 +1,202 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007 Universidade Federal de Minas Gerais Escola de
+ * Engenharia Departamento de Engenharia de Estruturas
+ * 
+ * Author's email : insane@dees.ufmg.br Author's website :
+ * http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License as published by the Free Software
+ * Foundation; either version 2 of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+ * details.
+ * 
+ * You should have received a copy of the GNU General Public License along with
+ * this program; if not, write to the Free Software Foundation, Inc., 59 Temple
+ * Place - Suite 330, Boston, MA 02111-1307, USA.
+ */
+
+
+package br.ufmg.dees.insane.homogenization.micropolarhomogenization;
+
+import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
+import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
+import br.ufmg.dees.insane.model.mesostructuremodel.setuper.NonConformMeshMultiphaseElementTreatTypeSetuper;
+import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticAnalysis;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import java.util.ArrayList;
+import java.util.LinkedList;
+
+/**
+ * Class that uses the information about the RVE (size, particles sizes, distribution type, etc.)
+ * and create a PlaneRepresentativeVolumeElement. The aim is to create a FEM Model containing all
+ * the information needed to create the plane RVE.
+ * @author rarm1
+ *
+ */
+
+public class RveFactory {
+
+  //private String distributionType;
+  //private double rveSize;
+  //private double subdivisionSize;
+
+
+  /** Deals with the particle distribution. */
+  private static ParticleDataManager pdm;
+
+  /*
+   * Associa pontos de integração com propriedades de partículas ou da matriz
+   */
+  private static NonConformMeshMultiphaseElementTreatTypeSetuper setuper; //herda de HeterogeneitySetuper
+
+  /* 
+   * Classe que cria a HEDS. Instanciar para RandomDistribution
+   */
+
+  private static RandomDistribution nodalDistribution;
+
+  //private NodalDistributionStrategy nodalDistribution;
+
+  private RepresentativeVolumeElement rve;
+
+  /*
+   * Tranforma a HEDS em um fem model
+   * Instanciar para PlaneStaticAnalisys 
+   */
+  private static Combinable comb;
+
+  /**
+   * Method that returns a RVE. 
+   * @param rveSize size of the RVE
+   * @param distributionType "Continuous" or "Prescribed".
+   * @param minSieveSize  minimum sieve size.
+   * @param maxSieveSize maximum sieve size.
+   * @param fullerExp Fuller's curve exponent 
+   * @param particleFraction Particle's fraction (area or volume fraction of particles). For coarse aggregates in concrete: ~0.4-0.5 (see Wang et al. (1999)).
+   * @param distributionFactor Factor which determines the minimum width of matrix around the particles.
+   * @param particleType The type of particles used. i.e.: SphericalParticle.
+   * @param matrixE Matrix's materiass's Young's modulus.
+   * @param matrixNu Matrix's material's Poisson's coefficient.
+   * @param particlesE Particles's materiass's Young's modulus.
+   * @param particlesNu Particles's material's Poisson's coefficient.
+   * @return
+   */
+  public static PlaneRepresentativeVolumeElement generateRve(double rveSize, String distributionType, double minSieveSize, 
+      double maxSieveSize, double fullerExp, double particleFraction, double distributionFactor, String particleType,
+      double matrixE, double matrixNu, double particlesE, double particlesNu) {
+
+    //Setting the half-edge data structure
+    //1 - Setting the half-edge boundary
+    double xmax = rveSize / 2;
+    double ymax = rveSize / 2;
+    double xmin = - rveSize / 2;
+    double ymin = - rveSize / 2;
+    
+    IPoint3d pointA = new IPoint3d(xmin, ymin, 0.0);
+    Vertex vertexA = new Vertex("a", pointA);
+    
+    IPoint3d pointB = new IPoint3d(xmax, ymin, 0.0);
+    Vertex vertexB = new Vertex("b", pointB);
+    
+    IPoint3d pointC = new IPoint3d(xmax, ymax, 0.0);
+    Vertex vertexC = new Vertex("c", pointC);
+    
+    IPoint3d pointD = new IPoint3d(xmin, ymax, 0.0);
+    Vertex vertexD = new Vertex("d", pointD);
+    
+    LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+    verticesList.add(vertexA);
+    verticesList.add(vertexB);
+    verticesList.add(vertexC);
+    verticesList.add(vertexD);
+    
+    HalfEdgeDataStructure boundary = new HalfEdgeDataStructure();
+    boundary.fillHalfEdgeDataStructureFromFace(verticesList, "boundary");
+    
+
+    //2 - Filling the RVE half-edge data structure
+    nodalDistribution = new RandomDistribution();
+    nodalDistribution.setSubdivisionSize(minSieveSize);
+    HalfEdgeDataStructure heds = nodalDistribution.generateVertices(boundary);
+
+    //Creating the FEM model
+    comb = new PlaneStaticAnalysis();
+    //TODO Fill the Combinable attributes
+    FemModel model = comb.buildFemModel(heds);
+    
+    comb.setConstitutiveModelLabel(PlaneStaticAnalysis.LINEAR_ANALYSIS);
+    comb.setAnalysisModel(PlaneStress.class.getSimpleName());
+    comb.setProblemDriver(new Parametric());
+    
+    Material mat1 = new LinearElasticIsotropic();
+    mat1.setMaterialValues(LinearElasticIsotropic.ELASTICITY, matrixE);
+    mat1.setMaterialValues(LinearElasticIsotropic.POISSON, matrixNu);
+    
+    Material mat2 = new LinearElasticIsotropic();
+    mat2.setMaterialValues(LinearElasticIsotropic.ELASTICITY, particlesE);
+    mat2.setMaterialValues(LinearElasticIsotropic.POISSON, particlesNu);
+    
+    PrescribedDegeneration deg1 = new PrescribedDegeneration();
+    deg1.setLabel("deg1");
+    deg1.setMaterial(mat1);
+    
+    
+    PrescribedDegeneration deg2 = new PrescribedDegeneration();
+    deg2.setLabel("deg2");
+    deg2.setMaterial(mat2);
+    
+    ArrayList<String> degLabels = new ArrayList<String>();
+    degLabels.add(deg1.getLabel());
+    degLabels.add(deg2.getLabel());
+    
+       
+
+    if (true) {
+      //Generating the particle distribution
+      pdm = new ParticleDataManager();
+      //TODO Fill the particle data manager
+      
+      pdm.setHalfEdgeDataStructure(heds);
+      pdm.setDistributionType(distributionType);
+      pdm.setMinSieveSize(minSieveSize);
+      pdm.setMaxSieveSize(maxSieveSize);
+      pdm.setDistributionFactor(distributionFactor);
+      pdm.setParticleType(particleType);
+      pdm.setFullerExp(fullerExp);
+      pdm.setParticleFraction(particleFraction);
+      
+      //is this necessary?
+      pdm.setDegenerationLabels(degLabels);
+      
+      
+      
+      
+      pdm.init(); //Or pdm.takeAndPlace
+
+      //Modifying the gauss points material values
+      setuper.setUp(model, pdm);
+    }
+
+    //Setting and returning the RVE
+    PlaneRepresentativeVolumeElement rve = new PlaneRepresentativeVolumeElement(model);
+    return rve;
+
+  }
+
+}
