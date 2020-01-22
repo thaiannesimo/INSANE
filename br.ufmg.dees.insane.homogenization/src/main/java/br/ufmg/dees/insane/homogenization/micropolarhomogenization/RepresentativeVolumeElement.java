@@ -197,5 +197,5 @@ public abstract class RepresentativeVolumeElement {
     return femModel;
   }
 
-  public abstract IMatrix getConstitutiveMatrix();
+  public abstract IMatrix getConstitutiveMatrix() throws Exception;
 }

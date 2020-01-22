@@ -42,8 +42,9 @@ public class HomogenizationProcessManager {
   
   /** Main method.
    * @param args -.
+   * @throws Exception -. 
    */
-  public static void main(String[] args) {
+  public static void main(String[] args) throws Exception {
     
     
     PlaneRepresentativeVolumeElement planeRve = RveFactory.generateRve(rveSize, distributionType, minSieveSize, 
