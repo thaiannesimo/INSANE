@@ -73,8 +73,6 @@ public class RveFactory {
 
   //private NodalDistributionStrategy nodalDistribution;
 
-  private RepresentativeVolumeElement rve;
-
   /*
    * Tranforma a HEDS em um fem model
    * Instanciar para PlaneStaticAnalisys 
@@ -125,7 +123,7 @@ public class RveFactory {
     verticesList.add(vertexB);
     verticesList.add(vertexC);
     verticesList.add(vertexD);
-    
+        
     HalfEdgeDataStructure boundary = new HalfEdgeDataStructure();
     boundary.fillHalfEdgeDataStructureFromFace(verticesList, "boundary");
     
@@ -133,29 +131,31 @@ public class RveFactory {
     //2 - Filling the RVE half-edge data structure
     nodalDistribution = new RandomDistribution();
     nodalDistribution.setSubdivisionSize(minSieveSize);
-    HalfEdgeDataStructure heds = nodalDistribution.generateVertices(boundary);
+    
 
     //Creating the FEM model
     comb = new PlaneStaticAnalysis();
     //TODO Fill the Combinable attributes
-    FemModel model = comb.buildFemModel(heds);
     
     comb.setConstitutiveModelLabel(PlaneStaticAnalysis.LINEAR_ANALYSIS);
     comb.setAnalysisModel(PlaneStress.class.getSimpleName());
     comb.setProblemDriver(new Parametric());
     
+    HalfEdgeDataStructure heds = nodalDistribution.generateVertices(boundary);
+    
+    FemModel model = comb.buildFemModel(heds);
+    
     Material mat1 = new LinearElasticIsotropic();
     mat1.setMaterialValues(LinearElasticIsotropic.ELASTICITY, matrixE);
     mat1.setMaterialValues(LinearElasticIsotropic.POISSON, matrixNu);
-    
+     
     Material mat2 = new LinearElasticIsotropic();
     mat2.setMaterialValues(LinearElasticIsotropic.ELASTICITY, particlesE);
     mat2.setMaterialValues(LinearElasticIsotropic.POISSON, particlesNu);
     
     PrescribedDegeneration deg1 = new PrescribedDegeneration();
     deg1.setLabel("deg1");
-    deg1.setMaterial(mat1);
-    
+    deg1.setMaterial(mat1);    
     
     PrescribedDegeneration deg2 = new PrescribedDegeneration();
     deg2.setLabel("deg2");
@@ -165,12 +165,10 @@ public class RveFactory {
     degLabels.add(deg1.getLabel());
     degLabels.add(deg2.getLabel());
     
-       
-
+    //TODO include condition to allow analysis of a homogeneous RVE
     if (true) {
       //Generating the particle distribution
       pdm = new ParticleDataManager();
-      //TODO Fill the particle data manager
       
       pdm.setHalfEdgeDataStructure(heds);
       pdm.setDistributionType(distributionType);
@@ -180,16 +178,11 @@ public class RveFactory {
       pdm.setParticleType(particleType);
       pdm.setFullerExp(fullerExp);
       pdm.setParticleFraction(particleFraction);
-      
-      //is this necessary?
       pdm.setDegenerationLabels(degLabels);
-      
-      
-      
-      
+        
       pdm.init(); //Or pdm.takeAndPlace
 
-      //Modifying the gauss points material values
+      //Modifying the Gauss's points material values
       setuper.setUp(model, pdm);
     }
 
