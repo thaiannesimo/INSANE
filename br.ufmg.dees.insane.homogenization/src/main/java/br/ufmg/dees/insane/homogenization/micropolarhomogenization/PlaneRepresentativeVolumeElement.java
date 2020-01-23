@@ -35,42 +35,42 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     labels.add("C14");
     labels.add("C15");
     labels.add("C16");
-    
+
     labels.add("C21");
     labels.add("C22");
     labels.add("C23");
     labels.add("C24");
     labels.add("C25");
     labels.add("C26");
-    
+
     labels.add("C31");
     labels.add("C32");
     labels.add("C33");
     labels.add("C34");
     labels.add("C35");
     labels.add("C36");
-    
+
     labels.add("C41");
     labels.add("C42");
     labels.add("C43");
     labels.add("C44");
     labels.add("C45");
     labels.add("C46");
-    
+
     labels.add("C51");
     labels.add("C52");
     labels.add("C53");
     labels.add("C54");
     labels.add("C55");
     labels.add("C56");
-    
+
     labels.add("C61");
     labels.add("C62");
     labels.add("C63");
     labels.add("C64");
     labels.add("C65");
     labels.add("C66");
-    
+
     return labels;
   }
 
@@ -94,14 +94,30 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     return verifyer;
   }
 
+  /** Method that assigns an specific strain state to the RVE.
+   * 
+   * 
+   */
   public void assignState(int i) {
     switch (i) {
       case 0:
         this.assignE11State();
         break;
       case 1:
+        this.assignE22State();
+        break;
+      case 2:
+        this.assignSymmetricalE12State();
+        break;
+      case 3:
+        this.assignK13State();
+        break;
+      case 4:
+        this.assignK23State();
+        break;
+      case 5:
         this.assignAntiSymmetricalE12State();
-        //TODO
+        break;
       default:
         break;
     }
@@ -362,21 +378,44 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     solution.setAssembler(a);
     solution.setLoadCombination(lc);
 
-
-
     try {
-      this.assignE11State();
-      solution.execute();
-      constMatrix.addElement(0, 0, getMacroscopicStresses().get(0));
-      constMatrix.addElement(1, 0, getMacroscopicStresses().get(1));
-      constMatrix.addElement(2, 0, getMacroscopicStresses().get(2));    
-      //TODO Fill the rest of the column
 
-      this.assignE22State();
-      solution.execute();
-      constMatrix.addElement(0, 1, getMacroscopicStresses().get(0));
+      for (int i = 0; i < 6; i++) {
+        this.assignState(i);
+        solution.execute();
+        for (int j = 0; j < 6; j++) {
+          constMatrix.addElement(j, i, getMacroscopicStresses().get(j));  
+        }
+      }
 
+      /*
+       * Column 3 needs adjusting since the macroscopic strain E(12)
+       * imposed to obtain their components was equal to 0,5.
+       */
 
+      for (int i = 0; i < 6; i++) {
+
+        constMatrix.setElement(i, 2, 2 * constMatrix.getElement(i, 2));       
+      }
+
+      /*
+       * Column 6 also needs adjusting since the macroscopic strain E<12>
+       * imposed to obtain their components was equal to 0,05.
+       */
+
+      for (int i = 0; i < 6; i++) {
+
+        constMatrix.setElement(i, 5, 20 * constMatrix.getElement(i, 2));       
+      }
+
+      //            this.assignE11State();
+      //            solution.execute();
+      //            constMatrix.addElement(0, 0, getMacroscopicStresses().get(0));
+      //            constMatrix.addElement(1, 0, getMacroscopicStresses().get(1));
+      //            constMatrix.addElement(2, 0, getMacroscopicStresses().get(2));
+      //            constMatrix.addElement(3, 0, getMacroscopicStresses().get(3));
+      //            constMatrix.addElement(4, 0, getMacroscopicStresses().get(3));
+      //            constMatrix.addElement(5, 0, getMacroscopicStresses().get(3));
 
     } catch (Exception e1) {
       // TODO Auto-generated catch block
