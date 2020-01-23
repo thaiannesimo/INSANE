@@ -47,7 +47,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
         break;
     }
   }
-  
+
   /**
    * Method that sets the displacements on the RVE's contour to represent a state 
    * in which the macroscopic strain E11 is equal to 1. 
@@ -196,8 +196,8 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
       n.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);          
     }    
   }
-  
-  
+
+
 
   /**
    * Method that returns the macroscopic micropolar stress components organized on an ArrayList.
@@ -323,7 +323,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
       // TODO Auto-generated catch block
       e1.printStackTrace();
     }   
-      return constMatrix;
+    return constMatrix;
 
   }
 }
