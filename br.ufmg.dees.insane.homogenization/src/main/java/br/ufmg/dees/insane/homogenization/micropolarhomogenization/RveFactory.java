@@ -153,6 +153,10 @@ public class RveFactory {
     mat2.setMaterialValues(LinearElasticIsotropic.ELASTICITY, particlesE);
     mat2.setMaterialValues(LinearElasticIsotropic.POISSON, particlesNu);
     
+    ArrayList<String> matLabels = new ArrayList<String>();
+    matLabels.add(mat1.getLabel());
+    matLabels.add(mat2.getLabel());
+    
     PrescribedDegeneration deg1 = new PrescribedDegeneration();
     deg1.setLabel("deg1");
     deg1.setMaterial(mat1);    
@@ -179,6 +183,7 @@ public class RveFactory {
       pdm.setFullerExp(fullerExp);
       pdm.setParticleFraction(particleFraction);
       pdm.setDegenerationLabels(degLabels);
+      pdm.setMaterialLabels(matLabels);
         
       pdm.init(); //Or pdm.takeAndPlace
 
