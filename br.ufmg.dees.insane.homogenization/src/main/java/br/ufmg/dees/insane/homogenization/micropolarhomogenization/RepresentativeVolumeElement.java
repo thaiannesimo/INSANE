@@ -41,6 +41,19 @@ public abstract class RepresentativeVolumeElement {
   }
   
   /**
+   * It returns the labels defining the components of the constitutive matrix, 
+   * in the form of an ArrayList of String values.
+   * @return an ArrayList of String values
+   */
+  public abstract ArrayList<String> getConstitutiveMatrixLabels();
+  
+  /**
+   * It returns the number of strain components of the macroscale model.
+   * @return an integer value
+   */
+  public abstract int getNumberOfStrainComponents();
+  
+  /**
    * Method that searches all the nodes in order to determine which one has the smaller X
    * coordinate in all the RVE.
    * @return
