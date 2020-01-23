@@ -34,7 +34,6 @@ public abstract class RepresentativeVolumeElement {
 
   private ArrayList<Node> boundary = new ArrayList<>();
   private FemModel femModel;
-  private IMatrix constitutiveMatrix;
   
   public RepresentativeVolumeElement(FemModel fm) {
     this.femModel = fm;
@@ -210,5 +209,5 @@ public abstract class RepresentativeVolumeElement {
     return femModel;
   }
 
-  public abstract IMatrix getConstitutiveMatrix() throws Exception;
+  public abstract IMatrix getConstitutiveMatrix();
 }
