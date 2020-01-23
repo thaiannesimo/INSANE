@@ -134,7 +134,7 @@ public class RveFactory {
     
 
     //Creating the FEM model
-    comb = new PlaneStaticAnalysis();
+    comb = new PlaneStaticAnalysis("PlaneStress");
     //TODO Fill the Combinable attributes
     
     comb.setConstitutiveModelLabel(PlaneStaticAnalysis.LINEAR_ANALYSIS);
