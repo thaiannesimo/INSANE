@@ -23,6 +23,9 @@
 
 package br.ufmg.dees.insane.homogenization.micropolarhomogenization;
 
+import br.ufmg.dees.insane.model.mesostructuremodel.MesoModelTags;
+import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
 import java.io.File;
 import java.io.FileWriter;
 import java.text.DecimalFormat;
@@ -30,12 +33,12 @@ import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+
 
 public class HomogenizationProcessManager {
   
   private File csvFile;
-  private String csvPath = System.getProperty("user.home");;
+  private String csvPath = System.getProperty("user.home");
   final String NEW_LINE_SEPARATOR = "\n";
   final String COMMA_DELIMITER = ",";
   
@@ -46,13 +49,13 @@ public class HomogenizationProcessManager {
   public static void main(String[] args) throws Exception {
     
     double rveSize = 0.1;
-    String distributionType = "Continuous";
+    String distributionType = MesoModelTags.CONTINUOUS;
     double minSieveSize = 0.02;
     double maxSieveSize = 0.05;
     double fullerExp = 4.0;
     double particleFraction = 0.3;
-    double distributionFactor = 0.0;
-    String particleType = "SphericalParticle";
+    double distributionFactor = 0.1;
+    String particleType = MesoModelTags.SPHERICAL;
     double matrixE = 2.0E8;
     double matrixNu = 0.2;
     double particlesE = 4.0E8;
@@ -70,6 +73,8 @@ public class HomogenizationProcessManager {
     
   }
   
+  /** Method to write the Constitutive Matrix on a CSV File.
+   */
   public void writeMatrixOnCsvFile(IMatrix matrix, int rveSize, ArrayList<String> constitutiveMatrixLabels) {
     FileWriter fileWriter;
     
@@ -137,7 +142,7 @@ public class HomogenizationProcessManager {
     
     
     
-  }//End of writeMatrixOnCsvFile()
+  } //End of writeMatrixOnCsvFile()
   
 
 }
