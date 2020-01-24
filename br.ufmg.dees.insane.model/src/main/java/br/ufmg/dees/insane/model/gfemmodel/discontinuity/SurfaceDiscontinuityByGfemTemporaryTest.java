@@ -38,7 +38,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
 
+import vtk.vtkCell;
+import vtk.vtkGenericDataObjectReader;
+import vtk.vtkIdList;
 import vtk.vtkNativeLibrary;
+import vtk.vtkPoints;
+import vtk.vtkTriangle;
+import vtk.vtkUnstructuredGrid;
+import vtk.vtkUnstructuredGridWriter;
 
 /**
  * Temporary test.
@@ -544,6 +551,74 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
       System.out.println(point.x() + " " + point.y() + " " + point.z());
     }
   }
+  
+  private static void purgeTrianglesAndWriteSurface() {
+    //read all the data from the file
+    String filenameIn = "C:\\Users\\Kelson\\Desktop\\STEP-029-GXFEM_Visualization.vtk";
+
+    vtkGenericDataObjectReader reader = new vtkGenericDataObjectReader();
+    reader.SetFileName(filenameIn);
+    reader.Update();
+
+    if(reader.IsFileUnstructuredGrid() == 1) {
+      System.out.println("Input mesh is a unstructured grid");
+      vtkUnstructuredGrid mesh = reader.GetUnstructuredGridOutput();
+      int nOfInputPoints = mesh.GetNumberOfPoints();
+      System.out.println("Input mesh has " + nOfInputPoints + " point(s)");
+      int nOfInputCells = mesh.GetNumberOfCells();
+      System.out.println("Input mesh has " + nOfInputCells + " cell(s)");
+
+      vtkUnstructuredGrid grid = new vtkUnstructuredGrid();
+      grid.Allocate(1, 1);
+      
+      int numberOfFaces = mesh.GetNumberOfCells();
+      vtkPoints pointsMesh = mesh.GetPoints();
+      for (int j = 0; j < numberOfFaces; j++) {
+        vtkIdList faceIndex = new vtkIdList();
+        mesh.GetCellPoints(j, faceIndex);
+        vtkCell oldTri = mesh.GetCell(j);
+        vtkTriangle newTri = new vtkTriangle();
+        int numberOfExcludedPointsInAFace = 0;
+        for (int k = 0; k < 3; k++) {
+          int vertexIndex = faceIndex.GetId(k);
+          double[] coordsOfAPoint = oldTri.GetPoints().GetPoint(k);
+          if (coordsOfAPoint[0] >= -5.0 && coordsOfAPoint[0] <= 105.0
+              && coordsOfAPoint[1] >= -15.0 && coordsOfAPoint[1] <= 5.0
+              && coordsOfAPoint[2] >= -5.0 && coordsOfAPoint[2] <= 40.0) {
+            numberOfExcludedPointsInAFace++;
+          } 
+          // Sets the id vtk triangles CCW 
+          newTri.GetPointIds().SetId(k, vertexIndex);
+        }
+        if (numberOfExcludedPointsInAFace < 3) {
+          grid.InsertNextCell(newTri.GetCellType(), newTri.GetPointIds());
+        }
+      }
+      grid.SetPoints(pointsMesh);
+      
+      int nOfOutputPoints = grid.GetNumberOfPoints();
+      System.out.println("Output mesh has " + nOfOutputPoints + " point(s)");
+      int nOfOutputCells = grid.GetNumberOfCells();
+      System.out.println("Output mesh has " + nOfOutputCells + " cell(s)");
+      
+      // Write file
+      String filenameOut = "C:\\Users\\Kelson\\Desktop\\STEP-029-GXFEM_Visualization_Purged.vtk";
+      File file = new File(filenameOut);
+      if (file.exists()) {
+        if (file.delete()) {
+          System.out.println("File " + filenameOut + " was successfuly deleted");
+        } else {
+          System.out.println("File " + filenameOut + " wasn't deleted");
+        }
+      }
+      vtkUnstructuredGridWriter writer = new vtkUnstructuredGridWriter();
+      writer.SetFileName(filenameOut);
+      writer.SetInputData(grid);
+      writer.Update();
+      writer.Write();
+      System.out.println("The file " + filenameOut + " was created.");
+    }
+  }
 
   /**
    * The main method of this class.
@@ -565,6 +640,8 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     //testSetPointsInAscendingOrder();
     
     //testSetPointsInDescendingOrder();
+    
+    purgeTrianglesAndWriteSurface();
   }
 
 }
