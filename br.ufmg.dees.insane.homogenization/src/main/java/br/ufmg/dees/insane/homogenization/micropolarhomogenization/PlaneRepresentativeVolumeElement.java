@@ -7,14 +7,19 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.linearalgebra.solver.SuiteSparse;
+import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
+import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -374,8 +379,32 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     
     IMatrix constMatrix = new IMatrix(6,6);
 
+    ////////////////////////////////////////////////////////
+    //Necessary for the XML 
+//    ConstantFunction scalarFunction = new ConstantFunction();
+//    scalarFunction.setAmplitude(1.0);
+//    
+//    FemLoading femLoading = new FemLoading();
+//    femLoading.setLabel("load");
+//    DoublePointValues pointValues = new DoublePointValues();
+//    pointValues.addPointValue(0.0);
+//    pointValues.addPointValue(0.0);
+//    femLoading.setNodalValues(this.getFemModel().getNode("1"), pointValues);
+//    this.getFemModel().add(femLoading);
+//    
+//    Loading loading = new Loading();
+//    loading.setId("load");
+//    
+//    LoadCase loadCase = new LoadCase("loadCase1");
+//    loadCase.setIsIncremental(false);
+//    loadCase.setScalarFunction(scalarFunction);
+//    loadCase.setLoading(loading);
+    ////////////////////////////////////////////////////
+    
     LoadCombination lc = new LoadCombination();
     lc.setLabel("lc1");
+//    lc.add(loadCase);
+    this.getFemModel().add(lc);
 
     Assembler a = new FemAssemblerSparse();
     a.setModel(this.getFemModel());
