@@ -142,10 +142,12 @@ public class RveFactory {
     //TODO Fill the Combinable attributes
     
     Material mat1 = new LinearElasticIsotropic();
+    mat1.setLabel("matrix");
     mat1.setMaterialValues(LinearElasticIsotropic.ELASTICITY, matrixE);
     mat1.setMaterialValues(LinearElasticIsotropic.POISSON, matrixNu);
      
     Material mat2 = new LinearElasticIsotropic();
+    mat2.setLabel("particle");
     mat2.setMaterialValues(LinearElasticIsotropic.ELASTICITY, particlesE);
     mat2.setMaterialValues(LinearElasticIsotropic.POISSON, particlesNu);
     
@@ -174,6 +176,7 @@ public class RveFactory {
     
     //Verificar este trecho
     comb.addDegeneration(deg1.getLabel(), PrescribedDegeneration.class.getSimpleName(), deg1.getDegenerationValues());
+    ((PrescribedDegeneration) comb.getDegenerationsMap().get(deg1.getLabel())).setMaterial(mat1);
     
     HalfEdgeDataStructure heds = nodalDistribution.generateVertices(boundary);
     
@@ -186,8 +189,6 @@ public class RveFactory {
     FemModel model = comb.buildFemModel(heds);
     model.init();
     System.out.println("FEM model created");
-    
-    
     
     model.add(deg1);
     model.add(deg2);
