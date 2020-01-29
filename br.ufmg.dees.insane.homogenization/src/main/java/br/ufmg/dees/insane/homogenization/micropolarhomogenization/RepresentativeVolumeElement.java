@@ -25,16 +25,20 @@ package br.ufmg.dees.insane.homogenization.micropolarhomogenization;
 
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
+import br.ufmg.dees.insane.persistence.PersistenceAsXml;
+import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
+import java.io.File;
 import java.util.ArrayList;
 
 public abstract class RepresentativeVolumeElement {
 
   private ArrayList<Node> boundary = new ArrayList<>();
   private FemModel femModel;
-  
+  private PersistenceAsXml persistence;
+
   public RepresentativeVolumeElement(FemModel fm) {
     this.femModel = fm;
     System.out.println("Searching the boundary nodes:");
@@ -43,21 +47,30 @@ public abstract class RepresentativeVolumeElement {
     System.out.println("Restraining the boundary nodes:");
     this.restrainBoundaryNodes();
     System.out.println("SUCCESS");
+    
+    this.persistence = new PersistenceAsXml();
+    this.persistence.init();
+    //Setting the directory for xml output
+    String homeFolder = System.getProperty("user.home");
+    String homogenizationFolder = homeFolder + File.separator + "homogenization-results";
+    persistence.setPath(homogenizationFolder);
+    persistence.setSolution(new SteadyState());
+    
   }
-  
+
   /**
    * It returns the labels defining the components of the constitutive matrix, 
    * in the form of an ArrayList of String values.
    * @return an ArrayList of String values
    */
   public abstract ArrayList<String> getConstitutiveMatrixLabels();
-  
+
   /**
    * It returns the number of strain components of the macroscale model.
    * @return an integer value
    */
   public abstract int getNumberOfStrainComponents();
-  
+
   /**
    * Method that searches all the nodes in order to determine which one has the smaller X
    * coordinate in all the RVE.
@@ -92,8 +105,8 @@ public abstract class RepresentativeVolumeElement {
     }
     return greaterX;
   }
-  
- 
+
+
   /**
    * Method that searches all the nodes in order to determine which one has the smaller Y
    * coordinate in all the RVE.
@@ -110,7 +123,7 @@ public abstract class RepresentativeVolumeElement {
     }
     return smallerY;
   }
-  
+
   /**
    * Method that searches all the nodes in order to determine which one has the greater Y
    * coordinate in all the RVE.
@@ -127,7 +140,7 @@ public abstract class RepresentativeVolumeElement {
     }
     return greaterY;
   }
-  
+
   /**
    * Method that searches all the nodes in order to determine which one has the smaller Z
    * coordinate in all the RVE.
@@ -144,7 +157,7 @@ public abstract class RepresentativeVolumeElement {
     }
     return smallerZ;
   }
-  
+
   /**
    * Method that searches all the nodes in order to determine which one has the greater Z
    * coordinate in all the RVE.
@@ -161,14 +174,14 @@ public abstract class RepresentativeVolumeElement {
     }
     return greaterZ;
   }
-  
+
   /**
    * Method that verifies if a Node is on the boundary of the RVE.
    * @param n node
    * @return
    */
   public abstract boolean isNodeOnTheBoundary(Node n);
-  
+
   /**
    * Method that verifies the coordinates of each node of the RVE to select those located
    * at its boundary and store them separately.
@@ -176,19 +189,19 @@ public abstract class RepresentativeVolumeElement {
   private void fillBoundary() {
     for (int i = 0; i < femModel.getNumberOfNodes(); i++) {
       Node n = femModel.getNodesList().get(i);
-      
+
       if (isNodeOnTheBoundary(n)) {
-        
+
         boundary.add(n);        
       }     
     }
   }
-  
+
   /**
    * Method that restrains all the degrees of freedom of the nodes on the RVE's boundary.
    */
   private void restrainBoundaryNodes() {
-    
+
     for (int i = 0; i < boundary.size(); i++) {
       BooleanPointValues bpv = new BooleanPointValues();
       for (int j = 0; j < boundary.get(i).getNumberOfDegreesOfFreedom(); j++) {
@@ -197,12 +210,12 @@ public abstract class RepresentativeVolumeElement {
       boundary.get(i).setNodeValues(Node.RESTRAINTS, bpv);
     }   
   }
-  
+
   public double getLenght() {
     double l = this.getGreaterX() - this.getSmallerX();
     return l;
   }
-  
+
   public ArrayList<Node> getBoundary() {
     return boundary;
   }
@@ -216,4 +229,12 @@ public abstract class RepresentativeVolumeElement {
   }
 
   public abstract IMatrix getConstitutiveMatrix();
+
+  public void writeFemModelToXml(FemModel model, int state) {
+    
+    persistence.setFileName("homogenization-state" + state);
+    persistence.setModel(model);
+    persistence.update(null, null);
+    
+  }
 }

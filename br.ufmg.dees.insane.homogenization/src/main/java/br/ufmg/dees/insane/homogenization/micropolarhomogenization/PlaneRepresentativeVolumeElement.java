@@ -16,6 +16,7 @@ import br.ufmg.dees.insane.util.linearalgebra.solver.SuiteSparse;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
@@ -370,7 +371,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
   @Override
   public IMatrix getConstitutiveMatrix() {
-
+    
     IMatrix constMatrix = new IMatrix(6,6);
 
     LoadCombination lc = new LoadCombination();
@@ -391,6 +392,9 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
         System.out.println("Solving state: " + (i+1) + " of 6");
         solution.execute();
         System.out.println("SUCCESS");
+        
+        super.writeFemModelToXml(this.getFemModel(), i);
+        
         for (int j = 0; j < 6; j++) {
           constMatrix.addElement(j, i, getMacroscopicStresses().get(j));  
         }

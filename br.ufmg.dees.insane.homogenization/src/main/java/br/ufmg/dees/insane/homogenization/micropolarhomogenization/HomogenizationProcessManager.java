@@ -38,7 +38,7 @@ import java.util.ListIterator;
 public class HomogenizationProcessManager {
   
   private static File csvFile;
-  private static String csvPath = System.getProperty("user.home");
+  private static String csvPath = System.getProperty("user.home") + File.separator + "homogenization-results";
   final static String NEW_LINE_SEPARATOR = "\n";
   final static String COMMA_DELIMITER = ",";
   
