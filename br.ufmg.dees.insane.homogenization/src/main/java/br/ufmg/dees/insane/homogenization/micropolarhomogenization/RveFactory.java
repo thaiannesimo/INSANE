@@ -187,11 +187,16 @@ public class RveFactory {
     
     PrescribedDegeneration deg1 = new PrescribedDegeneration();
     deg1.setLabel("deg1");
+    deg1.setOriginalLabel(deg1.getLabel());
     deg1.setMaterial(mat1);    
     
     PrescribedDegeneration deg2 = new PrescribedDegeneration();
     deg2.setLabel("deg2");
+    deg2.setOriginalLabel(deg2.getLabel());
     deg2.setMaterial(mat2);
+    
+    model.add(deg1);
+    model.add(deg2);
     
     ArrayList<String> degLabels = new ArrayList<String>();
     degLabels.add(deg1.getLabel());
