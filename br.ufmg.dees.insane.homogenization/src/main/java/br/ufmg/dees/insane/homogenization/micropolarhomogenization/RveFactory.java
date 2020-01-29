@@ -197,6 +197,8 @@ public class RveFactory {
     
     model.add(deg1);
     model.add(deg2);
+    model.add(mat1);
+    model.add(mat2);
     
     ArrayList<String> degLabels = new ArrayList<String>();
     degLabels.add(deg1.getLabel());
