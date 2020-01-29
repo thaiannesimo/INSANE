@@ -11,6 +11,8 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
+import br.ufmg.dees.insane.util.linearalgebra.solver.SuiteSparse;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
@@ -375,6 +377,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     a.setModel(this.getFemModel());
 
     Solution solution = new SteadyState();
+    solution.setSolverType(SolverType.SuiteSparse);
     solution.setAssembler(a);
     solution.setLoadCombination(lc);
 
