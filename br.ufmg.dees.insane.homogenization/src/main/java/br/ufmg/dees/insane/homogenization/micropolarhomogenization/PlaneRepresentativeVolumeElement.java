@@ -17,6 +17,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElement {
 
@@ -290,16 +291,18 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     double mu23 = 0.0;
     double sigmaAssym12 = 0.0;
 
-    for (int i = 0; i < this.getFemModel().getNumberOfElements(); i++) {
+    ListIterator<Element> elements = this.getFemModel().getElementsList().listIterator();
+    while (elements.hasNext()) {
 
-      Element e = this.getFemModel().getElementsList().get(i);
+      Element e = elements.next();
 
       AnalysisModel analysisModel = e.getAnalysisModel();   
       IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+      
+      ListIterator<Degeneration> degenerations = e.getDegenerations().listIterator();
+      while (degenerations.hasNext()) {
 
-      for (int j = 0; j < e.getDegenerations().size(); i++) {
-
-        Degeneration degeneration = e.getDegenerations().get(j);
+        Degeneration degeneration = degenerations.next();
 
         /*
          * array containing the natural coordinates of the Integration Point
@@ -385,7 +388,9 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
       for (int i = 0; i < 6; i++) {
         this.assignState(i);
+        System.out.println("Solving state: " + (i+1) + " of 6");
         solution.execute();
+        System.out.println("SUCCESS");
         for (int j = 0; j < 6; j++) {
           constMatrix.addElement(j, i, getMacroscopicStresses().get(j));  
         }
