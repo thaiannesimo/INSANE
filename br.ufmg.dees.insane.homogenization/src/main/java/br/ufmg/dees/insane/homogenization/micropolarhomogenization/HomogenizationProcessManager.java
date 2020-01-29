@@ -37,10 +37,10 @@ import java.util.ListIterator;
 
 public class HomogenizationProcessManager {
   
-  private File csvFile;
-  private String csvPath = System.getProperty("user.home");
-  final String NEW_LINE_SEPARATOR = "\n";
-  final String COMMA_DELIMITER = ",";
+  private static File csvFile;
+  private static String csvPath = System.getProperty("user.home");
+  final static String NEW_LINE_SEPARATOR = "\n";
+  final static String COMMA_DELIMITER = ",";
   
   /** Main method.
    * @param args -.
@@ -71,32 +71,34 @@ public class HomogenizationProcessManager {
     
     System.out.println(constitutiveMatrix);
     
+    HomogenizationProcessManager.writeMatrixOnCsvFile(constitutiveMatrix, rveSize, planeRve.getConstitutiveMatrixLabels());
+    
   }
   
   /** Method to write the Constitutive Matrix on a CSV File.
    */
-  public void writeMatrixOnCsvFile(IMatrix matrix, int rveSize, ArrayList<String> constitutiveMatrixLabels) {
+  public static void writeMatrixOnCsvFile(IMatrix matrix, double rveSize, ArrayList<String> constitutiveMatrixLabels) {
     FileWriter fileWriter;
     
     //Check if the csv file has already been created. If not, create one
-    if (this.csvFile == null) {
+    if (HomogenizationProcessManager.csvFile == null) {
       //TODO set the path
-      this.csvFile = new File(this.csvPath + File.separator + "results.csv");
+      HomogenizationProcessManager.csvFile = new File(HomogenizationProcessManager.csvPath + File.separator + "results.csv");
 
       try {
 
         //Initialization of the file writer
-        fileWriter = new FileWriter(this.csvFile);
+        fileWriter = new FileWriter(HomogenizationProcessManager.csvFile);
 
         //Setting the header of the file
         String header = "";
-        header += "RVE size" + this.COMMA_DELIMITER;
+        header += "RVE size" + HomogenizationProcessManager.COMMA_DELIMITER;
         ListIterator<String> labels = constitutiveMatrixLabels.listIterator();
         String label;
         while (labels.hasNext()) {
-          header += labels.next() + this.COMMA_DELIMITER;
+          header += labels.next() + HomogenizationProcessManager.COMMA_DELIMITER;
         }
-        header += this.NEW_LINE_SEPARATOR;
+        header += HomogenizationProcessManager.NEW_LINE_SEPARATOR;
 
         //Append the header
         fileWriter.append(header);
@@ -118,20 +120,20 @@ public class HomogenizationProcessManager {
       fmt.applyPattern("0.00000000000000E00");
 
       //Setting the file writer 
-      fileWriter = new FileWriter(this.csvFile, true);
+      fileWriter = new FileWriter(HomogenizationProcessManager.csvFile, true);
       
       //Appending the RVE size
       fileWriter.append(String.valueOf(fmt.format(rveSize)));
-      fileWriter.append(this.COMMA_DELIMITER);
+      fileWriter.append(HomogenizationProcessManager.COMMA_DELIMITER);
       for (int i = 0; i < matrix.getNumRow(); i++) {
-        for (int j = 0; j < matrix.getNumCol() - 1; j++) {
+        for (int j = 0; j < matrix.getNumCol(); j++) {
           fileWriter.append(String.valueOf(fmt.format(matrix.getElement(i, j))));
-          fileWriter.append(this.COMMA_DELIMITER);
+          fileWriter.append(HomogenizationProcessManager.COMMA_DELIMITER);
         }
       }
 
       //TODO adjust the new line separator
-      fileWriter.append(this.NEW_LINE_SEPARATOR);
+      fileWriter.append(HomogenizationProcessManager.NEW_LINE_SEPARATOR);
 
       fileWriter.flush();
       fileWriter.close();
