@@ -159,7 +159,7 @@ public class RveFactory {
     ListIterator<Face> faces = heds.getFacesList().listIterator();
     
     while (faces.hasNext()) {
-      faces.next().setValue("DEGENERATION", comb.getDegenerationsMap().get("deg"));
+      faces.next().setValue("DEGENERATION", deg.getLabel());
     }
     
     FemModel model = comb.buildFemModel(heds);
