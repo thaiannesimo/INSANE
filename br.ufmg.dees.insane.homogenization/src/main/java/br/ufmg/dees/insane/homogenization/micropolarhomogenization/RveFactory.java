@@ -141,38 +141,6 @@ public class RveFactory {
     comb = new PlaneStaticAnalysis("PlaneStress");
     //TODO Fill the Combinable attributes
     
-    Material mat = new LinearElasticIsotropic();
-    mat.setMaterialValues(LinearElasticIsotropic.ELASTICITY, matrixE);
-    mat.setMaterialValues(LinearElasticIsotropic.POISSON, matrixNu);
-    
-    PrescribedDegeneration deg = new PrescribedDegeneration();
-    deg.setLabel("deg");
-    deg.setMaterial(mat);
-        
-    comb.setConstitutiveModelLabel(PlaneStaticAnalysis.LINEAR_ANALYSIS);
-    comb.setAnalysisModel(PlaneStress.class.getSimpleName());
-    comb.setProblemDriver(new Parametric());
-    
-    //Setting the triangular shape function into the combinable
-    ArrayList<Shape> shapes = new ArrayList<Shape>();
-    shapes.add(new T3());
-    comb.setShapeList(shapes);
-    
-    //Verificar este trecho
-    comb.addDegeneration(deg.getLabel(), PrescribedDegeneration.class.getSimpleName(), deg.getDegenerationValues());
-    
-    HalfEdgeDataStructure heds = nodalDistribution.generateVertices(boundary);
-    
-    ListIterator<Face> faces = heds.getFacesList().listIterator();
-    
-    while (faces.hasNext()) {
-      faces.next().setValue("DEGENERATION", deg.getLabel());
-    }
-    
-    FemModel model = comb.buildFemModel(heds);
-    model.init();
-    System.out.println("FEM model created");
-    
     Material mat1 = new LinearElasticIsotropic();
     mat1.setMaterialValues(LinearElasticIsotropic.ELASTICITY, matrixE);
     mat1.setMaterialValues(LinearElasticIsotropic.POISSON, matrixNu);
@@ -194,6 +162,32 @@ public class RveFactory {
     deg2.setLabel("deg2");
     deg2.setOriginalLabel(deg2.getLabel());
     deg2.setMaterial(mat2);
+        
+    comb.setConstitutiveModelLabel(PlaneStaticAnalysis.LINEAR_ANALYSIS);
+    comb.setAnalysisModel(PlaneStress.class.getSimpleName());
+    comb.setProblemDriver(new Parametric());
+    
+    //Setting the triangular shape function into the combinable
+    ArrayList<Shape> shapes = new ArrayList<Shape>();
+    shapes.add(new T3());
+    comb.setShapeList(shapes);
+    
+    //Verificar este trecho
+    comb.addDegeneration(deg1.getLabel(), PrescribedDegeneration.class.getSimpleName(), deg1.getDegenerationValues());
+    
+    HalfEdgeDataStructure heds = nodalDistribution.generateVertices(boundary);
+    
+    ListIterator<Face> faces = heds.getFacesList().listIterator();
+    
+    while (faces.hasNext()) {
+      faces.next().setValue("DEGENERATION", deg1.getLabel());
+    }
+    
+    FemModel model = comb.buildFemModel(heds);
+    model.init();
+    System.out.println("FEM model created");
+    
+    
     
     model.add(deg1);
     model.add(deg2);
