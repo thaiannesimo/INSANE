@@ -163,6 +163,7 @@ public class RveFactory {
     }
     
     FemModel model = comb.buildFemModel(heds);
+    System.out.println("FEM model created");
     
     Material mat1 = new LinearElasticIsotropic();
     mat1.setMaterialValues(LinearElasticIsotropic.ELASTICITY, matrixE);
@@ -203,11 +204,14 @@ public class RveFactory {
       pdm.setParticleFraction(particleFraction);
       pdm.setDegenerationLabels(degLabels);
       pdm.setMaterialLabels(matLabels);
+      pdm.setModel(model);
         
       pdm.init(); //Or pdm.takeAndPlace
+      System.out.println("Take and Place completed");
 
       //Modifying the Gauss's points material values
       setuper.setUp(model, pdm);
+      System.out.println("Degeneration setup completed");
     }
 
     //Setting and returning the RVE

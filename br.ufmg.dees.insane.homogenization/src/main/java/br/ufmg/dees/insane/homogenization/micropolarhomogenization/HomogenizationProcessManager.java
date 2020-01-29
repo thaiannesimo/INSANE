@@ -48,10 +48,10 @@ public class HomogenizationProcessManager {
    */
   public static void main(String[] args) throws Exception {
     
-    double rveSize = 0.1;
+    double rveSize = 100;
     String distributionType = MesoModelTags.CONTINUOUS;
-    double minSieveSize = 0.02;
-    double maxSieveSize = 0.05;
+    double minSieveSize = 4.75;
+    double maxSieveSize = 25.0;
     double fullerExp = 4.0;
     double particleFraction = 0.3;
     double distributionFactor = 0.1;
