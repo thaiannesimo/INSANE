@@ -210,6 +210,7 @@ public class RveFactory {
       System.out.println("Take and Place completed");
 
       //Modifying the Gauss's points material values
+      setuper = new NonConformMeshMultiphaseElementTreatTypeSetuper();
       setuper.setUp(model, pdm);
       System.out.println("Degeneration setup completed");
     }
