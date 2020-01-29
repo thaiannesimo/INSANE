@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.homogenization.micropolarhomogenization;
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -137,11 +138,22 @@ public class RveFactory {
     comb = new PlaneStaticAnalysis("PlaneStress");
     //TODO Fill the Combinable attributes
     
+    Material mat = new LinearElasticIsotropic();
+    mat.setMaterialValues(LinearElasticIsotropic.ELASTICITY, matrixE);
+    mat.setMaterialValues(LinearElasticIsotropic.POISSON, matrixNu);
+    
+    PrescribedDegeneration deg = new PrescribedDegeneration();
+    deg.setLabel("deg");
+        
     comb.setConstitutiveModelLabel(PlaneStaticAnalysis.LINEAR_ANALYSIS);
     comb.setAnalysisModel(PlaneStress.class.getSimpleName());
     comb.setProblemDriver(new Parametric());
     
+    //Verificar este trecho
+    comb.addDegeneration(deg.getLabel(), PrescribedDegeneration.class.getSimpleName(), deg.getDegenerationValues());
+    
     HalfEdgeDataStructure heds = nodalDistribution.generateVertices(boundary);
+    System.out.println(heds.getEdgesSummary());
     
     FemModel model = comb.buildFemModel(heds);
     
