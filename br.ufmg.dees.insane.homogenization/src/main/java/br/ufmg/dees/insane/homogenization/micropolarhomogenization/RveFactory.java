@@ -33,6 +33,8 @@ import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
+import br.ufmg.dees.insane.model.femmodel.shape.Shape;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.model.mesostructuremodel.setuper.NonConformMeshMultiphaseElementTreatTypeSetuper;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
@@ -151,6 +153,11 @@ public class RveFactory {
     comb.setAnalysisModel(PlaneStress.class.getSimpleName());
     comb.setProblemDriver(new Parametric());
     
+    //Setting the triangular shape function into the combinable
+    ArrayList<Shape> shapes = new ArrayList<Shape>();
+    shapes.add(new T3());
+    comb.setShapeList(shapes);
+    
     //Verificar este trecho
     comb.addDegeneration(deg.getLabel(), PrescribedDegeneration.class.getSimpleName(), deg.getDegenerationValues());
     
@@ -163,6 +170,7 @@ public class RveFactory {
     }
     
     FemModel model = comb.buildFemModel(heds);
+    model.init();
     System.out.println("FEM model created");
     
     Material mat1 = new LinearElasticIsotropic();
