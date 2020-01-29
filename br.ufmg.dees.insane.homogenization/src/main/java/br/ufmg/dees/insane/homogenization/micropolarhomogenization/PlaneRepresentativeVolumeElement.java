@@ -131,9 +131,9 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
    */
   public void assignE11State() {
 
-    DoublePointValues dpv = new DoublePointValues();
-
     for (int i = 0; i < this.getBoundary().size(); i++) {
+      
+      DoublePointValues dpv = new DoublePointValues();
 
       Node n = this.getBoundary().get(i);
 
@@ -155,9 +155,9 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
    */
   public void assignE22State() {
 
-    DoublePointValues dpv = new DoublePointValues();
-
     for (int i = 0; i < this.getBoundary().size(); i++) {
+      
+      DoublePointValues dpv = new DoublePointValues();
 
       Node n = this.getBoundary().get(i);
 
@@ -179,9 +179,9 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
    */
   public void assignSymmetricalE12State() {
 
-    DoublePointValues dpv = new DoublePointValues();
-
     for (int i = 0; i < this.getBoundary().size(); i++) {
+      
+      DoublePointValues dpv = new DoublePointValues();
 
       Node n = this.getBoundary().get(i);
 
@@ -204,9 +204,9 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
    */
   public void assignK13State() {
 
-    DoublePointValues dpv = new DoublePointValues();
-
     for (int i = 0; i < this.getBoundary().size(); i++) {
+      
+      DoublePointValues dpv = new DoublePointValues();
 
       Node n = this.getBoundary().get(i);
 
@@ -229,9 +229,9 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
    */
   public void assignK23State() {
 
-    DoublePointValues dpv = new DoublePointValues();
-
     for (int i = 0; i < this.getBoundary().size(); i++) {
+      
+      DoublePointValues dpv = new DoublePointValues();
 
       Node n = this.getBoundary().get(i);
 
@@ -254,9 +254,9 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
    */
   public void assignAntiSymmetricalE12State() {
 
-    DoublePointValues dpv = new DoublePointValues();
-
     for (int i = 0; i < this.getBoundary().size(); i++) {
+      
+      DoublePointValues dpv = new DoublePointValues();
 
       Node n = this.getBoundary().get(i);
 

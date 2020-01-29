@@ -37,6 +37,12 @@ public abstract class RepresentativeVolumeElement {
   
   public RepresentativeVolumeElement(FemModel fm) {
     this.femModel = fm;
+    System.out.println("Searching the boundary nodes:");
+    this.fillBoundary();
+    System.out.println("SUCCESS");
+    System.out.println("Restraining the boundary nodes:");
+    this.restrainBoundaryNodes();
+    System.out.println("SUCCESS");
   }
   
   /**
@@ -167,7 +173,7 @@ public abstract class RepresentativeVolumeElement {
    * Method that verifies the coordinates of each node of the RVE to select those located
    * at its boundary and store them separately.
    */
-  public void fillBoundary() {
+  private void fillBoundary() {
     for (int i = 0; i < femModel.getNumberOfNodes(); i++) {
       Node n = femModel.getNodesList().get(i);
       
@@ -181,10 +187,10 @@ public abstract class RepresentativeVolumeElement {
   /**
    * Method that restrains all the degrees of freedom of the nodes on the RVE's boundary.
    */
-  public void restrainBoundaryNodes() {
+  private void restrainBoundaryNodes() {
     
-    BooleanPointValues bpv = new BooleanPointValues();
     for (int i = 0; i < boundary.size(); i++) {
+      BooleanPointValues bpv = new BooleanPointValues();
       for (int j = 0; j < boundary.get(i).getNumberOfDegreesOfFreedom(); j++) {
         bpv.addPointValue(true);                   
       }
