@@ -25,9 +25,9 @@
 package br.ufmg.dees.insane.homogenization.micropolarhomogenization;
 
 import br.ufmg.dees.insane.analysismodel.PlaneStress;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ListIterator;
 
 /**
  * Class that uses the information about the RVE (size, particles sizes, distribution type, etc.)
@@ -144,6 +145,7 @@ public class RveFactory {
     
     PrescribedDegeneration deg = new PrescribedDegeneration();
     deg.setLabel("deg");
+    deg.setMaterial(mat);
         
     comb.setConstitutiveModelLabel(PlaneStaticAnalysis.LINEAR_ANALYSIS);
     comb.setAnalysisModel(PlaneStress.class.getSimpleName());
@@ -153,7 +155,12 @@ public class RveFactory {
     comb.addDegeneration(deg.getLabel(), PrescribedDegeneration.class.getSimpleName(), deg.getDegenerationValues());
     
     HalfEdgeDataStructure heds = nodalDistribution.generateVertices(boundary);
-    System.out.println(heds.getEdgesSummary());
+    
+    ListIterator<Face> faces = heds.getFacesList().listIterator();
+    
+    while (faces.hasNext()) {
+      faces.next().setValue("DEGENERATION", deg);
+    }
     
     FemModel model = comb.buildFemModel(heds);
     
