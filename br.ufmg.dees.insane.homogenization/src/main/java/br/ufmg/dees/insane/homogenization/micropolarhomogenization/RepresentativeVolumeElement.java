@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 public abstract class RepresentativeVolumeElement {
 
@@ -39,6 +40,8 @@ public abstract class RepresentativeVolumeElement {
   private FemModel femModel;
   private PersistenceAsXml persistence;
 
+  /**.
+   */
   public RepresentativeVolumeElement(FemModel fm) {
     this.femModel = fm;
     System.out.println("Searching the boundary nodes:");
@@ -187,14 +190,15 @@ public abstract class RepresentativeVolumeElement {
    * at its boundary and store them separately.
    */
   private void fillBoundary() {
-    for (int i = 0; i < femModel.getNumberOfNodes(); i++) {
-      Node n = femModel.getNodesList().get(i);
-
+   
+    ListIterator<Node> nodes = femModel.getNodesList().listIterator();
+    
+    while (nodes.hasNext()) {
+      Node n = nodes.next();
       if (isNodeOnTheBoundary(n)) {
-
         boundary.add(n);        
-      }     
-    }
+      }
+    }    
   }
 
   /**
