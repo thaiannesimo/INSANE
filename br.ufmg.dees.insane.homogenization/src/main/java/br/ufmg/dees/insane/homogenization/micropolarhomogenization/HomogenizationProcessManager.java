@@ -52,9 +52,9 @@ public class HomogenizationProcessManager {
     String distributionType = MesoModelTags.CONTINUOUS;
     double minSieveSize = 4.75;
     double maxSieveSize = 25.0;
-    double fullerExp = 4.0;
+    double fullerExp = 0.5;
     double particleFraction = 0.3;
-    double distributionFactor = 0.1;
+    double distributionFactor = 0.3;
     String particleType = MesoModelTags.SPHERICAL;
     double matrixE = 2.0E8;
     double matrixNu = 0.2;
