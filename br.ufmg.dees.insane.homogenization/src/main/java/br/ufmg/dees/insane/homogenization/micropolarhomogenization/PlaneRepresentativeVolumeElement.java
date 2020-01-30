@@ -403,7 +403,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     
     LoadCombination lc = new LoadCombination();
     lc.setLabel("lc1");
-//    lc.add(loadCase);
+    //lc.add(loadCase);
     this.getFemModel().add(lc);
 
     Assembler a = new FemAssemblerSparse();
@@ -418,7 +418,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
       for (int i = 0; i < 6; i++) {
         this.assignState(i);
-        System.out.println("Solving state: " + (i+1) + " of 6");
+        System.out.println("Solving state: " + (i + 1) + " of 6");
         solution.execute();
         System.out.println("SUCCESS");
         
@@ -448,15 +448,6 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
         constMatrix.setElement(i, 5, 20 * constMatrix.getElement(i, 2));       
       }
-
-      //            this.assignE11State();
-      //            solution.execute();
-      //            constMatrix.addElement(0, 0, getMacroscopicStresses().get(0));
-      //            constMatrix.addElement(1, 0, getMacroscopicStresses().get(1));
-      //            constMatrix.addElement(2, 0, getMacroscopicStresses().get(2));
-      //            constMatrix.addElement(3, 0, getMacroscopicStresses().get(3));
-      //            constMatrix.addElement(4, 0, getMacroscopicStresses().get(3));
-      //            constMatrix.addElement(5, 0, getMacroscopicStresses().get(3));
 
     } catch (Exception e1) {
       // TODO Auto-generated catch block
