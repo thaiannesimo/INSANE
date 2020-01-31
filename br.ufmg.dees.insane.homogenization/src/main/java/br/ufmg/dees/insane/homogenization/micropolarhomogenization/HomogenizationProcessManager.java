@@ -48,6 +48,8 @@ public class HomogenizationProcessManager {
    */
   public static void main(String[] args) throws Exception {
     
+    long startTime = System.currentTimeMillis();
+    
     double rveSize = 100;
     String distributionType = MesoModelTags.CONTINUOUS;
     double minSieveSize = 2.36;
@@ -72,6 +74,10 @@ public class HomogenizationProcessManager {
     System.out.println(constitutiveMatrix);
     
     HomogenizationProcessManager.writeMatrixOnCsvFile(constitutiveMatrix, rveSize, planeRve.getConstitutiveMatrixLabels());
+    
+    long endTime = System.currentTimeMillis();
+    
+    System.out.println("TOTAL RUNNING TIME " + (endTime - startTime) + " ms");
     
   }
   
