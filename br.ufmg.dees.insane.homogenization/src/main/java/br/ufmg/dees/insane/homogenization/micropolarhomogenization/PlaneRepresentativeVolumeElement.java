@@ -230,7 +230,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
   /**
    * Method that sets the displacements on the RVE's contour to represent a state 
-   * in which the  macroscopic strain K13 is equal to 1. 
+   * in which the  macroscopic strain K13 is equal to 0.005. 
    */
   public void assignK13State() {
 
@@ -244,7 +244,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
       double y = n.getY();
 
       double u1 = - 0.005 * x * y;
-      double u2 = 0.005 * (1 / 2) * x * x;
+      double u2 = 0.005 * 0.5 * x * x;
 
       dpv.addPointValue(u1);
       dpv.addPointValue(u2);
@@ -255,7 +255,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
   /**
    * Method that sets the displacements on the RVE's contour to represent a state 
-   * in which the  macroscopic strain K23 is equal to 1. 
+   * in which the  macroscopic strain K23 is equal to 0.005. 
    */
   public void assignK23State() {
 
@@ -268,7 +268,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
       double x = n.getX();
       double y = n.getY();
 
-      double u1 = 0.005 * (-1 / 2) * Math.pow(y, 2);
+      double u1 = 0.005 * - 0.5 * Math.pow(y, 2);
       double u2 = 0.005 * (x * y);
 
       dpv.addPointValue(u1);
