@@ -93,17 +93,34 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
   @Override
   public boolean isNodeOnTheBoundary(Node n) {
-    
+
     boolean verifyer = false;
     double tolerance = 0.00000001;
-    
+
     if (Math.abs(n.getX() - this.getGreaterX()) <= tolerance || Math.abs(n.getY() - this.getGreaterY()) <= tolerance
         || Math.abs(n.getX() - this.getSmallerX()) <= tolerance || Math.abs(n.getY() - this.getSmallerY()) <= tolerance) {
       verifyer = true;
-      
+
     }
 
     return verifyer;
+  }
+
+  /**
+   * Method that returns the RVE to its original state.
+   */
+  public void resetBoundary() {
+
+    for (int i = 0; i < this.getBoundary().size(); i++) {
+
+      DoublePointValues dpv = new DoublePointValues();
+      dpv.addPointValue(0.0);
+      dpv.addPointValue(0.0);
+
+      Node n = this.getBoundary().get(i);
+
+      n.setNodeValues(Node.STATE_VARIABLE, dpv);          
+    }       
   }
 
   /** Method that assigns an specific strain state to the RVE.
@@ -142,7 +159,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
   public void assignE11State() {
 
     for (int i = 0; i < this.getBoundary().size(); i++) {
-      
+
       DoublePointValues dpv = new DoublePointValues();
 
       Node n = this.getBoundary().get(i);
@@ -159,6 +176,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     }    
   }
 
+
   /**
    * Method that sets the displacements on the RVE's contour to represent a state 
    * in which the macroscopic strain E22 is equal to 1. 
@@ -166,22 +184,23 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
   public void assignE22State() {
 
     for (int i = 0; i < this.getBoundary().size(); i++) {
-      
-      DoublePointValues dpv = new DoublePointValues();
 
       Node n = this.getBoundary().get(i);
-
+      
       double y = n.getY();
 
       double u1 = 0;
       double u2 = y;
-
+   
+      DoublePointValues dpv = new DoublePointValues();
+      
       dpv.addPointValue(u1);
       dpv.addPointValue(u2);
 
       n.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);          
     }    
   }
+
 
   /**
    * Method that sets the displacements on the RVE's contour to represent a state 
@@ -190,8 +209,6 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
   public void assignSymmetricalE12State() {
 
     for (int i = 0; i < this.getBoundary().size(); i++) {
-      
-      DoublePointValues dpv = new DoublePointValues();
 
       Node n = this.getBoundary().get(i);
 
@@ -201,12 +218,15 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
       double u1 = y / 2;
       double u2 = x / 2;
 
+      DoublePointValues dpv = new DoublePointValues();
+      
       dpv.addPointValue(u1);
       dpv.addPointValue(u2);
 
       n.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);          
     }    
   }
+
 
   /**
    * Method that sets the displacements on the RVE's contour to represent a state 
@@ -215,7 +235,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
   public void assignK13State() {
 
     for (int i = 0; i < this.getBoundary().size(); i++) {
-      
+
       DoublePointValues dpv = new DoublePointValues();
 
       Node n = this.getBoundary().get(i);
@@ -223,8 +243,8 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
       double x = n.getX();
       double y = n.getY();
 
-      double u1 = -x * y;
-      double u2 = (1 / 2) * Math.pow(x, 2);
+      double u1 = - 0.005 * x * y;
+      double u2 = 0.005 * (1 / 2) * x * x;
 
       dpv.addPointValue(u1);
       dpv.addPointValue(u2);
@@ -240,7 +260,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
   public void assignK23State() {
 
     for (int i = 0; i < this.getBoundary().size(); i++) {
-      
+
       DoublePointValues dpv = new DoublePointValues();
 
       Node n = this.getBoundary().get(i);
@@ -248,8 +268,8 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
       double x = n.getX();
       double y = n.getY();
 
-      double u1 = (-1 / 2) * Math.pow(y, 2);
-      double u2 = (x * y);
+      double u1 = 0.005 * (-1 / 2) * Math.pow(y, 2);
+      double u2 = 0.005 * (x * y);
 
       dpv.addPointValue(u1);
       dpv.addPointValue(u2);
@@ -265,7 +285,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
   public void assignAntiSymmetricalE12State() {
 
     for (int i = 0; i < this.getBoundary().size(); i++) {
-      
+
       DoublePointValues dpv = new DoublePointValues();
 
       Node n = this.getBoundary().get(i);
@@ -307,7 +327,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
       AnalysisModel analysisModel = e.getAnalysisModel();   
       IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-      
+
       ListIterator<Degeneration> degenerations = e.getDegenerations().listIterator();
       while (degenerations.hasNext()) {
 
@@ -379,31 +399,31 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
   @Override
   public IMatrix getConstitutiveMatrix() {
-    
+
     IMatrix constMatrix = new IMatrix(6,6);
 
     ////////////////////////////////////////////////////////
     //Necessary for the XML 
-//    ConstantFunction scalarFunction = new ConstantFunction();
-//    scalarFunction.setAmplitude(1.0);
-//    
-//    FemLoading femLoading = new FemLoading();
-//    femLoading.setLabel("load");
-//    DoublePointValues pointValues = new DoublePointValues();
-//    pointValues.addPointValue(0.0);
-//    pointValues.addPointValue(0.0);
-//    femLoading.setNodalValues(this.getFemModel().getNode("1"), pointValues);
-//    this.getFemModel().add(femLoading);
-//    
-//    Loading loading = new Loading();
-//    loading.setId("load");
-//    
-//    LoadCase loadCase = new LoadCase("loadCase1");
-//    loadCase.setIsIncremental(false);
-//    loadCase.setScalarFunction(scalarFunction);
-//    loadCase.setLoading(loading);
+    //   ConstantFunction scalarFunction = new ConstantFunction();
+    //   scalarFunction.setAmplitude(1.0);
+    //    
+    //   FemLoading femLoading = new FemLoading();
+    //   femLoading.setLabel("load");
+    //   DoublePointValues pointValues = new DoublePointValues();
+    //   pointValues.addPointValue(0.0);
+    //   pointValues.addPointValue(0.0);
+    //   femLoading.setNodalValues(this.getFemModel().getNode("1"), pointValues);
+    //   this.getFemModel().add(femLoading);
+    //    
+    //   Loading loading = new Loading();
+    //   loading.setId("load");
+    //    
+    //   LoadCase loadCase = new LoadCase("loadCase1");
+    //   loadCase.setIsIncremental(false);
+    //   loadCase.setScalarFunction(scalarFunction);
+    //   loadCase.setLoading(loading);
     ////////////////////////////////////////////////////
-    
+
     LoadCombination lc = new LoadCombination();
     lc.setLabel("lc1");
     //lc.add(loadCase);
@@ -424,12 +444,15 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
         System.out.println("Solving state: " + (i + 1) + " of 6");
         solution.execute();
         System.out.println("SUCCESS");
-        
+
         super.writeFemModelToXml(this.getFemModel(), i);
-        
+
         for (int j = 0; j < 6; j++) {
           constMatrix.addElement(j, i, getMacroscopicStresses().get(j));  
         }
+
+        this.resetBoundary();
+
       }
 
       /*
