@@ -50,7 +50,7 @@ public abstract class RepresentativeVolumeElement {
     System.out.println("Restraining the boundary nodes:");
     this.restrainBoundaryNodes();
     System.out.println("SUCCESS");
-    
+
     this.persistence = new PersistenceAsXml();
     this.persistence.init();
     //Setting the directory for xml output
@@ -58,7 +58,7 @@ public abstract class RepresentativeVolumeElement {
     String homogenizationFolder = homeFolder + File.separator + "homogenization-results";
     persistence.setPath(homogenizationFolder);
     persistence.setSolution(new SteadyState());
-    
+
   }
 
   /**
@@ -190,9 +190,8 @@ public abstract class RepresentativeVolumeElement {
    * at its boundary and store them separately.
    */
   private void fillBoundary() {
-   
-    ListIterator<Node> nodes = femModel.getNodesList().listIterator();
-    
+
+    ListIterator<Node> nodes = femModel.getNodesList().listIterator();    
     while (nodes.hasNext()) {
       Node n = nodes.next();
       if (isNodeOnTheBoundary(n)) {
@@ -235,10 +234,10 @@ public abstract class RepresentativeVolumeElement {
   public abstract IMatrix getConstitutiveMatrix();
 
   public void writeFemModelToXml(FemModel model, int state) {
-    
+
     persistence.setFileName("homogenization-state" + state);
     persistence.setModel(model);
     persistence.update(null, null);
-    
+
   }
 }

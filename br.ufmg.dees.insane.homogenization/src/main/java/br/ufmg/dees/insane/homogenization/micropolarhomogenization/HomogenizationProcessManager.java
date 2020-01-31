@@ -50,7 +50,7 @@ public class HomogenizationProcessManager {
     
     double rveSize = 100;
     String distributionType = MesoModelTags.CONTINUOUS;
-    double minSieveSize = 4.75;
+    double minSieveSize = 2.36;
     double maxSieveSize = 25.0;
     double fullerExp = 0.5;
     double particleFraction = 0.3;

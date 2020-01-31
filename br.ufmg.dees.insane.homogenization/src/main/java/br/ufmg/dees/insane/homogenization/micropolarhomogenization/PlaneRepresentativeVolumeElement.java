@@ -93,11 +93,14 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
   @Override
   public boolean isNodeOnTheBoundary(Node n) {
+    
     boolean verifyer = false;
-
-    if (n.getX() == this.getGreaterX() || n.getX() == this.getSmallerX()
-        || n.getY() == this.getGreaterY() || n.getY() == this.getSmallerY()) {
+    double tolerance = 0.00000001;
+    
+    if (Math.abs(n.getX() - this.getGreaterX()) <= tolerance || Math.abs(n.getY() - this.getGreaterY()) <= tolerance
+        || Math.abs(n.getX() - this.getSmallerX()) <= tolerance || Math.abs(n.getY() - this.getSmallerY()) <= tolerance) {
       verifyer = true;
+      
     }
 
     return verifyer;
