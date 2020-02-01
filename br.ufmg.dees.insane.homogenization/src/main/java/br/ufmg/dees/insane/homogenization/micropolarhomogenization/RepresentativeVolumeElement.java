@@ -28,6 +28,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.pointvalues.BooleanPointValues;
 
 import java.io.File;
@@ -39,21 +40,29 @@ public abstract class RepresentativeVolumeElement {
   private ArrayList<Node> boundary = new ArrayList<>();
   private FemModel femModel;
   private PersistenceAsXml persistence;
-
+  
+  private IVector macroscopicStrainComponents;
+  
   /**.
    */
   public RepresentativeVolumeElement(FemModel fm) {
+    
     this.femModel = fm;
+    this.macroscopicStrainComponents = new IVector(this.getNumberOfStrainComponents());
+    
+    
     System.out.println("Searching the boundary nodes:");
     this.fillBoundary();
     System.out.println("SUCCESS");
+    
     System.out.println("Restraining the boundary nodes:");
     this.restrainBoundaryNodes();
     System.out.println("SUCCESS");
 
     this.persistence = new PersistenceAsXml();
     this.persistence.init();
-    //Setting the directory for xml output
+    
+    //Setting the directory for XML output
     String homeFolder = System.getProperty("user.home");
     String homogenizationFolder = homeFolder + File.separator + "homogenization-results";
     persistence.setPath(homogenizationFolder);
@@ -179,6 +188,11 @@ public abstract class RepresentativeVolumeElement {
   }
 
   /**
+   * Method that returns the RVE to its original state.
+   */
+  public abstract void resetBoundary();
+  
+  /**
    * Method that verifies if a Node is on the boundary of the RVE.
    * @param n node
    * @return
@@ -233,6 +247,9 @@ public abstract class RepresentativeVolumeElement {
 
   public abstract IMatrix getConstitutiveMatrix();
 
+  /**.
+   * 
+   */
   public void writeFemModelToXml(FemModel model, int state) {
 
     persistence.setFileName("homogenization-state" + state);
@@ -240,4 +257,15 @@ public abstract class RepresentativeVolumeElement {
     persistence.update(null, null);
 
   }
+
+  public IVector getMacroscopicStrainComponents() {
+    return macroscopicStrainComponents;
+  }
+
+  public void setMacroscopicStrainComponents(IVector macroscopicStrainComponents) {
+    this.macroscopicStrainComponents = macroscopicStrainComponents;
+  }
+  
+  
+   
 }
