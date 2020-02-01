@@ -7,21 +7,14 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
-import br.ufmg.dees.insane.model.femmodel.load.FemLoading;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
-import br.ufmg.dees.insane.util.linearalgebra.solver.SuiteSparse;
-import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
-import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
-import br.ufmg.dees.insane.util.scalarfunction.ConstantFunction;
-import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
@@ -106,9 +99,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     return verifyer;
   }
 
-  /**
-   * Method that returns the RVE to its original state.
-   */
+  @Override
   public void resetBoundary() {
 
     for (int i = 0; i < this.getBoundary().size(); i++) {
@@ -165,8 +156,9 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
       Node n = this.getBoundary().get(i);
 
       double x = n.getX();
+      double e11 = this.getMacroscopicStrainComponents().getElement(0);
 
-      double u1 = x;
+      double u1 = e11 * x;
       double u2 = 0.0;
 
       dpv.addPointValue(u1);
@@ -186,14 +178,15 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     for (int i = 0; i < this.getBoundary().size(); i++) {
 
       Node n = this.getBoundary().get(i);
-      
+
       double y = n.getY();
+      double e22 = this.getMacroscopicStrainComponents().getElement(1);
 
       double u1 = 0;
-      double u2 = y;
-   
+      double u2 = e22 * y;
+
       DoublePointValues dpv = new DoublePointValues();
-      
+
       dpv.addPointValue(u1);
       dpv.addPointValue(u2);
 
@@ -214,12 +207,13 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
       double x = n.getX();
       double y = n.getY();
+      double e12 = this.getMacroscopicStrainComponents().getElement(2);
 
-      double u1 = y / 2;
-      double u2 = x / 2;
+      double u1 = e12 * y;
+      double u2 = e12 * x;
 
       DoublePointValues dpv = new DoublePointValues();
-      
+
       dpv.addPointValue(u1);
       dpv.addPointValue(u2);
 
@@ -242,9 +236,10 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
       double x = n.getX();
       double y = n.getY();
+      double k13 = this.getMacroscopicStrainComponents().getElement(3);
 
-      double u1 = - 0.005 * x * y;
-      double u2 = 0.005 * 0.5 * x * x;
+      double u1 = -k13 * x * y;
+      double u2 = k13 * (1.0 / 2.0) * x * x;
 
       dpv.addPointValue(u1);
       dpv.addPointValue(u2);
@@ -267,9 +262,10 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
       double x = n.getX();
       double y = n.getY();
-
-      double u1 = 0.005 * - 0.5 * Math.pow(y, 2);
-      double u2 = 0.005 * (x * y);
+      double k23 = this.getMacroscopicStrainComponents().getElement(4);
+      
+      double u1 = k23 * - (1.0 / 2.0) * Math.pow(y, 2);
+      double u2 = k23 * (x * y);
 
       dpv.addPointValue(u1);
       dpv.addPointValue(u2);
@@ -290,12 +286,13 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
       Node n = this.getBoundary().get(i);
 
-      double x = n.getX();
+      double x = n.getX();   
       double y = n.getY();
+      double e12antiSym = this.getMacroscopicStrainComponents().getElement(5);
       double l = this.getLenght();
 
-      double u1 = (1 / (2 * Math.pow(l, 2))) * (Math.pow(y, 3) - 3 * Math.pow(x, 2) * y); 
-      double u2 = (1 / (2 * Math.pow(l, 2))) * (-Math.pow(x, 3) - 3 * Math.pow(y, 2) * x);
+      double u1 = e12antiSym * 10 * (1.0 / (Math.pow(l, 2))) * (Math.pow(y, 3) - 3 * Math.pow(x, 2) * y); 
+      double u2 = e12antiSym * 10 * (1.0 / (Math.pow(l, 2))) * (-Math.pow(x, 3) + 3 * Math.pow(y, 2) * x);
 
       dpv.addPointValue(u1);
       dpv.addPointValue(u2);
@@ -321,35 +318,31 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     double sigmaAssym12 = 0.0;
 
     ListIterator<Element> elements = this.getFemModel().getElementsList().listIterator();
+    
+    //Percorrendo elemento a elemento do modelo
     while (elements.hasNext()) {
 
       Element e = elements.next();
 
-      AnalysisModel analysisModel = e.getAnalysisModel();   
+      AnalysisModel analysisModel = e.getAnalysisModel();
+      
+      //Matrix containing the element's nodal coordinates matrix.
       IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 
       ListIterator<Degeneration> degenerations = e.getDegenerations().listIterator();
+      
+      //Percorrendo as degenerações de um elemento específico
       while (degenerations.hasNext()) {
 
         Degeneration degeneration = degenerations.next();
 
-        /*
-         * array containing the natural coordinates of the Integration Point
-         */
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-
-
-        // IVector shapeFunction = e.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 
         IMatrix derivedShapeFunction = e.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 
         double weight = degeneration.getRepresentation().getWeight();
 
-        // double thickness = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-
         double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-
-
 
         double s11 = ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration).getElement(0);
         double s22 = ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration).getElement(1);
@@ -377,7 +370,8 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     sigma22 = sigma22 / getArea();
     sigmaSym12 = sigmaSym12 / getArea();
     mu13 = mu13 / getArea();
-    mu23 = (30 / Math.pow(this.getLenght(), 2)) * mu23 / getArea();
+    mu23 = mu23 / getArea();
+    sigmaAssym12 = (30 / (Math.pow(this.getLenght(), 2) * getArea())) * sigmaAssym12;
 
 
     ArrayList<Double> stresses = new ArrayList<>();
@@ -456,30 +450,23 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
       }
 
       /*
-       * Column 3 needs adjusting since the macroscopic strain E(12)
-       * imposed to obtain their components was equal to 0,5.
+       * Columns need adjusting since the macroscopic 
+       * strain components used may have been non-unitary.
        */
 
-      for (int i = 0; i < 6; i++) {
+      for (int j = 0; j < 6; j++) {
+        
+        for (int i = 0; i < 6; i++) {
 
-        constMatrix.setElement(i, 2, 2 * constMatrix.getElement(i, 2));       
-      }
-
-      /*
-       * Column 6 also needs adjusting since the macroscopic strain E<12>
-       * imposed to obtain their components was equal to 0,05.
-       */
-
-      for (int i = 0; i < 6; i++) {
-
-        constMatrix.setElement(i, 5, 20 * constMatrix.getElement(i, 2));       
-      }
-
+          double multiplier = 1 / (this.getMacroscopicStrainComponents().getElement(i)); 
+          
+          constMatrix.setElement(j, i, multiplier * constMatrix.getElement(j, i));        
+        }
+      } 
     } catch (Exception e1) {
       // TODO Auto-generated catch block
       e1.printStackTrace();
     }   
     return constMatrix;
-
   }
 }
