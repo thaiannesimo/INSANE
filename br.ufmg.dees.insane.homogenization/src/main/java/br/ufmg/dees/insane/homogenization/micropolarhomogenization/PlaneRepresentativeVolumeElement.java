@@ -11,6 +11,7 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -338,30 +339,32 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
         double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 
+        IVector shapeFunction = e.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
         IMatrix derivedShapeFunction = e.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 
+        double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
         double weight = degeneration.getRepresentation().getWeight();
-
         double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+        double coeff = e.getElmCoefficient();
 
         double s11 = ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration).getElement(0);
         double s22 = ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration).getElement(1);
         double s12 = ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration).getElement(2);
 
-        sigma11 += s11 * jac * weight;
-        sigma22 += s22 * jac * weight;
+        sigma11 += s11 * jac * weight * intFactor * coeff;
+        sigma22 += s22 * jac * weight * intFactor * coeff;
 
-        sigmaSym12 += s12 * jac * weight;
+        sigmaSym12 += s12 * jac * weight * intFactor * coeff;
 
         double[] cartesianCoords = degeneration.getRepresentation().getCartesianCoords().getCoords();
 
         double x = cartesianCoords[0];
         double y = cartesianCoords[1];
 
-        mu13 += (-s11 * y) * jac * weight;
-        mu23 += (s22 * y) * jac * weight;
+        mu13 += (-s11 * y) * jac * weight * intFactor * coeff;
+        mu23 += (s22 * x) * jac * weight * intFactor * coeff;
 
-        sigmaAssym12 += (x * y * (s22 - s11) + s12 * (y * y - x * x)) * jac * weight;       
+        sigmaAssym12 += (x * y * (s22 - s11) + s12 * (y * y - x * x)) * jac * weight * intFactor * coeff;       
       }
 
     }
@@ -371,7 +374,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     sigmaSym12 = sigmaSym12 / getArea();
     mu13 = mu13 / getArea();
     mu23 = mu23 / getArea();
-    sigmaAssym12 = (30 / (Math.pow(this.getLenght(), 2) * getArea())) * sigmaAssym12;
+    sigmaAssym12 = (30.0 / (Math.pow(this.getLenght(), 2) * getArea())) * sigmaAssym12;
 
 
     ArrayList<Double> stresses = new ArrayList<>();
@@ -458,7 +461,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
         
         for (int i = 0; i < 6; i++) {
 
-          double multiplier = 1 / (this.getMacroscopicStrainComponents().getElement(i)); 
+          double multiplier = 1.0 / (this.getMacroscopicStrainComponents().getElement(i)); 
           
           constMatrix.setElement(j, i, multiplier * constMatrix.getElement(j, i));        
         }

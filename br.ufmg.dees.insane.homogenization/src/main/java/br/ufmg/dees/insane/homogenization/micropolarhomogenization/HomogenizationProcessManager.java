@@ -58,10 +58,10 @@ public class HomogenizationProcessManager {
     double particleFraction = 0.3;
     double distributionFactor = 0.3;
     String particleType = MesoModelTags.SPHERICAL;
-    double matrixE = 2.0E8;
+    double matrixE = 21000.0;
     double matrixNu = 0.2;
-    double particlesE = 4.0E8;
-    double particlesNu = 0.3;
+    double particlesE = 21000.0;
+    double particlesNu = 0.2;
     
     RveFactory rveFactory = new RveFactory();
     
