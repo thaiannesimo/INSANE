@@ -35,6 +35,8 @@ import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
+import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
+import br.ufmg.dees.insane.model.mesh.transfinitemapping.mesh.TransfiniteMapping;
 import br.ufmg.dees.insane.model.meshfreemodel.topology.RandomDistribution;
 import br.ufmg.dees.insane.model.mesostructuremodel.setuper.NonConformMeshMultiphaseElementTreatTypeSetuper;
 import br.ufmg.dees.insane.model.modeldatamanager.ParticleDataManager;
@@ -109,101 +111,112 @@ public class RveFactory {
     double ymax = rveSize / 2;
     double xmin = - rveSize / 2;
     double ymin = - rveSize / 2;
-    
+
     IPoint3d pointA = new IPoint3d(xmin, ymin, 0.0);
     Vertex vertexA = new Vertex("a", pointA);
-    
+
     IPoint3d pointB = new IPoint3d(xmax, ymin, 0.0);
     Vertex vertexB = new Vertex("b", pointB);
-    
+
     IPoint3d pointC = new IPoint3d(xmax, ymax, 0.0);
     Vertex vertexC = new Vertex("c", pointC);
-    
+
     IPoint3d pointD = new IPoint3d(xmin, ymax, 0.0);
     Vertex vertexD = new Vertex("d", pointD);
-    
+
     LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
     verticesList.add(vertexA);
     verticesList.add(vertexB);
     verticesList.add(vertexC);
     verticesList.add(vertexD);
-        
+
     HalfEdgeDataStructure boundary = new HalfEdgeDataStructure();
     boundary.fillHalfEdgeDataStructureFromFace(verticesList, "boundary");
-    
+
 
     //2 - Filling the RVE half-edge data structure
-    nodalDistribution = new RandomDistribution();
-    nodalDistribution.setSubdivisionSize(minSieveSize);
-    
+    if (true) {//Random distribution
+      nodalDistribution = new RandomDistribution();
+      nodalDistribution.setSubdivisionSize(minSieveSize);
+    } else if (false) {//Transfinite mapping
+      int numberOfDivisions = 10;
+      Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0).getEdge(), numberOfDivisions);
+      Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(1).getEdge(), numberOfDivisions);
+      Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(2).getEdge(), numberOfDivisions);
+      TransfiniteMapping transfiniteMapping = new TransfiniteMapping(boundary);
+      transfiniteMapping.generateMesh();
+      
+    }
+
+
 
     //Creating the FEM model
     comb = new PlaneStaticAnalysis("PlaneStress");
     //TODO Fill the Combinable attributes
-    
+
     Material mat1 = new LinearElasticIsotropic();
     mat1.setLabel("matrix");
     mat1.setMaterialValues(LinearElasticIsotropic.ELASTICITY, matrixE);
     mat1.setMaterialValues(LinearElasticIsotropic.POISSON, matrixNu);
-     
+
     Material mat2 = new LinearElasticIsotropic();
     mat2.setLabel("particle");
     mat2.setMaterialValues(LinearElasticIsotropic.ELASTICITY, particlesE);
     mat2.setMaterialValues(LinearElasticIsotropic.POISSON, particlesNu);
-    
+
     ArrayList<String> matLabels = new ArrayList<String>();
     matLabels.add(mat1.getLabel());
     matLabels.add(mat2.getLabel());
-    
+
     PrescribedDegeneration deg1 = new PrescribedDegeneration();
     deg1.setLabel("deg1");
     deg1.setOriginalLabel(deg1.getLabel());
     deg1.setMaterial(mat1);    
-    
+
     PrescribedDegeneration deg2 = new PrescribedDegeneration();
     deg2.setLabel("deg2");
     deg2.setOriginalLabel(deg2.getLabel());
     deg2.setMaterial(mat2);
-        
+
     comb.setConstitutiveModelLabel(PlaneStaticAnalysis.LINEAR_ANALYSIS);
     comb.setAnalysisModel(PlaneStress.class.getSimpleName());
     comb.setProblemDriver(new Parametric());
-    
+
     //Setting the triangular shape function into the combinable
     ArrayList<Shape> shapes = new ArrayList<Shape>();
     shapes.add(new T3());
     comb.setShapeList(shapes);
-    
+
     //Verificar este trecho
     comb.addDegeneration(deg1.getLabel(), PrescribedDegeneration.class.getSimpleName(), deg1.getDegenerationValues());
     ((PrescribedDegeneration) comb.getDegenerationsMap().get(deg1.getLabel())).setMaterial(mat1);
-    
+
     HalfEdgeDataStructure heds = nodalDistribution.generateVertices(boundary);
-    
+
     ListIterator<Face> faces = heds.getFacesList().listIterator();
-    
+
     while (faces.hasNext()) {
       faces.next().setValue("DEGENERATION", deg1.getLabel());
     }
-    
+
     FemModel model = comb.buildFemModel(heds);
     model.init();
     System.out.println("FEM model created");
-    
+
     model.add(deg1);
     model.add(deg2);
     model.add(mat1);
     model.add(mat2);
-    
+
     ArrayList<String> degLabels = new ArrayList<String>();
     degLabels.add(deg1.getLabel());
     degLabels.add(deg2.getLabel());
-    
+
     //TODO include condition to allow analysis of a homogeneous RVE
     if (true) {
       //Generating the particle distribution
       pdm = new ParticleDataManager();
-      
+
       pdm.setHalfEdgeDataStructure(heds);
       pdm.setDistributionType(distributionType);
       pdm.setMinSieveSize(minSieveSize);
@@ -215,7 +228,7 @@ public class RveFactory {
       pdm.setDegenerationLabels(degLabels);
       pdm.setMaterialLabels(matLabels);
       pdm.setModel(model);
-        
+
       pdm.init(); //Or pdm.takeAndPlace
       System.out.println("Take and Place completed");
 
@@ -227,7 +240,7 @@ public class RveFactory {
 
     //Setting and returning the RVE
     PlaneRepresentativeVolumeElement rve = new PlaneRepresentativeVolumeElement(model);
-    
+
     //Setting the IVector with the macroscopic strain components
     rve.getMacroscopicStrainComponents().setElement(0, 1);
     rve.getMacroscopicStrainComponents().setElement(1, 1);
@@ -235,8 +248,8 @@ public class RveFactory {
     rve.getMacroscopicStrainComponents().setElement(3, (1 / rveSize));
     rve.getMacroscopicStrainComponents().setElement(4, (1 / rveSize));
     rve.getMacroscopicStrainComponents().setElement(5, 0.05);
-    
-    
+
+
     return rve;
 
   }
