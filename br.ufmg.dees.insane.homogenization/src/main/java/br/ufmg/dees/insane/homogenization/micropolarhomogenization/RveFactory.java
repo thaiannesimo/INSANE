@@ -90,6 +90,7 @@ public class RveFactory {
    * Method that returns a RVE. 
    * @param rveSize size of the RVE
    * @param distributionType "Continuous" or "Prescribed".
+   * @param mappingType "Transfinite" or "Random"
    * @param minSieveSize  minimum sieve size.
    * @param maxSieveSize maximum sieve size.
    * @param fullerExp Fuller's curve exponent 
@@ -102,7 +103,7 @@ public class RveFactory {
    * @param particlesNu Particles's material's Poisson's coefficient.
    * @return
    */
-  public PlaneRepresentativeVolumeElement generateRve(double rveSize, String distributionType, double minSieveSize, 
+  public PlaneRepresentativeVolumeElement generateRve(double rveSize, String distributionType, String mappingType, double minSieveSize, 
       double maxSieveSize, double fullerExp, double particleFraction, double distributionFactor, String particleType,
       double matrixE, double matrixNu, double particlesE, double particlesNu) {
 
@@ -139,9 +140,9 @@ public class RveFactory {
     comb = new PlaneStaticAnalysis("PlaneStress");
     //2 - Filling the RVE half-edge data structure
     
-    HalfEdgeDataStructure heds;
+    HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
     
-    if (false) {//Random distribution
+    if (mappingType.equals("Random")) { //Random distribution
       nodalDistribution = new RandomDistribution();
       nodalDistribution.setSubdivisionSize(minSieveSize);
       heds = nodalDistribution.generateVertices(boundary);
@@ -151,7 +152,7 @@ public class RveFactory {
       shapes.add(new T3());
       comb.setShapeList(shapes);
       
-    } else if (true) {//Transfinite mapping
+    } else if (mappingType.equals("Transfinite")) { //Transfinite mapping
       int numberOfDivisions = 10;
       Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0).getEdge(), numberOfDivisions);
       Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(1).getEdge(), numberOfDivisions);
@@ -160,7 +161,7 @@ public class RveFactory {
       transfiniteMapping.generateMesh();
       heds = transfiniteMapping.getNewDataStructure();
       
-     //Setting the Q4 shape function into the combinable
+      //Setting the Q4 shape function into the combinable
       ArrayList<Shape> shapes = new ArrayList<Shape>();
       shapes.add(new Q4());
       comb.setShapeList(shapes);
@@ -168,8 +169,6 @@ public class RveFactory {
 
     //Creating the FEM model
     
-    //TODO Fill the Combinable attributes
-
     Material mat1 = new LinearElasticIsotropic();
     mat1.setLabel("matrix");
     mat1.setMaterialValues(LinearElasticIsotropic.ELASTICITY, matrixE);
@@ -184,42 +183,42 @@ public class RveFactory {
     matLabels.add(mat1.getLabel());
     matLabels.add(mat2.getLabel());
 
-    PrescribedDegeneration deg1 = new PrescribedDegeneration();
-    deg1.setLabel("deg1");
-    deg1.setOriginalLabel(deg1.getLabel());
-    deg1.setMaterial(mat1);    
+    PrescribedDegeneration matrixDegeneration = new PrescribedDegeneration();
+    matrixDegeneration.setLabel("matrix-degeneration");
+    matrixDegeneration.setOriginalLabel(matrixDegeneration.getLabel());
+    matrixDegeneration.setMaterial(mat1);    
 
-    PrescribedDegeneration deg2 = new PrescribedDegeneration();
-    deg2.setLabel("deg2");
-    deg2.setOriginalLabel(deg2.getLabel());
-    deg2.setMaterial(mat2);
+    PrescribedDegeneration particleDegeneration = new PrescribedDegeneration();
+    particleDegeneration.setLabel("particle-degeneration");
+    particleDegeneration.setOriginalLabel(particleDegeneration.getLabel());
+    particleDegeneration.setMaterial(mat2);
 
     comb.setConstitutiveModelLabel(PlaneStaticAnalysis.LINEAR_ANALYSIS);
     comb.setAnalysisModel(PlaneStress.class.getSimpleName());
     comb.setProblemDriver(new Parametric());
 
     //Verificar este trecho
-    comb.addDegeneration(deg1.getLabel(), PrescribedDegeneration.class.getSimpleName(), deg1.getDegenerationValues());
-    ((PrescribedDegeneration) comb.getDegenerationsMap().get(deg1.getLabel())).setMaterial(mat1);
+    comb.addDegeneration(matrixDegeneration.getLabel(), PrescribedDegeneration.class.getSimpleName(), matrixDegeneration.getDegenerationValues());
+    ((PrescribedDegeneration) comb.getDegenerationsMap().get(matrixDegeneration.getLabel())).setMaterial(mat1);
 
     ListIterator<Face> faces = heds.getFacesList().listIterator();
 
     while (faces.hasNext()) {
-      faces.next().setValue("DEGENERATION", deg1.getLabel());
+      faces.next().setValue("DEGENERATION", matrixDegeneration.getLabel());
     }
 
     FemModel model = comb.buildFemModel(heds);
     model.init();
     System.out.println("FEM model created");
 
-    model.add(deg1);
-    model.add(deg2);
+    model.add(matrixDegeneration);
+    model.add(particleDegeneration);
     model.add(mat1);
     model.add(mat2);
 
     ArrayList<String> degLabels = new ArrayList<String>();
-    degLabels.add(deg1.getLabel());
-    degLabels.add(deg2.getLabel());
+    degLabels.add(matrixDegeneration.getLabel());
+    degLabels.add(particleDegeneration.getLabel());
 
     //TODO include condition to allow analysis of a homogeneous RVE
     if (true) {
