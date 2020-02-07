@@ -39,8 +39,8 @@ public class HomogenizationProcessManager {
   
   private static File csvFile;
   private static String csvPath = System.getProperty("user.home") + File.separator + "homogenization-results";
-  final static String NEW_LINE_SEPARATOR = "\n";
-  final static String COMMA_DELIMITER = ",";
+  static final String NEW_LINE_SEPARATOR = "\n";
+  static final String COMMA_DELIMITER = ",";
   
   /** Main method.
    * @param args -.
@@ -51,21 +51,34 @@ public class HomogenizationProcessManager {
     long startTime = System.currentTimeMillis();
     
     double rveSize = 100;
+    
     String distributionType = MesoModelTags.CONTINUOUS;
+    
+    String mappingType = "Transfinite"; //Transfinite or Random
+    
+    /*
+     * Complete ABNT sieve series:
+     * 75.0, 63.0, 50.0, 37.5, 31.5, 25.0, 19.0, 12.5, 9.5, 6.3,
+     * 4.75, 2.36, 1.18, 0.60, 0.30, 0.15
+     */
     double minSieveSize = 2.36;
     double maxSieveSize = 25.0;
+    
     double fullerExp = 0.5;
     double particleFraction = 0.3;
+    
     double distributionFactor = 0.3;
     String particleType = MesoModelTags.SPHERICAL;
+    
     double matrixE = 21000.0;
     double matrixNu = 0.2;
+    
     double particlesE = 21000.0;
     double particlesNu = 0.2;
     
     RveFactory rveFactory = new RveFactory();
     
-    PlaneRepresentativeVolumeElement planeRve = rveFactory.generateRve(rveSize, distributionType, minSieveSize, 
+    PlaneRepresentativeVolumeElement planeRve = rveFactory.generateRve(rveSize, distributionType, mappingType, minSieveSize, 
         maxSieveSize, fullerExp, particleFraction, distributionFactor, particleType,
         matrixE, matrixNu, particlesE, particlesNu);
     
@@ -100,7 +113,7 @@ public class HomogenizationProcessManager {
         String header = "";
         header += "RVE size" + HomogenizationProcessManager.COMMA_DELIMITER;
         ListIterator<String> labels = constitutiveMatrixLabels.listIterator();
-        String label;
+
         while (labels.hasNext()) {
           header += labels.next() + HomogenizationProcessManager.COMMA_DELIMITER;
         }
