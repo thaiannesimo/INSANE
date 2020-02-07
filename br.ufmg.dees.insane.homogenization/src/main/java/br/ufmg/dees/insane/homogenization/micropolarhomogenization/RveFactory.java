@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
+import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.femmodel.shape.T3;
 import br.ufmg.dees.insane.model.mesh.consistence.Divisions;
@@ -134,24 +135,39 @@ public class RveFactory {
     boundary.fillHalfEdgeDataStructureFromFace(verticesList, "boundary");
 
 
+    
+    comb = new PlaneStaticAnalysis("PlaneStress");
     //2 - Filling the RVE half-edge data structure
-    if (true) {//Random distribution
+    
+    HalfEdgeDataStructure heds;
+    
+    if (false) {//Random distribution
       nodalDistribution = new RandomDistribution();
       nodalDistribution.setSubdivisionSize(minSieveSize);
-    } else if (false) {//Transfinite mapping
+      heds = nodalDistribution.generateVertices(boundary);
+      
+      //Setting the triangular shape function into the combinable
+      ArrayList<Shape> shapes = new ArrayList<Shape>();
+      shapes.add(new T3());
+      comb.setShapeList(shapes);
+      
+    } else if (true) {//Transfinite mapping
       int numberOfDivisions = 10;
       Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0).getEdge(), numberOfDivisions);
       Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(1).getEdge(), numberOfDivisions);
       Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(2).getEdge(), numberOfDivisions);
       TransfiniteMapping transfiniteMapping = new TransfiniteMapping(boundary);
       transfiniteMapping.generateMesh();
+      heds = transfiniteMapping.getNewDataStructure();
       
+     //Setting the Q4 shape function into the combinable
+      ArrayList<Shape> shapes = new ArrayList<Shape>();
+      shapes.add(new Q4());
+      comb.setShapeList(shapes);
     }
 
-
-
     //Creating the FEM model
-    comb = new PlaneStaticAnalysis("PlaneStress");
+    
     //TODO Fill the Combinable attributes
 
     Material mat1 = new LinearElasticIsotropic();
@@ -182,16 +198,9 @@ public class RveFactory {
     comb.setAnalysisModel(PlaneStress.class.getSimpleName());
     comb.setProblemDriver(new Parametric());
 
-    //Setting the triangular shape function into the combinable
-    ArrayList<Shape> shapes = new ArrayList<Shape>();
-    shapes.add(new T3());
-    comb.setShapeList(shapes);
-
     //Verificar este trecho
     comb.addDegeneration(deg1.getLabel(), PrescribedDegeneration.class.getSimpleName(), deg1.getDegenerationValues());
     ((PrescribedDegeneration) comb.getDegenerationsMap().get(deg1.getLabel())).setMaterial(mat1);
-
-    HalfEdgeDataStructure heds = nodalDistribution.generateVertices(boundary);
 
     ListIterator<Face> faces = heds.getFacesList().listIterator();
 
