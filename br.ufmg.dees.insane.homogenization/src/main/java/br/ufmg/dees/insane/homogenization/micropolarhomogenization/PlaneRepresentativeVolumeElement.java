@@ -21,9 +21,20 @@ import java.util.ListIterator;
 
 public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElement {
 
+  /**
+   * Constructor.
+   * @param fm FEM Model.
+   */
   public PlaneRepresentativeVolumeElement(FemModel fm) {
     super(fm);
-    // TODO Auto-generated constructor stub
+    
+    //Setting the IVector with the macroscopic strain components
+    this.getMacroscopicStrainComponents().setElement(0, 1);
+    this.getMacroscopicStrainComponents().setElement(1, 1);
+    this.getMacroscopicStrainComponents().setElement(2, 0.5);
+    this.getMacroscopicStrainComponents().setElement(3, (1 / this.getLenght()));
+    this.getMacroscopicStrainComponents().setElement(4, (1 / this.getLenght()));
+    this.getMacroscopicStrainComponents().setElement(5, 0.05);
   }
 
   /* (non-Javadoc)

@@ -249,15 +249,6 @@ public class RveFactory {
     //Setting and returning the RVE
     PlaneRepresentativeVolumeElement rve = new PlaneRepresentativeVolumeElement(model);
 
-    //Setting the IVector with the macroscopic strain components
-    rve.getMacroscopicStrainComponents().setElement(0, 1);
-    rve.getMacroscopicStrainComponents().setElement(1, 1);
-    rve.getMacroscopicStrainComponents().setElement(2, 0.5);
-    rve.getMacroscopicStrainComponents().setElement(3, (1 / rveSize));
-    rve.getMacroscopicStrainComponents().setElement(4, (1 / rveSize));
-    rve.getMacroscopicStrainComponents().setElement(5, 0.05);
-
-
     return rve;
 
   }
