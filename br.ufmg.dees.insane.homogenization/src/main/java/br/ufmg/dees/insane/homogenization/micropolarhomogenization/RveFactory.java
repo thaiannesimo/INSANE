@@ -153,7 +153,7 @@ public class RveFactory {
       comb.setShapeList(shapes);
       
     } else if (mappingType.equals("Transfinite")) { //Transfinite mapping
-      int numberOfDivisions = 10;
+      int numberOfDivisions = 25;
       Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0).getEdge(), numberOfDivisions);
       Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(1).getEdge(), numberOfDivisions);
       Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(2).getEdge(), numberOfDivisions);
@@ -211,9 +211,9 @@ public class RveFactory {
     model.init();
     System.out.println("FEM model created");
 
-    model.add(matrixDegeneration);
+//    model.add(matrixDegeneration);
     model.add(particleDegeneration);
-    model.add(mat1);
+//    model.add(mat1);
     model.add(mat2);
 
     ArrayList<String> degLabels = new ArrayList<String>();
