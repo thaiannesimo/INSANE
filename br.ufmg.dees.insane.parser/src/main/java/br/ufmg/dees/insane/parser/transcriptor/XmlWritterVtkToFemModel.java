@@ -73,7 +73,7 @@ public class XmlWritterVtkToFemModel {
     text.println("<Insane xmlns='http://www.dees.ufmg.br' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='http://www.dees.ufmg.br insane.xsd'>\n");
     text.println();
     text.println("  <Solution class='SteadyState'>");
-    text.println("    <SolverType>1</SolverType>");
+    text.println("    <SolverType>20</SolverType>");
     text.println("  </Solution>");
     text.println();
 
