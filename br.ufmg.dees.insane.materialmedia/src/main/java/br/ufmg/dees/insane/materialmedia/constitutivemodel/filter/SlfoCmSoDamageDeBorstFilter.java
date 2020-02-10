@@ -56,6 +56,8 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
 
   /** The strain eigenvalues matrix. */
   public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
+  /** The strain eigenvalues matrix. */
+  public static final String EQUIVALENT_STRAIN_LOCAL = "EQUIVALENT_STRAIN_LOCAL";
 
   public static final String IS_DAMAGE = "IS_DAMAGE";
 
@@ -195,7 +197,7 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
 
       // Checking if starts cracking
       if (Math.abs(et) - Math.abs(eqvStrain) < SlfoCmSoDamageDeBorstFilter.ZERO && eqvStrain > 0.0) {
-        cv.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, new Boolean(true));
+        cv.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, true);
         previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, transMatrix);
       }
     } else {
@@ -249,27 +251,27 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
 
     if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && Math.abs(kcur - k0) < UnifiedConstitutiveModelFilter.ZERO) {
       // Elastic behavior
-      cv.put(SlfoCmSoDamageDeBorstFilter.IS_LOADING, new Boolean(true));
+      cv.put(SlfoCmSoDamageDeBorstFilter.IS_LOADING, true);
       curSDamage = ((DeBorstMaterial) mat).getDamage(curEqvStrain);
       curTDamage = ((DeBorstMaterial) mat).getInelasticModulus(curEqvStrain);
     } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
       // Loading with damage
-      cv.put(SlfoCmSoDamageDeBorstFilter.IS_LOADING, new Boolean(true));
+      cv.put(SlfoCmSoDamageDeBorstFilter.IS_LOADING, true);
       curSDamage = ((DeBorstMaterial) mat).getDamage(curEqvStrain);
       curTDamage = ((DeBorstMaterial) mat).getInelasticModulus(curEqvStrain);
     } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
       // Unloading
-      cv.put(SlfoCmSoDamageDeBorstFilter.IS_LOADING, new Boolean(false));
+      cv.put(SlfoCmSoDamageDeBorstFilter.IS_LOADING, false);
       curSDamage = prevSDamage;
       curTDamage = 0.0;
     } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
       // Reloading
-      cv.put(SlfoCmSoDamageDeBorstFilter.IS_LOADING, new Boolean(false));
+      cv.put(SlfoCmSoDamageDeBorstFilter.IS_LOADING, false);
       curSDamage = prevSDamage;
       curTDamage = 0.0;
     } else {
       // Loading with damage
-      cv.put(SlfoCmSoDamageDeBorstFilter.IS_LOADING, new Boolean(true));
+      cv.put(SlfoCmSoDamageDeBorstFilter.IS_LOADING, true);
       curSDamage = ((DeBorstMaterial) mat).getDamage(curEqvStrain);
       curTDamage = ((DeBorstMaterial) mat).getInelasticModulus(curEqvStrain);
     }
@@ -282,6 +284,22 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
     dv[0] = curSDamage;
     IVector dam = new IVector(dv);
     cv.put(Degeneration.DAMAGE_VALUES, dam);
+    
+    double[] consVar = new double[1];
+    consVar[0] = (Double) cv.get(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN_LOCAL);
+    IVector aux = new IVector(consVar);
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
+    
+  }
+  
+  /**
+   * Returns the constitutive variables labels.
+   * @return Returns the constitutive variables labels.
+   */
+  public String[] getConstitutiveVariablesLabels() {
+    String[] labels = new String[1];
+    labels[0] = "LocalEquivalentStrain";
+    return labels;
   }
 
   @Override
@@ -297,41 +315,44 @@ public class SlfoCmSoDamageDeBorstFilter extends SlfConstitutiveModelFilter impl
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 
-    cv.put(SlfoCmSoDamageDeBorstFilter.IS_LOADING, new Boolean(true));
+    cv.put(SlfoCmSoDamageDeBorstFilter.IS_LOADING, true);
 
     int nIv = am.getNumberOfInternalVariables();
 
     Tensor sEVp = new Tensor(2);
     previous.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, sEVp);
-    previous.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, new Double(0.0));
+    previous.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN_LOCAL, 0.0);
     IMatrix itmp = new IMatrix(nIv, nIv);
     itmp.setIdentity();
     previous.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, itmp);
-    previous.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, new Boolean(false));
-    previous.put(SlfoCmSoDamageDeBorstFilter.SDAMAGE, new Double(0.0));
-    previous.put(SlfoCmSoDamageDeBorstFilter.TDAMAGE, new Double(0.0));
+    previous.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, false);
+    previous.put(SlfoCmSoDamageDeBorstFilter.SDAMAGE, 0.0);
+    previous.put(SlfoCmSoDamageDeBorstFilter.TDAMAGE, 0.0);
 
     double k0 = ((DeBorstMaterial) mat).getDamageLaw().getKappa0();
 
-    previous.put(SlfoCmSoDamageDeBorstFilter.LOADING_FUNCTION, new Double(0.0));
+    previous.put(SlfoCmSoDamageDeBorstFilter.LOADING_FUNCTION, 0.0);
     previous.put(SlfoCmSoDamageDeBorstFilter.KAPPA, k0);
 
     Tensor sEVc = new Tensor(2);
     cv.put(SlfoCmSoDamageDeBorstFilter.STRAIN_EIGENVALUES, sEVc);
-    cv.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, new Double(0.0));
+    cv.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN_LOCAL, 0.0);
+    cv.put(SlfoCmSoDamageDeBorstFilter.EQUIVALENT_STRAIN, 0.0);
     IMatrix itmc = new IMatrix(nIv, nIv);
     itmc.setIdentity();
     cv.put(UnifiedConstitutiveModelFilter.TRANSFORMATION_MATRIX, itmc);
-    cv.put(SlfoCmSoDamageDeBorstFilter.SDAMAGE, new Double(0.0));
-    cv.put(SlfoCmSoDamageDeBorstFilter.TDAMAGE, new Double(0.0));
-    cv.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, new Boolean(false));
+    cv.put(SlfoCmSoDamageDeBorstFilter.SDAMAGE, 0.0);
+    cv.put(SlfoCmSoDamageDeBorstFilter.TDAMAGE, 0.0);
+    cv.put(SlfoCmSoDamageDeBorstFilter.IS_DAMAGE, false);
 
-    cv.put(SlfoCmSoDamageDeBorstFilter.LOADING_FUNCTION, new Double(0.0));
+    cv.put(SlfoCmSoDamageDeBorstFilter.LOADING_FUNCTION, 0.0);
     cv.put(SlfoCmSoDamageDeBorstFilter.KAPPA, k0);
 
     cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
     cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
     cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
+    cv.put(Degeneration.CONSTITUTIVE_VARIABLES, new IVector(this.getConstitutiveVariablesLabels().length));
   }
 
   @Override

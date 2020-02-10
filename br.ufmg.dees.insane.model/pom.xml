@@ -75,7 +75,6 @@
       <artifactId>cgal-fatjar</artifactId>
       <version>5.0</version>
     </dependency>
-
   </dependencies>
   
 </project>
