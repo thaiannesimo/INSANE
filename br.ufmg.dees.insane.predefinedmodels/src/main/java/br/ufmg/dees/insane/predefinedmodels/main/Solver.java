@@ -71,7 +71,7 @@ public class Solver {
 
   private static String solverType = AnalysisSelector.CROUT;
 
-  private static String iterativeStrategy = IterativeStrategySelector.LOAD_CONTROL;
+  private static String iterativeStrategy = IterativeStrategySelector.DISPLACEMENT_CONTROL;
 
   private static int maxNumberOfIterations = 1000000000;
   private static double convergenceTolerance = 1E-4;
