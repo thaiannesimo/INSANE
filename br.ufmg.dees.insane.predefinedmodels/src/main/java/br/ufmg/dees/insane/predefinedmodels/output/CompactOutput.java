@@ -1135,7 +1135,7 @@ public class CompactOutput {
 //
 //  }
   
-  private static void writeTempFile(Model model, String path, int currentStep, double loadFactorTotal) {
+private static void writeTempFile(Model model, String path, int currentStep, double loadFactorTotal) {
     
     DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -1145,10 +1145,10 @@ public class CompactOutput {
     String r = "";
     String disp = "";
     
-//    double displParam = 0.3;
+    double displParam = 0.3;
     
     ArrayList<Double> array4 = new ArrayList<>();
-    ArrayList<Double> array1 = new ArrayList<>();
+    ArrayList<Double> array5 = new ArrayList<>();
 
     for (Element element : model.getElementsList()) {
 
@@ -1165,9 +1165,9 @@ public class CompactOutput {
               array4 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
                   .getDoublePointValue();
 
-            } else if (element.getIncidence().get(i).getNode().getLabel().equals("1")) {
+            } else if (element.getIncidence().get(i).getNode().getLabel().equals("5")) {
               
-              array1 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
+              array5 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
                   .getDoublePointValue();
 
             }
@@ -1180,14 +1180,13 @@ public class CompactOutput {
       
     }
     
-//    r += fmt.format(loadFactorTotal * displParam);
-    r += fmt.format(loadFactorTotal);
+    r += fmt.format(loadFactorTotal * displParam);
     r += " \t";
     
     r += fmt.format(array4.get(0));
     r += " \t";
 
-    r += fmt.format(array1.get(0));
+    r += fmt.format(array5.get(0));
     r += " \t";
       
 
@@ -1207,7 +1206,7 @@ public class CompactOutput {
 //        out.write("Traction results:" + "\n\n");
         String spaces22 = "                      ";
         String spaces23 = "                    ";
-        out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX4 " + spaces23 + "RX1"
+        out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX4 " + spaces23 + "RX5"
             + "\n");
         out.close();
 
