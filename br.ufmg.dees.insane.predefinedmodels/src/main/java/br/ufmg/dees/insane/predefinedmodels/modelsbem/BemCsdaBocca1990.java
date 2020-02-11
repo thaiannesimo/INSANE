@@ -81,7 +81,8 @@ public class BemCsdaBocca1990 extends BemModelInstance {
   private static double e1 = 3.0;
   private static double e2 = 3.0;
   
-  private static double ld = 1.0; //Linear size for loads distribution
+  private static double ld1 = 1.2; //Linear size for loads distribution
+  private static double ld2 = 5.0; //Linear size for loads distribution
 
   private static int ne01 = 20; //Number of elements between c01 and c02
   private static int ne02 = 20; //Number of elements between c02 and c03
@@ -148,13 +149,13 @@ public class BemCsdaBocca1990 extends BemModelInstance {
     GeometryCorner c11 = new GeometryCorner("c11", Mesh.BPV_FF, new IPoint3d(l, b)); 
     cornersGeometryI.add(c11);
     
-    GeometryCorner c12 = new GeometryCorner("c12", Mesh.BPV_FF, new IPoint3d(0.5 * (l + c + ld), b)); 
+    GeometryCorner c12 = new GeometryCorner("c12", Mesh.BPV_FF, new IPoint3d(0.5 * (l + c + ld1), b)); 
     cornersGeometryI.add(c12);
     
     GeometryCorner c13 = new GeometryCorner("c13", Mesh.BPV_FF, new IPoint3d(0.5 * (l + c), b)); 
     cornersGeometryI.add(c13);
     
-    GeometryCorner c14 = new GeometryCorner("c14", Mesh.BPV_FF, new IPoint3d(0.5 * (l + c - ld), b)); 
+    GeometryCorner c14 = new GeometryCorner("c14", Mesh.BPV_FF, new IPoint3d(0.5 * (l + c - ld1), b)); 
     cornersGeometryI.add(c14);
     
     GeometryCorner c15 = new GeometryCorner("c15", Mesh.BPV_FF, new IPoint3d(0.5 * (l + w), b)); 
@@ -178,10 +179,10 @@ public class BemCsdaBocca1990 extends BemModelInstance {
     GeometryCorner c21 = new GeometryCorner("c21", Mesh.BPV_FF, new IPoint3d(0.5 * (l - c), b)); 
     cornersGeometryI.add(c21);
     
-    GeometryCorner c22 = new GeometryCorner("c22", Mesh.BPV_FF, new IPoint3d(ld, b)); 
+    GeometryCorner c22 = new GeometryCorner("c22", Mesh.BPV_FF, new IPoint3d(ld2, b)); 
     cornersGeometryI.add(c22);
     
-    GeometryCorner c23 = new GeometryCorner("c23", Mesh.BPV_FF, new IPoint3d(0.5 * ld, b)); 
+    GeometryCorner c23 = new GeometryCorner("c23", Mesh.BPV_FF, new IPoint3d(0.5 * ld2, b)); 
     cornersGeometryI.add(c23);
     
     GeometryCorner c24 = new GeometryCorner("c24", Mesh.BPV_FF, new IPoint3d(0.0, b)); 
@@ -330,12 +331,12 @@ public class BemCsdaBocca1990 extends BemModelInstance {
 
     BemModel model = mesh.get(0).getModel();
 
-    double q1 = (1.0) * (p / (ld * t));
+    double q1 = (1.0) * (p / (ld1 * t));
     double[] dload1 = new double[] {0.0, -1.0 * q1};
     BemLoadings.applyConstantLoad(dload1, Geometry.getGeometryEdge("edgeC12C13", mesh.get(0).getEdgesGeometry()), model);
     BemLoadings.applyConstantLoad(dload1, Geometry.getGeometryEdge("edgeC13C14", mesh.get(0).getEdgesGeometry()), model);
 
-    double q2 = (c/l) * (p / (ld * t));
+    double q2 = (c/l) * (p / (ld2 * t));
     double[] dload2 = new double[] {0.0, -1.0 * q2};
     BemLoadings.applyConstantLoad(dload2, Geometry.getGeometryEdge("edgeC22C23", mesh.get(0).getEdgesGeometry()), model);
     BemLoadings.applyConstantLoad(dload2, Geometry.getGeometryEdge("edgeC23C24", mesh.get(0).getEdgesGeometry()), model);
