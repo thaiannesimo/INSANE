@@ -89,7 +89,7 @@ public class HomogenizationProcessManager {
     
     System.out.println(constitutiveMatrix);
     
-    HomogenizationProcessManager.writeMatrixOnCsvFile(constitutiveMatrix, rveSize, planeRve.getConstitutiveMatrixLabels());
+    HomogenizationProcessManager.writeMatrixOnCsvFile(constitutiveMatrix, rveSize, elementSize, planeRve.getConstitutiveMatrixLabels());
     
     long endTime = System.currentTimeMillis();
     
@@ -99,7 +99,7 @@ public class HomogenizationProcessManager {
   
   /** Method to write the Constitutive Matrix on a CSV File.
    */
-  public static void writeMatrixOnCsvFile(IMatrix matrix, double rveSize, ArrayList<String> constitutiveMatrixLabels) {
+  public static void writeMatrixOnCsvFile(IMatrix matrix,double rveSize, double elementSize, ArrayList<String> constitutiveMatrixLabels) {
     FileWriter fileWriter;
     
     //Check if the csv file has already been created. If not, create one
@@ -115,6 +115,7 @@ public class HomogenizationProcessManager {
         //Setting the header of the file
         String header = "";
         header += "RVE size" + HomogenizationProcessManager.COMMA_DELIMITER;
+        header += "Element size" + HomogenizationProcessManager.COMMA_DELIMITER;
         ListIterator<String> labels = constitutiveMatrixLabels.listIterator();
 
         while (labels.hasNext()) {
@@ -146,6 +147,10 @@ public class HomogenizationProcessManager {
       
       //Appending the RVE size
       fileWriter.append(String.valueOf(fmt.format(rveSize)));
+      fileWriter.append(HomogenizationProcessManager.COMMA_DELIMITER);
+      //Appending the element size
+      fileWriter.append(String.valueOf(fmt.format(elementSize)));
+      
       fileWriter.append(HomogenizationProcessManager.COMMA_DELIMITER);
       for (int i = 0; i < matrix.getNumRow(); i++) {
         for (int j = 0; j < matrix.getNumCol(); j++) {
