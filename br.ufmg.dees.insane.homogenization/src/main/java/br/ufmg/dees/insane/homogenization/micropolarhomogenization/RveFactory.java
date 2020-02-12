@@ -104,7 +104,7 @@ public class RveFactory {
    * @return
    */
   public PlaneRepresentativeVolumeElement generateRve(double rveSize, String distributionType, String mappingType, double minSieveSize, 
-      double maxSieveSize, double subdivision, double fullerExp, double particleFraction, double distributionFactor, String particleType,
+      double maxSieveSize, double elementSize, double fullerExp, double particleFraction, double distributionFactor, String particleType,
       double matrixE, double matrixNu, double particlesE, double particlesNu) {
 
     //Setting the half-edge data structure
@@ -144,7 +144,7 @@ public class RveFactory {
     
     if (mappingType.equals("Random")) { //Random distribution
       nodalDistribution = new RandomDistribution();
-      nodalDistribution.setSubdivisionSize(subdivision);
+      nodalDistribution.setSubdivisionSize(elementSize);
       heds = nodalDistribution.generateVertices(boundary);
       
       //Setting the triangular shape function into the combinable
@@ -153,7 +153,7 @@ public class RveFactory {
       comb.setShapeList(shapes);
       
     } else if (mappingType.equals("Transfinite")) { //Transfinite mapping
-      int numberOfDivisions = (int) (rveSize / subdivision);
+      int numberOfDivisions = (int) (rveSize / elementSize);
       Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0).getEdge(), numberOfDivisions);
       Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(1).getEdge(), numberOfDivisions);
       Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(2).getEdge(), numberOfDivisions);

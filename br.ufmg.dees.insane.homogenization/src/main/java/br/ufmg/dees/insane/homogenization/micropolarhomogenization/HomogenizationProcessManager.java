@@ -55,6 +55,9 @@ public class HomogenizationProcessManager {
     String distributionType = MesoModelTags.CONTINUOUS;
     
     String mappingType = "Transfinite"; //Transfinite or Random
+//    String mappingType = "Random";
+    
+    double elementSize = 5;
     
     /*
      * Complete ABNT sieve series:
@@ -79,7 +82,7 @@ public class HomogenizationProcessManager {
     RveFactory rveFactory = new RveFactory();
     
     PlaneRepresentativeVolumeElement planeRve = rveFactory.generateRve(rveSize, distributionType, mappingType, minSieveSize, 
-        maxSieveSize, fullerExp, particleFraction, distributionFactor, particleType,
+        maxSieveSize, elementSize, fullerExp, particleFraction, distributionFactor, particleType,
         matrixE, matrixNu, particlesE, particlesNu);
     
     IMatrix constitutiveMatrix = planeRve.getConstitutiveMatrix();
