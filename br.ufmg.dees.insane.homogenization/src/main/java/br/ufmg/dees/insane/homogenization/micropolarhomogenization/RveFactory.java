@@ -32,6 +32,8 @@ import br.ufmg.dees.insane.materialmedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialmedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.Parametric;
 import br.ufmg.dees.insane.model.femmodel.shape.Q4;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
@@ -59,198 +61,208 @@ import java.util.ListIterator;
 
 public class RveFactory {
 
-  //private String distributionType;
-  //private double rveSize;
-  //private double subdivisionSize;
+	//private String distributionType;
+	//private double rveSize;
+	//private double subdivisionSize;
 
 
-  /** Deals with the particle distribution. */
-  private ParticleDataManager pdm;
+	/** Deals with the particle distribution. */
+	private ParticleDataManager pdm;
 
-  /*
-   * Associa pontos de integração com propriedades de partículas ou da matriz
-   */
-  private NonConformMeshMultiphaseElementTreatTypeSetuper setuper; //herda de HeterogeneitySetuper
+	/*
+	 * Associa pontos de integração com propriedades de partículas ou da matriz
+	 */
+	private NonConformMeshMultiphaseElementTreatTypeSetuper setuper; //herda de HeterogeneitySetuper
 
-  /* 
-   * Classe que cria a HEDS. Instanciar para RandomDistribution
-   */
+	/* 
+	 * Classe que cria a HEDS. Instanciar para RandomDistribution
+	 */
 
-  private RandomDistribution nodalDistribution;
+	private RandomDistribution nodalDistribution;
 
-  //private NodalDistributionStrategy nodalDistribution;
+	//private NodalDistributionStrategy nodalDistribution;
 
-  /*
-   * Tranforma a HEDS em um fem model
-   * Instanciar para PlaneStaticAnalisys 
-   */
-  private Combinable comb;
+	/*
+	 * Tranforma a HEDS em um fem model
+	 * Instanciar para PlaneStaticAnalisys 
+	 */
+	private Combinable comb;
 
-  /**
-   * Method that returns a RVE. 
-   * @param rveSize size of the RVE
-   * @param distributionType "Continuous" or "Prescribed".
-   * @param mappingType "Transfinite" or "Random"
-   * @param minSieveSize  minimum sieve size.
-   * @param maxSieveSize maximum sieve size.
-   * @param fullerExp Fuller's curve exponent 
-   * @param particleFraction Particle's fraction (area or volume fraction of particles). For coarse aggregates in concrete: ~0.4-0.5 (see Wang et al. (1999)).
-   * @param distributionFactor Factor which determines the minimum width of matrix around the particles.
-   * @param particleType The type of particles used. i.e.: SphericalParticle.
-   * @param matrixE Matrix's materiass's Young's modulus.
-   * @param matrixNu Matrix's material's Poisson's coefficient.
-   * @param particlesE Particles's materiass's Young's modulus.
-   * @param particlesNu Particles's material's Poisson's coefficient.
-   * @return
-   */
-  public PlaneRepresentativeVolumeElement generateRve(double rveSize, String distributionType, String mappingType, double minSieveSize, 
-      double maxSieveSize, double elementSize, double fullerExp, double particleFraction, double distributionFactor, String particleType,
-      double matrixE, double matrixNu, double particlesE, double particlesNu) {
+	/**
+	 * Method that returns a RVE. 
+	 * @param rveSize size of the RVE
+	 * @param distributionType "Continuous" or "Prescribed".
+	 * @param mappingType "Transfinite" or "Random"
+	 * @param minSieveSize  minimum sieve size.
+	 * @param maxSieveSize maximum sieve size.
+	 * @param fullerExp Fuller's curve exponent 
+	 * @param particleFraction Particle's fraction (area or volume fraction of particles). For coarse aggregates in concrete: ~0.4-0.5 (see Wang et al. (1999)).
+	 * @param distributionFactor Factor which determines the minimum width of matrix around the particles.
+	 * @param particleType The type of particles used. i.e.: SphericalParticle.
+	 * @param matrixE Matrix's materiass's Young's modulus.
+	 * @param matrixNu Matrix's material's Poisson's coefficient.
+	 * @param particlesE Particles's materiass's Young's modulus.
+	 * @param particlesNu Particles's material's Poisson's coefficient.
+	 * @return
+	 */
+	public PlaneRepresentativeVolumeElement generateRve(double rveSize, String distributionType, String mappingType, double minSieveSize, 
+			double maxSieveSize, double elementSize, double fullerExp, double particleFraction, double distributionFactor, String particleType,
+			double matrixE, double matrixNu, double particlesE, double particlesNu) {
 
-    //Setting the half-edge data structure
-    //1 - Setting the half-edge boundary
-    double xmax = rveSize / 2;
-    double ymax = rveSize / 2;
-    double xmin = - rveSize / 2;
-    double ymin = - rveSize / 2;
+		//Setting the half-edge data structure
+		//1 - Setting the half-edge boundary
+		double xmax = rveSize / 2;
+		double ymax = rveSize / 2;
+		double xmin = - rveSize / 2;
+		double ymin = - rveSize / 2;
 
-    IPoint3d pointA = new IPoint3d(xmin, ymin, 0.0);
-    Vertex vertexA = new Vertex("a", pointA);
+		IPoint3d pointA = new IPoint3d(xmin, ymin, 0.0);
+		Vertex vertexA = new Vertex("a", pointA);
 
-    IPoint3d pointB = new IPoint3d(xmax, ymin, 0.0);
-    Vertex vertexB = new Vertex("b", pointB);
+		IPoint3d pointB = new IPoint3d(xmax, ymin, 0.0);
+		Vertex vertexB = new Vertex("b", pointB);
 
-    IPoint3d pointC = new IPoint3d(xmax, ymax, 0.0);
-    Vertex vertexC = new Vertex("c", pointC);
+		IPoint3d pointC = new IPoint3d(xmax, ymax, 0.0);
+		Vertex vertexC = new Vertex("c", pointC);
 
-    IPoint3d pointD = new IPoint3d(xmin, ymax, 0.0);
-    Vertex vertexD = new Vertex("d", pointD);
+		IPoint3d pointD = new IPoint3d(xmin, ymax, 0.0);
+		Vertex vertexD = new Vertex("d", pointD);
 
-    LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
-    verticesList.add(vertexA);
-    verticesList.add(vertexB);
-    verticesList.add(vertexC);
-    verticesList.add(vertexD);
+		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+		verticesList.add(vertexA);
+		verticesList.add(vertexB);
+		verticesList.add(vertexC);
+		verticesList.add(vertexD);
 
-    HalfEdgeDataStructure boundary = new HalfEdgeDataStructure();
-    boundary.fillHalfEdgeDataStructureFromFace(verticesList, "boundary");
+		HalfEdgeDataStructure boundary = new HalfEdgeDataStructure();
+		boundary.fillHalfEdgeDataStructureFromFace(verticesList, "boundary");
 
 
-    
-    comb = new PlaneStaticAnalysis("PlaneStress");
-    //2 - Filling the RVE half-edge data structure
-    
-    HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
-    
-    if (mappingType.equals("Random")) { //Random distribution
-      nodalDistribution = new RandomDistribution();
-      nodalDistribution.setSubdivisionSize(elementSize);
-      heds = nodalDistribution.generateVertices(boundary);
-      
-      //Setting the triangular shape function into the combinable
-      ArrayList<Shape> shapes = new ArrayList<Shape>();
-      shapes.add(new T3());
-      comb.setShapeList(shapes);
-      
-    } else if (mappingType.equals("Transfinite")) { //Transfinite mapping
-      int numberOfDivisions = (int) (rveSize / elementSize);
-      Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0).getEdge(), numberOfDivisions);
-      Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(1).getEdge(), numberOfDivisions);
-      Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(2).getEdge(), numberOfDivisions);
-      TransfiniteMapping transfiniteMapping = new TransfiniteMapping(boundary);
-      transfiniteMapping.generateMesh();
-      heds = transfiniteMapping.getNewDataStructure();
-      
-      //Setting the Q4 shape function into the combinable
-      ArrayList<Shape> shapes = new ArrayList<Shape>();
-      shapes.add(new Q4());
-      comb.setShapeList(shapes);
-    }
 
-    //Creating the FEM model
-    
-    Material mat1 = new LinearElasticIsotropic();
-    mat1.setLabel("matrix");
-    mat1.setMaterialValues(LinearElasticIsotropic.ELASTICITY, matrixE);
-    mat1.setMaterialValues(LinearElasticIsotropic.POISSON, matrixNu);
+		comb = new PlaneStaticAnalysis("PlaneStress");
+		//2 - Filling the RVE half-edge data structure
 
-    Material mat2 = new LinearElasticIsotropic();
-    mat2.setLabel("particle");
-    mat2.setMaterialValues(LinearElasticIsotropic.ELASTICITY, particlesE);
-    mat2.setMaterialValues(LinearElasticIsotropic.POISSON, particlesNu);
+		HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
 
-    ArrayList<String> matLabels = new ArrayList<String>();
-    matLabels.add(mat1.getLabel());
-    matLabels.add(mat2.getLabel());
+		if (mappingType.equals("Random")) { //Random distribution
+			nodalDistribution = new RandomDistribution();
+			nodalDistribution.setSubdivisionSize(elementSize);
+			heds = nodalDistribution.generateVertices(boundary);
 
-    PrescribedDegeneration matrixDegeneration = new PrescribedDegeneration();
-    matrixDegeneration.setLabel("matrix-degeneration");
-    matrixDegeneration.setOriginalLabel(matrixDegeneration.getLabel());
-    matrixDegeneration.setMaterial(mat1);    
+			//Setting the triangular shape function into the combinable
+			ArrayList<Shape> shapes = new ArrayList<Shape>();
+			shapes.add(new T3());
+			comb.setShapeList(shapes);
 
-    PrescribedDegeneration particleDegeneration = new PrescribedDegeneration();
-    particleDegeneration.setLabel("particle-degeneration");
-    particleDegeneration.setOriginalLabel(particleDegeneration.getLabel());
-    particleDegeneration.setMaterial(mat2);
+		} else if (mappingType.equals("Transfinite")) { //Transfinite mapping
+			int numberOfDivisions = (int) (rveSize / elementSize);
+			Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(0).getEdge(), numberOfDivisions);
+			Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(1).getEdge(), numberOfDivisions);
+			Divisions.setNumberOfDivisions(boundary.getFacesList().getFirst().getLoopList().getFirst().getHalfEdgeList().get(2).getEdge(), numberOfDivisions);
+			TransfiniteMapping transfiniteMapping = new TransfiniteMapping(boundary);
+			transfiniteMapping.generateMesh();
+			heds = transfiniteMapping.getNewDataStructure();
 
-    comb.setConstitutiveModelLabel(PlaneStaticAnalysis.LINEAR_ANALYSIS);
-    comb.setAnalysisModel(PlaneStress.class.getSimpleName());
-    comb.setProblemDriver(new Parametric());
+			//Setting the Q4 shape function into the combinable
+			ArrayList<Shape> shapes = new ArrayList<Shape>();
+			shapes.add(new Q4());
+			comb.setShapeList(shapes);
+		}
 
-    //Verificar este trecho
-    comb.addDegeneration(matrixDegeneration.getLabel(), PrescribedDegeneration.class.getSimpleName(), matrixDegeneration.getDegenerationValues());
-    ((PrescribedDegeneration) comb.getDegenerationsMap().get(matrixDegeneration.getLabel())).setMaterial(mat1);
+		//Creating the FEM model
 
-    ListIterator<Face> faces = heds.getFacesList().listIterator();
+		Material mat1 = new LinearElasticIsotropic();
+		mat1.setLabel("matrix");
+		mat1.setMaterialValues(LinearElasticIsotropic.ELASTICITY, matrixE);
+		mat1.setMaterialValues(LinearElasticIsotropic.POISSON, matrixNu);
 
-    while (faces.hasNext()) {
-      faces.next().setValue("DEGENERATION", matrixDegeneration.getLabel());
-    }
+		Material mat2 = new LinearElasticIsotropic();
+		mat2.setLabel("particle");
+		mat2.setMaterialValues(LinearElasticIsotropic.ELASTICITY, particlesE);
+		mat2.setMaterialValues(LinearElasticIsotropic.POISSON, particlesNu);
 
-    FemModel model = comb.buildFemModel(heds);
-    model.init();
-    System.out.println("FEM model created");
+		ArrayList<String> matLabels = new ArrayList<String>();
+		matLabels.add(mat1.getLabel());
+		matLabels.add(mat2.getLabel());
 
-//    model.add(matrixDegeneration);
-    model.add(particleDegeneration);
-//    model.add(mat1);
-    model.add(mat2);
+		PrescribedDegeneration matrixDegeneration = new PrescribedDegeneration();
+		matrixDegeneration.setLabel("matrix-degeneration");
+		matrixDegeneration.setOriginalLabel(matrixDegeneration.getLabel());
+		matrixDegeneration.setMaterial(mat1);    
 
-    ArrayList<String> degLabels = new ArrayList<String>();
-    degLabels.add(matrixDegeneration.getLabel());
-    degLabels.add(particleDegeneration.getLabel());
+		PrescribedDegeneration particleDegeneration = new PrescribedDegeneration();
+		particleDegeneration.setLabel("particle-degeneration");
+		particleDegeneration.setOriginalLabel(particleDegeneration.getLabel());
+		particleDegeneration.setMaterial(mat2);
 
-    //TODO include condition to allow analysis of a homogeneous RVE
-    if (true) {
-      //Generating the particle distribution
-      pdm = new ParticleDataManager();
+		comb.setConstitutiveModelLabel(PlaneStaticAnalysis.LINEAR_ANALYSIS);
+		comb.setAnalysisModel(PlaneStress.class.getSimpleName());
+		comb.setProblemDriver(new Parametric());
 
-      pdm.setHalfEdgeDataStructure(heds);
-      pdm.setDistributionType(distributionType);
-      pdm.setMinSieveSize(minSieveSize);
-      pdm.setMaxSieveSize(maxSieveSize);
-      pdm.setDistributionFactor(distributionFactor);
-      pdm.setParticleType(particleType);
-      pdm.setFullerExp(fullerExp);
-      pdm.setParticleFraction(particleFraction);
-      pdm.setDegenerationLabels(degLabels);
-      pdm.setMaterialLabels(matLabels);
-      pdm.setModel(model);
+		//Verificar este trecho
+		comb.addDegeneration(matrixDegeneration.getLabel(), PrescribedDegeneration.class.getSimpleName(), matrixDegeneration.getDegenerationValues());
+		((PrescribedDegeneration) comb.getDegenerationsMap().get(matrixDegeneration.getLabel())).setMaterial(mat1);
 
-      pdm.init(); //Or pdm.takeAndPlace
-      System.out.println("Take and Place completed");
+		ListIterator<Face> faces = heds.getFacesList().listIterator();
 
-      //Modifying the Gauss's points material values
-      setuper = new NonConformMeshMultiphaseElementTreatTypeSetuper();
-      setuper.setUp(model, pdm);
-      System.out.println("Degeneration setup completed");
-    }
+		while (faces.hasNext()) {
+			faces.next().setValue("DEGENERATION", matrixDegeneration.getLabel());
+		}
 
-    //Setting and returning the RVE
-    PlaneRepresentativeVolumeElement rve = new PlaneRepresentativeVolumeElement(model);
+		FemModel model = comb.buildFemModel(heds);
+		
+		if (mappingType.equals("Random")) {
+			int[] intOrd = {4, 0, 0};
+			ListIterator<Element> elements = model.getElementsList().listIterator();
+			while (elements.hasNext()) {
+				ParametricElement element = (ParametricElement) elements.next();
+				element.setIntegrationOrder(intOrd);
+			}
+		}
+		
+		model.init();
+		System.out.println("FEM model created");
 
-    return rve;
+		//    model.add(matrixDegeneration);
+		model.add(particleDegeneration);
+		//    model.add(mat1);
+		model.add(mat2);
 
-  }
+		ArrayList<String> degLabels = new ArrayList<String>();
+		degLabels.add(matrixDegeneration.getLabel());
+		degLabels.add(particleDegeneration.getLabel());
+
+		//TODO include condition to allow analysis of a homogeneous RVE
+		if (true) {
+			//Generating the particle distribution
+			pdm = new ParticleDataManager();
+
+			pdm.setHalfEdgeDataStructure(heds);
+			pdm.setDistributionType(distributionType);
+			pdm.setMinSieveSize(minSieveSize);
+			pdm.setMaxSieveSize(maxSieveSize);
+			pdm.setDistributionFactor(distributionFactor);
+			pdm.setParticleType(particleType);
+			pdm.setFullerExp(fullerExp);
+			pdm.setParticleFraction(particleFraction);
+			pdm.setDegenerationLabels(degLabels);
+			pdm.setMaterialLabels(matLabels);
+			pdm.setModel(model);
+
+			pdm.init(); //Or pdm.takeAndPlace
+			System.out.println("Take and Place completed");
+
+			//Modifying the Gauss's points material values
+			setuper = new NonConformMeshMultiphaseElementTreatTypeSetuper();
+			setuper.setUp(model, pdm);
+			System.out.println("Degeneration setup completed");
+		}
+
+		//Setting and returning the RVE
+		PlaneRepresentativeVolumeElement rve = new PlaneRepresentativeVolumeElement(model);
+
+		return rve;
+
+	}
 
 }

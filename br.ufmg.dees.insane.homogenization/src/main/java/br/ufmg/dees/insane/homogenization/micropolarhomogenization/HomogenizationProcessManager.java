@@ -54,8 +54,8 @@ public class HomogenizationProcessManager {
     
     String distributionType = MesoModelTags.CONTINUOUS;
     
-    String mappingType = "Transfinite"; //Transfinite or Random
-//    String mappingType = "Random";
+//    String mappingType = "Transfinite"; //Transfinite or Random
+    String mappingType = "Random";
     
     double elementSize = 5;
     
