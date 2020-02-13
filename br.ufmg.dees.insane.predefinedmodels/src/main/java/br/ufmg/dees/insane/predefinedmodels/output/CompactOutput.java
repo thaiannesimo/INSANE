@@ -979,186 +979,65 @@ public class CompactOutput {
 //
 //  }
   
-//  private static void writeTempFile(Model model, String path, int currentStep, double loadFactorTotal) {
-//    
-//    DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
-//    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-//    fsym.setDecimalSeparator('.');
-//    fmt.setDecimalFormatSymbols(fsym);
-//
-//    String r = "";
-//    String disp = "";
-//    
-//    double displParam = 0.3;
-//    
-//    ArrayList<Double> array4 = new ArrayList<>();
-//    ArrayList<Double> array5 = new ArrayList<>();
-//
-//    for (Element element : model.getElementsList()) {
-//
-//      BemElement be = ((BemElement) element);
-//
-//      if (be.getLabel().equals("E4")) {
-//        
-//        for (int i = 0; i < element.getIncidence().size(); i++) {
-//          
-//          if (element.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
-//            
-//            if (element.getIncidence().get(i).getNode().getLabel().equals("4")) {
-//              
-//              array4 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
-//                  .getDoublePointValue();
-//
-//            } else if (element.getIncidence().get(i).getNode().getLabel().equals("5")) {
-//              
-//              array5 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
-//                  .getDoublePointValue();
-//
-//            }
-//            
-//          }
-//
-//        }
-//        
-//      }
-//      
-//    }
-//    
-//    r += fmt.format(loadFactorTotal * displParam);
-//    r += " \t";
-//    
-//    r += fmt.format(array4.get(0));
-//    r += " \t";
-//
-//    r += fmt.format(array5.get(0));
-//    r += " \t";
-//      
-//
-//    try {
-//
-//      (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-//      File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "traction_results.txt");
-//
-//      if (file.exists() && currentStep == 0) {
-//        file.delete();
-//      }
-//
-//      if (currentStep == 0) {
-//
-//        FileWriter fstream = new FileWriter(file);
-//        BufferedWriter out = new BufferedWriter(fstream);
-//        out.write("Traction results:" + "\n\n");
-//        String spaces22 = "                      ";
-//        String spaces23 = "                    ";
-//        out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX4 " + spaces23 + "RX5"
-//            + "\n");
-//        out.close();
-//
-//      }
-//
-//      FileWriter fstream = new FileWriter(file, true);
-//      BufferedWriter out = new BufferedWriter(fstream);
-//
-//      String s = " " + currentStep + " \t" + fmt.format(loadFactorTotal) + " \t" + r;
-//
-//      out.write(s + "\n");
-//
-//      out.close();
-//
-//    } catch (IOException e) {
-//      throw new UnsupportedOperationException("Exception.");
-//    }
-//
-//  }
-
-  /**
-   * Temporary write file.
-   * 
-   * @param model A model.
-   * @param path A string.
-   * @param currentStep An integer.
-   * @param loadFactorTotal A double.
-   */
-  @SuppressWarnings("unused")
   private static void writeTempFile(Model model, String path, int currentStep, double loadFactorTotal) {
-
-    double tol = 0.000001;
-
-    double b = 60.0;
-    double t = 10.0;
     
-    double displParam = 0.2;
-    
-    int numClampedElem = 0;
-
     DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
     DecimalFormatSymbols fsym = new DecimalFormatSymbols();
     fsym.setDecimalSeparator('.');
     fmt.setDecimalFormatSymbols(fsym);
 
-    double[] reaction = new double[model.getGlobalAnalysisModel().getDominion()];
-
     String r = "";
     String disp = "";
+    
+    double displParam = 0.04;
+    
+    ArrayList<Double> array4 = new ArrayList<>();
+    ArrayList<Double> array5 = new ArrayList<>();
 
-    for (int i = 0; i < model.getElementsList().size(); i++) {
+    for (Element element : model.getElementsList()) {
 
-      BemElement be = (BemElement) model.getElementsList().get(i);
-      
-      if (be.isActive() && !be.isInternal()) {
+      BemElement be = ((BemElement) element);
+
+      if (be.getLabel().equals("E2")) {
         
-        int clampedElemNodes = 0;
-        
-        for (int j = 0; j < be.getIncidence().size(); j++) {
+        for (int i = 0; i < element.getIncidence().size(); i++) {
           
-          if (be.getIncidence().get(j).getNode().getPoint().getY() < 0.0 + tol
-              && be.getIncidence().get(j).getNode().getPoint().getX() > 0.0 + tol 
-              && be.getIncidence().get(j).getNode().getPoint().getX() < b - tol) {
-            clampedElemNodes++;
+          if (element.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
+            
+            if (element.getIncidence().get(i).getNode().getLabel().equals("2")) {
+              
+              array4 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
+                  .getDoublePointValue();
+
+            } else if (element.getIncidence().get(i).getNode().getLabel().equals("3")) {
+              
+              array5 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
+                  .getDoublePointValue();
+
+            }
+            
           }
-          
+
         }
         
-        if (clampedElemNodes == be.getIncidence().size()) {
-          
-          numClampedElem++;
-          
-          for (int j = 0; j < be.getIncidence().size(); j++) {
-            for (int k = 0; k < reaction.length; k++ ) {
-              
-              if (be.getIncidence().get(j).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
-                reaction[k] += (-1.0 / be.getIncidence().size()) * b * t * be.getIncidence().get(j)
-                    .getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue().get(k) / 1000.0;
-              }
-              
-            }          
-          }
-          
-        }      
-        
       }
-
-    }
-    
-    for (int i = 0; i < reaction.length; i++) {
-
-      reaction[i] = reaction[i] / numClampedElem;
-      r += fmt.format(reaction[i]);
-      r += " \t";
       
     }
+    
+    r += fmt.format(loadFactorTotal * displParam);
+    r += " \t";
+    
+    r += fmt.format(array4.get(0));
+    r += " \t";
 
-    disp += fmt.format(loadFactorTotal * displParam);
-    disp += " \t";
-
-    System.out.println("\n Displacement = " + loadFactorTotal * displParam);
-    System.out.println(" Reaction - Rx = " + reaction[0]);
-    System.out.println(" Reaction - Ry = " + reaction[1] + "\n");
+    r += fmt.format(array5.get(0));
+    r += " \t";
+      
 
     try {
 
       (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
-      File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "reaction_results.txt");
+      File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "traction_results.txt");
 
       if (file.exists() && currentStep == 0) {
         file.delete();
@@ -1168,9 +1047,10 @@ public class CompactOutput {
 
         FileWriter fstream = new FileWriter(file);
         BufferedWriter out = new BufferedWriter(fstream);
-        out.write("Reaction results:" + "\n\n");
+        out.write("Traction results:" + "\n\n");
         String spaces22 = "                      ";
-        out.write(" " + "Step" + "    " + "LF" + spaces22 + "UY" + spaces22 + "RX" + spaces22 + "RY" + spaces22 + "RZ"
+        String spaces23 = "                    ";
+        out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX2 " + spaces23 + "RX3"
             + "\n");
         out.close();
 
@@ -1179,7 +1059,7 @@ public class CompactOutput {
       FileWriter fstream = new FileWriter(file, true);
       BufferedWriter out = new BufferedWriter(fstream);
 
-      String s = " " + currentStep + " \t" + fmt.format(loadFactorTotal) + " \t" + disp + r;
+      String s = " " + currentStep + " \t" + fmt.format(loadFactorTotal) + " \t" + r;
 
       out.write(s + "\n");
 
@@ -1190,6 +1070,126 @@ public class CompactOutput {
     }
 
   }
+
+//  /**
+//   * Temporary write file.
+//   * 
+//   * @param model A model.
+//   * @param path A string.
+//   * @param currentStep An integer.
+//   * @param loadFactorTotal A double.
+//   */
+//  @SuppressWarnings("unused")
+//  private static void writeTempFile(Model model, String path, int currentStep, double loadFactorTotal) {
+//
+//    double tol = 0.000001;
+//
+//    double b = 60.0;
+//    double t = 10.0;
+//    
+//    double displParam = 0.2;
+//    
+//    int numClampedElem = 0;
+//
+//    DecimalFormat fmt = new DecimalFormat("0.0000000000E00");
+//    DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+//    fsym.setDecimalSeparator('.');
+//    fmt.setDecimalFormatSymbols(fsym);
+//
+//    double[] reaction = new double[model.getGlobalAnalysisModel().getDominion()];
+//
+//    String r = "";
+//    String disp = "";
+//
+//    for (int i = 0; i < model.getElementsList().size(); i++) {
+//
+//      BemElement be = (BemElement) model.getElementsList().get(i);
+//      
+//      if (be.isActive() && !be.isInternal()) {
+//        
+//        int clampedElemNodes = 0;
+//        
+//        for (int j = 0; j < be.getIncidence().size(); j++) {
+//          
+//          if (be.getIncidence().get(j).getNode().getPoint().getY() < 0.0 + tol
+//              && be.getIncidence().get(j).getNode().getPoint().getX() > 0.0 + tol 
+//              && be.getIncidence().get(j).getNode().getPoint().getX() < b - tol) {
+//            clampedElemNodes++;
+//          }
+//          
+//        }
+//        
+//        if (clampedElemNodes == be.getIncidence().size()) {
+//          
+//          numClampedElem++;
+//          
+//          for (int j = 0; j < be.getIncidence().size(); j++) {
+//            for (int k = 0; k < reaction.length; k++ ) {
+//              
+//              if (be.getIncidence().get(j).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
+//                reaction[k] += (-1.0 / be.getIncidence().size()) * b * t * be.getIncidence().get(j)
+//                    .getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue().get(k) / 1000.0;
+//              }
+//              
+//            }          
+//          }
+//          
+//        }      
+//        
+//      }
+//
+//    }
+//    
+//    for (int i = 0; i < reaction.length; i++) {
+//
+//      reaction[i] = reaction[i] / numClampedElem;
+//      r += fmt.format(reaction[i]);
+//      r += " \t";
+//      
+//    }
+//
+//    disp += fmt.format(loadFactorTotal * displParam);
+//    disp += " \t";
+//
+//    System.out.println("\n Displacement = " + loadFactorTotal * displParam);
+//    System.out.println(" Reaction - Rx = " + reaction[0]);
+//    System.out.println(" Reaction - Ry = " + reaction[1] + "\n");
+//
+//    try {
+//
+//      (new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\")).mkdirs();
+//      File file = new File(Solver.MAIN_FOLDER + "RESULTS\\" + path + "\\", "reaction_results.txt");
+//
+//      if (file.exists() && currentStep == 0) {
+//        file.delete();
+//      }
+//
+//      if (currentStep == 0) {
+//
+//        FileWriter fstream = new FileWriter(file);
+//        BufferedWriter out = new BufferedWriter(fstream);
+//        out.write("Reaction results:" + "\n\n");
+//        String spaces22 = "                      ";
+//        out.write(" " + "Step" + "    " + "LF" + spaces22 + "UY" + spaces22 + "RX" + spaces22 + "RY" + spaces22 + "RZ"
+//            + "\n");
+//        out.close();
+//
+//      }
+//
+//      FileWriter fstream = new FileWriter(file, true);
+//      BufferedWriter out = new BufferedWriter(fstream);
+//
+//      String s = " " + currentStep + " \t" + fmt.format(loadFactorTotal) + " \t" + disp + r;
+//
+//      out.write(s + "\n");
+//
+//      out.close();
+//
+//    } catch (IOException e) {
+//      throw new UnsupportedOperationException("Exception.");
+//    }
+//
+//  }
 
   /**
    * @param model A Model.

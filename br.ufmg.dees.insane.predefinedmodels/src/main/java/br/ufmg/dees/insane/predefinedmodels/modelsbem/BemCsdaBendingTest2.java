@@ -61,7 +61,7 @@ public class BemCsdaBendingTest2 extends BemModelInstance {
   private static double dE = 30000.0;
   private static double dNu = 0.2;
 
-  private static double ft = 3.0;
+  private static double ft = 2.999;
   private static double gf = 0.1;
 
   private static double l = 200.0;
