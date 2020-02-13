@@ -142,6 +142,16 @@ public class StaticEquilibriumPath extends EquilibriumPath {
       }
 
       System.out.println("\n Step: " + this.getCurrentStep() + "/" + this.getNumMaxSteps());
+      
+      // --- Gambiarra to change loads:
+      
+      if (this.getCurrentStep() == 6) {
+        
+        this.step.setProportionalLoad(this.getAssembler().setProportionalLoadToChangeLoad());        
+        
+      }
+      
+      // --- Gambiarra finished.
 
       iterativeStrategy[cont].setStep(step);
       step.setLabel(this.getCurrentStep());

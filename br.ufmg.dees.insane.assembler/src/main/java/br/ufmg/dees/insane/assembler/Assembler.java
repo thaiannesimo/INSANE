@@ -777,6 +777,14 @@ public interface Assembler {
    * @throws Exception An Exception can be thrown.
    */
   public abstract IVector setProportionalLoad() throws Exception;
+  
+  /**
+   * Sets the ProportionalLoad to change a load.
+   * 
+   * @return The new proportional load
+   * @throws Exception An Exception can be thrown.
+   */
+  public abstract IVector setProportionalLoadToChangeLoad() throws Exception;
 
   /**
    * Sets a constant load.

@@ -970,6 +970,25 @@ public class BemImplicit extends BemAssembler {
     return p;
 
   }
+  
+  //--- Gambiarra to change loads:
+  
+  public IVector setProportionalLoadToChangeLoad() throws Exception {
+   
+    // Doing the Gambiarra:
+    
+    this.getModel().getNodesList().get(1).getNodeValues(Node.PRE_STATE_VARIABLE).setPointValueAsDouble(0, 0.08);
+    IVector vXp = getXp();
+    
+    // Gambiarra ok.      
+    
+    IVector p = new IVector(getSizeOfS());
+    p = getmNs().mul(vXp);
+    return p;
+    
+  }
+  
+  // --- Gambiarra finished.
 
   @Override
   public IVector setProportionalLoad(double time) throws Exception {

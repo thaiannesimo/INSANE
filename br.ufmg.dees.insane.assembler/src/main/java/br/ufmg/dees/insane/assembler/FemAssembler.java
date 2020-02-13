@@ -2830,4 +2830,10 @@ public class FemAssembler implements Assembler, Serializable {
       element.setIterationEnd();
     }
   }
+
+  @Override
+  public IVector setProportionalLoadToChangeLoad() throws Exception {
+    // TODO Auto-generated method stub
+    return null;
+  }
 }
