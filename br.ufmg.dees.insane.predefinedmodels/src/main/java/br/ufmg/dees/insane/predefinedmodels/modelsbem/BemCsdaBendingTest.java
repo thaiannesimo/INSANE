@@ -54,35 +54,22 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.util.ArrayList;
 
-/** This class represents a three point bending problem of a Notched beam.
- *  Reference: Petersson, P. E., (1981), Crack growth and development
- *              of fracture zones in plain concrete and similar materials,
- *              Tech. Report, TVBM-1006, Division of Building Materials,
- *              Lund Institute of Technology, Lund, Sweden.
+/** 
  * */
 public class BemCsdaBendingTest extends BemModelInstance {
 
-//  private static double dE = 30000.0;
-//  private static double dNu = 0.2;
-//
-//  private static double ft = 3.0;
-//  private static double gf = 0.1;
-  
-  private static double dE = 100.0;
-  private static double dNu = 0.1;
+  private static double dE = 30000.0;
+  private static double dNu = 0.2;
 
-  private static double ft = 1.0;
+  private static double ft = 3.0;
   private static double gf = 0.1;
 
-  private static Double l = 1.0;
-  private static Double w = l;
+
+  private static Double l = 200.0;
+  private static Double w = 10.0;
 
   private static int neL = 1;
   private static int neW = 1;
-
-  private static double q = 1.00;
-
-  private static Double[] dispCtrlParameters = new Double[] { 3., 1., +0.1 };
   
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -99,19 +86,19 @@ public class BemCsdaBendingTest extends BemModelInstance {
     GeometryCorner c01 = new GeometryCorner("c01", Mesh.BPV_TT, new IPoint3d(0.0, 0.0)); 
     cornersGeometryI.add(c01);
     
-    GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FT, new IPoint3d(w, 0.0)); 
+    GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FF, new IPoint3d(w, 0.0)); 
     cornersGeometryI.add(c02);
     
-    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FT, new IPoint3d(w+l, 0.0)); 
+    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FF, new IPoint3d(l - w, 0.0)); 
     cornersGeometryI.add(c03);
     
-    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_TT, new IPoint3d(2*w+l, 0.0)); 
+    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_TT, new IPoint3d(l, 0.0)); 
     cornersGeometryI.add(c04);
     
-    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_TF, new IPoint3d(2*w+l, l)); 
+    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_TF, new IPoint3d(l, l)); 
     cornersGeometryI.add(c05);
     
-    GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(l+w, l)); 
+    GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(l - w, l)); 
     cornersGeometryI.add(c06);
     
     GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, new IPoint3d(w, l)); 
@@ -185,32 +172,6 @@ public class BemCsdaBendingTest extends BemModelInstance {
   @Override
   public void setParticularBoundaryConditions(ArrayList<BemMesh> mesh) {
 
-/*    BemModel model = mesh.get(0).getModel();
-    
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
-        model, new IPoint3d(0.0, 0.0), Mesh.BPV_TT);
-    
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
-        model, new IPoint3d(a, 0.0), Mesh.BPV_FT);
-    
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
-        model, new IPoint3d(a + w, 0.0), Mesh.BPV_FT);
-    
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
-        model, new IPoint3d(2*a + w, 0.0), Mesh.BPV_FT);
-    
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
-        model, new IPoint3d(2*a + w, h), Mesh.BPV_FT);
-    
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
-        model, new IPoint3d(a, h), Mesh.BPV_FT);
-    
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
-        model, new IPoint3d(a + w, h), Mesh.BPV_FT);
-    
-   BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
-        model, new IPoint3d(0.0, h), Mesh.BPV_TT);*/
-
   }
 
   @Override
@@ -218,11 +179,11 @@ public class BemCsdaBendingTest extends BemModelInstance {
 
     BemModel model = mesh.get(0).getModel();
 
-    double[] dDisp1 = new double[] { 0.300, 0.0 };
-    double[] dDisp2 = new double[] { 0.315, 0.0 };
+    double[] dDisp1 = new double[] { 0.08, 0.0 };
+    double[] dDisp2 = new double[] { 0.04, 0.0 };
     
     BemLoadings.applyLinearVaryingDisplacementOnEdge(dDisp1, dDisp2, Geometry.getGeometryEdge("edgeC04C05", mesh.get(0).getEdgesGeometry()), model);
-    //BemLoadings.applyConstantDisp(dDisp1, Geometry.getGeometryEdge("edgeC04C05", mesh.get(0).getEdgesGeometry()), model);
+
   }
 
   @Override
@@ -231,7 +192,7 @@ public class BemCsdaBendingTest extends BemModelInstance {
     double tol = 0.001;
 
     double x1 = w - tol;
-    double x2 = w + l + tol;
+    double x2 = l - w + tol;
     double y1 = 0.0 - tol;
     double y2 = 0.0 + tol;
 
@@ -291,10 +252,6 @@ public class BemCsdaBendingTest extends BemModelInstance {
   @Override
   public void setModelIdentification(BemModel model) {
 
-    //model.setLabel(model.getLabel() + "_" + "l" + l.intValue() + "h" 
-   //     + h + "w" + (int) w + "a" + a);
-   // setFactorLessCode("");
-
   }
 
   @Override
@@ -341,18 +298,6 @@ public class BemCsdaBendingTest extends BemModelInstance {
       return true;
     }
 
-    return false;
-
-  }
-
-  @Override
-  public boolean setIterativeStrategyParameters(StaticEquilibriumPath solution) {
-
-    if (Solver.getIterativeStrategy().equals(IterativeStrategySelector.DISPLACEMENT_CONTROL)) {
-      IterativeStrategySelector
-        .setUpDisplacementControlIterativeStrategy(solution, dispCtrlParameters);
-      return true;
-    }
     return false;
 
   }

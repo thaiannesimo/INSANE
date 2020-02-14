@@ -786,6 +786,9 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       IMatrix dfdu = this.getTangOpForInterfaceEquilibriumEqEvaluation();
       duJump.set(new LinearEquationSystems().croutSolver(dfdu, f));
       displJump.add(duJump);
+      
+      //System.out.print("\n\n");
+     // System.out.print(displJump.norm());
 
       if (displJump.norm() > zero) {
         if ((duJump.norm() / displJump.norm()) < tolerance) {
@@ -1989,12 +1992,12 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
 
     IVector normal = new IVector(am.getDominion());
-//    normal.setElement(0, n1);
-//    normal.setElement(1, n2);
+    normal.setElement(0, n1);
+    normal.setElement(1, n2);
     //---------------------------------
-    normal.setElement(0, +1.0);  
-    normal.setElement(1, 0.0);
-    //---------------------------------
+    //normal.setElement(0, +1.0);  
+    //normal.setElement(1, 0.0);
+    ////---------------------------------
     normal.scale(1.0 / normal.norm());
 
     this.setDiscontinuityNormalVector(normal);

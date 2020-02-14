@@ -1145,7 +1145,7 @@ private static void writeTempFile(Model model, String path, int currentStep, dou
     String r = "";
     String disp = "";
     
-    double displParam = 0.3;
+    double displParam = 0.04;
     
     ArrayList<Double> array4 = new ArrayList<>();
     ArrayList<Double> array5 = new ArrayList<>();
@@ -1203,7 +1203,7 @@ private static void writeTempFile(Model model, String path, int currentStep, dou
 
         FileWriter fstream = new FileWriter(file);
         BufferedWriter out = new BufferedWriter(fstream);
-//        out.write("Traction results:" + "\n\n");
+        out.write("Traction results:" + "\n\n");
         String spaces22 = "                      ";
         String spaces23 = "                    ";
         out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX4 " + spaces23 + "RX5"
