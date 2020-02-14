@@ -66,7 +66,7 @@ public class BemCsdaBendingTest extends BemModelInstance {
 
 
   private static Double l = 200.0;
-  private static Double w = 10.0;
+  private static Double w = 5.0;
 
   private static int neL = 1;
   private static int neW = 1;
@@ -179,8 +179,8 @@ public class BemCsdaBendingTest extends BemModelInstance {
 
     BemModel model = mesh.get(0).getModel();
 
-    double[] dDisp1 = new double[] { 0.08, 0.0 };
-    double[] dDisp2 = new double[] { 0.04, 0.0 };
+    double[] dDisp1 = new double[] { 0.09, 0.0 };
+    double[] dDisp2 = new double[] { 0.08, 0.0 };
     
     BemLoadings.applyLinearVaryingDisplacementOnEdge(dDisp1, dDisp2, Geometry.getGeometryEdge("edgeC04C05", mesh.get(0).getEdgesGeometry()), model);
 
