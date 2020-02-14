@@ -989,7 +989,7 @@ public class CompactOutput {
     String r = "";
     String disp = "";
     
-    double displParam = 0.08;
+    double displParam = 0.06;
     
     ArrayList<Double> array4 = new ArrayList<>();
     ArrayList<Double> array5 = new ArrayList<>();
