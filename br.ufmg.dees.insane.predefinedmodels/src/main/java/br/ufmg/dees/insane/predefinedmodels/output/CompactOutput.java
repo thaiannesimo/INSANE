@@ -989,7 +989,7 @@ public class CompactOutput {
     String r = "";
     String disp = "";
     
-    double displParam = 0.04;
+    double displParam = 0.08;
     
     ArrayList<Double> array4 = new ArrayList<>();
     ArrayList<Double> array5 = new ArrayList<>();
@@ -998,18 +998,18 @@ public class CompactOutput {
 
       BemElement be = ((BemElement) element);
 
-      if (be.getLabel().equals("E2")) {
+      if (be.getLabel().equals("E4")) {
         
         for (int i = 0; i < element.getIncidence().size(); i++) {
           
           if (element.getIncidence().get(i).getElementNodeValues().containsKey(ElementNode.DUAL_VARIABLE)) {
             
-            if (element.getIncidence().get(i).getNode().getLabel().equals("2")) {
+            if (element.getIncidence().get(i).getNode().getLabel().equals("4")) {
               
               array4 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
                   .getDoublePointValue();
 
-            } else if (element.getIncidence().get(i).getNode().getLabel().equals("3")) {
+            } else if (element.getIncidence().get(i).getNode().getLabel().equals("5")) {
               
               array5 = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE)
                   .getDoublePointValue();
@@ -1050,7 +1050,7 @@ public class CompactOutput {
         out.write("Traction results:" + "\n\n");
         String spaces22 = "                      ";
         String spaces23 = "                    ";
-        out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX2 " + spaces23 + "RX3"
+        out.write(" " + "Step" + "   " + "LF" + spaces22 + "Disp" + spaces23 + "RX4 " + spaces23 + "RX5"
             + "\n");
         out.close();
 
