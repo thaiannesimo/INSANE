@@ -136,7 +136,7 @@ public class BemCsdaBendingTest2 extends BemModelInstance {
 
     BemModel model = mesh.get(0).getModel();
 
-    double[] dDisp1 = new double[] { 0.04, 0.0 };
+    double[] dDisp1 = new double[] { 0.08, 0.0 };
     double[] dDisp2 = new double[] { 0.04, 0.0 };
     
     BemLoadings.applyLinearVaryingDisplacementOnEdge(dDisp1, dDisp2, Geometry.getGeometryEdge("edgeC02C03", mesh.get(0).getEdgesGeometry()), model);

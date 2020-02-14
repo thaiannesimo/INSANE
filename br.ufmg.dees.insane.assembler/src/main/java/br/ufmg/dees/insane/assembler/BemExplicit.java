@@ -1015,7 +1015,7 @@ public class BemExplicit extends BemAssembler {
   }
 
   @Override
-  public IVector setProportionalLoadToChangeLoad() throws Exception {
+  public IVector setProportionalLoadToChangeLoad(double load) throws Exception {
     // TODO Auto-generated method stub
     return null;
   }

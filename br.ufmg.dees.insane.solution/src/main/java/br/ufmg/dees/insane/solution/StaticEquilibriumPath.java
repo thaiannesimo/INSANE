@@ -145,9 +145,9 @@ public class StaticEquilibriumPath extends EquilibriumPath {
       
       // --- Gambiarra to change loads:
       
-      if (this.getCurrentStep() == 6) {
+      if (this.getCurrentStep() > 5) {
         
-        this.step.setProportionalLoad(this.getAssembler().setProportionalLoadToChangeLoad());        
+        //this.step.setProportionalLoad(this.getAssembler().setProportionalLoadToChangeLoad(0.04 + 0.008 * (this.getCurrentStep() - 5)));        
         
       }
       
