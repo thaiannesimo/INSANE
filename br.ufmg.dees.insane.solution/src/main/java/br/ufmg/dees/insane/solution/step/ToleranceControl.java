@@ -49,6 +49,13 @@ public class ToleranceControl implements Serializable {
   public ToleranceControl() {
 
   }
+  
+  /**
+   * Creates a new Convergence.
+   */
+  public ToleranceControl(boolean isControled) {
+    this.isControled = isControled;
+  }
 
   /**
    * Returns the tolerance.

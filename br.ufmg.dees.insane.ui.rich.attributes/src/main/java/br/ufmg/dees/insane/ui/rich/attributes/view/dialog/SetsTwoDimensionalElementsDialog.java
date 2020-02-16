@@ -303,15 +303,14 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
 
           internalVertices.add(opMv.getVertex());
         }
-        rightHalfEdge.getInternalVertices().addAll(internalVertices);
-        Collections.reverse(internalVertices);
         leftHalfEdge.getInternalVertices().addAll(internalVertices);
+        Collections.reverse(internalVertices);
+        rightHalfEdge.getInternalVertices().addAll(internalVertices);
       }
 
       ArrayList<Vertex> vertices = new ArrayList<Vertex>();
-      internalVertices = new LinkedList<Vertex>();
       for (int i = 0; i < newDataStructure.getFacesList().size(); i++) {
-        // vertices.clear();
+        vertices.clear();
         for (int j = 0; j < newDataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().size(); j++) {
           vertices.add(newDataStructure.getFacesList().get(i).getLoopList().get(0).getHalfEdgeList().get(j).getVertex());
         }
@@ -322,6 +321,8 @@ public class SetsTwoDimensionalElementsDialog extends JDialog {
           planeAux = qAux;
           planeShape = qShape;
         }
+        
+        internalVertices.clear();
 
         for (int j = (vertices.size() * (lineShape.getNumberOfNodes() - 1)); j < planeShape.getNumberOfNodes(); j++) {
           opMv = new ConstructVertex(newDataStructure);
