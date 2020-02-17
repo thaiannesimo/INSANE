@@ -61,11 +61,6 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
   private String discontinuityType;
 
   /**
-   * Original FEM Shape used to built the interpolant in SGFEM
-   */
-  private Shape originalShape;
-
-  /**
    * String that identifies the discontinuity that belongs to
    * StableDiscontinuousEnrichment
    */
@@ -433,7 +428,7 @@ public class LinearDiscontinuousEnrichment extends EnrichmentType {
 
   @Override
   public void setOriginalShape(Shape originalShape) {
-    this.originalShape = originalShape;
+    // TODO Auto-generated method stube
   }
 
   @Override
