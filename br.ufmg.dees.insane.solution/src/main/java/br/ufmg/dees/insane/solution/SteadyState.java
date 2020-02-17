@@ -286,21 +286,23 @@ public class SteadyState extends Solution implements Observer, Serializable {
         endTime = System.currentTimeMillis();
         System.out.println("Strain Energy took " + (endTime - startTime) + "ms");
         
+        if (this.assembler.getModel().isSifsComputationOn()){
         startTime = System.currentTimeMillis();
         // SIF by JIntegral
-        double thetaCrack = 5.49778714400; //0.78539816300; //3.141592653589793;  
+//        double thetaCrack = 5.49778714400; //0.78539816300; //3.141592653589793;  
         IPoint3d crackTipPoint = new IPoint3d();
-        crackTipPoint.setX(0.353550);
-        crackTipPoint.setY(3.146450);
-        crackTipPoint.setZ(0.0);
+        crackTipPoint.setX(this.assembler.getModel().getCrackTipPoint().getX());
+        crackTipPoint.setY(this.assembler.getModel().getCrackTipPoint().getY());
+        crackTipPoint.setZ(this.assembler.getModel().getCrackTipPoint().getZ());
         double integRadius = 2.0;
         LefmCrackGrowthByGfem sif = new LefmCrackGrowthByGfem();
         sif.setFractureMode(4);
         sif.setIntegralRadiusMultiplier(integRadius);
         sif.setModel(this.assembler.getModel());
-        sif.getCrackPropagationStatus(crackTipPoint, thetaCrack, 2);
+        sif.getCrackPropagationStatus(crackTipPoint, this.assembler.getModel().getTheta0(), 2);
         endTime = System.currentTimeMillis();
         System.out.println("Computation of SIFs took " + (endTime - startTime) + "ms");
+        }
 
     
         //Alternative to compute strain energy (by internal variables, if needed, please do not erase):

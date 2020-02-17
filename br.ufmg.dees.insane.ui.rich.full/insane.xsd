@@ -222,6 +222,7 @@
         <xs:element minOccurs="0" ref="EnrichmentList" />
         <xs:element minOccurs="0" ref="DiscontinuityList" />
         <xs:element minOccurs="0" ref="IsWithCrackPropagation" />
+		<xs:element minOccurs="0" ref="SifsParametersList" />
         <xs:element minOccurs="0" ref="PenaltyParameter" />
         <xs:element minOccurs="0" ref="IntegrationScheme" />
         <xs:element minOccurs="0" ref="VoronoiCellPostProcessor" />
@@ -1357,6 +1358,32 @@
   <xs:element name="crackPropagationType" type="xs:string"/>
   <xs:element name="EnrichmentMethod" type="xs:string" />  
   <xs:element name="HeavisideType" type="xs:string" />  
+  
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for SIFsParametersList_LIST -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="SifsParametersList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="SifsParameters" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="SifsParameters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="CrackTipPoint" />
+        <xs:element minOccurs="0" ref="Theta0" />
+											   
+      </xs:sequence>
+	  <xs:attribute name="class" type="xs:NCName" use="required" />
+      <xs:attribute name="label" type="xs:string" use="required" />
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="CrackTipPoint" type="xs:string" />
+  <xs:element name="Theta0" type="xs:string" />
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for NODE_LIST -->
