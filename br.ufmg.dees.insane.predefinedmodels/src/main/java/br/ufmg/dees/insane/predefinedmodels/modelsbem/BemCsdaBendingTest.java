@@ -62,20 +62,20 @@ import java.util.ArrayList;
  * */
 public class BemCsdaBendingTest extends BemModelInstance {
 
-//  private static double dE = 30000.0;
-//  private static double dNu = 0.2;
-//
-//  private static double ft = 3.0;
-//  private static double gf = 0.1;
-  
-  private static double dE = 100.0;
-  private static double dNu = 0.1;
+  private static double dE = 30000.0;
+  private static double dNu = 0.2;
 
-  private static double ft = 1.0;
+  private static double ft = 3.0;
   private static double gf = 0.1;
 
-  private static Double l = 1.0;
-  private static Double w = l;
+  //private static double dE = 100.0;
+  //private static double dNu = 0.1;
+  //
+  //private static double ft = 1.0;
+  //private static double gf = 0.1;
+
+  private static Double l = 200.0;
+  private static Double w = l/100;
 
   private static int neL = 1;
   private static int neW = 1;
@@ -83,7 +83,7 @@ public class BemCsdaBendingTest extends BemModelInstance {
   private static double q = 1.00;
 
   private static Double[] dispCtrlParameters = new Double[] { 3., 1., +0.1 };
-  
+
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -99,77 +99,59 @@ public class BemCsdaBendingTest extends BemModelInstance {
     GeometryCorner c01 = new GeometryCorner("c01", Mesh.BPV_TT, new IPoint3d(0.0, 0.0)); 
     cornersGeometryI.add(c01);
     
-    GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FT, new IPoint3d(w, 0.0)); 
+    GeometryCorner c02 = new GeometryCorner("c02", Mesh.BPV_FF, new IPoint3d(l, 0.0)); 
     cornersGeometryI.add(c02);
     
-    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_FT, new IPoint3d(w+l, 0.0)); 
+    GeometryCorner c03 = new GeometryCorner("c03", Mesh.BPV_TT, new IPoint3d(w+l, 0.0)); 
     cornersGeometryI.add(c03);
     
-    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_TT, new IPoint3d(2*w+l, 0.0)); 
+    GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_TF, new IPoint3d(w+l, l)); 
     cornersGeometryI.add(c04);
     
-    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_TF, new IPoint3d(2*w+l, l)); 
+    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, new IPoint3d(l, l)); 
     cornersGeometryI.add(c05);
     
-    GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(l+w, l)); 
+    GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_TF, new IPoint3d(0.0, l)); 
     cornersGeometryI.add(c06);
-    
-    GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, new IPoint3d(w, l)); 
-    cornersGeometryI.add(c07);
-    
-    GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_TF, new IPoint3d(0.0, l)); 
-    cornersGeometryI.add(c08);
     
     // Instantiating geometry edges:
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
 
-    GeometryEdge edgeC01C02 = new GeometryLine("edgeC01C02", Mesh.BPV_FT, c01, c02, neW, 
+    GeometryEdge edgeC01C02 = new GeometryLine("edgeC01C02", Mesh.BPV_FF, c01, c02, neW, 
         Shapes.LINEAR);
     edgesGeometryI.add(edgeC01C02);
     
-    GeometryEdge edgeC02C03 = new GeometryLine("edgeC02C03", Mesh.BPV_FT, c02, c03, neL, 
+    GeometryEdge edgeC02C03 = new GeometryLine("edgeC02C03", Mesh.BPV_TT, c02, c03, neL, 
         Shapes.LINEAR);
     edgesGeometryI.add(edgeC02C03);
     
-    GeometryEdge edgeC03C04 = new GeometryLine("edgeC03C04", Mesh.BPV_FT, c03, c04, neW, 
+    GeometryEdge edgeC03C04 = new GeometryLine("edgeC03C04", Mesh.BPV_TF, c03, c04, neW, 
         Shapes.LINEAR);
     edgesGeometryI.add(edgeC03C04);
     
-    GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_TF, c04, c05, neL, 
+    GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_FF, c04, c05, neL, 
         Shapes.LINEAR);
     edgesGeometryI.add(edgeC04C05);
     
-    GeometryEdge edgeC05C06 = new GeometryLine("edgeC05C06", Mesh.BPV_FF, c05, c06, neW, 
+    GeometryEdge edgeC05C06 = new GeometryLine("edgeC05C06", Mesh.BPV_FF, c05, c06, neL, 
         Shapes.LINEAR);
     edgesGeometryI.add(edgeC05C06);
     
-    GeometryEdge edgeC06C07 = new GeometryLine("edgeC0607", Mesh.BPV_FF, c06, c07, neL, 
+    GeometryEdge edgeC06C01 = new GeometryLine("edgeC06C01", Mesh.BPV_TF, c06, c01, neL, 
         Shapes.LINEAR);
-    edgesGeometryI.add(edgeC06C07);
+    edgesGeometryI.add(edgeC06C01);
     
-    GeometryEdge edgeC0708 = new GeometryLine("edgeC0708", Mesh.BPV_FF, c07, c08, neW, 
+    GeometryEdge edgeC02C05 = new GeometryLine("edgeC02C05", c02, c05, neL, 
         Shapes.LINEAR);
-    edgesGeometryI.add(edgeC0708);
-    
-    GeometryEdge edgeC0801 = new GeometryLine("edgeC0801", Mesh.BPV_TF, c08, c01, neL, 
-        Shapes.LINEAR);
-    edgesGeometryI.add(edgeC0801);
-    
-    GeometryEdge edgeC03C06 = new GeometryLine("edgeC03C06", c03, c06, 1, 
-        Shapes.LINEAR);
-    edgesGeometryI.add(edgeC03C06);
-    
-    GeometryEdge edgeC07C02 = new GeometryLine("edgeC07C02", c07, c02, 1, 
-        Shapes.LINEAR);
-    edgesGeometryI.add(edgeC07C02);
+    edgesGeometryI.add(edgeC02C05);
 
     // Instantiating geometry surfaces:
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
     GeometrySurface surfA = new GeometrySurface("sA", 
-        edgeC02C03, edgeC03C06, edgeC06C07, edgeC07C02, +1, +1, +1, +1);
+        edgeC01C02, edgeC02C05, edgeC05C06, edgeC06C01, +1, +1, +1, +1);
     
     surfacesGeometryI.add(surfA);
 
@@ -185,7 +167,7 @@ public class BemCsdaBendingTest extends BemModelInstance {
   @Override
   public void setParticularBoundaryConditions(ArrayList<BemMesh> mesh) {
 
-/*    BemModel model = mesh.get(0).getModel();
+  /*    BemModel model = mesh.get(0).getModel();
     
     BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(
         model, new IPoint3d(0.0, 0.0), Mesh.BPV_TT);
@@ -218,10 +200,10 @@ public class BemCsdaBendingTest extends BemModelInstance {
 
     BemModel model = mesh.get(0).getModel();
 
-    double[] dDisp1 = new double[] { 0.300, 0.0 };
+    double[] dDisp1 = new double[] { 0.3, 0.0 };
     double[] dDisp2 = new double[] { 0.315, 0.0 };
     
-    BemLoadings.applyLinearVaryingDisplacementOnEdge(dDisp1, dDisp2, Geometry.getGeometryEdge("edgeC04C05", mesh.get(0).getEdgesGeometry()), model);
+    BemLoadings.applyLinearVaryingDisplacementOnEdge(dDisp1, dDisp2, Geometry.getGeometryEdge("edgeC03C04", mesh.get(0).getEdgesGeometry()), model);
     //BemLoadings.applyConstantDisp(dDisp1, Geometry.getGeometryEdge("edgeC04C05", mesh.get(0).getEdgesGeometry()), model);
   }
 
@@ -230,11 +212,11 @@ public class BemCsdaBendingTest extends BemModelInstance {
 
     double tol = 0.001;
 
-    double x1 = w - tol;
-    double x2 = w + l + tol;
+    double x1 = - tol;
+    double x2 = l + tol;
     double y1 = 0.0 - tol;
     double y2 = 0.0 + tol;
-
+    
     for (int i = 0; i < model.getElementsList().size(); i++) {
 
       BemElement elem = (BemElement) model.getElementsList().get(i);

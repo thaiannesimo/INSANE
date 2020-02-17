@@ -85,8 +85,9 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
   private static double l4 = 61.0;
   private static double l5 = 397.0;
   private static double l6 = 203.0;
-  private static double lc = 0.8;
-
+//  private static double lc = 0.8; Original
+  private static double lc = 2.25;
+  
   private static int neL01 = 10;
   private static int neL02 = 80;
   private static int neL03 = 20;
