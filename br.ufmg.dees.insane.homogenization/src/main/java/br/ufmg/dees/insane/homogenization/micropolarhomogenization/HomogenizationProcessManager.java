@@ -54,17 +54,17 @@ public class HomogenizationProcessManager {
     
     String distributionType = MesoModelTags.CONTINUOUS;
     
-//    String mappingType = "Transfinite"; //Transfinite or Random
+    //String mappingType = "Transfinite"; //Transfinite or Random
     String mappingType = "Random";
     
-    double elementSize = 5;
+    double elementSize = 4.5;
     
     /*
      * Complete ABNT sieve series:
      * 75.0, 63.0, 50.0, 37.5, 31.5, 25.0, 19.0, 12.5, 9.5, 6.3,
      * 4.75, 2.36, 1.18, 0.60, 0.30, 0.15
      */
-    double minSieveSize = 2.36;
+    double minSieveSize = 4.75;
     double maxSieveSize = 25.0;
     
     double fullerExp = 0.5;
@@ -76,8 +76,8 @@ public class HomogenizationProcessManager {
     double matrixE = 21000.0;
     double matrixNu = 0.2;
     
-    double particlesE = 21000.0;
-    double particlesNu = 0.2;
+    double particlesE = 30000.0;
+    double particlesNu = 0.3;
     
     RveFactory rveFactory = new RveFactory();
     
@@ -89,7 +89,7 @@ public class HomogenizationProcessManager {
     
     System.out.println(constitutiveMatrix);
     
-    HomogenizationProcessManager.writeMatrixOnCsvFile(constitutiveMatrix, rveSize, elementSize, planeRve.getConstitutiveMatrixLabels());
+    HomogenizationProcessManager.writeMatrixOnCsvFile(constitutiveMatrix, rveSize, elementSize, planeRve.getMacroscopicStresses().get(6), planeRve.getConstitutiveMatrixLabels());
     
     long endTime = System.currentTimeMillis();
     
@@ -99,10 +99,10 @@ public class HomogenizationProcessManager {
   
   /** Method to write the Constitutive Matrix on a CSV File.
    */
-  public static void writeMatrixOnCsvFile(IMatrix matrix,double rveSize, double elementSize, ArrayList<String> constitutiveMatrixLabels) {
+  public static void writeMatrixOnCsvFile(IMatrix matrix,double rveSize, double elementSize, double defEnergy, ArrayList<String> constitutiveMatrixLabels) {
     FileWriter fileWriter;
     
-    //Check if the csv file has already been created. If not, create one
+    //Check if the CSV file has already been created. If not, create one
     if (HomogenizationProcessManager.csvFile == null) {
       //TODO set the path
       HomogenizationProcessManager.csvFile = new File(HomogenizationProcessManager.csvPath + File.separator + "results.csv");
@@ -116,6 +116,7 @@ public class HomogenizationProcessManager {
         String header = "";
         header += "RVE size" + HomogenizationProcessManager.COMMA_DELIMITER;
         header += "Element size" + HomogenizationProcessManager.COMMA_DELIMITER;
+        header += "U0" + HomogenizationProcessManager.COMMA_DELIMITER;
         ListIterator<String> labels = constitutiveMatrixLabels.listIterator();
 
         while (labels.hasNext()) {
