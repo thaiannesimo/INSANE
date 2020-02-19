@@ -107,7 +107,7 @@ public class RveFactory {
 	 */
 	public PlaneRepresentativeVolumeElement generateRve(double rveSize, String distributionType, String mappingType, double minSieveSize, 
 			double maxSieveSize, double elementSize, double fullerExp, double particleFraction, double distributionFactor, String particleType,
-			double matrixE, double matrixNu, double particlesE, double particlesNu) {
+			double matrixE, double matrixNu, double particlesE, double particlesNu, boolean generateParticles) {
 
 		//Setting the half-edge data structure
 		//1 - Setting the half-edge boundary
@@ -210,7 +210,7 @@ public class RveFactory {
 		}
 
 		FemModel model = comb.buildFemModel(heds);
-		
+
 		if (mappingType.equals("Random")) {
 			int[] intOrd = {4, 0, 0};
 			ListIterator<Element> elements = model.getElementsList().listIterator();
@@ -219,7 +219,7 @@ public class RveFactory {
 				element.setIntegrationOrder(intOrd);
 			}
 		}
-		
+
 		model.init();
 		System.out.println("FEM model created");
 
@@ -249,8 +249,12 @@ public class RveFactory {
 			pdm.setMaterialLabels(matLabels);
 			pdm.setModel(model);
 
-			pdm.init(); //Or pdm.takeAndPlace
-			System.out.println("Take and Place completed");
+			if (generateParticles) {
+				pdm.init(); //Or pdm.takeAndPlace
+				System.out.println("Take and Place completed");
+			} else {
+				System.out.println("Using previous particle distribution");
+			}
 
 			//Modifying the Gauss's points material values
 			setuper = new NonConformMeshMultiphaseElementTreatTypeSetuper();

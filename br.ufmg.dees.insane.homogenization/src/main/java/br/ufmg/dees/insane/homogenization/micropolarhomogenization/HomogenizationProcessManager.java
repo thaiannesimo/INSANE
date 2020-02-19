@@ -50,14 +50,14 @@ public class HomogenizationProcessManager {
 
 		long startTime = System.currentTimeMillis();
 
-		double[] rveSize = {60, 100};
+		double[] rveSize = {60.0, 100.0};
 
 		String distributionType = MesoModelTags.CONTINUOUS;
 
 		//String mappingType = "Transfinite"; //Transfinite or Random
 		String mappingType = "Random";
 
-		double elementSize = 4.5;
+		double[] elementSize = {4.5, 4.0};
 
 		/*
 		 * Complete ABNT sieve series:
@@ -82,17 +82,23 @@ public class HomogenizationProcessManager {
 		RveFactory rveFactory = new RveFactory();
 
 		for (int i = 0; i < rveSize.length; i++) {
+			for (int j = 0; j < elementSize.length; j++) {
+				
+				boolean generateParticles = true;
+				if (j != 0) {
+					generateParticles = false;
+				} 
+				
+				PlaneRepresentativeVolumeElement planeRve = rveFactory.generateRve(rveSize[i], distributionType, mappingType, minSieveSize, 
+						maxSieveSize, elementSize[j], fullerExp, particleFraction, distributionFactor, particleType,
+						matrixE, matrixNu, particlesE, particlesNu, generateParticles);
 
-			PlaneRepresentativeVolumeElement planeRve = rveFactory.generateRve(rveSize[i], distributionType, mappingType, minSieveSize, 
-					maxSieveSize, elementSize, fullerExp, particleFraction, distributionFactor, particleType,
-					matrixE, matrixNu, particlesE, particlesNu);
+				IMatrix constitutiveMatrix = planeRve.getConstitutiveMatrix();
 
-			IMatrix constitutiveMatrix = planeRve.getConstitutiveMatrix();
+				System.out.println(constitutiveMatrix);
 
-			System.out.println(constitutiveMatrix);
-
-			HomogenizationProcessManager.writeMatrixOnCsvFile(constitutiveMatrix, rveSize[i], elementSize, planeRve.getConstitutiveMatrixLabels());
-
+				HomogenizationProcessManager.writeMatrixOnCsvFile(constitutiveMatrix, rveSize[i], elementSize[j], planeRve.getConstitutiveMatrixLabels());
+			}
 		}
 		long endTime = System.currentTimeMillis();
 
@@ -119,7 +125,7 @@ public class HomogenizationProcessManager {
 				String header = "";
 				header += "RVE size" + HomogenizationProcessManager.COMMA_DELIMITER;
 				header += "Element size" + HomogenizationProcessManager.COMMA_DELIMITER;
-//				header += "U0" + HomogenizationProcessManager.COMMA_DELIMITER;
+				//				header += "U0" + HomogenizationProcessManager.COMMA_DELIMITER;
 				ListIterator<String> labels = constitutiveMatrixLabels.listIterator();
 
 				while (labels.hasNext()) {
