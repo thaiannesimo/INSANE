@@ -210,6 +210,8 @@ public class RveFactory {
 		}
 
 		FemModel model = comb.buildFemModel(heds);
+		String modelLabel = "rve-" + rveSize + "-mesh-" + elementSize;
+		model.setLabel(modelLabel);
 
 		if (mappingType.equals("Random")) {
 			int[] intOrd = {4, 0, 0};

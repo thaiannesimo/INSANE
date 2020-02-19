@@ -252,7 +252,7 @@ public abstract class RepresentativeVolumeElement {
    */
   public void writeFemModelToXml(FemModel model, int state) {
 
-    persistence.setFileName("homogenization-state" + state);
+    persistence.setFileName(model.getLabel());
     persistence.setModel(model);
     persistence.update(null, null);
 
