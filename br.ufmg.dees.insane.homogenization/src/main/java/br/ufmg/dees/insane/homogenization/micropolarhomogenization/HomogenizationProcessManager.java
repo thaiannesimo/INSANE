@@ -54,8 +54,8 @@ public class HomogenizationProcessManager {
 
 		String distributionType = MesoModelTags.CONTINUOUS;
 
-		//String mappingType = "Transfinite"; //Transfinite or Random
-		String mappingType = "Random";
+		String mappingType = "Transfinite"; //Transfinite or Random
+//		String mappingType = "Random";
 
 		double[] elementSize = {4.5, 4.0};
 
@@ -79,7 +79,7 @@ public class HomogenizationProcessManager {
 		double particlesE = 30000.0;
 		double particlesNu = 0.3;
 
-		RveFactory rveFactory = new RveFactory();
+//		RveFactory rveFactory = new RveFactory();
 
 		for (int i = 0; i < rveSize.length; i++) {
 			for (int j = 0; j < elementSize.length; j++) {
@@ -89,7 +89,7 @@ public class HomogenizationProcessManager {
 					generateParticles = false;
 				} 
 				
-				PlaneRepresentativeVolumeElement planeRve = rveFactory.generateRve(rveSize[i], distributionType, mappingType, minSieveSize, 
+				PlaneRepresentativeVolumeElement planeRve = RveFactory.generateRve(rveSize[i], distributionType, mappingType, minSieveSize, 
 						maxSieveSize, elementSize[j], fullerExp, particleFraction, distributionFactor, particleType,
 						matrixE, matrixNu, particlesE, particlesNu, generateParticles);
 

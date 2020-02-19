@@ -67,18 +67,18 @@ public class RveFactory {
 
 
 	/** Deals with the particle distribution. */
-	private ParticleDataManager pdm;
+	public static ParticleDataManager pdm;
 
 	/*
 	 * Associa pontos de integração com propriedades de partículas ou da matriz
 	 */
-	private NonConformMeshMultiphaseElementTreatTypeSetuper setuper; //herda de HeterogeneitySetuper
+	//	private NonConformMeshMultiphaseElementTreatTypeSetuper setuper; //herda de HeterogeneitySetuper
 
 	/* 
 	 * Classe que cria a HEDS. Instanciar para RandomDistribution
 	 */
 
-	private RandomDistribution nodalDistribution;
+	//	private RandomDistribution nodalDistribution;
 
 	//private NodalDistributionStrategy nodalDistribution;
 
@@ -86,7 +86,7 @@ public class RveFactory {
 	 * Tranforma a HEDS em um fem model
 	 * Instanciar para PlaneStaticAnalisys 
 	 */
-	private Combinable comb;
+	//	private Combinable comb;
 
 	/**
 	 * Method that returns a RVE. 
@@ -105,7 +105,7 @@ public class RveFactory {
 	 * @param particlesNu Particles's material's Poisson's coefficient.
 	 * @return
 	 */
-	public PlaneRepresentativeVolumeElement generateRve(double rveSize, String distributionType, String mappingType, double minSieveSize, 
+	public static PlaneRepresentativeVolumeElement generateRve(double rveSize, String distributionType, String mappingType, double minSieveSize, 
 			double maxSieveSize, double elementSize, double fullerExp, double particleFraction, double distributionFactor, String particleType,
 			double matrixE, double matrixNu, double particlesE, double particlesNu, boolean generateParticles) {
 
@@ -139,13 +139,13 @@ public class RveFactory {
 
 
 
-		comb = new PlaneStaticAnalysis("PlaneStress");
+		Combinable comb = new PlaneStaticAnalysis("PlaneStress");
 		//2 - Filling the RVE half-edge data structure
 
 		HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
 
 		if (mappingType.equals("Random")) { //Random distribution
-			nodalDistribution = new RandomDistribution();
+			RandomDistribution nodalDistribution = new RandomDistribution();
 			nodalDistribution.setSubdivisionSize(elementSize);
 			heds = nodalDistribution.generateVertices(boundary);
 
@@ -234,8 +234,7 @@ public class RveFactory {
 		degLabels.add(matrixDegeneration.getLabel());
 		degLabels.add(particleDegeneration.getLabel());
 
-		//TODO include condition to allow analysis of a homogeneous RVE
-		if (true) {
+		if (generateParticles) {
 			//Generating the particle distribution
 			pdm = new ParticleDataManager();
 
@@ -251,18 +250,16 @@ public class RveFactory {
 			pdm.setMaterialLabels(matLabels);
 			pdm.setModel(model);
 
-			if (generateParticles) {
-				pdm.init(); //Or pdm.takeAndPlace
-				System.out.println("Take and Place completed");
-			} else {
-				System.out.println("Using previous particle distribution");
-			}
-
-			//Modifying the Gauss's points material values
-			setuper = new NonConformMeshMultiphaseElementTreatTypeSetuper();
-			setuper.setUp(model, pdm);
-			System.out.println("Degeneration setup completed");
+			pdm.init(); //Or pdm.takeAndPlace
+			System.out.println("Take and Place completed");
+		} else {
+			System.out.println("Using previous distribution");
 		}
+
+		//Modifying the Gauss's points material values
+		NonConformMeshMultiphaseElementTreatTypeSetuper setuper = new NonConformMeshMultiphaseElementTreatTypeSetuper();
+		setuper.setUp(model, pdm);
+		System.out.println("Degeneration setup completed");
 
 		//Setting and returning the RVE
 		PlaneRepresentativeVolumeElement rve = new PlaneRepresentativeVolumeElement(model);
