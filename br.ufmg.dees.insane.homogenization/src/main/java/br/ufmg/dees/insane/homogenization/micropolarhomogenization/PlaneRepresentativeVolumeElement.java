@@ -328,6 +328,9 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     double mu13 = 0.0;
     double mu23 = 0.0;
     double sigmaAssym12 = 0.0;
+    
+    //Strain Energy per Unit Volume (Strain Energy Density)
+    double defEnergy = 0.0;
 
     ListIterator<Element> elements = this.getFemModel().getElementsList().listIterator();
     
@@ -360,7 +363,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
 
         double s11 = ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration).getElement(0);
         double s22 = ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration).getElement(1);
-        double s12 = ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration).getElement(2);
+        double s12 = ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration).getElement(2);    
 
         sigma11 += s11 * jac * weight * intFactor * coeff;
         sigma22 += s22 * jac * weight * intFactor * coeff;
@@ -375,7 +378,13 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
         mu13 += (-s11 * y) * jac * weight * intFactor * coeff;
         mu23 += (s22 * x) * jac * weight * intFactor * coeff;
 
-        sigmaAssym12 += (x * y * (s22 - s11) + s12 * (y * y - x * x)) * jac * weight * intFactor * coeff;       
+        sigmaAssym12 += (x * y * (s22 - s11) + s12 * (y * y - x * x)) * jac * weight * intFactor * coeff;
+        
+        double e11 = ((ParametricElement) e).getDegenerationInternalVariables(degeneration).getElement(0);
+        double e22 = ((ParametricElement) e).getDegenerationInternalVariables(degeneration).getElement(1);
+        double e12 = ((ParametricElement) e).getDegenerationInternalVariables(degeneration).getElement(2);
+        
+        defEnergy += s11 * e11 + s22 * e22 + s12 * e12; 
       }
 
     }
@@ -395,6 +404,7 @@ public class PlaneRepresentativeVolumeElement extends RepresentativeVolumeElemen
     stresses.add(mu13);
     stresses.add(mu23);
     stresses.add(sigmaAssym12);
+    stresses.add(defEnergy);
 
 
     return stresses;
