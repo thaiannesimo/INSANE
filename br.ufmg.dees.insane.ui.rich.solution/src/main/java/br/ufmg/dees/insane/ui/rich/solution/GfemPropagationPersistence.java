@@ -15,7 +15,7 @@ public class GfemPropagationPersistence {
   static String glsmType = "GfemCrackPropagation";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\ArquivosEntrada";
+  static final String ROOT_PATH = "C:\\Users\\gabri\\Documents\\ArquivosEntrada";
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -78,17 +78,17 @@ public class GfemPropagationPersistence {
     String label = "D1";
     this.simulationManager.setDiscontinuityLabel(label);
 
-    IPoint3d firstPoint = new IPoint3d(0.0, 9.75, 0.0);
+    IPoint3d firstPoint = new IPoint3d(0.0, 3.5, 0.0);
     this.simulationManager.setInitialFirstPoint(firstPoint);
 
-    double firstTheta = 0.0;
+    double firstTheta = 2.356194;
 
     this.simulationManager.setInitialFirstTheta(firstTheta);
 
-    IPoint3d secondPoint = new IPoint3d(1.75, 9.75, 0.0);
+    IPoint3d secondPoint = new IPoint3d(0.3535, 3.1465, 0.0);
     this.simulationManager.setInitialSecondPoint(secondPoint);
 
-    double secondTheta = 0.0;
+    double secondTheta = 5.497787;
     this.simulationManager.setInitialSecondTheta(secondTheta);
 
     int fracModes = 4;
@@ -103,7 +103,7 @@ public class GfemPropagationPersistence {
     double crackIncrement = 0.5;
     this.simulationManager.setCrackIncrement(crackIncrement);
 
-    int crackPropagationSteps = 3;
+    int crackPropagationSteps = 1;
     this.simulationManager.setCrackPropagationSteps(crackPropagationSteps);
 
   } // end setUp

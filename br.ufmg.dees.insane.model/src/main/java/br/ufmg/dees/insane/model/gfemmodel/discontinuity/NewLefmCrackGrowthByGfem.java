@@ -3123,24 +3123,37 @@ public class NewLefmCrackGrowthByGfem {
    */
   public ArrayList<IPoint3d> getAllPoints() {
     ArrayList<IPoint3d> allPoints = new ArrayList<IPoint3d>();
-    IPoint3d currentPoint = firstPoint;
-    boolean isLastPoint = false;
-
-    do {
-      allPoints.add(currentPoint);
-      for (int i = 0; i < elemDiscontinuity.size(); i++) {
-        if (((IPoint3d) elemDiscontinuity.get(i)
-            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT)).isTheSame(currentPoint)) {
-          currentPoint = (IPoint3d) elemDiscontinuity.get(i)
-              .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
-          if (currentPoint.isTheSame(lastPoint)) {
-            allPoints.add(currentPoint);
-            isLastPoint = true;
-          }
-          break;
-        }
+    // IPoint3d currentPoint = firstPoint;
+    // boolean isLastPoint = false;
+    
+    for   (int i = 0; i < elemDiscontinuity.size(); i++) {
+      IPoint3d point1 = (IPoint3d) elemDiscontinuity.get(i).getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT);
+      IPoint3d point2 = (IPoint3d) elemDiscontinuity.get(i).getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+      
+      if(!allPoints.contains(point1)) {
+        allPoints.add(point1);
       }
-    } while (!isLastPoint);
+      
+      if(!allPoints.contains(point2)) {
+        allPoints.add(point2);
+      }
+    }
+
+//    do {
+//      allPoints.add(currentPoint);
+//      for (int i = 0; i < elemDiscontinuity.size(); i++) {
+//        if (((IPoint3d) elemDiscontinuity.get(i)
+//            .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_FIRST_POINT)).isTheSame(currentPoint)) {
+//          currentPoint = (IPoint3d) elemDiscontinuity.get(i)
+//              .getElementValues(label + "-" + NewLefmCrackGrowthByGfem.ELM_SECOND_POINT);
+//          if (currentPoint.isTheSame(lastPoint)) {
+//            allPoints.add(currentPoint);
+//            isLastPoint = true;
+//          }
+//          break;
+//        }
+//      }
+//    } while (!isLastPoint);
 
     return allPoints;
   }

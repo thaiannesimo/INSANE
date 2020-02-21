@@ -28,6 +28,7 @@ import br.ufmg.dees.insane.analysismodel.BfsKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CkzKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysismodel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysismodel.Grid;
 import br.ufmg.dees.insane.analysismodel.Heterosis;
@@ -49,7 +50,9 @@ import br.ufmg.dees.insane.analysismodel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
@@ -67,12 +70,14 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 import java.io.Serializable;
+import java.util.ListIterator;
 import java.util.Observer;
 
 /**
  * A class representing a Linear Solver.
  * 
- * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix, Alexandre Lopes
+ * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix,
+ *         Alexandre Lopes
  * @since July 2005, last modified August 2010
  */
 public class SteadyState extends Solution implements Observer, Serializable {
@@ -139,8 +144,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
       // //GMF
       // System.out.println(cuu);
       long endTime = System.currentTimeMillis();
-      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(),
-          (endTime - startTime));
+      System.out.printf("\nAssembling CUU(%6d x %6d) took %d ms\n", cuu.getNumRow(), cuu.getNumRow(), (endTime - startTime));
       sel.setAMatrix(cuu);
 
       // Choice of the solver:
@@ -232,13 +236,41 @@ public class SteadyState extends Solution implements Observer, Serializable {
           desl = assembler.getX();
         }
         IVector forc = assembler.getE();
-//        IConsole.println("Force = [" + forc + "]");
+        // IConsole.println("Force = [" + forc + "]");
 
         forc.add(assembler.getN());
         double strainEnergy = (desl.dot(forc)) / 2;
         int ngl = forc.getSize();
         System.out.println("\nStrain Energy = " + strainEnergy);
         System.out.println("Degrees of freedom = " + ngl);
+
+        double strainEnergy2 = 0.0;
+        IMatrix originalDerivedShapeFunction = new IMatrix();
+        for (int i = 0; i < this.getAssembler().getModel().getElementsList().size(); i++) {
+          Element aux = this.getAssembler().getModel().getElementsList().get(i);
+          ListIterator<Degeneration> gns = aux.getDegenerations().listIterator();
+          GFemAnalysisModel analysisModel = (GFemAnalysisModel) aux.getAnalysisModel();
+          IMatrix cartesianNodalCoordsMatrix = aux.getLocalCartesianNodalCoordsMatrix();
+          EnrichedShape shape = (EnrichedShape) aux.getShape();
+          double strainEnergyElement = 0;
+          while (gns.hasNext()) {
+            Degeneration degeneration = gns.next();
+            double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
+            originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+            double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+            double weight = degeneration.getRepresentation().getWeight();
+            double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
+            double coeff = aux.getElmCoefficient();
+            IVector stresses = aux.getPointDualInternalVariables(naturalCoords);
+            IVector strains = aux.getPointInternalVariables(naturalCoords);
+            double u = stresses.getElement(0) * strains.getElement(0) + stresses.getElement(1) * strains.getElement(1) + stresses.getElement(2) * strains.getElement(2);
+            u = u * 0.5 * jac * weight * coeff * integrationFactor;
+            strainEnergy2 += u;
+            strainEnergyElement += u;
+          }
+          System.out.println( strainEnergyElement);
+        }
+//        System.out.println("Strain Energy new = " + strainEnergy2);
       }
 
     } else {
@@ -260,13 +292,14 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   /**
    * Returns the Cup*Xp of this Assembler FemModel.
-   * 
-   * <p>The data is stored in the same order of equations.<br> Ex.: CupXp[0] is related to equation
-   * -1.
+   * <p>
+   * The data is stored in the same order of equations.<br>
+   * Ex.: CupXp[0] is related to equation -1.
    * 
    * @return The Cup*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-   *         by web Service - substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   private IVector getCupXp() throws Exception {
     IMatrix cup = assembler.getCup();
@@ -278,13 +311,14 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   /**
    * Returns the Cpp*Xp of this Assembler FemModel.
-   * 
-   * <p>The data is stored in the same order of equations.<br> Ex.: CppXp[0] is related to equation
-   * -1.
+   * <p>
+   * The data is stored in the same order of equations.<br>
+   * Ex.: CppXp[0] is related to equation -1.
    * 
    * @return The Cpp*Xp of this Assembler FemModel.
-   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-   *         by web Service - substitution of system.exit)
+   * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+   *           execution when runned by web Service - substitution of
+   *           system.exit)
    */
   private IVector getCppXp() throws Exception {
     IMatrix cpp = assembler.getCpp();
@@ -322,14 +356,10 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BfsKirchhoffPlate
-        || am instanceof CkzKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
-        || am instanceof Grid || am instanceof Heterosis || am instanceof Line1D || am instanceof Line2D
-        || am instanceof Line3D || am instanceof MzcKirchhoffPlate || am instanceof PlaneFrame
-        || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss
-        || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
-        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss
-        || am instanceof TimoshenkoSpaceFrame) {
+    if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BfsKirchhoffPlate || am instanceof CkzKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame
+        || am instanceof Grid || am instanceof Heterosis || am instanceof Line1D || am instanceof Line2D || am instanceof Line3D || am instanceof MzcKirchhoffPlate || am instanceof PlaneFrame
+        || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate
+        || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss || am instanceof TimoshenkoSpaceFrame) {
       return true;
     }
     return false;
