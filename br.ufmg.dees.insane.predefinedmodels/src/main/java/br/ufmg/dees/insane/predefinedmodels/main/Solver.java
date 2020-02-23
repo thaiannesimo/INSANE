@@ -104,8 +104,8 @@ public class Solver {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 350;
-  private static Integer numberOfStepsFinal = 350;
+  private static Integer numberOfStepsInitial = 500;
+  private static Integer numberOfStepsFinal = 500;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;
@@ -1334,7 +1334,8 @@ public class Solver {
     BEM_CSDA_GARCIAALVAREZETAL2012_WITH_INCLINED_CELL,
     BEM_CSDA_BOCCA1990,
     BEM_CSDA_GALVEZ1998,
-    BEM_CSDA_INGRAFFEAGRIGORIU1990
+    BEM_CSDA_INGRAFFEAGRIGORIU1990,
+    BEM_CSDA_SALEHALIABADI1995
   }
 
 }

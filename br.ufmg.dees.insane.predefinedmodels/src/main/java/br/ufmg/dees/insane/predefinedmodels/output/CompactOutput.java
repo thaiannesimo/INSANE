@@ -1038,7 +1038,7 @@ public class CompactOutput {
 
     //double b = 60.0;
     //double t = 50.0; Original
-    double t = 200.0;
+    double t = 100.0;
     double displParam = 0.2;
 
     DecimalFormat fmt = new DecimalFormat("0.0000000000E00");

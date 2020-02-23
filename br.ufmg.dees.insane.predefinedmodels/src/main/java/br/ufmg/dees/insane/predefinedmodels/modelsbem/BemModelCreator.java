@@ -188,6 +188,9 @@ public class BemModelCreator {
     if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_INGRAFFEAGRIGORIU1990)) {
       modI = new BemCsdaIngraffeaGrigoriu1990();
     }
+    if (Solver.getProblem().equals(ModelSelector.BEM_CSDA_SALEHALIABADI1995)) {
+      modI = new BemCsdaSalehAliabadi1995();
+    }
 
     // ----------------------------------------------------------------
 

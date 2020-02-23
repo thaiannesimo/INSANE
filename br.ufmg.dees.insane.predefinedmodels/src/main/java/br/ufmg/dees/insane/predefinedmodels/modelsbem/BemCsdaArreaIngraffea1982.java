@@ -87,6 +87,7 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
   private static double l6 = 203.0;
 //  private static double lc = 0.8; Original
   private static double lc = 2.25;
+  private static double aux = 0.25*w;
   
   private static int neL01 = 10;
   private static int neL02 = 80;
@@ -107,7 +108,7 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
 
   private static double p = 1000.0;
 
-  private static Double[] dispCtrlParameters = new Double[] { 13., 2., -0.2 };
+  private static Double[] dispCtrlParameters = new Double[] { 11., 2., -0.2 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
@@ -153,20 +154,24 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
         new IPoint3d(l1 + l2 + l3 - 0.5 * w, 0.0)); 
     cornersGeometryI.add(c08);
     
+//    GeometryCorner c09 = new GeometryCorner("c09", Mesh.BPV_FF, 
+//        new IPoint3d(l1 + l2 + l3 - 0.5 * w, a - lc)); 
+//    cornersGeometryI.add(c09);
+    
     GeometryCorner c09 = new GeometryCorner("c09", Mesh.BPV_FF, 
-        new IPoint3d(l1 + l2 + l3 - 0.5 * w, a - lc)); 
+        new IPoint3d(l1 + l2 + l3 - 0.5 * w, a)); 
     cornersGeometryI.add(c09);
     
-    GeometryCorner c10 = new GeometryCorner("c10", Mesh.BPV_FF, 
-        new IPoint3d(l1 + l2 + l3 - 0.5 * w + lc, a)); 
-    cornersGeometryI.add(c10);
-    
-    GeometryCorner c11 = new GeometryCorner("c11", Mesh.BPV_FF, 
-        new IPoint3d(l1 + l2 + l3 + 0.5 * w - lc, a)); 
-    cornersGeometryI.add(c11);
+//    GeometryCorner c10 = new GeometryCorner("c10", Mesh.BPV_FF, 
+//        new IPoint3d(l1 + l2 + l3 - 0.5 * w + lc, a)); 
+//    cornersGeometryI.add(c10);
+//    
+//    GeometryCorner c11 = new GeometryCorner("c11", Mesh.BPV_FF, 
+//        new IPoint3d(l1 + l2 + l3 + 0.5 * w - lc, a)); 
+//    cornersGeometryI.add(c11);
     
     GeometryCorner c12 = new GeometryCorner("c12", Mesh.BPV_FF, 
-        new IPoint3d(l1 + l2 + l3 + 0.5 * w, a - lc)); 
+        new IPoint3d(l1 + l2 + l3 + 0.5 * w, a)); 
     cornersGeometryI.add(c12);
     
     GeometryCorner c13 = new GeometryCorner("c13", Mesh.BPV_FF, 
@@ -241,10 +246,16 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
         new IPoint3d(0.0, h)); 
     cornersGeometryI.add(c30);
 
-    GeometryCorner c31 = new GeometryCorner("c31", new IPoint3d(l1 + l2 + l3 + 0.5 * w + lc, a)); 
+//    GeometryCorner c31 = new GeometryCorner("c31", new IPoint3d(l1 + l2 + l3 + 0.5 * w + lc, a)); 
+//    cornersGeometryI.add(c31);
+//    
+//    GeometryCorner c32 = new GeometryCorner("c32", new IPoint3d(l1 + l2 + l3 + 0.5 * w, a + lc)); 
+//    cornersGeometryI.add(c32);
+    
+    GeometryCorner c31 = new GeometryCorner("c31", new IPoint3d(l1 + l2 + l3 + 0.5*w + aux, a + aux)); 
     cornersGeometryI.add(c31);
     
-    GeometryCorner c32 = new GeometryCorner("c32", new IPoint3d(l1 + l2 + l3 + 0.5 * w, a + lc)); 
+    GeometryCorner c32 = new GeometryCorner("c32", new IPoint3d(l1 + l2 + l3 + aux, a + 0.5*w + aux)); 
     cornersGeometryI.add(c32);
 
 
@@ -284,17 +295,21 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
         Shapes.LINEAR); 
     edgesGeometryI.add(edgeC08C09);
     
-    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", Mesh.BPV_FF, c09, c10, neLc, 
-        Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC09C10);
+//    GeometryEdge edgeC09C10 = new GeometryLine("edgeC09C10", Mesh.BPV_FF, c09, c10, neLc, 
+//        Shapes.LINEAR); 
+//    edgesGeometryI.add(edgeC09C10);
+//    
+//    GeometryEdge edgeC10C11 = new GeometryLine("edgeC10C11", Mesh.BPV_FF, c10, c11, neW, 
+//        Shapes.LINEAR); 
+//    edgesGeometryI.add(edgeC10C11);
+//    
+//    GeometryEdge edgeC11C12 = new GeometryLine("edgeC11C12", Mesh.BPV_FF, c11, c12, neLc, 
+//        Shapes.LINEAR); 
+//    edgesGeometryI.add(edgeC11C12);
     
-    GeometryEdge edgeC10C11 = new GeometryLine("edgeC10C11", Mesh.BPV_FF, c10, c11, neW, 
+    GeometryEdge edgeC09C12 = new GeometryLine("edgeC09C12", Mesh.BPV_FF, c09, c12, 1, 
         Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC10C11);
-    
-    GeometryEdge edgeC11C12 = new GeometryLine("edgeC11C12", Mesh.BPV_FF, c11, c12, neLc, 
-        Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC11C12);
+    edgesGeometryI.add(edgeC09C12);
     
     GeometryEdge edgeC12C13 = new GeometryLine("edgeC12C13", Mesh.BPV_FF, c12, c13, neA, 
         Shapes.LINEAR); 
@@ -378,15 +393,15 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
     GeometryEdge edgeC31C32 = new GeometryLine("edgeC31C32", c31, c32, neLc, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC31C32);
     
-    GeometryEdge edgeC32C11 = new GeometryLine("edgeC32C11", c32, c11, neLc, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC32C11);
+    GeometryEdge edgeC32C09 = new GeometryLine("edgeC32C09", c32, c09, neLc, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC32C09);
 
     // Instantiating geometry surfaces:
 
     ArrayList<GeometrySurface> surfacesGeometryI = new ArrayList<GeometrySurface>();
 
     GeometrySurface surfA = new GeometrySurface("sA", 
-        edgeC11C12, edgeC12C31, edgeC31C32, edgeC32C11, +1, +1, +1, +1); 
+        edgeC09C12, edgeC12C31, edgeC31C32, edgeC32C09, +1, +1, +1, +1); 
     surfacesGeometryI.add(surfA);
 
     // Instantiating geometry to mesh:
@@ -434,9 +449,9 @@ public class BemCsdaArreaIngraffea1982 extends BemModelInstance {
 
     double tol = lc * 0.00001;
 
-    double x1 = l1 + l2 + l3 + (0.5 * w) - lc - tol;
+    double x1 = l1 + l2 + l3 - (0.5 * w) - tol;
     double x2 = l1 + l2 + l3 + (0.5 * w) + tol;
-    double y1 = a - lc - tol;
+    double y1 = a - tol;
     double y2 = a + tol;
 
 

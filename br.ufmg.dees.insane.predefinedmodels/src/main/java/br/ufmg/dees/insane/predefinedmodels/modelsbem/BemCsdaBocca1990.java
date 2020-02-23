@@ -65,8 +65,7 @@ import java.util.ArrayList;
 public class BemCsdaBocca1990 extends BemModelInstance {
 
   private static double dE = 27000.0; //Elasticity modulus (in MPa)
-//  private static double dNu = 0.18;   //Poisson's ratio Original
-  private static double dNu = 0.1;   //Poisson's ratio
+ private static double dNu = 0.18;   //Poisson's ratio Original
 
   private static double ft = 2.0; //Tensile strength (in MPa)
   private static double gf = 0.1; //Fracture energy (in N/mm)
@@ -79,8 +78,7 @@ public class BemCsdaBocca1990 extends BemModelInstance {
   // Beam dimensions (in mm):
   private static double l = 800.0;
   private static double b = 200.0;
-//  private static double t = 100.0;
-  private static double t = 200.0; //Original
+  private static double t = 100.0;
   
   // Initial notch tip dimensions (in mm):
   private static double e1 = 3.0;
@@ -89,7 +87,9 @@ public class BemCsdaBocca1990 extends BemModelInstance {
   private static double ld = 5.0; //Linear size for loads distribution
   
   //private static double ld2 = 1.15; //Linear size for loads distribution Original
-  private static double ld2 = 1.08; //Linear size for loads distribution
+  //private static double ld2 = 2.0; //Linear size for loads distribution
+//  private static double ld2 = 1.5; //Linear size for loads distribution
+  private static double ld2 = 1.0; //Linear size for loads distribution
 
   private static int ne01 = 20; //Number of elements between c01 and c02
   private static int ne02 = 20; //Number of elements between c02 and c03
@@ -109,8 +109,11 @@ public class BemCsdaBocca1990 extends BemModelInstance {
 
   private static double p = 1000.0;
 
-  private static Double[] dispCtrlParameters = new Double[] { 13., 2., -0.13 };
+//  private static Double[] dispCtrlParameters = new Double[] { 13., 2., -0.13 };
  // private static Double[] dispCtrlParameters = new Double[] { 13., 2., -0.26 };
+  
+//  private static Double[] dispCtrlParameters = new Double[] { 23., 2., -0.13 };
+  private static Double[] dispCtrlParameters = new Double[] { 3., 1., -0.13 };
 
   // --------------------------------------------------------------------------------------------
   // --------------------------------------------------------------------------------------------
