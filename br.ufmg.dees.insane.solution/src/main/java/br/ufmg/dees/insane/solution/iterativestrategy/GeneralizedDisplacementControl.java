@@ -138,5 +138,10 @@ public class GeneralizedDisplacementControl  extends IterativeStrategyAdapter  i
   public Step getStep() {
     return step;
   }
+  
+  public void reset( ) {
+	  this.q = 1;
+	  this.lambda = 0.0;
+  }
 
 }

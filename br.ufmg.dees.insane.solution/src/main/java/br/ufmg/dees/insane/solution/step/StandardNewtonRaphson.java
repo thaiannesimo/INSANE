@@ -679,5 +679,12 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
   public SolverType getSolverType() {
     return this.solverType;
   }
+  
+  public void reset() {
+	  this.loadFactorTotal = 0.0;
+	  this.initialLoadFactor = 0.0;
+	  this.convResult = false;
+	  this.stepCount = 0;
+  }
 
 }

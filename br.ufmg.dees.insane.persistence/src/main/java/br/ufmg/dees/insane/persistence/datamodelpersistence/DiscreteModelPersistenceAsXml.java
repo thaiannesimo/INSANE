@@ -134,6 +134,8 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStr
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.iterativestrategy.GeneralizedDisplacementControl;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
@@ -218,6 +220,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * The path pointing to the directory where the csv files will be saved to.
    */
   private String csvPath;
+  
+  private String controlCsvSubPath1;
+  private String controlCsvSubPath2;
+  private String controlCsvSubPath3;
 
   private String csvBaseFileName;
 
@@ -4810,9 +4816,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     FileWriter fileWriter;
 
-    if (this.csvNodesOutputFile == null) {
-      //If it doesn't exist, ceate a new file
-      this.csvNodesOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodesresults.csv");
+    if (this.csvNodesOutputFile == null || 
+			(this.csvNodesOutputFile != null && !(this.getSubPath().equals(this.controlCsvSubPath1)) ))  {
+    	
+    	String pathAux = this.getSubPath() + File.separator + this.csvBaseFileName + "-nodesresults.csv";
+		this.controlCsvSubPath1 = this.getSubPath();
+		this.csvNodesOutputFile = new File(pathAux);
 
       try {
 
@@ -4924,9 +4933,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     FileWriter fileWriter;
 
-    if (this.csvIntPointsOutputFile == null) {
-      //If it doesn't exist, create a new file and set its header
-      this.csvIntPointsOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-integrationpointsresults.csv");
+    if (this.csvIntPointsOutputFile == null || 
+			(this.csvIntPointsOutputFile != null && !(this.getSubPath().equals(this.controlCsvSubPath2)) ))  {
+    	
+    	String pathAux = this.getSubPath() + File.separator + this.csvBaseFileName + "-integrationpointsresults.csv";
+		this.controlCsvSubPath2 = this.getSubPath();
+		this.csvIntPointsOutputFile = new File(pathAux);
 
       try {
 
@@ -5494,7 +5506,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.csvBaseFileName = csvBaseFileName;
   }
 
-
+  public void resetSolution() {
+		this.cont = 0;
+		StandardNewtonRaphson step = (StandardNewtonRaphson) ((StaticEquilibriumPath) this.getSolution()).getStep(); 
+		step.reset();
+		GeneralizedDisplacementControl itStrat = (GeneralizedDisplacementControl) ((StaticEquilibriumPath) this.getSolution()).getIterativeStrategy()[0];
+		itStrat.reset();
+	}
 
 
 

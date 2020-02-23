@@ -33,22 +33,37 @@ import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.ExponentialDamage;
+import br.ufmg.dees.insane.materialmedia.material.Material;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreChabocheMaterial;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponential;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXml;
 import br.ufmg.dees.insane.solution.GlobalLocal;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.solution.solveradapter.FemSolverAdapter;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.util.linearalgebra.solver.Solver.SolverType;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
 import java.awt.Toolkit;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.ListIterator;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
+
+import com.itextpdf.text.List;
 
 /**
  * This Class starts the solver in case of non-synchronized process.
@@ -181,7 +196,70 @@ public class SolverClass implements Runnable {
         }
 
         try {
-          p.getSolution().execute();
+        	
+        	/////////////////////////////////////////////////////////
+        	//Modification to allow the automatic analysis of more than one 
+        	//values of the damage law exponential
+        	////////////////////////////////////////////////////////
+        	
+        	//A list of double values for the damage law exponential
+        	double[] damageExp = {10, 100};
+
+        	String initialSubPath = p.getSubPath();
+        	
+        	for (int i = 0; i < damageExp.length; i++) {
+        		ListIterator<Material> materials = p.getModel().getMaterialsList().listIterator();
+        		while (materials.hasNext()) {
+        			LemaitreChabocheMaterial material = (LemaitreChabocheMaterial) materials.next();
+        			((DamageLawExponential) material.getDamageLaw()).setBetha(damageExp[i]);
+        		}
+        		
+        		p.setSubPath(initialSubPath + "-beta-" + damageExp[i]);
+        		p.getSolution().execute();
+        		
+        		//Reset the step counter and the load factor
+        		p.resetSolution();
+        		
+        		//Reset the model degenerations
+        		ListIterator<Element> elements = p.getModel().getElementsList().listIterator();
+        		while (elements.hasNext()) {
+        			Element element = elements.next();
+        			ListIterator<Degeneration> degenerations = element.getDegenerations().listIterator();
+        			while (degenerations.hasNext()) {
+        				degenerations.next().init();
+        			}
+        		}
+        		
+        		//Reset the nodes
+        		ListIterator<Node> nodes = p.getModel().getNodesList().listIterator();
+        		PointValues dofLabels = p.getModel().getGlobalAnalysisModel().getDofLabels();
+        		while (nodes.hasNext()) {
+        			Node node = nodes.next();
+        			DoublePointValues stateVar = new DoublePointValues();
+        			for (int j = 0; j < dofLabels.getSize(); j++) {
+        			      stateVar.addPointValue(0.0);
+        			    }
+        			node.setNodeValues(Node.STATE_VARIABLE, stateVar);        			
+        		}
+        		
+//        		//Create a new step
+//        		StandardNewtonRaphson currentStep = (StandardNewtonRaphson) ((StaticEquilibriumPath) p.getSolution()).getStep();
+//        		int numMaxIterations = currentStep.getNumMaxIterations();
+//        		double tolerance = currentStep.getTolerance();
+//        		
+//        		
+//        		StandardNewtonRaphson step = new StandardNewtonRaphson();
+//        		step.setSolverAdapter(new FemSolverAdapter());
+//        		step.setNumMaxIterations(300);
+//        		step.setTolerance(1.0E-5);
+//        		step.setConvType((byte) 1);
+//        		step.setEquilibriumType((byte) 2);
+//        		step.setLoadFactorMultiplier(150);
+//        		step.setAssembler(a);
+        		
+        	}
+            ////////////////////////////////////////////////////////
+        	
         } catch (Exception e) {
           e.printStackTrace();
         }
