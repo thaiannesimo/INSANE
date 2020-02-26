@@ -119,21 +119,11 @@ public class MeshfreeSolverClass implements Runnable {
 				try {
 					/////////////////////////////////////////////////////////
 					//Modification to allow the automatic analysis of more than one 
-					//values radial functions parameters
+					//values of the damage law exponential
 					////////////////////////////////////////////////////////
 
 					//A list of double values for the damage law exponential
 					double[] damageExp = {500, 600, 700, 800, 900, 1000};
-					
-					double radialFuncExp = 0.0;
-					double radialFuncExpMax = 200;
-					double increment = 0.01;
-					
-					while (radialFuncExp < radialFuncExpMax) {
-						
-						
-						
-					}
 
 					String csvPath = dmP.getCsvPath();
 
