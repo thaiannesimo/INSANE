@@ -119,18 +119,28 @@ public class MeshfreeSolverClass implements Runnable {
 				try {
 					/////////////////////////////////////////////////////////
 					//Modification to allow the automatic analysis of more than one 
-					//values of the damage law exponential
+					//values radial functions parameters
 					////////////////////////////////////////////////////////
 
 					//A list of double values for the damage law exponential
-					double[] damageExp = {100, 200, 300, 400, 500, 600, 700, 800, 900, 1000};
+					double[] damageExp = {500, 600, 700, 800, 900, 1000};
+					
+					double radialFuncExp = 0.0;
+					double radialFuncExpMax = 200;
+					double increment = 0.01;
+					
+					while (radialFuncExp < radialFuncExpMax) {
+						
+						
+						
+					}
 
 					String csvPath = dmP.getCsvPath();
 
 					for (int i = 0; i < damageExp.length; i++) {
 						ListIterator<Material> materials = dmP.getDiscreteModel().getMaterialsList().listIterator();
 						while (materials.hasNext()) {
-							LemaitreChabocheMaterial material = (LemaitreChabocheMaterial) materials.next();
+							Material material = materials.next();
 							((DamageLawExponential) material.getDamageLaw()).setBetha(damageExp[i]);
 						}
 
