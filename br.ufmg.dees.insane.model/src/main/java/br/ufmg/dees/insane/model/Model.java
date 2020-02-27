@@ -37,6 +37,8 @@ import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.model.gfemmodel.discontinuity.DiscontinuityByGfem;
+import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 
@@ -1092,4 +1094,25 @@ public abstract class Model extends Observable {
   
   
 
+  /**
+   * Gets the numerical integration data manager.
+   * @return The numerical integration data manager
+   */
+  public NumericalIntegrationDataManager getNumericalIntegrationDataManager() {
+    return NumericalIntegrationDataManager;
+  }
+
+  /**
+   * @param numericalIntegrationDataManager The numerical integration data manager to set
+   */
+  public void setNumericalIntegrationDataManager(NumericalIntegrationDataManager numericalIntegrationDataManager) {
+    NumericalIntegrationDataManager = numericalIntegrationDataManager;
+  }
+
+  /**
+   * @return the discontinuities for a GFem Model.
+   */
+  public ArrayList<DiscontinuityByGfem> getDiscontinuities(){
+    return null;
+  }
 }

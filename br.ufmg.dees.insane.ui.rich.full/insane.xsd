@@ -239,6 +239,7 @@
         <xs:element minOccurs="0" ref="CrackGrowthDirectionLaw" />
         <xs:element minOccurs="0" ref="CrackGrowthIncrementLaw" />
         <xs:element minOccurs="0" ref="CrackPropagation" />
+        <xs:element minOccurs="0" ref="NumIntegrationRedefinition" />
         <xs:element minOccurs="0" ref="NonLinearConstitutiveModel" />
         <xs:element minOccurs="0" ref="MfreeNodeList" />
         <xs:element minOccurs="0" ref="InfluenceDomainList" />
@@ -329,6 +330,41 @@
   <!-- XML Schema for GLOBAL_ANALYSIS_MODEL -->
   <!-- ************************************************************************************************************************** -->
   <xs:element name="GlobalAnalysisModel" type="xs:string" />
+
+  <!-- ************************************************************************************************************************** -->
+  <!-- XML Schema for NUMERICAL INTEGRATION REDEFINITION -->
+  <!-- ************************************************************************************************************************** -->
+  <xs:element name="NumIntegrationRedefinition">
+  <xs:complexType>
+  	<xs:all>
+  		<xs:element minOccurs="1" ref="SplitStrategy" />
+		<xs:element minOccurs="0" ref="CrackTipStrategy"/>
+	</xs:all>
+
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="SplitStrategy">
+  <xs:complexType>
+   	<xs:all>
+  		<xs:element minOccurs="1" ref="Type" />
+		<xs:element minOccurs="0" ref="IPNumber"/>
+	</xs:all>
+  </xs:complexType>
+  </xs:element>
+
+  <xs:element name="CrackTipStrategy">
+  <xs:complexType>
+   	<xs:all>
+  		<xs:element minOccurs="1" ref="Type" />
+		<xs:element minOccurs="0" ref="IPNumber"/>
+	</xs:all>
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="Type" type="xs:string"/>
+  <xs:element name="IPNumber" type="xs:string"/>
+
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for MATERIAL_LIST -->
@@ -1284,6 +1320,7 @@
         <xs:element minOccurs="0" ref="Y" />
         <xs:element minOccurs="0" ref="Z" />
         <xs:element minOccurs="0" ref="InitialPoint" />
+        <xs:element minOccurs="0" ref="CrackIntersectionPoint" />
         <xs:element minOccurs="0" ref="Lambda" />
         <xs:element minOccurs="0" ref="Q" />
         <xs:element minOccurs="0" ref="Theta" />
@@ -1299,11 +1336,13 @@
   <xs:element name="Y" type="xs:string" />
   <xs:element name="Z" type="xs:string" />
   <xs:element name="InitialPoint" type="xs:string" />
+  <xs:element name="CrackIntersectionPoint" type="xs:string" />
   <xs:element name="Lambda" type="xs:string" />
   <xs:element name="Q" type="xs:string" />
   <xs:element name="Theta" type="xs:string" />
   <xs:element name="AssociateFrequency" type="xs:string" />
   <xs:element name="Approach" type="xs:string" />
+  
 
   <!-- ************************************************************************************************************************** -->
   <!-- XML Schema for DISCONTINUITY_LIST -->

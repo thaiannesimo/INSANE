@@ -1018,4 +1018,13 @@ public class StableEnrichmentType extends EnrichmentType {
     return this.enrich.isThisACohesiveCrackEnrichment();
   }
 
+  // BRUNA BEGIN
+  public void setStableEnrichment(EnrichmentType enrich) {
+    this.enrich = ((StableEnrichmentType) enrich);
+  }
+
+  public EnrichmentType getStableEnrichment() {
+    return this.enrich;
+  }
+  // BRUNA END
 }

@@ -277,6 +277,10 @@ import br.ufmg.dees.insane.model.mfreemodel.shape.MfreeShape;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2D;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape2DShifted;
 import br.ufmg.dees.insane.model.mfreemodel.shape.MlsShape3DShifted;
+import br.ufmg.dees.insane.model.modeldatamanager.NumericalIntegrationDataManager;
+import br.ufmg.dees.insane.model.numericalintegrationredefinition.MappingAndSubdivisionOfElements;
+import br.ufmg.dees.insane.model.numericalintegrationredefinition.NumericalIntegrationRedefinition;
+import br.ufmg.dees.insane.model.numericalintegrationredefinition.SubdivisionOfElements;
 import br.ufmg.dees.insane.model.xfemmodel.XFemModel;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.BellShapedFunctionDirection;
 import br.ufmg.dees.insane.model.xfemmodel.crackgrowthdirectionlaw.CrackGrowthDirectionLaw;
@@ -551,6 +555,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
       fillDiscontinuityByGFEMListFromFile(fileName);
       fillIsWithCrackPropagationFromFile(fileName);
     }
+    fillNumIntegrationRedefinitionFromFile(fileName);
   }
 
   /**
@@ -1840,6 +1845,98 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               alpha.setDiml(Double.parseDouble(text));
             }
             nonlocalModel.setDistributionFunction(alpha);
+          }
+        } else {
+          throw new Exception("Invalid Nonlocal Parameters Class");
+        }
+      } else {
+        throw new Exception("Invalid Model Class");
+      }
+
+    } catch (Exception e) {
+      System.out.println("Error fill nonlocal Parameters");
+    }
+  }
+
+  /**
+   * This method fills the redefinition of numerical integration data.
+   * 
+   * @param fileName the with data.
+   * @throws Exception The exception.
+   */
+  public void fillNumIntegrationRedefinitionFromFile(String fileName) throws Exception {
+    NumericalIntegrationDataManager numIntegrationDm = null;
+    NumericalIntegrationRedefinition splitStrategy = null;
+    NumericalIntegrationRedefinition crackTipStrategy = null;
+
+    OMElement root = readXmlFile(fileName);
+    String ns = root.getNamespace().getNamespaceURI();
+    String text;
+ 
+    // Read "<Model ...>"
+    OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+    // Read "<NumericalIntegrationRedefition>"
+    OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "NumIntegrationRedefinition"));
+    if (!(xmlElement == null)) {
+      numIntegrationDm = new NumericalIntegrationDataManager(this.getModel());
+      model.setNumericalIntegrationDataManager(numIntegrationDm);
+      
+      // Read "<SplitStrategy>"
+      OMElement sstElement = xmlElement.getFirstChildWithName(new QName(ns, "SplitStrategy"));
+      if(!(sstElement == null)) {
+         
+        // Read "<Type>"
+        OMElement splitType = sstElement.getFirstChildWithName(new QName(ns, "Type"));
+        if(!(splitType == null)){
+          text = splitType.getText().trim();
+          if(text.equals("SubdivisionOfElements")) {
+            splitStrategy = new SubdivisionOfElements();
+            numIntegrationDm.setSplitRedefinition(splitStrategy);
+            splitStrategy.setModel(model);
+          }
+        }
+          
+        // Read <IPNumber>
+        OMElement splitIPNumber = sstElement.getFirstChildWithName(new QName(ns, "IPNumber"));
+        if(!(splitIPNumber == null)) {
+          text = splitIPNumber.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " ");
+          int[] ipnumber = new int[stk.countTokens()];
+          int i=0;
+          while (stk.hasMoreTokens()) {
+            ipnumber[i] = Integer.parseInt(stk.nextToken());
+            i++;
+          }
+          splitStrategy.setIPNumber(ipnumber);
+        }
+      }
+       
+      // Read "<CrackTipStrategy>"
+      OMElement ctstElement = xmlElement.getFirstChildWithName(new QName(ns, "CrackTipStrategy"));
+      if(!(ctstElement == null)) {
+         
+        // Read <Type>
+        OMElement crackTipType = ctstElement.getFirstChildWithName(new QName(ns, "Type"));
+        if(!(crackTipType == null)){
+          text = crackTipType.getText().trim();
+          if(text.equals("MappingAndSubdivisionOfElements")) {
+            crackTipStrategy = new MappingAndSubdivisionOfElements();
+            numIntegrationDm.setCrackTipRedefinition(crackTipStrategy);
+            crackTipStrategy.setModel(model);
+          }
+        }  
+          
+        // Read <IPNumber>
+        OMElement crackTipIPNumber = ctstElement.getFirstChildWithName(new QName(ns, "IPNumber"));
+        if(!(crackTipIPNumber == null)) {
+          text = crackTipIPNumber.getText().trim();
+          StringTokenizer stk = new StringTokenizer(text, " ");
+          int[] ipnumber = new int[stk.countTokens()];
+          int i=0;
+          while (stk.hasMoreTokens()) {
+            ipnumber[i] = Integer.parseInt(stk.nextToken());
+            i++;
           }
         } else {
           throw new Exception("Invalid Nonlocal Parameters Class");
@@ -7242,7 +7339,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   initialPointCoordinates.add(Double.parseDouble(stk.nextToken()));
                 }
                 ((CrackEnrichmentMode1) enrich).setInitialPoint(initialPointCoordinates);
+              } // BRUNA BEGIN
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "CrackIntersectionPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                IPoint3d crackIntersectionPointCoordinates = null;
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                
+                double x = Double.parseDouble(stk.nextToken());
+                double y = Double.parseDouble(stk.nextToken());
+                double z = Double.parseDouble(stk.nextToken());
+                crackIntersectionPointCoordinates = new IPoint3d(x, y, z);           
+                
+                ((CrackEnrichmentMode1) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
               }
+              // BRUNA END
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
@@ -7294,6 +7405,21 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 }
                 ((CrackEnrichmentMode2) enrich).setInitialPoint(initialPointCoordinates);
               }
+              // BRUNA BEGIN
+              xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "CrackIntersectionPoint"));
+              if (!(xmlElement == null)) {
+                text = xmlElement.getText().trim();
+                IPoint3d crackIntersectionPointCoordinates = null;
+                StringTokenizer stk = new StringTokenizer(text, " ");
+                
+                double x = Double.parseDouble(stk.nextToken());
+                double y = Double.parseDouble(stk.nextToken());
+                double z = Double.parseDouble(stk.nextToken());
+                crackIntersectionPointCoordinates = new IPoint3d(x, y, z);           
+                
+                ((CrackEnrichmentMode2) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
+              }
+              // BRUNA END
               xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Lambda"));
               if (!(xmlElement == null)) {
                 text = xmlElement.getText().trim();
@@ -13180,6 +13306,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             // }
             // }
 
+            ArrayList<Degeneration> dgs = null;
+            if(this.getModel().getNumericalIntegrationDataManager() != null) {
+              if(elm.isFullyDivided() ||elm.isCrackTipInside()) {
+                dgs = this.getModel().getNumericalIntegrationDataManager().getSelectedDegenerations(elm);
+              }else {
+                dgs = elm.getDegenerations();
+              }
+            } else {
+             dgs = elm.getDegenerations();
+            }
+            
             if (this.getSolution() instanceof StaticEquilibriumPath
                 && !(elm.getAnalysisModel() instanceof FrameElmAnalysis)) {
               // if (model instanceof GFemModel || model instanceof MfreeModel
@@ -13201,9 +13338,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 } else {
                   nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
                 }
-                int nCols = elm.getDegenerations().size();
-                intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
-                intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
+                int nCols = dgs.size();
+                intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0, dgs);
+                intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0, dgs);
               }
               if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables()
                   .containsKey(Degeneration.DAMAGE_VALUES)) {
@@ -13214,8 +13351,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   intDamageVar = ((BemConstantElement) elm).getExtrapolatedVerticesValues(Degeneration.DAMAGE_VALUES,
                       nRows, nCols, true, 1.0, 0.0);
                 } else {
-                  int nCols = elm.getDegenerations().size();
-                  intDamageVar = elm.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0);
+                  int nCols = dgs.size();
+                  intDamageVar = elm.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0, dgs);
                 }
               }
 
@@ -13227,9 +13364,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                   constVar = ((BemConstantElement) elm).getExtrapolatedVerticesValues(
                       Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0, 0.0);
                 } else {
-                  int nCols = elm.getDegenerations().size();
+                  int nCols = dgs.size();
                   constVar = elm.getExtrapolatedValues(Degeneration.CONSTITUTIVE_VARIABLES, nRows, nCols, false, 0.0,
-                      0.0);
+                      0.0, dgs);
                 }
               }
             } else if (this.getSolution() instanceof GlobalLocal) {
@@ -13240,9 +13377,9 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 // intVar = elm.getNodalPointInternalVariables();
                 // intDualVar = elm.getNodalPointDualInternalVariables();
                 int nRows = elm.getAnalysisModel().getNumberOfInternalVariables();
-                int nCols = elm.getDegenerations().size();
-                intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0);
-                intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0);
+                int nCols = dgs.size();
+                intVar = elm.getExtrapolatedValues(Degeneration.IVAR, nRows, nCols, false, 0.0, 0.0, dgs);
+                intDualVar = elm.getExtrapolatedValues(Degeneration.DIVAR, nRows, nCols, false, 0.0, 0.0, dgs);
               } else {
                 intVar = elm.getNodalPointInternalVariables();
                 intDualVar = elm.getNodalPointDualInternalVariables();

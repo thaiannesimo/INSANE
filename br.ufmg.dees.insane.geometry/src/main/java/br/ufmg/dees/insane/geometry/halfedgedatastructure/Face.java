@@ -203,4 +203,13 @@ public class Face implements Serializable {
   public LinkedList<Vertex> getInternalVertices() {
     return internalVertices;
   }
+  
+  /**
+   * The method sets the internal vertices
+   * 
+   * @param internalVertices
+   */
+  public void setInternalVertices(LinkedList<Vertex> internalVertices) {
+    this.internalVertices = internalVertices;
+  }
 }

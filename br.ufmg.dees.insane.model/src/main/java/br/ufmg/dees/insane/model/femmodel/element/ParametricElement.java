@@ -27,9 +27,19 @@
 package br.ufmg.dees.insane.model.femmodel.element;
 
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
+import br.ufmg.dees.insane.model.femmodel.shape.Q12;
+import br.ufmg.dees.insane.model.femmodel.shape.Q16;
+import br.ufmg.dees.insane.model.femmodel.shape.Q4;
+import br.ufmg.dees.insane.model.femmodel.shape.Q8;
+import br.ufmg.dees.insane.model.femmodel.shape.Q9;
+import br.ufmg.dees.insane.model.femmodel.shape.T10;
+import br.ufmg.dees.insane.model.femmodel.shape.T3;
+import br.ufmg.dees.insane.model.femmodel.shape.T6;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
+import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
@@ -207,5 +217,41 @@ public abstract class ParametricElement extends Element {
       Degeneration degeneration = mps.next();
       degeneration.setIterationEnd();
     }
+  }
+  
+  public ArrayList<ElementNode> getCornerVertices(){
+	  ArrayList<ElementNode> cornerVertices = new ArrayList<ElementNode>();
+	  
+	  if(this.getShape().getOriginalShape().getClass().getSimpleName().equals(Q4.class.getSimpleName())){
+		  cornerVertices = this.getIncidence();
+		  }	  
+	  else if(this.getShape().getOriginalShape().getClass().getSimpleName().equals(Q8.class.getSimpleName()) ||
+	      this.getShape().getOriginalShape().getClass().getSimpleName().equals(Q9.class.getSimpleName())){
+		  cornerVertices.add(this.getIncidence().get(0));
+		  cornerVertices.add(this.getIncidence().get(2));
+		  cornerVertices.add(this.getIncidence().get(4));
+		  cornerVertices.add(this.getIncidence().get(6));
+		  }  
+	  else if(this.getShape().getOriginalShape().getClass().getSimpleName().equals(Q12.class.getSimpleName()) ||
+	      this.getShape().getOriginalShape().getClass().getSimpleName().equals(Q16.class.getSimpleName())){
+	     cornerVertices.add(this.getIncidence().get(0));
+	     cornerVertices.add(this.getIncidence().get(3));
+	     cornerVertices.add(this.getIncidence().get(6));
+	     cornerVertices.add(this.getIncidence().get(9));
+	     } 
+	  else if(this.getShape().getOriginalShape().getClass().getSimpleName().equals(T3.class.getSimpleName())) {
+	    cornerVertices = this.getIncidence();
+	    }
+	  else if(this.getShape().getOriginalShape().getClass().getSimpleName().equals(T6.class.getSimpleName())) {
+	    cornerVertices.add(this.getIncidence().get(0));
+	    cornerVertices.add(this.getIncidence().get(2));
+	    cornerVertices.add(this.getIncidence().get(4));
+	    }
+	  else if(this.getShape().getOriginalShape().getClass().getSimpleName().equals(T10.class.getSimpleName())) {
+	    cornerVertices.add(this.getIncidence().get(0));
+	    cornerVertices.add(this.getIncidence().get(3));
+	    cornerVertices.add(this.getIncidence().get(6));
+	    }
+	  return cornerVertices;
   }
 }

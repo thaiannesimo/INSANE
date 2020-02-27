@@ -163,7 +163,7 @@ public class SLFICM_NonLocal_Mazars extends SLFICMMazars implements NonLocalAppr
     nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
     nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
     IVector nonLocalValues = nlocal.getSpatialAverageVector();
-    cv.put(SLFICMSimoJu.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
+    cv.put(SLFICMMazars.EQUIVALENT_STRAIN, nonLocalValues.getElement(0));
   }
 
 }

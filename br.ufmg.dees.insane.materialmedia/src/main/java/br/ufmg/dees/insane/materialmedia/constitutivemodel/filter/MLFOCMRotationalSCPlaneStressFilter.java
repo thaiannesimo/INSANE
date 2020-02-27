@@ -31,11 +31,15 @@ import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
+import br.ufmg.dees.insane.util.statistics.SpatialAverage;
+import br.ufmg.dees.insane.util.statistics.distributionfunction.DistributionFunction;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -509,6 +513,97 @@ public class MLFOCMRotationalSCPlaneStressFilter extends MLFConstitutiveModelFil
         cv.get(MLFOCMRotationalSCPlaneStressFilter.LOADING_FUNCTION_1));
     previous.put(MLFOCMRotationalSCPlaneStressFilter.LOADING_FUNCTION_2,
         cv.get(MLFOCMRotationalSCPlaneStressFilter.LOADING_FUNCTION_2));
+  }
+  
+  /* (non-Javadoc)
+   * @see br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.UnifiedConstitutiveModelFilter#getDegenerationAverageValues(br.ufmg.dees.insane.materialmedia.degeneration.Degeneration, java.util.ArrayList)
+   */
+  public void getDegenerationAverageValues(Degeneration dgn, ArrayList<Degeneration> previousDegenerations) {
+    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+    ArrayList<Object> values = new ArrayList<Object>();
+    ArrayList<Object> weights = new ArrayList<Object>();
+    
+    for (int i = 0; i<previousDegenerations.size(); i++) {
+      Degeneration dg = previousDegenerations.get(i);
+      points.add(i, dg.getRepresentation().getCartesianCoords());
+      double w1 = (Double) dg.getRepresentation().getPreviousVariables(MLFOCMFixedSCPlaneStressFilter.W_1);
+      double dw1 = (Double) dg.getRepresentation().getPreviousVariables(MLFOCMFixedSCPlaneStressFilter.DW_1);
+      double w2 = (Double) dg.getRepresentation().getPreviousVariables(MLFOCMFixedSCPlaneStressFilter.W_2);
+      double dw2 = (Double) dg.getRepresentation().getPreviousVariables(MLFOCMFixedSCPlaneStressFilter.DW_2);
+      double kappa1 = (Double) dg.getRepresentation().getPreviousVariables(MLFOCMFixedSCPlaneStressFilter.KAPPA_1);
+      double kappa2 = (Double) dg.getRepresentation().getPreviousVariables(MLFOCMFixedSCPlaneStressFilter.KAPPA_2);
+      double loadingFunction1 = (Double) dg.getRepresentation().getPreviousVariables(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_1);
+      double loadingFunction2 = (Double) dg.getRepresentation().getPreviousVariables(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_2);
+      
+      double[] vec = new double[8];
+      vec[0] = w1;
+      vec[1] = dw1;
+      vec[2] = w2;
+      vec[3] = dw2;
+      vec[4] = kappa1;
+      vec[5] = kappa2;
+      vec[6] = loadingFunction1;
+      vec[7] = loadingFunction2;
+
+      IVector localValues = new IVector(vec);
+      values.add(i, localValues);
+
+      double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
+      double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
+      weights.add(i, w * j);
+    }
+    SpatialAverage nlocal = new SpatialAverage();
+    nlocal.setPoints(points);
+    nlocal.setValues(values);
+    nlocal.setWeight(weights);
+    nlocal.setOrigin((IPoint3d) dgn.getRepresentation().getCartesianCoords());
+    nlocal.setDistributionFunction((DistributionFunction) dgn.getRepresentation().getConstitutiveVariables().get(Degeneration.ALPHA));
+    IVector nonLocalValues = nlocal.getSpatialAverageVector();
+    
+    dgn.getRepresentation().getPreviousVariables().put(MLFOCMFixedSCPlaneStressFilter.W_1, nonLocalValues.getElement(0));
+    dgn.getRepresentation().getPreviousVariables().put(MLFOCMFixedSCPlaneStressFilter.DW_1, nonLocalValues.getElement(1));
+    dgn.getRepresentation().getPreviousVariables().put(MLFOCMFixedSCPlaneStressFilter.W_2, nonLocalValues.getElement(2));
+    dgn.getRepresentation().getPreviousVariables().put(MLFOCMFixedSCPlaneStressFilter.DW_2, nonLocalValues.getElement(3));
+    dgn.getRepresentation().getPreviousVariables().put(MLFOCMFixedSCPlaneStressFilter.KAPPA_1, nonLocalValues.getElement(4));
+    dgn.getRepresentation().getPreviousVariables().put(MLFOCMFixedSCPlaneStressFilter.KAPPA_2, nonLocalValues.getElement(5));
+    dgn.getRepresentation().getPreviousVariables().put(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_1, nonLocalValues.getElement(6));
+    dgn.getRepresentation().getPreviousVariables().put(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_2, nonLocalValues.getElement(7));
+    
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFOCMFixedSCPlaneStressFilter.W_1, nonLocalValues.getElement(0));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFOCMFixedSCPlaneStressFilter.DW_1, nonLocalValues.getElement(1));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFOCMFixedSCPlaneStressFilter.W_2, nonLocalValues.getElement(2));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFOCMFixedSCPlaneStressFilter.DW_2, nonLocalValues.getElement(3));    
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFOCMFixedSCPlaneStressFilter.KAPPA_1, nonLocalValues.getElement(4));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFOCMFixedSCPlaneStressFilter.KAPPA_2, nonLocalValues.getElement(5));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_1, nonLocalValues.getElement(6));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_2, nonLocalValues.getElement(7));
+ 
+    Degeneration closestDgn = null;
+    
+    IPoint3d currentDgnCoords = dgn.getRepresentation().getCartesianCoords();
+    double smallestDistance = 0.0;
+    for(int i = 0; i<previousDegenerations.size(); i++) {
+      IPoint3d previousDgnCoords = previousDegenerations.get(i).getRepresentation().getCartesianCoords();
+      
+      double distance = currentDgnCoords.distance(previousDgnCoords);
+      if(smallestDistance == 0) {
+        smallestDistance = distance;
+      }
+      if(distance <= smallestDistance) {
+        smallestDistance = distance;
+        closestDgn = previousDegenerations.get(i);
+      }
+    }
+    
+    dgn.getRepresentation().getPreviousVariables().put(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX, closestDgn.getRepresentation().getConstitutiveVariables(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX));
+    dgn.getRepresentation().getPreviousVariables().put(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE, closestDgn.getRepresentation().getConstitutiveVariables(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE));
+    dgn.getRepresentation().getPreviousVariables().put(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES, closestDgn.getRepresentation().getConstitutiveVariables(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES));
+    
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX, closestDgn.getRepresentation().getConstitutiveVariables(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE, closestDgn.getRepresentation().getConstitutiveVariables(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE));
+    dgn.getRepresentation().getConstitutiveVariables().put(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES, closestDgn.getRepresentation().getConstitutiveVariables(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES));
+    
+    
   }
 
 }

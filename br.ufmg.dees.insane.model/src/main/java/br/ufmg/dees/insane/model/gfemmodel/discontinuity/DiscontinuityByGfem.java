@@ -258,6 +258,11 @@ public class DiscontinuityByGfem {
               isCrackOnEdgeOfOnlyOneElement = true;
             }
           }
+          if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())
+              && ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())
+              && !isCrackOnEdgeOfOnlyOneElement) {
+            elements.get(i).setFullyDivided(true);
+          } 
           break;
         } else {
           if (ComputationalGeometry.isPointInPolygon(firstPoint, elements.get(i).getVertices())) {
@@ -275,6 +280,9 @@ public class DiscontinuityByGfem {
               if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
                 elemDiscontinuity.add(elements.get(i));
                 stop = true;
+                if(ComputationalGeometry.isPointOnPolygon(firstPoint, elements.get(i).getVertices())) {
+                  elements.get(i).setFullyDivided(true);
+                }
                 break;
               } else if (ComputationalGeometry.isSegmentOnStraightLine(firstPoint, lastPoint, pIni, pFin)
                   || ComputationalGeometry.isSegmentOnStraightLine(pIni, pFin, firstPoint, lastPoint)) {
@@ -313,6 +321,9 @@ public class DiscontinuityByGfem {
               if (ComputationalGeometry.intersects(firstPoint, lastPoint, pIni, pFin)) {
                 elemDiscontinuity.add(elements.get(i));
                 stop = true;
+                if(ComputationalGeometry.isPointOnPolygon(lastPoint, elements.get(i).getVertices())) {
+                  elements.get(i).setFullyDivided(true);
+                }
                 break;
               } else if (ComputationalGeometry.isSegmentOnStraightLine(firstPoint, lastPoint, pIni, pFin)
                   || ComputationalGeometry.isSegmentOnStraightLine(pIni, pFin, firstPoint, lastPoint)) {
@@ -325,7 +336,7 @@ public class DiscontinuityByGfem {
             if (stop) {
               break;
             }
-          }
+          }  
         }
       }
 
@@ -346,6 +357,7 @@ public class DiscontinuityByGfem {
             if (!elemDiscontinuity.contains(elements.get(i)) && !isCrackOnEdgeOfFirstElement
                 && !isCrackOnEdgeOfLastElement) {
               elemDiscontinuity.add(elements.get(i));
+              elements.get(i).setFullyDivided(true);
               break;
             }
           } else if (ComputationalGeometry.isSegmentOnStraightLine(firstPoint, lastPoint, pIni, pFin)
@@ -1413,6 +1425,7 @@ public class DiscontinuityByGfem {
 
     // Stores in this element the information relating to its split.
     firstElement.setSplit(true);
+    firstElement.setFullyDivided(true);
 
     // Sets the first and the second point of interaction of this discontinuity
     // with this intercepted element.
@@ -1677,6 +1690,7 @@ public class DiscontinuityByGfem {
                 if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
                   elemDiscontinuity.add(currentElement);
                   currentElement.setSplit(true);
+                  currentElement.setFullyDivided(true);
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT,
                       extendedIntersection);
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
@@ -1878,6 +1892,7 @@ public class DiscontinuityByGfem {
                 if (ComputationalGeometry.isPointOnStraightLine(extendedIntersection, pIni, pFin)) {
                   elemDiscontinuity.add(currentElement);
                   currentElement.setSplit(true);
+                  currentElement.setFullyDivided(true);
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_FIRST_POINT, firstElementPoint);
                   currentElement.setElementValues(label + "-" + DiscontinuityByGfem.ELM_SECOND_POINT,
                       extendedIntersection);

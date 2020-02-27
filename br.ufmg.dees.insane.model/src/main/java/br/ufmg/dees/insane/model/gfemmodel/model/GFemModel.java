@@ -144,10 +144,19 @@ public class GFemModel extends FemModel {
     super.update();
     if (withCrackPropagation) {
       this.evaluateCracksPropagation();
+      if(this.getNumericalIntegrationDataManager() != null) {
+          this.getNumericalIntegrationDataManager().compute();          
+        } 
       if (!onlyOneCrack) {
         this.evaluateCracksNucleation();
+        if(this.getNumericalIntegrationDataManager() != null) {
+            this.getNumericalIntegrationDataManager().compute();          
+          }
       } else if (this.discontinuities.size() == 0) {
         this.evaluateCracksNucleation();
+        if(this.getNumericalIntegrationDataManager() != null) {
+            this.getNumericalIntegrationDataManager().compute();          
+          }
       }
     }
 

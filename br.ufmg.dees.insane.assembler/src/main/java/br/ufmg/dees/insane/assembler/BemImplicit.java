@@ -1748,7 +1748,7 @@ public class BemImplicit extends BemAssembler {
             .get(cppInternalElements.get(j).coincidesWithWhichIncidence(ccp));
 
         FundamentalSolution fs = ((BemProblemDriver) getModel().getProblemDriver()).getFundamentalSolution();
-        IMatrix mFreeTerm = fs.getSecondBieFreeTerm(e.getSecondBIEInternalElementFreeTerm(),
+        IMatrix mFreeTerm = fs.getSecondBieFreeTerm(e.getSecondBieInternalElementFreeTerm(),
             ccp.getDgn().getMaterial().getMaterialValues());
 
         // ------------------------------------------
@@ -2682,7 +2682,7 @@ public class BemImplicit extends BemAssembler {
             .get(ccpDomainActiveElements.get(j).coincidesWithWhichIncidence(ccp));
 
         FundamentalSolution fs = ((BemProblemDriver) getModel().getProblemDriver()).getFundamentalSolution();
-        IMatrix mFreeTerm = fs.getSecondBieFreeTerm(e.getSecondBIEInternalElementFreeTerm(),
+        IMatrix mFreeTerm = fs.getSecondBieFreeTerm(e.getSecondBieInternalElementFreeTerm(),
             ccp.getDgn().getMaterial().getMaterialValues());
 
         // ------------------------------------------

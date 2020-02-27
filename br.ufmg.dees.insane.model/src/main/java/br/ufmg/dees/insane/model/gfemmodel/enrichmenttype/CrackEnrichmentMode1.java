@@ -58,6 +58,7 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
   private LefmCrackGrowthByGfem crackGrowthByGFEM;
   private String label;
   private ArrayList<Double> initialPoint = new ArrayList<Double>();
+  private IPoint3d crackIntersectionPoint;
   private double q;
   private double theta0; // distance between direction of the crack (in the
   // way of crack growing) and cartesian coordinate x
@@ -1179,6 +1180,14 @@ public class CrackEnrichmentMode1 extends EnrichmentType {
   public boolean isThisACohesiveCrackEnrichment() {
     // TODO Auto-generated method stub
     return false;
+  }
+
+  public IPoint3d getCrackIntersectionPoint() {
+    return crackIntersectionPoint;
+  }
+
+  public void setCrackIntersectionPoint(IPoint3d crackIntersectionPoint) {
+    this.crackIntersectionPoint = crackIntersectionPoint;
   }
   
  }
