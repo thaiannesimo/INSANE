@@ -139,34 +139,40 @@ public class MeshfreeSolverClass implements Runnable {
 						
 						dmP.getDiscreteModel().computeShapeFunctions();
 						
-						dmP.getSolution().execute();
+						dmP.fillCsvCond();
 						
-						counter++;
-						LoadCombination lc = new LoadCombination("" + counter);
-						dmP.getDiscreteModel().getLoadCombinationsList().add(lc);
+						System.out.println("Radial function c = " + radialFuncExp + " COMPLETED");
 						
-						//Reset the model degenerations
-						ListIterator<IntegrationDomain> smoothingDomains = dmP.getDiscreteModel().getIntegrationDomains().listIterator();
-						while (smoothingDomains.hasNext()) {
-							SmoothingDomain smoothingDomain = (SmoothingDomain) smoothingDomains.next();
-							Degeneration degeneration = smoothingDomain.getDg();
-							degeneration.init();
-						}
-
-						//Reset the nodes
-						ListIterator<Node> nodes = dmP.getDiscreteModel().getNodesList().listIterator();
-						PointValues dofLabels = dmP.getDiscreteModel().getGlobalAnalysisModel().getDofLabels();
-						while (nodes.hasNext()) {
-							Node node = nodes.next();
-							DoublePointValues stateVar = new DoublePointValues();
-							for (int j = 0; j < dofLabels.getSize(); j++) {
-								stateVar.addPointValue(0.0);
-							}
-							node.setNodeValues(Node.STATE_VARIABLE, stateVar);        			
-						}
+//						dmP.getSolution().execute();
+//						
+//						counter++;
+//						LoadCombination lc = new LoadCombination("" + counter);
+//						dmP.getDiscreteModel().getLoadCombinationsList().add(lc);
+//						
+//						//Reset the model degenerations
+//						ListIterator<IntegrationDomain> smoothingDomains = dmP.getDiscreteModel().getIntegrationDomains().listIterator();
+//						while (smoothingDomains.hasNext()) {
+//							SmoothingDomain smoothingDomain = (SmoothingDomain) smoothingDomains.next();
+//							Degeneration degeneration = smoothingDomain.getDg();
+//							degeneration.init();
+//						}
+//
+//						//Reset the nodes
+//						ListIterator<Node> nodes = dmP.getDiscreteModel().getNodesList().listIterator();
+//						PointValues dofLabels = dmP.getDiscreteModel().getGlobalAnalysisModel().getDofLabels();
+//						while (nodes.hasNext()) {
+//							Node node = nodes.next();
+//							DoublePointValues stateVar = new DoublePointValues();
+//							for (int j = 0; j < dofLabels.getSize(); j++) {
+//								stateVar.addPointValue(0.0);
+//							}
+//							node.setNodeValues(Node.STATE_VARIABLE, stateVar);        			
+//						}
 						
 						radialFuncExp += increment;
 					}
+					
+					System.out.println("ALL STEPS COMPLETED");
 
 					////////////////////////////////////////////////////////
 				} catch (Exception e) {
