@@ -118,7 +118,7 @@ public class RPimShape extends MeshfreeShape {
    * @param supportNodes the support nodes at which the basis functions are evaluated
    * @return the moment matrix
    */
-  protected IMatrix computeMomentMatrix(ArrayList<MeshfreeNode> supportNodes) {
+  public IMatrix computeMomentMatrix(ArrayList<MeshfreeNode> supportNodes) {
 
     //Initialization of the moment matrix
     IMatrix pq = new IMatrix(supportNodes.size(), this.getBasisFunction().getnBasisFunctions());

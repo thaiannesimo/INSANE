@@ -131,6 +131,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStrategy;
+import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -228,6 +229,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   private String csvBaseFileName;
 
   private File csvNodesOutputFile;
+  
+  private File csvCondOutputFile;
 
   private File csvIntPointsOutputFile;
 
@@ -4928,6 +4931,91 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     }
 
   }
+  
+  public void fillCsvCond() {
+
+	    FileWriter fileWriter;
+
+	    if (this.csvCondOutputFile == null)  {
+	    	
+	    	String pathAux = this.getCsvPath() + File.separator + this.csvBaseFileName + "-cond.csv";
+			this.csvCondOutputFile = new File(pathAux);
+
+	      try {
+
+	        //Initialization of the file writer
+	        fileWriter = new FileWriter(this.csvCondOutputFile);
+
+	        //Setting the header of the file
+	        String header = "";
+	        header += "exp" + this.COMMA_DELIMITER;
+	        header += "condK" + this.COMMA_DELIMITER;
+	        header += "condMoment" + this.COMMA_DELIMITER;
+	        header += "shape values" + this.COMMA_DELIMITER;
+	        header += this.NEW_LINE_SEPARATOR;
+
+	        //Append the header
+	        fileWriter.append(header);
+
+	        fileWriter.flush();
+	        fileWriter.close();
+
+	      } catch (Exception e) {
+	        // TODO: handle exception
+	      }
+
+	    } //End of existence check
+
+	    try {
+
+	      DecimalFormat fmt = new DecimalFormat();
+	      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	      fsym.setDecimalSeparator('.');
+	      fmt.setDecimalFormatSymbols(fsym);
+	      fmt.applyPattern("0.00000000000000E00");
+
+	      //Setting the file writer 
+	      fileWriter = new FileWriter(this.csvCondOutputFile, true);
+	      
+	      //Appending the exponential
+	      MeshfreeShape shape = this.getDiscreteModel().getShape();
+		  RadialBasisFunctions rbf = (RadialBasisFunctions) shape.getBasisFunction();
+		  ExponentialRf expRf = (ExponentialRf) rbf.getRf();
+	      fileWriter.append(String.valueOf(fmt.format(expRf.getcParameter())));
+	      fileWriter.append(this.COMMA_DELIMITER);
+	      
+	      //Conditioning of the stiffness matrix
+	      IMatrix cuu = this.getSolution().getAssembler().getCuu();
+	      double cond = cuu.cond2norm();
+	      fileWriter.append(String.valueOf(fmt.format(cond)));
+	      fileWriter.append(this.COMMA_DELIMITER);
+	      
+	      //Conditioning of the moment matrix
+	      SmoothingDomain sdom = (SmoothingDomain) this.getDiscreteModel().getIntegrationDomain("SD-142-163");
+	      Degeneration dg = sdom.getIntegrationCells().get(0).getDegenerations().get(0);
+	      SupportDomain sd = (SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+	      IMatrix momentMatrix = ((RPimPolyReproductionShape) shape).computeRadialMomentMatrix(sd.getNodesList());
+	      fileWriter.append(String.valueOf(fmt.format(momentMatrix.cond2norm())));
+	      fileWriter.append(this.COMMA_DELIMITER);
+	      
+	      //Shape function values
+	      IMatrix shapeFunctions = (IMatrix) dg.getMeshFreeValues().get(Degeneration.MESHFREE_SHAPE_FUNCTIONS);
+	      for (int i = 0; i < shapeFunctions.getNumCol() - 1; i++) {
+	    	  fileWriter.append(String.valueOf(fmt.format(shapeFunctions.getElement(0, i))));
+		      fileWriter.append(this.COMMA_DELIMITER);
+	      }
+	        //Appending the last value
+	        fileWriter.append(String.valueOf(fmt.format(shapeFunctions.getElement(0, shapeFunctions.getNumCol() - 1))));
+	        fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+	      fileWriter.flush();
+	      fileWriter.close();
+
+	    } catch (Exception e) {
+	      // TODO: handle exception
+	    }
+
+	  }
 
   public void fillCsvIntegrationPointsListFromOutputData() {
 
@@ -5363,6 +5451,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.fillCsvNodesListFromOutputData();
     this.fillCsvIntegrationPointsListFromOutputData();
     this.fillCsvForLocalizationAnalysis();
+    this.fillCsvCond();
     //this.fillCsvLinearSystem();
 
     if (this.getPath().equals("")) {

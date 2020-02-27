@@ -196,7 +196,7 @@ public class RPimPolyReproductionShape extends MeshfreeShape {
    * @param supportNodes a list of support nodes
    * @return the moment matrix associated to the radial basis functions
    */
-  private IMatrix computeRadialMomentMatrix(ArrayList<MeshfreeNode> supportNodes) {
+  public IMatrix computeRadialMomentMatrix(ArrayList<MeshfreeNode> supportNodes) {
     
     //Initialization of the moment matrix
     IMatrix rq = new IMatrix(supportNodes.size(), this.getBasisFunction().getnBasisFunctions());

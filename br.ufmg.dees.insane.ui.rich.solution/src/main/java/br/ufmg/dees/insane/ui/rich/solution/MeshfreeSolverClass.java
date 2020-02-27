@@ -39,12 +39,15 @@ import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointvalues.PointValues;
+import br.ufmg.dees.insane.util.radialfunction.ExponentialRf;
 
 import java.awt.Toolkit;
 import java.io.File;
@@ -121,27 +124,27 @@ public class MeshfreeSolverClass implements Runnable {
 					//Modification to allow the automatic analysis of more than one 
 					//values of the damage law exponential
 					////////////////////////////////////////////////////////
-
-					//A list of double values for the damage law exponential
-					double[] damageExp = {500, 600, 700, 800, 900, 1000};
-
-					String csvPath = dmP.getCsvPath();
-
-					for (int i = 0; i < damageExp.length; i++) {
-						ListIterator<Material> materials = dmP.getDiscreteModel().getMaterialsList().listIterator();
-						while (materials.hasNext()) {
-							Material material = materials.next();
-							((DamageLawExponential) material.getDamageLaw()).setBetha(damageExp[i]);
-						}
-
-						dmP.setSubPath(csvPath + File.separator + "beta-" + damageExp[i]);
-						File newdir0 = new File(dmP.getSubPath());
-						if (newdir0.mkdir()) {};
+					
+					double radialFuncExp = 1.0;
+					double radialFuncExpMax = 5.0;
+					double increment = 0.05;
+					int counter = 1;
+					
+					while (radialFuncExp < radialFuncExpMax) {
+						
+						MeshfreeShape shape = dmP.getDiscreteModel().getShape();
+						RadialBasisFunctions rbf = (RadialBasisFunctions) shape.getBasisFunction();
+						ExponentialRf expRf = (ExponentialRf) rbf.getRf();
+						expRf.setcParameter(radialFuncExp);
+						
+						dmP.getDiscreteModel().computeShapeFunctions();
+						
 						dmP.getSolution().execute();
-
-						//Reset the step counter and the load factor
-						dmP.resetSolution();
-
+						
+						counter++;
+						LoadCombination lc = new LoadCombination("" + counter);
+						dmP.getDiscreteModel().getLoadCombinationsList().add(lc);
+						
 						//Reset the model degenerations
 						ListIterator<IntegrationDomain> smoothingDomains = dmP.getDiscreteModel().getIntegrationDomains().listIterator();
 						while (smoothingDomains.hasNext()) {
@@ -161,8 +164,10 @@ public class MeshfreeSolverClass implements Runnable {
 							}
 							node.setNodeValues(Node.STATE_VARIABLE, stateVar);        			
 						}
-
+						
+						radialFuncExp += increment;
 					}
+
 					////////////////////////////////////////////////////////
 				} catch (Exception e) {
 					e.printStackTrace();
