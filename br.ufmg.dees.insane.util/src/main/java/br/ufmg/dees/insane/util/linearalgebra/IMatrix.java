@@ -265,29 +265,6 @@ public class IMatrix implements Serializable, Cloneable {
   }
   
   /**
-   * This method defines the square root for DIAGONAL matrices. 
-   */
-  public void sqrtAbs() {
-    int i = 0;
-    try {
-      for (i = 0; i < this.getNumRow(); i++) {
-        this.getMatrix()[i][i] = Math.sqrt(Math.abs(this.getMatrix()[i][i]));
-      }
-    } catch (Exception e) {
-      System.out.println("IMatrix.sqrt(): element " + i + "," + i + " is negative");
-      System.exit(0);
-    }
-
-    // for (int i = 0; i < this.getNumRow(); i++) {
-    // if (this.getElement(i, i) >= 0) {
-    // this.getMatrix()[i][i] = Math.sqrt(this.getMatrix()[i][i]);
-    // } else {
-    // this.getMatrix()[i][i] = 0;
-    // }
-    // }
-  }
-
-  /**
    * This method divides the current matrix by the matrix given as parameter,
    * term by term.
    * 
