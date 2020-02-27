@@ -16,13 +16,14 @@ import br.ufmg.dees.insane.util.linearalgebra.IVector;
 
 /**
  * A class constituting a trigonometric functions basis used to represent the
- * asymptotic field near to the crack tip in a cohesive model Suitable for 2-D
- * problems
+ * asymptotic field near to the crack tip in a cohesive model 
+ * Suitable for 2-D problems
  * 
  * @author Thaianne Oliveira, Felício Barros
  * @since January 2020
- * @see MOËS, N. and BELYTSCHKO, T. Extended finite element method for cohesive
- *      crack growth. Engineering Fracture Mechanics 69, p. 813-833, 2002.
+ * @see WANG, Y. and WAISMAN, H. An arc-length method for controlled cohesive
+ *      crack propagation using high-order XFEM and Irwin's crack closure
+ *      integral. Engineering Fracture Mechanics 199, p. 235-256, 2018.
  */
 
 public class CohesiveCrackTipEnrichment extends EnrichmentType {
@@ -67,7 +68,8 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
 
     IPoint3d firstPoint = null;
     IPoint3d secondPoint = null;
-//    this.setCrackTipCoordsByElementKeys(firstPoint, secondPoint, element, currentNode);
+    // this.setCrackTipCoordsByElementKeys(firstPoint, secondPoint, element,
+    // currentNode);
 
     double xi = currentNode.getX();
     double yi = currentNode.getY();
@@ -288,15 +290,15 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
     // Normalizing
 
     if (phiI1 != 0) {
-      dPHI1dx = dPHI1dx / phiI1; 
+      dPHI1dx = dPHI1dx / phiI1;
     }
     xDerivedMult2.add(dPHI1dx);
-    
+
     if (phiI2 != 0) {
-      dPHI2dx = dPHI2dx / phiI2; 
+      dPHI2dx = dPHI2dx / phiI2;
     }
     xDerivedMult2.add(dPHI2dx);
-    
+
     if (phiI3 != 0) {
       dPHI3dx = dPHI3dx / phiI3;
     }
@@ -355,10 +357,10 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
     double f3I = Math.pow(rI, 2) * Math.sin(2 * thetaI);
 
     // Derivatives related to ksi
-    
-    double dr = ((a - x0) * cost + (b - y0) * sent) / r; 
+
+    double dr = ((a - x0) * cost + (b - y0) * sent) / r;
     double dtheta = -(-(a - x0) * sent + (b - y0) * cost) / Math.pow(r, 2);
-    
+
     double df1Dksi = Math.sin(theta) * dr + (r) * Math.cos(theta) * dtheta;
     double df2Dksi = 1.5 * Math.pow(r, 0.5) * Math.sin(theta / 2) * dr
         + (Math.pow(r, 1.5) / 2) * Math.cos(theta / 2) * dtheta;
@@ -380,15 +382,15 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
     double dPHI1dy = 0;
     double dPHI2dy = 0;
     double dPHI3dy = 0;
-    
- // X Direction
+
+    // X Direction
 
     ArrayList<Double> yDerivedMult1 = new ArrayList<Double>();
-    
+
     dPHI1dy = (df1Dksi - df1Deta) * (sent * cost) - df1Dksi * Math.pow(sent, 2) + df1Deta * Math.pow(cost, 2);
     dPHI2dy = (df2Dksi - df2Deta) * (sent * cost) - df2Dksi * Math.pow(sent, 2) + df2Deta * Math.pow(cost, 2);
     dPHI3dy = (df3Dksi - df3Deta) * (sent * cost) - df3Dksi * Math.pow(sent, 2) + df3Deta * Math.pow(cost, 2);
-    
+
     phiI1 = f1I * cost - f1I * sent;
     phiI2 = f2I * cost - f2I * sent;
     phiI3 = f3I * cost - f3I * sent;
@@ -413,7 +415,7 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
     // Y Direction
 
     ArrayList<Double> yDerivedMult2 = new ArrayList<Double>();
-    
+
     dPHI1dy = df1Deta * Math.pow(cost, 2) + df1Dksi * Math.pow(sent, 2) + (df1Deta + df1Dksi) * sent * cost;
     dPHI2dy = df2Deta * Math.pow(cost, 2) + df2Dksi * Math.pow(sent, 2) + (df2Deta + df2Dksi) * sent * cost;
     dPHI3dy = df3Deta * Math.pow(cost, 2) + df3Dksi * Math.pow(sent, 2) + (df3Deta + df3Dksi) * sent * cost;
@@ -424,20 +426,19 @@ public class CohesiveCrackTipEnrichment extends EnrichmentType {
     // Normalizing
 
     if (phiI1 != 0) {
-      dPHI1dy = dPHI1dy / phiI1; 
+      dPHI1dy = dPHI1dy / phiI1;
     }
     yDerivedMult2.add(dPHI1dy);
-    
+
     if (phiI2 != 0) {
-      dPHI2dy = dPHI2dy / phiI2; 
+      dPHI2dy = dPHI2dy / phiI2;
     }
     yDerivedMult2.add(dPHI2dy);
-    
+
     if (phiI3 != 0) {
       dPHI3dy = dPHI3dy / phiI3;
     }
     yDerivedMult2.add(dPHI3dy);
-
 
     ArrayList<ArrayList<Double>> yDerivedMult = new ArrayList<ArrayList<Double>>();
 
