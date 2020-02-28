@@ -123,7 +123,7 @@ public class MeshfreeSolverClass implements Runnable {
 					////////////////////////////////////////////////////////
 
 					//A list of double values for the damage law exponential
-					double[] damageExp = {500, 600, 700, 800, 900, 1000};
+					double[] damageExp = {100, 200, 300, 400, 500, 600, 700, 800, 900, 1000};
 
 					String csvPath = dmP.getCsvPath();
 
