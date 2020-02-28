@@ -125,9 +125,9 @@ public class MeshfreeSolverClass implements Runnable {
 					//values of the damage law exponential
 					////////////////////////////////////////////////////////
 					
-					double radialFuncExp = 1.0;
-					double radialFuncExpMax = 70;
-					double increment = 5;
+					double radialFuncExp = 0.01;
+					double radialFuncExpMax = 0.5;
+					double increment = 0.01;
 					int counter = 1;
 					
 					while (radialFuncExp < radialFuncExpMax) {

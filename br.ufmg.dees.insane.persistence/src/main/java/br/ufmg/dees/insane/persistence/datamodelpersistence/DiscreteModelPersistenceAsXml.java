@@ -4991,7 +4991,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 	      fileWriter.append(this.COMMA_DELIMITER);
 	      
 	      //Conditioning of the moment matrix
-	      SmoothingDomain sdom = (SmoothingDomain) this.getDiscreteModel().getIntegrationDomain("SD-142-163");
+//	      SmoothingDomain sdom = (SmoothingDomain) this.getDiscreteModel().getIntegrationDomain("SD-142-163");SD-212-496
+	      SmoothingDomain sdom = (SmoothingDomain) this.getDiscreteModel().getIntegrationDomain("SD-212-496");
 	      Degeneration dg = sdom.getIntegrationCells().get(0).getDegenerations().get(0);
 	      SupportDomain sd = (SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
 	      IMatrix momentMatrix = ((RPimPolyReproductionShape) shape).computeRadialMomentMatrix(sd.getNodesList());
