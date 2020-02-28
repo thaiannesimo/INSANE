@@ -420,4 +420,87 @@ public abstract class EnrichmentType {
 
   public abstract boolean isThisACohesiveCrackEnrichment();
 
+  /**
+   * Method to get initial point of a crack in order to apply the integration
+   * strategy. Suitable only for CrackEnrichmentMode1, CrackEnrichmentMode2 and
+   * CohesiveCrackEnrichment
+   * 
+   * @by Bruna Caroline
+   * @return initialPoint
+   */
+
+  public ArrayList<Double> getInitialPoint() {
+    return null;
+  }
+
+  /**
+   * Method to get the intersection point of a crack with an edge in order to
+   * apply the integration strategy. Suitable only for CrackEnrichmentMode1,
+   * CrackEnrichmentMode2 and CohesiveCrackEnrichment
+   * 
+   * @by Bruna Caroline
+   * @return intersectionPoint
+   */
+
+  public IPoint3d getCrackIntersectionPoint() {
+    return null;
+  }
+
+  /**
+   * Method to set the intersection point of a crack with an edge in order to
+   * apply the integration strategy. Suitable only for CrackEnrichmentMode1,
+   * CrackEnrichmentMode2 and CohesiveCrackEnrichment
+   * 
+   * @by Bruna Caroline
+   * @param intersectionPoint
+   */
+
+  public void setCrackIntersectionPoint(IPoint3d crackMouth) {
+  }
+
+  /**
+   * Method to get the orientation of a crack in order to apply the integration
+   * strategy. Suitable only for CrackEnrichmentMode1, CrackEnrichmentMode2 and
+   * CohesiveCrackEnrichment
+   * 
+   * @by Bruna Caroline
+   * @return theta0
+   */
+
+  public double getTheta0() {
+    return 0.0;
+  }
+
+  /**
+   * Method to set the orientation of a crack in order to apply the integration
+   * strategy. Suitable only for CrackEnrichmentMode1, CrackEnrichmentMode2 and
+   * CohesiveCrackEnrichment
+   * 
+   * @by Bruna Caroline
+   * @param theta0
+   */
+
+  public void setTheta0(double theta0) {
+  }
+
+  /**
+   * Sets the stable enrichment.
+   * 
+   * @param elm
+   * 
+   */
+  public void setStableEnrichment(EnrichmentType enrich) {
+    // TODO Auto-generated method stub
+  }
+
+  /**
+   * Gets the stable enrichment. * @return null
+   */
+  public EnrichmentType getStableEnrichment() {
+    // TODO Auto-generated method stub
+    return null;
+  }
+
+  // BRUNA END
+
 }

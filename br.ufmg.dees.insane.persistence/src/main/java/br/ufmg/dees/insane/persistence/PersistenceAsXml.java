@@ -1861,8 +1861,10 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
   /**
    * This method fills the redefinition of numerical integration data.
    * 
-   * @param fileName the with data.
-   * @throws Exception The exception.
+   * @param fileName
+   *          the with data.
+   * @throws Exception
+   *           The exception.
    */
   public void fillNumIntegrationRedefinitionFromFile(String fileName) throws Exception {
     NumericalIntegrationDataManager numIntegrationDm = null;
@@ -1872,7 +1874,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     OMElement root = readXmlFile(fileName);
     String ns = root.getNamespace().getNamespaceURI();
     String text;
- 
+
     // Read "<Model ...>"
     OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 
@@ -1881,29 +1883,29 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
     if (!(xmlElement == null)) {
       numIntegrationDm = new NumericalIntegrationDataManager(this.getModel());
       model.setNumericalIntegrationDataManager(numIntegrationDm);
-      
+
       // Read "<SplitStrategy>"
       OMElement sstElement = xmlElement.getFirstChildWithName(new QName(ns, "SplitStrategy"));
-      if(!(sstElement == null)) {
-         
+      if (!(sstElement == null)) {
+
         // Read "<Type>"
         OMElement splitType = sstElement.getFirstChildWithName(new QName(ns, "Type"));
-        if(!(splitType == null)){
+        if (!(splitType == null)) {
           text = splitType.getText().trim();
-          if(text.equals("SubdivisionOfElements")) {
+          if (text.equals("SubdivisionOfElements")) {
             splitStrategy = new SubdivisionOfElements();
             numIntegrationDm.setSplitRedefinition(splitStrategy);
             splitStrategy.setModel(model);
           }
         }
-          
+
         // Read <IPNumber>
         OMElement splitIPNumber = sstElement.getFirstChildWithName(new QName(ns, "IPNumber"));
-        if(!(splitIPNumber == null)) {
+        if (!(splitIPNumber == null)) {
           text = splitIPNumber.getText().trim();
           StringTokenizer stk = new StringTokenizer(text, " ");
           int[] ipnumber = new int[stk.countTokens()];
-          int i=0;
+          int i = 0;
           while (stk.hasMoreTokens()) {
             ipnumber[i] = Integer.parseInt(stk.nextToken());
             i++;
@@ -1911,42 +1913,37 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           splitStrategy.setIPNumber(ipnumber);
         }
       }
-       
+
       // Read "<CrackTipStrategy>"
       OMElement ctstElement = xmlElement.getFirstChildWithName(new QName(ns, "CrackTipStrategy"));
-      if(!(ctstElement == null)) {
-         
+      if (!(ctstElement == null)) {
+
         // Read <Type>
         OMElement crackTipType = ctstElement.getFirstChildWithName(new QName(ns, "Type"));
-        if(!(crackTipType == null)){
+        if (!(crackTipType == null)) {
           text = crackTipType.getText().trim();
-          if(text.equals("MappingAndSubdivisionOfElements")) {
+          if (text.equals("MappingAndSubdivisionOfElements")) {
             crackTipStrategy = new MappingAndSubdivisionOfElements();
             numIntegrationDm.setCrackTipRedefinition(crackTipStrategy);
             crackTipStrategy.setModel(model);
           }
-        }  
-          
+        }
+
         // Read <IPNumber>
         OMElement crackTipIPNumber = ctstElement.getFirstChildWithName(new QName(ns, "IPNumber"));
-        if(!(crackTipIPNumber == null)) {
+        if (!(crackTipIPNumber == null)) {
           text = crackTipIPNumber.getText().trim();
           StringTokenizer stk = new StringTokenizer(text, " ");
           int[] ipnumber = new int[stk.countTokens()];
-          int i=0;
+          int i = 0;
           while (stk.hasMoreTokens()) {
             ipnumber[i] = Integer.parseInt(stk.nextToken());
             i++;
           }
-        } else {
-          throw new Exception("Invalid Nonlocal Parameters Class");
+          crackTipStrategy.setIPNumber(ipnumber);
         }
-      } else {
-        throw new Exception("Invalid Model Class");
       }
 
-    } catch (Exception e) {
-      System.out.println("Error fill nonlocal Parameters");
     }
   }
 
@@ -7345,12 +7342,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 text = xmlElement.getText().trim();
                 IPoint3d crackIntersectionPointCoordinates = null;
                 StringTokenizer stk = new StringTokenizer(text, " ");
-                
+
                 double x = Double.parseDouble(stk.nextToken());
                 double y = Double.parseDouble(stk.nextToken());
                 double z = Double.parseDouble(stk.nextToken());
-                crackIntersectionPointCoordinates = new IPoint3d(x, y, z);           
-                
+                crackIntersectionPointCoordinates = new IPoint3d(x, y, z);
+
                 ((CrackEnrichmentMode1) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
               }
               // BRUNA END
@@ -7411,12 +7408,12 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                 text = xmlElement.getText().trim();
                 IPoint3d crackIntersectionPointCoordinates = null;
                 StringTokenizer stk = new StringTokenizer(text, " ");
-                
+
                 double x = Double.parseDouble(stk.nextToken());
                 double y = Double.parseDouble(stk.nextToken());
                 double z = Double.parseDouble(stk.nextToken());
-                crackIntersectionPointCoordinates = new IPoint3d(x, y, z);           
-                
+                crackIntersectionPointCoordinates = new IPoint3d(x, y, z);
+
                 ((CrackEnrichmentMode2) enrich).setCrackIntersectionPoint(crackIntersectionPointCoordinates);
               }
               // BRUNA END
@@ -13307,16 +13304,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
             // }
 
             ArrayList<Degeneration> dgs = null;
-            if(this.getModel().getNumericalIntegrationDataManager() != null) {
-              if(elm.isFullyDivided() ||elm.isCrackTipInside()) {
+            if (this.getModel().getNumericalIntegrationDataManager() != null) {
+              if (elm.isFullyDivided() || elm.isCrackTipInside()) {
                 dgs = this.getModel().getNumericalIntegrationDataManager().getSelectedDegenerations(elm);
-              }else {
+              } else {
                 dgs = elm.getDegenerations();
               }
             } else {
-             dgs = elm.getDegenerations();
+              dgs = elm.getDegenerations();
             }
-            
+
             if (this.getSolution() instanceof StaticEquilibriumPath
                 && !(elm.getAnalysisModel() instanceof FrameElmAnalysis)) {
               // if (model instanceof GFemModel || model instanceof MfreeModel
@@ -13352,7 +13349,8 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
                       nRows, nCols, true, 1.0, 0.0);
                 } else {
                   int nCols = dgs.size();
-                  intDamageVar = elm.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0, dgs);
+                  intDamageVar = elm.getExtrapolatedValues(Degeneration.DAMAGE_VALUES, nRows, nCols, true, 1.0, 0.0,
+                      dgs);
                 }
               }
 

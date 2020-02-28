@@ -143,6 +143,9 @@ public abstract class Model extends Observable {
   /** This Model's Elements list for Triangulation. */
   private final ArrayList<Element> elementsToTriangulation = new ArrayList<Element>();
 
+  /** This Model's NumericalIntegrationDataManager. */
+  private NumericalIntegrationDataManager NumericalIntegrationDataManager;
+
   /**
    * Returns the integration scheme.
    * 
@@ -1091,11 +1094,10 @@ public abstract class Model extends Observable {
   public void setSifsComputationOn(boolean sifsComputationOn) {
     this.sifsComputationOn = sifsComputationOn;
   }
-  
-  
 
   /**
    * Gets the numerical integration data manager.
+   * 
    * @return The numerical integration data manager
    */
   public NumericalIntegrationDataManager getNumericalIntegrationDataManager() {
@@ -1103,7 +1105,8 @@ public abstract class Model extends Observable {
   }
 
   /**
-   * @param numericalIntegrationDataManager The numerical integration data manager to set
+   * @param numericalIntegrationDataManager
+   *          The numerical integration data manager to set
    */
   public void setNumericalIntegrationDataManager(NumericalIntegrationDataManager numericalIntegrationDataManager) {
     NumericalIntegrationDataManager = numericalIntegrationDataManager;
@@ -1112,7 +1115,7 @@ public abstract class Model extends Observable {
   /**
    * @return the discontinuities for a GFem Model.
    */
-  public ArrayList<DiscontinuityByGfem> getDiscontinuities(){
+  public ArrayList<DiscontinuityByGfem> getDiscontinuities() {
     return null;
   }
 }

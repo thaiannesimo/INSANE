@@ -18,13 +18,14 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 /**
- * A class to compute Interaction Integral, I, aiming to calculate mode I & II SIF for planes stress
- * and plane strain problems.
+ * A class to compute Interaction Integral, I, aiming to calculate mode I & II
+ * SIF for planes stress and plane strain problems.
  * 
- * @see A Finite Element Method for Crack Growth Without Remeshing (Moes, Dolbow and Belytschko
- *      (1999)).
+ * @see A Finite Element Method for Crack Growth Without Remeshing (Moes, Dolbow
+ *      and Belytschko (1999)).
  * 
- * @author Gabriela Fonseca - based on StressIntensityFactors class from Mohammad Malekan.
+ * @author Gabriela Fonseca - based on StressIntensityFactors class from
+ *         Mohammad Malekan.
  *
  */
 public class StressIntensityFactors {
@@ -40,12 +41,15 @@ public class StressIntensityFactors {
   /** The crack tip point. */
   private IPoint3d crackTipPoint;
 
-  /** The multiplier (defined by user) used to compute the interaction integral radius. */
+  /**
+   * The multiplier (defined by user) used to compute the interaction integral
+   * radius.
+   */
   private double integRadius;
 
   /**
-   * The fracture modes of the analysis (1 for Mode I, 2 for Mode II, 3 for Mode III, 4 for modes I
-   * and II).
+   * The fracture modes of the analysis (1 for Mode I, 2 for Mode II, 3 for Mode
+   * III, 4 for modes I and II).
    */
   private int[] fractureModes;
 
@@ -68,12 +72,13 @@ public class StressIntensityFactors {
   /**
    * Computes the Interaction Integral for SIF calculation.
    * 
-   * @see Equation (41) from A Finite Element Method for Crack Growth Without Remeshing (Moes,
-   *      Dolbow and Belytschko (1999)).
+   * @see Equation (41) from A Finite Element Method for Crack Growth Without
+   *      Remeshing (Moes, Dolbow and Belytschko (1999)).
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
-   * @throws Exception exception.
+   * @throws Exception
+   *           exception.
    */
   public ArrayList<Double> getInteractionIntegral() throws Exception {
 
@@ -114,7 +119,8 @@ public class StressIntensityFactors {
           auxGradDisplacementsState2 = this.getAuxGradDisplacementsState2(element, naturalCoords,
               this.fractureModes[k]);
 
-          // Computing the interaction strain energy W(1,2)= sigma_{ij}*epslon_{ij}
+          // Computing the interaction strain energy W(1,2)=
+          // sigma_{ij}*epslon_{ij}
           double w = sigmaCrackTipSystem.getElement(0) * auxEpslonState2.getElement(0)
               + 2 * sigmaCrackTipSystem.getElement(2) * auxEpslonState2.getElement(2)
               + sigmaCrackTipSystem.getElement(1) * auxEpslonState2.getElement(1);
@@ -137,7 +143,9 @@ public class StressIntensityFactors {
           IMatrix cN = element.getLocalCartesianNodalCoordsMatrix();
           double jac = element.getAnalysisModel().getJacobianTransformation(
               element.getShape().getOriginalShape().getDerivedShapeFunction(naturalCoords, cN), cN);
-
+          if (element.isRedefined()) {
+            jac = 1.0;
+          }
           // Final expression of the Interaction Integral
           interactionIntegralAux[k] += (i1 + i2 - w * dqCrackTipSystem.getElement(0))
               * degeneration.getRepresentation().getWeight() * jac;
@@ -175,11 +183,14 @@ public class StressIntensityFactors {
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
-   * @param element The element for witch the deformation componentes are evaluated.
+   * @param element
+   *          The element for witch the deformation componentes are evaluated.
    * 
-   * @param g The natural coordinates of the gauss point.
+   * @param g
+   *          The natural coordinates of the gauss point.
    * 
-   * @param n Integer that represents the fracture mode (1 or 2).
+   * @param n
+   *          Integer that represents the fracture mode (1 or 2).
    * 
    * @return IVector
    */
@@ -218,7 +229,8 @@ public class StressIntensityFactors {
     double dtdx = -sinT / r;
     double dtdy = cosT / r;
 
-    double e = this.getElasticModule();
+    // double e = this.getElasticModule();
+    double e = this.getModel().getMaterialsList().get(0).getMaterialValues(Material.ELASTICITY);
 
     // The Kolosov coefficient
     double k = 0;
@@ -276,11 +288,14 @@ public class StressIntensityFactors {
    *      "Crack Propagation Modeling in Plane Structures Using Two-Scale Generalized/Extended Finite Element Method"
    *      (Malekan, 2017 - PhD Thesis).
    * 
-   * @param element The element for witch the displacements derivatives are evaluated.
+   * @param element
+   *          The element for witch the displacements derivatives are evaluated.
    * 
-   * @param g The natural coordinates of the gauss point.
+   * @param g
+   *          The natural coordinates of the gauss point.
    * 
-   * @param n Integer that represents the fracture mode (1 or 2).
+   * @param n
+   *          Integer that represents the fracture mode (1 or 2).
    * 
    * @return IMatrix
    */
@@ -320,7 +335,8 @@ public class StressIntensityFactors {
     double dtdx = -sinT / r;
     double dtdy = cosT / r;
 
-    double e = this.getElasticModule();
+    // double e = this.getElasticModule();
+    double e = this.getModel().getMaterialsList().get(0).getMaterialValues(Material.ELASTICITY);
 
     // the Kolosov coefficient
     double k = 0;
@@ -377,11 +393,14 @@ public class StressIntensityFactors {
    *      "Crack Propagation Modeling in Plane Structures Using Two-Scale Generalized/Extended Finite Element Method"
    *      (Malekan, 2017 - PhD Thesis).
    * 
-   * @param e The element for witch the stress field is evaluated.
+   * @param e
+   *          The element for witch the stress field is evaluated.
    * 
-   * @param g The natural coordinates of the Gauss point.
+   * @param g
+   *          The natural coordinates of the Gauss point.
    * 
-   * @param n Integer that represents the fracture mode (1 or 2).
+   * @param n
+   *          Integer that represents the fracture mode (1 or 2).
    * 
    * @return IVector
    */
@@ -440,7 +459,8 @@ public class StressIntensityFactors {
    * 
    * @author Phillipe Alves - modified by Gabriela Fonseca
    * 
-   * @param coordinates Cartesian coordinates of the point.
+   * @param coordinates
+   *          Cartesian coordinates of the point.
    * 
    * @return ArrayList<Double> (r is the first term and theta is the second).
    */
@@ -497,12 +517,13 @@ public class StressIntensityFactors {
   }
 
   /**
-   * Returns the elements selected to compute the Interaction Integral. These elements are the ones
-   * inside the circle defined by the radius.
+   * Returns the elements selected to compute the Interaction Integral. These
+   * elements are the ones inside the circle defined by the radius.
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
-   * @param radius the interaction integral radius
+   * @param radius
+   *          the interaction integral radius
    * 
    * @return The elements to compute the Interaction Integral.
    */
@@ -554,10 +575,13 @@ public class StressIntensityFactors {
   }
 
   /**
-   * Returns the radius used to select the elements for the Interaction Integral.
+   * Returns the radius used to select the elements for the Interaction
+   * Integral.
    * 
-   * <p>The radius is defined as the diameter of the crack tip element (square root of the area)
-   * multiplied by the "Interaction Integral radius multiplier" (factor defined by the user).
+   * <p>
+   * The radius is defined as the diameter of the crack tip element (square root
+   * of the area) multiplied by the "Interaction Integral radius multiplier"
+   * (factor defined by the user).
    * 
    * @author Mohammad Malekan - modified by Gabriela Fonseca
    * 
@@ -622,14 +646,17 @@ public class StressIntensityFactors {
   }
 
   /**
-   * Returns the IMatrix containing the displacement derivatives from State 1 with respect to crack
-   * tip local coordinate system.
+   * Returns the IMatrix containing the displacement derivatives from State 1
+   * with respect to crack tip local coordinate system.
    * 
    * @author Gabriela Fonseca
    * 
-   * @param elm The element for witch the displacement derivatives are evaluated.
+   * @param elm
+   *          The element for witch the displacement derivatives are evaluated.
    * 
-   * @param dg The degeneration for witch the displacement derivatives are evaluated.
+   * @param dg
+   *          The degeneration for witch the displacement derivatives are
+   *          evaluated.
    * 
    * @return IMatrix
    */
@@ -682,8 +709,8 @@ public class StressIntensityFactors {
   }
 
   /**
-   * Returns the rotation matrix between the local crack tip system (x1, x2) and the global
-   * coordinates system (X, Y).
+   * Returns the rotation matrix between the local crack tip system (x1, x2) and
+   * the global coordinates system (X, Y).
    * 
    * @author Gabriela Fonseca
    * 
@@ -702,14 +729,15 @@ public class StressIntensityFactors {
   }
 
   /**
-   * Returns the IVector containing the local derivatives (with respect to crack tip coordinate
-   * system) of the weight function q. This function is taken to have a value of unity for all nodes
-   * within the circle defined by the radius of the interaction integral and zero on the outer
-   * contour.
+   * Returns the IVector containing the local derivatives (with respect to crack
+   * tip coordinate system) of the weight function q. This function is taken to
+   * have a value of unity for all nodes within the circle defined by the radius
+   * of the interaction integral and zero on the outer contour.
    * 
    * @author Gabriela Fonseca
    * 
-   * @param element The element for witch the q function is calculated.
+   * @param element
+   *          The element for witch the q function is calculated.
    * 
    * @return IVector
    */
@@ -779,23 +807,38 @@ public class StressIntensityFactors {
   }
 
   /**
-   * Returns a IVector containing the values of the stress field computed in the Gauss point.
+   * Returns a IVector containing the values of the stress field computed in the
+   * Gauss point.
    * 
    * @author Gabriela Fonseca
    * 
-   * @param element The element for witch the stresses will be evaluated.
+   * @param element
+   *          The element for witch the stresses will be evaluated.
    * 
-   * @param deg The degeneration for witch the stresses will be evaluated.
+   * @param deg
+   *          The degeneration for witch the stresses will be evaluated.
    *
    * @return IVector
    * 
-   * @throws Exception exception.
+   * @throws Exception
+   *           exception.
    */
   public IVector getStressState1(Element element, Degeneration deg) throws Exception {
 
     double[] naturalCoords = deg.getRepresentation().getNaturalcoords().toDouble();
 
-    IVector sigma = element.getPointDualInternalVariables(naturalCoords);
+    // IVector sigma = element.getPointDualInternalVariables(naturalCoords);
+
+    IVector sigma = null;
+    ;
+
+    try {
+      sigma = element.getPointDualInternalVariables(naturalCoords);
+    } catch (Exception e) {
+      // TODO Auto-generated catch block
+      e.printStackTrace();
+    }
+
     IVector sigmaCrackTipSystem = new IVector(3);
     double cos2T = Math.cos(2 * thetaCrack);
     double sin2T = Math.sin(2 * thetaCrack);
