@@ -6,6 +6,7 @@ package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
 import CGAL.Kernel.Point_3;
 import CGAL.Kernel.Triangle_3;
+import CGAL.Polyhedron_3.Polyhedron_3;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.GFemSolid;
@@ -552,6 +553,21 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     }
   }
   
+  private static void testGetSurfacePointsInsideElement(){
+    Point_3 p1 = new Point_3(0.0, 0.0, 0.1);
+    Point_3 p2 = new Point_3(0.5, 0.0, 0.1);
+    Point_3 p3 = new Point_3(0.0, 0.5, 0.1);
+    List<Point_3> pointsList = new ArrayList<Point_3>();
+    pointsList.add(p1);
+    pointsList.add(p2);
+    pointsList.add(p3);
+    DiscontinuityGeometryHandler3D geoHand = new DiscontinuityGeometryHandler3D();
+    Polyhedron_3 meshSurface = geoHand.advancingFrontSurfaceReconstruction(pointsList);
+    Element elm = getTetrahedron();
+    List<Point_3> list = geoHand.getSurfacePointsInsideElement(elm, meshSurface);
+    System.out.println(list);
+  }
+  
   private static void purgeTrianglesAndWriteSurface() {
     //read all the data from the file
     String filenameIn = "C:\\Users\\Kelson\\Desktop\\STEP-029-GXFEM_Visualization.vtk";
@@ -641,7 +657,9 @@ public class SurfaceDiscontinuityByGfemTemporaryTest {
     
     //testSetPointsInDescendingOrder();
     
-    purgeTrianglesAndWriteSurface();
+    testGetSurfacePointsInsideElement();
+    
+    //purgeTrianglesAndWriteSurface();
   }
 
 }

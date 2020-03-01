@@ -26,28 +26,36 @@
 
 package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
+import CGAL.AABB_tree.AABB_tree_Polyhedron_3_Facet_handle;
 import CGAL.AABB_tree.AABB_tree_Segment_3_soup;
 import CGAL.AABB_tree.AABB_tree_Triangle_3_soup;
 import CGAL.AABB_tree.Object;
 import CGAL.AABB_tree.Object_and_Integer;
+import CGAL.AABB_tree.Object_and_Polyhedron_3_Facet_handle;
 import CGAL.AABB_tree.Point_and_Integer;
 import CGAL.Advancing_front_surface_reconstruction.CGAL_Advancing_front_surface_reconstruction;
 import CGAL.Kernel.Bounded_side;
 import CGAL.Kernel.CGAL_Kernel;
 import CGAL.Kernel.Point_3;
 import CGAL.Kernel.Segment_3;
+import CGAL.Kernel.Tetrahedron_3;
 import CGAL.Kernel.Triangle_3;
 import CGAL.Kernel.Vector_3;
+import CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing;
 import CGAL.Polygon_mesh_processing.Side_of_triangle_mesh;
 import CGAL.Polyhedron_3.Polyhedron_3;
 import CGAL.Polyhedron_3.Polyhedron_3_Facet_handle;
+import CGAL.Polyhedron_3.Polyhedron_3_Facet_iterator;
 import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_around_facet_circulator;
+import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle;
+import CGAL.Polyhedron_3.Polyhedron_3_Point_iterator;
 import CGAL.Polyhedron_3.Polyhedron_3_Vertex_handle;
 
 import br.ufmg.dees.insane.geometry.surface3d.Facet;
 import br.ufmg.dees.insane.geometry.surface3d.FacetEdge;
 import br.ufmg.dees.insane.geometry.surface3d.Surface3d;
 import br.ufmg.dees.insane.geometry.surface3d.Vertex;
+import br.ufmg.dees.insane.model.femmodel.element.Element;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
@@ -61,11 +69,13 @@ import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
+import java.util.Set;
 import java.util.Vector;
 
 import vtk.vtkCellArray;
@@ -3151,7 +3161,27 @@ public class DiscontinuityGeometryHandler3D {
     Polyhedron_3 polyhedron = advancingFrontSurfaceReconstruction(points);
     Side_of_triangle_mesh insideTester = new Side_of_triangle_mesh(polyhedron);
     Bounded_side bs = insideTester.bounded_side(point);
-    return bs == Bounded_side.ON_BOUNDED_SIDE;
+    boolean result = false;
+    if (bs == Bounded_side.ON_BOUNDED_SIDE || bs == Bounded_side.ON_BOUNDARY) {
+      result = true;
+    }
+    return result;
+  }
+  
+  /**
+   * Returns true if the provided point is inside the provided tetrahedron and false if it isn't.
+   * @param tetrahedron the provided tetrahedron
+   * @param point the provided point to be tested if it lies inside of polygon
+   * @return true if the provided point is inside the provided tetrahedron and false if it isn't
+   */
+  public boolean pointIsInsideTetrahedron(Polyhedron_3 tetrahedron, Point_3 point) {
+    Side_of_triangle_mesh insideTester = new Side_of_triangle_mesh(tetrahedron);
+    Bounded_side bs = insideTester.bounded_side(point);
+    boolean result = false;
+    if (bs == Bounded_side.ON_BOUNDED_SIDE || bs == Bounded_side.ON_BOUNDARY) {
+      result = true;
+    }
+    return result;
   }
   
   /**
@@ -3198,6 +3228,187 @@ public class DiscontinuityGeometryHandler3D {
       }
     }
     return result;
+  }
+  
+  /**
+   * Returns a list of points composed by the intersection points between the provided tetrahedral element and the provided mesh surface.
+   * @param elm the provided tetrahedral element
+   * @param meshSurface the provided mesh surface
+   * @return a list of points composed by the intersection points between the provided tetrahedral element and the provided mesh surface
+   */
+  public List<Point_3> getSurfacePointsInsideElement(Element elm, Polyhedron_3 meshSurface) {
+    List<Point_3> resultList = new ArrayList<Point_3>();
+    if (elm.getIncidence().size() == 4) {
+      Point_3 p = new Point_3(elm.getIncidence().get(0).getX(), elm.getIncidence().get(0).getY(), elm.getIncidence().get(0).getZ());
+      Point_3 q = new Point_3(elm.getIncidence().get(1).getX(), elm.getIncidence().get(1).getY(), elm.getIncidence().get(1).getZ());
+      Point_3 r = new Point_3(elm.getIncidence().get(2).getX(), elm.getIncidence().get(2).getY(), elm.getIncidence().get(2).getZ());
+      Point_3 s = new Point_3(elm.getIncidence().get(3).getX(), elm.getIncidence().get(3).getY(), elm.getIncidence().get(3).getZ());
+      
+      Polyhedron_3 tetrahedron = new Polyhedron_3() ;
+      tetrahedron.make_tetrahedron(p, q, r, s);
+      
+      List<Point_3> elementAndSurfaceIntersectionPoints = new ArrayList<Point_3>();
+      List<Point_3> pointsFromSurfaceInsideOfElement = new ArrayList<Point_3>();
+      
+      // constructs AABB tree 1
+      Iterator<Polyhedron_3_Facet_handle> meshSurfaceFacetsIt = meshSurface.facets();
+      CGAL.AABB_tree.AABB_tree_Polyhedron_3_Facet_handle tree1 = new AABB_tree_Polyhedron_3_Facet_handle(meshSurfaceFacetsIt);
+      // Finds intersection points between the crack surface facets and the tetrahedron segments
+      Polyhedron_3_Facet_iterator tetrahedronFacets = tetrahedron.facets();
+      while (tetrahedronFacets.hasNext()) {
+        Polyhedron_3_Facet_handle facet = tetrahedronFacets.next();
+        if (facet.is_triangle()) {
+          Vector<Point_3> facetPoints = new Vector<Point_3>(3);
+          Polyhedron_3_Halfedge_handle h = facet.halfedge();
+          do {
+            Point_3 facetPoint = h.vertex().point();
+            facetPoints.add(facetPoint);
+            h = h.next();
+          } while (h.not_equals(facet.halfedge()));
+          Segment_3 facetEdge1 = new Segment_3(facetPoints.get(0), facetPoints.get(1));
+          Segment_3 facetEdge2 = new Segment_3(facetPoints.get(1), facetPoints.get(2));
+          Segment_3 facetEdge3 = new Segment_3(facetPoints.get(2), facetPoints.get(0));
+          Vector<Segment_3> facetEdges = new Vector<Segment_3>(3);
+          facetEdges.add(facetEdge1);
+          facetEdges.add(facetEdge2);
+          facetEdges.add(facetEdge3);
+          for (Segment_3 facetEdge:facetEdges) {
+            if (tree1.do_intersect(facetEdge)) {
+              List<Object_and_Polyhedron_3_Facet_handle> intersectionsList = new ArrayList<Object_and_Polyhedron_3_Facet_handle>();
+              tree1.all_intersections(facetEdge, intersectionsList);
+              ListIterator<Object_and_Polyhedron_3_Facet_handle> intersectionPoints = intersectionsList.listIterator();
+              while (intersectionPoints.hasNext()) {
+                Object_and_Polyhedron_3_Facet_handle intersectionPoint = intersectionPoints.next();
+                if (intersectionPoint.getFirst().is_Point_3()) {
+                  Point_3 point = intersectionPoint.getFirst().get_Point_3();
+                  elementAndSurfaceIntersectionPoints.add(point);
+                }
+              }
+            }
+          }
+        } else {
+          System.out.println("The facet from tetrahedron " + elm.getLabel() + " is quad ? " + facet.is_quad());
+        }
+      }
+      
+      // constructs AABB tree 2
+      Iterator<Polyhedron_3_Facet_handle> tetrahedronFacetsIt = tetrahedron.facets();
+      CGAL.AABB_tree.AABB_tree_Polyhedron_3_Facet_handle tree2 = new AABB_tree_Polyhedron_3_Facet_handle(tetrahedronFacetsIt);
+      // Finds intersection points between the tetrahedron facets and the crack surface segments
+      Polyhedron_3_Facet_iterator surfaceFacets = meshSurface.facets();
+      while (surfaceFacets.hasNext()) {
+        Polyhedron_3_Facet_handle facet = surfaceFacets.next();
+        if (facet.is_triangle()) {
+          Vector<Point_3> facetPoints = new Vector<Point_3>(3);
+          Polyhedron_3_Halfedge_handle h = facet.halfedge();
+          do {
+            Point_3 facetPoint = h.vertex().point();
+            facetPoints.add(facetPoint);
+            h = h.next();
+          } while (h.not_equals(facet.halfedge()));
+          Segment_3 facetEdge1 = new Segment_3(facetPoints.get(0), facetPoints.get(1));
+          Segment_3 facetEdge2 = new Segment_3(facetPoints.get(1), facetPoints.get(2));
+          Segment_3 facetEdge3 = new Segment_3(facetPoints.get(2), facetPoints.get(0));
+          Vector<Segment_3> facetEdges = new Vector<Segment_3>(3);
+          facetEdges.add(facetEdge1);
+          facetEdges.add(facetEdge2);
+          facetEdges.add(facetEdge3);
+          for (Segment_3 facetEdge:facetEdges) {
+            if (tree2.do_intersect(facetEdge)) {
+              List<Object_and_Polyhedron_3_Facet_handle> intersectionsList = new ArrayList<Object_and_Polyhedron_3_Facet_handle>();
+              tree2.all_intersections(facetEdge, intersectionsList);
+              ListIterator<Object_and_Polyhedron_3_Facet_handle> intersectionPoints = intersectionsList.listIterator();
+              while (intersectionPoints.hasNext()) {
+                Object_and_Polyhedron_3_Facet_handle intersectionPoint = intersectionPoints.next();
+                if (intersectionPoint.getFirst().is_Point_3()) {
+                  Point_3 point = intersectionPoint.getFirst().get_Point_3();
+                  elementAndSurfaceIntersectionPoints.add(point);
+                }
+              }
+            }
+          }
+        } else {
+          System.out.println("The surface facet inside element " + elm.getLabel() + " is quad ? " + facet.is_quad());
+        }
+      }
+      Polyhedron_3_Point_iterator points = meshSurface.points();
+      while (points.hasNext()) {
+        Point_3 point = points.next();
+        if (this.pointIsInsideTetrahedron(tetrahedron, point)) {
+          pointsFromSurfaceInsideOfElement.add(point.clone());
+        }
+      }
+      resultList.addAll(elementAndSurfaceIntersectionPoints);
+      resultList.addAll(pointsFromSurfaceInsideOfElement);
+      removingDuplicatedPoints(resultList, 1.0e-6);
+    }
+    return resultList;
+  }
+  
+  /**
+   * Removes the duplicated points from the provided list of points.
+   * @param list the provided list of points
+   * @param tolerance the provided tolerance 
+   */
+  public void removingDuplicatedPoints(List<Point_3> list, double tolerance) {
+    List<Point_3> listRef = new ArrayList<Point_3>();
+    listRef.addAll(list);
+    ListIterator<Point_3> it = list.listIterator(); 
+    List<Point_3> listFinal = new ArrayList<Point_3>();
+    listFinal.addAll(list);
+    List<Point_3> surfacePointsToBeRemoved = new ArrayList<Point_3>();
+    while (it.hasNext()) {
+      Point_3 p = it.next();
+      ListIterator<Point_3> itRef = listRef.listIterator();
+      while (itRef.hasNext()) {
+        Point_3 pRef = itRef.next();
+        if (p.hashCode() != pRef.hashCode() && Math.abs(pRef.x() - p.x()) < tolerance 
+            && Math.abs(pRef.y() - p.y()) < tolerance && Math.abs(pRef.z() - p.z()) < tolerance) {
+          listFinal.remove(pRef);
+          surfacePointsToBeRemoved.add(p);
+        }
+      }
+      listRef.removeAll(surfacePointsToBeRemoved);
+    }
+    list.clear();
+    list.addAll(listFinal);
+  }
+  
+  public void fillHolesInSurface(Polyhedron_3 meshSurface) {
+    // Incrementally fill the holes
+    int nbHoles = 0;
+    for (Polyhedron_3_Halfedge_handle h : meshSurface.halfedges()) {
+      if (h.is_border()) {
+        Vector<Polyhedron_3_Facet_handle>  patchFacets = new Vector<Polyhedron_3_Facet_handle>();
+        Vector<Polyhedron_3_Vertex_handle> patchVertices = new Vector<Polyhedron_3_Vertex_handle>();
+        //CGAL_Polygon_mesh_processing.triangulate_refine_and_fair_hole(crack, h, patchFacets, patchVertices);
+        CGAL_Polygon_mesh_processing.triangulate_and_refine_hole(meshSurface, h, patchFacets, patchVertices);
+
+        System.out.println(" Number of facets in constructed patch: " + patchFacets.size());
+        System.out.println(" Number of vertices in constructed patch: " + patchVertices.size());
+        nbHoles++;
+      }
+    }
+    System.out.println(nbHoles + " holes have been filled");
+  }
+  
+  /**
+   * Do the remeshing of the provided mesh.
+   * @param mesh the provided mesh
+   * @param targetEdgeLength the target edge length used for remeshing
+   * @param nbIter the number of iterations
+   */
+  public void isotropicRemeshing(Polyhedron_3 mesh, double targetEdgeLength, int nbIter) { 
+    /*System.out.print("Split border...");
+    Vector<CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle> border = new Vector<CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle>();
+    CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.border_halfedges(mesh.facets().iterator(), mesh, border);
+    System.out.println("Number of constrained border edges : " + border.size());
+    CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.split_long_edges(border.iterator(), targetEdgeLength, mesh);
+    System.out.println(" done."); 
+    System.out.println("Start remeshing of " + " (" + mesh.size_of_facets() + " faces)..."); 
+    CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.isotropic_remeshing(mesh.facets().iterator(), targetEdgeLength, mesh, nbIter, border.iterator(), true);*/
+    CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.isotropic_remeshing(mesh.facets().iterator(), targetEdgeLength, mesh, nbIter);
+    //System.out.println("Remeshing done.");  
   }
   
 }

@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.gfemmodel.discontinuity;
 
 import static jeigen.Shortcuts.eye;
 
+import CGAL.Kernel.Bounded_side;
 import CGAL.Kernel.CGAL_Kernel;
 import CGAL.Kernel.Line_3;
 import CGAL.Kernel.Object;
@@ -35,6 +36,7 @@ import CGAL.Kernel.Point_3;
 import CGAL.Kernel.Segment_3;
 import CGAL.Kernel.Triangle_3;
 import CGAL.Kernel.Vector_3;
+import CGAL.Polygon_mesh_processing.Side_of_triangle_mesh;
 import CGAL.Polyhedron_3.Polyhedron_3;
 import CGAL.Polyhedron_3.Polyhedron_3_Facet_handle;
 import CGAL.Polyhedron_3.Polyhedron_3_Halfedge_around_facet_circulator;
@@ -2912,6 +2914,7 @@ public class SurfaceDiscontinuityByGfem {
           int numberOfInitialBeta = 0;
           int outsideVerticesCounter = 0;
           List<Point_3> currentCrackTipPointsInside = new ArrayList<Point_3>();
+          List<Point_3> currentCrackTipPointsOutside = new ArrayList<Point_3>();
           List<Vertex> currentTipVertices = this.getSurfaceTip();
           ListIterator<Vertex> currentTipVerticesIt = currentTipVertices.listIterator();
           while (currentTipVerticesIt.hasNext()) {
@@ -2925,6 +2928,8 @@ public class SurfaceDiscontinuityByGfem {
             currentTipVertex.setCrackDeflectionAnglePsi(psi);
             initialBeta = initialBeta + Math.abs(sIFsAtVertex[2] / sIFsAtVertex[0]);
             numberOfInitialBeta++;
+            
+            currentCrackTipPointsOutside.add(curentTipPoint);
 
             if (currentTipVertex.isOutsideBoundaries()) {
               outsideVerticesCounter++;
@@ -3052,7 +3057,16 @@ public class SurfaceDiscontinuityByGfem {
           this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
           writeSurface3dToVtkFile(surfaceAuxiliary, this.totalUpdatedSurfaceInsideBoundaries);*/
           
-          buildTrianglesInElementsForCrackSurfaceIntegration();
+          List<Point_3> orderedCrackTipPointsOutside = new ArrayList<Point_3>();
+          orderedCrackTipPointsOutside.addAll(currentCrackTipPointsOutside);
+          orderedCrackTipPointsOutside.addAll(this.surfaceTipPointsAll);
+          
+          Polyhedron_3 newCrackFrontOutside = this.geometryHandler.advancingFrontSurfaceReconstruction(orderedCrackTipPointsOutside);
+          this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, newCrackFrontOutside);
+          this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0.2, Math.PI / 2.4, null);
+          writeSurface3dToVtkFile(surfaceAuxiliary, this.partialSurfaceFrontOutsideBoundaries);
+          
+          buildTrianglesInElementsForCrackSurfaceIntegration(newCrackFrontOutside);
 
           System.out.print("Updated surface tip vertices labels: ");
           currentTipVerticesIt = this.getSurfaceTip().listIterator();
@@ -6394,6 +6408,7 @@ public class SurfaceDiscontinuityByGfem {
         
         List<Point_3> surfacePointsInsideElmFinalTest = new ArrayList<Point_3>();
         surfacePointsInsideElmFinalTest.addAll(surfacePointsInsideElmFinal);
+        
         /*Iterator<Point_3> pointIterator = surfacePointsInsideElmFinalTest.iterator();
         long nbOfneighbors = 5;
         CGAL.Point_set_processing_3.CGAL_Point_set_processing_3.jet_smooth_point_set(pointIterator, nbOfneighbors);
@@ -6406,30 +6421,15 @@ public class SurfaceDiscontinuityByGfem {
         Facet facet = this.getSurfaceGeometry().getMyFacets().get(0);
         double targetEdgeLength = 0.5 * Math.sqrt(facet.getMyArea());
         int nbIter = 4;
-        isotropicRemeshing(crack, targetEdgeLength, nbIter);
+        this.geometryHandler.isotropicRemeshing(crack, targetEdgeLength, nbIter);
         
-        /*// Incrementally fill the holes
-        int nbHoles = 0;
-        for (CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle h : crack.halfedges()) {
-          if (h.is_border()) {
-            Vector<CGAL.Polyhedron_3.Polyhedron_3_Facet_handle>  patchFacets = new Vector<CGAL.Polyhedron_3.Polyhedron_3_Facet_handle>();
-            Vector<CGAL.Polyhedron_3.Polyhedron_3_Vertex_handle> patchVertices = new Vector<CGAL.Polyhedron_3.Polyhedron_3_Vertex_handle>();
-            //CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.triangulate_refine_and_fair_hole(crack, h, patchFacets, patchVertices);
-            CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.triangulate_and_refine_hole(crack, h, patchFacets, patchVertices);
-
-            System.out.println(" Number of facets in constructed patch: " + patchFacets.size());
-            System.out.println(" Number of vertices in constructed patch: " + patchVertices.size());
-            nbHoles++;
-          }
+        if (crack.size_of_facets() > 0) {
+          this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, crack);
+          this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0, Math.PI / 2.4, null);
+          StringBuilder fileName = new StringBuilder(path);
+          fileName.append("Surface_Discontinuity-").append(element.getLabel()).append(".vtk");
+          writeSurface3dToVtkFile(surfaceAuxiliary, fileName.toString());
         }
-        System.out.println(nbHoles + " holes have been filled");*/
-        
-        
-        this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, crack);
-        this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0, Math.PI / 2.4, null);
-        StringBuilder fileName = new StringBuilder(path);
-        fileName.append("Surface_Discontinuity-").append(element.getLabel()).append(".vtk");
-        writeSurface3dToVtkFile(surfaceAuxiliary, fileName.toString());
         
         /*List<double[]> listOfPoints1 = new ArrayList<double[]>();
         ListIterator<Point_3> itFinal1 = surfacePointsInsideElmFinalTest.listIterator();
@@ -6461,6 +6461,48 @@ public class SurfaceDiscontinuityByGfem {
       }
     }
   }
+  
+  /**
+   * Testing function.
+   */
+  public void buildTrianglesInElementsForCrackSurfaceIntegration(Polyhedron_3 meshSurface) {
+    StringBuilder path = new StringBuilder(this.filePathFromPersistence);
+    path.append("INTEGRATION_ON_CRACK").append(File.separator);
+    File directory = new File(String.valueOf(path));
+    if (!directory.exists()) {
+      directory.mkdir();
+    }
+    ListIterator<Element> elements = this.elemDiscontinuity.listIterator();
+    while (elements.hasNext()) {
+      Element element = elements.next();
+      List<Point_3> surfacePointsInsideElement = this.geometryHandler.getSurfacePointsInsideElement(element, meshSurface);
+      if (surfacePointsInsideElement.size() > 2) {
+        Polyhedron_3 crackSurface = this.geometryHandler.advancingFrontSurfaceReconstruction(surfacePointsInsideElement);
+        if (crackSurface.size_of_facets() > 0) {
+          this.geometryHandler.loadSurface3dFromPolyhedron(this.surfaceAuxiliary, crackSurface);
+          //this.geometryHandler.purgeFaultyTrianglesFromSurface3d(surfaceAuxiliary, 0, Math.PI / 2.4, null);
+          StringBuilder fileName = new StringBuilder(path);
+          fileName.append("Surface_Discontinuity-").append(element.getLabel()).append(".vtk");
+          writeSurface3dToVtkFile(surfaceAuxiliary, fileName.toString());
+        }
+      } else if (surfacePointsInsideElement.size() > 0) {
+        List<double[]> listOfPoints = new ArrayList<double[]>();
+        ListIterator<Point_3> it = surfacePointsInsideElement.listIterator();
+        while (it.hasNext()) {
+          Point_3 pFinal = it.next();
+          double[] point = new double[3];
+          point[0] = pFinal.x();
+          point[1] = pFinal.y();
+          point[2] = pFinal.z();
+          listOfPoints.add(point);
+        }
+        System.out.println("Element " + element.getLabel() + " has only " + surfacePointsInsideElement.size() + " crack surface points");
+        StringBuilder fileName = new StringBuilder(path);
+        fileName.append("Surface_Discontinuity_Points-").append(element.getLabel()).append(".vtk");
+        this.writeVertexPointToVtkFile(fileName.toString(), listOfPoints);
+      }
+    }
+  }
 
   /**
    * Sets the file path defined by Insane PersistenceAsVtk.
@@ -6468,25 +6510,6 @@ public class SurfaceDiscontinuityByGfem {
    */
   public void setFilePathFromPersistence(StringBuilder filePathFromPersistence) {
     this.filePathFromPersistence = filePathFromPersistence;
-  }
-  
-  /**
-   * Do the remeshing of the provided mesh.
-   * @param mesh the provided mesh
-   * @param targetEdgeLength the target edge length used for remeshing
-   * @param nbIter the number of iterations
-   */
-  public void isotropicRemeshing(Polyhedron_3 mesh, double targetEdgeLength, int nbIter) {  
-    /*System.out.print("Split border...");
-    Vector<CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle> border = new Vector<CGAL.Polyhedron_3.Polyhedron_3_Halfedge_handle>();
-    CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.border_halfedges(mesh.facets().iterator(), mesh, border);
-    System.out.println("Number of constrained border edges : " + border.size());
-    CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.split_long_edges(border.iterator(), targetEdgeLength, mesh);
-    System.out.println(" done."); 
-    System.out.println("Start remeshing of " + " (" + mesh.size_of_facets() + " faces)..."); 
-    CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.isotropic_remeshing(mesh.facets().iterator(), targetEdgeLength, mesh, nbIter, border.iterator(), true);*/
-    CGAL.Polygon_mesh_processing.CGAL_Polygon_mesh_processing.isotropic_remeshing(mesh.facets().iterator(), targetEdgeLength, mesh, nbIter);
-    //System.out.println("Remeshing done.");  
   }
   
 }
