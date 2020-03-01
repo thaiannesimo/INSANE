@@ -134,7 +134,9 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStr
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.GeneralizedDisplacementControl;
+import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.util.geometricproperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -5510,8 +5512,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		this.cont = 0;
 		StandardNewtonRaphson step = (StandardNewtonRaphson) ((StaticEquilibriumPath) this.getSolution()).getStep(); 
 		step.reset();
-		GeneralizedDisplacementControl itStrat = (GeneralizedDisplacementControl) ((StaticEquilibriumPath) this.getSolution()).getIterativeStrategy()[0];
-		itStrat.reset();
+		IterativeStrategy itStrat = ((StaticEquilibriumPath) this.getSolution()).getIterativeStrategy()[0];
+		if (itStrat instanceof GeneralizedDisplacementControl) {
+			((GeneralizedDisplacementControl) itStrat).reset();
+		} else if (itStrat instanceof DisplacementControl) {
+			((DisplacementControl) itStrat).reset();
+		}
 	}
 
 

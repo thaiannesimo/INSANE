@@ -198,5 +198,9 @@ public class DisplacementControl extends IterativeStrategyAdapter implements Ite
       return eqNumber;
     }
   }
+  
+  public void reset( ) {
+	  this.lambda = 0.0;
+  }
 
 }
