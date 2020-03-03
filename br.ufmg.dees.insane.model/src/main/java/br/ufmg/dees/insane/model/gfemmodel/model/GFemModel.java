@@ -137,6 +137,10 @@ public class GFemModel extends FemModel {
       elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
       elem.init();
     }
+ // initializing data manager for numerical integration
+    if(this.getNumericalIntegrationDataManager() != null) {
+      this.getNumericalIntegrationDataManager().init();
+    }    
   }
 
   @Override
