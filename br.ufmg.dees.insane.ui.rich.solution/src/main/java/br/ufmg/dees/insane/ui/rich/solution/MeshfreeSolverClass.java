@@ -126,7 +126,7 @@ public class MeshfreeSolverClass implements Runnable {
 					////////////////////////////////////////////////////////
 					
 					double radialFuncExp = 0.01;
-					double radialFuncExpMax = 0.5;
+					double radialFuncExpMax = 5;
 					double increment = 0.01;
 					int counter = 1;
 					

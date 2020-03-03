@@ -4985,14 +4985,16 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 	      fileWriter.append(this.COMMA_DELIMITER);
 	      
 	      //Conditioning of the stiffness matrix
-	      IMatrix cuu = this.getSolution().getAssembler().getCuu();
-	      double cond = cuu.cond2norm();
+//	      IMatrix cuu = this.getSolution().getAssembler().getCuu();
+//	      double cond = cuu.cond2norm();
+	      double cond = 1.0;
 	      fileWriter.append(String.valueOf(fmt.format(cond)));
 	      fileWriter.append(this.COMMA_DELIMITER);
 	      
 	      //Conditioning of the moment matrix
-//	      SmoothingDomain sdom = (SmoothingDomain) this.getDiscreteModel().getIntegrationDomain("SD-142-163");SD-212-496
-	      SmoothingDomain sdom = (SmoothingDomain) this.getDiscreteModel().getIntegrationDomain("SD-212-496");
+	      SmoothingDomain sdom = (SmoothingDomain) this.getDiscreteModel().getIntegrationDomain("SD-146-397");//Mesh 2
+//	      SmoothingDomain sdom = (SmoothingDomain) this.getDiscreteModel().getIntegrationDomain("SD-41-106");//Mesh 1
+//	      SmoothingDomain sdom = (SmoothingDomain) this.getDiscreteModel().getIntegrationDomain("SD-303-793");//Mesh 3
 	      Degeneration dg = sdom.getIntegrationCells().get(0).getDegenerations().get(0);
 	      SupportDomain sd = (SupportDomain) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
 	      IMatrix momentMatrix = ((RPimPolyReproductionShape) shape).computeRadialMomentMatrix(sd.getNodesList());
