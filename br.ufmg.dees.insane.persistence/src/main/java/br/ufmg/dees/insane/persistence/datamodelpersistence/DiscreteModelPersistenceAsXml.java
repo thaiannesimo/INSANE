@@ -134,6 +134,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStr
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.iterativestrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.GeneralizedDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativestrategy.IterativeStrategy;
@@ -5517,6 +5518,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			((GeneralizedDisplacementControl) itStrat).reset();
 		} else if (itStrat instanceof DisplacementControl) {
 			((DisplacementControl) itStrat).reset();
+		} else if (itStrat instanceof CilindricalArcLengthControl) {
+			((CilindricalArcLengthControl) itStrat).reset();
 		}
 	}
 

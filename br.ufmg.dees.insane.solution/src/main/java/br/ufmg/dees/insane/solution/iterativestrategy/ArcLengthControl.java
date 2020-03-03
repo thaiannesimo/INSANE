@@ -244,5 +244,10 @@ public abstract class ArcLengthControl  extends IterativeStrategyAdapter impleme
   public void setSignControl(SignControl signControl) {
     this.signControl = signControl;
   }
+  
+  public void reset( ) {
+	  this.q = 1;
+	  this.lambda = 0.0;
+  }
 
 }
