@@ -640,7 +640,6 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
     }
 
-    globalCrackedNodes.add(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(12));
     for (Node node : globalCrackedNodes) {
       ArrayList<Element> cloud = simulationManager.getGlobalLocalDataManager().getGlobalNodeCloud(node);
 
@@ -653,7 +652,20 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
 
     }
+    
+    // globalCrackedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(62));
+    // globalCrackedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(91));
+    //
+    // globalElementsForLocalModel.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(59));
+    // globalElementsForLocalModel.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(87));
+    
     simulationManager.setGlobalEnrichedNodes(globalCrackedNodes);
+
+    // for (int h = 0; h < globalElementsForLocalModel.size(); h++) {
+    // String s = globalElementsForLocalModel.get(h).getLabel();
+    // System.out.println("Elementos globais selecionados:");
+    // System.out.println(s);
+    // }
 
     return globalElementsForLocalModel;
 
