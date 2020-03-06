@@ -77,8 +77,11 @@ public class LocalSetuperGfem extends LocalSetuper {
   public void setUpLocalProblem() {
     // this.buildLocalProblem() - // faz mais sentido - HM
     this.setGlobalElement();
+    System.out.println("\n setGlobalElement finalizado. \n");
     this.setBoundaryInformation();
+    System.out.println("\n setBoundaryInfo finalizado. \n");
     this.setLocalElementsStage2();
+    System.out.println("\n setLocalElements finalizado. \n");
   }
 
   /**
@@ -652,20 +655,8 @@ public class LocalSetuperGfem extends LocalSetuper {
       }
 
     }
-    
-    // globalCrackedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(62));
-    // globalCrackedNodes.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getNodesList().get(91));
-    //
-    // globalElementsForLocalModel.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(59));
-    // globalElementsForLocalModel.remove(simulationManager.getGlobalLocalDataManager().getGlobalModel().getElementsList().get(87));
-    
-    simulationManager.setGlobalEnrichedNodes(globalCrackedNodes);
 
-    // for (int h = 0; h < globalElementsForLocalModel.size(); h++) {
-    // String s = globalElementsForLocalModel.get(h).getLabel();
-    // System.out.println("Elementos globais selecionados:");
-    // System.out.println(s);
-    // }
+    simulationManager.setGlobalEnrichedNodes(globalCrackedNodes);
 
     return globalElementsForLocalModel;
 
