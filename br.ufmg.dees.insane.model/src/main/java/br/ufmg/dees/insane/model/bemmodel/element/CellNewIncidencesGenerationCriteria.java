@@ -5,6 +5,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.IsotropicConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.degeneration.Representation;
@@ -225,36 +226,39 @@ public class CellNewIncidencesGenerationCriteria {
       
       if (((BemNode) be.getIncidence().get(i).getNode()).getDgn() == null) {
 
-        BemDegenerationForCsda dgn = new BemDegenerationForCsda();
-        dgn.setOriginalLabel("BEMDegenerationForCSDA");
-        Representation rep = new Representation(cm, am);
+        BemDegenerationForCsda dgn = new BemDegenerationForCsda(); // Ok
+        dgn.setOriginalLabel("BEMDegenerationForCSDA"); // Ok
+        Representation rep = new Representation(cm, am); // Ok
         
         if(i == 0) {
-          dgn.setMaterial(mat1);
+          dgn.setMaterial(mat1); // Ok
         } else if (i == 1){
-          dgn.setMaterial(mat2);
+          dgn.setMaterial(mat2); // Ok
         }
 
-        rep.setCartesianCoords(be.getIncidence().get(i).getNode().getPoint());
-        dgn.setRepresentation(rep);
-        dgn.init(be.getInitialLocBandwidth());
+        rep.setCartesianCoords(be.getIncidence().get(i).getNode().getPoint()); // Ok
         
         if(sd == false) {
-          HashMap pv = new HashMap(oldDegeneration.getRepresentation().getPreviousVariables());
-          HashMap cv = new HashMap(oldDegeneration.getRepresentation().getConstitutiveVariables());
-          rep.setPreviousVariables(pv);
-          rep.setConstitutiveVariables(cv);
+          HashMap pv = new HashMap(oldDegeneration.getRepresentation().getPreviousVariables()); // Ok
+          HashMap cv = new HashMap(oldDegeneration.getRepresentation().getConstitutiveVariables()); // Ok
+          rep.setPreviousVariables(pv); // Ok
+          rep.setConstitutiveVariables(cv); // Ok
         }
-
-        ((BemNode) be.getIncidence().get(i).getNode()).setDgn(dgn);
         
-        ((BemDegenerationForCsda) ((BemNode) be.getIncidence().get(i).getNode()).getDgn()).setIsNewNode(true);
+        dgn.setRepresentation(rep); // Ok
+        dgn.init(be.getInitialLocBandwidth()); // Ok
+
+        ((BemNode) be.getIncidence().get(i).getNode()).setDgn(dgn); // Ok
+        
+        ((BemDegenerationForCsda) ((BemNode) be.getIncidence().get(i).getNode()).getDgn()).setIsNewNode(true); // Ok
 
       }
       
     }
     
     //((DamageLawExponentialForCsda) ((BemDegenerationForCsda) ((BemNode) be.getIncidence().get(0).getNode()).getDgn()).getMaterial().getDamageLaw()).setBeta(0.222);
+    
+    //((BemNode) be.getIncidence().get(0).getNode()).getDgn().getRepresentation().setConstitutiveVariables(IsotropicConstitutiveModelFilter.SDAMAGE, 0.777);
     
     for (int i = 0; i < be.getIncidence().size(); i++) {
       if(((BemDegenerationForCsda) ((BemNode) be.getIncidence().get(i).getNode()).getDgn()).getIsNewNode() == true){

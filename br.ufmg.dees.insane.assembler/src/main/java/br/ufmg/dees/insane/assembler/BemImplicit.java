@@ -918,7 +918,8 @@ public class BemImplicit extends BemAssembler {
             if(((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActive()){
 
               if(j == 0){
-
+                
+                ((BemElementWithEmbeddedDiscontLinearDisplacements) be).checkDiscontinuityRegimeForBifurcationAnalysis();
                 ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateDisplacementJump();
 
               }

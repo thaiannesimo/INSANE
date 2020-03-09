@@ -745,30 +745,6 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
    * @throws Exception An exception can be thrown.
    */
   public void updateDisplacementJump() throws Exception { //Original
-    
-    if(((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial().getDamageLaw()).getStrongDiscontRegime() == true && 
-        ((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(1).getNode()).getDgn().getMaterial().getDamageLaw()).getStrongDiscontRegime() == false) {
-      
-      ((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(1).getNode()).getDgn().getMaterial()
-          .getDamageLaw()).setStrongDiscontRegime(true);
-      
-    } else if (((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial().getDamageLaw()).getStrongDiscontRegime() == false && 
-        ((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(1).getNode()).getDgn().getMaterial().getDamageLaw()).getStrongDiscontRegime() == true) {
-      
-      ((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial()
-          .getDamageLaw()).setStrongDiscontRegime(true);
-      
-    }
-
-    if(((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial()
-        .getDamageLaw()).getDirectStrongDiscontRegime() == false) {
-
-      this.updateBandwidthFromInelasticLaw(((BemNode) this.getIncidence().get(0).getNode()));
-      discontBandwidthForFirstNode = discontBandwidth;
-      this.updateBandwidthFromInelasticLaw(((BemNode) this.getIncidence().get(1).getNode()));
-      discontBandwidthForSecondNode = discontBandwidth;
-
-    }   
 
     int j = 0;
     IVector duJump = new IVector(displJump.getSize());
@@ -2015,6 +1991,34 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
       
     }
 
+  }
+  
+  public void checkDiscontinuityRegimeForBifurcationAnalysis() {
+    
+    if(((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial().getDamageLaw()).getStrongDiscontRegime() == true && 
+        ((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(1).getNode()).getDgn().getMaterial().getDamageLaw()).getStrongDiscontRegime() == false) {
+      
+      ((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(1).getNode()).getDgn().getMaterial()
+          .getDamageLaw()).setStrongDiscontRegime(true);
+      
+    } else if (((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial().getDamageLaw()).getStrongDiscontRegime() == false && 
+        ((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(1).getNode()).getDgn().getMaterial().getDamageLaw()).getStrongDiscontRegime() == true) {
+      
+      ((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial()
+          .getDamageLaw()).setStrongDiscontRegime(true);
+      
+    }
+
+    if(((DamageLawExponentialForCsda) ((BemNode) this.getIncidence().get(0).getNode()).getDgn().getMaterial()
+        .getDamageLaw()).getDirectStrongDiscontRegime() == false) {
+
+      this.updateBandwidthFromInelasticLaw(((BemNode) this.getIncidence().get(0).getNode()));
+      discontBandwidthForFirstNode = discontBandwidth;
+      this.updateBandwidthFromInelasticLaw(((BemNode) this.getIncidence().get(1).getNode()));
+      discontBandwidthForSecondNode = discontBandwidth;
+
+    }   
+    
   }
   
   /**
