@@ -255,7 +255,7 @@ public class IMatrix implements Serializable, Cloneable {
   /**
    * This method defines the square root for absolute values of DIAGONAL
    * matrices. Made to allow the determination of scaled condition number in
-   * non-linear analysis
+   * non-linear analysis, when tangent stiffness is employed
    */
   public void sqrtAbs() {
     int i = 0;
@@ -263,7 +263,7 @@ public class IMatrix implements Serializable, Cloneable {
       this.getMatrix()[i][i] = Math.sqrt(Math.abs(this.getMatrix()[i][i]));
     }
   }
-  
+
   /**
    * This method divides the current matrix by the matrix given as parameter,
    * term by term.
@@ -2405,9 +2405,9 @@ public class IMatrix implements Serializable, Cloneable {
    */
 
   public double getScaledConditionNumberMatrixByEigenValues() {
-    
-    //Jacobi Preconditioner
-    
+
+    // Jacobi Preconditioner
+
     IMatrix ke = new IMatrix(this.getNumRow(), this.getNumCol());
     IVector tij = new IVector(this.getNumRow());
     tij.setAllElements(1);
