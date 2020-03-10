@@ -2443,7 +2443,7 @@ public class DiscontinuityByGfem {
 //      e.scale(weights.get(mps.previousIndex()) / sumW);
 //      eNonLocal.add(e);
 //    }
-
+//
 //    IMatrix nonLocalStrainTensor = currentElement.getAnalysisModel().getActiveInternalVariablesTensor(eNonLocal);
 //    IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(nonLocalStrainTensor);
 //    IMatrix eigenvalues = ievd.getD();
@@ -2454,7 +2454,7 @@ public class DiscontinuityByGfem {
 //    } else {
 //      discontinuityDirection = new IPoint3d(eigenvectors.getRowInVectorForm(0).toDoubleArray());
 //    }
-//    
+    
     //Test for Peterson Beam
     
     IPoint3d discontinuityDirection = new IPoint3d();
