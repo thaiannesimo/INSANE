@@ -453,7 +453,7 @@ public class BemCsdaPetersson1981 extends BemModelInstance {
       // params[0] = Gf, params[1] = ro, params[2] = k, params[3] = beta.
       // If sd = true, strong discontinuity regime directly begins after 
       // the elastic regime and no bifurcation analysis is performed.
-      boolean sd = true;
+      boolean sd = false;
       double[] param = new double[] {gf, (ft / Math.sqrt(dE)), 0.01, 0.9};
       MaterialSelector.setExponentialForCsdaSimoJu(model, 0, dE, dNu, param, sd);
       return true;

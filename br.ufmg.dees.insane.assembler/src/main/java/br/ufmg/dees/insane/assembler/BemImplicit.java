@@ -1059,7 +1059,7 @@ public class BemImplicit extends BemAssembler {
     IMatrix mCdSde = new IMatrix(getSizeOfS(), getSizeOfS());
 
     try {
-      
+
       for(int i = 0; i < getModel().getElementsList().size(); i++){
 
         BemElement be = (BemElement) getModel().getElementsList().get(i);
@@ -1067,30 +1067,34 @@ public class BemImplicit extends BemAssembler {
         if(be instanceof BemElementWithEmbeddedDiscontLinearDisplacements){
 
           for(int j = 0; j < be.getIncidence().size(); j++){
-            
+
             ElementNode n = be.getIncidence().get(j);
 
             BemNode bn = (BemNode) n.getNode();
-            
+
             if(((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActive()){
               
-//              ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth((
-//                  (BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidth()); 
-              //
-              ((BemElementWithEmbeddedDiscontLinearDisplacements) be).updateBandwidthFromInelasticLaw(bn);
-            ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth((
-            (BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidth()); 
-              //
-              
+              if(j == 0){
+                
+                ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth((
+                    (BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidthForFirstNode()); 
+                
+              }else if(j == 1){
+                
+                ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth((
+                    (BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidthForSecondNode()); 
+                
+              }
+
             }
-            
+
             IMatrix initialElastic = getModel().getGlobalAnalysisModel()
                 .getDualInternalVariablesOperator(bn.getDgn().getMaterial().getPs());
             IMatrix nodaldSde = bn.getDgn().mountCt();
             mCdSde.add(initialElastic.sub2(nodaldSde), 
                 bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, 
                 bn.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
-            
+
           }
         }
       }
