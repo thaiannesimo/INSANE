@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.GFemAssemblerSparse;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
@@ -249,7 +250,9 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem.class.getSimpleName())) {
       globalSetuper = new GlobalSetuperGfem();
-      globalAssembler = new GFemAssembler();
+//      globalAssembler = new GFemAssembler();
+      globalAssembler =  new GFemAssemblerSparse();
+      
     }
     // The Global Problem Setuper (dictates what kind of assembler we have)
     if (globSetuperType.equals(GlobalSetuperGfem2.class.getSimpleName())) {
@@ -261,7 +264,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     // The Local Problem Setuper
     if (locSetuperType.equals(LocalSetuperGfem.class.getSimpleName())) {
       localSetuper = new LocalSetuperGfem();
-      localAssembler = new GFemAssembler();
+      localAssembler = new GFemAssemblerSparse();
     }
     // The Local Problem Setuper
     if (locSetuperType.equals(LocalSetuperGfem2.class.getSimpleName())) {

@@ -315,7 +315,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     System.out.println("\nSolving Local Problem");
 
     // Considering only one local Model
-    this.setUpLocalProblem();
+//    this.setUpLocalProblem();
 
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
 
@@ -831,13 +831,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     if (this.stepNumber == 0) {
       localSetuper.buildLocalProblem();
-      // this.setUpLocalProblem();
+       this.setUpLocalProblem();
       ((LocalSetuperGfem) localSetuper).addInitialNotch();
     }
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
-    // sendMessage();
+     sendMessage();
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();

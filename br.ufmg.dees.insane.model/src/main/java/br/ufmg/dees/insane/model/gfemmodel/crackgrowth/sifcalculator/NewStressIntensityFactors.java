@@ -69,13 +69,11 @@ public class NewStressIntensityFactors {
   public ArrayList<Element> getElements() {
     ArrayList<Element> list = new ArrayList<Element>();
 
-    for (int a = 0; a < 52; a++) {
-      list.add(this.model.getElementsList().get(1179 + a));
+    for (int a = 0; a < 600; a++) {
+      list.add(this.model.getElementsList().get(900 + a));
     }
 
-    for (int a = 0; a < 52; a++) {
-      list.add(this.model.getElementsList().get(1389 + a));
-    }
+   
     return list;
   }
 
