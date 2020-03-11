@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.fundamentalsolution.FundamentalSolution;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsda;
 import br.ufmg.dees.insane.materialmedia.degeneration.BemDegenerationForCsdaLinearCell;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.DamageLawExponentialForCsda;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemConstantElement;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
@@ -1074,15 +1075,25 @@ public class BemImplicit extends BemAssembler {
 
             if(((BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontActive()){
               
-              if(j == 0){
+              if(((DamageLawExponentialForCsda) bn.getDgn().getMaterial()
+                  .getDamageLaw()).getDirectStrongDiscontRegime() == true) {
                 
                 ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth((
-                    (BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidthForFirstNode()); 
+                    (BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidth()); 
                 
-              }else if(j == 1){
+              } else {
                 
-                ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth((
-                    (BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidthForSecondNode()); 
+                if(j == 0){
+                  
+                  ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth((
+                      (BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidthForFirstNode()); 
+                  
+                }else if(j == 1){
+                  
+                  ((BemDegenerationForCsda) bn.getDgn()).setDiscontinuityBandwidth((
+                      (BemElementWithEmbeddedDiscontLinearDisplacements) be).getDiscontinuityBandwidthForSecondNode()); 
+                  
+                }
                 
               }
 
