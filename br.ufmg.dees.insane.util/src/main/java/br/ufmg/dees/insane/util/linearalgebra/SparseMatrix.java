@@ -26,12 +26,15 @@
 
 package br.ufmg.dees.insane.util.linearalgebra;
 
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
+
 import java.io.Serializable;
 import java.util.Map;
 
 /**
- * A double precision, squared, sparse matrix. Numbering begins with zero. Uses the compressed column storage (CCS)
- * format.
+ * A double precision, squared, sparse matrix. Numbering begins with zero. Uses
+ * the compressed column storage (CCS) format.
+ * 
  * @author Marcella Andrade, Ramon P Silva
  * @since May 2015, last modified July 2015.
  */
@@ -53,11 +56,14 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   private double[] control = new double[20];
 
   /**
-   * A native solver based on the SuiteSparse library by Tim Davis. It uses its umfpack package.
+   * A native solver based on the SuiteSparse library by Tim Davis. It uses its
+   * umfpack package.
+   * 
    * @param ap The column pointer, size n+1.
-   * @param ai A vector of integers, size nnz, containing the row pointer within each column.
-   * @param ax A vector of doubles, size nnz, containing the value of the sparse matrix at the position specified by
-   *          ap(j), ai(k).
+   * @param ai A vector of integers, size nnz, containing the row pointer within
+   *          each column.
+   * @param ax A vector of doubles, size nnz, containing the value of the sparse
+   *          matrix at the position specified by ap(j), ai(k).
    * @param b The right hand side, a vector of doubles with size n.
    * @param x The solution vector, size n. The java code should allocate it.
    * @return x The solution vector.
@@ -65,11 +71,14 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   native double[] suiteSparseSolver(int[] ap, int[] ai, double[] ax, double[] b, double[] x);
 
   /**
-   * A native solver based on the SuiteSparse library by Tim Davis. It uses its umfpack package.
+   * A native solver based on the SuiteSparse library by Tim Davis. It uses its
+   * umfpack package.
+   * 
    * @param ap The column pointer, size n+1.
-   * @param ai A vector of integers, size nnz, containing the row pointer within each column.
-   * @param ax A vector of doubles, size nnz, containing the value of the sparse matrix at the position specified by
-   *          ap(j), ai(k).
+   * @param ai A vector of integers, size nnz, containing the row pointer within
+   *          each column.
+   * @param ax A vector of doubles, size nnz, containing the value of the sparse
+   *          matrix at the position specified by ap(j), ai(k).
    * @param b The right hand side, a vector of doubles with size n.
    * @param x The solution vector, size n. The java code should allocate it.
    * @param info The info vector, size 90.
@@ -80,8 +89,12 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   static {
     System.out.println(System.getProperty("os.name") + "-" + System.getProperty("os.arch"));
-    if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows x64 or x32
-      if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32 libraries
+    if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows
+                                                                                  // x64
+                                                                                  // or
+                                                                                  // x32
+      if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32
+                                                                               // libraries
         System.out.println("*** Loading Windows x64 sparse solver classes ***");
         System.loadLibrary("libwinpthread-1");
         System.loadLibrary("libgcc_s_seh-1");
@@ -108,6 +121,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * Sets the number of columns and rows, for a square matrix.
+   * 
    * @param n the number of columns and rows.
    */
   public void setSysOrder(int n) {
@@ -116,6 +130,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * getSysOrder.
+   * 
    * @return n the number of columns and rows, for a square matrix.
    */
   public int getSysOrder() {
@@ -124,6 +139,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * getNumberOfNonzeros.
+   * 
    * @return NNZ the number of nonzeros entries.
    */
   public int getNumberOfNonzeros() {
@@ -132,6 +148,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * Sets numberOfNonZeros.
+   * 
    * @param nz is set as numberOfNonZeros
    */
   public void setNumOfNonZeros(int nz) {
@@ -140,7 +157,9 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   }
 
   /**
-   * Sets Ai A vector of integers, size nnz, containing the row pointer within each column.
+   * Sets Ai A vector of integers, size nnz, containing the row pointer within
+   * each column.
+   * 
    * @param ai .
    */
   public void setAi(int[] ai) {
@@ -149,7 +168,9 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * getAi.
-   * @return ai A vector of integers, size nnz, containing the row pointer within each column.
+   * 
+   * @return ai A vector of integers, size nnz, containing the row pointer
+   *         within each column.
    */
   public int[] getAi() {
     return ai;
@@ -157,8 +178,9 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * Gets Ax.
-   * @return the ax A vector of doubles, size nnz, containing the value of the sparse matrix at the position specified
-   *         by ap(j), ai(k).
+   * 
+   * @return the ax A vector of doubles, size nnz, containing the value of the
+   *         sparse matrix at the position specified by ap(j), ai(k).
    */
   public double[] getAx() {
     return ax;
@@ -166,6 +188,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * getAp.
+   * 
    * @return ap The column pointer, size n+1.
    */
   public int[] getAp() {
@@ -174,6 +197,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * setAp.
+   * 
    * @param ap The column pointer, size n+1.
    */
   public void setAp(int[] ap) {
@@ -182,8 +206,9 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * setAx.
-   * @param ax A vector of doubles, size nnz, containing the value of the sparse matrix at the position specified by
-   *          ap(j), ai(k).
+   * 
+   * @param ax A vector of doubles, size nnz, containing the value of the sparse
+   *          matrix at the position specified by ap(j), ai(k).
    */
   public void setAx(double[] ax) {
     this.ax = ax;
@@ -191,6 +216,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * Native sparse solver (umfpack) from the SuiteSparse.
+   * 
    * @param b the right hand side vector.
    * @param x the vector that will store the solution.
    * @return the solution vector.
@@ -201,6 +227,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * Native sparse solver (umfpack) from the SuiteSparse.
+   * 
    * @param b the right hand side vector.
    * @param x the vector that will store the solution.
    * @return the solution vector.
@@ -210,16 +237,19 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   }
 
   /**
-   * Returns an estimate of the condition number of this matrix, after solving the system of equation.
+   * Returns an estimate of the condition number of this matrix, after solving
+   * the system of equation.
+   * 
    * @return the condition number of this matrix.
    */
-  public double getConditionNumber() {
-    return info[67];
-  }
+  // public double getConditionNumber() {
+  // return info[67];
+  // }
 
   /**
-   * This method solves a linear system by the Babuska procedure TKT U = TF. The internal linear systems are solved by
-   * the native sparse solver (umfpack).
+   * This method solves a linear system by the Babuska procedure TKT U = TF. The
+   * internal linear systems are solved by the native sparse solver (umfpack).
+   * 
    * @param f the right hand side vector.
    * @param x the vector that will store the solution.
    * @return the solution vector.
@@ -308,11 +338,78 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
       x[i] = ui.getElement(i) * tij[i];
     }
 
+    double a = this.getConditionNumber();
+    System.out.println("CN = " + a);
+
     return x;
   }
 
   /**
+   * Returns the condition number of this matrix, by calling a native library,
+   * namely, Spectra Lib. A copy of this matrix is used inside the native
+   * method.
+   * 
+   * @return the condition number of this matrix.
+   * @author ramon 29/07/2019
+   */
+  public double getConditionNumber() {
+    // return info[67];
+    long startTime = System.currentTimeMillis();
+    double condNum = getSpectraConditionNumber(this.ap, this.ai, this.ax);
+    long endTime = System.currentTimeMillis();
+    System.out.printf("\ngetSpectraConditionNumber() took %d ms\n", (endTime - startTime));
+    System.out.flush();
+    return condNum;
+  }
+
+  /*
+   * A native solver based on the Spectra library by. It uses the Eigen package.
+   * @param ap The column pointer, size n+1.
+   * @param ai A vector of integers, size nnz, containing the row pointer within
+   * each column.
+   * @param ax A vector of doubles, size nnz, containing the value of the sparse
+   * matrix at the position specified by ap(j), ai(k).
+   * @return The condition number of this matrix.
+   */
+  native double getSpectraConditionNumber(int[] ap, int[] ai, double[] ax);
+
+  static {
+    System.out.println(System.getProperty("os.name") + "-" + System.getProperty("os.arch"));
+    if (System.getProperty("os.name").trim().toLowerCase().contains("windows")) { // Windows
+                                                                                  // x64
+                                                                                  // or
+                                                                                  // x32
+      if (System.getProperty("os.arch").trim().toLowerCase().contains("64")) { // x32
+                                                                               // libraries
+        System.out.println("*** Loading Windows x64 sparse solver classes ***");
+        System.loadLibrary("libwinpthread-1");
+        System.loadLibrary("libgcc_s_seh-1");
+        System.loadLibrary("libgcc_s_sjlj-1");
+        System.loadLibrary("libquadmath-0");
+        System.loadLibrary("libgfortran-3");
+        System.loadLibrary("libopenblas");
+        System.loadLibrary("libstest_win64");
+        System.loadLibrary("libinsanespectrajni");
+        // System.loadLibrary("stest");
+      } else { // x32 libraries
+        System.out.println("*** Loading Windows x32 sparse solver classes ***");
+        System.loadLibrary("libwinpthread-1");
+        System.loadLibrary("libgcc_s_sjlj-1");
+        System.loadLibrary("libquadmath-0");
+        System.loadLibrary("libgfortran-3");
+        System.loadLibrary("libopenblas");
+        System.loadLibrary("libstest_win32");
+      }
+    } else { // Linux e MacOs x64
+      System.out.println("*** Loading default x64 sparse solver class ***");
+      System.loadLibrary("insanespectrajni");
+      System.loadLibrary("stest");
+    }
+  }
+
+  /**
    * Multiply this sparse matrix by vector v.
+   * 
    * @param v given double[] vector.
    * @return z double[] vector.
    */
@@ -331,6 +428,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * Constructs a SparseMatrix from an IMatrix object.
+   * 
    * @param a an IMatrix.
    */
   public SparseMatrix(IMatrix a) {
@@ -381,8 +479,10 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * Constructs a SparseMatrix from a data structure previously set.
+   * 
    * @param ap The column pointer, size n+1.
-   * @param ai A vector of integers, size nnz, containing the row pointer within each column.
+   * @param ai A vector of integers, size nnz, containing the row pointer within
+   *          each column.
    */
   public SparseMatrix(int[] ap, int[] ai) {
     this.n = ap.length - 1;
@@ -399,10 +499,12 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * Constructs a SparseMatrix from a data structure previously set.
+   * 
    * @param ap The column pointer, size n+1.
-   * @param ai A vector of integers, size nnz, containing the row pointer within each column.
-   * @param ax A vector of doubles, size nnz, containing the value of the sparse matrix at the position specified by
-   *          ap(j), ai(k).
+   * @param ai A vector of integers, size nnz, containing the row pointer within
+   *          each column.
+   * @param ax A vector of doubles, size nnz, containing the value of the sparse
+   *          matrix at the position specified by ap(j), ai(k).
    */
   public SparseMatrix(int[] ap, int[] ai, double[] ax) {
     this.n = ap.length - 1;
@@ -419,6 +521,7 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
 
   /**
    * Constructs a copy of SparseMatrix.
+   * 
    * @param sm A sparse matrix to be copied.
    */
   public SparseMatrix(SparseMatrix sm) {
@@ -495,11 +598,14 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   }
 
   /**
-   * Performs a binary search in order to locate an index in the sparse data structure.
+   * Performs a binary search in order to locate an index in the sparse data
+   * structure.
+   * 
    * @param i the row index.
    * @param low the left index of the search range.
    * @param high the right index of the search range.
-   * @return the index location in the row pointer ai int[] vector. If the row i is outside the range, returns -1.
+   * @return the index location in the row pointer ai int[] vector. If the row i
+   *         is outside the range, returns -1.
    */
   private int binarySearch(int i, int low, int high) {
     int middle = low + (high - low) / 2;
@@ -519,13 +625,15 @@ public class SparseMatrix extends IMatrix implements Serializable, Cloneable {
   }
 
   /**
-   * Performs a binary search in order to locate an index in the sparse data structure.
+   * Performs a binary search in order to locate an index in the sparse data
+   * structure.
+   * 
    * @param i the row index.
    * @param j the column index.
    * @param low the left index of the search range (inclusive).
    * @param high the right index of the search range (inclusive).
-   * @return the index location in the row pointer ai int[] vector. Returns -1 if entry (i, j) is outside the sparse
-   *         range.
+   * @return the index location in the row pointer ai int[] vector. Returns -1
+   *         if entry (i, j) is outside the sparse range.
    */
   private int binarySearch(int i, int j, int low, int high) {
     // Check cache to avoid performing the same search

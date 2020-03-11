@@ -1,22 +1,16 @@
 package br.ufmg.dees.insane.solution.globallocal.simulationmanager;
 
-import br.ufmg.dees.insane.analysismodel.GFemAnalysisModel;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
-import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
+import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.globallocal.setuper.globalsetuper.GlobalSetuperGfem;
 import br.ufmg.dees.insane.solution.globallocal.setuper.localsetuper.LocalSetuperGfem;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.notifications.OutputEvent;
 
 import java.util.ArrayList;
-import java.util.ListIterator;
 
 /**
  * This class runs a Global-Local analysis with a LEFM crack propagation .
@@ -315,7 +309,7 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
     System.out.println("\nSolving Local Problem");
 
     // Considering only one local Model
-//    this.setUpLocalProblem();
+    // this.setUpLocalProblem();
 
     GFemModel localModel = (GFemModel) globalLocalDataManager.getLocalModelsList().get(0);
 
@@ -831,13 +825,13 @@ public class GlobalLocalCrackPropagationSimulationManager extends GlobalLocalSim
 
     if (this.stepNumber == 0) {
       localSetuper.buildLocalProblem();
-       this.setUpLocalProblem();
+      this.setUpLocalProblem();
       ((LocalSetuperGfem) localSetuper).addInitialNotch();
     }
 
     // SOLVES THE LOCAL PROBLEM
     this.solveLocalProblem();
-     sendMessage();
+    sendMessage();
 
     // Calculates the Stress Intensity Factors for the FIRST Global-Local Cycle:
     ArrayList<Double> sifsFirstCycle = this.getStressIntensityFactors();

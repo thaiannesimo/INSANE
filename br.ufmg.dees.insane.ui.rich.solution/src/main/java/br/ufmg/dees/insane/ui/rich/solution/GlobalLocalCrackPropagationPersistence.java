@@ -96,7 +96,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setLocalProblemWidth(1.044);
 
     // STABLE GLOBAL LOCAL ENRICHMENT:
-    simulationManager.setStableGlobalLocalEnrichment(true);
+    simulationManager.setStableGlobalLocalEnrichment(false);
     System.out.println("\n --------------- Stable Global-Local Enrichment = " + simulationManager.isStableGlobalLocalEnrichment() + " ---------------" + "\n");
 
     // CONVERGÊNCIA DE KII: true apenas para modo misto
@@ -131,25 +131,25 @@ public class GlobalLocalCrackPropagationPersistence {
 
     // Enrichment
     ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-     EnrichmentType enrich = new PolynomialEnrichment();
-     enrich.setLabel("Poly1");
-     ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
-     enrichmentParametersX.add(1);
-     enrichmentParametersX.add(0);
-    
-     ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
-     enrichmentParametersY.add(0);
-     enrichmentParametersY.add(1);
-    
-     ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
-     enrichmentParametersZ.add(0);
-     enrichmentParametersZ.add(0);
-    
-     enrich.setEnrichmentParameterX(enrichmentParametersX);
-     enrich.setEnrichmentParameterY(enrichmentParametersY);
-     enrich.setEnrichmentParameterZ(enrichmentParametersZ);
-    
-     enrichList.add(enrich);
+    EnrichmentType enrich = new PolynomialEnrichment();
+    enrich.setLabel("Poly1");
+    ArrayList<Integer> enrichmentParametersX = new ArrayList<Integer>();
+    enrichmentParametersX.add(1);
+    enrichmentParametersX.add(0);
+
+    ArrayList<Integer> enrichmentParametersY = new ArrayList<Integer>();
+    enrichmentParametersY.add(0);
+    enrichmentParametersY.add(1);
+
+    ArrayList<Integer> enrichmentParametersZ = new ArrayList<Integer>();
+    enrichmentParametersZ.add(0);
+    enrichmentParametersZ.add(0);
+
+    enrich.setEnrichmentParameterX(enrichmentParametersX);
+    enrich.setEnrichmentParameterY(enrichmentParametersY);
+    enrich.setEnrichmentParameterZ(enrichmentParametersZ);
+
+    enrichList.add(enrich);
 
     simulationManager.setLocalEnrichmentsList(enrichList);
 
