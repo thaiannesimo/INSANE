@@ -47,13 +47,13 @@ public class GFemModel extends FemModel {
   private double penaltyParameter;
 
   private double kappaParameter;
-  
-  private boolean isCauchy;
-  
+
+  private boolean kappaCalculation;
+
   private int sizeOFGlobalXu;
-  
+
   private GlobalLocalDataManager globalLocalDataManager;
-  
+
   private final ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
 
   /** This FemModel's current restraintCombination. */
@@ -74,14 +74,14 @@ public class GFemModel extends FemModel {
   GFemElement element;
 
   /**
-   * Variable that sets if nucleation phenomena, introduction and propagation of cracks must be
-   * evaluated during the analysis.
+   * Variable that sets if nucleation phenomena, introduction and propagation of
+   * cracks must be evaluated during the analysis.
    */
   private boolean withCrackPropagation = false;
 
   /**
-   * Variable that sets, in the case of nucleation and crack propagation, if only one crack will be
-   * nucleated.
+   * Variable that sets, in the case of nucleation and crack propagation, if
+   * only one crack will be nucleated.
    */
   private boolean onlyOneCrack = false;
 
@@ -411,7 +411,8 @@ public class GFemModel extends FemModel {
   }
 
   /**
-   * Method responsible for evaluating the cracks propagation for NewLefmCrackGrowthByGfem.
+   * Method responsible for evaluating the cracks propagation for
+   * NewLefmCrackGrowthByGfem.
    * 
    * @author Gabriela Fonseca
    */
@@ -477,12 +478,12 @@ public class GFemModel extends FemModel {
     this.discontinuitiesNewLefmCrack = discontinuitiesNewLefmCrack;
   }
 
-  public boolean isCauchy() {
-    return isCauchy;
+  public boolean getKappaCalculation() {
+    return kappaCalculation;
   }
 
-  public void setCauchy(boolean isCauchy) {
-    this.isCauchy = isCauchy;
+  public void setKappaCalculation(boolean isCauchy) {
+    this.kappaCalculation = isCauchy;
   }
 
   public GlobalLocalDataManager getGlobalLocalDataManager() {

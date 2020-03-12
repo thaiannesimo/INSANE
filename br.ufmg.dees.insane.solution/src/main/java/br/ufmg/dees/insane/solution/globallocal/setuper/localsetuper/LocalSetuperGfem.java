@@ -58,7 +58,7 @@ public class LocalSetuperGfem extends LocalSetuper {
 
     GFemModel localModel = LocalProblemParser.translateMeshToModel(localProblemHeds, simulationManager.getLocalLabel(), simulationManager.getLocalAnalysisModel(),
         simulationManager.getLocalProblemDriver(), simulationManager.getLocalMaterial(), simulationManager.getLocalDegeneration(), simulationManager.getLocalConstitutiveModel(),
-        simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(), simulationManager.isCauchy(), simulationManager.getKappaParameter(), simulationManager.getPenaltyParameter());
+        simulationManager.getLocalLoadCombination(), simulationManager.getLocalEnrichmentsList(), simulationManager.getKappaCalculation(), simulationManager.getKappaParameter(), simulationManager.getPenaltyParameter());
 
     ArrayList<Model> localModelsList = new ArrayList<Model>();
     localModelsList.add(localModel);

@@ -84,7 +84,7 @@ public class GlobalLocalCrackPropagationPersistence {
     simulationManager.setBoundaryInformationNumber(5); //If Cauchy = 5; if Dirchlet = 3
     simulationManager.setLocalSolverType(1);
     simulationManager.setGlobalSolverType(1);
-    simulationManager.setCauchy(true);
+    simulationManager.setKappaCalculation(true);
     //simulationManager.setKappaParameter(1E10);
     //simulationManager.setPenaltyParameter(1E10);
     simulationManager.setMeshRefinementType("TransfiniteMapping");

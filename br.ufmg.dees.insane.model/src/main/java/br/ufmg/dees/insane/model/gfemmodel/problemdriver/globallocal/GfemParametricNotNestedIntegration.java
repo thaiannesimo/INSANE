@@ -62,24 +62,19 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      Element eSon = (Element) ((GlobalLocalDegeneration) degeneration)
-          .getDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT);
+      Element eSon = (Element) ((GlobalLocalDegeneration) degeneration).getDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT);
       IMatrix shapeFunction = shape.getShapeFunction(naturalCoords, e, eSon);
-      final IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      final IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
       IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, e, eSon);
-      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction,
-          shapeFunction, cartesianNodalCoordsMatrix);
+      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
       IMatrix matrixC = degeneration.mountC();
       IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
       k1.mulTransposeLeft(matrixB, matrixC);
       stiffnessMatrix.mul(k1, matrixB);
-      double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
+      double integrationFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
       double weight = degeneration.getRepresentation().getWeight();
       double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
       double coeff = e.getElmCoefficient();
@@ -101,12 +96,14 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
 
     // // add Point Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues()
+    // ArrayList<PointValue> dualVariables = (ArrayList<PointValue>)
+    // e.getElementValues()
     // .get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
     // Iterator<PointValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // PointValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // PointEquivalentNodalGeneralValue(e,
     // el);
     // finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
     // }
@@ -114,12 +111,14 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     //
     // // add Line Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>)
+    // e.getElementValues()
     // .get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
     // Iterator<ElementValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // ElementValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // LineEquivalentNodalGeneralValue(e,
     // el);
     // finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
     // }
@@ -135,12 +134,14 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
 
     // // add Area Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>)
+    // e.getElementValues()
     // .get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
     // Iterator<ElementValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // ElementValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // AreaEquivalentNodalGeneralValue(e,
     // el);
     // finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
     // }
@@ -148,12 +149,14 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     //
     // // add Volume Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>)
+    // e.getElementValues()
     // .get(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
     // Iterator<ElementValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // ElementValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // VolumeEquivalentNodalGeneralValue(e,
     // el);
     // finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
     // }
@@ -170,12 +173,14 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
 
     // // add Point Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues()
+    // ArrayList<PointValue> dualVariables = (ArrayList<PointValue>)
+    // e.getElementValues()
     // .get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
     // Iterator<PointValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // PointValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // PointEquivalentNodalGeneralValue(e,
     // el);
     // finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
     // }
@@ -183,12 +188,14 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     //
     // // add Line Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>)
+    // e.getElementValues()
     // .get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
     // Iterator<ElementValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // ElementValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // LineEquivalentNodalGeneralValue(e,
     // el);
     // finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
     // }
@@ -204,12 +211,14 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
 
     // // add Area Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>)
+    // e.getElementValues()
     // .get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
     // Iterator<ElementValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // ElementValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // AreaEquivalentNodalGeneralValue(e,
     // el);
     // finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
     // }
@@ -217,12 +226,14 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     //
     // // add Volume Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>)
+    // e.getElementValues()
     // .get(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
     // Iterator<ElementValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // ElementValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // VolumeEquivalentNodalGeneralValue(e,
     // el);
     // finalStiffnessMatrixPm.add(equivalenteNodalValues.getStiffnessMatrixPm());
     // }
@@ -238,16 +249,19 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
 
     // // add Point Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues()
+    // ArrayList<PointValue> dualVariables = (ArrayList<PointValue>)
+    // e.getElementValues()
     // .get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
     // Iterator<PointValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // PointValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // PointEquivalentNodalGeneralValue(e,
     // el);
     // // if (((GFemElement)
     // // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-    // // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+    // //
+    // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
     // // }
     // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
     // }
@@ -255,12 +269,14 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     //
     // // add Line Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>)
+    // e.getElementValues()
     // .get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
     // Iterator<ElementValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // ElementValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // LineEquivalentNodalGeneralValue(e,
     // el);
     // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
     // }
@@ -276,16 +292,19 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
 
     // // add Area Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>)
+    // e.getElementValues()
     // .get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
     // Iterator<ElementValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // ElementValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // AreaEquivalentNodalGeneralValue(e,
     // el);
     // // if (((GFemElement)
     // // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-    // // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+    // //
+    // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
     // // }
     // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
     // }
@@ -293,16 +312,19 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     //
     // // add Volume Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>)
+    // e.getElementValues()
     // .get(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
     // Iterator<ElementValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // ElementValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // VolumeEquivalentNodalGeneralValue(e,
     // el);
     // // if (((GFemElement)
     // // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-    // // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+    // //
+    // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
     // // }
     // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
     // }
@@ -311,23 +333,25 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     return e1;
   }
 
-  @Override
-  public IMatrix getRpmCauchy(Element e) {
+  public IMatrix getRpmCauchy2(Element e) {
 
-    IMatrix e1 = new IMatrix(5,e.getNumberOfDegreesOfFreedom());
+    IMatrix e1 = new IMatrix(5, e.getNumberOfDegreesOfFreedom());
 
     // // add Point Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<PointValue> dualVariables = (ArrayList<PointValue>) e.getElementValues()
+    // ArrayList<PointValue> dualVariables = (ArrayList<PointValue>)
+    // e.getElementValues()
     // .get(Element.POINT_DUAL_VARIABLE_RESTRAINT);
     // Iterator<PointValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // PointValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // PointEquivalentNodalGeneralValue(e,
     // el);
     // // if (((GFemElement)
     // // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-    // // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+    // //
+    // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
     // // }
     // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
     // }
@@ -335,12 +359,14 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     //
     // // add Line Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>)
+    // e.getElementValues()
     // .get(Element.LINE_DUAL_VARIABLE_RESTRAINT);
     // Iterator<ElementValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // ElementValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // LineEquivalentNodalGeneralValue(e,
     // el);
     // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
     // }
@@ -352,21 +378,24 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
       // e.getElementValues("BOUNDARY_INFORMATION");
       NewEquivalentNodalGeneralValue equivalenteNodalValues = new NewLineEquivalentNodalGeneralValue(e, null);
       e1 = equivalenteNodalValues.getCauchyIntegral();
-     //e1.add(e_aux.getRowInVectorForm(0));
+      // e1.add(e_aux.getRowInVectorForm(0));
     }
 
     // // add Area Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>)
+    // e.getElementValues()
     // .get(Element.AREA_DUAL_VARIABLE_RESTRAINT);
     // Iterator<ElementValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // ElementValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // AreaEquivalentNodalGeneralValue(e,
     // el);
     // // if (((GFemElement)
     // // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-    // // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+    // //
+    // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
     // // }
     // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
     // }
@@ -374,16 +403,19 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     //
     // // add Volume Equivalent Node Values
     // if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT)) {
-    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>) e.getElementValues()
+    // ArrayList<ElementValue> dualVariables = (ArrayList<ElementValue>)
+    // e.getElementValues()
     // .get(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
     // Iterator<ElementValue> it = dualVariables.iterator();
     // while (it.hasNext()) {
     // ElementValue el = it.next();
-    // EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e,
+    // EquivalentNodalGeneralValue equivalenteNodalValues = new
+    // VolumeEquivalentNodalGeneralValue(e,
     // el);
     // // if (((GFemElement)
     // // e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
-    // // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+    // //
+    // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
     // // }
     // e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
     // }
@@ -404,25 +436,19 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     while (gns.hasNext()) {
       Degeneration degeneration = gns.next();
       double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-      Element eSon = (Element) ((GlobalLocalDegeneration) degeneration)
-          .getDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT);
+      Element eSon = (Element) ((GlobalLocalDegeneration) degeneration).getDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT);
       IMatrix shapeFunction = ((NewEnrichedShape) shape).getShapeFunction(naturalCoords, e, eSon);
-      final IMatrix originalDerivedShapeFunction = ((NewEnrichedShape) shape).getOriginalShape()
-          .getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+      final IMatrix originalDerivedShapeFunction = ((NewEnrichedShape) shape).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 
       IMatrix derivedShapeFunction = ((NewEnrichedShape) shape).getDerivedShapeFunction(naturalCoords, e, eSon);
-      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords,
-          cartesianNodalCoordsMatrix);
+      IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 
       IVector f = new IVector(numberOfDegreesOfFreedom);
-      final double intFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix,
-          degeneration.getGeometricProperties());
-      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction,
-          shapeFunction, cartesianNodalCoordsMatrix);
+      final double intFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+      IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
       matrixB = degeneration.internalVariableOperatorModifier(matrixB);
       matrixB.transpose();
-      f.mul(matrixB, ((GlobalLocalDegeneration) degeneration)
-          .mountDualInternalVariableVector(((GFemElement) e).getPointInternalVariables2(naturalCoords, eSon)));
+      f.mul(matrixB, ((GlobalLocalDegeneration) degeneration).mountDualInternalVariableVector(((GFemElement) e).getPointInternalVariables2(naturalCoords, eSon)));
       double jac = analysisModel.getJacobianTransformation(originalDerivedShapeFunction, cartesianNodalCoordsMatrix);
       double weight = degeneration.getRepresentation().getWeight();
       double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
@@ -435,9 +461,10 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
     ListIterator<Degeneration> gnsAdditional = ((GFemElement) e).getAdditionalDegenerations().listIterator();
     while (gnsAdditional.hasNext()) {
       Degeneration degeneration = gnsAdditional.next();
-      Element eSon = (Element)((GlobalLocalDegeneration) degeneration).getDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT);
-      IVector stress = ((GlobalLocalDegeneration) degeneration).mountDualInternalVariableVectorAdditionalRepresentation(((GFemElement) e).getPointInternalVariablesAdditionalRepresentation(degeneration, eSon));
-     }
+      Element eSon = (Element) ((GlobalLocalDegeneration) degeneration).getDegenerationElements(GlobalLocalDegeneration.LOCAL_ELEMENT);
+      IVector stress = ((GlobalLocalDegeneration) degeneration)
+          .mountDualInternalVariableVectorAdditionalRepresentation(((GFemElement) e).getPointInternalVariablesAdditionalRepresentation(degeneration, eSon));
+    }
 
     return internalForce;
   }
@@ -465,8 +492,7 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
 
     // add Line Equivalent Node Values
     if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
-      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues()
-          .get(Element.LINE_DUAL_VARIABLE);
+      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
       Iterator<ElementLoad> it = dualVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
@@ -498,8 +524,7 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
 
     // add Area Equivalent Node Values
     if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
-      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues()
-          .get(Element.AREA_DUAL_VARIABLE);
+      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
       Iterator<ElementLoad> it = dualVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
@@ -529,8 +554,7 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
 
     // add Volume Equivalent Node Values
     if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE)) {
-      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues()
-          .get(Element.VOLUME_DUAL_VARIABLE);
+      ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
       Iterator<ElementLoad> it = dualVariables.iterator();
       while (it.hasNext()) {
         ElementLoad el = it.next();
@@ -650,12 +674,17 @@ public class GfemParametricNotNestedIntegration extends SolidMech {
 
   @Override
   public boolean isCombinable(AnalysisModel am) {
-    if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate
-        || am instanceof ReissnerMindlinPlate || am instanceof TimoshenkoSpaceFrame || am instanceof EulerSpaceFrame
-        || am instanceof Solid) {
+    if (am instanceof Line || am instanceof Plane || am instanceof PolarPlane || am instanceof KirchhoffPlate || am instanceof ReissnerMindlinPlate || am instanceof TimoshenkoSpaceFrame
+        || am instanceof EulerSpaceFrame || am instanceof Solid) {
       return true;
     }
     return false;
+  }
+
+  @Override
+  public IVector getRpmCauchy(Element e) {
+    // Adicionar o método do branch da Larissa (sem a implementação da Laís) //GMF
+    return null;
   }
 
   // # END METHODS #

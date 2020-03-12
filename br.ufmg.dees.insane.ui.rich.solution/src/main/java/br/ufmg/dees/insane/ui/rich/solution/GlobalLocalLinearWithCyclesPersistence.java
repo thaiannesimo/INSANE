@@ -25,7 +25,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
   static String glsmType = "GlobalLocalLinearWithCyclesSimulationManager";
   static String globalSetUpType = "GlobalSetuperGfem";
   static String localSetUpType = "LocalSetuperGfem";
-  static final String ROOT_PATH = "C:\\Users\\PC\\Desktop\\INSANE\\Arquivos de Entrada";
+  static final String ROOT_PATH = "C:\\Users\\notebook\\Documents\\INSANE_Mestrado\\ArquivosEntrada";  //ALTERAR AQUI O ENDEREÇO NO SEU COMPUTADOR \GMF
 
   static final String SUB_PATH = File.separator + "";
   // ----------------------------------------------------------------------
@@ -76,38 +76,40 @@ public class GlobalLocalLinearWithCyclesPersistence {
     // SimulationManager
     simulationManager = (GlobalLocalLinearWithCyclesSimulationManager) GlobalLocalSimulationManager.createInstance(glsmType, globalSetUpType, localSetUpType);
     simulationManager.getGlobalLocalDataManager().setGlobalModel(global);
-
-    // Alterar aqui:
-
-    // Local Model properties
-    simulationManager.setDivisionsNumber(2);
-    simulationManager.setBoundaryInformationNumber(5); // 5 = cauchy
-    simulationManager.setLocalSolverType(1); // manter = 1
-    simulationManager.setGlobalSolverType(1); // manter = 1
-
-    //simulationManager.setKappaParameter(1e5);
-    // simulationManager.setPenaltyParameter(1E10); // via Dirichlet
-
-    simulationManager.setCauchy(true);
+    simulationManager.setMeshRefinementType("TransfiniteMapping");
+    simulationManager.setAdaptiveLocalModel(false);
+    simulationManager.setStableGlobalLocalEnrichment(false);
+    simulationManager.setLocalSolverType(1); 
+    simulationManager.setGlobalSolverType(1); 
     
-    simulationManager.setMeshRefinementType("TransfiniteMapping"); // manter
+    
 
-    // MALHA LOCAL
-    simulationManager.setAdaptiveLocalModel(false); // manter como false
-
-    // Polígono do problema local:
-
-    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.0, 4.0, 0.0));
+    // ALTERAR AQUI /GMF
+    
+    // Informações da malha do problema local:
+    simulationManager.setLocalProblemCenterPoint(new IPoint3d(0.5, 0.5, 0.0));
     simulationManager.setLocalProblemHeight(1.0);
     simulationManager.setLocalProblemWidth(1.0);
-
-    // Número de ciclos:
-
+    simulationManager.setDivisionsNumber(2);
+    // Número de ciclos global-local:
     simulationManager.setGlobalLocalCycles(1);
+    
+ // ALTERAR AQUI: Enriquecimento polinomial do problema local / GMF
+    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
+    simulationManager.setLocalEnrichmentsList(enrichList);
 
-    // STABLE GLOBAL LOCAL ENRICHMENT:
-    simulationManager.setStableGlobalLocalEnrichment(false);
+    
+    // Informações sobre as condições de contorno: / ALTERAR AQUI /GMF
+    
+    simulationManager.setBoundaryInformationNumber(5); // 5 = Cauchy, 3 = Dirichlet
+    simulationManager.setKappaCalculation(true); // true para calcular kappa, false para usar valor pré-definido de kappa
+    simulationManager.setKappaParameter(1e5);  // Valor pré-definido de kappa. É usado apenas se kappaCalculation = false
+    
+//     simulationManager.setPenaltyParameter(1E10); // Manter comentado para usar c.c de Cauchy
 
+
+    
+    
     // Label
     simulationManager.setLocalLabel("GfemModel");
 
@@ -135,10 +137,7 @@ public class GlobalLocalLinearWithCyclesPersistence {
     deg.setLabel("deg");
     simulationManager.setLocalDegeneration(deg);
 
-    // Enrichment
-
-    ArrayList<EnrichmentType> enrichList = new ArrayList<EnrichmentType>();
-    simulationManager.setLocalEnrichmentsList(enrichList);
+    
 
   } // end setUp
 

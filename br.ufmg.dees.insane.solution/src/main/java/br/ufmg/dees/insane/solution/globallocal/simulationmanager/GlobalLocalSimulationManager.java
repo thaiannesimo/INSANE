@@ -91,15 +91,14 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
   protected ArrayList<EnrichmentType> localEnrichmentsList;
 
   /**
-   * Kappa parameter for transfer of boundary conditions from the global model.
+   * Kappa parameter for boundary conditions transferring
    */
   protected double kappaParameter;
-  
-  protected boolean isCauchy;
+
+  protected boolean kappaCalculation = false;
 
   /**
-   * Penalty parameter for transfer of boundary conditions from the global
-   * model.
+   * Penalty parameter for boundary conditions transferring
    */
   protected double penaltyParameter;
 
@@ -173,7 +172,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
    * Triggers the solution of a Global-Local analysis.
    * 
    * @author Gabriela Fonseca
-   * @throws Exception 
+   * @throws Exception
    */
   public abstract void execute();
 
@@ -371,7 +370,7 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
       glSimulationManager.setLocalAssembler(localAssembler);
       return glSimulationManager;
     }
-    
+
     if (glsmType.equals(GfemCrackPropagation.class.getSimpleName())) {
       glSimulationManager = new GfemCrackPropagation();
       globalSetuper.setGlobalLocalSimulationManager(glSimulationManager);
@@ -774,13 +773,12 @@ public abstract class GlobalLocalSimulationManager extends SimulationManager {
     this.convergencekII = convergencekII;
   }
 
-  public boolean isCauchy() {
-    return isCauchy;
+  public boolean getKappaCalculation() {
+    return kappaCalculation;
   }
 
-  public void setCauchy(boolean isCauchy) {
-    this.isCauchy = isCauchy;
+  public void setKappaCalculation(boolean kappaCalc) {
+    this.kappaCalculation = kappaCalc;
   }
-  
 
 } // end class

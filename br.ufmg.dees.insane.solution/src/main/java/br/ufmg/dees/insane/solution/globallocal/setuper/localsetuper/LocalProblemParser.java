@@ -33,18 +33,20 @@ import br.ufmg.dees.insane.util.scalarfunction.ScalarFunction;
 import java.util.ArrayList;
 
 /**
- * This class creates an adaptive Local GFEM Model from its HalfEdgeDataStructure. The properties of
- * the model are filled with attributes from the class LocalSetuperGFem.
- * 
- * <p>*NOTE*: If you want to enrich the local problem, all the nodes will be enriched with the same
- * enrichment function. So far only polynomial enrichment is expected.
- * 
- * <p>*NOTE*: The local adaptive model will not be subject to any load present in the global model.
- * 
- * <p>*NOTE*: Works only for two-dimensional problems.
+ * This class creates an adaptive Local GFEM Model from its
+ * HalfEdgeDataStructure. The properties of the model are filled with attributes
+ * from the class LocalSetuperGFem.
+ * <p>
+ * *NOTE*: If you want to enrich the local problem, all the nodes will be
+ * enriched with the same enrichment function. So far only polynomial enrichment
+ * is expected.
+ * <p>
+ * *NOTE*: The local adaptive model will not be subject to any load present in
+ * the global model.
+ * <p>
+ * *NOTE*: Works only for two-dimensional problems.
  * 
  * @author Gabriela Fonseca
- *
  */
 
 public class LocalProblemParser {
@@ -62,26 +64,26 @@ public class LocalProblemParser {
    * Builds a GFEM adaptive Local Model.
    * 
    * @author Gabriela Fonseca
-   * 
    * @param localHeds The HalfEdgeDataStructure of the adaptive local model.
    * @param localLabel The label of the adaptive local model.
    * @param localAnalysisModel The AnalysisModel of the adaptive local model.
    * @param localProblemDriver The ProblemDriver of the adaptive local model.
    * @param localMaterial The Material of the adaptive local model.
    * @param localDegeneration The Degeneration of the adaptive local model.
-   * @param localConstitutiveModel The Constitutive Model of the adaptive local model.
-   * @param localLoadCombination The LoadCombination of the adaptive local model.
-   * @param localEnrichmentsList The enrichment list of the adaptive local model.
-   * 
+   * @param localConstitutiveModel The Constitutive Model of the adaptive local
+   *          model.
+   * @param localLoadCombination The LoadCombination of the adaptive local
+   *          model.
+   * @param localEnrichmentsList The enrichment list of the adaptive local
+   *          model.
    * @return A local Model.
    */
-  public static GFemModel translateMeshToModel(HalfEdgeDataStructure localHeds, String localLabel,
-      AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Material localMaterial,
-      Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel, LoadCombination localLoadCombination,
-      ArrayList<EnrichmentType> localEnrichmentsList, boolean isCauchy, double kappaParameter, double penaltyParameter) {
+  public static GFemModel translateMeshToModel(HalfEdgeDataStructure localHeds, String localLabel, AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Material localMaterial,
+      Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel, LoadCombination localLoadCombination, ArrayList<EnrichmentType> localEnrichmentsList, boolean isCauchy,
+      double kappaParameter, double penaltyParameter) {
 
-    GFemModel localModel = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver,
-        localDegeneration, localConstitutiveModel, localEnrichmentsList, kappaParameter, penaltyParameter);
+    GFemModel localModel = fillNodesAndElementsList(localHeds, localAnalysisModel, localProblemDriver, localDegeneration, localConstitutiveModel, localEnrichmentsList, kappaParameter,
+        penaltyParameter, isCauchy);
 
     localModel.setLabel(localLabel);
 
@@ -97,9 +99,11 @@ public class LocalProblemParser {
 
     localModel.add(localConstitutiveModel);
 
-    //localModel.setKappaParameter(kappaParameter);
-    
-    localModel.setCauchy(isCauchy);
+    localModel.setKappaCalculation(isCauchy);
+
+    if (isCauchy == false) {
+      localModel.setKappaParameter(kappaParameter);
+    }
 
     localModel.setPenaltyParameter(penaltyParameter);
 
@@ -134,17 +138,16 @@ public class LocalProblemParser {
   /**
    * Returns a local Model with its list of Nodes and Elements filled.
    * 
-   * @author Gabriela Fonseca - based on PlaneStaticAnalysis class (Parser package).
-   * 
+   * @author Gabriela Fonseca - based on PlaneStaticAnalysis class (Parser
+   *         package).
    * @param localHeds The HalfEdgeDataStructure of the adaptive local model.
    * @param localAnalysisModel The AnalysisModel of the adaptive local model.
-   * @param localEnrichmentsList The enrichment list of the adaptive local model.
-   * 
+   * @param localEnrichmentsList The enrichment list of the adaptive local
+   *          model.
    * @return A local Model.
    */
-  public static GFemModel fillNodesAndElementsList(HalfEdgeDataStructure localHeds, AnalysisModel localAnalysisModel,
-      ProblemDriver localProblemDriver, Degeneration localDegeneration, ConstitutiveModel localConstitutiveModel,
-      ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, double penaltyParameter) {
+  public static GFemModel fillNodesAndElementsList(HalfEdgeDataStructure localHeds, AnalysisModel localAnalysisModel, ProblemDriver localProblemDriver, Degeneration localDegeneration,
+      ConstitutiveModel localConstitutiveModel, ArrayList<EnrichmentType> localEnrichmentsList, double kappaParameter, double penaltyParameter, Boolean isCauchy) {
 
     GFemModel localModel = new GFemModel();
 
@@ -219,8 +222,7 @@ public class LocalProblemParser {
         if (enrichment instanceof PolynomialEnrichment) {
 
           // creates additional degrees of freedom
-          for (int j = 0; j < dofLabels.size()
-              * ((PolynomialEnrichment) enrichment).getEnrichmentParametersX().size(); j++) {
+          for (int j = 0; j < dofLabels.size() * ((PolynomialEnrichment) enrichment).getEnrichmentParametersX().size(); j++) {
             enrichmentDofLabels.add("e" + (j + 1));
           }
         }
@@ -312,8 +314,13 @@ public class LocalProblemParser {
       element.setMyProblemDriver(localProblemDriver);
       element.setConstitutiveModel(localConstitutiveModel);
       element.addDegeneration(localDegeneration);
-      //element.setElementValues("kappaParameter", kappaParameter);
+
       element.setElementValues("penaltyParameter", penaltyParameter);
+
+      if (!isCauchy) { //Sem cálculo de kappa
+        element.setElementValues("kappaParameter", kappaParameter);
+
+      }
 
       incidence.clear();
       HalfEdge halfEdge;

@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemmodel.discontinuity.NewLefmCrackGrowthByGfem;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.StableEnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.problemdriver.GFemParametric;
 import br.ufmg.dees.insane.model.gfemmodel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.gfemmodel.shape.NewEnrichedShape;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -157,7 +158,7 @@ public class GFemElement extends ParametricElement {
   public IVector getPointInternalVariables(double[] a) {
 
     // Quem chama aqui é o filho! this = filho
-    
+
     GFemElement e;
     if (((GFemElement) this).isStep3()) {
       GFemElement elementFather = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
@@ -168,7 +169,14 @@ public class GFemElement extends ParametricElement {
 
     IMatrix c = e.getCartesianNodalCoordsMatrix();
 
-    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom()); // do pai, para a multiplicação bxdispl ser correta.
+    IMatrix t = new IMatrix(e.getNumberOfDegreesOfFreedom(), e.getNumberOfDegreesOfFreedom()); // do
+                                                                                               // pai,
+                                                                                               // para
+                                                                                               // a
+                                                                                               // multiplicação
+                                                                                               // bxdispl
+                                                                                               // ser
+                                                                                               // correta.
     t.setIdentity();
 
     // Aqui o filho tem que chamar os métodos, para calcular B do pai
@@ -1266,11 +1274,21 @@ public class GFemElement extends ParametricElement {
 
   /**
    * Getting penalty factor part from E (related with restraint, so Rpm) Matrix.
-   * 
-   * @return penalty factor part from e matrix
+   * @author Lais Benevides
+   * @return penalty factor part from E matrix
    */
-  public IMatrix getRpmCauchy() {
-    return this.elm.getProblemDriver().getRpmCauchy(this);
+  public IMatrix getRpmCauchy2() {
+    GFemParametric pd = (GFemParametric) this.getProblemDriver();
+    return pd.getRpmCauchy2(this);
+  }
+
+  /**
+   * Getting penalty factor part from E (related with restraint, so Rpm) Matrix.
+   * 
+   * @return penalty factor part from E matrix
+   */
+  public IVector getRpmCauchy() {
+    return this.getProblemDriver().getRpmCauchy(this);
   }
 
   /**
@@ -1353,26 +1371,26 @@ public class GFemElement extends ParametricElement {
     }
     return answer;
   }
-    public boolean isStep2() {
-      boolean answer = false;
-      if ((this.elementValuesContainsKey("GLOBAL_ELEMENT"))) {
-        if (((GFemElement) this.getElementValues("GLOBAL_ELEMENT")).elementValuesContainsKey("STEP_GL")) {
-          int step = ((Integer) ((GFemElement) this.getElementValues("GLOBAL_ELEMENT")).getElementValues("STEP_GL"));
-          if (step == 2) {
-            answer = true;
-          }
+
+  public boolean isStep2() {
+    boolean answer = false;
+    if ((this.elementValuesContainsKey("GLOBAL_ELEMENT"))) {
+      if (((GFemElement) this.getElementValues("GLOBAL_ELEMENT")).elementValuesContainsKey("STEP_GL")) {
+        int step = ((Integer) ((GFemElement) this.getElementValues("GLOBAL_ELEMENT")).getElementValues("STEP_GL"));
+        if (step == 2) {
+          answer = true;
         }
       }
-      return answer;
     }
+    return answer;
+  }
 
-
-    // if(this.elementValuesContainsKey(STEP_GL)) {
-    // int step = (int) this.getElementValues(STEP_GL);
-    // if(step == 3) {
-    // answer = true;
-    // }
-    // }
+  // if(this.elementValuesContainsKey(STEP_GL)) {
+  // int step = (int) this.getElementValues(STEP_GL);
+  // if(step == 3) {
+  // answer = true;
+  // }
+  // }
 
   @Override
   public void setListOfSegments(List<Segment> listOfSegments) {
