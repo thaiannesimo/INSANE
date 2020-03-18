@@ -72,9 +72,10 @@ public class BemCsdaGarciaAlvarezetal2012WithInclinedCell extends BemModelInstan
   private static double a = 0.25*d;
   private static double w1 = 2.0; //2.0 mm original
 //  private static double w2 = 1.0; //Original
-  private static double w2 = 0.5; // Test
-  //private static double w3 = w1/5; //Original
-  private static double w3 = w1/3; // Test
+  private static double w2 = 0.5; //Original
+ // private static double w2 = 0.5; // Test
+  private static double w3 = w1/4; //Original
+  //private static double w3 = w1/3; // Test
   
   private static Double l = 2.5*d;
   private static Double h = d;
@@ -85,7 +86,7 @@ public class BemCsdaGarciaAlvarezetal2012WithInclinedCell extends BemModelInstan
   private static int neL0102 = 125;
   private static int neL0203 = 20;
   //private static int neL0405 = 1;//Original
-  private static int neL0405 = 1;// 3;
+  private static int neL0405 = 1;//1;// 3;
   private static int neL0607 = 20;
   private static int neL0708 = 75;
   private static int neL0809 = 50;

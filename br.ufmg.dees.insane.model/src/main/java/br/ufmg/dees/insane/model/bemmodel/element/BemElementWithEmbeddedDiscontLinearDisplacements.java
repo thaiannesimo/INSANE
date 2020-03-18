@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.bemmodel.element;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.BemAnalysisModel;
@@ -161,6 +162,10 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
   private ArrayList<Integer> nunEqInternalDoF;
   
   private ArrayList<Integer> nunBoundaryAndInternalDiv;
+  
+  private int auxCalcMFunction; 
+  
+  private boolean auxCount = true; 
   
   public void setNunEqInternalDoF(ArrayList<Integer> nunEqInternalDoF) {
     this.nunEqInternalDoF = nunEqInternalDoF;
@@ -1937,6 +1942,36 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         }
       }
     } 
+ 
+// Alternado
+//    String cellLabel = this.getLabel();
+//    
+//    String cellLabelModified = cellLabel.substring(1, 4);
+//    
+//    System.out.println(cellLabelModified);
+//    
+//    int i = Integer.parseInt(cellLabelModified);
+//    
+//    int aux;
+//    
+//    if(i % 2 == 0) {
+//      aux = 0;
+//    } else {
+//      aux = 1;
+//    }
+//    
+//    mFunction = aux - phiFunction;
+    
+// Aleatorio
+//    if(auxCount) {
+//      Random gerador = new Random();
+//      auxCalcMFunction = gerador.nextInt(2);
+//      auxCount = false;
+//    }
+//
+//    System.out.println(auxCalcMFunction);
+//    
+//    mFunction = auxCalcMFunction - phiFunction; 
     
     mFunction = 1.0 - phiFunction; 
     
@@ -1965,11 +2000,11 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
         + (firstPrincipalStrainDir.getElement(0) * Math.sin(theta));
 
     IVector normal = new IVector(am.getDominion());
-//    normal.setElement(0, n1);
-//    normal.setElement(1, n2);
+    normal.setElement(0, n1);
+    normal.setElement(1, n2);
     //---------------------------------
-    normal.setElement(0, +1.0);  
-    normal.setElement(1, 0.0);
+//    normal.setElement(0, +1.0);  
+//    normal.setElement(1, 0.0);
     //---------------------------------
     normal.scale(1.0 / normal.norm());
 

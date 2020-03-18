@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.BemPlaneStress;
 import br.ufmg.dees.insane.fundamentalsolution.Kelvin2DPlaneStress;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscont;
 import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontLinearDisplacements;
 import br.ufmg.dees.insane.model.bemmodel.element.CellNewIncidencesGenerationCriteria;
 import br.ufmg.dees.insane.model.bemmodel.element.CellWithEmbeddedDiscontinuityGenerationCriteria;
@@ -74,7 +75,7 @@ public class BemCsdaBendingTest extends BemModelInstance {
   private static double ft = 1.0;
   private static double gf = 0.1;
 
-  private static Double l = 10.0;
+  private static Double l = 1.0;
   private static Double w = l/100;
 
   private static int neL = 1;

@@ -71,7 +71,8 @@ public class BemCsdaGarciaAlvarezetal2012 extends BemModelInstance {
   private static double t = 50.0;
   private static double a = 0.25*d;
   private static double w1 = 2.0; //2.0 mm original
-  private static double w2 = 1.0;
+  //private static double w2 = 1.0; // Original
+  private static double w2 = 0.1;
   
   private static Double l = 2.5*d;
   private static Double h = d;

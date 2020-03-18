@@ -77,8 +77,8 @@ public class BemCsdaGalvez1998 extends BemModelInstance {
   private static double a = 75.0;
   private static double loadSize = 0.003;
   //private static double lc = 0.3; // Force in 4 Points - Original
-  //private static double lc = 0.6; // Force in 3 Points - Original
-  private static double lc = 0.5; // Force in 3 Points - Test
+  private static double lc = 0.6; // Force in 3 Points - Original
+  //private static double lc = 0.5; // Force in 3 Points - Test
   
   private static double lcAux = lc;
   
@@ -130,8 +130,8 @@ public class BemCsdaGalvez1998 extends BemModelInstance {
     GeometryCorner c04 = new GeometryCorner("c04", Mesh.BPV_FF, new IPoint3d(l01 + l02 + l03 - 0.5 * w, 0.0)); 
     cornersGeometryI.add(c04);
     
-//    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, new IPoint3d(l01 + l02 + l03 - 0.5 * w, a - lc)); 
-//    cornersGeometryI.add(c05);
+    GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, new IPoint3d(l01 + l02 + l03 - 0.5 * w, a - lc)); 
+    cornersGeometryI.add(c05);
     
     GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(l01 + l02 + l03 - 0.5 * w, a)); 
     cornersGeometryI.add(c06);
@@ -200,11 +200,11 @@ public class BemCsdaGalvez1998 extends BemModelInstance {
     GeometryEdge edgeC03C04 = new GeometryLine("edgeC03C04", Mesh.BPV_FF, c03, c04, neL03, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC03C04);
     
-    GeometryEdge edgeC04C06 = new GeometryLine("edgeC04C06", Mesh.BPV_FF, c04, c06, neA, Shapes.LINEAR); 
-    edgesGeometryI.add(edgeC04C06);
+    GeometryEdge edgeC04C05 = new GeometryLine("edgeC04C05", Mesh.BPV_FF, c04, c05, neA, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC04C05);
     
-//    GeometryEdge edgeC05C06 = new GeometryLine("edgeC05C06", Mesh.BPV_FF, c05, c06, 1, Shapes.LINEAR); 
-//    edgesGeometryI.add(edgeC05C06);
+    GeometryEdge edgeC05C06 = new GeometryLine("edgeC05C06", Mesh.BPV_FF, c05, c06, 1, Shapes.LINEAR); 
+    edgesGeometryI.add(edgeC05C06);
     
     GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, 1, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC06C07);
