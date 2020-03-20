@@ -55,7 +55,7 @@ public class Solver {
   // -------------------------------------------------------------------------------
 
   private static boolean solve = true;
-  private static ModelSelector problem = ModelSelector.BEM_CSDA_GALVEZ1998;
+  private static ModelSelector problem = ModelSelector.BEM_CSDA_L_PANEL;
   private static MethodSelector method = MethodSelector.AUTO;
 
   // -------------------------------------------------------------------------------
@@ -104,8 +104,8 @@ public class Solver {
   private static Integer discretizationFactorFinal = 0;
   private static Integer discretizationFactorStep = 1;
 
-  private static Integer numberOfStepsInitial = 350;
-  private static Integer numberOfStepsFinal = 350;
+  private static Integer numberOfStepsInitial = 600;
+  private static Integer numberOfStepsFinal = 600;
   private static Integer numberOfStepsStep = 40;
 
   private static Integer sizeFactorInitial = 1;

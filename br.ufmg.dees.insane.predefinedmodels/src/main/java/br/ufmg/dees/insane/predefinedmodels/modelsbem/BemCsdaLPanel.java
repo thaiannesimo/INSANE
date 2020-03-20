@@ -69,9 +69,8 @@ public class BemCsdaLPanel extends BemModelInstance {
   private static double l = 500.0;
   private static double loadPos = 30.0;
   private static double loadSize = 20.0;
-  private static double lc = 0.5; // Original
-  
-  //private static double lc = 1.0;
+  //private static double lc = 0.5; // Original
+  private static double lc = 2.0; // Test
   
   private static double t = 100.0;
   
