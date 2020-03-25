@@ -64,6 +64,7 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmIfiDamag
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmJu;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmKPlateSiDamageMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmLemaitreChaboche;
+import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmLemaitreChabocheCyclic;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMaterialPointLemaitreChaboche;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazarsDruckerPrager;
@@ -569,6 +570,14 @@ public abstract class ConstitutiveModel {
       SlfiCmLemaitreChaboche filter = new SlfiCmLemaitreChaboche();
       ((UnifiedConstitutiveModel) cm).setFilter(filter);
     }
+    // BRUNA BEGIN
+    if(constModel.equals("SLFICM_SIDamage_LemaitreChaboche_Cyclic")) {
+      cm = new UcmSingleLoadingFunction();
+      ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_LemaitreChaboche_Cyclic");
+      SlfiCmLemaitreChabocheCyclic filter = new SlfiCmLemaitreChabocheCyclic();
+      ((UnifiedConstitutiveModel) cm).setFilter(filter);
+    }
+    // BRUNA END
     if (constModel.equals("SLFICM_SIDamage_Micropolar_LemaitreChaboche")) {
       cm = new UcmSingleLoadingFunction();
       ((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Micropolar_LemaitreChaboche");
