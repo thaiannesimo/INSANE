@@ -102,8 +102,8 @@ public class DamageLawExponentialElastic extends InelasticLaw implements Seriali
     sigma = (1 - this.getDamage(eps)) * e0 * eps;
     
     HashMap<String, Double> inelasticLawValues = new HashMap<String, Double>();
-    inelasticLawValues.put(EPS_01, eps);
-    inelasticLawValues.put(SIGMA_01, sigma);
+    /*inelasticLawValues.put(EPS_01, eps);
+    inelasticLawValues.put(SIGMA_01, sigma);*/
     this.setInelasticLawValues(inelasticLawValues);
     
    /* if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.EPS_01) != null) {
@@ -122,10 +122,13 @@ public class DamageLawExponentialElastic extends InelasticLaw implements Seriali
     double sigma = 0.0;
   
     double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getInelasticLawValues().get(EPS_01);
-    double sigma0 = this.getInelasticLawValues().get(SIGMA_01);
+    /*double eps0 = this.getInelasticLawValues().get(EPS_01);
+    double sigma0 = this.getInelasticLawValues().get(SIGMA_01);*/
     
-    double epsElastic = sigmaUnload * eps0 / sigma0;
+    double angle = Math.atan(this.getE0());
+    double epsElastic = (sigmaUnload * Math.sin(Math.PI/2 - angle))/Math.sin(angle);
+    
+    //double epsElastic = sigmaUnload * eps0 / sigma0;
     double epsPlastic = kappa - epsElastic;
     
     sigma = (sigmaUnload * (eps - epsPlastic)) / epsElastic;
@@ -191,10 +194,12 @@ public class DamageLawExponentialElastic extends InelasticLaw implements Seriali
     double e0 = this.getE0();
 
     double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getInelasticLawValues().get(EPS_01);
-    double sigma0 = this.getInelasticLawValues().get(SIGMA_01);
+    //double eps0 = this.getInelasticLawValues().get(EPS_01);
+    //double sigma0 = this.getInelasticLawValues().get(SIGMA_01);
 
-    double epsElastic = sigmaUnload * eps0 / sigma0;
+    //double epsElastic = sigmaUnload * eps0 / sigma0;
+    double angle = Math.atan(this.getE0());
+    double epsElastic = (sigmaUnload * Math.sin(Math.PI/2 - angle))/Math.sin(angle);
     double epsPlastic = kappa - epsElastic;
     
     auxIm = sigmaUnload / (epsElastic * eps);
@@ -214,10 +219,12 @@ public class DamageLawExponentialElastic extends InelasticLaw implements Seriali
     double e0 = this.getE0();
    
     double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getInelasticLawValues().get(EPS_01);
-    double sigma0 = this.getInelasticLawValues().get(SIGMA_01);
+    //double eps0 = this.getInelasticLawValues().get(EPS_01);
+    //double sigma0 = this.getInelasticLawValues().get(SIGMA_01);
 
-    double epsElastic = sigmaUnload * eps0 / sigma0;
+    //double epsElastic = sigmaUnload * eps0 / sigma0;
+    double angle = Math.atan(this.getE0());
+    double epsElastic = (sigmaUnload * Math.sin(Math.PI/2 - angle))/Math.sin(angle);
     double epsPlastic = kappa - epsElastic;
     
     auxIm = sigmaUnload / (epsElastic * eps);
