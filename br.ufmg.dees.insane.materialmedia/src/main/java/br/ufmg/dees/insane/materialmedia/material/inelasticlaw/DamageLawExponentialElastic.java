@@ -350,18 +350,30 @@ public class DamageLawExponentialElastic extends InelasticLaw implements Seriali
     this.e0 = e0;
   }
 
+  /** Return the eps linear eps0.
+   * @return eps0
+   */
   public double getEps0() {
     return eps0;
   }
 
+  /** Set the double eps linear eps0.
+   * @param eps0 eps linear
+   */
   public void setEps0(double eps0) {
     this.eps0 = eps0;
   }
 
+  /** Return the sigma linear sigma0.
+   * @return sigma0
+   */
   public double getSigma0() {
     return sigma0;
   }
 
+  /** Set the double sigma linear sigma0.
+   * @param sigma0 sigma linear
+   */
   public void setSigma0(double sigma0) {
     this.sigma0 = sigma0;
   } 
