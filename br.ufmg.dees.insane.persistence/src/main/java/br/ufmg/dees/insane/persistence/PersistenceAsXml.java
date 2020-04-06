@@ -3682,6 +3682,18 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_T, Double.parseDouble(text));
             }
+            // Read "<EPS_MAX1 ...>" used in materials with moving focal point
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EPS_MAX1"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_MAX1, Double.parseDouble(text));
+            }
+            // Read "<EPS_SFOCAL ...>" used in materials with moving focal point
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EPS_MAX2"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.EPS_MAX2, Double.parseDouble(text));
+            }
             
             //livia end
             
@@ -9425,7 +9437,17 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           OMElement elmEd = fac.createOMElement("ED", omNs);
           elmEd.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.ED))));
           elmMaterial.addChild(elmEd);
-        }        
+        }     
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_MAX1)) {
+          OMElement elmEpsMax1 = fac.createOMElement("EPS_MAX1", omNs);
+          elmEpsMax1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_MAX1))));
+          elmMaterial.addChild(elmEpsMax1);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_MAX2)) {
+          OMElement elmEpsMax2 = fac.createOMElement("EPS_MAX1", omNs);
+          elmEpsMax2.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_MAX2))));
+          elmMaterial.addChild(elmEpsMax2);
+        }
         //livia end
         
         if (material.getMaterialValues().containsKey(DeVreeMaterial.K_R)) {
