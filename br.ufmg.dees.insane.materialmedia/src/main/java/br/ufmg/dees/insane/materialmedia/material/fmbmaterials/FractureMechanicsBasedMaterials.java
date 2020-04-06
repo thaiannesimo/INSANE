@@ -216,6 +216,46 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public static final String SIGMA_02 = "SIGMA_02";
   
   /**
+   * Strain in the B point - direction 1.
+   */
+  public static final String EPS_B1 = "EPS_B1";
+  
+  /**
+   * Strain in the B point - direction 2.
+   */
+  public static final String EPS_B2 = "EPS_B2";
+  
+  /**
+   * Maximum strain - direction 1.
+   */
+  public static final String EPS_MAX1 = "EPS_MAX1";
+  
+  /**
+   * Maximum strain - direction 2.
+   */
+  public static final String EPS_MAX2 = "EPS_MAX2";
+  
+  /**
+   * E_D_PREV1 - degraded previous modulus in the direction 1.
+   */
+  public static final String E_D_PREV1 = "E_D_PREV1";
+  
+  /**
+   * E_D_PREV2 - degraded previous modulus in the direction 2.
+   */
+  public static final String E_D_PREV2 = "E_D_PREV2";
+  
+  /**
+   * EPS_FOCAL_PREV1 - eps focal previous in the direction 1.
+   */
+  public static final String EPS_FOCAL_PREV1 = "EPS_FOCAL_PREV1";
+  
+  /**
+   * EPS_FOCAL_PREV2 - eps focal previous in the direction 2.
+   */
+  public static final String EPS_FOCAL_PREV2 = "EPS_FOCAL_PREV2";
+  
+  /**
    * Show the direction of the material that is evaluating - 1 or 2.
    */
   public static final String DIRECTION = "DIRECTION";
