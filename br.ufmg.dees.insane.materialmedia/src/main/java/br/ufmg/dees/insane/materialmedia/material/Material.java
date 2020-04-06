@@ -59,6 +59,8 @@ import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraBilin
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffea;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffeaElastic;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffeaLinearFocus;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffeaLinearMovingFocus;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffeaLinearMovingFocusEpsFixed;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffeaModified;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffeaModifiedElastic;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffeaModifiedLinearFocus;
@@ -373,6 +375,8 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new PopovicsSaenzIngraffeaPsSecant(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 0.5, 2.0));
     imats.add(new FmbmCarreiraIngraffeaElastic(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
     imats.add(new FmbmCarreiraIngraffeaLinearFocus(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
+    imats.add(new FmbmCarreiraIngraffeaLinearMovingFocus(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
+    imats.add(new FmbmCarreiraIngraffeaLinearMovingFocusEpsFixed(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
     imats.add(new FmbmCarreiraIngraffeaModified(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 1.0));
     imats.add(new FmbmCarreiraIngraffeaModifiedElastic(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 1.0));
     imats.add(new FmbmCarreiraIngraffeaModifiedLinearFocus(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 1.0, 0.0, 0.0, 0.0, 0.0));
@@ -521,6 +525,12 @@ public abstract class Material implements Serializable, Documentable {
     //livia start
     if (FmbmCarreiraIngraffeaLinearFocus.class.getSimpleName().equals(mat)) {
       material = new FmbmCarreiraIngraffeaLinearFocus();
+    }
+    if (FmbmCarreiraIngraffeaLinearMovingFocus.class.getSimpleName().equals(mat)) {
+      material = new FmbmCarreiraIngraffeaLinearMovingFocus();
+    }
+    if (FmbmCarreiraIngraffeaLinearMovingFocusEpsFixed.class.getSimpleName().equals(mat)) {
+      material = new FmbmCarreiraIngraffeaLinearMovingFocusEpsFixed();
     }
     if (FmbmCarreiraIngraffeaElastic.class.getSimpleName().equals(mat)) {
       material = new FmbmCarreiraIngraffeaElastic();
@@ -1017,6 +1027,12 @@ public abstract class Material implements Serializable, Documentable {
       return false;
     }
     if (mat instanceof FmbmCarreiraIngraffeaLinearFocus) {
+      return false;
+    }
+    if (mat instanceof FmbmCarreiraIngraffeaLinearMovingFocus) {
+      return false;
+    }
+    if (mat instanceof FmbmCarreiraIngraffeaLinearMovingFocusEpsFixed) {
       return false;
     }
     if (mat instanceof FmbmCarreiraIngraffeaModified) {
