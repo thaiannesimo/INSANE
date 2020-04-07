@@ -71,8 +71,11 @@ public class SlfiCmLemaitreChabocheCyclic extends SlfiCmLemaitreChaboche impleme
     //
     double curSDamage = (Double) cv.get(SlfiCmLemaitreChaboche.SDAMAGE);
     double curTDamage = (Double) cv.get(SlfiCmLemaitreChaboche.TDAMAGE);
-    double prevSDamage = (Double) previous.get(SlfiCmLemaitreChaboche.SDAMAGE);
+    //double prevSDamage = (Double) previous.get(SlfiCmLemaitreChaboche.SDAMAGE);
 
+    IVector prevConsVar = (IVector) cv.get(Degeneration.CONSTITUTIVE_VARIABLES);
+    double prevSDamage = prevConsVar.getElement(1);
+    
     double k0 = ((LemaitreChabocheMaterial) mat).getDamageLaw().getKappa0();
     double kcur = (Double) cv.get(SlfiCmLemaitreChaboche.KAPPA);
     double kprev = (Double) previous.get(SlfiCmLemaitreChaboche.KAPPA);
@@ -83,20 +86,28 @@ public class SlfiCmLemaitreChabocheCyclic extends SlfiCmLemaitreChaboche impleme
     // NEW
     cv.put(SlfiCmLemaitreChabocheCyclic.LOADING_FUNCTION_POINT, fp);
     //
+    double[] consVar = new double[3];
+    consVar[1] = prevSDamage;
 
     if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && (fp > 0.0 || Math.abs(fp) < tol) && Math.abs(kcur - k0) < tol) {
       // Elastic behavior
       curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
       curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+      if (curSDamage > prevSDamage) {
+        consVar[1] = curSDamage;
+      }
       System.out.println("Elastic");
     } else if (Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && Math.abs(fp) < tol || Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && fp > 0.0) {
       // Loading with damage
       curSDamage = ((LemaitreChabocheMaterial) mat).getDamage(curEqvStrain);
       curTDamage = ((LemaitreChabocheMaterial) mat).getInelasticModulus(curEqvStrain);
+      if (curSDamage > prevSDamage) {
+        consVar[1] = curSDamage;
+      }
       System.out.println("Loading with damage");
     } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp < 0.0) {
       // NEW
-      if(kcur > k0) {
+      if (kcur > k0) {
         // Unloading with damage
         System.out.println("Unload - damage");
         curSDamage = mat.getDamageLaw().getAuxDamageUnload(curEqvStrain, kcur);
@@ -115,7 +126,7 @@ public class SlfiCmLemaitreChabocheCyclic extends SlfiCmLemaitreChaboche impleme
       System.out.println("Reload");
       // NEW
       double reloadPrevEqvStrain = (Double) previous.get(SlfiCmLemaitreChabocheCyclic.STRAIN_RELOAD);
-      if(reloadPrevEqvStrain == 0.0) {
+      if (reloadPrevEqvStrain == 0.0) {
         curSDamage = mat.getDamageLaw().getAuxDamageUnload(curEqvStrain, kcur);
         curTDamage = mat.getDamageLaw().getAuxInelasticModulusUnload(curEqvStrain, kcur);
         
@@ -137,9 +148,7 @@ public class SlfiCmLemaitreChabocheCyclic extends SlfiCmLemaitreChaboche impleme
     cv.put(SlfiCmLemaitreChaboche.SDAMAGE, curSDamage);
     cv.put(SlfiCmLemaitreChaboche.TDAMAGE, curTDamage);
 
-    double[] consVar = new double[3];
     consVar[0] = curEqvStrain;
-    consVar[1] = curSDamage;
     consVar[2] = (Double) cv.get(SlfiCmLemaitreChaboche.HARDENING_SOFTENING_POTENTIAL);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
