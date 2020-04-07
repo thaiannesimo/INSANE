@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.materialmedia.constitutivemodel.UcmSingleLoadingFunct
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmMazars;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.SlfiCmSiDamageMazarsCrackCsda;
 import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 
@@ -48,7 +47,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public class MazarsDamageCyclic extends Material implements  Damageable, Serializable {
+public abstract class MazarsDamageCyclic extends Material implements  Damageable, Serializable {
 
   private static final long serialVersionUID = 1L;
 
@@ -82,6 +81,8 @@ public class MazarsDamageCyclic extends Material implements  Damageable, Seriali
   public static final String ALPHA = "Aph";
   public static final String ALPHA_T = "Aph_T";
   public static final String ALPHA_C = "Aph_C";
+  public static final String ALPHA_TS = "ALPHA_TS";
+  public static final String ALPHA_CS = "ALPHA_CS";
 
   /** The tension stretch limit of this Material. */
   public static final String BETHA = "BETHA";
@@ -131,138 +132,34 @@ public class MazarsDamageCyclic extends Material implements  Damageable, Seriali
     this.setMaterialValues(MazarsDamageCyclic.KAPPA_0, ko);
   }
 
-  /** Method to calculate sigma Monotonic.
-   * @param eps current strain
-   * @return sigma current stress
-   */
-  public double getSigmaMonotonic(double eps) {
-    double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
-    double sigma = 0.0;
-    
-    sigma = (1 - this.getDamage(eps)) * e0 * eps;
-    
-    //HashMap<String, Double> inelasticLawValues = new HashMap<String, Double>();
-    //this.setInelasticLawValues(inelasticLawValues);
-    
-    return sigma;
-   
-  }
-
-  /** Method to calculate sigma unload and sigma reload.
-   * @param eps current strain
-   * @param kappa historic variable
-   * @return sigma current stress
-   */
-  public double getSigmaUnloadReload(double eps, double kappa) {
-    double sigma = 0.0;
-  
-    double sigmaUnload = this.getSigmaMonotonic(kappa);
-
-    double eps0 = this.getEps0();
-    double sigma0 = this.getSigma0();
-    
-    double epsElastic = sigmaUnload * eps0 / sigma0;
-    
-    double epsPlastic = kappa - epsElastic;
-    
-    sigma = (sigmaUnload * (eps - epsPlastic)) / epsElastic;
-    
-    return sigma;
-  }
-  
-  /** Method that returns the secant modulus on an unload curve.
-   * @param eps current uniaxial strain.
-   * @param kappa historic variable.
-   * @return ps secant modulus.
-   */
-  public double getAuxPsUnloadReload(double eps, double kappa) {
-    
-    double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
-    double es = 0.0;
-    es = this.getSigmaUnloadReload(eps, kappa) / eps;
-   
-    if (Math.abs(es) > e0) {
-      es = e0;
-    }
-    
-    if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { // lets es close but different to zero
-      es = FractureMechanicsBasedMaterials.getZero();
-    }
-
-    return es;
-  }
   
   /** Method that return the auxiliar damage on an unload curve.
    * @param eps current uniaxial strain.
    * @param kappa historic variable.
    * @return auxD auxiliar damage.
    */
-  public double getAuxDamageUnload(double eps, double kappa) {
-    double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
-    double auxD = 0.0;
-    
-    auxD = 1 - (this.getAuxPsUnloadReload(eps, kappa) / e0);
-    return auxD;
-  }  
+  public abstract double getAuxDamageUnload(double eps, double kappa);
   
   /** Method that return the auxiliar damage on a reload curve.
    * @param eps current uniaxial strain.
    * @param kappa historic variable.
    * @return auxD auxiliar damage.
    */
-  public double getAuxDamageReload(double eps, double kappa) {
-    double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
-    double auxD = 0.0;
-    
-    auxD = 1 - (this.getAuxPsUnloadReload(eps, kappa) / e0);
-    return auxD;
-  } 
+  public abstract double getAuxDamageReload(double eps, double kappa); 
 
   /** Method that return the auxiliar damage on an unload curve.
    * @param eps current uniaxial strain.
    * @param kappa historic variable.
    * @return auxD auxiliar damage.
    */
-  public double getAuxInelasticModulusUnload(double eps, double kappa) {
-    double auxIm = 0.0;
-    double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
-
-    double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getEps0();
-    double sigma0 = this.getSigma0();
-    
-    double epsElastic = sigmaUnload * eps0 / sigma0;
-    double epsPlastic = kappa - epsElastic;
-    
-    auxIm = sigmaUnload / (epsElastic * eps);
-    auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
-    auxIm = -auxIm / e0;
-    
-    return auxIm;
-  }  
+  public abstract double getAuxInelasticModulusUnload(double eps, double kappa); 
   
   /** Method that return the auxiliar damage on a reload curve.
    * @param eps current uniaxial strain.
    * @param kappa historic variable.
    * @return auxD auxiliar damage.
    */
-  public double getAuxInelasticModulusReload(double eps, double kappa) {
-    double auxIm = 0.0;
-    double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
-   
-    double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getEps0();
-    double sigma0 = this.getSigma0();
-    
-    double epsElastic = sigmaUnload * eps0 / sigma0;
-    double epsPlastic = kappa - epsElastic;
-    
-    auxIm = sigmaUnload / (epsElastic * eps);
-    auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
-    auxIm = -auxIm / e0;
-    
-    return auxIm;
-  } 
+  public abstract double getAuxInelasticModulusReload(double eps, double kappa);
   
   @Override
   public IMatrix getPt() {
@@ -421,11 +318,6 @@ public class MazarsDamageCyclic extends Material implements  Damageable, Seriali
       w = 0.0;
     }
     
-    if (Math.abs(w) == 0.0) {
-      this.setEps0(eps);
-      this.setSigma0(eps * e0);
-    } 
-    
     return w;
   }
 
@@ -439,6 +331,7 @@ public class MazarsDamageCyclic extends Material implements  Damageable, Seriali
    */
   public double getDamageT(double eps, double alpha, double betha, double ko) {
     double w = 0;
+    double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
 
     if (eps > 0.0) {
       if (eps <= ko) {
