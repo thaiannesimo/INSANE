@@ -75,7 +75,10 @@ public class SlfiCmSiDamageMazarsCyclic extends SlfiCmSiDamageMazars implements 
     //
     double curSDamage = (Double) cv.get(SlfiCmSiDamageMazars.SDAMAGE);
     double curTDamage = (Double) cv.get(SlfiCmSiDamageMazars.TDAMAGE);
-    double prevSDamage = (Double) previous.get(SlfiCmSiDamageMazars.SDAMAGE);
+    //double prevSDamage = (Double) previous.get(SlfiCmSiDamageMazars.SDAMAGE);
+    
+    IVector prevConsVar = (IVector) cv.get(Degeneration.CONSTITUTIVE_VARIABLES);
+    double prevSDamage = prevConsVar.getElement(1);
 
     double k0 = mat.getDamageLaw().getKappa0();
     double kcur = (Double) cv.get(SlfiCmSiDamageMazars.KAPPA);
@@ -88,19 +91,28 @@ public class SlfiCmSiDamageMazarsCyclic extends SlfiCmSiDamageMazars implements 
     cv.put(SlfiCmLemaitreChabocheCyclic.LOADING_FUNCTION_POINT, fp);
     //
     
+    double[] consVar = new double[3];
+    consVar[1] = prevSDamage;
+    
     if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && (fp > 0.0 || Math.abs(fp) < tol) && Math.abs(kcur - k0) < tol) {
       // Elastic behavior
       curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
       curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
       System.out.println("Elastic");
+      if (curSDamage > prevSDamage) {
+        consVar[1] = curSDamage;
+      }
     } else if (Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && Math.abs(fp) < tol || Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && fp > 0.0) {
       // Loading with damage
       curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
       curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
+      if (curSDamage > prevSDamage) {
+        consVar[1] = curSDamage;
+      }
       System.out.println("Loading with damage");
     } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp < 0.0) {
       // NEW
-      if(kcur > k0) {
+      if (kcur > k0) {
         // Unloading with damage
         System.out.println("Unload - damage");
         curSDamage = mat.getDamageLaw().getAuxDamageUnload(curEqvStrain, kcur);
@@ -114,23 +126,23 @@ public class SlfiCmSiDamageMazarsCyclic extends SlfiCmSiDamageMazars implements 
         curTDamage = prevSDamage;
       }
       //
-     } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp > 0.0 && Math.abs(kcur - k0) > tol && Math.abs(prevEqvStrain) < Math.abs(curEqvStrain)) {
+    } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp > 0.0 && Math.abs(kcur - k0) > tol && Math.abs(prevEqvStrain) < Math.abs(curEqvStrain)) {
       // Reloading
-       System.out.println("Reload");
-       // NEW
-       double reloadPrevEqvStrain = (Double) previous.get(SlfiCmSiDamageMazarsCyclic.STRAIN_RELOAD);
-       if(reloadPrevEqvStrain == 0.0) {
-         curSDamage = mat.getDamageLaw().getAuxDamageUnload(curEqvStrain, kcur);
-         curTDamage = mat.getDamageLaw().getAuxInelasticModulusUnload(curEqvStrain, kcur);
+      System.out.println("Reload");
+      // NEW
+      double reloadPrevEqvStrain = (Double) previous.get(SlfiCmSiDamageMazarsCyclic.STRAIN_RELOAD);
+      if (reloadPrevEqvStrain == 0.0) {
+        curSDamage = mat.getDamageLaw().getAuxDamageUnload(curEqvStrain, kcur);
+        curTDamage = mat.getDamageLaw().getAuxInelasticModulusUnload(curEqvStrain, kcur);
           
-         cv.put(SlfiCmSiDamageMazarsCyclic.STRAIN_RELOAD, curEqvStrain);
-       } else {
-         HashMap<String, Double> inelasticLawValues = mat.getDamageLaw().getInelasticLawValues();
-         inelasticLawValues.put(SlfiCmSiDamageMazarsCyclic.STRAIN_RELOAD, reloadPrevEqvStrain);
-         curSDamage = mat.getDamageLaw().getAuxDamageReload(curEqvStrain, kcur);
-         curTDamage = mat.getDamageLaw().getAuxInelasticModulusReload(curEqvStrain, kcur);
-       }
-     //
+        cv.put(SlfiCmSiDamageMazarsCyclic.STRAIN_RELOAD, curEqvStrain);
+      } else {
+        HashMap<String, Double> inelasticLawValues = mat.getDamageLaw().getInelasticLawValues();
+        inelasticLawValues.put(SlfiCmSiDamageMazarsCyclic.STRAIN_RELOAD, reloadPrevEqvStrain);
+        curSDamage = mat.getDamageLaw().getAuxDamageReload(curEqvStrain, kcur);
+        curTDamage = mat.getDamageLaw().getAuxInelasticModulusReload(curEqvStrain, kcur);
+      }
+    //
     } else {
       System.out.println("Other");
       curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
@@ -141,9 +153,7 @@ public class SlfiCmSiDamageMazarsCyclic extends SlfiCmSiDamageMazars implements 
     cv.put(SlfiCmSiDamageMazars.SDAMAGE, curSDamage);
     cv.put(SlfiCmSiDamageMazars.TDAMAGE, curTDamage);
 
-    double[] consVar = new double[3];
     consVar[0] = curEqvStrain;
-    consVar[1] = curSDamage;
     consVar[2] = (Double) cv.get(SlfiCmSiDamageMazars.HARDENING_SOFTENING_POTENTIAL);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
