@@ -47,11 +47,11 @@ public class QuadrilateralIntCell extends IntegrationCell {
     int vertices = this.getIncidence().size();
 
     switch (vertices) {
-    case 4:
-      this.setShape(new Q4());
-      break;
-    default:
-      break;
+      case 4:
+        this.setShape(new Q4());
+        break;
+      default:
+        break;
     }
   }
 
