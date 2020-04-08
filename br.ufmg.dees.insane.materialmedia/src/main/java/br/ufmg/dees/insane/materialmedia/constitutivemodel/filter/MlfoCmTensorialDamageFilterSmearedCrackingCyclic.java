@@ -248,7 +248,10 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingCyclic extends MlfoCmTens
         if (k1cur < k01) {
           // System.out.println("Elastic - et to ec");
           cW1 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(0, 0));
-          cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0));  
+          cDW1 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(0, 0)); 
+          if (cW1 > dv[0]) {
+            dv[0] = cW1;
+          }
         } else if (Math.abs(auxPrevious) <= Math.abs(aux)) {
           System.out.println("Reload");          
           double auxReloadPrev = (Double)previous.get(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.STRAIN_RELOAD_1);          
@@ -408,7 +411,10 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingCyclic extends MlfoCmTens
         if (k2cur < k02) {
           //System.out.println("Elastic - et to ec");
           cW2 = ((FractureMechanicsBasedMaterials) mat).getDamage(currentStrainEigenvalues.getElement(1, 1));
-          cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));  
+          cDW2 = ((FractureMechanicsBasedMaterials) mat).getInelasticModulus(currentStrainEigenvalues.getElement(1, 1));
+          if (cW2 > dv[1]) {
+            dv[1] = cW2;
+          }
         } else if (Math.abs(auxPrevious) <= Math.abs(aux)) {
          // System.out.println("Reload");
           double auxReloadPrev = (Double)previous.get(MlfoCmTensorialDamageFilterSmearedCrackingCyclic.STRAIN_RELOAD_2);
