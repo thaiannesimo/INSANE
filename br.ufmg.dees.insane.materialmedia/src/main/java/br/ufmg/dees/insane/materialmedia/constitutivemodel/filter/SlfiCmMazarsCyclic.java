@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamageCyclic;
+import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
@@ -56,7 +57,106 @@ public class SlfiCmMazarsCyclic extends SlfiCmMazars implements Serializable {
   public SlfiCmMazarsCyclic() {
 
   }
+  
+  @Override
+  public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+    Tensor strainTensor = new Tensor(2);
+    //IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs()); Pq é diferente do simplificado?
+    IMatrix acv = am.getActiveInternalVariablesTensor(e); //tentativa
+    strainTensor.setTensor(acv);
+    cv.put(SlfiCmMazars.STRAIN_TENSOR, strainTensor);
 
+    Tensor strainEigenvalues = new Tensor(2);
+    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(acv);
+    IMatrix values = r3.getD();
+    strainEigenvalues.setTensor(values);
+    cv.put(SlfiCmMazars.STRAIN_EIGENVALUES, strainEigenvalues);
+
+    IMatrix eigenvectors = new IMatrix(3, 3);
+    eigenvectors = new IMatrix(r3.getV());
+    eigenvectors.transpose();
+    cv.put(SlfiCmMazars.STRAIN_EIGENVECTORS, eigenvectors);
+
+    double eqvs = this.getEquivalentStrain(strainEigenvalues);
+    cv.put(SlfiCmMazars.EQUIVALENT_STRAIN, eqvs);
+
+    Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
+    Tensor stress = elasticTensor.ijkldotkl(strainTensor);
+    cv.put(SlfiCmMazars.STRESS_TENSOR, stress);
+
+    Tensor principalStress = new Tensor(2);
+    principalStress = elasticTensor.ijkldotkl(strainEigenvalues);
+    cv.put(SlfiCmMazars.STRESS_EIGENVALUES, principalStress);
+
+       // Computing the historical variable.
+    double preMaxStrain = (Double) previous.get(SlfiCmMazars.KAPPA);
+    if (preMaxStrain <= eqvs) {
+      cv.put(SlfiCmMazars.KAPPA, eqvs);
+    } else {
+      cv.put(SlfiCmMazars.KAPPA, preMaxStrain);
+    }
+    this.unLoadLaw(e, am, mat, cv, previous);
+    Tensor stressTensor = computeStress(am, mat, cv);
+    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stressTensor);
+    
+    /*Tensor strainTensor = new Tensor(2);
+    strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+    cv.put(SlfiCmMazars.STRAIN_TENSOR, strainTensor);
+
+    Tensor strainEigenvalues = new Tensor(2);
+    IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
+    IMatrix values = r3.getD();
+    strainEigenvalues.setTensor(values);
+    cv.put(SlfiCmMazars.STRAIN_EIGENVALUES, strainEigenvalues);
+
+    double eqvs = this.getEquivalentStrain(strainEigenvalues);
+    cv.put(SlfiCmMazars.EQUIVALENT_STRAIN, eqvs);
+
+    // Persist the hardening softening potential
+    Tensor aux = this.getHardeningSofteningPotential(am, mat, cv);
+    double hspot = aux.getValue();
+    cv.put(SlfiCmMazars.HARDENING_SOFTENING_POTENTIAL, hspot);
+    
+    // Computing the historical variable.
+    double preMaxStrain = (Double) previous.get(SlfiCmMazars.KAPPA);
+    if (preMaxStrain <= eqvs) {
+      cv.put(SlfiCmMazars.KAPPA, eqvs);
+    } else {
+      cv.put(SlfiCmMazars.KAPPA, preMaxStrain);
+    }
+    this.unLoadLaw(e, am, mat, cv, previous);
+    Tensor stressTensor = computeStress(am, mat, cv);
+    cv.put(UnifiedConstitutiveModelFilter.STRESS_TENSOR, stressTensor);*/
+  }
+
+  public void updateAlphas(HashMap<Object, Object> cv, AnalysisModel am,  Material mat) {
+    Tensor principalStress = (Tensor) cv.get(SlfiCmMazars.STRESS_EIGENVALUES);
+    Tensor positiveStress = getDecomposedStress(principalStress, 1);
+    Tensor negativeStress = getDecomposedStress(principalStress, -1);
+
+    Tensor compliance = new Tensor(am.getComplianceTensor(mat.getPs()));
+    Tensor tStrains = compliance.ijkldotkl(positiveStress);
+    Tensor cStrains = compliance.ijkldotkl(negativeStress);
+
+    double alphaT = this.getAlphaTension(tStrains, cStrains, cv);
+    double dAlphaT = this.getAlphaTensioTangent(tStrains, cStrains, cv);
+    if (alphaT > 1.0) {
+      alphaT = 1.0;
+      dAlphaT = 0.0;
+    } else if (alphaT < 0) {
+      alphaT = 0.0;
+      dAlphaT = 0.0;
+    }
+
+    double alphaC = 1.0 - alphaT;
+    double dAlphaC = -dAlphaT;
+
+    cv.put(SlfiCmMazars.ALPHA_T, alphaT);
+    cv.put(SlfiCmMazars.ALPHA_C, alphaC);
+    cv.put(SlfiCmMazars.D_ALPHA_T, dAlphaT);
+    cv.put(SlfiCmMazars.D_ALPHA_C, dAlphaC);    
+  }
+  
   /**
    * The method computes the unload law.
    * @param e strain eigenvalues.
@@ -66,21 +166,24 @@ public class SlfiCmMazarsCyclic extends SlfiCmMazars implements Serializable {
    * @param previous constitutive variables.
    */
   protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-    double curEqvStrain = (Double) cv.get(SlfiCmMazarsCyclic.EQUIVALENT_STRAIN);
+    double curEqvStrain = (Double) cv.get(SlfiCmMazars.EQUIVALENT_STRAIN);
     // NEW
     double prevEqvStrain = (Double) previous.get(SlfiCmMazars.EQUIVALENT_STRAIN);
     //
     double e0 = mat.getMaterialValues(MazarsDamageCyclic.E0);
-    double curSDamage = (Double) cv.get(SlfiCmMazarsCyclic.SDAMAGE);
-    double curTDamage = (Double) cv.get(SlfiCmMazarsCyclic.TDAMAGE);
-    double prevSDamage = (Double) previous.get(SlfiCmMazarsCyclic.SDAMAGE);
+    double curSDamage = (Double) cv.get(SlfiCmMazars.SDAMAGE);
+    double curTDamage = (Double) cv.get(SlfiCmMazars.TDAMAGE);
+    // double prevSDamage = (Double) previous.get(SlfiCmMazars.SDAMAGE);
+    IVector prevConsVar = (IVector) cv.get(Degeneration.CONSTITUTIVE_VARIABLES);
+    double prevSDamage = prevConsVar.getElement(1);
 
     double dSt = 0.0;
     double dSc = 0.0;
     double dTt = 0.0;
     double dTc = 0.0;
-    double alphaTs = (Double) cv.get(SlfiCmMazarsCyclic.ALPHA_T);
-    double alphaCs = (Double) cv.get(SlfiCmMazarsCyclic.ALPHA_C);
+    double alphaTs = (Double) cv.get(SlfiCmMazars.ALPHA_T);
+    double alphaCs = (Double) cv.get(SlfiCmMazars.ALPHA_C);
+    //System.out.println("AlphaT = " + alphaTs + " and AlphaC = " + alphaCs);
     ((MazarsDamageCyclic) mat).setMaterialValues(MazarsDamageCyclic.ALPHA_TS, alphaTs);
     ((MazarsDamageCyclic) mat).setMaterialValues(MazarsDamageCyclic.ALPHA_CS, alphaCs);
 
@@ -92,15 +195,17 @@ public class SlfiCmMazarsCyclic extends SlfiCmMazars implements Serializable {
     double koC = koT;
 
     double k0 = ((MazarsDamageCyclic) mat).getMaterialValues(MazarsDamageCyclic.KAPPA_0);
-    double kcur = (Double) cv.get(SlfiCmMazarsCyclic.KAPPA);
-    double kprev = (Double) previous.get(SlfiCmMazarsCyclic.KAPPA);
+    double kcur = (Double) cv.get(SlfiCmMazars.KAPPA);
+    double kprev = (Double) previous.get(SlfiCmMazars.KAPPA);
 
     double f = curEqvStrain - kcur;
     double kp = kcur - kprev;
-    double fp = f - ((Double) previous.get(SlfiCmMazarsCyclic.LOADING_FUNCTION));
+    double fp = f - ((Double) previous.get(SlfiCmMazars.LOADING_FUNCTION));
     // NEW
     cv.put(SlfiCmMazarsCyclic.LOADING_FUNCTION_POINT, fp);
     //
+    double[] consVar = new double[3];
+    consVar[1] = prevSDamage;
 
     if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && (fp > 0.0 || Math.abs(fp) < tol) && Math.abs(kcur - k0) < tol) {
       // Elastic behavior
@@ -108,6 +213,7 @@ public class SlfiCmMazarsCyclic extends SlfiCmMazars implements Serializable {
       curTDamage = 0.0;
       ((MazarsDamageCyclic) mat).setEps0(curEqvStrain);
       ((MazarsDamageCyclic) mat).setSigma0(curEqvStrain * e0);
+      this.updateAlphas(cv, am, mat);
       System.out.println("Elastic");
     } else if (Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && Math.abs(fp) < tol || Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && fp > 0.0) {
       // Loading with damage
@@ -118,6 +224,10 @@ public class SlfiCmMazarsCyclic extends SlfiCmMazars implements Serializable {
       dTc = ((MazarsDamageCyclic) mat).getDamageT(curEqvStrain, aC, bC, koC);
       curSDamage = alphaTs * dSt + alphaCs * dSc;
       curTDamage = alphaTs * dTt + alphaCs * dTc; // (ver Alvares,1993 pag.52-diss. mestrado USP Sao Carlos)
+      if (curSDamage > prevSDamage) {
+        consVar[1] = curSDamage;
+      }
+      this.updateAlphas(cv, am, mat);
     } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp < 0.0) {
       // Unloading
       if (kcur > k0) {
@@ -144,11 +254,13 @@ public class SlfiCmMazarsCyclic extends SlfiCmMazars implements Serializable {
         cv.put(SlfiCmMazarsCyclic.STRAIN_RELOAD, curEqvStrain);
       } else {
         // HashMap<String, Double> inelasticLawValues = mat.getDamageLaw().getInelasticLawValues();
-        cv.put(SlfiCmMazarsCyclic.STRAIN_RELOAD, reloadPrevEqvStrain);
+        //cv.put(SlfiCmMazarsCyclic.STRAIN_RELOAD, reloadPrevEqvStrain);
+        ((MazarsDamageCyclic) mat).setMaterialValues(MazarsDamageCyclic.STRAIN_RELOAD, reloadPrevEqvStrain);
         curSDamage = ((MazarsDamageCyclic) mat).getAuxDamageReload(curEqvStrain, kcur);
         curTDamage = ((MazarsDamageCyclic) mat).getAuxInelasticModulusReload(curEqvStrain, kcur);
       }
     } else {
+      System.out.println("Other");
       dSt = ((MazarsDamageCyclic) mat).getDamageS(curEqvStrain, aT, bT, koT);
       dSc = ((MazarsDamageCyclic) mat).getDamageS(curEqvStrain, aC, bC, koC);
       dTt = ((MazarsDamageCyclic) mat).getDamageT(curEqvStrain, aT, bT, koT);
@@ -157,14 +269,12 @@ public class SlfiCmMazarsCyclic extends SlfiCmMazars implements Serializable {
       curTDamage = alphaTs * dTt + alphaCs * dTc; // (ver Alvares,1993 pag.52-diss. mestrado USP Sao Carlos)
     }
 
-    cv.put(SlfiCmMazarsCyclic.LOADING_FUNCTION, f);
-    cv.put(SlfiCmMazarsCyclic.SDAMAGE, curSDamage);
-    cv.put(SlfiCmMazarsCyclic.TDAMAGE, curTDamage);
+    cv.put(SlfiCmMazars.LOADING_FUNCTION, f);
+    cv.put(SlfiCmMazars.SDAMAGE, curSDamage);
+    cv.put(SlfiCmMazars.TDAMAGE, curTDamage);
 
-    double[] consVar = new double[3];
     consVar[0] = curEqvStrain;
-    consVar[1] = curSDamage;
-    consVar[2] = (Double) cv.get(SlfiCmMazarsCyclic.HARDENING_SOFTENING_POTENTIAL);
+    consVar[2] = (Double) cv.get(SlfiCmMazars.HARDENING_SOFTENING_POTENTIAL);
     IVector aux = new IVector(consVar);
     cv.put(Degeneration.CONSTITUTIVE_VARIABLES, aux);
   }
@@ -185,47 +295,47 @@ public class SlfiCmMazarsCyclic extends SlfiCmMazars implements Serializable {
    */
   public String[] getConstitutiveVariablesLabels() {
     String[] labels = new String[3];
-    labels[0] = SlfiCmMazarsCyclic.EQUIVALENT_STRAIN;
-    labels[1] = SlfiCmMazarsCyclic.SDAMAGE;
-    labels[2] = SlfiCmMazarsCyclic.HARDENING_SOFTENING_POTENTIAL;
+    labels[0] = SlfiCmMazars.EQUIVALENT_STRAIN;
+    labels[1] = SlfiCmMazars.SDAMAGE;
+    labels[2] = SlfiCmMazars.HARDENING_SOFTENING_POTENTIAL;
     return labels;
   }
 
   @Override
   public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-    previous.put(SlfiCmMazarsCyclic.EQUIVALENT_STRAIN, 0.0);
-    previous.put(SlfiCmMazarsCyclic.SDAMAGE, 0.0);
-    previous.put(SlfiCmMazarsCyclic.TDAMAGE, 0.0);
+    previous.put(SlfiCmMazars.EQUIVALENT_STRAIN, 0.0);
+    previous.put(SlfiCmMazars.SDAMAGE, 0.0);
+    previous.put(SlfiCmMazars.TDAMAGE, 0.0);
 
-    previous.put(SlfiCmMazarsCyclic.LOADING_FUNCTION, 0.0);
+    previous.put(SlfiCmMazars.LOADING_FUNCTION, 0.0);
     double k0 = ((MazarsDamageCyclic) mat).getMaterialValues(MazarsDamageCyclic.KAPPA_0);
-    previous.put(SlfiCmMazarsCyclic.KAPPA, k0);
+    previous.put(SlfiCmMazars.KAPPA, k0);
     previous.put(SlfiCmMazarsCyclic.LOADING_FUNCTION_POINT, 0.0); // NEW
     previous.put(SlfiCmMazarsCyclic.STRAIN_RELOAD, 0.0); // NEW
     
-    previous.put(SlfiCmMazarsCyclic.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    previous.put(SlfiCmMazars.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
-    cv.put(SlfiCmMazarsCyclic.EQUIVALENT_STRAIN, 0.0);
-    cv.put(SlfiCmMazarsCyclic.SDAMAGE, 0.0);
-    cv.put(SlfiCmMazarsCyclic.TDAMAGE, 0.0);
+    cv.put(SlfiCmMazars.EQUIVALENT_STRAIN, 0.0);
+    cv.put(SlfiCmMazars.SDAMAGE, 0.0);
+    cv.put(SlfiCmMazars.TDAMAGE, 0.0);
     Tensor strcv = new Tensor(2);
-    cv.put(SlfiCmMazarsCyclic.STRAIN_TENSOR, strcv);
-    cv.put(SlfiCmMazarsCyclic.STRESS_TENSOR, strcv);
-    cv.put(SlfiCmMazarsCyclic.STRAIN_EIGENVALUES, strcv);
-    cv.put(SlfiCmMazarsCyclic.STRESS_EIGENVALUES, strcv);
-    cv.put(SlfiCmMazarsCyclic.STRAIN_EIGENVECTORS, new IMatrix(3, 3));
+    cv.put(SlfiCmMazars.STRAIN_TENSOR, strcv);
+    cv.put(SlfiCmMazars.STRESS_TENSOR, strcv);
+    cv.put(SlfiCmMazars.STRAIN_EIGENVALUES, strcv);
+    cv.put(SlfiCmMazars.STRESS_EIGENVALUES, strcv);
+    cv.put(SlfiCmMazars.STRAIN_EIGENVECTORS, new IMatrix(3, 3));
 
-    cv.put(SlfiCmMazarsCyclic.ALPHA_T, 0.0);
-    cv.put(SlfiCmMazarsCyclic.ALPHA_C, 0.0);
-    cv.put(SlfiCmMazarsCyclic.D_ALPHA_T, 0.0);
-    cv.put(SlfiCmMazarsCyclic.D_ALPHA_C, 0.0);
+    cv.put(SlfiCmMazars.ALPHA_T, 0.0);
+    cv.put(SlfiCmMazars.ALPHA_C, 0.0);
+    cv.put(SlfiCmMazars.D_ALPHA_T, 0.0);
+    cv.put(SlfiCmMazars.D_ALPHA_C, 0.0);
 
-    cv.put(SlfiCmMazarsCyclic.LOADING_FUNCTION, 0.0);
-    cv.put(SlfiCmMazarsCyclic.KAPPA, k0);
+    cv.put(SlfiCmMazars.LOADING_FUNCTION, 0.0);
+    cv.put(SlfiCmMazars.KAPPA, k0);
     cv.put(SlfiCmMazarsCyclic.LOADING_FUNCTION_POINT, 0.0); // NEW
     cv.put(SlfiCmMazarsCyclic.STRAIN_RELOAD, 0.0); // NEW
     
-    cv.put(SlfiCmMazarsCyclic.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
+    cv.put(SlfiCmMazars.HARDENING_SOFTENING_POTENTIAL, new Double(0.0));
 
     cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));
     cv.put(Degeneration.DIVAR, new IVector(am.getDualInternalVariablesLabels().length));
@@ -234,12 +344,12 @@ public class SlfiCmMazarsCyclic extends SlfiCmMazars implements Serializable {
 
   @Override
   public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-    previous.put(SlfiCmMazarsCyclic.EQUIVALENT_STRAIN, cv.get(SlfiCmMazarsCyclic.EQUIVALENT_STRAIN));
-    previous.put(SlfiCmMazarsCyclic.SDAMAGE, cv.get(SlfiCmMazarsCyclic.SDAMAGE));
-    previous.put(SlfiCmMazarsCyclic.TDAMAGE, cv.get(SlfiCmMazarsCyclic.TDAMAGE));
-    previous.put(SlfiCmMazarsCyclic.LOADING_FUNCTION, cv.get(SlfiCmMazarsCyclic.LOADING_FUNCTION));
-    previous.put(SlfiCmMazarsCyclic.KAPPA, cv.get(SlfiCmMazarsCyclic.KAPPA));
-    previous.put(SlfiCmMazarsCyclic.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmMazarsCyclic.HARDENING_SOFTENING_POTENTIAL));
+    previous.put(SlfiCmMazars.EQUIVALENT_STRAIN, cv.get(SlfiCmMazars.EQUIVALENT_STRAIN));
+    previous.put(SlfiCmMazars.SDAMAGE, cv.get(SlfiCmMazars.SDAMAGE));
+    previous.put(SlfiCmMazars.TDAMAGE, cv.get(SlfiCmMazars.TDAMAGE));
+    previous.put(SlfiCmMazars.LOADING_FUNCTION, cv.get(SlfiCmMazars.LOADING_FUNCTION));
+    previous.put(SlfiCmMazars.KAPPA, cv.get(SlfiCmMazars.KAPPA));
+    previous.put(SlfiCmMazars.HARDENING_SOFTENING_POTENTIAL, cv.get(SlfiCmMazars.HARDENING_SOFTENING_POTENTIAL));
     previous.put(SlfiCmMazarsCyclic.LOADING_FUNCTION_POINT, cv.get(SlfiCmMazarsCyclic.LOADING_FUNCTION_POINT)); // NEW
     previous.put(SlfiCmMazarsCyclic.STRAIN_RELOAD, cv.get(SlfiCmMazarsCyclic.STRAIN_RELOAD)); // NEW
   }
