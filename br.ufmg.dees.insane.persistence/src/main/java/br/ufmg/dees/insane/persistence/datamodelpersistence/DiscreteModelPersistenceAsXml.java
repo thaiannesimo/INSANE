@@ -164,6 +164,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.Map.Entry;
 import java.util.Observable;
+import java.util.Set;
 import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
@@ -203,6 +204,16 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * The child for the discrete model parameters.
    */
   protected OMElement elmDiscreteModelParameters;
+  
+  /**
+   * The element list for replacement in the coupled meshfree-fem model
+   */
+  protected Set<String> elementListForReplacement;
+
+  /**
+   * The dataModelPersistence used in the coupled meshfree-fem model
+   */
+  protected DataModelPersistenceAsXml dataModelPersistence;  
 
   /**
    * Integer used in the update method.
@@ -5690,8 +5701,28 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.csvBaseFileName = csvBaseFileName;
   }
 
+  /**
+   * The element list for replacement in the model
+   * @return list of element labels
+   */
+  public Set<String> getElementListForReplacement() {
+    return elementListForReplacement;
+  }
 
+  /**
+   * Add new element label in the list
+   * @param elementLabel element label
+   */
+  public void addElementOfElementListForReplacement(String elementLabel) {
+    this.elementListForReplacement.add(elementLabel);
+  }
 
-
-
+  /**
+   * Remove element label in the list
+   * @param elementLabel element label
+   */
+  public void removeElementOfElementListForReplacement(String elementLabel) {
+    this.elementListForReplacement.remove(elementLabel);
+  }
+  
 }

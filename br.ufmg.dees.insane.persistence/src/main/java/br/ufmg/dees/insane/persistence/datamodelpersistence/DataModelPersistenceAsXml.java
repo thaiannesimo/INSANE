@@ -104,6 +104,7 @@ public class DataModelPersistenceAsXml extends Persistence {
    * Default empty constructor.
    */
   public DataModelPersistenceAsXml() {
+    this.dataModel = new DataModel();
   }
 
   /**
@@ -121,8 +122,6 @@ public class DataModelPersistenceAsXml extends Persistence {
 
       OMElement root = readXmlFile(path);
       String ns = root.getNamespace().getNamespaceURI();
-
-      this.dataModel = new DataModel();
 
       //Fill the solution
       this.fillSolutionFromFile(root, ns);
@@ -522,20 +521,20 @@ public class DataModelPersistenceAsXml extends Persistence {
             //The degeneration
             String dgLabel = faceAttributes.getFirstChildWithName(new QName(ns, "Degeneration")).getText().trim();
             
-            ListIterator<Face> faces = this.dataModel.getPhysicalModel().getDomainTopology().getFacesList().listIterator();
-            while (faces.hasNext()) {
-              String label = faces.next().getId();
-              AnalysisModel am = AnalysisModel.createInstance(amLabel);
-              ConstitutiveModel cm = ConstitutiveModel.createInstance(cmLabel, amLabel);
-              Degeneration dg = this.dataModel.getPhysicalModel().getDegeneration(dgLabel);
-              faceAttributesMap = new HashMap<>();
-              faceAttributesMap.put(DataModel.ANALYSIS_MODEL, am);
-              faceAttributesMap.put(DataModel.CONSTITUTIVE_MODEL, cm);
-              faceAttributesMap.put(DataModel.DEGENERATION, dg);
-              this.dataModel.addFaceAttribute(label, faceAttributesMap);
-              
+            if (this.dataModel.getPhysicalModel() != null) {
+              ListIterator<Face> faces = this.dataModel.getPhysicalModel().getDomainTopology().getFacesList().listIterator();
+              while (faces.hasNext()) {
+                String label = faces.next().getId();
+                AnalysisModel am = AnalysisModel.createInstance(amLabel);
+                ConstitutiveModel cm = ConstitutiveModel.createInstance(cmLabel, amLabel);
+                Degeneration dg = this.dataModel.getPhysicalModel().getDegeneration(dgLabel);
+                faceAttributesMap = new HashMap<>();
+                faceAttributesMap.put(DataModel.ANALYSIS_MODEL, am);
+                faceAttributesMap.put(DataModel.CONSTITUTIVE_MODEL, cm);
+                faceAttributesMap.put(DataModel.DEGENERATION, dg);
+                this.dataModel.addFaceAttribute(label, faceAttributesMap);
+              }
             }
-            
           }
         }
       }
