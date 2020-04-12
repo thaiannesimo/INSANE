@@ -74,11 +74,12 @@ public class BemCsdaGalvez1998 extends BemModelInstance {
   private static double l06 = 37.5;
   private static double h = 150.0;
   private static double w = 2.0;
+  private static double cellSize = 0.5; // Test
   private static double a = 75.0;
   private static double loadSize = 0.003;
-  private static double lc = 0.3; // Force in 4 Points - Original
-  //private static double lc = 0.6; // Force in 3 Points - Original
-  //private static double lc = 0.6; // Force in 3 Points - Test
+  //private static double lc = 0.3; // Force in 4 Points - Original
+  private static double lc = 0.6; // Force in 3 Points - Original
+ // private static double lc = 0.2; // Force in 3 Points - Test
   
   private static double lcAux = lc;
   
@@ -99,17 +100,18 @@ public class BemCsdaGalvez1998 extends BemModelInstance {
   private static int neL06 = 10;
   private static int neH = 40;
   private static int neW = 3; //Original
-  //private static int neW = 1; Test
+  //private static int neW = 1; //Test
   private static int neA = 50;
   private static int neLoad = 1;
 
   private static double p = 1000.0;
-
-  //private static Double[] dispCtrlParameters = new Double[] { 20., 2., +0.8 };
+  
+  
+  private static Double[] dispCtrlParameters = new Double[] { 20., 2., +0.8 };
+  //private static Double[] dispCtrlParameters = new Double[] { 16., 2., -0.8 };
   //private static Double[] dispCtrlParameters = new Double[] { 3., 1., -0.8 };
   //private static Double[] dispCtrlParameters = new Double[] { 4., 1., -1.0 };
-  
-  private static Double[] dispCtrlParameters = new Double[] { 9., 2., -0.2 };
+  //private static Double[] dispCtrlParameters = new Double[] { 9., 2., -0.2 };
 
   // ---------------------------------------------------------------------------------------------------------------
   // ---------------------------------------------------------------------------------------------------------------
@@ -140,11 +142,35 @@ public class BemCsdaGalvez1998 extends BemModelInstance {
     GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(l01 + l02 + l03 - 0.5 * w + lc, a)); 
     cornersGeometryI.add(c06);
     
+    //Modificado
+    
+//  GeometryCorner c05 = new GeometryCorner("c05", Mesh.BPV_FF, new IPoint3d(l01 + l02 + l03 - 0.5 * w, a)); 
+//  cornersGeometryI.add(c05);
+//  
+//  GeometryCorner c06 = new GeometryCorner("c06", Mesh.BPV_FF, new IPoint3d(l01 + l02 + l03 + 0.5 * w - cellSize, a)); 
+//  cornersGeometryI.add(c06);
+//  
+//  GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, new IPoint3d(l01 + l02 + l03 + 0.5 * w, a)); 
+//  cornersGeometryI.add(c07);
+    
+    //-----------------------------------------------
+    
     GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, new IPoint3d(l01 + l02 + l03 + 0.5 * w - lc, a)); 
     cornersGeometryI.add(c07);
     
     GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_FF, new IPoint3d(l01 + l02 + l03 + 0.5 * w, a - lc)); 
     cornersGeometryI.add(c08);
+    
+    //Modificado
+    
+    
+//  GeometryCorner c07 = new GeometryCorner("c07", Mesh.BPV_FF, new IPoint3d(l01 + l02 + l03 + 0.5 * cellSize, a)); 
+//  cornersGeometryI.add(c07);
+//
+//  GeometryCorner c08 = new GeometryCorner("c08", Mesh.BPV_FF, new IPoint3d(l01 + l02 + l03 + 0.5 * w, a)); 
+//  cornersGeometryI.add(c08);
+    
+    //-----------------------------------------------
     
     GeometryCorner c09 = new GeometryCorner("c09", Mesh.BPV_FF, new IPoint3d(l01 + l02 + l03 + 0.5 * w, 0.0)); 
     cornersGeometryI.add(c09);
@@ -191,6 +217,16 @@ public class BemCsdaGalvez1998 extends BemModelInstance {
     GeometryCorner c23 = new GeometryCorner("c23", new IPoint3d(l01 + l02 + l03 + 0.5 * w, a + lc)); 
     cornersGeometryI.add(c23);
     
+    //Modificado
+    
+//    GeometryCorner c22 = new GeometryCorner("c22", new IPoint3d(l01 + l02 + l03 + 0.5 * w, a + cellSize)); 
+//    cornersGeometryI.add(c22);
+//    
+//    GeometryCorner c23 = new GeometryCorner("c23", new IPoint3d(l01 + l02 + l03 + 0.5 * w - cellSize, a + cellSize)); 
+//    cornersGeometryI.add(c23);
+    
+    //-----------------------------------------------
+    
     // Instantiating geometry edges:
 
     ArrayList<GeometryEdge> edgesGeometryI = new ArrayList<GeometryEdge>();
@@ -215,6 +251,16 @@ public class BemCsdaGalvez1998 extends BemModelInstance {
     
     GeometryEdge edgeC07C08 = new GeometryLine("edgeC07C08", Mesh.BPV_FF, c07, c08, 1, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC07C08);
+    
+//  GeometryEdge edgeC05C06 = new GeometryLine("edgeC05C06", Mesh.BPV_FF, c05, c06, neW, Shapes.LINEAR); 
+//  edgesGeometryI.add(edgeC05C06);
+//  
+//  GeometryEdge edgeC06C07 = new GeometryLine("edgeC06C07", Mesh.BPV_FF, c06, c07, 1, Shapes.LINEAR); 
+//  edgesGeometryI.add(edgeC06C07);
+//  
+//  GeometryEdge edgeC07C09 = new GeometryLine("edgeC07C09", Mesh.BPV_FF, c07, c09, neA, Shapes.LINEAR); 
+//  edgesGeometryI.add(edgeC07C09);
+    
     
     GeometryEdge edgeC08C09 = new GeometryLine("edgeC08C09", Mesh.BPV_FF, c08, c09, neA, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC08C09);
@@ -266,6 +312,15 @@ public class BemCsdaGalvez1998 extends BemModelInstance {
     
     GeometryEdge edgeC23C07 = new GeometryLine("edgeC23C07", c23, c07, 1, Shapes.LINEAR); 
     edgesGeometryI.add(edgeC23C07);
+    
+//  GeometryEdge edgeC07C22 = new GeometryLine("edgeC07C22", c07, c22, 1, Shapes.LINEAR); 
+//  edgesGeometryI.add(edgeC07C22);
+//  
+//  GeometryEdge edgeC22C23 = new GeometryLine("edgeC22C23", c22, c23, 1, Shapes.LINEAR); 
+//  edgesGeometryI.add(edgeC22C23);
+//  
+//  GeometryEdge edgeC23C06 = new GeometryLine("edgeC23C06", c23, c06, 1, Shapes.LINEAR); 
+//  edgesGeometryI.add(edgeC23C06);
         
     // Instantiating geometry surfaces:
 
@@ -273,6 +328,9 @@ public class BemCsdaGalvez1998 extends BemModelInstance {
 
     GeometrySurface sA = new GeometrySurface("sA", edgeC07C08, edgeC08C22, edgeC22C23, edgeC23C07, +1, +1, +1, +1); 
     surfacesGeometryI.add(sA);
+    
+//    GeometrySurface sA = new GeometrySurface("sA", edgeC06C07, edgeC07C22, edgeC22C23, edgeC23C06, +1, +1, +1, +1); 
+//    surfacesGeometryI.add(sA);
 
     // Instantiating geometry to mesh:
 
@@ -288,7 +346,7 @@ public class BemCsdaGalvez1998 extends BemModelInstance {
     BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(l01 + l02, 0.0), Mesh.BPV_FT);
     BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(l01 + l02 + l03 + l04 + l05, 0.0), Mesh.BPV_TT);
     //Next B.C. only for Type II experiments:
-    BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(l01, h), Mesh.BPV_FT);
+    //BemMesh.setParticularNodeBoundaryConditionAtArbitraryPoint(model, new IPoint3d(l01, h), Mesh.BPV_FT);
 
   }
 
@@ -315,6 +373,11 @@ public class BemCsdaGalvez1998 extends BemModelInstance {
     double x2 = l01 + l02 + l03 + 0.5 * w + tol;
     double y1 = a - lc - tol;
     double y2 = a + tol;
+    
+//    double x1 = l01 + l02 + l03 + 0.5 * w - cellSize - tol;
+//    double x2 = l01 + l02 + l03 + 0.5 * w + tol;
+//    double y1 = a - tol;
+//    double y2 = a + tol;
     
     for (int i = 0; i < model.getElementsList().size(); i++) {
       

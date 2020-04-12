@@ -1973,7 +1973,7 @@ public class BemElementWithEmbeddedDiscontLinearDisplacements extends BemConstan
 //    
 //    mFunction = auxCalcMFunction - phiFunction; 
     
-    mFunction = 0.5 - phiFunction; 
+    mFunction = 1.0 - phiFunction; 
     
     return mFunction;
 

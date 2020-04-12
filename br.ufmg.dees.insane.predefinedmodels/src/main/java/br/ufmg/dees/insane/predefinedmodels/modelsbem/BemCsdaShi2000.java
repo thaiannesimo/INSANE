@@ -76,8 +76,8 @@ public class BemCsdaShi2000 extends BemModelInstance {
   private static double h = 120.0;
   private static double b = 60.0;
   private static double t = 10.0;
-  private static double w = 2.0; //Original
-  //private static double w = 1.5;
+  //private static double w = 2.0; //Original
+  private static double w = 1.2;
   private static double a = 10.0;
   private static double s = 15.0;
   

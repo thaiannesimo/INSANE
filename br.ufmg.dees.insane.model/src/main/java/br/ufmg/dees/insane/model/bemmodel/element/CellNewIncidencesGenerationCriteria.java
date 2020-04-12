@@ -30,6 +30,10 @@ import br.ufmg.dees.insane.model.bemmodel.element.BemElementWithEmbeddedDiscontL
 public class CellNewIncidencesGenerationCriteria {
   
   private Degeneration oldDegeneration;
+  
+  private double point1Position = 0.3333333333;
+  
+  private double point2Position = 1 - point1Position;
 
   /** Returns the internal element that will contain the new incidences.
    * @param model A BemModel.
@@ -79,25 +83,16 @@ public class CellNewIncidencesGenerationCriteria {
       BemNode node = new BemNode();
       node.setLabel("N" + (i+1) + ((BemElementWithEmbeddedDiscontLinearDisplacements) newbes.get(0)).getLabel());
       double x, y;
-      
-//      x = (((pfinal.getX() - pinit.getX())*(i+1))/(numberOfNewIncidences+1)) + pinit.getX();
-//      y = (((pfinal.getY() - pinit.getY())*(i+1))/(numberOfNewIncidences+1)) + pinit.getY();
 
       if(i==0) {
 
-        x = ((pfinal.getX() - pinit.getX())*(0.3333333333)) + pinit.getX();
-        y = ((pfinal.getY() - pinit.getY())*(0.3333333333)) + pinit.getY();
-        
-//        x = ((pfinal.getX() - pinit.getX())*(0.35)) + pinit.getX();
-//        y = ((pfinal.getY() - pinit.getY())*(0.35)) + pinit.getY();
+        x = ((pfinal.getX() - pinit.getX())*(point1Position)) + pinit.getX();
+        y = ((pfinal.getY() - pinit.getY())*(point1Position)) + pinit.getY();
 
       } else {
 
-        x = ((pfinal.getX() - pinit.getX())*(0.6666666667)) + pinit.getX();
-        y = ((pfinal.getY() - pinit.getY())*(0.6666666667)) + pinit.getY();
-        
-//        x = ((pfinal.getX() - pinit.getX())*(0.65)) + pinit.getX();
-//        y = ((pfinal.getY() - pinit.getY())*(0.65)) + pinit.getY();
+        x = ((pfinal.getX() - pinit.getX())*(point2Position)) + pinit.getX();
+        y = ((pfinal.getY() - pinit.getY())*(point2Position)) + pinit.getY();
 
       }
       
