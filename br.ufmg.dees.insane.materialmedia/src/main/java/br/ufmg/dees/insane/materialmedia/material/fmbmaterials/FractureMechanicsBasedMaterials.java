@@ -113,10 +113,13 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public static final String T_U = "tu";
 
   /** The fracture energy in mode II of this material. */
-  public static final String GF_S = "Gf_s";
+  public static final String GF_S = "Gf_s";  
+  
+  /** The kappa increment between kappa unload and kappa reload. */
+  public static final String KAPPA_INCREMENT = "KAPPA_INCREMENT";
   
   /**
-   * Varianble from damage - FmbmCarreiraDamage;
+   * Varianble from damage - FmbmCarreiraDamage.
    */
   public static final String ALPHA_DAMAGE = "ALPHA_DAMAGE";
   

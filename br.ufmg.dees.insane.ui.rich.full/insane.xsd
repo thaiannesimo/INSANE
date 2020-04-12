@@ -562,6 +562,7 @@
         <xs:element minOccurs="0" ref="Emissivity" />
         <xs:element minOccurs="0" ref="BETHA_REF" />
         <xs:element minOccurs="0" ref="K_REF" />
+        <xs:element minOccurs="0" ref="KAPPA_INCREMENT" />
         <xs:element minOccurs="0" ref="ALPHA_DAMAGE" />
         <xs:element minOccurs="0" ref="R" />
         <xs:element minOccurs="0" ref="EPS_MAX1" />
@@ -716,6 +717,7 @@
   <xs:element name="Emissivity" type="xs:double" />
   <xs:element name="BETHA_REF" type="xs:double" />
   <xs:element name="K_REF" type="xs:double" />
+  <xs:element name="KAPPA_INCREMENT" type="xs:double" />
   <xs:element name="ALPHA_DAMAGE" type="xs:double" />
   <xs:element name="R" type="xs:double" />
   <xs:element name="EPS_MAX1" type="xs:double" />
