@@ -660,13 +660,13 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
     
     double k = eD * (epsD - epsFocal) / (sigmaD - sFocal);
     double r = k / (k - 1.0);
-    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R) == null) {
-      r = 0.2 * r; 
+    //if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R) == null) {
+      //r = 0.2 * r; 
       //ATENÇAO, VER SE ESSE 0.2 PODE SER UM NUMERO VARIAVEL AO LONGO DOS CICLOS E TAMBÉM QUAL SERIA O MELHOR VALOR (DADO DE ENTRADA, PARAMETRIZAR?)
-    } else {
-      double auxR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R).doubleValue();
-      r = r * auxR;
-    }
+    //} else {
+     // double auxR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R).doubleValue();
+      //r = r * auxR;
+    //}
       
     double pt = 0.0;
       
