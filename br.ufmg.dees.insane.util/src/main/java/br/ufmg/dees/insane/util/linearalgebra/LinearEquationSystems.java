@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.util.linearalgebra;
 
+import java.awt.image.Kernel;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
