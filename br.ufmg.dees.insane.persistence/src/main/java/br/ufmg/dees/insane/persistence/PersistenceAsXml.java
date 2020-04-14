@@ -3620,10 +3620,20 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
 
             //livia start
             // Read "<K_REF ...>" used in materials PopovicsSaenz
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_INCREMENT"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.KAPPA_INCREMENT, Double.parseDouble(text));
+            }
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ALPHA_DAMAGE"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
               mat.setMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE, Double.parseDouble(text));
+            }
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "R"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.R, Double.parseDouble(text));
             }
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K_REF"));
             if (!(xmlElement == null)) {
@@ -9432,7 +9442,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmAlphaDamage.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE))));
           elmMaterial.addChild(elmAlphaDamage);
         }
-        
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.R)) {
+          OMElement elmR = fac.createOMElement("R", omNs);
+          elmR.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.R))));
+          elmMaterial.addChild(elmR);
+        }
+        if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.KAPPA_INCREMENT)) {
+          OMElement elmKappaIncrement = fac.createOMElement("KAPPA_INCREMENT", omNs);
+          elmKappaIncrement.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.KAPPA_INCREMENT))));
+          elmMaterial.addChild(elmKappaIncrement);
+        }
         if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.K_REF)) {
           OMElement elmKRef = fac.createOMElement("K_REF", omNs);
           elmKRef.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.K_REF))));

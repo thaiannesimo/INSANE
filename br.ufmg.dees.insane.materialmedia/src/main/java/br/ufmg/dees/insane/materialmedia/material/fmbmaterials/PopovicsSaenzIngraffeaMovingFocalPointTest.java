@@ -37,7 +37,7 @@ import java.util.HashMap;
  * @author Livia Ramos
  * @since 27/03/2020
  */
-public class PopovicsSaenzIngraffeaMovingFocalPointTest extends FractureMechanicsBasedMaterials implements Serializable {
+public class PopovicsSaenzIngraffeaMovingFocalPointTest extends FractureMechanicsBasedMaterials implements PopovicsLaw, Serializable {
 
   private static final long serialVersionUID = 1L;
 

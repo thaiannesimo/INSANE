@@ -83,6 +83,9 @@ public abstract class MazarsDamageCyclic extends Material implements  Damageable
   public static final String ALPHA_C = "Aph_C";
   public static final String ALPHA_TS = "ALPHA_TS";
   public static final String ALPHA_CS = "ALPHA_CS";
+  
+  /** Strain in the point where starts reload.*/
+  public static final String STRAIN_RELOAD = "STRAIN_RELOAD";
 
   /** The tension stretch limit of this Material. */
   public static final String BETHA = "BETHA";

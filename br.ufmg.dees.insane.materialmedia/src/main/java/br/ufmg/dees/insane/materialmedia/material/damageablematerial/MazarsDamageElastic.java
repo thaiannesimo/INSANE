@@ -26,9 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.material.damageablematerial;
 
-import br.ufmg.dees.insane.materialmedia.material.Material;
-import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FractureMechanicsBasedMaterials;
-
 import java.io.Serializable;
 import java.util.HashMap;
 
@@ -137,8 +134,8 @@ public class MazarsDamageElastic extends MazarsDamageCyclic implements Serializa
       es = e0;
     }
     
-    if (Math.abs(es) < FractureMechanicsBasedMaterials.getZero()) { // lets es close but different to zero
-      es = FractureMechanicsBasedMaterials.getZero();
+    if (Math.abs(es) < MazarsDamageCyclic.getZero()) { // lets es close but different to zero
+      es = MazarsDamageCyclic.getZero();
     }
 
     return es;
