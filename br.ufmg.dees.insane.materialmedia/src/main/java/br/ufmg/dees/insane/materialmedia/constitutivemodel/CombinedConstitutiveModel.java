@@ -55,8 +55,8 @@ public class CombinedConstitutiveModel extends ConstitutiveModel implements Seri
   private static final long serialVersionUID = 1L;
   public static final double ZERO = 0.000000001;
   private String label; 
-  private UnifiedConstitutiveModel ucmConcrete;
-  private UnifiedConstitutiveModel ucmSteel;
+  private ConstitutiveModel ucmConcrete;
+  private ConstitutiveModel ucmSteel;
 
   /** Constructs this Constitutive Model. */
   public CombinedConstitutiveModel() {
@@ -102,10 +102,11 @@ public class CombinedConstitutiveModel extends ConstitutiveModel implements Seri
     IMatrix elasticMatrixSteel = ucmSteel.mountC(amSteel, matSteel, cvSteel);
     
     IMatrix matrixCsteelLocal = new IMatrix(matrixCconc.getNumRow(), matrixCconc.getNumCol());
-    matrixCsteelLocal.addElement(0, 0, elasticMatrixSteel.getElement(1, 1));
+    matrixCsteelLocal.addElement(0, 0, elasticMatrixSteel.getElement(0, 0));
     
     // Obtains the stress transformation matrix for the reinforcement
-    IMatrix matrixTsteel = amSteel.getStressTransformationMatrix(((CombinedMaterial) mat).getEigenVectors());
+    IMatrix eigenVector = ((CombinedMaterial) mat).getEigenVectors();
+    IMatrix matrixTsteel = amConcrete.getStrainTransformationMatrix(((CombinedMaterial) mat).getEigenVectors());
    
     // Rotates the matrix C for the reinforcement to the global system
     IMatrix matrixCsteel = new IMatrix(matrixCsteelLocal.getNumRow(), matrixCsteelLocal.getNumCol());
@@ -153,10 +154,11 @@ public class CombinedConstitutiveModel extends ConstitutiveModel implements Seri
     IMatrix secantMatrixSteel = ucmSteel.mountCs(amSteel, matSteel, cvSteel);
     
     IMatrix matrixCsSteelLocal = new IMatrix(matrixCsConc.getNumRow(), matrixCsConc.getNumCol());
-    matrixCsSteelLocal.addElement(0, 0, secantMatrixSteel.getElement(1, 1));
+    matrixCsSteelLocal.addElement(0, 0, secantMatrixSteel.getElement(0, 0));
     
     // Obtains the stress transformation matrix for the reinforcement
-    IMatrix matrixTsteel = amSteel.getStressTransformationMatrix(((CombinedMaterial) mat).getEigenVectors());
+    IMatrix eigenVector = ((CombinedMaterial) mat).getEigenVectors();
+    IMatrix matrixTsteel = amConcrete.getStrainTransformationMatrix(((CombinedMaterial) mat).getEigenVectors());
    
     // Rotates the matrix C for the reinforcement to the global system
     IMatrix matrixCsSteel = new IMatrix(matrixCsSteelLocal.getNumRow(), matrixCsSteelLocal.getNumCol());
@@ -207,7 +209,8 @@ public class CombinedConstitutiveModel extends ConstitutiveModel implements Seri
     matrixCtSteelLocal.addElement(0, 0, tangentMatrixSteel.getElement(0, 0));
     
     // Obtains the stress transformation matrix for the reinforcement
-    IMatrix matrixTsteel = amSteel.getStressTransformationMatrix(((CombinedMaterial) mat).getEigenVectors());
+    IMatrix eigenVector = ((CombinedMaterial) mat).getEigenVectors();
+    IMatrix matrixTsteel = amConcrete.getStrainTransformationMatrix(((CombinedMaterial) mat).getEigenVectors());
    
     // Rotates the matrix Ct for the reinforcement to the global system
     IMatrix matrixCtSteel = new IMatrix(matrixCtSteelLocal.getNumRow(), matrixCtSteelLocal.getNumCol());
@@ -259,8 +262,8 @@ public class CombinedConstitutiveModel extends ConstitutiveModel implements Seri
     HashMap<Object, Object> previousCvConcrete = (HashMap<Object, Object>) previous.get("MATRIX");
     HashMap<Object, Object> previousCvSteel = (HashMap<Object, Object>) previous.get("REINFORCEMENT");
     
-    this.ucmConcrete.getFilter().update(previousCvConcrete, cvConcrete);
-    this.ucmSteel.getFilter().update(previousCvSteel, cvSteel);
+    this.ucmConcrete.update(previousCvConcrete, cvConcrete);
+    this.ucmSteel.update(previousCvSteel, cvSteel);
   }
 
   @Override 
@@ -271,12 +274,23 @@ public class CombinedConstitutiveModel extends ConstitutiveModel implements Seri
     Material matSteel = ((CombinedMaterial) mat).getmSteel();
     
     // Defines the constitutive variables for the matrix material and for the reinforcement element stored in the hashmap cv
-    HashMap<Object, Object> cvConcrete = (HashMap<Object, Object>) cv.get("MATRIX");
+    HashMap<Object, Object> cvConcrete =  (HashMap<Object, Object>) cv.get("MATRIX");
+    
+    cvConcrete =  new HashMap<Object, Object>();
+    cv.put("MATRIX", cvConcrete);
+       
     HashMap<Object, Object> cvSteel = (HashMap<Object, Object>) cv.get("REINFORCEMENT");
+    cvSteel =  new HashMap<Object, Object>();
+    cv.put("REINFORCEMENT", cvSteel);
     
     // Defines the previous constitutive variables 
     HashMap<Object, Object> previousCvConcrete = (HashMap<Object, Object>) previous.get("MATRIX");
+    previousCvConcrete =  new HashMap<Object, Object>();
+    previous.put("MATRIX", previousCvConcrete);
+    
     HashMap<Object, Object> previousCvSteel = (HashMap<Object, Object>) previous.get("REINFORCEMENT");
+    previousCvSteel =  new HashMap<Object, Object>();
+    previous.put("REINFORCEMENT", previousCvSteel);
     
     // Creates the analysis model for the reinforcement
     AnalysisModel amSteel = null;
@@ -287,8 +301,8 @@ public class CombinedConstitutiveModel extends ConstitutiveModel implements Seri
       amSteel = new Line3D();
     }
     
-    this.ucmConcrete.getFilter().init(previousCvConcrete, cvConcrete, amConcrete, matConcrete);
-    this.ucmSteel.getFilter().init(previousCvSteel, cvSteel, amSteel, matSteel);
+    this.ucmConcrete.init(previousCvConcrete, cvConcrete, amConcrete, matConcrete);
+    this.ucmSteel.init(previousCvSteel, cvSteel, amSteel, matSteel);
 
   }
 
@@ -317,28 +331,28 @@ public class CombinedConstitutiveModel extends ConstitutiveModel implements Seri
   /**
    * @return the constitutive model for the concrete
    */
-  public UnifiedConstitutiveModel getUcmConcrete() {
+  public ConstitutiveModel getUcmConcrete() {
     return ucmConcrete;
   }
 
   /**
    * @param ucmConcrete the constitutive model for the concrete to set
    */
-  public void setUcmConcrete(UnifiedConstitutiveModel ucmConcrete) {
+  public void setUcmConcrete(ConstitutiveModel ucmConcrete) {
     this.ucmConcrete = ucmConcrete;
   }
 
   /**
    * @return the constitutive model for the steel
    */
-  public UnifiedConstitutiveModel getUcmSteel() {
+  public ConstitutiveModel getUcmSteel() {
     return ucmSteel;
   }
 
   /**
    * @param ucmSteel the constitutive model for the steel to set
    */
-  public void setUcmSteel(UnifiedConstitutiveModel ucmSteel) {
+  public void setUcmSteel(ConstitutiveModel ucmSteel) {
     this.ucmSteel = ucmSteel;
   }
 

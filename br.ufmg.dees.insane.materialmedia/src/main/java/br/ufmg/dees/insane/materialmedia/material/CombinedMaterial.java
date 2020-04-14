@@ -131,6 +131,10 @@ public class CombinedMaterial extends Material {
     return false;
   }
 
+
+  public IMatrix getPt() {
+   return null;
+  }
   
 
 

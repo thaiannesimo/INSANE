@@ -1088,12 +1088,12 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
           }
           
           if (!aux) {///////////////////////////////////
-            /*UnifiedConstitutiveModel cmReinforcement = new SLFEPCMVonMises();
+            ConstitutiveModel cmReinforcement = new LinearElasticConstModel();
             CombinedConstitutiveModel cmCombined = new CombinedConstitutiveModel();
-            cmCombined.setUcmConcrete((UnifiedConstitutiveModel) super.getConstitutiveModel());
-            cmCombined.setUcmSteel((UnifiedConstitutiveModel) cmReinforcement);
+            cmCombined.setUcmConcrete(super.getConstitutiveModel());
+            cmCombined.setUcmSteel(cmReinforcement);
             element.setConstitutiveModel(cmCombined);
-            model.getConstitutiveModelsList().add(cmCombined);*/
+            model.getConstitutiveModelsList().add(cmCombined);
           }
           
         }
@@ -1107,7 +1107,20 @@ public class PlaneStaticAnalysis extends Combinable implements Serializable {
             CombinedMaterial combinedMat = new CombinedMaterial();
             combinedMat.setmConcrete(((PDsmearedReinforcement) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMatMatrix());
             combinedMat.setmSteel(((PDsmearedReinforcement) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMatReinforcement());
+            // definicao dos cossenos diretores
+            IMatrix eigenVectors = new IMatrix(3,3);
+            double ang = ((PDsmearedReinforcement) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getDegenerationValues().get("REINFOR_ANGLE");
+            ang = ang * Math.PI / 180;
+            eigenVectors.setElement(0, 0, Math.cos(ang));
+            eigenVectors.setElement(0, 1, Math.sin(ang));
+            eigenVectors.setElement(1, 0, -1*Math.sin(ang));
+            eigenVectors.setElement(1, 1, Math.cos(ang));
+            eigenVectors.setElement(2, 2, 1);
+            combinedMat.setEigenVectors(eigenVectors);
             ((PrescribedDegeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).setMaterial(combinedMat);
+            // definicao da taxa de armadura
+            double rate = ((PDsmearedReinforcement) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getDegenerationValues().get("REINFOR_RATE");
+            combinedMat.setReinforRate(rate);
             
             element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
             model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial());
