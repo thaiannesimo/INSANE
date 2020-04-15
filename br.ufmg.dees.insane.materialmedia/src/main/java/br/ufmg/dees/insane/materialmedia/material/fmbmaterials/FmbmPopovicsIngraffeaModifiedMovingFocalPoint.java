@@ -313,14 +313,14 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
     double auxEps = ((kappa - eps) / (kappa - epsFocal));
     double d = k - 1.0;
     
-    double r = k / (k - 1.0);
-   // if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R) == null) {
-     // r = 0.2 * r; 
+    double r = 0.0;
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_UNLOAD) == null) {
+      r = k / (k - 1.0); 
       //ATENÇAO, VER SE ESSE 0.2 PODE SER UM NUMERO VARIAVEL AO LONGO DOS CICLOS E TAMBÉM QUAL SERIA O MELHOR VALOR (DADO DE ENTRADA, PARAMETRIZAR?)
-    //} else {
-     // double auxR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R).doubleValue();
-     // r = r * auxR;
-   // }
+    } else {
+      double auxR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_UNLOAD).doubleValue();
+      r = (k / (k - 1.0)) * auxR;
+    }
     
     double sigmaUnload = 0.0;
 
@@ -404,23 +404,6 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
     }
     
     double sigmaUnloadStarts = this.getSigmaMonotonic(kappa);
- 
-    //livia 01/04 start
-    /*double epsK = kappa * 1.05;
-    double sigmaK = this.getSigmaK(epsK, kappa);
-    
-    if (kappa < 0.0) {
-      do {
-        epsK = epsK + kappa * 0.01;
-        sigmaK = this.getSigmaK(epsK, kappa);
-        sigmaRef = this.getSigmaMonotonic(epsK);
-      } while (Math.abs(sigmaK - sigmaRef) > Math.abs(this.getSigmaMonotonic(epsK) / 100.0));
-              
-      kappa = epsK;
-      sigmaUnloadStarts = sigmaK;
-    }*/
-    
-    //livia 01/04 end
     
     int direction = this.getMaterialValues(FractureMechanicsBasedMaterials.DIRECTION).intValue();
     
@@ -441,13 +424,13 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
     double auxEps = ((epsReloadStarts - eps) / (epsReloadStarts - kappa));
     double d = k - 1.0;
     
-    double r = k / (k - 1.0);
-    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R) == null) {
-      r = 0.2 * r; 
+    double r = 0.0;
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_RELOAD) == null) {
+      r = k / (k - 1.0); 
       //ATENÇAO, VER SE ESSE 0.2 PODE SER UM NUMERO VARIAVEL AO LONGO DOS CICLOS E TAMBÉM QUAL SERIA O MELHOR VALOR (DADO DE ENTRADA, PARAMETRIZAR?)
     } else {
-      double auxR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R).doubleValue();
-      r = r * auxR;
+      double auxR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_RELOAD).doubleValue();
+      r = (k / (k - 1.0)) * auxR;
     }
     
     double sigmaReload = 0.0;
@@ -659,14 +642,14 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
     }
     
     double k = eD * (epsD - epsFocal) / (sigmaD - sFocal);
-    double r = k / (k - 1.0);
-    //if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R) == null) {
-      //r = 0.2 * r; 
+    double r = 0.0;
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_UNLOAD) == null) {
+      r = k / (k - 1.0);
       //ATENÇAO, VER SE ESSE 0.2 PODE SER UM NUMERO VARIAVEL AO LONGO DOS CICLOS E TAMBÉM QUAL SERIA O MELHOR VALOR (DADO DE ENTRADA, PARAMETRIZAR?)
-    //} else {
-     // double auxR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R).doubleValue();
-      //r = r * auxR;
-    //}
+    } else {
+      double auxR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_UNLOAD).doubleValue();
+      r = (k / (k - 1.0)) * auxR;
+    }
       
     double pt = 0.0;
       
@@ -724,13 +707,13 @@ public class FmbmPopovicsIngraffeaModifiedMovingFocalPoint extends FractureMecha
     }
 
     double k = eD * (epsR - epsD) / (sigmaR - sigmaD);
-    double r = k / (k - 1.0);
-    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R) == null) {
-      r = 0.2 * r; 
+    double r = 0.0;
+    if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_RELOAD) == null) {
+      r = k / (k - 1.0); 
       //ATENÇAO, VER SE ESSE 0.2 PODE SER UM NUMERO VARIAVEL AO LONGO DOS CICLOS E TAMBÉM QUAL SERIA O MELHOR VALOR (DADO DE ENTRADA, PARAMETRIZAR?)
     } else {
-      double auxR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R).doubleValue();
-      r = r * auxR;
+      double auxR = this.getMaterialValues().get(FractureMechanicsBasedMaterials.R_FACTOR_RELOAD).doubleValue();
+      r = (k / (k - 1.0)) * auxR;
     }
     
     //double auxEps = Math.abs((epsR - eps) / (epsR - epsD));
