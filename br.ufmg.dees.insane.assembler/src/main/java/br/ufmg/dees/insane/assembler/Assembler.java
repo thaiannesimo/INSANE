@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.assembler;
 
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
 import br.ufmg.dees.insane.model.femmodel.FemModel;
 import br.ufmg.dees.insane.model.femmodel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
@@ -374,11 +375,11 @@ public interface Assembler {
   public abstract IVector getNu();
 
   /**
-   * Returns the N of this Assembler Model.
+   * Returns the E of this Assembler Model.
    * 
    * <p>It's a vector that contains all nodal equivalent dual variables of the
    * model.<br>
-   * @return The N of this Assembler Model.
+   * @return The E of this Assembler Model.
    */
   public abstract IVector getE();
 

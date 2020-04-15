@@ -223,7 +223,7 @@ import javanet.staxutils.StaxUtilsXMLOutputFactory;
  * @since july 2017
  *
  */
-public class Persistence extends Observable implements Observer {
+public abstract class Persistence extends Observable implements Observer {
 
   /**
    * The label of this persistence.
@@ -443,6 +443,8 @@ public class Persistence extends Observable implements Observer {
   public static void setDocOutput(OMElement docOutput) {
     Persistence.docOutput = docOutput;
   }
+  
+  public abstract void fillInsaneFromFile(String path);
 
   /**
    * Fill a solution from the input file.
@@ -4198,7 +4200,7 @@ public class Persistence extends Observable implements Observer {
    * @return The xml file root element - an Axiom OMElement object
    * @throws Exception An Exception can be thrown
    */
-  public OMElement readXmlFile(String filename) throws Exception {
+  public static OMElement readXmlFile(String filename) throws Exception {
     // create the parser
     XMLStreamReader parser;
     try {
@@ -4336,5 +4338,26 @@ public class Persistence extends Observable implements Observer {
     // TODO Auto-generated method stub
 
   }
+  
+  /**
+   * Create an instance for each type of persistence.
+   * @param type of persistence
+   * @return instance of persistence
+   */
+  public static Persistence createInstance(String type) {
+    if (type.equals("CoupledMeshfreeFemModel") || type.equals("CoupledSmoothedPimMeshfreeFemModel")) {
+      return new CoupledMeshfreeFemModelPersistenceAsXml();
+    } else if (type.equals("MeshfreeModel") || type.equals("SmoothedPimMeshfreeModel")) {
+      return new DiscreteModelPersistenceAsXml();
+    } else {
+      return null;
+    }
+  }
+
+  public abstract void setCsvPath(String absolutePath);
+
+  public abstract void setCsvBaseFileName(String aux);
+
+  public abstract void fillCsvFilesFromInputData();
 
 }

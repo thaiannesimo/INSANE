@@ -200,7 +200,7 @@ public class SolverInterface extends JFrame {
 
           try {
             dataModelPersistence = new DataModelPersistenceAsXml();
-            dataModelPersistence.fillDataModelFromFile(path);
+            dataModelPersistence.fillInsaneFromFile(path);
           } catch (Exception e) {
             e.printStackTrace();
           }
