@@ -139,6 +139,16 @@ public abstract class FractureMechanicsBasedMaterials extends Material implement
   public static final String R = "R";
   
   /**
+   * Factor that multiplies R in unload regime - Popovics e Saenz.
+   */
+  public static final String R_FACTOR_UNLOAD = "R_FACTOR_UNLOAD";
+  
+  /**
+   * Factor that multiplies R in reload regime - Popovics e Saenz.
+   */
+  public static final String R_FACTOR_RELOAD = "R_FACTOR_RELOAD";
+  
+  /**
    * Stress on the focal point - Popovics e Saenz - COMPRESSION.
    */
   public static final String S_FOCAL_C = "S_FOCAL_C";
