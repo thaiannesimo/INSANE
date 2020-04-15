@@ -565,6 +565,8 @@
         <xs:element minOccurs="0" ref="KAPPA_INCREMENT" />
         <xs:element minOccurs="0" ref="ALPHA_DAMAGE" />
         <xs:element minOccurs="0" ref="R" />
+        <xs:element minOccurs="0" ref="R_FACTOR_RELOAD" />
+        <xs:element minOccurs="0" ref="R_FACTOR_UNLOAD" />
         <xs:element minOccurs="0" ref="EPS_MAX1" />
         <xs:element minOccurs="0" ref="EPS_MAX2" />
         <xs:element minOccurs="0" ref="S_FOCAL_1" />
@@ -720,6 +722,8 @@
   <xs:element name="KAPPA_INCREMENT" type="xs:double" />
   <xs:element name="ALPHA_DAMAGE" type="xs:double" />
   <xs:element name="R" type="xs:double" />
+  <xs:element name="R_FACTOR_UNLOAD" type="xs:double" />
+  <xs:element name="R_FACTOR_RELOAD" type="xs:double" />
   <xs:element name="EPS_MAX1" type="xs:double" />
   <xs:element name="EPS_MAX2" type="xs:double" />
   <xs:element name="S_FOCAL_1" type="xs:double" />
