@@ -143,12 +143,10 @@ public class MlfoCmTensorialDamageFilterSmearedCrackingCyclic extends MlfoCmTens
     IVector previousDam = (IVector)previous.get(Degeneration.DAMAGE_VALUES);
     double[] dv = previousDam.getVector();
     
-    double kappaIncrement = 0.0;
-    if (((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.KAPPA_INCREMENT) == null) {
-      kappaIncrement = 1.00;
-    } else {
+    double kappaIncrement = 1.00;
+    if (((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.KAPPA_INCREMENT) != null) {
       kappaIncrement = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.KAPPA_INCREMENT);
-    }
+    } 
     
     //double tol = Math.abs(aux / 100);
     //Tensor previousStrainEigenValues = (Tensor) previous.get(MlfoCmFixedScPlaneStressFilter.STRAIN_EIGENVALUES);
