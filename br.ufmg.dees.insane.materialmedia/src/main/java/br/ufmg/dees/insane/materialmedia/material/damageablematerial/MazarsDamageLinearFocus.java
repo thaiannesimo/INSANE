@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.materialmedia.material.damageablematerial;
 
-import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.MazarsDamageCyclic;
-
 import java.io.Serializable;
 import java.util.HashMap;
 
@@ -42,9 +40,6 @@ import java.util.HashMap;
 public class MazarsDamageLinearFocus extends MazarsDamageCyclic implements Serializable {
 
   private static final long serialVersionUID = 1L;
-  
-  /** The tension resistance limit of this Material . */
-  public static final String KAPPA_0 = "KAPPA_0";
 
   /**
    * Constructs a Concrete bilinear Material.
@@ -79,55 +74,18 @@ public class MazarsDamageLinearFocus extends MazarsDamageCyclic implements Seria
    */
   public double getSigmaUnloadReload(double eps, double kappa) {
     double sigma = 0.0;
-    double fc = this.getMaterialValues(MazarsDamageCyclic.F_C).doubleValue();
-    double ec = this.getMaterialValues(MazarsDamageCyclic.E_C).doubleValue();
-    double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
-    double ft = this.getMaterialValues(MazarsDamageCyclic.F_T).doubleValue();
-    
-    int direction = this.getMaterialValues(MazarsDamageCyclic.DIRECTION).intValue();
-    double et = ft / e0;
     
     double sFocal = 0.0;
     double epsFocal = 0.0;
     
-    if (direction == 1) {
-      //focal point default - compression or tension resistence
-      if (this.getMaterialValues().get(MazarsDamageCyclic.S_FOCAL_1) == null && this.getMaterialValues().get(MazarsDamageCyclic.EPS_FOCAL_1) == null) {
-        if (eps > 0.0) {  
-          sFocal = fc;
-          epsFocal = ec;
-          this.setMaterialValues(MazarsDamageCyclic.S_FOCAL_1, sFocal);
-          this.setMaterialValues(MazarsDamageCyclic.EPS_FOCAL_1, epsFocal);
-        } else {
-          sFocal = ft;
-          epsFocal = et;
-          this.setMaterialValues(MazarsDamageCyclic.S_FOCAL_1, sFocal);
-          this.setMaterialValues(MazarsDamageCyclic.EPS_FOCAL_1, epsFocal);
-        }
-      //focal point as an input
-      } else {
-        sFocal = this.getMaterialValues().get(MazarsDamageCyclic.S_FOCAL_1).doubleValue();
-        epsFocal = this.getMaterialValues().get(MazarsDamageCyclic.EPS_FOCAL_1).doubleValue();
-      }
-    } else if (direction == 2) {
-      //focal point default - compression or tension resistence
-      if (this.getMaterialValues().get(MazarsDamageCyclic.S_FOCAL_2) == null && this.getMaterialValues().get(MazarsDamageCyclic.EPS_FOCAL_2) == null) {
-        if (eps > 0.0) {  
-          sFocal = fc;
-          epsFocal = ec;
-          this.setMaterialValues(MazarsDamageCyclic.S_FOCAL_2, sFocal);
-          this.setMaterialValues(MazarsDamageCyclic.EPS_FOCAL_2, epsFocal);
-        } else {
-          sFocal = ft;
-          epsFocal = et;
-          this.setMaterialValues(MazarsDamageCyclic.S_FOCAL_2, sFocal);
-          this.setMaterialValues(MazarsDamageCyclic.EPS_FOCAL_2, epsFocal);
-        }
-      //focal point as an input
-      } else {
-        sFocal = this.getMaterialValues().get(MazarsDamageCyclic.S_FOCAL_2).doubleValue();
-        epsFocal = this.getMaterialValues().get(MazarsDamageCyclic.EPS_FOCAL_2).doubleValue();
-      }
+    //focal point default - origen
+    if (this.getMaterialValues().get(MazarsDamageCyclic.S_FOCAL_1) == null && this.getMaterialValues().get(MazarsDamageCyclic.EPS_FOCAL_1) == null) {
+      this.setMaterialValues(MazarsDamageCyclic.S_FOCAL_1, sFocal);
+      this.setMaterialValues(MazarsDamageCyclic.EPS_FOCAL_1, epsFocal);
+    //focal point as an input
+    } else {
+      sFocal = this.getMaterialValues().get(MazarsDamageCyclic.S_FOCAL_1).doubleValue();
+      epsFocal = this.getMaterialValues().get(MazarsDamageCyclic.EPS_FOCAL_1).doubleValue();
     }
    
     double sigmaUnload = this.getSigmaMonotonic(kappa);
@@ -192,18 +150,29 @@ public class MazarsDamageLinearFocus extends MazarsDamageCyclic implements Seria
    */
   public double getAuxInelasticModulusUnload(double eps, double kappa) {
     double auxIm = 0.0;
-    double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
 
+    double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
+   
+    double sFocal = 0.0;
+    double epsFocal = 0.0;
+    
+    //focal point default - origen
+    if (this.getMaterialValues().get(MazarsDamageCyclic.S_FOCAL_1) == null && this.getMaterialValues().get(MazarsDamageCyclic.EPS_FOCAL_1) == null) {
+          sFocal = 0.0;
+          epsFocal = 0.0;
+          this.setMaterialValues(MazarsDamageCyclic.S_FOCAL_1, sFocal);
+          this.setMaterialValues(MazarsDamageCyclic.EPS_FOCAL_1, epsFocal);
+    //focal point as an input
+    } else {
+      sFocal = this.getMaterialValues().get(MazarsDamageCyclic.S_FOCAL_1).doubleValue();
+      epsFocal = this.getMaterialValues().get(MazarsDamageCyclic.EPS_FOCAL_1).doubleValue();
+      }
+        
     double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getEps0();
-    double sigma0 = this.getSigma0();
-    
-    double epsElastic = sigmaUnload * eps0 / sigma0;
-    double epsPlastic = kappa - epsElastic;
-    
-    auxIm = sigmaUnload / (epsElastic * eps);
-    auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
-    auxIm = -auxIm / e0;
+       
+    auxIm = sigmaUnload - (((kappa - eps) * (sigmaUnload - sFocal)) / (kappa - epsFocal));
+    auxIm = (auxIm / (eps * eps)) - ((sigmaUnload - sFocal) / (eps * (kappa - epsFocal)));
+    auxIm = auxIm / e0;
     
     return auxIm;
   }  
@@ -215,18 +184,29 @@ public class MazarsDamageLinearFocus extends MazarsDamageCyclic implements Seria
    */
   public double getAuxInelasticModulusReload(double eps, double kappa) {
     double auxIm = 0.0;
+
     double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
    
+    double sFocal = 0.0;
+    double epsFocal = 0.0;
+    
+    //focal point default - origen
+    if (this.getMaterialValues().get(MazarsDamageCyclic.S_FOCAL_1) == null && this.getMaterialValues().get(MazarsDamageCyclic.EPS_FOCAL_1) == null) {
+          sFocal = 0.0;
+          epsFocal = 0.0;
+          this.setMaterialValues(MazarsDamageCyclic.S_FOCAL_1, sFocal);
+          this.setMaterialValues(MazarsDamageCyclic.EPS_FOCAL_1, epsFocal);
+    //focal point as an input
+    } else {
+      sFocal = this.getMaterialValues().get(MazarsDamageCyclic.S_FOCAL_1).doubleValue();
+      epsFocal = this.getMaterialValues().get(MazarsDamageCyclic.EPS_FOCAL_1).doubleValue();
+      }
+        
     double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getEps0();
-    double sigma0 = this.getSigma0();
-    
-    double epsElastic = sigmaUnload * eps0 / sigma0;
-    double epsPlastic = kappa - epsElastic;
-    
-    auxIm = sigmaUnload / (epsElastic * eps);
-    auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
-    auxIm = -auxIm / e0;
+       
+    auxIm = sigmaUnload - (((kappa - eps) * (sigmaUnload - sFocal)) / (kappa - epsFocal));
+    auxIm = (auxIm / (eps * eps)) - ((sigmaUnload - sFocal) / (eps * (kappa - epsFocal)));
+    auxIm = auxIm / e0;
     
     return auxIm;
   } 
