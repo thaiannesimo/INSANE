@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreCha
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamageElastic;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamageLinearFocus;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
@@ -390,6 +391,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new FmbmTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 1.0, 0.001, 3.57, 0.05));
     imats.add(new MazarsDamage(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));
     imats.add(new MazarsDamageElastic(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));
+    imats.add(new MazarsDamageLinearFocus(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));
     imats.add(new MazarsMicropolarDamage());
     imats.add(new MazarsMicropolarMaterial());
     imats.add(new DeBorstMaterial(20000.0, 0.2, 0.05));
@@ -600,6 +602,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (MazarsDamageElastic.class.getSimpleName().equals(mat)) {
       material = new MazarsDamageElastic();
+    }
+    if (MazarsDamageLinearFocus.class.getSimpleName().equals(mat)) {
+      material = new MazarsDamageLinearFocus();
     }
     if (MazarsModifiedDamage.class.getSimpleName().equals(mat)) {
       material = new MazarsModifiedDamage();
@@ -826,6 +831,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (mat instanceof MazarsDamageElastic) {
       return MazarsDamageElastic.class.getSimpleName();
+    }
+    if (mat instanceof MazarsDamageLinearFocus) {
+      return MazarsDamageLinearFocus.class.getSimpleName();
     }
     if (mat instanceof MazarsMicropolarDamage) {
       return MazarsMicropolarDamage.class.getSimpleName();
@@ -1072,6 +1080,9 @@ public abstract class Material implements Serializable, Documentable {
       return false;
     }
     if (mat instanceof MazarsDamageElastic) {
+      return false;
+    }
+    if (mat instanceof MazarsDamageLinearFocus) {
       return false;
     }
     if (mat instanceof MazarsMicropolarDamage) {
