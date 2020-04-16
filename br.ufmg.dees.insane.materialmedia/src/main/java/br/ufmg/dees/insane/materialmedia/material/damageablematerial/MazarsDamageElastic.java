@@ -40,9 +40,6 @@ import java.util.HashMap;
 public class MazarsDamageElastic extends MazarsDamageCyclic implements Serializable {
 
   private static final long serialVersionUID = 1L;
-  
-  /** The tension resistance limit of this Material . */
-  public static final String KAPPA_0 = "KAPPA_0";
 
   /**
    * Constructs a Concrete bilinear Material.
@@ -68,33 +65,6 @@ public class MazarsDamageElastic extends MazarsDamageCyclic implements Serializa
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(7));
-  }
-
-  /** Method to calculate sigma Monotonic.
-   * @param eps current strain
-   * @return sigma current stress
-   */
-  public double getSigmaMonotonic(double eps) {
-    double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
-    double sigma = 0.0;
-    double k0 = this.getMaterialValues(MazarsDamageCyclic.KAPPA_0).doubleValue();
-    double aT = this.getMaterialValues(MazarsDamageCyclic.ALPHA_T).doubleValue();
-    double bT = this.getMaterialValues(MazarsDamageCyclic.BETHA_T).doubleValue();
-    double aC = this.getMaterialValues(MazarsDamageCyclic.ALPHA_C).doubleValue();
-    double bC = this.getMaterialValues(MazarsDamageCyclic.BETHA_C).doubleValue();
-    double alphaTs = this.getMaterialValues(MazarsDamageCyclic.ALPHA_TS).doubleValue();
-    double alphaCs = this.getMaterialValues(MazarsDamageCyclic.ALPHA_CS).doubleValue();
-    double dSt = this.getDamageS(eps, aT, bT, k0);
-    double dSc = this.getDamageS(eps, aC, bC, k0);
-    double damage = alphaTs * dSt + alphaCs * dSc;
-
-    sigma = (1.0 - damage) * e0 * eps;
-    
-    //HashMap<String, Double> inelasticLawValues = new HashMap<String, Double>();
-    //this.setInelasticLawValues(inelasticLawValues);
-    
-    return sigma;
-   
   }
 
   /** Method to calculate sigma unload and sigma reload.
