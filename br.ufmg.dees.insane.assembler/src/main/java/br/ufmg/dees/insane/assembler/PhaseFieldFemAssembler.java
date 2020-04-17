@@ -12,6 +12,12 @@ public class PhaseFieldFemAssembler extends FemAssembler {
   private int lastDispPositiveEquation;
   private int lastDispNegativeEquations;
   
+  
+  
+  public PhaseFieldFemAssembler() {
+    super();
+  }
+
   @Override
   public void numberEquations() {
 
@@ -22,8 +28,10 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     // Loop over the nodes of the model
     for (int k = 0; k < listNodes.size(); k++) {
       node = listNodes.get(k);
+      int gl = node.getNumberOfDegreesOfFreedom();
       // Loop over the dofs of each node
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - 1; i++) {
+        
         // Unconstrained dof
         if (!node.nodeValuesContainsKey(Node.RESTRAINTS) || !node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i)) {
           /*
