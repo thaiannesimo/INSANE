@@ -350,10 +350,6 @@ public class PopovicsSaenzIngraffeaMovingFocalPointTest extends FractureMechanic
     double kappaUnload = kappa / kappaIncrement;
 
     double sReloadStarts = this.getSigmaUnload(epsReloadStarts, kappaUnload);
-    
-    if (kappa < 0.0) {
-      sReloadStarts = this.getSigmaUnload(epsReloadStarts, kappa / 1.05);
-    }
   
     double k = eD * (epsReloadStarts - kappa) / (sReloadStarts - sigmaUnloadStarts);
     double auxEps = ((epsReloadStarts - eps) / (epsReloadStarts - kappa));
