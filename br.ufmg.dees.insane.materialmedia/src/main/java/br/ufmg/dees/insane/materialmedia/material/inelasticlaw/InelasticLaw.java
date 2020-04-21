@@ -94,9 +94,9 @@ public abstract class InelasticLaw implements Serializable {
   protected static final double ZERO = 0.000000001;
   /* DamageLawExponentialElastic*/
   /** Last elastic strain for reference in elastic unload and reload */
-  public static final String EPS_01 = "EPS_01";
+  public static final String EPS_0 = "EPS_0";
   /** Last elastic stress for reference in elastic unload and reload */
-  public static final String SIGMA_01 = "SIGMA_01";
+  public static final String SIGMA_0 = "SIGMA_0";
   /** Strain on the reload point */
   public static final String EPS_RELOAD = "EPS_RELOAD";
 
