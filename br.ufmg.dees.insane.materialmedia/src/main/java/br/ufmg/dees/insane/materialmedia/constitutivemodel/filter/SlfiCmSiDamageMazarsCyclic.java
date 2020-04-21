@@ -30,8 +30,6 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialmedia.material.Material;
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.Damageable;
-import br.ufmg.dees.insane.util.eigenvaluesolver.IEigenvalueDecomposition;
-import br.ufmg.dees.insane.util.linearalgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearalgebra.IVector;
 import br.ufmg.dees.insane.util.linearalgebra.Tensor;
 
@@ -42,15 +40,17 @@ import java.util.HashMap;
  * This class represents a standard isotropic damage proposed by de Borst using Mazars equivalent strain.<br>
  * See article: A unified framework for concrete damage and fractuire models including size effects by Rene de Borst and
  * Miguel A. Gutierrez, in International Journal of Fracture, vol 95, pp 261-277, 1999.
- * @author Samuel Silva Penna
- * @since 25/05/2010
+ * @author Bruna Caroline and Lívia Ramos
+ * @since 219/04/2020
  */
 public class SlfiCmSiDamageMazarsCyclic extends SlfiCmSiDamageMazars implements Serializable {
 
   private static final long serialVersionUID = 1L;
 
+  /** Strain on the reload point. */
   public static final String STRAIN_RELOAD = "STRAIN_RELOAD";
   
+  /** Loading function rate. */
   public static final String LOADING_FUNCTION_POINT = "LOADING_FUNCTION_POINT";
   
   private double tol = 0.000000001;
@@ -88,7 +88,11 @@ public class SlfiCmSiDamageMazarsCyclic extends SlfiCmSiDamageMazars implements 
     double kp = kcur - kprev;
     double fp = f - ((Double) previous.get(SlfiCmSiDamageMazars.LOADING_FUNCTION));
     // NEW
-    cv.put(SlfiCmLemaitreChabocheCyclic.LOADING_FUNCTION_POINT, fp);
+    cv.put(SlfiCmSiDamageMazarsCyclic.LOADING_FUNCTION_POINT, fp);
+    if(mat.getDamageLaw().getInelasticLawValues() == null) {
+      HashMap<String, Double> inelasticLawValues = new HashMap<String, Double>();
+      mat.getDamageLaw().setInelasticLawValues(inelasticLawValues);
+    }
     //
     
     double[] consVar = new double[3];
@@ -137,8 +141,7 @@ public class SlfiCmSiDamageMazarsCyclic extends SlfiCmSiDamageMazars implements 
           
         cv.put(SlfiCmSiDamageMazarsCyclic.STRAIN_RELOAD, curEqvStrain);
       } else {
-        HashMap<String, Double> inelasticLawValues = mat.getDamageLaw().getInelasticLawValues();
-        inelasticLawValues.put(SlfiCmSiDamageMazarsCyclic.STRAIN_RELOAD, reloadPrevEqvStrain);
+        mat.getDamageLaw().getInelasticLawValues().put(SlfiCmSiDamageMazarsCyclic.STRAIN_RELOAD, reloadPrevEqvStrain);
         curSDamage = mat.getDamageLaw().getAuxDamageReload(curEqvStrain, kcur);
         curTDamage = mat.getDamageLaw().getAuxInelasticModulusReload(curEqvStrain, kcur);
       }
