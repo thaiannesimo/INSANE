@@ -99,7 +99,7 @@ public class PhaseFieldFemAssembler extends FemAssembler {
    * Method that returns the last displacement positive equation.
    * @return integer that represents the number of displacements positive equations.
    */
-  public int getNumOfDispPositiveEquations() {
+  public int getLastDispPositiveEquations() {
     return lastDispPositiveEquation;
   }
 
