@@ -59,6 +59,8 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
   
   public static final String HARDENING_SOFTENING_POTENTIAL = "HARDENING_SOFTENING_POTENTIAL";
 
+  private double tol = 0.000000001;
+  
   /** Constructs this Constitutive Model. */
   public SlfiCmSiDamageMazars() {
 
@@ -188,19 +190,19 @@ public class SlfiCmSiDamageMazars extends IsotropicConstitutiveModelFilter imple
     double kp = kcur - kprev;
     double fp = f - ((Double) previous.get(SlfiCmSiDamageMazars.LOADING_FUNCTION));
 
-    if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
+    if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && (fp > 0.0 || Math.abs(fp) < tol) && Math.abs(kcur - k0) < tol) {
       // Elastic behavior
       curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
       curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
-    } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
+    } else if (Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && Math.abs(fp) < tol || Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && fp > 0.0) {
       // Loading with damage
       curSDamage = ((Damageable) mat).getDamage(curEqvStrain);
       curTDamage = ((Damageable) mat).getInelasticModulus(curEqvStrain);
-    } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
+    } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp < 0.0) {
       // Unloading
       curSDamage = prevSDamage;
       curTDamage = 0.0;
-    } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
+    } else if ((f < 0.0 || Math.abs(f) < tol) && Math.abs(kp) < tol && fp > 0.0 && Math.abs(kcur - k0) > tol) {
       // Reloading
       curSDamage = prevSDamage;
       curTDamage = 0.0;
