@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreCha
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.LemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamage;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamageElastic;
+import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsDamageLinearFocus;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsLemaitreMicropolarMaterial;
 import br.ufmg.dees.insane.materialmedia.material.damageablematerial.MazarsMaterial;
@@ -65,6 +66,8 @@ import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngra
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffeaModified;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffeaModifiedElastic;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffeaModifiedLinearFocus;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffeaModifiedLinearMovingFocus;
+import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmCarreiraIngraffeaModifiedLinearMovingFocusEpsFixed;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmPopovicsIngraffeaModified;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmPopovicsIngraffeaModifiedMovingFocalPoint;
 import br.ufmg.dees.insane.materialmedia.material.fmbmaterials.FmbmShearMaterial;
@@ -378,6 +381,8 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new FmbmCarreiraIngraffeaLinearFocus(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
     imats.add(new FmbmCarreiraIngraffeaLinearMovingFocus(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
     imats.add(new FmbmCarreiraIngraffeaLinearMovingFocusEpsFixed(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05));
+    imats.add(new FmbmCarreiraIngraffeaModifiedLinearMovingFocus(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 1.0, 0.0, 0.0, 0.0, 0.0));
+    imats.add(new FmbmCarreiraIngraffeaModifiedLinearMovingFocusEpsFixed(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 1.0, 0.0, 0.0, 0.0, 0.0));
     imats.add(new FmbmCarreiraIngraffeaModified(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 1.0));
     imats.add(new FmbmCarreiraIngraffeaModifiedElastic(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 1.0));
     imats.add(new FmbmCarreiraIngraffeaModifiedLinearFocus(20000.0, 0.2, 0.05, 0.00002, 20.0, 2.0, 0.002, 0.05, 1.0, 0.0, 0.0, 0.0, 0.0));
@@ -390,6 +395,7 @@ public abstract class Material implements Serializable, Documentable {
     imats.add(new FmbmTrilinear(20000.0, 0.2, 2000.0, 20.0, 2.0, 1.0, 0.001, 3.57, 0.05));
     imats.add(new MazarsDamage(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));
     imats.add(new MazarsDamageElastic(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));
+    imats.add(new MazarsDamageLinearFocus(28000.0, 0.2, 0.995, 0.655, 8000.0, 1050.0, 0.00007));
     imats.add(new MazarsMicropolarDamage());
     imats.add(new MazarsMicropolarMaterial());
     imats.add(new DeBorstMaterial(20000.0, 0.2, 0.05));
@@ -534,6 +540,12 @@ public abstract class Material implements Serializable, Documentable {
     if (FmbmCarreiraIngraffeaLinearMovingFocusEpsFixed.class.getSimpleName().equals(mat)) {
       material = new FmbmCarreiraIngraffeaLinearMovingFocusEpsFixed();
     }
+    if (FmbmCarreiraIngraffeaModifiedLinearMovingFocus.class.getSimpleName().equals(mat)) {
+      material = new FmbmCarreiraIngraffeaModifiedLinearMovingFocus();
+    }
+    if (FmbmCarreiraIngraffeaModifiedLinearMovingFocusEpsFixed.class.getSimpleName().equals(mat)) {
+      material = new FmbmCarreiraIngraffeaModifiedLinearMovingFocusEpsFixed();
+    }
     if (FmbmCarreiraIngraffeaElastic.class.getSimpleName().equals(mat)) {
       material = new FmbmCarreiraIngraffeaElastic();
     }
@@ -600,6 +612,9 @@ public abstract class Material implements Serializable, Documentable {
     }
     if (MazarsDamageElastic.class.getSimpleName().equals(mat)) {
       material = new MazarsDamageElastic();
+    }
+    if (MazarsDamageLinearFocus.class.getSimpleName().equals(mat)) {
+      material = new MazarsDamageLinearFocus();
     }
     if (MazarsModifiedDamage.class.getSimpleName().equals(mat)) {
       material = new MazarsModifiedDamage();
@@ -827,6 +842,9 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof MazarsDamageElastic) {
       return MazarsDamageElastic.class.getSimpleName();
     }
+    if (mat instanceof MazarsDamageLinearFocus) {
+      return MazarsDamageLinearFocus.class.getSimpleName();
+    }
     if (mat instanceof MazarsMicropolarDamage) {
       return MazarsMicropolarDamage.class.getSimpleName();
     }
@@ -1043,6 +1061,12 @@ public abstract class Material implements Serializable, Documentable {
     if (mat instanceof FmbmCarreiraIngraffeaLinearMovingFocusEpsFixed) {
       return false;
     }
+    if (mat instanceof FmbmCarreiraIngraffeaModifiedLinearMovingFocus) {
+      return false;
+    }
+    if (mat instanceof FmbmCarreiraIngraffeaModifiedLinearMovingFocusEpsFixed) {
+      return false;
+    }
     if (mat instanceof FmbmCarreiraIngraffeaModified) {
       return false;
     }
@@ -1072,6 +1096,9 @@ public abstract class Material implements Serializable, Documentable {
       return false;
     }
     if (mat instanceof MazarsDamageElastic) {
+      return false;
+    }
+    if (mat instanceof MazarsDamageLinearFocus) {
       return false;
     }
     if (mat instanceof MazarsMicropolarDamage) {

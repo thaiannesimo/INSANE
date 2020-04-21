@@ -98,6 +98,16 @@ public abstract class MazarsDamageCyclic extends Material implements  Damageable
   /** The zero value of this Material. */
   private static final double ZERO = 0.000000001;
   
+  /**
+   * Stress on the focal point.
+   */
+  public static final String S_FOCAL_1 = "S_FOCAL_1";
+  
+  /**
+   * Stain on the focal point.
+   */
+  public static final String EPS_FOCAL_1 = "EPS_FOCAL_1";
+  
   private double eps0;
   private double sigma0;
 
@@ -134,7 +144,28 @@ public abstract class MazarsDamageCyclic extends Material implements  Damageable
     // this.setMaterialValues(MazarsDamage.BETHA, betha);
     this.setMaterialValues(MazarsDamageCyclic.KAPPA_0, ko);
   }
+  /** Method to calculate sigma Monotonic.
+   * @param eps current strain
+   * @return sigma current stress
+   */
+  public double getSigmaMonotonic(double eps) {
+    double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
+    double sigma = 0.0;
+    double k0 = this.getMaterialValues(MazarsDamageCyclic.KAPPA_0).doubleValue();
+    double aT = this.getMaterialValues(MazarsDamageCyclic.ALPHA_T).doubleValue();
+    double bT = this.getMaterialValues(MazarsDamageCyclic.BETHA_T).doubleValue();
+    double aC = this.getMaterialValues(MazarsDamageCyclic.ALPHA_C).doubleValue();
+    double bC = this.getMaterialValues(MazarsDamageCyclic.BETHA_C).doubleValue();
+    double alphaTs = this.getMaterialValues(MazarsDamageCyclic.ALPHA_TS).doubleValue();
+    double alphaCs = this.getMaterialValues(MazarsDamageCyclic.ALPHA_CS).doubleValue();
+    double dSt = this.getDamageS(eps, aT, bT, k0);
+    double dSc = this.getDamageS(eps, aC, bC, k0);
+    double damage = alphaTs * dSt + alphaCs * dSc;
 
+    sigma = (1.0 - damage) * e0 * eps;
+    
+    return sigma;  
+  }
   
   /** Method that return the auxiliar damage on an unload curve.
    * @param eps current uniaxial strain.

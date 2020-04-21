@@ -3635,6 +3635,16 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
               text = xmlElement.getText().trim();
               mat.setMaterialValues(FractureMechanicsBasedMaterials.R, Double.parseDouble(text));
             }
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "R_FACTOR_UNLOAD"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.R_FACTOR_UNLOAD, Double.parseDouble(text));
+            }
+            xmlElement = materialNode.getFirstChildWithName(new QName(ns, "R_FACTOR_RELOAD"));
+            if (!(xmlElement == null)) {
+              text = xmlElement.getText().trim();
+              mat.setMaterialValues(FractureMechanicsBasedMaterials.R_FACTOR_RELOAD, Double.parseDouble(text));
+            }
             xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K_REF"));
             if (!(xmlElement == null)) {
               text = xmlElement.getText().trim();
