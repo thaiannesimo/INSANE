@@ -47,8 +47,25 @@ public class PlanePhaseField extends Plane {
   
   @Override
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-    // TODO Auto-generated method stub
-    return null;
+    int nNos = d.getNumCol();
+    IMatrix dG = new IMatrix(2, d.getNumCol());
+    IMatrix b = new IMatrix(6, (3 * nNos));
+    IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
+    dG.mul(j1, d);
+    for (int i = 0; i < nNos; i++) {
+      b.setElement(0, (2 * i), dG.getElement(0, i));
+      b.setElement(1, ((2 * i) + 1), dG.getElement(1, i));
+      b.setElement(2, (2 * i), dG.getElement(1, i));
+      b.setElement(2, ((2 * i) + 1), dG.getElement(0, i));
+    }
+    for (int i = 0; i < nNos; i++) {
+      int column = 2 * nNos + i;
+      b.setElement(3, column, n.getElement(i));
+      b.setElement(4, column, dG.getElement(0, i));
+      b.setElement(5, column, dG.getElement(1, i));
+    }
+    return b;
+
   }
 
   @Override
