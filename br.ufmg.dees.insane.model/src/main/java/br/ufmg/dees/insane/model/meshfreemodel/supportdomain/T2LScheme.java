@@ -64,14 +64,25 @@ public class T2LScheme extends SupportNodesStrategy {
 
     //Initialization of the face
     Face face = null;
+    Edge edge = null;
 
     //Boolean for the condition of point inside the face
     boolean isInsideFace = false;
-
+    boolean isInsideEdge = false;
+    
     //Search for the face associated to this integration point
     if (dg.getMeshFreeValues().containsKey(Degeneration.FACE_ID)) {
       face = domainTopology.getFace((String) dg.getMeshFreeValues().get(Degeneration.FACE_ID));
-      isInsideFace = true;
+      //Loop over the edges of the topological structure
+      ListIterator<Edge> edges = domainTopology.getEdgesList().listIterator();
+      while (edges.hasNext() && !isInsideEdge) {
+        edge = edges.next();
+        //Check if the degeneration lies on the edge
+        isInsideEdge = edge.isPointOnEdge(dg.getRepresentation().getCartesianCoords());
+      } //End if condition on face ID
+      if (!isInsideEdge) {
+        isInsideFace = true;
+      }
     } else {
       Vertex aux = new Vertex();
       aux.setCoords(dg.getRepresentation().getCartesianCoords());
@@ -83,64 +94,47 @@ public class T2LScheme extends SupportNodesStrategy {
         isInsideFace = aux.isInsideWn(face);
       }
     }
-    
     /*
      * If a face is found use its vertices as support nodes of the degeneration, otherwise 
      * check if the degeneration lies on an edge. It also use as support nodes the three 
      * additional vertices of the adjacent faces.
      */
     if (isInsideFace) {
-      List<Vertex> vertex2l = new ArrayList<Vertex>();
-      ListIterator<Vertex> verticesFace = face.getVertices().listIterator();
-      while (verticesFace.hasNext()) {
-        Vertex vertexFace = (Vertex) verticesFace.next();
-        ListIterator<Edge> edgesFace = domainTopology.getEdges(vertexFace).listIterator();
-        while (edgesFace.hasNext()) {
-          Edge edgeFace = (Edge) edgesFace.next();
-          vertex2l.add(edgeFace.getVStart());
-          vertex2l.add(edgeFace.getVEnd());
-        }
-      }
-      vertex2l = vertex2l.stream().distinct().collect(Collectors.toList());
+      List<Vertex> vertex2l = this.findVertex2L(face, domainTopology);
       for (Vertex vertexFace : vertex2l) {
         sd.addNode((MeshfreeNode) vertexFace.getValue(MeshfreeModel.NODE));
       }
     } else {
-      boolean isInsideEdge = false;
-      //Loop over the edges of the topological structure
-      ListIterator<Edge> edges = domainTopology.getEdgesList().listIterator();
-      Edge edge = null;
-      while (edges.hasNext() && !isInsideEdge) {
-        edge = edges.next();
-        //Check if the degeneration lies on the edge
-        isInsideEdge = edge.isPointOnEdge(dg.getRepresentation().getCartesianCoords());
-      } //End if condition on face ID
-
       /*
        * If an edge is found use the vertices belonging to the faces that contain such 
        * edge to form the support domain, otherwise check if the degeneration lies on a 
        * vertex.
        */
       if (isInsideEdge) {
-        //Iteration over the list of faces containing this edge
-        List<Vertex> vertex2l = new ArrayList<Vertex>();
+        isInsideEdge = false;
         Vertex vertexStart = edge.getVStart();
         Vertex vertexEnd = edge.getVEnd();
-        ListIterator<Edge> edgesVStart = domainTopology.getEdges(vertexStart).listIterator();
-        while (edgesVStart.hasNext()) {
-          Edge edgeVStart = (Edge) edgesVStart.next();
-          vertex2l.add(edgeVStart.getVStart());
-          vertex2l.add(edgeVStart.getVEnd());
-        }
-        ListIterator<Edge> edgesVEnd = domainTopology.getEdges(vertexEnd).listIterator();
-        while (edgesVEnd.hasNext()) {
-          Edge edgeVEnd = (Edge) edgesVEnd.next();
-          vertex2l.add(edgeVEnd.getVStart());
-          vertex2l.add(edgeVEnd.getVEnd());
-        }
-        vertex2l = vertex2l.stream().distinct().collect(Collectors.toList());
-        for (Vertex vertexEdge : vertex2l) {
-          sd.addNode((MeshfreeNode) vertexEdge.getValue(MeshfreeModel.NODE));
+        // If the edge is in a border, the support domain is only the two vertex
+        if (edge.isOuter()) {
+          ListIterator<Vertex> verticesFace = face.getVertices().listIterator();
+          while (verticesFace.hasNext()) {
+            Vertex vertexFace = (Vertex) verticesFace.next();
+            sd.addNode((MeshfreeNode) vertexFace.getValue(MeshfreeModel.NODE));
+          }
+//          sd.addNode((MeshfreeNode) vertexStart.getValue(MeshfreeModel.NODE));
+//          sd.addNode((MeshfreeNode) vertexEnd.getValue(MeshfreeModel.NODE));
+        } else {
+          Face faceLeft = edge.getLeftHalfEdge().getLoop().getFace();
+          Face faceRight = edge.getRightHalfEdge().getLoop().getFace();
+          List<Vertex> vertexLeft = this.findVertex2L(faceLeft, domainTopology);
+          List<Vertex> vertex2l = this.findVertex2L(faceRight, domainTopology);
+          for (Vertex vertexEdgeLeft : vertexLeft) {
+            vertex2l.add(vertexEdgeLeft);
+          }
+          vertex2l = vertex2l.stream().distinct().collect(Collectors.toList());
+          for (Vertex vertex : vertex2l) {
+            sd.addNode((MeshfreeNode) vertex.getValue(MeshfreeModel.NODE));
+          }
         }
       } else {
         boolean isOnVertex = false;
@@ -177,4 +171,21 @@ public class T2LScheme extends SupportNodesStrategy {
       }
     } //End if condition on boolean isInsideFace
   } //End of method findSupportDomain
+  
+  public List<Vertex> findVertex2L(Face face, HalfEdgeDataStructure domainTopology) {
+    List<Vertex> vertex2l = new ArrayList<Vertex>();
+    ListIterator<Vertex> verticesFace = face.getVertices().listIterator();
+    while (verticesFace.hasNext()) {
+      Vertex vertexFace = (Vertex) verticesFace.next();
+      ListIterator<Edge> edgesFace = domainTopology.getEdges(vertexFace).listIterator();
+      while (edgesFace.hasNext()) {
+        Edge edgeFace = (Edge) edgesFace.next();
+        vertex2l.add(edgeFace.getVStart());
+        vertex2l.add(edgeFace.getVEnd());
+      }
+    }
+    vertex2l = vertex2l.stream().distinct().collect(Collectors.toList());
+    return vertex2l;
+  }
+  
 }

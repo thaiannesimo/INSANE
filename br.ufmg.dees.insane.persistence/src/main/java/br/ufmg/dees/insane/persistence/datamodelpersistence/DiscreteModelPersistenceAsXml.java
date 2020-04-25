@@ -105,6 +105,10 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawSouza
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemmodel.BemModel;
+import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
+import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
+import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteAreaValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteDomainValue;
@@ -113,10 +117,15 @@ import br.ufmg.dees.insane.model.discretevalues.DiscretePointValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteVolumeValue;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
+import br.ufmg.dees.insane.model.femmodel.element.FrameElement;
+import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
+import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
@@ -164,7 +173,6 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.Map.Entry;
 import java.util.Observable;
-import java.util.Set;
 import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
@@ -204,16 +212,6 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
    * The child for the discrete model parameters.
    */
   protected OMElement elmDiscreteModelParameters;
-  
-  /**
-   * The element list for replacement in the coupled meshfree-fem model
-   */
-  protected Set<String> elementListForReplacement;
-
-  /**
-   * The dataModelPersistence used in the coupled meshfree-fem model
-   */
-  protected DataModelPersistenceAsXml dataModelPersistence;  
 
   /**
    * Integer used in the update method.
@@ -436,64 +434,66 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
       } //End of <ShapeFunction>
 
-      //Read the <SupportNodesSelection>
-      OMElement elmSuppNodes = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesSelection"));
-      if (!(elmSuppNodes == null)) {
-        text = elmSuppNodes.getAttributeValue(new QName(null, "type")).trim();
-        //Instance of the selection strategy
-        SupportNodesStrategy supportNodesStrategy = SupportNodesStrategy.createInstance(text);
-        supportNodesStrategy.setLabel("default");
-
-        //Adding the selection strategy to the discrete model
-        this.discreteModel.addSupportNodesStrategy(supportNodesStrategy);
-//        this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
-
-        if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
-
-          //Read <InfluenceDomainsList>
-          OMElement elmInfluenceDomainsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
-          Iterator<OMElement> influenceDomainsIterator = elmInfluenceDomainsList.getChildElements();
-          while (influenceDomainsIterator.hasNext()) {
-            OMElement elmInfluenceDomain = influenceDomainsIterator.next();
-            InfluenceDomain influenceDomain = InfluenceDomain.createInstance(elmInfluenceDomain.getAttributeValue(new QName(null, "type")));
-            influenceDomain.setLabel(elmInfluenceDomain.getAttributeValue(new QName(null, "label")));
-            if (influenceDomain instanceof Radial) {
-              double radius = Double.parseDouble(elmInfluenceDomain.getFirstChildWithName(new QName(ns, "Radius")).getText().trim());
-              ((Radial) influenceDomain).setRadius(radius);
-            }
-            this.discreteModel.getInfluenceDomainsList().put(influenceDomain.getLabel(), influenceDomain);
-          } //End <InfluenceDomainsList>
-
-          if (elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList")) != null) {
-            OMElement elmProtectedSegmentsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList"));
-            Iterator<OMElement> protectedSegmentsIterator = elmProtectedSegmentsList.getChildElements();
-            while (protectedSegmentsIterator.hasNext()) {
-              OMElement elmProtectedSegment = protectedSegmentsIterator.next();
-              text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "FirstPoint")).getText().trim();
-              StringTokenizer stk = new StringTokenizer(text);
-              IPoint3d point = new IPoint3d();
-              point.setX(Double.parseDouble(stk.nextToken().trim()));
-              point.setY(Double.parseDouble(stk.nextToken().trim()));
-              point.setZ(Double.parseDouble(stk.nextToken().trim()));
-              Segment segment = new Segment();
-              segment.setFirstPoint(point);
-
-              text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "SecondPoint")).getText().trim();
-              stk = new StringTokenizer(text);
-              point = new IPoint3d();
-              point.setX(Double.parseDouble(stk.nextToken().trim()));
-              point.setY(Double.parseDouble(stk.nextToken().trim()));
-              point.setZ(Double.parseDouble(stk.nextToken().trim()));
-              segment = new Segment();
-              segment.setSecondPoint(point);
-
-              ((InfluenceDomainsStrategy) supportNodesStrategy).addProtectedSegment(segment);
-            }
-
-          }
-        }
-
-      } //End <SupportNodesSelection>
+      this.fillSupportNodeSelection(elmDiscreteModelParameters, ns);
+      
+//      //Read the <SupportNodesSelection>
+//      OMElement elmSuppNodes = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesSelection"));
+//      if (!(elmSuppNodes == null)) {
+//        text = elmSuppNodes.getAttributeValue(new QName(null, "type")).trim();
+//        //Instance of the selection strategy
+//        SupportNodesStrategy supportNodesStrategy = SupportNodesStrategy.createInstance(text);
+//        supportNodesStrategy.setLabel("default");
+//
+//        //Adding the selection strategy to the discrete model
+//        this.discreteModel.addSupportNodesStrategy(supportNodesStrategy);
+////        this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
+//
+//        if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
+//
+//          //Read <InfluenceDomainsList>
+//          OMElement elmInfluenceDomainsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
+//          Iterator<OMElement> influenceDomainsIterator = elmInfluenceDomainsList.getChildElements();
+//          while (influenceDomainsIterator.hasNext()) {
+//            OMElement elmInfluenceDomain = influenceDomainsIterator.next();
+//            InfluenceDomain influenceDomain = InfluenceDomain.createInstance(elmInfluenceDomain.getAttributeValue(new QName(null, "type")));
+//            influenceDomain.setLabel(elmInfluenceDomain.getAttributeValue(new QName(null, "label")));
+//            if (influenceDomain instanceof Radial) {
+//              double radius = Double.parseDouble(elmInfluenceDomain.getFirstChildWithName(new QName(ns, "Radius")).getText().trim());
+//              ((Radial) influenceDomain).setRadius(radius);
+//            }
+//            this.discreteModel.getInfluenceDomainsList().put(influenceDomain.getLabel(), influenceDomain);
+//          } //End <InfluenceDomainsList>
+//
+//          if (elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList")) != null) {
+//            OMElement elmProtectedSegmentsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList"));
+//            Iterator<OMElement> protectedSegmentsIterator = elmProtectedSegmentsList.getChildElements();
+//            while (protectedSegmentsIterator.hasNext()) {
+//              OMElement elmProtectedSegment = protectedSegmentsIterator.next();
+//              text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "FirstPoint")).getText().trim();
+//              StringTokenizer stk = new StringTokenizer(text);
+//              IPoint3d point = new IPoint3d();
+//              point.setX(Double.parseDouble(stk.nextToken().trim()));
+//              point.setY(Double.parseDouble(stk.nextToken().trim()));
+//              point.setZ(Double.parseDouble(stk.nextToken().trim()));
+//              Segment segment = new Segment();
+//              segment.setFirstPoint(point);
+//
+//              text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "SecondPoint")).getText().trim();
+//              stk = new StringTokenizer(text);
+//              point = new IPoint3d();
+//              point.setX(Double.parseDouble(stk.nextToken().trim()));
+//              point.setY(Double.parseDouble(stk.nextToken().trim()));
+//              point.setZ(Double.parseDouble(stk.nextToken().trim()));
+//              segment = new Segment();
+//              segment.setSecondPoint(point);
+//
+//              ((InfluenceDomainsStrategy) supportNodesStrategy).addProtectedSegment(segment);
+//            }
+//
+//          }
+//        }
+//
+//      } //End <SupportNodesSelection>
       
       //Read <SupportNodesStrategiesList>
       OMElement elmSuppNodesStrategiesList = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "SupportNodesStrategiesList"));
@@ -597,6 +597,72 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     } //End of <DiscreteModelParameters>
 
+  }
+  
+  /**
+   * Fill the supporte node selection.
+   * @param omElement the child of the XML input file defining the attributes on the geometry
+   * @param ns the namespace
+   */
+  public void fillSupportNodeSelection(OMElement omElement, String ns) {
+    String text;
+    //Read the <SupportNodesSelection>
+    OMElement elmSuppNodes = omElement.getFirstChildWithName(new QName(ns, "SupportNodesSelection"));
+    if (!(elmSuppNodes == null)) {
+      text = elmSuppNodes.getAttributeValue(new QName(null, "type")).trim();
+      //Instance of the selection strategy
+      SupportNodesStrategy supportNodesStrategy = SupportNodesStrategy.createInstance(text);
+      supportNodesStrategy.setLabel("default");
+
+      //Adding the selection strategy to the discrete model
+      this.discreteModel.addSupportNodesStrategy(supportNodesStrategy);
+//      this.discreteModel.setSupportNodesStrategy(supportNodesStrategy);
+
+      if (supportNodesStrategy instanceof InfluenceDomainsStrategy) {
+
+        //Read <InfluenceDomainsList>
+        OMElement elmInfluenceDomainsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "InfluenceDomainsList"));
+        Iterator<OMElement> influenceDomainsIterator = elmInfluenceDomainsList.getChildElements();
+        while (influenceDomainsIterator.hasNext()) {
+          OMElement elmInfluenceDomain = influenceDomainsIterator.next();
+          InfluenceDomain influenceDomain = InfluenceDomain.createInstance(elmInfluenceDomain.getAttributeValue(new QName(null, "type")));
+          influenceDomain.setLabel(elmInfluenceDomain.getAttributeValue(new QName(null, "label")));
+          if (influenceDomain instanceof Radial) {
+            double radius = Double.parseDouble(elmInfluenceDomain.getFirstChildWithName(new QName(ns, "Radius")).getText().trim());
+            ((Radial) influenceDomain).setRadius(radius);
+          }
+          this.discreteModel.getInfluenceDomainsList().put(influenceDomain.getLabel(), influenceDomain);
+        } //End <InfluenceDomainsList>
+
+        if (elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList")) != null) {
+          OMElement elmProtectedSegmentsList = elmSuppNodes.getFirstChildWithName(new QName(ns, "ProtectedSegmentsList"));
+          Iterator<OMElement> protectedSegmentsIterator = elmProtectedSegmentsList.getChildElements();
+          while (protectedSegmentsIterator.hasNext()) {
+            OMElement elmProtectedSegment = protectedSegmentsIterator.next();
+            text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "FirstPoint")).getText().trim();
+            StringTokenizer stk = new StringTokenizer(text);
+            IPoint3d point = new IPoint3d();
+            point.setX(Double.parseDouble(stk.nextToken().trim()));
+            point.setY(Double.parseDouble(stk.nextToken().trim()));
+            point.setZ(Double.parseDouble(stk.nextToken().trim()));
+            Segment segment = new Segment();
+            segment.setFirstPoint(point);
+
+            text = elmProtectedSegment.getFirstChildWithName(new QName(ns, "SecondPoint")).getText().trim();
+            stk = new StringTokenizer(text);
+            point = new IPoint3d();
+            point.setX(Double.parseDouble(stk.nextToken().trim()));
+            point.setY(Double.parseDouble(stk.nextToken().trim()));
+            point.setZ(Double.parseDouble(stk.nextToken().trim()));
+            segment = new Segment();
+            segment.setSecondPoint(point);
+
+            ((InfluenceDomainsStrategy) supportNodesStrategy).addProtectedSegment(segment);
+          }
+
+        }
+      }
+    } //End <SupportNodesSelection>    
   }
 
   /**
@@ -727,6 +793,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               ((MeshfreeNode) node).setVertex(vertex);
               //Set the node into the vertex
               vertex.setValue(MeshfreeModel.NODE, node);
+            } else {
+              if (this.discreteModel instanceof CoupledSmoothedPimMeshfreeFemModel || this.discreteModel instanceof CoupledMeshfreeFemModel) {
+                Vertex vertex = this.discreteModel.getDomainTopology().getVertex(label);
+                //Set the vertex into the node
+                ((MeshfreeNode) node).setVertex(vertex);
+                //Set the node into the vertex
+                vertex.setValue(MeshfreeModel.NODE, node);
+              }
             }
 
             //The <InfluenceDomain>
@@ -1397,7 +1471,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     //Initialization of the child for the discrete model
     this.elmDiscreteModel = fac.createOMElement("DiscreteModel", Persistence.getOmNs());
-    elmDiscreteModel.addAttribute("model", this.discreteModel.getClass().getSimpleName(), null);
+    elmDiscreteModel.addAttribute("class", this.discreteModel.getClass().getSimpleName(), null);
     Persistence.getRoot().addChild(elmDiscreteModel);
 
     //Fill the <DiscreteModelParameters>
@@ -1423,6 +1497,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
     //Fill the <IntegrationDomainsList>
     this.fillFileFromIntegrationDomainsInputData();
+    
+    if (this.discreteModel instanceof CoupledSmoothedPimMeshfreeFemModel || this.discreteModel instanceof CoupledMeshfreeFemModel) {
+      this.fillFileFromElementsInputData();
+    }
 
     //Fill the <RestraintList>
     this.fillFileFromRestraints();
@@ -3426,7 +3504,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
         //Constitutive model
         OMElement elmConstMod = fac.createOMElement("ConstitutiveModel", Persistence.getOmNs());
-        elmConstMod.addChild(fac.createOMText(((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL)).getClass().getSimpleName()));
+        elmConstMod.addChild(fac.createOMText(((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL)).getLabel()));
+//        elmConstMod.addChild(fac.createOMText(((ConstitutiveModel) face.getValue(DataModel.CONSTITUTIVE_MODEL)).getClass().getSimpleName()));
         elmFace.addChild(elmConstMod);
 
         //Degeneration
@@ -3760,7 +3839,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
           //Set the <ConstitutiveModel>
           OMElement elmConstMod = fac.createOMElement("ConstitutiveModel", Persistence.getOmNs());
-          elmConstMod.addChild(fac.createOMText(intCell.getConstitutiveModel().getClass().getSimpleName()));
+          elmConstMod.addChild(fac.createOMText(intCell.getConstitutiveModel().getLabel()));
+//          elmConstMod.addChild(fac.createOMText(intCell.getConstitutiveModel().getClass().getSimpleName()));
           elmIntCell.addChild(elmConstMod);
 
           //Set the <Degeneration>
@@ -4102,6 +4182,191 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
   }
 
+  /**
+   * This Method fill a xml file with nodes output data.
+   */
+  public void fillFileFromElementsInputData() {
+    try {
+      // Creating formator
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+
+      // All the objects which will be serializes are referenced here
+      OMFactory fac = Persistence.getFac();
+
+      Element elm;
+
+      // ***ELEMENTS TREE***
+
+      // Creating element "ElementList"
+      OMElement elmElementList = fac.createOMElement("ElementList", Persistence.getOmNs());
+      elmDiscreteModel.addChild(elmElementList);
+
+      // Creating elements "Element"
+      ListIterator<Element> elms = this.discreteModel.getElementsList().listIterator();
+      while (elms.hasNext()) {
+        // elm = elms.next();
+        // OMElement elmElement = fac.createOMElement("Element",
+        // omNs);
+        // if (elm instanceof FrameElement) {
+        // String auxShape = elm.getShape().getClass().getSimpleName();
+        // //INCLUSAO!
+        // elmElement.addAttribute("class", "" + elm.getClass().getSimpleName()
+        // + "." + auxShape, null); //INCLUSAO!
+        // //elmElement.addAttribute("class", "" +
+        // elm.getClass().getSimpleName(), null); //EXCLUSAO!
+        // } else {
+        // if (model instanceof BemModel && ((BemElement) elm).isInternal()) {
+        // elmElement.addAttribute("class", "" +
+        // elm.getClass().getSuperclass().getSimpleName() + "." + "BemCell" +
+        // "." + elm.getShape().getClass().getSimpleName(), null);
+        // } else {
+        // elmElement.addAttribute("class", "" +
+        // elm.getClass().getSuperclass().getSimpleName() + "." +
+        // elm.getClass().getSimpleName() + "." +
+        // elm.getShape().getClass().getSimpleName(), null);
+        // }
+        // }
+
+        elm = elms.next();
+        OMElement elmElement = fac.createOMElement("Element", Persistence.getOmNs());
+        String auxShape = elm.getShape().getClass().getSimpleName(); // T3
+        String auxClass = elm.getClass().getSimpleName(); //Triangular
+        String auxSuperClass = elm.getClass().getSuperclass().getSimpleName(); //ParametricElement
+        elmElement.addAttribute("class", "" + auxSuperClass + "." + auxClass + "." + auxShape , null);
+        elmElement.addAttribute("label", "" + elm.getLabel(), null);
+        if (elm.getInfo() != null) {
+          elmElement.addAttribute("info", "" + elm.getInfo(), null);
+        }
+        elmElementList.addChild(elmElement);
+
+        // Creating element "Incidence"
+        OMElement elmIncidence = fac.createOMElement("Incidence", Persistence.getOmNs());
+        ListIterator<ElementNode> elementNodes = elm.getIncidence().listIterator();
+        while (elementNodes.hasNext()) {
+          ElementNode en = elementNodes.next();
+          elmIncidence.addChild(fac.createOMText(String.valueOf(en.getNode().getLabel())));
+          if (elementNodes.hasNext()) {
+            elmIncidence.addChild(fac.createOMText(" "));
+          }
+          elmElement.addChild(elmIncidence);
+        }
+
+        // Creating element "AnalysisModel"
+        OMElement elmElementAnalysisModel = fac.createOMElement("AnalysisModel", Persistence.getOmNs());
+        elmElementAnalysisModel.addChild(fac.createOMText(elm.getAnalysisModel().getLabel()));
+        elmElement.addChild(elmElementAnalysisModel);
+
+        // Creating element "ProblemDriver"
+        OMElement elmElementProblemDriver = fac.createOMElement("ProblemDriver", Persistence.getOmNs());
+        elmElementProblemDriver.addChild(fac.createOMText(elm.getProblemDriver().getLabel()));
+        elmElement.addChild(elmElementProblemDriver);
+
+        // Creating DOM element "IntegrationOrder"
+        if (elm instanceof ParametricElement) {
+          int[] io = ((ParametricElement) elm).getIntegrationOrder();
+          if (io[0] != 0) {
+            OMElement elmIntegOrder = fac.createOMElement("IntegrationOrder", Persistence.getOmNs());
+            for (int i = 0; i < io.length; i++) {
+              elmIntegOrder.addChild(fac.createOMText(String.valueOf(io[i])));
+              if (i != io.length - 1) {
+                elmIntegOrder.addChild(fac.createOMText(" "));
+              }
+            }
+            elmElement.addChild(elmIntegOrder);
+          }
+        }
+
+        if (!(elm.getConstitutiveModel() == null)) {
+          // Creating element "ConstitutiveModel"
+          OMElement elmElementConstitutiveModel = fac.createOMElement("ConstitutiveModel", Persistence.getOmNs());
+          elmElementConstitutiveModel.addChild(fac.createOMText(elm.getConstitutiveModel().getLabel()));
+          elmElement.addChild(elmElementConstitutiveModel);
+        }
+
+        // Creating element "ElementNodeValues"
+        OMElement elmNodeValues = fac.createOMElement("ElementNodeValues", Persistence.getOmNs());
+        boolean existsElementNodeValues = false;
+        Iterator<ElementNode> enIter = elm.getIncidence().iterator();
+        while (enIter.hasNext()) {
+          ElementNode en = enIter.next();
+
+          // Creating element "Liberations"
+          if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
+            existsElementNodeValues = true;
+            OMElement elmLiberations = fac.createOMElement("Liberations", Persistence.getOmNs());
+            elmLiberations.addAttribute("node", "" + en.getLabel(), null);
+            PointValues pv = en.getElementNodeValues(ElementNode.LIBERATIONS);
+            for (int i = 0; i < pv.getSize(); i++) {
+              elmLiberations.addChild(fac.createOMText(String.valueOf(pv.getBooleanPointValue(i))));
+              if (i != pv.getSize() - 1) {
+                elmLiberations.addChild(fac.createOMText(" "));
+              }
+            }
+            elmNodeValues.addChild(elmLiberations);
+          }
+
+          // Creating element "ElmPreDisplacements"
+          if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+            existsElementNodeValues = true;
+            OMElement elmElmPreDispl = fac.createOMElement("ElmPreDisplacements", Persistence.getOmNs());
+            elmElmPreDispl.addAttribute("node", "" + en.getLabel(), null);
+            PointValues pv = en.getElementNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE);
+            for (int i = 0; i < pv.getSize(); i++) {
+              elmElmPreDispl.addChild(fac.createOMText(String.valueOf(pv.getDoublePointValue(i))));
+              if (i != pv.getSize() - 1) {
+                elmElmPreDispl.addChild(fac.createOMText(" "));
+              }
+            }
+            elmNodeValues.addChild(elmElmPreDispl);
+          }
+
+        }
+        if (existsElementNodeValues) {
+          elmElement.addChild(elmNodeValues);
+        }
+
+        // Creating element "TractionPrescribed"
+        OMElement elmTractionPrescribed = fac.createOMElement("TractionPrescribed", Persistence.getOmNs());
+        boolean existsTractionPrescribed = false;
+        Iterator<ElementNode> enTpIter = elm.getIncidence().iterator();
+        while (enTpIter.hasNext()) {
+          ElementNode en = enTpIter.next();
+
+          // Creating element "ElmBemNode"
+          if (en.elementNodeValuesContainsKey(ElementNode.TRACTION_PRESCRIBED)) {
+            existsTractionPrescribed = true;
+            OMElement elmBemNodeTractionPrescribed = fac.createOMElement("ElmBemNode", Persistence.getOmNs());
+            elmBemNodeTractionPrescribed.addAttribute("BemNode", "" + en.getLabel(), null);
+            PointValues pv = en.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED);
+            for (int i = 0; i < pv.getSize(); i++) {
+              elmBemNodeTractionPrescribed.addChild(fac.createOMText(String.valueOf(pv.getBooleanPointValue(i))));
+              if (i != pv.getSize() - 1) {
+                elmBemNodeTractionPrescribed.addChild(fac.createOMText(" "));
+              }
+            }
+            elmTractionPrescribed.addChild(elmBemNodeTractionPrescribed);
+          }
+        }
+        if (existsTractionPrescribed) {
+          elmElement.addChild(elmTractionPrescribed);
+        }
+
+        // Creating element "ElmDegenerations"
+        OMElement elmElmDegenerations = fac.createOMElement("ElmDegenerations", Persistence.getOmNs());
+        elmElmDegenerations.addChild(fac.createOMText(elm.getDegenerations().get(0).getOriginalLabel()));
+        elmElement.addChild(elmElmDegenerations);
+      }
+      // End of creating elements "Element"
+
+    } catch (Exception e) {
+      System.out.println("Error fill file from elements input data!");
+    }
+  }
+  
+  
   /**
    * Fill the XML file using the analysis output data.
    */
@@ -5701,28 +5966,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.csvBaseFileName = csvBaseFileName;
   }
 
-  /**
-   * The element list for replacement in the model
-   * @return list of element labels
-   */
-  public Set<String> getElementListForReplacement() {
-    return elementListForReplacement;
-  }
 
-  /**
-   * Add new element label in the list
-   * @param elementLabel element label
-   */
-  public void addElementOfElementListForReplacement(String elementLabel) {
-    this.elementListForReplacement.add(elementLabel);
-  }
 
-  /**
-   * Remove element label in the list
-   * @param elementLabel element label
-   */
-  public void removeElementOfElementListForReplacement(String elementLabel) {
-    this.elementListForReplacement.remove(elementLabel);
-  }
-  
+
+
 }

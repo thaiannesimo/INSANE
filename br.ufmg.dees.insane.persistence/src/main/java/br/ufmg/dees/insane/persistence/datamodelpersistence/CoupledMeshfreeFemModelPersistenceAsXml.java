@@ -30,13 +30,14 @@ import br.ufmg.dees.insane.analysismodel.AnalysisModel;
 import br.ufmg.dees.insane.analysismodel.CompositeReinforcedConcrete;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.filter.elastoplasticmodels.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialmedia.constitutivemodel.returnmapping.ReturnMappingAlgorithm;
-import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
 import br.ufmg.dees.insane.model.datamodel.physicalmodel.PhysicalModel;
@@ -47,15 +48,18 @@ import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
-import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromElementsData;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromNodesData;
 
+import com.itextpdf.text.List;
+
+import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.Set;
 import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
@@ -73,8 +77,18 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   /**
    * The discrete model.
    */
+  //private CoupledMeshfreeFemModel coupledDiscreteModel;
+  
   private ReturnMappingAlgorithm returnMappingAlgorithm;
+  
+  private Set<String> elementListForReplacement;
 
+  private HalfEdgeDataStructure heds;
+  
+  private DataModelPersistenceAsXml dataModelPersistence;
+
+  private String saveName;  
+  
   /**
    * Fills the insane coupled meshfree-fem model from the informed file.
    * @param path the path to the file defining the discrete model
@@ -95,20 +109,90 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       System.out.println("Loading the solution");
       this.fillSolutionFromFile(root, ns);
 
-      //Fill the geometric model. Later the geometric model must be associated to a discrete model
-      System.out.println("Loading the geometric model");
-      this.fillGeometricModelFromFile(root, ns);
+      //Fill the elements list for replacement in the coupled meshfree-fem model
+      this.fillElementListForReplacementFromFile(root, ns);
+      if (!this.elementListForReplacement.isEmpty()) {
 
-      //Fill the discrete model
-      System.out.println("Loading the discrete model");
-      this.fillDiscreteModelFromFile(root, ns);
+        saveName = path;
+        
+        //Fill the partial discrete model
+        this.fillPartialDiscreteModelFromFile(root, ns);
+        
+        //Create the half edge data structure
+        this.createHalfEdgeDataStructure(root, ns);
+        
+        //Instance of DataModelPersistence for store the informations about the meshfree region
+        this.createMeshfreeModel(root, ns);
+        
+        //Set the meshfree model in discrete model
+        this.setDiscreteModel(this.dataModelPersistence.getDataManager().getDiscreteModel());
+        
+        //Setting the geometric model into the discrete model
+        this.getDiscreteModel().setDomainTopology(this.heds);
+        
+        OMElement elmDiscreteModel = root.getFirstChildWithName(new QName(ns, "DiscreteModel"));
+        //Fill the nodes list
+        this.getDiscreteModel().getNodesList().clear();
+        this.fillNodesListFromFile(elmDiscreteModel, ns);
 
-      long endTimeTot = System.currentTimeMillis();
-      System.out.println("----------------------------------------------------");
-      System.out.println("Discrete model loaded");
-      System.out.println("Total time:");
-      System.out.println(endTimeTot - startTimeTot + " ms");
-      System.out.println("----------------------------------------------------");
+        //Include the element list in the model
+        this.fillElementsListFromFile(elmDiscreteModel, ns);
+        
+        //Fill the supporte node selection
+        OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
+        this.fillSupportNodeSelection(elmDiscreteModelParameters, ns);
+        
+        //Fill the restraints list 
+        this.fillRestraintsListFromFile(elmDiscreteModel, ns);
+
+        //Fill the loadings list
+        this.fillLoadingsListFromFile(elmDiscreteModel, ns);
+
+        //Fill the scalar functions
+        this.fillScalarFunctionsFromFile(elmDiscreteModel, ns);
+        this.getDiscreteModel().addScalarFunctions(this.getScalarFunctionsList());
+
+        //Fill the loading combinations
+        this.fillLoadCombinationsFromFile(elmDiscreteModel, ns);
+        this.getDiscreteModel().addLoadCombinations(this.getLoadCombinationsList());
+
+        //Remove the objects from list
+        boolean mf;
+        String elemLabel;
+        for (int i = 0; i < this.getDiscreteModel().getElementsList().size(); i++) {
+          mf = false;
+          elemLabel = this.getDiscreteModel().getElementsList().get(i).getLabel();
+          for (String label : this.elementListForReplacement) {
+            if (label.equals(elemLabel)) {
+              mf = true;
+            }
+          }
+          if (mf) {
+            this.getDiscreteModel().getElementsList().remove(this.getDiscreteModel().getElement(elemLabel));
+            i--;
+          } else {
+            this.getDiscreteModel().getIntegrationDomains().remove(this.getDiscreteModel().getIntegrationDomain("SD-"+elemLabel));
+          }
+        }
+        
+        this.writeXmlFile();
+        
+      } else {
+        //Fill the geometric model. Later the geometric model must be associated to a discrete model
+        System.out.println("Loading the geometric model");
+        this.fillGeometricModelFromFile(root, ns);
+  
+        //Fill the discrete model
+        System.out.println("Loading the discrete model");
+        this.fillDiscreteModelFromFile(root, ns);
+  
+        long endTimeTot = System.currentTimeMillis();
+        System.out.println("----------------------------------------------------");
+        System.out.println("Discrete model loaded");
+        System.out.println("Total time:");
+        System.out.println(endTimeTot - startTimeTot + " ms");
+        System.out.println("----------------------------------------------------");
+      }
 
     } catch (Exception e) {
       System.out.println(e);
@@ -142,11 +226,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       //Fill the nodes list
       this.fillNodesListFromFile(elmDiscreteModel, ns);
 
-      //Fill the nodes list
+      //Fill the elements list
       this.fillElementsListFromFile(elmDiscreteModel, ns);
-      
-      //Fill the element list for replacement
-      this.fillMeshfreeRegionInformationFromFile(omElement, ns);
       
       //Fill the integration domains list
       this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
@@ -310,96 +391,197 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     } // end of while (ElementListIter.hasNext())
   } // end of ElementListElement
   
+  public void fillElementListForReplacementFromFile(OMElement omElement, String ns) throws Exception {
+  //Auxiliary string attribute
+    String text;
+    this.elementListForReplacement = new HashSet<String>();
+    OMElement elmElementListForReplacement = omElement.getFirstChildWithName(new QName(ns, "ElementListForReplacement"));
+    if (!(elmElementListForReplacement == null)) {
+      System.out.println("Loading the element list for replacement");
+      //Read the <ElementLabel>
+      OMElement elmElementLabel = elmElementListForReplacement.getFirstChildWithName(new QName(ns, "ElementLabel"));
+      if (!(elmElementLabel == null)) {
+        text = elmElementLabel.getText().trim();
+        StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+        while (stk.hasMoreTokens()) {
+          this.elementListForReplacement.add(stk.nextToken());
+        }
+      }
+    }
+  }
   
-  /**
-   * Fill the element list for replacement to a meshfree region.
-   * @param omElement a child of the xml input file
-   * @param ns the namespace
-   * @throws Exception 
-   */
-  public void fillMeshfreeRegionInformationFromFile(OMElement omElement, String ns) throws Exception {
-    //Auxiliary string attribute
+  public void fillPartialDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
+    
     String text;
     
-    HalfEdgeDataStructure heds = new HalfEdgeDataStructure();
+    //Read the element <DiscreteModel>
+    OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
+    if (!(elmDiscreteModel == null)) {
+      //Read the model type
+      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
+
+      //Model instance
+      this.setDiscreteModel((MeshfreeModel) Model.createInstance(discreteModelType));
+      
+      OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
+      //Read the <ProblemDriver>
+      if (!(elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")) == null)) {
+        text = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ProblemDriver")).getText().trim();
+        ProblemDriver pbd = ProblemDriver.createInstance(text);
+        if (pbd == null) {
+          throw new Exception("Invalid ProblemDriver");
+        }
+        //Adding the problem driver to the discrete model
+        this.getDiscreteModel().setProblemDriver(pbd);
+
+      } //End of <ProblemDriver>
+
+      //Read the <GlobalAnalysisModel>
+      if (!(elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel")) == null)) {
+        text = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel")).getText().trim();
+        AnalysisModel am = AnalysisModel.createInstance(text);
+
+        //Adding the analysis model to the discrete model
+        this.getDiscreteModel().setGlobalAnalysisModel(am);
+
+      } //End the <GlobalAnalysisModel>
+    }    
+  }
+  
+  public void createHalfEdgeDataStructure(OMElement omElement, String ns) throws Exception {
+    this.heds = new HalfEdgeDataStructure();
     LinkedList<Vertex> vertices = new LinkedList<Vertex>();
     LinkedList<Edge> edges = new LinkedList<Edge>();
     LinkedList<Face> faces = new LinkedList<Face>();
     HashMap<String, Vertex> verticesMap = new HashMap<String, Vertex>();
     
+    //Fill the halfedge structure with void components
     heds.setEdgesList(edges);
     heds.setFacesList(faces);
     heds.setVerticesList(vertices);
+    
+    //Set the problemDriver and GlobalAnalysisModel to HEDS
     heds.setValue("ProblemDriver", this.getDiscreteModel().getProblemDriver().getLabel());
     heds.setValue("GlobalAnalysisModel", this.getDiscreteModel().getGlobalAnalysisModel().getLabel());
-    
+
     //Read the <DiscreteModel>
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
     if (!(elmDiscreteModel == null)) {
-      //Read the <DiscreteModelParameters>
+      FillHedsFromNodesData.fillNodesListFromFile(heds, verticesMap, elmDiscreteModel, ns);
+      OMElement elementListElement = elmDiscreteModel.getFirstChildWithName(new QName(ns, "ElementList"));
+      FillHedsFromElementsData.fillElementsListFromFile(heds, verticesMap, elementListElement, ns);
+    }
+    
+    //Provisório
+    this.removeDuplicateEdges();
+    
+  }
+  
+  public void createMeshfreeModel(OMElement omElement, String ns) throws Exception {
+    OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
+      //Instance of DataModelPersistence for store the informations about the meshfree region
+      this.dataModelPersistence = new DataModelPersistenceAsXml();
+      
+      this.dataModelPersistence.fillSolutionFromFile(omElement, ns);
+      this.dataModelPersistence.getDataModel().addDiscreteModelParameters(DataModel.SOLUTION, this.getSolution());
+      
+      //Set the PhysicalModel with halfedge data structure
+      this.dataModelPersistence.getDataModel().setPhysicalModel(new PhysicalModel());
+      this.dataModelPersistence.getDataModel().getPhysicalModel().setDomainTopology(this.heds);
+      
+//      //Fill the loadings
+//      this.dataModelPersistence.fillLoadingsFromFile(elmDiscreteModel, ns);
+//
+//      //Fill the restraints
+//      this.dataModelPersistence.fillRestraintsFromFile(elmDiscreteModel, ns);
+//
+//      //Fill the scalar functions
+//      this.dataModelPersistence.fillScalarFunctionsFromFile(elmDiscreteModel, ns);
+//      this.dataModelPersistence.getDataModel().getPhysicalModel().addScalarFunctions(this.dataModelPersistence.getScalarFunctionsList());
+//
+//      //Fill the load combinations
+//      this.dataModelPersistence.fillLoadCombinationsFromFile(elmDiscreteModel, ns);
+//      this.dataModelPersistence.getDataModel().getPhysicalModel().addLoadCombinations(this.dataModelPersistence.getLoadCombinationsList());
+//
       OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
-      if (!(elmDiscreteModelParameters == null)) {
-        //Read the element <ElementListForReplacement>
-        OMElement elmElementListForReplacement = elmDiscreteModelParameters.getFirstChildWithName(new QName(ns, "ElementListForReplacement"));
-        if (!(elmElementListForReplacement == null)) {
-          System.out.println("Loading the element list for replacement");
-          this.elementListForReplacement = new HashSet<String>();
-          //Read the <ElementLabel>
-          OMElement elmElementLabel = elmElementListForReplacement.getFirstChildWithName(new QName(ns, "ElementLabel"));
-          if (!(elmElementLabel == null)) {
-            text = elmElementLabel.getText().trim();
-            StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-            while (stk.hasMoreTokens()) {
-              this.elementListForReplacement.add(stk.nextToken());
+      //Fill the materials list
+      this.dataModelPersistence.fillMaterialsFromFile(elmDiscreteModelParameters, ns);
+      this.dataModelPersistence.getDataModel().getPhysicalModel().addMaterials(this.dataModelPersistence.getMaterials());
+
+      //Fill the degenerations list
+      this.dataModelPersistence.fillDegenerationsFromFile(elmDiscreteModelParameters, ns);
+      this.dataModelPersistence.getDataModel().getPhysicalModel().addDegenerations(this.dataModelPersistence.getDegenerations());
+
+      //Fill data manager
+      this.dataModelPersistence.fillDataManager(elmDiscreteModel, ns);
+      
+      //Create the meshfree region
+      this.dataModelPersistence.getDataManager().generateDiscreteModel();
+      
+      for (IntegrationDomain id : this.dataModelPersistence.getDataManager().getDiscreteModel().getIntegrationDomains()) {
+        id.setSupportNodesStrategy("default");
+      }
+  }
+
+  public void writeXmlFile() {
+    this.init();
+    String aux = saveName.replace(".xml", "");
+//    String path = fileChooser.getSelectedFile().getPath().replaceAll(saveName, "");
+    String path = File.separator + aux + "_NEW.xml";
+    this.setPath(path);
+    this.fillFileFromInputData();
+    this.serializeTreeIntoXmlDocument(path);    
+  }
+  
+  public void removeDuplicateEdges() {
+    boolean sameVertex = false;
+    ArrayList<Edge> remove = new ArrayList<Edge>();
+    for (Edge edge : this.heds.getEdgesList()) {
+      String vId = edge.getId();
+      String vStart = edge.getVStart().getId();
+      String vEnd = edge.getVEnd().getId();
+      for (Edge aresta : this.heds.getEdgesList()) {
+        String aId = aresta.getId();
+        String aStart = aresta.getVStart().getId();
+        String aEnd = aresta.getVEnd().getId();
+        if (!aId.equals(vId)) {
+          if (aStart.equals(vStart) || aStart.equals(vEnd)) {
+            if (aEnd.equals(vStart) || aEnd.equals(vEnd)) {
+              sameVertex =  true;
+              if (remove.size() != 0) {
+                for (Edge e : remove) {
+                  if (e.getId().equals(vId)) {
+                    sameVertex = false;
+                  }
+                }
+              }
             }
           }
-        
-        
-          FillHedsFromNodesData.fillNodesListFromFile(heds, verticesMap, elmDiscreteModel, ns);
-          OMElement elementListElement = elmDiscreteModel.getFirstChildWithName(new QName(ns, "ElementList"));
-          FillHedsFromElementsData.fillElementsListFromFile(heds, verticesMap, elementListElement, ns);
-          
-          //Instance of DataModelPersistence for store the informations about the meshfree region 
-          this.dataModelPersistence = new DataModelPersistenceAsXml();
-          this.dataModelPersistence.fillDataManager(elmDiscreteModel, ns);
-          
-          this.dataModelPersistence.getDataModel().setPhysicalModel(new PhysicalModel());
-          this.dataModelPersistence.getDataModel().getPhysicalModel().setDomainTopology(new HalfEdgeDataStructure());
-          this.dataModelPersistence.getDataModel().getPhysicalModel().getDomainTopology().setVerticesList(heds.getVerticesList());
-          this.dataModelPersistence.getDataModel().getPhysicalModel().getDomainTopology().setEdgesList(heds.getEdgesList());
-          
-          this.dataModelPersistence.getDataModel().getPhysicalModel().addMaterials(this.getDiscreteModel().getMaterialsList());
-          for (Degeneration d : this.getDiscreteModel().getDegenerationsList()) {
-            this.dataModelPersistence.getDataModel().getPhysicalModel().addDegeneration(d);
-          }
-  
-          HashMap<String, Object> faceAttributesMap = new HashMap<>();
-  
-          for (String label : this.getElementListForReplacement()) {
-            this.dataModelPersistence.getDataModel().getPhysicalModel().getDomainTopology().addFace(heds.getFace(label));
-            faceAttributesMap.put(DataModel.ANALYSIS_MODEL, this.getDiscreteModel().getElement(label).getAnalysisModel());
-            faceAttributesMap.put(DataModel.CONSTITUTIVE_MODEL, this.getDiscreteModel().getElement(label).getConstitutiveModel());
-            faceAttributesMap.put(DataModel.DEGENERATION, this.getDiscreteModel().getDegenerationsList().get(0));
-            this.dataModelPersistence.getDataModel().addFaceAttribute(label, faceAttributesMap);
-            this.getDiscreteModel().getElementsList().remove(this.getDiscreteModel().getElement(label));
-          }
-  
-          this.dataModelPersistence.getDataManager().generateDiscreteModel();
-          ArrayList<MeshfreeShape> sf;
-          
-          sf = (ArrayList<MeshfreeShape>) this.dataModelPersistence.getDataModel().getDiscreteModelParameters().get(DataModel.SHAPE_FUNCTIONS_LIST);
-          this.getDiscreteModel().setShape((MeshfreeShape)sf.get(0));
-          this.getDiscreteModel().setDomainTopology(this.dataModelPersistence.getDataManager().getDiscreteModel().getDomainTopology());
-          this.getDiscreteModel().setIntegrationDomains(this.dataModelPersistence.getDataManager().getDiscreteModel().getIntegrationDomains());
-          for (IntegrationDomain id : this.getDiscreteModel().getIntegrationDomains()) {
-            id.setSupportNodesStrategy("default");
+        }
+//        if (aresta.isSimilarTo(edge) && !aId.equals(vId)) {
+//          sameVertex =  true;          
+//        }
+        if (sameVertex) {
+          sameVertex = false;
+          for (Face face : this.heds.getFacesList()) {
+            for (Loop l : face.getLoopList()) {
+              for (HalfEdge e : l.getHalfEdgeList()) {
+                String id = e.getEdge().getId();
+                if (id.equals(aId)) {
+                  System.out.println("Edge: " + aId);
+                  e.setEdge(edge);
+                  remove.add(aresta);
+                }
+              }
+            }
           }
         }
-      } // End of <DiscreteModelParametes>
-    } // End of <DiscreteModel>
-  } // End of fillMeshfreeRegionInformationFromFile
-  
-  
-  
-  
+      }
+    }
+    System.out.println("Remove list size: " + remove.size());
+    for (Edge edge : remove) {
+      System.out.println("Edge removed: " + edge.getId());
+      this.heds.getEdgesList().remove(edge);
+    }
+  }
 }

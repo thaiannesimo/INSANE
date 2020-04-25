@@ -101,7 +101,7 @@ public class DataModelPersistenceAsXml extends Persistence {
   private MeshfreeModelGenerator dataManager;
 
   /**
-   * Default empty constructor.
+   * Constructor initializes the dataModel attribute 
    */
   public DataModelPersistenceAsXml() {
     this.dataModel = new DataModel();
@@ -171,7 +171,7 @@ public class DataModelPersistenceAsXml extends Persistence {
     if (!(discreteModelParametersElement == null)) {
 
       //Method and domain
-      String modelType = discreteModelParametersElement.getAttributeValue(new QName(null, "model")).trim();
+      String modelType = discreteModelParametersElement.getAttributeValue(new QName(null, "class")).trim();
       String domain = discreteModelParametersElement.getAttributeValue(new QName(null, "domain")).trim();
       this.dataModel.addDiscreteModelParameters(DataModel.MODEL, modelType);
       this.dataModel.addDiscreteModelParameters(DataModel.DOMAIN, domain);
@@ -521,20 +521,20 @@ public class DataModelPersistenceAsXml extends Persistence {
             //The degeneration
             String dgLabel = faceAttributes.getFirstChildWithName(new QName(ns, "Degeneration")).getText().trim();
             
-            if (this.dataModel.getPhysicalModel() != null) {
-              ListIterator<Face> faces = this.dataModel.getPhysicalModel().getDomainTopology().getFacesList().listIterator();
-              while (faces.hasNext()) {
-                String label = faces.next().getId();
-                AnalysisModel am = AnalysisModel.createInstance(amLabel);
-                ConstitutiveModel cm = ConstitutiveModel.createInstance(cmLabel, amLabel);
-                Degeneration dg = this.dataModel.getPhysicalModel().getDegeneration(dgLabel);
-                faceAttributesMap = new HashMap<>();
-                faceAttributesMap.put(DataModel.ANALYSIS_MODEL, am);
-                faceAttributesMap.put(DataModel.CONSTITUTIVE_MODEL, cm);
-                faceAttributesMap.put(DataModel.DEGENERATION, dg);
-                this.dataModel.addFaceAttribute(label, faceAttributesMap);
-              }
+            ListIterator<Face> faces = this.dataModel.getPhysicalModel().getDomainTopology().getFacesList().listIterator();
+            while (faces.hasNext()) {
+              String label = faces.next().getId();
+              AnalysisModel am = AnalysisModel.createInstance(amLabel);
+              ConstitutiveModel cm = ConstitutiveModel.createInstance(cmLabel, amLabel);
+              Degeneration dg = this.dataModel.getPhysicalModel().getDegeneration(dgLabel);
+              faceAttributesMap = new HashMap<>();
+              faceAttributesMap.put(DataModel.ANALYSIS_MODEL, am);
+              faceAttributesMap.put(DataModel.CONSTITUTIVE_MODEL, cm);
+              faceAttributesMap.put(DataModel.DEGENERATION, dg);
+              this.dataModel.addFaceAttribute(label, faceAttributesMap);
+              
             }
+            
           }
         }
       }
