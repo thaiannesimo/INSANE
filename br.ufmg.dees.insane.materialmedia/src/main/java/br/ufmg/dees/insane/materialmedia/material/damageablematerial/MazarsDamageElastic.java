@@ -73,18 +73,21 @@ public class MazarsDamageElastic extends MazarsDamageCyclic implements Serializa
    * @return sigma current stress
    */
   public double getSigmaUnloadReload(double eps, double kappa) {
+	double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
     double sigma = 0.0;
   
     double sigmaUnload = this.getSigmaMonotonic(kappa);
 
-    double eps0 = this.getEps0();
-    double sigma0 = this.getSigma0();
+   /* double eps0 = this.getEps0();
+   double sigma0 = this.getSigma0();
     
     double epsElastic = sigmaUnload * eps0 / sigma0;
     
     double epsPlastic = kappa - epsElastic;
     
-    sigma = (sigmaUnload * (eps - epsPlastic)) / epsElastic;
+    sigma = (sigmaUnload * (eps - epsPlastic)) / epsElastic;*/
+    
+    sigma = sigmaUnload - (kappa - eps) * e0;
     
     return sigma;
   }
@@ -147,7 +150,7 @@ public class MazarsDamageElastic extends MazarsDamageCyclic implements Serializa
     double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
 
     double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getEps0();
+    /*double eps0 = this.getEps0();
     double sigma0 = this.getSigma0();
     
     double epsElastic = sigmaUnload * eps0 / sigma0;
@@ -155,7 +158,11 @@ public class MazarsDamageElastic extends MazarsDamageCyclic implements Serializa
     
     auxIm = sigmaUnload / (epsElastic * eps);
     auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
-    auxIm = -auxIm / e0;
+    auxIm = -auxIm / e0;*/
+    
+    auxIm = -sigmaUnload / (eps * eps * e0);
+    auxIm = auxIm + ((kappa - eps) / (eps * eps));
+    auxIm = auxIm + (1.0 / eps);
     
     return auxIm;
   }  
@@ -170,7 +177,7 @@ public class MazarsDamageElastic extends MazarsDamageCyclic implements Serializa
     double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
    
     double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getEps0();
+    /*double eps0 = this.getEps0();
     double sigma0 = this.getSigma0();
     
     double epsElastic = sigmaUnload * eps0 / sigma0;
@@ -178,7 +185,11 @@ public class MazarsDamageElastic extends MazarsDamageCyclic implements Serializa
     
     auxIm = sigmaUnload / (epsElastic * eps);
     auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
-    auxIm = -auxIm / e0;
+    auxIm = -auxIm / e0;*/
+    
+    auxIm = -sigmaUnload / (eps * eps * e0);
+    auxIm = auxIm + ((kappa - eps) / (eps * eps));
+    auxIm = auxIm + (1.0 / eps);
     
     return auxIm;
   } 
