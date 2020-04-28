@@ -105,8 +105,6 @@ import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.HardeningLawSouza
 import br.ufmg.dees.insane.materialmedia.material.inelasticlaw.InelasticLaw;
 import br.ufmg.dees.insane.materialmedia.materialpoint.MaterialPoint;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.bemmodel.BemModel;
-import br.ufmg.dees.insane.model.bemmodel.element.BemElement;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
 import br.ufmg.dees.insane.model.datamodel.DataModel;
@@ -117,15 +115,12 @@ import br.ufmg.dees.insane.model.discretevalues.DiscretePointValue;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteValues;
 import br.ufmg.dees.insane.model.discretevalues.DiscreteVolumeValue;
 import br.ufmg.dees.insane.model.femmodel.element.Element;
-import br.ufmg.dees.insane.model.femmodel.element.FrameElement;
 import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.node.ElementNode;
 import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.DiscontinuousEnrichment;
 import br.ufmg.dees.insane.model.gfemmodel.enrichmenttype.EnrichmentType;
-import br.ufmg.dees.insane.model.gfemmodel.gfemelement.GFemElement;
-import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.BasisFunctions;
@@ -795,11 +790,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
               vertex.setValue(MeshfreeModel.NODE, node);
             } else {
               if (this.discreteModel instanceof CoupledSmoothedPimMeshfreeFemModel || this.discreteModel instanceof CoupledMeshfreeFemModel) {
-                Vertex vertex = this.discreteModel.getDomainTopology().getVertex(label);
-                //Set the vertex into the node
-                ((MeshfreeNode) node).setVertex(vertex);
-                //Set the node into the vertex
-                vertex.setValue(MeshfreeModel.NODE, node);
+                if (this.discreteModel.getDomainTopology() != null) {
+                  Vertex vertex = this.discreteModel.getDomainTopology().getVertex(label);
+                  //Set the vertex into the node
+                  ((MeshfreeNode) node).setVertex(vertex);
+                  //Set the node into the vertex
+                  vertex.setValue(MeshfreeModel.NODE, node);
+                }
               }
             }
 

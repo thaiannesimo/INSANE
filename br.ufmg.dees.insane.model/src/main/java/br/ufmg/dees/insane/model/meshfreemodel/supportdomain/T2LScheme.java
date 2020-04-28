@@ -112,15 +112,19 @@ public class T2LScheme extends SupportNodesStrategy {
        */
       if (isInsideEdge) {
         isInsideEdge = false;
-        Vertex vertexStart = edge.getVStart();
-        Vertex vertexEnd = edge.getVEnd();
+//        Vertex vertexStart = edge.getVStart();
+//        Vertex vertexEnd = edge.getVEnd();
         // If the edge is in a border, the support domain is only the two vertex
         if (edge.isOuter()) {
-          ListIterator<Vertex> verticesFace = face.getVertices().listIterator();
-          while (verticesFace.hasNext()) {
-            Vertex vertexFace = (Vertex) verticesFace.next();
+          List<Vertex> vertex2l = this.findVertex2L(face, domainTopology);
+          for (Vertex vertexFace : vertex2l) {
             sd.addNode((MeshfreeNode) vertexFace.getValue(MeshfreeModel.NODE));
           }
+//          ListIterator<Vertex> verticesFace = face.getVertices().listIterator();
+//          while (verticesFace.hasNext()) {
+//            Vertex vertexFace = (Vertex) verticesFace.next();
+//            sd.addNode((MeshfreeNode) vertexFace.getValue(MeshfreeModel.NODE));
+//          }
 //          sd.addNode((MeshfreeNode) vertexStart.getValue(MeshfreeModel.NODE));
 //          sd.addNode((MeshfreeNode) vertexEnd.getValue(MeshfreeModel.NODE));
         } else {
