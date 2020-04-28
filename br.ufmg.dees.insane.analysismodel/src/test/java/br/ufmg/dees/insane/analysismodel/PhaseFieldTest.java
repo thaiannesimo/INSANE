@@ -20,8 +20,7 @@ public class PhaseFieldTest {
   private IMatrix d;
   private IVector n;
   private IMatrix c;
-  private IMatrix p;
-  
+
   /**
    * @throws java.lang.Exception
    */
@@ -40,7 +39,6 @@ public class PhaseFieldTest {
     c.setElement(1, 0, 1.0);
     c.setElement(2, 0, 0.5);
     c.setElement(2, 1, 1.0);
-    
   }
 
   /**
@@ -77,18 +75,7 @@ public class PhaseFieldTest {
     assertEquals(0.0, b.getElement(4, 8), 1.0e-7);
     assertEquals(1.0, b.getElement(5, 8), 1.0e-7);
     
-    }
-  
-  /**
-   * Test method for {@link br.ufmg.dees.insane.analysismodel.PlanePhaseField#getInternalVariablesOperator(br.ufmg.dees.insane.util.linearalgebra.IMatrix, br.ufmg.dees.insane.util.linearalgebra.IMatrix, br.ufmg.dees.insane.util.linearalgebra.IVector, br.ufmg.dees.insane.util.linearalgebra.IMatrix)}.
-   */
-  @Test
-  public void testGetDualInternalVariablesOperatorIMatrixIMatrixIVectorIMatrix() {
-    PlanePhaseField aux = new PlanePhaseField();
-    IMatrix b = aux.getInternalVariablesOperator(d, null, n, c);
     
   }
-  
-  
 
 }
