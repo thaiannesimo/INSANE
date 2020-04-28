@@ -82,8 +82,7 @@ public class SolverClass implements Runnable {
   public void run() {
     ResourceBundle bundle = ResourceBundle.getBundle("UiRichSolution", parent.getCurrentLocale());
     try {
-      //Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
-      Assembler a = new PhaseFieldFemAssembler();
+      Assembler a = Assembler.AssemblerFactory.createInstance(p.getModel(), p.getSolution().getSolverType(), p.getSolution().getClass().getSimpleName());
       
       ArrayList<Assembler> al = new ArrayList<Assembler>();
 
