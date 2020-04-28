@@ -37,153 +37,156 @@ import java.util.ListIterator;
 
 public class HomogenizationProcessManager {
 
-	private static File csvFile;
-	private static String csvPath = System.getProperty("user.home") + File.separator + "homogenization-results";
-	static final String NEW_LINE_SEPARATOR = "\n";
-	static final String COMMA_DELIMITER = ",";
+  private static File csvFile;
+  private static String csvPath = System.getProperty("user.home") + File.separator + "homogenization-results";
+  static final String NEW_LINE_SEPARATOR = "\n";
+  static final String COMMA_DELIMITER = ",";
 
-	/** Main method.
-	 * @param args -.
-	 * @throws Exception -. 
-	 */
-	public static void main(String[] args) throws Exception {
+  /** Main method.
+   * @param args -.
+   * @throws Exception -. 
+   */
+  public static void main(String[] args) throws Exception {
 
-		long startTime = System.currentTimeMillis();
+    long startTime = System.currentTimeMillis();
 
-		double[] rveSize = {100.0};
+    double[] rveSize = {100.0};
 
-		String distributionType = MesoModelTags.CONTINUOUS;
+    String distributionType = MesoModelTags.CONTINUOUS;
 
-		String mappingType = "Transfinite"; //Transfinite or Random
-//		String mappingType = "Random";
+    String mappingType = "Transfinite"; //Transfinite or Random
+    //		String mappingType = "Random";
 
-		double[] elementSize = {2.01, 2.0};
+    double[] elementSize = {4, 4, 2, 2, 1, 1};
 
-		/*
-		 * Complete ABNT sieve series:
-		 * 75.0, 63.0, 50.0, 37.5, 31.5, 25.0, 19.0, 12.5, 9.5, 6.3,
-		 * 4.75, 2.36, 1.18, 0.60, 0.30, 0.15
-		 */
-		double minSieveSize = 4.75;
-		double maxSieveSize = 25.0;
+    /*
+     * Complete ABNT sieve series:
+     * 75.0, 63.0, 50.0, 37.5, 31.5, 25.0, 19.0, 12.5, 9.5, 6.3,
+     * 4.75, 2.36, 1.18, 0.60, 0.30, 0.15
+     */
+    double minSieveSize = 4.75;
+    double maxSieveSize = 25.0;
 
-		double fullerExp = 0.5;
-		double particleFraction = 0.3;
+    double fullerExp = 0.5;
+    double particleFraction = 0.3;
 
-		double distributionFactor = 0.3;
-		String particleType = MesoModelTags.SPHERICAL;
+    double distributionFactor = 0.3;
+    String particleType = MesoModelTags.SPHERICAL;
 
-		double matrixE = 21000.0;
-		double matrixNu = 0.2;
+    double matrixE = 15000.0;
+    double matrixNu = 0.2;
 
-		double particlesE = 30000.0;
-		double particlesNu = 0.3;
+    double particlesE = 30000.0;
+    double particlesNu = 0.3;
 
-//		RveFactory rveFactory = new RveFactory();
+    for (int i = 0; i < rveSize.length; i++) {
+      for (int j = 0; j < elementSize.length; j++) {
 
-		for (int i = 0; i < rveSize.length; i++) {
-			for (int j = 0; j < elementSize.length; j++) {
-				
-//				mappingType = "Transfinite";/////
-				boolean generateParticles = true;
-				if (j != 0) {
-//					mappingType = "Random";
-					generateParticles = false;
-				} 
-				
-				PlaneRepresentativeVolumeElement planeRve = RveFactory.generateRve(rveSize[i], distributionType, mappingType, minSieveSize, 
-						maxSieveSize, elementSize[j], fullerExp, particleFraction, distributionFactor, particleType,
-						matrixE, matrixNu, particlesE, particlesNu, generateParticles);
+        boolean generateParticles = true;
+        if (j != 0) {
+          generateParticles = false;
+        } 
 
-				IMatrix constitutiveMatrix = planeRve.getConstitutiveMatrix();
-
-				System.out.println(constitutiveMatrix);
-
-				HomogenizationProcessManager.writeMatrixOnCsvFile(constitutiveMatrix, rveSize[i], elementSize[j], planeRve.getConstitutiveMatrixLabels());
-			}
-		}
-		long endTime = System.currentTimeMillis();
-
-		System.out.println("TOTAL RUNNING TIME " + (endTime - startTime) + " ms");
-
-	}
-
-	/** Method to write the Constitutive Matrix on a CSV File.
-	 */
-	public static void writeMatrixOnCsvFile(IMatrix matrix,double rveSize, double elementSize, ArrayList<String> constitutiveMatrixLabels) {
-		FileWriter fileWriter;
-
-		//Check if the CSV file has already been created. If not, create one
-		if (HomogenizationProcessManager.csvFile == null) {
-			//TODO set the path
-			HomogenizationProcessManager.csvFile = new File(HomogenizationProcessManager.csvPath + File.separator + "results.csv");
-
-			try {
-
-				//Initialization of the file writer
-				fileWriter = new FileWriter(HomogenizationProcessManager.csvFile);
-
-				//Setting the header of the file
-				String header = "";
-				header += "RVE size" + HomogenizationProcessManager.COMMA_DELIMITER;
-				header += "Element size" + HomogenizationProcessManager.COMMA_DELIMITER;
-				//				header += "U0" + HomogenizationProcessManager.COMMA_DELIMITER;
-				ListIterator<String> labels = constitutiveMatrixLabels.listIterator();
-
-				while (labels.hasNext()) {
-					header += labels.next() + HomogenizationProcessManager.COMMA_DELIMITER;
-				}
-				header += HomogenizationProcessManager.NEW_LINE_SEPARATOR;
-
-				//Append the header
-				fileWriter.append(header);
-
-				fileWriter.flush();
-				fileWriter.close();
-
-			} catch (Exception e) {
-				// TODO: handle exception
-			}
-		} //End of existence check
-
-		try {
-
-			DecimalFormat fmt = new DecimalFormat();
-			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-			fsym.setDecimalSeparator('.');
-			fmt.setDecimalFormatSymbols(fsym);
-			fmt.applyPattern("0.00000000000000E00");
-
-			//Setting the file writer 
-			fileWriter = new FileWriter(HomogenizationProcessManager.csvFile, true);
-
-			//Appending the RVE size
-			fileWriter.append(String.valueOf(fmt.format(rveSize)));
-			fileWriter.append(HomogenizationProcessManager.COMMA_DELIMITER);
-			//Appending the element size
-			fileWriter.append(String.valueOf(fmt.format(elementSize)));
-
-			fileWriter.append(HomogenizationProcessManager.COMMA_DELIMITER);
-			for (int i = 0; i < matrix.getNumRow(); i++) {
-				for (int j = 0; j < matrix.getNumCol(); j++) {
-					fileWriter.append(String.valueOf(fmt.format(matrix.getElement(i, j))));
-					fileWriter.append(HomogenizationProcessManager.COMMA_DELIMITER);
-				}
-			}
-
-			//TODO adjust the new line separator
-			fileWriter.append(HomogenizationProcessManager.NEW_LINE_SEPARATOR);
-
-			fileWriter.flush();
-			fileWriter.close();
-
-		} catch (Exception e) {
-			// TODO: handle exception
-		}
+        if (j % 2 == 0) {
+          mappingType = "Transfinite";
+        } else {
+          mappingType = "Random";
+        }
 
 
+        PlaneRepresentativeVolumeElement planeRve = RveFactory.generateRve(rveSize[i], distributionType, mappingType, minSieveSize, 
+            maxSieveSize, elementSize[j], fullerExp, particleFraction, distributionFactor, particleType,
+            matrixE, matrixNu, particlesE, particlesNu, generateParticles);
 
-	} //End of writeMatrixOnCsvFile()
+        IMatrix constitutiveMatrix = planeRve.getConstitutiveMatrix();
+
+        System.out.println(constitutiveMatrix);
+
+        HomogenizationProcessManager.writeMatrixOnCsvFile(constitutiveMatrix, rveSize[i], elementSize[j], planeRve.getConstitutiveMatrixLabels());
+      }
+    }
+    long endTime = System.currentTimeMillis();
+
+    System.out.println("TOTAL RUNNING TIME " + (endTime - startTime) + " ms");
+
+  }
+
+  /** Method to write the Constitutive Matrix on a CSV File.
+   */
+  public static void writeMatrixOnCsvFile(IMatrix matrix,double rveSize, double elementSize, ArrayList<String> constitutiveMatrixLabels) {
+    FileWriter fileWriter;
+
+    //Check if the CSV file has already been created. If not, create one
+    if (HomogenizationProcessManager.csvFile == null) {
+      //TODO set the path
+      HomogenizationProcessManager.csvFile = new File(HomogenizationProcessManager.csvPath + File.separator + "results.csv");
+
+      try {
+
+        //Initialization of the file writer
+        fileWriter = new FileWriter(HomogenizationProcessManager.csvFile);
+
+        //Setting the header of the file
+        String header = "";
+        header += "RVE size" + HomogenizationProcessManager.COMMA_DELIMITER;
+        header += "Element size" + HomogenizationProcessManager.COMMA_DELIMITER;
+        //				header += "U0" + HomogenizationProcessManager.COMMA_DELIMITER;
+        ListIterator<String> labels = constitutiveMatrixLabels.listIterator();
+
+        while (labels.hasNext()) {
+          header += labels.next() + HomogenizationProcessManager.COMMA_DELIMITER;
+        }
+        header += HomogenizationProcessManager.NEW_LINE_SEPARATOR;
+
+        //Append the header
+        fileWriter.append(header);
+
+        fileWriter.flush();
+        fileWriter.close();
+
+      } catch (Exception e) {
+        // TODO: handle exception
+      }
+    } //End of existence check
+
+    try {
+
+      DecimalFormat fmt = new DecimalFormat();
+      DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+      fsym.setDecimalSeparator('.');
+      fmt.setDecimalFormatSymbols(fsym);
+      fmt.applyPattern("0.00000000000000E00");
+
+      //Setting the file writer 
+      fileWriter = new FileWriter(HomogenizationProcessManager.csvFile, true);
+
+      //Appending the RVE size
+      fileWriter.append(String.valueOf(fmt.format(rveSize)));
+      fileWriter.append(HomogenizationProcessManager.COMMA_DELIMITER);
+      //Appending the element size
+      fileWriter.append(String.valueOf(fmt.format(elementSize)));
+
+      fileWriter.append(HomogenizationProcessManager.COMMA_DELIMITER);
+      for (int i = 0; i < matrix.getNumRow(); i++) {
+        for (int j = 0; j < matrix.getNumCol(); j++) {
+          fileWriter.append(String.valueOf(fmt.format(matrix.getElement(i, j))));
+          fileWriter.append(HomogenizationProcessManager.COMMA_DELIMITER);
+        }
+      }
+
+      //TODO adjust the new line separator
+      fileWriter.append(HomogenizationProcessManager.NEW_LINE_SEPARATOR);
+
+      fileWriter.flush();
+      fileWriter.close();
+
+    } catch (Exception e) {
+      // TODO: handle exception
+    }
+
+
+
+  } //End of writeMatrixOnCsvFile()
 
 
 }
