@@ -61,7 +61,7 @@ public class FmbmCarreiraIngraffeaModifiedLinearMovingFocusEpsFixed extends Frac
    * @param ec ec
    * @param bth bth
    */
-  public FmbmCarreiraIngraffeaModifiedLinearMovingFocusEpsFixed(double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth, double alpha, double s1, double eps1, double s2, double eps2) {
+  public FmbmCarreiraIngraffeaModifiedLinearMovingFocusEpsFixed(double e0, double ni, double lc, double gf, double fc, double ft, double ec, double bth, double alpha, double epsMax1, double epsMax2) {
     String label = this.getClass().getSimpleName();
     this.setLabel(label);
     this.setMaterialValues(new HashMap<String, Double>(8));
@@ -74,10 +74,8 @@ public class FmbmCarreiraIngraffeaModifiedLinearMovingFocusEpsFixed extends Frac
     this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
     this.setMaterialValues(FractureMechanicsBasedMaterials.BTH, bth);
     this.setMaterialValues(FractureMechanicsBasedMaterials.ALPHA_DAMAGE, alpha);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_1, s1);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_1, eps1);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.S_FOCAL_2, s2);
-    this.setMaterialValues(FractureMechanicsBasedMaterials.EPS_FOCAL_2, eps2);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.EPS_MAX1, epsMax1);
+    this.setMaterialValues(FractureMechanicsBasedMaterials.EPS_MAX2, epsMax2);
   }
  
   /** Method that returns sigma monotonic.

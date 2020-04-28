@@ -108,6 +108,26 @@ public abstract class MazarsDamageCyclic extends Material implements  Damageable
    */
   public static final String EPS_FOCAL_1 = "EPS_FOCAL_1";
   
+  /**
+   * Stress on the focal point.
+   */
+  public static final String S_FOCAL_C = "S_FOCAL_C";
+  
+  /**
+   * Stain on the focal point.
+   */
+  public static final String EPS_FOCAL_C = "EPS_FOCAL_C";
+  
+  /**
+   * Stress on the focal point.
+   */
+  public static final String S_FOCAL_T = "S_FOCAL_T";
+  
+  /**
+   * Stain on the focal point.
+   */
+  public static final String EPS_FOCAL_T = "EPS_FOCAL_T";
+  
   private double eps0;
   private double sigma0;
 
