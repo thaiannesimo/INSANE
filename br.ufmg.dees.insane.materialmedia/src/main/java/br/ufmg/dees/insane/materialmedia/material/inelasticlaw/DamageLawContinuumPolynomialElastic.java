@@ -47,8 +47,6 @@ public class DamageLawContinuumPolynomialElastic extends InelasticLaw implements
   private double dLim;
   private double eEq;
   private double e0;
-  private double eps0;
-  private double sigma0;
 
   /**
    * Constructs a DamageLaw Continuum Polynomial.
@@ -94,8 +92,8 @@ public class DamageLawContinuumPolynomialElastic extends InelasticLaw implements
     
     sigma = (1 - this.getDamage(eps)) * e0 * eps;
     
-    HashMap<String, Double> inelasticLawValues = new HashMap<String, Double>();
-    this.setInelasticLawValues(inelasticLawValues);
+//    HashMap<String, Double> inelasticLawValues = new HashMap<String, Double>();
+//    this.setInelasticLawValues(inelasticLawValues);
     
     return sigma;
    
@@ -111,8 +109,8 @@ public class DamageLawContinuumPolynomialElastic extends InelasticLaw implements
   
     double sigmaUnload = this.getSigmaMonotonic(kappa);
 
-    double eps0 = this.getEps0();
-    double sigma0 = this.getSigma0();
+    double eps0 = this.getInelasticLawValues().get(EPS_0);
+    double sigma0 = this.getInelasticLawValues().get(SIGMA_0);
     
     double epsElastic = sigmaUnload * eps0 / sigma0;
     
@@ -181,8 +179,8 @@ public class DamageLawContinuumPolynomialElastic extends InelasticLaw implements
     double e0 = this.getE0();
 
     double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getEps0();
-    double sigma0 = this.getSigma0();
+    double eps0 = this.getInelasticLawValues().get(EPS_0);
+    double sigma0 = this.getInelasticLawValues().get(SIGMA_0);
     
     double epsElastic = sigmaUnload * eps0 / sigma0;
     double epsPlastic = kappa - epsElastic;
@@ -204,8 +202,8 @@ public class DamageLawContinuumPolynomialElastic extends InelasticLaw implements
     double e0 = this.getE0();
    
     double sigmaUnload = this.getSigmaMonotonic(kappa);
-    double eps0 = this.getEps0();
-    double sigma0 = this.getSigma0();
+    double eps0 = this.getInelasticLawValues().get(EPS_0);
+    double sigma0 = this.getInelasticLawValues().get(SIGMA_0);
     
     double epsElastic = sigmaUnload * eps0 / sigma0;
     double epsPlastic = kappa - epsElastic;
@@ -234,11 +232,16 @@ public class DamageLawContinuumPolynomialElastic extends InelasticLaw implements
       w = this.getDamageThreshold();
     }
 
-    double tol = 0.01;
-    if (Math.abs(w) < tol) {
-      this.setEps0(e11);
-      this.setSigma0(e11 * e0);
-    } 
+//    double tol = 0.01;
+//    if (Math.abs(w) < tol) {
+//      this.setEps0(e11);
+//      this.setSigma0(e11 * e0);
+//    } 
+    
+    if(!this.getInelasticLawValues().containsKey(InelasticLaw.EPS_0)) {
+      this.getInelasticLawValues().put(InelasticLaw.EPS_0, e11);
+      this.getInelasticLawValues().put(InelasticLaw.SIGMA_0, e11*e0);
+    }
     
     return w;
   }
@@ -326,33 +329,5 @@ public class DamageLawContinuumPolynomialElastic extends InelasticLaw implements
   public void setE0(double e0) {
     this.e0 = e0;
   }
-
-  /** Return the eps linear eps0.
-   * @return eps0
-   */
-  public double getEps0() {
-    return eps0;
-  }
-
-  /** Set the double eps linear eps0.
-   * @param eps0 eps linear
-   */
-  public void setEps0(double eps0) {
-    this.eps0 = eps0;
-  }
-
-  /** Return the sigma linear sigma0.
-   * @return sigma0
-   */
-  public double getSigma0() {
-    return sigma0;
-  }
-
-  /** Set the double sigma linear sigma0.
-   * @param sigma0 sigma linear
-   */
-  public void setSigma0(double sigma0) {
-    this.sigma0 = sigma0;
-  } 
 
 }
