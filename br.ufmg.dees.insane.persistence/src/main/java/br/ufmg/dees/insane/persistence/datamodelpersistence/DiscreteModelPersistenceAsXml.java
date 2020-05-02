@@ -5649,9 +5649,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			double y = node.getY();
 			
 			//analytical displacement
-			double ux = -load * y / (6.0 * elasticModulus * inertia) 
+			double ux = (-load * y / (6.0 * elasticModulus * inertia)) 
 					* ((6.0 * length - 3.0 * x) * x + (2.0 + poisson) * (y * y - height * height / 4.0)); 
-			double uy = load / (6.0 * elasticModulus * inertia) 
+			double uy = (load / (6.0 * elasticModulus * inertia)) 
 					* (3.0 * poisson * y * y * (length - x) + (4.0 + 5.0 * poisson) * height * height * x / 4.0 
 							+ (3.0 * length - x) * x * x); 
 			
@@ -5663,7 +5663,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			numeratorDy += Math.pow((uy - stateVariables.get(1)), 2);
 		}
 		
-		double[] error = {numeratorDx / denominatorDx, numeratorDy / denominatorDy};
+		double[] error = {Math.sqrt(numeratorDx / denominatorDx), 
+				Math.sqrt(numeratorDy / denominatorDy)};
 		return error;
 	}
 
