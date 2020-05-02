@@ -5604,14 +5604,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			fileWriter.append(String.valueOf(fmt.format(expCoeff)));
 			fileWriter.append(this.COMMA_DELIMITER);
 
-			double[] errorDx = this.computeDisplacementError();
-			fileWriter.append(String.valueOf(fmt.format(errorDx[0])));
+			double[] error = this.computeDisplacementError();
+			fileWriter.append(String.valueOf(fmt.format(error[0])));
 			fileWriter.append(this.COMMA_DELIMITER);
-			fileWriter.append(String.valueOf(fmt.format(Math.log10(errorDx[0]))));
+			fileWriter.append(String.valueOf(fmt.format(Math.log10(error[0]))));
 			fileWriter.append(this.COMMA_DELIMITER);
-			fileWriter.append(String.valueOf(fmt.format(errorDx[1])));
+			fileWriter.append(String.valueOf(fmt.format(error[1])));
 			fileWriter.append(this.COMMA_DELIMITER);
-			fileWriter.append(String.valueOf(fmt.format(Math.log10(errorDx[1]))));
+			fileWriter.append(String.valueOf(fmt.format(Math.log10(error[1]))));
 			fileWriter.append(this.COMMA_DELIMITER);
 			
 			double energyError = this.computeEnergyError();
@@ -5635,11 +5635,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		double numeratorDy = 0.0;
 		double denominatorDy = 0.0;
 		
-		double elasticModulus = 0.0;
-		double poisson = 0.0;
-		double load = 0.0;
-		double height = 0.0;
-		double length = 0.0;
+		double elasticModulus = 3.0E7;
+		double poisson = 0.3;
+		double load = 1000.0;
+		double height = 12.0;
+		double length = 48.0;
 		double inertia = height * height * height / 12.0;
 		
 		ListIterator<Node> nodes = this.getDiscreteModel().getNodesList().listIterator();
@@ -5655,12 +5655,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 					* (3.0 * poisson * y * y * (length - x) + (4.0 + 5.0 * poisson) * height * height * x / 4.0 
 							+ (3.0 * length - x) * x * x); 
 			
-			denominatorDx += Math.abs(ux);
-			denominatorDy += Math.abs(uy);
+			denominatorDx += ux * ux;
+			denominatorDy += uy * uy;
 			
 			ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
-			numeratorDx += Math.abs(ux - stateVariables.get(0));
-			numeratorDy += Math.abs(uy - stateVariables.get(1));
+			numeratorDx += Math.pow((ux - stateVariables.get(0)), 2);
+			numeratorDy += Math.pow((uy - stateVariables.get(1)), 2);
 		}
 		
 		double[] error = {numeratorDx / denominatorDx, numeratorDy / denominatorDy};

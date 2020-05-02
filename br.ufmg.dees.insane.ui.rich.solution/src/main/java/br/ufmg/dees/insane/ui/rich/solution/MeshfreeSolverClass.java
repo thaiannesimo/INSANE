@@ -144,13 +144,8 @@ public class MeshfreeSolverClass implements Runnable {
 						//Analysis
 						dmP.getSolution().execute();
 
-						//Displacement error
-
-						//Energy error
-
-						//Writing results
-
 						//Cleaning the results before repeating the analysis
+						
 
 						expCoeff += expCoeffStep;
 					}
