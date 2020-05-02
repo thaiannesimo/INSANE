@@ -22,7 +22,6 @@ public class PhaseFieldIsotropic extends Material implements PhaseFieldMaterial 
     this.setMaterialValues(new HashMap<String, Double>(9));
   }
   
-  
   /**
    * Constructs a Phase Field Elastic Isotropic Material and sets it label to "PhaseFieldIsotropic".
    * @param elasticity The modulus of elasticity.

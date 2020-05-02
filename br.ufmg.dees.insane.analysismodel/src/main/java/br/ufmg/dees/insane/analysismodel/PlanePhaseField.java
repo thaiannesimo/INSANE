@@ -112,6 +112,7 @@ public class PlanePhaseField extends Plane {
     return d;
   }
 
+  
   @Override
   public int getNumberOfInternalVariables() {
     // TODO Auto-generated method stub
