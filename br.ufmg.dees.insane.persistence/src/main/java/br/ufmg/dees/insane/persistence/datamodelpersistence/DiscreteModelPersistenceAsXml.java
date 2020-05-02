@@ -5637,9 +5637,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		
 		double elasticModulus = 3.0E7;
 		double poisson = 0.3;
-		double load = 1000.0;
-		double height = 12.0;
-		double length = 48.0;
+		double load = -1000.0;
+		double height = 10.0;
+		double length = 50.0;
 		double inertia = height * height * height / 12.0;
 		
 		ListIterator<Node> nodes = this.getDiscreteModel().getNodesList().listIterator();
@@ -5649,9 +5649,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			double y = node.getY();
 			
 			//analytical displacement
-			double ux = load * y / (6.0 * elasticModulus * inertia) 
+			double ux = -load * y / (6.0 * elasticModulus * inertia) 
 					* ((6.0 * length - 3.0 * x) * x + (2.0 + poisson) * (y * y - height * height / 4.0)); 
-			double uy = -load / (6.0 * elasticModulus * inertia) 
+			double uy = load / (6.0 * elasticModulus * inertia) 
 					* (3.0 * poisson * y * y * (length - x) + (4.0 + 5.0 * poisson) * height * height * x / 4.0 
 							+ (3.0 * length - x) * x * x); 
 			
