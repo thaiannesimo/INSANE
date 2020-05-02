@@ -5230,7 +5230,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 	        //Setting the header of the file
 	        String header = "";
 	        header += "step" + this.COMMA_DELIMITER;
-	        header += "iterations" + this.NEW_LINE_SEPARATOR;
+	        header += "iterations" + this.COMMA_DELIMITER;
+	        header += "load-factor" + this.COMMA_DELIMITER;
+	        header += "error" + this.NEW_LINE_SEPARATOR;
 
 	        //Append the header
 	        fileWriter.append(header);
@@ -5245,17 +5247,34 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 	    } //End of existence check
 
 	    try {
+	    	
+	    	DecimalFormat fmt = new DecimalFormat();
+	        DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	        fsym.setDecimalSeparator('.');
+	        fmt.setDecimalFormatSymbols(fsym);
+	        fmt.applyPattern("0.00000000000000E00");
 
 	      //Setting the file writer 
 	      fileWriter = new FileWriter(this.csvStepsInfoFile, true);
 
 	      int step = ((StaticEquilibriumPath) this.getSolution()).getCurrentStep();
-	      int iteration = ((StaticEquilibriumPath) this.getSolution()).getStep().getCurrentIteration();
+	      int iteration = ((StaticEquilibriumPath) this.getSolution()).getStep().
+	    		  getCurrentIteration();
+	      double loadFactor = ((StaticEquilibriumPath) this.getSolution()).getStep().
+	    		  getLoadFactorTotal();
+	      double error = ((StaticEquilibriumPath) this.getSolution()).getStep().
+	    		  getCurrentError();
 	      
 	      fileWriter.append(String.valueOf(step));
 	      fileWriter.append(this.COMMA_DELIMITER);
 
 	      fileWriter.append(String.valueOf(iteration));
+	      fileWriter.append(this.COMMA_DELIMITER);
+	      
+	      fileWriter.append(String.valueOf(fmt.format(loadFactor)));
+	      fileWriter.append(this.COMMA_DELIMITER);
+	      
+	      fileWriter.append(String.valueOf(fmt.format(error)));
 	      fileWriter.append(this.NEW_LINE_SEPARATOR);
 
 	      fileWriter.flush();
