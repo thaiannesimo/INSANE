@@ -4904,27 +4904,33 @@ public abstract class Persistence extends Observable implements Observer {
         elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getSolverType().getIndex())));
         elmSolution.addChild(elmSolverType);
       }
-
+      
       // Information for Global-Local Analysis
       if (solution.getSolverType().getIndex() != 0) {
         // Creating element "GlobalSolverType"
-        OMElement elmSolverType = fac.createOMElement("GlobalSolverType", omNs);
-        elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalSolverType())));
-        elmSolution.addChild(elmSolverType);
+        if (solution.getGlobalSolverType() != null) {
+          OMElement elmSolverType = fac.createOMElement("GlobalSolverType", omNs);
+          elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalSolverType())));
+          elmSolution.addChild(elmSolverType);
+        }
       }
 
       if (solution.getSolverType().getIndex() != 0) {
         // Creating element "LocalSolverType"
-        OMElement elmSolverType = fac.createOMElement("LocalSolverType", omNs);
-        elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getLocalSolverType())));
-        elmSolution.addChild(elmSolverType);
+        if (solution.getLocalSolverType() != null) {
+          OMElement elmSolverType = fac.createOMElement("LocalSolverType", omNs);
+          elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getLocalSolverType())));
+          elmSolution.addChild(elmSolverType);
+        }
       }
 
       if (solution.getSolverType().getIndex() != 0) {
         // Creating element "GlobalLocalSolverType"
-        OMElement elmSolverType = fac.createOMElement("GlobalLocalSolverType", omNs);
-        elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalLocalSolverType())));
-        elmSolution.addChild(elmSolverType);
+        if (solution.getGlobalLocalSolverType() != null) {
+          OMElement elmSolverType = fac.createOMElement("GlobalLocalSolverType", omNs);
+          elmSolverType.addChild(fac.createOMText(String.valueOf(solution.getGlobalLocalSolverType())));
+          elmSolution.addChild(elmSolverType);
+        }
       }
       //
 

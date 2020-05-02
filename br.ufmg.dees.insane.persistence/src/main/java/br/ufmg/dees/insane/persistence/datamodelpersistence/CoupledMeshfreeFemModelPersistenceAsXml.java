@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromElementsData;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromNodesData;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -57,6 +58,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Set;
 import java.util.StringTokenizer;
 
@@ -80,6 +82,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   private ReturnMappingAlgorithm returnMappingAlgorithm;
   
   private Set<String> elementListForReplacement;
+  
+  private List<IPoint3d> regionForReplacement;
 
   private HalfEdgeDataStructure heds;
   
@@ -100,6 +104,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
 
     try {
 
+      this.saveName = path;
+
       OMElement root = readXmlFile(path);
       String ns = root.getNamespace().getNamespaceURI();
 
@@ -107,28 +113,27 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       System.out.println("Loading the solution");
       this.fillSolutionFromFile(root, ns);
 
-      //Fill the elements list for replacement in the coupled meshfree-fem model
-      this.fillElementListForReplacementFromFile(root, ns);
-      if (!this.elementListForReplacement.isEmpty()) {
-        saveName = path;
-        // Fill the coupled discrete model with the elements list for replacement
-        this.fillCoupledDiscreteModelFromFile(root, ns);
-      } else {
-        //Fill the geometric model. Later the geometric model must be associated to a discrete model
-        System.out.println("Loading the geometric model");
-        this.fillGeometricModelFromFile(root, ns);
+      //Fill the geometric model. Later the geometric model must be associated to a discrete model
+      System.out.println("Loading the geometric model");
+      this.fillGeometricModelFromFile(root, ns);
+
+//      //Fill the elements list for replacement in the coupled meshfree-fem model
+//      this.fillElementListForReplacementFromFile(root, ns);
+//      if (this.getGeometricModel() == null) {
+//        // Fill the coupled discrete model with the elements list for replacement
+//        this.fillCoupledDiscreteModelFromFile(root, ns);
+//      } else {
   
         //Fill the discrete model
-        System.out.println("Loading the discrete model");
         this.fillDiscreteModelFromFile(root, ns);
+//      }
   
-        long endTimeTot = System.currentTimeMillis();
-        System.out.println("----------------------------------------------------");
-        System.out.println("Discrete model loaded");
-        System.out.println("Total time:");
-        System.out.println(endTimeTot - startTimeTot + " ms");
-        System.out.println("----------------------------------------------------");
-      }
+      long endTimeTot = System.currentTimeMillis();
+      System.out.println("----------------------------------------------------");
+      System.out.println("Discrete model loaded");
+      System.out.println("Total time:");
+      System.out.println(endTimeTot - startTimeTot + " ms");
+      System.out.println("----------------------------------------------------");
 
     } catch (Exception e) {
       System.out.println(e);
@@ -143,82 +148,59 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
    * @throws Exception exception
    */
   public void fillDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
-
+    boolean aux = false;
     //Read the element <DiscreteModel>
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
-    if (!(elmDiscreteModel == null)) {
-      //Read the model type
-      String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
-
-      //Model instance
-      this.setDiscreteModel((MeshfreeModel) Model.createInstance(discreteModelType));
-
-      //Setting the geometric model into the discrete model
-      this.getDiscreteModel().setDomainTopology(this.getGeometricModel());
-
-      //Fill the discrete model parameters
-      this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
-
-      //Fill the nodes list
-      this.fillNodesListFromFile(elmDiscreteModel, ns);
-
-      //Fill the elements list
-      this.fillElementsListFromFile(elmDiscreteModel, ns);
-      
-      //Fill the integration domains list
-      this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
-
-      //Fill the restraints list 
-      this.fillRestraintsListFromFile(elmDiscreteModel, ns);
-
-      //Fill the loadings list
-      this.fillLoadingsListFromFile(elmDiscreteModel, ns);
-
-      //Fill the scalar functions
-      this.fillScalarFunctionsFromFile(elmDiscreteModel, ns);
-      this.getDiscreteModel().addScalarFunctions(this.getScalarFunctionsList());
-
-      //Fill the loading combinations
-      this.fillLoadCombinationsFromFile(elmDiscreteModel, ns);
-      this.getDiscreteModel().addLoadCombinations(this.getLoadCombinationsList());
-    }
-  }
+    if (this.getGeometricModel() != null) {
+      if (!(elmDiscreteModel == null)) {
+        System.out.println("Loading the discrete model");
+        //Read the model type
+        String discreteModelType = elmDiscreteModel.getAttributeValue(new QName(null, "class")).trim();
   
-  /**
-   * Fill the coupled discrete model when have a elements list for replacement.
-   * @param omElement a child of the xml input file
-   * @param ns the namespace
-   * @throws Exception exception
-   */
-  public void fillCoupledDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
+        //Model instance
+        this.setDiscreteModel((MeshfreeModel) Model.createInstance(discreteModelType));
+  
+        //Setting the geometric model into the discrete model
+        this.getDiscreteModel().setDomainTopology(this.getGeometricModel());
+  
+        //Fill the discrete model parameters
+        this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
+  
+        //Fill the integration domains list
+        this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
+      }
+    } else {
+      aux = true;
+      //Create the half edge data structure
+      this.createHalfEdgeDataStructure(omElement, ns);
+      
+      //Instance of DataModelPersistence for store the informations about the meshfree region
+      this.createMeshfreeModel(omElement, ns);
+      
+      //Set the meshfree model in discrete model
+      this.setDiscreteModel(this.dataModelPersistence.getDataManager().getDiscreteModel());
+      
+      //Setting the geometric model into the discrete model
+      this.getDiscreteModel().setDomainTopology(this.heds);
+      
+      System.out.println("Loading the discrete model");
+      //Fill the supporte node selection
+      OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
+      this.fillSupportNodeSelection(elmDiscreteModelParameters, ns);
+      
+      //Clear the node list created in data model persistence
+      this.getDiscreteModel().getNodesList().clear();
+      
+      //Fill the replacement information (element list or region)
+      this.fillReplacementInformationFromFile(omElement, ns);
+    }
     
-    //Fill the partial discrete model
-    this.fillPartialDiscreteModelParametersFromFile(omElement, ns);
-    
-    //Create the half edge data structure
-    this.createHalfEdgeDataStructure(omElement, ns);
-    
-    //Instance of DataModelPersistence for store the informations about the meshfree region
-    this.createMeshfreeModel(omElement, ns);
-    
-    //Set the meshfree model in discrete model
-    this.setDiscreteModel(this.dataModelPersistence.getDataManager().getDiscreteModel());
-    
-    //Setting the geometric model into the discrete model
-    this.getDiscreteModel().setDomainTopology(this.heds);
-    
-    OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
     //Fill the nodes list
-    this.getDiscreteModel().getNodesList().clear();
     this.fillNodesListFromFile(elmDiscreteModel, ns);
 
-    //Include the element list in the model
+    //Fill the elements list
     this.fillElementsListFromFile(elmDiscreteModel, ns);
-    
-    //Fill the supporte node selection
-    OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
-    this.fillSupportNodeSelection(elmDiscreteModelParameters, ns);
-    
+
     //Fill the restraints list 
     this.fillRestraintsListFromFile(elmDiscreteModel, ns);
 
@@ -232,29 +214,87 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     //Fill the loading combinations
     this.fillLoadCombinationsFromFile(elmDiscreteModel, ns);
     this.getDiscreteModel().addLoadCombinations(this.getLoadCombinationsList());
-
-    //Remove the objects (elements and integration domains) from list
-    boolean mf;
-    String elemLabel;
-    for (int i = 0; i < this.getDiscreteModel().getElementsList().size(); i++) {
-      mf = false;
-      elemLabel = this.getDiscreteModel().getElementsList().get(i).getLabel();
-      for (String label : this.elementListForReplacement) {
-        if (label.equals(elemLabel)) {
-          mf = true;
-        }
-      }
-      if (mf) {
-        this.getDiscreteModel().getElementsList().remove(this.getDiscreteModel().getElement(elemLabel));
-        i--;
-      } else {
-        this.getDiscreteModel().getIntegrationDomains().remove(this.getDiscreteModel().getIntegrationDomain("SD-"+elemLabel));
-      }
-    }
     
-    //Write a new xml file with complete coupled model
-    this.writeXmlFile();
+    
+    if (aux) {
+      //Remove the objects (elements and integration domains) from list
+      this.removeElementsAndIntegrationDomais();
+      //Write a new xml file with complete coupled model
+      this.writeXmlFile();
+    }
   }
+  
+//  /**
+//   * Fill the coupled discrete model when have a elements list for replacement.
+//   * @param omElement a child of the xml input file
+//   * @param ns the namespace
+//   * @throws Exception exception
+//   */
+//  public void fillCoupledDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
+//    
+//    //Fill the partial discrete model
+//    this.fillProblemDriverAndGlobalAnalysisModelFromFile(omElement, ns);
+//    
+//    //Create the half edge data structure
+//    this.createHalfEdgeDataStructure(omElement, ns);
+//    
+//    //Instance of DataModelPersistence for store the informations about the meshfree region
+//    this.createMeshfreeModel(omElement, ns);
+//    
+//    //Set the meshfree model in discrete model
+//    this.setDiscreteModel(this.dataModelPersistence.getDataManager().getDiscreteModel());
+//    
+//    //Setting the geometric model into the discrete model
+//    this.getDiscreteModel().setDomainTopology(this.heds);
+//    
+//    OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
+//    //Fill the nodes list
+//    this.getDiscreteModel().getNodesList().clear();
+//    this.fillNodesListFromFile(elmDiscreteModel, ns);
+//
+//    //Include the element list in the model
+//    this.fillElementsListFromFile(elmDiscreteModel, ns);
+//    
+//    //Fill the supporte node selection
+//    OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
+//    this.fillSupportNodeSelection(elmDiscreteModelParameters, ns);
+//    
+//    //Fill the restraints list 
+//    this.fillRestraintsListFromFile(elmDiscreteModel, ns);
+//
+//    //Fill the loadings list
+//    this.fillLoadingsListFromFile(elmDiscreteModel, ns);
+//
+//    //Fill the scalar functions
+//    this.fillScalarFunctionsFromFile(elmDiscreteModel, ns);
+//    this.getDiscreteModel().addScalarFunctions(this.getScalarFunctionsList());
+//
+//    //Fill the loading combinations
+//    this.fillLoadCombinationsFromFile(elmDiscreteModel, ns);
+//    this.getDiscreteModel().addLoadCombinations(this.getLoadCombinationsList());
+//
+//    //Remove the objects (elements and integration domains) from list
+//    boolean mf;
+//    String elemLabel;
+//    for (int i = 0; i < this.getDiscreteModel().getElementsList().size(); i++) {
+//      mf = false;
+//      elemLabel = this.getDiscreteModel().getElementsList().get(i).getLabel();
+//      for (String label : this.elementListForReplacement) {
+//        if (label.equals(elemLabel)) {
+//          mf = true;
+//        }
+//      }
+//      if (mf) {
+//        this.getDiscreteModel().getElementsList().remove(this.getDiscreteModel().getElement(elemLabel));
+//        i--;
+//      } else {
+//        this.getDiscreteModel().getIntegrationDomains().remove(this.getDiscreteModel().getIntegrationDomain("SD-"+elemLabel));
+//      }
+//    }
+//    
+//    //Write a new xml file with complete coupled model
+//    this.writeXmlFile();
+//  }
   
   /**
    * This method fill the elements list.
@@ -396,20 +436,28 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
         } // end of Read "<AnalysisModel...>"
 
         this.getDiscreteModel().add(elm);
+        
+        if (this.regionForReplacement != null) {
+          this.fillElementListForReplacement(elm);
+        }
       } // end of each Element
     } // end of while (ElementListIter.hasNext())
   } // end of ElementListElement
   
   /**
-   * This method fill the elements list for replacement.
+   * This method fill the informations about the replacement type (elements label or region).
    * 
    * @param omElement a child of the xml input file
    * @param ns the namespace
    * @throws Exception exception
    */
-  public void fillElementListForReplacementFromFile(OMElement omElement, String ns) throws Exception {
-  //Auxiliary string attribute
+  @SuppressWarnings("unchecked")
+  public void fillReplacementInformationFromFile(OMElement omElement, String ns) throws Exception {
+    //Auxiliary string attribute
+    OMElement xmlElement;
     String text;
+    IPoint3d coord;
+    
     this.elementListForReplacement = new HashSet<String>();
     OMElement elmElementListForReplacement = omElement.getFirstChildWithName(new QName(ns, "ElementListForReplacement"));
     if (!(elmElementListForReplacement == null)) {
@@ -424,6 +472,68 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
         }
       }
     }
+    OMElement regionForReplacement = omElement.getFirstChildWithName(new QName(ns, "RegionForReplacement"));
+    if (!(regionForReplacement == null)) {
+      this.regionForReplacement = new ArrayList<IPoint3d>();
+      Iterator<OMElement> vertexIterator = regionForReplacement.getChildElements();
+      while (vertexIterator.hasNext()) {
+        //This <Node>
+        OMElement elmVertex = vertexIterator.next();
+        if (!(elmVertex == null) && elmVertex.getLocalName().trim().equals("Vertex")) {
+          //The <Coord>
+          xmlElement = elmVertex.getFirstChildWithName(new QName(ns, "Coord"));
+          if (!(xmlElement == null)) {
+            text = xmlElement.getText().trim();
+            coord = new IPoint3d();
+            StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+            coord.setX(Double.parseDouble(stk.nextToken()));
+            coord.setY(Double.parseDouble(stk.nextToken()));
+            if (stk.hasMoreTokens()) {
+              coord.setZ(Double.parseDouble(stk.nextToken()));
+            }
+            this.regionForReplacement.add(coord);
+          } //End of <Coord>
+        }
+      }
+    }
+  }
+  
+  /**
+   * This method creates the HEDS for discrete model.
+   * 
+   * @param omElement a child of the xml input file
+   * @param ns the namespace
+   * @throws Exception exception
+   */
+  public void createHalfEdgeDataStructure(OMElement omElement, String ns) throws Exception {
+    this.heds = new HalfEdgeDataStructure();
+    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
+    LinkedList<Edge> edges = new LinkedList<Edge>();
+    LinkedList<Face> faces = new LinkedList<Face>();
+    HashMap<String, Vertex> verticesMap = new HashMap<String, Vertex>();
+    
+    //Fill the halfedge structure with void components
+    heds.setEdgesList(edges);
+    heds.setFacesList(faces);
+    heds.setVerticesList(vertices);
+    
+    //Fill the partial discrete model
+    this.fillProblemDriverAndGlobalAnalysisModelFromFile(omElement, ns);
+    
+    //Set the problemDriver and GlobalAnalysisModel to HEDS
+    heds.setValue("ProblemDriver", this.getDiscreteModel().getProblemDriver().getLabel());
+    heds.setValue("GlobalAnalysisModel", this.getDiscreteModel().getGlobalAnalysisModel().getLabel());
+
+    //Read the <DiscreteModel>
+    OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
+    if (!(elmDiscreteModel == null)) {
+      FillHedsFromNodesData.fillNodesListFromFile(heds, verticesMap, elmDiscreteModel, ns);
+      OMElement elementListElement = elmDiscreteModel.getFirstChildWithName(new QName(ns, "ElementList"));
+      FillHedsFromElementsData.fillElementsListFromFile(heds, verticesMap, elementListElement, ns);
+    }
+    
+    //Provisório
+    this.removeDuplicateEdges();
   }
   
   /**
@@ -433,7 +543,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
    * @param ns the namespace
    * @throws Exception exception
    */
-  public void fillPartialDiscreteModelParametersFromFile(OMElement omElement, String ns) throws Exception {
+  public void fillProblemDriverAndGlobalAnalysisModelFromFile(OMElement omElement, String ns) throws Exception {
     
     String text;
     
@@ -472,42 +582,6 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   }
   
   /**
-   * This method creates the HEDS for discrete model.
-   * 
-   * @param omElement a child of the xml input file
-   * @param ns the namespace
-   * @throws Exception exception
-   */
-  public void createHalfEdgeDataStructure(OMElement omElement, String ns) throws Exception {
-    this.heds = new HalfEdgeDataStructure();
-    LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-    LinkedList<Edge> edges = new LinkedList<Edge>();
-    LinkedList<Face> faces = new LinkedList<Face>();
-    HashMap<String, Vertex> verticesMap = new HashMap<String, Vertex>();
-    
-    //Fill the halfedge structure with void components
-    heds.setEdgesList(edges);
-    heds.setFacesList(faces);
-    heds.setVerticesList(vertices);
-    
-    //Set the problemDriver and GlobalAnalysisModel to HEDS
-    heds.setValue("ProblemDriver", this.getDiscreteModel().getProblemDriver().getLabel());
-    heds.setValue("GlobalAnalysisModel", this.getDiscreteModel().getGlobalAnalysisModel().getLabel());
-
-    //Read the <DiscreteModel>
-    OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
-    if (!(elmDiscreteModel == null)) {
-      FillHedsFromNodesData.fillNodesListFromFile(heds, verticesMap, elmDiscreteModel, ns);
-      OMElement elementListElement = elmDiscreteModel.getFirstChildWithName(new QName(ns, "ElementList"));
-      FillHedsFromElementsData.fillElementsListFromFile(heds, verticesMap, elementListElement, ns);
-    }
-    
-    //Provisório
-    this.removeDuplicateEdges();
-    
-  }
-  
-  /**
    * This method creates a meshfree model from elements.
    * 
    * @param omElement a child of the xml input file
@@ -526,20 +600,6 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       this.dataModelPersistence.getDataModel().setPhysicalModel(new PhysicalModel());
       this.dataModelPersistence.getDataModel().getPhysicalModel().setDomainTopology(this.heds);
       
-//      //Fill the loadings
-//      this.dataModelPersistence.fillLoadingsFromFile(elmDiscreteModel, ns);
-//
-//      //Fill the restraints
-//      this.dataModelPersistence.fillRestraintsFromFile(elmDiscreteModel, ns);
-//
-//      //Fill the scalar functions
-//      this.dataModelPersistence.fillScalarFunctionsFromFile(elmDiscreteModel, ns);
-//      this.dataModelPersistence.getDataModel().getPhysicalModel().addScalarFunctions(this.dataModelPersistence.getScalarFunctionsList());
-//
-//      //Fill the load combinations
-//      this.dataModelPersistence.fillLoadCombinationsFromFile(elmDiscreteModel, ns);
-//      this.dataModelPersistence.getDataModel().getPhysicalModel().addLoadCombinations(this.dataModelPersistence.getLoadCombinationsList());
-//
       OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
       //Fill the materials list
       this.dataModelPersistence.fillMaterialsFromFile(elmDiscreteModelParameters, ns);
@@ -559,6 +619,30 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
         id.setSupportNodesStrategy("default");
       }
   }
+  
+  /**
+   * Remove the elements and integration domains from list
+   */
+  public void removeElementsAndIntegrationDomais() {
+    // auxiliary
+    boolean mf;
+    String elemLabel;
+    for (int i = 0; i < this.getDiscreteModel().getElementsList().size(); i++) {
+      mf = false;
+      elemLabel = this.getDiscreteModel().getElementsList().get(i).getLabel();
+      for (String label : this.elementListForReplacement) {
+        if (label.equals(elemLabel)) {
+          mf = true;
+        }
+      }
+      if (mf) {
+        this.getDiscreteModel().getElementsList().remove(this.getDiscreteModel().getElement(elemLabel));
+        i--;
+      } else {
+        this.getDiscreteModel().getIntegrationDomains().remove(this.getDiscreteModel().getIntegrationDomain("SD-"+elemLabel));
+      }
+    }
+  }
 
   /**
    * This method writes a new xml file with complete coupled model.
@@ -572,7 +656,67 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     this.fillFileFromInputData();
     this.serializeTreeIntoXmlDocument(path);    
   }
+
+ /**
+  * Fill the element list for replacement to meshfree 
+  * @param elm a element of whole list
+  */
+  public void fillElementListForReplacement(Element elm) {
+    double xcg = 0.0;
+    double ycg = 0.0;
+    boolean isInsideRegion = false;
+    
+    if (elm.getIncidence().size() == 3) {
+      xcg = (elm.getNode(0).getCoords()[0] + elm.getNode(1).getCoords()[0] + elm.getNode(2).getCoords()[0]) / 3.0;
+      ycg = (elm.getNode(0).getCoords()[1] + elm.getNode(1).getCoords()[1] + elm.getNode(2).getCoords()[1]) / 3.0;
+    } else {
+      System.out.println("Necessary implement the method for quadrilateral elements!!!");
+    }
+    
+    if (this.regionForReplacement.size() == 2) {
+      isInsideRegion = this.isInsideRectangle(xcg, ycg, this.regionForReplacement.get(0), this.regionForReplacement.get(1));
+    }
+    
+    if (isInsideRegion) {
+      this.elementListForReplacement.add(elm.getLabel());
+      System.out.println(elm.getLabel());
+    }
+    
+  }
   
+  /**
+   * This method verify if the point is inside a rectangle
+   * @param xcg coordinate x of the point
+   * @param ycg coordinate y of the point
+   * @param vertexA vertex of the diagonal of a rectangle 
+   * @param vertexB vertex of the diagonal of a rectangle
+   * @return boolean
+   */
+  public boolean isInsideRectangle(double xcg, double ycg, IPoint3d vertexA, IPoint3d vertexB) {
+    double xmin = 0.0;
+    double xmax = 0.0;
+    double ymin = 0.0;
+    double ymax = 0.0;
+    
+    if(vertexA.getX() > vertexB.getX()) {
+      xmax = vertexA.getX();
+      xmin = vertexB.getX();
+    } else {
+      xmax = vertexB.getX();
+      xmin = vertexA.getX();
+    }
+    
+    if (vertexA.getY() > vertexB.getY()) {
+      ymax = vertexA.getY();
+      ymin = vertexB.getY();
+    } else {
+      ymax = vertexB.getY();
+      ymin = vertexA.getY();
+    }
+    
+    // verify xmin <= xcg <= xmax and ymin <= ycg <= ymax if true the point is inside the rectangle
+    return (xcg >= xmin && xcg <= xmax && ycg >= ymin && ycg <= ymax);
+  }
   
   // Método provisório até correção da HEDS
   public void removeDuplicateEdges() {
@@ -610,7 +754,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
               for (HalfEdge e : l.getHalfEdgeList()) {
                 String id = e.getEdge().getId();
                 if (id.equals(aId)) {
-                  System.out.println("Edge: " + aId);
+//                  System.out.println("Edge: " + aId);
                   e.setEdge(edge);
                   remove.add(aresta);
                 }
@@ -620,10 +764,10 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
         }
       }
     }
-    System.out.println("Remove list size: " + remove.size());
-    for (Edge edge : remove) {
-      System.out.println("Edge removed: " + edge.getId());
-      this.heds.getEdgesList().remove(edge);
-    }
+//    System.out.println("Remove list size: " + remove.size());
+//    for (Edge edge : remove) {
+//      System.out.println("Edge removed: " + edge.getId());
+//      this.heds.getEdgesList().remove(edge);
+//    }
   }
 }
