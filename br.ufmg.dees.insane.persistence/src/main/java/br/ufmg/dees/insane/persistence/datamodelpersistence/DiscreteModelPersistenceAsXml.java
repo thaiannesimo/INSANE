@@ -232,6 +232,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
   protected File csvIntPointsOutputFile;
   
   protected File csvElementsOutputFile;
+  
+  protected File csvStepsInfoFile;
 
   final String NEW_LINE_SEPARATOR = "\n";
 
@@ -5212,6 +5214,57 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     }
 
   }
+  
+  public void fillCsvStepsInfo() {
+	  FileWriter fileWriter;
+
+	    if (this.csvStepsInfoFile == null) {
+	      //If it doesn't exist, ceate a new file
+	      this.csvStepsInfoFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-stepsinfo.csv");
+
+	      try {
+
+	        //Initialization of the file writer
+	        fileWriter = new FileWriter(this.csvStepsInfoFile);
+
+	        //Setting the header of the file
+	        String header = "";
+	        header += "step" + this.COMMA_DELIMITER;
+	        header += "iterations" + this.NEW_LINE_SEPARATOR;
+
+	        //Append the header
+	        fileWriter.append(header);
+
+	        fileWriter.flush();
+	        fileWriter.close();
+
+	      } catch (Exception e) {
+	        // TODO: handle exception
+	      }
+
+	    } //End of existence check
+
+	    try {
+
+	      //Setting the file writer 
+	      fileWriter = new FileWriter(this.csvStepsInfoFile, true);
+
+	      int step = ((StaticEquilibriumPath) this.getSolution()).getCurrentStep();
+	      int iteration = ((StaticEquilibriumPath) this.getSolution()).getStep().getCurrentIteration();
+	      
+	      fileWriter.append(String.valueOf(step));
+	      fileWriter.append(this.COMMA_DELIMITER);
+
+	      fileWriter.append(String.valueOf(iteration));
+	      fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+	      fileWriter.flush();
+	      fileWriter.close();
+
+	    } catch (Exception e) {
+	      // TODO: handle exception
+	    }
+  }
 
   public void fillCsvIntegrationPointsListFromOutputData() {
 
@@ -5820,6 +5873,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
     this.fillCsvIntegrationPointsListFromOutputData();
     this.fillCsvElementsListFromOutputData();
     this.fillCsvForLocalizationAnalysis();
+    
+    this.fillCsvStepsInfo();
     //this.fillCsvLinearSystem();
 
     if (this.getPath().equals("")) {
