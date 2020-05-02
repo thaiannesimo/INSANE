@@ -5572,6 +5572,10 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 				header += "error Dx (log10)" + this.COMMA_DELIMITER;
 				header += "error Dy" + this.COMMA_DELIMITER;
 				header += "error Dy (log10)" + this.COMMA_DELIMITER;
+				header += "squared error Dx" + this.COMMA_DELIMITER;
+				header += "squared error Dx (log10)" + this.COMMA_DELIMITER;
+				header += "squared error Dy" + this.COMMA_DELIMITER;
+				header += "squared error Dy (log10)" + this.COMMA_DELIMITER;
 				header += "energy error" + this.COMMA_DELIMITER;
 				header += "energy error (log 10)" + this.NEW_LINE_SEPARATOR;
 
@@ -5613,6 +5617,14 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			fileWriter.append(this.COMMA_DELIMITER);
 			fileWriter.append(String.valueOf(fmt.format(Math.log10(error[1]))));
 			fileWriter.append(this.COMMA_DELIMITER);
+			fileWriter.append(String.valueOf(fmt.format(error[2])));
+			fileWriter.append(this.COMMA_DELIMITER);
+			fileWriter.append(String.valueOf(fmt.format(Math.log10(error[2]))));
+			fileWriter.append(this.COMMA_DELIMITER);
+			fileWriter.append(String.valueOf(fmt.format(error[3])));
+			fileWriter.append(this.COMMA_DELIMITER);
+			fileWriter.append(String.valueOf(fmt.format(Math.log10(error[3]))));
+			fileWriter.append(this.COMMA_DELIMITER);
 			
 			double energyError = this.computeEnergyError();
 			fileWriter.append(String.valueOf(fmt.format(energyError)));
@@ -5635,6 +5647,11 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		double numeratorDy = 0.0;
 		double denominatorDy = 0.0;
 		
+		double squaredNumeratorDx = 0.0;
+		double squaredDenominatorDx = 0.0;
+		double squaredNumeratorDy = 0.0;
+		double squaredDenominatorDy = 0.0;
+		
 		double elasticModulus = 3.0E7;
 		double poisson = 0.3;
 		double load = -1000.0;
@@ -5655,16 +5672,22 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 					* (3.0 * poisson * y * y * (length - x) + (4.0 + 5.0 * poisson) * height * height * x / 4.0 
 							+ (3.0 * length - x) * x * x); 
 			
-			denominatorDx += ux * ux;
-			denominatorDy += uy * uy;
+			denominatorDx += Math.abs(ux);
+			denominatorDy += Math.abs(uy);
+			
+			squaredDenominatorDx += ux * ux;
+			squaredDenominatorDy += uy * uy;
 			
 			ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
-			numeratorDx += Math.pow((ux - stateVariables.get(0)), 2);
-			numeratorDy += Math.pow((uy - stateVariables.get(1)), 2);
+			numeratorDx += Math.abs(ux - stateVariables.get(0));
+			numeratorDy += Math.abs(uy - stateVariables.get(1));
+			
+			squaredNumeratorDx += Math.pow((ux - stateVariables.get(0)), 2);
+			squaredNumeratorDy += Math.pow((uy - stateVariables.get(1)), 2);
 		}
 		
-		double[] error = {Math.sqrt(numeratorDx / denominatorDx), 
-				Math.sqrt(numeratorDy / denominatorDy)};
+		double[] error = {numeratorDx/denominatorDx, numeratorDy/denominatorDy, 
+				Math.sqrt(numeratorDx / denominatorDx), Math.sqrt(numeratorDy / denominatorDy)};
 		return error;
 	}
 

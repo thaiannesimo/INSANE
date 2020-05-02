@@ -128,9 +128,9 @@ public class MeshfreeSolverClass implements Runnable {
 
 				try {
 					//Loop over shape function parameters
-					double minExpCoeff = 0.0001;
-					double maxExpCoeff = 0.002;
-					double expCoeffStep = 0.00005;
+					double minExpCoeff = 0.00001;
+					double maxExpCoeff = 0.02;
+					double expCoeffStep = 0.00001;
 					double expCoeff = minExpCoeff;
 					while (expCoeff <= maxExpCoeff) {
 						//Setting the shape function parameter
