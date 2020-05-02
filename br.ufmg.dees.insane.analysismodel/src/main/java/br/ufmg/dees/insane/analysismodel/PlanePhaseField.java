@@ -45,7 +45,18 @@ public class PlanePhaseField extends Plane {
     return b;
   }
   
+
   @Override
+  //In the first three columns n represents functions used to interpolate displacements.
+  //In the last three columns n represents functions used to interpolate phase-field.
+  
+  // [ ni,x   0     ...   0     0   ]
+  // [ 0      ni,y  ...   0     0   ]
+  // [ Ni,y   ni,x  ...   0     0   ]
+  // [ 0      0     0     n1    ... ]
+  // [ 0      0     0     n1,x  ... ]
+  // [ 0      0     0     n1,y  ... ]
+  
   public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
     int nNos = d.getNumCol();
     IMatrix dG = new IMatrix(2, d.getNumCol());
@@ -68,7 +79,6 @@ public class PlanePhaseField extends Plane {
 
   }
 
-  //####Verificar a implementacao desse metodo######
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
     IMatrix d = new IMatrix(6, 6);
@@ -90,16 +100,15 @@ public class PlanePhaseField extends Plane {
     d.setElement(2, 1, 0.0);
     d.setElement(2, 2, k * (1.0 - vxy * vyx) * gxy);
     
-    d.setElement(3, 0, e.getElement(6, 0));
-    d.setElement(3, 1, e.getElement(6, 1));
-    d.setElement(3, 2, e.getElement(6, 2));
+    //Defining Energy Fracture
+    d.setElement(3, 3, e.getElement(4, 4));
     
-    d.setElement(0, 3, e.getElement(0, 6));
-    d.setElement(1, 3, e.getElement(1, 6));
-    d.setElement(2, 3, e.getElement(2, 6));
+    //Defining lenth scale parameter
+    d.setElement(4, 4, e.getElement(5, 5));
     
-    d.setElement(3, 3, e.getElement(6, 6));
-    d.setElement(4, 4, e.getElement(7, 7));
+    //Defining c0 parameter
+    d.setElement(5, 5, e.getElement(6, 6));
+
     return d;
   }
 

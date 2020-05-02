@@ -28,7 +28,6 @@ public class PhaseFieldFemAssembler extends FemAssembler {
     // Loop over the nodes of the model
     for (int k = 0; k < listNodes.size(); k++) {
       node = listNodes.get(k);
-      int gl = node.getNumberOfDegreesOfFreedom();
       // Loop over the dofs of each node
       for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - 1; i++) {
         
