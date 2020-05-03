@@ -85,6 +85,10 @@ public class SlfiCmLemaitreChabocheCyclic extends SlfiCmLemaitreChaboche impleme
     double fp = f - ((Double) previous.get(SlfiCmLemaitreChaboche.LOADING_FUNCTION));
     // NEW
     cv.put(SlfiCmLemaitreChabocheCyclic.LOADING_FUNCTION_POINT, fp);
+    if(mat.getDamageLaw().getInelasticLawValues() == null) {
+      HashMap<String, Double> inelasticLawValues = new HashMap<String, Double>();
+      mat.getDamageLaw().setInelasticLawValues(inelasticLawValues);
+    }
     //
     double[] consVar = new double[3];
     consVar[1] = prevSDamage;
@@ -132,8 +136,7 @@ public class SlfiCmLemaitreChabocheCyclic extends SlfiCmLemaitreChaboche impleme
         
         cv.put(SlfiCmLemaitreChabocheCyclic.STRAIN_RELOAD, curEqvStrain);
       } else {
-        HashMap<String, Double> inelasticLawValues = mat.getDamageLaw().getInelasticLawValues();
-        inelasticLawValues.put(SlfiCmLemaitreChabocheCyclic.STRAIN_RELOAD, reloadPrevEqvStrain);
+        mat.getDamageLaw().getInelasticLawValues().put(SlfiCmLemaitreChabocheCyclic.STRAIN_RELOAD, reloadPrevEqvStrain);
         curSDamage = mat.getDamageLaw().getAuxDamageReload(curEqvStrain, kcur);
         curTDamage = mat.getDamageLaw().getAuxInelasticModulusReload(curEqvStrain, kcur);
       }
