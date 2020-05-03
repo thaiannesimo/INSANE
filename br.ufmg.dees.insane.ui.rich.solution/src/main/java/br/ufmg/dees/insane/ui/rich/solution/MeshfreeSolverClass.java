@@ -36,18 +36,25 @@ import br.ufmg.dees.insane.assembler.meshfree.MeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssembler;
 import br.ufmg.dees.insane.assembler.meshfree.SmoothedMeshfreeAssemblerSparse;
 import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.materialmedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledMeshfreeFemModel;
 import br.ufmg.dees.insane.model.coupledmodel.CoupledSmoothedPimMeshfreeFemModel;
+import br.ufmg.dees.insane.model.femmodel.node.Node;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.SmoothedPimMeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions2D;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointvalues.PointValues;
 import br.ufmg.dees.insane.util.radialfunction.ExponentialRf;
 
 import java.awt.Toolkit;
 import java.util.Iterator;
+import java.util.ListIterator;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -129,8 +136,8 @@ public class MeshfreeSolverClass implements Runnable {
 				try {
 					//Loop over shape function parameters
 					double minExpCoeff = 0.00001;
-					double maxExpCoeff = 0.002;
-					double expCoeffStep = 0.00001;
+					double maxExpCoeff = 1.0;
+					double expCoeffStep = 0.0005;
 					double expCoeff = minExpCoeff;
 					while (expCoeff <= maxExpCoeff) {
 						//Setting the shape function parameter
@@ -145,7 +152,25 @@ public class MeshfreeSolverClass implements Runnable {
 						dmP.getSolution().execute();
 
 						//Cleaning the results before repeating the analysis
-						
+						//Reset the model degenerations
+						ListIterator<IntegrationDomain> smoothingDomains = dmP.getDiscreteModel().getIntegrationDomains().listIterator();
+						while (smoothingDomains.hasNext()) {
+							SmoothingDomain smoothingDomain = (SmoothingDomain) smoothingDomains.next();
+							Degeneration degeneration = smoothingDomain.getDg();
+							degeneration.init();
+						}
+
+						//Reset the nodes
+						ListIterator<Node> nodes = dmP.getDiscreteModel().getNodesList().listIterator();
+						PointValues dofLabels = dmP.getDiscreteModel().getGlobalAnalysisModel().getDofLabels();
+						while (nodes.hasNext()) {
+							Node node = nodes.next();
+							DoublePointValues stateVar = new DoublePointValues();
+							for (int j = 0; j < dofLabels.getSize(); j++) {
+								stateVar.addPointValue(0.0);
+							}
+							node.setNodeValues(Node.STATE_VARIABLE, stateVar);        			
+						}
 
 						expCoeff += expCoeffStep;
 					}
