@@ -9523,7 +9523,7 @@ public class PersistenceAsXml extends Observable implements Persistence, Observe
           elmMaterial.addChild(elmEpsMax1);
         }
         if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.EPS_MAX2)) {
-          OMElement elmEpsMax2 = fac.createOMElement("EPS_MAX1", omNs);
+          OMElement elmEpsMax2 = fac.createOMElement("EPS_MAX2", omNs);
           elmEpsMax2.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.EPS_MAX2))));
           elmMaterial.addChild(elmEpsMax2);
         }
