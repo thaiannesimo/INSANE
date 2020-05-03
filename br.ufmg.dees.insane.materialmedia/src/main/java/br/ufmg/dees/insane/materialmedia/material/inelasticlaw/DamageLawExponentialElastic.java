@@ -198,9 +198,14 @@ public class DamageLawExponentialElastic extends InelasticLaw implements Seriali
     double epsElastic = sigmaUnload * eps0 / sigma0;
     double epsPlastic = kappa - epsElastic;
     
-    auxIm = sigmaUnload / (epsElastic * eps);
-    auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
-    auxIm = -auxIm / e0;
+    if(eps != 0.0) {
+      auxIm = sigmaUnload / (epsElastic * eps);
+      auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
+      auxIm = -auxIm / e0;
+    } else {
+      auxIm = 0.0;
+    }
+
     
     return auxIm;
   }  
@@ -221,9 +226,13 @@ public class DamageLawExponentialElastic extends InelasticLaw implements Seriali
     double epsElastic = sigmaUnload * eps0 / sigma0;
     double epsPlastic = kappa - epsElastic;
     
-    auxIm = sigmaUnload / (epsElastic * eps);
-    auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
-    auxIm = -auxIm / e0;
+    if(eps != 0.0) {
+      auxIm = sigmaUnload / (epsElastic * eps);
+      auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
+      auxIm = -auxIm / e0;
+    } else {
+      auxIm = 0.0;
+    }
     
     return auxIm;
   } 
