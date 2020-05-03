@@ -5625,7 +5625,7 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			fileWriter.append(this.COMMA_DELIMITER);
 			fileWriter.append(String.valueOf(fmt.format(Math.log10(error[3]))));
 			fileWriter.append(this.COMMA_DELIMITER);
-			
+
 			double energyError = this.computeEnergyError();
 			fileWriter.append(String.valueOf(fmt.format(energyError)));
 			fileWriter.append(this.COMMA_DELIMITER);
@@ -5641,17 +5641,59 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 	}
 
 	private double[] computeDisplacementError() {
-		
+
 		double numeratorDx = 0.0;
 		double denominatorDx = 0.0;
 		double numeratorDy = 0.0;
 		double denominatorDy = 0.0;
-		
+
 		double squaredNumeratorDx = 0.0;
 		double squaredDenominatorDx = 0.0;
 		double squaredNumeratorDy = 0.0;
 		double squaredDenominatorDy = 0.0;
-		
+
+		double elasticModulus = 3.0E7;
+		double poisson = 0.3;
+		double load = -1000.0;
+		double height = 10.0;
+		double length = 50.0;
+		double inertia = height * height * height / 12.0;
+
+		ListIterator<Node> nodes = this.getDiscreteModel().getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			double x = node.getX();
+			double y = node.getY();
+
+			//analytical displacement
+			double ux = (-load * y / (6.0 * elasticModulus * inertia)) 
+					* ((6.0 * length - 3.0 * x) * x + (2.0 + poisson) * (y * y - height * height / 4.0)); 
+			double uy = (load / (6.0 * elasticModulus * inertia)) 
+					* (3.0 * poisson * y * y * (length - x) + (4.0 + 5.0 * poisson) * height * height * x / 4.0 
+							+ (3.0 * length - x) * x * x); 
+
+			denominatorDx += Math.abs(ux);
+			denominatorDy += Math.abs(uy);
+
+			squaredDenominatorDx += ux * ux;
+			squaredDenominatorDy += uy * uy;
+
+			ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
+			numeratorDx += Math.abs(ux - stateVariables.get(0));
+			numeratorDy += Math.abs(uy - stateVariables.get(1));
+
+			squaredNumeratorDx += Math.pow((ux - stateVariables.get(0)), 2);
+			squaredNumeratorDy += Math.pow((uy - stateVariables.get(1)), 2);
+		}
+
+		double[] error = {numeratorDx/denominatorDx, numeratorDy/denominatorDy, 
+				Math.sqrt(squaredNumeratorDx / squaredDenominatorDx), 
+				Math.sqrt(squaredNumeratorDy / squaredDenominatorDy)};
+		return error;
+	}
+
+	private double computeEnergyError() throws Exception {
+
 		double elasticModulus = 3.0E7;
 		double poisson = 0.3;
 		double load = -1000.0;
@@ -5659,40 +5701,52 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 		double length = 50.0;
 		double inertia = height * height * height / 12.0;
 		
-		ListIterator<Node> nodes = this.getDiscreteModel().getNodesList().listIterator();
-		while (nodes.hasNext()) {
-			Node node = nodes.next();
-			double x = node.getX();
-			double y = node.getY();
+		double strainEnergy = 0.0;
+
+		ListIterator<IntegrationDomain> smoothingDomains = this.getDiscreteModel().getIntegrationDomains().listIterator();
+		while (smoothingDomains.hasNext()) {
+			IntegrationDomain smoothingDomain = smoothingDomains.next();
+			Degeneration dg = ((SmoothingDomain) smoothingDomain).getDg();
 			
-			//analytical displacement
-			double ux = (-load * y / (6.0 * elasticModulus * inertia)) 
-					* ((6.0 * length - 3.0 * x) * x + (2.0 + poisson) * (y * y - height * height / 4.0)); 
-			double uy = (load / (6.0 * elasticModulus * inertia)) 
-					* (3.0 * poisson * y * y * (length - x) + (4.0 + 5.0 * poisson) * height * height * x / 4.0 
-							+ (3.0 * length - x) * x * x); 
+			double area = (double) smoothingDomain.getValues().get(SmoothingDomain.SMOOTHING_AREA);
+			double x = dg.getRepresentation().getCartesianCoords().getX();
+			double y = dg.getRepresentation().getCartesianCoords().getY();
 			
-			denominatorDx += Math.abs(ux);
-			denominatorDy += Math.abs(uy);
+			//Numerical stresses and strains
+			IVector intVar = ((SmoothingDomain) smoothingDomain).getPointInternalVariables();
+			double exx = intVar.getElement(0);
+			double eyy = intVar.getElement(1);
+			double exy = intVar.getElement(2);
+			IVector dualIntVar = dg.mountDualInternalVariableVector(intVar);
+			double sxx = dualIntVar.getElement(0);
+			double syy = dualIntVar.getElement(1);
+			double sxy = dualIntVar.getElement(2);
 			
-			squaredDenominatorDx += ux * ux;
-			squaredDenominatorDy += uy * uy;
+			//Analytical stresses and strains
+			double sxxAn = - load * (length - x) * y / inertia;
+			double syyAn = 0.0;
+			double sxyAn = load * (height * height / 4.0 - y * y) / (2.0 * inertia);
+			IMatrix constMatrix = new IMatrix(3, 3);
+			constMatrix.setElement(0, 0, 1/elasticModulus);
+			constMatrix.setElement(0, 1, -poisson/elasticModulus);
+			constMatrix.setElement(1, 0, -poisson / elasticModulus);
+			constMatrix.setElement(1, 1, 1/elasticModulus);
+			constMatrix.setElement(2, 2, (1.0 + poisson) / elasticModulus);
+			IVector strainsAn = constMatrix.mul(dualIntVar);
+			double exxAn = strainsAn.getElement(0);
+			double eyyAn = strainsAn.getElement(1);
+			double exyAn = strainsAn.getElement(2);
 			
-			ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
-			numeratorDx += Math.abs(ux - stateVariables.get(0));
-			numeratorDy += Math.abs(uy - stateVariables.get(1));
-			
-			squaredNumeratorDx += Math.pow((ux - stateVariables.get(0)), 2);
-			squaredNumeratorDy += Math.pow((uy - stateVariables.get(1)), 2);
+			strainEnergy += (exx - exxAn) * (sxx - sxxAn) 
+					+ (eyy - eyyAn) * (syy - syyAn) 
+					+ 2.0 * (exy - exyAn) * (sxy - sxyAn);
+
 		}
 		
-		double[] error = {numeratorDx/denominatorDx, numeratorDy/denominatorDy, 
-				Math.sqrt(numeratorDx / denominatorDx), Math.sqrt(numeratorDy / denominatorDy)};
-		return error;
-	}
+		strainEnergy = 0.5 * strainEnergy;
+		strainEnergy = Math.sqrt(strainEnergy);
 
-	private double computeEnergyError() {
-		return 1.0;
+		return strainEnergy;
 	}
 
 
