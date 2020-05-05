@@ -47,7 +47,10 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CellBasedSmoothingDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
+import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromElementsData;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromNodesData;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -150,8 +153,11 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   public void fillDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
     boolean aux = false;
     //Read the element <DiscreteModel>
+    OMElement elmElementListForReplacement = omElement.getFirstChildWithName(new QName(ns, "ElementListForReplacement"));
+    OMElement regionForReplacement = omElement.getFirstChildWithName(new QName(ns, "RegionForReplacement"));
     OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
-    if (this.getGeometricModel() != null) {
+//    if (this.getGeometricModel() != null) {
+    if (regionForReplacement == null && elmElementListForReplacement == null) {
       if (!(elmDiscreteModel == null)) {
         System.out.println("Loading the discrete model");
         //Read the model type
@@ -223,78 +229,6 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       this.writeXmlFile();
     }
   }
-  
-//  /**
-//   * Fill the coupled discrete model when have a elements list for replacement.
-//   * @param omElement a child of the xml input file
-//   * @param ns the namespace
-//   * @throws Exception exception
-//   */
-//  public void fillCoupledDiscreteModelFromFile(OMElement omElement, String ns) throws Exception {
-//    
-//    //Fill the partial discrete model
-//    this.fillProblemDriverAndGlobalAnalysisModelFromFile(omElement, ns);
-//    
-//    //Create the half edge data structure
-//    this.createHalfEdgeDataStructure(omElement, ns);
-//    
-//    //Instance of DataModelPersistence for store the informations about the meshfree region
-//    this.createMeshfreeModel(omElement, ns);
-//    
-//    //Set the meshfree model in discrete model
-//    this.setDiscreteModel(this.dataModelPersistence.getDataManager().getDiscreteModel());
-//    
-//    //Setting the geometric model into the discrete model
-//    this.getDiscreteModel().setDomainTopology(this.heds);
-//    
-//    OMElement elmDiscreteModel = omElement.getFirstChildWithName(new QName(ns, "DiscreteModel"));
-//    //Fill the nodes list
-//    this.getDiscreteModel().getNodesList().clear();
-//    this.fillNodesListFromFile(elmDiscreteModel, ns);
-//
-//    //Include the element list in the model
-//    this.fillElementsListFromFile(elmDiscreteModel, ns);
-//    
-//    //Fill the supporte node selection
-//    OMElement elmDiscreteModelParameters = elmDiscreteModel.getFirstChildWithName(new QName(ns, "DiscreteModelParameters"));
-//    this.fillSupportNodeSelection(elmDiscreteModelParameters, ns);
-//    
-//    //Fill the restraints list 
-//    this.fillRestraintsListFromFile(elmDiscreteModel, ns);
-//
-//    //Fill the loadings list
-//    this.fillLoadingsListFromFile(elmDiscreteModel, ns);
-//
-//    //Fill the scalar functions
-//    this.fillScalarFunctionsFromFile(elmDiscreteModel, ns);
-//    this.getDiscreteModel().addScalarFunctions(this.getScalarFunctionsList());
-//
-//    //Fill the loading combinations
-//    this.fillLoadCombinationsFromFile(elmDiscreteModel, ns);
-//    this.getDiscreteModel().addLoadCombinations(this.getLoadCombinationsList());
-//
-//    //Remove the objects (elements and integration domains) from list
-//    boolean mf;
-//    String elemLabel;
-//    for (int i = 0; i < this.getDiscreteModel().getElementsList().size(); i++) {
-//      mf = false;
-//      elemLabel = this.getDiscreteModel().getElementsList().get(i).getLabel();
-//      for (String label : this.elementListForReplacement) {
-//        if (label.equals(elemLabel)) {
-//          mf = true;
-//        }
-//      }
-//      if (mf) {
-//        this.getDiscreteModel().getElementsList().remove(this.getDiscreteModel().getElement(elemLabel));
-//        i--;
-//      } else {
-//        this.getDiscreteModel().getIntegrationDomains().remove(this.getDiscreteModel().getIntegrationDomain("SD-"+elemLabel));
-//      }
-//    }
-//    
-//    //Write a new xml file with complete coupled model
-//    this.writeXmlFile();
-//  }
   
   /**
    * This method fill the elements list.
@@ -623,7 +557,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   /**
    * Remove the elements and integration domains from list
    */
-  public void removeElementsAndIntegrationDomais() {
+/**  public void removeElementsAndIntegrationDomais2() {
     // auxiliary
     boolean mf;
     String elemLabel;
@@ -642,6 +576,157 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
         this.getDiscreteModel().getIntegrationDomains().remove(this.getDiscreteModel().getIntegrationDomain("SD-"+elemLabel));
       }
     }
+  }
+  
+  public void removeElementsAndIntegrationDomais1() {
+    // auxiliary
+    boolean mf;
+    String elemLabel;
+    HashSet<Face> faceRemove = new HashSet<Face>();
+    HashSet<Edge> edgeRemain = new HashSet<Edge>();
+    HashSet<Vertex> vertexRemain = new HashSet<Vertex>();
+    for (int i = 0; i < this.getDiscreteModel().getElementsList().size(); i++) {
+      mf = false;
+      elemLabel = this.getDiscreteModel().getElementsList().get(i).getLabel();
+      for (String label : this.elementListForReplacement) {
+        if (label.equals(elemLabel)) {
+          mf = true;
+        }
+      }
+      if (mf) {
+        Face f = this.heds.getFace(elemLabel);
+        for (int j = 0; j <f.getVertices().size(); j++) {
+          vertexRemain.add(f.getVertices().get(j));
+        }
+        for (int j = 0; j < f.getLoopList().size(); j++) {
+          Loop l = f.getLoopList().get(j);
+          for (int k = 0; k < l.getHalfEdgeList().size(); k++) {
+            edgeRemain.add(l.getHalfEdgeList().get(k).getEdge());            
+          }
+        }
+        this.getDiscreteModel().getElementsList().remove(this.getDiscreteModel().getElement(elemLabel));
+        i--;
+      } else {
+        Face f = this.heds.getFace(elemLabel);
+        faceRemove.add(f);
+      }
+    } // end for elements list
+    
+    for (int i = 0; i < this.getDiscreteModel().getIntegrationDomains().size(); i++) {
+      boolean removed = false;
+      if (this.getDiscreteModel().getIntegrationDomains().get(i) instanceof CellBasedSmoothingDomain) {
+        Iterator<Face> faceIterator = faceRemove.iterator();
+        while (faceIterator.hasNext() && removed == false) {
+          Face face = (Face) faceIterator.next();
+          if (this.getDiscreteModel().getIntegrationDomains().get(i).getLabel().equals("SD-" + face.getId())) {
+            this.getDiscreteModel().getIntegrationDomains().remove(this.getDiscreteModel().getIntegrationDomain("SD-" + face.getId()));
+            removed = true;
+            i--;
+          }
+        }
+      } // end if CellBasedSmoothingDomain
+      else if (this.getDiscreteModel().getIntegrationDomains().get(i) instanceof EdgeBasedSmoothingDomain) {
+        removed = true;
+        Iterator<Edge> edgeIterator = edgeRemain.iterator();
+        Edge edge = new Edge();
+        while (edgeIterator.hasNext() && removed) {
+          edge = (Edge) edgeIterator.next();
+          if (this.getDiscreteModel().getIntegrationDomains().get(i).getLabel().equals("SD-" + edge.getId())) {
+            removed = false;
+          }
+        }
+        if (removed) {
+          this.getDiscreteModel().getIntegrationDomains().remove(this.getDiscreteModel().getIntegrationDomains().get(i));
+          i--;
+        }
+      } // end if EdgeBasedSmoothingDomain
+      else if (this.getDiscreteModel().getIntegrationDomains().get(i) instanceof NodeBasedSmoothingDomain) {
+        removed = true;
+        Iterator<Vertex> vertexIterator = vertexRemain.iterator();
+        Vertex vertex = new Vertex();
+        while (vertexIterator.hasNext() && removed) {
+          vertex = (Vertex) vertexIterator.next();
+          if (this.getDiscreteModel().getIntegrationDomains().get(i).getLabel().equals("SD-" + vertex.getId())) {
+            removed = false;
+          }
+        }
+        if (removed) {
+          this.getDiscreteModel().getIntegrationDomains().remove(this.getDiscreteModel().getIntegrationDomains().get(i));
+          i--;
+        }
+      } // end if EdgeBasedSmoothingDomain
+    }
+  } */
+  
+  public void removeElementsAndIntegrationDomais() {
+    // auxiliary
+    boolean mf;
+    String elemLabel;
+//    HashSet<Face> faceRemove = new HashSet<Face>();
+    HashSet<Edge> edgeRemain = new HashSet<Edge>();
+    HashSet<Vertex> vertexRemain = new HashSet<Vertex>();
+    for (int i = 0; i < this.getDiscreteModel().getElementsList().size(); i++) {
+      mf = false;
+      elemLabel = this.getDiscreteModel().getElementsList().get(i).getLabel();
+      for (String label : this.elementListForReplacement) {
+        if (label.equals(elemLabel)) {
+          mf = true;
+        }
+      }
+      if (mf) {
+        Face f = this.heds.getFace(elemLabel);
+        for (int j = 0; j <f.getVertices().size(); j++) {
+          vertexRemain.add(f.getVertices().get(j));
+        }
+        for (int j = 0; j < f.getLoopList().size(); j++) {
+          Loop l = f.getLoopList().get(j);
+          for (int k = 0; k < l.getHalfEdgeList().size(); k++) {
+            edgeRemain.add(l.getHalfEdgeList().get(k).getEdge());            
+          }
+        }
+        this.getDiscreteModel().getElementsList().remove(this.getDiscreteModel().getElement(elemLabel));
+        i--;
+      } else {
+        Face f = this.heds.getFace(elemLabel);
+        this.heds.getFacesList().remove(f);
+      }
+    } // end for elements list
+    
+    for (int j = 0; j < this.heds.getVerticesList().size(); j++) {
+      boolean remove = true;
+      Iterator<Vertex> vIterator = vertexRemain.iterator();
+      while (vIterator.hasNext() && remove) {
+        Vertex vertex = (Vertex) vIterator.next();
+        if (this.heds.getVerticesList().get(j).getId().equals(vertex.getId())) {
+          remove = false;
+        }
+      }
+      if (remove) {
+        this.heds.getVerticesList().remove(this.heds.getVerticesList().get(j));
+        j--;
+      }
+    }
+
+    for (int j = 0; j < this.heds.getEdgesList().size(); j++) {
+      boolean remove = true;
+      Iterator<Edge> eIterator = edgeRemain.iterator();
+      while (eIterator.hasNext() && remove) {
+        Edge edge = (Edge) eIterator.next();
+        if (this.heds.getEdgesList().get(j).getId().equals(edge.getId())) {
+          remove = false;
+        }
+      }
+      if (remove) {
+        this.heds.getEdgesList().remove(this.heds.getEdgesList().get(j));
+        j--;
+      }
+    }
+    
+    this.getDiscreteModel().getIntegrationDomains().clear();
+    this.getDiscreteModel().setDomainTopology(this.heds);
+    this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().setDomainDataStructure(this.getDiscreteModel().getDomainTopology());
+    this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().setModel(this.getDiscreteModel());
+    this.dataModelPersistence.getDataModel().getIntegrationDomainsStrategy().generateIntegrationDomains();
   }
 
   /**
@@ -679,7 +764,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     
     if (isInsideRegion) {
       this.elementListForReplacement.add(elm.getLabel());
-      System.out.println(elm.getLabel());
+//      System.out.println(elm.getLabel());
     }
     
   }
@@ -721,9 +806,69 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
   // Método provisório até correção da HEDS
   public void removeDuplicateEdges() {
     boolean sameVertex = false;
+    boolean remove = false;
+    Edge de = new Edge();
+    ArrayList<Edge> removeList = new ArrayList<Edge>();
+    
+    Iterator<Edge> edgeIterator = this.heds.getEdgesList().iterator();
+    while (edgeIterator.hasNext()) {
+      Edge e = (Edge) edgeIterator.next();
+      Iterator<Edge> duplicateEdgeIterator = this.heds.getEdgesList().iterator();
+      while (duplicateEdgeIterator.hasNext() && sameVertex == false) {
+        de = (Edge) duplicateEdgeIterator.next();
+        if (!(e.getId().equals(de.getId()))) {
+          if(de.isSimilarTo(e)) {
+            sameVertex = true;
+            if (removeList.size() != 0) {
+              Iterator<Edge> erlIterator = removeList.iterator();
+              while (erlIterator.hasNext() && sameVertex) {
+                Edge erl = (Edge) erlIterator.next();
+                if (erl.getId().equals(e.getId())) {
+                  sameVertex = false;
+                }
+              }
+            }
+          }
+        }
+      } // end duplicateEdgeIterator
+      
+      if (sameVertex) {
+        sameVertex = false;
+        remove = false;
+        Iterator<Face> faceIterator = this.heds.getFacesList().iterator();
+        while (faceIterator.hasNext() && remove == false) {
+          Face face = (Face) faceIterator.next();
+          Iterator<Loop> loopIterator = face.getLoopList().iterator();
+          while (loopIterator.hasNext()) {
+            Loop loop = (Loop) loopIterator.next();
+            Iterator<HalfEdge> halfEdgeIterator = loop.getHalfEdgeList().iterator();
+            while (halfEdgeIterator.hasNext()) {
+              HalfEdge he = (HalfEdge) halfEdgeIterator.next();
+              if (he.getEdge().getId().equals(de.getId())) {
+                he.setEdge(e);
+                removeList.add(de);
+                remove = true;
+              }
+            }
+            
+          }
+        }
+      }
+    } // end edgeIterator
+
+    // remove edge duplicated from heds
+    for (Edge edge : removeList) {
+//      System.out.println("Edge removed: " + edge.getId());
+      this.heds.getEdgesList().remove(edge);
+    }
+  }
+    
+/**   public void removeDuplicateEdges3() {
+      boolean sameVertex = false;
     ArrayList<Edge> remove = new ArrayList<Edge>();
     for (Edge edge : this.heds.getEdgesList()) {
       String vId = edge.getId();
+//      System.out.println("Edge: " + vId);
       String vStart = edge.getVStart().getId();
       String vEnd = edge.getVEnd().getId();
       for (Edge aresta : this.heds.getEdgesList()) {
@@ -754,7 +899,7 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
               for (HalfEdge e : l.getHalfEdgeList()) {
                 String id = e.getEdge().getId();
                 if (id.equals(aId)) {
-//                  System.out.println("Edge: " + aId);
+//                  System.out.println("Removed edge: " + aId);
                   e.setEdge(edge);
                   remove.add(aresta);
                 }
@@ -764,10 +909,11 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
         }
       }
     }
+    
 //    System.out.println("Remove list size: " + remove.size());
-//    for (Edge edge : remove) {
-//      System.out.println("Edge removed: " + edge.getId());
-//      this.heds.getEdgesList().remove(edge);
-//    }
-  }
+    for (Edge edge : remove) {
+      System.out.println("Edge removed: " + edge.getId());
+      this.heds.getEdgesList().remove(edge);
+    }
+  }*/
 }
