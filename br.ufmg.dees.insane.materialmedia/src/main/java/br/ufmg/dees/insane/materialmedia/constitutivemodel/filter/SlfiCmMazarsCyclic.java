@@ -211,8 +211,8 @@ public class SlfiCmMazarsCyclic extends SlfiCmMazars implements Serializable {
       // Elastic behavior
       curSDamage = 0.0;
       curTDamage = 0.0;
-      ((MazarsDamageCyclic) mat).setEps0(curEqvStrain);
-      ((MazarsDamageCyclic) mat).setSigma0(curEqvStrain * e0);
+      //((MazarsDamageCyclic) mat).setEps0(curEqvStrain);
+      //((MazarsDamageCyclic) mat).setSigma0(curEqvStrain * e0);
       this.updateAlphas(cv, am, mat);
       System.out.println("Elastic");
     } else if (Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && Math.abs(fp) < tol || Math.abs(f) < tol && (kp > 0.0 || Math.abs(kp) < tol) && fp > 0.0) {
@@ -233,6 +233,9 @@ public class SlfiCmMazarsCyclic extends SlfiCmMazars implements Serializable {
       if (kcur > k0) {
         // Unloading with damage
         System.out.println("Unload - damage");
+        if(curEqvStrain == 0.0) {
+        	System.out.println("Equivalent strain = 0.0");
+        }
         curSDamage = ((MazarsDamageCyclic) mat).getAuxDamageUnload(curEqvStrain, kcur);
         curTDamage = ((MazarsDamageCyclic) mat).getAuxInelasticModulusUnload(curEqvStrain, kcur);        
         cv.put(SlfiCmMazarsCyclic.STRAIN_RELOAD, curEqvStrain);

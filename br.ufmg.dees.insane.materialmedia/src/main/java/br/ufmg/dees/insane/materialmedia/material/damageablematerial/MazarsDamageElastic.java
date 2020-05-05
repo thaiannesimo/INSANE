@@ -78,7 +78,7 @@ public class MazarsDamageElastic extends MazarsDamageCyclic implements Serializa
   
     double sigmaUnload = this.getSigmaMonotonic(kappa);
 
-   /* double eps0 = this.getEps0();
+    /*double eps0 = this.getEps0();
    double sigma0 = this.getSigma0();
     
     double epsElastic = sigmaUnload * eps0 / sigma0;
@@ -147,9 +147,10 @@ public class MazarsDamageElastic extends MazarsDamageCyclic implements Serializa
    */
   public double getAuxInelasticModulusUnload(double eps, double kappa) {
     double auxIm = 0.0;
+    double tol = 0.000000001;
     double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
-
     double sigmaUnload = this.getSigmaMonotonic(kappa);
+    
     /*double eps0 = this.getEps0();
     double sigma0 = this.getSigma0();
     
@@ -160,11 +161,15 @@ public class MazarsDamageElastic extends MazarsDamageCyclic implements Serializa
     auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
     auxIm = -auxIm / e0;*/
     
-    auxIm = -sigmaUnload / (eps * eps * e0);
-    auxIm = auxIm + ((kappa - eps) / (eps * eps));
-    auxIm = auxIm + (1.0 / eps);
+    if(Math.abs(eps) <= tol) {
+    	auxIm = 0.0;
+    } else { 
+        auxIm = sigmaUnload / (eps * eps * e0);
+        auxIm = auxIm - (kappa / (eps * eps));
+    }
     
     return auxIm;
+    
   }  
   
   /** Method that return the auxiliar damage on a reload curve.
@@ -174,9 +179,10 @@ public class MazarsDamageElastic extends MazarsDamageCyclic implements Serializa
    */
   public double getAuxInelasticModulusReload(double eps, double kappa) {
     double auxIm = 0.0;
+    double tol = 0.000000001;
     double e0 = this.getMaterialValues(MazarsDamageCyclic.E0).doubleValue();
-   
     double sigmaUnload = this.getSigmaMonotonic(kappa);
+
     /*double eps0 = this.getEps0();
     double sigma0 = this.getSigma0();
     
@@ -187,12 +193,14 @@ public class MazarsDamageElastic extends MazarsDamageCyclic implements Serializa
     auxIm = auxIm + (sigmaUnload * (epsPlastic - eps)) / (epsElastic * eps * eps);
     auxIm = -auxIm / e0;*/
     
-    auxIm = -sigmaUnload / (eps * eps * e0);
-    auxIm = auxIm + ((kappa - eps) / (eps * eps));
-    auxIm = auxIm + (1.0 / eps);
+    if(Math.abs(eps) <= tol) {
+    	auxIm = 0.0;
+    } else { 
+        auxIm = sigmaUnload / (eps * eps * e0);
+        auxIm = auxIm - (kappa / (eps * eps));
+    }
     
-    return auxIm;
-  } 
+    return auxIm;  
+  }
   
-
 }
