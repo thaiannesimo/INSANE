@@ -46,6 +46,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.ListIterator;
 import java.util.StringTokenizer;
 
 import javax.xml.namespace.QName;
@@ -1746,88 +1747,6 @@ public class FillHedsFromElementsData {
     }
 
   }
-
-  //faz a leitura e inicializa corretamente malhas de elementos planos
-  //Não faz leitura de modelo de concreto armado com armadura discreta. As barras de aço não são criadas
-  //Não faz a leitura correta de malha com sólidos
-  /**
-   * createFace1.
-   * @param heModel heModel
-   * @param vertices vertices
-   * @param faceId faceId
-   * @param solid solid
-   */
-  public static void createFace1(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId, Solid solid) {
-    LinkedList<Edge> edges = heModel.getEdgesList();
-
-    int i;
-    Edge edge;
-    HalfEdge he;
-    // a loop is created
-    Loop loop = new Loop(faceId);
-    // this for creates the edges and halfeEdges and add them to the model.
-    for (i = 0; i < vertices.size(); i++) {
-      // Check if the vertice was added. If it does, search the respective
-      // vertex and put it
-      // on the list.
-      // If it doesn't just put it on the list.
-      if (checkVertex(vertices.get(i), heModel.getVerticesList())) {
-        Vertex v = (searchVertex(vertices.get(i), heModel.getVerticesList()));
-        // this.addVertex(v);
-        // Vertex v = this.verticesMap.get(vertices.get(i).getId());
-        int cont = vertices.indexOf(vertices.get(i));
-        vertices.remove(vertices.get(i));
-        vertices.add(cont, v);
-      } else {
-        solid.getVerticesList().add(vertices.get(i));
-        heModel.getVerticesList().add(vertices.get(i));
-      }
-      // Starts creating the data structure
-      if ((i + 1) == vertices.size()) {
-        // A edge is create.
-        edge = new Edge(vertices.get(i), vertices.getFirst());
-        edge.getLeftHalfEdge().setLoop(loop);
-        // Check if the edge exist. If it does, search the respective
-        // edge and put it on the
-        // list.
-        // If it doesn't create the edge and put it on the list.
-        if (checkEdge(edge, heModel.getEdgesList())) {
-          edge = searchEdge(edge, heModel.getEdgesList());
-          he = edge.getRightHalfEdge();
-          // The halfEdegs are created and add in the loop list of
-          // this face.
-          loop.getHalfEdgeList().add(he);
-        } else {
-          he = new HalfEdge(vertices.get(i), loop, edge);
-          loop.getHalfEdgeList().add(he);
-          solid.getEdgesList().add(edge);
-          edges.add(edge);
-        }
-      } else {
-        edge = new Edge(vertices.get(i), vertices.get(i + 1));
-        edge.getLeftHalfEdge().setLoop(loop);
-        if (checkEdge(edge, heModel.getEdgesList())) {
-          edge = searchEdge(edge, heModel.getEdgesList());
-          he = edge.getRightHalfEdge();
-          loop.getHalfEdgeList().add(he);
-        } else {
-          he = new HalfEdge(vertices.get(i), loop, edge);
-          loop.getHalfEdgeList().add(he);
-          solid.getEdgesList().add(edge);
-          edges.add(edge);
-        }
-      }
-
-    }
-    Face face = new Face(faceId, loop);
-    face.setPlanarSubdivision(solid);
-    loop.setFace(face);
-    solid.getFacesList().add(face);
-
-    LinkedList<Face> faces = heModel.getFacesList();
-    faces.add(face);
-  }
-  
  
   /**
    * The method fill a face through their vertices and the face id and put it in the planar subdivision. Edges list of
@@ -1837,10 +1756,10 @@ public class FillHedsFromElementsData {
    * @param faceId The identification of this face.
    * @param solid heds.
    */
-  //O método está criando mais arestas do que existem na estruturas de dados
+  //Nao vai representar aramdura discreta na HEDS - isso deve ser corrigido diferenciando o elemento que deve ser inserido mesmo que replicando arestas
+  // por exemplo, pode ser feito via atributo do xml ou uma nova tag.
   public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId, Solid solid) {
-    LinkedList<Edge> edges = heModel.getEdgesList();
-    int edgesIDcounter = edges.size();
+    int edgesIDcounter = 1;
     
     int i;
     Edge edge;
@@ -1853,53 +1772,55 @@ public class FillHedsFromElementsData {
       // vertex and put it
       // on the list.
       // If it doesn't just put it on the list.
-      if (checkVertex(vertices.get(i), solid.getVerticesList())) {
-        Vertex v = (searchVertex(vertices.get(i), solid.getVerticesList()));
-        // this.addVertex(v);
-        // Vertex v = this.verticesMap.get(vertices.get(i).getId());
+      if (checkVertexByIndex(vertices.get(i), heModel.getVerticesList())) {
+        Vertex v = (searchVertexByIndex(vertices.get(i), heModel.getVerticesList()));
         int cont = vertices.indexOf(vertices.get(i));
         vertices.remove(vertices.get(i));
         vertices.add(cont, v);
       } else {
-        solid.getVerticesList().add(vertices.get(i));
+        heModel.getVerticesList().add(vertices.get(i));
       }
       // Starts creating the data structure
       if ((i + 1) == vertices.size()) {
-        // A edge is create.
-        edge = new Edge(edgesIDcounter+"", vertices.get(i), vertices.getFirst());
-        edgesIDcounter++;
-        edge.getRightHalfEdge().setLoop(loop);
-        edge.getLeftHalfEdge().setLoop(loop);
+        Vertex vs = vertices.get(i);
+        Vertex ve = vertices.getFirst();
+        
         // Check if the edge exist. If it does, search the respective
         // edge and put it on the
         // list.
         // If it doesn't create the edge and put it on the list.
-        if (checkEdge(edge, solid.getEdgesList())) {
-          edge = searchEdge(edge, solid.getEdgesList());
+        if (checkEdge(vs,ve, heModel.getEdgesList())) {
+          edge = searchEdge(vs,ve, heModel.getEdgesList());
           he = new HalfEdge(vertices.get(i), loop, edge);
           // The halfEdegs are created and add in the loop list of
           // this face.
           loop.getHalfEdgeList().add(he);
         } else {
+          edge = new Edge(edgesIDcounter+"", vs, ve);
+          edgesIDcounter++;
+          edge.getRightHalfEdge().setLoop(loop);
+          edge.getLeftHalfEdge().setLoop(loop);
           he = new HalfEdge(vertices.get(i), loop, edge);
           loop.getHalfEdgeList().add(he);
           solid.getEdgesList().add(edge);
-          edges.add(edge);
+          heModel.getEdgesList().add(edge);
         }
       } else {
-        edge = new Edge(edgesIDcounter+"",vertices.get(i), vertices.get(i + 1));
-        edgesIDcounter++;
-        edge.getRightHalfEdge().setLoop(loop);
-        edge.getLeftHalfEdge().setLoop(loop);
-        if (checkEdge(edge, solid.getEdgesList())) {
-          edge = searchEdge(edge, solid.getEdgesList());
+        Vertex vs = vertices.get(i);
+        Vertex ve = vertices.get(i+1);
+        if (checkEdge(vs,ve, heModel.getEdgesList())) {
+          edge = searchEdge(vs,ve, heModel.getEdgesList());
           he = new HalfEdge(vertices.get(i), loop, edge);
           loop.getHalfEdgeList().add(he);
         } else {
+          edge = new Edge(edgesIDcounter+"",vs, ve);
+          edgesIDcounter++;
+          edge.getRightHalfEdge().setLoop(loop);
+          edge.getLeftHalfEdge().setLoop(loop);
           he = new HalfEdge(vertices.get(i), loop, edge);
           loop.getHalfEdgeList().add(he);
           solid.getEdgesList().add(edge);
-          edges.add(edge);
+          heModel.getEdgesList().add(edge);
         }
       }
 
@@ -1908,9 +1829,8 @@ public class FillHedsFromElementsData {
     face.setPlanarSubdivision(solid);
     loop.setFace(face);
     solid.getFacesList().add(face);
-
-    LinkedList<Face> faces = heModel.getFacesList();
-    faces.add(face);
+    heModel.getFacesList().add(face);
+    //System.out.println( heModel.getEdgesList().size());
   }
 
   /**
@@ -1919,18 +1839,27 @@ public class FillHedsFromElementsData {
    * @param id The vertex identification.
    * @return the specified vertex
    */
-  public static Vertex getVertex(String id, Solid solid) {
-//    Vertex v = new Vertex();
-//    for (int i = 0; i < solid.getVerticesList().size(); i++) {
-//      if (id.equals((solid.getVerticesList().get(i)).getId())) {
-//        v = (solid.getVerticesList().get(i));
-//      }
-//    }
-//    return v;
+  public static Vertex getVertexByIndex(String id, Solid solid) {
     int index = Integer.parseInt(id) - 1;
     return solid.getVerticesList().get(index);
-   
   }
+  
+  /**
+   * Returns the vertex.
+   * @param solid The heds.
+   * @param id The vertex identification.
+   * @return the specified vertex
+   */
+  public static Vertex getVertexByLabel(String id, Solid solid) {
+    Vertex v = new Vertex();
+    for (int i = 0; i < solid.getVerticesList().size(); i++) {
+      if (id.equals((solid.getVerticesList().get(i)).getId())) {
+        v = (solid.getVerticesList().get(i));
+      }
+    }
+    return v;
+  }
+
 
   /**
    * Returns the vertex.
@@ -1938,17 +1867,20 @@ public class FillHedsFromElementsData {
    * @param id The vertex identification.
    * @return the specified vertex
    */
-  public static Vertex getVertex(LinkedList<Vertex> vertices, String id) {
-//    Vertex v = null;
-//    for (int i = 0; i < vertices.size(); i++) {
-//      if (id.equals(vertices.get(i).getId())) {
-//        v = vertices.get(i);
-//      }
-//    }
-//    return v;
+  public static Vertex getVertexByIndex(LinkedList<Vertex> vertices, String id) {
     int index = Integer.parseInt(id) - 1;
     return vertices.get(index);
   }
+  
+  public static Vertex getVertexByLabel(LinkedList<Vertex> vertices, String id) {
+  Vertex v = null;
+  for (int i = 0; i < vertices.size(); i++) {
+    if (id.equals(vertices.get(i).getId())) {
+      v = vertices.get(i);
+    }
+  }
+  return v;
+}
 
   /**
    * The method check if a vertex exist in a linkedList. If they are equals return true if are not return false.
@@ -1956,18 +1888,7 @@ public class FillHedsFromElementsData {
    * @param verticesList The linkedList
    * @return compare true or false.
    */
-  public static boolean checkVertex(Vertex vertex, LinkedList<Vertex> verticesList) {
-//    boolean compare = false;
-//    ListIterator<Vertex> itr = verticesList.listIterator();
-//    while (itr.hasNext()) {
-//      Vertex v = itr.next();
-//      if (v.getId().equals(vertex.getId())) {
-//        return true;
-//      } else {
-//        continue;
-//      }
-//    }
-    
+  public static boolean checkVertexByIndex(Vertex vertex, LinkedList<Vertex> verticesList) {
     boolean compare = false;
     if (verticesList != null && verticesList.size()>0) {
       int index = Integer.parseInt(vertex.getId())-1;
@@ -1981,6 +1902,26 @@ public class FillHedsFromElementsData {
     
     return compare;
   }
+  
+  /**
+   * The method check if a vertex exist in a linkedList. If they are equals return true if are not return false.
+   * @param vertex The vertex.
+   * @param verticesList The linkedList
+   * @return compare true or false.
+   */
+  public static boolean checkVertexByLabel(Vertex vertex, LinkedList<Vertex> verticesList) {
+    boolean compare = false;
+    ListIterator<Vertex> itr = verticesList.listIterator();
+    while (itr.hasNext()) {
+      Vertex v = itr.next();
+      if (v.getId().equals(vertex.getId())) {
+        return true;
+      } else {
+        continue;
+      }
+    }
+    return compare;
+  }
 
   /**
    * The method search in a linkedList a vertex equals to the vertex passed as parameter.
@@ -1988,22 +1929,55 @@ public class FillHedsFromElementsData {
    * @param verticesList The linkedList
    * @return The vertex founded
    */
-  public static Vertex searchVertex(Vertex vertex, LinkedList<Vertex> verticesList) {
-//    Vertex v = new Vertex();
-//    ListIterator<Vertex> itr = verticesList.listIterator();
-//    while (itr.hasNext()) {
-//      v = itr.next();
-//      if (v.getId().equals(vertex.getId())) {
-//        return v;
-//      } else {
-//        continue;
-//      }
-//    }
-    
+  public static Vertex searchVertexByIndex(Vertex vertex, LinkedList<Vertex> verticesList) {
     int index = Integer.parseInt(vertex.getId()) - 1;
     Vertex v = verticesList.get(index);
-    
     return v;
+  }
+  
+  
+  /**
+   * The method search in a linkedList a vertex equals to the vertex passed as parameter.
+   * @param vertex The vertex
+   * @param verticesList The linkedList
+   * @return The vertex founded
+   */
+  public static Vertex searchVertexByLabel(Vertex vertex, LinkedList<Vertex> verticesList) {
+    Vertex v = new Vertex();
+    ListIterator<Vertex> itr = verticesList.listIterator();
+    while (itr.hasNext()) {
+      v = itr.next();
+      if (v.getId().equals(vertex.getId())) {
+        return v;
+      } else {
+        continue;
+      }
+    }
+    return v;
+  }
+  
+  
+  /**
+   * The method check if an edges exist in a linkedlist. If they are equals return true if are not return false.
+   * @param edge The edge.
+   * @param edgesList The linkedList.
+   * @return compare true or false.
+   */
+  public static boolean checkEdge(Vertex vs, Vertex ve, LinkedList<Edge> edgesList) {
+    boolean compare = false;
+    ListIterator<Edge> itr = edgesList.listIterator();
+    while (itr.hasNext()) {
+      Edge ed = itr.next();
+      if (ed.getVStart().getId().equals(vs.getId()) && ed.getVEnd().getId().equals(ve.getId())) {
+        return true;
+      } else if (ed.getVStart().getId().equals(ve.getId()) && ed.getVEnd().getId().equals(vs.getId())) {
+        return true;
+      } else {
+        continue;
+      }
+    }
+    return compare;
+    
   }
 
   /**
@@ -2012,20 +1986,7 @@ public class FillHedsFromElementsData {
    * @param edgesList The linkedList.
    * @return compare true or false.
    */
-  public static boolean checkEdge(Edge edge, LinkedList<Edge> edgesList) {
-//    boolean compare = false;
-//    ListIterator<Edge> itr = edgesList.listIterator();
-//    while (itr.hasNext()) {
-//      Edge ed = itr.next();
-//      if (ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
-//        return true;
-//      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
-//        return true;
-//      } else {
-//        continue;
-//      }
-//    }
-
+  public static boolean checkEdgeByIndex(Edge edge, LinkedList<Edge> edgesList) {
     boolean compare = false;
     if (edgesList != null && edgesList.size()>0) {
       int index = Integer.parseInt(edge.getId())-1;
@@ -2036,9 +1997,29 @@ public class FillHedsFromElementsData {
         }
       }
     }
-    
     return compare;
-    
+  }
+  
+  /**
+   * The method check if an edges exist in a linkedlist. If they are equals return true if are not return false.
+   * @param edge The edge.
+   * @param edgesList The linkedList.
+   * @return compare true or false.
+   */
+  public static boolean checkEdgeByLabel(Edge edge, LinkedList<Edge> edgesList) {
+    boolean compare = false;
+    ListIterator<Edge> itr = edgesList.listIterator();
+    while (itr.hasNext()) {
+      Edge ed = itr.next();
+      if (ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
+        return true;
+      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
+        return true;
+      } else {
+        continue;
+      }
+    }
+    return compare;
   }
 
   /**
@@ -2047,20 +2028,51 @@ public class FillHedsFromElementsData {
    * @param edgesList The linkedList.
    * @return The edge founded.
    */
-  public static Edge searchEdge(Edge edge, LinkedList<Edge> edgesList) {
-//    Edge edgeReturn = edge;
-//    ListIterator<Edge> itr = edgesList.listIterator();
-//    while (itr.hasNext()) {
-//      Edge ed = itr.next();
-//      if (ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
-//        edgeReturn = ed;
-//      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
-//        edgeReturn = ed;
-//      }
-//    }
-    
+  public static Edge searchEdge(Vertex vs, Vertex ve, LinkedList<Edge> edgesList) {
+    Edge edgeReturn = null;
+    ListIterator<Edge> itr = edgesList.listIterator();
+    while (itr.hasNext()) {
+      Edge ed = itr.next();
+      if (ed.getVStart().getId().equals(vs.getId()) && ed.getVEnd().getId().equals(ve.getId())) {
+        edgeReturn = ed;
+      } else if (ed.getVStart().getId().equals(ve.getId()) && ed.getVEnd().getId().equals(vs.getId())) {
+        edgeReturn = ed;
+      }
+    }
+    return edgeReturn;
+  }
+  
+  /**
+   * The method search in a linkedList an edge equals to the edge passed as parameter.
+   * This method consider that the position in the array is the same of the edges label.
+   * This consideration is computational more efficient than search by the label ina general way 
+   * @param edge The edge.
+   * @param edgesList The linkedList.
+   * @return The edge founded.
+   */
+  public static Edge searchEdgeByIndex(Edge edge, LinkedList<Edge> edgesList) {
     int index = Integer.parseInt(edge.getId())-1;
     Edge edgeReturn = edgesList.get(index);
+    return edgeReturn;
+  }
+  
+  /**
+   * The method search in a linkedList an edge equals to the edge passed as parameter.
+   * @param edge The edge.
+   * @param edgesList The linkedList.
+   * @return The edge founded.
+   */
+  public static Edge searchEdgeByLabel(Edge edge, LinkedList<Edge> edgesList) {
+    Edge edgeReturn = edge;
+    ListIterator<Edge> itr = edgesList.listIterator();
+    while (itr.hasNext()) {
+      Edge ed = itr.next();
+      if (ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
+        edgeReturn = ed;
+      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
+        edgeReturn = ed;
+      }
+    }
     return edgeReturn;
   }
 
