@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.gfemmodel.model.GFemModel;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
 import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctions2D;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimShape;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
@@ -331,7 +332,9 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 		} else {
 			s = bundle.getString("swSteadyState") + " \n";
 
-			RPimPolyReproductionShape shape = (RPimPolyReproductionShape) ((MeshfreeModel) o).getShape();
+			//TODO
+			RPimShape shape = (RPimShape) ((MeshfreeModel) o).getShape();
+//			RPimPolyReproductionShape shape = (RPimPolyReproductionShape) ((MeshfreeModel) o).getShape();
 			RadialBasisFunctions2D radialBasisFunction = (RadialBasisFunctions2D) shape.getBasisFunction();
 			double expCoeff = ((ExponentialRf) radialBasisFunction.getRf()).getcParameter();
 

@@ -133,6 +133,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain
 import br.ufmg.dees.insane.model.meshfreemodel.node.MeshfreeNode;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.MeshfreeShape;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimShape;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.InfluenceDomainsStrategy;
 import br.ufmg.dees.insane.model.meshfreemodel.supportdomain.SupportNodesStrategy;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
@@ -5602,7 +5603,9 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			//Setting the file writer 
 			fileWriter = new FileWriter(this.dispErrorOutputFile, true);
 
-			RPimPolyReproductionShape shape = (RPimPolyReproductionShape) this.getDiscreteModel().getShape();
+			//TODO
+			RPimShape shape = (RPimShape) this.getDiscreteModel().getShape();
+//			RPimPolyReproductionShape shape = (RPimPolyReproductionShape) this.getDiscreteModel().getShape();
 			RadialBasisFunctions2D radialBasisFunction = (RadialBasisFunctions2D) shape.getBasisFunction();
 			double expCoeff = ((ExponentialRf) radialBasisFunction.getRf()).getcParameter();
 			fileWriter.append(String.valueOf(fmt.format(expCoeff)));

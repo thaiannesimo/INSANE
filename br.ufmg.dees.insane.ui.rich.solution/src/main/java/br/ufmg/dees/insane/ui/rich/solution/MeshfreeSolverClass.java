@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.model.meshfreemodel.basisfunctions.RadialBasisFunctio
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.SmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimPolyReproductionShape;
+import br.ufmg.dees.insane.model.meshfreemodel.shape.RPimShape;
 import br.ufmg.dees.insane.persistence.datamodelpersistence.DiscreteModelPersistenceAsXml;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointvalues.DoublePointValues;
@@ -136,12 +137,15 @@ public class MeshfreeSolverClass implements Runnable {
 				try {
 					//Loop over shape function parameters
 					double minExpCoeff = 1E-3;
-					double maxExpCoeff = 10;
-					double expCoeffStep = 0.001;
+					double maxExpCoeff = 100;
+					double expCoeffStep1 = 0.001;
+					double expCoeffStep2 = 0.1;
 					double expCoeff = minExpCoeff;
 					while (expCoeff <= maxExpCoeff) {
 						//Setting the shape function parameter
-						RPimPolyReproductionShape shape = (RPimPolyReproductionShape) dmP.getDiscreteModel().getShape();
+						//TODO
+						RPimShape shape = (RPimShape) dmP.getDiscreteModel().getShape();
+//						RPimPolyReproductionShape shape = (RPimPolyReproductionShape) dmP.getDiscreteModel().getShape();
 						RadialBasisFunctions2D radialBasisFunction = (RadialBasisFunctions2D) shape.getBasisFunction();
 						((ExponentialRf) radialBasisFunction.getRf()).setcParameter(expCoeff);
 
@@ -172,7 +176,11 @@ public class MeshfreeSolverClass implements Runnable {
 							node.setNodeValues(Node.STATE_VARIABLE, stateVar);        			
 						}
 
-						expCoeff += expCoeffStep;
+						if (expCoeff < 1.0) {
+							expCoeff += expCoeffStep1;
+						} else {
+							expCoeff += expCoeffStep2;
+						}
 					}
 				} catch (Exception e) {
 					e.printStackTrace();
