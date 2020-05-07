@@ -123,7 +123,7 @@ public class FacesStateComposer implements Composable {
       Face face = faces.get(k);
 
       boolean isLine = false;
-      String aux = (String) face.getPlanarSubdivision().getValue("AnalysisModel");
+      String aux = (String) face.getSolid().getValue("AnalysisModel");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("EulerSpaceFrame")) {
@@ -214,7 +214,7 @@ public class FacesStateComposer implements Composable {
       Face face = faces.get(k);
 
       boolean isLine = false;
-      String aux = (String) face.getPlanarSubdivision().getValue("AnalysisModel");
+      String aux = (String) face.getSolid().getValue("AnalysisModel");
       if (aux.trim().equals("TimoshenkoSpaceFrame")) {
         isLine = true;
       } else if (aux.trim().equals("EulerSpaceFrame")) {

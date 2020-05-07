@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.persistence.heds;
 
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Edge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
-import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid;
@@ -1759,11 +1758,10 @@ public class FillHedsFromElementsData {
   //Nao vai representar aramdura discreta na HEDS - isso deve ser corrigido diferenciando o elemento que deve ser inserido mesmo que replicando arestas
   // por exemplo, pode ser feito via atributo do xml ou uma nova tag.
   public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId, Solid solid) {
-    int edgesIDcounter = 1;
+    int edgesIDcounter = heModel.getEdgesList().size()+1;
     
     int i;
     Edge edge;
-    HalfEdge he;
     // a loop is created
     Loop loop = new Loop(faceId);
     // this for creates the edges and halfeEdges and add them to the model.
@@ -1790,18 +1788,27 @@ public class FillHedsFromElementsData {
         // list.
         // If it doesn't create the edge and put it on the list.
         if (checkEdge(vs,ve, heModel.getEdgesList())) {
-          edge = searchEdge(vs,ve, heModel.getEdgesList());
-          he = new HalfEdge(vertices.get(i), loop, edge);
-          // The halfEdegs are created and add in the loop list of
+          // The halfEdegs are added in the loop list of
           // this face.
-          loop.getHalfEdgeList().add(he);
+          //if vs==edge.vs the edges are in the same direction,
+          //               which is from vs to ve, so the half-edge left is the one
+          //               that should be set in the face loop.
+          // else vs==edge.ve the edges are in the oposite direction,
+          //                  which is from ve to vs, so the half-edge right is the one
+          //                  that should be set in the face loop
+          edge = searchEdge(vs,ve, heModel.getEdgesList());
+          if(vs.getId().equals(edge.getVStart().getId())) {
+            edge.getLeftHalfEdge().setLoop(loop);
+            loop.getHalfEdgeList().add(edge.getLeftHalfEdge());
+          } else if(vs.getId().equals(edge.getVEnd().getId())) {
+            edge.getRightHalfEdge().setLoop(loop);
+            loop.getHalfEdgeList().add(edge.getRightHalfEdge());
+          }
         } else {
           edge = new Edge(edgesIDcounter+"", vs, ve);
           edgesIDcounter++;
-          edge.getRightHalfEdge().setLoop(loop);
           edge.getLeftHalfEdge().setLoop(loop);
-          he = new HalfEdge(vertices.get(i), loop, edge);
-          loop.getHalfEdgeList().add(he);
+          loop.getHalfEdgeList().add(edge.getLeftHalfEdge());
           solid.getEdgesList().add(edge);
           heModel.getEdgesList().add(edge);
         }
@@ -1809,16 +1816,27 @@ public class FillHedsFromElementsData {
         Vertex vs = vertices.get(i);
         Vertex ve = vertices.get(i+1);
         if (checkEdge(vs,ve, heModel.getEdgesList())) {
+          // The halfEdegs are added in the loop list of
+          // this face.
+          //if vs==edge.vs the edges are in the same direction,
+          //               which is from vs to ve, so the half-edge left is the one
+          //               that should be set in the face loop.
+          // else vs==edge.ve the edges are in the oposite direction,
+          //                  which is from ve to vs, so the half-edge right is the one
+          //                  that should be set in the face loop
           edge = searchEdge(vs,ve, heModel.getEdgesList());
-          he = new HalfEdge(vertices.get(i), loop, edge);
-          loop.getHalfEdgeList().add(he);
+          if(vs.getId().equals(edge.getVStart().getId())) {
+            edge.getLeftHalfEdge().setLoop(loop);
+            loop.getHalfEdgeList().add(edge.getLeftHalfEdge());
+          } else if(vs.getId().equals(edge.getVEnd().getId())) {
+            edge.getRightHalfEdge().setLoop(loop);
+            loop.getHalfEdgeList().add(edge.getRightHalfEdge());
+          }
         } else {
           edge = new Edge(edgesIDcounter+"",vs, ve);
           edgesIDcounter++;
-          edge.getRightHalfEdge().setLoop(loop);
           edge.getLeftHalfEdge().setLoop(loop);
-          he = new HalfEdge(vertices.get(i), loop, edge);
-          loop.getHalfEdgeList().add(he);
+          loop.getHalfEdgeList().add(edge.getLeftHalfEdge());
           solid.getEdgesList().add(edge);
           heModel.getEdgesList().add(edge);
         }
@@ -1826,7 +1844,7 @@ public class FillHedsFromElementsData {
 
     }
     Face face = new Face(faceId, loop);
-    face.setPlanarSubdivision(solid);
+    face.setSolid(solid);
     loop.setFace(face);
     solid.getFacesList().add(face);
     heModel.getFacesList().add(face);

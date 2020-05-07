@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.geometry.halfedgedatastructure.Face;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Loop;
+import br.ufmg.dees.insane.geometry.halfedgedatastructure.Solid;
 import br.ufmg.dees.insane.geometry.halfedgedatastructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -111,25 +112,23 @@ public class Triangulation {
    */
   public HalfEdgeDataStructure fillHalfEdge2() {
     HalfEdgeDataStructure he = new HalfEdgeDataStructure();
-    // int cont = 0;
     for (int i = 0; i < this.delaunay.getTris().size(); i++) {
       TriangleD t = this.delaunay.getTris().elementAt(i);
-      Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(),
+      Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(), 
           new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ()));
       v1.setValues(t.getEdge().getP1().getValues());
       Vertex v2 = new Vertex(t.getEdge().getNextE().getP1().getLabel(),
-          new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(),
-              t.getEdge().getNextE().getP1().getZ()));
+          new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(), t.getEdge().getNextE().getP1().getZ()));
       v2.setValues(t.getEdge().getNextE().getP1().getValues());
       Vertex v3 = new Vertex(t.getEdge().getNextE().getNextE().getP1().getLabel(),
-          new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(),
-              t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ()));
+          new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(), t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ()));
       v3.setValues(t.getEdge().getNextE().getNextE().getP1().getValues());
       LinkedList<Vertex> vertices = new LinkedList<Vertex>();
-      vertices.add(v1);
-      vertices.add(v2);
       vertices.add(v3);
-      he.fillModelFromAFace(vertices, "T" + (i + 1));
+      vertices.add(v2);
+      vertices.add(v1);
+      Solid solid = new Solid("" + (i + 1));
+      he.fillModelFromAFace(vertices, "" + (i + 1), solid);
     }
     he.setId("DelaunayHalfEdgeModel");
     return he;
@@ -142,6 +141,7 @@ public class Triangulation {
    * @return The halfedge data structure.
    */
   public HalfEdgeDataStructure fillHalfEdge() {
+    long st = System.currentTimeMillis();
     HalfEdgeDataStructure hEds = new HalfEdgeDataStructure();
     LinkedList<Edge> outerEdges = new LinkedList<Edge>();
     int contEdge = 1;
@@ -285,160 +285,164 @@ public class Triangulation {
     }
     this.setHalfEdge(hEds);
     hEds.setId("DelaunayHalfEdgeModel");
+    
+    
+    long et = System.currentTimeMillis();
+    System.out.println(""+(et-st));
     return hEds;
   }
   
-  /**
-   * The method fills the original half-edge data structure from the Delaunay triangulation
-   * data structure.
-   * 
-   * @return the original half-edge data structure.
-   */
-  public HalfEdgeDataStructure fillHalfEdge3() {
-    LinkedList<Edge> outerEdges = new LinkedList<Edge>();
-    int contEdge = 1;
-    int contFace = 1;
-    // int cont = 0;
-    for (int i = 0; i < this.delaunay.getTris().size(); i++) {
-      TriangleD t = this.delaunay.getTris().elementAt(i);
-      Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(),
-          new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ()));
-      v1.setValues(t.getEdge().getP1().getValues());
-      Vertex v2 = new Vertex(t.getEdge().getNextE().getP1().getLabel(),
-          new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(),
-              t.getEdge().getNextE().getP1().getZ()));
-      v2.setValues(t.getEdge().getNextE().getP1().getValues());
-      Vertex v3 = new Vertex(t.getEdge().getNextE().getNextE().getP1().getLabel(),
-          new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(),
-              t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ()));
-      v3.setValues(t.getEdge().getNextE().getNextE().getP1().getValues());
-
-      boolean alreadyExists1 = false;
-      boolean alreadyExists2 = false;
-      boolean alreadyExists3 = false;
-
-      for (int j = 0; j < outerEdges.size(); j++) {
-        if (v1.isTheSame(outerEdges.get(j).getVStart())) {
-          v1 = outerEdges.get(j).getVStart();
-          alreadyExists1 = true;
-        } else if (v1.isTheSame(outerEdges.get(j).getVEnd())) {
-          v1 = outerEdges.get(j).getVEnd();
-          alreadyExists1 = true;
-        }
-      }
-      for (int j = 0; j < outerEdges.size(); j++) {
-        if (v2.isTheSame(outerEdges.get(j).getVStart())) {
-          v2 = outerEdges.get(j).getVStart();
-          alreadyExists2 = true;
-        } else if (v2.isTheSame(outerEdges.get(j).getVEnd())) {
-          v2 = outerEdges.get(j).getVEnd();
-          alreadyExists2 = true;
-        }
-      }
-      for (int j = 0; j < outerEdges.size(); j++) {
-        if (v3.isTheSame(outerEdges.get(j).getVStart())) {
-          v3 = outerEdges.get(j).getVStart();
-          alreadyExists3 = true;
-        } else if (v3.isTheSame(outerEdges.get(j).getVEnd())) {
-          v3 = outerEdges.get(j).getVEnd();
-          alreadyExists3 = true;
-        }
-      }
-
-      if (!alreadyExists1) {
-        this.halfEdge.getVerticesList().add(v1);
-      }
-      if (!alreadyExists2) {
-        this.halfEdge.getVerticesList().add(v2);
-      }
-      if (!alreadyExists3) {
-        this.halfEdge.getVerticesList().add(v3);
-      }
-
-      Edge newEdge1 = new Edge(v1, v2);
-      Edge newEdge2 = new Edge(v2, v3);
-      Edge newEdge3 = new Edge(v3, v1);
-
-      alreadyExists1 = false;
-      alreadyExists2 = false;
-      alreadyExists3 = false;
-
-      for (int e = 0; e < outerEdges.size(); e++) {
-
-        if (newEdge1.isSimilarTo(outerEdges.get(e))) {
-          outerEdges.get(e).setValue("isInnerEdge", true);
-          newEdge1 = outerEdges.get(e);
-          alreadyExists1 = true;
-        }
-        if (newEdge2.isSimilarTo(outerEdges.get(e))) {
-          outerEdges.get(e).setValue("isInnerEdge", true);
-          newEdge2 = outerEdges.get(e);
-          alreadyExists2 = true;
-        }
-        if (newEdge3.isSimilarTo(outerEdges.get(e))) {
-          outerEdges.get(e).setValue("isInnerEdge", true);
-          newEdge3 = outerEdges.get(e);
-          alreadyExists3 = true;
-        }
-
-      }
-
-      if (!alreadyExists1) {
-        this.halfEdge.getEdgesList().add(contEdge - 1, newEdge1);
-        contEdge += 1;
-        outerEdges.add(newEdge1);
-      }
-
-      if (!alreadyExists2) {
-        this.halfEdge.getEdgesList().add(contEdge - 1, newEdge2);
-        contEdge += 1;
-        outerEdges.add(newEdge2);
-      }
-
-      if (!alreadyExists3) {
-        this.halfEdge.getEdgesList().add(contEdge - 1, newEdge3);
-        contEdge += 1;
-        outerEdges.add(newEdge3);
-      }
-
-      if (alreadyExists1) {
-        outerEdges.remove(newEdge1);
-      }
-
-      if (alreadyExists2) {
-        outerEdges.remove(newEdge2);
-      }
-
-      if (alreadyExists3) {
-        outerEdges.remove(newEdge3);
-      }
-
-      ArrayList<Edge> aux = new ArrayList<Edge>();
-
-      aux.add(newEdge1);
-      aux.add(newEdge2);
-      aux.add(newEdge3);
-
-      LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-      heList = this.halfEdge.getHalfEdgesToFace(aux);
-
-      Loop loopAux = new Loop("T" + contFace);
-      loopAux.setHalfEdgeList(heList);
-
-      heList.get(0).setLoop(loopAux);
-      heList.get(1).setLoop(loopAux);
-      heList.get(2).setLoop(loopAux);
-
-      Face faceAux = new Face(("T" + contFace) + "", loopAux);
-      loopAux.setFace(faceAux);
-
-      this.halfEdge.addFace(faceAux);
-      contFace++;
-    }
-    this.setHalfEdge(this.halfEdge);
-    this.halfEdge.setId("DelaunayHalfEdgeModel");
-    return this.halfEdge;
-  }
+//  /**
+//   * The method fills the original half-edge data structure from the Delaunay triangulation
+//   * data structure.
+//   * 
+//   * @return the original half-edge data structure.
+//   */
+//  public HalfEdgeDataStructure fillHalfEdge3() {
+//    LinkedList<Edge> outerEdges = new LinkedList<Edge>();
+//    int contEdge = 1;
+//    int contFace = 1;
+//    // int cont = 0;
+//    for (int i = 0; i < this.delaunay.getTris().size(); i++) {
+//      TriangleD t = this.delaunay.getTris().elementAt(i);
+//      Vertex v1 = new Vertex(t.getEdge().getP1().getLabel(),
+//          new IPoint3d(t.getEdge().getP1().getX(), t.getEdge().getP1().getY(), t.getEdge().getP1().getZ()));
+//      v1.setValues(t.getEdge().getP1().getValues());
+//      Vertex v2 = new Vertex(t.getEdge().getNextE().getP1().getLabel(),
+//          new IPoint3d(t.getEdge().getNextE().getP1().getX(), t.getEdge().getNextE().getP1().getY(),
+//              t.getEdge().getNextE().getP1().getZ()));
+//      v2.setValues(t.getEdge().getNextE().getP1().getValues());
+//      Vertex v3 = new Vertex(t.getEdge().getNextE().getNextE().getP1().getLabel(),
+//          new IPoint3d(t.getEdge().getNextE().getNextE().getP1().getX(),
+//              t.getEdge().getNextE().getNextE().getP1().getY(), t.getEdge().getNextE().getNextE().getP1().getZ()));
+//      v3.setValues(t.getEdge().getNextE().getNextE().getP1().getValues());
+//
+//      boolean alreadyExists1 = false;
+//      boolean alreadyExists2 = false;
+//      boolean alreadyExists3 = false;
+//
+//      for (int j = 0; j < outerEdges.size(); j++) {
+//        if (v1.isTheSame(outerEdges.get(j).getVStart())) {
+//          v1 = outerEdges.get(j).getVStart();
+//          alreadyExists1 = true;
+//        } else if (v1.isTheSame(outerEdges.get(j).getVEnd())) {
+//          v1 = outerEdges.get(j).getVEnd();
+//          alreadyExists1 = true;
+//        }
+//      }
+//      for (int j = 0; j < outerEdges.size(); j++) {
+//        if (v2.isTheSame(outerEdges.get(j).getVStart())) {
+//          v2 = outerEdges.get(j).getVStart();
+//          alreadyExists2 = true;
+//        } else if (v2.isTheSame(outerEdges.get(j).getVEnd())) {
+//          v2 = outerEdges.get(j).getVEnd();
+//          alreadyExists2 = true;
+//        }
+//      }
+//      for (int j = 0; j < outerEdges.size(); j++) {
+//        if (v3.isTheSame(outerEdges.get(j).getVStart())) {
+//          v3 = outerEdges.get(j).getVStart();
+//          alreadyExists3 = true;
+//        } else if (v3.isTheSame(outerEdges.get(j).getVEnd())) {
+//          v3 = outerEdges.get(j).getVEnd();
+//          alreadyExists3 = true;
+//        }
+//      }
+//
+//      if (!alreadyExists1) {
+//        this.halfEdge.getVerticesList().add(v1);
+//      }
+//      if (!alreadyExists2) {
+//        this.halfEdge.getVerticesList().add(v2);
+//      }
+//      if (!alreadyExists3) {
+//        this.halfEdge.getVerticesList().add(v3);
+//      }
+//
+//      Edge newEdge1 = new Edge(v1, v2);
+//      Edge newEdge2 = new Edge(v2, v3);
+//      Edge newEdge3 = new Edge(v3, v1);
+//
+//      alreadyExists1 = false;
+//      alreadyExists2 = false;
+//      alreadyExists3 = false;
+//
+//      for (int e = 0; e < outerEdges.size(); e++) {
+//
+//        if (newEdge1.isSimilarTo(outerEdges.get(e))) {
+//          outerEdges.get(e).setValue("isInnerEdge", true);
+//          newEdge1 = outerEdges.get(e);
+//          alreadyExists1 = true;
+//        }
+//        if (newEdge2.isSimilarTo(outerEdges.get(e))) {
+//          outerEdges.get(e).setValue("isInnerEdge", true);
+//          newEdge2 = outerEdges.get(e);
+//          alreadyExists2 = true;
+//        }
+//        if (newEdge3.isSimilarTo(outerEdges.get(e))) {
+//          outerEdges.get(e).setValue("isInnerEdge", true);
+//          newEdge3 = outerEdges.get(e);
+//          alreadyExists3 = true;
+//        }
+//
+//      }
+//
+//      if (!alreadyExists1) {
+//        this.halfEdge.getEdgesList().add(contEdge - 1, newEdge1);
+//        contEdge += 1;
+//        outerEdges.add(newEdge1);
+//      }
+//
+//      if (!alreadyExists2) {
+//        this.halfEdge.getEdgesList().add(contEdge - 1, newEdge2);
+//        contEdge += 1;
+//        outerEdges.add(newEdge2);
+//      }
+//
+//      if (!alreadyExists3) {
+//        this.halfEdge.getEdgesList().add(contEdge - 1, newEdge3);
+//        contEdge += 1;
+//        outerEdges.add(newEdge3);
+//      }
+//
+//      if (alreadyExists1) {
+//        outerEdges.remove(newEdge1);
+//      }
+//
+//      if (alreadyExists2) {
+//        outerEdges.remove(newEdge2);
+//      }
+//
+//      if (alreadyExists3) {
+//        outerEdges.remove(newEdge3);
+//      }
+//
+//      ArrayList<Edge> aux = new ArrayList<Edge>();
+//
+//      aux.add(newEdge1);
+//      aux.add(newEdge2);
+//      aux.add(newEdge3);
+//
+//      LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+//      heList = this.halfEdge.getHalfEdgesToFace(aux);
+//
+//      Loop loopAux = new Loop("T" + contFace);
+//      loopAux.setHalfEdgeList(heList);
+//
+//      heList.get(0).setLoop(loopAux);
+//      heList.get(1).setLoop(loopAux);
+//      heList.get(2).setLoop(loopAux);
+//
+//      Face faceAux = new Face(("T" + contFace) + "", loopAux);
+//      loopAux.setFace(faceAux);
+//
+//      this.halfEdge.addFace(faceAux);
+//      contFace++;
+//    }
+//    this.setHalfEdge(this.halfEdge);
+//    this.halfEdge.setId("DelaunayHalfEdgeModel");
+//    return this.halfEdge;
+//  }
 
   /**
    * Returns the new points after the triangulation.
