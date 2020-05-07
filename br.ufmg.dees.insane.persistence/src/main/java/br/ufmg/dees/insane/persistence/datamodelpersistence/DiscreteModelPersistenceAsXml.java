@@ -232,6 +232,8 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 	protected File csvElementsOutputFile;
 
 	protected File dispErrorOutputFile;
+	
+	protected File nodalDisplacementOutputFile;
 
 	final String NEW_LINE_SEPARATOR = "\n";
 
@@ -5546,12 +5548,74 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 	public void update(Observable o, Object arg) {
 		this.init();
 
-		this.writeDisplacementError();
-		//    RPimPolyReproductionShape shape = (RPimPolyReproductionShape) this.getDiscreteModel().getShape();
-		//	RadialBasisFunctions2D radialBasisFunction = (RadialBasisFunctions2D) shape.getBasisFunction();
-		//	double expCoeff = ((ExponentialRf) radialBasisFunction.getRf()).getcParameter();
-		//    File subDirectory = new File(this.csvPath + "-EXP-" + expCoeff);
+		this.writeDisplacement("5");
+		
+//		this.writeDisplacementError();
 
+	}
+	
+	private void writeDisplacement(String nodeLabel) {
+		FileWriter fileWriter;
+
+		if (this.nodalDisplacementOutputFile == null) {
+			//If it doesn't exist, ceate a new file
+			this.nodalDisplacementOutputFile = new File(this.csvPath + File.separator + this.csvBaseFileName + "-nodalDisplacement.csv");
+
+			try {
+
+				//Initialization of the file writer
+				fileWriter = new FileWriter(this.nodalDisplacementOutputFile);
+
+				//Setting the header of the file
+				String header = "";
+				header += "exponential coefficient" + this.COMMA_DELIMITER;
+				header += "Dx" + this.COMMA_DELIMITER;
+				header += "Dy" + this.NEW_LINE_SEPARATOR;
+
+				//Append the header
+				fileWriter.append(header);
+
+				fileWriter.flush();
+				fileWriter.close();
+
+			} catch (Exception e) {
+				// TODO: handle exception
+			}
+
+		} //End of existence check
+
+		try {
+
+			DecimalFormat fmt = new DecimalFormat();
+			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+			fsym.setDecimalSeparator('.');
+			fmt.setDecimalFormatSymbols(fsym);
+			fmt.applyPattern("0.0000E00");
+
+			//Setting the file writer 
+			fileWriter = new FileWriter(this.nodalDisplacementOutputFile, true);
+
+			//TODO
+//			RPimShape shape = (RPimShape) this.getDiscreteModel().getShape();
+			RPimPolyReproductionShape shape = (RPimPolyReproductionShape) this.getDiscreteModel().getShape();
+			RadialBasisFunctions2D radialBasisFunction = (RadialBasisFunctions2D) shape.getBasisFunction();
+			double expCoeff = ((ExponentialRf) radialBasisFunction.getRf()).getcParameter();
+			fileWriter.append(String.valueOf(fmt.format(expCoeff)));
+			fileWriter.append(this.COMMA_DELIMITER);
+			
+			Node node = this.discreteModel.getNode(nodeLabel);
+			ArrayList<Double> stateVariables = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
+			fileWriter.append(String.valueOf(fmt.format(stateVariables.get(0))));
+			fileWriter.append(this.COMMA_DELIMITER);
+			fileWriter.append(String.valueOf(fmt.format(stateVariables.get(1))));
+			fileWriter.append(this.NEW_LINE_SEPARATOR);
+
+			fileWriter.flush();
+			fileWriter.close();
+
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
 	}
 
 	private void writeDisplacementError() {
