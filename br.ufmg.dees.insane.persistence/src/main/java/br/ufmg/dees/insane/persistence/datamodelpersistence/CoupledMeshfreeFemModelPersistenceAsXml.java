@@ -47,10 +47,7 @@ import br.ufmg.dees.insane.model.femmodel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femmodel.problemdriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femmodel.shape.Shape;
 import br.ufmg.dees.insane.model.meshfreemodel.MeshfreeModel;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.CellBasedSmoothingDomain;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.EdgeBasedSmoothingDomain;
 import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.IntegrationDomain;
-import br.ufmg.dees.insane.model.meshfreemodel.integrationdomain.NodeBasedSmoothingDomain;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromElementsData;
 import br.ufmg.dees.insane.persistence.heds.FillHedsFromNodesData;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -466,8 +463,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       FillHedsFromElementsData.fillElementsListFromFile(heds, verticesMap, elementListElement, ns);
     }
     
-    //Provisório
-    this.removeDuplicateEdges();
+//    //Provisório
+//    this.removeDuplicateEdges();
   }
   
   /**
