@@ -117,16 +117,8 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       System.out.println("Loading the geometric model");
       this.fillGeometricModelFromFile(root, ns);
 
-//      //Fill the elements list for replacement in the coupled meshfree-fem model
-//      this.fillElementListForReplacementFromFile(root, ns);
-//      if (this.getGeometricModel() == null) {
-//        // Fill the coupled discrete model with the elements list for replacement
-//        this.fillCoupledDiscreteModelFromFile(root, ns);
-//      } else {
-  
-        //Fill the discrete model
-        this.fillDiscreteModelFromFile(root, ns);
-//      }
+      //Fill the discrete model
+      this.fillDiscreteModelFromFile(root, ns);
   
       long endTimeTot = System.currentTimeMillis();
       System.out.println("----------------------------------------------------");
@@ -659,7 +651,6 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
     // auxiliary
     boolean mf;
     String elemLabel;
-//    HashSet<Face> faceRemove = new HashSet<Face>();
     HashSet<Edge> edgeRemain = new HashSet<Edge>();
     HashSet<Vertex> vertexRemain = new HashSet<Vertex>();
     for (int i = 0; i < this.getDiscreteModel().getElementsList().size(); i++) {
