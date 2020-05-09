@@ -136,12 +136,28 @@ public class MeshfreeSolverClass implements Runnable {
 
 				try {
 					//Loop over shape function parameters
-					double minExpCoeff = 1E-3;
-					double maxExpCoeff = 100;
-					double expCoeffStep1 = 0.001;
-					double expCoeffStep2 = 0.1;
-					double expCoeff = minExpCoeff;
-					while (expCoeff <= maxExpCoeff) {
+					double expLev1 = 1.0E-5;
+					double expStep1 = 1.0E-6;
+					double expLev2 = 1.0E-4;
+					double expStep2 = 1.0E-5;
+					double expLev3 = 1.0E-3;
+					double expStep3 = 1.0E-4;
+					double expLev4 = 1.0E-2;
+					double expStep4 = 1.0E-3;
+					double expLev5 = 1.0E-1;
+					double expStep5 = 1.0E-2;
+					double expLev6 = 1.0;
+					double expStep6 = 1.0E-1;
+					double expLev7 = 10.0;
+					double expStep7 = 1.0;
+					double expLev8 = 100;
+					
+//					double minExpCoeff = 1E-3;
+//					double maxExpCoeff = 100;
+//					double expCoeffStep1 = 0.001;
+//					double expCoeffStep2 = 0.1;
+					double expCoeff = expLev1;
+					while (expCoeff <= expLev8) {
 						//Setting the shape function parameter
 						//TODO
 //						RPimShape shape = (RPimShape) dmP.getDiscreteModel().getShape();
@@ -176,11 +192,28 @@ public class MeshfreeSolverClass implements Runnable {
 							node.setNodeValues(Node.STATE_VARIABLE, stateVar);        			
 						}
 
-						if (expCoeff < 1.0) {
-							expCoeff += expCoeffStep1;
+//						if (expCoeff < 1.0) {
+//							expCoeff += expCoeffStep1;
+//						} else {
+//							expCoeff += expCoeffStep2;
+//						}
+						
+						if (expCoeff < expLev2) {
+							expCoeff += expStep1;
+						} else if (expCoeff < expLev3) {
+							expCoeff += expStep2;
+						} else if (expCoeff < expLev4) {
+							expCoeff += expStep3;
+						} else if (expCoeff < expLev5) {
+							expCoeff += expStep4;
+						} else if (expCoeff < expLev6) {
+							expCoeff += expStep5;
+						} else if (expCoeff < expLev7) {
+							expCoeff += expStep6;
 						} else {
-							expCoeff += expCoeffStep2;
+							expCoeff += expStep7;
 						}
+						
 					}
 				} catch (Exception e) {
 					e.printStackTrace();
