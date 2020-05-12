@@ -161,6 +161,9 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
         //Fill the discrete model parameters
         this.fillDiscreteModelParametersFromFile(elmDiscreteModel, ns);
   
+        //Fill the nodes list
+        this.fillNodesListFromFile(elmDiscreteModel, ns);
+
         //Fill the integration domains list
         this.fillIntegrationDomainsListFromFile(elmDiscreteModel, ns);
       }
@@ -188,10 +191,10 @@ public class CoupledMeshfreeFemModelPersistenceAsXml extends DiscreteModelPersis
       
       //Fill the replacement information (element list or region)
       this.fillReplacementInformationFromFile(omElement, ns);
+
+      //Fill the nodes list
+      this.fillNodesListFromFile(elmDiscreteModel, ns);
     }
-    
-    //Fill the nodes list
-    this.fillNodesListFromFile(elmDiscreteModel, ns);
 
     //Fill the elements list
     this.fillElementsListFromFile(elmDiscreteModel, ns);

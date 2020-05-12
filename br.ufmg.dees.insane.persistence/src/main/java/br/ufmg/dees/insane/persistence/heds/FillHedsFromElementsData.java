@@ -1759,7 +1759,9 @@ public class FillHedsFromElementsData {
   //Nao vai representar aramdura discreta na HEDS - isso deve ser corrigido diferenciando o elemento que deve ser inserido mesmo que replicando arestas
   // por exemplo, pode ser feito via atributo do xml ou uma nova tag.
   public static void createFace(HalfEdgeDataStructure heModel, LinkedList<Vertex> vertices, String faceId, Solid solid) {
-    int edgesIDcounter = 1;
+//    int edgesIDcounter = 1;
+    LinkedList<Edge> edges = heModel.getEdgesList();
+    int edgesIDcounter = edges.size();
     
     int i;
     Edge edge;
