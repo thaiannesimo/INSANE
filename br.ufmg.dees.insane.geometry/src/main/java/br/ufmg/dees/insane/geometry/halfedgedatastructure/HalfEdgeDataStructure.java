@@ -90,14 +90,15 @@ public class HalfEdgeDataStructure implements Serializable {
   }
 
   /**
-   * The method fill a face through their vertices and the face id and put it in the planar subdivision. Edges list of
-   * the face are filled, as well as the half-Edges list and Loops list. At last the face is added in the model.
+   * The method fill a face through their vertices and the face id and put it in the planar subdivision. Edges list of the face are filled, as well as
+   * the half-Edges list and Loops list. At last the face is added in the model.
    * @param heModel data structure.
    * @param vertices The List of vertices of this face.
    * @param faceId The identification of this face.
    * @param solid heds.
    */
-  //Nao vai representar aramdura discreta na HEDS - isso deve ser corrigido diferenciando o elemento que deve ser inserido mesmo que replicando arestas
+  // Nao vai representar aramdura discreta na HEDS - isso deve ser corrigido diferenciando o elemento que deve ser inserido mesmo que replicando
+  // arestas
   // por exemplo, pode ser feito via atributo do xml ou uma nova tag.
   public void fillModelFromAFace(LinkedList<Vertex> vertices, String faceId, Solid solid) {
     int edgesIDcounter = this.getEdgesList().size() + 1;
@@ -190,7 +191,7 @@ public class HalfEdgeDataStructure implements Serializable {
     loop.setFace(face);
     solid.getFacesList().add(face);
     this.getFacesList().add(face);
-    // System.out.println( heModel.getEdgesList().size());
+    System.out.println(this.getEdgesList().size());
   }
 
   /**
