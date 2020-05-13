@@ -64,7 +64,7 @@ public abstract class GeometricCrackFunction {
 
   /**
    * Returns the description of the instance of GeometricCrackFunction.
-   * @param alpha The object of the GeometricCrackFunction whose the description is required.
+   * @param alpha The instance of the GeometricCrackFunction whose the description is required.
    * @return The description of the GeometricCrackFunction.
    */
   public static String getDescription(GeometricCrackFunction alpha) {
