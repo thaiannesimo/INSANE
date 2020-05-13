@@ -1,7 +1,7 @@
 package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
 
 /**
- * A interface that represents the Energetic Degradation Function of phase-field theory.
+ * An abstract class that represents the Energetic Degradation Function of phase-field theory.
  * @author Hugo Mouro Leão
  * @since May, 2020
  *

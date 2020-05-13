@@ -1,5 +1,11 @@
 package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
 
+/**
+ * An abstract class that represents the Geometric Crack Function of phase-field theory.
+ * @author Hugo Mouro Leão
+ * @since May, 2020
+ *
+ */
 public abstract class GeometricCrackFunction {
 
   /**
