@@ -92,7 +92,7 @@ public class HalfEdgeDataStructure implements Serializable {
   /**
    * The method fill a face through their vertices and the face id and put it in the planar subdivision. Edges list of the face are filled, as well as
    * the half-Edges list and Loops list. At last the face is added in the model.
-   * @param heModel data structure.
+   * @param this data structure.
    * @param vertices The List of vertices of this face.
    * @param faceId The identification of this face.
    * @param solid heds.
@@ -191,72 +191,8 @@ public class HalfEdgeDataStructure implements Serializable {
     loop.setFace(face);
     solid.getFacesList().add(face);
     this.getFacesList().add(face);
-    System.out.println(this.getEdgesList().size());
+//    System.out.println( this.getEdgesList().size());
   }
-
-  /**
-   * fillModelFromAReplacedFace.
-   * @param vertices vertices
-   * @param faceId faceId
-   * @param conta conta
-   */
-  public void fillModelFromAReplacedFace2k(LinkedList<Vertex> vertices, String faceId, int conta) {
-    int i;
-    Edge edge;
-    HalfEdge he;
-    // a loop is created
-    Loop loop = new Loop(faceId);
-    // this for creates the edges and halfeEdges and add them to the model.
-    for (i = 0; i < vertices.size(); i++) {
-      // Check if the vertice was added. If it does, search the respective
-      // vertex and put it on the list.
-      // If it doesn't just put it on the list.
-      if (this.checkVertexByIndex(vertices.get(i), this.getVerticesList())) {
-        Vertex v = (this.searchVertexByIndex(vertices.get(i), this.getVerticesList()));
-        int cont = vertices.indexOf(vertices.get(i));
-        vertices.remove(vertices.get(i));
-        vertices.add(cont, v);
-      } else {
-        this.getVerticesList().add(vertices.get(i));
-      }
-      // Starts creeating the data structure
-      if ((i + 1) == vertices.size()) {
-        // A edge is create.
-        edge = new Edge(vertices.get(i), vertices.getFirst());
-        // Check if the edge exist. If it does, search the respective edge and
-        // put it on the list.
-        // If it doesn't create the edge and put it on the list.
-        if (this.checkEdgeByIndex(edge, this.getEdgesList())) {
-          edge = this.searchEdgeByIndex(edge, this.getEdgesList());
-          he = new HalfEdge(vertices.get(i), loop, edge);
-          // The halfEdegs are created and add in the loop list of this face.
-          loop.getHalfEdgeList().add(he);
-        } else {
-          he = new HalfEdge(vertices.get(i), loop, edge);
-          loop.getHalfEdgeList().add(he);
-          this.getEdgesList().add(edge);
-          this.edgesList.add(edge);
-        }
-      } else {
-        edge = new Edge(vertices.get(i), vertices.get(i + 1));
-        if (this.checkEdgeByIndex(edge, this.getEdgesList())) {
-          edge = this.searchEdgeByIndex(edge, this.getEdgesList());
-          he = new HalfEdge(vertices.get(i), loop, edge);
-          loop.getHalfEdgeList().add(he);
-        } else {
-          he = new HalfEdge(vertices.get(i), loop, edge);
-          loop.getHalfEdgeList().add(he);
-          this.getEdgesList().add(edge);
-          this.edgesList.add(edge);
-        }
-      }
-
-    }
-    Face face = new Face(faceId, loop);
-    loop.setFace(face);
-    this.facesList.set(conta, face);
-  }
-
   
   /**
    * Returns the vertex.
@@ -264,7 +200,7 @@ public class HalfEdgeDataStructure implements Serializable {
    * @param id The vertex identification.
    * @return the specified vertex
    */
-  public static Vertex getVertexByIndex(String id, Solid solid) {
+  public Vertex getVertexByIndex(String id, Solid solid) {
     int index = Integer.parseInt(id) - 1;
     return solid.getVerticesList().get(index);
   }
@@ -275,7 +211,7 @@ public class HalfEdgeDataStructure implements Serializable {
    * @param id The vertex identification.
    * @return the specified vertex
    */
-  public static Vertex getVertexByLabel(String id, Solid solid) {
+  public Vertex getVertexByLabel(String id, Solid solid) {
     Vertex v = new Vertex();
     for (int i = 0; i < solid.getVerticesList().size(); i++) {
       if (id.equals((solid.getVerticesList().get(i)).getId())) {
@@ -285,8 +221,7 @@ public class HalfEdgeDataStructure implements Serializable {
     return v;
   }
 
-
-/**
+  /**
    * Returns the vertex.
    * @param vertices the vertices list.
    * @param id The vertex identification.
@@ -347,8 +282,8 @@ public class HalfEdgeDataStructure implements Serializable {
     }
     return compare;
   }
-  
-   /**
+
+  /**
    * The method search in a linkedList a vertex equals to the vertex passed as parameter.
    * @param vertex The vertex
    * @param verticesList The linkedList
@@ -501,114 +436,69 @@ public class HalfEdgeDataStructure implements Serializable {
     return edgeReturn;
   }
   
-//  /**
-//   * The method check if an edges exist in a linkedlist.
-//   * 
-//   * @param edge The edge.
-//   * @param edgesList The linkedList.
-//   * @return compare true or false.
-//   */
-//  public boolean checkEdge(Edge edge, LinkedList<Edge> edgesList) {
-//    boolean compare = false;
-//    ListIterator<Edge> itr = edgesList.listIterator();
-//    while (itr.hasNext()) {
-//      Edge ed = itr.next();
-//      if (ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
-//        return true;
-//      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
-//        return true;
-//      } else {
-//        continue;
-//      }
-//    }
-//    return compare;
-//  }
-//
-//  /**
-//   * The method search in a linkedList an edge equals to the edge passed as
-//   * parameter and return it.
-//   * 
-//   * @param edge The edge.
-//   * @param edgesList The linkedList.
-//   * @return The edge founded.
-//   */
-//  public Edge searchEdge(Edge edge, LinkedList<Edge> edgesList) {
-//    Edge edgeReturn = edge;
-//    ListIterator<Edge> itr = edgesList.listIterator();
-//    while (itr.hasNext()) {
-//      Edge ed = itr.next();
-//      if (ed.getVStart().getId().equals(edge.getVStart().getId()) && ed.getVEnd().getId().equals(edge.getVEnd().getId())) {
-//        edgeReturn = ed;
-//      } else if (ed.getVStart().getId().equals(edge.getVEnd().getId()) && ed.getVEnd().getId().equals(edge.getVStart().getId())) {
-//        edgeReturn = ed;
-//      }
-//    }
-//    return edgeReturn;
-//  }
-//
-//  /**
-//   * The method check if a vertex exist in a linkedList.
-//   * 
-//   * @param vertex The vertex.
-//   * @param verticesList The linkedList
-//   * @return compare true or false.
-//   */
-//  public boolean checkVertex(Vertex vertex, LinkedList<Vertex> verticesList) {
-//    boolean compare = false;
-//    ListIterator<Vertex> itr = verticesList.listIterator();
-//    while (itr.hasNext()) {
-//      Vertex v = itr.next();
-//      if (v.getId().equals(vertex.getId())) {
-//        return true;
-//      } else {
-//        continue;
-//      }
-//    }
-//    return compare;
-//  }
-//
-//  /**
-//   * The method search in a linkedList a vertex equals to the vertex passed as
-//   * parameter and return it.
-//   * 
-//   * @param vertex The vertex
-//   * @param verticesList The linkedList
-//   * @return The vertex founded
-//   */
-//  public Vertex searchVertex(Vertex vertex, LinkedList<Vertex> verticesList) {
-//    Vertex v = new Vertex();
-//    ListIterator<Vertex> itr = verticesList.listIterator();
-//    while (itr.hasNext()) {
-//      v = itr.next();
-//      if (v.getId().equals(vertex.getId())) {
-//        return v;
-//      } else {
-//        continue;
-//      }
-//    }
-//    return null;
-//  }
-//
-//  /**
-//   * getVertices.
-//   * 
-//   * @param p3dn A point to be search.
-//   * @return Returns the list of the vertex that have p3dn as coordinates.
-//   */
-//  public Vertex searchVertex(IPoint3d p3dn) {
-//    Vertex aux = null;
-//    double tol = 0.000001;
-//    ListIterator<Vertex> itr = this.getVerticesList().listIterator();
-//    while (itr.hasNext()) {
-//      Vertex v = itr.next();
-//      IPoint3d p3de = v.getCoords();
-//      if ((Math.abs(p3de.getX() - p3dn.getX()) <= tol) && (Math.abs(p3de.getY() - p3dn.getY()) <= tol) && (Math.abs(p3de.getZ() - p3dn.getZ()) <= tol)) {
-//        aux = v;
-//        break;
-//      }
-//    }
-//    return aux;
-//  }
+  
+  /**
+   * fillModelFromAReplacedFace.
+   * @param vertices vertices
+   * @param faceId faceId
+   * @param conta conta
+   */
+  public void fillModelFromAReplacedFace2k(LinkedList<Vertex> vertices, String faceId, int conta) {
+    int i;
+    Edge edge;
+    HalfEdge he;
+    // a loop is created
+    Loop loop = new Loop(faceId);
+    // this for creates the edges and halfeEdges and add them to the model.
+    for (i = 0; i < vertices.size(); i++) {
+      // Check if the vertice was added. If it does, search the respective
+      // vertex and put it on the list.
+      // If it doesn't just put it on the list.
+      if (this.checkVertexByIndex(vertices.get(i), this.getVerticesList())) {
+        Vertex v = (this.searchVertexByIndex(vertices.get(i), this.getVerticesList()));
+        int cont = vertices.indexOf(vertices.get(i));
+        vertices.remove(vertices.get(i));
+        vertices.add(cont, v);
+      } else {
+        this.getVerticesList().add(vertices.get(i));
+      }
+      // Starts creeating the data structure
+      if ((i + 1) == vertices.size()) {
+        // A edge is create.
+        edge = new Edge(vertices.get(i), vertices.getFirst());
+        // Check if the edge exist. If it does, search the respective edge and
+        // put it on the list.
+        // If it doesn't create the edge and put it on the list.
+        if (this.checkEdgeByIndex(edge, this.getEdgesList())) {
+          edge = this.searchEdgeByIndex(edge, this.getEdgesList());
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          // The halfEdegs are created and add in the loop list of this face.
+          loop.getHalfEdgeList().add(he);
+        } else {
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          loop.getHalfEdgeList().add(he);
+          this.getEdgesList().add(edge);
+          this.edgesList.add(edge);
+        }
+      } else {
+        edge = new Edge(vertices.get(i), vertices.get(i + 1));
+        if (this.checkEdgeByIndex(edge, this.getEdgesList())) {
+          edge = this.searchEdgeByIndex(edge, this.getEdgesList());
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          loop.getHalfEdgeList().add(he);
+        } else {
+          he = new HalfEdge(vertices.get(i), loop, edge);
+          loop.getHalfEdgeList().add(he);
+          this.getEdgesList().add(edge);
+          this.edgesList.add(edge);
+        }
+      }
+
+    }
+    Face face = new Face(faceId, loop);
+    loop.setFace(face);
+    this.facesList.set(conta, face);
+  }
 
   /**
    * Returns a face with specified id from a planar subdivision passed as
