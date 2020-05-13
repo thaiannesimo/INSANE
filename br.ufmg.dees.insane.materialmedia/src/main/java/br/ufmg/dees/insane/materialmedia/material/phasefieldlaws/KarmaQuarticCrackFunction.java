@@ -10,9 +10,7 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  */
 public class KarmaQuarticCrackFunction extends GeometricCrackFunction {
 
-  public KarmaQuarticCrackFunction() {
-    this.label = "KarmaQuarticFunction";
-  }
+  public static final String DESCRIPTION = "KarmaQuarticFunction";
   
   @Override
   public double getFunctionValue(double fi) {

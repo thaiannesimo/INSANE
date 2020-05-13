@@ -8,14 +8,6 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  */
 public abstract class EnergeticDegradationFunction {
   
-  public EnergeticDegradationFunction() {
-  }
-  
-  /**
-   * A label that identifies witch Energetic Degradation Function is used.
-   */
-  protected String label;
-  
   /**
    * Calculate function value.
    * @param fi A double that represents the phase-field value.
@@ -38,12 +30,41 @@ public abstract class EnergeticDegradationFunction {
   public abstract double getSecondDerivative(double fi);
   
   /**
-   * This method is used to identify witch Energetic Degradation Function is used.
-   * @return A label that identifies the function.
+   * Creates a new Energetic Degradation Function.
+   * @param description The description of the function to create.
+   * @return EnergeticDegradationFunction object
    */
-  public String getLabel() {
-    return this.label;
+  public static EnergeticDegradationFunction createInstance(String description) {
+    EnergeticDegradationFunction g = null;
+    if (description.equals(BourdinQuadraticEnergeticFunction.DESCRIPTION)) {
+      g = new BourdinQuadraticEnergeticFunction();
+    }
+    if (description.equals(KarmaCubicEnergeticFunction.DESCRIPTION)) {
+      g = new KarmaCubicEnergeticFunction();
+    }
+    if (description.equals(KuhnQuarticEnergeticFunction.DESCRIPTION)) {
+      g = new KuhnQuarticEnergeticFunction();
+    }
+    return g;
   }
   
+  /**
+   * Returns the description of the instance of EnergeticDegradationFunction.
+   * @param g The instance of the EnergeticDegradationFunction whose the description is required.
+   * @return The description of the EnergeticDegradationFunction.
+   */
+  public static String getDescription(EnergeticDegradationFunction g) {
+    String description = null;
+    if (g instanceof BourdinQuadraticEnergeticFunction) {
+      description = BourdinQuadraticEnergeticFunction.DESCRIPTION;
+    }
+    if (g instanceof KarmaCubicEnergeticFunction) {
+      description = KarmaCubicEnergeticFunction.DESCRIPTION;
+    }
+    if (g instanceof KuhnQuarticEnergeticFunction) {
+      description = KuhnQuarticEnergeticFunction.DESCRIPTION;
+    }
+    return description;
+  }
 
 }

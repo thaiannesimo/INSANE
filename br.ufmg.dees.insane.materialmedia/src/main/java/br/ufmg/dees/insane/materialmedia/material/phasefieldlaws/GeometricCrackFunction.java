@@ -41,10 +41,47 @@ public abstract class GeometricCrackFunction {
   public abstract double getC0();
   
   /**
-   * This method is used to identify witch Geometric Crack Function is used.
-   * @return A label that identifies the function.
+   * Creates a new Energetic Degradation Function.
+   * @param description The description of the function to create.
+   * @return EnergeticDegradationFunction object
    */
-  public String getLabel() {
-    return this.label;
+  public static GeometricCrackFunction createInstance(String description) {
+    GeometricCrackFunction alpha = null;
+    if (description.equals(AlessiQuadraticCrackFunction.DESCRIPTION)) {
+      alpha = new AlessiQuadraticCrackFunction();
+    }
+    if (description.equals(BourdinQuadraticCrackFunction.DESCRIPTION)) {
+      alpha = new BourdinQuadraticCrackFunction();
+    }
+    if (description.equals(KarmaQuarticCrackFunction.DESCRIPTION)) {
+      alpha = new KarmaQuarticCrackFunction();
+    }
+    if (description.equals(PhamLinearCrackFunction.DESCRIPTION)) {
+      alpha = new PhamLinearCrackFunction();
+    }
+    return alpha;
   }
+
+  /**
+   * Returns the description of the instance of GeometricCrackFunction.
+   * @param alpha The object of the GeometricCrackFunction whose the description is required.
+   * @return The description of the GeometricCrackFunction.
+   */
+  public static String getDescription(GeometricCrackFunction alpha) {
+    String description = null;
+    if (alpha instanceof AlessiQuadraticCrackFunction) {
+      description = AlessiQuadraticCrackFunction.DESCRIPTION;
+    }
+    if (alpha instanceof BourdinQuadraticCrackFunction) {
+      description = BourdinQuadraticCrackFunction.DESCRIPTION;
+    }
+    if (alpha instanceof KarmaQuarticCrackFunction) {
+      description = KarmaQuarticCrackFunction.DESCRIPTION;
+    }
+    if (alpha instanceof PhamLinearCrackFunction) {
+      description = PhamLinearCrackFunction.DESCRIPTION;
+    }
+    return description;
+  }
+  
 }

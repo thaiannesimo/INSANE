@@ -12,9 +12,7 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
 
 public class AlessiQuadraticCrackFunction extends GeometricCrackFunction {
   
-  public AlessiQuadraticCrackFunction() {
-    this.label = "AlessiQuadraticFunction";
-  }
+  public static final String DESCRIPTION =  "AlessiQuadraticFunction";
 
   @Override
   public double getFunctionValue(double fi) {

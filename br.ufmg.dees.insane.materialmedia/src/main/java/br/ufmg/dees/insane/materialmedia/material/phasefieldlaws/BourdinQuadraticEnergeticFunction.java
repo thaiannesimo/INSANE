@@ -10,9 +10,7 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  */
 public class BourdinQuadraticEnergeticFunction extends EnergeticDegradationFunction {
   
-  public BourdinQuadraticEnergeticFunction() {
-    this.label = "BourdinQuadraticFunction";  
-  }
+  public static final String DESCRIPTION = "BourdinQuadraticFunction";
   
   @Override
   public double getFunctionValue(double fi) {

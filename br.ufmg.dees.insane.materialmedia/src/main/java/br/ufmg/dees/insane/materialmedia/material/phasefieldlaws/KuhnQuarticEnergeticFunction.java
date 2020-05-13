@@ -10,9 +10,7 @@ package br.ufmg.dees.insane.materialmedia.material.phasefieldlaws;
  */
 public class KuhnQuarticEnergeticFunction extends EnergeticDegradationFunction {
 
-  public KuhnQuarticEnergeticFunction() {
-    this.label = "KuhnQuarticFunction";
-  }
+  public static final String DESCRIPTION = "KuhnQuarticFunction";
   
   @Override
   public double getFunctionValue(double fi) {
