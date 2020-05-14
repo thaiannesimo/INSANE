@@ -81,7 +81,7 @@ public class PlanePhaseField extends Plane {
 
   @Override
   public IMatrix getDualInternalVariablesOperator(IMatrix e) {
-    IMatrix d = new IMatrix(6, 6);
+    IMatrix d = new IMatrix(3, 3);
 
     double ex = e.getElement(0, 0); // Material.ELASTICITY
     double vxy = e.getElement(0, 1); // Material.POISSON
@@ -99,15 +99,6 @@ public class PlanePhaseField extends Plane {
     d.setElement(2, 0, 0.0);
     d.setElement(2, 1, 0.0);
     d.setElement(2, 2, k * (1.0 - vxy * vyx) * gxy);
-    
-    //Defining Energy Fracture
-    d.setElement(3, 3, e.getElement(4, 4));
-    
-    //Defining lenth scale parameter
-    d.setElement(4, 4, e.getElement(5, 5));
-    
-    //Defining c0 parameter
-    d.setElement(5, 5, e.getElement(6, 6));
 
     return d;
   }

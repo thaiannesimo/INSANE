@@ -29,11 +29,6 @@ public class PhaseFieldMaterial extends Material {
    * The energy fracture.
    */
   public static final String FRACTURE_ENERGY = "FRACTURE_ENERGY";
-  
-  /**
-   * C_0 parameter of phase-field material.
-   */
-  public static final String C_0 = "C_0";
 
   private EnergeticDegradationFunction g;
   private GeometricCrackFunction alpha;
@@ -53,7 +48,6 @@ public class PhaseFieldMaterial extends Material {
     this.setMaterialValues(Material.ELASTICITY, elasticity);
     this.setMaterialValues(Material.POISSON, poisson);
     this.setMaterialValues(PhaseFieldMaterial.LENTH_SCALE, l0);
-    this.setMaterialValues(PhaseFieldMaterial.C_0, this.alpha.getC0());
     this.setMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY, gf);
     this.setMaterialValues(Material.SHEAR_MODULUS, shearModulus);
   }
@@ -63,7 +57,6 @@ public class PhaseFieldMaterial extends Material {
    * @param elasticity The modulus of elasticity.
    * @param poisson The Poisson's ratio.
    * @param l0 The length scale parameter.
-   * @param c0 The parameter C0 of the phase-field model.
    * @param gf The energy fracture.
    */
   public PhaseFieldMaterial(double elasticity, double poisson, double l0, double gf) {
@@ -74,7 +67,6 @@ public class PhaseFieldMaterial extends Material {
     this.setMaterialValues(Material.POISSON, poisson);
     this.setMaterialValues(Material.SHEAR_MODULUS, this.getShearModulus());
     this.setMaterialValues(PhaseFieldMaterial.LENTH_SCALE, l0);
-    this.setMaterialValues(PhaseFieldMaterial.C_0, this.alpha.getC0());
     this.setMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY, gf);
   }
   
@@ -84,7 +76,6 @@ public class PhaseFieldMaterial extends Material {
     double poisson = 0.0;
     double g = 0.0;
     double l0 = 0.0;
-    double c0 = 0.0;
     double gf = 0.0;
     
     if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
@@ -101,25 +92,21 @@ public class PhaseFieldMaterial extends Material {
     if (this.getMaterialValues().containsKey(PhaseFieldMaterial.LENTH_SCALE)) {
       l0 = this.getMaterialValues(PhaseFieldMaterial.LENTH_SCALE);
     }
-    if (this.getMaterialValues().containsKey(PhaseFieldMaterial.C_0)) {
-      c0 = this.getMaterialValues(PhaseFieldMaterial.C_0);
-    }
     if (this.getMaterialValues().containsKey(PhaseFieldMaterial.FRACTURE_ENERGY)) {
       gf = this.getMaterialValues(PhaseFieldMaterial.FRACTURE_ENERGY);
     }
     
     /*
-     * Returns the 6 x 6 matrix of material values 
-     * [ E v v 0 0  0  0 ] 
-     * [ v E v 0 0  0  0 ]
-     * [ v v E 0 0  0  0 ]
-     * [ 0 0 0 G 0  0  0 ]
-     * [ 0 0 0 0 gf 0  0 ]
-     * [ 0 0 0 0 0  l0 0 ] 
-     * [ 0 0 0 0 0  0  c0]
+     * Returns the 5 x 5 matrix of material values 
+     * [ E v v 0 0  0  ] 
+     * [ v E v 0 0  0  ]
+     * [ v v E 0 0  0  ]
+     * [ 0 0 0 G 0  0  ]
+     * [ 0 0 0 0 gf 0  ]
+     * [ 0 0 0 0 0  l0 ] 
      */
     
-    IMatrix pt = new IMatrix(6,6);
+    IMatrix pt = new IMatrix(5,5);
     pt.setElement(0, 0, elasticity);
     pt.setElement(0, 1, poisson);
     pt.setElement(0, 2, poisson);
@@ -135,7 +122,6 @@ public class PhaseFieldMaterial extends Material {
     pt.setElement(3, 3, g);
     pt.setElement(4, 4, gf);
     pt.setElement(5, 5, l0);
-    pt.setElement(6, 6, c0);
 
     return pt;
   }
