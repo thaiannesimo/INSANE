@@ -5668,14 +5668,22 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			double x = node.getX();
 			double y = node.getY();
 			
-			double r = 
+			double r = Math.sqrt(x*x + y*y);
+			double sinTheta = y / r;
+			double cosTheta = x / r;
+			double sin2Theta = 2.0 * sinTheta * cosTheta;
+			double cos2Theta = 1.0 - 2.0 * sinTheta * sinTheta;
 
-			//analytical displacement
-			double ux = (-load * y / (6.0 * elasticModulus * inertia)) 
-					* ((6.0 * length - 3.0 * x) * x + (2.0 + poisson) * (y * y - height * height / 4.0)); 
-			double uy = (load / (6.0 * elasticModulus * inertia)) 
-					* (3.0 * poisson * y * y * (length - x) + (4.0 + 5.0 * poisson) * height * height * x / 4.0 
-							+ (3.0 * length - x) * x * x); 
+			//analytical displacements
+			double ur = load * (r * ((kMod - 1.0) / 2.0 + cos2Theta) 
+					+ holeRadius * holeRadius * (1.0 + (1.0 + kMod) * cos2Theta) / r 
+					- Math.pow(holeRadius, 4) * cos2Theta / Math.pow(r, 3)) 
+					/ (4.0 * shearMod);
+			double uTheta = load * ((1.0 - kMod) * Math.pow(holeRadius, 2) / r 
+					- r - Math.pow(holeRadius, 4) / Math.pow(r, 3)) 
+					* sin2Theta / (4.0 * shearMod);
+			double ux = ur * cosTheta - uTheta * sinTheta;
+			double uy = ur * sinTheta + uTheta * cosTheta;
 
 			denominatorDx += Math.abs(ux);
 			denominatorDy += Math.abs(uy);
@@ -5699,12 +5707,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 
 	private double computeEnergyError() throws Exception {
 
-		double elasticModulus = 3.0E7;
+		double elasticModulus = 20000;
 		double poisson = 0.3;
-		double load = -1000.0;
-		double height = 10.0;
-		double length = 50.0;
-		double inertia = height * height * height / 12.0;
+		double shearMod = elasticModulus / (2.0 * (1.0 + poisson));
+		double kMod = (3.0 - poisson) / (1.0 + poisson);
+		double load = 1.0;
+		double holeRadius = 1.0;
 		
 		double strainEnergy = 0.0;
 
@@ -5716,6 +5724,13 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			double area = (double) smoothingDomain.getValues().get(SmoothingDomain.SMOOTHING_AREA);
 			double x = dg.getRepresentation().getCartesianCoords().getX();
 			double y = dg.getRepresentation().getCartesianCoords().getY();
+			double r = Math.sqrt(x*x + y*y);
+			double sinTheta = y / r;
+			double cosTheta = x / r;
+			double sin2Theta = 2.0 * sinTheta * cosTheta;
+			double cos2Theta = 1.0 - 2.0 * sinTheta * sinTheta;
+			double sin4Theta = 2.0 * sin2Theta * cos2Theta;
+			double cos4Theta = 1.0 - 2.0 * sin2Theta * sin2Theta;
 			
 			//Numerical stresses and strains
 			IVector intVar = ((SmoothingDomain) smoothingDomain).getPointInternalVariables();
@@ -5728,9 +5743,12 @@ public class DiscreteModelPersistenceAsXml extends Persistence {
 			double sxy = dualIntVar.getElement(2);
 			
 			//Analytical stresses and strains
-			double sxxAn = - load * (length - x) * y / inertia;
-			double syyAn = 0.0;
-			double sxyAn = load * (height * height / 4.0 - y * y) / (2.0 * inertia);
+			double sxxAn = load * (1.0 - Math.pow(holeRadius, 2) * (3.0 * cos2Theta / 2.0 + cos4Theta) / Math.pow(r, 2) 
+					+ 3.0 * Math.pow(holeRadius, 4) * cos4Theta / (2.0 * Math.pow(r, 4)));
+			double syyAn = -load * Math.pow(holeRadius, 2) * (0.5 * sin2Theta + sin4Theta) / Math.pow(r, 2) 
+					+ 3.0 * Math.pow(holeRadius, 4) * sin4Theta / (2.0 * Math.pow(r, 4));
+			double sxyAn = -load * Math.pow(holeRadius, 2) * (0.5 * sin2Theta + sin4Theta) / Math.pow(r, 2) 
+					+ 3.0 * Math.pow(holeRadius, 4) * sin4Theta / (2.0 * Math.pow(r, 4));
 			IMatrix constMatrix = new IMatrix(3, 3);
 			constMatrix.setElement(0, 0, 1/elasticModulus);
 			constMatrix.setElement(0, 1, -poisson/elasticModulus);
